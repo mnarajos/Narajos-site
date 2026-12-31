@@ -52,3 +52,88 @@ This replaces the set-up described above where the two differ. Year and Topic st
 **Fixes, 22 December 2026:** a first visit asks only for the year group. Year 12 Do Nows draw on biology only (GCSE biology topics, then the A-level topics). In the Year 11 list the taught lessons come first and the whole-topic and revision sets after them. A Do Now link names its ticked questions, so the same set opens on another device (calculations are named by skill and get fresh numbers). Teacher view shows the working for a calculation in place of a general "Watch for" line.
 
 **Board on a second screen (22 December 2026).** For a classroom computer set to extend its display. "Board on a second screen" (in More) opens the board in its own window to drag to the projector. The teacher's window keeps the controls and shows notes for the current question: the answer, accepted alternatives, what to watch for, what to say, and the working for a calculation. The board window never shows those notes or the reteach "Say" line, and has no controls; Page Down, the right arrow, Space or Enter in it step the teacher's window on. The two windows talk through the browser's BroadcastChannel, so nothing leaves the computer.
+
+## Step by step (23 December 2026)
+
+A third activity beside Do Now and MWB quiz, for teaching one hard idea. It runs on the board like an MWB quiz through one authored sequence, in order. The button is disabled for a year with no sets. The first two sets are for Years 10 and 11: **Ions: how they form, their charges and formulae** (17 steps) and **Electrolysis: what forms at each electrode and why** (17 steps; the last three are Higher tier).
+
+Every step carries five things (`addSteps` in `public/teacher/progression.js`): the question and answer; a **first step** for a class that cannot start (a prompt, never the answer; shown by the "First step" button on the board); the **wrong answer to look for**; a line to **say** when reteaching (the Reteach screen shows it); and a **second question** that "Ask again" uses. Teacher view and the second-screen notes show the first step, what to look for and what to say. Each set opens with questions every pupil can answer and changes one thing per step.
+
+Why these two first: the school's Year 11 November trial results (electrolysis 10%, with ion formation weak), and AQA's reports on Combined Science: Trilogy Chemistry Paper 1. Errors written against: "no delocalised electrons" for solid sodium chloride (June 2023 Higher, 05.1); "opposites attract" without charges (June 2023 Foundation, 04.4); OH⁻ called oxide, and hydrogen at the positive electrode (June 2023 Foundation, 04.2 and 04.7); hydrogen ions attracted and discharged omitted (June 2023 Higher, 05.5); "hydrogen is more reactive" (Higher 2025, 01.5); half equations without Cl₂ or e⁻ (June 2023 Higher, 05.4); CuBr₂ written as Cu₂Br (June 2023 Foundation, 04.3); "atoms share electrons to form ionic bonds" and "metal ions lose electrons" (June 2023, 03.2). The reports were read through summaries, not page by page; the answers have not yet been checked line by line against the mark schemes.
+
+**More Step by step sets (23 December 2026).** Four sets added from the Year 11 coverage map (project document `claude/year-11-coverage-map-23-dec-2026.md`), each with the same five parts per step: **The reactivity series: which metal wins** (11 steps; assumed by acids and electrolysis), **Acids, alkalis and making a salt** (14 steps), **Starting a calculation: equation, numbers, units** (12 steps) and **Unit conversions** (11 steps). The last two are offered to Years 9, 10 and 11 under "All sciences". A step answer set out as working is shown one part to a line on the board. Errors written against, from AQA's Trilogy reports: H⁺ not known as the ion in acids, and neutralisation called displacement (Chemistry Paper 1, June 2023, both tiers); the excess solid not filtered off before crystallising (June 2023 Higher, 06.1); cm³ not converted to dm³ and mass multiplied by volume (June 2023, both tiers); mA not converted to A or ÷ 100 used (Physics Paper 1 Higher, June 2023).
+
+**Answers on the board are never a paragraph (23 December 2026).** A mini whiteboard quiz only works if the teacher can assess every board at once and feed back at once. So an answer with several points (written with "; " between them) is shown as a list, one point at a time: the teacher presses "Next point" (or the clicker), pupils tick the point if they have it, and the Secure / Reteach / Ask again buttons appear only after the last point. In Step by step the list is numbered, because each part is a line of working or a stage of a method, and pupils then show how many they ticked out of the total, which is a number the teacher can read across the room. Elsewhere the points are bullet points. Write new long answers as points separated by "; ", each one short enough to tick.
+
+**Eight more Step by step sets, and how pupils give the answer (23 December 2026).** The owner asked for good coverage and for questions that make clear what pupils must do and how to give the answer.
+
+- **Sets added** (Years 10 and 11): Bonding and structure: comparing two substances (15 steps); Group 1: reactions and the trend in reactivity (14); Relative formula mass, concentration and moles (13, the last five Higher tier); Osmosis practical: change in mass of potato (12); Water transport in plants: from soil to air (13); Photosynthesis practical: light intensity and pondweed (13, the last Higher tier); Mains electricity: a.c., d.c. and the three wires (14); Radioactive decay and half-life (15, the last Higher tier). With the six earlier sets this covers every topic in the Year 11 coverage map (project document `claude/year-11-coverage-map-23-dec-2026.md`).
+- **How to answer.** Under every Step by step question the board now says how to give the answer: "Write one word.", "Write the number and the unit.", "Write three lines.", "Write four points. Name both substances." A step can carry its own `how`; otherwise `howFor(q)` works it out from the answer. The check fails if any step has none. Multiple-choice questions in an MWB quiz say "Write the letter."
+- **Equations.** An equation with a division is shown as a stacked fraction and kept on one line (`mathHTML`), on the question, the first step and the answer. A bare sum ("Work out 60 ÷ 20") stays as written.
+- **"Any two" answers** (written "Any two: a; b; c; d") are bullet points under "Any two of these", with no score out of the whole list.
+- **Add what was missing.** After the last point of a long answer in an MWB quiz or Step by step, a button changes the board's instruction to "Add each point you missed, in a different colour. Then boards up."
+- **Long sentence answers** in the lesson bank (over 90 characters, more than one sentence) are split one sentence to a point.
+- **Review of the lesson bank for clear instructions:** all 1,339 lesson-bank questions either ask a question or open with a command word; 10 answers are longer than 90 characters, 3 of which are now shown as points and 7 are a single sentence.
+- Wording follows the site rule for osmosis (water moves from a higher water concentration to a lower water concentration through a partially permeable membrane; never called diffusion).
+
+**KS3 and A-level Biology (29 December 2026).** The owner chose two of five options for teacher tools beyond GCSE: a fuller A-level Biology bank with Step by step sets, and KS3 Step by step sets for the foundations GCSE later assumes.
+
+- **KS3 Step by step (Years 7 and 8):** Particles: solids, liquids, gases and changes of state (13 steps); Cells: animal cells and plant cells (12); Forces: balanced, unbalanced and resultant (13); Energy: stores and transfers (12). Each targets a misconception that persists into GCSE: liquid particles drawn apart, particles that "get bigger", the cell wall controlling what enters, a moving car needing unbalanced forces, energy being "made" or "lost".
+- **A-level Biology Step by step:** Year 12: Water potential and osmosis (13); Haemoglobin and the oxygen dissociation curve (13). Year 13: The action potential (14); Control of blood glucose concentration (13).
+- **A-level Biology retrieval bank:** ten more questions for each of the eight topics (80 in all), so each topic has 16. They include a true-or-false with a correction in most topics and one calculation where the topic has one.
+- `addSteps` takes `y` for the year its lesson belongs to. Every year from 7 to 13 now has Step by step sets, so the button is never disabled.
+- A-level wording follows AQA's: "complementary" not "same shape"; "binding site" for haemoglobin, never "active site"; ions "diffuse" through channels and only the pump is active transport; energy is "released", not "produced"; "cell-surface membrane"; "partially permeable membrane"; water potential, not concentration, for osmosis.
+
+**Essay preparation for A-level Paper 3 (30 December 2026).** The owner asked for Do Nows and whiteboard work that prepare students for the essay: they find out what they know and correct it before any planning. He also said that retrieval is not always judged against a mark scheme: one- and two-mark answers are, but a sequence is judged on whether it orders the knowledge (the schema) and breaks a hard question into steps.
+
+- **Essay preparation sequence** (Step by step, Year 13): "Essay preparation: the importance of gradients in organisms", 17 steps in four stages. Breadth (list the types of gradient, then one place for each); depth, one area at a time (chemiosmosis, the nerve impulse, water in the xylem, co-transport in the ileum), each ending on why it matters using the three prompts from the Essay section (what would happen if it stopped, what does it allow, what else depends on it); one paragraph in outline (What? How? Why?); then choose four areas from four different topics. The title is one the site already uses and has a model essay for.
+- **Essay Do Nows** (Year 13, unit "Essay Do Now"): five titles the site already uses (gradients, proteins, enzymes, membranes in the functioning of cells, movement within cells). Each is three questions: list what could go in, with topic numbers; What? How? Why? for one named example; which four, from four different topics. Chosen as the topic, a Do Now or an MWB quiz uses these three in order (`addEssay`; `generate()` returns them directly). They are never drawn into another set. Their times are set by `secs` on each question (about six minutes in books).
+- **Open lists.** An answer written "List: a; b; c" is shown as bullet points, one at a time, with "Show how many you ticked." and no total.
+- Four areas from different topics follows AQA's essay guidance, not the six or more in the owner's Paper 3 slides; that difference is still open.
+
+**Answers button, answers as points, course label (30 December 2026).** The owner asked how a teacher knows which course a year's questions belong to, and for less text: a way to switch the mark scheme on and off, with its points on separate lines, and symbols in place of explanation.
+
+- **Course label.** A small outlined label beside "Year" names the course for the chosen year: "KS3", "AQA · Combined" (AQA GCSE Combined Science: Trilogy) or "AQA · Biology" (AQA A-level Biology). Its tooltip gives the full name. Each year has one course in this tool today. If a second course is added for a year (OCR A Biology or Human Biology for Years 12 and 13, or triple-only content for Years 9 to 11), this label becomes the place to switch, and its questions need a marker on their cards as HT has now.
+- **Answers button.** An eye button in the action row shows or hides every answer on the set-up cards (`S.showAns`, remembered with the other settings). It does not change what is copied, printed or shown on the board.
+- **Answers as points.** An answer with several points is listed one point to a line on the cards (`cardAns`), the same split the board uses.
+- **Fewer words (same day).** "Copy questions" and "Copy mark scheme" are icon buttons (a copy icon with a question mark, and with a tick); their names stay as the accessible name and tooltip. A card's tag is its icon and the topic alone ("Energy changes", not "Recent: Year 10 Energy changes"), with the full wording as the tooltip; the Prerequisite tag keeps its words and "aim 100%".
+- **Triple.** A question or lesson with `triple:true` shows a "Triple" chip in the colours of the "Triple only" marker on the GCSE pages (`public/assets/gcse-course-choice.css`). No triple-only question is in the tool yet.
+
+**Labels on icons and short tags (30 December 2026).** The owner asked that every icon say what it means on hover, or on a tap on a phone. The Answers and two Copy buttons, the course label and the card tags show a label on mouse hover, keyboard focus and tap. On a touch screen, holding an icon button shows its label without pressing it. The browser's own `title` tooltip is not used for these, because it does not appear on a tap.
+
+## Human Biology (30 December 2026)
+
+The owner chose to add the two examined Human Biology units, F170 and F171, so that teachers have quick starters for both.
+
+- **Course switch.** In Years 12 and 13 the course label beside "Year" is now a pair of buttons, "A-level Biology" and "Human Biology" (Cambridge OCR Advanced National, level 3). Years 7 to 11 are unchanged. The choice is kept with the set, saved sets and copied links (`c=hb`).
+- **Lessons.** One for each specification section (46), grouped by unit and topic area, the same in Year 12 and Year 13.
+- **Questions** are in `public/teacher/human-biology.js`. They come from the recall cards, key terms and checked questions already on the Human Biology pages, read through for use at the start of a lesson. The file is edited by hand; it is not rebuilt from those pages, so a correction to a lesson question may need making here too.
+- **What a set draws on.** Only Human Biology. "Older" and "recent" run within one unit, because a school may teach F170 and F171 side by side. A unit's first topic has nothing before it, so its Do Now asks about that topic.
+- **Not built:** Step by step sets and number generators for Human Biology (not asked for; the owner finds step by step overloading for these pupils).
+
+**Target label, top four areas and A-level wording check (30 December 2026).** A question from earlier knowledge now shows a target icon and "100%" instead of "Prerequisite", because the tool cannot know what a teacher's lesson needs; the set-up option reads "Add questions from earlier topics". The essay practice asks students for their top four areas, those they can say most about (AQA: at least four topics; extra ones add no marks). The new A-level questions were reread against AQA's specification and published mark schemes and reports: denaturation, photoionisation, proton diffusion, sodium ions, counter-current flow and calcium ions with tropomyosin (troponin is not required) were reworded. This was a check of wording by topic, not a line-by-line match of every question to a mark scheme.
+
+## Step by step on a phone (31 December 2026)
+
+Walking the Year 11 sets at 390 px found two faults, both fixed: an equation written in words (density, efficiency, percentage change) ran off the right of the board, and the board was headed "MWB quiz" during Step by step. `check-focused-progression.mjs` covers both.
+
+On the board, a question that opens with an equation shows it on its own line with no full stop, then a gap, then the words (owner, 31 December).
+
+## Higher or Foundation (31 December 2026)
+
+Years 9 to 11 have a Higher / Foundation switch beside the year. Higher is the default. Foundation leaves out every question, calculation and challenge labelled HT in Do Now, MWB quiz, Step by step, follow-ups, saved sets and copied links; topics with only Higher questions (free body diagrams, momentum) are not listed; reteach cards drop their Higher sentences.
+
+The HT labels follow AQA Combined Science: Trilogy (8464), version 1.3. A new question on Higher-only content must carry `t:"HT"`, or be added to the list in `index.html` beside the other corrections.
+
+A copied Step by step link now opens as Step by step (`st=1`), and a Foundation link carries `tier=f`.
+
+## Combined or Triple (31 December 2026)
+
+Years 9 to 11 have Combined / Triple buttons beside Year; Combined is the default. Triple adds 25 Biology topics (197 questions, 45 of them Higher tier only) in `public/teacher/triple-biology.js`, listed after the Combined topics: cell biology from Year 9, infection and response from Year 10, and every topic in Year 11. Triple Chemistry and Physics are not written yet, and the button's tip says so.
+
+- Content and tiers were checked against AQA GCSE Biology (8461) on aqa.org.uk. "Watch for" notes use AQA's reports on the examination (Papers 1 and 2, 2018 to 2023) where a report covers the point; the rest are teacher-facing anticipations, not exam evidence.
+- Each Triple question carries the Triple tag. Combined never lists a Triple topic or draws a question from one.
+- A Do Now for a Triple topic uses earlier Biology topics and the Triple topics before it in the same unit, so it does not assume that other Triple units have been taught.
+- The choice is kept on reload, in saved sets, and in copied links (`sci=triple`).
+- Limit: the Combined homeostasis, inheritance and variation topics are not in this tool, so those Triple units build on cells, organisation, bioenergetics and ecology only.
+- `scripts/check-focused-progression.mjs` checks every Triple topic in both activities and both tiers.

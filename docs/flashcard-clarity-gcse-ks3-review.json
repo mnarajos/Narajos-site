@@ -1,0 +1,3577 @@
+[
+  {
+    "id": "gcse-active-transport",
+    "course": "gcse",
+    "term": "Active transport",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "The movement of substances across a cell membrane against a concentration gradient using energy from respiration.",
+        "after": "Movement of substances across a membrane against a concentration gradient using energy from respiration."
+      }
+    ],
+    "choice": "kept",
+    "final": "Movement of substances across a membrane against a concentration gradient using energy from respiration.",
+    "dictionary": "SCI-0017",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-enzyme",
+    "course": "gcse",
+    "term": "Enzyme",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "A biological catalyst that speeds up a reaction and is not used up by it.",
+        "after": "A biological catalyst that speeds up a reaction without being used up."
+      }
+    ],
+    "choice": "kept",
+    "final": "A biological catalyst that speeds up a reaction without being used up.",
+    "dictionary": "SCI-0323",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-active-site",
+    "course": "gcse",
+    "term": "Active site",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "The part of an enzyme where its substrate binds and reacts.",
+        "after": "The region of an enzyme that binds its substrate during a reaction."
+      }
+    ],
+    "choice": "kept",
+    "final": "The region of an enzyme that binds its substrate during a reaction.",
+    "dictionary": "SCI-0016",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-allele",
+    "course": "gcse",
+    "term": "Allele",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "A different version of a gene.",
+        "after": "One of the different versions of a gene."
+      }
+    ],
+    "choice": "kept",
+    "final": "One of the different versions of a gene.",
+    "dictionary": "SCI-0035",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-atomic-number",
+    "course": "gcse",
+    "term": "Atomic number",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "The number of protons in the nucleus of an atom.",
+        "after": "The number of protons in an atom's nucleus."
+      }
+    ],
+    "choice": "kept",
+    "final": "The number of protons in an atom's nucleus.",
+    "dictionary": "SCI-0070",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-exothermic",
+    "course": "gcse",
+    "term": "Exothermic",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "Transferring energy to the surroundings, usually making them warmer.",
+        "after": "Describes a reaction that transfers energy to the surroundings, usually heating them."
+      }
+    ],
+    "choice": "kept",
+    "final": "Describes a reaction that transfers energy to the surroundings, usually heating them.",
+    "dictionary": "SCI-0343",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-endothermic",
+    "course": "gcse",
+    "term": "Endothermic",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "Taking in energy from the surroundings, usually making them cooler.",
+        "after": "Describes a reaction that takes in energy from the surroundings, often cooling them."
+      }
+    ],
+    "choice": "kept",
+    "final": "Describes a reaction that takes in energy from the surroundings, often cooling them.",
+    "dictionary": "SCI-0315",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-rate-reaction",
+    "course": "gcse",
+    "term": "Rate of reaction",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "The amount of reactant used or product formed per unit time.",
+        "after": "The amount of reactant used up or product formed per unit time."
+      }
+    ],
+    "choice": "kept",
+    "final": "The amount of reactant used up or product formed per unit time.",
+    "dictionary": "SCI-0745",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-reversible-reaction",
+    "course": "gcse",
+    "term": "Reversible reaction",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "A reaction whose products can react to form the original reactants.",
+        "after": "A reaction in which products can react to form the original reactants."
+      }
+    ],
+    "choice": "kept",
+    "final": "A reaction in which products can react to form the original reactants.",
+    "dictionary": "SCI-0800",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-hydrocarbon",
+    "course": "gcse",
+    "term": "Hydrocarbon",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "A compound made only of hydrogen and carbon.",
+        "after": "A compound containing only hydrogen and carbon atoms."
+      }
+    ],
+    "choice": "kept",
+    "final": "A compound containing only hydrogen and carbon atoms.",
+    "dictionary": "SCI-0438",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-energy-store",
+    "course": "gcse",
+    "term": "Energy store",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "A way of describing where energy is held, such as in a moving object or a stretched spring.",
+        "after": "A way of describing how energy is held in a system, such as kinetic or gravitational potential stores."
+      }
+    ],
+    "choice": "kept",
+    "final": "A way of describing how energy is held in a system, such as kinetic or gravitational potential stores.",
+    "dictionary": "SCI-0318",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-series-circuit",
+    "course": "gcse",
+    "term": "Series circuit",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "A circuit in which components are connected in a single loop.",
+        "after": "A circuit with one current path, so the same current flows through each component."
+      }
+    ],
+    "choice": "kept",
+    "final": "A circuit with one current path, so the same current flows through each component.",
+    "dictionary": "SCI-0828",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-parallel-circuit",
+    "course": "gcse",
+    "term": "Parallel circuit",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "A circuit with branches that provide more than one path for charge.",
+        "after": "A circuit with branches, so current can split between paths."
+      }
+    ],
+    "choice": "kept",
+    "final": "A circuit with branches, so current can split between paths.",
+    "dictionary": "SCI-0633",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-density",
+    "course": "gcse",
+    "term": "Density",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "Mass per unit volume.",
+        "after": "Mass per unit volume of a material."
+      }
+    ],
+    "choice": "kept",
+    "final": "Mass per unit volume of a material.",
+    "dictionary": "SCI-0240",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-specific-latent-heat",
+    "course": "gcse",
+    "term": "Specific latent heat",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "The energy needed to change the state of one kilogram of a substance without changing its temperature.",
+        "after": "Energy required to change the state of 1 kg of a substance without changing its temperature."
+      }
+    ],
+    "choice": "kept",
+    "final": "Energy required to change the state of 1 kg of a substance without changing its temperature.",
+    "dictionary": "SCI-0849",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-internal-energy",
+    "course": "gcse",
+    "term": "Internal energy",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "The total kinetic and potential energy of particles in a system.",
+        "after": "The total kinetic and potential energy of the particles in a system."
+      }
+    ],
+    "choice": "kept",
+    "final": "The total kinetic and potential energy of the particles in a system.",
+    "dictionary": "SCI-0469",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-half-life",
+    "course": "gcse",
+    "term": "Half-life",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "The time taken for the number of undecayed nuclei in a sample, or its activity, to fall to half its initial value.",
+        "after": "The time taken for the activity or number of undecayed nuclei in a sample to halve."
+      }
+    ],
+    "choice": "kept",
+    "final": "The time taken for the activity or number of undecayed nuclei in a sample to halve.",
+    "dictionary": "SCI-0420",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-acceleration",
+    "course": "gcse",
+    "term": "Acceleration",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "The rate of change of velocity.",
+        "after": "Change in velocity divided by the time taken."
+      }
+    ],
+    "choice": "kept",
+    "final": "Change in velocity divided by the time taken.",
+    "dictionary": "SCI-0008",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-strong-acid",
+    "course": "gcse",
+    "term": "Strong acid",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "An acid that splits up (ionises) completely when it dissolves in water.",
+        "after": "An acid that ionises completely in aqueous solution."
+      }
+    ],
+    "choice": "restored",
+    "final": "An acid that splits up (ionises) completely when it dissolves in water.",
+    "dictionary": "SCI-0881",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-solvent-front",
+    "course": "gcse",
+    "term": "Solvent front",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "The highest point the solvent reaches on the paper in chromatography.",
+        "after": "The furthest position reached by the solvent during paper chromatography."
+      }
+    ],
+    "choice": "kept",
+    "final": "The furthest position reached by the solvent during paper chromatography.",
+    "dictionary": "SCI-0843",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-energy-level",
+    "course": "gcse",
+    "term": "Energy level",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "A shell in an atom where electrons are found. On a reaction profile it shows how much energy the chemicals have.",
+        "after": "A shell in an atom where electrons are found."
+      }
+    ],
+    "choice": "kept",
+    "final": "A shell in an atom where electrons are found.",
+    "dictionary": null,
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-limit-of-proportionality",
+    "course": "gcse",
+    "term": "Limit of proportionality",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "The point where a spring stops stretching in direct proportion to the force on it.",
+        "after": "The point beyond which extension is no longer directly proportional to applied force."
+      }
+    ],
+    "choice": "kept",
+    "final": "The point beyond which extension is no longer directly proportional to applied force.",
+    "dictionary": "SCI-0502",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-weak-acid",
+    "course": "gcse",
+    "term": "Weak acid",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "An acid that only partly splits up (ionises) when it dissolves in water.",
+        "after": "An acid that ionises only partly in aqueous solution."
+      }
+    ],
+    "choice": "restored",
+    "final": "An acid that only partly splits up (ionises) when it dissolves in water.",
+    "dictionary": "SCI-0974",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-mean",
+    "course": "gcse",
+    "term": "Mean",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "The total of the readings divided by the number of readings.",
+        "after": "The sum of the values divided by the number of values."
+      }
+    ],
+    "choice": "kept",
+    "final": "The sum of the values divided by the number of values.",
+    "dictionary": "SCI-0530",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-accuracy",
+    "course": "gcse",
+    "term": "Accuracy",
+    "comparisons": [
+      {
+        "pullRequest": "1420",
+        "replaced": "How close a result is to the true value.",
+        "after": "How close a measured value is to the true or accepted value."
+      }
+    ],
+    "choice": "kept",
+    "final": "How close a measured value is to the true or accepted value.",
+    "dictionary": "SCI-0009",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-cell-membrane",
+    "course": "gcse",
+    "term": "Cell membrane",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "The thin boundary that controls what enters and leaves a cell.",
+        "after": "A thin boundary that controls what enters and leaves a cell."
+      }
+    ],
+    "choice": "kept",
+    "final": "A thin boundary that controls what enters and leaves a cell.",
+    "dictionary": "SCI-0137",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-ribosome",
+    "course": "gcse",
+    "term": "Ribosome",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A small structure where proteins are made.",
+        "after": "A tiny cell structure where proteins are made."
+      }
+    ],
+    "choice": "kept",
+    "final": "A tiny cell structure where proteins are made.",
+    "dictionary": "SCI-0802",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-tissue",
+    "course": "gcse",
+    "term": "Tissue",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A group of similar cells working together to perform a particular function.",
+        "after": "A group of similar cells working together to perform a function."
+      }
+    ],
+    "choice": "kept",
+    "final": "A group of similar cells working together to perform a function.",
+    "dictionary": "SCI-0917",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-organ-system",
+    "course": "gcse",
+    "term": "Organ system",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A group of organs working together to carry out a major function.",
+        "after": "A group of organs working together to carry out a major body function."
+      }
+    ],
+    "choice": "kept",
+    "final": "A group of organs working together to carry out a major body function.",
+    "dictionary": "SCI-0618",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-magnification",
+    "course": "gcse",
+    "term": "Magnification",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "How many times larger an image is than the actual object.",
+        "after": "How many times larger an image is than the object itself."
+      }
+    ],
+    "choice": "kept",
+    "final": "How many times larger an image is than the object itself.",
+    "dictionary": "SCI-0519",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-gas-exchange",
+    "course": "gcse",
+    "term": "Gas exchange",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "The movement of respiratory gases, such as oxygen and carbon dioxide, between an organism and its surroundings.",
+        "after": "The movement of gases, such as oxygen and carbon dioxide, between an organism and its surroundings."
+      }
+    ],
+    "choice": "kept",
+    "final": "The movement of gases, such as oxygen and carbon dioxide, between an organism and its surroundings.",
+    "dictionary": "SCI-0387",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-vaccination",
+    "course": "gcse",
+    "term": "Vaccination",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "Giving a vaccine to prepare the immune system to respond to a pathogen.",
+        "after": "Giving a vaccine to stimulate immune protection against a disease."
+      },
+      {
+        "pullRequest": "1456",
+        "replaced": "Giving a vaccine to stimulate immune protection against a disease.",
+        "after": "Giving a vaccine to prepare the immune system to respond to a pathogen."
+      }
+    ],
+    "choice": "kept",
+    "final": "Giving a vaccine to prepare the immune system to respond to a pathogen.",
+    "dictionary": "SCI-0947",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-reaction-time",
+    "course": "gcse",
+    "term": "Reaction time",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "The time between detecting a stimulus and starting a response.",
+        "after": "The time between a stimulus and the start of the response to it."
+      }
+    ],
+    "choice": "kept",
+    "final": "The time between a stimulus and the start of the response to it.",
+    "dictionary": "SCI-1149",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-reflex",
+    "course": "gcse",
+    "term": "Reflex action",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A rapid automatic response to a stimulus.",
+        "after": "A rapid, automatic response to a stimulus without conscious decision-making."
+      }
+    ],
+    "choice": "kept",
+    "final": "A rapid, automatic response to a stimulus without conscious decision-making.",
+    "dictionary": "SCI-0767",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-ecosystem",
+    "course": "gcse",
+    "term": "Ecosystem",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A community of organisms interacting with each other and with their physical environment.",
+        "after": "A community of organisms interacting with each other and their non-living environment."
+      }
+    ],
+    "choice": "kept",
+    "final": "A community of organisms interacting with each other and their non-living environment.",
+    "dictionary": "SCI-0278",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-population",
+    "course": "gcse",
+    "term": "Population",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "All the organisms of one species living in an area.",
+        "after": "All members of one species living in the same area at the same time."
+      }
+    ],
+    "choice": "kept",
+    "final": "All members of one species living in the same area at the same time.",
+    "dictionary": "SCI-0688",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-electrolyte",
+    "course": "gcse",
+    "term": "Electrolyte",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A liquid or solution containing mobile ions that can carry charge.",
+        "after": "A molten or dissolved substance containing mobile ions that carry electric current."
+      }
+    ],
+    "choice": "kept",
+    "final": "A molten or dissolved substance containing mobile ions that carry electric current.",
+    "dictionary": "SCI-0296",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-reactant",
+    "course": "gcse",
+    "term": "Reactant",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A starting substance used in a chemical reaction.",
+        "after": "A substance present at the start of a chemical reaction that is used to form products."
+      }
+    ],
+    "choice": "restored",
+    "final": "A starting substance used in a chemical reaction.",
+    "dictionary": "SCI-1200",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-product-chemistry",
+    "course": "gcse",
+    "term": "Product (reaction)",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A substance formed in a chemical reaction.",
+        "after": "A substance formed by a chemical reaction."
+      }
+    ],
+    "choice": "kept",
+    "final": "A substance formed by a chemical reaction.",
+    "dictionary": "SCI-0712",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-alkene",
+    "course": "gcse",
+    "term": "Alkene",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A hydrocarbon containing a carbon–carbon double bond.",
+        "after": "An unsaturated hydrocarbon containing at least one carbon–carbon double bond."
+      }
+    ],
+    "choice": "kept",
+    "final": "An unsaturated hydrocarbon containing at least one carbon–carbon double bond.",
+    "dictionary": "SCI-0034",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-solute",
+    "course": "gcse",
+    "term": "Solute",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A substance that dissolves in a solvent.",
+        "after": "The substance that dissolves in a solvent."
+      }
+    ],
+    "choice": "kept",
+    "final": "The substance that dissolves in a solvent.",
+    "dictionary": "SCI-0840",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-formulation",
+    "course": "gcse",
+    "term": "Formulation",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A mixture designed to have useful properties.",
+        "after": "A useful mixture designed with specific components in measured proportions."
+      }
+    ],
+    "choice": "kept",
+    "final": "A useful mixture designed with specific components in measured proportions.",
+    "dictionary": "SCI-0367",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-potable-water",
+    "course": "gcse",
+    "term": "Potable water",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "Water that is safe to drink.",
+        "after": "Water safe to drink, although it need not be chemically pure."
+      }
+    ],
+    "choice": "kept",
+    "final": "Water safe to drink, although it need not be chemically pure.",
+    "dictionary": "SCI-0693",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-life-cycle-assessment",
+    "course": "gcse",
+    "term": "Life cycle assessment",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "An assessment of environmental impacts at stages from obtaining raw materials to disposal.",
+        "after": "Estimating environmental effects from obtaining raw materials through manufacture, use and disposal."
+      }
+    ],
+    "choice": "kept",
+    "final": "Estimating environmental effects from obtaining raw materials through manufacture, use and disposal.",
+    "dictionary": "SCI-0496",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-electric-current",
+    "course": "gcse",
+    "term": "Electric current",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "The rate of flow of electric charge.",
+        "after": "The rate at which electric charge flows past a point, measured in amperes."
+      }
+    ],
+    "choice": "kept",
+    "final": "The rate at which electric charge flows past a point, measured in amperes.",
+    "dictionary": "SCI-0228",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-alternating-current",
+    "course": "gcse",
+    "term": "Alternating current",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "An electric current that repeatedly changes direction.",
+        "after": "Electric current whose direction reverses repeatedly."
+      }
+    ],
+    "choice": "kept",
+    "final": "Electric current whose direction reverses repeatedly.",
+    "dictionary": "SCI-0039",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-mass",
+    "course": "gcse",
+    "term": "Mass",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A measure of the amount of matter in an object.",
+        "after": "A measure of the amount of matter in an object, measured in kilograms."
+      }
+    ],
+    "choice": "kept",
+    "final": "A measure of the amount of matter in an object, measured in kilograms.",
+    "dictionary": "SCI-0525",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-motor-effect",
+    "course": "gcse",
+    "term": "Motor effect",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "The force on a current-carrying conductor in a magnetic field.",
+        "after": "A force on a current-carrying conductor in a magnetic field."
+      }
+    ],
+    "choice": "kept",
+    "final": "A force on a current-carrying conductor in a magnetic field.",
+    "dictionary": "SCI-0562",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-alkane",
+    "course": "gcse",
+    "term": "Alkane",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A hydrocarbon with only single bonds between its carbon atoms.",
+        "after": "A saturated hydrocarbon containing only single carbon–carbon bonds."
+      }
+    ],
+    "choice": "restored",
+    "final": "A hydrocarbon with only single bonds between its carbon atoms.",
+    "dictionary": "SCI-0033",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-ultraviolet",
+    "course": "gcse",
+    "term": "Ultraviolet",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A type of electromagnetic wave with a shorter wavelength than visible light.",
+        "after": "Electromagnetic radiation shorter in wavelength than visible violet light."
+      }
+    ],
+    "choice": "kept",
+    "final": "Electromagnetic radiation shorter in wavelength than visible violet light.",
+    "dictionary": "SCI-0938",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-renewable-resource",
+    "course": "gcse",
+    "term": "Renewable resource",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A resource that is replaced as fast as we use it, so it will not run out.",
+        "after": "A resource replenished naturally on timescales relevant to its use, if managed sustainably."
+      }
+    ],
+    "choice": "kept",
+    "final": "A resource replenished naturally on timescales relevant to its use, if managed sustainably.",
+    "dictionary": "SCI-0778",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-climate-change",
+    "course": "gcse",
+    "term": "Climate change",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A long-term change in the weather patterns of the Earth, such as rising average temperatures.",
+        "after": "Long-term changes in average weather patterns, including temperature and rainfall."
+      }
+    ],
+    "choice": "kept",
+    "final": "Long-term changes in average weather patterns, including temperature and rainfall.",
+    "dictionary": "SCI-0165",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-fraction",
+    "course": "gcse",
+    "term": "Fraction",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A group of hydrocarbons with similar boiling points that are collected together during distillation.",
+        "after": "A group of hydrocarbons collected over a similar boiling range during distillation."
+      }
+    ],
+    "choice": "kept",
+    "final": "A group of hydrocarbons collected over a similar boiling range during distillation.",
+    "dictionary": "SCI-0369",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-greenhouse-effect",
+    "course": "gcse",
+    "term": "Greenhouse effect",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "Warming of the Earth because gases such as carbon dioxide trap heat in the atmosphere.",
+        "after": "Warming caused when atmospheric gases absorb and re-emit infrared radiation."
+      }
+    ],
+    "choice": "kept",
+    "final": "Warming caused when atmospheric gases absorb and re-emit infrared radiation.",
+    "dictionary": "SCI-0410",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-period",
+    "course": "gcse",
+    "term": "Period",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A row of the periodic table.",
+        "after": "A horizontal row of elements in the periodic table."
+      }
+    ],
+    "choice": "kept",
+    "final": "A horizontal row of elements in the periodic table.",
+    "dictionary": "SCI-0653",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-salt",
+    "course": "gcse",
+    "term": "Salt",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A compound made when the hydrogen in an acid is replaced by a metal.",
+        "after": "An ionic compound formed when hydrogen ions of an acid are replaced by metal or ammonium ions."
+      }
+    ],
+    "choice": "kept",
+    "final": "An ionic compound formed when hydrogen ions of an acid are replaced by metal or ammonium ions.",
+    "dictionary": "SCI-0807",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-relative-formula-mass",
+    "course": "gcse",
+    "term": "Relative formula mass",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "The sum of the relative atomic masses of all the atoms in a formula.",
+        "after": "The sum of the relative atomic masses in a chemical formula."
+      }
+    ],
+    "choice": "kept",
+    "final": "The sum of the relative atomic masses in a chemical formula.",
+    "dictionary": "SCI-0772",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-limiting-reactant",
+    "course": "gcse",
+    "term": "Limiting reactant",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "The reactant that is used up first, so it limits how much product forms.",
+        "after": "The reactant that is used up first and determines the maximum product that can form."
+      }
+    ],
+    "choice": "kept",
+    "final": "The reactant that is used up first and determines the maximum product that can form.",
+    "dictionary": "SCI-0504",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-cell-wall",
+    "course": "gcse",
+    "term": "Cell wall",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A strong outer layer that supports plant cells and many other cells.",
+        "after": "A strong outer layer that supports a plant cell or many other kinds of cell."
+      }
+    ],
+    "choice": "kept",
+    "final": "A strong outer layer that supports a plant cell or many other kinds of cell.",
+    "dictionary": "SCI-0138",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-organism",
+    "course": "gcse",
+    "term": "Organism",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A living thing.",
+        "after": "An individual living thing."
+      }
+    ],
+    "choice": "kept",
+    "final": "An individual living thing.",
+    "dictionary": "SCI-0620",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-adaptation",
+    "course": "gcse",
+    "term": "Adaptation",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A feature that helps an organism to survive in its environment.",
+        "after": "An inherited feature that improves survival or reproduction in a particular environment."
+      }
+    ],
+    "choice": "kept",
+    "final": "An inherited feature that improves survival or reproduction in a particular environment.",
+    "dictionary": "SCI-0021",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-proton",
+    "course": "gcse",
+    "term": "Proton",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A positive particle found in the nucleus of an atom.",
+        "after": "A positively charged particle found in an atomic nucleus."
+      }
+    ],
+    "choice": "kept",
+    "final": "A positively charged particle found in an atomic nucleus.",
+    "dictionary": "SCI-0722",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-neutron",
+    "course": "gcse",
+    "term": "Neutron",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A particle in the nucleus of an atom that has no charge.",
+        "after": "An uncharged particle found in most atomic nuclei."
+      }
+    ],
+    "choice": "kept",
+    "final": "An uncharged particle found in most atomic nuclei.",
+    "dictionary": "SCI-0582",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-melting",
+    "course": "gcse",
+    "term": "Melting",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A change of state from solid to liquid.",
+        "after": "The change of state from solid to liquid."
+      }
+    ],
+    "choice": "kept",
+    "final": "The change of state from solid to liquid.",
+    "dictionary": "SCI-0535",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-freezing",
+    "course": "gcse",
+    "term": "Freezing",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A change of state from liquid to solid.",
+        "after": "The change of state from liquid to solid."
+      }
+    ],
+    "choice": "kept",
+    "final": "The change of state from liquid to solid.",
+    "dictionary": "SCI-0375",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-molecule",
+    "course": "gcse",
+    "term": "Molecule",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "Two or more atoms joined together by covalent bonds.",
+        "after": "Two or more atoms joined by covalent bonds."
+      }
+    ],
+    "choice": "kept",
+    "final": "Two or more atoms joined by covalent bonds.",
+    "dictionary": "SCI-0557",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-product",
+    "course": "gcse",
+    "term": "Product",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A substance that is made in a chemical reaction.",
+        "after": "A substance formed by a chemical reaction."
+      }
+    ],
+    "choice": "kept",
+    "final": "A substance formed by a chemical reaction.",
+    "dictionary": "SCI-0712",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-newton",
+    "course": "gcse",
+    "term": "Newton",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "The unit of force. Its symbol is N.",
+        "after": "The newton (N) is the unit used to measure force."
+      }
+    ],
+    "choice": "restored",
+    "final": "The unit of force. Its symbol is N.",
+    "dictionary": "SCI-1201",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-wave",
+    "course": "gcse",
+    "term": "Wave",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A way of transferring energy without moving matter from place to place.",
+        "after": "A disturbance that transfers energy without transferring matter overall."
+      }
+    ],
+    "choice": "kept",
+    "final": "A disturbance that transfers energy without transferring matter overall.",
+    "dictionary": "SCI-0971",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-vibration",
+    "course": "gcse",
+    "term": "Vibration",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "A repeated back-and-forth movement.",
+        "after": "A repeated back-and-forth movement around a position."
+      }
+    ],
+    "choice": "kept",
+    "final": "A repeated back-and-forth movement around a position.",
+    "dictionary": "SCI-0962",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-heart-rate",
+    "course": "gcse",
+    "term": "Heart rate",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "The number of times the heart beats in one minute.",
+        "after": "The number of heartbeats per minute."
+      }
+    ],
+    "choice": "kept",
+    "final": "The number of heartbeats per minute.",
+    "dictionary": "SCI-1029",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-anaerobic",
+    "course": "gcse",
+    "term": "Anaerobic",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "Happening without oxygen.",
+        "after": "Describes a process that takes place without requiring oxygen."
+      }
+    ],
+    "choice": "kept",
+    "final": "Describes a process that takes place without requiring oxygen.",
+    "dictionary": "SCI-0046",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-aerobic",
+    "course": "gcse",
+    "term": "Aerobic",
+    "comparisons": [
+      {
+        "pullRequest": "1444",
+        "replaced": "Happening with oxygen.",
+        "after": "Describes a process that uses oxygen, such as aerobic respiration."
+      }
+    ],
+    "choice": "kept",
+    "final": "Describes a process that uses oxygen, such as aerobic respiration.",
+    "dictionary": "SCI-0025",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "ks3-cell-membrane",
+    "course": "ks3",
+    "term": "cell membrane",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A thin boundary that controls what enters and leaves the cell.",
+        "after": "A thin boundary that controls what enters and leaves a cell."
+      }
+    ],
+    "choice": "kept",
+    "final": "A thin boundary that controls what enters and leaves a cell.",
+    "dictionary": "SCI-0137",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "ks3-cytoplasm",
+    "course": "ks3",
+    "term": "cytoplasm",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The material inside the cell where many chemical reactions happen.",
+        "after": "The material inside the cell membrane, excluding the nucleus, where many reactions occur."
+      }
+    ],
+    "choice": "restored",
+    "final": "The material inside the cell where many chemical reactions happen.",
+    "dictionary": "SCI-1253",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "ks3-particle-model",
+    "course": "ks3",
+    "term": "particle model",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An explanation of matter using tiny moving particles.",
+        "after": "A model that represents matter as tiny particles with spaces and forces between them."
+      }
+    ],
+    "choice": "restored",
+    "final": "An explanation of matter using tiny moving particles.",
+    "dictionary": "SCI-1254",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The earlier KS3 lesson explicitly describes moving particles; the spaces and forces remain in help and a note."
+  },
+  {
+    "id": "ks3-change-of-state",
+    "course": "ks3",
+    "term": "change of state",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A change between solid, liquid, and gas. The substance stays the same.",
+        "after": "A physical change between solid, liquid and gas."
+      }
+    ],
+    "choice": "restored",
+    "final": "A change between solid, liquid, and gas. The substance stays the same.",
+    "dictionary": "SCI-1255",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "ks3-compound",
+    "course": "ks3",
+    "term": "compound",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A substance made of two or more types of atom chemically bonded together.",
+        "after": "A substance containing two or more elements chemically combined in fixed proportions."
+      }
+    ],
+    "choice": "restored",
+    "final": "A substance made of two or more types of atom chemically bonded together.",
+    "dictionary": "SCI-1256",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "ks3-mixture",
+    "course": "ks3",
+    "term": "mixture",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Two or more substances together without being chemically joined to each other.",
+        "after": "Two or more substances together that are not chemically bonded to each other."
+      }
+    ],
+    "choice": "kept",
+    "final": "Two or more substances together that are not chemically bonded to each other.",
+    "dictionary": "SCI-0550",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "ks3-aerobic-respiration",
+    "course": "ks3",
+    "term": "aerobic respiration",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A chemical process in cells that uses oxygen to transfer energy from glucose.",
+        "after": "Reactions in cells that use oxygen to release energy from glucose, producing carbon dioxide and water."
+      }
+    ],
+    "choice": "restored",
+    "final": "A chemical process in cells that uses oxygen to transfer energy from glucose.",
+    "dictionary": "SCI-1257",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "ks3-neutralisation",
+    "course": "ks3",
+    "term": "neutralisation",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The reaction of an acid with a base such as an alkali.",
+        "after": "A reaction between an acid and base that produces a salt and usually water."
+      }
+    ],
+    "choice": "kept",
+    "final": "A reaction between an acid and base that produces a salt and usually water.",
+    "dictionary": "SCI-0581",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "ks3-chemical-reaction",
+    "course": "ks3",
+    "term": "chemical reaction",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A process that makes new substances by rearranging atoms.",
+        "after": "A process that rearranges atoms into new substances."
+      }
+    ],
+    "choice": "kept",
+    "final": "A process that rearranges atoms into new substances.",
+    "dictionary": "SCI-0151",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "ks3-vibration",
+    "course": "ks3",
+    "term": "vibration",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Movement back and forth around a fixed position.",
+        "after": "A repeated back-and-forth movement around a position."
+      }
+    ],
+    "choice": "kept",
+    "final": "A repeated back-and-forth movement around a position.",
+    "dictionary": "SCI-0962",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "ks3-protein",
+    "course": "ks3",
+    "term": "protein",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A substance needed for many jobs in the body. Proteins in food supply building blocks for growth and repair.",
+        "after": "A nutrient needed for growth and repair, made from amino acids."
+      }
+    ],
+    "choice": "restored",
+    "final": "A substance needed for many jobs in the body. Proteins in food supply building blocks for growth and repair.",
+    "dictionary": "SCI-0720",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "ks3-inherited",
+    "course": "ks3",
+    "term": "inherited",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Passed from parents to their offspring through genetic information.",
+        "after": "Passed from parents to offspring through genetic information."
+      }
+    ],
+    "choice": "kept",
+    "final": "Passed from parents to offspring through genetic information.",
+    "dictionary": "SCI-0462",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "ks3-population",
+    "course": "ks3",
+    "term": "population",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The organisms of one species living in an area.",
+        "after": "All members of one species living in the same area at the same time."
+      }
+    ],
+    "choice": "kept",
+    "final": "All members of one species living in the same area at the same time.",
+    "dictionary": "SCI-0688",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "ks3-breathing",
+    "course": "ks3",
+    "term": "breathing",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Moving air into and out of the lungs.",
+        "after": "The movement of air into and out of the lungs."
+      }
+    ],
+    "choice": "kept",
+    "final": "The movement of air into and out of the lungs.",
+    "dictionary": "SCI-0961",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "ks3-metamorphic-rock",
+    "course": "ks3",
+    "term": "metamorphic rock",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Rock changed by heat or pressure while it remains solid.",
+        "after": "Describes rock that has been changed by heat, pressure or both, without melting."
+      }
+    ],
+    "choice": "kept",
+    "final": "Describes rock that has been changed by heat, pressure or both, without melting.",
+    "dictionary": "SCI-0543",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "ks3-chlorophyll",
+    "course": "ks3",
+    "term": "chlorophyll",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A green substance in chloroplasts that absorbs light for photosynthesis.",
+        "after": "A green pigment in chloroplasts that absorbs light energy for photosynthesis."
+      }
+    ],
+    "choice": "kept",
+    "final": "A green pigment in chloroplasts that absorbs light energy for photosynthesis.",
+    "dictionary": "SCI-0156",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "ks3-electromagnet",
+    "course": "ks3",
+    "term": "electromagnet",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A magnet produced by an electric current, usually through a coil of wire.",
+        "after": "A magnet produced by an electric current, often in a coil around an iron core."
+      }
+    ],
+    "choice": "kept",
+    "final": "A magnet produced by an electric current, often in a coil around an iron core.",
+    "dictionary": "SCI-0297",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "ks3-displacement",
+    "course": "ks3",
+    "term": "displacement",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A reaction in which a more reactive element takes the place of a less reactive element in a compound.",
+        "after": "A reaction in which a more reactive element replaces a less reactive element in a compound."
+      }
+    ],
+    "choice": "kept",
+    "final": "A reaction in which a more reactive element replaces a less reactive element in a compound.",
+    "dictionary": "SCI-0261",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "ks3-enzyme",
+    "course": "ks3",
+    "term": "Enzyme",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A protein that speeds up a chemical reaction in living things.",
+        "after": "A biological catalyst that speeds up a reaction without being used up."
+      }
+    ],
+    "choice": "restored",
+    "final": "A protein that speeds up a chemical reaction in living things.",
+    "dictionary": "SCI-1258",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The earlier KS3 lesson explains the biological setting directly; the fact that most enzymes are proteins remains in help."
+  },
+  {
+    "id": "ks3-substrate",
+    "course": "ks3",
+    "term": "Substrate",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A substance that an enzyme acts on.",
+        "after": "The substance an enzyme binds and acts on in a reaction."
+      }
+    ],
+    "choice": "kept",
+    "final": "The substance an enzyme binds and acts on in a reaction.",
+    "dictionary": "SCI-0886",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "ks3-particle",
+    "course": "ks3",
+    "term": "Particle",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A tiny piece of a substance.",
+        "after": "A tiny piece of matter; in chemistry this may be an atom, molecule or ion."
+      }
+    ],
+    "choice": "restored",
+    "final": "A tiny piece of a substance.",
+    "dictionary": "SCI-0635",
+    "source": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study",
+    "reason": "The earlier KS3 lesson uses “a tiny piece of a substance” without introducing additional terms."
+  },
+  {
+    "id": "gcse-nucleus-cell",
+    "course": "gcse",
+    "term": "Nucleus (cell)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The part of a plant or animal cell that contains its genetic material.",
+        "after": "The membrane-bound structure in most eukaryotic cells that contains most of the cell's DNA."
+      }
+    ],
+    "choice": "restored",
+    "final": "The part of a plant or animal cell that contains its genetic material.",
+    "dictionary": "SCI-1202",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-cytoplasm",
+    "course": "gcse",
+    "term": "Cytoplasm",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The material inside a cell where many chemical reactions take place.",
+        "after": "The material inside the cell membrane, excluding the nucleus, where many reactions occur."
+      }
+    ],
+    "choice": "restored",
+    "final": "The material inside a cell where many chemical reactions take place.",
+    "dictionary": "SCI-1203",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-organ",
+    "course": "gcse",
+    "term": "Organ",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A structure made of different tissues working together.",
+        "after": "A structure made of several tissues working together for a function."
+      }
+    ],
+    "choice": "course",
+    "final": "A group of different tissues that work together to do a job.",
+    "dictionary": "SCI-1204",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The existing GCSE B2 lesson says different tissues work together to do a job, retaining both assessment points in plain language."
+  },
+  {
+    "id": "gcse-diffusion",
+    "course": "gcse",
+    "term": "Diffusion",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The net movement of particles from a region of higher concentration to one of lower concentration.",
+        "after": "The net movement of particles from higher to lower concentration due to their random motion."
+      }
+    ],
+    "choice": "kept",
+    "final": "The net movement of particles from higher to lower concentration due to their random motion.",
+    "dictionary": "SCI-0253",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-microscope-resolution",
+    "course": "gcse",
+    "term": "Resolution (microscope)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The ability to distinguish two nearby points as separate.",
+        "after": "How well a microscope can show two nearby objects as separate objects."
+      }
+    ],
+    "choice": "kept",
+    "final": "How well a microscope can show two nearby objects as separate objects.",
+    "dictionary": "SCI-1159",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-substrate-enzyme",
+    "course": "gcse",
+    "term": "Substrate (enzyme)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The substance an enzyme acts on.",
+        "after": "The substance an enzyme binds and acts on in a reaction."
+      }
+    ],
+    "choice": "kept",
+    "final": "The substance an enzyme binds and acts on in a reaction.",
+    "dictionary": "SCI-0886",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-digestion",
+    "course": "gcse",
+    "term": "Digestion",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The breakdown of large food molecules into smaller soluble molecules that can be absorbed.",
+        "after": "The breakdown of large, insoluble food molecules into small, soluble molecules."
+      }
+    ],
+    "choice": "course",
+    "final": "Digestive enzymes break down large, insoluble molecules into small, soluble molecules, which can be absorbed into the blood.",
+    "dictionary": "SCI-1205",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The existing GCSE B2 lesson specifies large insoluble molecules, small soluble molecules and absorption into the blood."
+  },
+  {
+    "id": "gcse-bile",
+    "course": "gcse",
+    "term": "Bile",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An alkaline fluid made by the liver and stored in the gall bladder.",
+        "after": "An alkaline fluid made by the liver that neutralises stomach acid and emulsifies fats."
+      }
+    ],
+    "choice": "restored",
+    "final": "An alkaline fluid made by the liver and stored in the gall bladder.",
+    "dictionary": "SCI-1206",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The earlier lesson states where bile is made and stored in one short sentence; AQA 8464 §4.2.2.1 also supports the neutralisation and emulsification retained in help and the note."
+  },
+  {
+    "id": "gcse-capillary",
+    "course": "gcse",
+    "term": "Capillary",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A tiny blood vessel with a thin wall through which substances can be exchanged with nearby tissues or air sacs in the lungs.",
+        "after": "A tiny blood vessel with thin walls allowing substances to exchange with tissues."
+      }
+    ],
+    "choice": "restored",
+    "final": "A tiny blood vessel with a thin wall through which substances can be exchanged with nearby tissues or air sacs in the lungs.",
+    "dictionary": "SCI-1207",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-pathogen",
+    "course": "gcse",
+    "term": "Pathogen",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A microorganism that causes disease.",
+        "after": "A microorganism or other infectious agent that causes disease."
+      }
+    ],
+    "choice": "kept",
+    "final": "A microorganism or other infectious agent that causes disease.",
+    "dictionary": "SCI-0638",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-aerobic-respiration",
+    "course": "gcse",
+    "term": "Aerobic respiration",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Reactions in cells that use oxygen to transfer energy from substances such as glucose.",
+        "after": "Reactions in cells that use oxygen to release energy from glucose, producing carbon dioxide and water."
+      }
+    ],
+    "choice": "restored",
+    "final": "Reactions in cells that use oxygen to transfer energy from substances such as glucose.",
+    "dictionary": "SCI-1208",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-anaerobic-respiration",
+    "course": "gcse",
+    "term": "Anaerobic respiration",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Reactions in cells that transfer energy from glucose without using oxygen.",
+        "after": "Reactions that release energy from glucose without oxygen; products differ between organisms."
+      }
+    ],
+    "choice": "restored",
+    "final": "Reactions in cells that transfer energy from glucose without using oxygen.",
+    "dictionary": "SCI-1209",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-respiration",
+    "course": "gcse",
+    "term": "Respiration",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Chemical reactions in cells that transfer energy from substances such as glucose.",
+        "after": "Chemical reactions in cells that release energy for life processes."
+      }
+    ],
+    "choice": "restored",
+    "final": "Chemical reactions in cells that transfer energy from substances such as glucose.",
+    "dictionary": "SCI-1210",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-homeostasis",
+    "course": "gcse",
+    "term": "Homeostasis",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The regulation of internal conditions to maintain suitable conditions for cells and enzymes.",
+        "after": "The regulation of internal conditions to keep them within limits needed for healthy functioning."
+      }
+    ],
+    "choice": "board",
+    "final": "The regulation of the internal conditions of a cell or organism to maintain optimum conditions for function in response to internal and external changes.",
+    "dictionary": "SCI-1211",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "AQA 8464 §4.5.1 specifies maintaining optimum internal conditions in response to change."
+  },
+  {
+    "id": "gcse-insulin",
+    "course": "gcse",
+    "term": "Insulin",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A hormone released by the pancreas that helps reduce blood glucose concentration.",
+        "after": "A hormone that lowers blood glucose concentration by promoting uptake and storage of glucose."
+      }
+    ],
+    "choice": "restored",
+    "final": "A hormone released by the pancreas that helps reduce blood glucose concentration.",
+    "dictionary": "SCI-1212",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-stimulus",
+    "course": "gcse",
+    "term": "Stimulus",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A change in the environment that can be detected by a receptor.",
+        "after": "A change in the internal or external environment that can be detected."
+      }
+    ],
+    "choice": "restored",
+    "final": "A change in the environment that can be detected by a receptor.",
+    "dictionary": "SCI-1213",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-chromosome",
+    "course": "gcse",
+    "term": "Chromosome",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A long, coiled DNA molecule carrying many genes.",
+        "after": "A long DNA molecule associated with proteins and carrying genes."
+      }
+    ],
+    "choice": "restored",
+    "final": "A long, coiled DNA molecule carrying many genes.",
+    "dictionary": "SCI-1214",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-gene",
+    "course": "gcse",
+    "term": "Gene",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A section of DNA that codes for a particular protein.",
+        "after": "A gene is a small section of DNA on a chromosome. Each gene codes for a particular sequence of amino acids, to make a specific protein."
+      }
+    ],
+    "choice": "kept",
+    "final": "A gene is a small section of DNA on a chromosome. Each gene codes for a particular sequence of amino acids, to make a specific protein.",
+    "dictionary": "SCI-1188",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-genotype",
+    "course": "gcse",
+    "term": "Genotype",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The alleles an organism has for a particular gene.",
+        "after": "The alleles or genetic makeup of an organism, often for a particular gene."
+      }
+    ],
+    "choice": "restored",
+    "final": "The alleles an organism has for a particular gene.",
+    "dictionary": "SCI-1215",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-phenotype",
+    "course": "gcse",
+    "term": "Phenotype",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An observable characteristic produced by genes and the environment.",
+        "after": "The observable characteristics produced by genes and the environment."
+      }
+    ],
+    "choice": "kept",
+    "final": "The observable characteristics produced by genes and the environment.",
+    "dictionary": "SCI-0666",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-dominant",
+    "course": "gcse",
+    "term": "Dominant allele",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An allele expressed in the phenotype when only one copy is present.",
+        "after": "An allele whose effect appears in a heterozygous individual for a simple dominant–recessive trait."
+      }
+    ],
+    "choice": "board",
+    "final": "A dominant allele is always expressed, even if only one copy is present.",
+    "dictionary": "SCI-1216",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "AQA 8464 §4.6.1.4 says the dominant allele is expressed even if only one copy is present."
+  },
+  {
+    "id": "gcse-recessive",
+    "course": "gcse",
+    "term": "Recessive allele",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An allele expressed in the phenotype only when no dominant allele is present for that gene.",
+        "after": "An allele whose effect in a simple dominant–recessive trait appears when no dominant allele is present."
+      }
+    ],
+    "choice": "board",
+    "final": "A recessive allele is only expressed if two copies are present (therefore no dominant allele present).",
+    "dictionary": "SCI-1217",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "AQA 8464 §4.6.1.4 says the recessive allele is expressed if two copies are present."
+  },
+  {
+    "id": "gcse-natural-selection",
+    "course": "gcse",
+    "term": "Natural selection",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The process in which organisms with advantageous inherited features are more likely to survive and reproduce, so those features can become more common.",
+        "after": "The process where inherited traits that help survival or reproduction become more common over generations."
+      }
+    ],
+    "choice": "restored",
+    "final": "The process in which organisms with advantageous inherited features are more likely to survive and reproduce, so those features can become more common.",
+    "dictionary": "SCI-1218",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The earlier lesson directly connects advantageous inherited features to survival and reproduction."
+  },
+  {
+    "id": "gcse-community",
+    "course": "gcse",
+    "term": "Community",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "All the populations of different species living and interacting in an area.",
+        "after": "All the populations of different species living together in an area."
+      }
+    ],
+    "choice": "restored",
+    "final": "All the populations of different species living and interacting in an area.",
+    "dictionary": "SCI-1219",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The earlier lesson includes interactions between populations, not merely their presence together."
+  },
+  {
+    "id": "gcse-quadrat",
+    "course": "gcse",
+    "term": "Quadrat",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A frame used to sample organisms in a measured area.",
+        "after": "A frame used to sample organisms and estimate their abundance or distribution."
+      }
+    ],
+    "choice": "kept",
+    "final": "A frame used to sample organisms and estimate their abundance or distribution.",
+    "dictionary": "SCI-0727",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-transect",
+    "course": "gcse",
+    "term": "Transect",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A line along which samples are taken to study how conditions or organisms change across an area.",
+        "after": "A line across a habitat along which samples are taken to study changes in distribution."
+      }
+    ],
+    "choice": "restored",
+    "final": "A line along which samples are taken to study how conditions or organisms change across an area.",
+    "dictionary": "SCI-1220",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-biodiversity",
+    "course": "gcse",
+    "term": "Biodiversity",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The variety of living organisms in an area or on Earth.",
+        "after": "The variety of all the different species of organisms on Earth, or within an ecosystem."
+      }
+    ],
+    "choice": "kept",
+    "final": "The variety of all the different species of organisms on Earth, or within an ecosystem.",
+    "dictionary": "SCI-1169",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-atom",
+    "course": "gcse",
+    "term": "Atom",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The smallest part of an element that retains the properties of that element.",
+        "after": "The smallest part of an element that can take part in chemical reactions."
+      }
+    ],
+    "choice": "kept",
+    "final": "The smallest part of an element that can take part in chemical reactions.",
+    "dictionary": "SCI-0068",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-element",
+    "course": "gcse",
+    "term": "Element",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A substance made of only one type of atom.",
+        "after": "A substance made from atoms with the same number of protons."
+      }
+    ],
+    "choice": "restored",
+    "final": "A substance made of only one type of atom.",
+    "dictionary": "SCI-1221",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-compound",
+    "course": "gcse",
+    "term": "Compound",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A substance made of two or more different elements chemically bonded together.",
+        "after": "A substance containing two or more elements chemically combined in fixed proportions."
+      }
+    ],
+    "choice": "kept",
+    "final": "A substance containing two or more elements chemically combined in fixed proportions.",
+    "dictionary": "SCI-0185",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-isotope",
+    "course": "gcse",
+    "term": "Isotope",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An atom of an element with a particular number of neutrons.",
+        "after": "Atoms of the same element with the same number of protons but different numbers of neutrons."
+      }
+    ],
+    "choice": "kept",
+    "final": "Atoms of the same element with the same number of protons but different numbers of neutrons.",
+    "dictionary": "SCI-0481",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The current definition distinguishes atoms with the same proton number and different neutron numbers, as required by AQA."
+  },
+  {
+    "id": "gcse-relative-mass",
+    "course": "gcse",
+    "term": "Relative atomic mass",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The weighted mean mass of the atoms of an element compared with one twelfth of the mass of a carbon-12 atom.",
+        "after": "The weighted mean mass of atoms of an element compared with one-twelfth of a carbon-12 atom."
+      }
+    ],
+    "choice": "kept",
+    "final": "The weighted mean mass of atoms of an element compared with one-twelfth of a carbon-12 atom.",
+    "dictionary": "SCI-0771",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-covalent-bond",
+    "course": "gcse",
+    "term": "Covalent bond",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A shared pair of electrons that holds atoms together.",
+        "after": "A strong bond formed when atoms share a pair of electrons."
+      }
+    ],
+    "choice": "restored",
+    "final": "A shared pair of electrons that holds atoms together.",
+    "dictionary": "SCI-1222",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-polymer",
+    "course": "gcse",
+    "term": "Polymer",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A large molecule made from many repeating smaller units.",
+        "after": "A large molecule made by joining many smaller repeating units."
+      }
+    ],
+    "choice": "kept",
+    "final": "A large molecule made by joining many smaller repeating units.",
+    "dictionary": "SCI-0686",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-intermolecular-forces",
+    "course": "gcse",
+    "term": "Intermolecular forces",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Forces of attraction between molecules.",
+        "after": "An attraction between molecules, generally weaker than bonds within molecules."
+      }
+    ],
+    "choice": "restored",
+    "final": "Forces of attraction between molecules.",
+    "dictionary": "SCI-1223",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-oxidation-foundation",
+    "course": "gcse",
+    "term": "Oxidation",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "In reactions involving oxygen, oxidation means gaining oxygen.",
+        "after": "A chemical change in which a substance gains oxygen."
+      }
+    ],
+    "choice": "kept",
+    "final": "A chemical change in which a substance gains oxygen.",
+    "dictionary": "SCI-0627",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-reduction-foundation",
+    "course": "gcse",
+    "term": "Reduction (chemistry)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "In reactions involving metal oxides, reduction means losing oxygen.",
+        "after": "A chemical change in which a substance loses oxygen."
+      }
+    ],
+    "choice": "kept",
+    "final": "A chemical change in which a substance loses oxygen.",
+    "dictionary": "SCI-0763",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-neutralisation",
+    "course": "gcse",
+    "term": "Neutralisation",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A reaction between an acid and a base that produces a salt and water.",
+        "after": "A reaction between an acid and base that produces a salt and usually water."
+      }
+    ],
+    "choice": "kept",
+    "final": "A reaction between an acid and base that produces a salt and usually water.",
+    "dictionary": "SCI-0581",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The existing definition allows acid–base reactions that do not produce water; GCSE acid plus metal hydroxide remains as an example."
+  },
+  {
+    "id": "gcse-reactivity-series",
+    "course": "gcse",
+    "term": "Reactivity series",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A list of metals ordered by how readily they react.",
+        "after": "A ranking of metals by how readily they lose electrons and react."
+      }
+    ],
+    "choice": "kept",
+    "final": "A ranking of metals by how readily they lose electrons and react.",
+    "dictionary": "SCI-0753",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-activation-energy",
+    "course": "gcse",
+    "term": "Activation energy",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The minimum energy particles need for a reaction to occur.",
+        "after": "The minimum amount of energy that particles must have to react."
+      }
+    ],
+    "choice": "kept",
+    "final": "The minimum amount of energy that particles must have to react.",
+    "dictionary": "SCI-0015",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-dynamic-equilibrium",
+    "course": "gcse",
+    "term": "Dynamic equilibrium",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "In a closed system, the forward and reverse reactions continue at the same rate.",
+        "after": "The state in a closed system in which the forward and reverse reactions continue at equal rates, so concentrations remain constant."
+      }
+    ],
+    "choice": "kept",
+    "final": "The state in a closed system in which the forward and reverse reactions continue at equal rates, so concentrations remain constant.",
+    "dictionary": "SCI-0275",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-cracking",
+    "course": "gcse",
+    "term": "Cracking",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Breaking long hydrocarbon molecules into smaller, more useful molecules.",
+        "after": "Breaking long-chain hydrocarbons into smaller, more useful molecules using heat and often a catalyst."
+      }
+    ],
+    "choice": "kept",
+    "final": "Breaking long-chain hydrocarbons into smaller, more useful molecules using heat and often a catalyst.",
+    "dictionary": "SCI-0224",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-chromatography",
+    "course": "gcse",
+    "term": "Chromatography",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A method for separating substances in a mixture as they move through or over another material.",
+        "after": "Separating a mixture because different substances move at different rates through a stationary medium."
+      }
+    ],
+    "choice": "restored",
+    "final": "A method for separating substances in a mixture as they move through or over another material.",
+    "dictionary": "SCI-1224",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier lesson describes separation in plain words; the solvent and different distances remain in help and the dictionary note."
+  },
+  {
+    "id": "gcse-solvent",
+    "course": "gcse",
+    "term": "Solvent",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A liquid that dissolves another substance.",
+        "after": "The liquid that dissolves a solute."
+      }
+    ],
+    "choice": "restored",
+    "final": "A liquid that dissolves another substance.",
+    "dictionary": "SCI-1225",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-greenhouse-gas",
+    "course": "gcse",
+    "term": "Greenhouse gas",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A gas that absorbs infrared radiation emitted by Earth and contributes to warming the atmosphere.",
+        "after": "A gas that absorbs and emits infrared radiation, contributing to warming of the lower atmosphere."
+      }
+    ],
+    "choice": "restored",
+    "final": "A gas that absorbs infrared radiation emitted by Earth and contributes to warming the atmosphere.",
+    "dictionary": "SCI-0411",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-conservation-energy",
+    "course": "gcse",
+    "term": "Conservation of energy",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Energy cannot be created or destroyed, but it can be transferred between stores.",
+        "after": "Energy cannot be created or destroyed; it is transferred between stores."
+      }
+    ],
+    "choice": "kept",
+    "final": "Energy cannot be created or destroyed; it is transferred between stores.",
+    "dictionary": "SCI-0202",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-work-done",
+    "course": "gcse",
+    "term": "Work done",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Energy transferred when a force moves an object through a distance.",
+        "after": "Energy transferred when a force causes movement in its direction."
+      }
+    ],
+    "choice": "restored",
+    "final": "Energy transferred when a force moves an object through a distance.",
+    "dictionary": "SCI-1226",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier lesson names energy, force and distance directly; the force-direction equation remains as help."
+  },
+  {
+    "id": "gcse-efficiency",
+    "course": "gcse",
+    "term": "Efficiency",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The useful energy output divided by the total energy input, often expressed as a percentage.",
+        "after": "The useful energy output divided by total energy input, often given as a percentage."
+      }
+    ],
+    "choice": "kept",
+    "final": "The useful energy output divided by total energy input, often given as a percentage.",
+    "dictionary": "SCI-0282",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-resistance",
+    "course": "gcse",
+    "term": "Electrical resistance",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A measure of how much a component restricts current for a given potential difference.",
+        "after": "The ratio of potential difference across a component to the current through it, measured in ohms."
+      }
+    ],
+    "choice": "restored",
+    "final": "A measure of how much a component restricts current for a given potential difference.",
+    "dictionary": "SCI-1227",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier lesson explains the physical idea without starting with a ratio; the equation remains as help."
+  },
+  {
+    "id": "gcse-pressure",
+    "course": "gcse",
+    "term": "Pressure",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Force per unit area.",
+        "after": "The perpendicular force acting on a surface divided by the area over which it acts."
+      }
+    ],
+    "choice": "kept",
+    "final": "The perpendicular force acting on a surface divided by the area over which it acts.",
+    "dictionary": "SCI-0702",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-momentum",
+    "course": "gcse",
+    "term": "Momentum",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Mass multiplied by velocity.",
+        "after": "Mass multiplied by velocity; a vector quantity conserved in a closed system with no resultant external force."
+      }
+    ],
+    "choice": "restored",
+    "final": "Mass multiplied by velocity.",
+    "dictionary": "SCI-1228",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The previous lesson states the quantity directly. The vector and conservation conditions are retained as help and a note."
+  },
+  {
+    "id": "gcse-wavelength",
+    "course": "gcse",
+    "term": "Wavelength",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The distance between corresponding points on neighbouring waves.",
+        "after": "Distance between adjacent points in the same phase, such as crest to crest."
+      }
+    ],
+    "choice": "restored",
+    "final": "The distance between corresponding points on neighbouring waves.",
+    "dictionary": "SCI-1229",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "AQA describes the distance between corresponding points on adjacent waves; the earlier lesson does so without requiring “phase”."
+  },
+  {
+    "id": "gcse-infrared-radiation",
+    "course": "gcse",
+    "term": "Infrared radiation",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A type of electromagnetic radiation that can transfer energy by heating.",
+        "after": "Electromagnetic radiation longer in wavelength than visible red light, commonly emitted by warm objects."
+      }
+    ],
+    "choice": "kept",
+    "final": "Electromagnetic radiation longer in wavelength than visible red light, commonly emitted by warm objects.",
+    "dictionary": "SCI-0459",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The current definition identifies its position beyond visible red; the heating example remains as help."
+  },
+  {
+    "id": "gcse-refraction-foundation",
+    "course": "gcse",
+    "term": "Refraction",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A change in direction that can happen when a wave passes from one material into another.",
+        "after": "A wave changing speed, and often direction, when entering a new medium."
+      }
+    ],
+    "choice": "kept",
+    "final": "A wave changing speed, and often direction, when entering a new medium.",
+    "dictionary": "SCI-0769",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-refraction",
+    "course": "gcse",
+    "term": "Refraction",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A change in the direction of a wave as its speed changes at a boundary.",
+        "after": "A wave changing speed, and often direction, when entering a new medium."
+      }
+    ],
+    "choice": "kept",
+    "final": "A wave changing speed, and often direction, when entering a new medium.",
+    "dictionary": "SCI-0769",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-magnetic-field",
+    "course": "gcse",
+    "term": "Magnetic field",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The region where a magnetic material or moving charge can experience a magnetic force.",
+        "after": "A region where magnetic forces can act on magnets, magnetic materials or moving charges."
+      }
+    ],
+    "choice": "kept",
+    "final": "A region where magnetic forces can act on magnets, magnetic materials or moving charges.",
+    "dictionary": "SCI-0514",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-nucleus-atom",
+    "course": "gcse",
+    "term": "Nucleus (atom)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The small central part of an atom containing protons and neutrons.",
+        "after": "The small, dense, positively charged central part of an atom, containing protons and usually neutrons."
+      }
+    ],
+    "choice": "kept",
+    "final": "The small, dense, positively charged central part of an atom, containing protons and usually neutrons.",
+    "dictionary": "SCI-0601",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-graph-gradient",
+    "course": "gcse",
+    "term": "Gradient (graph)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The steepness of a graph.",
+        "after": "The change vertically on a graph divided by the corresponding change horizontally."
+      }
+    ],
+    "choice": "kept",
+    "final": "The change vertically on a graph divided by the corresponding change horizontally.",
+    "dictionary": "SCI-0402",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/working-scientifically",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-proportional",
+    "course": "gcse",
+    "term": "Directly proportional",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Two quantities change by the same multiplying factor.",
+        "after": "Describes quantities that change in a fixed ratio."
+      }
+    ],
+    "choice": "restored",
+    "final": "Two quantities change by the same multiplying factor.",
+    "dictionary": "SCI-1230",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/working-scientifically",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-resolution-measurement",
+    "course": "gcse",
+    "term": "Resolution (instrument)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The smallest change in a quantity that produces a detectable change in an instrument's reading.",
+        "after": "The smallest change in a measured quantity that an instrument can distinguish."
+      }
+    ],
+    "choice": "kept",
+    "final": "The smallest change in a measured quantity that an instrument can distinguish.",
+    "dictionary": "SCI-0791",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/working-scientifically",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-independent-variable",
+    "course": "gcse",
+    "term": "Independent variable",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The factor deliberately changed in an investigation.",
+        "after": "The factor whose values an investigator deliberately changes or selects."
+      }
+    ],
+    "choice": "kept",
+    "final": "The factor whose values an investigator deliberately changes or selects.",
+    "dictionary": "SCI-0453",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/working-scientifically",
+    "reason": "AQA practical vocabulary includes variables whose values are changed or selected; the older wording omits selection."
+  },
+  {
+    "id": "gcse-dependent-variable",
+    "course": "gcse",
+    "term": "Dependent variable",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The factor measured in an investigation.",
+        "after": "The outcome that is measured or recorded to see whether it changes with the independent variable."
+      }
+    ],
+    "choice": "kept",
+    "final": "The outcome that is measured or recorded to see whether it changes with the independent variable.",
+    "dictionary": "SCI-0241",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/working-scientifically",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-repeatable",
+    "course": "gcse",
+    "term": "Repeatable",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Giving similar results when the same person repeats a measurement with the same method and equipment.",
+        "after": "Describes results that agree closely when the same person repeats the same procedure with the same apparatus."
+      }
+    ],
+    "choice": "restored",
+    "final": "Giving similar results when the same person repeats a measurement with the same method and equipment.",
+    "dictionary": "SCI-1231",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/working-scientifically",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-anomaly",
+    "course": "gcse",
+    "term": "Anomalous result",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A result that does not fit the pattern of the other results.",
+        "after": "A value that appears inconsistent with the rest of a data set and should be investigated."
+      }
+    ],
+    "choice": "kept",
+    "final": "A value that appears inconsistent with the rest of a data set and should be investigated.",
+    "dictionary": "SCI-0051",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/working-scientifically",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-gamma-ray",
+    "course": "gcse",
+    "term": "Gamma ray",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A very high-energy wave that comes from the nucleus of an unstable atom.",
+        "after": "High-energy electromagnetic radiation emitted by some atomic nuclei."
+      }
+    ],
+    "choice": "kept",
+    "final": "High-energy electromagnetic radiation emitted by some atomic nuclei.",
+    "dictionary": "SCI-0385",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-acid-rain",
+    "course": "gcse",
+    "term": "Acid rain",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Rain that is more acidic than normal because of gases such as sulfur dioxide in the air.",
+        "after": "Precipitation made unusually acidic, largely by sulfur dioxide and nitrogen oxides reacting in the atmosphere."
+      }
+    ],
+    "choice": "kept",
+    "final": "Precipitation made unusually acidic, largely by sulfur dioxide and nitrogen oxides reacting in the atmosphere.",
+    "dictionary": "SCI-0012",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-periodic-table",
+    "course": "gcse",
+    "term": "Periodic table",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A table of all the elements, arranged by atomic number, so that elements with similar properties are in the same column.",
+        "after": "The arrangement of elements in order of proton number, showing repeating chemical properties."
+      }
+    ],
+    "choice": "restored",
+    "final": "A table of all the elements, arranged by atomic number, so that elements with similar properties are in the same column.",
+    "dictionary": "SCI-1232",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-gravitational-potential-energy",
+    "course": "gcse",
+    "term": "Gravitational potential energy",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The energy an object has because of its height above the ground.",
+        "after": "Energy in the gravitational potential store because of an object's position in a gravitational field."
+      }
+    ],
+    "choice": "kept",
+    "final": "Energy in the gravitational potential store because of an object's position in a gravitational field.",
+    "dictionary": "SCI-0408",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-sustainable-development",
+    "course": "gcse",
+    "term": "Sustainable development",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Meeting the needs of people today without harming the chance of future generations to meet theirs.",
+        "after": "Meeting present needs without undermining future generations' ability to meet theirs."
+      }
+    ],
+    "choice": "kept",
+    "final": "Meeting present needs without undermining future generations' ability to meet theirs.",
+    "dictionary": "SCI-0892",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-incomplete-combustion",
+    "course": "gcse",
+    "term": "Incomplete combustion",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Burning without enough oxygen, which makes carbon monoxide or soot as well as water.",
+        "after": "Burning with insufficient oxygen, often producing carbon monoxide or soot."
+      }
+    ],
+    "choice": "kept",
+    "final": "Burning with insufficient oxygen, often producing carbon monoxide or soot.",
+    "dictionary": "SCI-0451",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The older statement implies all fuels make water; the current definition avoids that error."
+  },
+  {
+    "id": "gcse-ionic-lattice",
+    "course": "gcse",
+    "term": "Ionic lattice",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The regular pattern of positive and negative ions in an ionic compound.",
+        "after": "A regular, repeating arrangement of positive and negative ions."
+      }
+    ],
+    "choice": "kept",
+    "final": "A regular, repeating arrangement of positive and negative ions.",
+    "dictionary": "SCI-0477",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-crude-oil",
+    "course": "gcse",
+    "term": "Crude oil",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A mixture of hydrocarbons, made from the remains of ancient sea creatures, that we separate into useful fuels.",
+        "after": "A mixture of hydrocarbons formed from ancient organic material over geological time."
+      }
+    ],
+    "choice": "kept",
+    "final": "A mixture of hydrocarbons formed from ancient organic material over geological time.",
+    "dictionary": "SCI-0225",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The older “sea creatures” wording excludes plankton that are not animals; the current wording avoids that restriction."
+  },
+  {
+    "id": "gcse-combustion",
+    "course": "gcse",
+    "term": "Combustion",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Burning. A substance reacts with oxygen and transfers energy to the surroundings.",
+        "after": "Reaction with oxygen that releases energy; complete combustion of a hydrocarbon forms carbon dioxide and water."
+      }
+    ],
+    "choice": "restored",
+    "final": "Burning. A substance reacts with oxygen and transfers energy to the surroundings.",
+    "dictionary": "SCI-1233",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-magnetic-field-line",
+    "course": "gcse",
+    "term": "Magnetic field line",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A line drawn to show the direction of a magnetic field. Lines that are closer together show a stronger field.",
+        "after": "An imaginary line showing magnetic field direction and relative strength."
+      }
+    ],
+    "choice": "restored",
+    "final": "A line drawn to show the direction of a magnetic field. Lines that are closer together show a stronger field.",
+    "dictionary": "SCI-0515",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-transverse-wave",
+    "course": "gcse",
+    "term": "Transverse wave",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A wave where the vibrations are at right angles to the direction the wave travels.",
+        "after": "A wave with vibrations perpendicular to its direction of energy transfer."
+      }
+    ],
+    "choice": "restored",
+    "final": "A wave where the vibrations are at right angles to the direction the wave travels.",
+    "dictionary": "SCI-1234",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-permanent-magnet",
+    "course": "gcse",
+    "term": "Permanent magnet",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A magnet that always has its own magnetic field.",
+        "after": "A material that produces its own magnetic field without a continuous external current."
+      }
+    ],
+    "choice": "restored",
+    "final": "A magnet that always has its own magnetic field.",
+    "dictionary": "SCI-0657",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-energy-level-profile",
+    "course": "gcse",
+    "term": "Energy level",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "On a reaction profile it shows how much energy the chemicals have.",
+        "after": "The relative energy of reactants or products, shown by the height of the line on a reaction profile."
+      }
+    ],
+    "choice": "kept",
+    "final": "The relative energy of reactants or products, shown by the height of the line on a reaction profile.",
+    "dictionary": "SCI-0317",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-recycling",
+    "course": "gcse",
+    "term": "Recycling",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Processing waste materials so they can be used again to make new things.",
+        "after": "Turning waste material into usable material for new products."
+      }
+    ],
+    "choice": "kept",
+    "final": "Turning waste material into usable material for new products.",
+    "dictionary": "SCI-0757",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-temperature",
+    "course": "gcse",
+    "term": "Temperature",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "How hot or cold something is. It is linked to the average energy of the particles.",
+        "after": "A measure linked to how hot or cold something is, related to average particle kinetic energy."
+      }
+    ],
+    "choice": "kept",
+    "final": "A measure linked to how hot or cold something is, related to average particle kinetic energy.",
+    "dictionary": "SCI-0901",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-finite-resource",
+    "course": "gcse",
+    "term": "Finite resource",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A resource that will run out because it cannot be replaced quickly enough.",
+        "after": "A resource available in limited amounts and not replaced quickly enough for continued use."
+      }
+    ],
+    "choice": "restored",
+    "final": "A resource that will run out because it cannot be replaced quickly enough.",
+    "dictionary": "SCI-0359",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-electrode",
+    "course": "gcse",
+    "term": "Electrode",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A solid conductor that carries current into or out of an electrolyte.",
+        "after": "A conducting material through which electric current enters or leaves a cell or an electrolyte."
+      }
+    ],
+    "choice": "kept",
+    "final": "A conducting material through which electric current enters or leaves a cell or an electrolyte.",
+    "dictionary": "SCI-0293",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-electronic-structure",
+    "course": "gcse",
+    "term": "Electronic structure",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The way the electrons in an atom are arranged in shells.",
+        "after": "The arrangement of electrons in an atom's energy levels or shells."
+      }
+    ],
+    "choice": "restored",
+    "final": "The way the electrons in an atom are arranged in shells.",
+    "dictionary": "SCI-1235",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-longitudinal-wave",
+    "course": "gcse",
+    "term": "Longitudinal wave",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A wave where the vibrations are in the same direction as the wave travels.",
+        "after": "A wave with vibrations parallel to its direction of energy transfer."
+      }
+    ],
+    "choice": "restored",
+    "final": "A wave where the vibrations are in the same direction as the wave travels.",
+    "dictionary": "SCI-1236",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-magnetic-flux",
+    "course": "gcse",
+    "term": "Magnetic flux",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A measure of the amount of magnetic field passing through an area.",
+        "after": "A measure of magnetic field passing through a surface, related to field strength, area and orientation."
+      }
+    ],
+    "choice": "kept",
+    "final": "A measure of magnetic field passing through a surface, related to field strength, area and orientation.",
+    "dictionary": "SCI-0516",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-desalination",
+    "course": "gcse",
+    "term": "Desalination",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Removing the salt from seawater to make drinking water.",
+        "after": "Removing dissolved salts from seawater or salty water to obtain fresh water."
+      }
+    ],
+    "choice": "kept",
+    "final": "Removing dissolved salts from seawater or salty water to obtain fresh water.",
+    "dictionary": "SCI-0246",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-thinking-distance",
+    "course": "gcse",
+    "term": "Thinking distance",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The distance a vehicle travels while the driver reacts to a hazard, before the brakes are used.",
+        "after": "The distance travelled before a driver begins braking after seeing a hazard."
+      }
+    ],
+    "choice": "restored",
+    "final": "The distance a vehicle travels while the driver reacts to a hazard, before the brakes are used.",
+    "dictionary": "SCI-0913",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-newton-s-second-law",
+    "course": "gcse",
+    "term": "Newton's second law",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The bigger the resultant force on an object, the bigger its acceleration. Force = mass × acceleration.",
+        "after": "The resultant force equals mass times acceleration for constant mass."
+      }
+    ],
+    "choice": "kept",
+    "final": "The resultant force equals mass times acceleration for constant mass.",
+    "dictionary": "SCI-0585",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-group-7",
+    "course": "gcse",
+    "term": "Group 7",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The halogens: reactive non-metals in the same column of the periodic table.",
+        "after": "The halogens, which are reactive non-metals and typically form 1− ions."
+      }
+    ],
+    "choice": "restored",
+    "final": "The halogens: reactive non-metals in the same column of the periodic table.",
+    "dictionary": "SCI-1237",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-graphene",
+    "course": "gcse",
+    "term": "Graphene",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A single layer of graphite, one atom thick.",
+        "after": "A single sheet of carbon atoms arranged in a hexagonal lattice."
+      }
+    ],
+    "choice": "kept",
+    "final": "A single sheet of carbon atoms arranged in a hexagonal lattice.",
+    "dictionary": "SCI-0404",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-avogadro-constant",
+    "course": "gcse",
+    "term": "Avogadro constant",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The number of particles in one mole of a substance: 6.02 × 10²³.",
+        "after": "The number of specified particles in one mole: approximately 6.02 × 10²³ per mole."
+      }
+    ],
+    "choice": "kept",
+    "final": "The number of specified particles in one mole: approximately 6.02 × 10²³ per mole.",
+    "dictionary": "SCI-0076",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-newton-s-first-law",
+    "course": "gcse",
+    "term": "Newton's first law",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An object stays still or keeps moving at the same speed in a straight line unless a resultant force acts on it.",
+        "after": "An object remains at rest or moves at constant velocity unless a resultant force acts."
+      }
+    ],
+    "choice": "restored",
+    "final": "An object stays still or keeps moving at the same speed in a straight line unless a resultant force acts on it.",
+    "dictionary": "SCI-0584",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-fleming-s-left-hand-rule",
+    "course": "gcse",
+    "term": "Fleming's left-hand rule",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A rule using the left hand to find the direction of the force on a wire carrying current in a magnetic field.",
+        "after": "A hand rule that gives the directions of force, field and conventional current for the motor effect."
+      }
+    ],
+    "choice": "restored",
+    "final": "A rule using the left hand to find the direction of the force on a wire carrying current in a magnetic field.",
+    "dictionary": "SCI-0362",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-mixture",
+    "course": "gcse",
+    "term": "Mixture",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Two or more substances mixed together but not chemically joined.",
+        "after": "Two or more substances together that are not chemically bonded to each other."
+      }
+    ],
+    "choice": "kept",
+    "final": "Two or more substances together that are not chemically bonded to each other.",
+    "dictionary": "SCI-0550",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-cell-cycle",
+    "course": "gcse",
+    "term": "Cell cycle",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The series of stages in which a cell grows, copies its DNA and divides.",
+        "after": "The sequence in which a cell grows, copies its DNA and divides."
+      }
+    ],
+    "choice": "kept",
+    "final": "The sequence in which a cell grows, copies its DNA and divides.",
+    "dictionary": "SCI-0134",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-eukaryotic-cell",
+    "course": "gcse",
+    "term": "Eukaryotic cell",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A cell belonging to a eukaryote, so its DNA is contained in a nucleus.",
+        "after": "A cell containing genetic material enclosed in a nucleus."
+      }
+    ],
+    "choice": "kept",
+    "final": "A cell containing genetic material enclosed in a nucleus.",
+    "dictionary": "SCI-0334",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-noble-gases",
+    "course": "gcse",
+    "term": "Noble gas",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "One of the very unreactive gases in Group 0, such as helium, neon and argon.",
+        "after": "An element in Group 0 (Group 18), such as helium or neon, that is very unreactive."
+      }
+    ],
+    "choice": "restored",
+    "final": "One of the very unreactive gases in Group 0, such as helium, neon and argon.",
+    "dictionary": "SCI-1238",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-non-renewable",
+    "course": "gcse",
+    "term": "Non-renewable",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Describes an energy resource that will run out because we use it faster than it forms.",
+        "after": "An energy source that is used up faster than it is naturally replaced."
+      }
+    ],
+    "choice": "kept",
+    "final": "An energy source that is used up faster than it is naturally replaced.",
+    "dictionary": "SCI-0594",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-vector-physics",
+    "course": "gcse",
+    "term": "Vector (physics)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A quantity that has both size and direction, such as force, velocity or displacement.",
+        "after": "A physical quantity that has both magnitude and direction."
+      }
+    ],
+    "choice": "restored",
+    "final": "A quantity that has both size and direction, such as force, velocity or displacement.",
+    "dictionary": "SCI-1239",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-period-wave",
+    "course": "gcse",
+    "term": "Period (waves)",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The time taken for one complete wave to pass a point.",
+        "after": "The time taken for one complete cycle or oscillation."
+      }
+    ],
+    "choice": "restored",
+    "final": "The time taken for one complete wave to pass a point.",
+    "dictionary": "SCI-1240",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-solid",
+    "course": "gcse",
+    "term": "Solid",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A state of matter with a fixed shape and a fixed volume.",
+        "after": "A state of matter with a fixed shape and volume under ordinary conditions."
+      }
+    ],
+    "choice": "restored",
+    "final": "A state of matter with a fixed shape and a fixed volume.",
+    "dictionary": "SCI-1241",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-liquid",
+    "course": "gcse",
+    "term": "Liquid",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A state of matter with a fixed volume that flows to take the shape of its container.",
+        "after": "A state of matter with a fixed volume but no fixed shape."
+      }
+    ],
+    "choice": "restored",
+    "final": "A state of matter with a fixed volume that flows to take the shape of its container.",
+    "dictionary": "SCI-1242",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-particle",
+    "course": "gcse",
+    "term": "Particle",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A very small piece of matter, such as an atom, a molecule or an ion.",
+        "after": "A tiny piece of matter; in chemistry this may be an atom, molecule or ion."
+      }
+    ],
+    "choice": "restored",
+    "final": "A very small piece of matter, such as an atom, a molecule or an ion.",
+    "dictionary": "SCI-1243",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-metal",
+    "course": "gcse",
+    "term": "Metal",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An element that conducts electricity well and forms positive ions when it reacts.",
+        "after": "An element that typically conducts electricity well and forms positive ions when reacting."
+      }
+    ],
+    "choice": "kept",
+    "final": "An element that typically conducts electricity well and forms positive ions when reacting.",
+    "dictionary": "SCI-0541",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The two wordings are substantially equivalent, or the current wording retains useful context without making the definition harder to understand."
+  },
+  {
+    "id": "gcse-fuel",
+    "course": "gcse",
+    "term": "Fuel",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A substance that is burned to release useful energy.",
+        "after": "A substance that releases useful energy when it reacts, often by burning."
+      }
+    ],
+    "choice": "kept",
+    "final": "A substance that releases useful energy when it reacts, often by burning.",
+    "dictionary": "SCI-0379",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The older wording limits fuel to burning, which excludes some fuels; the current definition avoids that restriction."
+  },
+  {
+    "id": "gcse-distillation",
+    "course": "gcse",
+    "term": "Distillation",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Separating a liquid from a mixture by evaporating it and then condensing the vapour.",
+        "after": "Separation using evaporation and condensation, usually because substances boil at different temperatures."
+      }
+    ],
+    "choice": "restored",
+    "final": "Separating a liquid from a mixture by evaporating it and then condensing the vapour.",
+    "dictionary": "SCI-1244",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-joule",
+    "course": "gcse",
+    "term": "Joule",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The unit of energy. Its symbol is J.",
+        "after": "Joules (J) are units used to measure energy transferred or stored."
+      }
+    ],
+    "choice": "restored",
+    "final": "The unit of energy. Its symbol is J.",
+    "dictionary": "SCI-1245",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-thermal-energy",
+    "course": "gcse",
+    "term": "Thermal energy",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Energy stored in the moving particles of an object. A hotter object stores more.",
+        "after": "The total kinetic and potential energy of the particles in a system."
+      }
+    ],
+    "choice": "kept",
+    "final": "The total kinetic and potential energy of the particles in a system.",
+    "dictionary": "SCI-0469",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The current wording retains a course-relevant distinction or avoids a misleading earlier simplification."
+  },
+  {
+    "id": "gcse-air-resistance",
+    "course": "gcse",
+    "term": "Air resistance",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The force of the air pushing against a moving object and slowing it down.",
+        "after": "A resistive force on an object moving through air."
+      }
+    ],
+    "choice": "kept",
+    "final": "A resistive force on an object moving through air.",
+    "dictionary": "SCI-0029",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "Air resistance opposes relative motion; the older wording can imply it always slows an object."
+  },
+  {
+    "id": "gcse-gravity",
+    "course": "gcse",
+    "term": "Gravity",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The force of attraction between objects that have mass.",
+        "after": "An attractive interaction between objects that have mass."
+      }
+    ],
+    "choice": "restored",
+    "final": "The force of attraction between objects that have mass.",
+    "dictionary": "SCI-1246",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-balanced-forces",
+    "course": "gcse",
+    "term": "Balanced forces",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Forces that cancel each other out, so the resultant force is zero.",
+        "after": "Forces whose resultant is zero, so an object's velocity does not change."
+      }
+    ],
+    "choice": "restored",
+    "final": "Forces that cancel each other out, so the resultant force is zero.",
+    "dictionary": "SCI-1247",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-north-pole",
+    "course": "gcse",
+    "term": "North pole",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The end of a magnet that points north when the magnet is free to swing.",
+        "after": "One end of a magnet; outside a bar magnet field lines point away from it."
+      }
+    ],
+    "choice": "restored",
+    "final": "The end of a magnet that points north when the magnet is free to swing.",
+    "dictionary": "SCI-1248",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-south-pole",
+    "course": "gcse",
+    "term": "South pole",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "The end of a magnet that points south when the magnet is free to swing.",
+        "after": "The end of a magnet towards which field lines point outside the magnet."
+      }
+    ],
+    "choice": "restored",
+    "final": "The end of a magnet that points south when the magnet is free to swing.",
+    "dictionary": "SCI-1249",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-sound",
+    "course": "gcse",
+    "term": "Sound",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "A vibration that travels as a longitudinal wave through a material.",
+        "after": "A vibration that travels as a wave through a material such as air or water."
+      }
+    ],
+    "choice": "restored",
+    "final": "A vibration that travels as a longitudinal wave through a material.",
+    "dictionary": "SCI-1250",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-light",
+    "course": "gcse",
+    "term": "Light",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "An electromagnetic wave that we can see.",
+        "after": "Electromagnetic radiation that can be detected by the human eye."
+      }
+    ],
+    "choice": "restored",
+    "final": "An electromagnetic wave that we can see.",
+    "dictionary": "SCI-1251",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  },
+  {
+    "id": "gcse-uncertainty",
+    "course": "gcse",
+    "term": "Uncertainty",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "How far a result could be from the true value. Half the range is a simple estimate.",
+        "after": "A quantified estimate of the doubt associated with a measurement."
+      }
+    ],
+    "choice": "kept",
+    "final": "A quantified estimate of the doubt associated with a measurement.",
+    "dictionary": "SCI-0940",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
+    "reason": "Uncertainty describes quantified doubt, rather than the unknown actual distance from the true value. The half-range example remains."
+  },
+  {
+    "id": "gcse-unbalanced-forces",
+    "course": "gcse",
+    "term": "Unbalanced forces",
+    "comparisons": [
+      {
+        "pullRequest": "1456",
+        "replaced": "Forces that do not cancel out, so there is a resultant force.",
+        "after": "Forces that produce a non-zero resultant and cause acceleration."
+      }
+    ],
+    "choice": "restored",
+    "final": "Forces that do not cancel out, so there is a resultant force.",
+    "dictionary": "SCI-1252",
+    "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
+    "reason": "The earlier course wording is more direct while preserving the relevant meaning; any additional useful point is retained in help or a note."
+  }
+]

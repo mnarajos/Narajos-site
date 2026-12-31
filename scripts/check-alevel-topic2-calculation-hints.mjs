@@ -1,10 +1,11 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 import { pressHint, waitForGood, waitForHint } from './alevel-test-waits.mjs';
 
-const source = readFileSync('public/alevel/index.html', 'utf8');
+const source = alevelSource();
 const cases = [
   {
     id: 'micro-actual-size', concept: 'micro', index: 17, answer: '2.5',
@@ -19,6 +20,20 @@ const cases = [
     method: /mitotic index = cells in mitosis ÷ total cells counted/i,
     renderedMethod: /mitotic index\s*=\s*cells in mitosis.*total cells counted/i,
     forbidden: /Which equation links them\?|Write down the values you are given|\b0\.12\b/,
+  },
+  {
+    id: 'mitotic-index-150-30', concept: 'mitindex', index: 2, answer: '0.2',
+    prompt: /selected group as a fraction of the whole sample/i,
+    method: /mitotic index = cells in mitosis ÷ total cells counted/i,
+    renderedMethod: /mitotic index\s*=\s*cells in mitosis.*total cells counted/i,
+    forbidden: /Which equation links them\?|Write down the values you are given|\b0\.2\b/,
+  },
+  {
+    id: 'mitotic-index-200-50', concept: 'mitindex', index: 13, answer: '0.25',
+    prompt: /selected group as a fraction of the whole sample/i,
+    method: /mitotic index = cells in mitosis ÷ total cells counted/i,
+    renderedMethod: /mitotic index\s*=\s*cells in mitosis.*total cells counted/i,
+    forbidden: /Which equation links them\?|Write down the values you are given|\b0\.25\b/,
   },
   {
     id: 'percentage-change', concept: 'osmosis', index: 23, answer: '-12',

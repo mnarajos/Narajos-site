@@ -5,7 +5,7 @@
   "use strict";
   const L = window.KeystoneHumanLessons, FK = window.KeystoneHumanFlowKit, T = window.KeystoneHumanTeaching;
   if (!L || !FK || !T) return;
-  const docsSrc = "https://github.com/mnarajos/Narajos-site/blob/main/docs/catchup-visual-asset-sources.md";
+  const docsSrc = "/terms/";
   const fig = (src, width, height, alt, caption) => ({ src: "/assets/" + src, width, height, alt, caption, source: docsSrc, credit: "Drawn for Narajos", licence: "Used by the author", licenceUrl: docsSrc, changes: "Original figure" });
   const place = id => { let h = 7; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 9973; return h; };
   const choice = (kit, id, stem, correct, wrong, explain, hint, review) => ({ type: "ask", id, q: kit.mc(id, "Choose", stem, place(id) % (wrong.length + 1), correct, wrong, explain, [hint], review) });
@@ -18,24 +18,24 @@
 
   build("f173/3.2.2.instruments", "How can instruments identify and measure ions?",
     "Explain how AAS, AES and ICP-MS work, choose between them and weigh their advantages and limits for diagnosis.",
-    ["Atomic absorption spectroscopy (AAS) sends light from a lamp through a flame holding atoms of the sample. The lamp is chosen for one element. The more atoms of that element there are, the more light is absorbed. Atomic emission spectroscopy (AES) heats the atoms so strongly that they give out light. The colour (wavelength) identifies the element and the brightness shows how much there is.",
-     "Inductively coupled plasma mass spectrometry (ICP-MS) uses a plasma, a gas so hot that it turns atoms into ions. The ions are then sorted by their mass, and counted. It can measure many elements in one run and can detect very tiny amounts, such as traces of lead in blood.",
-     "All three need a liquid sample, so solid tissue is first broken down into a solution. AAS is cheaper and simple but usually measures one element at a time. AES suits ions such as sodium, potassium and lithium in blood. ICP-MS is the most sensitive, but it is expensive, needs trained staff and is easily affected by contamination."],
-    ["AAS: light absorbed by atoms. AES: light given out by hot atoms. ICP-MS: ions sorted by mass.",
+    ["Atomic absorption spectroscopy (AAS) sends light from a lamp through a flame holding atoms of the sample. The lamp is chosen for one element. The more atoms of that element there are, the more light is absorbed. Atomic emission spectroscopy (AES) heats the atoms so strongly that they give out light. The colour (wavelength) identifies the element and the intensity at a chosen wavelength can be compared with standards to estimate concentration.",
+     "Inductively coupled plasma mass spectrometry (ICP-MS) uses a plasma, a gas so hot that it turns atoms into ions. The instrument separates ions by their mass-to-charge ratio (m/z) and detects them. For singly charged ions, a larger mass gives a larger m/z. It can measure many elements in one run and can detect very tiny amounts, such as traces of lead in blood.",
+     "In these examples, the instrument receives a liquid sample. Solid tissue can be prepared as a solution. AAS is cheaper and simple but usually measures one element at a time. AES suits ions such as sodium, potassium and lithium in blood. ICP-MS is the most sensitive, but it is expensive, needs trained staff and is easily affected by contamination."],
+    ["AAS: light absorbed by atoms. AES: light given out by hot atoms. ICP-MS: ions separated by mass-to-charge ratio.",
      "ICP-MS is the most sensitive and measures many elements at once, but costs the most.",
      "Choose by the ion, how little there is, how many elements are needed and the cost."],
     (kit, e) => [
       { type: "input", key: "principles", heading: "Three ways to measure ions", paragraphs: [e[0], e[1]], photos: () => [fig("diagram-bank/ion-instruments-three-ways.svg", 360, 475,
-        "Three instruments. In atomic absorption a lamp shines through atoms and less light reaches the detector. In atomic emission hot atoms give out light to a detector. In ICP-MS a plasma makes ions that are sorted by mass.",
-        "AAS measures light absorbed, AES measures light given out, and ICP-MS counts ions sorted by mass.")] },
+        "Three instruments. In atomic absorption a lamp shines through atoms and less light reaches the detector. In atomic emission hot atoms give out light to a detector. In ICP-MS a plasma produces ions for separation by mass-to-charge ratio.",
+        "AAS measures light absorbed, AES measures light given out, and ICP-MS separates ions by mass-to-charge ratio. The diagram assumes singly charged ions.")] },
       choice(kit, "which-absorbs", "Which technique measures how much light from a lamp is absorbed by atoms?", "Atomic absorption spectroscopy.",
-        [["Atomic emission spectroscopy.", "AES measures light given out by hot atoms, with no lamp passing light through."], ["Mass spectrometry with a plasma.", "ICP-MS sorts ions by mass; it does not measure absorbed light."]],
+        [["Atomic emission spectroscopy.", "AES measures light given out by hot atoms, with no lamp passing light through."], ["Mass spectrometry with a plasma.", "ICP-MS separates ions by mass-to-charge ratio; it does not measure absorbed light."]],
         "In AAS the atoms absorb light from the lamp, and more absorption means more of the element.", "Which name contains the word for taking light in?", "Revisit the first paragraph."),
-      { type: "input", key: "choosing", heading: "Choosing a technique", paragraphs: [e[2]] },
+      { type: "input", key: "choosing", heading: "Choosing a technique", paragraphs: [e[2], "For a concentration, use standards measured under the same conditions. For example, if 1 and 3 mg/L standards give signals of 10 and 30 units on a straight calibration line, a signal of 20 corresponds to 2 mg/L. A blank containing the reagents helps reveal background signal or contamination.", "These methods report elements. Detecting iron alone does not tell you whether the original sample contained iron(II) or iron(III)."] },
       choice(kit, "trace-metals", "A laboratory must measure several metals present in tiny amounts in one blood sample. Which is best?", "ICP-MS, sensitive and multi-element.",
         [["AAS, as one lamp covers all the metals.", "Each AAS lamp is for one element, so several metals need several runs."], ["A flame test, judged by eye.", "A flame test cannot measure tiny amounts, and colours mask each other."], ["A urine strip, read after one minute.", "A strip cannot measure trace metals in blood."]],
         "ICP-MS detects very small amounts and measures many elements together.", "Which method sorts many kinds of ion in one run?", "Revisit choosing a technique."),
-      written("instruments-written", "A clinic wants to check blood calcium routinely and has a small budget. Suggest a technique and give one advantage and one disadvantage.",
+      written("instruments-written", "A clinic wants to check blood calcium routinely and has a small budget. Justify a technique and describe one limitation.",
         ["Suggests AAS (or AES).", "Advantage: cheaper and simpler than ICP-MS, and accurate enough for calcium.", "Disadvantage: usually one element at a time, or less sensitive than ICP-MS."],
         "AAS is a suitable choice. Calcium is present in fairly large amounts, so the high sensitivity of ICP-MS is not needed, and AAS costs less and is simpler to run. Its disadvantage is that it usually measures one element at a time.", "Is calcium a trace amount or a fairly large amount in blood?")
     ]);

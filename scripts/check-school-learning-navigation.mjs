@@ -25,7 +25,7 @@ try {
 
   // Course and subject entry require neither a year group nor a switch of tier.
   await page.goto(base);
-  await page.locator('main a[href="/gcse/"]').tap();
+  await page.locator('main a[href="/gcse/?course=combined"]').tap();
   await page.getByRole("navigation", {name: "GCSE Science subjects"}).getByRole("link", {name: "Biology"}).tap();
   await page.locator('a[href="#topic-b2"]').first().press("Enter");
   // Lesson hub: a GCSE topic page has lesson boxes and no Learn / Revise / Challenge tabs.

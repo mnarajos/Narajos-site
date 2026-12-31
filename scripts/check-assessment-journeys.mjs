@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { gcseCardTestAnswer } from "./gcse-card-test-answer.mjs";
+import { tickAllFlashcardTopics } from "./flashcard-topics-test.mjs";
 
 export async function checkAssessmentJourneys(browser,base) {
   const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
+  await context.addInitScript(tickAllFlashcardTopics);
   await context.addInitScript(()=>{try{localStorage.setItem("narajos-alevel-review-mode-v1","flip");}catch(_){}});
   // These functional checks navigate away from active practice and deliberately reload drafts.
   context.on("page",tab=>tab.on("dialog",dialog=>dialog.type()==="beforeunload"?dialog.accept():dialog.dismiss()));
@@ -227,14 +229,24 @@ export async function checkAssessmentJourneys(browser,base) {
     }
     await gcse.close();
 
-    await open("/gcse/#lesson-b1-micro2");
-    const number=page.locator("#numin"), check=page.locator("#act");
+    // The lesson opens with a photo question, so its first calculation is moved to the front.
+    const micro=await page.context().newPage();
+    await micro.addInitScript(()=>{window.name="kstest";});
+    await micro.goto(base+"/gcse/#lesson-b1-micro2",{waitUntil:"domcontentloaded"});
+    await micro.locator("#qf").waitFor();
+    await micro.evaluate(()=>{const queue=window.__k.L().queue;queue.unshift(queue.splice(queue.findIndex(q=>q.t==="num"),1)[0]);window.__k.jump(0);});
+    const number=micro.locator("#numin");
     await number.fill("0.1 kg");
-    await check.click();
-    assert.match(await page.locator("#msg").innerText(),/Check the unit/);
+    await micro.locator("#act").click();
+    assert.match(await micro.locator("#msg").innerText(),/Check the unit/);
     await number.fill("100 µm");
-    await check.click();
-    assert.match(await page.locator("#fb").innerText(),/Correct!/);
+    await micro.locator("#act").click();
+    assert.match(await micro.locator("#msg").innerText(),/unit given is mm/i);
+    await number.fill("0.1 mm");
+    await micro.locator("#act").click();
+    assert.match(await micro.locator("#fb").innerText(),/Correct!/);
+    await micro.close();
+    const check=page.locator("#act");
 
     await open("/alevel/#lesson-p3w-epara");
     await page.locator("#qf").waitFor();

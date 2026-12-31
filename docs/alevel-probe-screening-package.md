@@ -60,15 +60,16 @@ existing pilot; answers and feedback are restored by its session storage.
 
 ## Independent Practice
 
-`/alevel/independent-practice/probe-screening/` provides five fresh sections,
-ten book-work questions, each with its own criteria and model answer. The suggested 25–45 minutes
+`/alevel/independent-practice/probe-screening/` provides four fresh sections and
+four book-work questions in single-demand parts (24 marks, three problem sets), each with its own marking
+points and model answer. The suggested 35 to 45 minutes
 is an estimate, not a measured completion time. This assignment uses a distinct
-sequence and numerical dataset. The complementary probe fragment opposite target
+sequence and numerical dataset. In problem set A, the complementary probe fragment opposite target
 5′–GACT–3′ is 3′–CTGA–5′, equivalently 5′–AGTC–3′. Its simulated validation
 matrix has 12 true positive, 3 false negative, 4 false positive and 56 true
 negative results: 3/15 = 20% missed among known target-containing samples;
-12/16 = 75% true among all positive signals. The fraction among positives
-should not be transferred to a differently composed population without support.
+12/16 = 75% true among all positive signals. The page no longer asks about
+transferring that fraction to a different population, which suits Challenge better.
 
 ## Course integration and Revise corrections
 

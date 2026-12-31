@@ -6,6 +6,9 @@ export async function gcseCardTestAnswer(page, id) {
   return page.evaluate(requested => {
     const key=requested||JSON.parse(localStorage.getItem('narajos-gcse-fc-active-v1')).queue[0];
     const [topic,n]=key.split('-');
+    // Photo cards have their own file and named IDs, for example b1-photonervecell.
+    const photo=(window.KeystoneFlashPhotos?.CARDS.gcse||[]).find(c=>key===c.deck+'-photo'+c.key);
+    if(photo)return photo.answer;
     const card=window.KeystoneGcseDecks[topic]?.[Number(n)-1];
     if(!card)throw new Error('Missing forward GCSE test card: '+key);
     return card[1];

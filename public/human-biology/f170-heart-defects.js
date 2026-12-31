@@ -19,7 +19,8 @@
   kit.finish([
     {type: "input", key: "wall", heading: "Which chambers does the opening connect?", paragraphs: [
       ...lesson.explain,
-      "A hole in the wall between the two receiving chambers is an atrial septal defect (ASD). A hole between the two pumping chambers is a ventricular septal defect (VSD). The chamber names locate the defect. Its size and the pressures on either side influence its effect."
+      "A hole in the wall between the two receiving chambers is an atrial septal defect (ASD). A hole between the two pumping chambers is a ventricular septal defect (VSD). The chamber names locate the defect. Its size and the pressures on either side influence its effect.",
+      "Take care with the name. OCR’s specification calls a VSD a ‘ventral septal defect’. This is a mistake: ventral means ‘on the front side’. The hole is between the ventricles, so write ‘ventricular septal defect’."
     ]},
     {type: "input", key: "pressure", heading: "Why can more blood reach the lungs?", paragraphs: [
       "Imagine a sizeable VSD after birth. During contraction, pressure in the left ventricle is higher than in the right. Some blood passes through the opening into the right ventricle. It then goes to the lungs again instead of going straight to the body.",

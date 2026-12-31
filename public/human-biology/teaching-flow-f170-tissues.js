@@ -10,7 +10,7 @@
   if (!kit || !T || !window.KeystoneHumanLessons) return;
   const FIGS = {
     "f170/1.2.2/0": [
-      {"src": "/human-biology/epithelia-comparison.svg", "width": 280, "height": 350, "compact": true, "alt": "Three schematic epithelial layers: a thin squamous layer, ciliated cells with surface cilia, and cuboidal cells. An arrow indicates movement over the cilia.", "caption": "Compare the cell shapes. The thin layer supports exchange; cilia move surface material, while many cuboidal cells absorb or secrete."},
+      {"src": "/human-biology/epithelia-comparison.svg", "width": 280, "height": 340, "compact": true, "alt": "Three types of epithelium. Thin, flat squamous cells, with a wavy arrow crossing them. Ciliated cells with an arrow moving material over their surface. Block-shaped cuboidal cells.", "caption": "Compare the cell shapes. The thin layer supports exchange; cilia move surface material, while many cuboidal cells absorb or secrete."},
     ],
     "f170/1.2.2/1": [
       {"src": "/human-biology/muscle-tissue-comparison.svg", "width": 280, "height": 320, "compact": true, "alt": "Three simplified muscle shapes: a long striated skeletal fibre, a branched striated cardiac cell, and a spindle-shaped smooth muscle cell without striations.", "caption": "Compare the striations and branching. The drawings show selected features, not size or an identification test."},
@@ -29,7 +29,7 @@
       {"src": "/human-biology/organoid-context.svg", "width": 280, "height": 290, "compact": true, "alt": "A simplified organoid represents selected tissue features, while a body has interconnected systems. Models vary and do not reproduce the whole body.", "caption": "Compare selected tissue features with whole-body context. Some organoids include vascular or immune components, but no organoid reproduces the entire body's physiology."},
     ],
     "f170/2.1.1/0": [
-      {"src": "/human-biology/f170-alveolar-barrier.svg", "width": 280, "height": 295, "compact": true, "alt": "A schematic alveolar barrier separates air and capillary blood. Oxygen moves from air to blood and carbon dioxide moves in the opposite direction.", "caption": "Anatomy describes the thin barrier; physiology investigates processes such as gas movement across it. The layers are enlarged for clarity."},
+      {"src": "/human-biology/f170-alveolar-barrier.svg", "width": 280, "height": 288, "compact": true, "alt": "A schematic alveolar barrier separates air and capillary blood. Oxygen moves from air to blood and carbon dioxide moves in the opposite direction.", "caption": "Anatomy describes the thin barrier; physiology investigates processes such as gas movement across it. The layers are enlarged for clarity."},
     ],
     "f170/2.1.1/1": [
       {"src": "/human-biology/pulse-measurement-context.svg", "width": 280, "height": 300, "compact": true, "alt": "A resting person and a person after activity each lead to a clock, representing pulse counts over the same time interval with conditions recorded.", "caption": "Compare the two conditions when measuring pulse. This is a method, not a set of measured results."},
@@ -171,7 +171,13 @@
         "After a superficial injury leaves viable cells and the basement membrane, surviving cells can spread and divide to replace lost cells. The membrane supports attachment; it does not divide to produce cells. Repair also depends on viable cells and the extent of damage, so an intact membrane does not guarantee complete repair. A simple cuboidal epithelium has one layer of cells approximately as tall as they are wide in section. Examples in kidney tubules absorb and secrete substances."
       ], figures: [{src: "/human-biology/f170-epithelial-support.svg", width: 280, height: 235, compact: true,
         alt: "Section through epithelial cells with an exposed surface above, a thin basement membrane beneath their basal surfaces and connective tissue below.",
-        caption: "Locate the support beneath the cells. Layer thicknesses are schematic; the basement membrane is non-cellular."}] },
+        caption: "Locate the support beneath the cells. Layer thicknesses are schematic; the basement membrane is non-cellular."}, {src: "/human-biology/f170-airway-lining.svg", width: 320, height: 352,
+        alt: "Lining of the trachea in section: ciliated cells with cilia, two goblet cells full of mucus droplets, a layer of mucus over the cilia, small epithelial stem cells, the basement membrane under them all, and the lumen above.",
+        caption: "The lining of the trachea. Every cell touches the basement membrane, but not every cell reaches the surface."}, {src: "/assets/micrographs/hb-trachea-lining-labelled.webp", width: 800, height: 955, compact: true,
+        source: "https://commons.wikimedia.org/wiki/File:Masson%27s_trichrome_staining_of_the_Human_trachea.jpg", credit: "John.devos",
+        licence: "https://creativecommons.org/licenses/by-sa/4.0/", licenceName: "CC BY-SA 4.0", adaptation: "Cropped, labelled and converted to WebP",
+        alt: "Stained section of a human trachea lining seen with a light microscope. Labels point to the lumen, the cilia along the surface, two pale goblet cells, two ciliated cells, a small epithelial stem cell and the basement membrane below it.",
+        caption: "The same lining in a stained section. Real cell edges are harder to see than in the drawing."}] },
       { type: "ask", id: "squamous", q: squamous },
       { type: "set", id: "epithelia", heading: "Match structure to function", reteachInput: "epithelia", qs: set1 },
       { type: "input", key: "muscle", review: [2], heading: "Muscle tissue", paragraphs: [lesson.explain[1]], figures: FIGS["f170/1.2.2/1"] },

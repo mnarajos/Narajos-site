@@ -6,10 +6,11 @@ import { servePublic } from './browser-test-site.mjs';
 // Independent one-based audit positions, including the Punnett-square question added after the initial alleles array
 // (the two build-it squares are Q13 and Q14 and the written question is Q15, so it is Q16).
 const lessons = {
-  'inheritance-cross': {year:11, sets:{alleles:[2,3,4,6,7,10,11,16], disorders:[1,2], traps:[2,3,12]}},
-  'selection-and-variation': {year:11, sets:{evolution:[1,2,3,5,6,8], breeding:[5,7,9], traps:[5,6,11], resist:[12,13]}},
-  'prevention-and-medicines': {year:10, sets:{resist:[5,10]}}
+  'inheritance-cross': {year:11, sets:{}},
+  'selection-and-variation': {year:11, sets:{}}
 };
+// Every B6 lesson has its own written Learn lesson. The Year 11 lesson still links to these question sets at its end.
+const endLinks = {'inheritance-cross':['alleles'], 'selection-and-variation':['evolution']};
 const {server, base} = await servePublic();
 let browser;
 try {
@@ -32,7 +33,7 @@ try {
     await state(`L.i=${index};showQ()`);
   }
   await page.goto(base + '/gcse/#topic-b6');
-  const actual = await state(`DATA.b6.concepts.flatMap(c => c.qs.flatMap((q,i) => {
+  const actual = await state(`DATA.b6.concepts.filter(c => c.id !== 'traps').flatMap(c => c.qs.flatMap((q,i) => {
     const pair = questionLearnPair("b6",c.id,q,q);
     return pair ? [[pair.id,c.id,i+1,q.tier]] : [];
   }))`);
@@ -40,7 +41,7 @@ try {
   for (const [id,{year,sets}] of Object.entries(lessons)) {
     for (const [set, positions] of Object.entries(sets)) {
       for (const i of positions) {
-        const ht = (set === 'alleles' && i === 11) || (set === 'traps' && i === 3);
+        const ht = set === 'traps' && i === 3;
         expected.push([id,set,i,ht ? 'HT' : 'F']);
       }
       const path = '/science-catch-up/lesson/?topic=' + id + '&year=' + year;
@@ -66,18 +67,31 @@ try {
     await page.locator('.school-b1-routes').waitFor();
     await page.locator(`.school-breadcrumb[href="/science-catch-up/?year=${year}"]`).waitFor();
     assert.equal(await page.locator('.school-breadcrumb').getAttribute('href'), '/science-catch-up/?year='+year);
-    for (const set of Object.keys(sets).filter(set=>set!=='traps')) {
+    for (const set of endLinks[id]) {
       assert.equal(await page.locator(`.school-b1-routes a[href="/gcse/#lesson-b6-${set}"]`).count(),1);
     }
   }
   // The Year 10 lesson serves both B3 and B6. From B6 its breadcrumb and
   // completion lead back into B6, even when the learner previously finished it.
   await page.evaluate(() => localStorage.setItem('narajos.catchup.v1.10.prevention-and-medicines', JSON.stringify({done:true,step:99})));
-  await page.goto(base+'/gcse/#topic-b6');
-  await page.getByRole('link',{name:/(^|\. )Learn: Preventing transmission and testing medicines$/}).tap();
+  await page.goto(base+'/science-catch-up/lesson/?topic=prevention-and-medicines&year=10&from=gcse&revise=resist');
   await page.locator('.resource-breadcrumb a[href="/gcse/#topic-b6"]').waitFor();
   await page.locator('.school-completion').getByRole('link',{name:'Revise: Resistant bacteria',exact:true}).press('Enter');
   await page.waitForURL('**/gcse/#lesson-b6-resist');
+
+  // Inherited disorders, Selective breeding and Resistant bacteria have their own written Learn lessons: the topic row and Reteach open them.
+  for (const [set, title] of [['disorders', 'Inherited disorders and sex determination'], ['breeding', 'Selective breeding'], ['resist', 'Resistant bacteria'], ['alleles', 'Genes, alleles, and genetic crosses'], ['evolution', 'Evolution by natural selection']]) {
+    await page.goto(base + '/gcse/#topic-b6');
+    assert.match(await page.locator(`[data-lesson="b6-${set}"] a.hub-row-title`).getAttribute('href'), new RegExp('generic=1&topic=b6-' + set + '&'));
+    await reach(set, 1);
+    assert.equal(await learn.count(), 0, set + ': no question is matched to a shared lesson');
+    const lessonLearn = page.locator('#lesson-learn');
+    assert.equal(await lessonLearn.getAttribute('aria-label'), 'Reteach: ' + title);
+    await lessonLearn.tap();
+    await frame.getByRole('heading', {name: title, exact: true}).waitFor();
+    await close.tap();
+    await dialog.waitFor({state: 'detached'});
+  }
 
   await page.goto(base+'/gcse/');
   await page.locator('#gear > summary').press('Enter');
@@ -93,9 +107,9 @@ try {
     const before = checked ? await feedback.innerText() : '';
     if (checked) assert.match(before,/four boxes is bb/);
     else assert(await feedback.isHidden());
-    await learn.press('Enter');
-    await frame.getByRole('heading',{name:'Inheritance and genetic crosses',exact:true}).waitFor();
-    await frame.getByText(/expected dominant-to-recessive phenotype ratio is 3:1/).first().waitFor();
+    await page.locator('#lesson-learn').press('Enter');
+    await frame.getByRole('heading',{name:'Genes, alleles, and genetic crosses',exact:true}).waitFor();
+    await frame.getByText(/the expected ratio is 3 black : 1 white/).first().waitFor();
     await close.press('Enter');
     await dialog.waitFor({state:'detached'});
     assert.equal(await legend.innerText(),prompt);
@@ -103,17 +117,17 @@ try {
     assert.equal(await input.inputValue(),response);
     if (checked) assert.equal(await feedback.innerText(),before);
     else assert(await feedback.isHidden());
-    assert(await learn.evaluate(el => el === document.activeElement), 'Keyboard focus returns to the initiating button');
+    assert(await page.locator('#lesson-learn').evaluate(el => el === document.activeElement), 'Keyboard focus returns to the initiating button');
   }
   await reach('alleles',16);
   assert.match(await legend.innerText(),/Select every offspring box that shows a mouse with black fur/);
-  await learn.tap();
-  await frame.getByRole('heading',{name:'Inheritance and genetic crosses',exact:true}).waitFor();
+  await page.locator('#lesson-learn').tap();
+  await frame.getByRole('heading',{name:'Genes, alleles, and genetic crosses',exact:true}).waitFor();
   await close.tap();
   await dialog.waitFor({state:'detached'});
   await reach('traps',13);
   assert.match(await legend.innerText(),/Ff × ff.*probability that a child will have cystic fibrosis/);
-  assert.equal(await learn.count(),0);
+  assert.equal(await learn.getAttribute('aria-label'),'Reteach: Inherited disorders and sex determination');
   await reach('resist',7);
   assert.match(await legend.innerText(),/Explain how a strain of bacteria becomes resistant/);
   assert.equal(await learn.count(),0);

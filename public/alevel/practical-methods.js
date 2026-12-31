@@ -24,7 +24,7 @@
     image.src = "/assets/required-practicals/rp" + number + "-apparatus.svg";
     image.alt = alt;
     image.width = 460;
-    image.height = {1: 184, 3: 184, 4: 240, 11: 190}[number];
+    image.height = {1: 224, 3: 184, 4: 240, 11: 190}[number];
     const description = node("figcaption", "Apparatus schematic. " + caption);
     figure.append(image, description);
     host.append(figure);
@@ -87,7 +87,7 @@
       svg("title", {}, description),
       svg("rect", {x: 1, y: 1, width: 392, height: 238, rx: 12, fill: "#f1f6f8", stroke: "#bdcdd5"})
     );
-    const marks = svg("g", {"font-family": "system-ui, sans-serif", "font-size": 16, fill: "#203c4c"});
+    const marks = svg("g", {"font-family": "system-ui, sans-serif", "font-size": 18, fill: "#203c4c"});
     yTicks.forEach(value => {
       marks.append(
         svg("path", {
@@ -105,7 +105,7 @@
     });
     marks.append(
       svg("path", {d: "M62 33V185H372", fill: "none", stroke: "#56707e", "stroke-width": 1.5}),
-      svg("text", {x: 20, y: 110, transform: "rotate(-90 20 110)", "text-anchor": "middle"}, yLabel),
+      svg("text", {x: 20, y: 105, transform: "rotate(-90 20 105)", "text-anchor": "middle", "font-size": 16}, yLabel),
       svg("text", {x: 218, y: 229, "text-anchor": "middle"}, xLabel),
       svg("polyline", {
         points: points.map(([a, b]) => x(a) + "," + y(b)).join(" "),
@@ -138,7 +138,7 @@
   practicals.register(1, function (host, ui) {
     const setup = section(host, "Time the clearing of milk");
     setup.append(node("p", "Trypsin breaks down casein, a milk protein that makes the mixture cloudy. Compare temperatures by timing how long it takes for a cross marked on the tube to become visible through the liquid. This is the endpoint, the observation that stops the timer."));
-    apparatus(setup, 1, "Separate tubes of milk and buffered trypsin in one water bath, then one mixed tube and a stopwatch. A cross is visible in the clear mixed tube.",
+    apparatus(setup, 1, "Separate tubes of milk and buffered trypsin in one water bath, then one mixed tube and a stopwatch. At the endpoint, the cross is visible in the mixed tube.",
       "Repeat at each temperature with the same pH, reagent volumes, viewing conditions and cross.");
     const evidence = section(host, "Read the endpoint");
     table(evidence, "Simulated tube views at 15-second intervals", ["Time", "30 °C cross", "40 °C cross"], [

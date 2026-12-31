@@ -87,7 +87,7 @@
     panel.addEventListener("study-tier-change", update);
   }
 
-  // The search sits at the top of a course's home page, directly under the site header.
+  // One slim search field. A course front page places it last, under "Looking for something?"; a topic page places it at the top.
   const markup = '<section class="study-finder" data-topic-finder aria-labelledby="study-find-heading">' +
     '<h2 id="study-find-heading" class="study-finder-heading">Find a topic</h2>' +
     '<label class="study-finder-search"><span class="study-finder-label">Topic or keyword</span>' +

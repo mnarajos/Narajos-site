@@ -49,6 +49,8 @@
       further: [["cards/f171-1.1", "Revise health and medical terms"], ["catchup/f171/a1/1", "Review disease causes and risk"], ["catchup/f171/1.2.1", "Explore how disease can affect breathing and daily life"]]
     },
     "f171/1.2.1": {
+      reviseWith: "1.2.1.airways",
+      reviseQuestions: ["f171-photo-emphysema-drawing"],
       revision: 1,
       goal: "Explain how a change in airway or alveolar structure affects a different part of breathing.",
       activate: ["How do ventilation and gas exchange differ?", "Ventilation moves air into and out of the lungs. Gas exchange moves oxygen and carbon dioxide across the surfaces of the alveoli."],
@@ -60,11 +62,11 @@
       ],
       explainDiagrams: {0:[
         {src:"/human-biology/airway-narrowing.svg",width:260,height:186,compact:true,alt:"Two airway cross-sections with the same outer size. Each has a muscle ring and an airway wall around a white air passage. The airway in COPD has a thicker wall, deeper folds and mucus, leaving a much smaller air passage.",caption:"Compare the white air passages. More mucus narrows the airway and can increase resistance to airflow."},
-        {src:"/human-biology/alveolar-wall-loss.svg",width:220,height:280,compact:true,alt:"A simplified group of four intact alveoli is compared with a larger air space where some partitions have been lost.",caption:"Compare the partitions. Loss of alveolar walls leaves less surface for gas exchange; this is a schematic, not to scale."}
+        {src:"/human-biology/alveolar-wall-loss.svg",width:320,height:229,compact:true,alt:"Two parts of a lung section, drawn at the same scale. In the first, thin alveolar walls divide the tissue into many small air spaces. In the second, most walls have broken down, leaving one large air space.",caption:"When alveolar walls break down, there is less surface for gas exchange."}
       ]},
       modelDiagrams: {
         0:{src:"/human-biology/airway-narrowing.svg",width:260,height:186,compact:true,alt:"Two airway cross-sections with the same outer size. Each has a muscle ring and an airway wall around a white air passage. The airway in COPD has a thicker wall, deeper folds and mucus, leaving a much smaller air passage.",caption:"Compare the air passages: mucus narrows the passage and can increase resistance."},
-        1:{src:"/human-biology/alveolar-wall-loss.svg",width:220,height:280,compact:true,alt:"A simplified group of four intact alveoli is compared with a larger air space where some partitions have been lost.",caption:"Compare intact and lost walls. The model leaves less surface for gas exchange."}
+        1:{src:"/human-biology/alveolar-wall-loss.svg",width:320,height:229,compact:true,alt:"Two parts of a lung section, drawn at the same scale. In the first, thin alveolar walls divide the tissue into many small air spaces. In the second, most walls have broken down, leaving one large air space.",caption:"When alveolar walls break down, there is less surface for gas exchange."}
       },
       table: {caption: "Match a structural change to its most direct consequence", head: ["Change", "Direct consequence"], rows: [
         ["Smaller airway opening", "Greater resistance to airflow"], ["Loss of alveolar walls", "Less gas exchange area and reduced recoil"]
@@ -137,24 +139,23 @@
         "Impaired lymph drainage can leave excess fluid in the tissue. The supplied imaging is needed to connect that effect to the enlarged nodes.")
     },
     "f171/1.2.1.pkd": {
-      goal: "Explain how cysts can change kidney function and interpret urine volume alongside other evidence.",
+      goal: "Explain how cysts can change kidney function and what a blood test shows.",
       activate: ["What does a kidney do besides making urine?", "It removes wastes and helps regulate the amount of water and dissolved ions in the blood."],
       explain: [
         "Autosomal dominant polycystic kidney disease is an inherited disorder. Fluid-filled cysts can enlarge the kidneys and disrupt functioning tissue over time. This can reduce the kidneys’ capacity to remove wastes and regulate water and ions.",
-        "Some people experience pain in the side or back. Blood in the urine and raised blood pressure can be signs. Kidney function can decline even while the person continues to pass urine.",
+        "Some people experience pain in the side or back. Blood in the urine and raised blood pressure can be signs. A blood test can show urea building up in the blood as the kidneys filter less well.",
         "Symptoms vary. Pain or repeated hospital appointments can affect everyday activities. If kidney failure develops, treatment can affect work, household routines and healthcare use."
       ],
-      table: {caption: "Identify what each observation measures", head: ["Fictional finding", "What it establishes"], rows: [
-        ["Imaging shows both kidneys are enlarged with multiple cysts", "Structural change"],
-        ["Urine continues to be produced", "Some fluid still leaves the body via the kidneys"],
-        ["Repeat blood tests indicate falling filtration", "Loss of functional clearance despite continued urine production"]
+      table: {caption: "What each finding tells you", head: ["Fictional finding", "What it tells you"], rows: [
+        ["A scan shows enlarged kidneys with many cysts", "The structure has changed"],
+        ["A blood test shows urea in the blood is rising", "The kidneys are filtering less well"]
       ]},
-      focusCells: [["0:0"],["1:0","2:0"]],
-      modelTitle: "Separate urine production from filtration",
-      nodes: ["Link cysts to function", "Interpret two measures"],
+      focusCells: [["0:0"],["1:0"]],
+      modelTitle: "From cysts to a blood test result",
+      nodes: ["Link cysts to function", "Read the blood test"],
       model: [
         "Follow the effect of the structural change. Enlarging cysts can displace and damage functioning kidney tissue, leaving less capacity to regulate the blood and remove waste.",
-        "In a fictional example, the urine volume stays similar but blood tests indicate reduced clearance. The volume measures the amount of fluid passed. It does not measure how effectively wastes were removed from the blood."
+        "When less blood is filtered each day, urea builds up in the blood. A blood test shows this rise. A scan shows the cysts, but it does not show how well the kidneys are filtering."
       ],
       guided: choice("An image shows large cysts and less remaining functioning kidney tissue. Which effect is plausible?",
         0, [["The kidneys may remove wastes from blood less effectively.", ""], ["The remaining tissue must compensate fully.", "The image alone cannot establish how well the remaining tissue works."], ["Normal urine colour confirms normal filtration.", "Appearance does not measure filtration."]],
@@ -469,16 +470,16 @@
       activate: ["Quick check: what is a confounding variable?", "A difference linked to both the group someone is in and the outcome. It can help explain a difference even if the intervention has no effect."],
       explain: [
         "Identify the outcome and compare the groups. Then ask how the groups were formed, what else differed and how much uncertainty remains. Random allocation helps reduce systematic differences. A modest sample or short follow-up still limits the conclusion.",
-        "An analytics workflow collects observations, extracts relevant records, transforms them into a consistent usable form, analyses patterns, interprets their meaning and reports the findings. Check units and missing values during preparation: a blank is unknown, not zero.",
+        "The process of analytics turns raw data into patterns that people can use. It has six stages. In the exam, give them in this order: data collection, interpretation, reporting, extraction, transformation, analysis. In real projects, people often interpret and report the findings again at the end.",
         "Descriptive analytics summarise what happened; diagnostic analytics investigate possible reasons; predictive analytics estimate what may happen; prescriptive analytics suggest actions. A prediction is uncertain, and looking for an explanation does not by itself prove a cause."
       ],
-      compare: {caption:"Follow a fictional clinic data workflow",head:["Stage", "Example"],rows:[
-        ["Collect", "Record attendance at appointments."],
-        ["Extract", "Select records for the period being studied."],
-        ["Transform", "Use consistent categories and flag missing status."],
-        ["Analyse", "Calculate the proportion confirmed to have attended."],
-        ["Interpret", "Explain what the proportion can and cannot show."],
-        ["Report", "Communicate the finding and its limitations."]
+      compare: {caption:"The six stages in order, with an example from a fictional clinic",head:["Stage", "What happens"],rows:[
+        ["1. Data collection", "Raw data are gathered. Staff record who came to each appointment."],
+        ["2. Interpretation", "People work out what the raw data mean. A blank means unknown, not zero."],
+        ["3. Reporting", "The data are set out clearly. Each clinic puts its records in a table."],
+        ["4. Extraction", "The data that are needed are taken out. Staff take out the records for one year."],
+        ["5. Transformation", "The data are cleaned and put into the same format. All of the dates are written in the same way."],
+        ["6. Analysis", "Patterns are found in the data. Staff calculate the proportion of people who came."]
       ]},
       table: study,
       focusCells: [["0:1", "1:1"], [], ["0:0", "1:0"]],
@@ -550,7 +551,7 @@
   comparison("aorta", "Abdominal aortic aneurysm and hypertension",
     "The aorta carries blood from the left ventricle. Its elastic wall stretches under pressure and recoils between beats.",
     ["An abdominal aortic aneurysm is a local widening of a weakened section of the aortic wall. It often causes no symptoms. Rupture can cause severe pain and rapid internal blood loss.",
-     "Hypertension is persistently raised arterial blood pressure. It usually has no symptoms. Over time it increases strain on the heart and risk of damage to vessels and organs. Higher body mass can increase risk, but it cannot establish someone’s blood pressure."],
+     "Hypertension is persistently raised arterial blood pressure. It usually has no symptoms. Over time it can harm the heart and the blood vessels. The walls of the arteries become thicker and harder. A weak part of a wall can widen and form an aneurysm. A blood vessel can also block or burst. The heart has to work harder, so it can become larger. Higher body mass can increase risk, but it cannot establish someone’s blood pressure."],
     "Monitoring an aneurysm can require repeat scans and time away from work. Hypertension may require long-term monitoring even when a person feels well. Complications can increase family and health-service support needs.",
     ["A fictional scan shows a local widening of the abdominal aorta. This is evidence about diameter.",
      "A pressure cuff measures arterial pressure. Repeated readings under comparable conditions address persistent pressure; they do not measure the width of the aorta."],
@@ -581,7 +582,7 @@
   };
   comparison("digestive", "Crohn’s disease and hiatus hernia",
     "The small intestine absorbs nutrients through its lining. At the stomach entrance a barrier normally limits reflux into the oesophagus.",
-    ["Crohn’s disease causes inflammation in parts of the digestive tract. Inflamed bowel can cause diarrhoea, pain and fatigue. If enough absorptive intestine is affected, nutrient uptake may fall and weight loss may follow.",
+    ["Crohn’s disease causes inflammation in parts of the digestive tract. Inflamed bowel can cause diarrhoea and pain. Urgency at night may interrupt sleep and contribute to daytime fatigue. If enough absorptive intestine is affected, nutrient uptake may fall and weight loss may follow.",
      "In a sliding hiatus hernia the upper stomach and its junction with the oesophagus move through the diaphragm. Reflux can cause heartburn or a sour taste. Some hernias cause no symptoms."],
     "Urgent bowel movements may interrupt travel or work. Families may adjust meals or journeys, and flare-ups may require treatment and time away from school.",
     ["After a meal someone reports burning behind the breastbone. Backflow can expose the oesophageal lining to acidic stomach contents.",
@@ -593,7 +594,7 @@
   comparison("renal", "Nephritis and polycystic kidney disease",
     "Glomeruli filter water and small solutes from blood. Healthy filtration barriers retain blood cells and most large proteins.",
     ["Nephritis means kidney inflammation. In glomerulonephritis the inflamed filters may leak blood cells or protein into urine. Reduced filtration and salt and water retention can contribute to swelling.",
-     "In polycystic kidney disease, enlarging fluid-filled cysts can damage functioning tissue. Blood pressure may rise and clearance of waste may decline. Pain or blood in urine can occur."],
+     "In polycystic kidney disease, enlarging fluid-filled cysts can damage functioning tissue. Blood pressure may rise and clearance of waste may decline. The patient may have pain in the back or side, blood in the urine, kidney stones or urinary tract infections. In time, the kidneys can fail."],
     "Swelling or fatigue can restrict daily activities. Appointments and, in advanced disease, kidney replacement therapy can affect family routines and demand on services.",
     ["Protein in urine suggests a problem retaining protein, but does not show the shape of the kidney.",
      "A scan can reveal cysts. To assess function, consider evidence about waste clearance as well as structure."],
@@ -616,7 +617,7 @@
   comparison("tissues", "Multiple sclerosis, rheumatoid arthritis, melanoma and rickets",
     "Nerves transmit signals, joints permit movement, pigment cells produce melanin and growing bones need mineral for strength.",
     ["In multiple sclerosis, immune-mediated damage to myelin in the central nervous system disrupts nerve conduction. Weakness, visual difficulties or fatigue can vary over time. In rheumatoid arthritis, the immune system mistakenly attacks joint tissues. The resulting inflammation affects joints, causing swelling, pain and stiffness.",
-     "Melanoma develops when melanocytes grow uncontrollably and may spread. A changing pigmented lesion is an observable sign needing assessment, not a diagnosis. Vitamin D deficiency can reduce calcium absorption. In rickets, poor mineralisation weakens growing bones, sometimes causing bowed legs, bone pain or difficulty walking."],
+     "In melanoma, melanocytes divide uncontrollably. Some cancer cells can travel in blood or lymph and form a tumour elsewhere. If the tumour damages healthy tissue, the effect depends on the organ involved. A changing pigmented lesion is an observable sign needing assessment, not a diagnosis. Vitamin D deficiency can reduce calcium absorption. In rickets, poor mineralisation weakens growing bones, sometimes causing bowed legs, bone pain or difficulty walking. The skin makes most of the body’s vitamin D in sunlight. Some foods, such as oily fish and eggs, also contain it. So a child has a higher risk of rickets if the skin gets little sunlight, or if the diet is low in vitamin D or calcium."],
     "Walking difficulties can have nervous, joint or bone causes. School access, transport, family support and treatment needs depend on the particular functional limitation.",
     ["A clinician observes swollen finger joints. The patient reports pain when gripping a handle. Swelling is a sign; pain is a symptom.",
      "Inflammation can restrict joint movement. This differs from disrupted nerve signalling or reduced bone strength."],
@@ -696,7 +697,7 @@
     explain:["Protozoans are single-celled parasites. A mosquito transmits the malaria parasite; the mosquito itself is not the cause of malaria. Toxoplasmosis shows why a mosquito-control measure cannot prevent all protozoan infections."],
     compare:{caption:"Contrasting protozoan infections",head:["Example","Route and prevention","Possible findings"],rows:[
       ["Malaria","Infected mosquitoes transmit Plasmodium through bites. Bite avoidance, including suitable nets, addresses the vector.","Fever and chills are possible. Red-cell loss can cause anaemia and fatigue. A laboratory can examine a blood film for malaria parasites."],
-      ["Toxoplasmosis","Toxoplasma can be acquired through undercooked infected meat or accidentally ingesting material contaminated by infected cat faeces. Cook meat thoroughly and wash hands after handling soil. A new infection during pregnancy can cross the placenta.","Often there are no symptoms. Swollen lymph nodes can be observed; aches and tiredness may be reported. Contact with a cat does not itself establish infection."]
+      ["Toxoplasmosis","Toxoplasma can be acquired through undercooked infected meat or accidentally ingesting material contaminated by infected cat faeces. Cook meat thoroughly. Wash fruit and vegetables. Wear gloves to garden or to empty a cat litter tray, and then wash your hands. A new infection during pregnancy can cross the placenta.","Often there are no symptoms. Swollen lymph nodes can be observed; aches and tiredness may be reported. Contact with a cat does not itself establish infection."]
     ]},
     model:["A measured fever and reported chills after travel are compatible with malaria but overlap with other illnesses.",
       "A laboratory report identifying malaria parasites in blood is direct evidence of the organism. It does not establish exactly when or where a bite occurred."],

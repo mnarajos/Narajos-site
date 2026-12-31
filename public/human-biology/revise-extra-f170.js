@@ -8,41 +8,27 @@
   // Replacement wrong options, so the correct answer is not given away by its length.
   const LONGER = {
       "ap-xray": "It measures the rate of bone repair after the fracture happens",
-      "ap-both": "Both tests show the same structural information about the artery wall",
       "hs-wall": "It pumps blood only to the lungs, which needs more force than the body",
-      "hs-hole": "It contains more oxygen, because blood from the lungs enters it twice",
       "hs-artery": "They allow rapid exchange of substances with the cells of tissues",
       "inv-ecg-choose": "A spirometry test of the volume of air breathed out",
       "inv-limits": "Bone mineral density is lower than the value typical for the age",
       "tr-dialysis": "It replaces the kidney permanently with a working donor organ",
-      "tr-dialysis-limit": "Dialysis has no risks at all and copies every function of the kidney",
       "tr-shortage": "Donor hearts never cause rejection, so devices are only for research",
-      "tr-own-cells": "Its cells have no antigens of any kind on their surface",
-      "tr-cross": "Whether the donor organ is the right size for the recipient's body",
       "tr-valve-mech": "The valve contains donor antigens that trigger an immune attack",
-      "os-exercise": "The lungs pump extra blood straight to the working muscle cells",
       "os-bone": "The heart, arteries and veins",
-      "os-failure": "Each system works independently, so the swelling has a separate cause",
-      "ex-recovery": "The lungs need time to stop pumping blood once exercise has ended",
       "pf-meaning": "The total volume of air the lungs can hold",
       "pf-asthma": "The alveoli become larger and hold air for longer",
-      "pf-best": "Only the third reading is accurate, so the others are discarded",
       "in-glycogen": "Release extra glucose into the blood",
       "db-type1": "Target cells stop responding to insulin that is still made",
-      "db-treat2": "These cause the pancreas to regrow all of the lost beta cells",
-      "db-urine": "The kidneys start to make glucose and add it to the filtered fluid",
       "rf-order": "Receptor → motor neurone → relay neurone → sensory neurone → effector",
       "rf-fast": "Impulses in a reflex travel along the neurones at a higher speed",
       "rf-myelin": "Releases neurotransmitter at the synapse",
       "rf-synapse": "The electrical impulse jumps directly across the gap to the next cell",
-      "br-cord": "It releases hormones into the blood that control the pituitary gland",
-      "br-cord-injury": "Loss of vision and of memory for recent events",
       "br-cerebrum-damage": "Loss of automatic control of the breathing rate",
       "br-temperature": "Medulla oblongata",
       "br-meningitis": "The meninges carry impulses between the brain and the spinal cord",
       "br-pituitary": "It produces insulin and releases it into the blood",
       "ga-sperm-make": "The prostate gland below the bladder",
-      "ga-acrosome": "It provides the energy for the tail to beat and move the sperm",
       "ga-egg-size": "It must swim much further than the sperm to reach the uterus",
       "hm-fsh": "It causes the mature follicle to release the egg",
       "hm-oestrogen": "Causes it to break down and be shed",
@@ -52,25 +38,19 @@
       "ag-fsh-up": "The ovaries make more FSH as the number of follicles falls",
       "ag-eggs": "Older women make too much oestrogen, which blocks ovulation",
       "ag-male": "It stops completely at a fixed age for every man",
-      "ag-hrt-risk": "Only the cost of treatment and the price of the patch",
       "ag-down": "Every pregnancy has a chromosomal condition, so all must be tested",
       "bc-structure": "A cell membrane around the cytoplasm",
       "bc-plasmid": "The protein coat around a virus's genome",
       "bc-gram-pos": "They have an outer membrane that holds the crystal violet stain",
-      "bc-gram-neg": "They are larger than Gram-positive bacteria, so the dye spreads out",
-      "bc-gram-use": "Gram staining kills the bacteria so the patient needs no antibiotic",
       "fg-yeast": "Yeast forms large mycelia, while moulds are mostly single cells",
       "fg-aspergillus": "Spores only grow in people with healthy immunity",
       "fg-candida": "Antibiotics contain sugars that Candida uses as its main food",
       "fg-antifungal": "Human cells have no membranes for the drugs to bind to",
       "fg-athlete": "Dry, cool skin feeds the fungus more than damp skin",
       "fg-eukaryote": "Fungi have peptidoglycan walls that human cells also contain",
-      "sm-skin": "All skin bacteria cause infection, so healthy skin is kept sterile",
       "sm-stomach": "It contains no nutrients that bacteria could use",
       "sm-control": "To grow more bacteria for the student to count later",
       "sm-temp": "Bacteria cannot grow at 37 °C, so 25 °C gives faster growth",
-      "sm-lid": "To keep all air out so that only anaerobic bacteria can grow on the agar",
-      "sm-mucus": "Mucus feeds the bacteria so they stay outside the body",
       "gr-lag": "All the bacteria are dying because of the new medium",
       "gr-decline": "The temperature of the culture keeps rising until it kills the cells",
       "vi-antibiotic": "Viruses are larger than bacteria, so antibiotics cannot reach them",
@@ -80,7 +60,6 @@
       "mb-vitamin": "Producing insulin for the pancreas",
       "mb-fibre": "They make stomach acid to dissolve the fibre",
       "mb-compete": "By producing antibodies against pathogens",
-      "mb-cdiff": "Antibiotics produced the bacterium inside the gut of the patient",
       "mb-claim": "The bacterium is shown to cure depression in human patients",
       "mb-probiotic": "The number of bacteria in each bottle of the drink",
       "mb-vary": "It is fixed at birth by the genes inherited from the parents"
@@ -138,17 +117,89 @@
   "hintCue": "Link each biological feature or process to its consequence in this case."
 });
 
+  db.questions.push({
+    id: "f170-stem-repair-evidence", unit: "f170", area: 1, section: "1.1.1", catchup: "1.1.1",
+    type: "written", level: "apply", samAligned: false,
+    stem: "After skin damage, a resting adult stem cell nearby starts dividing. Explain what could trigger this change. Describe one observation that would show a descendant had also differentiated.",
+    markPoints: ["A change in the local tissue environment can signal the resting cell to divide.",
+      "A descendant develops a specialised feature or function, for example producing a protective barrier as a mature skin cell."],
+    markNotes: [
+      {accept: ["Chemical signals from nearby damaged tissue activate the stem cell."], notEnough: ["The skin needs repair. Explain how that need can affect the resting cell."]},
+      {accept: ["A descendant starts making proteins characteristic of mature skin cells.", "A descendant develops a structure characteristic of a specialised skin cell."], notEnough: ["More cells are present. This shows division alone."]}
+    ],
+    model: "Signals from the damaged tissue can activate the nearby stem cell. Finding that a descendant now produces proteins characteristic of mature skin cells would give evidence of differentiation.",
+    explain: "A larger number of cells shows that division occurred. A new specialised feature or function is evidence of a change in cell type.",
+    misconception: "An increase in cell number alone cannot establish that descendants have specialised.",
+    hintCue: "Which change would you look for within an individual descendant?"
+  });
+
+  db.questions.push({
+    id: "f170-adult-tissue-renewal", unit: "f170", area: 1, section: "1.1.1", catchup: "1.1.1",
+    type: "written", level: "core", samAligned: false, tariff: 3, listGroup: "sentences",
+    listTitle: "Replacing worn-out cells", tariffNote: "Credit a valid site and each of the two cell fates.",
+    stem: "Identify one tissue that contains adult stem cells. Explain how its stem cells can keep replacing specialised cells throughout adult life.",
+    markPoints: ["A suitable site is bone marrow, skin or the lining of the intestine.",
+      "Some descendants remain stem cells, maintaining a supply of cells that can divide.",
+      "Other descendants differentiate into specialised cells that replace those lost from the tissue."],
+    markNotes: [
+      {accept: ["The basal layer of the epidermis or the intestinal crypts.", "Accept another valid adult stem-cell site."], notEnough: ["The abdomen. Name a tissue within that region."]},
+      {accept: ["Self-renewal maintains the stem-cell population."], notEnough: ["The cells divide. Explain how the supply of stem cells is maintained."]},
+      {accept: ["In bone marrow, some descendants develop into new blood cells."], notEnough: ["More stem cells are made. Explain where the specialised replacement cells come from."]}
+    ],
+    model: "In the intestinal lining, stem cells divide. Some descendants remain stem cells and can divide again. Others differentiate into cells that replace those shed from the lining.",
+    explain: "Self-renewal maintains the stem-cell supply. Differentiation provides the specialised replacement cells.",
+    misconception: "Every descendant must specialise immediately.",
+    hintCue: "Which two kinds of cell must the tissue keep producing?"
+  });
+
+  db.questions.push({
+    id: "f170-cell-boundary", unit: "f170", area: 1, section: "1.1.1", catchup: "1.1.1",
+    type: "written", level: "core", samAligned: false, tariff: 3, listGroup: "sentences",
+    listTitle: "Cells and their surroundings", tariffNote: "Credit the definition, the structure and its role.",
+    stem: "State what a cell is. Identify the boundary of a human cell and explain how it controls exchange with its surroundings.",
+    markPoints: ["A cell is the smallest living unit.", "The cell surface membrane forms the boundary.",
+      "The membrane is selectively permeable, so substances can cross it at different rates or by different routes."],
+    markNotes: [
+      {accept: ["The basic structural and functional unit of life."], notEnough: ["A group of cells working together. This describes a tissue."]},
+      {accept: ["Plasma membrane or cell membrane."], notEnough: ["Cell wall. Human cells have no cell wall."]},
+      {accept: ["It controls which substances enter and leave the cytoplasm."], notEnough: ["It holds everything in. Some substances must cross it."]}
+    ],
+    model: "A cell is the smallest living unit. Its surface membrane controls which substances enter and leave, so the mixture inside can differ from the fluid outside.",
+    explain: "Identify the boundary first, then link selective movement across it to the difference between the two fluids.",
+    misconception: "A boundary must stop all exchange.",
+    hintCue: "What would happen if every substance could move freely across the boundary?"
+  });
+
+  db.questions.push({
+    id: "f170-passive-routes", unit: "f170", area: 1, section: "1.1.4", catchup: "1.1.4",
+    type: "written", level: "apply", samAligned: false, tariff: 3, listGroup: "sentences",
+    listTitle: "Comparing two routes into a red cell", tariffNote: "Credit the shared driving force and the route for each substance.",
+    stem: "Glucose and oxygen are both more concentrated outside a red cell. Blocking glucose carriers slows glucose entry but leaves oxygen entry unchanged. Explain these results.",
+    markPoints: ["Each substance can move into the cell down its own concentration gradient without an input of ATP.",
+      "Glucose enters by facilitated diffusion through carrier proteins, so blocking the carriers reduces its rate of entry.",
+      "Oxygen passes directly through the lipid bilayer by simple diffusion, so blocking glucose carriers leaves its route open."],
+    markNotes: [
+      {accept: ["Net movement of both substances is from higher to lower concentration."], notEnough: ["Both move into the cell. Explain why net movement is inward."]},
+      {accept: ["Fewer working carriers can move glucose across the membrane."], notEnough: ["Glucose uses active transport because it needs a protein. A carrier can also allow movement down a gradient."]},
+      {accept: ["Oxygen dissolves in the membrane lipids and can cross independently of the carriers."], notEnough: ["Oxygen is smaller. Identify the route that it takes."]}
+    ],
+    model: "Both substances move down their concentration gradients. Glucose uses facilitated diffusion, so fewer working carriers slow its entry. Oxygen diffuses directly through the bilayer and can still enter at the same rate.",
+    explain: "A gradient explains the direction of net movement. The effect of blocking a particular protein gives evidence about the route.",
+    misconception: "Any transport involving a protein must use ATP.",
+    hintCue: "What is shared by the two movements, and what does the blocker affect?"
+  });
+
   // 1.1.1 stem cells and specialised cells
   Q("stem-differentiate", "1.1.1", "core", "Which statement describes differentiation?",
-    ["A cell divides by mitosis to make two identical cells","A cell becomes specialised by expressing particular genes","A cell loses its nucleus and stops working completely","A cell moves to a new tissue in the body and takes up its role"], 1,
+    ["A cell divides to make two identical cells", "A cell switches on some genes and specialises", "A cell loses its genes and stops working", "A cell grows larger but stays unspecialised"], 1,
     "Differentiation is the process by which a cell becomes specialised. Different genes are expressed, so the cell develops a structure suited to one function.",
     "What changes in a cell as it becomes specialised?");
   Q("stem-adult-limits", "1.1.1", "apply", "Adult stem cells from bone marrow are used to replace blood cells. Why are they less suitable for replacing nerve cells in the brain?",
-    ["Adult stem cells cannot divide at all in the body", "Bone marrow stem cells mainly produce blood cell types", "Bone marrow stem cells lack the genes needed to make nerve cells", "Brain tissue has no cells that need replacing"], 1,
+    ["They would be rejected, even in the same patient", "They mainly make types of blood cell", "They divide too slowly to replace any cells", "They do not contain the genes of nerve cells"], 1,
     "Adult stem cells usually produce a limited range of cell types related to their tissue. Bone marrow stem cells mainly give rise to blood cells.",
     "What range of cell types can an adult stem cell produce?");
   Q("stem-rbc", "1.1.1", "apply", "A mature red blood cell has no nucleus. Which consequence follows?",
-    ["It can make new proteins throughout its life", "It cannot divide to make new red blood cells", "It carries less oxygen than a cell with a nucleus", "It can differentiate into a white blood cell"], 1,
+    ["It carries less oxygen than other cells", "It cannot divide to make more cells", "It lives longer than cells that have a nucleus", "It can keep making new proteins for life"], 1,
     "Without a nucleus a red blood cell cannot divide, so new red cells are made from stem cells in bone marrow. Losing the nucleus leaves more space for haemoglobin.",
     "What does a cell need in order to divide?");
 
@@ -178,7 +229,7 @@
     "The protein is made on ribosomes of the rough ER, modified and packaged in the Golgi, then carried in a vesicle that fuses with the cell-surface membrane.",
     "Where is the protein made, and where is it packaged?");
   Q("route-mito", "1.1.3", "apply", "A gland cell that secretes large amounts of enzyme contains many mitochondria. Why?",
-    ["Mitochondria package the enzyme into vesicles", "Protein synthesis and vesicle transport need ATP", "Mitochondria make the enzyme's amino acids from glucose", "Mitochondria store the enzyme until it is released"], 1,
+    ["Mitochondria make the enzyme from glucose", "Making and moving proteins needs ATP", "Mitochondria store the enzyme until release", "Mitochondria package the enzyme in vesicles"], 1,
     "Making proteins and moving vesicles use ATP. Mitochondria produce ATP by aerobic respiration, so a cell with high secretion needs many of them.",
     "What do mitochondria supply to the rest of the cell?");
 
@@ -188,7 +239,7 @@
     "Movement down a gradient through a protein, without ATP, is facilitated diffusion. Active transport moves substances against a gradient and uses ATP.",
     "Is the movement down or against the gradient, and is ATP used?");
   Q("mt-osmosis", "1.1.4", "core", "A red blood cell is placed in a solution with a higher water potential than its cytoplasm. What happens?",
-    ["Water leaves the cell and it shrinks", "Water enters the cell and it may burst", "Glucose enters by active transport", "Nothing, because water cannot cross membranes"], 1,
+    ["Water leaves the cell and it shrinks", "Water enters the cell and it may burst", "Solutes leave the cell until both sides are equal", "Water enters, but the cell wall stops it bursting"], 1,
     "Water moves by osmosis from higher to lower water potential, so water enters the cell. An animal cell has no wall and can burst.",
     "Which way does water move between two water potentials?");
   Q("mt-cyanide", "1.1.4", "apply", "A respiratory poison stops ATP production. Which process across the membrane is affected first?",
@@ -196,7 +247,7 @@
     "Active transport needs ATP from respiration. Diffusion, osmosis and facilitated diffusion are passive and do not use ATP directly.",
     "Which of these processes uses ATP?");
   Q("mt-surface", "1.1.4", "apply", "Cells lining the small intestine have microvilli and many carrier proteins. How does this increase glucose absorption?",
-    ["It increases the concentration of glucose in the gut lumen after meals", "It increases membrane surface area and the number of transport sites", "It removes the need for a concentration gradient across the membrane", "It makes the cells thicker so that less glucose is lost from the gut"], 1,
+    ["It makes the diffusion distance much shorter", "There is more surface and more carriers", "The microvilli sweep glucose towards the carriers", "It means no concentration gradient is needed"], 1,
     "Microvilli increase the membrane area, and more carrier proteins provide more sites for glucose to cross, so the rate of absorption rises.",
     "What do both features increase?");
   Q("mt-endocytosis", "1.1.4", "core", "A white blood cell engulfs a bacterium by surrounding it with membrane. What is this process?",
@@ -262,7 +313,7 @@
   "type": "written",
   "level": "apply",
   "samAligned": false,
-  "stem": "A team compares a person's DNA sequence with the human reference genome when investigating a condition. Explain one useful role of the reference and one reason the comparison alone cannot guarantee a successful treatment.",
+  "stem": "A team compares a person's DNA sequence with the human reference genome when investigating a condition. Outline one useful role of the reference and one reason the comparison alone cannot guarantee a successful treatment.",
   "markPoints": [
     "The reference supports locating or comparing DNA sequences and investigating genes associated with a condition.",
     "A reference or sequence association does not demonstrate treatment effectiveness or suitability for a particular person."
@@ -319,7 +370,7 @@
     "Specialised cells form tissues, tissues form organs and organs work together in organ systems.",
     "Start with the smallest unit.");
   Q("org-heart-tissues", "1.2.1", "apply", "Why is the heart an organ rather than a tissue?",
-    ["It is made of only cardiac muscle cells working together", "It contains muscle, connective and nervous tissues working together", "It is large enough to see without a microscope, unlike a tissue", "It pumps blood around the body, which a tissue cannot do"], 1,
+    ["It is large enough to be seen without a microscope", "It has several tissues working together", "It pumps blood all the way round the body", "It is made of many cardiac muscle cells"], 1,
     "An organ contains several tissues working together. The heart has cardiac muscle, connective tissue and nervous tissue.",
     "How many kinds of tissue does an organ contain?");
   Q("org-damage", "1.2.1", "apply", "Part of the cardiac muscle tissue in the left ventricle dies after a heart attack. Which effect on the circulatory system is most likely?",
@@ -402,7 +453,7 @@
   "type": "written",
   "level": "apply",
   "samAligned": false,
-  "stem": "Human cells that can divide in culture now cover most of their growth surface, and the medium is depleted of nutrients. Suggest two maintenance changes and explain how each could help continued growth.",
+  "stem": "Human cells that can divide in culture now cover most of their growth surface, and the medium is depleted of nutrients. Outline two maintenance changes and explain how each could help continued growth.",
   "markPoints": [
     "Transfer some cells to another suitable vessel or provide additional suitable growth surface, reducing crowding.",
     "Supply suitable fresh medium to replenish nutrients; replacement also helps remove accumulated waste."
@@ -437,7 +488,7 @@
     "Microorganisms in a culture can outgrow or harm the human cells. Aseptic technique keeps them out.",
     "What could get into the culture from outside?");
   Q("cul-medium", "1.2.3", "core", "Which condition must be controlled for human cells to grow in culture?",
-    ["Light intensity, because cells photosynthesise", "Temperature and pH of the medium", "Salt concentration, which should be as high as possible", "The blood supply to the dish"], 1,
+    ["Humidity, which should be as low as possible", "Temperature and pH of the medium", "Glucose concentration, which should be as high as possible", "The size of the dish, because cells stop dividing in small dishes"], 1,
     "Human cells need a medium with nutrients at a suitable temperature and pH, kept free of microorganisms.",
     "What conditions do enzymes in cells depend on?");
   Q("cul-invitro", "1.2.3", "core", "What does in vitro mean?",
@@ -445,19 +496,19 @@
     "In vitro describes work done outside a living organism, such as cells in culture. In vivo means inside a living organism.",
     "Is the work inside or outside a body?");
   Q("cul-animal", "1.2.3", "apply", "A company tests a new medicine on human liver organoids before testing it in animals. Which benefit does this give?",
-    ["It removes the need for any clinical trials in patients", "It can reduce animal use and gives results from human cells", "It shows the effect on every organ of the body at once", "It proves the medicine is safe for children and adults"], 1,
+    ["It proves that the medicine is safe for every patient", "It uses human cells and may reduce animal tests", "It means that no trial in people is needed", "It shows the effect on every organ at once"], 1,
     "Human-based models can reduce animal use and give results from human tissue. They do not replace testing in whole organisms and people.",
     "What can a human model show, and what can it not?");
   Q("cul-blood", "1.2.3", "apply", "A large organoid has dead cells in its centre. Which limitation of organoids explains this?",
-    ["Organoids contain no cells until they are transplanted into a patient", "Organoids often lack a blood supply to deliver oxygen and nutrients", "Organoids are too small to see, so dead cells go unnoticed", "Organoids are always made from animal cells that die early"], 1,
+    ["The medium cannot enter cells once they have specialised", "Organoids often have no blood supply", "The cells in the centre are the oldest, so they die first", "The cells in the centre are crushed by the cells around them"], 1,
     "Without blood vessels, oxygen and nutrients reach the centre only by diffusion, so central cells in a large organoid can die.",
     "How do oxygen and nutrients reach cells in a body?");
   Q("cul-stem", "1.2.3", "apply", "Why are stem cells used to grow organoids?",
-    ["They cannot divide, so the organoid stays small", "They can divide and differentiate into the cell types of the tissue", "They are already a complete organ, so no growth is needed", "They do not need a culture medium because they make their own nutrients"], 1,
+    ["They keep dividing without any growth factors", "They can divide and differentiate into the cell types of the tissue", "They are taken from that organ, so they are already specialised", "They cannot be rejected, because they have no antigens"], 1,
     "Stem cells can divide and differentiate, so they can produce and organise the different cell types of the modelled tissue.",
     "What two things can stem cells do?");
   Q("cul-immune", "1.2.3", "apply", "A vaccine response is studied in a lung organoid with no immune cells. Which conclusion is justified?",
-    ["The organoid shows the full immune response to the vaccine in the body","The organoid cannot show the immune response, because it lacks immune cells","Lungs have no role in immunity, so the organoid is irrelevant to vaccines","The vaccine is safe for all patients because the organoid was not harmed"], 1,
+    ["It shows how the whole body responds to the vaccine", "It cannot show how immune cells would respond", "It shows that the lungs play no part in immunity", "It shows that the vaccine is safe for all patients"], 1,
     "A model can only show what it contains. Without immune cells, the organoid cannot show the immune response.",
     "What does the organoid lack?");
 
@@ -472,7 +523,7 @@
   "type": "written",
   "level": "apply",
   "samAligned": false,
-  "stem": "A general wellbeing clinic and a sports team both record heart-rate responses during a standard activity. Suggest a useful purpose for each setting, and explain why the measurement alone does not determine one plan suitable for everyone.",
+  "stem": "A general wellbeing clinic and a sports team both record heart-rate responses during a standard activity. Outline a useful purpose for each setting, and explain why the measurement alone does not determine one plan suitable for everyone.",
   "markPoints": [
     "The clinic can use the response with other information to help plan suitable activity for wellbeing.",
     "The sports team can monitor training responses and discuss adjustments to training with the athlete and coach.",
@@ -512,10 +563,10 @@
 
   // 2.1.1 anatomy and physiology
   Q("ap-ecg", "2.1.1", "core", "An ECG records the electrical activity of the heart over time. What kind of information does it give?",
-    ["Physiological information about how the heart is working", "Anatomical information about the shape of the valves", "The exact position of the heart in the chest", "The number of chambers in the heart"], 0,
+    ["About how the heart is working", "About the shape and size of each heart valve", "About where the heart lies inside the chest", "About how narrow each coronary artery is"], 0,
     "An ECG measures electrical activity as the heart works, which is function. Shape and position are anatomy.", "Does the ECG measure a structure or an activity?");
   Q("ap-xray", "2.1.1", "core", "The X-ray shows a broken femur. Which statement is correct?",
-    ["It gives anatomical information about the bone's structure", "It measures how fast the bone is repairing", "It shows how much the muscles are contracting", "It measures the person's heart rate"], 0,
+    ["It gives anatomical information about the bone's structure", "It measures how fast the bone is repairing", "It shows how much the muscles are contracting", "It shows whether the nerves in the leg are working"], 0,
     "An X-ray image shows structure. Measuring a rate of repair or contraction would investigate function.", "Is an image of a bone about structure or function?");
   // A real radiograph (Radiopaedia, CC BY-NC-SA 3.0; the owner treats narajos.com as non-commercial, 20 December 2026).
   db.questions.find(q => q.id === "rx-ap-xray").figure = {
@@ -526,22 +577,22 @@
     site: "https://radiopaedia.org/", siteName: "Radiopaedia.org"
   };
   Q("ap-posture", "2.1.1", "apply", "A person's blood pressure is measured lying down and then standing. The readings differ. What should be recorded with each reading?",
-    ["The posture of the person at the time", "Only the higher of the two readings", "The colour of the cuff used", "Nothing, because blood pressure is constant"], 0,
+    ["The posture of the person at the time", "Only the higher of the two readings", "Only the mean of the two readings", "Only the first reading, as the second is an error"], 0,
     "Posture can change blood pressure, so it is part of the conditions that must be recorded for a reading to be interpreted.", "What differed between the two readings?");
   Q("ap-time", "2.1.1", "apply", "A study compares morning and evening body temperature in the same people. Why should every person be measured at the same two times?",
     ["Body temperature varies with time of day", "Thermometers read higher in the evening whatever the person's temperature", "The room is always warmer in the morning", "Temperature cannot change during a day"], 0,
     "Many physiological variables change through the day. Using the same times makes readings comparable.", "Is body temperature constant through the day?");
   Q("ap-hydration", "2.1.1", "apply", "An athlete's heart rate during a run is higher than usual on a hot day when they drank little. Which explanation is most likely?",
-    ["Dehydration and heat can raise heart rate", "Heart rate is fixed for each person", "The athlete's heart has become smaller", "The watch measured breathing rate instead"], 0,
+    ["Heat and lack of water can raise heart rate", "The athlete’s heart has shrunk during the run", "Hot weather lowers the amount of oxygen muscles need", "Drinking little raises the volume of blood"], 0,
     "Hydration and temperature affect physiology. Lower blood volume and heat can increase heart rate at the same workload.", "What was different on this day?");
   Q("ap-role", "2.1.1", "core", "A clinical physiologist carries out breathing tests for a patient with asthma. What is the purpose of these tests?",
-    ["To measure how well the lungs function", "To describe the shape of the ribs", "To prescribe surgery for the patient", "To count the number of alveoli"], 0,
+    ["To measure how well the lungs work", "To describe the shape of the ribs", "To decide which operation is needed", "To count the alveoli in each lung"], 0,
     "Clinical physiologists measure how body systems work, such as lung function, to help diagnosis and monitoring.", "Does the test look at structure or function?");
   Q("ap-ageing", "2.1.1", "apply", "Maximum heart rate tends to fall with age. Why should a physiologist consider age when interpreting a result?",
-    ["A value typical at one age may not be typical at another", "Older people cannot have their heart rate measured", "Age changes only anatomy, not how the body functions", "Heart rate is the same at every age in healthy people"], 0,
+    ["What is typical changes with age", "A low maximum heart rate always shows heart disease", "Age changes the structure of the body but not how it works", "Heart rate should be the same at every healthy age"], 0,
     "Physiological measurements change with ageing, so results are compared with values expected for that age.", "Does the expected value depend on age?");
   Q("ap-both", "2.1.1", "apply", "A scan shows a narrowed artery and a test shows reduced blood flow through it. Why are both useful?",
-    ["The scan shows structure and the test shows the effect on function", "Both show exactly the same information", "Only the scan is needed to diagnose a problem", "Only the flow test shows where the artery is"], 0,
+    ["One shows structure, and the other shows its effect", "The scan shows function, and the test shows structure", "They both show structure, so one checks the other", "The test shows where the artery is, and the scan its flow"], 0,
     "Anatomy and physiology together show what is changed and what effect it has.", "What does each test add?");
 
   // Original ordinary examination application; written responses use self-review.
@@ -585,16 +636,16 @@
 
   // 2.1.2 heart and circulation
   Q("hs-double", "2.1.2", "core", "Why is human circulation called a double circulation?",
-    ["Blood passes through the heart twice in each complete circuit", "Blood travels in two separate sets of vessels that never join", "The heart has two chambers only", "Blood is filtered twice, once in the lungs and once in the kidneys"], 0,
+    ["Blood passes through the heart twice in each complete circuit", "Blood travels in two separate sets of vessels that never join", "The two sides of the heart beat one after the other", "Blood is filtered twice, once in the lungs and once in the kidneys"], 0,
     "Blood goes heart → lungs → heart → body → heart, passing through the heart twice per circuit.", "How many times does blood pass through the heart in one circuit?");
   Q("hs-wall", "2.1.2", "core", "Why is the wall of the left ventricle thicker than the wall of the right ventricle?",
-    ["It pumps blood at higher pressure around the whole body", "It pumps blood only to the lungs", "It receives blood from the body", "It contains the valves of the heart"], 0,
+    ["It pumps blood at higher pressure around the whole body", "It pumps blood only to the lungs", "It receives blood from the body", "It pumps out a larger volume of blood with each beat"], 0,
     "The left ventricle generates higher pressure to push blood through the systemic circulation. The right pumps to the nearby lungs.", "Where does each ventricle send blood?");
   Q("hs-valves", "2.1.2", "core", "What is the role of the valves between the atria and ventricles?",
-    ["To prevent backflow of blood into the atria", "To pump blood into the arteries", "To mix oxygenated and deoxygenated blood", "To carry the electrical impulse"], 0,
+    ["To stop blood flowing back into the atria", "To pump blood into the arteries", "To mix blood from the two sides", "To start each heartbeat"], 0,
     "Atrioventricular valves close when the ventricles contract, which stops blood flowing back into the atria.", "Which direction must blood not flow?");
-  Q("hs-hole", "2.1.2", "apply", "A baby has a hole in the septum between the ventricles. What is the effect on blood leaving the left ventricle?",
-    ["It contains less oxygen, because some deoxygenated blood mixes with it", "It contains more oxygen, because blood from the lungs enters it twice", "It all goes straight to the lungs and none reaches the body", "It is unaffected because the two sides of the heart are separate"], 0,
+  Q("hs-hole", "2.1.2", "apply", "A baby has a hole in the septum between the ventricles. What happens to blood in the left ventricle?",
+    ["Some of it goes into the right side and back to the lungs", "It carries more oxygen, as blood goes through the lungs twice", "All of it goes to the lungs, and none reaches the body", "It is pumped at a higher pressure to the body"], 0,
     "Blood can pass through the hole, so oxygenated and deoxygenated blood mix and less oxygen reaches the body.", "What does the septum normally keep apart?");
   Q("hs-pulmonary", "2.1.2", "core", "Which vessel carries deoxygenated blood from the heart to the lungs?",
     ["Pulmonary artery", "Pulmonary vein", "Coronary artery", "Superior vena cava"], 0,
@@ -608,10 +659,10 @@
 
   // 2.1.3 investigations
   Q("inv-spiro", "2.1.3", "core", "Which investigation is most suitable for measuring the volume of air a person breathes out?",
-    ["Spirometry", "A DEXA scan", "An X-ray of the chest", "A blood glucose test"], 0,
+    ["Spirometry", "A DEXA scan", "An X-ray of the chest", "A peak flow test"], 0,
     "Spirometry measures volumes and flows of air during breathing. DEXA measures bone mineral density.", "Which test measures air volume?");
   Q("inv-dexa-why", "2.1.3", "core", "Why is a DEXA scan used when osteoporosis is suspected?",
-    ["It estimates bone mineral density", "It measures the strength of muscles", "It records the heart's electrical activity", "It counts blood cells"], 0,
+    ["It estimates bone mineral density", "It measures the strength of muscles", "It records the heart's electrical activity", "It shows how much cartilage is left in a joint"], 0,
     "Osteoporosis lowers bone mineral density, which a DEXA scan estimates.", "What property of bone changes in osteoporosis?");
   Q("inv-xray-osteo", "2.1.3", "apply", "Image 1 is an X-ray of the lower legs of a person with severe osteoporosis. Image 2 is an X-ray of a normal lower leg. Which difference in Image 1 fits low bone mineral density?",
     ["The bones look greyer and fainter, with thinner outer edges", "The bones look whiter and thicker, with solid outer edges", "The bones look exactly as white as the bones in Image 2", "The bones look the same, but the muscles look larger"], 0,
@@ -629,7 +680,7 @@
     RP("radiopaedia-normal-tibia-fibula-xray", 219, 521, "Image 2. A black and white X-ray of the lower part of one leg seen from the front, from the middle of the shin at the top to the ankle at the bottom, with a letter L at the lower right. The two bones look bright white with clear, solid outer edges.", "Image 2: Case courtesy of Ian Bickle", "https://radiopaedia.org/cases/normal-ap-tibia-fibula-radiograph", "Cropped to the lower leg; converted to WebP")
   ];
   Q("inv-ecg-choose", "2.1.3", "apply", "A patient reports an irregular heartbeat. Which investigation best matches the property to be measured?",
-    ["An ECG recording the heart's electrical activity", "A spirometry test", "A DEXA scan", "A urine test"], 0,
+    ["An ECG recording the heart's electrical activity", "A spirometry test", "A DEXA scan", "A blood pressure reading taken at the arm"], 0,
     "An irregular rhythm is an electrical property of the heart, so an ECG records it.", "Which property is affected?");
   Q("inv-limits", "2.1.3", "apply", "A single DEXA result shows low bone density. Which conclusion goes beyond the evidence?",
     ["The low density is the cause of the patient's back pain", "Bone mineral density is lower than typical", "Further assessment may be useful", "The scan estimated bone mineral density"], 0,
@@ -640,25 +691,25 @@
     ["A person can live with one working kidney","Kidneys regrow in the donor after removal","The donor's immune system is switched off","Kidneys carry no antigens on their cells"], 0,
     "One healthy kidney can carry out enough filtration, so a living person can donate the other.", "How many kidneys does a person need?");
   Q("tr-dialysis", "2.1.4", "core", "What does dialysis do for a person whose kidneys have failed?",
-    ["It removes wastes such as urea from the blood", "It replaces the kidney permanently", "It stops the immune system working", "It makes new kidney cells"], 0,
+    ["It removes wastes such as urea from the blood", "It replaces the kidney permanently", "It stops the immune system working", "It helps the kidneys to filter faster until they recover"], 0,
     "Dialysis removes wastes and excess water from the blood, carrying out part of the kidney's work.", "Which kidney job is taken over?");
   Q("tr-dialysis-limit", "2.1.4", "apply", "Why is a transplant often preferred to long-term dialysis?",
-    ["Dialysis needs regular long sessions and does not do every kidney function", "Dialysis has no risks at all and copies every function of the kidney", "Transplants never need immunosuppressant medicines to be taken afterwards", "Dialysis cures kidney failure so a transplant is no longer needed"], 0,
+    ["Dialysis takes many hours and does only some kidney jobs", "Dialysis has no risks, but it is not offered for long", "A transplant means no medicines are needed afterwards", "Dialysis cures the kidneys, so it is soon stopped"], 0,
     "Dialysis is time-consuming and replaces only some functions. A transplant can restore more function but needs immunosuppression.", "What are the burdens of dialysis?");
   Q("tr-shortage", "2.1.4", "apply", "Why are artificial hearts being developed even though heart transplants work?",
-    ["There are not enough donor hearts for everyone who needs one", "Donor hearts never cause rejection", "Artificial hearts have no risk of clotting", "Transplants are not possible for adults"], 0,
+    ["There are not enough donor hearts for everyone who needs one", "Donor hearts never cause rejection", "Artificial hearts have no risk of clotting", "Artificial hearts last longer than donor hearts"], 0,
     "Donor organs are scarce. Artificial devices can support patients while they wait, or when no organ is available.", "What limits the number of transplants?");
   Q("tr-own-cells", "2.1.4", "apply", "Why might tissue grown from a patient's own stem cells reduce rejection?",
-    ["Its cells carry the patient's own antigens", "Its cells have no antigens of any kind on their surface", "It contains cells that switch off the patient's immune response permanently", "It grows faster than donor tissue, so the immune system cannot respond in time"], 0,
+    ["They have the patient’s own antigens", "They grow too fast for the immune system to respond", "They have no antigens of any kind", "They switch off the patient’s immune system"], 0,
     "Cells derived from the patient carry their own antigens, so the immune system is less likely to recognise them as foreign.", "Whose antigens are on the cells?");
   Q("tr-liver", "2.1.4", "core", "Part of a liver can be donated by a living person. Why is this possible?",
     ["The liver can regenerate lost tissue", "The liver is made of one cell type, so any piece works the same", "The liver's functions are shared with the spleen, which takes over", "The liver cannot be rejected"], 0,
     "Liver tissue can regrow, so both the remaining and the transplanted part can increase in size.", "What can liver tissue do after damage?");
   Q("tr-cross", "2.1.4", "apply", "Before a transplant, the recipient's blood is mixed with donor cells to check for a reaction. What is this test checking?",
-    ["Whether the recipient already has antibodies against donor antigens", "Whether the donor organ is the right size for the recipient's body", "Whether the recipient has diabetes that would damage a new kidney", "Whether the donor organ is still alive after being transported"], 0,
+    ["Whether the patient has antibodies against the donor", "Whether the donor organ is the right size", "Whether the donor has antibodies against the patient", "Whether the donor organ is still alive"], 0,
     "A cross-match checks for existing antibodies that would attack donor cells and cause rapid rejection.", "What would react with donor cells?");
   Q("tr-valve-mech", "2.1.4", "apply", "A patient receives a mechanical heart valve. Why might they take anticoagulant medicine (a drug that reduces blood clotting) for life?",
-    ["Blood can clot on the artificial surface", "The valve contains donor antigens that trigger an immune attack", "The valve stops the heart beating", "Anticoagulants make the valve last longer by reducing wear"], 0,
+    ["Blood can clot on the artificial surface", "The valve contains donor antigens that trigger an immune attack", "The valve narrows an artery, so blood moves too fast", "Anticoagulants make the valve last longer by reducing wear"], 0,
     "Artificial surfaces can trigger clotting. Anticoagulants reduce the risk of clots forming on the valve.", "What risk do artificial surfaces bring?");
 
   // 2.2.1 organ systems
@@ -672,33 +723,33 @@
     ["Circulatory system", "Digestive system", "Respiratory system", "Musculoskeletal system"], 0,
     "Urea is carried in the blood plasma from the liver to the kidneys.", "How do substances travel between organs?");
   Q("os-exercise", "2.2.1", "apply", "During exercise, breathing rate and heart rate both increase. Why must both systems respond?",
-    ["More oxygen must enter the blood and be delivered to muscles", "The lungs pump extra blood straight to the working muscle cells", "The heart absorbs oxygen from the air into the blood", "Only the respiratory system supplies muscles"], 0,
+    ["More oxygen must be taken in and carried to muscles", "The lungs pump more blood straight to the muscles", "The heart takes more oxygen from the air", "The muscles need less oxygen but more blood"], 0,
     "The respiratory system loads oxygen into blood; the circulatory system delivers it. Both must increase for supply to rise.", "What does each system contribute?");
   Q("os-co2", "2.2.1", "apply", "Carbon dioxide made in muscle cells is removed from the body. Which systems are involved?",
-    ["Circulatory then respiratory", "Digestive then excretory", "Respiratory then digestive", "Nervous then endocrine"], 0,
+    ["Circulatory system, then respiratory system", "Nervous system, then endocrine system", "Digestive system, then excretory system", "Respiratory system, then digestive system"], 0,
     "Blood carries carbon dioxide to the lungs, where it diffuses into the alveoli and is breathed out.", "How does carbon dioxide reach the lungs?");
   Q("os-bone", "2.2.1", "core", "Which pair of organs forms part of the musculoskeletal system?",
     ["Bones and skeletal muscles", "Heart and arteries", "Kidneys and bladder", "Stomach and liver"], 0,
     "The musculoskeletal system includes bones, joints and skeletal muscles that support and move the body.", "Which system moves the body?");
   Q("os-kidney-water", "2.2.1", "core", "Which system regulates the water content of the blood?",
-    ["Renal (excretory) system", "Musculoskeletal system", "Respiratory system", "Digestive system only"], 0,
+    ["The renal system", "The digestive system", "The respiratory system", "The musculoskeletal system"], 0,
     "The kidneys regulate water and ions by changing how much is reabsorbed.", "Which organs make urine?");
   Q("os-failure", "2.2.1", "apply", "A person with heart failure develops swollen ankles and breathlessness. Why can one failing organ affect several systems?",
-    ["Systems depend on the circulation, so poor pumping affects the tissues and lungs", "Each system works independently, so the swelling has a separate cause", "The heart produces urine, so heart failure changes the fluid in the ankles", "The lungs pump the blood, so a failing heart stops the lungs working"], 0,
+    ["Other systems depend on the blood it pumps", "The lungs pump the blood, so they stop working too", "Each system works alone, so there must be two diseases", "The heart makes urine, so fluid builds up"], 0,
     "Reduced pumping means fluid builds up in tissues and lungs. Other systems depend on circulation working properly.", "Which system links the others?");
 
   // 2.2.2 exercise and cooperation
   Q("ex-stroke", "2.2.2", "core", "Cardiac output is stroke volume multiplied by heart rate. What happens to cardiac output if both increase during exercise?",
-    ["It increases", "It decreases", "It stays the same", "It falls to zero"], 0,
+    ["It increases", "It decreases", "It stays the same", "It increases only if stroke volume rises more than heart rate"], 0,
     "Both factors multiply together, so raising both increases the volume of blood pumped per minute.", "Multiply the two factors.");
   Q("ex-calc", "2.2.2", "apply", "Stroke volume is 70 cm³ and heart rate is 80 beats per minute. What is cardiac output?",
     ["5600 cm³ per minute", "150 cm³ per minute", "1.1 cm³ per minute", "560 cm³ per minute"], 0,
-    "Cardiac output = 70 × 80 = 5600 cm³ per minute.", "Multiply stroke volume by heart rate.");
+    "Cardiac output = stroke volume × heart rate = 70 × 80 = 5600 cm³ per minute.", "Multiply stroke volume by heart rate.");
   Q("ex-redistribute", "2.2.2", "apply", "During exercise, more blood flows to the muscles and less to the gut. Why?",
-    ["Muscles need more oxygen and glucose for respiration","The gut needs more oxygen during exercise","Blood cannot flow to the gut during exercise","Muscles produce their own oxygen during exercise"], 0,
+    ["The muscles need more oxygen and glucose", "The gut needs more oxygen during exercise", "Blood cannot reach the gut during exercise", "The gut stops using oxygen during exercise"], 0,
     "Blood is redirected to the tissues with the greatest demand, the working muscles.", "Which tissues have the highest demand?");
   Q("ex-recovery", "2.2.2", "apply", "Breathing stays fast for several minutes after exercise stops. Which explanation fits?",
-    ["Extra oxygen is needed to remove lactate and restore the muscles", "The lungs need time to stop pumping blood once exercise has ended", "Carbon dioxide is no longer produced", "The heart rate falls quickly, so breathing must stay high to compensate"], 0,
+    ["Extra oxygen is still needed, for example to remove lactate", "The lungs must keep pumping blood round the body", "The muscles have stopped making carbon dioxide", "The body needs less oxygen than it did at rest"], 0,
     "After intense exercise, extra oxygen is used to break down lactate and restore stores, so breathing remains raised.", "What built up during exercise?");
 
   // 2.2.3 ventilation and peak flow
@@ -706,10 +757,10 @@
     ["The fastest rate air can be breathed out", "The total volume of the lungs", "The oxygen content of blood", "The number of breaths per minute"], 0,
     "Peak flow is the maximum speed of air leaving the lungs in a forceful breath out.", "Is it a rate or a volume?");
   Q("pf-asthma", "2.2.3", "apply", "During an asthma attack, a person's peak flow falls. Which explanation fits?",
-    ["Narrowed airways reduce the rate air can leave", "The alveoli become larger", "The diaphragm stops working", "The blood carries less carbon dioxide"], 0,
+    ["Narrowed airways reduce the rate air can leave", "The alveoli become larger", "The breathing muscles relax, so air is pushed out weakly", "The blood carries less carbon dioxide"], 0,
     "Airway narrowing increases resistance, so air cannot be breathed out as fast.", "What happens to the airways in asthma?");
   Q("pf-best", "2.2.3", "apply", "Why is the best of three peak flow readings usually recorded?",
-    ["It reduces the effect of a poor attempt on the result", "Only the third reading is accurate", "Averaging is not allowed", "The first reading is always too high"], 0,
+    ["The highest shows the person’s best effort", "Only the third try can ever be accurate", "The mean would show the volume of air, not its speed", "The first try is always too high"], 0,
     "Peak flow depends on effort. Taking the best of several attempts reduces the effect of one weak blow.", "What can make one attempt low?");
   Q("pf-ventilation", "2.2.3", "apply", "Tidal volume is 0.5 dm³ and breathing rate is 12 breaths per minute. What is pulmonary ventilation?",
     ["6 dm³ per minute", "24 dm³ per minute", "0.04 dm³ per minute", "12.5 dm³ per minute"], 0,
@@ -718,7 +769,7 @@
   // ---------------------------------------------------------------- Area 3
   // 3.1.1 insulin and negative feedback
   Q("in-source", "3.1.1", "core", "Which cells release insulin when blood glucose rises?",
-    ["Beta cells in the pancreas", "Alpha cells in the pancreas", "Liver cells", "Red blood cells"], 0,
+    ["Beta cells in the pancreas", "Alpha cells in the pancreas", "Liver cells", "Cells that line the small intestine"], 0,
     "Beta cells in the islets of the pancreas detect raised glucose and release insulin.", "Which pancreatic cells make insulin?");
   Q("in-glucagon", "3.1.1", "core", "Blood glucose falls between meals. Which hormone is released to raise it?",
     ["Glucagon", "Insulin", "Adrenaline only after exercise", "Oestrogen"], 0,
@@ -744,10 +795,10 @@
     ["The body cannot make enough insulin", "Diet has no effect on blood glucose", "Insulin tablets are not available", "Injections cure the condition"], 0,
     "Without functioning beta cells, insulin must be replaced. Diet helps but cannot replace the missing hormone.", "What is missing in type 1?");
   Q("db-treat2", "3.1.2", "apply", "Why is type 2 diabetes often first managed with diet and exercise?",
-    ["These can improve the response to insulin and lower glucose", "These cause the pancreas to regrow beta cells", "Type 2 diabetes has no effect on glucose", "Exercise produces insulin in muscles"], 0,
+    ["They can help cells respond to insulin again", "They make the pancreas grow new beta cells", "They make the muscles produce insulin", "They stop glucose being absorbed at all"], 0,
     "Weight loss and activity can improve insulin sensitivity and lower blood glucose.", "What is impaired in type 2?");
   Q("db-urine", "3.1.2", "apply", "Why may glucose appear in the urine of a person with untreated diabetes?",
-    ["Blood glucose is so high that the kidneys cannot reabsorb all of it", "The kidneys start to make glucose and add it to the filtered fluid", "Insulin is broken down and excreted as glucose in the urine", "Glucose is never reabsorbed by the kidneys, even in healthy people"], 0,
+    ["There is too much for the kidneys to take back", "Insulin is broken down into glucose in the urine", "Healthy kidneys never take glucose back", "The kidneys start making glucose and adding it"], 0,
     "Normally all filtered glucose is reabsorbed. Very high blood glucose exceeds this capacity, so some stays in urine.", "What do kidney tubules normally do with glucose?");
   Q("db-hypo", "3.1.2", "apply", "A person with type 1 diabetes injects insulin but then exercises without eating. What risk increases?",
     ["Hypoglycaemia, as glucose falls too low", "Hyperglycaemia, as glucose rises too high", "Their beta cells recover", "Their insulin stops working"], 0,
@@ -758,24 +809,24 @@
     ["Receptor → sensory neurone → relay neurone → motor neurone → effector", "Effector → motor neurone → receptor → brain", "Receptor → motor neurone → sensory neurone → effector", "Brain → receptor → effector → relay neurone"], 0,
     "Information passes from receptor to sensory, relay and motor neurones, then to the effector.", "Start at the receptor.");
   Q("rf-fast", "3.2.1", "apply", "Why is a reflex faster than a response that involves conscious thought?",
-    ["Few synapses are involved and the conscious brain is bypassed", "Impulses travel faster in reflexes", "Reflexes use hormones", "Reflexes have no synapses"], 0,
+    ["Few synapses are involved and the conscious brain is bypassed", "Impulses travel faster in reflexes", "Impulses in a reflex do not enter the central nervous system", "Reflexes have no synapses"], 0,
     "A reflex arc passes through the spinal cord with few synapses, without waiting for conscious processing.", "What does a reflex not involve?");
   Q("rf-myelin", "3.2.1", "core", "What does the myelin sheath do?",
     ["Increases the speed of impulse conduction", "Releases neurotransmitter at the synapse", "Detects stimuli in the environment", "Stores glucose for use by the neurone"], 0,
     "Myelin insulates the axon, so impulses jump between gaps and travel faster.", "What does insulation change?");
   Q("rf-synapse", "3.2.1", "core", "How is a signal passed across a synapse?",
-    ["A neurotransmitter diffuses across the gap and binds receptors", "The electrical impulse jumps directly across", "A hormone is carried in blood", "The two neurones fuse together"], 0,
+    ["A neurotransmitter diffuses across the gap and binds receptors", "The electrical impulse jumps directly across", "A hormone is carried in blood", "Sodium ions carry the signal across the gap"], 0,
     "Neurotransmitter is released, diffuses across the gap and binds receptors on the next neurone.", "What crosses the gap?");
   Q("rf-damage", "3.2.1", "apply", "A person's sensory neurone from the hand is damaged. What happens when they touch a hot surface?",
-    ["The withdrawal reflex may not occur", "The hand moves faster", "Only the motor neurone stops working", "Pain is felt more strongly"], 0,
+    ["The withdrawal reflex may not occur", "The hand moves away, but no pain is felt", "Only the motor neurone stops working", "Pain is felt more strongly"], 0,
     "Without the sensory neurone, the impulse cannot reach the spinal cord, so the reflex response is lost.", "Which part carries the signal in?");
 
   // 3.2.2 brain and spinal cord
   Q("br-cord", "3.2.2", "core", "What is a role of the spinal cord?",
-    ["It carries impulses between the brain and body and coordinates some reflexes", "It releases hormones into the blood that control the pituitary gland", "It stores long-term memories and controls conscious thinking in the brain", "It pumps cerebrospinal fluid around the brain and the whole body"], 0,
+    ["It carries impulses between brain and body", "It releases the hormones that control the pituitary", "It stores memories and controls conscious thought", "It makes the insulin that controls blood glucose"], 0,
     "The spinal cord relays information between the brain and the body and is the centre for many reflexes.", "What runs between the brain and the body?");
   Q("br-cord-injury", "3.2.2", "apply", "A spinal cord injury in the neck stops impulses passing that point. Which effect is most likely?",
-    ["Loss of movement and sensation below the injury", "Loss of vision and of memory for recent events", "Loss of memory for events before the injury", "An increased heart rate with no other effect"], 0,
+    ["Loss of feeling and movement below the injury", "A faster heart rate, with no other effect", "Loss of sight and of recent memories", "Loss of movement above the injury only"], 0,
     "Signals cannot pass the damaged region, so control and sensation below it are affected.", "Which parts are below the injury?");
   Q("br-cerebrum-damage", "3.2.2", "apply", "A stroke damages part of the cerebrum. Which effect fits?",
     ["Difficulty with voluntary movement or speech", "Loss of automatic breathing control", "Loss of balance only", "Failure of the pituitary gland"], 0,
@@ -784,10 +835,10 @@
     ["Hypothalamus", "Medulla oblongata", "Pituitary gland", "Cerebellum"], 0,
     "The hypothalamus regulates body temperature as part of homeostasis.", "Which region regulates homeostasis?");
   Q("br-alcohol", "3.2.2", "apply", "Alcohol affects the cerebellum. Which effect would you expect?",
-    ["Poor coordination and balance", "Faster reflexes", "Higher breathing rate control", "Increased hormone release"], 0,
+    ["Poor coordination and balance", "Faster reflexes", "Slower breathing at rest", "Loss of recent memories"], 0,
     "The cerebellum coordinates movement and balance, so alcohol's effect on it causes unsteady movement.", "What does the cerebellum do?");
   Q("br-csf-cushion", "3.2.2", "core", "How does cerebrospinal fluid protect the brain?",
-    ["It cushions it against impact", "It forms a hard shell around it", "It carries impulses to muscles", "It digests damaged cells"], 0,
+    ["It cushions it against impact", "It forms a hard shell around it", "It carries impulses to muscles", "It brings red blood cells that carry oxygen"], 0,
     "CSF surrounds the brain and spinal cord and absorbs shocks.", "What does a fluid layer do in a knock?");
   Q("br-meningitis", "3.2.2", "apply", "Meningitis is inflammation of the meninges. Why is it serious?",
     ["The meninges surround and protect the brain and spinal cord", "The meninges carry impulses between the brain and the spinal cord", "The meninges are the part of the brain that controls breathing", "The meninges make hormones that control the pituitary gland"], 0,
@@ -801,10 +852,10 @@
     ["Seminiferous tubules of the testes", "The prostate gland", "The urethra", "The bladder"], 0,
     "Sperm are produced in the seminiferous tubules. They mature in the epididymis.", "Where in the testis are sperm made?");
   Q("ga-epididymis", "3.3.1", "core", "What happens to sperm in the epididymis?",
-    ["They mature and are stored", "They are produced by meiosis", "They fertilise the egg", "They are broken down"], 0,
+    ["They mature and are stored", "They are produced by meiosis", "They mix with fluid from the prostate", "They are broken down"], 0,
     "Sperm complete maturation and are stored in the epididymis before ejaculation.", "Is the epididymis for production or maturation?");
   Q("ga-acrosome", "3.3.1", "apply", "What is the role of the acrosome in a sperm cell?",
-    ["It releases enzymes that help the sperm penetrate the egg's outer layers", "It provides the energy for the tail to beat and move the sperm", "It contains the sperm's chromosomes and delivers them to the egg", "It moves the sperm forward by beating from side to side"], 0,
+    ["It has enzymes that help the sperm enter the egg", "It holds the sperm’s chromosomes", "It beats to move the sperm forward", "It releases energy for the tail"], 0,
     "The acrosome contains enzymes that digest a path through the layers around the egg.", "What must the sperm get through?");
   Q("ga-mito", "3.3.1", "apply", "Why does the middle section (midpiece) of a sperm contain many mitochondria?",
     ["To release energy for the tail to move", "To store the sperm's DNA in the midpiece", "To make enzymes for fertilisation", "To attach the sperm to the egg"], 0,
@@ -821,7 +872,7 @@
 
   // 3.3.2 reproductive hormones
   Q("hm-fsh", "3.3.2", "core", "What is the main role of FSH in the menstrual cycle?",
-    ["It stimulates a follicle to develop in the ovary", "It causes ovulation", "It maintains the uterine lining", "It stops menstruation permanently"], 0,
+    ["It stimulates a follicle to develop in the ovary", "It causes ovulation", "It maintains the uterine lining", "It makes the corpus luteum release progesterone"], 0,
     "FSH from the pituitary stimulates a follicle to mature and to produce oestrogen.", "What develops early in the cycle?");
   Q("hm-lh", "3.3.2", "core", "Which event is triggered by a surge in LH?",
     ["Ovulation", "Menstruation", "Follicle development starting", "Implantation"], 0,
@@ -830,13 +881,13 @@
     ["Stimulates it to thicken and repair", "Causes it to break down", "Releases the egg", "Stops it from forming"], 0,
     "Oestrogen stimulates growth and repair of the lining in the first half of the cycle.", "What happens to the lining after a period?");
   Q("hm-progesterone", "3.3.2", "core", "What is the role of progesterone after ovulation?",
-    ["To maintain the uterine lining", "To trigger ovulation", "To stimulate follicle development", "To make sperm"], 0,
+    ["To maintain the uterine lining", "To trigger ovulation", "To stimulate follicle development", "To make the lining break down"], 0,
     "Progesterone, released by the corpus luteum, maintains the thickened lining.", "What must stay in place for implantation?");
   Q("hm-fall", "3.3.2", "apply", "If no pregnancy occurs, progesterone falls. What follows?",
-    ["The uterine lining breaks down and menstruation occurs", "Ovulation occurs immediately and the lining thickens further", "The corpus luteum begins to make more progesterone", "FSH stops permanently"], 0,
+    ["The uterine lining breaks down and menstruation occurs", "Ovulation occurs immediately and the lining thickens further", "The corpus luteum begins to make more progesterone", "Oestrogen rises and keeps the lining in place"], 0,
     "Without progesterone, the lining is not maintained, so it is shed.", "What did progesterone maintain?");
-  Q("cell-endosym", "1.1.1", "apply", "Why can a mitochondrion be seen as a prokaryote living inside a eukaryotic cell?",
-    ["It has its own DNA and ribosomes, similar to those of bacteria", "It has a nucleus and linear chromosomes like the host cell", "It is surrounded by a single membrane and makes no ATP", "It is much larger than the cell that contains it"], 0,
+  Q("cell-endosym", "1.1.1", "apply", "Which evidence suggests that mitochondria were once prokaryotes?",
+    ["It has its own loop of DNA and its own ribosomes", "It has a nucleus and straight chromosomes, like a small cell", "It has one membrane and can live on its own outside the cell", "It has a cell wall of peptidoglycan, like many bacteria"], 0,
     "This is the endosymbiotic idea. A mitochondrion has its own DNA and ribosomes, which are like those of bacteria, and it divides inside the cell.", "Which features of a mitochondrion look like a bacterium?");
   Q("gen-monohybrid", "1.1.5", "apply", "Two parents are both carriers of a recessive allele (Ff). What is the probability that their child has the recessive condition?",
     ["1 in 4", "1 in 2", "3 in 4", "None, because both parents are unaffected"], 0,
@@ -845,16 +896,16 @@
     ["Four: AB, Ab, aB and ab", "Two: AB and ab", "Three: AB, Ab and ab", "Sixteen: every possible pairing"], 0,
     "The alleles of each gene separate into gametes independently (random assortment), so each gamete gets A or a and B or b. That gives four combinations.", "Each gamete gets one allele of each gene. List the combinations.");
   Q("asep-record", "4.1.4", "apply", "Which entry belongs in a health and safety record for aseptic technique?",
-    ["A risk, such as spilled culture, and the step that controls it", "The colour and shape of each colony on the plate", "The number of cells counted on each plate each day", "The final growth graph drawn from the results"], 0,
+    ["A risk, such as a spill, and how to control it", "The colour and shape of each colony", "The number of colonies on each plate", "A graph of the results"], 0,
     "A health and safety record lists risks and the steps that control them, such as disinfecting the bench or sealing used plates.", "A safety record is about hazards and how they are controlled, not results.");
   Q("hm-preg-period", "3.3.2", "apply", "Why does a woman who is pregnant not have a period?",
-    ["Progesterone stays high and keeps the uterine lining in place", "Progesterone falls, so the uterine lining stays in place", "FSH rises, so the uterine lining is no longer needed", "Oestrogen stops being made, so no lining builds up"], 0,
+    ["Progesterone stays high, so the lining stays", "Progesterone falls, so the lining stays", "FSH rises, so the lining is not needed", "Oestrogen stops, so no lining builds up"], 0,
     "While progesterone, with oestrogen, stays high, the lining is kept in place, so it is not shed.", "What happens to the lining when progesterone falls?");
   Q("hm-preg-feedback", "3.3.2", "apply", "In pregnancy, high oestrogen and progesterone stop FSH and LH being released. What does this prevent?",
     ["A new egg developing and being released", "The embryo implanting in the uterine lining", "The placenta forming around the embryo", "The corpus luteum forming after ovulation"], 0,
     "FSH helps follicles to develop and LH triggers ovulation. If both are held down, no new egg is released.", "Which hormones start follicle development and ovulation?");
   Q("hm-birth", "3.3.2", "apply", "Which change in hormone levels near the end of pregnancy helps to start labour?",
-    ["Oestrogen rises compared with progesterone, so the uterus muscle contracts more easily", "Progesterone rises compared with oestrogen, so the uterus muscle stays relaxed", "FSH rises sharply, so the uterus muscle starts to contract", "Testosterone rises in the mother, so the uterus muscle contracts"], 0,
+    ["Oestrogen rises compared with progesterone", "Testosterone rises and contracts the uterus", "Progesterone rises and contracts the uterus", "FSH rises and contracts the uterus"], 0,
     "Before birth the balance shifts towards oestrogen, which helps the uterus muscle to contract. Oxytocin, from the pituitary gland, then stimulates strong contractions.", "Which hormone keeps the uterus muscle relaxed in pregnancy, and what happens to the balance near birth?");
   Q("hm-pill", "3.3.2", "apply", "Combined contraceptive pills contain oestrogen and progesterone. How do they prevent pregnancy?",
     ["They inhibit FSH and LH release, so ovulation does not occur", "They kill sperm directly in the vagina before they reach the egg", "They block the oviduct so sperm cannot reach the egg", "They increase LH to cause many ovulations"], 0,
@@ -863,15 +914,15 @@
     ["An egg has been released", "Menstruation begins", "A new follicle starts to develop", "The corpus luteum disappears"], 0,
     "The LH surge triggers ovulation shortly after the peak.", "What does LH trigger?");
   Q("hm-ivf", "3.3.2", "apply", "In IVF, a woman is given FSH. Why?",
-    ["To stimulate several follicles to mature so eggs can be collected", "To prevent ovulation entirely so the lining can be prepared instead", "To make the sperm swim faster towards the egg", "To shed the uterine lining"], 0,
+    ["To stimulate several follicles to mature so eggs can be collected", "To prevent ovulation entirely so the lining can be prepared instead", "To make the eggs easier for sperm to enter", "To shed the uterine lining"], 0,
     "FSH stimulates follicle development, so more eggs are available for collection.", "What does FSH stimulate?");
 
   // 3.3.3 reproduction and ageing
   Q("ag-fsh-up", "3.3.3", "apply", "After menopause, FSH levels in the blood are high. Which explanation fits?",
-    ["Less oestrogen means less negative feedback on FSH release", "The ovaries make more FSH as the number of follicles falls", "The uterus releases FSH", "Oestrogen levels rise, which stimulates FSH release"], 0,
+    ["Less oestrogen means less negative feedback on FSH release", "The ovaries make more FSH as the number of follicles falls", "The pituitary gland grows larger with age", "Oestrogen levels rise, which stimulates FSH release"], 0,
     "Oestrogen normally inhibits FSH. With fewer active follicles, oestrogen falls and FSH rises.", "What normally inhibits FSH?");
   Q("ag-bone", "3.3.3", "apply", "Why are women after menopause at greater risk of osteoporosis?",
-    ["Lower oestrogen is linked to loss of bone density", "Higher oestrogen weakens bone after menopause", "Menopause stops calcium absorption completely", "Menstruation adds calcium to bone each month"], 0,
+    ["Less oestrogen means bone is lost faster", "Higher oestrogen weakens the bones", "No more calcium can be absorbed", "Periods no longer add calcium to bone"], 0,
     "Oestrogen helps maintain bone density, so lower levels are linked to increased bone loss.", "Which hormone falls?");
   Q("ag-eggs", "3.3.3", "core", "Why does female fertility decline with age?",
     ["The number and quality of eggs decrease", "Older women make too much oestrogen, which blocks ovulation", "The uterus can no longer hold an embryo in any woman over 35", "FSH is no longer made"], 0,
@@ -880,16 +931,16 @@
     ["It declines gradually, but sperm production continues", "It stops completely at a fixed age for every man", "It increases steadily with age as more sperm are made", "It is not affected at all by the age of the man"], 0,
     "Sperm production continues but quality and quantity may decline gradually.", "Is the change sudden or gradual?");
   Q("ag-psa", "3.3.3", "apply", "An older man has difficulty starting urination. Why should a clinician investigate further rather than assume benign enlargement?",
-    ["Other conditions can cause similar symptoms", "Benign enlargement never causes symptoms", "Urination is not affected by the prostate", "The symptom proves cancer"], 0,
+    ["Other conditions can cause the same symptom", "A large prostate never causes this symptom", "The prostate has no effect on urination", "This symptom shows that he has cancer"], 0,
     "Several causes can produce the same symptom, so evidence is needed before concluding.", "Can one symptom have several causes?");
   Q("ag-hrt-risk", "3.3.3", "apply", "Hormone therapy relieves hot flushes but can carry risks. What should a decision weigh up?",
-    ["Benefits for symptoms against risks for that individual", "Only the cost of treatment and the price of the patch", "Only the age at which the person's menopause started", "Only whether a friend has used the same treatment"], 0,
+    ["The benefits and risks for that person", "Only the cost of the treatment", "Only the age when the menopause started", "Only how severe the symptoms are"], 0,
     "Suitability depends on each person's benefits, risks and circumstances.", "Whose circumstances matter?");
   Q("ag-down", "3.3.3", "apply", "Why is screening for chromosomal conditions offered in pregnancy?",
     ["The risk of some chromosomal conditions rises with maternal age", "Every pregnancy has a chromosomal condition", "Screening prevents the condition", "Screening gives a definite diagnosis"], 0,
     "Screening estimates risk. A diagnostic test is needed to confirm.", "Does screening diagnose?");
   Q("ag-cycle", "3.3.3", "core", "Which change usually occurs in the years before periods stop?",
-    ["Menstrual cycles become irregular", "Cycles become exactly 28 days", "FSH stops being made", "Ovulation increases every month"], 0,
+    ["Periods become irregular", "Periods become lighter but stay regular", "FSH stops being made", "Eggs are released more often"], 0,
     "As follicle activity declines, hormone patterns change and cycles become irregular before they stop.", "What happens to hormone patterns?");
 
   // ---------------------------------------------------------------- Area 4
@@ -904,10 +955,10 @@
     ["Their thick peptidoglycan wall retains the crystal violet stain", "They have an outer membrane that holds the crystal violet stain", "They are smaller than Gram-negative cells, so the dye is held in more tightly", "They contain more DNA, which binds the purple dye"], 0,
     "A thick peptidoglycan layer keeps the crystal violet stain after decolourising.", "Which layer is thick in Gram-positive bacteria?");
   Q("bc-gram-neg", "4.1.1", "core", "Why do Gram-negative bacteria appear pink or red after Gram staining?",
-    ["Their thin wall loses crystal violet, so they take up the counterstain", "They are larger than Gram-positive bacteria, so the dye spreads out", "They lack a cell membrane, so the crystal violet leaks straight out", "They make a pink pigment that hides the purple dye after staining"], 0,
+    ["Their thin wall loses the purple dye", "Their large size spreads out the purple dye", "They have no cell membrane to hold the dye", "They make a pink pigment of their own"], 0,
     "A thin peptidoglycan layer and outer membrane mean crystal violet is washed out, so the counterstain shows.", "What happens at the decolourising step?");
   Q("bc-antibiotic", "4.1.1", "apply", "Penicillin interferes with building peptidoglycan. Why does it harm bacteria but not human cells?",
-    ["Human cells do not make peptidoglycan", "Human cells have thicker walls", "Penicillin cannot enter the body", "Human cells have no ribosomes"], 0,
+    ["Human cells have no peptidoglycan", "Human cells have thicker cell walls", "Penicillin cannot get into the body", "Human cells have no ribosomes"], 0,
     "The target is absent from human cells, so they are not affected in this way.", "Do human cells have peptidoglycan?");
   Q("bc-shapes", "4.1.1", "core", "Which term describes a rod-shaped bacterium?",
     ["Bacillus", "Coccus", "Spirillum", "Vibrio"], 0,
@@ -916,7 +967,7 @@
     ["Movement", "Protein synthesis", "Storing genes", "Making the cell wall"], 0,
     "A flagellum rotates to move the bacterium.", "What can a flagellum do?");
   Q("bc-gram-use", "4.1.1", "apply", "Why is Gram staining useful before choosing an antibiotic?",
-    ["Gram-positive and Gram-negative bacteria differ in which antibiotics work well", "Gram staining kills the bacteria so the patient needs no antibiotic", "It identifies the exact species and strain in every case", "It measures the number of bacteria in the sample, so the dose can be chosen"], 0,
+    ["The two groups respond to different antibiotics", "It counts the bacteria, to choose the dose", "It kills the bacteria in the sample", "It names the exact species in every case"], 0,
     "Wall structure affects which antibiotics can act, so the Gram result helps guide early treatment.", "Why might wall structure matter for a drug?");
 
   // Original ordinary examination application; written responses use self-review.
@@ -960,13 +1011,13 @@
 
   // 4.1.2 fungi
   Q("fg-yeast", "4.1.2", "core", "Yeast is a fungus. How does its body form differ from most moulds?",
-    ["Yeast is mostly single-celled, while moulds form hyphae", "Yeast forms large mycelia", "Yeast is a bacterium", "Yeast has no cell wall"], 0,
+    ["Yeast is mostly single-celled, while moulds form hyphae", "Yeast forms large mycelia", "Yeast cells have no nucleus, while mould cells do", "Yeast has no cell wall"], 0,
     "Yeasts are mainly unicellular. Moulds grow as hyphae forming a mycelium.", "Does yeast form filaments?");
   Q("fg-spores", "4.1.2", "core", "How do many fungi spread to new places?",
-    ["By releasing spores", "By flagella", "By photosynthesis", "By binary fission only"], 0,
+    ["By releasing spores", "By flagella", "By living in the blood of insects", "By binary fission only"], 0,
     "Fungi release spores that can be carried by air or water.", "What do fungi release?");
   Q("fg-aspergillus", "4.1.2", "apply", "Why is aspergillosis more likely in people with weakened immune systems?",
-    ["Inhaled spores are less effectively cleared", "Spores only grow in people with healthy immunity", "Aspergillus is a virus", "Weak immunity makes the spores more numerous in the air"], 0,
+    ["Inhaled spores are less effectively cleared", "Spores only grow in people with healthy immunity", "Antibiotics do not work in people with weak immunity", "Weak immunity makes the spores more numerous in the air"], 0,
     "Many people inhale spores without harm. A weakened immune system clears them less effectively.", "Who is exposed to spores?");
   Q("fg-candida", "4.1.2", "apply", "A course of broad-spectrum antibiotics can lead to oral thrush. Why?",
     ["Antibiotics reduce bacteria that normally compete with Candida", "Antibiotics contain sugars that Candida uses as its main food", "Antibiotics feed fungi directly, which makes the fungi multiply", "Candida is a bacterium, so the antibiotics should have killed it"], 0,
@@ -975,7 +1026,7 @@
     ["Human membranes use cholesterol rather than ergosterol", "Human cells have no membranes for the drugs to bind to", "Human cells have a cell wall that protects them from the drug", "Ergosterol is also in human membranes, but in smaller amounts"], 0,
     "A target that differs between fungal and human cells allows selective action.", "Do human cells use ergosterol?");
   Q("fg-athlete", "4.1.2", "apply", "Why is athlete's foot more common when feet stay warm and damp?",
-    ["These conditions favour fungal growth on the skin", "Dry skin feeds the fungus", "Cold kills the skin cells", "Dampness kills dermatophytes"], 0,
+    ["These conditions favour fungal growth on the skin", "Dry skin feeds the fungus", "Cold kills the skin cells", "Sweat contains the fungus that causes the disease"], 0,
     "Warmth and moisture help dermatophytes grow on the skin.", "What conditions do fungi grow well in?");
   Q("fg-eukaryote", "4.1.2", "apply", "Why is it harder to find drugs that kill fungi than drugs that kill bacteria, without harming human cells?",
     ["Fungi and humans are both eukaryotes with many similar cell structures", "Fungi have peptidoglycan walls that human cells also contain", "Fungi are smaller than viruses, so drugs cannot reach them", "Fungi lack ribosomes, so drugs that block ribosomes cannot work on them"], 0,
@@ -983,7 +1034,7 @@
 
   // 4.1.3 where bacteria are found
   Q("sm-skin", "4.1.3", "core", "Why are bacteria found on healthy skin?",
-    ["Skin provides surfaces and nutrients where many bacteria live without causing disease", "All skin bacteria cause infection, so healthy skin is kept sterile", "Bacteria are only found on injured skin, where they feed on the damaged cells", "Skin is sterile because its surface is too dry and acidic for any bacteria"], 0,
+    ["Many can live there without causing disease", "Bacteria only live on skin that is injured", "All skin bacteria cause infection", "Skin is too dry for any bacteria to live"], 0,
     "The skin has a normal community of microbes, most of which are harmless.", "Is the skin sterile?");
   Q("sm-colon", "4.1.3", "core", "Which part of the gut has the densest community of bacteria?",
     ["Colon", "Stomach", "Oesophagus", "Mouth only"], 0,
@@ -995,16 +1046,16 @@
     ["To check that the plates and method were not contaminated", "To grow more bacteria for the student to count later", "To speed up the growth of bacteria on the swabbed plates", "To identify the species of bacteria on the swabbed plates"], 0,
     "A control plate shows whether colonies could have come from the plates or handling rather than the sample.", "What would growth on the control show?");
   Q("sm-temp", "4.1.3", "apply", "Why are school cultures incubated at 25 °C rather than 37 °C?",
-    ["To reduce the chance of growing human pathogens", "Bacteria do not grow at 37 °C", "Agar melts at 37 °C", "To kill all bacteria"], 0,
+    ["To reduce the chance of growing human pathogens", "Bacteria do not grow at 37 °C", "Agar melts at 37 °C", "To stop any colonies from forming"], 0,
     "Many human pathogens grow best near body temperature, so a lower temperature reduces the risk.", "Which bacteria grow best at body temperature?");
   Q("sm-flame", "4.1.3", "core", "Why is an inoculating loop heated in a flame until red hot before use?",
-    ["To kill microorganisms on it", "To make it bend more easily", "To dry the surface of the agar", "To add nutrients to the loop"], 0,
+    ["To kill microorganisms on it", "To melt the agar so that bacteria stick to it", "To dry the surface of the agar", "To add nutrients to the loop"], 0,
     "Heating sterilises the loop so it does not carry unwanted microbes into the culture.", "What could be on the loop?");
   Q("sm-lid", "4.1.3", "core", "Why is the lid of a Petri dish taped but not sealed all round?",
-    ["To stop it being opened, while letting oxygen in and preventing anaerobic pathogens growing", "To keep all air out so that only anaerobic bacteria can grow on the agar", "To let bacteria escape from the agar so that their numbers do not become dangerous", "To make the plate lighter so that several plates can be stacked safely in the incubator"], 0,
+    ["To keep it shut but let oxygen in", "To let bacteria out so numbers stay low", "To stop the agar from drying out", "To keep all air out of the dish"], 0,
     "Partial taping prevents accidental opening and keeps conditions aerobic.", "Why does oxygen matter?");
   Q("sm-mucus", "4.1.3", "apply", "How do mucous membranes help limit infection by bacteria?",
-    ["Mucus traps microbes and epithelial cells form a barrier", "Mucus feeds the bacteria so they stay outside the body", "They are not linked to infection control in the body", "They release antibiotics that kill bacteria on contact"], 0,
+    ["Sticky mucus traps microbes", "Mucus releases antibiotics that kill microbes", "Mucus feeds microbes so they stay outside", "Mucus makes antibodies from dead microbes"], 0,
     "Mucus traps microbes and the epithelium forms a barrier, reducing entry into tissues.", "What does mucus do?");
 
   // 4.1.4 population growth
@@ -1018,24 +1069,24 @@
     ["Cells are making enzymes and adjusting before dividing", "All the bacteria are dying because of the new medium", "The nutrients have already run out and the cells have stopped dividing", "Waste has built up and is slowing the growth of the cells"], 0,
     "In the lag phase, bacteria prepare for growth by making enzymes and other molecules.", "What must happen before division?");
   Q("gr-decline", "4.1.4", "apply", "Why does a closed culture eventually enter a decline phase?",
-    ["Nutrients run out and toxic wastes build up", "The temperature of the culture keeps rising until it kills the cells", "Oxygen increases", "Cells divide faster"], 0,
+    ["Nutrients run out and toxic wastes build up", "The temperature of the culture keeps rising until it kills the cells", "The cells become too large to divide", "Phagocytes engulf the bacteria"], 0,
     "In a closed system, resources are used up and wastes accumulate, so death rate exceeds division.", "What happens to nutrients in a closed system?");
 
   // 4.1.5 viruses
   Q("vi-size", "4.1.5", "core", "Which microscope is usually needed to see the structure of a virus?",
-    ["An electron microscope", "A hand lens", "A light microscope at low power", "No microscope, they are visible"], 0,
+    ["An electron microscope", "A hand lens", "A light microscope at low power", "A light microscope with a stained sample"], 0,
     "Most viruses are too small to resolve with a light microscope.", "How small are most viruses?");
   Q("vi-antibiotic", "4.1.5", "apply", "Why are antibiotics not used to treat viral infections?",
     ["Viruses lack the bacterial structures that antibiotics target", "Viruses are larger than bacteria, so antibiotics cannot reach them", "Viruses have a cell wall that antibiotics cannot break down", "Viruses are too small for antibiotics to bind to"], 0,
     "Antibiotics target features such as bacterial walls and ribosomes, which viruses do not have.", "What do antibiotics act on?");
   Q("vi-host", "4.1.5", "core", "What does a virus need in order to make new virus particles?",
-    ["A suitable living host cell", "A culture medium with glucose only", "Sunlight", "Its own ribosomes"], 0,
+    ["A suitable living host cell", "A culture medium with glucose only", "Oxygen for its own respiration", "Its own ribosomes"], 0,
     "Viruses use the host cell's ribosomes and metabolism to make new particles.", "What does a virus lack?");
   Q("vi-spike", "4.1.5", "apply", "Antibodies bind to spike proteins on a virus. Why can this stop infection?",
     ["The virus can no longer attach to host cells","The genome of the virus is destroyed","Antibodies make the virus too large to enter the bloodstream","The antibodies take over the host cell's receptors"], 0,
     "Spikes help the virus attach to host cells. Blocking them prevents attachment and entry.", "What do spikes normally do?");
   Q("vi-release", "4.1.5", "apply", "New virus particles leave a host cell, and the cell is destroyed. What follows in the tissue?",
-    ["New particles can infect neighbouring cells", "The infection stops once one cell is destroyed", "The virus particles are broken down inside the neighbouring cells", "The host cell divides"], 0,
+    ["New particles can infect neighbouring cells", "The infection stops once one cell is destroyed", "The virus particles are broken down inside the neighbouring cells", "Nearby cells become immune, so the infection stops"], 0,
     "Released particles can reach and infect other cells, spreading the infection.", "Where do released particles go?");
   Q("vi-rna", "4.1.5", "core", "Which statement about viral genetic material is correct?",
     ["It can be DNA or RNA", "It is always DNA", "It is always protein", "Viruses have no genetic material"], 0,
@@ -1052,10 +1103,10 @@
     ["They ferment fibre that human enzymes cannot digest", "They make stomach acid to dissolve the fibre", "They absorb all glucose before the fibre reaches the colon", "They produce bile to break the fibre into fatty acids"], 0,
     "Human enzymes cannot break down much fibre, but gut bacteria ferment it.", "Can human enzymes digest fibre?");
   Q("mb-compete", "4.2", "apply", "How can a healthy gut microbiota protect against some pathogens?",
-    ["By competing for nutrients and space", "By producing antibodies", "By killing human cells", "By raising stomach pH"], 0,
+    ["By competing for nutrients and space", "By producing antibodies", "By making the wall of the gut thicker", "By raising stomach pH"], 0,
     "Established microbes occupy sites and use resources, leaving less for pathogens.", "What do microbes compete for?");
   Q("mb-cdiff", "4.2", "apply", "After antibiotics, some patients develop infection with Clostridioides difficile (a gut bacterium). Which explanation fits?",
-    ["Antibiotics reduced the normal microbiota that limited its growth", "Antibiotics produced the bacterium inside the gut of the patient", "The bacterium is a virus, so antibiotics make it spread", "The immune system increased and attacked the gut lining"], 0,
+    ["Fewer normal bacteria are left to limit it", "The antibiotic makes this bacterium in the gut", "The antibiotic changes normal bacteria into this one", "The antibiotic makes the immune system attack"], 0,
     "Disruption of the normal community can let resistant organisms grow.", "What do antibiotics do to gut bacteria?");
   Q("mb-claim", "4.2", "apply", "A study links a gut bacterium to better mood in mice. Which conclusion is justified?",
     ["An association was found in mice that needs testing in humans", "The bacterium is shown to cure depression in human patients", "Gut bacteria control all behaviour in mice and humans", "Mice and humans have identical gut microbiota, so the result applies"], 0,
@@ -1064,7 +1115,7 @@
     ["Controlled trials in people measuring health outcomes", "The number of bacteria in each bottle of the drink", "The packaging claims that the drink is natural and gentle on the stomach", "A single customer review on the company's website"], 0,
     "Health claims need controlled human trials with measured outcomes.", "What kind of study tests a claim?");
   Q("mb-vary", "4.2", "core", "Why does gut microbiota differ between people?",
-    ["Diet, environment, age and medicines affect it", "It is fixed at birth by the genes inherited from the parents", "It depends only on blood group", "It never changes after birth"], 0,
+    ["Diet, environment, age and medicines affect it", "It is fixed at birth by the genes inherited from the parents", "It changes only when a person takes antibiotics", "It never changes after birth"], 0,
     "Many factors shape the microbiota, so communities vary between people and over time.", "What affects which microbes live in the gut?");
 })();
 

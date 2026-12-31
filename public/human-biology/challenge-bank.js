@@ -23,7 +23,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "core",
       "stem": "A cell is producing large quantities of lipids for new membranes. Which organelle is especially involved?",
-      "options": ["Smooth endoplasmic reticulum","Rough endoplasmic reticulum","Free cytoplasmic ribosomes","Nuclear envelope pores"],
+      "options": ["Smooth endoplasmic reticulum","Rough endoplasmic reticulum","Golgi body, after ribosomes pass it proteins","Ribosomes that are free in the cytoplasm"],
       "correct": 0,
       "model": "Smooth endoplasmic reticulum",
       "explain": "Smooth ER synthesises lipids, including phospholipids, used to build membranes.",
@@ -129,7 +129,7 @@ window.KeystoneHumanChallenges={
       "correct": 3000,
       "tolerance": 0,
       "model": "×3000",
-      "explain": "36 mm = 36 000 µm; ⟦36 000|12⟧ = 3000.",
+      "explain": "Magnification = ⟦image size|actual size⟧. 36 mm = 36 000 µm. Magnification = ⟦36 000|12⟧ = 3000.",
       "misconception": "Convert image size and actual size to the same unit first.",
       "samAligned": true,
       "answerUnit": "×",
@@ -146,7 +146,7 @@ window.KeystoneHumanChallenges={
       "correct": 4,
       "tolerance": 0,
       "model": "4 µm",
-      "explain": "24 mm = 24 000 µm; actual size = ⟦24 000|6000⟧ = 4 µm.",
+      "explain": "Magnification = ⟦image size|actual size⟧, so actual size = ⟦image size|magnification⟧. 24 mm = 24 000 µm. Actual size = ⟦24 000|6000⟧ = 4 µm.",
       "misconception": "Do not multiply image size by magnification.",
       "samAligned": false,
       "answerUnit": "µm",
@@ -302,7 +302,7 @@ window.KeystoneHumanChallenges={
       "section": "1.2.3",
       "type": "written",
       "level": "stretch",
-      "stem": "A medicine appears effective in a miniature human liver organoid. Give TWO reasons this alone does not prove it is safe in patients.",
+      "stem": "A medicine appears effective in a miniature human liver organoid. Outline two reasons why this alone does not prove it is safe in patients.",
       "markPoints": [
         "An organoid lacks some physiological interactions of a whole body or other organs.",
         "Its metabolism, immune interactions, vascular supply or exposure may differ from a patient."
@@ -341,10 +341,10 @@ window.KeystoneHumanChallenges={
       "section": "1.2.3",
       "type": "single",
       "level": "apply",
-      "stem": "Why must a cultured cell model be tested further before use to predict patient outcomes?",
-      "options": ["It omits some whole-body physiology","Cultured cells respond to drugs in exactly the same way as the whole body","Cultured cells usually contain different DNA from the patient","Cultured cells take up drugs from the culture medium too slowly to respond"],
+      "stem": "Why must a drug tested on cultured cells be tested further before patients take it?",
+      "options": ["A dish of cells is not a whole body","Cultured cells have different genes from every person","Cultured cells are too few to show any effect","Cultured cells divide, but cells in the body do not"],
       "correct": 0,
-      "model": "It omits some whole-body physiology",
+      "model": "A dish of cells is not a whole body",
       "explain": "Cell models may miss the effects of other organs, circulation, and immune responses.",
       "misconception": "In vitro results can be useful without being conclusive.",
       "samAligned": false,
@@ -411,7 +411,7 @@ window.KeystoneHumanChallenges={
       "correct": 6.3,
       "tolerance": 0.02,
       "model": "6.3 L min⁻¹",
-      "explain": "Ventilation = 14 × 0.45 = 6.3 L min⁻¹.",
+      "explain": "Ventilation = breathing rate × tidal volume = 14 × 0.45 = 6.3 L min⁻¹.",
       "misconception": "Do not confuse minute ventilation with oxygen uptake.",
       "samAligned": true,
       "answerUnit": "L min⁻¹",
@@ -424,7 +424,7 @@ window.KeystoneHumanChallenges={
       "section": "2.1.3",
       "type": "written",
       "level": "apply",
-      "stem": "A child has a sizeable ventricular septal defect. Explain ONE possible physiological consequence.",
+      "stem": "A child has a sizeable ventricular septal defect. Explain one possible physiological consequence.",
       "markPoints": [
         "A left-to-right shunt may increase pulmonary blood flow and load.",
         "This can cause breathlessness, fatigue, or cardiac strain."
@@ -469,9 +469,9 @@ window.KeystoneHumanChallenges={
       "stem": "A patient obtains three valid peak-flow readings: 390, 430 and 410 L/min. Which value should usually be recorded?",
       "options": [
         "430 L/min",
-        "410 L/min",
-        "390 L/min",
-        "Mean = 410 L/min"
+        "410 L/min, the second largest",
+        "390 L/min, the first reading",
+        "1230 L/min, the three added"
       ],
       "correct": 0,
       "model": "430 L/min",
@@ -523,7 +523,7 @@ window.KeystoneHumanChallenges={
       "section": "2.2.3",
       "type": "written",
       "level": "apply",
-      "stem": "A doctor suspects an abnormal electrical rhythm in the heart. Explain why an ECG is an appropriate investigation.",
+      "stem": "A doctor suspects an abnormal electrical rhythm in the heart. Outline why an ECG is an appropriate investigation.",
       "markPoints": [
         "It records electrical potential changes associated with cardiac activity.",
         "An abnormal rhythm or timing pattern can be recognised from the trace."
@@ -658,9 +658,9 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "core",
       "stem": "Which change is central to type 1 diabetes?",
-      "options": ["Autoimmune destruction of pancreatic beta cells","Excess production of insulin by beta cells","Reduced response of liver cells to insulin","Overproduction of glucagon by alpha cells"],
+      "options": ["The immune system destroys beta cells","Beta cells release far too much insulin","Liver cells stop responding to insulin","Alpha cells release far too much glucagon"],
       "correct": 0,
-      "model": "Autoimmune destruction of beta cells",
+      "model": "The immune system destroys beta cells",
       "explain": "Loss of beta-cell function causes marked insulin deficiency.",
       "misconception": "Type 2 diabetes is not defined by autoimmune beta-cell destruction.",
       "samAligned": true,
@@ -690,7 +690,7 @@ window.KeystoneHumanChallenges={
       "section": "3.1.2",
       "type": "written",
       "level": "stretch",
-      "stem": "Give ONE advantage and ONE limitation of a closed-loop insulin delivery system for diabetes management.",
+      "stem": "Outline one advantage and one limitation of a closed-loop insulin delivery system for diabetes management.",
       "markPoints": [
         "Advantage: frequent sensor measurements can support timely insulin adjustments.",
         "Limitation: sensor delay/error, cannula issues or user input may still affect control."
@@ -1011,9 +1011,9 @@ window.KeystoneHumanChallenges={
       "stem": "What is the fungal mycelium?",
       "options": [
         "A network of hyphae",
-        "A bacterial chromosome",
-        "A viral protein shell",
-        "A kind of human connective tissue"
+        "A single thread of a fungus",
+        "A spore that grows into a fungus",
+        "The cell wall of a fungus"
       ],
       "correct": 0,
       "model": "A network of hyphae",
@@ -1070,7 +1070,7 @@ window.KeystoneHumanChallenges={
       "section": "4.2",
       "type": "written",
       "level": "stretch",
-      "stem": "A supplement advertises that it will permanently cure obesity by replacing intestinal bacteria. Explain TWO reasons to question that claim.",
+      "stem": "A supplement advertises that it will permanently cure obesity by replacing intestinal bacteria. Outline two reasons to question that claim.",
       "markPoints": [
         "Changes to the microbiota are complex, variable, and may not persist.",
         "Evidence for treating obesity is not sufficient for a guaranteed cure; safety and clinical trials matter."
@@ -1169,20 +1169,20 @@ window.KeystoneHumanChallenges={
       "section": "2.1",
       "type": "single",
       "level": "apply",
-      "stem": "A teaching laboratory compared existing records for two antibiotics against the same bacterial sample. Which conclusion follows from these fictional results?",
+      "stem": "A laboratory tested two antibiotics against the same bacteria. What can you conclude from these results?",
       "figure": null,
       "options": [
-        "B had the larger zone in this test. The difference alone does not rank clinical effectiveness.",
-        "B is clinically more effective because a 6 mm larger zone means a stronger treatment at that site.",
-        "The carrier result establishes that differences in diffusion played no role.",
-        "The zone sizes alone classify the sample as resistant to A and susceptible to B."
+        "On this plate, B stopped growth over a larger area than A.",
+        "B is better for patients, because its zone is 6 mm wider.",
+        "A and B move through agar at the same speed, because the solvent had no zone.",
+        "The bacteria are resistant to A, because A had the smaller zone."
       ],
       "correct": 0,
-      "model": "B had a larger measured zone under the test conditions. Clinical effectiveness and susceptibility need additional evidence.",
-      "explain": "The measured zones differ by 6 mm. Zone size can depend on diffusion and the conditions. Susceptibility interpretation uses criteria for the relevant organism, drug and test.",
-      "misconception": "An inhibition zone alone does not establish the best treatment for every patient.",
+      "model": "On this plate, B stopped growth over a larger area than A.",
+      "explain": "The zone shows how well the antibiotic stops growth on this plate. In a patient, the dose and the place of the infection also matter.",
+      "misconception": "A larger clear zone does not always mean a better treatment for a patient.",
       "samAligned": true,
-      "hintCue": "Separate what was measured on the plate from what would be needed to interpret the result.",
+      "hintCue": "What was measured on the plate? What was not measured?",
       "assessmentRevision": 1,
       "evidenceTable": {
         "caption": "Recorded clear-zone diameters",
@@ -1217,9 +1217,9 @@ window.KeystoneHumanChallenges={
       },
       "optionFeedback": [
         null,
-        "This measures inhibition in a test. Treatment effects also depend on whether suitable concentrations reach the site and other clinical factors.",
-        "The carrier result checks whether the carrier appeared to inhibit growth. Different substances can still diffuse differently.",
-        "A diameter needs a relevant validated interpretation criterion before it can support a susceptibility category."
+        "A test on an agar plate is not the same as treatment in a patient.",
+        "The solvent disc does not show how fast each antibiotic moves through agar.",
+        "A smaller zone is still a clear zone. A standard table is needed to decide on resistance."
       ],
       "independentFollowups": [
         "health-antibiotic-control-v2"
@@ -1232,25 +1232,25 @@ window.KeystoneHumanChallenges={
       "section": "2.1",
       "type": "single",
       "level": "apply",
-      "stem": "Why include a disc containing only solvent in an agar diffusion test?",
+      "stem": "Why does an agar plate test include a disc with only solvent and no antibiotic?",
       "options": [
-        "Estimate the contribution of the solvent to any clear zone",
-        "Estimate how much zone size varies across repeats",
-        "Estimate the effect of the antibiotic dose on zone size",
-        "Estimate the effect of the type of bacterium on zone size"
+        "To check if the solvent alone stops growth",
+        "To check if the results are repeatable",
+        "To check if a higher dose gives a larger zone",
+        "To check if other bacteria are also killed"
       ],
       "correct": 0,
-      "model": "To check for an effect of the solvent",
-      "explain": "A negative control can help attribute inhibition to the antibiotic rather than its carrier.",
-      "misconception": "Without a control, an observed effect may have an alternative explanation.",
+      "model": "To check if the solvent alone stops growth",
+      "explain": "The solvent disc is a control. If it has no clear zone, the antibiotic caused the zones on the other discs.",
+      "misconception": "Without a control, you cannot be sure what caused the clear zone.",
       "samAligned": true,
       "hintCue": "Ask whether the liquid used to deliver the drug could itself have an effect.",
       "assessmentRevision": 1,
       "optionFeedback": [
         null,
-        "Repeated readings estimate variation. A solvent-only comparison asks whether the carrier contributed to inhibition.",
-        "A concentration comparison needs results at different doses. The solvent-only result checks for an effect of the carrier.",
-        "A comparison between organisms needs data from both. The control isolates the effect of the carrier."
+        "Repeats on other plates would show this.",
+        "Discs with different doses would show this.",
+        "Tests on other bacteria would show this."
       ],
       "independentFollowups": [
         "health-antibiotic-control-v2"
@@ -1274,7 +1274,7 @@ window.KeystoneHumanChallenges={
       "correct": 0,
       "model": "Antigen-binding region",
       "explain": "The tips of the Y-shaped antibody contain variable regions that bind specific antigens.",
-      "misconception": "The stem is the Fc region, not the antigen-binding site.",
+      "misconception": "The stem of an antibody does not bind to the antigen.",
       "samAligned": true,
       "hintCue": "Identify the region that makes specific contact with an antigen rather than the constant stem.",
       "assessmentRevision": 1,
@@ -1381,12 +1381,11 @@ window.KeystoneHumanChallenges={
         "Role-based access, backups, audit trails and staff training can reduce these risks.",
         "A justified judgement weighs the benefits against the risks for this clinic and states conditions, such as a phased introduction with safeguards."
       ],
-      "model": "Electronic records could reduce delays and help clinicians share relevant results when patients move between services. However, training, cost, confidentiality and downtime are substantial practical issues. A phased rollout with access controls, secure backups, staff training and auditing may be justified if the clinic can sustain those safeguards; a different conclusion could be reasonable if supported.",
+      "model": "An electronic system would help the clinic in two main ways. Staff would see test results and histories from nearby hospitals faster, so care would be better joined up when a patient moves between services. Sharing one record would also mean fewer repeated tests and fewer mistakes when information is passed on.\n\nThere are limitations. The clinic would have to pay for the system and for training, and work could be slower while staff learn to use it. If cybersecurity is weak, a breach could reveal private information about patients. If the system stops working, staff may not be able to see a record when a patient needs treatment.\n\nI would recommend the system, but in stages and with safeguards. The main reason is that faster results improve care every day, while most of the risks can be reduced. Staff should see only the records they need, and the clinic should keep secure backups that can be used if the system fails.",
       "explain": "Strong evaluation weighs advantages against limitations, applies both to the scenario and reaches a supported judgement. There is no single mandatory conclusion.",
       "misconception": "'Digital is always better' is not an evaluation.",
       "samAligned": true,
       "marks": 9,
-      "levelsNote": "For OCR-style 9-mark DISCUSS practice, consider both sides in context, evaluate their relative importance and conclude with a reasoned judgement. This is not OCR's official mark scheme.",
       "hintCue": "Use the specific clinic context: access to results, training, security, continuity, and outages."
     },
     {
@@ -1405,12 +1404,11 @@ window.KeystoneHumanChallenges={
         "Psychological or social support may reduce anxiety about losing independence.",
         "A justified judgement favours a combination of approaches tailored to the person and reviewed as needs change."
       ],
-      "model": "Drug treatment may help some motor symptoms, although side effects and timing need individual consideration. Physiotherapy can support mobility and balance; occupational therapy can help daily activities, while psychological support may help anxiety. A tailored combination with regular review may protect independence better than assuming one intervention will address every need.",
+      "model": "Levodopa is changed into dopamine in the brain, so messages that control movement travel better. This may reduce the patient’s tremor and slow movement, which would make tasks such as writing and dressing easier. The benefit is not certain. It varies between patients, it can wear off between doses, and the medicine can have side effects.\n\nNon-drug therapies help in other ways. Physiotherapy uses exercise to support mobility and balance, so the patient can move more safely. Occupational therapy adapts daily tasks, for example with easy-grip cutlery, so that a tremor is less of a problem. This protects independence, which is the patient’s main worry. Counselling or a support group may also reduce the anxiety.\n\nA combination is likely to help most, because each treatment acts on a different problem. None of them cures Parkinson’s disease, so the plan should be reviewed as the patient’s needs change.",
       "explain": "Explain mechanisms or functions where relevant, link therapies to the patient's symptoms and compare benefits with limitations; there is no universal treatment sequence.",
       "misconception": "Do not equate supportive therapy with a lack of biological effect.",
       "samAligned": true,
       "marks": 6,
-      "levelsNote": "For OCR-style 6-mark ANALYSE practice, develop causal links between treatments, effects, benefits, and limitations in the given context. This is not OCR's official mark scheme.",
       "hintCue": "Compare how a medicine and a supportive intervention affect both motor signs and daily independence."
     },
     {
@@ -1421,25 +1419,25 @@ window.KeystoneHumanChallenges={
       "section": "3.2.2",
       "type": "single",
       "level": "core",
-      "stem": "Why can a vaccinated person mount a faster specific response on later exposure to the same antigen?",
+      "stem": "Why does a vaccinated person respond faster when the pathogen enters the body?",
       "options": [
-        "Antigen-specific memory cells can respond and multiply rapidly",
-        "The vaccine supplies antibodies that keep multiplying after vaccination",
-        "Antigen remains in the blood and directly neutralises the pathogen",
-        "Memory cells engulf matching pathogens before other cells respond"
+        "Memory cells recognise the antigen and divide quickly.",
+        "Antibodies from the vaccine divide in the blood.",
+        "The antigen stays in the blood and kills the pathogen.",
+        "Memory cells engulf the pathogen at once."
       ],
       "correct": 0,
-      "model": "Antigen-specific memory lymphocytes enable a faster response",
-      "explain": "Memory lymphocytes can support a more rapid specific response to the same antigen.",
-      "misconception": "Immunity is not always sterilising or lifelong.",
+      "model": "Memory cells recognise the antigen and divide quickly.",
+      "explain": "Memory cells stay in the body after a vaccine. They respond quickly when the same antigen returns.",
+      "misconception": "Immunity does not always last for life.",
       "samAligned": false,
       "hintCue": "Think about why later exposure can evoke a more rapid antibody response.",
       "assessmentRevision": 1,
       "optionFeedback": [
         null,
-        "Antibodies are proteins. They cannot divide. Activated lymphocytes can proliferate.",
-        "Antigen provides the target recognised during a response. It does not neutralise the pathogen.",
-        "Some phagocytes engulf material. Memory lymphocytes help organise a faster specific response."
+        "Antibodies are proteins. They cannot divide.",
+        "An antigen starts a response. It does not kill pathogens.",
+        "Phagocytes engulf pathogens. Memory cells divide and respond."
       ],
       "independentFollowups": [
         "health-immunisation-v2"
@@ -1494,14 +1492,14 @@ window.KeystoneHumanChallenges={
       "section": "2.1",
       "type": "single",
       "level": "apply",
-      "stem": "Which process most directly selects for existing antibiotic-resistant bacteria during antibiotic exposure?",
-      "options": ["Susceptible bacteria die while resistant variants survive and multiply","Each bacterium deliberately mutates its DNA until it becomes resistant","Resistant bacteria are produced by the antibiotic itself during treatment","The patient's body becomes resistant to the antibiotic, not the bacteria"],
+      "stem": "How does the use of an antibiotic increase the number of resistant bacteria?",
+      "options": ["Resistant bacteria survive and multiply.","Bacteria mutate on purpose to survive.","The antibiotic changes bacteria into resistant ones.","The patient’s body becomes resistant."],
       "correct": 0,
-      "model": "Selection of resistant variants",
-      "explain": "Antibiotic pressure favours bacteria carrying resistance determinants.",
-      "misconception": "Resistance arises by genetic change or acquisition; antibiotics do not create purposeful adaptive mutations.",
+      "model": "Resistant bacteria survive and multiply.",
+      "explain": "The antibiotic kills the other bacteria. The resistant ones survive and pass on their genes.",
+      "misconception": "Antibiotics do not make bacteria mutate. They kill the other bacteria, so the resistant ones increase.",
       "samAligned": false,
-      "hintCue": "Consider what happens to bacterial variants that were already less susceptible to the drug."
+      "hintCue": "Which bacteria are still alive after the antibiotic?"
     },
     {
       "id": "health-therapy-categories",
@@ -1582,17 +1580,17 @@ window.KeystoneHumanChallenges={
       "section": "5.2",
       "type": "single",
       "level": "apply",
-      "stem": "How could a bar chart's y-axis starting well above zero affect the visual interpretation of counts?",
+      "stem": "The y-axis of a bar chart starts well above zero. How can this mislead the reader?",
       "options": [
-        "It may make differences between counts appear much larger than they are",
-        "It makes the smallest count on the chart become equal to zero",
-        "It converts the original observed counts into percentages",
-        "It removes random variation from the values used for each bar"
+        "It can make a small difference look large.",
+        "It can make a large difference look small.",
+        "It changes the counts into percentages.",
+        "It makes the counts less accurate."
       ],
       "correct": 0,
-      "model": "A truncated y-axis can exaggerate the visual differences between counts.",
-      "explain": "The numerical values remain unchanged, but the displayed bar-height differences can be misleading.",
-      "misconception": "Bar charts representing counts are usually most interpretable when the vertical scale starts at zero.",
+      "model": "It can make a small difference look large.",
+      "explain": "When the axis does not start at zero, only the top of each bar is shown. Read the numbers on the axis.",
+      "misconception": "A bar chart of counts should usually start at zero.",
       "samAligned": false,
       "hintCue": "Compare the apparent height of the bars with the numerical difference between their values."
     },
@@ -1605,7 +1603,7 @@ window.KeystoneHumanChallenges={
       "level": "warmup",
       "warmup": true,
       "stem": "Which structure controls movement into and out of a human cell?",
-      "options": ["Cell-surface membrane","Nuclear envelope","Golgi apparatus","Cell wall"],
+      "options": ["Cell-surface membrane","Nuclear envelope around the nucleus","Golgi body in the cytoplasm","Cell wall on the outside"],
       "correct": 0,
       "model": "Cell-surface membrane",
       "explain": "Its lipid bilayer and proteins support selective exchange.",
@@ -1736,7 +1734,7 @@ window.KeystoneHumanChallenges={
       "correct": 0,
       "model": "Physiotherapy to maintain function",
       "explain": "Supportive treatment can improve symptoms and independence without necessarily removing the underlying disorder.",
-      "misconception": "Distinguish the defining function from related but different biological ideas.",
+      "misconception": "Supportive treatment is useful, even if it does not cure the disease.",
       "hints": [
         "Recall the main function before checking the options.",
         "Which option focuses primarily on daily function?"
@@ -1925,7 +1923,8 @@ window.KeystoneHumanChallenges={
       "section": "4.1.4",
       "type": "best",
       "level": "apply",
-      "stem": "Which interpretation of the stationary phase of a bacterial growth curve is most defensible?",
+      "stem": "On this bacterial growth curve, region C is the stationary phase. Which interpretation of this phase is most defensible?",
+      "figure": "growth",
       "options": [
         "Cell division may continue while the number of cells dying approximately balances new cells.",
         "Bacterial cells permanently stop dividing once the culture reaches stationary phase.",
@@ -1957,30 +1956,30 @@ window.KeystoneHumanChallenges={
       "section": "2.1",
       "type": "best",
       "level": "apply",
-      "stem": "Which clinical conclusion follows from a large zone of inhibition around an antibiotic disc?",
+      "stem": "There is a large clear zone around an antibiotic disc. What does this show about the antibiotic?",
       "options": [
-        "Growth was inhibited under test conditions; treating a patient needs more evidence.",
-        "The antibiotic will cure infections caused by other strains of that species.",
-        "The largest zone shows that the disc contains the greatest dose of drug.",
-        "The zone confirms the exact antibiotic dose needed for a patient."
+        "It stops the growth of these bacteria on the plate.",
+        "It will cure every patient who is infected with these bacteria.",
+        "The disc has a higher dose than the other discs.",
+        "The width of the zone gives the dose that a patient needs."
       ],
       "correct": 0,
       "reasons": [
-        "A zone is influenced by testing conditions and does not directly establish clinical effectiveness.",
-        "The agar and all human tissues maintain the same antibiotic concentration.",
-        "All strains of one bacterial species respond identically to the same drug.",
-        "A zone directly measures the safe dose of a drug in the patient's bloodstream."
+        "The body is not the same as an agar plate.",
+        "The antibiotic reaches the same concentration in every tissue.",
+        "All bacteria of one species respond in the same way.",
+        "The clear zone shows the dose in the patient’s blood."
       ],
       "reasonCorrect": 0,
-      "model": "An agar result supports a limited laboratory conclusion.",
-      "explain": "Drug distribution, safety, susceptibility and the clinical context also affect treatment.",
-      "misconception": "Do not infer guaranteed patient outcomes from a single agar result.",
+      "model": "It stops the growth of these bacteria on the plate.",
+      "explain": "A plate has no blood, organs or immune system. Doctors also need evidence from patients.",
+      "misconception": "A result on a plate does not show that a patient will get better.",
       "hints": [
         "Decide which explanation is scientifically accurate before looking at the reasons.",
         "What is actually measured on the agar plate?"
       ],
       "samAligned": false,
-      "hintCue": "What can you conclude about microbial growth on agar, and what remains unknown about a patient?"
+      "hintCue": "Where did this test take place?"
     },
     {
       "id": "best-f171-screening",
@@ -1989,30 +1988,30 @@ window.KeystoneHumanChallenges={
       "section": "4.2.1",
       "type": "best",
       "level": "apply",
-      "stem": "Which interpretation of a positive screening result is justified?",
+      "stem": "What does a positive screening result mean?",
       "options": [
-        "The result may require diagnostic confirmation because false positives can occur.",
-        "A positive screen definitively establishes disease regardless of prevalence.",
-        "A positive screening result has little value until symptoms develop.",
-        "A positive screening result is proof that treatment should start immediately."
+        "The person may have the disease, so another test is needed.",
+        "The person has the disease, so treatment should start today.",
+        "The person is healthy, because they have no symptoms.",
+        "The result means nothing until symptoms start."
       ],
       "correct": 0,
       "reasons": [
-        "Predictive value depends partly on test sensitivity, specificity, and condition prevalence.",
-        "All screening tests have complete specificity.",
-        "A screening result is always the same as a definitive diagnosis.",
-        "Screening identifies all affected people without any diagnostic uncertainty."
+        "A screening test can give a false positive.",
+        "A screening test is always correct.",
+        "Screening and diagnosis are the same.",
+        "A disease always has symptoms when it starts."
       ],
       "reasonCorrect": 0,
-      "model": "Screening is distinct from confirming a diagnosis.",
-      "explain": "Even useful screening tests can produce false-positive results.",
-      "misconception": "A test's positive predictive value depends on context.",
+      "model": "The person may have the disease, so another test is needed.",
+      "explain": "A screening test can give a false positive. A diagnostic test confirms the result.",
+      "misconception": "A positive screening result is not a diagnosis.",
       "hints": [
         "Decide which explanation is scientifically accurate before looking at the reasons.",
         "What would happen if a test occasionally misclassified a healthy patient?"
       ],
       "samAligned": false,
-      "hintCue": "Screening performance and how common a disease is both affect what a positive result means."
+      "hintCue": "Is a screening test always correct?"
     },
     {
       "id": "error-f170-sphase",
@@ -2022,15 +2021,15 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "subtype": "error",
       "level": "apply",
-      "stem": "A pupil writes: ‘Mitosis is the stage of the cell cycle when DNA is copied.’ Which correction is appropriate?",
+      "stem": "A student writes that DNA is copied during mitosis. Which correction is right?",
       "options": [
-        "DNA replication takes place during S phase of interphase.",
-        "DNA replication normally takes place during metaphase.",
-        "DNA replication is the same event as cytokinesis.",
-        "DNA replication normally takes place after telophase."
+        "DNA is copied during S phase of interphase",
+        "DNA is copied during metaphase of mitosis",
+        "DNA is copied during anaphase of mitosis",
+        "DNA is copied during cytokinesis"
       ],
       "correct": 0,
-      "model": "DNA replicates in S phase of interphase.",
+      "model": "DNA is copied during S phase of interphase",
       "explain": "Mitosis divides a nucleus and is not the DNA synthesis phase.",
       "misconception": "Interphase contains several phases; S phase is the precise answer.",
       "hints": [

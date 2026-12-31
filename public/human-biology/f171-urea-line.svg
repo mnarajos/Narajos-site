@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="310" viewBox="0 0 330 310" role="img" aria-labelledby="title desc">
+<title id="title">Blood urea in the days after dialysis</title>
+<desc id="desc">Graph of blood urea in millimoles per litre against time in days since dialysis. Seven crosses lie close to a straight line. The line meets the vertical axis at 8 and rises to 23 at 3 days. Example data.</desc>
+<rect width="330" height="310" rx="12" fill="#fff"/>
+<g font-family="system-ui,sans-serif" font-size="14" fill="#111">
+<text x="51" y="261.0" text-anchor="end">0</text>
+<path d="M58 238.2H316" stroke="#e8eef0" stroke-width="1"/>
+<path d="M58 220.3H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="51" y="225.3" text-anchor="end">4</text>
+<path d="M58 202.5H316" stroke="#e8eef0" stroke-width="1"/>
+<path d="M58 184.7H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="51" y="189.7" text-anchor="end">8</text>
+<path d="M58 166.8H316" stroke="#e8eef0" stroke-width="1"/>
+<path d="M58 149.0H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="51" y="154.0" text-anchor="end">12</text>
+<path d="M58 131.2H316" stroke="#e8eef0" stroke-width="1"/>
+<path d="M58 113.3H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="51" y="118.3" text-anchor="end">16</text>
+<path d="M58 95.5H316" stroke="#e8eef0" stroke-width="1"/>
+<path d="M58 77.7H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="51" y="82.7" text-anchor="end">20</text>
+<path d="M58 59.8H316" stroke="#e8eef0" stroke-width="1"/>
+<path d="M58 42.0H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="51" y="47.0" text-anchor="end">24</text>
+<path d="M58.0 256v5" stroke="#111" stroke-width="1.4"/><text x="58.0" y="276" text-anchor="middle">0</text>
+<path d="M101.0 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M101.0 256v5" stroke="#111" stroke-width="1.4"/><text x="101.0" y="276" text-anchor="middle">0.5</text>
+<path d="M144.0 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M144.0 256v5" stroke="#111" stroke-width="1.4"/><text x="144.0" y="276" text-anchor="middle">1</text>
+<path d="M187.0 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M187.0 256v5" stroke="#111" stroke-width="1.4"/><text x="187.0" y="276" text-anchor="middle">1.5</text>
+<path d="M230.0 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M230.0 256v5" stroke="#111" stroke-width="1.4"/><text x="230.0" y="276" text-anchor="middle">2</text>
+<path d="M273.0 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M273.0 256v5" stroke="#111" stroke-width="1.4"/><text x="273.0" y="276" text-anchor="middle">2.5</text>
+<path d="M316.0 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M316.0 256v5" stroke="#111" stroke-width="1.4"/><text x="316.0" y="276" text-anchor="middle">3</text>
+<path d="M58 38V256H316" fill="none" stroke="#111" stroke-width="1.5"/>
+<text x="10" y="21">Blood urea (mmol/L)</text><text x="187.0" y="298" text-anchor="middle">Time since dialysis (days)</text>
+<path d="M58.0 184.7L316.0 50.9" stroke="#156d66" stroke-width="2.2"/>
+<path d="M53.5 177.5l9 9m0 -9l-9 9" stroke="#111" stroke-width="1.6"/>
+<path d="M96.5 161.4l9 9m0 -9l-9 9" stroke="#111" stroke-width="1.6"/>
+<path d="M139.5 132.0l9 9m0 -9l-9 9" stroke="#111" stroke-width="1.6"/>
+<path d="M182.5 116.0l9 9m0 -9l-9 9" stroke="#111" stroke-width="1.6"/>
+<path d="M225.5 87.4l9 9m0 -9l-9 9" stroke="#111" stroke-width="1.6"/>
+<path d="M268.5 72.3l9 9m0 -9l-9 9" stroke="#111" stroke-width="1.6"/>
+<path d="M311.5 44.6l9 9m0 -9l-9 9" stroke="#111" stroke-width="1.6"/>
+</g></svg>

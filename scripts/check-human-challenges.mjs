@@ -15,6 +15,7 @@ const window={addEventListener(name,fn){events[name]=fn;},scrollTo(){}};
 const store={get length(){return data.size;},key(i){return [...data.keys()][i]||null;},getItem(k){return data.get(k)||null;},setItem(k,v){data.set(k,String(v));},removeItem(k){data.delete(k);}};
 const c=vm.createContext({window,document,location,localStorage:store,Date,Math,console,setTimeout:fn=>fn()});
 function load(p){vm.runInContext(read(p),c,{filename:p});}
+load("assets/option-order.js");
 load("assets/science-answer.js");
 load("assets/spaced-review.js");
 load("assets/learning-feedback.js");
@@ -33,6 +34,19 @@ load("human-biology/lesson-sets-f171.js");
 load("human-biology/lesson-sets-nea.js");
 load("human-biology/photo-questions.js");
 load("human-biology/exam-precision-questions.js");
+load("human-biology/examined-points-revise.js");
+load("human-biology/lesson-points-revise.js");
+load("human-biology/f170-lesson-revise.js");
+load("human-biology/f171-lesson-revise.js");
+load("human-biology/maths-skills-revise.js");
+load("human-biology/fuller-revise-1.js");
+load("human-biology/fuller-revise-2.js");
+load("human-biology/lesson-challenges-1.js");
+load("human-biology/lesson-challenges-2.js");
+load("human-biology/fuller-revise-3.js");
+load("human-biology/fuller-revise-4.js");
+load("human-biology/fuller-revise-5.js");
+load("human-biology/fuller-revise-6.js");
 load("human-biology/revise-extra-f170.js");
 load("human-biology/question-families.js");
 load("human-biology/progressions.js");
@@ -40,6 +54,12 @@ load("human-biology/challenge-variety.js");
 load("human-biology/challenge-variety-2.js");
 load("human-biology/challenge-variety-3.js");
 load("human-biology/exam-unit-depth.js");
+load("human-biology/f171-long-answers.js");
+load("human-biology/f170-short-answers.js");
+load("human-biology/f171-short-answers.js");
+load("human-biology/state-outline-short-answers.js");
+load("human-biology/f170-lesson-links.js");
+load("human-biology/f171-lesson-links.js");
 load("human-biology/mark-notes.js");
 load("human-biology/option-feedback.js");
 load("human-biology/scaffolds-f170-f171.js");
@@ -95,12 +115,37 @@ for(const unit of ["f170","f171","f172","f173","f174","f175","f176","f177"]){
   assert(main.innerHTML.includes('href="#'+topic+'"')&&main.innerHTML.includes("Return to lesson"));
   assert(state.queue.every(id=>{
    const q=db.questions.find(q=>q.id===id);
-   return q&&q.unit===unit&&(scope.startsWith("a")?q.area===+scope.slice(1):q.id===scope||q.section===scope);
+   return q&&q.unit===unit&&(/^lesson-.+-revise$/.test(scope)?q.catchup===scope.slice(7,-7)&&q.level!=="stretch":scope.startsWith("a")?q.area===+scope.slice(1):q.id===scope||q.section===scope||q.catchup?.startsWith(scope+"."));
   }),topic);
   app.pause();app.route(href,h=>{main.innerHTML=h;});
   assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-topic-"+unit+"/"+scope)).queue,state.queue);
   app.discard();
  }
+}
+/* F171: a topic page lists lessons in the order of the specification, so no heading is repeated. Older questions open the lesson that teaches them. */
+{
+ const parts=id=>(/^\d+(?:\.\d+)*/.exec(id)||["0"])[0].split(".").map(Number);
+ const inOrder=(a,b)=>{for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]??-1)-(b[i]??-1);if(d)return d<0;}return true;};
+ for(const area of ["a1","a2","a3","a4","a5"]){
+  const ids=companion.lessonSequence("f171").filter(item=>item.area===area).map(item=>item.id);
+  assert.equal(ids[0],area,"The topic overview comes first: "+area);
+  for(let i=2;i<ids.length;i++)assert(inOrder(parts(ids[i-1]),parts(ids[i])),"Lessons out of specification order: "+ids[i-1]+", "+ids[i]);
+ }
+ // Every applied F170 and F171 lesson (2.1.3.arteries, 4.1.ranges …) has at least four Revise questions of its own and opens them.
+ for(const unit of ["f170","f171"])for(const item of companion.lessonSequence(unit))if(/^\d+(?:\.\d+)*\.[a-z]/.test(item.id)){
+  assert(db.questions.filter(q=>q.unit===unit&&q.catchup===item.id&&q.level!=="stretch").length>=4,"Fewer than four Revise questions of its own: "+unit+"/"+item.id);
+  assert.equal(companion.topicPracticeScope(unit,item.id),"lesson-"+item.id+"-revise",unit+"/"+item.id+" opens its own Revise set");
+ }
+ // The Revise set of a main lesson has no Challenge questions.
+ for(const unit of ["f170","f171"])for(const item of companion.lessonSequence(unit))if(/^\d+(?:\.\d+)+$/.test(item.id)){
+  const scope=companion.topicPracticeScope(unit,item.id);if(!/^\d/.test(scope||""))continue;
+  app.route("challenge/"+unit+"/"+scope+"?from=catchup/"+unit+"/"+item.id,h=>{main.innerHTML=h;});
+  const queue=JSON.parse(data.get("narajos-human-challenge-v2-session-topic-"+unit+"/"+scope)).queue;
+  assert(queue.length>=8&&queue.every(id=>db.questions.find(q=>q.id===id).level!=="stretch"),unit+"/"+item.id+": Revise has no Challenge questions");app.discard();
+ }
+ for(const [lesson,ids] of Object.entries(db.f170LessonLinks))for(const id of ids)assert(db.questions.some(q=>q.id===id&&q.unit==="f170"&&q.catchup===lesson&&q.level!=="stretch"),"Check f170-lesson-links.js: "+lesson+" / "+id);
+ assert(db.questions.some(q=>q.unit==="f171"&&q.level==="stretch"&&(q.catchup||q.section)==="1.2.1"),"1.2.1 keeps a Challenge");
+ for(const [lesson,ids] of Object.entries(db.f171LessonLinks))for(const id of ids)assert(db.questions.some(q=>q.id===id&&q.catchup),"Unknown question in f171-lesson-links.js: "+lesson+" / "+id);
 }
 const baselineIds=JSON.parse(readFileSync(new URL("./fixtures/human-question-baseline.json",import.meta.url),"utf8"));
 const loadedIds=new Set(db.questions.map(q=>q.id));
@@ -131,6 +176,8 @@ for(const section of map){
 for(const section of ["3.1","3.2.1","3.2.2"]){
  assert(db.questions.filter(q=>q.unit==="f171"&&q.section===section).length>=3,"F171 immunology topic needs several question checks: "+section);
 }
+// The page address only opens ids made of these characters.
+for(const q of db.questions)assert.match(q.id,/^[A-Za-z0-9.-]+$/,q.id+": id cannot be opened by direct link");
 for(const q of db.questions){
  assert(!ids.has(q.id),"Duplicate question ID: "+q.id);ids.add(q.id);
  assert(validUnits.has(q.unit),"Missing/incorrect unit: "+q.id);
@@ -141,6 +188,10 @@ for(const q of db.questions){
  if(q.type==="best"){
   const choices=q.classification?3:4;
   assert(q.options.length===choices&&q.reasons.length===choices&&q.correct>=0&&q.correct<q.options.length&&q.reasonCorrect>=0&&q.reasonCorrect<q.reasons.length,"Two-stage reasoning needs a valid answer in both steps: "+q.id);
+ }
+ for(const start of (db.reviewedFeedback||{})[q.id]||[]){
+  const hits=q.options.flatMap((o,i)=>o.startsWith(start)?[i]:[]);
+  assert(hits.length===1&&hits[0]!==q.correct&&q.optionFeedback[hits[0]],q.id+' reviewed feedback entry "'+start+'" must match one wrong option that has feedback. If you reworded the option, reread its feedback and update the entry in option-feedback.js.');
  }
  if(q.warmup)assert(q.level==="warmup"&&q.type==="single","Warm-up should be a low-load single-answer question");
  if((q.type==="single"||q.type==="diagram")&&Array.isArray(q.options)){
@@ -160,6 +211,8 @@ for(const q of db.questions){
  if(q.numberFeedback){
   assert.equal(q.type,"number",q.id);
   for(const [value,message] of q.numberFeedback)assert(Number.isFinite(value)&&value!==q.correct&&message,q.id);
+  // Feedback shown before Help must not contain the answer.
+  for(const i of q.safeNumberFeedback||[])assert(q.numberFeedback[i]&&!q.numberFeedback[i][1].replace(/,/g,"").split(/[^\d.]+/).map(t=>t.replace(/\.$/,"")).includes(String(q.correct)),q.id+" shows the answer in early feedback "+i);
  }
  if(q.comparison){
   assert(q.caseTitle&&q.comparison.order.includes("model")&&q.comparison.order.includes("partial"),q.id);
@@ -171,6 +224,16 @@ for(const q of db.questions){
  if(q.type==="sort")assert(q.groups.length>=2&&q.rows.length>=4&&q.rows.every(r=>Number.isInteger(r[1])&&r[1]>=0&&r[1]<q.groups.length),"Invalid sort: "+q.id);
  if(q.type==="order")assert(q.items.length>=3,"Too short sequence: "+q.id);
  if(q.type==="written")assert(q.markPoints.length>=2,"Unscaffolded written response: "+q.id);
+ // OCR's exam command words all come from the list in Appendix B of the specification (31 December 2026).
+ if(q.type==="written"&&["f170","f171"].includes(q.unit)){
+  assert(/\b(analyse|annotate|calculate|choose|compare|complete|describe|discuss|draw|explain|give examples|identify|label|outline|state)\b/i.test(q.stem),"Use a command word from OCR's list: "+q.id);
+  assert(!/(^|[.?!:]\s+|\s(and|then)\s)(suggest|evaluate|predict|justify|define|name|give)\b(?! your answer)/i.test(q.stem.replace(/\s*\n+\s*/g,". ")),"This command word is not on OCR's list: "+q.id);
+ }
+ // F172 to F175 are assessed by assignment, so they use the assignment list in the same appendix.
+ if(q.type==="written"&&["f172","f173","f174","f175"].includes(q.unit)){
+  assert(/\b(adapt|analyse|assess|calculate|classify|compare|conclude|describe|discuss|evaluate|examine|explain|interpret|investigate|justify|research|summarise)\b/i.test(q.stem),"Use a command word from OCR's assignment list: "+q.id);
+  assert(!/(^|[.?!:]\s+|\s(and|then)\s)(suggest|predict|define|name|state|outline|identify)\b/i.test(q.stem.replace(/\s*\n+\s*/g,". ")),"This command word is not on OCR's assignment list: "+q.id);
+ }
  if(q.marks)assert(q.type==="written"&&(q.marks===6||q.marks===9),"Unexpected extended-answer mark count: "+q.id);
  if(q.type==="written"){
   assert(q.markPoints.every(p=>!/^(Explain|Link|Consider|Identify|Describe|Make|Discuss|Reach|Weigh|Recommend|Evaluate|Justify|Relate)\b/.test(p)),"Mark points must state content, not instructions: "+q.id);
@@ -183,6 +246,42 @@ for(const q of db.questions){
 }
 assert(Object.keys(db.markNotes).every(id=>db.questions.some(q=>q.id===id&&q.type==="written")),"Marking notes refer to a missing written question");
 assert(db.questions.filter(q=>q.marks).every(q=>q.markNotes),"Every six- and nine-mark question needs marking notes");
+/* Long questions: short facts sit in caseNotes, so the stem stays within the 45-word limit. Keep the notes short too. A 9-mark question with
+   notes says what to write about. In a comparison, every quoted phrase must really be in the model answer. */
+{
+ const wordCount=t=>String(t).trim().split(/\s+/).length;
+ const noted=db.questions.filter(q=>q.caseNotes);
+ assert(noted.length>=8,"The F171 long questions should load");
+ for(const q of noted){
+  assert((q.marks||q.tariff)&&/\n\n/.test(q.stem),"Case notes belong to a question with marks whose task is its own paragraph: "+q.id);
+  assert(q.caseNotes.length<=6&&q.caseNotes.every(n=>wordCount(n)<=20),"Use at most six case notes of at most 20 words: "+q.id);
+  if(q.marks===9)assert(q.writeAbout&&q.writeAbout.length===3&&/recommend/.test(q.writeAbout[2]),"A 9-mark question with notes asks for both sides and a recommendation: "+q.id);
+  if(q.marks)assert(q.comparison,"A long question with notes needs a middle-level answer to compare: "+q.id);
+ }
+ for(const q of db.questions.filter(q=>q.comparison)){
+  assert.deepEqual([...q.comparison.order].sort(),["model","partial"],"A comparison sets one partial answer beside the model: "+q.id);
+  for(const note of q.comparison.notes)assert(q.model.includes(note[2]),"Quoted words are not in the model answer: "+q.id+" / "+note[2]);
+ }
+}
+/* Short answers (1 to 4 marks) for F170 and F171. The marks shown must match what the student is asked to give. */
+{
+ const short=db.questions.filter(q=>q.tariff);
+ for(const [unit,least] of [["f170",25],["f171",30]])assert(short.filter(q=>q.unit===unit).length>=least,"The short answers should load: "+unit);
+ for(const q of short){
+  assert(["f170","f171"].includes(q.unit)&&!q.marks&&q.tariff>=1&&q.tariff<=4,"A short answer is worth 1 to 4 marks: "+q.id);
+  assert(q.unlisted||q.listTitle&&["outline","describe","sentences","calculate",...(q.unit==="f171"?["case"]:[])].includes(q.listGroup),"A short answer needs a title and a group for the list page: "+q.id);
+  if(q.type==="written")assert(q.tariffNote&&(q.needPoints||q.markPoints.length>=q.tariff),"Say how the marks are shared, with at least one point for each mark: "+q.id);
+  if(q.type==="multi")assert.equal(q.correct.length,q.tariff,"One mark for each correct choice: "+q.id);
+  if(q.type==="number")assert.equal(q.working.length,q.tariff,"Show one line of working for each mark: "+q.id);
+  if(q.gaps){
+   assert.equal(q.pairs.length,q.tariff,"One mark for each missing word: "+q.id);
+   assert(q.pairs.every(p=>p[0].split("____").length===2),"Each sentence has one gap: "+q.id);
+   const words=q.pairs.map(p=>p[1]).concat(q.extras);
+   assert(q.extras.length>=2&&new Set(words).size===words.length,"Offer at least two extra words, all different: "+q.id);
+  }
+ }
+}
+assert.equal(db.questions.filter(q=>q.marks&&!q.comparison).map(q=>q.id).join(", "),"","Every 6- and 9-mark question sets a middle-level answer beside the model answer");
 {const clean=t=>String(t).replace(/\s*\(.*\)\s*$/,"").trim().toLowerCase();
  const ids=Object.keys(db.doNotCredit||{});
  assert(ids.length>=30,"Do-not-credit wordings should cover a worthwhile set of questions");
@@ -228,8 +327,9 @@ assert(knowledgeQuestions.every(q=>!q.marks&&!q.levelsNote&&!q.caseTitle),
 assert(!knowledgeQuestions.some(q=>/draft|complete the coursework|report for your assignment|submit your assignment|meet the assessment criteria/i.test(q.stem)),"Assessment-writing task leaked into knowledge bank");
 assert(knowledgeQuestions.filter(q=>q.figure).length>=6,"Each NEA-unit knowledge bank needs visual understanding checks");
 assert(db.questions.filter(q=>["single","diagram","best"].includes(q.type)&&!q.classification).every(q=>q.options.length===4),"Four-option rule not met");
+load("assets/course-front.js");
 load("human-biology/app.js");
-assert(main.innerHTML.includes("<h1>Human Biology</h1>"));
+assert(main.innerHTML.includes("What are we revising today?")&&main.innerHTML.includes("Cambridge OCR AAQ"));
 for(const unit of db.units)assert(main.innerHTML.includes('href="#challenge/'+unit.id+'"'),"Missing overview link for "+unit.id);
 assert(!main.innerHTML.includes("Continue learning"),"An empty browser should not show a resume panel");
 
@@ -237,6 +337,17 @@ function route(hash){location.hash="#"+hash;events.hashchange();
  const modal=elem("leave-dialog");
  if(!modal.hidden&&typeof elem("leave-confirm").onclick==="function"){elem("leave-confirm").onclick();events.hashchange();}
 }
+// Sort rows are mixed on the page: the bank lists them group by group, which would give the answers away.
+{const sorts=db.questions.filter(q=>q.type==="sort"&&/^f17[01]$/.test(q.unit)).slice(-12);
+ assert.equal(sorts.length,12);
+ for(const q of sorts){
+  app.discard();app.route("challenge/"+q.unit+"/"+q.id,html=>{main.innerHTML=html;});
+  const shown=[...main.innerHTML.matchAll(/<fieldset class="k-sort-row".*?data-sort-row="(\d+)"/gs)].map(m=>Number(m[1]));
+  assert.equal([...shown].sort((a,b)=>a-b).join(),q.rows.map((_,i)=>i).join(),q.id+": every sort row is shown once");
+  const groups=shown.map(i=>q.rows[i][1]),runs=groups.filter((g,i)=>!i||g!==groups[i-1]).length;
+  assert(runs>new Set(groups).size,q.id+": sort rows must not be shown group by group");
+ }
+ app.discard();}
 // Unit Revise must combine retrieval and application without selecting stretch.
 for (const unit of ["f170", "f171"]) {
  for (let i=0; i<10; i++) {
@@ -311,6 +422,22 @@ assert.deepEqual(paused.queue,mixed.queue,"Leaving an unfinished set must preser
 route("challenge/f170/all");
 const resumed=JSON.parse(data.get("narajos-human-challenge-v2-session"));
 assert.deepEqual(resumed.queue,mixed.queue,"Resume must restore the same shuffled questions");
+// A pre-change saved display order and selected authored index must survive the new sorter.
+const numericLegacy = db.questions.find(q => q.unit === "f170" && q.type === "single" && q.options && c.NarajosOptionOrder.natural(q.options));
+assert(numericLegacy, "Need a real numerical bank question for legacy-answer coverage");
+const legacyState = JSON.parse(JSON.stringify(mixed));
+legacyState.queue = [numericLegacy.id]; legacyState.index = 0; legacyState.phase = "ask";
+const legacyOrder = Array.from(numericLegacy.options, (_, i) => i).reverse();
+legacyState.answers = {[numericLegacy.id]:{optionOrder:legacyOrder, selected:[0]}};
+app.pause();
+data.set("narajos-human-challenge-v2-session", JSON.stringify(legacyState));
+route("challenge/f170/all");
+const legacyRestored = JSON.parse(data.get("narajos-human-challenge-v2-session"));
+assert.deepEqual(legacyRestored.answers[numericLegacy.id].optionOrder, legacyOrder);
+assert.deepEqual(legacyRestored.answers[numericLegacy.id].selected, [0]);
+assert(main.innerHTML.includes('value="0" checked'), "Saved authored choice must remain checked after reload");
+assert(main.innerHTML.includes(numericLegacy.options[0].replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")), "Saved option label must still be present");
+
 // Each exam unit should begin safely over many random selections, not only one seed.
 for(const unit of ["f170","f171"]){
  for(let i=0;i<25;i++){
@@ -410,6 +537,33 @@ const dncQuestion=forcedQuestion("var3-f171-dialysis-management");
 main.querySelector=selector=>selector==="#k-number, #k-text, #k-written"?{value:"Dialysis helps."}:null;
 clickAction("reveal");
 assert(main.innerHTML.includes("Do not credit:")&&main.innerHTML.includes("dialysis repairs the kidneys"),"A mark point with a do-not-credit wording shows it in its note: "+dncQuestion.id);
+{// F170 short answers: the marks are shown, and two correct points are enough for 2 marks when three are listed.
+ const rate=(i,value)=>mainEvents.change({target:{matches:selector=>selector==="[data-review-criterion]",dataset:{reviewCriterion:String(i)},value}});
+ const answerThenRate=(id,ratings)=>{
+  const q=forcedQuestion(id);
+  assert(main.innerHTML.includes(q.tariff+" marks</span>"),"A short answer shows its marks: "+id);
+  main.querySelector=selector=>selector==="#k-number, #k-text, #k-written"?{value:"My answer."}:null;
+  clickAction("reveal");
+  assert(main.innerHTML.includes('<p class="k-tariff-note"><strong>'+q.tariff+" marks:</strong>"),"The review says how the marks are shared: "+id);
+  assert(main.innerHTML.includes('<details class="k-model-answer"><summary>Show the model answer</summary>')&&!main.innerHTML.includes("<h3>Expected ideas</h3>"),"The model answer is folded away until the student asks for it");
+  assert(main.innerHTML.indexOf("k-model-answer")>main.innerHTML.indexOf("k-review-criteria"),"The model answer comes after the points the student rates");
+  ratings.forEach((value,i)=>value&&rate(i,value));
+  clickAction("finish-review");
+  return !main.innerHTML.includes("Even better if")&&!main.innerHTML.includes("further practice useful");
+ };
+ assert.equal(answerThenRate("sa-f170-dna-compare",["met","","met"]),true,"Any two of three differences are enough for 2 marks");
+ assert.equal(answerThenRate("sa-f170-dna-compare",["met","work","work"]),false,"One difference is not enough for 2 marks");
+ assert.equal(answerThenRate("sa-f170-muscle-compare",["work","met","met"]),false,"Two differences do not replace the similarity");
+ assert.equal(answerThenRate("sa-f170-method-mistakes",["met","met","work","work"]),true,"Two mistakes with reasons are enough for 4 marks");
+ const gap=forcedQuestion("sa-f170-gap-glucose");
+ assert.equal((main.innerHTML.match(/<option value="\d"/g)||[]).length,gap.pairs.length*(gap.pairs.length+gap.extras.length),"Each gap offers every word, including the extra words");
+ assert.equal(answerThenRate("sa-f171-urgent-asthma",["work","met","met","met"]),false,"Reasons do not replace the choice of patient");
+ assert.equal(answerThenRate("sa-f171-pin-infection",["met","met","met","","met"]),true,"A test, its reason and any two precautions are enough for 4 marks");
+ for(const unit of ["f170","f171"]){
+  main.innerHTML="";app.route("challenge/"+unit+"/short-answers",html=>{main.innerHTML=html;});
+  for(const q of db.questions.filter(q=>q.tariff&&!q.unlisted&&q.unit===unit))assert(main.innerHTML.includes('href="#challenge/'+unit+'/'+q.id+'"'),"The list of 1- to 4-mark questions includes "+q.id);
+ }
+}
 const written=forcedQuestion("health-parkinsons-therapy");
 main.querySelector=selector=>selector==="#k-number, #k-text, #k-written"?{value:"Treatment can reduce tremor."}:null;
 clickAction("reveal");
@@ -421,9 +575,10 @@ app.pause();app.route("challenge/f171/a2",html=>{main.innerHTML=html;});
 assert(main.innerHTML.includes("Revision after comparing.")&&main.innerHTML.includes('value="work" selected'));
 assert(main.innerHTML.includes("What counts for this point")&&main.innerHTML.includes("Not enough on its own"),"Each mark point with a marking note shows what counts and what is too vague");
 assert(main.innerHTML.includes('<option value="partly"'),"Self-review offers a Partly included rating");
-assert(main.innerHTML.includes('<details class="k-model-answer"><summary>Show the model answer</summary>')&&!main.innerHTML.includes("<h3>Expected ideas</h3>"),"The model answer is folded away until the student asks for it");
+assert.equal((main.innerHTML.match(/data-review-level/g)||[]).length,3,"A long answer can be placed at one of three levels");
+assert(main.innerHTML.includes("It is not OCR’s mark scheme"),"The level guide says that it is our own");
+assert(main.innerHTML.includes("Compare two answers")&&main.innerHTML.includes("<details><summary>Read responses A and B</summary>"),"The model answer to a long question sits beside a middle-level answer, folded away until the student asks for it");
 assert(main.innerHTML.indexOf("k-review-guide")>=0&&main.innerHTML.match(/class="k-review-guide">([^<]*)</)[1].split(/\s+/).length<=40,"The review instruction is one short paragraph");
-assert(main.innerHTML.indexOf("k-model-answer")>main.innerHTML.indexOf("k-review-criteria"),"The model answer comes after the points the student rates");
 clickAction("finish-review");
 assert(main.innerHTML.includes("Self-review complete"));
 assert(main.innerHTML.includes("Even better if")&&main.innerHTML.includes(written.markPoints[0].replace(/&/g,"&amp;")),"Finished review names the first point that was not fully included");
@@ -610,6 +765,21 @@ for(const family of db.families){
  assert(members.every(q=>q.section===family.section&&q.objective===family.objective&&q.level===members[0].level),"Alternatives must preserve mapping and broad demand");
  assert(members.every(q=>(q.hintCue?.length>30||Array.isArray(q.hints)&&q.hints.length===2&&q.hints.every(h=>h.length>30))),"Missing authored conceptual hints: "+family.id);
 }
+// A large core bank must still leave room for a section application in a new heart lesson set.
+{
+ const route="revise/f170/2.1.2?from=catchup/f170/2.1.2";
+ const key="narajos-human-challenge-v2-session-revise-f170/p-phys-heart-septum";
+ app.discard();
+ app.route(route,html=>main.innerHTML=html);
+ const queue=JSON.parse(data.get(key)).queue;
+ const sectionItems=queue.slice(3,-1).map(id=>db.questions.find(q=>q.id===id));
+ assert(sectionItems.some(q=>q.section==="2.1.2"&&q.level==="apply"),"Heart lesson should include an ordinary section application before its final challenge");
+ assert.equal(queue.length,15);
+ app.pause();
+ app.route(route,html=>main.innerHTML=html);
+ assert.deepEqual(JSON.parse(data.get(key)).queue,queue,"Resuming must retain the original sequence");
+ app.discard();
+}
 const recentVersions={};
 for(const unit of ["f170","f171"]){
  for(let i=0;i<80;i++){
@@ -716,6 +886,9 @@ load("human-biology/f170-f171-spec-gaps.js");
 load("human-biology/gap-lesson-kit.js");
 load("human-biology/f170-coverage-lessons.js");
 load("human-biology/f171-coverage-lessons.js");
+load("human-biology/f170-f171-examined-points.js");
+load("human-biology/f171-examined-skills.js");
+load("human-biology/maths-skills-lessons.js");
 load("human-biology/nea-coverage-lessons.js");
 load("human-biology/teaching-flow-f171-evidence.js");
 load("human-biology/f172-copying-and-expression.js");
@@ -724,6 +897,8 @@ load("human-biology/f172-complex-risk.js");
 load("human-biology/f173-graticule-lesson.js");
 load("human-biology/f173-sample-evidence.js");
 load("human-biology/teaching-flow-f173-gaps.js");
+load("human-biology/teaching-flow-f174-nutrition.js");
+load("human-biology/teaching-flow-f174-gaps.js");
 load("human-biology/f173-reference-variation.js");
 load("human-biology/f173-laboratory-disciplines.js");
 load("human-biology/f174-growth-reference.js");
@@ -732,10 +907,10 @@ load("human-biology/f174-nutrient-excess.js");
 load("human-biology/f175-pre-eclampsia.js");
 load("human-biology/f175-treatment-outcomes.js");
 for (const [id, route, expected] of [
- ["f170-nucleolus-export","1.1.3.evidence",/transport out through the nuclear pores/],
- ["f170-ribosome-fractions","1.1.3.evidence",/falls in X, while Y remains active/],
- ["f170-graft-recognition","1.1.4.surface",/accessible donor antigens/],
- ["f170-division-variation","1.1.5.meiosis",/crossover between the two positions/]
+ ["f170-nucleolus-export","1.1.3.evidence",/few leave the nucleus/],
+ ["f170-ribosome-fractions","1.1.3.evidence",/70S ribosomes stop, and the 80S ones carry on/],
+ ["f170-graft-recognition","1.1.4.surface",/recognise these proteins on donor cells/],
+ ["f170-division-variation","1.1.5.meiosis",/Crossing over between the chromosomes/]
 ]) {
  const q=db.questions.find(item=>item.id===id);
  assert.match(q.options[q.correct],expected,id);

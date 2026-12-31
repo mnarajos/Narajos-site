@@ -96,13 +96,28 @@ summary{cursor:pointer;font-weight:700;color:var(--muted)}
 .q .txt{font-size:1.02rem}
 .q .opts{margin:4px 0 0;padding:0;list-style:none;font-size:.95rem}
 .q .ans{margin-top:6px;font-size:.92rem}
+.results.noans .q .ans{display:none}
+.ans .points{margin:0;padding:0;list-style:none;font-weight:700}.ans .points li{padding-left:1.05em;position:relative;margin:.12em 0}.ans .points li::before{content:"";position:absolute;left:.15em;top:.55em;width:.34em;height:.34em;border-radius:50%;background:currentColor;opacity:.55}
+.ans .anyof{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.yearhead{display:flex;align-items:center;gap:.4em;margin:0 0 8px}.yearhead h2{margin:0}
+.course{font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;border:1.5px solid var(--muted);color:var(--muted);white-space:nowrap}
+#year-step .yearhead{flex-wrap:wrap}.coursepick{display:inline-flex;flex-wrap:wrap;gap:4px}.coursepick[hidden]{display:none}.coursepick button{font-family:var(--display);font-size:.72rem;font-weight:700;min-height:26px;padding:3px 9px;border-radius:999px;border:1.5px solid var(--muted);background:transparent;color:var(--muted);white-space:nowrap;cursor:pointer}.coursepick button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.btn.icon{padding-left:10px;padding-right:10px}#showans[aria-pressed="true"]{background:var(--brand-soft)}#showans[aria-pressed="true"] .slash{display:none}#showans[aria-pressed="false"]{background:transparent;color:var(--muted)}
 .q .ans b{color:var(--ok)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .chip{font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--ink)}
+[data-tip]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.tip{position:fixed;z-index:1000;max-width:min(260px,calc(100vw - 16px));padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--paper);font-size:.85rem;font-weight:600;line-height:1.35;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tip[hidden]{display:none}
 .chip.flag{background:var(--gold);color:#1d1300;font-weight:700}
-.chip.tier{background:transparent;border:1.5px solid var(--muted);color:var(--muted);font-weight:700}
+.chip.chip.triple{background:#fde7cf;border:1px solid #e8792b;color:#8a4a12;font-weight:800}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip.triple{background:#3a2616;border-color:#f0914a;color:#ffb27a}}
+:root[data-theme="dark"] .chip.triple{background:#3a2616;border-color:#f0914a;color:#ffb27a}
+.tier{background:transparent;border:1.5px solid var(--muted);color:var(--muted);font-weight:700}
 .chip.fmt{background:transparent;border:1px solid var(--line);color:var(--muted)}
 .chip svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
+.tag.aim{display:flex;align-items:center;gap:.3em;color:var(--need);font-weight:700}
+.tag.aim svg{width:1.2em;height:1.2em;flex:none}
 .chip.c-need{background:var(--need-bg);color:var(--need);font-weight:700}
 .chip.c-recent{background:var(--recent-bg);color:var(--recent)}
 .chip.c-older{background:var(--older-bg);color:var(--older)}
@@ -138,6 +153,13 @@ dialog textarea{width:100%;height:260px;font:14px/1.4 ui-monospace,Menlo,Consola
 .bigq{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,3.6vw,3.2rem);line-height:1.2;text-wrap:balance}
 .bigopts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1.2vh 3vw;font-size:clamp(1.2rem,2.4vw,2.2rem)}
 .bigans{font-size:clamp(1.3rem,2.8vw,2.5rem);background:var(--brand-soft);border-left:8px solid var(--ok);padding:2vh 2vw;border-radius:10px}
+.bigans .parts{margin:0;padding-left:1.3em}.bigans .parts li{margin:.35em 0;padding-left:.2em}.bigans .parts li.wait{visibility:hidden}
+.tag.how{font-size:clamp(.95rem,1.7vw,1.5rem);color:inherit;text-transform:none;letter-spacing:0}
+.bigans .anyof{display:block;font-size:.6em;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.eqn{white-space:nowrap}
+.eqline{display:block;margin-bottom:.8em}
+/* on a phone a long equation in words wraps inside the fraction instead of running off the screen */
+@media (max-width:600px){.eqn{white-space:normal}}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.2;margin:0 .12em}.frac span:first-child{border-bottom:.07em solid currentColor;padding:0 .25em .05em}.frac span:last-child{padding:.05em .25em 0}
 .bigans .why{display:block;font-size:.62em;color:var(--muted);margin-top:1vh}
 .clock{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:clamp(1.4rem,3vw,2.6rem);font-weight:700}
 .count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-family:var(--display);font-size:30vh;font-weight:700;color:var(--brand);background:color-mix(in srgb,var(--paper) 88%,transparent);z-index:30}
@@ -212,7 +234,7 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
 .actions .btn,.action-menu summary{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .actions svg{width:17px;height:17px;flex:none}
 .actions .action-icon{width:44px;padding:0}
-.actions .btn:not(.solid):hover,.action-menu summary:hover{background:var(--brand-soft)}
+@media(hover:hover){.actions .btn:not(.solid):hover,.action-menu summary:hover{background:var(--brand-soft)}}
 .copy-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:5px;align-items:stretch}
 .copy-pair .btn{font-size:.85rem;padding:6px 9px}
 .action-menu{position:relative;border:0;padding:0}
@@ -245,6 +267,8 @@ header.brand .narajos-return:hover{border-color:var(--brand);color:var(--brand)}
   .q .more{min-height:44px}
 }
 @media(max-width:360px){.types{grid-template-columns:minmax(0,1fr)}}
+#modes.seg{grid-template-columns:repeat(3,minmax(0,1fr))}#modes.seg .pill{padding-inline:2px;font-size:.92rem;line-height:1.15}#modes.seg .pill:disabled{opacity:.45}
+.firststep{margin-top:2vh;padding:.5em .8em;border-left:6px solid var(--need);background:var(--need-bg);color:var(--ink);font-size:clamp(1.2rem,2.6vw,2.2rem);border-radius:6px}
 #notes{border-top:2px solid var(--brand);background:var(--card);padding:10px 22px;max-height:40vh;overflow:auto}
 #notes .tag{margin-bottom:4px}#notes .tv{padding-left:1.4em;font-size:1rem;margin:0;max-width:none}#notes .tv>li{padding:6px 0}
 #notes .tv-a{color:var(--ok);font-weight:700}#notes .tv-a .acc{color:var(--muted);font-weight:400}#notes .tv-n{font-size:.95rem;margin-top:3px}
@@ -295,7 +319,8 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
 @media(max-width:860px){.print-menu .action-panel{left:auto;right:0}}
 @media(max-width:640px){
   header.brand{flex-wrap:nowrap;padding:9px 14px}header.brand a.narajos-home span{display:none}
-  .sumbar .actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+  .sumbar .actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .actions .print-menu summary{width:100%;box-sizing:border-box}
   .actions #newset{position:absolute;top:0;right:4px;border:0;background:none;min-height:44px;padding-inline:8px;margin:0}
   .actions .btn{font-size:.8rem;padding-inline:4px;gap:4px;margin-top:0;min-width:0}
   .actions #copyq span,.actions #copyms span{white-space:normal;text-align:left;line-height:1.1}
@@ -320,7 +345,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
 <main>
   <section class="panel" aria-label="Set up">
     <div class="step" id="year-step">
-      <h2 id="year-heading">Year</h2>
+      <div class="yearhead"><h2 id="year-heading">Year</h2><span class="course" id="course" hidden></span><span class="coursepick" id="sciencepick" role="group" aria-label="Combined or Triple" hidden><button type="button" data-v="C" aria-pressed="true" data-tip="AQA GCSE Combined Science: Trilogy">Combined</button><button type="button" data-v="T" aria-pressed="false" data-tip="Adds Triple-only Biology topics at the end of the topic list. Chemistry and Physics are not ready yet.">Triple</button></span><span class="coursepick" id="tierpick" role="group" aria-label="Tier" hidden><button type="button" data-v="H" aria-pressed="true" data-tip="Every question, including Higher tier only">Higher</button><button type="button" data-v="F" aria-pressed="false" data-tip="Leaves out Higher-tier-only questions">Foundation</button></span><span class="coursepick" id="coursepick" role="group" aria-label="Course" hidden><button type="button" data-v="al" aria-pressed="true" data-tip="AQA A-level Biology">A-level Biology</button><button type="button" data-v="hb" aria-pressed="false" data-tip="Cambridge OCR Advanced National in Human Biology: exam units F170 and F171">Human Biology</button></span></div>
       <div class="pills years" id="years" role="group" aria-labelledby="year-heading"></div>
     </div>
     <div class="step" id="lesson-step">
@@ -331,6 +356,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
       <div class="seg" id="modes" role="group" aria-label="Activity">
         <button type="button" class="pill" data-v="donow" aria-pressed="true">Do Now</button>
         <button type="button" class="pill" data-v="quiz" aria-pressed="false">MWB quiz</button>
+        <button type="button" class="pill" data-v="steps" aria-pressed="false">Step by step</button>
       </div>
     </div>
     <div class="step" id="quiz-settings" hidden>
@@ -340,7 +366,7 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
       <details id="quiz-sources"><summary>Add topics <span id="source-count"></span></summary>
         <label for="source-search">Search topics</label><input id="source-search" type="search" placeholder="e.g. bonding" autocomplete="off">
         <fieldset id="source-list"><legend>Topics</legend></fieldset>
-        <label><input type="checkbox" id="include-related"> Add prerequisite questions</label>
+        <label><input type="checkbox" id="include-related"> Add questions from earlier topics</label>
         <p class="hint" id="related-help"></p>
       </details>
     </div>
@@ -388,8 +414,9 @@ select,.type,.more,.btn,.action-menu summary,.action-panel,#source-search,#set-n
       <div class="total" id="total" role="status"></div>
       <div class="actions">
         <button type="button" class="btn" id="newset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 10A8 8 0 1 0 20 15M20 4v6h-6"/></svg><span>New set</span></button>
-        <button type="button" class="btn" id="copyq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/></svg><span>Copy questions</span></button>
-        <button type="button" class="btn" id="copyms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/></svg><span>Copy mark scheme</span></button>
+        <button type="button" class="btn icon" id="showans" aria-pressed="true" aria-label="Answers" data-tip="Hide answers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/><path class="slash" d="M4 4l16 16"/></svg></button>
+        <button type="button" class="btn icon" id="copyq" aria-label="Copy questions" data-tip="Copy questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/><path d="M11.9 11.6a1.7 1.7 0 1 1 2.4 1.6c-.5.3-.8.6-.8 1.2M13.5 16.9v.1"/></svg></button>
+        <button type="button" class="btn icon" id="copyms" aria-label="Copy mark scheme" data-tip="Copy mark scheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="11" height="13" rx="2"/><path d="M15 4H6a2 2 0 0 0-2 2v10"/><path d="m10.9 13.8 1.9 1.9 3.4-3.9"/></svg></button>
         <details class="action-menu print-menu" id="print-menu">
           <summary>More <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
           <div class="action-panel">
@@ -696,7 +723,7 @@ const QS = [
 {id:"pm3b",l:"pm3",ty:"R",f:"short",m:"b",lv:2,t:"F",idea:"fusion",q:"Which latent heat is for changing between solid and liquid?",a:"Specific latent heat of fusion"},
 {id:"pm3c",l:"pm3",ty:"R",f:"short",m:"b",lv:2,t:"F",idea:"vaporisation",q:"Which latent heat is for changing between liquid and gas?",a:"Specific latent heat of vaporisation"},
 {id:"pm3d",l:"pm3",ty:"R",f:"short",m:"b",lv:2,t:"F",idea:"onekg",q:"Specific latent heat is the energy to change the state of what mass?",a:"1 kg"},
-{id:"pm3e",l:"pm3",ty:"R",f:"short",m:"b",lv:2,t:"F",idea:"eml",q:"Write the equation for the energy needed to change state.",a:"E = m × L",acc:"energy = mass × specific latent heat",ex:1},
+{id:"pm3e",l:"pm3",ty:"R",f:"short",m:"b",lv:2,t:"F",idea:"eml",q:"Write the equation for the energy needed to change state.",a:"E = m L",acc:"energy = mass × specific latent heat",ex:1},
 {id:"pm3f",l:"pm3",ty:"C",f:"tf",m:"b",lv:2,t:"F",idea:"shcslh",q:"True or false: specific heat capacity and specific latent heat mean the same thing. Correct it if false.",a:"False – SHC raises temperature; SLH changes state",w:"True – pupils mix up the two quantities."},
 {id:"pm3g",l:"pm3",ty:"C",f:"error",m:"b",lv:2,t:"F",idea:"boiltemp",q:"Find the error: “While water boils, its temperature keeps rising.”",a:"keeps rising → stays the same"},
 {id:"pm3h",l:"pm3",ty:"C",f:"mcq",m:"b",lv:2,t:"F",idea:"flat",q:"On a heating curve, what is happening on a flat section?",o:["The state is changing","The temperature is rising","Heating has stopped","The particles slow down"],a:0,w:"C – pupils think a flat line means no heating.",why:"Energy is still being supplied, but it is breaking bonds between particles, so the temperature stays the same."},
@@ -744,7 +771,7 @@ const GENS = [
    return {q:`A block has a mass of ${m} kg and a volume of ${V} m³. Calculate its density.`,a:`${rho} kg/m³`,why:`density = mass ÷ volume = ⟦${m}|${V}⟧ = ${rho} kg/m³.`,
    steps:[`density = mass ÷ volume`,`= ⟦${m}|${V}⟧`,`= ${rho} kg/m³`]};}},
  {id:"g_slh",l:"pm3",lv:3,t:"F",name:"Specific latent heat",eq:"energy = mass × specific latent heat",make(){const m=pick([0.5,2,3,4]);const L=pick([[334000,"ice melting"],[2260000,"water boiling"]]);const E=m*L[0];
-   return {q:`Calculate the energy needed for ${m} kg of ${L[1].split(" ")[0]} to ${L[1].split(" ")[1]==="melting"?"melt":"boil"}. Specific latent heat = ${L[0].toLocaleString("en-GB")} J/kg.`,a:`${E.toLocaleString("en-GB")} J`,why:`E = m × L = ${m} × ${L[0].toLocaleString("en-GB")} = ${E.toLocaleString("en-GB")} J.`,
+   return {q:`Calculate the energy needed for ${m} kg of ${L[1].split(" ")[0]} to ${L[1].split(" ")[1]==="melting"?"melt":"boil"}. Specific latent heat = ${L[0].toLocaleString("en-GB")} J/kg.`,a:`${E.toLocaleString("en-GB")} J`,why:`E = m L = ${m} × ${L[0].toLocaleString("en-GB")} = ${E.toLocaleString("en-GB")} J.`,
    steps:[`energy = mass × specific latent heat`,`= ${m} × ${L[0].toLocaleString("en-GB")}`,`= ${E.toLocaleString("en-GB")} J`]};}},
  {id:"g_ke",l:"p1",lv:2,t:"F",name:"Kinetic energy",eq:"kinetic energy = 0.5 × mass × speed²",make(){const m=pick([2,4,6,10]);const v=pick([2,3,4,5,10]);const E=0.5*m*v*v;
    return {q:`A ${m} kg object moves at ${v} m/s. Calculate its kinetic energy.`,a:`${E} J`,why:`KE = 0.5 × ${m} × ${v}² = ${E} J.`,
@@ -1123,7 +1150,7 @@ QS.push(
 
 // ---------- earlier topics: Electricity (Year 10) ----------
 {id:"p2a",l:"p2",ty:"R",f:"short",m:"b",lv:1,t:"F",idea:"currentdef",q:"What is electric current?",a:"The rate of flow of electrical charge",ex:1},
-{id:"p2b",l:"p2",ty:"R",f:"short",m:"b",lv:1,t:"F",idea:"vir",q:"Write the equation linking potential difference, current, and resistance.",a:"V = I × R",ex:1},
+{id:"p2b",l:"p2",ty:"R",f:"short",m:"b",lv:1,t:"F",idea:"vir",q:"Write the equation linking potential difference, current, and resistance.",a:"V = I R",ex:1},
 {id:"p2c",l:"p2",ty:"R",f:"short",m:"b",lv:2,t:"F",idea:"mains",q:"What is the potential difference and frequency of UK mains electricity?",a:"230 V, 50 Hz"},
 {id:"p2d",l:"p2",ty:"R",f:"short",m:"b",lv:2,t:"F",idea:"earth",q:"What colour is the earth wire?",a:"Green and yellow"},
 {id:"p2e",l:"p2",ty:"C",f:"tf",m:"b",lv:1,t:"F",idea:"usedup",q:"True or false: current is used up as it passes through a lamp. Correct it if false.",a:"False – the current is the same before and after",w:"True – pupils confuse current with energy.",why:"Charge flows all the way round; energy is transferred to the lamp, but the current is the same everywhere in a series circuit."},
@@ -1179,9 +1206,9 @@ GENS.push(
  {id:"g_rf",l:"an2",lv:2,t:"F",name:"Rf values",eq:"Rf = ⟦distance moved by substance|distance moved by solvent⟧",make(){const sol=pick([5,8,10,12]);const r=pick([0.25,0.4,0.5,0.6,0.75,0.8]);const d=+(sol*r).toFixed(1);
    return {q:`A spot moves ${d} cm. The solvent moves ${sol} cm. Calculate the Rf value.`,a:String(r),why:`Rf = ⟦${d}|${sol}⟧ = ${r}.`,steps:[`Rf = distance moved by substance ÷ distance moved by solvent`,`= ⟦${d}|${sol}⟧`,`= ${r}`,`Check: Rf is always less than 1`]};}},
  {id:"g_vir",l:"p2",lv:2,t:"F",name:"V = IR",eq:"potential difference = current × resistance",make(){const I=pick([0.5,2,3,4]);const R=pick([4,6,10,12,20]);const V=I*R;
-   return {q:`A current of ${I} A flows through a ${R} Ω resistor. Calculate the potential difference.`,a:`${V} V`,why:`V = I × R = ${I} × ${R} = ${V} V.`,steps:[`V = I × R`,`= ${I} × ${R}`,`= ${V} V`]};}},
+   return {q:`A current of ${I} A flows through a ${R} Ω resistor. Calculate the potential difference.`,a:`${V} V`,why:`V = I R = ${I} × ${R} = ${V} V.`,steps:[`V = I R`,`= ${I} × ${R}`,`= ${V} V`]};}},
  {id:"g_charge",l:"p2",lv:2,t:"F",name:"Charge flow",eq:"charge flow = current × time",make(){const I=pick([2,3,5]);const t=pick([10,20,60]);const Q=I*t;
-   return {q:`A current of ${I} A flows for ${t} s. Calculate the charge that flows.`,a:`${Q} C`,why:`Q = I × t = ${I} × ${t} = ${Q} C.`,steps:[`Q = I × t`,`= ${I} × ${t}`,`= ${Q} C`]};}},
+   return {q:`A current of ${I} A flows for ${t} s. Calculate the charge that flows.`,a:`${Q} C`,why:`Q = I t = ${I} × ${t} = ${Q} C.`,steps:[`Q = I t`,`= ${I} × ${t}`,`= ${Q} C`]};}},
  {id:"g_mr",l:"c3",lv:2,t:"F",name:"Relative formula mass",eq:"add up the relative atomic masses",make(){const c=pick([["H₂O","H = 1, O = 16",18,["2 × 1 = 2","1 × 16 = 16","2 + 16 = 18"]],["CO₂","C = 12, O = 16",44,["1 × 12 = 12","2 × 16 = 32","12 + 32 = 44"]],["NaCl","Na = 23, Cl = 35.5",58.5,["23 + 35.5 = 58.5"]],["MgO","Mg = 24, O = 16",40,["24 + 16 = 40"]],["CaCO₃","Ca = 40, C = 12, O = 16",100,["40 + 12 = 52","3 × 16 = 48","52 + 48 = 100"]],["CH₄","C = 12, H = 1",16,["1 × 12 = 12","4 × 1 = 4","12 + 4 = 16"]]]);
    return {q:`Calculate the relative formula mass of ${c[0]}. (Ar: ${c[1]})`,a:String(c[2]),why:`Add up the relative atomic masses: Mr = ${c[2]}.`,steps:[`Count the atoms of each element in ${c[0]}`,...c[3],`Mr = ${c[2]} (no unit)`]};}},
  {id:"g_conc",l:"c3",lv:2,t:"F",name:"Concentration",eq:"concentration = ⟦mass|volume⟧",make(){const V=pick([0.25,0.5,2]);const C=pick([20,40,80,100]);const m=C*V;
@@ -2038,7 +2065,7 @@ EXT.push(
 // ===================== YEAR 10 December–January: Electricity (GCSE app lessons) =====================
 LESSONS.push(
  {k:"el1", y:10, unit:"Electricity", name:"1. Circuits, charge, and current", sci:"Physics", today:true, connect:"Today: current is the rate of flow of charge – and it is the same everywhere in a single loop."},
- {k:"el2", y:10, unit:"Electricity", name:"2. Potential difference and resistance", sci:"Physics", today:true, connect:"Today: potential difference pushes the current; resistance opposes it. V = I × R links them."},
+ {k:"el2", y:10, unit:"Electricity", name:"2. Potential difference and resistance", sci:"Physics", today:true, connect:"Today: potential difference pushes the current; resistance opposes it. V = I R links them."},
  {k:"el3", y:10, unit:"Electricity", name:"3. Resistors and I–V characteristics", sci:"Physics", today:true, connect:"Today: how current changes with potential difference for a resistor, a filament lamp and a diode – and components that respond to temperature and light."},
  {k:"el4", y:10, unit:"Electricity", name:"4. Series and parallel circuits", sci:"Physics", today:true, connect:"Today: the rules for current, potential difference, and resistance in series and in parallel."},
  {k:"el5", y:10, unit:"Electricity", name:"5. Mains electricity", sci:"Physics", today:true, connect:"Today: what comes out of the wall socket – alternating current at 230 V – and what each wire in a plug does."},
@@ -2051,7 +2078,7 @@ Object.assign(NEEDS,{
 
 QQ("el1",[
  ["R","short",1,"current","What is electric current?","The rate of flow of charge",{ex:1}],
- ["R","short",1,"qit","Give the equation that links charge, current, and time.","Q = I × t",{ex:1}],
+ ["R","short",1,"qit","Give the equation that links charge, current, and time.","Q = I t",{ex:1}],
  ["R","short",1,"coulomb","What is the unit of charge?","The coulomb (C)"],
  ["R","short",1,"amp","What is the unit of current?","The ampere (A)"],
  ["R","short",2,"carriers","In a metal wire, which particles carry the charge?","Electrons"],
@@ -2063,7 +2090,7 @@ QQ("el1",[
  ["A","short",3,"findI","30 C flows through a lamp in 10 s. What is the current?","3 A",{why:"I = ⟦Q|t⟧ = ⟦30|10⟧ = 3 A."}]
 ]);
 QQ("el2",[
- ["R","short",1,"vir","Give the equation that links potential difference, current, and resistance.","V = I × R",{ex:1}],
+ ["R","short",1,"vir","Give the equation that links potential difference, current, and resistance.","V = I R",{ex:1}],
  ["R","short",1,"ohm","What is the unit of resistance?","The ohm (Ω)"],
  ["R","short",1,"volt","What is the unit of potential difference?","The volt (V)"],
  ["R","short",1,"voltmeter","How is a voltmeter connected?","In parallel with the component",{ex:1}],
@@ -2115,10 +2142,10 @@ QQ("el5",[
  ["A","short",2,"metalcase","Why does a kettle with a metal case need an earth wire?","So a faulty case cannot stay live"]
 ]);
 QQ("el6",[
- ["R","short",1,"pvi","Give the equation that links power, potential difference, and current.","P = V × I",{ex:1}],
- ["R","short",2,"pi2r","Give the equation that links power, current, and resistance.","P = I² × R",{ex:1}],
- ["R","short",1,"ept","Give the equation that links energy, power, and time.","E = P × t",{ex:1}],
- ["R","short",2,"eqv","Give the equation that links energy, charge, and potential difference.","E = Q × V",{ex:1}],
+ ["R","short",1,"pvi","Give the equation that links power, potential difference, and current.","P = V I",{ex:1}],
+ ["R","short",2,"pi2r","Give the equation that links power, current, and resistance.","P = I² R",{ex:1}],
+ ["R","short",1,"ept","Give the equation that links energy, power, and time.","E = P t",{ex:1}],
+ ["R","short",2,"eqv","Give the equation that links energy, charge, and potential difference.","E = Q V",{ex:1}],
  ["R","short",1,"watt","What is the unit of power?","The watt (W)"],
  ["C","tf",2,"longer","True or false: 1 kW for 2 hours transfers more energy than 2 kW for 30 minutes. Give a reason.","True – 2 kWh compared with 1 kWh"],
  ["C","error",2,"minutes","Find the error: “A 60 W lamp on for 2 minutes transfers 120 J.”","120 J → 7200 J"],
@@ -2132,7 +2159,7 @@ QQ("el7",[
  ["R","short",1,"stepup","What does a step-up transformer do?","Increases the potential difference",{ex:1}],
  ["R","short",1,"stepdown","What does a step-down transformer do?","Decreases the potential difference",{ex:1}],
  ["R","short",2,"whyhigh","Why is electricity transmitted at a high potential difference?","Lower current, so less energy lost as heat",{ex:1}],
- ["C","tf",2,"highI","True or false: transmitting at high potential difference means a high current in the cables. Correct it if false.","False – the current is lower",{w:"True – pupils think higher pd always means higher current here.",why:"For the same power, P = V × I: higher V means lower I."}],
+ ["C","tf",2,"highI","True or false: transmitting at high potential difference means a high current in the cables. Correct it if false.","False – the current is lower",{w:"True – pupils think higher pd always means higher current here.",why:"For the same power, P = V I: higher V means lower I."}],
  ["C","tf",2,"homes","True or false: step-down transformers are needed before electricity reaches homes. Give a reason.","True – high pd would be dangerous in homes"],
  ["C","error",2,"heat","Find the error: “Using a high current in the cables reduces heating.”","high current → low current"],
  ["C","who",3,"efficient","Who is right? Max: “The National Grid is efficient because of the high pd.” Nia: “It is efficient because the cables are short.”","Max – high pd means low current and less heating"],
@@ -2141,20 +2168,20 @@ QQ("el7",[
 ]);
 
 GENS.push(
- {id:"g_qit",l:"el1",lv:1,t:"F",name:"Charge = current × time",eq:"Q = I × t",make(){const I=pick([0.2,0.5,1.5,2,3,4]);const mins=pick([0,0,1,2,5]);const s=mins?mins*60:pick([10,20,30,50]);const Q=+(I*s).toFixed(1);
-   return {q:`A current of ${I} A flows for ${mins?mins+" minute"+(mins>1?"s":""):s+" s"}. Calculate the charge that flows.`,a:`${Q} C`,why:`Q = I × t = ${I} × ${s} = ${Q} C.`,
-   steps:[...(mins?[`Time in seconds: ${mins} × 60 = ${s} s`]:[]),`Q = I × t`,`= ${I} × ${s}`,`= ${Q} C`]};}},
- {id:"g_vir10",l:"el2",lv:2,t:"F",name:"V = I × R",eq:"V = I × R",make(){const R=pick([4,5,10,12,20,50]);const I=pick([0.2,0.5,1.5,2,3]);const V=+(I*R).toFixed(1);const ask=pick(["V","R","I"]);
-   if(ask==="V")return {q:`A current of ${I} A flows through a ${R} Ω resistor. Calculate the potential difference.`,a:`${V} V`,why:`V = I × R = ${I} × ${R} = ${V} V.`,steps:[`V = I × R`,`= ${I} × ${R}`,`= ${V} V`]};
-   if(ask==="R")return {q:`A resistor has ${V} V across it and a current of ${I} A. Calculate its resistance.`,a:`${R} Ω`,why:`R = V ÷ I = ⟦${V}|${I}⟧ = ${R} Ω.`,steps:[`V = I × R, so R = V ÷ I`,`= ⟦${V}|${I}⟧`,`= ${R} Ω`]};
-   return {q:`A ${R} Ω resistor has ${V} V across it. Calculate the current.`,a:`${I} A`,why:`I = V ÷ R = ⟦${V}|${R}⟧ = ${I} A.`,steps:[`V = I × R, so I = V ÷ R`,`= ⟦${V}|${R}⟧`,`= ${I} A`]};}},
+ {id:"g_qit",l:"el1",lv:1,t:"F",name:"Charge = current × time",eq:"Q = I t",make(){const I=pick([0.2,0.5,1.5,2,3,4]);const mins=pick([0,0,1,2,5]);const s=mins?mins*60:pick([10,20,30,50]);const Q=+(I*s).toFixed(1);
+   return {q:`A current of ${I} A flows for ${mins?mins+" minute"+(mins>1?"s":""):s+" s"}. Calculate the charge that flows.`,a:`${Q} C`,why:`Q = I t = ${I} × ${s} = ${Q} C.`,
+   steps:[...(mins?[`Time in seconds: ${mins} × 60 = ${s} s`]:[]),`Q = I t`,`= ${I} × ${s}`,`= ${Q} C`]};}},
+ {id:"g_vir10",l:"el2",lv:2,t:"F",name:"V = I R",eq:"V = I R",make(){const R=pick([4,5,10,12,20,50]);const I=pick([0.2,0.5,1.5,2,3]);const V=+(I*R).toFixed(1);const ask=pick(["V","R","I"]);
+   if(ask==="V")return {q:`A current of ${I} A flows through a ${R} Ω resistor. Calculate the potential difference.`,a:`${V} V`,why:`V = I R = ${I} × ${R} = ${V} V.`,steps:[`V = I R`,`= ${I} × ${R}`,`= ${V} V`]};
+   if(ask==="R")return {q:`A resistor has ${V} V across it and a current of ${I} A. Calculate its resistance.`,a:`${R} Ω`,why:`R = V ÷ I = ⟦${V}|${I}⟧ = ${R} Ω.`,steps:[`V = I R, so R = V ÷ I`,`= ⟦${V}|${I}⟧`,`= ${R} Ω`]};
+   return {q:`A ${R} Ω resistor has ${V} V across it. Calculate the current.`,a:`${I} A`,why:`I = V ÷ R = ⟦${V}|${R}⟧ = ${I} A.`,steps:[`V = I R, so I = V ÷ R`,`= ⟦${V}|${R}⟧`,`= ${I} A`]};}},
  {id:"g_series",l:"el4",lv:1,t:"F",name:"Resistors in series",eq:"R total = R₁ + R₂",make(){const a=pick([2,4,5,10,15,20]);const b=pick([3,6,8,12,30]);const c=pick([0,0,5,10]);
    const rs=c?[a,b,c]:[a,b];const t=rs.reduce((x,y)=>x+y,0);
    return {q:`Resistors of ${rs.map(r=>r+" Ω").join(", ")} are joined in series. What is the total resistance?`,a:`${t} Ω`,why:`In series, add the resistances: ${rs.join(" + ")} = ${t} Ω.`,steps:[`Series: add the resistances`,`${rs.join(" + ")}`,`= ${t} Ω`]};}},
- {id:"g_power10",l:"el6",lv:2,t:"F",name:"Power and energy",eq:"P = V × I · P = I² × R · E = P × t",make(){const k=pick(["vi","i2r","pt"]);
-   if(k==="vi"){const V=pick([12,230]);const I=pick([0.5,2,3,5,10]);const P=+(V*I).toFixed(1);return {q:`An appliance on ${V} V draws ${I} A. Calculate its power.`,a:`${P} W`,why:`P = V × I = ${V} × ${I} = ${P} W.`,steps:[`P = V × I`,`= ${V} × ${I}`,`= ${P} W`]};}
-   if(k==="i2r"){const I=pick([2,3,4,5]);const R=pick([2,5,10,20]);const P=I*I*R;return {q:`A current of ${I} A flows through a ${R} Ω resistor. Calculate the power.`,a:`${P} W`,why:`P = I² × R = ${I}² × ${R} = ${P} W.`,steps:[`P = I² × R`,`= ${I}² × ${R} = ${I*I} × ${R}`,`= ${P} W`]};}
-   const P=pick([60,100,500,1500,2000]);const mins=pick([1,2,5,10]);const s=mins*60;const E=P*s;return {q:`A ${P} W appliance is on for ${mins} minute${mins>1?"s":""}. Calculate the energy transferred.`,a:`${E} J`,why:`t = ${s} s; E = P × t = ${P} × ${s} = ${E} J.`,steps:[`Time in seconds: ${mins} × 60 = ${s} s`,`E = P × t`,`= ${P} × ${s}`,`= ${E} J`]};}}
+ {id:"g_power10",l:"el6",lv:2,t:"F",name:"Power and energy",eq:"P = V I · P = I² R · E = P t",make(){const k=pick(["vi","i2r","pt"]);
+   if(k==="vi"){const V=pick([12,230]);const I=pick([0.5,2,3,5,10]);const P=+(V*I).toFixed(1);return {q:`An appliance on ${V} V draws ${I} A. Calculate its power.`,a:`${P} W`,why:`P = V I = ${V} × ${I} = ${P} W.`,steps:[`P = V I`,`= ${V} × ${I}`,`= ${P} W`]};}
+   if(k==="i2r"){const I=pick([2,3,4,5]);const R=pick([2,5,10,20]);const P=I*I*R;return {q:`A current of ${I} A flows through a ${R} Ω resistor. Calculate the power.`,a:`${P} W`,why:`P = I² R = ${I}² × ${R} = ${P} W.`,steps:[`P = I² R`,`= ${I}² × ${R} = ${I*I} × ${R}`,`= ${P} W`]};}
+   const P=pick([60,100,500,1500,2000]);const mins=pick([1,2,5,10]);const s=mins*60;const E=P*s;return {q:`A ${P} W appliance is on for ${mins} minute${mins>1?"s":""}. Calculate the energy transferred.`,a:`${E} J`,why:`t = ${s} s; E = P t = ${P} × ${s} = ${E} J.`,steps:[`Time in seconds: ${mins} × 60 = ${s} s`,`E = P t`,`= ${P} × ${s}`,`= ${E} J`]};}}
 );
 
 EXT.push(
@@ -2169,8 +2196,9 @@ EXT.push(
 
 // ===================== YEAR 11 December: Forces (GCSE app lessons, AQA Trilogy 6.5) =====================
 const FCN=["Scalars, vectors, and types of force","Gravity and weight","Resultant forces","Free body diagrams and resolving forces","Work done","Forces and elasticity","Speed, velocity, and displacement","Distance–time graphs","Acceleration","Velocity–time graphs","Falling objects","Newton’s first law","Newton’s second law","Acceleration practical","Newton’s third law","Stopping distance and reaction time","Braking distance and forces","Momentum"];
-const FCC=["Today: some quantities have only a size (scalars); others also have a direction (vectors) – and forces are vectors.","Today: weight is the force of gravity on a mass – W = m × g.","Today: the resultant force is the single force that has the same effect as all the forces acting together.","Today: free body diagrams show every force on an object; a single force can be split into two components.","Today: when a force moves an object, work is done and energy is transferred – W = F × s.","Today: stretching and squashing – elastic or inelastic – and F = k × e up to the limit of proportionality.","Today: distance and speed are scalars; displacement and velocity are vectors.","Today: reading a journey from a distance–time graph – the gradient is the speed.","Today: acceleration is the rate of change of velocity – a = ⟦Δv|t⟧.","Today: on a velocity–time graph the gradient is acceleration and the area underneath is distance travelled.","Today: falling objects – gravity, air resistance, and what happens when the forces balance.","Today: no resultant force means no change in motion – stationary objects stay still, moving objects keep moving.","Today: resultant force = mass × acceleration – F = m × a.","Today: investigating how force and mass affect acceleration – the required practical.","Today: whenever two objects interact, the forces they exert on each other are equal and opposite.","Today: stopping distance = thinking distance + braking distance – and what makes each longer.","Today: how brakes stop a car – friction does work, the brakes heat up, and why big decelerations are dangerous.","Today (Higher): momentum = mass × velocity, and in a collision total momentum is conserved."];
+const FCC=["Today: some quantities have only a size (scalars); others also have a direction (vectors) – and forces are vectors.","Today: weight is the force of gravity on a mass – W = m g.","Today: the resultant force is the single force that has the same effect as all the forces acting together.","Today: free body diagrams show every force on an object; a single force can be split into two components.","Today: when a force moves an object, work is done and energy is transferred – W = F s.","Today: stretching and squashing – elastic or inelastic – and F = k e up to the limit of proportionality.","Today: distance and speed are scalars; displacement and velocity are vectors.","Today: reading a journey from a distance–time graph – the gradient is the speed.","Today: acceleration is the rate of change of velocity – a = ⟦Δv|t⟧.","Today: on a velocity–time graph the gradient is acceleration and the area underneath is distance travelled.","Today: falling objects – gravity, air resistance, and what happens when the forces balance.","Today: no resultant force means no change in motion – stationary objects stay still, moving objects keep moving.","Today: resultant force = mass × acceleration – F = m a.","Today: investigating how force and mass affect acceleration – the required practical.","Today: whenever two objects interact, the forces they exert on each other are equal and opposite.","Today: stopping distance = thinking distance + braking distance – and what makes each longer.","Today: how brakes stop a car – friction does work, the brakes heat up, and why big decelerations are dangerous.","Today (Higher): momentum = mass × velocity, and in a collision total momentum is conserved."];
 FCN.forEach((n,i)=>LESSONS.push({k:"fc"+(i+1),y:11,unit:"Forces",name:(i+1)+". "+n,sci:"Physics",today:true,connect:FCC[i]}));
+LESSONS.find(l=>l.k==="fc10").connectF="Today: on a velocity–time graph the gradient is acceleration.";
 Object.assign(NEEDS,{
  fc1:[], fc2:["fc1","p1"], fc3:["fc1","fc2"], fc4:["fc3","fc1"], fc5:["fc3","p1"], fc6:["fc5","p1"],
  fc7:["fc1"], fc8:["fc7"], fc9:["fc7","fc8"], fc10:["fc9","fc8"], fc11:["fc2","fc3","fc9"], fc12:["fc3","fc7"],
@@ -2190,7 +2218,7 @@ QQ("fc1",[
  ["A","short",2,"interact","A magnet pulls a paper clip across a table. Name one contact and one non-contact force on the clip.","Contact: friction; non-contact: magnetic"]
 ]);
 QQ("fc2",[
- ["R","short",1,"wmg","Give the equation that links weight, mass, and gravitational field strength.","W = m × g",{ex:1}],
+ ["R","short",1,"wmg","Give the equation that links weight, mass, and gravitational field strength.","W = m g",{ex:1}],
  ["R","short",1,"g","What is the gravitational field strength on Earth?","9.8 N/kg",{acc:"10 N/kg"}],
  ["R","short",1,"weight","What is weight?","Force on a mass due to gravity",{ex:1}],
  ["R","short",2,"newtonmeter","What instrument measures weight?","A newtonmeter (calibrated spring balance)"],
@@ -2225,7 +2253,7 @@ QQ("fc4",[
  ["A","short",2,"hang","Name the two forces on a light hanging still from a ceiling.","Weight down; tension up (equal)"]
 ]);
 QQ("fc5",[
- ["R","short",1,"wfs","Give the equation for work done.","W = F × s",{ex:1}],
+ ["R","short",1,"wfs","Give the equation for work done.","W = F s",{ex:1}],
  ["R","short",1,"unit","What is the unit of work done?","The joule (J)"],
  ["R","short",2,"joule","One joule of work is done when…?","A force of 1 N moves 1 m",{ex:1}],
  ["R","short",2,"friction","Work done against friction causes what?","A rise in temperature",{ex:1}],
@@ -2236,7 +2264,7 @@ QQ("fc5",[
  ["A","short",3,"brakes","Why do bike brakes get warm when you stop?","Work done against friction heats them"]
 ]);
 QQ("fc6",[
- ["R","short",1,"hooke","Give the equation that links force, spring constant, and extension.","F = k × e",{ex:1}],
+ ["R","short",1,"hooke","Give the equation that links force, spring constant, and extension.","F = k e",{ex:1}],
  ["R","short",1,"elastic","What is elastic deformation?","The object returns to its original shape",{ex:1}],
  ["R","short",2,"lop","What is the limit of proportionality?","Beyond it, extension stops being proportional to force",{ex:1}],
  ["R","short",2,"twoforces","Why do you need more than one force to stretch a spring?","One force would just move it"],
@@ -2250,7 +2278,7 @@ QQ("fc6",[
 QQ("fc7",[
  ["R","short",1,"disp","What is displacement?","Distance in a straight line, with direction",{ex:1}],
  ["R","short",1,"vel","What is velocity?","Speed in a given direction",{ex:1}],
- ["R","short",1,"svt","Give the equation that links distance, speed, and time.","s = v × t",{ex:1}],
+ ["R","short",1,"svt","Give the equation that links distance, speed, and time.","s = v t",{ex:1}],
  ["R","short",2,"walk","What is a typical walking speed?","About 1.5 m/s"],
  ["R","short",2,"sound","What is the speed of sound in air?","About 330 m/s"],
  ["C","tf",3,"circle","True or false: a car going round a roundabout at constant speed has a changing velocity. Give a reason.","True – its direction changes"],
@@ -2316,7 +2344,7 @@ QQ("fc12",[
  ["A","short",2,"ice","A puck slides on smooth ice. Why does it keep moving for a long time?","Almost no friction to slow it"]
 ]);
 QQ("fc13",[
- ["R","short",1,"fma","Give the equation for Newton’s second law.","F = m × a",{ex:1}],
+ ["R","short",1,"fma","Give the equation for Newton’s second law.","F = m a",{ex:1}],
  ["R","short",2,"prop","How is acceleration related to resultant force?","Directly proportional",{ex:1}],
  ["R","short",2,"mass","How is acceleration related to mass, for the same force?","Inversely proportional",{ex:1}],
  ["R","short",3,"inertialmass","What is inertial mass?","How hard it is to change velocity",{t:"HT"}],
@@ -2370,43 +2398,43 @@ QQ("fc17",[
  ["A","short",2,"wet","Why does a wet road increase braking distance?","Less friction between the tyres and road"]
 ]);
 QQ("fc18",[
- ["R","short",1,"p","Give the equation for momentum.","p = m × v",HT],
+ ["R","short",1,"p","Give the equation for momentum.","p = m v",HT],
  ["R","short",1,"unit","What is the unit of momentum?","kg m/s",HT],
  ["R","short",2,"cons","State the law of conservation of momentum.","Total momentum before = total momentum after",{acc:"in a closed system",t:"HT",ex:1}],
  ["C","tf",2,"vector","True or false: momentum has a direction. Give a reason.","True – velocity is a vector",HT],
  ["C","tf",3,"rest","True or false: before an explosion, the total momentum of a stationary object is zero. Give a reason.","True – nothing is moving",HT],
- ["C","error",2,"add","Find the error: “p = m + v”","m + v → m × v",HT],
+ ["C","error",2,"add","Find the error: “p = m + v”","m + v → m v",HT],
  ["C","who",3,"apart","Who is right? Uzo: “When two skaters at rest push apart, the total momentum stays zero.” Val: “The total momentum increases.”","Uzo – momentum is conserved",HT],
  ["A","short",2,"calc","What is the momentum of a 2 kg ball at 3 m/s?","6 kg m/s",HT],
  ["A","short",3,"recoil","A 0.01 kg bullet leaves a 2 kg gun at 400 m/s. What is the gun’s recoil velocity?","2 m/s backwards",{t:"HT",why:"Total momentum stays zero: 0.01 × 400 = 4 kg m/s, so the gun has 4 kg m/s backwards: ⟦4|2⟧ = 2 m/s."}]
 ]);
 
 GENS.push(
- {id:"g_weight11",l:"fc2",lv:1,t:"F",name:"Weight",eq:"W = m × g",make(){const m=pick([2,5,12,50,65,80]);const W=+(m*9.8).toFixed(1);
-   return {q:`What is the weight of a ${m} kg mass on Earth? (g = 9.8 N/kg)`,a:`${W} N`,why:`W = m × g = ${m} × 9.8 = ${W} N.`,steps:[`W = m × g`,`= ${m} × 9.8`,`= ${W} N`]};}},
- {id:"g_work",l:"fc5",lv:2,t:"F",name:"Work done",eq:"W = F × s",make(){const F=pick([20,50,150,400,1200]);const cm=Math.random()<.35;const s=cm?pick([20,50,80]):pick([2,3,5,12,25]);const sm=cm?s/100:s;const W=+(F*sm).toFixed(1);
-   return {q:`A force of ${F} N moves an object ${s} ${cm?"cm":"m"}. Calculate the work done.`,a:`${W} J`,why:`W = F × s = ${F} × ${sm} = ${W} J.`,steps:[...(cm?[`Distance in metres: ${s} cm = ${sm} m`]:[]),`W = F × s`,`= ${F} × ${sm}`,`= ${W} J`]};}},
- {id:"g_hooke",l:"fc6",lv:2,t:"F",name:"Spring constant",eq:"F = k × e",make(){const k=pick([20,25,40,50,80,200]);const e=pick([0.02,0.05,0.1,0.15,0.2]);const F=+(k*e).toFixed(2);const ask=pick(["F","k"]);
-   if(ask==="F")return {q:`A spring with k = ${k} N/m is stretched by ${e} m. Calculate the force.`,a:`${F} N`,why:`F = k × e = ${k} × ${e} = ${F} N.`,steps:[`F = k × e`,`= ${k} × ${e}`,`= ${F} N`]};
-   return {q:`A force of ${F} N stretches a spring by ${e} m. Calculate the spring constant.`,a:`${k} N/m`,why:`k = F ÷ e = ⟦${F}|${e}⟧ = ${k} N/m.`,steps:[`F = k × e, so k = F ÷ e`,`= ⟦${F}|${e}⟧`,`= ${k} N/m`]};}},
+ {id:"g_weight11",l:"fc2",lv:1,t:"F",name:"Weight",eq:"W = m g",make(){const m=pick([2,5,12,50,65,80]);const W=+(m*9.8).toFixed(1);
+   return {q:`What is the weight of a ${m} kg mass on Earth? (g = 9.8 N/kg)`,a:`${W} N`,why:`W = m g = ${m} × 9.8 = ${W} N.`,steps:[`W = m g`,`= ${m} × 9.8`,`= ${W} N`]};}},
+ {id:"g_work",l:"fc5",lv:2,t:"F",name:"Work done",eq:"W = F s",make(){const F=pick([20,50,150,400,1200]);const cm=Math.random()<.35;const s=cm?pick([20,50,80]):pick([2,3,5,12,25]);const sm=cm?s/100:s;const W=+(F*sm).toFixed(1);
+   return {q:`A force of ${F} N moves an object ${s} ${cm?"cm":"m"}. Calculate the work done.`,a:`${W} J`,why:`W = F s = ${F} × ${sm} = ${W} J.`,steps:[...(cm?[`Distance in metres: ${s} cm = ${sm} m`]:[]),`W = F s`,`= ${F} × ${sm}`,`= ${W} J`]};}},
+ {id:"g_hooke",l:"fc6",lv:2,t:"F",name:"Spring constant",eq:"F = k e",make(){const k=pick([20,25,40,50,80,200]);const e=pick([0.02,0.05,0.1,0.15,0.2]);const F=+(k*e).toFixed(2);const ask=pick(["F","k"]);
+   if(ask==="F")return {q:`A spring with k = ${k} N/m is stretched by ${e} m. Calculate the force.`,a:`${F} N`,why:`F = k e = ${k} × ${e} = ${F} N.`,steps:[`F = k e`,`= ${k} × ${e}`,`= ${F} N`]};
+   return {q:`A force of ${F} N stretches a spring by ${e} m. Calculate the spring constant.`,a:`${k} N/m`,why:`k = F ÷ e = ⟦${F}|${e}⟧ = ${k} N/m.`,steps:[`F = k e, so k = F ÷ e`,`= ⟦${F}|${e}⟧`,`= ${k} N/m`]};}},
  {id:"g_accel",l:"fc9",lv:2,t:"F",name:"Acceleration",eq:"a = ⟦Δv|t⟧",make(){const a=pick([2,3,4,5,-2,-3]);const t=pick([2,4,5,6]);const u=a>0?pick([0,4,10]):pick([20,24,30]);const v=u+a*t;
    return {q:`An object goes from ${u} m/s to ${v} m/s in ${t} s. Calculate its acceleration.`,a:`${a} m/s²`,why:`a = (v − u) ÷ t = (${v} − ${u}) ÷ ${t} = ${a} m/s²${a<0?" (a deceleration)":""}.`,steps:[`a = change in velocity ÷ time`,`Change in velocity = ${v} − ${u} = ${v-u} m/s`,`a = ⟦${v-u}|${t}⟧`,`= ${a} m/s²`]};}},
- {id:"g_fma",l:"fc13",lv:2,t:"F",name:"F = m × a",eq:"F = m × a",make(){const m=pick([2,5,20,60,900,1200]);const a=pick([0.5,2,3,4]);const F=+(m*a).toFixed(1);const ask=pick(["F","a"]);
-   if(ask==="F")return {q:`A ${m} kg object accelerates at ${a} m/s². Calculate the resultant force.`,a:`${F} N`,why:`F = m × a = ${m} × ${a} = ${F} N.`,steps:[`F = m × a`,`= ${m} × ${a}`,`= ${F} N`]};
-   return {q:`A resultant force of ${F} N acts on a ${m} kg object. Calculate its acceleration.`,a:`${a} m/s²`,why:`a = F ÷ m = ⟦${F}|${m}⟧ = ${a} m/s².`,steps:[`F = m × a, so a = F ÷ m`,`= ⟦${F}|${m}⟧`,`= ${a} m/s²`]};}},
- {id:"g_momentum",l:"fc18",lv:2,t:"HT",name:"Momentum",eq:"p = m × v",make(){const m=pick([0.5,2,4,60,1000]);const v=pick([2,3,5,10,20]);const p=+(m*v).toFixed(1);
-   return {q:`Calculate the momentum of a ${m} kg object moving at ${v} m/s.`,a:`${p} kg m/s`,why:`p = m × v = ${m} × ${v} = ${p} kg m/s.`,steps:[`p = m × v`,`= ${m} × ${v}`,`= ${p} kg m/s`]};}}
+ {id:"g_fma",l:"fc13",lv:2,t:"F",name:"F = m a",eq:"F = m a",make(){const m=pick([2,5,20,60,900,1200]);const a=pick([0.5,2,3,4]);const F=+(m*a).toFixed(1);const ask=pick(["F","a"]);
+   if(ask==="F")return {q:`A ${m} kg object accelerates at ${a} m/s². Calculate the resultant force.`,a:`${F} N`,why:`F = m a = ${m} × ${a} = ${F} N.`,steps:[`F = m a`,`= ${m} × ${a}`,`= ${F} N`]};
+   return {q:`A resultant force of ${F} N acts on a ${m} kg object. Calculate its acceleration.`,a:`${a} m/s²`,why:`a = F ÷ m = ⟦${F}|${m}⟧ = ${a} m/s².`,steps:[`F = m a, so a = F ÷ m`,`= ⟦${F}|${m}⟧`,`= ${a} m/s²`]};}},
+ {id:"g_momentum",l:"fc18",lv:2,t:"HT",name:"Momentum",eq:"p = m v",make(){const m=pick([0.5,2,4,60,1000]);const v=pick([2,3,5,10,20]);const p=+(m*v).toFixed(1);
+   return {q:`Calculate the momentum of a ${m} kg object moving at ${v} m/s.`,a:`${p} kg m/s`,why:`p = m v = ${m} × ${v} = ${p} kg m/s.`,steps:[`p = m v`,`= ${m} × ${v}`,`= ${p} kg m/s`]};}}
 );
 
 EXT.push(
- {id:"x_fc2",l:"fc2",q:"Why would you weigh slightly less at the top of Mount Everest than at sea level?",a:"You are further from the centre of the Earth, so the gravitational field strength is slightly smaller; your mass is the same but your weight (m × g) is slightly less."},
+ {id:"x_fc2",l:"fc2",q:"Why would you weigh slightly less at the top of Mount Everest than at sea level?",a:"You are further from the centre of the Earth, so the gravitational field strength is slightly smaller; your mass is the same but your weight (m g) is slightly less."},
  {id:"x_fc6",l:"fc6",q:"Why do bungee ropes stretch a lot, rather than being stiff like steel cable?",a:"A stretchy rope (low spring constant) stops the jumper over a longer distance, so the force (and deceleration) on them is smaller; the energy is stored as elastic potential energy."},
  {id:"x_fc9",l:"fc9",q:"A cheetah reaches 25 m/s in 3 s; a sports car reaches 27 m/s in 3.5 s. Which has the greater acceleration?",a:"Cheetah: ⟦25|3⟧ ≈ 8.3 m/s². Car: ⟦27|3.5⟧ ≈ 7.7 m/s². The cheetah accelerates more."},
  {id:"x_fc11",l:"fc11",q:"Describe how the forces and speed change for a skydiver from jumping out of the plane to landing.",a:"At first only weight acts, so she accelerates; air resistance grows with speed until it equals weight – steady speed. Parachute opens: air resistance > weight, so she slows; air resistance falls until it equals weight again – a lower steady speed; then lands."},
  {id:"x_fc13",l:"fc13",q:"Why does a fully loaded lorry take longer to speed up than an empty one, with the same engine?",a:"Same force, larger mass: a = ⟦F|m⟧, so the acceleration is smaller; more inertial mass means the velocity is harder to change."},
  {id:"x_fc15",l:"fc15",q:"If every force has an equal and opposite partner, how can anything ever start moving?",a:"The pair act on different objects, so they don’t cancel. To find whether an object accelerates, add up only the forces acting on that object."},
  {id:"x_fc16",l:"fc16",q:"Why are speed limits lower near schools? Use thinking and braking distance in your answer.",a:"At lower speed, less distance is covered during the reaction time (thinking distance) and there is less kinetic energy to remove, so braking distance is much shorter – the car can stop before hitting a child who steps out."},
- {id:"x_fc18",l:"fc18",q:"Why do car crumple zones reduce injuries? (Higher)",a:"They make the car take longer to stop, so the deceleration is smaller; by F = m × a, the force on the passengers is smaller."}
+ {id:"x_fc18",l:"fc18",q:"Why do car crumple zones reduce injuries? (Higher)",a:"They make the car take longer to stop, so the deceleration is smaller; by F = m a, the force on the passengers is smaller."}
 );
 
 // ---------- Year 11 reteach cards ----------
@@ -2449,7 +2477,7 @@ recycling:{key:"Reducing, reusing and recycling cut the use of resources, energy
 potable:{key:"Potable water is safe to drink: low levels of dissolved salts and microbes – not pure. In the UK: choose a fresh water source, filter it, then sterilise it (chlorine, ozone, or ultraviolet light).",vis:{t:"steps",steps:["Fresh water from a river, lake, or underground","Filter: remove solids","Sterilise: chlorine, ozone, or UV kills microbes","Seawater needs desalination: distillation or reverse osmosis (lots of energy)"]},aid:{big:"Filter the bits, sterilise the bugs.",explain:"Filtering removes solids; only sterilising kills microbes."},say:"Ask: which step deals with microbes?",slip:"Pupils think filtering kills microbes, or that potable means pure."},
 wastewater:{key:"Waste water treatment: screening and grit removal; sedimentation into sludge and effluent; anaerobic digestion of the sludge; aerobic biological treatment of the effluent.",vis:{t:"steps",steps:["Screening: remove large objects and grit","Sedimentation: sludge settles, effluent on top","Sludge: anaerobic digestion (no oxygen)","Effluent: aerobic treatment (with oxygen)"]},say:"Track sludge and effluent separately.",slip:"Pupils mix up aerobic and anaerobic."},
 // earlier Year 10/11 topics
-electricity:{key:"Current is the rate of flow of charge (Q = I × t). V = I × R. Series: same current, potential difference shared. Parallel: same potential difference, currents add.",vis:{t:"steps",steps:["Current = rate of flow of charge","Series: current the same everywhere","Series: pd shared between components","Parallel: pd the same across each branch","Parallel: branch currents add up"]},aid:{big:"Ammeter along, voltmeter across.",explain:"An ammeter goes in series (along the wire); a voltmeter goes in parallel (across the component)."},say:"Charge isn’t used up – energy is transferred.",slip:"Pupils think current is used up by components."},
+electricity:{key:"Current is the rate of flow of charge (Q = I t). V = I R. Series: same current, potential difference shared. Parallel: same potential difference, currents add.",vis:{t:"steps",steps:["Current = rate of flow of charge","Series: current the same everywhere","Series: pd shared between components","Parallel: pd the same across each branch","Parallel: branch currents add up"]},aid:{big:"Ammeter along, voltmeter across.",explain:"An ammeter goes in series (along the wire); a voltmeter goes in parallel (across the component)."},say:"Charge isn’t used up – energy is transferred.",slip:"Pupils think current is used up by components."},
 mains:{key:"UK mains: alternating current, 230 V, 50 Hz. Live (brown), neutral (blue), earth (green and yellow). The National Grid uses high potential differences so the current is lower and less energy is lost.",vis:{t:"steps",steps:["Step-up transformer: pd up","Current down","Less heating of the cables","Less energy lost","Step-down transformer: safe pd for homes"]},say:"Higher pd means lower current for the same power.",slip:"Pupils think high pd itself saves energy."},
 quant:{key:"Mass is conserved: no atoms are lost or made. Relative formula mass = sum of relative atomic masses. Concentration (g/dm³) = ⟦mass|volume⟧.",vis:{t:"steps",steps:["Open container: gas escapes → mass seems to fall","Gas from the air reacts → mass seems to rise","In a sealed container: mass stays the same","No atoms are created or destroyed"]},say:"Ask: did any gas get in or out?",slip:"Pupils say mass is destroyed."},
 energychange:{key:"Exothermic reactions transfer energy to the surroundings (temperature rises): combustion, oxidation, neutralisation. Endothermic reactions take in energy (temperature falls): thermal decomposition. Activation energy is the minimum energy needed to react.",vis:{t:"aid",big:"EXO exits, ENDO enters.",explain:"In exothermic reactions energy exits to the surroundings (they warm up); in endothermic reactions energy enters from them (they cool down)."},say:"Feel the beaker: warmer means exothermic.",slip:"Pupils think endothermic reactions feel hot."},
@@ -2642,16 +2670,16 @@ dtgraph11:`<svg viewBox="0 0 560 380" class="rt-svg rt-tangent" role="img" aria-
 </svg>`
 });
 Object.assign(RETEACH,{
-charge10:{key:"Current is the rate of flow of charge. Charge = current × time (Q = I t), with time in seconds.",vis:{t:"steps",steps:["2 A for 1 minute","Time in seconds: 60 s","Q = I × t = 2 × 60","= 120 C"]},say:"Ask first: is the time in seconds?",slip:"Pupils use minutes, or think current is used up."},
+charge10:{key:"Current is the rate of flow of charge. Charge = current × time (Q = I t), with time in seconds.",vis:{t:"steps",steps:["2 A for 1 minute","Time in seconds: 60 s","Q = I t = 2 × 60","= 120 C"]},say:"Ask first: is the time in seconds?",slip:"Pupils use minutes, or think current is used up."},
 loop10:{key:"In a single closed loop, the current is the same everywhere. Charge is not used up – energy is transferred to the components.",vis:{t:"pic",big:"Charge is like a bike chain: it moves round the loop, and none of it is used up.",explain:"The cell gives energy to the charge; the lamp transfers that energy. The same amount of charge returns to the cell."},say:"Separate the two ideas: charge flows round; energy is transferred.",slip:"Pupils think lamps use up current."},
 meters10:{key:"Ammeters go in series (current passes through them). Voltmeters go in parallel (they compare two points).",vis:{t:"steps",steps:["Ammeter: measures current – in series","Voltmeter: measures potential difference – in parallel","Potential difference is measured across a component"]},say:"‘Across’ means parallel.",slip:"Pupils swap ammeter and voltmeter positions."},
-vir10:{key:"V = I × R. For a fixed resistance, more potential difference gives more current; for a fixed potential difference, more resistance gives less current.",vis:{t:"steps",steps:["V = I × R","Find R: R = ⟦V|I⟧","Find I: I = ⟦V|R⟧","Change mA to A first: 300 mA = 0.3 A"]},say:"Write the equation, rearrange, then substitute.",slip:"Pupils rearrange wrongly or keep mA."},
+vir10:{key:"V = I R. For a fixed resistance, more potential difference gives more current; for a fixed potential difference, more resistance gives less current.",vis:{t:"steps",steps:["V = I R","Find R: R = ⟦V|I⟧","Find I: I = ⟦V|R⟧","Change mA to A first: 300 mA = 0.3 A"]},say:"Write the equation, rearrange, then substitute.",slip:"Pupils rearrange wrongly or keep mA."},
 iv10:{key:"Resistor at constant temperature: straight line through the origin. Filament lamp: curve, because resistance rises as it heats. Diode: current in one direction only.",vis:{t:"svg",svg:"ivgraphs"},say:"Thermistor: resistance falls as temperature rises. LDR: resistance falls as light gets brighter.",slip:"Pupils think a lamp’s resistance is constant."},
 sensors10:{key:"Thermistor: resistance decreases as temperature increases. LDR: resistance decreases as light intensity increases.",vis:{t:"steps",steps:["Hotter → thermistor resistance falls","Brighter → LDR resistance falls","Dark → LDR resistance high","Uses: thermostats, fire alarms (thermistor); night lights (LDR)"]},say:"Both fall when ‘more’ of their thing arrives.",slip:"Pupils reverse the direction of change."},
 circuits10:{key:"Series: same current everywhere; potential difference shared; total resistance = sum. Parallel: same potential difference across each branch; branch currents add; total resistance is less than the smallest resistor.",vis:{t:"steps",steps:["Series: I the same · V shared · R adds","Parallel: V the same · I adds · R total falls","Two 2 A branches → cell supplies 4 A","12 V across two identical series lamps → 6 V each"]},say:"Series shares voltage; parallel shares current.",slip:"Pupils think adding a parallel resistor increases resistance."},
 plug10:{key:"UK mains is a.c. at about 230 V and 50 Hz. Live (brown) is at 230 V; neutral (blue) is near 0 V; earth (green and yellow) is a safety wire that only carries current if there is a fault.",vis:{t:"steps",steps:["Live – brown – 230 V","Neutral – blue – about 0 V","Earth – green and yellow – 0 V, safety","Touching live: big pd across your body → current → shock"]},say:"Brown = live, Blue = neutral.",slip:"Pupils think a switched-off live wire is always safe."},
-power10:{key:"Power is energy transferred per second. P = V × I, P = I² × R, E = P × t, E = Q × V. Time must be in seconds.",vis:{t:"steps",steps:["60 W lamp for 2 minutes","t = 2 × 60 = 120 s","E = P × t = 60 × 120","= 7200 J"]},say:"Watts mean joules per second.",slip:"Pupils use minutes or hours with joules."},
-grid10:{key:"The National Grid: step-up transformers raise the potential difference so the current in the cables is low, which reduces energy lost by heating. Step-down transformers lower it for safe use in homes.",vis:{t:"steps",steps:["Power station","Step-up transformer: pd up, current down","Transmission cables: low current → little heating","Step-down transformer: pd down","Homes: 230 V"]},say:"Same power, P = V × I: higher V, lower I.",slip:"Pupils think high pd means high current in the cables."}
+power10:{key:"Power is energy transferred per second. P = V I, P = I² R, E = P t, E = Q V. Time must be in seconds.",vis:{t:"steps",steps:["60 W lamp for 2 minutes","t = 2 × 60 = 120 s","E = P t = 60 × 120","= 7200 J"]},say:"Watts mean joules per second.",slip:"Pupils use minutes or hours with joules."},
+grid10:{key:"The National Grid: step-up transformers raise the potential difference so the current in the cables is low, which reduces energy lost by heating. Step-down transformers lower it for safe use in homes.",vis:{t:"steps",steps:["Power station","Step-up transformer: pd up, current down","Transmission cables: low current → little heating","Step-down transformer: pd down","Homes: 230 V"]},say:"Same power, P = V I: higher V, lower I.",slip:"Pupils think high pd means high current in the cables."}
 });
 Object.assign(RT_MAP,{
  el1:{sameloop:"loop10",needcell:"loop10",usedup:"loop10",ammeter:"meters10"},
@@ -2665,18 +2693,18 @@ Object.assign(RT_GEN,{g_qit:"charge10",g_vir10:"vir10",g_series:"circuits10",g_p
 // ----- Year 11 Forces
 Object.assign(RETEACH,{
 vectors11:{key:"Scalars have size only (mass, speed, distance, energy). Vectors have size and direction (force, velocity, displacement, acceleration, momentum). A vector is drawn as an arrow: length for size, direction for direction.",vis:{t:"steps",steps:["Scalar: size only – speed 20 m/s","Vector: size + direction – velocity 20 m/s north","Contact forces: friction, air resistance, tension, normal contact","Non-contact forces: gravity, magnetic, electrostatic"]},say:"Ask: does it make sense to say which way?",slip:"Pupils call speed and weight scalars or call gravity a contact force."},
-weight11:{key:"Weight is the force of gravity on a mass: W = m × g, with g = 9.8 N/kg on Earth. Mass (kg) stays the same everywhere; weight (N) depends on g.",vis:{t:"steps",steps:["60 kg person","W = m × g","= 60 × 9.8","= 588 N","On the Moon (g = 1.6 N/kg): mass still 60 kg, weight 96 N"]},say:"Weight is in newtons – never kilograms.",slip:"Pupils give weight in kg or think mass changes on the Moon."},
+weight11:{key:"Weight is the force of gravity on a mass: W = m g, with g = 9.8 N/kg on Earth. Mass (kg) stays the same everywhere; weight (N) depends on g.",vis:{t:"steps",steps:["60 kg person","W = m g","= 60 × 9.8","= 588 N","On the Moon (g = 1.6 N/kg): mass still 60 kg, weight 96 N"]},say:"Weight is in newtons – never kilograms.",slip:"Pupils give weight in kg or think mass changes on the Moon."},
 resultant11:{key:"The resultant force is the single force with the same effect as all the forces. Same direction: add. Opposite directions: subtract, and give the direction of the larger. Zero resultant: stationary or constant velocity.",vis:{t:"steps",steps:["30 N right, 12 N left","Opposite: subtract","30 − 12 = 18 N","Direction of the larger: right"]},say:"Always give size and direction.",slip:"Pupils add opposite forces, or think zero resultant means stopped."},
 fbd11:{key:"A free body diagram shows only the forces acting on one object, as arrows from the object. Higher: a force can be resolved into two components at right angles; forces at an angle are added tip to tail in a scale drawing.",vis:{t:"steps",steps:["Draw the object as a box","Arrow for each force ON it","Length shows size","Book on a table: weight down, normal contact force up (equal)","Higher: 3 N east + 4 N north → 5 N resultant"]},say:"Ask: is this force acting on the object, or by it?",slip:"Pupils include forces the object exerts on other things."},
-work11:{key:"Work done = force × distance moved along the line of the force (W = F s). Work done = energy transferred; 1 J = 1 N moving 1 m. Work against friction raises temperature.",vis:{t:"steps",steps:["20 N force moves a box 50 cm","Distance in metres: 0.5 m","W = F × s = 20 × 0.5","= 10 J"]},say:"No movement along the force – no work done.",slip:"Pupils use cm, or think pushing a wall does work."},
-elastic11:{key:"Elastic: returns to its original shape. Inelastic: does not. Up to the limit of proportionality, F = k × e – extension is proportional to force. Extension = new length − original length.",vis:{t:"steps",steps:["Original 10 cm, stretched 14 cm","Extension = 4 cm = 0.04 m","2 N force, 0.05 m extension","k = ⟦F|e⟧ = ⟦2|0.05⟧ = 40 N/m"]},say:"Extension is the change in length, not the new length.",slip:"Pupils use the new length as the extension."},
+work11:{key:"Work done = force × distance moved along the line of the force (W = F s). Work done = energy transferred; 1 J = 1 N moving 1 m. Work against friction raises temperature.",vis:{t:"steps",steps:["20 N force moves a box 50 cm","Distance in metres: 0.5 m","W = F s = 20 × 0.5","= 10 J"]},say:"No movement along the force – no work done.",slip:"Pupils use cm, or think pushing a wall does work."},
+elastic11:{key:"Elastic: returns to its original shape. Inelastic: does not. Up to the limit of proportionality, F = k e – extension is proportional to force. Extension = new length − original length.",vis:{t:"steps",steps:["Original 10 cm, stretched 14 cm","Extension = 4 cm = 0.04 m","2 N force, 0.05 m extension","k = ⟦F|e⟧ = ⟦2|0.05⟧ = 40 N/m"]},say:"Extension is the change in length, not the new length.",slip:"Pupils use the new length as the extension."},
 velocity11:{key:"Distance and speed are scalars. Displacement and velocity are vectors – they include direction. Distance = speed × time. Typical speeds: walking 1.5 m/s, running 3 m/s, cycling 6 m/s, sound 330 m/s.",vis:{t:"steps",steps:["One lap of a 400 m track","Distance = 400 m","Displacement = 0 m (back at the start)","Roundabout at steady speed: velocity changes because direction changes"]},say:"Velocity = speed + direction.",slip:"Pupils treat speed and velocity as the same."},
 dtgraph11:{key:"Distance–time graph: gradient = speed. Flat = stationary. Steeper = faster. A curve that gets steeper = accelerating. Higher: speed at a point = gradient of the tangent.",vis:{t:"svg",svg:"dtgraph11"},say:"Gradient = ⟦rise|run⟧ = ⟦distance|time⟧.",slip:"Pupils read a flat line as steady speed."},
 accel11:{key:"Acceleration = ⟦change in velocity|time⟧ (a = ⟦Δv|t⟧), in m/s². Slowing down gives a negative acceleration (deceleration). Free fall near Earth: about 9.8 m/s². Also v² − u² = 2as.",vis:{t:"steps",steps:["12 m/s → 4 m/s in 4 s","Change in velocity = 4 − 12 = −8 m/s","a = ⟦−8|4⟧","= −2 m/s² (decelerating)"]},say:"Final minus initial – the sign tells you speeding up or slowing down.",slip:"Pupils confuse fast with accelerating."},
-vtgraph11:{key:"Velocity–time graph: gradient = acceleration. Flat = constant velocity. Sloping down = deceleration. Higher: area under the graph = distance travelled.",vis:{t:"steps",steps:["Flat at 10 m/s for 6 s → constant velocity","Area = 10 × 6 = 60 m","Line 0 → 15 m/s in 3 s","Gradient = ⟦15|3⟧ = 5 m/s²"]},say:"First check which graph it is – distance or velocity.",slip:"Pupils read a flat v–t line as stationary."},
+vtgraph11:{key:"Velocity–time graph: gradient = acceleration. Flat = constant velocity. Sloping down = deceleration. Higher: area under the graph = distance travelled.",vis:{t:"steps",steps:["Flat at 10 m/s for 6 s → constant velocity","Area = 10 × 6 = 60 m","Line 0 → 15 m/s in 3 s","Gradient = ⟦15|3⟧ = 5 m/s²"]},say:"First check which graph it is – distance or velocity.",slip:"Pupils read a flat v–t line as stationary.",visF:{t:"steps",steps:["Flat at 10 m/s for 6 s → constant velocity","Line 0 → 15 m/s in 3 s","Gradient = ⟦15|3⟧ = 5 m/s²"]}},
 falling11:{key:"A freely falling object accelerates at about 9.8 m/s². Air resistance increases with speed. When air resistance equals weight, the resultant force is zero and the object falls at a steady speed.",vis:{t:"steps",steps:["Just dropped: weight only → accelerates","Faster → more air resistance → smaller resultant","Air resistance = weight → steady speed","Parachute opens: air resistance > weight → slows down"]},say:"Balanced forces on a falling object: steady speed, not stopped.",slip:"Pupils think balanced forces mean the object stops."},
 newton1:{key:"Newton’s first law: if the resultant force is zero, a stationary object stays still and a moving object keeps moving at the same speed in the same direction. Higher: inertia is the tendency to keep doing what it is doing.",vis:{t:"pic",big:"A space probe with its engines off keeps going – no force is needed to keep it moving.",explain:"On Earth, friction and air resistance are what slow things down. Remove them and motion carries on."},say:"Forces change motion; they are not needed to keep it.",slip:"Pupils believe motion needs a constant force."},
-newton2:{key:"Newton’s second law: resultant force = mass × acceleration (F = m × a). Acceleration is proportional to the resultant force and inversely proportional to mass.",vis:{t:"steps",steps:["1200 kg car, 2 m/s²","F = m × a","= 1200 × 2","= 2400 N (resultant force)","Double the mass, same force → half the acceleration"]},say:"F is always the resultant force.",slip:"Pupils use the driving force when friction is present."},
+newton2:{key:"Newton’s second law: resultant force = mass × acceleration (F = m a). Acceleration is proportional to the resultant force and inversely proportional to mass.",vis:{t:"steps",steps:["1200 kg car, 2 m/s²","F = m a","= 1200 × 2","= 2400 N (resultant force)","Double the mass, same force → half the acceleration"]},say:"F is always the resultant force.",slip:"Pupils use the driving force when friction is present."},
 rpaccel11:{key:"Required practical: pull a trolley with a falling mass; light gates measure acceleration. To vary force, move masses from the trolley to the hanger so total mass stays the same. Expect acceleration proportional to force.",vis:{t:"steps",steps:["Independent: force (masses on hanger)","Dependent: acceleration (light gates)","Control: total mass – move masses, don’t add them","Friction makes accelerations lower than expected"]},say:"Why move rather than add masses? The total mass being accelerated must stay the same.",slip:"Pupils add masses to the hanger, changing the total mass."},
 newton3:{key:"Newton’s third law: when two objects interact, they exert equal and opposite forces on each other. The forces are the same type and act on different objects, so they never cancel.",vis:{t:"steps",steps:["Earth pulls you down (gravity)","You pull the Earth up (gravity) – same size","Lorry hits car: equal and opposite forces","Book’s weight and table’s push: NOT a pair – both act on the book"]},say:"Third-law pairs: two objects, same type of force.",slip:"Pupils think the pair cancel, or the bigger object pushes harder."},
 stopping11:{key:"Stopping distance = thinking distance + braking distance. Thinking distance increases with speed and reaction time (tiredness, alcohol, drugs, distractions). Braking distance increases with speed and poor road, tyre, or brake conditions.",vis:{t:"steps",steps:["Thinking: speed, tiredness, alcohol, drugs, phone","Braking: speed, wet/icy road, worn tyres, worn brakes","Speed affects both","Thinking distance = speed × reaction time: 20 × 0.5 = 10 m"]},say:"Sort each factor: driver or car/road?",slip:"Pupils put icy roads in thinking distance."},
@@ -2928,14 +2956,14 @@ QQ("pe10",[
 ]);
 
 GENS.push(
- {id:"g_ke9",l:"pe3",lv:2,t:"F",name:"Kinetic energy",eq:"Eₖ = ½ × m × v²",make(){const m=pick([2,4,10,60,800]);const v=pick([2,3,4,5,10]);const E=0.5*m*v*v;
-   return {q:`Calculate the kinetic energy of a ${m} kg object moving at ${v} m/s.`,a:`${E} J`,why:`Eₖ = ½ × ${m} × ${v}² = ½ × ${m} × ${v*v} = ${E} J.`,steps:[`Eₖ = ½ × m × v²`,`v² = ${v}² = ${v*v}`,`½ × ${m} × ${v*v}`,`= ${E} J`]};}},
- {id:"g_gpe",l:"pe4",lv:2,t:"F",name:"Gravitational potential energy",eq:"Eₚ = m × g × h",make(){const m=pick([1,2,5,10,50]);const h=pick([2,3,5,10,20]);const E=+(m*9.8*h).toFixed(1);
-   return {q:`A ${m} kg object is lifted ${h} m. Calculate its gain in gravitational potential energy. (g = 9.8 N/kg)`,a:`${E} J`,why:`Eₚ = m g h = ${m} × 9.8 × ${h} = ${E} J.`,steps:[`Eₚ = m × g × h`,`= ${m} × 9.8 × ${h}`,`= ${E} J`]};}},
- {id:"g_ee",l:"pe5",lv:3,t:"F",name:"Elastic potential energy",eq:"Eₑ = ½ × k × e²",make(){const k=pick([50,100,200,400]);const e=pick([0.1,0.2,0.3,0.5]);const E=+(0.5*k*e*e).toFixed(2);
-   return {q:`A spring with k = ${k} N/m is stretched by ${e} m. Calculate the energy stored.`,a:`${E} J`,why:`Eₑ = ½ × ${k} × ${e}² = ${E} J.`,steps:[`Eₑ = ½ × k × e²`,`e² = ${e}² = ${+(e*e).toFixed(2)}`,`½ × ${k} × ${+(e*e).toFixed(2)}`,`= ${E} J`]};}},
- {id:"g_shc",l:"pe6",lv:3,t:"F",name:"Specific heat capacity",eq:"ΔE = m × c × Δθ",make(){const s=pick([["water",4200],["aluminium",900],["copper",390],["oil",2000]]);const m=pick([0.5,1,2,3]);const dt=pick([5,10,20,40]);const E=Math.round(m*s[1]*dt);
-   return {q:`How much energy raises ${m} kg of ${s[0]} by ${dt} °C? (c = ${s[1]} J/kg °C)`,a:`${E.toLocaleString("en-GB")} J`,why:`ΔE = m c Δθ = ${m} × ${s[1]} × ${dt} = ${E.toLocaleString("en-GB")} J.`,steps:[`ΔE = m × c × Δθ`,`= ${m} × ${s[1]} × ${dt}`,`= ${E.toLocaleString("en-GB")} J`]};}},
+ {id:"g_ke9",l:"pe3",lv:2,t:"F",name:"Kinetic energy",eq:"Eₖ = ½ m v²",make(){const m=pick([2,4,10,60,800]);const v=pick([2,3,4,5,10]);const E=0.5*m*v*v;
+   return {q:`Calculate the kinetic energy of a ${m} kg object moving at ${v} m/s.`,a:`${E} J`,why:`Eₖ = ½ × ${m} × ${v}² = ½ × ${m} × ${v*v} = ${E} J.`,steps:[`Eₖ = ½ m v²`,`v² = ${v}² = ${v*v}`,`½ × ${m} × ${v*v}`,`= ${E} J`]};}},
+ {id:"g_gpe",l:"pe4",lv:2,t:"F",name:"Gravitational potential energy",eq:"Eₚ = m g h",make(){const m=pick([1,2,5,10,50]);const h=pick([2,3,5,10,20]);const E=+(m*9.8*h).toFixed(1);
+   return {q:`A ${m} kg object is lifted ${h} m. Calculate its gain in gravitational potential energy. (g = 9.8 N/kg)`,a:`${E} J`,why:`Eₚ = m g h = ${m} × 9.8 × ${h} = ${E} J.`,steps:[`Eₚ = m g h`,`= ${m} × 9.8 × ${h}`,`= ${E} J`]};}},
+ {id:"g_ee",l:"pe5",lv:3,t:"F",name:"Elastic potential energy",eq:"Eₑ = ½ k e²",make(){const k=pick([50,100,200,400]);const e=pick([0.1,0.2,0.3,0.5]);const E=+(0.5*k*e*e).toFixed(2);
+   return {q:`A spring with k = ${k} N/m is stretched by ${e} m. Calculate the energy stored.`,a:`${E} J`,why:`Eₑ = ½ × ${k} × ${e}² = ${E} J.`,steps:[`Eₑ = ½ k e²`,`e² = ${e}² = ${+(e*e).toFixed(2)}`,`½ × ${k} × ${+(e*e).toFixed(2)}`,`= ${E} J`]};}},
+ {id:"g_shc",l:"pe6",lv:3,t:"F",name:"Specific heat capacity",eq:"ΔE = m c Δθ",make(){const s=pick([["water",4200],["aluminium",900],["copper",390],["oil",2000]]);const m=pick([0.5,1,2,3]);const dt=pick([5,10,20,40]);const E=Math.round(m*s[1]*dt);
+   return {q:`How much energy raises ${m} kg of ${s[0]} by ${dt} °C? (c = ${s[1]} J/kg °C)`,a:`${E.toLocaleString("en-GB")} J`,why:`ΔE = m c Δθ = ${m} × ${s[1]} × ${dt} = ${E.toLocaleString("en-GB")} J.`,steps:[`ΔE = m c Δθ`,`= ${m} × ${s[1]} × ${dt}`,`= ${E.toLocaleString("en-GB")} J`]};}},
  {id:"g_power9",l:"pe7",lv:1,t:"F",name:"Power",eq:"P = E ÷ t",make(){const P=pick([20,50,100,500,2000]);const t=pick([5,10,20,60]);const E=P*t;
    return {q:`A device transfers ${E} J in ${t} s. Calculate its power.`,a:`${P} W`,why:`P = E ÷ t = ${E} ÷ ${t} = ${P} W.`,steps:[`P = E ÷ t`,`= ${E} ÷ ${t}`,`= ${P} W`]};}},
  {id:"g_eff9",l:"pe9",lv:2,t:"F",name:"Efficiency",eq:"efficiency = useful output ÷ total input",make(){const tot=pick([200,400,500,1000]);const f=pick([0.2,0.25,0.4,0.6,0.75,0.8]);const u=tot*f;
@@ -2988,7 +3016,7 @@ QQ("wv3",[
  ["R","short",2,"tf","Give the equation that links period and frequency.","T = 1 ÷ f",{ex:1}],
  ["R","short",1,"units","What are the units of v, f and λ?","m/s, Hz, m"],
  ["C","tf",2,"constant","True or false: if the frequency of a wave doubles in the same medium, its wavelength halves. Give a reason.","True – the speed stays the same"],
- ["C","error",2,"divide","Find the error: “v = f ÷ λ”","f ÷ λ → f × λ"],
+ ["C","error",2,"divide","Find the error: “v = f ÷ λ”","f ÷ λ → f λ"],
  ["C","who",3,"period","Who is right? Eve: “A wave with frequency 50 Hz has a period of 0.02 s.” Fin: “Its period is 50 s.”","Eve – T = 1 ÷ 50 = 0.02 s"],
  ["A","short",2,"calc","A wave has frequency 200 Hz and wavelength 1.5 m. What is its speed?","300 m/s"],
  ["A","short",3,"cm","A water wave has frequency 4 Hz and wavelength 25 cm. What is its speed?","1 m/s",{why:"25 cm = 0.25 m; v = 4 × 0.25 = 1 m/s.",w:"100 m/s – pupils forget to change cm to m."}]
@@ -3062,10 +3090,10 @@ QQ("wv9",[
 ]);
 
 GENS.push(
- {id:"g_wave",l:"wv3",lv:2,t:"F",name:"Wave equation",eq:"v = f × λ",make(){const k=pick(["v","f","l"]);const f=pick([2,5,50,200,500,1000]);const l=pick([0.2,0.5,1.5,2,3.4]);const v=+(f*l).toFixed(1);
-   if(k==="v")return {q:`A wave has frequency ${f} Hz and wavelength ${l} m. Calculate its speed.`,a:`${v} m/s`,why:`v = f × λ = ${f} × ${l} = ${v} m/s.`,steps:[`v = f × λ`,`= ${f} × ${l}`,`= ${v} m/s`]};
-   if(k==="f")return {q:`A wave travels at ${v} m/s with wavelength ${l} m. Calculate its frequency.`,a:`${f} Hz`,why:`f = v ÷ λ = ${v} ÷ ${l} = ${f} Hz.`,steps:[`v = f × λ, so f = v ÷ λ`,`= ${v} ÷ ${l}`,`= ${f} Hz`]};
-   return {q:`A wave travels at ${v} m/s with frequency ${f} Hz. Calculate its wavelength.`,a:`${l} m`,why:`λ = v ÷ f = ${v} ÷ ${f} = ${l} m.`,steps:[`v = f × λ, so λ = v ÷ f`,`= ${v} ÷ ${f}`,`= ${l} m`]};}},
+ {id:"g_wave",l:"wv3",lv:2,t:"F",name:"Wave equation",eq:"v = f λ",make(){const k=pick(["v","f","l"]);const f=pick([2,5,50,200,500,1000]);const l=pick([0.2,0.5,1.5,2,3.4]);const v=+(f*l).toFixed(1);
+   if(k==="v")return {q:`A wave has frequency ${f} Hz and wavelength ${l} m. Calculate its speed.`,a:`${v} m/s`,why:`v = f λ = ${f} × ${l} = ${v} m/s.`,steps:[`v = f λ`,`= ${f} × ${l}`,`= ${v} m/s`]};
+   if(k==="f")return {q:`A wave travels at ${v} m/s with wavelength ${l} m. Calculate its frequency.`,a:`${f} Hz`,why:`f = v ÷ λ = ${v} ÷ ${l} = ${f} Hz.`,steps:[`v = f λ, so f = v ÷ λ`,`= ${v} ÷ ${l}`,`= ${f} Hz`]};
+   return {q:`A wave travels at ${v} m/s with frequency ${f} Hz. Calculate its wavelength.`,a:`${l} m`,why:`λ = v ÷ f = ${v} ÷ ${f} = ${l} m.`,steps:[`v = f λ, so λ = v ÷ f`,`= ${v} ÷ ${f}`,`= ${l} m`]};}},
  {id:"g_period",l:"wv3",lv:2,t:"F",name:"Period and frequency",eq:"T = 1 ÷ f",make(){const f=pick([2,4,5,10,20,50,100]);const T=1/f;
    return {q:`A wave has a frequency of ${f} Hz. Calculate its period.`,a:`${T} s`,why:`T = 1 ÷ f = 1 ÷ ${f} = ${T} s.`,steps:[`T = 1 ÷ f`,`= 1 ÷ ${f}`,`= ${T} s`]};}}
 );
@@ -3093,12 +3121,12 @@ chrom8:{key:"Chromatography separates dissolved substances. Spots on a pencil st
 stores9:{key:"Energy is stored in kinetic, gravitational potential, elastic potential, thermal, chemical, nuclear, magnetic and electrostatic stores. When a system changes, energy is transferred between stores – by heating, by forces (work), electrically or by radiation.",vis:{t:"steps",steps:["Battery: chemical store","Moving car: kinetic store","Lifted book: gravitational potential store","Stretched spring: elastic potential store","Hot water: thermal store"]},say:"Name the store, then the way it is transferred.",slip:"Pupils call electricity or light a store."},
 conserve9:{key:"Energy cannot be created or destroyed – only transferred. Some energy is always dissipated (wasted), usually as thermal energy in the surroundings. Lubrication and insulation reduce unwanted transfers.",vis:{t:"steps",steps:["Motor supplied 100 J","70 J useful (kinetic)","30 J dissipated (thermal, sound)","Total still 100 J – nothing destroyed"]},say:"Wasted ≠ destroyed.",slip:"Pupils say energy is lost or used up."},
 ke9:{key:"Kinetic energy = ½ × mass × speed² (Eₖ = ½ m v²). Speed is squared: double the speed, four times the kinetic energy.",vis:{t:"steps",steps:["2 kg at 3 m/s","v² = 3² = 9","½ × 2 × 9","= 9 J"]},say:"Square the speed first.",slip:"Pupils forget to square the speed."},
-gpe9:{key:"Gravitational potential energy = mass × g × height (Eₚ = m g h), with g = 9.8 N/kg and height in metres.",vis:{t:"steps",steps:["3 kg lifted 2 m","Eₚ = m × g × h","= 3 × 9.8 × 2","= 58.8 J"]},say:"Height in metres – change cm first.",slip:"Pupils use cm, or forget g."},
+gpe9:{key:"Gravitational potential energy = mass × g × height (Eₚ = m g h), with g = 9.8 N/kg and height in metres.",vis:{t:"steps",steps:["3 kg lifted 2 m","Eₚ = m g h","= 3 × 9.8 × 2","= 58.8 J"]},say:"Height in metres – change cm first.",slip:"Pupils use cm, or forget g."},
 ee9:{key:"Elastic potential energy = ½ × spring constant × extension² (Eₑ = ½ k e²), up to the limit of proportionality. Extension in metres.",vis:{t:"steps",steps:["k = 100 N/m, e = 0.2 m","e² = 0.04","½ × 100 × 0.04","= 2 J"]},say:"Extension is the change in length, in metres – then square it.",slip:"Pupils forget to square, or use cm."},
-shc9:{key:"Specific heat capacity: the energy needed to raise 1 kg of a substance by 1 °C. ΔE = m × c × Δθ. Water’s is high (4200 J/kg °C), so it warms and cools slowly.",vis:{t:"steps",steps:["2 kg water, 10 °C rise, c = 4200","ΔE = m × c × Δθ","= 2 × 4200 × 10","= 84 000 J"]},say:"Δθ is the change in temperature, not the final temperature.",slip:"Pupils use the final temperature, or confuse c with temperature."},
+shc9:{key:"Specific heat capacity: the energy needed to raise 1 kg of a substance by 1 °C. ΔE = m c Δθ. Water’s is high (4200 J/kg °C), so it warms and cools slowly.",vis:{t:"steps",steps:["2 kg water, 10 °C rise, c = 4200","ΔE = m c Δθ","= 2 × 4200 × 10","= 84 000 J"]},say:"Δθ is the change in temperature, not the final temperature.",slip:"Pupils use the final temperature, or confuse c with temperature."},
 power9:{key:"Power is the rate of energy transfer: P = E ÷ t, in watts. 1 W = 1 J per second. Time must be in seconds.",vis:{t:"steps",steps:["600 J in 20 s","P = E ÷ t","= 600 ÷ 20","= 30 W"]},say:"Watts = joules per second.",slip:"Pupils use minutes or think power is total energy."},
 resources9:{key:"Non-renewable: coal, oil, gas (fossil fuels) and nuclear – they will run out. Renewable: solar, wind, hydroelectric, tidal, wave, geothermal, bio-fuel – replenished as they are used. Each has trade-offs: reliability, cost, pollution, land use.",vis:{t:"steps",steps:["Fossil fuels: reliable, but release CO₂ and will run out","Nuclear: reliable, no CO₂, radioactive waste","Wind, solar: renewable, but weather-dependent","Tidal, geothermal, hydro: reliable renewables"]},say:"Every resource has a trade-off – ask for one plus and one minus.",slip:"Pupils think renewables have no downsides, or call nuclear renewable."},
-efficiency9:{key:"Efficiency = useful output energy ÷ total input energy. It is never more than 1 (100%). Reduce wasted energy to increase efficiency.",vis:{t:"steps",steps:["Lamp: 200 J in, 50 J light out","Efficiency = 50 ÷ 200","= 0.25","= 25%"]},say:"Useful on top.",slip:"Pupils divide the wrong way round."},
+efficiency9:{key:"Efficiency = useful output energy ÷ total input energy. It is never more than 1 (100%). Reduce wasted energy to increase efficiency.",vis:{t:"steps",steps:["Lamp: 200 J in, 50 J light out","Efficiency = 50 ÷ 200","= 0.25","= 25%"]},say:"Useful on top.",slip:"Pupils divide the wrong way round.",keyF:"Efficiency = useful output energy ÷ total input energy. It is never more than 1 (100%)."},
 swap9:{key:"As an object falls, gravitational potential energy is transferred to kinetic energy; as it rises, the reverse. Ignoring air resistance, Eₚ lost = Eₖ gained.",vis:{t:"steps",steps:["Top: most Eₚ, least Eₖ","Falling: Eₚ → Eₖ","Bottom: most Eₖ","2 kg ball loses 100 J of Eₚ","½ × 2 × v² = 100 → v = 10 m/s"]},say:"Track the energy between the two stores.",slip:"Pupils forget dissipation, or think energy is destroyed."}
 });
 Object.assign(RT_DEFAULT,{f71:"forces7a",f72:"arrows7",f73:"balanced7",f74:"friction7",sp1:"mixtures8",sp2:"solubility8",sp3:"filtration8",sp4:"cryst8",sp5:"distil8",sp6:"chrom8",pe1:"stores9",pe2:"conserve9",pe3:"ke9",pe4:"gpe9",pe5:"ee9",pe6:"shc9",pe7:"power9",pe8:"resources9",pe9:"efficiency9",pe10:"swap9"});
@@ -3108,11 +3136,11 @@ Object.assign(RT_GEN,{g_ke9:"ke9",g_gpe:"gpe9",g_ee:"ee9",g_shc:"shc9",g_power9:
 Object.assign(RETEACH,{
 waves11:{key:"Waves transfer energy, not matter. Transverse: vibrations at right angles to the direction of travel (light, water ripples). Longitudinal: vibrations parallel to it, with compressions and rarefactions (sound).",vis:{t:"steps",steps:["Duck on a pond bobs up and down – not carried along","Transverse: up-down, wave goes sideways","Longitudinal: back-and-forth along the direction","Sound: longitudinal · Light: transverse"]},say:"Ask: what moves along – the stuff, or the energy?",slip:"Pupils think waves carry the material with them."},
 describe11:{key:"Amplitude: maximum displacement from the rest position. Wavelength: distance from a point on one wave to the same point on the next. Frequency: waves per second (Hz). Period: time for one wave.",vis:{t:"steps",steps:["Amplitude: rest line → crest (not trough to crest)","Wavelength: crest → next crest","Frequency: 10 waves in 2 s = 5 Hz","Bigger amplitude → louder; higher frequency → higher pitch"]},say:"Measure amplitude from the middle line.",slip:"Pupils measure amplitude trough to crest."},
-waveeq11:{key:"Wave speed = frequency × wavelength (v = f λ). Period = 1 ÷ frequency (T = 1 ÷ f). Wavelength in metres.",vis:{t:"steps",steps:["f = 4 Hz, λ = 25 cm","λ in metres: 0.25 m","v = f × λ = 4 × 0.25","= 1 m/s"]},say:"Same medium, same speed: higher frequency means shorter wavelength.",slip:"Pupils divide, or leave the wavelength in cm."},
+waveeq11:{key:"Wave speed = frequency × wavelength (v = f λ). Period = 1 ÷ frequency (T = 1 ÷ f). Wavelength in metres.",vis:{t:"steps",steps:["f = 4 Hz, λ = 25 cm","λ in metres: 0.25 m","v = f λ = 4 × 0.25","= 1 m/s"]},say:"Same medium, same speed: higher frequency means shorter wavelength.",slip:"Pupils divide, or leave the wavelength in cm."},
 measure11:{key:"Ripple tank: a lamp projects the waves onto a screen; measure across several wavelengths and divide; count waves per second for frequency; v = f λ. Sound in air: time over a long distance or use an echo (twice the distance).",vis:{t:"steps",steps:["Measure 10 wavelengths, divide by 10","Photo freezes the waves","Echo: sound travels there and back","Speed of sound in air ≈ 330 m/s"]},say:"Measuring many waves reduces uncertainty.",slip:"Pupils forget the echo’s return journey."},
 emspec11:{key:"The electromagnetic spectrum: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma – from longest wavelength (lowest frequency) to shortest (highest frequency). All are transverse and travel at the same speed in a vacuum.",vis:{t:"steps",steps:["Radio → Microwave → Infrared → Visible → UV → X-ray → Gamma","Wavelength gets shorter →","Frequency (and energy) gets higher →","All transverse, same speed in a vacuum","Sound is NOT electromagnetic"]},say:"Long and lazy at the radio end; short and energetic at the gamma end.",slip:"Pupils think some EM waves travel faster, or include sound."},
 ir11:{key:"Required practical: the faces of a Leslie cube are at the same temperature; an infrared detector shows matt black surfaces emit (and absorb) the most infrared, and shiny, silvery surfaces the least – shiny surfaces are the best reflectors.",vis:{t:"steps",steps:["Leslie cube full of hot water: all faces the same temperature","Infrared detector the same distance from each face","Matt black face: highest reading","Shiny silver face: lowest reading","Good absorber = good emitter"]},say:"Only the surface changes – it’s a fair test.",slip:"Pupils think light-coloured matt surfaces are poor emitters, or that shiny means hot."},
-behave11:{key:"At a boundary an EM wave can be absorbed, transmitted, reflected or refracted. Refraction is a change of direction when the wave changes speed; entering a denser material such as glass, light bends towards the normal. Different wavelengths behave differently.",vis:{t:"steps",steps:["Air → glass: light slows down","Bends towards the normal","Along the normal: no change of direction","Higher: wavefronts get closer together as the wave slows"]},say:"Slower → towards the normal.",slip:"Pupils bend light the wrong way."},
+behave11:{key:"At a boundary an EM wave can be absorbed, transmitted, reflected or refracted. Refraction is a change of direction when the wave changes speed; entering a denser material such as glass, light bends towards the normal. Different wavelengths behave differently.",vis:{t:"steps",steps:["Air → glass: light slows down","Bends towards the normal","Along the normal: no change of direction","Higher: wavefronts get closer together as the wave slows"]},say:"Slower → towards the normal.",slip:"Pupils bend light the wrong way.",keyF:"At a boundary an EM wave can be absorbed, transmitted, reflected or refracted. Refraction is a change of direction on entering another material.",visF:{t:"steps",steps:["Wave meets a boundary","Absorbed, transmitted or reflected","Refraction: it changes direction","Along the normal: no change of direction"]},sayF:"Name what happens at the boundary."},
 uses11:{key:"Radio: TV and radio. Microwaves: satellites, cooking. Infrared: heaters, cooking, thermal cameras. Visible: fibre optics. UV: energy-efficient lamps, sun tanning. X-rays and gamma: medical imaging and treatment.",vis:{t:"steps",steps:["Radio – broadcasting","Microwave – satellites, cooking","Infrared – heaters, cameras","Visible – fibre optics","UV – lamps, tanning","X-ray / gamma – imaging, treatment"]},say:"Link each use to a property: passes through, absorbed by, emitted by.",slip:"Pupils think bones transmit X-rays."},
 hazards11:{key:"UV, X-rays and gamma rays are ionising: they can cause gene mutations and cancer. UV also ages the skin. Radiation dose is measured in sieverts (1 Sv = 1000 mSv); risk depends on the type of radiation and the dose.",vis:{t:"steps",steps:["UV: skin ageing, skin cancer","X-ray, gamma: ionise atoms → mutations → cancer","Dose in sieverts (mSv)","Reduce exposure: shielding, distance, less time"]},say:"Higher frequency → more energy → more harmful.",slip:"Pupils call radio waves or visible light ionising."}
 });
@@ -3147,10 +3175,12 @@ const TODAY = Object.fromEntries(Object.entries(BLOCKS).map(([y,b])=>[y,b.flatMa
 
 </script>
 <script src="/teacher/progression.js"></script>
+<script src="/teacher/human-biology.js"></script>
+<script src="/teacher/triple-biology.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const S={last:{},related:false,sources:null,timed:false,count:5,year:11,lesson:null,mode:"quiz",types:["R","P","C","A"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
+const S={tier:"H",triple:false,step:false,hb:false,last:{},related:false,sources:null,timed:false,count:5,year:11,lesson:null,mode:"quiz",types:["R","P","C","A"],know:"mixed",seq:"ind",cls:"expected",ext:false,errors:false};
 let sugg=[];      // current suggestions
 let extQ=null;    // current extension question
 let customised=false;
@@ -3160,8 +3190,8 @@ const FQ_STORAGE_KEY="narajos-focused-questions-current-v1";
 function saveDraft(){if(MIRROR)return;try{localStorage.setItem(FQ_STORAGE_KEY,JSON.stringify({config:S,questions:sugg,extension:extQ,customised}));$("#draft-status").hidden=true;}catch(_){$("#draft-status").hidden=false;$("#draft-status").textContent="Changes cannot be saved in this browser. Copy or print your questions before leaving.";}}
 function restoreDraft(){
  try{const d=JSON.parse(localStorage.getItem(FQ_STORAGE_KEY)||"null");if(!d||!d.config||![7,8,9,10,11,12,13].includes(d.config.year)||!TODAY[d.config.year])return false;
-  const c=d.config; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.lesson=TODAY[S.year].includes(c.lesson)?c.lesson:null; S.last={};if(c.last&&typeof c.last==="object")for(const y of Object.keys(TODAY))if(TODAY[y].includes(c.last[y]))S.last[y]=c.last[y]; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
-  S.mode=c.mode==="quiz"?"quiz":"donow"; S.types=Array.isArray(c.types)?c.types.filter(t=>"RPCA".includes(t)):["R"];if(!S.types.length)S.types=["R"];
+  const c=d.config; S.tier=c.tier==="F"?"F":"H"; S.triple=c.triple===true; S.showAns=c.showAns!==false; S.related=c.related===true; S.timed=c.timed===true; S.count=[5,10,15,20].includes(c.count)?c.count:5; S.year=c.year; S.hb=c.hb===true&&c.year>=12; S.lesson=TODAY[courseKey()].includes(c.lesson)?c.lesson:null; S.last={};if(c.last&&typeof c.last==="object")for(const y of Object.keys(TODAY))if(TODAY[y].includes(c.last[y]))S.last[y]=c.last[y]; S.sources=Array.isArray(c.sources)?c.sources.filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(S.year))):null;
+  S.mode=c.mode==="quiz"?"quiz":"donow"; S.step=S.mode==="quiz"&&c.step===true&&!!S.lesson&&lessonOf(S.lesson).steps===true;if(S.step)S.count=99; S.types=Array.isArray(c.types)?c.types.filter(t=>"RPCA".includes(t)):["R"];if(!S.types.length)S.types=["R"];
   S.know=["mixed","recent","older"].includes(c.know)?c.know:"mixed";S.cls=["basics","expected","high"].includes(c.cls)?c.cls:"expected";S.seq=S.mode==="quiz"?"build":"ind";S.ext=!!c.ext;S.errors=!!c.errors;customised=d.customised!==false;
   if(Array.isArray(d.questions)&&d.questions.length&&d.questions.length<=40){sugg=d.questions.filter(q=>q&&typeof q.q==="string"&&typeof q.l==="string"&&typeof q.on==="boolean");extQ=d.extension||null;return !!sugg.length;}return false;
  }catch(_){return false;}
@@ -3169,10 +3199,22 @@ function restoreDraft(){
 const SECS={short:20,tf:35,mcq:30,error:30,who:40,explain:75,calc:60};
 const CLSF={basics:1.3,expected:1,high:.85};
 const CAPS={mcq:1,tf:2,error:2,who:2}; // at most this many of each format among the ticked five
-const seqOf=()=>SEQ[S.year]||[];
+// Years 12 and 13 have two courses. Lists of lessons are kept under the year, or under "hb" for Human Biology.
+const courseKey=()=>S.hb&&S.year>=12?"hb":S.year;
+// Foundation applies to Years 9 to 11 only, and leaves out everything labelled HT.
+const foundation=()=>S.tier==="F"&&S.year>=9&&S.year<=11;
+const inTier=q=>!(foundation()&&q.t==="HT");
+// Triple adds its own topics to Years 9 to 11. Combined never lists them or draws questions from them.
+const tripleOn=()=>S.triple&&S.year>=9&&S.year<=11;
+const inCourse=k=>!lessonOf(k).triple||tripleOn();
+const topicKeys=()=>(TODAY[courseKey()]||[]).filter(inCourse).filter(k=>!foundation()||QS.some(q=>q.l===k&&inTier(q))); // a Higher-only topic is not listed
+const seqOf=()=>{const all=SEQ[courseKey()]||[];
+  // A Triple topic follows on from its Combined topic: earlier topics in the same science, then the Triple topics before it in the same unit.
+  const L=lessonOf(S.lesson);if(L&&L.triple&&tripleOn())return [...all.slice(0,all.indexOf(L.after)+1).filter(k=>lessonOf(k).sci===L.sci),...topicKeys().filter(k=>lessonOf(k).triple&&lessonOf(k).unit===L.unit)];
+  if(courseKey()!=="hb")return all;const paper=lessonOf(S.lesson).paper;return all.filter(k=>lessonOf(k).paper===paper);};
 const seqIndex=k=>seqOf().indexOf(k);
 const lessonOf=k=>LESSONS.find(l=>l.k===k);
-const lessonName=L=>L.name.replace(/^\d+\.\s*/,"");
+const lessonName=L=>L.name.replace(/^\d+\.\s+/,"");
 // NEEDS entries are "lesson" or "lesson:card" (only questions on that key idea), most important first
 const needSpec=()=> (NEEDS[S.lesson]||[]).map(x=>{const [l,card]=x.split(":");return {l,card};});
 const needsOf=()=> [...new Set(needSpec().map(n=>n.l))];
@@ -3183,19 +3225,22 @@ const isNeed=q=>S.mode==="donow"&&needRank(q)>=0;
 function initYears(){
   const box=$("#years");
   box.innerHTML="";
-  [7,8,9,10,11,12,13].forEach(y=>{const b=document.createElement("button");b.className="pill";b.textContent=y;b.setAttribute("aria-label","Year "+y+(y>=12?" · A-level Biology":""));b.setAttribute("aria-pressed",y===S.year&&!firstVisit);
+  [7,8,9,10,11,12,13].forEach(y=>{const b=document.createElement("button");b.className="pill";b.textContent=y;b.setAttribute("aria-label","Year "+y);b.setAttribute("aria-pressed",y===S.year&&!firstVisit);
     if(!TODAY[y]){b.disabled=true;b.title="Coming soon";}
-    b.addEventListener("click",()=>{if(S.year===y&&!firstVisit)return;if(firstVisit){firstVisit=false;document.body.classList.remove("first");}S.year=y;S.lesson=S.last[y]||null;S.sources=null;$("#source-search").value="";initYears();initLessons();regen();$("#years [aria-pressed=true]").focus();});box.appendChild(b);});
+    b.addEventListener("click",()=>{if(S.year===y&&!firstVisit)return;if(firstVisit){firstVisit=false;document.body.classList.remove("first");}S.year=y;S.lesson=S.last[courseKey()]||null;S.sources=null;$("#source-search").value="";initYears();initLessons();regen();$("#years [aria-pressed=true]").focus();});box.appendChild(b);});
 }
-function suggestedLesson(){return TODAY[S.year][0];} // No assumption about another school’s current timetable
+function suggestedLesson(){return topicKeys()[0];} // No assumption about another school’s current timetable
+// Step by step sets for the chosen year.
+function stepKeys(){return topicKeys().filter(k=>lessonOf(k).steps);}
 function initLessons(){
-  const sel=$("#lesson"); const sug=S.lesson&&TODAY[S.year].includes(S.lesson)?S.lesson:suggestedLesson(); sel.innerHTML="";
+  const sel=$("#lesson"); const keys=S.step?stepKeys():topicKeys();
+  const sug=S.lesson&&keys.includes(S.lesson)?S.lesson:(S.step?keys[0]:suggestedLesson()); sel.innerHTML="";
   let og=null,unit=null;
-  TODAY[S.year].forEach(k=>{const l=lessonOf(k);
+  keys.forEach(k=>{const l=lessonOf(k);
     if(l.unit!==unit){unit=l.unit;og=document.createElement("optgroup");og.label="Year "+S.year+" · "+unit;sel.appendChild(og);}
     const o=document.createElement("option");o.value=k;o.textContent=l.name;og.appendChild(o);});
-  sel.value=sug; S.lesson=sug; S.last[S.year]=sug;
-  if(!sel._bound){sel.addEventListener("change",()=>{S.lesson=sel.value;S.last[S.year]=S.lesson;S.sources=null;$("#source-search").value="";regen();});sel._bound=true;}
+  sel.value=sug; S.lesson=sug; S.last[courseKey()]=sug;
+  if(!sel._bound){sel.addEventListener("change",()=>{S.lesson=sel.value;S.last[courseKey()]=S.lesson;S.sources=null;$("#source-search").value="";regen();});sel._bound=true;}
 }
 function bindPills(id,key,after){
   document.querySelectorAll("#"+id+" [data-v]").forEach(b=>b.addEventListener("click",()=>{
@@ -3219,7 +3264,9 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function taughtKeys(){
   const t=seqIndex(S.lesson);
   const upto=S.mode==="quiz"?t:t-1; // a quiz can check today's lesson; a Do Now comes before it
-  return seqOf().slice(0,upto+1);
+  const taught=seqOf().slice(0,upto+1);
+  // The first topic of a Human Biology unit has nothing before it, so its Do Now asks about the topic itself.
+  return taught.length||courseKey()!=="hb"?taught:[S.lesson];
 }
 function partition(){
   const keys=taughtKeys(); const n=keys.length;
@@ -3246,13 +3293,13 @@ function makeGen(g){
   return {id:g.id+"_"+Math.random().toString(36).slice(2,7),gen:g.id,l:g.l,ty:"P",f:"calc",m:"b",lv:g.lv,t:g.t,idea:g.id,q,a:r.a,acc:r.acc,why:r.why,steps:r.steps};
 }
 function pool(type,keys){
-  return QS.filter(q=>q.ty===type&&keys.includes(q.l)&&modeOK(q)&&levelW(q)>0);
+  return QS.filter(q=>q.ty===type&&keys.includes(q.l)&&modeOK(q)&&inTier(q)&&levelW(q)>0);
 }
 function reasonFor(q,slot){
   const L=lessonOf(q.l);
   if(q.gen) return "Skill: "+(GENS.find(g=>g.id===q.gen)||{}).name;
-  const where=L.today?(L.y===S.year&&L.unit===lessonOf(S.lesson).unit?lessonName(L):`Year ${L.y} ${L.unit}: ${lessonName(L)}`):(L.y?`Year ${L.y} `:"")+L.unit;
-  if(isNeed(q)) return "Prerequisite: "+where;
+  const where=L.y==="hb"?lessonName(L):L.today?(L.y===S.year&&L.unit===lessonOf(S.lesson).unit?lessonName(L):`Year ${L.y} ${L.unit}: ${lessonName(L)}`):(L.y?`Year ${L.y} `:"")+L.unit;
+  if(isNeed(q)) return "Aim for 100%: "+where;
   if(q.l===S.lesson) return "Today’s lesson: "+lessonName(L);
   if(L.today) return (slot==="older"?"Older: ":"Recent: ")+where;
   return (slot==="recent"?"Recent: ":"Older: ")+where;
@@ -3286,6 +3333,18 @@ FX("ca4_8",{q:"Element Q is a shiny solid that forms positive ions. What is Q?",
 FX("ca4_5",{why:"Metals lose electrons to form positive ions; non-metals gain electrons to form negative ions. (Hydrogen is the exception: it forms H⁺.)"});
 // half-life as a ratio (fraction left after n half-lives) is Higher tier in Trilogy
 ["r5b","r5g","r5i","r5q"].forEach(id=>FX(id,{t:"HT"}));
+// Higher tier only, checked against AQA Combined Science: Trilogy (8464) version 1.3. Foundation hides these.
+["bih","fs-photo-step-9", // 4.4.1.2 interacting limiting factors
+ "fq-cp1-step-9","fq-cp1-step-11", // 5.3.2 moles and reacting masses
+ "fs-elec-step-5","fq-cp1-step-15", // 5.4.3 electron transfer at electrodes
+ "fq-cp1-step-18","fq-cp1-step-19", // 5.5.1.3 bond energies
+ "p1h","pe9_2", // 6.1.2.2 ways to increase efficiency
+ "fc4_0","fc4_1","fc4_3","fc4_4","fc4_8", // 6.5.1.4 forces on one object and free body diagrams
+ "fc7_5", // 6.5.4.1.3 circular motion
+ "wv7_4","wv7_5", // 6.6.2.2 wavelength effects and refraction diagrams
+ "wv8_6","wv8_7","wv8_9" // 6.6.2.4 why a wave suits its use
+].forEach(id=>FX(id,{t:"HT"}));
+["x_bio","x_wv8","x_fc18"].forEach(id=>EX(id,{t:"HT"}));
 FX("fc4_4",{f:"tf",q:"True or false: a car’s free body diagram includes its push on the road. Correct it if false.",a:"False – only forces acting on the car"});
 FX("fc12_6",{q:"Who is right? Ivy: “In a crash, a forward force throws you towards the windscreen.” Jo: “You keep moving forwards as the car stops.”"});
 // Falling objects: keep to Trilogy (free fall, resultant force, Newton's first law) – terminal velocity is separate physics only
@@ -3381,13 +3440,15 @@ EX("x_wv8",{a:"Microwaves pass through walls, cloud and the atmosphere; visible 
 })();
 function generate(){
   if(S.mode==="quiz")return generateQuiz();
+  // An Essay Do Now is its own three questions, in order.
+  if(lessonOf(S.lesson)&&lessonOf(S.lesson).essay){const list=FQ_SEQUENCES[S.lesson].map(q=>({...q,slot:"recent",reason:""}));list.forEach(q=>{q.on=true;});return list;}
   const P=partition(); const used=new Set(); const ideas=new Set(); const out=[];
   const types=S.types.slice();
   // pick n questions of one purpose from a set of lessons
   const take=(type,keys,slot,n)=>{
     let got=0;
     if(type==="P"){ // skills: fresh numbers; skills needed for today first
-      let gens=GENS.filter(g=>keys.includes(g.l)&&(S.cls!=="basics"||g.lv<3));
+      let gens=GENS.filter(g=>keys.includes(g.l)&&inTier(g)&&(S.cls!=="basics"||g.lv<3));
       const gNeed=g=>needSpec().some(n=>n.l===g.l&&(!n.card||RT_GEN[g.id]===n.card));
       gens=[...shuffle(gens.filter(gNeed)),...shuffle(gens.filter(g=>!gNeed(g)))];
       const fresh=gens.filter(g=>!ideas.has(g.l+g.id));
@@ -3425,10 +3486,10 @@ function generate(){
     if(types.includes("P")){ ladder.splice(2,0,["P",2]); ladder=ladder.slice(0,5); }
     for(const [ty,lv] of ladder){
       for(let rep=0;rep<2;rep++){
-        if(ty==="P"){ const near1=near.map(k=>GENS.filter(x=>x.l===k&&!used.has(x.id+rep))).find(a=>a.length); const g=near1||GENS.filter(g=>P.all.includes(g.l)); if(g.length){const pg=shuffle(g)[0]; used.add(pg.id+rep); const q=makeGen(pg); out.push({...q,slot:"recent",reason:reasonFor(q,"recent"),alt:rep===1});} continue; }
+        if(ty==="P"){ const near1=near.map(k=>GENS.filter(x=>x.l===k&&inTier(x)&&!used.has(x.id+rep))).find(a=>a.length); const g=near1||GENS.filter(g=>P.all.includes(g.l)&&inTier(g)); if(g.length){const pg=shuffle(g)[0]; used.add(pg.id+rep); const q=makeGen(pg); out.push({...q,slot:"recent",reason:reasonFor(q,"recent"),alt:rep===1});} continue; }
         for(const k of near){
           const firsts=out.filter(x=>!x.alt); const capped=q=>!rep&&CAPS[q.f]!==undefined&&firsts.filter(x=>x.f===q.f).length>=CAPS[q.f];
-          const c=QS.filter(q=>q.l===k&&q.ty===ty&&modeOK(q)&&!used.has(q.id)&&!ideas.has(q.l+q.idea)&&Math.abs((q.lv||2)-lv)<=1&&!capped(q));
+          const c=QS.filter(q=>q.l===k&&q.ty===ty&&modeOK(q)&&inTier(q)&&!used.has(q.id)&&!ideas.has(q.l+q.idea)&&Math.abs((q.lv||2)-lv)<=1&&!capped(q));
           if(c.length){const p=shuffle(c).sort((a,b)=>Math.abs(a.lv-lv)-Math.abs(b.lv-lv))[0];used.add(p.id);ideas.add(p.l+p.idea);const sl=P.older.includes(k)?"older":"recent";out.push({...p,slot:sl,reason:reasonFor(p,sl),alt:rep===1});break;}
         }
       }
@@ -3473,9 +3534,9 @@ function finish(list,keepOrder){
 // extension: free thinking, from recent learning or what today needs; longer "explain" questions are also used here
 function extPool(){
   const P=partition(); const keys=[...new Set([...needsOf(),...P.recent])].filter(k=>P.all.includes(k));
-  const xs=EXT.filter(x=>keys.includes(x.l)).map(x=>({...x,f:"explain",ext:true}));
-  const ex=QS.filter(q=>q.f==="explain"&&keys.includes(q.l)).map(q=>({...q,ext:true}));
-  let all=[...xs,...ex]; if(!all.length) all=EXT.filter(x=>P.all.includes(x.l)).map(x=>({...x,f:"explain",ext:true}));
+  const xs=EXT.filter(x=>keys.includes(x.l)&&inTier(x)).map(x=>({...x,f:"explain",ext:true}));
+  const ex=QS.filter(q=>q.f==="explain"&&keys.includes(q.l)&&inTier(q)).map(q=>({...q,ext:true}));
+  let all=[...xs,...ex]; if(!all.length) all=EXT.filter(x=>P.all.includes(x.l)&&inTier(x)).map(x=>({...x,f:"explain",ext:true}));
   return all;
 }
 function pickExt(cur){
@@ -3489,15 +3550,15 @@ function moreLike(i){
   const keys=isNeed(cur)?needsOf():(cur.slot==="older"?P.older:P.recent);
   const nq=s=>s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim(); const txtIn=new Set(sugg.map(q=>nq(q.q)));
   const inSet=new Set(sugg.map(q=>q.id)); const ideasIn=new Set(sugg.filter((_,j)=>j!==i).map(q=>q.l+q.idea));
-  let c=QS.filter(q=>keys.includes(q.l)&&P.all.includes(q.l)&&q.ty===cur.ty&&modeOK(q)&&levelW(q)>0&&!inSet.has(q.id)&&!txtIn.has(nq(q.q))&&!ideasIn.has(q.l+q.idea));
-  if(!c.length) c=QS.filter(q=>P.all.includes(q.l)&&q.ty===cur.ty&&modeOK(q)&&!inSet.has(q.id)&&!txtIn.has(nq(q.q))&&!ideasIn.has(q.l+q.idea));
+  let c=QS.filter(q=>keys.includes(q.l)&&P.all.includes(q.l)&&q.ty===cur.ty&&modeOK(q)&&inTier(q)&&levelW(q)>0&&!inSet.has(q.id)&&!txtIn.has(nq(q.q))&&!ideasIn.has(q.l+q.idea));
+  if(!c.length) c=QS.filter(q=>P.all.includes(q.l)&&q.ty===cur.ty&&modeOK(q)&&inTier(q)&&!inSet.has(q.id)&&!txtIn.has(nq(q.q))&&!ideasIn.has(q.l+q.idea));
   if(!c.length){toast("No more like this yet.");return;}
   const n=shuffle(c)[0]; const sl=slotOf(n.l); sugg[i]={...n,slot:sl,reason:reasonFor(n,sl),on:cur.on}; customised=true;render();
 }
 
 // ---------- timing ----------
 function secsOf(q,nearlyAll){
-  let s=SECS[q.f]||25; s*=CLSF[S.cls]; if(S.mode==="donow") s*=1.2; /* writing in books */ if(nearlyAll) s*=1.5; return s;
+  let s=q.secs||SECS[q.f]||25; s*=CLSF[S.cls]; if(S.mode==="donow") s*=1.2; /* writing in books */ if(nearlyAll) s*=1.5; return s;
 }
 function fmtRange(a,b){const r=x=>Math.max(1,Math.round(x/30)/2);const lo=r(a),hi=r(b);const f=v=>String(v).replace(".5","½");return lo===hi?`about ${f(lo)} min`:`about ${f(lo)}–${f(hi)} min`;}
 function fmtMin(s){const m=s/60; if(m<1) return "under a minute"; const r=Math.round(m*2)/2; return "about "+(r%1? r.toFixed(1).replace(".5","½"):r)+" minute"+(r>1?"s":"");}
@@ -3506,22 +3567,69 @@ function fmtMin(s){const m=s/60; if(m<1) return "under a minute"; const r=Math.r
 function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
 const FMT={short:"Short answer",tf:"True or false",mcq:"Multiple choice",error:"Find the error",who:"Who is right?",explain:"Explain",calc:"Calculation"};
 const ICON={
- need:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h7M12.5 8v3M15 8v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ need:'<svg class="target" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/></svg>',
  recent:'<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4.5V8l2.5 1.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
  older:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8a6 6 0 1 0 2-4.5M2 2v3.5h3.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
  today:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.4L8 11.2l-3.9 2.2.9-4.4-3.3-3 4.4-.5z" fill="currentColor"/></svg>',
  skill:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M3 3h4M5 1v4M9 13h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
  ext:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const aimTag=`<div class="tag aim" role="img" aria-label="Aim for 100%">${ICON.need}<span>100%</span></div>`;
 function catOf(q){ if(q.gen) return "skill"; if(q.l===S.lesson) return "today"; if(isNeed(q)) return "need"; return q.slot==="older"?"older":"recent"; }
 function ansText(q){return q.f==="mcq"?"ABCD"[q.a]+" "+q.o[q.a]:q.a;}
+// A card's tag is its icon and the topic alone: the icon already says recent, older, today or skill, and the full wording is the tooltip.
+// What an icon or short tag means: shown on hover or keyboard focus, and on a phone by tapping it.
+// Holding an icon button shows its meaning without pressing it.
+(function(){
+  const tip=document.createElement("div"); tip.className="tip"; tip.id="tip"; tip.setAttribute("role","tooltip"); tip.hidden=true; document.body.append(tip);
+  let target=null,timer=0,hold=0,held=false,touch=false;
+  const hide=()=>{clearTimeout(timer);tip.hidden=true;target?.removeAttribute("aria-describedby");target=null;};
+  const show=(el,text,ms)=>{
+    hide(); target=el; el.setAttribute("aria-describedby","tip"); tip.textContent=text; tip.style.left=tip.style.top="0px"; tip.hidden=false;
+    const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+    tip.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,document.documentElement.clientWidth-w-8))+"px";
+    tip.style.top=(r.top-h-8>=8?r.top-h-8:r.bottom+8)+"px";
+    if(ms) timer=setTimeout(hide,ms);
+  };
+  const tipped=e=>e.target.closest?.("[data-tip]");
+  document.addEventListener("pointerover",e=>{const el=tipped(e);if(el&&el!==target&&e.pointerType==="mouse")show(el,el.dataset.tip);});
+  document.addEventListener("pointerout",e=>{if(e.pointerType==="mouse"&&target&&!target.contains(e.relatedTarget))hide();});
+  document.addEventListener("focusin",e=>{const el=tipped(e);if(el&&el.matches(":focus-visible"))show(el,el.dataset.tip);});
+  document.addEventListener("focusout",()=>{if(!touch)hide();});
+  document.addEventListener("pointerdown",e=>{clearTimeout(hold);held=false;touch=e.pointerType!=="mouse";const el=tipped(e);if(!el){hide();return;}if(touch)hold=setTimeout(()=>{held=true;show(el,el.dataset.tip,3000);},450);});
+  for(const type of ["pointerup","pointercancel"]) document.addEventListener(type,()=>clearTimeout(hold));
+  document.addEventListener("click",e=>{
+    const el=tipped(e); if(!el) return;
+    if(held){held=false;e.preventDefault();e.stopImmediatePropagation();return;}
+    setTimeout(()=>show(el,el.dataset.done||el.dataset.tip,2500),0);
+  },true);
+  document.addEventListener("contextmenu",e=>{if(touch&&tipped(e))e.preventDefault();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")hide();});
+  addEventListener("scroll",()=>{clearTimeout(hold);hide();},{passive:true,capture:true});
+})();
+function shortReason(r){return r.replace(/^(Recent|Older|Skill|Today’s lesson): /,"").replace(/^Year \d+ /,"");}
+// The answer on a set-up card. Several points go on separate lines, so a mark scheme is never a block of prose.
+function cardAns(q){
+  const parts=ansParts(q); if(!parts) return `<b>${esc(ansText(q))}</b>`;
+  return `${parts.any?`<span class="anyof">Any ${parts.any} of these</span>`:""}<ul class="points">${parts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
+}
+// The course for the chosen year, as a short label beside "Year". Each year has one course in this tool at present.
+const COURSE_TAG={KS3:["KS3","Key Stage 3 science"],GCSE:["AQA · Combined","AQA GCSE Combined Science: Trilogy. HT marks Higher-tier-only questions."],"A-level Biology":["AQA · Biology","AQA A-level Biology"]};
+function syncCourse(){const el=$("#course"),pick=$("#coursepick"),two=S.year>=12,c=COURSE_TAG[courseOf(courseKey())];
+  pick.hidden=firstVisit||!two;el.hidden=firstVisit||two||!c;
+  const tiers=$("#tierpick"),sci=$("#sciencepick");tiers.hidden=sci.hidden=firstVisit||S.year<9||S.year>11;if(!sci.hidden)el.hidden=true;
+  sci.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.v==="T")===tripleOn())));
+  tiers.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===S.tier)));
+  pick.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.v==="hb")===(courseKey()==="hb"))));
+  if(c){el.textContent=c[0];el.dataset.tip=c[1];el.tabIndex=0;}}
+function syncAnswers(){const on=S.showAns!==false;const eye=$("#showans");eye.setAttribute("aria-pressed",String(on));eye.dataset.tip=on?"Hide answers":"Show answers";eye.dataset.done=on?"Answers shown":"Answers hidden";document.querySelector(".results").classList.toggle("noans",!on);}
 function card(q,i){
   const cat=catOf(q); const li=document.createElement("li"); li.className="q c-"+cat+(q.on?" on":"");
   const id="cb"+i;
   li.innerHTML=`<input type="checkbox" id="${id}" ${q.on?"checked":""} aria-label="Use question">
     <div><label for="${id}" class="txt">${esc(q.q)}</label>
     ${q.o?`<ul class="opts">${q.o.map((o,k)=>`<li>${"ABCD"[k]} ${esc(o)}</li>`).join("")}</ul>`:""}
-    <div class="ans"><span class="vh">Answer: </span><b>${esc(ansText(q))}</b>${q.acc?` <span style="color:var(--muted)">(accept ${esc(q.acc)})</span>`:""}</div>
-    <div class="meta">${q.reason?`<span class="chip c-${cat}">${ICON[cat]}${esc(q.reason)}${cat==="need"?" · aim 100%":""}</span>`:""}${q.t==="HT"?'<span class="chip tier" title="Higher tier only">HT</span>':""}${q.flag?'<span class="chip flag">Go through</span>':""}</div></div>
+    <div class="ans"><span class="vh">Answer: </span>${cardAns(q)}${q.acc?` <span style="color:var(--muted)">(accept ${esc(q.acc)})</span>`:""}</div>
+    <div class="meta">${q.reason?`<span class="chip c-${cat}" tabindex="0" data-tip="${esc(q.reason.replace(/^Prerequisite\b/,"Aim for 100%"))}">${ICON[cat]}${cat==="need"?"100%":esc(shortReason(q.reason))}</span>`:""}${q.triple||lessonOf(q.l).triple?'<span class="chip triple" tabindex="0" data-tip="Triple science only: not in Combined Science">Triple</span>':""}${q.t==="HT"?'<span class="chip tier" tabindex="0" data-tip="Higher tier only">HT</span>':""}${q.flag?'<span class="chip flag">Go through</span>':""}</div></div>
     <div class="side"><button class="more" ${q.on?"":"hidden"}>Swap</button></div>`;
   li.querySelector("input").addEventListener("change",e=>{q.on=e.target.checked;customised=true;li.classList.toggle("on",q.on);li.querySelector(".more").hidden=(!q.on||S.mode==="quiz");summary();});
   li.querySelector(".more").hidden=S.mode==="quiz"||!q.on;
@@ -3547,7 +3655,7 @@ function render(){
   setPill("quiz-count",String(S.count));
   $("#quiz-timed").checked=S.timed;
   $("#donow-settings").hidden=S.mode==="quiz"; $("#quiz-timing").hidden=S.mode!=="quiz";
-  renderSources(); syncOptions();
+  renderSources(); syncOptions(); syncCourse(); syncAnswers();
   $("#newset").hidden=S.mode==="quiz";
   $("#quiz-availability").textContent=S.mode==="quiz"&&sugg.length<S.count?`Only ${sugg.length} question${sugg.length===1?"":"s"} for ${quizSourceKeys().length>1?"these topics":"this topic"}.`:"";
   sugg.forEach((q,i)=>{
@@ -3563,9 +3671,9 @@ function useExt(){return S.mode==="donow"&&S.ext&&extQ;}
 function summary(){
   const c=chosen(); const most=c.reduce((a,q)=>a+secsOf(q,false),0), all=c.reduce((a,q)=>a+secsOf(q,true),0);
   const over=S.mode==="donow"&&all>300;
-  $("#total").innerHTML=`${c.length} question${c.length===1?"":"s"}${useExt()?" + challenge":""} <small>· ${S.mode==="quiz"?(quizSourceKeys().length===1?"easiest first":"mixed topics"):fmtRange(most,all)}</small>${over?' <span class="warn">· over 5 min</span>':""}`;
+  $("#total").innerHTML=`${c.length} question${c.length===1?"":"s"}${useExt()?" + challenge":""} <small>· ${S.mode==="quiz"?(S.step?"each builds on the last":quizSourceKeys().length===1?"easiest first":"mixed topics"):fmtRange(most,all)}</small>${over?' <span class="warn">· over 5 min</span>':""}`;
   ["#copyq","#copyms","#start","#teacherview","#teacherview-menu","#copylink","#copyboardlink"].forEach(s=>$(s).disabled=!c.length);
-  $("#start").textContent=S.mode==="quiz"?"Start MWB quiz":"Start Do Now";
+  $("#start").textContent=S.step?"Start Step by step":S.mode==="quiz"?"Start MWB quiz":"Start Do Now";
   saveDraft();
 }
 
@@ -3598,7 +3706,7 @@ function printSheet(kind){
 
 // ---------- copy ----------
 function dateStr(){return new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long"});}
-function heading(){return S.mode==="quiz"?"MWB quiz – "+courseOf(S.year)+" – "+dateStr():"Do Now – Year "+S.year+" – "+dateStr();}
+function heading(){return S.mode==="quiz"?"MWB quiz – "+courseOf(courseKey())+" – "+dateStr():"Do Now – Year "+S.year+" – "+dateStr();}
 function qText(){
   const c=chosen(); const L=[heading()];
   c.forEach((q,i)=>{L.push(`${i+1}. ${q.q}`); if(q.o) q.o.forEach((o,k)=>L.push(`${"ABCD"[k]} ${o}`));});
@@ -3607,7 +3715,7 @@ function qText(){
 }
 function msText(){
   const c=chosen(); const L=["Mark scheme – "+heading()];
-  c.forEach((q,i)=>{L.push(`${i+1}. ${ansText(q)}${q.acc?` (accept ${q.acc})`:""}${isNeed(q)?"  [Prerequisite – Aim: 100%]":""}`); if(S.errors&&q.w) L.push(`   Watch for: ${q.w}`);});
+  c.forEach((q,i)=>{L.push(`${i+1}. ${ansText(q)}${q.acc?` (accept ${q.acc})`:""}${isNeed(q)?"  [Aim for 100%]":""}`); if(S.errors&&q.w) L.push(`   Watch for: ${q.w}`);});
   if(useExt()) L.push(`Challenge question – look for: ${extQ.a}`);
   return L.join("\n");
 }
@@ -3638,11 +3746,56 @@ function ctrls(btns){
     const el=document.createElement("button"); el.className="btn"+(b.solid?" solid":""); el.textContent=b.t; el.addEventListener("click",b.f); c.appendChild(el); });
 }
 const timerBtns=(add=10)=>[{t:"Pause",f:e=>{R.paused=!R.paused;e.target.textContent=R.paused?"Resume":"Pause";}},{t:`+${add} s`,f:()=>{R.left+=add;R.total+=add;drawTimer();}}];
-function qHTML(q){
-  return `<div class="bigq">${esc(q.q)}</div>${q.o?`<ul class="bigopts">${q.o.map((o,k)=>`<li><b>${"ABCD"[k]}</b> ${esc(o)}</li>`).join("")}</ul>`:""}`;
+// An equation with a division is set out as a stacked fraction and kept on one line: "density = mass ÷ volume"
+// written along a line can be read as a unit or as "mass or volume". A bare sum such as "Work out 60 ÷ 20" stays as it is.
+function mathHTML(t){
+  return t.replace(/((?:[A-Za-z][A-Za-z-]* ){1,3}|−?[\\d.]+ )?= ((?:[^=÷;:?.]|\.(?=\d))+?) ÷ (−?\d+(?:\.\d+)?|[A-Za-z][A-Za-z ]*?)(?=\s[×=]|[.,;?]|\s*$)/g,
+    (m,lhs,top,bot)=>`<span class="eqn">${lhs||""}= <span class="frac"><span>${top}</span><span>${bot}</span></span></span>`);
 }
-function ansHTML(q,showWhy){
-  return `<div class="bigans">${esc(ansText(q))}${q.acc?` <span style="color:var(--muted);font-size:.7em">(accept ${esc(q.acc)})</span>`:""}${showWhy&&(q.why||q.w)?`<span class="why">${esc(q.why||"")}${q.w?"<br>Watch for: "+esc(q.w):""}</span>`:""}</div>`;
+// How pupils should give the answer, shown under the question in Step by step, so nobody is unsure what to write.
+function howFor(q){
+  if(q.how) return q.how;
+  if(q.f==="mcq") return "Write the letter.";
+  if(q.step===undefined) return "";
+  const a=String(q.a), parts=ansParts(q);
+  const num=n=>["","one","two","three","four","five","six"][n]||n;
+  if(parts) return parts.any||parts.list?"":parts.every(x=>/[=→]/.test(x))?`Write ${num(parts.length)} lines.`:`Write ${num(parts.length)} points.`;
+  if(/ = /.test(a)) return "Write the equation.";
+  if(/^(Yes|No)\b[:,]/.test(a)) return "Write yes or no, then the reason.";
+  if(/^\d[+−]$/.test(a)) return "Write the number and the sign.";
+  if(/→/.test(a)) return "Write the equation.";
+  if(/^[A-Z][a-z]?[₀-₉]*([A-Z(][a-z]?[₀-₉)]*)*$/.test(a)&&/[₀-₉]|[A-Z].*[A-Z]/.test(a)) return "Write the formula.";
+  if(/^(About )?−?[\d.]+ ?[A-Za-z%/³²]+( per [a-z]+)?$/.test(a)) return "Write the number and the unit.";
+  if(/^−?[\d.]+$/.test(a)) return "Write the number.";
+  const n=a.split(/\s+/).length;
+  return n===1?"Write one word.":n<=5?"Write a few words.":"Write one sentence.";
+}
+// A question that opens with an equation puts it on its own line, without a full stop, with a gap before the words.
+function questionHTML(t){
+  const m=t.match(/^(?!For )([^?!:,]*?[=→][^?!:]*?)\.\s+(?=[A-Z0-9])([\s\S]+)$/);
+  return m?`<span class="eqline">${mathHTML(esc(m[1]))}</span>${mathHTML(esc(m[2]))}`:mathHTML(esc(t));
+}
+function qHTML(q){
+  return `<div class="bigq">${questionHTML(q.q)}</div>${q.o?`<ul class="bigopts">${q.o.map((o,k)=>`<li><b>${"ABCD"[k]}</b> ${esc(o)}</li>`).join("")}</ul>`:""}`;
+}
+// An answer with several points (joined by "; ") goes on the board as a list, never a paragraph:
+// numbered in Step by step, where each part is a line of working or a stage of a method; bullet points otherwise.
+function ansParts(q){
+  if(q.f==="mcq"||typeof q.a!=="string"||!(q.a.includes("; ")||(q.a.length>90&&/[a-z)]{3}\. [A-Z]/.test(q.a)))) return null;
+  // "Any two: a; b; c" is a choice; "List: a; b; c" is an open list, where pupils count how many they have.
+  const any=q.a.match(/^(?:Any (one|two|three)|List): /);
+  // A long answer written as sentences is also split, one sentence to a point ("e.g." and "a.c." do not end a sentence).
+  const parts=q.a.slice(any?any[0].length:0).split(q.a.includes("; ")?"; ":/(?<=[a-z)]{3}\.) (?=[A-Z])/).map(t=>t.trim()).filter(Boolean).map(t=>t[0].toUpperCase()+t.slice(1));
+  if(any){if(any[1])parts.any=any[1];else parts.list=true;}
+  return parts;
+}
+// upto: how many points are showing. The rest keep their space, so nothing moves as each one appears.
+function ansHTML(q,showWhy,upto){
+  const parts=ansParts(q);
+  const extra=`${q.acc?` <span style="color:var(--muted);font-size:.7em">(accept ${esc(q.acc)})</span>`:""}${showWhy&&(q.why||q.w)?`<span class="why">${esc(q.why||"")}${q.w?"<br>Watch for: "+esc(q.w):""}</span>`:""}`;
+  if(!parts) return `<div class="bigans">${mathHTML(esc(ansText(q)))}${extra}</div>`;
+  const n=upto||parts.length, tag=q.step!==undefined&&!parts.any&&!parts.list?"ol":"ul";
+  return `<div class="bigans">${parts.any?`<span class="anyof">Any ${parts.any} of these</span>`:""}<${tag} class="parts">${parts.map((t,k)=>`<li${k<n?"":' class="wait" aria-hidden="true"'}>${mathHTML(esc(t))}</li>`).join("")}</${tag}>${n>=parts.length?extra:""}</div>`;
 }
 // Teacher view: every chosen question with its answer, what to watch for and what to say.
 // It is for the teacher's own screen (a phone in the hand), never the board.
@@ -3653,16 +3806,19 @@ function teacherView(){
   $("#sbody").innerHTML=`<ol class="tv">${list.map(q=>{const c=reteachFor(q)||{};const watch=q.w||c.slip;
     return `<li><div class="tv-q">${esc(q.q)}</div>${q.o?`<ul class="opts">${q.o.map((o,k)=>`<li>${"ABCD"[k]} ${esc(o)}</li>`).join("")}</ul>`:""}
       <div class="tv-a">${esc(ansText(q))}${q.acc?` <span class="acc">(accept ${esc(q.acc)})</span>`:""}</div>
-      ${q.gen?(q.steps&&q.steps.length?`<div class="tv-n"><b>Working:</b> ${q.steps.map(esc).join(" → ")}</div>`:(q.why?`<div class="tv-n"><b>Working:</b> ${esc(q.why)}</div>`:"")):(watch?`<div class="tv-n"><b>Watch for:</b> ${esc(watch)}</div>`:"")+(c.say?`<div class="tv-n"><b>Say:</b> ${esc(c.say)}</div>`:"")}</li>`;}).join("")}</ol>`;
+      ${q.gen?(q.steps&&q.steps.length?`<div class="tv-n"><b>Working:</b> ${q.steps.map(esc).join(" → ")}</div>`:(q.why?`<div class="tv-n"><b>Working:</b> ${esc(q.why)}</div>`:"")):(q.first?`<div class="tv-n"><b>First step:</b> ${esc(q.first)}</div>`:"")+(watch?`<div class="tv-n"><b>Watch for:</b> ${esc(watch)}</div>`:"")+((q.say||c.say)?`<div class="tv-n"><b>Say:</b> ${esc(q.say||c.say)}</div>`:"")}</li>`;}).join("")}</ol>`;
   ctrls([]);
 }
 // A link carries the year, topic and activity, so a set chosen on one device opens on another.
 // With board=1 it opens straight on the board, so the page of answers is never shown to the class.
 function settingsLink(board){
   const u=new URL(location.pathname,location.origin);
-  u.searchParams.set("y",S.year);u.searchParams.set("t",S.lesson);u.searchParams.set("a",S.mode);
-  if(S.mode==="quiz"){u.searchParams.set("n",S.count);const k=chosenSourceKeys();if(k.length>1||k[0]!==S.lesson)u.searchParams.set("s",k.join("."));}
+  u.searchParams.set("y",S.year);if(courseKey()==="hb")u.searchParams.set("c","hb");u.searchParams.set("t",S.lesson);u.searchParams.set("a",S.mode);
+  if(S.mode==="quiz"&&!S.step){u.searchParams.set("n",S.count);const k=chosenSourceKeys();if(k.length>1||k[0]!==S.lesson)u.searchParams.set("s",k.join("."));}
   if(S.types.length<4)u.searchParams.set("p",S.types.join(""));
+  if(foundation())u.searchParams.set("tier","f");
+  if(tripleOn())u.searchParams.set("sci","triple");
+  if(S.step)u.searchParams.set("st","1");
   if(S.mode==="donow")u.searchParams.set("q",chosen().map(q=>q.gen?"g:"+q.gen:q.id).join("."));
   if(board)u.searchParams.set("board","1");
   return u.toString();
@@ -3673,8 +3829,8 @@ let linkedQuestions=[];
 function useLinkedQuestions(){
   const nq=s=>s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
   const picked=linkedQuestions.map(id=>{
-    if(id.startsWith("g:")){const g=GENS.find(x=>x.id===id.slice(2));if(!g||!seqOf().includes(g.l))return null;const q=makeGen(g),slot=slotOf(g.l);return {...q,slot,reason:reasonFor(q,slot)};}
-    const q=QS.find(x=>x.id===id);if(!q||!seqOf().includes(q.l))return null;const slot=slotOf(q.l);return {...q,slot,reason:reasonFor(q,slot)};
+    if(id.startsWith("g:")){const g=GENS.find(x=>x.id===id.slice(2));if(!g||!seqOf().includes(g.l)||!inTier(g))return null;const q=makeGen(g),slot=slotOf(g.l);return {...q,slot,reason:reasonFor(q,slot)};}
+    const q=QS.find(x=>x.id===id);if(!q||!seqOf().includes(q.l)||!inTier(q))return null;const slot=slotOf(q.l);return {...q,slot,reason:reasonFor(q,slot)};
   }).filter(Boolean);
   linkedQuestions=[];
   if(!picked.length)return;
@@ -3684,10 +3840,12 @@ function useLinkedQuestions(){
 }
 function applyLink(){
   const p=new URLSearchParams(location.search), y=Number(p.get("y")), t=p.get("t");
-  if(!TODAY[y]||!TODAY[y].includes(t)) return null;
-  S.year=y;S.lesson=t;S.last[y]=t;S.mode=p.get("a")==="quiz"?"quiz":"donow";S.seq=S.mode==="quiz"?"build":"ind";S.related=false;S.ext=false;
+  const hb=p.get("c")==="hb"&&y>=12, key=hb?"hb":y;
+  if(!TODAY[y]||!TODAY[key].includes(t)) return null;
+  S.year=y;S.hb=hb;S.tier=p.get("tier")==="f"?"F":"H";S.triple=p.get("sci")==="triple"||lessonOf(t).triple===true;S.lesson=t;S.last[key]=t;S.mode=p.get("a")==="quiz"?"quiz":"donow";S.seq=S.mode==="quiz"?"build":"ind";S.related=false;S.ext=false;
   S.count=[5,10,15,20].includes(Number(p.get("n")))?Number(p.get("n")):5;
-  const src=(p.get("s")||"").split(".").filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(y)));S.sources=src.length?src:null;
+  S.step=S.mode==="quiz"&&p.get("st")==="1"&&lessonOf(t).steps===true;if(S.step)S.count=99;
+  const src=(p.get("s")||"").split(".").filter(k=>LESSONS.some(l=>l.k===k&&courseOf(l.y)===courseOf(key)));S.sources=src.length?src:null;
   const ty=[...(p.get("p")||"")].filter(c=>"RPCA".includes(c));S.types=ty.length?[...new Set(ty)]:["R","P","C","A"];
   linkedQuestions=S.mode==="donow"?(p.get("q")||"").split(".").filter(Boolean).slice(0,12):[];
   try{history.replaceState(null,"",location.pathname);}catch(_){}
@@ -3712,10 +3870,13 @@ function answerInBooks(){
 function feedbackStart(){ R.i=0; R.phase="fb"; boardQuestion(); }
 function boardQuestion(){
   const q=R.list[R.i]; const dn=S.mode==="donow";
-  $("#where").textContent=`${dn?"Do Now answers":"MWB quiz"} · Question ${R.i+1} of ${R.list.length}${q.isFollow?" · ask again":""}`;
-  $("#sbody").innerHTML=(isNeed(q)&&!q.isFollow?`<div class="tag" style="color:var(--need)">Prerequisite for today’s lesson</div>`:"")+qHTML(q)+`<div class="tag">${dn&&!q.isFollow?"Copy your answer onto your whiteboard. Keep it hidden.":"Write your answer on your whiteboard. Keep it hidden."}</div>`;
+  $("#where").textContent=`${dn?"Do Now answers":S.step?"Step by step":"MWB quiz"} · Question ${R.i+1} of ${R.list.length}${q.isFollow?" · ask again":""}`;
+  $("#sbody").innerHTML=(isNeed(q)&&!q.isFollow?aimTag:"")+qHTML(q)+`<div class="tag how">${dn&&!q.isFollow?"Copy your answer onto your whiteboard. Keep it hidden.":(howFor(q)||"Write your answer on your whiteboard.")+" Keep it hidden."}</div>`;
   if(dn&&!q.isFollow){ clearTimer(); ctrls(["|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
-  else { R.phase="q"; if(S.timed){startTimer(Math.ceil(secsOf(q,true)/5)*5,()=>showMe());}else clearTimer(); ctrls([...(S.timed?timerBtns():[]),"|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
+  else { R.phase="q"; if(S.timed){startTimer(Math.ceil(secsOf(q,true)/5)*5,()=>showMe());}else clearTimer();
+    // A first step is for a class that cannot start: it is a prompt, never the answer.
+    const first=q.first?[{t:"First step",f:()=>{if(!$("#sbody .firststep")){const d=document.createElement("div");d.className="firststep";d.innerHTML=mathHTML(esc(q.first));$("#sbody").appendChild(d);}}}]:[];
+    ctrls([...(S.timed?timerBtns():[]),...first,"|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
 }
 function showMe(){
   stopTimer(); const c=$("#count"); let n=3; c.textContent=n; c.classList.add("open");
@@ -3726,11 +3887,22 @@ function afterShow(){
   $("#sbody").innerHTML=qHTML(q)+`<div class="tag">Boards up. Scan the room.</div>`;
   ctrls(["|",{t:"Reveal answer",solid:true,f:reveal}]);
 }
-function reveal(){
-  const q=R.list[R.i];
+// An answer with several points appears one point at a time, so pupils check their own board against each
+// point before the next one arrives. In Step by step they then show how many they ticked, which the teacher can read at a glance.
+function reveal(){revealTo(1);}
+function revealTo(n){
+  const q=R.list[R.i]; const parts=ansParts(q);
+  if(parts&&n<parts.length){
+    $("#sbody").innerHTML=qHTML(q)+`<div class="tag">Tick each point you have.</div>`+ansHTML(q,false,n);
+    ctrls(["|",{t:"Next point",solid:true,f:()=>revealTo(n+1)}]); return;
+  }
   const need=isNeed(q)&&!q.isFollow;
-  $("#sbody").innerHTML=qHTML(q)+ansHTML(q,!!q.flag)+(need?`<div class="tag" style="color:var(--need)">Aim: 100%</div>`:"")+(S.mode==="donow"?`<div class="tag">Correct your book in a different colour.</div>`:"");
+  $("#sbody").innerHTML=qHTML(q)+(parts?`<div class="tag" id="scoreline">${q.step!==undefined?(parts.any||parts.list?"Show how many you ticked.":`Show how many you ticked: out of ${parts.length}.`):"Tick each point you have."}</div>`:"")+ansHTML(q,!!q.flag)+(need?aimTag:"")+(S.mode==="donow"?`<div class="tag">Correct your book in a different colour.</div>`:"");
   decide(q);
+  // Coaching a long answer: after the scores, pupils add what they missed, so the board ends up complete.
+  if(parts&&S.mode==="quiz"){const b=document.createElement("button");b.className="btn";b.textContent="Add what was missing";
+    b.addEventListener("click",()=>{$("#scoreline").textContent="Add each point you missed, in a different colour. Then boards up.";b.remove();});
+    $("#ctrl").prepend(b);}
 }
 const RBI={sec:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  ret:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a5.5 5.5 0 0 0-3 10.1V15h6v-2.4A5.5 5.5 0 0 0 10 2.5zM7.5 17.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -3754,18 +3926,25 @@ function reteach(q){
   clearTimer();
   const card=reteachFor(q);
   const steps=q.steps?{t:"steps",steps:q.steps}:null; // calculations: animate this question's own working
-  const main=steps||(card&&card.vis);
+  let main=steps||(card&&card.vis);
+  let key=card?card.key:q.why||ansText(q);
+  if(card&&foundation()){
+    key=card.keyF||key.replace(/\s*Higher:[\s\S]*$/,"");
+    if(!steps&&card.visF)main=card.visF;
+    else if(!steps&&main&&main.steps)main={...main,steps:main.steps.filter(x=>!x.startsWith("Higher:"))};
+  }
   const extra=card&&card.aid?{t:"aid",...card.aid}:null;
   $("#where").textContent="Reteach";
-  $("#sbody").innerHTML=`<div class="rt"><div><div class="tag">Reteach</div><div class="rt-key">${esc(card?card.key:q.why||ansText(q))}</div>${extra?`<div style="margin-top:2vh">${visHTML(extra)}</div>`:""}</div><div>${visHTML(main)}</div></div>`+
-    (card?`<div class="tnote"><b>Say:</b> ${esc(card.say)}${card.slip?` &nbsp; <b>Why they slip:</b> ${esc(card.slip)}`:""}</div>`:"");
+  $("#sbody").innerHTML=`<div class="rt"><div><div class="tag">Reteach</div><div class="rt-key">${esc(key)}</div>${extra?`<div style="margin-top:2vh">${visHTML(extra)}</div>`:""}</div><div>${visHTML(main)}</div></div>`+
+    (card?`<div class="tnote"><b>Say:</b> ${esc(foundation()&&card.sayF||card.say)}${card.slip?` &nbsp; <b>Why they slip:</b> ${esc(card.slip)}`:""}</div>`:"");
   decide(q,true);
 }
 function similar(q){
   const asked=new Set(R.list.map(x=>x.id));
+  if(q.again) return {...q,id:q.id+"-again",q:q.again[0],a:q.again[1],again:null,first:null,w:null}; // the step's own second question
   if(q.gen){const g=GENS.find(x=>x.id===q.gen);return makeGen(g);}
   const card=reteachFor(q); const sameCard=x=>{const c=reteachFor(x);return c&&card&&c.k===card.k;};
-  const ok=x=>!asked.has(x.id)&&x.m!=="k"&&(S.mode==="quiz"||x.m!=="q");
+  const ok=x=>!asked.has(x.id)&&inTier(x)&&x.m!=="k"&&(S.mode==="quiz"||x.m!=="q");
   const tiers=[x=>x.l===q.l&&x.idea===q.idea, x=>x.l===q.l&&sameCard(x), x=>sameCard(x), x=>x.l===q.l&&x.ty===q.ty];
   for(const t of tiers){const c=QS.filter(x=>ok(x)&&t(x)); if(c.length) return shuffle(c).sort((a,b)=>(a.lv||2)-(b.lv||2))[0];}
   const gk=Object.keys(RT_GEN).find(k=>card&&RT_GEN[k]===card.k); // a calculation on the same idea
@@ -3785,7 +3964,7 @@ function manyWrong(){
 function followUp(q){
   const inSet=new Set(R.list.map(x=>x.id));
   if(q.gen){const g=GENS.find(x=>x.id===q.gen);return {...makeGen(g)};}
-  let c=QS.filter(x=>x.l===q.l&&!inSet.has(x.id)&&x.m!=="k"&&x.m!=="q"&&(x.lv||2)<=(q.lv||2)&&(x.idea===q.idea||x.ty==="R"));
+  let c=QS.filter(x=>x.l===q.l&&inTier(x)&&!inSet.has(x.id)&&x.m!=="k"&&x.m!=="q"&&(x.lv||2)<=(q.lv||2)&&(x.idea===q.idea||x.ty==="R"));
   c.sort((a,b)=>(a.idea===q.idea?-1:0)-(b.idea===q.idea?-1:0));
   return c[0]||null;
 }
@@ -3800,9 +3979,10 @@ function afterAll(){
   }
   R.extDone=false;
   const L=lessonOf(S.lesson);
-  if(S.mode==="donow"&&L.connect){
+  const connect=foundation()&&L.connectF||L.connect;
+  if(S.mode==="donow"&&connect){
     $("#where").textContent="Connect";
-    $("#sbody").innerHTML=`<div class="tag">Now</div><div class="bigq">${esc(L.connect)}</div>`;
+    $("#sbody").innerHTML=`<div class="tag">Now</div><div class="bigq">${esc(connect)}</div>`;
   } else {
     $("#where").textContent="Done";
     $("#sbody").innerHTML=`<div class="tag">Quiz finished</div><div class="bigq">Well done, everyone.</div>`;
@@ -3831,6 +4011,9 @@ function generateDifferent(){
 }
 // Options stay folded, so show how many differ from the defaults.
 function syncOptions(){
+ const has=stepKeys().length>0; if(S.step&&!has){S.step=false;S.count=5;}
+ for(const b of document.querySelectorAll("#modes [data-v]")){const v=b.dataset.v;b.setAttribute("aria-pressed",String(v==="steps"?S.step:v===S.mode&&!S.step));if(v==="steps"){b.disabled=!has;b.title=has?"":"No Step by step sets for this year yet";}}
+ $("#quiz-settings").hidden=S.mode!=="quiz"||S.step; $("#quickpurpose").parentElement.hidden=S.step; $("#options").hidden=S.step;
  const all=S.types.length===4, remember=S.types.length===1&&S.types[0]==="R";
  document.querySelectorAll("#types [data-v]").forEach(b=>b.setAttribute("aria-pressed",String(S.types.includes(b.dataset.v))));
  $("#quickpurpose [data-v=all]").setAttribute("aria-pressed",String(all)); $("#quickpurpose [data-v=R]").setAttribute("aria-pressed",String(remember));
@@ -3849,10 +4032,35 @@ const linkBoard=applyLink(); if(linkBoard!==null) recovered=false;
 try{firstVisit=linkBoard===null&&!recovered&&localStorage.getItem(FQ_STORAGE_KEY)===null;}catch(_){firstVisit=false;}
 document.body.classList.toggle("first",firstVisit);
 initYears(); initLessons(); bindTypes();
-setPill("modes",S.mode);setPill("know",S.know);setPill("cls",S.cls);
+setPill("know",S.know);setPill("cls",S.cls);
 document.querySelectorAll("#types [data-v]").forEach(b=>b.setAttribute("aria-pressed",S.types.includes(b.dataset.v)));
 $("#wrongs").checked=S.errors;
-bindPills("modes","mode",syncMode);
+document.querySelectorAll("#tierpick [data-v]").forEach(b=>b.addEventListener("click",()=>{
+  if(S.tier===b.dataset.v)return;
+  S.tier=b.dataset.v;S.sources=null;S.related=false;$("#source-search").value="";
+  initLessons();regen();
+}));
+document.querySelectorAll("#sciencepick [data-v]").forEach(b=>b.addEventListener("click",()=>{
+  const on=b.dataset.v==="T";
+  if(on===S.triple)return;
+  S.triple=on;S.sources=null;S.related=false;$("#source-search").value="";
+  initLessons();regen();
+}));
+document.querySelectorAll("#coursepick [data-v]").forEach(b=>b.addEventListener("click",()=>{
+  const hb=b.dataset.v==="hb";
+  if(hb===(courseKey()==="hb"))return;
+  S.hb=hb;S.lesson=S.last[courseKey()]||null;S.sources=null;S.related=false;$("#source-search").value="";
+  if(S.step&&!stepKeys().length){S.step=false;S.count=5;}
+  initLessons();regen();
+}));
+// Three activities; Step by step runs as an MWB quiz through one authored sequence.
+document.querySelectorAll("#modes [data-v]").forEach(b=>b.addEventListener("click",()=>{
+  const v=b.dataset.v, step=v==="steps", mode=v==="donow"?"donow":"quiz";
+  if(S.mode===mode&&S.step===step)return;
+  if(step&&!stepKeys().length)return;
+  S.mode=mode;S.step=step;S.sources=null;S.related=false;S.count=step?99:5;if(step)S.ext=false;
+  syncMode();
+}));
 $("#source-search").addEventListener("input",filterSources);
 $("#include-related").addEventListener("change",e=>{S.related=e.target.checked;regen();});
 $("#quiz-timed").addEventListener("change",e=>{S.timed=e.target.checked;syncOptions();saveDraft();});
@@ -3872,6 +4080,7 @@ $("#wrongs").addEventListener("change",e=>{S.errors=e.target.checked;saveDraft()
 $("#newset").addEventListener("click",generateDifferent);
 $("#copyq").addEventListener("click",()=>copy(qText(),"Questions"));
 $("#copyms").addEventListener("click",()=>copy(msText(),"Mark scheme"));
+$("#showans").addEventListener("click",()=>{S.showAns=S.showAns===false;syncAnswers();saveDraft();});
 $("#printq").addEventListener("click",()=>printSheet("questions"));
 $("#printms").addEventListener("click",()=>printSheet("answers"));
 $("#printboth").addEventListener("click",()=>printSheet("both"));
@@ -3912,7 +4121,7 @@ function notesHTML(){
   if(!$("#stage").classList.contains("open")||!R.list.length||$("#where").textContent.startsWith("Teacher view")) return "";
   const one=q=>{const c=reteachFor(q)||{};const watch=q.w||c.slip;
     return `<div class="tv-a">${esc(ansText(q))}${q.acc?` <span class="acc">(accept ${esc(q.acc)})</span>`:""}</div>`+
-     (q.gen?(q.steps&&q.steps.length?`<div class="tv-n"><b>Working:</b> ${q.steps.map(esc).join(" → ")}</div>`:""):(watch?`<div class="tv-n"><b>Watch for:</b> ${esc(watch)}</div>`:"")+(c.say?`<div class="tv-n"><b>Say:</b> ${esc(c.say)}</div>`:""));};
+     (q.gen?(q.steps&&q.steps.length?`<div class="tv-n"><b>Working:</b> ${q.steps.map(esc).join(" → ")}</div>`:""):(q.first?`<div class="tv-n"><b>First step:</b> ${esc(q.first)}</div>`:"")+(watch?`<div class="tv-n"><b>Watch for:</b> ${esc(watch)}</div>`:"")+((q.say||c.say)?`<div class="tv-n"><b>Say:</b> ${esc(q.say||c.say)}</div>`:""));};
   if(S.mode==="donow"&&R.phase==="answer") return `<ol class="tv">${R.list.map(q=>`<li>${one(q)}</li>`).join("")}</ol>`;
   const q=R.list[R.i]; return q?one(q):"";
 }

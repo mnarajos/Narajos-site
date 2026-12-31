@@ -1,13 +1,20 @@
 // Lesson hub pilot (A-level Topic 2): one row per lesson with a Revise shortcut, "More for this lesson" on Learn pages,
 // an Independent Practice button after the teaching, and every earlier address still opening its page.
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 
 const site=await servePublic();
 const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
 const app=site.base+'/alevel/';
+// Every maths skill belongs to at least one lesson, under the same name, so the lesson can send students to it.
+{
+ const list=readFileSync('public/alevel/index.html','utf8').split('\nvar SKILLS=[')[1].split('\n];')[0],hub=readFileSync('public/alevel/lesson-hub.js','utf8');
+ const skills=[...list.matchAll(/\{id:"(\w+)",.*?name:"([^"]+)"/g)].map(m=>[m[1],m[2]]);
+ assert(skills.length>=25,'the maths skills list was read');
+ for(const [id,name] of skills)assert(hub.includes(`sk("${id}","${name}")`)||hub.includes(`skill:{id:"${id}",name:"${name}"}`),`${id}: no lesson links to this maths skill by its name`);
+}
 // Every address the Topic 2 lesson cards linked to before the pilot.
 const earlier=['#catchup-a2-euk','#lesson-a2-euk','#catchup-a2-prok','#lesson-a2-prok','#catchup-a2-membrane','#lesson-a2-membrane','#practical-4',
  '#catchup-a2-mitosis','#lesson-a2-mitosis','#catchup-a2-diffusion','#lesson-a2-diffusion','#theory-a2-osmosis','#lesson-a2-osmosis','#theory-a2-osmosis?route=challenge','#practical-3',
@@ -60,7 +67,7 @@ try{
   assert.equal(by('Osmosis and water potential (RP3)').also,'Required practical 3, Simulation, Maths skill: Percentage change in mass, Exam skill: Water potential and calibration, Challenge');
   assert.deepEqual(by('Osmosis and water potential (RP3)').iconLinks,['practical>#practical-3>Required practical 3: Osmosis and water potential (RP3)','simulation>/alevel/water-potential/>Simulation: Osmosis and water potential (RP3)','skill>#practice-pct>Maths skill: Percentage change in mass: Osmosis and water potential (RP3)','exam>#exam-osmosis>Exam skill: Water potential and calibration: Osmosis and water potential (RP3)','challenge>#theory-a2-osmosis?route=challenge>Challenge: Osmosis and water potential (RP3)']);
   assert.deepEqual(by('HIV and monoclonal antibodies').iconLinks.map(x=>x.split('>')[1]),['/alevel/independent-practice/hiv-evidence/','#challenge-a2-hiv']);
-  assert.equal(by('Microscopes and magnification').also,'Maths skill: Magnification and units, Challenge');
+  assert.equal(by('Microscopes and magnification').also,'Independent Practice, Maths skill: Magnification and units, Challenge');
   assert.equal(by('Microscopes and magnification').iconLinks.filter(x=>x.startsWith('challenge>')).length,1);
   assert.equal(by('Active transport and co-transport').also,'Video in this lesson, Independent Practice, Challenge activity: Cholera and oral rehydration');
   // The specification reference: "2.1.1" beside the title, a quiet link to that section on the AQA website.
@@ -177,6 +184,14 @@ try{
   }
 
   // Learn page with Independent Practice: a quiet link under the tabs and a button after the teaching, each once.
+  // Topic buttons: short names, one height. AQA's own title stays on the topic page, and search still finds it.
+  await page.goto(app);await page.locator('main ul.topics a.topic').first().waitFor();
+  const heights=await page.locator('main ul.topics a.topic').evaluateAll(all=>all.map(a=>a.getBoundingClientRect().height));
+  assert.equal(heights.length,8);assert(Math.max(...heights)-Math.min(...heights)<=1.5,'topic buttons have one height: '+heights);
+  if(width>=360)assert(Math.max(...heights)<70,'topic names fit on one line: '+heights);
+  await page.goto(app+'#topic-a4');assert.equal(await page.locator('main h1').innerText(),'Topic 4: DNA, variation & diversity');
+  assert.equal(await page.locator('main .aqa-title').innerText(),'AQA’s title: Genetic information, variation, and relationships between organisms');
+  await page.goto(app+'#topic-a2');await page.locator('main h1').waitFor();assert.equal(await page.locator('main .aqa-title').count(),0);
   await page.goto(app+'#catchup-a2-active');
   const lessonMore=page.getByRole('navigation',{name:'More for this lesson'});await lessonMore.waitFor();
   assert.equal(await lessonMore.locator('.lesson-more-item').count(),await lessonMore.locator('a').count(),'each link sits in its own item, separated by a middle dot');
@@ -201,6 +216,27 @@ try{
   // A maths skill is reached from the lesson that uses it.
   await page.goto(app+'#catchup-a2-micro');
   assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Maths skill: Magnification and units'}).getAttribute('href'),'#practice-magu');
+  // The end of the lesson offers it again: alone, two skills together, and beside Independent Practice.
+  for(const [lesson,skills,practice] of [['catchup-a7-hardy',[['Hardy–Weinberg','hw']],1],['catchup-a4-aseptic',[['Area of a clear zone','zone'],['Logarithms','logs']],0],['catchup-a6-speed',[['Nerve impulses: speed and frequency','nerve']],1],['catchup-a5-chromat',[['Rf values','rf']],0],['catchup-a8-fragments',[['Restriction fragments','frag'],['Logarithms','logs']],1],['theory-a2-osmosis?route=learn&task=learn-apply',[['Percentage change in mass','pct']],0],['practical-2?route=learn&task=learn-size',[['Mitotic index','mitidx']],0]]){
+   await page.goto(app+'#'+lesson);const end=page.locator('main .lesson-next');await end.waitFor();
+   assert.equal(await end.count(),1,lesson);
+   assert.deepEqual(await end.locator('.lesson-next-skills a').evaluateAll(links=>links.map(a=>[a.textContent.replace('Practise: ',''),a.getAttribute('href').replace('#practice-','')])),skills,lesson);
+   assert.equal(/one step at a time/.test(await end.innerText()),!/chromat|fragments/.test(lesson),lesson+': steps are promised only where the skill has them');
+   assert.equal(await end.getByRole('link',{name:/^Next: Independent Practice/}).count(),practice,lesson);
+   assert.equal(await end.locator('a.primary').count(),1,lesson+': one main button');
+   const sizes=await end.locator('a.btn').evaluateAll(all=>all.map(a=>{const r=a.getBoundingClientRect();return [Math.round(r.width),Math.round(r.height)];}));
+   assert.equal(new Set(sizes.map(s=>s[0])).size,1,lesson+': buttons in the box have one width: '+sizes);
+   const skillHeights=sizes.slice(0,skills.length).map(s=>s[1]);assert(Math.max(...skillHeights)-Math.min(...skillHeights)<=1,lesson+': skill buttons have one height');
+   assert(await fits(page),lesson);
+  }
+  // Lessons that move through tasks on one page show the box on the last task only, also when moving between tasks.
+  for(const [early,last] of [['theory-a2-osmosis?route=learn&task=learn-cells','theory-a2-osmosis?route=learn&task=learn-apply'],['practical-2?route=learn&task=learn-apply','practical-2?route=learn&task=learn-size']]){
+   await page.goto(app+'#'+early);await page.locator('main .lesson-more').waitFor();assert.equal(await page.locator('main .lesson-next').count(),0,early);
+   await page.evaluate(h=>{location.hash='#'+h;},last);await page.locator('main .lesson-next').waitFor();
+   await page.evaluate(h=>{location.hash='#'+h;},early);await page.waitForFunction(()=>!document.querySelector('main .lesson-next'));
+  }
+  await page.goto(app+'#catchup-a7-hardy');await page.locator('.lesson-next-skills a').click();
+  await page.locator('#tryone').waitFor();assert.match(await page.locator('main h1').innerText(),/Hardy–Weinberg/);
   await page.goto(app+'#immunity-humoral?route=learn');
   const stepMore=page.getByRole('navigation',{name:'More for this lesson'});await stepMore.waitFor();
   assert.equal(await stepMore.getByRole('link',{name:/^Video: Humoral response/}).getAttribute('href'),'https://www.youtube.com/watch?v=mrCnPEHFCs4');

@@ -1,10 +1,11 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 import { findQuestion } from './alevel-pairs-route-checks.mjs';
 
-const source = readFileSync('public/alevel/index.html', 'utf8');
+const source = alevelSource();
 assert.match(source, /Reduced gene flow allows the \{gene pools\}.*complete \{reproductive\} isolation may develop/);
 assert.match(source, /Geographical isolation reduces or prevents gene flow between the populations/);
 assert.match(source, /Mutations, different selection pressures or genetic drift can contribute to divergence/);

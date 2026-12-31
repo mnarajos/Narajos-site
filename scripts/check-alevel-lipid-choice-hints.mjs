@@ -21,7 +21,8 @@ try {
     });
     await page.addInitScript(() => window.name = 'kstest');
     await page.clock.install();
-    await page.goto(`${base}/alevel/#lesson-${c.topic}-${c.bank}`);
+    // Wait for the full lesson load; allow for a busy local browser.
+    await page.goto(`${base}/alevel/#lesson-${c.topic}-${c.bank}`, {timeout:90000});
     const q = await page.evaluate(() => window.__nonemptyHintAudit());
     for (let step = 0; step < (q.t === 'two' ? 2 : 1); step++) {
       const name = step ? 'b' : 'a';

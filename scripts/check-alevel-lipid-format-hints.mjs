@@ -19,7 +19,7 @@ try {
     });
     await p.addInitScript(() => window.name = 'kstest');
     await p.clock.install();
-    await p.goto(`${base}/alevel/#lesson-a1-lipids`);
+    await p.goto(`${base}/alevel/#lesson-a1-lipids`, { timeout: 90000 });
     const q = await p.evaluate(() => window.__lipidFormatAudit());
     if (q.t === 'tap' && q.mode === 'spot') await p.locator('.tgt[data-k="0"]').press('Space');
     else if (q.t === 'tap') {

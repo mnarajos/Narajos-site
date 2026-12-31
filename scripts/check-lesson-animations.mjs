@@ -17,6 +17,7 @@ const pages = [
   ["KS3 Light and sound (own clip)", "/ks3/lesson/?topic=light-and-sound&guided=1", ["own-marmore-falls-rainbow-valley", "own-crowd-shadows-stage-lights", "own-fish-tank-surface-reflection"]],
   ["GCSE Chemistry recycling (own clip)", "/science-catch-up/lesson/?generic=1&topic=c10-recycle", ["own-paper-recycling-bin"]],
   ["GCSE Physics stopping distance (own clip)", "/science-catch-up/lesson/?generic=1&topic=p5-stopping", ["own-snowy-road-at-dusk"]],
+  ["GCSE Physics acceleration (own clip)", "/science-catch-up/lesson/?generic=1&topic=p5-accel", ["own-car-slowing-with-speed-shown"]],
   ["GCSE Energy transfers falling and rising (own clips)", "/science-catch-up/lesson/?generic=1&topic=p1-kegpe", ["own-zip-wire-ride", "own-rope-lift-and-swing-by-net"]],
   ["GCSE Uses of electromagnetic waves (own clip)", "/science-catch-up/lesson/?generic=1&topic=p6-uses", ["own-uv-torch-fluorescence-in-tub"]],
   ["KS3 Electricity", "/ks3/lesson/?topic=electricity&guided=1", ["circuit-single"]],
@@ -24,11 +25,19 @@ const pages = [
   // A-level and Human Biology: each animation is stacked directly above the still
   // figure (the fourth item is a heading or caption that must come after the last
   // animation). The still figures stay until the teacher decides they can go.
-  ["A-level Simple and facilitated diffusion", "/alevel/#catchup-a2-diffusion", ["membrane-simple-diffusion", "membrane-channel-protein"], "Two routes down a concentration gradient"],
+  ["A-level Simple and facilitated diffusion", "/alevel/#catchup-a2-diffusion", ["membrane-simple-diffusion", "membrane-channel-protein", "membrane-glucose-carrier"], "Two routes down a concentration gradient"],
   ["A-level Osmosis and water potential", "/alevel/#catchup-a2-osmosis", ["osmosis-utube-ks5"], "Net water movement across a membrane"],
   ["A-level Osmosis Learn step: cells", "/alevel/#theory-a2-osmosis?route=learn&task=learn-cells", ["osmosis-red-blood-cells-ks5", "osmosis-plant-cells-ks5"]],
   ["A-level Osmosis answers", "/alevel/#catchup-a2-osmchain", ["osmosis-plant-cells-ks5"], "Follow the osmosis chain"],
-  ["Human Biology Cell membranes and transport", "/human-biology/#catchup/f170/1.1.4", ["membrane-channel-protein", "osmosis-utube-ks5"], "Compare the two movements"],
+  ["A-level Active transport and co-transport", "/alevel/#catchup-a2-active", ["membrane-cotransport-ileum"], "Glucose absorption in the ileum"],
+  ["A-level How the carrier works", "/alevel/#catchup-a2-active", ["membrane-active-transport"], "Against the concentration gradient, using a carrier protein and ATP", ["Start step by step", "Next step", "Next step"]],
+  ["A-level Neurones and the resting potential", "/alevel/#catchup-a6-resting", ["axon-resting-potential", "membrane-sodium-potassium-pump"], "Maintaining the resting potential"],
+  ["A-level Action potentials", "/alevel/#catchup-a6-actionpot", ["axon-voltage-gated-channels"], "An action potential over time"],
+  ["A-level Speed of conduction", "/alevel/#catchup-a6-speed", ["axon-action-potential-propagation", "axon-conduction-side-by-side", "axon-myelin-insulation"], "Conduction along a myelinated axon"],
+  ["A-level Synaptic transmission", "/alevel/#catchup-a6-synapse", ["synapse-calcium-channels"], "Calcium triggers transmitter release"],
+  ["A-level Absorption in the ileum", "/alevel/#catchup-a3-absorption", ["membrane-cotransport-ileum"], "Sodium–glucose co-transport"],
+  ["Human Biology Cell membranes and transport", "/human-biology/#catchup/f170/1.1.4", ["membrane-channel-protein", "osmosis-utube-ks5", "membrane-active-transport"], "Compare the two movements"],
+  ["Human Biology carrier protein diffusion", "/human-biology/#catchup/f170/1.1.4", ["membrane-glucose-carrier"], "Follow binding, shape change and release"],
   ["Year 9 Ionic compounds", "/science-catch-up/lesson/?topic=ionic-conduction&year=9", ["ionic-solid", "ionic-molten"]],
   ["Year 9 Melting molecular substances", "/science-catch-up/lesson/?topic=molecular-melting&year=9", ["ice-melting"]],
   ["Year 9 Enzymes", "/science-catch-up/lesson/?topic=enzymes&year=9", ["enzyme-lock-and-key"]],
@@ -52,9 +61,11 @@ try {
     page.on("request", request => { if (/\.mp4(\?|$)/.test(request.url())) videoRequests.push(request.url()); });
     await page.goto(base + pages[0][1]);
     const canPlayMp4 = await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.42E01E"') !== "");
-    for (const [label, path, names, stillAfter] of pages) {
+    for (const [label, path, names, stillAfter, open = []] of pages) {
       videoRequests.length = 0;
       await page.goto(base + path);
+      // An animation inside a step-by-step lesson appears once its step is open.
+      for (const name of open) await press(page.getByRole("button", {name, exact: true}));
       const first = page.locator(`lesson-animation[resource="${names[0]}"]`);
       await first.waitFor({state: "attached"});
       await first.scrollIntoViewIfNeeded();
@@ -110,15 +121,12 @@ try {
       assert.match(await picture.getAttribute("aria-label"), /^Play animation: /);
 
       // The keyboard can do the same.
-      // On a touch screen, wait a moment after the tap first. Pressing Space within a few milliseconds of
-      // a tap sometimes produced no click in Chrome (keydown and keyup arrived, the button did nothing),
-      // so the video kept playing. Measured on CI on 22 December 2026 at 390 px: 13 of 360 without the
-      // wait, 0 of 360 with it. Nobody taps and then presses a key that quickly. This path first ran on
-      // CI with Playwright 1.57.0, whose browser can play the MP4 files (see canPlayMp4 above).
-      if (mobile) await page.waitForTimeout(300);
       await picture.focus();
+      const timeBeforeEnter = (await state(first)).time;
       await page.keyboard.press("Enter");
-      await page.waitForFunction(el => !el.querySelector("video").paused, await first.elementHandle(), {timeout: 5000});
+      // Wait until the picture is really moving again. "Not paused" is true the instant
+      // play is asked for, and a Space pressed a few milliseconds later is not acted on.
+      await page.waitForFunction(([el, t]) => { const v = el.querySelector("video"); return !v.paused && v.currentTime > t + 0.05; }, [await first.elementHandle(), timeBeforeEnter], {timeout: 15000});
       await page.keyboard.press("Space");
       assert.equal((await state(first)).paused, true, `${label}: keyboard pauses`);
 

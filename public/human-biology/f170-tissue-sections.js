@@ -24,7 +24,7 @@
       "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Histopathology_of_interstitial_fibrosis_of_chronic_ischemic_heart_disease.jpg",
       "alt": "Bundles of muscle occupy several parts of the section. Broad areas of fine fibrous material separate some bundles.",
-      "caption": "Cardiac muscle with interstitial fibrosis. Compare the material between the bundles with the reference slide.",
+      "caption": "Heart muscle with a lot of fibrous tissue. The dark pink areas are bundles of muscle. The pale pink areas between them are fibrous tissue.",
       "creditDisclosure": true
     },
     lungReference: {
@@ -75,14 +75,14 @@
   kit.finish([
     {type:"input", key:"reference", heading:"How does the direction of a slice affect what you see?", paragraphs:lesson.explain, photos:[photos.heartReference]},
     {type:"input", key:"fibrous", heading:"What changes between bundles of heart muscle?", paragraphs:[
-      "In the reference, repeated muscle bands lie close together. In this affected section, broad regions of fibrous connective tissue lie between groups of muscle cells. The bundles have also been cut at different angles. Focus on the distribution of the fibrous tissue.",
-      "Heart muscle contracts to pump blood. Fibrous tissue does not contract like heart muscle, and extensive fibrosis can make the heart wall stiffer, impairing filling. The section supports a structural explanation. It cannot tell us the volume of blood pumped in a minute."
+      "In the healthy section, the bands of muscle lie close together. In this section, there are wide areas of fibrous tissue between the bundles of muscle. Fibrous tissue is a type of connective tissue, like the tissue in a scar.","The dark pink areas are muscle. The pale pink areas are fibrous tissue. The muscle looks different from the healthy section because it was cut at a different angle.",
+      "Heart muscle contracts to pump blood. Fibrous tissue does not contract like muscle, and a lot of it makes the wall of the heart stiffer. So the heart may fill with less blood. The section shows the structure of the tissue. It cannot show how much blood the heart pumps in a minute."
     ],photos:[photos.heartFibrosis]},
     {type:"ask",id:"observation",q:kit.choice("observation","Distinguish","Which statement is a direct observation from the affected heart section?",1,[
       ["The left ventricle pumps less blood each minute.","Cardiac output needs a functional measurement."],
-      ["Fibrous bands separate muscle bundles.",""],
+      ["There is fibrous tissue between the bundles of muscle.",""],
       ["The person becomes breathless during exercise.","A symptom needs separate evidence about the person."]
-    ],"The distribution of material is visible. Filling, output and symptoms require additional evidence.",["Which statement could you check by pointing to the image?"],"Revisit the affected heart section.")},
+    ],"You can see the fibrous tissue in the image. Other tests are needed to show how the heart works and how the person feels.",["Which statement could you check by pointing to the image?"],"Revisit the affected heart section.")},
     {type:"input",key:"alveoli",heading:"Which spaces in a lung section take part in gas exchange?",paragraphs:[
       "Find the thick-walled bronchiole in the reference section and then look beyond its wall. Thin partitions surround many air spaces. These are alveoli. Their walls provide a large surface, close to capillary blood, across which oxygen can diffuse.",
       "Use the next image to compare two regions in one field. They are shown at the same magnification. The separate reference image was taken under different conditions, so apparent sizes on the two images cannot be compared directly."

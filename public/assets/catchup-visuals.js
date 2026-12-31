@@ -19,18 +19,9 @@ function arrow(x1,y1,x2,y2,color){
 var diagrams={
  hiatus:{
   label:"Sliding hiatus hernia",
-  caption:"The dashed bands show the diaphragm. Compare the black dots marking the gastro-oesophageal junction. In the sliding example the junction and part of the stomach are above the diaphragm.",
-  image:svg("Two simplified side views. In the left view the oesophagus passes through the diaphragm and joins the stomach below it. In the right view the junction and the upper part of the stomach have slid above the diaphragm. The stomach still communicates with the oesophagus.",
-   text(118,22,"Usual position",17,700)+text(356,22,"Sliding hiatus hernia",17,700)+
-   '<path d="M240 36V222" stroke="#9aabba" stroke-width="1.5"/>'+
-   '<path d="M15 116H87m37 0h99m33 0h60m56 0h92" stroke="#527086" stroke-width="8" stroke-dasharray="12 4"/>'+
-   '<g fill="#f7d4c4" stroke="#873d35" stroke-width="3">'+
-   '<path d="M96 42H114V129Q126 133 137 127Q166 111 179 144Q193 174 163 193Q135 213 94 193L67 203L63 190Q101 176 99 148Z"/>'+
-   '<path d="M326 42H344V85Q360 77 370 92Q379 105 363 116Q396 135 393 166Q391 197 352 199Q329 201 309 191L286 203L280 190Q321 169 320 145Q316 130 320 111Q317 99 326 85Z"/>'+
-   '</g><g fill="#192f3c"><circle cx="105" cy="131" r="5"/><circle cx="335" cy="87" r="5"/></g>'+
-   text(122,65,"Oesophagus",15,600,null,"start")+text(354,65,"Oesophagus",15,600,null,"start")+
-   text(50,103,"Diaphragm",15,650)+text(468,103,"Diaphragm",15,650,null,"end")+
-   text(144,168,"Stomach",15,650)+text(355,168,"Stomach",15,650),230)
+  caption:"In a sliding hiatus hernia the junction itself slides up through the opening in the diaphragm, and it can slide back down. In the other main type, a rolling hiatus hernia, the junction stays below the diaphragm and part of the stomach pushes up beside the oesophagus.",
+  image:svg("Two front views compared. In the usual position the oesophagus passes through the diaphragm and the junction with the stomach is below it. In the sliding hiatus hernia the junction and the top of the stomach have slid above the diaphragm.",
+   '<path d="M10 134Q37 116 77 116M107 116Q147 116 174 134" stroke="#b2515b" stroke-width="9" stroke-linecap="round" fill="none"/><path transform="translate(92 0)" d="M-9 34H9V140C20 120 60 116 72 148C84 185 70 232 30 244C5 252-20 246-36 232L-58 240L-64 224L-42 216C-26 211-12 204-10 190C-7 170-9 156-9 140Z" fill="#f7d4c4" stroke="#873d35" stroke-width="2.5" stroke-linejoin="round"/><path d="M83 140H101" stroke="#873d35" stroke-width="3.5"/><path d="M304 134Q331 116 356 116M416 116Q441 116 468 134" stroke="#b2515b" stroke-width="9" stroke-linecap="round" fill="none"/><path transform="translate(386 0)" d="M-9 34H9V82C24 68 48 78 45 98C43 110 30 110 25 119C60 122 78 150 70 185C66 222 44 240 20 244C-2 248-22 242-36 232L-58 240L-64 224L-42 216C-24 212-14 196-14 172C-14 150-22 134-24 119C-32 106-28 90-9 82Z" fill="#f7d4c4" stroke="#873d35" stroke-width="2.5" stroke-linejoin="round"/><path d="M377 82H395" stroke="#873d35" stroke-width="3.5"/><text x="92" y="22" font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="#233e4c" text-anchor="middle">usual position</text><text x="378" y="22" font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="#233e4c" text-anchor="middle">sliding hiatus hernia</text><text x="239" y="62" font-family="system-ui, sans-serif" font-size="19" fill="#111" text-anchor="middle">oesophagus</text><path d="M176 56H100" stroke="#111" stroke-width="1" fill="none"/><path d="M302 56H378" stroke="#111" stroke-width="1" fill="none"/><text x="250" y="104" font-family="system-ui, sans-serif" font-size="19" fill="#111" text-anchor="middle">junction</text><path d="M296 95L377 83" stroke="#111" stroke-width="1" fill="none"/><text x="42" y="180" font-family="system-ui, sans-serif" font-size="19" fill="#111" text-anchor="middle">junction</text><path d="M45 164L84 141" stroke="#111" stroke-width="1.3" fill="none"/><text x="239" y="158" font-family="system-ui, sans-serif" font-size="19" fill="#111" text-anchor="middle">diaphragm</text><path d="M182 147L168 131" stroke="#111" stroke-width="1" fill="none"/><path d="M296 147L312 131" stroke="#111" stroke-width="1" fill="none"/><text x="236" y="222" font-family="system-ui, sans-serif" font-size="19" fill="#111" text-anchor="middle">stomach</text><path d="M190 214L160 208" stroke="#111" stroke-width="1" fill="none"/><path d="M284 212L374 196" stroke="#111" stroke-width="1" fill="none"/>',262)
  },
 
  osmosis:{
@@ -170,18 +161,9 @@ var diagrams={
  },
  heartAnatomy:{
   label:"Heart chambers and septum",
-  caption:"The right side of the heart sends blood towards the lungs and the left towards the body. The interventricular septum separates the ventricles; the myocardium is the muscular wall.",
-  image:svg("Simplified frontal heart-chamber diagram: the anatomical right side is shown on the left of the image. A right atrium sits above a right ventricle, and a left atrium sits above a left ventricle. Arrows show blood passing from each atrium to its corresponding ventricle, and a vertical septum separates the ventricles.",
-   text(240,24,"Front view (anatomical right appears on left)",15,600)+
-   box(23,40,204,65,"#e4f1fc")+box(252,40,204,65,"#fae8eb")+
-   box(23,140,204,65,"#dceaf9")+box(252,140,204,65,"#f5dadd")+
-   text(125,76,"Right atrium",17,700)+text(354,76,"Left atrium",17,700)+
-   text(125,176,"Right ventricle",17,700)+text(354,176,"Left ventricle",17,700)+
-   arrow(125,110,125,136,palettes.blue)+arrow(354,110,354,136,palettes.orange)+
-   '<path d="M240 142V211" stroke="#586575" stroke-width="7" stroke-linecap="round"/>'+
-   text(240,232,"Interventricular septum",15,600)+
-   text(125,261,"To lungs",15,700,palettes.blue)+text(354,261,"To body",15,700,palettes.orange),
-   284)
+  caption:"This is a front view, so the right side of the heart is on your left. The right side sends blood towards the lungs and the left side towards the body. The septum keeps the two sides apart: the interatrial septum between the atria and the interventricular septum between the ventricles.",
+  image:svg("Front view of the heart, so its right side is on the left of the picture. Two atria sit above two ventricles. The interatrial septum is the wall between the atria and the interventricular septum is the wall between the ventricles.",
+   '<g transform="translate(-20.5 -42) scale(1.8)"><path d="M45 122C54 119 76 120 112 120S191 124 219 134C241 146 250 171 248 205C255 245 226 285 180 320C103 298 39 248 45 199C36 165 40 130 45 122Z" fill="#eab9a4" stroke="#a35d24" stroke-width="2"/><g stroke="#a35d24" stroke-width="1"><path d="M58 135H135V190H57C50 171 51 144 58 135Z" fill="#dbe7f3"/><path d="M150 137H214C231 147 237 166 235 190H150Z" fill="#f6d6d6"/><path d="M55 208H137L139 279C97 260 66 236 55 208Z" fill="#dbe7f3"/><path d="M155 208H233C235 238 216 270 179 297C167 273 158 239 155 208Z" fill="#f6d6d6"/></g></g><text x="151" y="247" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#233e4c" text-anchor="middle">right</text><text x="151" y="269" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#233e4c" text-anchor="middle">atrium</text><text x="319" y="247" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#233e4c" text-anchor="middle">left</text><text x="319" y="269" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#233e4c" text-anchor="middle">atrium</text><text x="158" y="372" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#233e4c" text-anchor="middle">right</text><text x="158" y="394" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#233e4c" text-anchor="middle">ventricle</text><text x="330" y="372" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#233e4c" text-anchor="middle">left</text><text x="330" y="394" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#233e4c" text-anchor="middle">ventricle</text><text x="236" y="100" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#233e4c" text-anchor="middle">interatrial septum</text><path d="M236 108V232" stroke="#111" stroke-width="1.3" fill="none"/><text x="150" y="570" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#233e4c" text-anchor="middle">interventricular septum</text><path d="M190 550L256 470" stroke="#111" stroke-width="1.3" fill="none"/>',590)
  },
  systems:{
   label:"Organ systems work together",
@@ -246,23 +228,25 @@ var diagrams={
    '<path d="M183 82Q240 51 297 82Q305 114 271 164Q260 180 262 201Q271 227 247 230H233Q209 227 218 201Q220 180 209 164Q175 114 183 82Z" fill="#f2bfd1" stroke="#98476c" stroke-width="3.5"/>'+
    '<path d="M218 176Q240 183 262 176L262 201Q271 227 247 230H233Q209 227 218 201Z" fill="#de96b6" stroke="#aa5b81" stroke-width="2"/>'+
    '<path d="M191 85Q240 79 289 85Q263 110 251 145Q244 168 244 188Q247 203 243 216L248 229H232L237 216Q233 203 236 188Q236 168 229 145Q217 110 191 85Z" fill="#fff9fc" stroke="#ad6080" stroke-width="1.8"/>'+
-   text(45,40,"Ovary",15,650)+arrow(53,46,70,88)+
-   text(381,36,"Oviduct",15,650)+arrow(370,42,350,65)+
-   text(241,32,"Uterus",15,650)+arrow(240,39,240,64)+
-   text(346,190,"Cervix",16,650)+arrow(312,185,262,190)+
-   text(90,209,"Cervical canal",15,650)+arrow(148,204,237,203)+
-   text(345,251,"Vagina",16,650)+arrow(308,246,276,243),
+   '<text x="45" y="40" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#233e4c" text-anchor="middle">ovary</text><path d="M51 48L72 93" stroke="#111" stroke-width="1.3" fill="none"/><text x="385" y="36" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#233e4c" text-anchor="middle">oviduct</text><path d="M372 45L349 70" stroke="#111" stroke-width="1.3" fill="none"/><text x="240" y="114" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#233e4c" text-anchor="middle">uterus</text><text x="350" y="190" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#233e4c" text-anchor="middle">cervix</text><path d="M314 184L265 190" stroke="#111" stroke-width="1.3" fill="none"/><text x="82" y="210" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#233e4c" text-anchor="middle">cervical canal</text><path d="M154 204L238 203" stroke="#111" stroke-width="1.3" fill="none"/><text x="350" y="251" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#233e4c" text-anchor="middle">vagina</text><path d="M314 245L271 243" stroke="#111" stroke-width="1.3" fill="none"/>',
    290)
  }
 };
 var simulations={
  kinetics:{name:"Enzyme kinetics",href:"/teaching/simulations/enzyme-kinetics/"},
  inhibition:{name:"Enzyme inhibition",href:"/teaching/simulations/enzyme-inhibition/"},
+ fractionation:{name:"Cell fractionation simulation",href:"/teaching/simulations/cell-fractionation/"},
  molecular:{name:"Molecular biology simulation (opens on DNA replication; select a process)",href:"/teaching/simulations/molecular-biology/"},
  molTranscription:{name:"Transcription in the molecular biology simulation",href:"/teaching/simulations/molecular-biology/?tab=transcription"},
  molSplicing:{name:"Splicing in the molecular biology simulation",href:"/teaching/simulations/molecular-biology/?tab=splicing"},
  molTranslation:{name:"Translation in the molecular biology simulation",href:"/teaching/simulations/molecular-biology/?tab=translation"},
  mutY12:{name:"Gene mutations simulation",href:"/teaching/simulations/gene-expression-mutation/?tab=mutation&year=12"},
+ mut13:{name:"Gene mutations simulation",href:"/teaching/simulations/gene-expression-mutation/"},
+ cancerSim:{name:"Cancer simulation",href:"/teaching/simulations/gene-expression-mutation/?tab=cancer"},
+ pcr:{name:"Polymerase chain reaction (PCR) simulation",href:"/teaching/simulations/gene-technologies/"},
+ gel:{name:"Gel electrophoresis and genetic fingerprinting simulation",href:"/teaching/simulations/gene-technologies/?tab=gel"},
+ rec:{name:"Recombinant DNA simulation",href:"/teaching/simulations/gene-technologies/?tab=rec"},
+ probe:{name:"DNA probes and genetic screening simulation",href:"/teaching/simulations/gene-technologies/?tab=probe"},
  bioenergetics:{name:"Bioenergetics",href:"/teaching/simulations/bioenergetics/"},
  bioLdr:{name:"Light-dependent reaction in the bioenergetics simulation",href:"/teaching/simulations/bioenergetics/#ldr"},
  bioCalvin:{name:"Calvin cycle in the bioenergetics simulation",href:"/teaching/simulations/bioenergetics/#calvin"},
@@ -278,11 +262,18 @@ var curated={
  "a1/enzfactors":{diagram:"enzyme",links:["kinetics","inhibition"]},
  "a1/enzfactors2":{diagram:"enzyme",links:["inhibition"]},
  "a1/replication":{diagram:"dna",links:["molecular"]},
+ "a2/fract":{links:["fractionation"]},
  "a2/osmosis":{diagram:"osmosis"},
  "a2/membrane":{diagram:"osmosis"},
  "a4/transcription":{diagram:"expression",links:["molTranscription","molSplicing"]},
  "a4/translation":{diagram:"expression",links:["molTranslation"]},
  "a4/mutation":{links:["mutY12"]},
+ "a8/mut8":{links:["mut13"]},
+ "a8/cancer":{links:["cancerSim"]},
+ "a8/fragments":{links:["pcr"]},
+ "a8/fingerprint":{links:["gel"]},
+ "a8/invivo":{links:["rec"]},
+ "a8/probes":{links:["probe"]},
  "a5/lightdep":{diagram:"photosynthesis",links:["bioLdr"]},
  "a5/calvin":{diagram:"photosynthesis",links:["bioCalvin"]},
  "a5/chemios":{diagram:"chemiosmosis",links:["bioLdr","bioOxphos"]},
@@ -303,7 +294,6 @@ var curated={
  "f170/2.1.2":{diagram:"heartAnatomy",links:["cardiac"]},
  "f170/2.1.3":{diagram:"alveolus",check:["What if there is less alveolar surface area?","If other conditions are the same, less surface is available for diffusion at one time. Gas exchange can therefore be slower."]},
  "f170/2.2.1":{diagram:"systems"},
- "f170/3.2.1":{sequence:"reflex"},
  "f170/3.3.1":{diagram:"reproduction",outside:true},
  "f171/1.2.1.hiatus":{diagram:"hiatus"},
  "f171/a3":{diagram:"vaccines"},
@@ -450,12 +440,12 @@ function render(course,id,worked){
  if(item.check)html+='<details class="kc-visual-check"><summary>'+item.check[0]+'</summary><p>'+item.check[1]+'</p></details>';
  if(item.outside)html+='<details class="kc-visual-check"><summary>Compare with a real tissue section</summary><p>Open the ovary slides. Find a follicle and describe one feature that makes it recognisable. Return to the drawing to locate the tissue in the whole system.</p><p><a href="https://histologyguide.com/slidebox/18-female-reproductive-system.html" target="_blank" rel="noopener noreferrer">Open the virtual slides at Histology Guide (opens in a new tab)</a></p></details>';
  if(item.links&&item.links.length){
-  html+='<div class="kc-simulation-links"><p>Explore this idea in a simulation</p><div class="kc-simulation-actions">';
+  html+='<div class="kc-simulation-links"><p>Simulation</p><div class="kc-simulation-actions">';
   item.links.forEach(function(key){
    var sim=simulations[key];
    if(sim)html+='<a href="'+sim.href+'" target="_blank" rel="noopener noreferrer" class="kc-simulation-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11M19 5 6 18M5 9V5h6M5 14v5h5"/></svg>'+sim.name+'<span class="kc-visually-hidden"> (opens in a new tab)</span></a>';
   });
-  html+='</div><small>The simulation opens in a new tab, so you can return to this key idea.</small></div>';
+  html+='</div><small>Opens in a new tab.</small></div>';
  }
  if(practice)for(const topic of [practice].flat())html+='<diagram-practice topic="'+topic+'"></diagram-practice>';
  if(video)html+=videoPractice(video);

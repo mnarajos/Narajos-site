@@ -41,3 +41,4 @@ The same rules as for Mr Meade's photographs ([meade-photo-bank.md](meade-photo-
 | `gray-014.webp` | 1280 x 960 | three beakers of colourless liquid labelled with names, test tubes in a wooden block (one blue), tray of tubes |
 | `gray-015.webp` | 963 x 1280 | pieces of pink agar with phenolphthalein on graph paper, some cut into faces and the word HELP |
 | `gray-016.webp` | 963 x 1280 | slice of pink agar with phenolphthalein with a face cut into it, on graph paper |
+| `gray-017.webp` | 924 x 1100 | a small coleus plant in a red pot: pink-red leaves with yellow-green edges, and one plain, rounded seed leaf below. Permission reported by Dr Narajos, 25 December 2026. Possible use: variegated leaves, pigments, seed leaves and true leaves. |

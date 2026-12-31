@@ -33,3 +33,10 @@
 details.notes summary{font-size:.875rem}
 
 .tabs .tab,button.act,select.act,.step-detail summary,.gx-controls summary{min-height:44px}
+
+/* Phones: let the page scroll, so the footer follows the simulation instead of covering part of it. */
+@media(max-width:600px){
+ body.sim-fullscreen:not(.enzyme-simulation){height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
+ body.sim-fullscreen:not(.enzyme-simulation) main{flex:none;overflow:visible}
+ body.sim-fullscreen:not(.enzyme-simulation) main .panel{overflow:visible}
+}

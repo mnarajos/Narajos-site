@@ -5,8 +5,5 @@
   'use strict';
   const lesson = window.KeystoneHumanLessons?.['f171/1.2.1.pkd'];
   if (!lesson?.modelDiagrams?.[1]) return;
-  lesson.explainDiagrams = {...lesson.explainDiagrams, 1:[{
-    ...lesson.modelDiagrams[1],
-    caption:'Compare the amount of urine with the separate blood-test finding. Continued urine production does not by itself establish effective waste clearance. This is a fictional example.'
-  }]};
+  lesson.explainDiagrams = {...lesson.explainDiagrams, 1:[lesson.modelDiagrams[1]]};
 }());

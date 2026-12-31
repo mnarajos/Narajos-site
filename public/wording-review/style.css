@@ -28,3 +28,11 @@
 .wr-refs { margin-top: 12px; font-size: .85rem; color: #3d4852; overflow-wrap: anywhere; }
 .wr-refs summary { cursor: pointer; }
 .wr-out { width: 100%; min-height: 14rem; padding: 8px; border: 1.5px solid #8793a0; border-radius: 8px; font: inherit; font-size: .9rem; box-sizing: border-box; margin: 8px 0; }
+.wr-note { margin-top: 1rem; color: #3d4852; font-size: .9rem; }
+.wr-link { background: none; border: 0; padding: 10px 2px; min-height: 44px; color: #203b5d; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.wr-link:focus-visible { outline: 3px solid #c46e32; outline-offset: 2px; }
+.wr-cards h3 { margin: 12px 0 0; font-size: 1rem; color: #203b5d; }
+.wr-cards ul { margin: 4px 0 6px; padding-left: 1.2rem; }
+.wr-hint { margin: 2px 0 0; font-size: .9rem; color: #3d4852; }
+.wr-flag { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
+.wr-flag input { width: 22px; height: 22px; accent-color: #203b5d; }

@@ -74,10 +74,13 @@ export async function checkCatchupScaffolds(browser, base) {
           const wrongText = await wrong.innerText(), expectedFeedback = await wrong.getAttribute("data-feedback");
           await wrong.focus(); await page.keyboard.press("Enter");
           await firstCheck.getByRole("button", {name: "Check", exact: true}).press("Enter");
-          assert.equal((await firstCheck.locator(".ks3-feedback").innerText()).trim(), expectedFeedback.trim(), `${url}: specific feedback`);
+          // A wrong answer is named ("Not quite.") and then explained with the option's own feedback (question box layout, 23 December 2026).
+          assert.equal((await firstCheck.locator(".ks3-feedback").innerText()).trim().replace(/\s+/g, " "), `Not quite. ${expectedFeedback.trim().replace(/^Not quite[.!:,]?\s*/i, "")}`.replace(/\s+/g, " "), `${url}: specific feedback`);
           await page.reload();
           assert.equal(await firstCheck.getByRole("radio", {name: wrongText, exact: true}).getAttribute("aria-checked"), "true", `${url}: response survives reload`);
-          assert.equal((await firstCheck.locator(".ks3-feedback").innerText()).trim(), expectedFeedback.trim(), `${url}: feedback survives reload`);
+          assert.equal((await firstCheck.locator(".ks3-feedback").innerText()).trim().replace(/\s+/g, " "), `Not quite. ${expectedFeedback.trim().replace(/^Not quite[.!:,]?\s*/i, "")}`.replace(/\s+/g, " "), `${url}: feedback survives reload`);
+          assert.equal(await firstCheck.locator(".ks3-feedback").getAttribute("data-checked"), "wrong", `${url}: the restored answer is still marked wrong`);
+          assert.equal(await firstCheck.getByRole("radio", {name: wrongText, exact: true}).getAttribute("data-checked"), "wrong", `${url}: the restored option is still marked`);
           await narrow(teaching, `${url} teaching`);
           if (!pilot) continue;
           await page.getByRole("navigation", {name: "Learning routes"}).getByRole("link", {name: "Revise", exact: true}).click();
@@ -129,7 +132,7 @@ export async function checkCatchupScaffolds(browser, base) {
     await page.goto(base + "/ks3/lesson/?topic=forces&guided=1&route=revise&task=1");
     const forceQuestion = page.locator(".school-check-inline");
     await narrow(forceQuestion, "Balanced forces check");
-    for (const [answer, next] of [["The forward and backward forces balance", "Continue"], ["It speeds up. The resultant force is 40 N to the right.", "Continue"], ["It speeds up. The resultant force is 30 N to the right.", "Return to KS3 topics"]]) {
+    for (const [answer, next] of [["The forward and backward forces balance", "Continue"], ["It speeds up. The resultant force is 40 N to the right.", "Continue"], ["It speeds up. The resultant force is 30 N to the right.", "Continue"]]) {
       await forceQuestion.getByRole("radio", {name: answer, exact: true}).check();
       await forceQuestion.getByRole("button", {name: "Check", exact: true}).click();
       await forceQuestion.locator('[data-learning-feedback="correct"]').waitFor();
@@ -142,7 +145,7 @@ export async function checkCatchupScaffolds(browser, base) {
     assert(await momentsWorked.getByText(/10 N × 2 m|10 × 2 = 20 N m/).isVisible());
     await page.getByRole("navigation", {name: "Learning routes"}).getByRole("link", {name: "Revise", exact: true}).click();
     const momentsQuestion = page.locator(".school-check-inline");
-    for (const [answer, next] of [["2 m from the pivot", "Continue"], ["2 m to the right", "Continue"], ["Yes. Both moments are 40 N m in opposite directions.", "Continue"], ["Yes. The opposing moments are both 60 N m.", "Return to KS3 topics"]]) {
+    for (const [answer, next] of [["2 m from the pivot", "Continue"], ["2 m to the right", "Continue"], ["Yes. Both moments are 40 N m in opposite directions.", "Continue"], ["Yes. The opposing moments are both 60 N m.", "Continue"]]) {
       if (answer === "2 m from the pivot") assert(await momentsQuestion.getByRole("img", {name: /12 N acts down/}).isVisible());
       await momentsQuestion.getByRole("radio", {name: answer, exact: true}).check();
       await momentsQuestion.getByRole("button", {name: "Check", exact: true}).click();
@@ -251,6 +254,16 @@ export async function checkCatchupScaffolds(browser, base) {
       assert.match(await all.innerText(), /Gut lumen[\s\S]*Carrier protein/);
       assert.equal(await page.locator("[data-catchup-check]").getByRole("img", {name: /carrier moves them/}).count(), 0);
       await narrow(all, `active transport at ${width}px`);
+      if (width === 1280) {
+        // One reading column (owner, 27 December 2026): answer choices share the edges of the main action.
+        const column = await page.evaluate(() => {
+          const button = document.querySelector(".ks3-lesson button.ks3-check-button");
+          const choice = button?.closest(".practice-card").querySelector(".ks3-choices li");
+          return {page: document.querySelector("main").offsetWidth, gap: choice ? button.offsetWidth - choice.offsetWidth : 0};
+        });
+        assert(column.page <= 790, `lesson column is ${column.page}px wide`);
+        assert(Math.abs(column.gap) <= 8, `answer choices and Check differ by ${column.gap}px`);
+      }
       await page.evaluate(key => localStorage.removeItem(key), activeKey);
     }
     await page.setViewportSize({width: 320, height: 780});

@@ -48,14 +48,14 @@ export async function checkPracticalSimulations(browser, base) {
 
     const supported = page.locator("[data-supported]");
     await supported.getByRole("button", { name: "Hint", exact: true }).click();
-    await supported.getByRole("radio").nth(0).check();
+    await supported.locator('input[type="radio"][value="0"]').check();
     await supported.getByRole("button", { name: "Check answer" }).click();
     assert.equal(await supported.locator(".rp-feedback").getAttribute("data-outcome"), "retry");
-    await supported.getByRole("radio").nth(1).check();
+    await supported.locator('input[type="radio"][value="1"]').check();
     await supported.getByRole("button", { name: "Check answer" }).click();
     assert.equal(await supported.locator(".rp-feedback").getAttribute("data-outcome"), "supported");
     const independent = page.locator("[data-independent]");
-    await independent.getByRole("radio").nth(0).check();
+    await independent.locator('input[type="radio"][value="0"]').check();
     await independent.getByRole("button", { name: "Check answer" }).click();
     assert.equal(await independent.locator(".rp-feedback").getAttribute("data-outcome"), "independent");
 

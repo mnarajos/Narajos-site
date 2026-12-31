@@ -10,7 +10,7 @@ try{for(const width of [320,1280]){
  const panel=p.locator('dialog.vocabulary-panel[open]');await panel.waitFor();
  assert.match(await panel.innerText(),/AQA accepts ‘glucose carrier’ or ‘glucose channel’/);
  assert.match(await panel.innerText(),/insulin-stimulated glucose uptake/);
- assert.match(await panel.innerText(),/05\.3/);
+ assert.doesNotMatch(await panel.innerText(),/05\.3/,'Paper references are kept out of pupil-facing guidance');
  assert(await p.evaluate(()=>window.ALevelVocabularyData.find(e=>e.id==="glucose-carrier").sources.includes("https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-W-MS-JUN19.PDF")));
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await p.screenshot({path:`/tmp/glucose-carrier-wording-${width}.png`});

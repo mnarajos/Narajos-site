@@ -92,8 +92,12 @@ function pointQueue(point){
  })).sort(function(a,b){return (order[a.level]||2)-(order[b.level]||2);});
  // One variant per question family, so a set does not repeat the same question in new numbers.
  var families={};ids.forEach(function(id){var f=byId[id]&&byId[id].family;if(f)families[f]=1;});
+ // Keep room for a section application even when the core bank alone could fill the set.
+ var application=extra.find(function(q){return q.level==="apply"&&(!q.family||!families[q.family]);});
  extra.forEach(function(q){
-  if(ids.length>=14||(q.family&&families[q.family]))return;
+  var limit=application&&q.level==="core"?13:14;
+  if(ids.length>=limit||(q.family&&families[q.family]))return;
+  if(application&&q.level==="core"&&application.family&&q.family===application.family)return;
   if(q.family)families[q.family]=1;ids.push(q.id);
  });
  ids.push(point.challenge);
@@ -213,7 +217,7 @@ function icon(name){
  };
  return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(paths[name]||paths.target)+'</svg>';
 }
-function labelType(q){if(q.subtype==="error")return "Spot the error";return {single:"Choose one",multi:"Choose two",order:"Put in order",match:"Match pairs",sort:"Sort statements",number:"Calculate",written:"Explain and check",short:"Short answer",diagram:"Use the diagram",best:"Choose and justify"}[q.type]||"Question";}
+function labelType(q){if(q.subtype==="error")return "Spot the error";if(q.gaps)return "Complete the sentences";if(q.tariff&&q.type==="written")return "Write and check";return {single:"Choose one",multi:"Choose two",order:"Put in order",match:"Match pairs",sort:"Sort statements",number:"Calculate",written:"Explain and check",short:"Short answer",diagram:"Use the diagram",best:"Choose and justify"}[q.type]||"Question";}
 function iconFor(q){return {single:"target",multi:"check",order:"layers",match:"grid",sort:"grid",number:"calc",written:"pen",short:"pen",diagram:"target",best:"brain"}[q.type]||"target";}
 function isKnowledge(unit){return /^f17[2-7]$/.test(unit);}
 function unitMeta(unit){return db.units.filter(function(x){return x.id===unit;})[0]||null;}
@@ -227,10 +231,16 @@ function filter(unit,scope){
  var learning=scopedLearning(scope);
  const lesson=challengeLessonId(scope);
  if(lesson)list=list.filter(q=>q.level==="stretch"&&(q.catchup||q.section)===lesson);
- else if(reviseLessonId(scope))list=list.filter(q=>q.level!=="stretch"&&q.catchup===reviseLessonId(scope));
+ else if(reviseLessonId(scope)){
+  const id=reviseLessonId(scope),teaching=window.KeystoneHumanLessons?.[unit+"/"+id];
+  const extra=teaching?.reviseQuestions||[];
+  list=list.filter(q=>q.level!=="stretch"&&(q.catchup===id||
+   (teaching?.reviseWith&&q.catchup===teaching.reviseWith)||extra.includes(q.id)||extra.includes(q.family)));
+ }
  else if(learning)list=list.filter(q=>q.area===Number(learning[1].slice(1))&&(learning[2]==="challenge"?q.level==="stretch":q.level!=="stretch"));
  else if(/^a[1-5]$/.test(scope))list=list.filter(function(q){return q.area===Number(scope.slice(1));});
- else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return q.section===scope;});
+ // The Revise set of a main lesson (such as 1.1.3) is its section without the Challenge questions, which open from the Challenge tab.
+ else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return (q.section===scope||q.catchup?.startsWith(scope+"."))&&q.level!=="stretch";});
  else if(scope==="methods")list=list.filter(function(q){return q.methodOrder;});
  else if(scope==="focus-system-hierarchy")list=list.filter(function(q){return q.id==="p-phys-tissue-order-diagnostic";});
  else if(scope==="focus-ventilation")list=list.filter(function(q){return q.family==="phys-ventilation";});
@@ -247,7 +257,8 @@ function canReviseLesson(unit,id,scope){
  const paired=window.KeystoneHumanCatchup?.topicPracticeScope(unit,id)===scope;
  const topicScope=(id===scope||paired)&&/^(?:a[1-5]|\d+(?:\.\d+)*)$/.test(scope);
  if(paired&&reviseLessonId(scope)===id)return filter(unit,scope).length>0;
- const exactQuestion=paired&&byId[scope]?.unit===unit&&byId[scope].catchup===id;
+ // One question opens with a lesson as its origin when that lesson teaches it, so a link saved before the lesson had its own set still works.
+ const exactQuestion=byId[scope]?.unit===unit&&byId[scope].catchup===id;
  return (topicScope||exactQuestion)&&filter(unit,scope).length>0;
 }
 function lessonChallengeRoute(unit,id,origin){
@@ -304,6 +315,37 @@ function learningDevelopment(title,mode,back,backLabel){
   '<a class="button primary learning-primary" href="#'+esc(back)+'">'+esc(backLabel)+'</a>'+
   '<aside class="support-callout" aria-labelledby="human-support-development-heading"><h3 id="human-support-development-heading">Support the development of these resources</h3><p>These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><a href="/support/">Support on Ko-fi</a></aside></section>';
 }
+// What each coursework unit is about, from the public specification. It explains the topic only:
+// nothing here says how to plan, write or improve assessed work.
+const neaAbout={
+ f172:{all:true,about:"How information in DNA is passed on in families, and what happens when it changes.",
+  topics:["DNA, cell division and genes","How features and conditions are inherited","Genetic testing and counselling","Gene therapy and genetic engineering"],
+  life:"Checking a family history, testing for a condition, and newer treatments that change genes.",words:"gene, allele, chromosome, carrier"},
+ f173:{all:true,about:"The laboratory methods that help to find out what is wrong with a patient.",
+  topics:["What biomedical science is","Looking at cells with a microscope and counting them","Testing for biological molecules","Planning an investigation and writing a report"],
+  life:"Blood tests, urine tests and tissue samples sent to a hospital laboratory.",words:"sample, control, reference range, microscopy"},
+ f174:{about:"What the body needs from food, how it uses it, and what can go wrong.",
+  topics:["Nutrients for a healthy body","Diets and disorders","How the body controls its chemical reactions","Diagnosing and treating conditions such as diabetes"],
+  life:"Food labels, advice from a dietitian and checking blood glucose.",words:"nutrient, enzyme, metabolism, hormone"},
+ f175:{about:"How a pregnancy starts and develops, how it is looked after, and help when it does not happen.",
+  topics:["Conception and pregnancy","Antenatal care","Infertility","Assisted reproduction, such as IVF"],
+  life:"Scans and tests in pregnancy, and fertility clinics.",words:"zygote, embryo, fetus, antenatal"},
+ f176:{about:"How the brain and nerves work, and what happens when they are damaged.",
+  topics:["Parts of the nervous system","How neurones communicate","Pain, chemical messengers and drugs","Brain injuries, disorders and scans"],
+  life:"Pain relief, care after a stroke or head injury, and brain scans.",words:"neurone, synapse, neurotransmitter, MRI"},
+ f177:{about:"How a new medicine gets from a first idea to being used by patients.",
+  topics:["What medicines do","Stages of developing a drug","Laboratory testing, then trials in people","What affects whether a drug is developed"],
+  life:"Clinical trials, side effects and why new medicines take years.",words:"pre-clinical, clinical trial, placebo, side effect"}
+};
+function neaGuide(unit){
+ const u=neaAbout[unit];if(!u)return "";
+ return '<details class="paper panel hb-nea-about"><summary><strong>What this unit is about</strong></summary><p>'+esc(u.about)+'</p>'+
+  '<h2>You will learn about</h2><ul>'+u.topics.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul>'+
+  '<h2>In real life</h2><p>'+esc(u.life)+'</p><p><strong>Key words:</strong> '+esc(u.words)+'</p>'+
+  '<h2>How it is assessed</h2><p>There is no exam. You do a coursework assignment set by OCR. Your school or college marks it, and OCR checks the marking.</p>'+
+  '<p>'+(u.all?"Everyone on the course takes this unit.":"This is an optional unit, so not every school or college teaches it.")+'</p></details>';
+}
+
 function intro(unit,mode="learn",areaCode){
  const f170=unit==="f170",knowledge=isKnowledge(unit),meta=unitMeta(unit),prefix="challenge/"+unit+"/";
  const companion=window.KeystoneHumanCatchup;
@@ -314,20 +356,25 @@ function intro(unit,mode="learn",areaCode){
  const compactTopic=mode==="learn"&&area&&(!f170||area.code==="a1");
  // Overview: whole-unit practice is one Mixed questions button. Lesson-level Revise and Challenge are on each lesson row and its tabs.
  // A short quiet list keeps the few other entries: mistakes (only when there are some),
- // Clinical case questions (F171) and Build Understanding.
+ // 1- to 4-mark questions, 6- and 9-mark questions (F171) and Build Understanding.
  const weakCount=unitStats(unit).weak;
  const shortcuts=[
   ...(weakCount?[[prefix+"weak","Practise "+weakCount+" question"+(weakCount===1?"":"s")+" you got wrong"]]:[]),
-  ...(!f170&&!knowledge?[[prefix+"clinical","Clinical case questions"]]:[]),
+  ...(!knowledge?[[prefix+"short-answers","1- to 4-mark questions"]]:[]),
+  ...(!f170&&!knowledge?[[prefix+"clinical","6- and 9-mark questions"]]:[]),
   ...(!knowledge&&ladders?[[prefix+"build","Build Understanding"]]:[])
  ];
  const back=area?["challenge/"+unit,titleText]:["home","Human Biology overview"];
- let h='<div class="k-wrap hb-unit-overview" data-unit="'+esc(unit)+'"><p class="crumb"><a href="#'+esc(back[0])+'">← '+esc(back[1])+'</a></p>'+
+ // Exam units carry the flashcard reminder; each of their topic pages can be added to the student's flashcards.
+ const flash=!knowledge&&mode==="learn"?window.KeystoneHumanFlash:null;
+ let h='<div class="k-wrap hb-unit-overview" data-unit="'+esc(unit)+'">'+(flash?flash.remind():"")+'<p class="crumb"><a href="#'+esc(back[0])+'">← '+esc(back[1])+'</a></p>'+
   '<div class="k-unit-hero"><p class="k-eyebrow">'+unit.toUpperCase()+(knowledge?" · NEA knowledge support":" · Externally assessed")+
   '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&(unit==="f170"||unit==="f171")?'<exam-countdown data-course="human" data-paper="'+esc(unit)+'" hidden></exam-countdown>':'')+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
+  (!area&&knowledge&&mode==="learn"?neaGuide(unit):"")+
   // Unit overview (Learn): topics come first; whole-unit practice is a quieter second step, so no competing route tabs here.
   // Lesson hub: a topic page has no Learn / Revise / Challenge tabs. Whole-topic practice is two compact buttons.
-  (compactTopic?topicActions(unit,area.code):area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
+  (compactTopic?topicActions(unit,area.code):area&&mode==="learn"?topicActions(unit,area.code):area||mode!=="learn"?routeNav(unit,mode,area?.code):"")+
+  (area&&flash?flash.topicButton(f170?"area-"+area.code.slice(1):"f171-"+area.code):"");
  if(compactTopic){
   h+='<section class="hb-area-lessons hb-topic-compact"><div class="hb-topic-heading"><h2>Lessons</h2></div>'+companion.areaRows(unit,area,true)+'</section>';
  }else if(mode==="learn"&&area)h+=companion?.areaRows?'<section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
@@ -358,8 +405,11 @@ function intro(unit,mode="learn",areaCode){
   const pill=(href,label,ic)=>'<a class="hb-practice-pill" href="#'+esc(href)+'">'+icon(ic)+'<span>'+esc(label)+'</span></a>';
   h+='<section class="hb-step hb-step-practice" aria-labelledby="hb-mix-heading"><h2 id="hb-mix-heading"><span class="hb-step-num" aria-hidden="true">2</span>Then practise the whole unit</h2><div class="hb-practice-pills">'+
    pill(prefix+(knowledge?"all":"unit-revise"),"Mixed questions","layers")+
-   (knowledge?"":pill((f170?"flashcards":"flashcards/f171"),"Flashcards","book")+(skills?pill("skills/"+unit,"Skills Practice","calc"):""))+'</div></section>';
+   (knowledge?"":pill((f170?"flashcards":"flashcards/f171"),"Flashcards","book")+(skills?pill("skills/"+unit,"Skills Practice","calc"):""))+({f172:"genetic-testing",f173:"laboratory-results",f174:"specialised-diets",f175:"fertility-pregnancy"}[unit]?'<a class="hb-practice-pill" href="independent-practice/'+{f172:"genetic-testing",f173:"laboratory-results",f174:"specialised-diets",f175:"fertility-pregnancy"}[unit]+'/">'+icon("book")+'<span>Independent Practice</span></a>':"")+'</div></section>';
  }
+ // One printable practice set for the whole topic, after its lessons.
+ const practiceSet=area&&mode==="learn"&&{"f170/a1":"cells-microscopy","f170/a2":"organs-systems","f170/a3":"hormones-nerves-reproduction","f170/a4":"microbes","f171/a1":"asthma-copd","f171/a2":"treating-disease","f171/a3":"immune-response","f171/a4":"diagnosis-monitoring","f171/a5":"using-evidence"}[unit+"/"+area.code];
+ if(practiceSet)h+='<section class="hb-step hb-step-practice" aria-label="Practise this topic"><div class="hb-practice-pills"><a class="hb-practice-pill" href="independent-practice/'+practiceSet+'/">'+icon("book")+'<span>Independent Practice</span></a></div></section>';
  if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';
  if(!area){
   if(shortcuts.length)h+='<section class="hb-more-practice" aria-labelledby="hb-more-practice-heading"><h2 id="hb-more-practice-heading">'+"More ways to practise"+'</h2><ul class="hb-link-list hb-quiet-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></section>';
@@ -468,11 +518,12 @@ function adaptQuickMixEnd(){
 function makeSession(unit,scope,route,origin){
  if(ladders&&scope==="build")return progressionMenu(unit);
  if(unit==="f171"&&scope==="clinical")return showClinicalCases();
+ if(shortAnswerPages[unit]&&scope==="short-answers")return showShortAnswers(unit);
  var point=ladders&&ladders.get(scope);
  if(point&&point.unit!==unit)return intro(unit);
  var selected=filter(unit,scope);if(scope!=="focus-ventilation")selected=rotatePool(selected);if(!selected.length){show('<div class="k-wrap"><p class="crumb"><a href="#challenge/'+unit+'">← Exam unit</a></p><div class="paper panel"><h1>No questions here yet</h1><p>Try a mixed set or choose another area.</p><a class="button primary" href="#challenge/'+unit+'/all">Start mixed questions</a></div></div>');return;}
  var learning=scopedLearning(scope);
- var size=scope==="all"?8:scope==="sam"?10:scope==="stretch"||learning?.[2]==="challenge"?6:scope==="unit-revise"||learning?.[2]==="revise"?15:8;
+ var size=scope==="all"?8:scope==="sam"?10:scope==="stretch"||learning?.[2]==="challenge"?6:scope==="unit-revise"||learning?.[2]==="revise"?15:reviseLessonId(scope)?20:challengeLessonId(scope)?8:10;
  // Mixed sessions deliberately span question formats; the sample-informed mode
  // also spreads questions across topic areas where the bank permits.
  var pool=shuffle(selected),chosen=[];
@@ -521,6 +572,8 @@ function makeSession(unit,scope,route,origin){
   for(var b=0;b<buckets.length&&arr.length<size;b++)while(buckets[b].length&&arr.length<size)arr.push(take(b));
   ids=arr.sort(function(a,b){return stage(a)-stage(b);}).map(function(q){return q.id;});
  }else ids=shuffle(chosen).map(function(x){return x.id;});
+ // Revise ends with the written answers, after the quicker checks.
+ if(reviseLessonId(scope)||/^\d+(?:\.\d+)*$/.test(scope))ids=ids.filter(id=>byId[id].type!=="written").concat(ids.filter(id=>byId[id].type==="written"));
  session={unit:unit,scope:scope,route:route,queue:ids,index:0,first:{},outcomes:{},objectiveFirst:{},evidenceVersion:2,correctFirst:0,guidedFirst:0,phase:"ask",answers:{},retries:{},hintsUsed:{},quickCheckIds:{},quickCheckLinks:{},quickChecksPassed:0,quickChecksSeen:0,quickMixVersion:scope==="all"?2:null,quickMixBase:scope==="all"?ids.slice():null,quickMixFinalId:scope==="all"?ids[ids.length-1]:null,quickMixAdjusted:false,complete:false,started:Date.now()};
  if(point)session.point=point.id;
  if(origin){session.topicContext=true;session.returnTo=origin;}
@@ -528,15 +581,45 @@ function makeSession(unit,scope,route,origin){
 }
 function showClinicalCases(){
  visible=false;
- const cases=all.filter(q=>q.unit==="f171"&&q.caseTitle);
+ // A variant (-v2, -v3) has the same topic as its first version, so only the first version is listed.
+ const cases=all.filter(q=>q.unit==="f171"&&q.caseTitle&&!/-v\d+$/.test(q.id));
  // Only this voluntary case-list entry has been reviewed as optional Stretch.
- const links=cases.map(q=>'<a class="k-action blue" href="#challenge/f171/'+esc(q.id)+'"><span class="k-icon">'+icon("book")+'</span><span><strong>'+esc(q.caseTitle)+(q.id===reviewedStretchCase?' <span class="stretch-icon" aria-hidden="true"></span><span class="sr-only"> (optional Stretch)</span>':'')+'</strong><small>'+q.marks+' marks · '+(q.marks===6?"Analyse":"Discuss")+'</small></span></a>');
- show('<div class="k-wrap"><p class="crumb"><a href="#challenge/f171">← F171</a></p><div class="k-unit-hero"><h1>Clinical case questions</h1><p>Write an answer, then compare your reasoning with an example and the key points.</p></div><details class="k-coverage"><summary>What the command words ask for</summary><dl>'+
+ const link=q=>'<a class="k-action blue" href="#challenge/f171/'+esc(q.id)+'"><span class="k-icon">'+icon("book")+'</span><span><strong>'+esc(q.caseTitle)+(q.id===reviewedStretchCase?' <span class="stretch-icon" aria-hidden="true"></span><span class="sr-only"> (optional Stretch)</span>':'')+'</strong><small>'+esc(areaName("f171",q.area))+'</small></span></a>';
+ const group=(marks,title,tips)=>'<section aria-labelledby="k-long-'+marks+'"><h2 id="k-long-'+marks+'">'+title+'</h2><ul class="k-long-tips">'+tips.map(tip=>'<li>'+esc(tip)+'</li>').join("")+'</ul><div class="k-action-grid">'+
+  cases.filter(q=>q.marks===marks).sort((a,b)=>a.area-b.area).map(link).join("")+'</div></section>';
+ show('<div class="k-wrap k-long-list"><p class="crumb"><a href="#challenge/f171">← F171</a></p><div class="k-unit-hero"><h1>6- and 9-mark questions</h1><p>So far, every F171 paper has ended with one 6‑mark question and one 9‑mark question. Write your answer first. Then compare it with an example and decide its level.</p></div>'+
+  group(6,"6 marks: Analyse",["Allow about 8 minutes.","Use the facts or data you are given and the biology you have learned.","For each point, say what it shows, then why."])+
+  group(9,"9 marks: Discuss",["Allow about 11 minutes.","Write about both sides.","Say what each point would lead to. Copying it from the question gains little.","Finish with what you would recommend and your main reason."])+
+  '<p><span class="stretch-icon" aria-hidden="true"></span> Stretch: optional, especially challenging practice.</p><details class="k-coverage"><summary>What the command words ask for</summary><dl>'+
   '<dt><strong>Describe</strong></dt><dd>State relevant observations, features or events.</dd>'+
   '<dt><strong>Explain</strong></dt><dd>Use a biological mechanism to show why something happens.</dd>'+
   '<dt><strong>Analyse</strong></dt><dd>Connect relevant information in this case and explain what the relationships mean.</dd>'+
   '<dt><strong>Discuss</strong></dt><dd>Weigh evidence, implications and limitations to reach a justified view.</dd>'+
-  '</dl></details><p><span class="stretch-icon" aria-hidden="true"></span> Stretch: optional, especially challenging practice.</p><div class="k-action-grid">'+links.join("")+'</div></div>');
+  '</dl></details></div>');
+}
+// Short questions with a tariff (1 to 4 marks), listed by what the student has to do. F170 has no longer questions; F171 also has 6- and 9-mark questions.
+const shortAnswerPages={
+ f170:{intro:"So far, every part of an F170 question has been worth 1 to 4 marks. The number of marks tells you how many points to make. Allow about 1 minute for each mark.",groups:[
+  ["outline","State and outline",["State: write a short fact. You do not need a reason.","Outline: write one short sentence for each mark.","For a difference, say something about both things. Use ‘but’."]],
+  ["describe","Describe and explain",["Describe: say what happens, in order.","Explain: give a reason. Use ‘because’ or ‘so’.","If a question has two or three parts, answer every part."]],
+  ["sentences","Complete the sentences",["Read the whole sentence before you choose a word.","Never leave a gap. A guess can earn a mark."]],
+  ["calculate","Calculate",["Write every step. Your working can earn marks, even if the final answer is wrong.","Put lengths in the same unit before you divide."]]]},
+ f171:{intro:"On every F171 paper so far, questions worth 1 to 4 marks have made up 45 of the 60 marks. Many of them describe a patient, a set of results or a method. Allow about 1 minute for each mark.",groups:[
+  ["outline","State, identify and outline",["Write as many points as the question asks for.","Be exact: write ‘vitamin D’, not ‘D’, and ‘increased risk of side effects’, not ‘side effects’."]],
+  ["describe","Explain",["Give a reason for each point. Use ‘because’ or ‘so’.","Use the correct term: ‘inflammation’, not ‘swelling’."]],
+  ["case","Use a case, a table or a method",["Underline the facts about the patient. Use them in your answer.","Compare results: ‘91% is lower than the normal range of 95 to 100%’.","For a mistake, say what is wrong and then how it changes the result."]],
+  ["sentences","Complete the sentences and choose two",["Never leave a gap. A guess can earn a mark.","If a question asks for two boxes, tick two. If you tick three, you score 0."]],
+  ["calculate","Calculate",["Write every step. Your working can earn marks, even if the final answer is wrong.","Look at how the question asks you to round the answer."]]]}
+};
+function showShortAnswers(unit){
+ visible=false;
+ const items=all.filter(q=>q.unit===unit&&q.tariff&&q.listTitle),page=shortAnswerPages[unit];
+ const link=q=>'<a class="k-action blue" href="#challenge/'+unit+'/'+esc(q.id)+'"><span class="k-icon">'+icon(iconFor(q))+'</span><span><strong>'+esc(q.listTitle)+'</strong><small>'+q.tariff+' mark'+(q.tariff===1?'':'s')+' · '+esc(areaName(unit,q.area))+'</small></span></a>';
+ const group=(id,title,tips)=>'<section aria-labelledby="k-short-'+id+'"><h2 id="k-short-'+id+'">'+title+'</h2><ul class="k-long-tips">'+tips.map(tip=>'<li>'+esc(tip)+'</li>').join("")+'</ul><div class="k-action-grid">'+
+  items.filter(q=>q.listGroup===id).sort((a,b)=>a.area-b.area).map(link).join("")+'</div></section>';
+ show('<div class="k-wrap k-long-list"><p class="crumb"><a href="#challenge/'+unit+'">← '+unit.toUpperCase()+'</a></p><div class="k-unit-hero"><h1>1- to 4-mark questions</h1><p>'+esc(page.intro)+'</p></div>'+
+  page.groups.map(g=>group(g[0],g[1],g[2])).join("")+
+  '<p><a href="#skills/f170/commands">Practise what each command word means</a></p>'+(unit==="f171"?'<p><a href="#challenge/f171/clinical">6- and 9-mark questions</a></p>':'')+'</div>');
 }
 function progressionMenu(unit){
  visible=false;var points=ladders.points.filter(function(p){return p.unit===unit;});
@@ -594,7 +677,7 @@ function skillRoute(r){
 function isQuickCheck(q){return !!(session&&session.quickCheckIds&&q&&session.quickCheckIds[q.id]);}
 function formChoice(q,answer){
  var selected=answer&&Array.isArray(answer.selected)?answer.selected:[];
- if(!answer.optionOrder){answer.optionOrder=shuffle(q.options.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
+ if(!answer.optionOrder){answer.optionOrder=NarajosOptionOrder.order(q.options,function(){return shuffle(q.options.map(function(_,i){return i;}));});session.answers[q.id]=answer;save();}
  return '<div class="k-options" role="group" aria-label="Answer choices">'+answer.optionOrder.map(function(i,pos){var o=q.options[i];
   var checked=selected.indexOf(i)!==-1;
   return '<label class="k-option'+(checked?" selected":"")+'"><input type="'+(q.type==="multi"?"checkbox":"radio")+'" name="kchoice" value="'+i+'"'+(checked?" checked":"")+'><span class="k-option-letter">'+String.fromCharCode(65+pos)+'</span><span>'+esc(o)+'</span></label>';
@@ -602,7 +685,7 @@ function formChoice(q,answer){
 }
 function bestForm(q,answer){
  answer=answer||{};
- if(!answer.optionOrder){answer.optionOrder=shuffle(q.options.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
+ if(!answer.optionOrder){answer.optionOrder=NarajosOptionOrder.order(q.options,function(){return shuffle(q.options.map(function(_,i){return i;}));});session.answers[q.id]=answer;save();}
  if(!answer.reasonOrder){answer.reasonOrder=shuffle(q.reasons.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
  var staged=!!(q.classification||q.stagedReasons),legends=Array.isArray(q.stepLegends)?q.stepLegends:[];
  var h='<div class="k-justify"><fieldset><legend><span class="k-step-num">1</span> '+esc(legends[0]||(q.classification?'Choose the treatment category':'Choose the scientifically accurate explanation'))+'</legend><div class="k-options">';
@@ -625,10 +708,19 @@ function orderForm(q,answer){
  return '<li><span class="k-order-num">'+(pos+1)+'</span><span>'+esc(q.items[idx])+(answer.correction&&idx!==pos?' <span class="k-row-status">Review position</span>':'')+'</span><span class="k-order-controls"><button class="k-small-btn" type="button" data-move="up" data-pos="'+pos+'" aria-label="Move step '+(pos+1)+' up" '+(pos===0?"disabled":"")+'>↑</button><button class="k-small-btn" type="button" data-move="down" data-pos="'+pos+'" aria-label="Move step '+(pos+1)+' down" '+(pos===current.length-1?"disabled":"")+'>↓</button></span></li>';
  }).join("")+'</ol><p class="k-hint">Use the arrows to put the steps in order.</p>';
 }
+/* Show the rows in a mixed order. The bank lists them group by group, which would give the answers away. The order is saved with the answer. */
+function sortRowOrder(q){
+ var ids=q.rows.map(function(_,i){return i;}),order=ids,tries=0;
+ function grouped(list){var runs=list.filter(function(i,pos){return !pos||q.rows[i][1]!==q.rows[list[pos-1]][1];}).length;return runs===new Set(q.rows.map(function(row){return row[1];})).size;}
+ do{order=shuffle(ids);tries++;}while(grouped(order)&&tries<30);
+ return order;
+}
 function sortForm(q,answer){
  var selected=answer&&Array.isArray(answer.sort)?answer.sort:[];
+ if(!usableOrder({items:q.rows},answer.rowOrder)){answer.rowOrder=sortRowOrder(q);session.answers[q.id]=answer;save();}
  return '<div class="k-sort"><p class="k-hint">Choose one group for each statement.</p>'+
- q.rows.map(function(row,i){
+ answer.rowOrder.map(function(i){
+  var row=q.rows[i];
   return '<fieldset class="k-sort-row"'+(answer.correction&&answer.correction[i]?' disabled':'')+'><legend>'+esc(row[0])+'</legend>'+rowStatus(answer,i)+'<div class="k-sort-choices">'+q.groups.map(function(group,j){
    return '<label><input type="radio" name="ksort-'+i+'" value="'+j+'" data-sort-row="'+i+'"'+(selected[i]!==undefined&&selected[i]!==''&&Number(selected[i])===j?' checked':'')+'><span>'+esc(group)+'</span></label>';
   }).join("")+'</div></fieldset>';
@@ -636,9 +728,11 @@ function sortForm(q,answer){
 }
 function matchForm(q,answer){
  var vals=answer&&Array.isArray(answer.match)?answer.match:[];
- if(!answer.targetOrder){answer.targetOrder=shuffle(q.pairs.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
- return '<div class="k-matches">'+q.pairs.map(function(p,i){
- return '<label class="k-match"><span>'+esc(p[0])+rowStatus(answer,i)+'</span><select'+(answer.correction&&answer.correction[i]?' disabled':'')+' data-match="'+i+'" aria-label="Match for '+esc(p[0])+'"><option value="">Choose a match</option>'+answer.targetOrder.map(function(j){return '<option value="'+j+'"'+(String(vals[i])===String(j)?" selected":"")+'>'+esc(q.pairs[j][1])+'</option>';}).join("")+'</select></label>';
+ if(!answer.targetOrder){answer.targetOrder=shuffle(q.pairs.concat(q.extras||[]).map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
+ // Extra words (q.extras) follow the real answers in the numbering, so they can never be marked correct.
+ var words=q.pairs.map(function(p){return p[1];}).concat(q.extras||[]);
+ return '<div class="k-matches'+(q.gaps?' k-gaps':'')+'">'+q.pairs.map(function(p,i){
+ return '<label class="k-match"><span>'+esc(p[0])+rowStatus(answer,i)+'</span><select'+(answer.correction&&answer.correction[i]?' disabled':'')+' data-match="'+i+'" aria-label="'+(q.gaps?'Missing word: '+esc(p[0].replace("____","blank")):'Match for '+esc(p[0]))+'"><option value="">'+(q.gaps?'Choose the missing word':'Choose a match')+'</option>'+answer.targetOrder.map(function(j){return '<option value="'+j+'"'+(String(vals[i])===String(j)?" selected":"")+'>'+esc(words[j])+'</option>';}).join("")+'</select></label>';
  }).join("")+'</div>';
 }
 function evidenceTable(table,reveal){
@@ -657,13 +751,16 @@ const practiceFigures={
  "practice-breath-in":["breath-in","Chest cavity in inspiration with a flattened diaphragm, expanded lungs, and outward rib movement."],
  "practice-cuff":["cuff","A cuff is wrapped around the upper arm, connected to a display reading 124 over 78."],
  "practice-cast":["cast","Forearm cutaway showing the cast shell and a break in the bone."],
- "practice-mitosis":["mitosis-cell","A cell in the middle of dividing. Fine fibres run from a point at each end of the cell towards the middle. Two V-shaped chromosomes lie near each end, with their pointed ends towards the nearer end of the cell. The middle of the cell holds no chromosomes and the cell has not started to pinch in two."],
+ "practice-mitosis":["mitosis-cell","A cell in the middle of dividing. Fine fibres run from a point at each end of the cell to the chromosomes nearer that end. Two V-shaped chromosomes lie near each end, with their pointed ends towards the nearer end of the cell. The middle of the cell holds no chromosomes and the cell has not started to pinch in two."],
  "practice-septal-openings":["septal-openings","Two heart cross-sections with four chambers each. In diagram P a gap between the left and right sides is level with the two upper chambers. In diagram Q that gap is level with the two lower chambers."],
  "practice-antibody":["antibody","A Y-shaped antibody with matching antigen fragments near its two tips."],
  "practice-breath-out":["breath-out","Chest cavity in expiration with a domed diaphragm, smaller lungs, and the ribs moved back down."],
  "practice-ecg":["ecg-trace","An electrocardiogram trace on a grid. A small P wave, a tall narrow QRS spike and a rounded T wave repeat four times at regular intervals."],
- "practice-bar-axis":["bar-truncated-axis","Bar chart of patients seen per week at two clinics. The vertical axis runs from 50 to 60. Clinic A reaches 52 and clinic B reaches 56, and clinic B looks about three times as tall."],
+ "practice-bar-axis":["bar-truncated-axis","Bar chart of patients seen per week at two clinics. The vertical axis is marked from 50 to 60 in steps of 2. Both bars start at 50. Clinic A reaches 52 and Clinic B reaches 56."],
  "practice-hiatus":["hiatus","Schematic side view of the oesophagus passing through the opening in the diaphragm. The junction with the stomach and the top of the stomach lie above the diaphragm, and the main part of the stomach lies below it."],
+ "practice-metaphase-i":["metaphase-i","A cell with fine fibres running from a point at each end to the middle. Four X-shaped chromosomes are lined up across the middle in two matching pairs: a longer orange-brown chromosome beside a longer blue one, and a shorter orange-brown chromosome beside a shorter blue one. Each pair sits side by side, one chromosome on each side of the middle line. Fibres from the left end are attached to the centre of each orange-brown chromosome and fibres from the right end to the centre of each blue one."],
+ "practice-growth-chart":["growth-chart","A fictional weight-for-age chart from birth to 12 months, with dashed, solid and dotted lines for the 98th, 50th and 2nd percentiles. Six black dots show one baby's weight at check-ups at 0, 2, 4, 6, 9 and 12 months. The dots rise in step with the 50th percentile line and stay close to it."],
+ "practice-membrane":["cell-membrane","A section of a cell surface membrane, with the tissue fluid above it and the cytoplasm below. A double layer of phospholipids, each with a round head and two tails, has the tails facing each other in the middle. Two large proteins span the whole double layer and small cholesterol molecules sit among the tails. Branched chains of sugar units, labelled carbohydrate chains, hang up into the tissue fluid from one of the spanning proteins and from one phospholipid head. The cytoplasm side has no chains."],
  "practice-chromatogram":["chromatogram","Three lanes share a baseline at 2 cm and a solvent front at 10 cm. Standard J has a spot at 4 cm, K at 8 cm. The unknown has spots at 6 cm and 8 cm."]
 };
 function figure(name,reveal){
@@ -680,7 +777,7 @@ function figure(name,reveal){
  if(name==="cell")tag+='<svg viewBox="0 0 440 210" role="img" aria-label="A schematic human cell with label A pointing to one structure. A nucleus and several organelles are shown."><ellipse cx="187" cy="105" rx="137" ry="82" fill="#e2f3f0" stroke="#167a77" stroke-width="5"/><circle cx="164" cy="105" r="37" fill="#d9d3f4" stroke="#7652ac" stroke-width="3"/><circle cx="170" cy="100" r="11" fill="#9679cb"/><ellipse cx="249" cy="78" rx="24" ry="13" fill="#efbd77" stroke="#98692c" stroke-width="3" transform="rotate(-24 249 78)"/><path d="M236 74q12 6 25 0" stroke="#98692c" stroke-width="2" fill="none"/><path d="M291 52L367 35" stroke="#1e5360" stroke-width="3"/><text x="374" y="37" font-size="25" font-weight="800" fill="#1e5360">A</text></svg>';
  else if(name==="heart")tag+='<svg viewBox="0 0 440 235" role="img" aria-label="Schematic heart cross-section with two lower chambers and a pointer labelled A."><path d="M98 69Q90 20 135 20L201 55 266 20Q321 20 309 85L291 167Q285 212 205 214 130 211 117 163Z" fill="#fbe4e4" stroke="#a64a56" stroke-width="4"/><path d="M205 57L205 209" stroke="#9b4050" stroke-width="12"/><path d="M142 92Q116 125 157 172L194 193V102Z" fill="#c4dcef" stroke="#447da7" stroke-width="2"/><path d="M220 102V193L260 172Q298 125 268 92Z" fill="#edaaaa" stroke="#a64a56" stroke-width="2"/><path d="M205 131L346 78" stroke="#1e5360" stroke-width="3"/><text x="355" y="83" font-size="24" font-weight="800" fill="#1e5360">A</text></svg>';
  else if(name==="neuron")tag+='<svg viewBox="0 0 440 188" role="img" aria-label="Schematic neurone showing an axon, insulating segments and a highlighted damaged region."><circle cx="55" cy="95" r="26" fill="#e6d7f5" stroke="#835ca7" stroke-width="3"/><path d="M29 81L10 63M31 108L11 131M55 69L55 48M78 88L120 94M119 94H403" stroke="#65539c" stroke-width="5" fill="none"/><rect x="134" y="77" width="61" height="34" rx="14" fill="#bce3df" stroke="#167a77" stroke-width="3"/><rect x="216" y="77" width="61" height="34" rx="14" fill="#f6e1cb" stroke="#d79035" stroke-dasharray="6 5" stroke-width="3"/><rect x="298" y="77" width="62" height="34" rx="14" fill="#bce3df" stroke="#167a77" stroke-width="3"/><path d="M244 68L252 33" stroke="#d79035" stroke-width="3"/><text x="263" y="28" font-size="24" fill="#8e5919" font-weight="800">Damage</text></svg>';
- else if(name==="growth")tag+='<svg viewBox="0 0 440 230" role="img" aria-label="Bacterial population growth graph with four regions labelled A to D, and time on the horizontal axis."><path d="M48 15V185H420" stroke="#354c58" stroke-width="3" fill="none"/><path d="M65 164C100 165 111 165 135 157S205 80 243 47S298 47 343 47 383 68 401 109" stroke="#0b7973" stroke-width="5" fill="none"/><g fill="#263e4b" font-size="19" font-weight="750"><text x="87" y="151">A</text><text x="175" y="92">B</text><text x="293" y="31">C</text><text x="393" y="57">D</text><text x="177" y="217" font-size="22">Time</text><text x="56" y="23" font-size="22">Living cells</text></g></svg>';
+ else if(name==="growth")tag+='<svg viewBox="0 0 440 230" role="img" aria-label="Bacterial population growth graph with four regions labelled A to D, and time on the horizontal axis."><path d="M48 15V185H420" stroke="#354c58" stroke-width="3" fill="none"/><path d="M65 164C100 165 111 165 135 157S205 80 243 47S298 47 343 47 383 68 401 109" stroke="#0b7973" stroke-width="5" fill="none"/><g fill="#263e4b" font-size="21" font-weight="750"><text x="87" y="151">A</text><text x="175" y="92">B</text><text x="293" y="31">C</text><text x="393" y="57">D</text><text x="177" y="217" font-size="22">Time</text><text x="56" y="23" font-size="22">Living cells</text></g></svg>';
  else if(name==="antibody")tag+='<svg viewBox="0 0 440 230" role="img" aria-label="Y-shaped antibody with an arrow labelled A pointing at part of one upper arm."><g fill="none" stroke-linecap="round" stroke-width="19"><path d="M217 199V113L155 38" stroke="#5c88b4"/><path d="M217 113L279 38" stroke="#5c88b4"/><path d="M226 199V116L165 33" stroke="#bd8ad3" stroke-width="5"/><path d="M226 116L289 33" stroke="#bd8ad3" stroke-width="5"/></g><path d="M150 34L93 17" stroke="#233d50" stroke-width="3"/><text x="63" y="25" font-size="23" font-weight="800">A</text></svg>';
  else if(name==="antibiotic")tag+='<svg viewBox="0 0 440 220" role="img" aria-label="Petri dish containing four discs labelled A, B, C and D, each with a different-sized clear zone."><ellipse cx="210" cy="109" rx="158" ry="94" fill="#dbecce" stroke="#77955e" stroke-width="4"/><g fill="#fff" stroke="#b3c3a8" stroke-width="2"><circle cx="125" cy="75" r="20"/><circle cx="227" cy="79" r="43"/><circle cx="145" cy="150" r="24"/><circle cx="282" cy="155" r="14"/></g><g fill="#d2b58b" stroke="#917a55" stroke-width="2"><circle cx="125" cy="75" r="8"/><circle cx="227" cy="79" r="8"/><circle cx="145" cy="150" r="8"/><circle cx="282" cy="155" r="8"/></g><g font-size="17" font-weight="800" fill="#273e42"><text x="104" y="50">A</text><text x="222" y="24">B</text><text x="130" y="186">C</text><text x="295" y="180">D</text></g></svg>';
 
@@ -717,9 +814,13 @@ function inputForm(q,answer){
  if(q.type==="order")return orderForm(q,answer);
  if(q.type==="sort")return sortForm(q,answer);
  if(q.type==="match")return matchForm(q,answer);
- if(q.type==="number")return '<label class="k-field">Your calculation'+(q.answerUnit?' · '+esc(q.answerUnit):'')+'<input id="k-number" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter the number" value="'+esc(answer.text||"")+'"></label>';
+ if(q.type==="number"){
+  var qty=NarajosAssessment.quantityInfo(q.answerUnit,q.stem);
+  return '<label class="k-field" for="k-number">Your calculation</label><div class="k-number-row">'+(qty.prefix?'<span aria-hidden="true">'+esc(qty.prefix)+'</span>':'')+'<input id="k-number" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter the number" value="'+esc(answer.text||"")+'">'+(qty.unit?'<span>'+esc(qty.unit)+'</span>':'')+(qty.notation?'<span>'+esc(qty.notation)+'</span>':'')+'</div><p>'+esc(qty.hint)+'</p>';
+ }
  if(q.type==="short")return '<label class="k-field">Your answer<input id="k-text" type="text" autocomplete="off" spellcheck="false" placeholder="Type your answer" value="'+esc(answer.text||"")+'"></label>';
- return '<label class="k-field">Explain in your own words<textarea id="k-written" rows="5" placeholder="Write an explanation before seeing the suggested points">'+esc(answer.text||"")+'</textarea></label>';
+ // "State" and "Outline" questions do not ask for an explanation.
+ return '<label class="k-field">'+(q.tariff?"Your answer":"Explain in your own words")+'<textarea id="k-written" rows="'+(q.marks?12:5)+'" placeholder="'+(q.tariff?"Write your answer before you see the points":"Write an explanation before seeing the suggested points")+'">'+esc(answer.text||"")+'</textarea></label>';
 }
 function answerKey(q){
  if(q.type==="best")return '<strong>'+esc(q.options[q.correct])+'</strong><p><strong>Why:</strong> '+esc(q.reasons[q.reasonCorrect])+'</p>';
@@ -727,10 +828,11 @@ function answerKey(q){
  if(q.type==="multi")return '<strong>'+q.correct.map(function(i){return esc(q.options[i]);}).join("; ")+'</strong>';
  if(q.type==="order")return '<ol>'+q.items.map(function(i){return '<li>'+esc(i)+'</li>';}).join("")+'</ol>';
  if(q.type==="sort")return '<ul>'+q.rows.map(function(row){return '<li>'+esc(row[0])+' → '+esc(q.groups[row[1]])+'</li>';}).join("")+'</ul>';
+ if(q.gaps)return '<ul>'+q.pairs.map(function(p){var part=p[0].split("____");return '<li>'+esc(part[0])+'<strong>'+esc(p[1])+'</strong>'+esc(part[1])+'</li>';}).join("")+'</ul>';
  if(q.type==="match")return '<ul>'+q.pairs.map(function(p){return '<li>'+esc(p[0])+' → '+esc(p[1])+'</li>';}).join("")+'</ul>';
- if(q.type==="number")return '<strong>'+esc(q.model)+'</strong>';
+ if(q.type==="number")return '<strong>'+esc(q.model)+'</strong>'+(q.working?'<p class="k-working-title">Working: 1 mark for each line</p><ol class="k-working">'+q.working.map(function(line){return '<li>'+esc(line)+'</li>';}).join("")+'</ol>':'');
  if(q.type==="short")return '<strong>'+esc(q.model)+'</strong>';
- return '<div class="k-criteria"><p>'+esc(q.model)+'</p><strong>Key points to look for</strong><ul>'+q.markPoints.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul></div>';
+ return '<div class="k-criteria">'+paragraphs(q.model)+'<strong>Key points to look for</strong><ul>'+q.markPoints.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul></div>';
 }
 function currentAnswer(){var q=current();return q&&(session.answers[q.id]||{});}
 /* Hint is immediate. Help is available ten seconds after it opens. */
@@ -809,7 +911,9 @@ function questionPrompt(q){
   var parts=String(q.stem).split(/\n{2,}/).map(function(t){return t.trim();}).filter(Boolean);
   var task=parts.pop();
   return '<div id="f170-prompt" class="k-reading-prompt">'+parts.map(function(t){return '<p class="reading-copy k-reading-context">'+esc(t)+'</p>';}).join("")+
-   '<h1 data-word-help-text>'+esc(task)+'</h1></div>';
+   (q.caseNotes?'<ul class="k-case-notes" aria-label="Notes">'+q.caseNotes.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul>':'')+
+   '<h1 data-word-help-text>'+esc(task)+'</h1>'+
+   (q.writeAbout?'<div class="k-write-about"><p>In your answer, write about:</p><ul>'+q.writeAbout.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul></div>':'')+'</div>';
  }
  if(q.unit!=="f170")return '<h1 data-word-help-text>'+esc(q.stem)+'</h1>';
  // Keep the authored wording. Give standalone instructions their own line where
@@ -822,10 +926,40 @@ function questionPrompt(q){
   (context?'<p class="reading-copy k-reading-context">'+esc(context)+'</p>':'')+
   '<h1 data-word-help-text>'+esc(task)+'</h1></div>';
 }
+// A long model answer is written in paragraphs. Show them as paragraphs.
+function paragraphs(text){return String(text).split(/\n{2,}/).map(function(t){return '<p>'+esc(t)+'</p>';}).join("");}
+/* Six- and nine-mark answers are marked by levels: the examiner judges the whole answer and does not add up points.
+   This guide is in our own words. The student chooses a level; nothing is marked automatically and no score is kept.
+   Each entry is [level, marks, what the answer is like, what to do next]. */
+const answerLevels={
+ 6:[["3","5 to 6 marks","I explained several points in detail. I linked the information in the question to biology, with the correct terms.","Check that every term is exact. Then find any point without a ‘because’ or a ‘so’, and finish it."],
+  ["2","3 to 4 marks","I made some correct points, but I only stated some of them, or I did not link them to this case.","Choose one point that you only stated. Add ‘because’ and the biology, then say what it means in this case."],
+  ["1","1 to 2 marks","I made one or two simple points, or I mostly repeated the question.","Choose one fact from the question. Say what it shows, then explain why, using biology you have learned."]],
+ 9:[["3","7 to 9 marks","I explained points on both sides for this case. I finished with a clear recommendation and my reasons.","Check that your recommendation says which reason matters most, and why."],
+  ["2","4 to 6 marks","I wrote about both sides, but I did not explain every point, or my recommendation had weak reasons.","Choose one point on each side and add ‘so’ to say what it would lead to. Then give your main reason."],
+  ["1","1 to 3 marks","I listed a few points, mostly on one side or copied from the question, with little or no recommendation.","Add a point on the other side. Then finish with ‘I would recommend … because …’."]]
+};
+// When a question offers more points than marks, the student needs only as many points as there are marks (needPoints overrides this).
+function enoughPoints(q,criteria){
+ var met=q.markPoints.filter(function(_,i){return (criteria||{})[i]==="met";}).length;
+ if((q.mustInclude||[]).some(function(i){return (criteria||{})[i]!=="met";}))return false;
+ return met>=(q.needPoints||(q.tariff?Math.min(q.tariff,q.markPoints.length):q.markPoints.length));
+}
+function levelTip(q,value){
+ var level=(answerLevels[q.marks]||[]).find(function(l){return l[0]===value;});
+ return level?'<strong>'+(value==="3"?'To make it stronger:':'To reach the next level:')+'</strong> '+esc(level[3]):'';
+}
+function levelGuide(q,review,finished){
+ var levels=answerLevels[q.marks];if(!levels)return '';
+ return '<fieldset class="k-answer-levels"><legend>Which level is your answer?</legend>'+
+  levels.map(function(l){return '<label><input type="radio" name="k-level" data-review-level value="'+l[0]+'"'+(review.level===l[0]?' checked':'')+(finished?' disabled':'')+'><span><strong>Level '+l[0]+'</strong> ('+l[1]+')<br>'+esc(l[2])+'</span></label>';}).join("")+
+  '<p class="k-level-tip" data-level-tip role="status">'+levelTip(q,review.level)+'</p>'+
+  '<p class="k-level-source">This is our own guide to how these questions are marked. It is not OCR’s mark scheme.</p></fieldset>';
+}
 function compareCase(q){
  var comparison=q.comparison;
  var responses=comparison.order.map(function(key,i){
-  return '<div><h4>Response '+String.fromCharCode(65+i)+'</h4><p>'+esc(key==="model"?q.model:comparison.partial)+'</p></div>';
+  return '<div><h4>Response '+String.fromCharCode(65+i)+'</h4>'+paragraphs(key==="model"?q.model:comparison.partial)+'</div>';
  }).join("");
  var annotations=comparison.notes.map(function(note){
   return '<li><strong>'+esc(note[0])+'</strong><blockquote>'+esc(note[2])+'</blockquote><p>'+esc(note[1])+'</p></li>';
@@ -840,7 +974,7 @@ function writtenReview(q,a){
  var review=a.review||{},finished=!!session.outcomes[session.index];
  var student='<section><h3>Your answer</h3><p class="k-review-draft">'+esc(a.text||"No draft was saved.")+'</p></section>';
  var model=q.comparison?compareCase(q):'';
- var foldedModel=q.comparison?'':'<details class="k-model-answer"><summary>Show the model answer</summary><p>'+esc(q.model)+'</p><p>'+esc(q.explain)+'</p></details>';
+ var foldedModel=q.comparison?'':'<details class="k-model-answer"><summary>Show the model answer</summary>'+paragraphs(q.model)+'<p>'+esc(q.explain)+'</p></details>';
  var notes=q.markNotes||[];
  var criteria=q.markPoints.map(function(point,i){
   var value=(review.criteria||{})[i],note=notes[i],noteHtml="";
@@ -853,14 +987,14 @@ function writtenReview(q,a){
   return '<div class="k-point"><label><span>'+esc(point)+'</span><select data-review-criterion="'+i+'"'+(finished?' disabled':'')+'><option value=""'+(!value?' selected':'')+'>Choose a rating</option><option value="met"'+(value==="met"?' selected':'')+'>Included</option><option value="partly"'+(value==="partly"?' selected':'')+'>Partly included</option><option value="work"'+(value==="work"?' selected':'')+'>Needs work</option></select></label>'+noteHtml+'</div>';
  }).join("");
  var gapIndex=-1;
- if(finished)q.markPoints.some(function(_,i){if((review.criteria||{})[i]!=="met"){gapIndex=i;return true;}return false;});
+ if(finished&&!enoughPoints(q,review.criteria))q.markPoints.some(function(_,i){if((review.criteria||{})[i]!=="met"){gapIndex=i;return true;}return false;});
  var evenBetter=gapIndex>=0?'<p class="k-even-better"><strong>Even better if</strong> your answer also made this point: '+esc(q.markPoints[gapIndex])+'</p>':'';
  var result=finished?'<div class="k-review-result"><p role="status">Self-reviewed'+(session.outcomes[session.index]==="review-needs-work"?' · further practice useful':'')+'</p>'+evenBetter+'</div>':'';
- var guide=finished?'':'<p class="k-review-guide">Rate each point. Words in your answer that match it are highlighted: check they mean the same. Open a note to see what counts, then add one missing point in the box below.</p>';
+ var guide=finished?'':'<p class="k-review-guide">Rate each point. Words in your answer that match it are highlighted: check they mean the same. Open a note to see what counts, then add one missing point in the box below.'+(q.marks?' You do not need every point.':'')+'</p>';
+ var shares=q.tariff&&q.tariffNote?'<p class="k-tariff-note"><strong>'+q.tariff+' mark'+(q.tariff===1?'':'s')+':</strong> '+esc(q.tariffNote)+'</p>':'';
  return '<div class="k-feedback pending"><h2 data-feedback-heading tabindex="-1">'+(finished?"Self-review complete":"Compare your reasoning")+'</h2>'+result+'<div class="k-review-grid">'+student+model+'</div>'+
   (q.levelsNote?'<p class="k-level-guidance">'+esc(q.levelsNote)+'</p>':'')+
-  (q.comparison?'<p>Use the criteria to assess how well your answer applies biology and evidence across the whole response.</p>':'')+
-  '<fieldset class="k-review-criteria"><legend>Key points to look for</legend>'+guide+criteria+'</fieldset>'+foldedModel+
+  '<fieldset class="k-review-criteria"><legend>Key points to look for</legend>'+shares+guide+criteria+'</fieldset>'+levelGuide(q,review,finished)+foldedModel+
   '<label class="k-field" for="k-revised">Improve your answer</label><textarea id="k-revised" rows="5"'+(finished?' readonly':'')+'>'+esc(review.revised==null?a.text||"":review.revised)+'</textarea>'+
   '</div>';
 }
@@ -920,6 +1054,7 @@ function correctionCue(q,rows){
  if(q.correctionHint)return q.correctionHint;
  if(q.type==="order")return "Recheck sequence positions "+rows.flatMap(function(ok,i){return ok?[]:[i+1];}).join(", ")+
   ". Think about which events depend on earlier ones.";
+ if(q.gaps)return "Read the marked sentence again. Which word fits its meaning?";
  if(q.type==="match")return "Use the term in each marked row to reconsider the relationship.";
  return "Use the category definition to check each marked row.";
 }
@@ -953,21 +1088,23 @@ function drawQuestion(animateFeedback=false){
  var exit=learning?learningLocation(q.unit,"learn",learning[1]):lessonChallenge?session.returnTo+"?route=challenge":session.skillId?"skills/"+q.unit:"challenge/"+q.unit;
  var h='<div class="k-wrap k-question-view"><p data-save-notice role="alert"'+(saveFailed?'':' hidden')+'>Your work could not be saved on this device. Your response may be lost if you leave this activity.</p><p class="crumb"><a href="#'+exit+'">← Leave this set</a></p>'+routes+(tissue?'':skillReturnLink(session.returnTo))+'<div class="k-question-meta"><span>'+esc(sub)+'</span><span>'+num+' of '+max+'</span></div><div class="progress-track" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="'+max+'" aria-valuenow="'+session.index+'"><div style="width:'+prog+'%"></div></div>';
  if(session.point){var point=ladders.get(session.point);h+='<p class="k-sequence-note"><strong>'+esc(point.statement)+'</strong><br>'+esc(q.stage==="foundation"?"1 · Activate prior knowledge":q.stage==="diagnostic"?"2 · Check a misconception":q.stage==="challenge"?(tissue?"4 · Apply the idea":"4 · Transfer and challenge"):"3 · Use the idea")+'</p>';}
- h+='<div class="k-question-paper" data-word-help-scope><div class="k-question-tags"><span class="k-type">'+icon(iconFor(q))+esc(labelType(q))+'</span><span class="k-level '+esc(q.level)+'">'+esc(q.level==="warmup"?"Warm-up":q.level==="core"?"Core knowledge":q.level==="apply"||tissue?"Application":"Challenge")+'</span>'+(q.marks?'<span class="k-level stretch">'+q.marks+'-mark response</span>':'')+'</div>'+questionPrompt(q);
+ h+='<div class="k-question-paper" data-word-help-scope><div class="k-question-tags"><span class="k-type">'+icon(iconFor(q))+esc(labelType(q))+'</span><span class="k-level '+esc(q.level)+'">'+esc(q.level==="warmup"?"Warm-up":q.level==="core"?"Core knowledge":q.level==="apply"||tissue?"Application":"Challenge")+'</span>'+(q.marks?'<span class="k-level stretch">'+q.marks+'-mark response</span>':'')+(q.tariff?'<span class="k-level">'+q.tariff+' mark'+(q.tariff===1?'':'s')+'</span>':'')+'</div>'+questionPrompt(q);
  if(q.type==="number"||q.calculator)h+='<div class="k-calculator-note">'+icon("calc")+'<span>Calculator may help</span></div>';
- if(q.figure&&!showing)h+=figure(q.figure);
+ // A written review keeps the figure in view, so the student can check an answer against it.
+ if(q.figure&&(!showing||q.type==="written"&&!session.wasSkipped))h+=figure(q.figure);
  if(q.graph&&skills)h+=skills.graphHTML(q.graph);
  if(q.evidenceTable)h+=evidenceTable(q.evidenceTable,showing&&(session.lastResult!==false||session.wasSkipped));
  if(isQuickCheck(q))h+='<p class="k-quick-label"><strong>Quick check:</strong> Apply the same idea independently.</p>';
  if(!showing){if(a.correction)h+='<h2 class="k-correction-title" data-correction-heading tabindex="-1">Review and try again</h2>';
   h+=inputForm(q,a);
-  if(state.openedAt)h+=hintBoxHTML(q,state);
+  // The hint opens under the help row, beside the button that was pressed, as in every course (owner decision, 24 December 2026).
+  var hintUnderRow=state.openedAt?hintBoxHTML(q,state):"";
   if(state.help)h+='<div class="k-hint-box" role="note" data-help-content tabindex="-1"><strong>Answer and explanation</strong><div>'+answerKey(q)+'</div><p>'+esc(q.explain)+'</p></div>';
  }
  else if(q.type==="written"&&!session.wasSkipped)h+=writtenReview(q,a);
  else if(canCorrect(q,a)){
   var rows=correctionRows(q,a),reviewCount=rows.filter(function(ok){return !ok;}).length;
-  h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">Review and improve</h2><p>'+reviewCount+' '+(q.type==="order"?(reviewCount===1?"position needs":"positions need"):(reviewCount===1?"row needs":"rows need"))+' another look. Your choices are saved.</p><p>'+esc(correctionCue(q,rows))+'</p>'+(hint?'<p>'+esc(hint)+'</p>':'')+'</div>';
+  h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">Review and improve</h2><p>'+reviewCount+' '+(q.type==="order"?(reviewCount===1?"position needs":"positions need"):(q.gaps?"sentence":"row")+(reviewCount===1?" needs":"s need"))+' another look. Your choices are saved.</p><p>'+esc(correctionCue(q,rows))+'</p>'+(hint?'<p>'+esc(hint)+'</p>':'')+'</div>';
  }
  else if(session.lastResult===false&&!session.wasSkipped){
   h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">'+(q.type==="short"?'Answer not recognised':'Not quite.')+'</h2>'+
@@ -1012,7 +1149,7 @@ function drawQuestion(animateFeedback=false){
  var reteachButton=catchup&&!((tissue||learning)&&showing&&session.lastResult===true)?'<a class="button secondary k-reteach-button" href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">Reteach</a>':'';
  const followUp=showing&&session.outcomes[session.index]&&transplantActivities?.get(q.followUpActivity);
  if(followUp)h+='<p class="k-catchup-after"><a href="#challenge/f170/'+followUp.id+'">'+esc(followUp.title)+'</a></p>';
- if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions">'+(state.help?'<button class="button primary k-cta" type="button" data-k-action="continue-help">Continue →</button>':'')+'<button class="button '+(state.help?'secondary':'primary k-cta')+'" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':(nextHintLabel(q,state)&&!state.help?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">'+nextHintLabel(q,state)+'</button>':''))+reteachButton+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(helpReady(state)?'':' hidden')+'>Show answer</button>':'')+'</div>';
+ if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions">'+(state.help?'<button class="button primary k-cta" type="button" data-k-action="continue-help">Continue →</button>':'')+'<button class="button '+(state.help?'secondary':'primary k-cta')+'" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':(nextHintLabel(q,state)&&!state.help?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">'+nextHintLabel(q,state)+'</button>':''))+reteachButton+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(helpReady(state)?'':' hidden')+'>Show answer</button>':'')+'</div>'+hintUnderRow;
  else if(canCorrect(q,a))h+='<div class="k-foot-actions"><button class="button primary" data-k-action="correct" type="button">Try again</button>'+reteachButton+'</div>';
  else if(session.lastResult===false&&!session.wasSkipped)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions"><button class="button primary" data-k-action="retry" type="button">Try again</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint-retry">Hint</button>':'')+reteachButton+(state.openedAt?'<button class="button secondary" type="button" data-k-action="help-reveal"'+(helpReady(state)?'':' hidden')+'>Show answer</button>':'')+'</div>';
  else if(!session.wasSkipped&&q.type==="written"&&!session.outcomes[session.index])h+='<div class="k-foot-actions"><button class="button primary" data-k-action="finish-review" type="button">Finish review</button>'+reteachButton+'</div>';
@@ -1036,7 +1173,7 @@ function validateAnswer(q,a){
  }
  if(q.type==="order")return {ready:usableOrder(q,a.order),correct:usableOrder(q,a.order)&&a.order.every(function(v,i){return v===i;})};
  if(q.type==="sort"){if(!a.sort||a.sort.length!==q.rows.length||a.sort.some(function(v){return v===""||v==null;}))return {ready:false,msg:"Choose a group for each statement."};return {ready:true,correct:a.sort.every(function(v,i){return +v===q.rows[i][1];})};}
- if(q.type==="match"){if(!a.match||a.match.length!==q.pairs.length||a.match.some(function(v){return v===""||v==null;}))return {ready:false,msg:"Choose a match for each row."};return {ready:true,correct:a.match.every(function(v,i){return +v===i;})};}
+ if(q.type==="match"){if(!a.match||a.match.length!==q.pairs.length||a.match.some(function(v){return v===""||v==null;}))return {ready:false,msg:q.gaps?"Choose a word for each gap.":"Choose a match for each row."};return {ready:true,correct:a.match.every(function(v,i){return +v===i;})};}
  if(q.type==="number"){
   var answer=NarajosAssessment.parse(a.text,q.answerUnit,q.stem);
   if(!Number.isFinite(answer.value))return {ready:false,msg:answer.message,incompatibleUnit:answer.incompatibleUnit};
@@ -1152,7 +1289,7 @@ function finishWrittenReview(){
  var q=current(),a=currentAnswer();
  if(!q||q.type!=="written"||session.phase!=="feedback"||session.wasSkipped||session.outcomes[session.index])return;
  var criteria=a.review&&a.review.criteria||{};
- var needsWork=q.markPoints.some(function(_,i){return criteria[i]!=="met";});
+ var needsWork=!enoughPoints(q,criteria);
  record(q,needsWork?"review-needs-work":"reviewed");
  drawQuestion();focusFeedback();
 }
@@ -1160,6 +1297,10 @@ function saveReviewField(target){
  var q=current();if(!q||q.type!=="written"||session.phase!=="feedback"||session.wasSkipped||session.outcomes[session.index])return;
  var a=currentAnswer();a.review=a.review||{criteria:{}};
  if(target.matches("#k-revised"))a.review.revised=target.value;
+ else if(target.matches("[data-review-level]")){
+  a.review.level=target.value;
+  var tip=main.querySelector("[data-level-tip]");if(tip)tip.innerHTML=levelTip(q,target.value);
+ }
  else a.review.criteria[target.dataset.reviewCriterion]=target.value;
  session.answers[q.id]=a;save();
 }
@@ -1234,7 +1375,7 @@ function route(r,renderer){
  var revise=/^revise\/f170\/(1\.2\.[123]|2\.1\.[1234]|2\.2\.[123]|3\.1\.[12]|3\.2\.[12]|3\.3\.[123])(?:\?from=(catchup\/f170\/(?:1\.2\.[123]|2\.1\.[1234]|2\.2\.[123]|3\.1\.[12]|3\.2\.[12]|3\.3\.[123])(?:\/\d+)?))?$/.exec(r);
  if(revise&&revise[2]&&revise[2].split("/")[2]!==revise[1])return intro("f170");
  var entry=revise&&ladders?.tissueRoutes?.[revise[1]];
- var m=entry?[r,"f170",entry.scope,revise[2]||("catchup/f170/"+revise[1])]:/^challenge\/(f17[0-7])(?:\/([a-z0-9.-]+))?(?:\?from=(catchup\/f17[0-7]\/[a-z0-9.]+(?:\/\d+)?))?$/.exec(r);
+ var m=entry?[r,"f170",entry.scope,revise[2]||("catchup/f170/"+revise[1])]:/^challenge\/(f17[0-7])(?:\/([A-Za-z0-9.-]+))?(?:\?from=(catchup\/f17[0-7]\/[a-z0-9.]+(?:\/\d+)?))?$/.exec(r);
  if(!m)return landing();
  var unit=m[1],scope=m[2]||null,origin=m[3];
  if(!scope){visible=false;return intro(unit);}
@@ -1269,7 +1410,7 @@ function route(r,renderer){
  return makeSession(unit,scope,r,origin);
 }
 main.addEventListener("change",function(e){
- if(session&&visible&&e.target.matches("[data-review-criterion]")){saveReviewField(e.target);return;}
+ if(session&&visible&&(e.target.matches("[data-review-criterion]")||e.target.matches("[data-review-level]"))){saveReviewField(e.target);return;}
  noteAnswerActivity();
  if(!session||session.phase!=="ask"||!visible)return;
  if(e.target.matches('input[name="kbest"],input[name="kreason"]')){

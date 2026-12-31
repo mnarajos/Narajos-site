@@ -116,6 +116,7 @@
     const externalLink = photo.linksNewTab ? ' target="_blank" rel="noopener noreferrer"' : '';
     const externalNote = photo.linksNewTab ? ' (opens in a new tab)' : '';
     const credit = (field ? '<strong>Field ' + field + '</strong> · ' : '') + '<a href="' + escape(photo.source) + '"' + externalLink + '>' + escape(photo.credit) + externalNote + '</a> · ' +
+      (photo.site ? '<a href="' + escape(photo.site) + '"' + externalLink + '>' + escape(photo.siteName) + externalNote + '</a> · ' : '') +
       '<a href="' + escape(photo.licenceUrl) + '"' + externalLink + '>' + escape(photo.licence) + externalNote + '</a> · ' + escape(photo.changes || 'Resized and converted to WebP');
     return '<figure class="hb-teach-photo"' + (photo.assessmentSensitive ? ' data-hb-assessment-sensitive' : '') + '><img src="' + escape(photo.src) + '" alt="' +
       escape(photo.alt) + '" width="' + photo.width + '" height="' + photo.height + '" loading="lazy" decoding="async">' +
@@ -181,9 +182,9 @@
     if (!question) return "";
     const id = "hb-" + stage;
     const choice = Array.isArray(question.options);
-    const inputs = choice ? question.options.map((option, i) =>
+    const inputs = choice ? NarajosOptionOrder.stable(question.options.map(o => o[0]), question.prompt).map(i =>
       '<label class="hb-teach-option"><input name="' + id + '" type="radio" value="' + i +
-      '" required> <span>' + escape(option[0]) + '</span></label>').join("") :
+      '" required> <span>' + escape(question.options[i][0]) + '</span></label>').join("") :
       '<textarea id="' + id + '" rows="4" maxlength="3000" aria-labelledby="' + id + '-prompt" required></textarea>';
     const tag = booklet ? "section" : "details";
     const help = (question.hints?.length ? '<button type="button" class="button secondary" data-hb-action="hint">' + icon("bulb") + '<span>Hint</span></button>' : '') +
@@ -434,9 +435,8 @@
           heading = "Answer checked after seeing the explanation.";
         } else if (["guided", "independent", "corrected", "followup"].includes(state.outcome)) {
           const kind = state.outcome === "corrected" ? "corrected" : "correct";
-          const label = state.outcome === "guided" ? "Correct with support." : undefined;
           const feedbackKey = key + "/" + section.dataset.hbStage;
-          heading = window.KeystoneFeedback.markup(kind, { key: feedbackKey, animate, label });
+          heading = window.KeystoneFeedback.markup(kind, { key: feedbackKey, animate });
         }
         html = '<p><strong>' + heading + '</strong></p>' + html;
         if (question.points) html += list(question.points);

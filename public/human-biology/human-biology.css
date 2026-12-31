@@ -234,7 +234,7 @@ main[tabindex="-1"]:focus{outline:none}
 .k-skill-card .button{margin-top:auto}
 .k-skill-example{padding:1.4rem;margin:1.25rem 0}
 .k-skill-graph{margin:1rem 0;max-width:580px}
-.k-skill-graph svg{display:block;width:100%;height:auto;font:16px system-ui,sans-serif;color:#283b3a}
+.k-skill-graph svg{display:block;width:100%;height:auto;font:20px system-ui,sans-serif;color:#283b3a}
 .k-skill-axes{display:none}
 @media(max-width:42rem){.k-skill-axes{display:grid;gap:.2rem;margin-bottom:.55rem;font-size:.95rem;line-height:1.35}}
 .k-skill-graph summary{cursor:pointer;font-size:1rem;padding:.55rem 0}
@@ -301,6 +301,26 @@ main[tabindex="-1"]:focus{outline:none}
   border-end-start-radius: .3rem;
 }
 .k-reading-prompt h1 { margin-block: 0 .55rem; }
+/* Long questions: short facts before the task, and what a 9-mark answer must cover after it. */
+.k-case-notes, .k-write-about ul, .k-long-tips { margin: 0 0 1rem; padding-inline-start: 1.35rem; font-size: 1.08rem; line-height: 1.5; }
+.k-case-notes li + li, .k-write-about li + li, .k-long-tips li + li { margin-block-start: .35rem; }
+.k-write-about p { margin: .2rem 0 .3rem; font-size: 1.08rem; font-weight: 600; }
+/* Level self-check for 6- and 9-mark answers. */
+.k-answer-levels { min-width: 0; margin-block: 1rem; padding: .75rem; border: 1px solid currentColor; border-radius: .5rem; }
+.k-answer-levels legend { font-weight: 700; }
+.k-answer-levels label { display: flex; gap: .65rem; align-items: flex-start; padding-block: .6rem; cursor: pointer; }
+.k-answer-levels label + label { border-top: 1px solid #d5dde8; }
+.k-answer-levels input { flex: none; width: 1.25rem; height: 1.25rem; margin-block-start: .15rem; accent-color: var(--k-teal); }
+.k-level-tip { margin: .4rem 0; }
+.k-level-tip:empty { display: none; }
+.k-level-source { margin: .4rem 0 0; font-size: .95rem; }
+/* Short answers: how the marks are shared, sentences to complete, and working that earns marks. */
+.k-tariff-note { margin: .2rem 0 .6rem; }
+.k-gaps .k-match { grid-template-columns: 1fr; font-size: 1.05rem; }
+.k-working-title { margin: .7rem 0 .2rem; font-weight: 600; }
+.k-working { margin: 0 0 .4rem; padding-inline-start: 1.35rem; }
+.k-working li + li { margin-block-start: .3rem; }
+.k-long-list h2 { margin-block: 1.6rem .5rem; }
 
 .k-skill-example{background:#eff6fc;border:1px solid #9bbad5;border-inline-start:4px solid #3f6f95}
 .k-skill-example h2{color:#234e72}
@@ -438,9 +458,20 @@ header.top .nav a[aria-current]{background:var(--k-teal-soft);color:var(--brand)
 .hb-seq-card fieldset{border:0;margin:0;padding:0}
 .hb-seq-card legend{font-weight:600;margin-bottom:.6rem}
 .hb-seq-label{margin:0 0 .35rem;font-size:.85rem;font-weight:600;color:var(--muted,#5b6770)}
+/* Extract to read with a question picture, such as part of a scan report. */
+.hb-seq-extract{margin:.75rem 0;padding-inline-start:.75rem;border-inline-start:3px solid currentColor}
+.hb-seq-extract p{margin:0 0 .35rem}
+.hb-seq-extract ul{margin:0;padding-inline-start:1.15rem}
 .hb-seq-reteach{margin-top:.6rem}
 .hb-seq-praise{margin:.5rem 0 0}
 .hb-seq-card .hb-controls,.hb-seq-card .hb-seq-next{margin-top:.75rem}
+/* Lesson questions use the same layout: Check (or Try again, Next question) full width, then Hint and Reteach side by
+   side; Show answer takes its own line (owner decisions, 23 December 2026). */
+.hb-controls,.hb-seq-card .hb-seq-next{display:flex;flex-wrap:wrap;gap:.5rem}
+.hb-controls>.button.primary,.hb-seq-next>.button.primary{flex:1 1 100%;justify-content:center;min-height:50px}
+.hb-controls>.button.secondary{flex:1 1 0;min-width:0;justify-content:center;min-height:47px;text-align:center}
+.hb-controls>.button.quiet{flex:1 1 100%;justify-content:center}
+.hb-controls[hidden],.hb-seq-next[hidden],.hb-controls>[hidden]{display:none}
 
 /* Reading and question zones on one-page lessons.
    Colours are variables so a dark theme can swap them; the app is light-only today,
@@ -628,6 +659,10 @@ body.course-human-biology .k-home-unit.teal,body.course-human-biology .k-unit-ti
 
 /* Reteach sits in the action row as a button, in the same place on every question. */
 .k-foot-actions .k-reteach-button{font-size:inherit}
+/* Question box: the same layout as the other courses (owner decision, 23 December 2026). The main action (Check,
+   Try again, Continue) takes the full width; Hint and Reteach sit side by side under it as equal outlined buttons. */
+.k-foot-actions>:is(.k-cta,.button.primary){flex:1 1 100%;min-height:50px}
+.k-foot-actions>.k-hint-button,.k-foot-actions>.k-reteach-button{flex:1 1 0;min-width:0;min-height:47px;justify-content:center;text-align:center}
 
 /* Body line spacing matches the other courses (16px at 1.55; docs/course-skin-standard.md). */
 body.course-human-biology{line-height:1.55}
@@ -652,3 +687,9 @@ body.course-human-biology{--card:var(--paper,#fff)}
 .btn.primary{background:var(--hb-primary-bg,var(--brand));color:var(--hb-primary-ink,#fff);border-color:var(--hb-primary-bg,var(--brand))}
 .btn:hover{filter:brightness(.97);text-decoration:none}
 .kr-review-card [hidden],.kr-entry [hidden],.kr-actions [hidden]{display:none!important}
+/* Course home: room between the exams panel and the next section. */
+.hb-overview exam-countdown[data-layout="panel"]{margin-bottom:1.75rem}
+.k-action-grid{grid-auto-rows:1fr}
+
+.k-number-row{display:flex;align-items:center;gap:.5rem}.k-number-row input{min-width:0;max-width:14rem;background:var(--paper);color:var(--ink);font:inherit;padding:12px 14px;border:1px solid #a8bcb5;border-radius:11px}
+.hb-nea-about{margin-block:0 22px;padding-block:14px}.hb-nea-about summary{cursor:pointer;min-height:44px;display:list-item;padding-block:9px}.hb-nea-about h2{font-size:1.05rem}

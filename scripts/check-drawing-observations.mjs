@@ -404,6 +404,8 @@ export async function checkDrawingObservations(browser,base,axeSource) {
     await scaleInput.press("Enter");
     assert.match(await scalePanel.getByRole("status").innerText(),/310 µm/);
     await scaleInput.fill("0.58 cm");await scaleInput.press("Enter");
+    assert.match(await scalePanel.getByRole("status").innerText(),/unit given is mm/i);
+    await scaleInput.fill("5.8 mm");await scaleInput.press("Enter");
     assert(await scalePanel.getByRole("status").locator('[data-learning-feedback="corrected"][data-feedback-animate]').isVisible());
     await page.reload();
     const loaded=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);

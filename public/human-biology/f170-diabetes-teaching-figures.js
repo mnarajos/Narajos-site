@@ -9,7 +9,7 @@
   const lesson = window.KeystoneHumanLessons?.['f170/3.1.2'];
   if (!lesson) return;
   const diabetes = {
-    src:'/human-biology/f170-diabetes-comparison.svg',width:280,height:465,compact:true,
+    src:'/human-biology/f170-diabetes-comparison.svg',width:280,height:352,compact:true,
     alt:'In type 1 diabetes the immune system attacks pancreatic beta cells, so little insulin can be produced. In type 2 diabetes target tissues respond less well to insulin and secretion may later become insufficient.',
     caption:'Compare signal production with target-tissue response. Both can contribute to raised glucose; a glucose curve on its own cannot establish the cause or diabetes type.'
   };

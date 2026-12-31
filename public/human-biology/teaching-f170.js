@@ -308,17 +308,18 @@ window.KeystoneHumanLessons = {
       goal: "Read a supplied microbial population graph and explain net change from the direction of the curve.",
       activate: ["What does a viable count estimate?", "The number of living cells in the sample represented by the count."],
       explain: ["Binary fission produces two daughter cells. It is asexual, so the daughter cells are identical to the parent unless a mutation occurs. A population increases when more cells are added than lost. A constant viable count can conceal simultaneous division and death.",
+        "Natality is the rate at which new cells are formed. Mortality is the rate at which cells die. In exponential growth, natality is higher than mortality. In the stationary phase, they are about equal. In the death phase, mortality is higher.",
         "Some bacteria also have sex pili. A sex pilus is a thin tube that joins two bacterial cells so that DNA can pass from one to the other. This is not reproduction, because no new cell is made."],
-      graph: {times: [0, 1, 2, 3, 4, 5, 6], values: [2, 2, 4, 6, 6, 6, 5], scaleMax: 8,
-        xLabel: "Time (intervals)", yLabel: "Log₁₀ viable count", caption: "Illustrative microbial population graph"},
+      graph: {times: [0, 2, 4, 6, 8, 10, 12], values: [2, 2, 4, 6, 6, 6, 5], scaleMax: 8,
+        xLabel: "Time (hours)", yLabel: "Log₁₀ viable count of bacteria", yLines: ["Log₁₀ viable count", "of bacteria"], caption: "Illustrative microbial population graph"},
       nodes: ["Read the axes", "Identify each phase", "Explain the balance"],
       model: [
         "This teaching graph uses a logarithmic vertical axis. A rise from 2 to 4 means a rise from 100 to 10,000, not an increase of two cells.",
         "The first period shows little net increase (lag). The straight rising part represents exponential growth on a logarithmic scale. The later plateau is stationary phase. Then the viable count falls.",
-        "From intervals 3 to 5 the viable count remains about the same. Division could be continuing at roughly the same rate as cell death. Between 5 and 6 the net loss exceeds any new additions."
+        "From 6 to 10 hours the viable count remains about the same. Division could be continuing at roughly the same rate as cell death. Between 10 and 12 hours the net loss exceeds any new additions."
       ],
       skills: ["growth", "graph"],
-      guided: choice("At interval 5, a pupil says every cell stopped dividing when the graph first flattened. What can the graph establish?", 1,
+      guided: choice("At 10 hours, a pupil says every cell stopped dividing when the graph first flattened. What can the graph establish?", 1,
         [["No new cells were produced.", "Net count does not measure division separately from death."], ["The viable count stayed roughly constant over the plateau.", ""], ["No cells died during the plateau.", "Cells may be lost even if the total remains steady."]],
         "A horizontal line establishes little net change. It gives no separate count of divisions and deaths.", ["What does the vertical axis measure?"]),
       apply: {...written("A second dataset shows a fall from 7 to 5 on the log scale and then a plateau at 5. Explain what happened to the viable count and what the plateau cannot establish.",
@@ -378,7 +379,7 @@ window.KeystoneHumanLessons = {
       goal: "Use gradients and the membrane to explain the direction of net transport.",
       activate: ["What is a concentration gradient?", "A difference in concentration between two places. Name the substance before comparing its concentrations."],
       explain: [
-        "Particles move randomly. For an uncharged substance, more particles diffuse down the concentration gradient than move the other way, giving net movement. Some solutes diffuse through membrane proteins.",
+        "Particles move randomly. For an uncharged substance, more particles diffuse down the concentration gradient than move the other way, giving net movement. Small non-polar molecules such as oxygen can diffuse through the lipid bilayer. In facilitated diffusion, a channel or carrier helps a substance move down its gradient without using ATP.",
         "Osmosis is net movement of water through a partially permeable membrane from higher to lower water potential. Active transport uses energy and membrane proteins to move a substance against its gradient; for an ion this is its electrochemical gradient."
       ],
       compare: {
@@ -386,8 +387,9 @@ window.KeystoneHumanLessons = {
         head: ["Particle", "Net movement", "What enables movement"],
         rows: [
           ["Oxygen", "Higher to lower oxygen concentration", "Directly through the lipid bilayer"],
+          ["Glucose entering a red cell", "Higher to lower glucose concentration", "A carrier protein allows glucose to cross"],
           ["Water", "Higher to lower water potential", "Partially permeable membrane, often via water channels"],
-          ["Ion in active uptake", "Against its concentration gradient", "A transporter and an energy source"]
+          ["Ion moved by an ATP-powered pump", "Against its overall gradient", "Energy from ATP drives the pump"]
         ]
       },
       modelTitle: "Decide which way particles move overall",
@@ -397,9 +399,9 @@ window.KeystoneHumanLessons = {
         "Oxygen can pass through the lipid bilayer. Individual oxygen molecules cross in both directions.",
         "More cross in than out. The net movement is into the cell down the oxygen concentration gradient."
       ],
-      guided: choice("An animal cell takes up a mineral ion even though its concentration is already higher inside. Which explanation fits?", 2,
-        [["Ions diffuse into the cell down their concentration gradient.", "The ion is already more concentrated inside, so diffusion would not carry it in."], ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."], ["A membrane transporter uses energy to move the ion against its gradient.", ""]],
-        "The ion is already more concentrated inside the cell, so moving it in needs a transporter that uses energy (active transport).", ["Compare the ion concentrations. Is the ion moving down or against its concentration gradient?", "Which process can move that particle uphill?"],
+      guided: choice("A membrane pump uses ATP while moving a mineral ion into an animal cell. The ion concentration is higher inside. Which explanation fits?", 2,
+        [["Ions diffuse into the cell down their concentration gradient.", "The ion is already more concentrated inside. The stated pump uses ATP to drive uptake."], ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."], ["A membrane transporter uses energy to move the ion against its gradient.", ""]],
+        "ATP powers the pump that moves the ion into the cell. This uptake uses energy (active transport).", ["Compare the ion concentrations. Is the ion moving down or against its concentration gradient?", "Which process can move that particle uphill?"],
         {supportTeaching: "Diffusion, including facilitated diffusion through a protein, moves a substance down its concentration gradient. Active transport uses energy to move a substance against its concentration gradient."}),
       apply: {...written("An animal cell is placed in a solution of lower water potential than its cytoplasm. Explain its change in volume.",
         ["The membrane is partially permeable.", "There is net movement of water out, down its water potential gradient.", "Loss of water reduces cell volume."],
@@ -591,7 +593,7 @@ window.KeystoneHumanLessons = {
       ],
       prior: ["f170/3.1.1", "Review the insulin feedback loop"],
       graph: { times: [0, 30, 60, 90, 120], values: [5, 8.8, 7.6, 6.1, 5.3], scaleMax: 12,
-        xLabel: "Time (min)", yLabel: "Glucose (mmol/L)", caption: "Fictional glucose data" },
+        xLabel: "Time (min)", yLabel: "Blood glucose (mmol/L)", caption: "Fictional glucose data" },
       nodes: ["Read the baseline", "Locate the highest reading", "Compare the late value with the baseline"],
       model: [
         "The x-axis shows time from the glucose load. The y-axis is blood glucose concentration in mmol/L. At time 0 the reading is 5.0 mmol/L.",
@@ -707,7 +709,7 @@ window.KeystoneHumanLessons = {
       goal: "Use the shape and contents of a blood cell to predict what it can do.",
       activate: ["What is a structural adaptation?", "A feature can help a cell perform a particular job. Explain the step between the feature and the job."],
       explain: [
-        "A mature erythrocyte (red blood cell) is a flexible biconcave disc. Its thin centre shortens the diffusion distance for oxygen. Loss of the nucleus leaves room for haemoglobin, which binds oxygen. Its flexible membrane helps it pass through narrow capillaries.",
+        "A cell is the smallest living unit. Its surface membrane separates its cytoplasm from the surroundings and controls which substances enter or leave. A mature erythrocyte (red blood cell) is a flexible biconcave disc. Its thin centre shortens the diffusion distance for oxygen. Loss of the nucleus leaves room for haemoglobin. The amount of functioning haemoglobin sets the maximum amount of oxygen the cell can bind. Its flexible membrane helps it pass through narrow capillaries.",
         "White blood cells have nuclei. A nuclear outline can help you recognise a cell. To explain its function, look for the equipment it uses to recognise, engulf or release material."
       ],
       teachingDiagram: {src:"/human-biology/red-cell-section.svg",width:220,height:260,compact:true,
@@ -742,7 +744,7 @@ window.KeystoneHumanLessons = {
         ["Particles can still be taken inside.", "Less digestive enzyme reaches the enclosed material.", "Engulfed material may remain visible for longer or be broken down more slowly."],
         "Entry could look normal. Once inside, particles would receive fewer digestive enzymes, so their breakdown could be slower. Counting only how many particles enter could miss the defect.",
         ["Separate the evidence for entry from the evidence for breakdown."]),
-      practice: "f170-blood-cell-evidence",
+      practice: false,
       further: [
         ["challenge/f170/p-cell-stem-benefits", "Explore stem cells and differentiation"],
         ["catchup/f170/1.1.1.surfaces", "Compare transporting and protective surfaces"],
@@ -856,7 +858,7 @@ window.KeystoneHumanLessons = {
         ["Compare the outer faces of the membranes, then consider what each product is made of."]),
         illustration: {src:"/human-biology/er-profiles.svg", width:360,height:186,alt:"P shows flattened sacs with small dots along the outside. Q shows branching tubules with no surface dots. Same-scale schematics."}
       },
-      followup: choice("This transmission electron micrograph shows part of a mammalian pancreatic cell. Which conclusion is supported by the closely spaced membranes outside the large central region?", 2,
+      followup: choice("This transmission electron micrograph shows part of a mammalian pancreatic cell. Small dark particles line the closely spaced membranes outside the large central region. They are hard to see at this size. Which conclusion do these membranes support?", 2,
         [["The cell is releasing twice as much digestive enzyme as a resting cell.", "A single section shows structures. To compare release rates, measure product leaving comparable cells over time."], ["The dark particles show that the digestive enzymes are already active in the cytoplasm.", "Small particles along membrane surfaces are consistent with ribosomes. Their appearance cannot establish digestive enzyme activity."], ["Membranes with particles along their surfaces support a capacity to make proteins on rough ER.", ""]],
         "The membrane profiles and attached particles support an interpretation of rough ER in a secretory cell. The image gives structural evidence and cannot measure secretion rate.",
         ["Find the stacks outside the large pale region. What kind of evidence can a still section provide?"], {
@@ -1020,8 +1022,8 @@ window.KeystoneHumanLessons = {
 (function () {
   const lesson = window.KeystoneHumanLessons["f170/3.2.1"];
   const myelin = lesson.explanationDiagram;
-  const reflex = {src:"/human-biology/reflex-pathway.svg",width:220,height:320,compact:true,
-    alt:"A simplified pathway runs from a receptor along a sensory neurone to synapses and a relay neurone in the spinal cord, then along a motor neurone to a muscle effector.",
+  const reflex = {src:"/human-biology/reflex-pathway.svg",width:300,height:330,compact:true,
+    alt:"A withdrawal reflex arc. A flame is the stimulus below a fingertip, where a receptor sits at the end of a sensory neurone. The sensory neurone runs to the spinal cord and meets a relay neurone at a synapse; the relay neurone meets a motor neurone at a second synapse; the motor neurone runs out to a muscle, the effector. Each neurone and its name share a colour.",
     caption:"Follow sensory input to the spinal cord and motor output to the muscle. At each indicated synapse, a neurotransmitter carries the signal across the gap."};
   lesson.myelinDiagram = myelin;
   lesson.explanationDiagram = null;

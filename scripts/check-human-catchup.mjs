@@ -124,8 +124,9 @@ export async function checkHumanCatchup(browser, base) {
       }
       const model = page.locator(".hb-teach-stage").first();
       await expand(model);
-      // A division is drawn as a stacked fraction, so compare without line breaks or the fraction marker.
-      const squash = (value) => value.replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1$2').replace(/\s+/g, '');
+      // Stacked fractions introduce line breaks; standalone equation lines omit
+      // sentence-final full stops. Retain decimal points and all equation content.
+      const squash = (value) => value.replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1$2').replace(/\.(?=\s|$)/g, '').replace(/\s+/g, '');
       assert(squash(await model.locator(".hb-model-steps li").first().innerText()).includes(squash(lesson.model[0])), key);
       if (lesson.model.length > 1) {
         await model.getByRole("button", { name: "Show next step" }).press("Enter");
@@ -133,11 +134,11 @@ export async function checkHumanCatchup(browser, base) {
       }
       await expand(stage("guided"));
       if (key === "f171/1.2.1.aorta") {
-        await stage("guided").getByRole("radio").nth(1 - lesson.guided.answer).check();
+        await stage("guided").locator(`input[type="radio"][value="${1 - lesson.guided.answer}"]`).check();
         await stage("guided").getByRole("button", {name: "Check", exact: true}).click();
         await stage("guided").getByText(/pressure reading does not show vessel shape/).waitFor();
       }
-      await stage("guided").getByRole("radio").nth(lesson.guided.answer).check();
+      await stage("guided").locator(`input[type="radio"][value="${lesson.guided.answer}"]`).check();
       await stage("guided").getByRole("button", { name: "Check", exact: true }).click();
       assert(await feedback(stage("guided"), key === "f171/1.2.1.aorta" ? "corrected" : "correct").isVisible(), key);
       await expand(stage("independent"));
@@ -147,7 +148,7 @@ export async function checkHumanCatchup(browser, base) {
         assert(await image.evaluate(async el => { await el.decode(); return el.naturalWidth > 0; }));
       }
       if (lesson.apply.options) {
-        await stage("independent").getByRole("radio").nth(lesson.apply.answer).check();
+        await stage("independent").locator(`input[type="radio"][value="${lesson.apply.answer}"]`).check();
         await stage("independent").getByRole("button", { name: "Check", exact: true }).click();
         assert(await feedback(stage("independent"), "correct").isVisible(), key);
       } else {
@@ -183,21 +184,21 @@ export async function checkHumanCatchup(browser, base) {
     await fractionation.elementHandle()));
     assert(await page.getByText(/particles that collect at the bottom|material that collects at the bottom/).first().isVisible());
     await page.getByRole("link", {name:"Practise separating cell fractions"}).press("Enter");
-    await page.getByRole("radio", {name:/Pellet P, containing most of the nuclei/}).check();
+    await page.getByRole("radio", {name:/Pellet P, which held most of the nuclei/}).check();
     await page.locator('[data-k-action="check"]').press("Enter");
-    await page.getByText("The first pellet is left in its tube. Follow the liquid transferred into the clean tube.", {exact:true}).waitFor();
+    await page.getByText("The pellet stays in the first tube. The liquid above it is moved.", {exact:true}).waitFor();
     assert.equal(await page.locator(".k-model").count(), 0, "A wrong check does not reveal the model answer");
     assert.equal(await page.locator('[data-help-content]').count(), 0, "A wrong check does not open Help");
     const fractionGuided = practiceKey + "-topic-f170/f170-fractionation-guided";
     assert.equal((await saved(fractionGuided)).outcomes[0], "incorrect");
     await page.reload();
-    await page.getByText("The first pellet is left in its tube. Follow the liquid transferred into the clean tube.", {exact:true}).waitFor();
+    await page.getByText("The pellet stays in the first tube. The liquid above it is moved.", {exact:true}).waitFor();
     assert.equal(await page.locator(".k-model").count(), 0, "Reload does not reveal the model answer");
     await page.locator('[data-k-action="retry"]').press("Enter");
-    await page.getByRole("radio", {name:/Only mitochondria that had already formed pellet Q/}).check();
+    await page.getByRole("radio", {name:/Pellet Q, which already held many of the mitochondria/}).check();
     await page.locator('[data-k-action="check"]').press("Enter");
-    await page.getByText("Pellet Q forms during the second spin; it cannot already be the starting material for that spin.", {exact:true}).waitFor();
-    assert.equal(await page.getByText("The first pellet is left in its tube. Follow the liquid transferred into the clean tube.", {exact:true}).count(), 0, "Feedback follows the selected option");
+    await page.getByText("Pellet Q only forms during the second spin.", {exact:true}).waitFor();
+    assert.equal(await page.getByText("The pellet stays in the first tube. The liquid above it is moved.", {exact:true}).count(), 0, "Feedback follows the selected option");
     await open("catchup/f170/1.1.2");
     await page.getByRole("link", {name:"Apply fractionation to a fresh sample"}).press("Enter");
     const fractionAnswer = "The supernatant moved on; the target organelles later settled in B. Other material could still be there.";
@@ -226,9 +227,26 @@ export async function checkHumanCatchup(browser, base) {
     assert.equal(await micro.getAttribute("width"), "640");
     assert.equal(await micro.getAttribute("src"), "/assets/micrographs/hb-pancreas-tem.webp");
 
+    // Every applied F170 and F171 lesson has its own Revise set. Check that Practise opens this set and that the named question belongs to the lesson
+    // (a set shows eight questions, so a lesson with more does not show every question each time),
+    // then open that question alone, with the lesson as its origin, for the checks below.
+    const openFromOwnSet = async (route, questionId) => {
+      const [unit, id] = route.split("/");
+      await page.locator("[data-hb-practice]").press("Enter");
+      await page.locator(".k-question-view").waitFor();
+      const set = (await saved(practiceKey + "-topic-" + unit + "/lesson-" + id + "-revise")).queue;
+      const outside = await page.evaluate(([ids, lesson]) => {
+        const bank = window.KeystoneHumanChallenges.questions;
+        return ids.filter(id => !bank.some(q => q.id === id && q.catchup === lesson && q.level !== "stretch"));
+      }, [[...set, questionId], id]);
+      assert(set.length >= 4, `${route}: Practise opens the lesson's own set`);
+      assert.deepEqual(outside, [], `${route}: every question belongs to the lesson`);
+      await open("challenge/" + unit + "/" + questionId + "?from=catchup/" + route);
+    };
+
     // The exact linked item, its edited answers and corrected outcome survive reopening.
     await open("catchup/f171/1.3.1.fungi");
-    await page.locator("[data-hb-practice]").press("Enter");
+    await openFromOwnSet("f171/1.3.1.fungi", "f171-infection-group-transfer");
     const matches = page.locator("select[data-match]");
     await matches.first().waitFor();
     assert.equal(await matches.count(), 5);
@@ -244,11 +262,11 @@ export async function checkHumanCatchup(browser, base) {
     assert.equal((await saved(matchKey)).outcomes[0], "corrected");
 
     for (const [route, questionId, wrongAnswer, diagnosis] of [
-      ["f170/1.1.5.meiosis", "f170-division-variation", /Independent orientation of intact/, /markers are on the same chromosome/],
-      ["f171/1.3.1.viruses", "f171-route-prevention-transfer", /ventilation reduces exposure to airborne viruses/, /Viral classification does not imply a shared route/],
-      ["f170/1.1.2.counting", "f170-cell-counting-transfer", /target volume/, /overlap the cells in volume/],
-      ["f171/1.2.1.hiatus", "f171-hiatus-mechanism-transfer", /effective reflux barrier/, /Increased secretion was not measured/],
-      ["f171/1.2.1.hodgkin", "f171-hodgkin-mechanism-transfer", /mainly affects immunity/, /local effect on another structure/]
+      ["f170/1.1.5.meiosis", "f170-division-variation", /Independent assortment of the two/, /moves whole chromosomes/],
+      ["f171/1.3.1.viruses", "f171-route-prevention-transfer", /because both are viruses/, /HIV does not spread through the air/],
+      ["f170/1.1.2.counting", "f170-cell-counting-transfer", /usual cell size/, /size cannot separate them/],
+      ["f171/1.2.1.hiatus", "f171-hiatus-mechanism-transfer", /makes more acid/, /It does not increase the acid/],
+      ["f171/1.2.1.hodgkin", "f171-hodgkin-mechanism-transfer", /immune system weaker/, /does not explain why food cannot pass/]
     ]) {
       await open("catchup/" + route);
       if (route.endsWith(".hiatus")) {
@@ -262,8 +280,7 @@ export async function checkHumanCatchup(browser, base) {
         })).violations.map(rule => rule.id));
         assert.deepEqual(issues, []);
       }
-      const practice = page.locator("[data-hb-practice]");
-      await practice.press("Enter");
+      await openFromOwnSet(route, questionId);
       await page.locator(".k-question-view").waitFor();
       const itemKey = practiceKey + "-topic-" + route.split("/")[0] + "/" + questionId;
       assert.deepEqual((await saved(itemKey)).queue, [questionId]);
@@ -559,7 +576,7 @@ export async function checkHumanCatchup(browser, base) {
     }
     await page.setViewportSize({ width: 640, height: 900 });
     await open("catchup/f170/3.1.2");
-    const glucoseGraph = page.getByRole("img", { name: /Glucose.*Time/ });
+    const glucoseGraph = page.getByRole("img", { name: /glucose.*Time/i });
     assert(await glucoseGraph.isVisible());
     await page.getByText("Graph values in a table", { exact: true }).press("Enter");
     assert(await page.getByRole("table", { name: "Fictional glucose data" }).isVisible());
@@ -660,13 +677,13 @@ export async function checkHumanCatchup(browser, base) {
       ["f171/1.2.1.airways/1", ["f171-asthma-airway.svg"]], ["f171/1.2.1.airways/2", ["alveolar-wall-loss.svg"]],
       ["f171/1.2.1.renal/1", ["f171-glomerular-barrier.svg"]], ["f171/1.2.1.renal/2", ["f171-kidney-cysts.svg"]],
       ["f171/1.2.1.hodgkin/1", ["f171-lymph-node-airway.svg"]], ["f171/1.2.1.pkd/1", ["f171-kidney-volume-filtration.svg"]], ["f171/4.2.2/1", ["f171-pressure-readings.svg"]],
-      ["f171/1.2.1.movement/3", ["f171-grip-fasteners.svg"]], ["f171/1.2.1.aorta/3", ["f171-aorta-measurements.svg", "f171-care-activity-timeline.svg"]],
-      ["f171/1.2.1.airways/3", ["f171-activity-breathlessness.svg"]], ["f171/1.2.1.digestive/3", ["f171-travel-urgency.svg"]],
-      ["f171/1.2.1.renal/3", ["f171-care-activity-timeline.svg"]], ["f171/1.2.1.oxygen/4", ["f171-activity-breathlessness.svg", "f171-care-activity-timeline.svg"]], ["f171/1.2.1.tissues/3", ["f171-walking-mechanisms.svg"]],
+      ["f171/1.2.1.aorta/3", ["f171-aorta-measurements.svg"]],
+      ["f171/1.2.1.airways/3", ["f171-activity-breathlessness.svg"]], 
+      ["f171/1.2.1.oxygen/4", ["f171-activity-breathlessness.svg"]], ["f171/1.2.1.tissues/3", ["f171-walking-mechanisms.svg"]],
       ["f171/3.2.1/2", ["f171-immune-targets.svg"]], ["f171/3.2.1/3", ["f171-graft-immune-tradeoff.svg"]],
       ["f171/2.2/1", ["f171-functional-outcome.svg"]],
-      ["f175/2.1/1", ["f175-history-ultrasound.svg"]], ["f170/3.3.1/2", ["hb-endometrium.webp", "hb-follicle-teaching.webp", "hb-tubule-teaching.webp"]],
-      ["f170/3.3.1/1", ["f170-sperm-route.svg"]], ["f170/3.3.2/2", ["f170-gamete-patterns.svg"]],
+      ["f175/2.1/1", ["f175-history-ultrasound.svg"]], ["f170/3.3.1/2", ["hb-endometrium-labelled.svg", "hb-follicle-labelled.svg", "hb-tubule-labelled.svg"]],
+      ["f170/3.3.1/1", ["f170-male-side-view.svg"]], ["f170/3.3.2/2", ["f170-gamete-patterns.svg"]],
       ["f170/3.3.3/0", ["f170-menopause-change.svg"]], ["f170/3.3.3/1", ["f170-menopause-therapy.svg"]], ["f170/3.3.3/2", ["f170-prostate-enlargement.svg", "f170-age-fertility.svg"]],
       ["f170/3.3.2/1", ["f170-ovarian-lining.svg", "f170-testicular-hormones.svg", "f170-testosterone-puberty.svg"]],
       ["f170/3.1.2/1", ["f170-diabetes-comparison.svg"]], ["f170/3.1.2/2", ["f170-glucose-testing-context.svg"]],
@@ -770,7 +787,9 @@ export async function checkHumanCatchup(browser, base) {
       }
       const groups = page.locator(".k-recap-group");
       assert.equal(await groups.count(), figures.length);
-      assert.equal((await groups.locator(".k-catchup-text").allTextContents()).join(" "), text);
+      // Equation layout omits a sentence-final full stop beside the equation; keep decimal points.
+      const recapText = value => value.replace(/\.(?=\s|$)/g, "");
+      assert.equal(recapText((await groups.locator(".k-catchup-text").allTextContents()).join(" ")), recapText(text));
       for (let i = 0; i < figures.length; i++) assert(await groups.nth(i).locator(`img[src$="/${figures[i]}"]`).isVisible());
     }
     await open("catchup/f170/1.1.1/1");
@@ -778,14 +797,14 @@ export async function checkHumanCatchup(browser, base) {
     assert.equal(await proteinGroup.locator("img").count(), 1, "protein handling group contains only its matching diagram");
     assert.equal(await proteinGroup.locator("img").getAttribute("src"), "/human-biology/cell-protein-routing.svg");
     await open("catchup/f170/3.3.1/2");
-    for (const file of ["hb-endometrium.webp", "hb-follicle-teaching.webp", "hb-tubule-teaching.webp"]) {
+    for (const file of ["hb-endometrium-labelled.svg", "hb-follicle-labelled.svg", "hb-tubule-labelled.svg"]) {
       const photo = page.locator('figure').filter({has: page.locator(`img[src$="/${file}"]`)});
       assert.equal(await photo.locator("figcaption a").count(), 2, "recap specimen retains source and licence");
     }
     await open("catchup/f170/4.1.1/1");
     const gramCredit = page.locator('figure').filter({has: page.locator('img[src="/assets/micrographs/hb-gram-comparison.webp"]')});
     assert.equal(await gramCredit.locator("figcaption a").count(), 2, "recap micrograph retains source and licence links");
-    await open("catchup/f172/a1");
+    await open("catchup/f172/a1.meiosis");
     // One-page lessons have no separate "Review the key ideas" disclosure: the diagram sits with the teaching.
     assert(await page.locator('.hb-seq-input img[src$="/meiosis.svg"]').first().isVisible());
 
@@ -803,7 +822,7 @@ export async function checkHumanCatchup(browser, base) {
 
     await open("catchup/f171/1.2.1.airways");
     await page.locator(".hb-sequence").waitFor({state: "visible"});
-    for (const file of ["f171-bronchiole-alveoli.svg", "f170-alveolar-barrier.svg", "f170-alveolar-area.svg"]) {
+    for (const file of ["f171-airways-to-alveoli.svg", "f170-alveolar-barrier.svg", "f170-alveolar-area.svg"]) {
       assert(await page.locator(`.hb-seq-input img[src$="/${file}"]`).count() >= 1, `${file} sits with the airway teaching`);
     }
 
@@ -822,7 +841,9 @@ export async function checkHumanCatchup(browser, base) {
       ["f170/1.1.5.meiosis", ["f170-crossing-over.svg", "f170-meiosis-first-division.svg", "f170-meiosis-second-division.svg"], ["f170-meiosis-copying.svg", "f170-meiosis-first-division.svg", "f170-meiosis-second-division.svg"]],
       ["f170/4.1.4", ["f170-binary-fission.svg"], ["f170-growth-graph.svg", "f170-growth-graph.svg", "f170-growth-graph.svg"]],
       ["f170/4.1.1", ["f170-gram-envelope.svg", "f170-gram-stain-sequence.svg"], ["f170-gram-envelope.svg", "f170-gram-envelope.svg"]],
-      ["f172/a1", ["f172-gene-allele-locus.svg"], ["meiosis.svg", "f172-meiosis-alleles.svg", "f172-mitosis-alleles.svg"]],
+      ["f172/a1", ["f172-gene-allele-locus.svg"], []],
+      ["f172/a1.meiosis", [], ["meiosis.svg", "f172-meiosis-alleles.svg"]],
+      ["f172/a1.mitosis", [], ["f172-mitosis-alleles.svg"]],
       ["f172/a2", ["f172-genotype-phenotype.svg"], ["punnett-cross.svg", "punnett-cross.svg", "f172-conditional-carrier.svg"]],
       ["f172/a3", ["f172-variant-significance.svg", "f172-genetic-consent.svg"], ["genetic-test.svg", "genetic-test.svg"]],
       ["f172/a4", ["f172-gene-therapy-methods.svg"], ["f172-gene-expression-comparison.svg", "f172-gene-expression-comparison.svg", "f172-gene-expression-comparison.svg"]],
@@ -837,34 +858,34 @@ export async function checkHumanCatchup(browser, base) {
       ["f176/a5", ["f176-eeg-trace.svg"], ["f176-eeg-trace.svg", "f176-mri-ct.svg"]],
       ["f176/a4", ["f176-coordination-injury.svg"], ["f176-coordination-injury.svg", "f176-coordination-injury.svg"]],
       ["f175/2.1", ["f175-history-ultrasound.svg", "f175-history-ultrasound.svg"], ["f175-history-ultrasound.svg", "f175-baseline-pressure.svg", "f175-history-ultrasound.svg"]],
-      ["f175/a1", ["f170-sperm-route.svg", "f175-oocyte-route.svg"], ["f175-fsh-lh.svg", "f175-fsh-lh.svg", "f175-gamete-meeting.svg", "f175-fertilisation-development.svg"]],
-      ["f175/a3", [], ["f175-blocked-gamete-routes.svg", "f175-blocked-gamete-routes.svg"]],
+      ["f175/a1", ["f170-male-side-view.svg", "f170-female-reproductive-anatomy.svg"], ["f175-fsh-lh.svg", "f175-fsh-lh.svg", "f175-gamete-meeting.svg", "f175-fertilisation-development.svg"]],
+      ["f175/a3", [], []],
       ["f171/3.2.1", ["f171-immune-targets.svg"], ["f171-immune-targets.svg", "f171-graft-immune-tradeoff.svg", "f171-graft-immune-tradeoff.svg"]],
       ["f171/2.3", ["f171-risk-prevention.svg"], ["f171-risk-prevention.svg", "f171-screen-diagnose-monitor.svg", "f171-screen-diagnose-monitor.svg", "f171-screen-diagnose-monitor.svg"]],
       ["f171/a5", ["f171-sleep-study-bars.svg"], ["f171-sleep-study-bars.svg", "f171-sleep-study-confounding.svg", "f177-random-blind.svg"]],
       ["f171/3.2.2", ["f171-vaccine-delivery.svg"], ["f171-vaccine-organisms.svg", "f171-vaccine-delivery.svg", "f171-immune-memory.svg"]],
       ["f171/a3", ["f171-antigen-presentation.svg", "f171-immune-memory.svg"], ["f171-antigen-presentation.svg", "f171-helper-b-cells.svg", "f171-immune-effectors.svg", "f171-immune-memory.svg"]],
-      ["f171/2.1", ["f171-fracture-treatment.svg"], ["f171-fracture-alignment.svg", "f171-fracture-treatment.svg", "f171-fracture-alignment.svg"]],
-      ["f171/a2", ["f171-fracture-treatment.svg"], ["f171-fracture-alignment.svg", "f171-fracture-treatment.svg", "f171-fracture-alignment.svg"]],
-      ["f171/1.3.1.worms", ["f171-fluke-ingestion.svg"], ["f171-cyst-evidence.svg", "f171-hydatid-ingestion.svg"]],
+      ["f171/2.1", ["f171-fracture-treatment.svg"], ["f171-fracture-treatment.svg"]],
+      ["f171/a2", ["f171-fracture-treatment.svg"], ["f171-fracture-treatment.svg"]],
+      ["f171/1.3.1.worms", ["f171-fluke-ingestion.svg"], ["f171-hydatid-ingestion.svg"]],
       ["f171/1.3.1.protozoa", ["f171-malaria-vector.svg"], ["f171-malaria-blood-cells.svg", "f171-malaria-vector.svg"]],
       ["f171/1.3.1.fungi", ["f171-candida-overgrowth.svg"], ["f171-histoplasma-exposure.svg", "f171-candida-overgrowth.svg"]],
       ["f171/1.3.1.bacteria", ["f171-tick-bacterium.svg"], ["f171-tick-bacterium.svg", "f171-tick-bacterium.svg"]],
-      ["f171/1.3.1.viruses", ["f171-hiv-stage.svg", "f171-sign-symptom.svg"], ["f171-sign-symptom.svg", "f171-sign-symptom.svg", "f171-air-blood-prevention.svg"]],
-      ["f171/1.2.1.tissues", ["f171-tissues-normal-functions.svg", "f171-myelin-change.svg", "f171-melanocytes.svg", "f171-walking-mechanisms.svg"], ["f171-inflamed-joint.svg", "f171-inflamed-joint.svg"]],
+      ["f171/1.3.1.viruses", ["f171-hiv-stage.svg", "f171-sign-symptom.svg"], ["f171-sign-symptom.svg", "f171-sign-symptom.svg"]],
+      ["f171/1.2.1.tissues", ["f171-myelin-change.svg", "f171-melanocytes.svg", "f171-walking-mechanisms.svg"], ["f171-inflamed-joint.svg", "f171-inflamed-joint.svg"]],
       ["f171/1.2.1.oxygen", ["f170-oxygen-delivery.svg", "airway-narrowing.svg", "f171-sickle-vessel.svg", "iron-blood-oxygen.svg", "f171-activity-breathlessness.svg"], ["f171-sickle-vessel.svg", "iron-blood-oxygen.svg"]],
-      ["f171/1.2.1.digestive", ["f171-intestinal-absorption.svg", "f171-intestinal-absorption.svg", "f171-hiatus-position.svg", "f171-travel-urgency.svg"], ["f171-hiatus-position.svg", "f171-hiatus-position.svg"]],
-      ["f171/1.2.1.hiatus", ["f171-hiatus-position.svg", "f171-hiatus-position.svg", "f171-reflux-daily-life.svg"], ["f171-hiatus-position.svg", "f171-hiatus-position.svg", "f171-hiatus-evidence.svg"]],
-      ["f171/1.2.1.movement", ["f171-movement-pathways.svg", "f171-movement-pathways.svg", "f171-movement-pathways.svg", "f171-grip-fasteners.svg"], ["f171-movement-pathways.svg", "f171-movement-pathways.svg"]],
-      ["f171/1.2.1.airways", ["f171-bronchiole-alveoli.svg", "f171-asthma-airway.svg", "alveolar-wall-loss.svg", "f171-activity-breathlessness.svg"], ["f171-asthma-airway.svg", "f171-asthma-airway.svg"]],
+      ["f171/1.2.1.digestive", ["f171-intestinal-absorption.svg", "f171-intestinal-absorption.svg", "f171-hiatus-position.svg"], ["f171-hiatus-position.svg", "f171-hiatus-position.svg"]],
+      ["f171/1.2.1.hiatus", ["f171-hiatus-position.svg", "f171-hiatus-position.svg"], ["f171-hiatus-position.svg", "f171-hiatus-position.svg", "f171-hiatus-barium.svg", "f171-hiatus-symptom-card.svg"]],
+      ["f171/1.2.1.movement", ["f171-movement-pathways.svg", "f171-movement-pathways.svg", "f171-movement-pathways.svg"], ["f171-movement-pathways.svg", "f171-movement-pathways.svg"]],
+      ["f171/1.2.1.airways", ["f171-airways-to-alveoli.svg", "f171-asthma-airway.svg", "alveolar-wall-loss.svg", "f171-activity-breathlessness.svg"], ["f171-asthma-airway.svg", "f171-asthma-airway.svg"]],
       ["f171/1.2.1.aorta", ["f171-aorta-local-widening.svg", "f171-aorta-local-widening.svg", "f171-aorta-measurements.svg", "f171-aorta-measurements.svg"], ["f171-aorta-local-widening.svg", "f171-aorta-measurements.svg"]],
-      ["f171/1.2.1.renal", ["f171-glomerular-barrier.svg", "f171-glomerular-barrier.svg", "f171-kidney-cysts.svg", "f171-care-activity-timeline.svg"], ["f171-glomerular-barrier.svg", "f171-kidney-cysts.svg"]],
-      ["f171/4.1", ["f171-examination-methods.svg", "f171-blood-pressure-reading.svg", "f171-bmi-example.svg", "peak-flow-method.svg", "f171-image-tissue-evidence.svg"], ["f171-expired-volume-time.svg", "f171-expired-volume-time.svg", "f171-pulse-oximetry.svg"]],
+      ["f171/1.2.1.renal", ["f171-glomerular-barrier.svg", "f171-glomerular-barrier.svg", "f171-kidney-cysts.svg"], ["f171-glomerular-barrier.svg", "f171-kidney-cysts.svg"]],
+      ["f171/4.1", ["f171-blood-pressure-reading.svg", "f171-bmi-example.svg", "peak-flow-method.svg"], ["f171-expired-volume-time.svg", "f171-expired-volume-time.svg", "f171-pulse-oximetry.svg"]],
       ["f171/4.2.2", ["f171-pressure-readings.svg"], ["f171-pressure-readings.svg", "f171-pressure-readings.svg", "f171-pressure-readings.svg"]],
       ["f171/a4", ["f171-pressure-readings.svg"], ["f171-pressure-readings.svg", "f171-pressure-readings.svg", "f171-pressure-readings.svg"]],
       ["f171/4.2.1", ["f171-screen-mismatches.svg"], []],
       ["f171/2.2", ["f171-functional-outcome.svg"], ["f171-starting-movement.svg", "f171-levodopa-signalling.svg", "f171-functional-outcome.svg"]],
-      ["f171/1.2.1.pkd", ["f171-kidney-cysts.svg", "f171-kidney-volume-filtration.svg", "f171-care-activity-timeline.svg"], ["f171-kidney-cysts.svg", "f171-kidney-volume-filtration.svg"]],
+      ["f171/1.2.1.pkd", ["f171-kidney-cysts.svg", "f171-kidney-volume-filtration.svg"], ["f171-kidney-cysts.svg", "f171-kidney-volume-filtration.svg"]],
       ["f171/1.2.1.hodgkin", ["f171-hodgkin-node-cells.svg", "f171-lymph-node-airway.svg", "f171-node-biopsy-evidence.svg"], ["f171-lymph-node-airway.svg", "f171-lymph-node-airway.svg", "f171-node-biopsy-evidence.svg"]],
       ["f170/3.3.2", ["f170-ovarian-hormones.svg", "f170-testicular-hormones.svg"], ["f170-ovarian-hormones.svg", "f170-ovarian-hormones.svg", "f170-ovarian-hormones.svg"]],
       ["f170/3.1.2", ["f170-glucose-tolerance-graph.svg", "f170-diabetes-comparison.svg"], ["f170-glucose-tolerance-graph.svg", "f170-glucose-tolerance-graph.svg", "f170-glucose-tolerance-graph.svg"]],
@@ -910,7 +931,8 @@ export async function checkHumanCatchup(browser, base) {
 
     // These F172/F173 lessons are one-page lessons: their diagrams sit with the teaching, none inside a question.
     for (const [route, files] of [
-      ["f172/a3", ["f172-variant-significance.svg", "f172-genetic-consent.svg"]],
+      ["f172/a3", ["f172-variant-significance.svg"]],
+      ["f172/a3.counselling", ["f172-genetic-consent.svg"]],
       ["f172/a4", ["f172-gene-therapy-methods.svg", "f172-somatic-target.svg"]],
       ["f173/a3", ["benedicts-controls.svg", "f173-chromatography-partition.svg"]]
     ]) {
@@ -956,9 +978,10 @@ export async function checkHumanCatchup(browser, base) {
     const orderedFiles = scope => scope.locator('img[src*="/f175-placenta-"]').evaluateAll(images => images.map(img => img.getAttribute('src').split('/').at(-1)));
     assert.deepEqual((await orderedFiles(placentaTeaching)).slice(0, 3), placentaFiles, 'teaching zooms from pregnancy to several villi to one villus');
     assert.match(await placentaTeaching.locator(orientationSelector).first().getAttribute('alt'), /pregnant female.*dashed box.*figure 2/i);
-    assert.match(await placentaTeaching.locator(manySelector).first().getAttribute('alt'), /turned.*foetal side.*maternal blood.*anchors.*villus.*figure 3/i);
-    assert.match(await placentaTeaching.locator(manySelector).first().getAttribute('alt'), /all remain attached to the foetal-side tissue.*anchors to the uterine wall.*project freely/i);
-    assert.match(await placentaTeaching.locator(manySelector).first().locator('xpath=ancestor::figure[1]/figcaption').innerText(), /all remain attached to the foetal-side tissue.*anchor to the wall.*project freely/i);
+    assert.match(await placentaTeaching.locator(manySelector).first().getAttribute('alt'), /turned.*foetal side.*maternal blood.*villus.*figure 3/i);
+    assert.match(await placentaTeaching.locator(manySelector).first().getAttribute('alt'), /all are attached to the foetal-side tissue and hang in maternal blood/i);
+    assert.doesNotMatch(await placentaTeaching.locator(manySelector).first().getAttribute('alt'), /anchor/i, 'anchoring villi are not assessed and are not shown');
+    assert.match(await placentaTeaching.locator(manySelector).first().locator('xpath=ancestor::figure[1]/figcaption').innerText(), /all are attached to the foetal-side tissue/i);
     assert.match(await page.locator(".hb-seq-input").evaluateAll(sections => sections.map(el => el.innerText).join(" ")), /Oxygen moves down its gradient across the placental barrier\./);
     assert.match(await page.locator(villusSelector).last().getAttribute('alt'), /maternal blood.*foetal blood.*carbon dioxide/i);
     assert.equal(await saved(localPractice), null, 'viewing the placental teaching must not record progress');
@@ -1012,7 +1035,7 @@ export async function checkHumanCatchup(browser, base) {
     assert.equal(await page.locator('[data-hb-seq-card] img[src$="/f171-screen-diagnose-monitor.svg"]').count(), 0, "the screening sequence is not inside a question");
 
     // These lessons are one-page lessons. Their explanatory figures sit with the teaching, before the questions.
-    for (const [route, filename] of [["f171/a5", "f171-sleep-study-bars.svg"], ["f171/3.2.2", "f171-vaccine-delivery.svg"], ["f171/a3", "f171-antigen-presentation.svg"], ["f171/1.2.1.hiatus", "f171-reflux-daily-life.svg"], ["f171/1.2.1.pkd", "f171-care-activity-timeline.svg"]]) {
+    for (const [route, filename] of [["f171/a5", "f171-sleep-study-bars.svg"], ["f171/3.2.2", "f171-vaccine-delivery.svg"], ["f171/a3", "f171-antigen-presentation.svg"]]) {
       await page.evaluate(key => localStorage.removeItem(key), localPractice);
       await open("catchup/" + route);
       await page.locator(".hb-sequence").waitFor({state: "visible"});
@@ -1024,8 +1047,8 @@ export async function checkHumanCatchup(browser, base) {
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f175/a1");
     await page.locator(".hb-sequence").waitFor({state: "visible"});
-    assert(await page.locator('.hb-seq-input img[src="/human-biology/f175-oocyte-route.svg"]').first().isVisible());
-    assert.equal(await page.locator('[data-hb-seq-card] img[src="/human-biology/f175-oocyte-route.svg"]').count(), 0);
+    assert(await page.locator('.hb-seq-input img[src="/human-biology/f170-female-reproductive-anatomy.svg"]').first().isVisible());
+    assert.equal(await page.locator('[data-hb-seq-card] img[src="/human-biology/f170-female-reproductive-anatomy.svg"]').count(), 0);
 
     // Red-cell flexibility and haemoglobin capacity answer the two-patient question, so they appear with its feedback.
     // The sequence checks cover the figures after a correct answer.
@@ -1039,12 +1062,12 @@ export async function checkHumanCatchup(browser, base) {
     // and none sits inside a question.
     for (const [route, files] of [
       ["f171/4.1", ["f171-pulse-oximetry.svg"]],
-      ["f171/1.2.1.renal", ["f171-glomerular-barrier.svg", "f171-kidney-cysts.svg", "f171-care-activity-timeline.svg"]],
-      ["f171/1.2.1.aorta", ["f171-aorta-local-widening.svg", "f171-aorta-measurements.svg", "f171-care-activity-timeline.svg"]],
+      ["f171/1.2.1.renal", ["f171-glomerular-barrier.svg", "f171-kidney-cysts.svg"]],
+      ["f171/1.2.1.aorta", ["f171-aorta-local-widening.svg", "f171-aorta-measurements.svg"]],
       ["f171/1.2.1.airways", ["f171-asthma-airway.svg", "alveolar-wall-loss.svg", "f171-activity-breathlessness.svg"]],
-      ["f171/1.2.1.movement", ["f171-movement-pathways.svg", "f171-grip-fasteners.svg"]],
-      ["f171/1.2.1.digestive", ["f171-intestinal-absorption.svg", "f171-travel-urgency.svg"]],
-      ["f171/1.2.1.oxygen", ["f171-sickle-vessel.svg", "iron-blood-oxygen.svg", "f171-activity-breathlessness.svg", "f171-care-activity-timeline.svg"]],
+      ["f171/1.2.1.movement", ["f171-movement-pathways.svg"]],
+      ["f171/1.2.1.digestive", ["f171-intestinal-absorption.svg"]],
+      ["f171/1.2.1.oxygen", ["f171-sickle-vessel.svg", "iron-blood-oxygen.svg", "f171-activity-breathlessness.svg"]],
       ["f171/1.2.1.tissues", ["f171-myelin-change.svg", "f171-vitamin-d-calcium.svg", "f171-bone-mineral.svg", "f171-walking-mechanisms.svg"]],
       ["f171/3.2.1", ["f171-immune-targets.svg", "f171-graft-immune-tradeoff.svg"]]
     ]) {
@@ -1076,7 +1099,7 @@ export async function checkHumanCatchup(browser, base) {
     // One-page viruses lesson: the HIV and signs diagrams sit with their teaching, not in a question.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f171/1.3.1.viruses");
-    for (const filename of ["f171-hiv-stage.svg", "f171-sign-symptom.svg", "f171-air-blood-prevention.svg"]) {
+    for (const filename of ["f171-hiv-stage.svg", "f171-sign-symptom.svg"]) {
       assert(await page.locator(`.hb-seq-input img[src$="/${filename}"]`).count() >= 1, filename + " sits with its teaching");
       assert.equal(await page.locator(`[data-hb-seq-card] img[src$="/${filename}"]`).count(), 0, filename + " is not inside a question");
     }
@@ -1111,7 +1134,7 @@ export async function checkHumanCatchup(browser, base) {
     // One-page worms lesson: the ingestion and cyst diagrams sit in the teaching.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f171/1.3.1.worms");
-    for (const filename of ["f171-fluke-ingestion.svg", "f171-hydatid-ingestion.svg", "f171-cyst-evidence.svg"]) {
+    for (const filename of ["f171-fluke-ingestion.svg", "f171-hydatid-ingestion.svg"]) {
       assert(await page.locator(`.hb-seq-input img[src$="/${filename}"]`).count() >= 1, filename + " sits with its teaching");
     }
 
@@ -1223,7 +1246,7 @@ export async function checkHumanCatchup(browser, base) {
     // moving the student-controlled model or recording a prediction as correct.
     for (const width of [320, 1280]) {
       await page.setViewportSize({width, height: 800});
-      for (const [name, file] of [["follicle", "f175-fsh-lh.svg"], ["ovulation", "f175-oocyte-route.svg"], ["transport", "f175-gamete-meeting.svg"], ["fertilisation", "f175-fertilisation-development.svg"], ["development", "f175-fertilisation-development.svg"], ["implantation", "f175-fertilisation-development.svg"]]) {
+      for (const [name, file] of [["follicle", "f175-fsh-lh.svg"], ["ovulation", "f170-female-reproductive-anatomy.svg"], ["transport", "f175-gamete-meeting.svg"], ["fertilisation", "f175-fertilisation-development.svg"], ["development", "f175-fertilisation-development.svg"], ["implantation", "f175-fertilisation-development.svg"]]) {
         await page.evaluate(key => localStorage.removeItem(key), localPractice);
         await open("catchup/f175/a1?stage=" + name);
         const simulation = page.locator("#krp-model");
@@ -1241,7 +1264,7 @@ export async function checkHumanCatchup(browser, base) {
           await guide.locator("select").focus();
           await page.keyboard.press("ArrowDown");
           assert.equal(await guide.locator("select").inputValue(), "ovulation");
-          assert(await guide.locator('[data-krp-review-stage="ovulation"] img[src$="/f175-oocyte-route.svg"]').isVisible());
+          assert(await guide.locator('[data-krp-review-stage="ovulation"] img[src$="/f170-female-reproductive-anatomy.svg"]').isVisible());
           assert(!(await reviewFigure.isVisible()));
           assert.equal(await page.evaluate(key => localStorage.getItem(key), localPractice), null, "changing the review does not record progress");
         }

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+const normaliseEquationText = text => text.replace(/[.,](?=\s|$)/g, '').replace(/\s+/g, '');
 import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
@@ -23,9 +24,13 @@ try {
   const jobs = [320, 1280].flatMap(width => Object.entries(data).map(([key, traps]) => [width, key, traps]));
   const run = async () => { for (let job; (job = jobs.shift());) {
     const [width, key, traps] = job;
-    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [];
-    page.on('pageerror', e => errors.push(e.message));
-    await page.goto(`${base}/alevel/#catchup-${key}`);
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' }), errors = [], failedRequests = [];
+    page.on('pageerror', e => errors.push(`${key} at ${width}px: ${e.stack || e.message}`));
+    page.on('requestfailed', request => failedRequests.push(`${request.url()}: ${request.failure()?.errorText || 'failed'}`));
+    await page.route(/^https:\/\/fonts\./, route => route.abort());
+    // Exam-trap tests exercise our lesson UI, not the independently hosted video player.
+    await page.route(/^https:\/\/www\.youtube-nocookie\.com\/embed\//, route => route.fulfill({status: 200, contentType: 'text/html', body: '<!doctype html><title>Video placeholder</title>'}));
+    await page.goto(`${base}/alevel/#catchup-${key}`, {waitUntil:"domcontentloaded",timeout:60000});
     const box = page.locator('.exam-traps'), skip = page.getByRole('button', { name: 'Go straight to questions', exact: true });
     await box.waitFor({ state: 'attached' }); 
     // The panel shows at once, or waits behind the lesson's own controls: wait for whichever this lesson has.
@@ -49,13 +54,13 @@ try {
       const wrong = (q.a + 1) % 4;
       await box.locator(`input[value="${wrong}"]`).check();
       await box.getByRole('button', { name: 'Check', exact: true }).click();
-      assert((await box.locator('.et-fb').innerText()).includes(q.fb[wrong]), `${key} ${n}: specific feedback`);
+      assert(normaliseEquationText(await box.locator('.et-fb').innerText()).includes(normaliseEquationText(q.fb[wrong])), `${key} ${n}: specific feedback`);
       await box.getByRole('button', { name: 'Hint', exact: true }).click();
       assert(await box.locator('.et-hint').isVisible());
       await box.locator(`input[value="${q.a}"]`).check();
       await box.getByRole('button', { name: 'Check', exact: true }).press('Enter');
       const done = await box.locator('.et-fb').innerText();
-      assert.match(done, /Correct\./); assert((q.write.includes('÷') || done.includes(q.write)) && done.includes(q.from), `${key} ${n}: wording and source`);
+      assert.match(done, /Correct\./); assert((q.write.includes('÷') || normaliseEquationText(done).includes(normaliseEquationText(q.write))) && !done.includes(q.from), `${key} ${n}: wording without learner-facing source`);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${key} ${n}: fits ${width}px`);
       if (width === 320) {
         await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
@@ -70,7 +75,7 @@ try {
     } else assert.equal(await box.locator('.et-nav').count(), 0, `${key}: one question needs no paging`);
     await page.evaluate(() => { location.hash = '#flashcards'; });
     await page.waitForFunction(() => !document.querySelector('.exam-traps'));
-    assert.deepEqual(errors, []); await page.close();
+    assert.deepEqual(errors, [], `${key} at ${width}px; failed requests: ${failedRequests.join('; ')}`); await page.close();
   } };
   await Promise.all([run(), run(), run(), run()]);
   console.log(`Exam traps: ${Object.values(data).flat().length} questions in ${Object.keys(data).length} lessons checked at phone and desktop widths.`);

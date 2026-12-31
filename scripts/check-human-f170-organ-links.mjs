@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { chromium } from "playwright";
 import { servePublic } from "./browser-test-site.mjs";
-import { returnToHumanQuestion } from "./human-learning-route-checks.mjs";
+import { returnToHumanQuestion, waitWithReturnState } from "./human-learning-route-checks.mjs";
 
 const { server, base } = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync("/usr/bin/chromium") ? { executablePath: "/usr/bin/chromium" } : {});
@@ -62,7 +62,7 @@ try {
           const text=await septum.innerText(); assert.match(text,/septum/i); assert.match(text,/higher.pressure|pressure.*higher/i); assert.match(text,/left.*right/i);
         }
         await returnToHumanQuestion(page,returnPath);
-        await page.locator('.k-feedback.incorrect').waitFor();
+        await waitWithReturnState(page, '.k-feedback.incorrect');
         const after=await saved(page,item.scope);
         assert.equal(after.returnTo,item.origin,'return retains original Learn step'); assert.equal(after.index,1); assert.equal(after.phase,'feedback');
         assert.deepEqual(after.answers[id].selected,[wrong]);

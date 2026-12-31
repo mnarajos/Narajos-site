@@ -278,6 +278,7 @@ details.hint summary,details.alt summary{cursor:pointer;font-weight:700;color:va
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
 <script defer src="/assets/coloured-overlay.js"></script>
+<script src="/assets/option-order.js"></script>
 </head>
 <body data-tc="a2">
 <header class="top">
@@ -289,10 +290,8 @@ details.hint summary,details.alt summary{cursor:pointer;font-weight:700;color:va
 <main id="main" class="wrap" tabindex="-1">
   <p class="spec">3.1.4.2 · Required practical 1 · Investigate further</p>
   <h1>Colorimeter and initial rate: trypsin and milk</h1>
-  <p class="lead">How fast does the milk start to clear? Find the initial rate from a tangent, and compare it with 1 ÷ time. These simulated curves use a separate illustrative model from the RP1 practical, so their values can differ.</p>
+  <p class="lead">How fast does the milk start to clear? Find the initial rate from a tangent.</p>
   <p><a href="/alevel/enzyme-rate/">← Return to the RP1 enzyme simulation</a> · <a href="/alevel/#practical-1">Required practical 1</a></p>
-  <p class="spec">Progress is saved in this browser on this device when storage is available.</p><p class="note" id="storage-warning" role="status" hidden>Browser storage is unavailable. Progress will be lost when you leave or reload.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0"><figure style="margin:0;flex:1 1 9rem;max-width:20rem"><img src="/assets/own-photos/colorimeter-empty-cuvette.webp" width="1280" height="720" alt="An empty, clear, square-sided cuvette held beside a colorimeter. A second, handheld colorimeter is on the left." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px"><figcaption>A cuvette holds the sample that is placed in the colorimeter. <small><a href="/terms/" style="color:inherit;text-decoration:underline dotted;text-underline-offset:3px">Author’s own photograph</a></small></figcaption></figure><figure style="margin:0;flex:1 1 9rem;max-width:20rem"><img src="/assets/own-photos/colorimeter-zero-absorbance-reading.webp" width="1280" height="720" alt="Two colorimeters. The bench colorimeter on the right reads 0.00 Abs; the handheld one on the left has a blank screen." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px"><figcaption>This colorimeter reads 0.00 Abs. A blank is used to set this zero before readings are taken. <small><a href="/terms/" style="color:inherit;text-decoration:underline dotted;text-underline-offset:3px">Author’s own photograph</a></small></figcaption></figure></div>
   <div class="lab">
   <div class="col-tasks"><div class="sechead"><p class="phase">Investigate further</p><h2>Initial rate from a progress curve</h2><p class="prog" id="prog"></p><div class="pbar"><span id="pbar"></span></div></div><section id="task" aria-live="polite"></section></div>
   <div class="col-app"><div class="fig app"><h3 class="figh"><span id="gtitle"></span><span class="sim-badge">Simulated</span></h3><div id="graph"></div>
@@ -309,6 +308,11 @@ details.hint summary,details.alt summary{cursor:pointer;font-weight:700;color:va
       <li><b>Kinetics.</b> This illustrative model differs from the RP1 practical simulation, so their numerical results need not agree. Here the rate slows as casein is used; we assume no loss of activity at 25–40 °C. For the 60 °C example we assume a starting rate 1.8 times that at 40 °C and rapid loss of most activity. These assumptions are not universal trypsin properties or experimental data.</li><li><b>Zeroing.</b> The blank's reading before zeroing (0.06) is invented for illustration.</li>
     </ul>
   </details>
+  <div class="page-more">
+  <p class="spec">These simulated curves use a separate illustrative model from the Practical 1 simulation, so their values can differ.</p>
+  <p class="spec">Progress is saved in this browser on this device when storage is available.</p><p class="note" id="storage-warning" role="status" hidden>Browser storage is unavailable. Progress will be lost when you leave or reload.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0"><figure style="margin:0;flex:1 1 9rem;max-width:20rem"><img src="/assets/own-photos/colorimeter-empty-cuvette.webp" width="1280" height="720" alt="An empty, clear, square-sided cuvette held beside a colorimeter. A second, handheld colorimeter is on the left." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px"><figcaption>A cuvette holds the sample that is placed in the colorimeter. <small><a href="/terms/" style="color:inherit;text-decoration:underline dotted;text-underline-offset:3px">Author’s own photograph</a></small></figcaption></figure><figure style="margin:0;flex:1 1 9rem;max-width:20rem"><img src="/assets/own-photos/colorimeter-zero-absorbance-reading.webp" width="1280" height="720" alt="Two colorimeters. The bench colorimeter on the right reads 0.00 Abs; the handheld one on the left has a blank screen." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px"><figcaption>This colorimeter reads 0.00 Abs. A blank is used to set this zero before readings are taken. <small><a href="/terms/" style="color:inherit;text-decoration:underline dotted;text-underline-offset:3px">Author’s own photograph</a></small></figcaption></figure></div>
+  </div>
 </main>
 <footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 <script src="/assets/learning-feedback.js"></script>
@@ -416,7 +420,7 @@ const STEPS=[
   why:"Here each initial rate is measured at the start, with the same modelled starting milk concentration. A fair real comparison also controls relevant conditions and the measurement method."}];
 
 /* ---------- rendering ---------- */
-function opts(st){const o=ST.ans[st.id];return st.opts.map((op,i)=>`<label class="opt${o!=null&&o==i?" sel":""}"><input type="radio" name="${st.id}" value="${i}"${o!=null&&o==i?" checked":""}${ST.done[st.id]?" disabled":""}> <span>${op[0]}</span></label>`).join("");}
+function opts(st){const o=ST.ans[st.id];return NarajosOptionOrder.stable(st.opts.map(o=>o[0]),st.id).map(i=>{const op=st.opts[i];return `<label class="opt${o!=null&&o==i?" sel":""}"><input type="radio" name="${st.id}" value="${i}"${o!=null&&o==i?" checked":""}${ST.done[st.id]?" disabled":""}> <span>${op[0]}</span></label>`;}).join("");}
 function fbHTML(st){const f=ST.fb&&ST.fb[st.id];if(!f)return"";return`<div class="fb ${f.ok?"good":"bad"}" role="status"><h3>${f.ok?(window.KeystoneFeedback?.markup("correct",{key:st.id})||"Correct!"):"Not yet"}</h3><p>${f.msg}</p></div>`;}
 function stepHTML(i){const st=STEPS[i],done=ST.done[st.id];let h=`<div class="task cur"><h3>${st.title}</h3>`;
  if(st.lead)h+=`<p>${st.lead}</p>`;

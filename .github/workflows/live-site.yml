@@ -1,0 +1,59 @@
+name: Live site
+
+# After each merge, checks that narajos.com serves it. If it still serves older files after 40 minutes, opens one
+# issue that mentions the owner. See README, "Publishing".
+# The script and its test live in .github/live-site/, not scripts/, because a change under scripts/ starts the full
+# browser suite, and nothing here can affect a page.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/live-site/**'
+      - '.github/workflows/live-site.yml'
+
+permissions:
+  contents: read
+
+# On main, a check that has started is left to finish, so a busy run of merges cannot keep putting the alarm off.
+concurrency:
+  group: live-site-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 60
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node .github/live-site/test.mjs
+      # Proves that GitHub's machines can read the site. It has no token, so it cannot open an issue.
+      - name: Read the real site once
+        run: node .github/live-site/check.mjs
+        env:
+          LIVE_WAIT_SECONDS: 600
+  published:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 60
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Wait until narajos.com serves this merge
+        run: node .github/live-site/check.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

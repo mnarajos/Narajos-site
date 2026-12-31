@@ -13,7 +13,7 @@ const cases=[
  {id:'alevel-paper3-essay',url:'/alevel/#lesson-p3w-eplan'},
  {id:'alevel-paper3-investigation',url:'/alevel/#lesson-p3e-stock'},
  {id:'human-f170',url:'/human-biology/#challenge/f170/a1',long:true},
- {id:'human-f172',url:'/human-biology/#challenge/f172/a1',long:true},
+ {id:'human-f172',url:'/human-biology/#challenge/f172/a2',long:true},
  {id:'human-f175',url:'/human-biology/#challenge/f175/a1',long:true},
  {id:'ks3-speed',url:'/ks3/lesson/?topic=journey-speed&guided=1&route=revise&task=2',long:true}
 ];
@@ -38,10 +38,20 @@ try{
   const back=holder.getByRole('button');
   const visibleWay=()=>page.evaluate(()=>{
    const seen=node=>{const r=node.getBoundingClientRect();return node.getClientRects().length>0&&r.top>=0&&r.bottom<=innerHeight;};
-   return [...document.querySelectorAll('main a[href],main button,.question-return button')].some(node=>/(return|back) to (your |the )?question/i.test(node.textContent)&&seen(node));
+   // Human Biology's own control says "Resume question set". The floating button hides while it is on screen,
+   // which happens at some scroll positions in shorter lessons.
+   return [...document.querySelectorAll('main a[href],main button,.question-return button')].some(node=>(node.matches('[data-hb-resume]')||/(return|back) to (your |the )?question/i.test(node.textContent))&&seen(node));
   });
   assert(await visibleWay(),label+': a way back is in view when the teaching opens');
   if(item.long){
+   // The place that used to fail at random: the course's own control is on screen, so the floating button is not.
+   const own=page.locator('main [data-hb-resume]:visible').first();
+   if(await own.count()){
+    await own.evaluate(node=>node.scrollIntoView({block:'center'}));
+    await page.waitForTimeout(150);
+    assert(await visibleWay(),label+': a way back is in view beside the course control');
+    assert(await holder.isHidden(),label+': one way back at a time');
+   }
    for(const part of [0.5,0.8]){
     await page.evaluate(part=>scrollTo(0,document.documentElement.scrollHeight*part),part);
     await page.waitForTimeout(150);

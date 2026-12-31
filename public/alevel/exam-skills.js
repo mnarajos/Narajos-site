@@ -327,11 +327,18 @@
 
   // These diagrams explain the current worked step. They are not mounted in
   // independent practice, and do not change progress or mastery state.
+  // A step that teaches an equation shows it as a card (/assets/alevel-equation-cards.js).
+  function stepText(family, index) {
+    return window.ALevelEquationCards?.step(family.id, index, family.model[index]) || [node("p", family.model[index])];
+  }
+
   function workedStepVisual(family, index) {
     const control = window.ALevelGeneControlFigures;
     const energy = window.ALevelEnergyMechanismFigures;
     // Step-by-step lessons name each step's figure; a step without one (such as
     // the opening check of earlier learning) shows none.
+    const keyIdea = index < 0;
+    const slot = keyIdea ? "key" : "step" + index;
     if (family.stepFigures) {
       const chosen = index < 0 ? family.keyFigure : family.stepFigures[index];
       if (chosen == null) return null;
@@ -345,7 +352,7 @@
         box.innerHTML = (registry ? window[registry]?.render(family.topics?.[0], fig, Number(figIndex))
           : window.ALevelGuidedFigures?.render(fig, Number(figIndex))) || "";
         // The key figure keeps any looping animations placed above that note group's still figure.
-        if (index < 0 && registry === "ALevelCatchupFigures" && box.firstElementChild)
+        if (index < 0 && ["ALevelCatchupFigures", "ALevelCompactCells"].includes(registry) && box.firstElementChild)
           box.insertAdjacentHTML("afterbegin", window.ALevelLessonAnimations?.render(family.topics?.[0], fig, Number(figIndex)) || "");
         // One figure per step; wide scrollable diagrams keep their own layout.
         [...box.querySelectorAll(":scope > figure")].slice(1).forEach(extra => extra.remove());
@@ -357,6 +364,8 @@
     if (family.figureFamily) {
       const box = node("div", null, "al-guided-visual");
       box.innerHTML = window.ALevelGuidedFigures?.render(family.figureFamily, index) || "";
+      // The Key idea and each step keep any looping animation placed above their still figure (lesson-animations.js).
+      if (box.firstElementChild) box.insertAdjacentHTML("afterbegin", window.ALevelLessonAnimations?.render(family.topics?.[0], family.catchup?.split("-")[1], slot) || "");
       // Keep step diagrams phone-sized on wide screens, like the other Topic 7 figures.
       const diagram = box.querySelector("svg");
       if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
@@ -519,7 +528,9 @@
       if (c.kind === "choice") {
         const field = node("fieldset");
         field.append(node("legend", "Choose one answer"));
-        c.options.forEach(([text], j) => {
+        // Shown in a fixed, mixed order; the value stays the option's place in the data.
+        NarajosOptionOrder.stable(c.options.map(option => option[0]), c.prompt).forEach(j => {
+          const text = c.options[j][0];
           const label = node("label", null, "al-choice");
           const input = node("input");
           input.type = "radio";
@@ -535,7 +546,9 @@
         if (saved.revealed && !saved.correct) window.ALevelCross.fill(c, saved);
         form.append(window.ALevelCross.square(c, saved, persist, done));
       } else {
-        const label = node("label", "Your answer" + (c.unit ? " (" + c.unit + ")" : ""));
+        const quantity = NarajosAssessment.quantityInfo(c.unit, c.prompt);
+        const label = node("label", "Your answer");
+        if (quantity.prefix) label.append(node("span", quantity.prefix));
         const input = node("input");
         input.type = "text";
         input.inputMode = "decimal";
@@ -544,7 +557,9 @@
         input.value = saved.response ?? "";
         input.disabled = done;
         label.append(input);
-        form.append(label);
+        if (quantity.unit) label.append(node("span", quantity.unit));
+        if (quantity.notation) label.append(node("span", quantity.notation));
+        form.append(label, node("p", quantity.hint, "al-number-hint"));
       }
       function retainStepDraft() {
         if (done) return;
@@ -697,7 +712,7 @@
         // A step with no teaching text (the check of earlier learning) is
         // introduced by its question card alone.
         panel.replaceChildren(...(family.model[index]
-          ? [node("h3", family.stepHeadings?.[index] || "", "al-step-heading"), node("p", family.model[index])] : []));
+          ? [node("h3", family.stepHeadings?.[index] || "", "al-step-heading"), ...stepText(family, index)] : []));
       } else {
         const steps = node("ol", null, "al-model-steps");
         family.model.forEach((text, i) => {
@@ -709,6 +724,7 @@
         });
         panel.replaceChildren(steps, node("p", (index + 1) + " of " + (last + 1), "al-task-count"));
       }
+      panel.hidden = !panel.textContent.trim();
       announcement.textContent = checks ? (family.stepHeadings?.[index] || "") + ". " + family.model[index]
         : "Step " + (index + 1) + " of " + (last + 1) + ". " + family.model[index];
       const relevantVisual = workedStepVisual(family, index);
@@ -739,11 +755,11 @@
       if (checks) art.replaceChildren(...(relevantVisual ? [relevantVisual] : stepGraph ? [stepGraph] : []));
       else art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
       art.hidden = checks ? !(relevantVisual || stepGraph) : false;
-      // A step-by-step lesson can show one photograph with the step it helps to explain.
+      // A step-by-step lesson can show a photograph (or a pair to compare) with the step it helps to explain.
       const stepPhoto = checks && family.stepPhotos?.[index];
       if (stepPhoto && window.ALevelLessonPhotos) {
         const photo = node("div", null, "al-guided-visual");
-        photo.innerHTML = window.ALevelLessonPhotos.figure(stepPhoto);
+        photo.innerHTML = [].concat(stepPhoto).map(name => window.ALevelLessonPhotos.figure(name)).join("");
         art.append(photo);
         art.hidden = false;
       }
@@ -806,7 +822,7 @@
       family.model.forEach((text, i) => {
         const section = node("section", null, "al-scroll-section");
         if (text) {
-          section.append(node("h3", family.stepHeadings?.[i] || "", "al-step-heading"), node("p", text));
+          section.append(node("h3", family.stepHeadings?.[i] || "", "al-step-heading"), ...stepText(family, i));
           const figure = workedStepVisual(family, i);
           if (figure) {
             const title = figure.querySelector(".kc-visual-heading");
@@ -2779,7 +2795,28 @@
     }).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
     offer();
   }
-  document.addEventListener("DOMContentLoaded", addQuestionSupport, { once: true });
+  // This file loads after the page itself (stage 3 in index.html), so the event may already have passed.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addQuestionSupport, { once: true });
+  else addQuestionSupport();
+
+  function modelEssays(essays) {
+    const section = node("section", null, "al-model-essays");
+    section.append(node("h2", "Model essays"), node("p", "Each one is written to just reach 24 out of 25. No examiner has marked them. Without its last paragraph, an essay like this could score 23 at most, which is still an excellent result."));
+    essays.forEach(essay => {
+      const box = node("details");
+      box.append(node("summary", essay.title));
+      essay.parts.forEach(([label, text]) => box.append(node("h3", label), node("p", text)));
+      const words = essay.parts.reduce((total, [, text]) => total + text.split(/\s+/).length, 0);
+      box.append(node("p", "About " + Math.round(words / 50) * 50 + " words. The headings are to help you read it. Do not write them in the exam. No introduction or conclusion is needed."));
+      section.append(box);
+    });
+    const why = node("p", "What makes it work: four different areas, a clear reason why each one matters, no significant errors, and one paragraph beyond the specification. ");
+    const guide = node("a", "AQA’s essay guidance");
+    guide.href = "https://www.aqa.org.uk/files/829c8012-6276-4ee2-a8f9-24fc2c18c720/7436cd47f318b57e8b9bf230da205ecc61916116.pdf";
+    why.append(guide);
+    section.append(why);
+    return section;
+  }
 
   window.ALevelExamSkills = {
     families,
@@ -2837,6 +2874,7 @@
         host.classList.add("al-paper-practice");
         host.append(breadcrumb(...(paper ? activity.back : parent || activity.back)), node("h1", family.title));
         journey(host, family, { paper: activity });
+        if (family.essays) host.append(modelEssays(family.essays));
         return;
       }
       if (!availableOnPaper(id, paper) || (!Object.hasOwn(families, id) && id !== "drawings" && id !== "plan-investigation")) {

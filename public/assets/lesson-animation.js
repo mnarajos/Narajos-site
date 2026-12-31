@@ -17,6 +17,20 @@
       caption: "A time-lapse of a pot of seedlings. The shoots change direction as they grow, which is a growth response to a directional stimulus.",
       description: "A pot of young seedlings with thin green stems and small leaves, filmed from the side against a white wall. In the sped-up video the shoots lean in one direction and then straighten, and the leaves lift, over about eleven seconds."
     },
+    "own-tardigrade-under-microscope": {
+      own: true, file: "/assets/own-photos/video-bank/own-tardigrade-under-microscope.mp4", poster: "/assets/own-photos/video-bank/own-tardigrade-under-microscope-poster.webp",
+      width: 720, height: 960,
+      title: "A tardigrade under a light microscope",
+      caption: "A living tardigrade, or water bear, seen through a light microscope. This tiny animal has short, stubby legs with claws. A light microscope can be used to watch living things move. The dark pointed line is not part of the animal.",
+      description: "A see-through animal with a rounded, plump body and short legs moves across a bright circle of light. Part of its body is yellow-green. It bends and turns over about eleven seconds, and goes in and out of focus."
+    },
+    "own-aphids-and-ants-on-stem": {
+      own: true, file: "/assets/own-photos/video-bank/own-aphids-and-ants-on-stem.mp4", poster: "/assets/own-photos/video-bank/own-aphids-and-ants-on-stem-poster.webp",
+      width: 720, height: 1280,
+      title: "Aphids feeding on a stem",
+      caption: "Aphids are small insects that push their mouthparts into phloem and feed on the sugary sap. The ants among them collect a sweet liquid that the aphids give out.",
+      description: "A plant stem densely covered in small dark aphids, with ants moving over them. The camera moves closer and then back."
+    },
     "own-thermal-imaging-camera": {
       own: true, file: "/assets/own-photos/video-bank/own-thermal-imaging-camera.mp4", poster: "/assets/own-photos/video-bank/own-thermal-imaging-camera-poster.webp",
       width: 720, height: 1280,
@@ -80,6 +94,13 @@
       caption: "A Slinky hangs from a balcony and is let go. At first the bottom stays almost where it is while the top part collapses towards it. The forces on the bottom are balanced: its weight acts down and the pull of the stretched coils above it acts up.",
       description: "A tall metal spring hangs down a brick wall from a balcony where a man stands. When he lets go, the top of the spring collapses downwards, and the bottom end stays almost where it was for the first few seconds."
     },
+    "own-car-slowing-with-speed-shown": {
+      own: true, file: "/assets/own-photos/video-bank/own-car-slowing-with-speed-shown.mp4", poster: "/assets/own-photos/video-bank/own-car-slowing-with-speed-shown-poster.webp",
+      width: 960, height: 540,
+      title: "A car slowing down",
+      caption: "The view from a car. The speed in the corner falls from about 50 mph to 30 mph (about 22 m/s to 13 m/s), so the car is decelerating.",
+      description: "A car drives along a country road between trees and hedges. The speed shown in the corner stays near 50 miles per hour, then falls to 44, 33 and 30 miles per hour. A white car passes in the other direction."
+    },
     "own-snowy-road-at-dusk": {
       own: true, file: "/assets/own-photos/video-bank/own-snowy-road-at-dusk.mp4", poster: "/assets/own-photos/video-bank/own-snowy-road-at-dusk-poster.webp",
       width: 720, height: 1280,
@@ -94,6 +115,13 @@
       caption: "A grey bin with a blue lid and a label that says recycle paper here. Sheets of paper have been put into it.",
       description: "A grey bin with a blue lid stands beside a desk. A label on the front says recycle paper here, and sheets of paper stick out of the slot in the lid."
     },
+    "own-view-across-upland-fields": {
+      own: true, file: "/assets/own-photos/video-bank/own-view-across-upland-fields.mp4", poster: "/assets/own-photos/video-bank/own-view-across-upland-fields-poster.webp",
+      width: 1280, height: 720,
+      title: "An ecosystem on a hillside",
+      caption: "The grasses, bracken and other living things here form a community. With the rocks, soil, water and weather around them, they make up an ecosystem.",
+      description: "The view turns slowly across a hillside of rough grass and brown bracken. Beyond it are green fields divided by walls, groups of trees, a few buildings and distant hills under a cloudy sky."
+    },
     "own-zip-wire-ride": {
       own: true, file: "/assets/own-photos/video-bank/own-zip-wire-ride.mp4", poster: "/assets/own-photos/video-bank/own-zip-wire-ride-poster.webp",
       width: 720, height: 1280,
@@ -104,9 +132,9 @@
     "own-rope-lift-and-swing-by-net": {
       own: true, file: "/assets/own-photos/video-bank/own-rope-lift-and-swing-by-net.mp4", poster: "/assets/own-photos/video-bank/own-rope-lift-and-swing-by-net-poster.webp",
       width: 720, height: 1280,
-      title: "A person lifted on a rope beside a rope net",
-      caption: "A person on a rope is lifted towards a rope net, then comes back down. While they rise, their gravitational potential store increases.",
-      description: "In a forest, a person hangs from a rope beside a large rope net with a yellow flag. They are lifted up to the height of the net, hang there for a moment, and then come back down towards the ground, moving up and down more than once."
+      title: "A person swinging on a rope into a net",
+      caption: "A person swings on a rope into a net. They slow down as they swing upwards, because energy is transferred from their kinetic store to their gravitational potential store. The net also helps to stop them.",
+      description: "In a forest, a person holds on to a long rope and swings away from the camera, upwards into a large rope net with a yellow flag. The net bulges as they reach it. They swing back down towards the camera and then forwards and upwards again, a little less high each time."
     },
     "own-fireworks-display": {
       own: true, sound: true, file: "/assets/own-photos/video-bank/own-fireworks-display.mp4", poster: "/assets/own-photos/video-bank/own-fireworks-display-poster.webp",
@@ -135,6 +163,12 @@
       title: "The underside of the water surface in a fish tank",
       caption: "Seen from the side through the glass, the underside of the water surface in a fish tank acts like a mirror and shows an upside-down reflection of the room. Light travelling in water reflects back from the surface at a shallow angle. This is total internal reflection.",
       description: "A tall fish tank with green plants, a mossy rock and small orange fish. Near the top of the picture, the underside of the water shows a reflection of the laboratory above it, upside down."
+    },
+    "collision-energy": {
+      width: 640, height: 650,
+      title: "Not every collision causes a reaction",
+      caption: "Particles with too little energy bounce apart. Particles with at least the activation energy move faster, collide and react, and a new bond joins them.",
+      description: "Two collisions, one above the other. In the top one, two slow particles meet and bounce apart. In the bottom one, two faster particles meet, there is a flash, and they stay together joined by a bond."
     },
     "diffusion-gas": {
       width: 800, height: 450,
@@ -256,6 +290,66 @@
       title: "Sodium ions through channel proteins",
       caption: "Each Na\u207a channel protein has a water-filled pore. Only sodium ions fit through it, one at a time, from the higher to the lower concentration. Glucose cannot enter. No ATP is needed.",
       description: "A phospholipid bilayer contains two sodium ion channel proteins, each with a narrow water-filled pore. The extracellular side on the left has a higher concentration of sodium ions than the intracellular side on the right. Sodium ions move randomly. When one reaches a free channel it passes through the pore, and only one ion is in a pore at a time. More ions cross from left to right than from right to left. Glucose molecules never enter a channel. A label shows the net movement of sodium ions. At the end the sodium ions are evenly spread and the label says equilibrium reached. The glucose is still all on the left."
+    },
+    "membrane-glucose-carrier": {
+      width: 640, height: 420,
+      title: "Facilitated diffusion of glucose through carrier proteins",
+      caption: "Glucose (g) binds to a specific binding site on the carrier protein. The protein then changes shape and releases the glucose on the other side of the membrane. The net movement of glucose is down its concentration gradient, from outside to inside the cell, until the concentrations are equal. Glucose then moves both ways at the same rate, so there is no net movement. No ATP is needed.",
+      description: "A cell-surface membrane contains two identical green glucose carrier proteins. Glucose molecules are purple hexagons marked g. At first there are twelve outside the cell, labelled high glucose concentration, and two inside the cell, labelled low glucose concentration. A glucose molecule enters a carrier that is open to the outside and fits into a binding site of the same shape; a label on the carrier says glucose binds. After a pause the label says carrier changes shape: the carrier closes to the outside and then opens to the inside. The label then says glucose released and the glucose moves into the cell. The empty carrier changes back. This repeats until there are seven glucose molecules on each side and both labels say equal glucose concentration. After that, one carrier moves a glucose molecule in while the other moves a different one out, so the concentrations stay equal. No glucose molecule crosses the membrane more than once and no ATP is shown."
+    },
+    "membrane-active-transport": {
+      width: 680, height: 420,
+      title: "Active transport of sodium ions through carrier proteins",
+      caption: "Sodium ions (Na⁺) are moved out of the cell, against their concentration gradient, by carrier proteins. A sodium ion binds to the carrier protein and ATP binds to its own binding site. ATP is hydrolysed to ADP and inorganic phosphate (Pᵢ), which releases energy. The carrier protein changes shape and releases the sodium ion outside the cell, where the concentration is already higher. Potassium ions are not shown.",
+      description: "A cell-surface membrane contains two identical green sodium ion carrier proteins. Sodium ions are teal circles marked Na⁺. There are seven inside the cell, labelled low Na⁺ concentration, and ten outside the cell, labelled high Na⁺ concentration. Orange ATP molecules drift through the cell. Labels on the carrier name each step in turn: Na⁺ binds; ATP binds, at a separate site facing into the cell; ATP hydrolysed, releases energy, as Pᵢ splits off and leaves ADP; carrier changes shape, closing to the inside and then opening to the outside; Na⁺ released. ADP leaves and the empty carrier changes back. The first cycle runs on its own, then both carriers work. By the end there are two sodium ions inside and fifteen outside, so the difference in concentration has become larger."
+    },
+    "membrane-sodium-potassium-pump": {
+      width: 760, height: 420,
+      title: "The sodium–potassium pump (Na⁺/K⁺ ATPase)",
+      caption: "For each ATP hydrolysed, the sodium–potassium pump moves 3 Na⁺ out of the cell and 2 K⁺ in. This is active transport, because both ions move against their concentration gradients. The pump creates these two gradients: more Na⁺ outside the cell and more K⁺ inside. Ions slowly diffuse back across the membrane, so the pump must keep working to maintain both gradients. The resting potential of an axon depends on them.",
+      description: "A cell-surface membrane contains one large green protein labelled Na⁺/K⁺ ATPase, sodium–potassium pump. Sodium ions are teal circles marked Na⁺ and potassium ions are pink circles marked K⁺. Inside the cell is labelled low Na⁺ concentration and high K⁺ concentration. Outside the cell is labelled high Na⁺ concentration and low K⁺ concentration. Labels on the pump name each step: 3 Na⁺ bind, from inside the cell; ATP binds; ATP hydrolysed, releases energy, as ADP leaves and Pᵢ stays attached to the pump; pump changes shape, closing to the inside and opening to the outside; 3 Na⁺ released outside the cell; 2 K⁺ bind, from outside the cell; Pᵢ released; pump changes back; 2 K⁺ released inside the cell. This happens twice. Sodium ions inside fall from eight to two, and potassium ions inside rise from ten to fourteen, so both concentration gradients become steeper."
+    },
+    "axon-resting-potential": {
+      width: 720, height: 674,
+      title: "How the resting potential is established and maintained",
+      caption: "First, watch the pump. Na⁺ becomes crowded outside the axon and K⁺ becomes crowded inside, but the membrane potential hardly changes. Next, watch the K⁺ channel, which is always open. K⁺ spreads out of the axon, so positive charge builds up outside and the inside is left negative. Last, watch both together. K⁺ keeps diffusing through its channel while the pump keeps the two gradients in place. The animation shows these one at a time, but in a real axon they happen together.",
+      description: "An axon membrane has the outside of the axon above it and the inside below it. A green sodium–potassium pump is on the left and a pink K⁺ channel, which is open throughout, is on the right. The membrane potential is written inside the axon, under the channel. The part that is not in use is blurred. At first the K⁺ channel is blurred. Sodium ions, teal circles, and potassium ions, pink circles, are spread evenly on both sides, and the membrane potential is 0 millivolts. The pump moves three sodium ions out, using ATP, which becomes ADP and Pᵢ, and then moves two potassium ions in. It does this three times. Most sodium ions are now outside and most potassium ions are inside, and labels say high Na⁺ outside and high K⁺ inside. The membrane potential has only reached about minus 3 millivolts. Next the pump is blurred and the K⁺ channel is sharp. Potassium ions diffuse out through the channel. Plus signs build up along the outside of the membrane and minus signs along the inside, and the membrane potential falls, quickly and then more slowly, to minus 70 millivolts. Some potassium ions move back in. The label changes from membrane potential to resting potential. Finally both proteins are sharp. The pump works again while potassium ions move through the channel, and the resting potential stays at minus 70 millivolts."
+    },
+    "axon-voltage-gated-channels": {
+      width: 720, height: 752,
+      title: "Voltage-gated sodium and potassium ion channels in an axon membrane",
+      caption: "Sodium ions diffusing along the inside of the axon make the membrane potential less negative. At the threshold, voltage-gated sodium ion channels open and sodium ions diffuse in. The threshold also triggers the voltage-gated potassium ion channels, but they open later (the hourglass shows the delay). Potassium ions then diffuse out and the sodium ion channels close. The animation stops when the potassium ion channels close.",
+      description: "The top half shows an axon membrane with the outside of the axon above it, labelled high Na⁺ concentration, and the inside below it, labelled high K⁺ concentration. A teal voltage-gated Na⁺ channel is on the left and a pink voltage-gated K⁺ channel is on the right. Each is drawn as two blocks with a narrow pore, closed by a long yellow gate lying across the top. The bottom half is a graph of membrane potential against time, which is drawn as the animation plays. At first both channels are closed and the graph is at the resting potential, minus 70 millivolts. Sodium ions then arrive from the left along the inside of the axon and spread past both channels, and the graph rises to the threshold, minus 55 millivolts. At the threshold the gate of the Na⁺ channel lifts, a label on the graph says Na⁺ channels open, and many sodium ions diffuse in through the pore and spread out inside the axon. A small hourglass beside the K⁺ channel turns over at the same moment. The graph rises to plus 40 millivolts. When the sand in the hourglass has run out, the Na⁺ channel closes and the K⁺ channel opens; labels on the graph say K⁺ channels open and Na⁺ channels close. Many potassium ions diffuse out and the graph falls to below minus 70 millivolts. The K⁺ channel then closes and the animation ends."
+    },
+    "axon-action-potential-propagation": {
+      width: 720, height: 752,
+      title: "An action potential moving along a non-myelinated axon",
+      caption: "When one voltage-gated sodium ion channel opens, sodium ions diffuse in and the inside becomes more positive, so more channels open: positive feedback. The longer view shows these sodium ions moving along the inside of the axon and depolarising the next section to the threshold. This axon has no myelin, so depolarisation happens along its whole length, and the action potential travels at about 1 metre per second. Only length is to scale: real channels are far smaller and much closer together.",
+      description: "The animation has two parts. In the first part, an axon membrane has the outside of the axon above it, labelled high Na⁺ concentration, and the inside below it. Three teal voltage-gated Na⁺ channels sit in the membrane, each closed by a long yellow gate. Below is a graph of membrane potential against time. Sodium ions arrive from the left along the inside of the axon and the graph rises slowly from the resting potential, minus 70 millivolts, to the threshold, minus 55 millivolts. The left channel then opens and sodium ions diffuse in through it. The middle channel opens next, and then the right channel. The graph gets steeper each time and reaches plus 40 millivolts. In the second part, the view changes to a long piece of axon with a membrane above and below a cream-coloured cytoplasm. A box at the left marks the size of the piece seen before. Sodium ions are small teal dots, crowded outside the axon and very few inside. Small closed channels are spaced along both membranes. The channels open in one section after another from left to right, and the open section is red. Sodium ions flow in there, stay inside the axon and are pushed along it, ahead of the open section. Behind it the channels close again. A timer runs from 0 to 6.7 milliseconds as the action potential reaches the right-hand end, and a scale bar shows 1 millimetre. Sodium ions are still more crowded outside the axon than inside at the end."
+    },
+    "axon-conduction-side-by-side": {
+      width: 720, height: 540,
+      title: "Conduction along a non-myelinated and a myelinated axon",
+      caption: "Red shows where the membrane is depolarised. When the action potential reaches the right-hand side, the view moves on to the next part of the axon. Watch how often each view moves on. Without myelin, every part of the membrane is depolarised in turn. With myelin, depolarisation happens only at the nodes of Ranvier, so the action potential travels further in the same time. The real difference in speed is much greater than shown. In a real myelinated axon, several nodes are depolarised at the same time.",
+      description: "Two axons are shown side by side, each with a membrane above and below a cream-coloured cytoplasm. The left one is labelled non-myelinated and the right one myelinated. Sodium ions are small teal dots, crowded outside both axons and few inside. The non-myelinated axon has small voltage-gated sodium ion channels all along both membranes. The myelinated axon has blue blocks of myelin along both membranes, with channels only in the gaps, the nodes of Ranvier; three nodes are in view. In the non-myelinated axon, a red band moves slowly and steadily from left to right as the channels open one after another. Sodium ions diffuse in where the band is and spread out inside. In the myelinated axon, a red band appears at the first node, then at the second, then at the third, and never under the myelin. Sodium ions diffuse in at each node and spread along inside the axon, some further and faster than others. Each time the action potential reaches the right-hand side, that view slides on to the next part of the axon. The myelinated view moves on six times while the non-myelinated view moves on once."
+    },
+    "axon-myelin-insulation": {
+      width: 720, height: 680,
+      title: "Why myelination increases the speed of conduction",
+      caption: "Red shows where the membrane is depolarised. In the non-myelinated axon, watch the wave of depolarisation pass through one section after another, along the whole length. In the myelinated axon, watch Na⁺ enter at one node and diffuse along inside the axon. Some reach the next node, which is then depolarised. Myelin is an electrical insulator, so the membrane under it is not depolarised, and conduction is faster. The real difference in speed is much greater than shown, and real channels are far smaller and closer together.",
+      description: "The animation has two scenes. Both show an axon membrane with the outside of the axon above it, labelled high Na⁺, and the inside below it. Sodium ions are teal dots, crowded outside and few inside. The first scene is titled non-myelinated axon. Sixteen voltage-gated sodium ion channels are spaced evenly along the membrane, with phospholipids between them, above a scale bar of 1 millimetre. The channels open one after another from left to right, sodium ions diffuse in, and a red area with the words wave of depolarisation moves along the membrane. Text says slow: one section at a time. The second scene is titled myelinated axon. A block labelled myelin: insulator covers the membrane between two nodes, which are 1 millimetre apart, and channels are found only at the nodes. Numbered text names three steps. One: sodium ions enter at a node, which is red. Two: sodium ions diffuse along inside the axon, some faster and further than others. Three: the next node is depolarised and turns red. The view then moves on to the next part of the axon and the same thing happens at each node in turn. The membrane under the myelin is never red. Text says fast: only at the nodes. Crossing 1 millimetre takes about half as long as in the first scene."
+    },
+    "synapse-calcium-channels": {
+      width: 720, height: 684,
+      title: "Voltage-gated calcium ion channels at a cholinergic synapse",
+      caption: "An action potential arrives and depolarises the presynaptic membrane. Voltage-gated calcium ion channels open and calcium ions diffuse into the synaptic knob. The calcium ions cause vesicles to fuse with the presynaptic membrane and release acetylcholine. Acetylcholine diffuses across the synaptic cleft and binds to receptors on the postsynaptic membrane.",
+      description: "A synaptic knob at the end of an axon sits above a synaptic cleft and a postsynaptic neurone with four green receptors. Inside the knob are four vesicles of acetylcholine, each holding blue molecules that move about at random; two of the vesicles are docked at the presynaptic membrane. Two teal voltage-gated Ca²⁺ channels sit in the presynaptic membrane, each closed by a long yellow gate on the cleft side. Calcium ions are small green diamonds: there are many in the cleft, labelled high Ca²⁺, and almost none in the knob, labelled low Ca²⁺ inside. A red band moves down the membrane of the axon and knob to show the action potential arriving. The gates swing open, the label says open, and many calcium ions flood into the knob through the two channels. Some reach the two docked vesicles. These vesicles then fuse with the presynaptic membrane and release their acetylcholine into the cleft, while the channels close. The acetylcholine molecules diffuse across the cleft and four of them bind to the receptors."
+    },
+    "membrane-cotransport-ileum": {
+      width: 800, height: 420,
+      title: "Co-transport of sodium ions and glucose in the ileum",
+      caption: "1. The Na\u207a/K\u207a ATPase uses ATP to actively transport sodium ions (Na\u207a) out of the cell into the blood, so the Na\u207a concentration inside the cell stays low. 2. Na\u207a moves from the lumen into the cell through the Na\u207a/glucose co-transporter, down its concentration gradient, and glucose (g) enters with it against its concentration gradient. 3. Glucose moves into the blood through the glucose carrier by facilitated diffusion. The blood is flowing, so it carries glucose away and the glucose concentration in the blood stays low. Potassium ions are not shown.",
+      description: "Three compartments are shown from left to right, each labelled inside the picture: the lumen of the ileum, the intracellular space of an epithelial cell and the blood, separated by two cell-surface membranes. Sodium ions are teal circles marked Na+ and glucose molecules are purple hexagons marked g. The lumen has many sodium ions and a few glucose molecules. Three green carrier proteins carry their number and name: 1 the sodium–potassium ATPase and 3 the glucose carrier in the membrane next to the blood, and 2 the sodium–glucose co-transporter in the membrane next to the lumen. The ATPase has a separate ATP binding site on its side facing the cell. Orange ATP rises from the bottom edge of the cell; pale ADP and Pᵢ, and any ATP not used, drift up and leave at the top edge. The blood flows upwards: sodium ions arrive from below, and sodium ions and glucose are carried away at the top, so there is always little glucose in the blood. Each step is first shown on its own, with the rest of the picture blurred, and then all three run together; the three compartment labels stay sharp throughout. Step 1, labelled active transport: a sodium ion from the cell binds to the ATPase, ATP binds at its binding site and is hydrolysed, and Pᵢ is seen splitting off to leave ADP, the protein changes shape and the sodium ion is released into the blood. A label says low sodium ion concentration in the cell. Step 2, labelled co-transport: a sodium ion and a glucose molecule bind to the co-transporter, one after the other and in either order; only when both are bound does the protein change shape, and both are released into the cell together. Step 3, labelled facilitated diffusion: a glucose molecule from the cell binds to the glucose carrier, which changes shape and releases it into the blood. No ATP is used in steps 2 and 3. By the end most of the glucose has left the lumen."
     },
     "osmosis-utube-ks5": {
       width: 800, height: 450,

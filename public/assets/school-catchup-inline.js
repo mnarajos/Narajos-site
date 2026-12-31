@@ -1,6 +1,8 @@
+import "./option-order.js";
 import { appendTransfer } from "./school-catchup-transfer.js";
 import { readCatchup, saveCatchup } from "./school-catchup-progress.js";
 import { removeRepeatedFigures } from "./figure-dedupe.js";
+import { hasEquation, lessonParagraphs } from "./gcse-equations.js";
 import { seniorHints } from "./school-catchup-senior-hints.js";
 
 // One-page layout for the Year 9, 10 and 11 lessons. Teaching and questions
@@ -71,12 +73,14 @@ function questionCard(step, hintText, number, label, lessonId, teachHeadingId) {
   }
   card.append(heading);
 
-  const options = step.options.map(option => ({label: option.label, feedback: option.feedback, correct: false}));
-  options.splice((number * 2 + 1) % (options.length + 1), 0, {label: step.answer, feedback: step.reasoning, correct: true});
+  // The correct option must not sit in a predictable place: a fixed, mixed order for each question.
+  const written = [{label: step.answer, feedback: step.reasoning, correct: true},
+    ...step.options.map(option => ({label: option.label, feedback: option.feedback, correct: false}))];
+  const options = globalThis.NarajosOptionOrder.stable(written.map(option => option.label), step.prompt).map(i => written[i]);
   const choices = element("ul", "", "ks3-choices");
   choices.setAttribute("role", "radiogroup");
   choices.setAttribute("aria-labelledby", heading.id);
-  options.forEach((option, index) => {
+  NarajosOptionOrder.order(options.map(o => o.label)).map(i => options[i]).forEach((option, index) => {
     const item = element("li");
     item.setAttribute("role", "none");
     const choice = element("button", option.label);
@@ -135,18 +139,30 @@ export function mountInlineJourney(host, model, lesson) {
   notesHeading.id ||= "lesson-notes-" + id;
   let lastTeachId = notesHeading.id;
   const cards = [];
+  // Triple-only parts are in the page for everyone and shown only in Triple (gcse-course-choice.css), so an
+  // answer is kept if the student switches course. They count towards finishing the lesson only in Triple.
+  const needed = () => cards.filter(card => window.NarajosGcseCourse?.isTriple() || !card.closest("[data-triple]"));
+  const coreSteps = steps.filter(step => !step.triple).length;
 
   steps.forEach((step, index) => {
+    const part = step.triple ? element("div", "", "triple-part") : null;
+    if (part) { part.dataset.triple = ""; add(part); }
+    const place = node => part ? part.append(node) : add(node);
     if (step.teach) {
       const teaching = element("section", "", "school-step-notes");
       const title = element("h3", step.teach[0]);
       title.id = `teach-${id}-${index + 1}`;
       lastTeachId = title.id;
-      teaching.append(title);
+      if (part && window.NarajosGcseCourse) {
+        const head = element("div", "", "triple-head");
+        head.append(title);
+        head.insertAdjacentHTML("beforeend", window.NarajosGcseCourse.tagMarkup());
+        teaching.append(head);
+      } else teaching.append(title);
       if (step.visual) teaching.append(step.visual());
-      teaching.append(keyedParagraph(step.teach[1]));
+      teaching.append(...(hasEquation(step.teach[1]) ? lessonParagraphs(step.teach[1]) : [keyedParagraph(step.teach[1])]));
       if (step.after) teaching.append(step.after());
-      add(teaching);
+      place(teaching);
     }
     if (step.worked && !(lesson.sectioned && step.hideWorkedInLearn)) add(workedExample(step.worked));
     // A "Do this first" prompt belongs to its own question, so inside a frame it moves into that question's card.
@@ -167,7 +183,7 @@ export function mountInlineJourney(host, model, lesson) {
       card.hidden = true;
       if (guide) card.querySelector(".ks3-question-label")?.after(guide);
       frame.append(card);
-    } else add(card);
+    } else place(card);
     cards.push(card);
   });
 
@@ -178,6 +194,8 @@ export function mountInlineJourney(host, model, lesson) {
     add(extra);
   }
 
+  if (coreSteps < steps.length) document.dispatchEvent(new Event("narajos:triple-content"));
+
   // A figure repeated in the notes and the worked example is shown once.
   removeRepeatedFigures(model);
 
@@ -186,10 +204,10 @@ export function mountInlineJourney(host, model, lesson) {
   try { saved = JSON.parse(sessionStorage.getItem(sessionKey) || "{}"); } catch (_) { /* answers still work in memory */ }
   const persist = () => {
     // Progress only moves forward: reopening a finished lesson keeps it finished.
-    const solved = cards.filter(card => card.dataset.solved === "true").length;
-    const done = Boolean(state.done) || solved === cards.length;
-    const step = done ? steps.length - 1 : Math.max(Number(state.step) || 0, solved);
-    Object.assign(state, {step: Math.min(step, steps.length - 1), done});
+    const counted = needed(), solved = counted.filter(card => card.dataset.solved === "true").length;
+    const done = Boolean(state.done) || solved === counted.length;
+    const step = done ? coreSteps - 1 : Math.max(Number(state.step) || 0, solved);
+    Object.assign(state, {step: Math.min(step, coreSteps - 1), done});
     saveCatchup(progressKey, state);
   };
   for (const card of document.querySelectorAll("[data-catchup-check]")) {

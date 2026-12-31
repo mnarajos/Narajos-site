@@ -7,13 +7,19 @@ import {join} from 'node:path';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 
-const files = ['public/alevel/index.html', ...readdirSync('public/alevel').filter((f) => f.endsWith('.js')).map((f) => 'public/alevel/' + f)];
+const files = ['public/alevel/index.html', ...readdirSync('public/alevel').filter((f) => f.endsWith('.js')).map((f) => 'public/alevel/' + f), ...readdirSync('public/alevel/questions').map((f) => 'public/alevel/questions/' + f)];
 const routes = new Set();
 for (const f of files) for (const m of readFileSync(f, 'utf8').matchAll(/catchup-[a-z0-9]+(?:-[a-z0-9]+)*/g)) routes.add(m[0]);
 assert(routes.size > 50, 'expected the catch-up routes to be found');
 
 const walk = (dir) => readdirSync(dir, {withFileTypes: true}).flatMap((e) => e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]);
 const pages = walk('public').filter((f) => f.endsWith('.html')).map((f) => f.slice('public'.length).replace(/index\.html$/, ''));
+
+// The course apps turn _ and ^ into <sub> and <sup> elements. Inside a marker that splits it, so the marker would stay on screen. Use words or ᵣ, ².
+for (const f of ['gcse', 'alevel'].flatMap(c => [`public/${c}/index.html`, `public/${c}/skill-steps.js`])) {
+  const split = readFileSync(f, 'utf8').match(/⟦[^⟧\n]*[_^][^⟧\n]*⟧/g) || [];
+  assert.deepEqual(split, [], `${f}: _ or ^ inside a fraction marker`);
+}
 
 // Text a person can see: scripts and styles are not text, and a marker inside script source is expected.
 const visibleTextSource = `(root) => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (!/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(n.parentNode.nodeName) && /[⟦⟧]/.test(n.nodeValue)) return true; } return false; }`;

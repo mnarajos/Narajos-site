@@ -30,12 +30,12 @@
   const mitochondrion = figure("cell-mito-protein-import", 300,
     "Nuclear DNA provides instructions via messenger RNA for proteins made by cytoplasmic ribosomes; many such proteins are imported into mitochondria. Mitochondrial DNA encodes some proteins, and mitochondria supply ATP.",
     "Follow instructions from nuclear DNA to a cytoplasmic ribosome and protein import. The mitochondrion also contains its own DNA; only a small fraction of its proteins are encoded there.");
-  const er = figure("cell-er-comparison", 320,
-    "Rough ER has ribosomes attached to its cytoplasmic surface and receives proteins. Smooth ER lacks attached ribosomes and makes many lipids. Human cytoplasmic ribosomes are 80S; typical bacterial ribosomes are 70S.",
-    "Compare the surfaces of rough and smooth ER. The S values describe sedimentation behaviour, not a simple measurement of size.");
-  const routing = figure("cell-protein-routing", 370,
-    "A protein made on rough ER is carried in a vesicle to the Golgi. The Golgi modifies and sorts proteins; one route goes toward a lysosome and another uses a secretory vesicle to release protein outside the cell.",
-    "Follow the rough ER to the Golgi, then compare the lysosomal and secretory routes. The drawing omits intermediate compartments and is not to scale.");
+  const er = figure("cell-er-comparison", 330,
+    "Rough ER is flattened sacs with ribosomes on the outer surface. Smooth ER is a network of tubes without ribosomes.",
+    "Rough ER has ribosomes on its surface and receives the proteins they make. Smooth ER has none and makes many lipids.");
+  const routing = figure("cell-protein-routing", 468,
+    "Ribosomes on the rough ER make protein, shown as red dots. A vesicle carries it to the Golgi, which modifies and sorts proteins. Some protein goes to a lysosome. Other protein goes into a secretory vesicle, which joins the cell surface membrane and releases it outside the cell. Red dots appear at every stage.",
+    "The red dots are protein. Follow them from the ribosomes to the Golgi, which modifies and sorts proteins. Some proteins go to a lysosome, such as its digestive enzymes. Others are released outside the cell. The drawing is simplified and not to scale.");
   const synthesis = figure("cell-nucleus-rer", 310,
     "Messenger RNA carrying instructions leaves the nucleus. A ribosome on the cytoplasmic surface of rough ER makes a polypeptide that enters the ER lumen and can fold.",
     "Follow the mRNA instructions to an attached ribosome, then the polypeptide into rough ER. The drawing is simplified.");

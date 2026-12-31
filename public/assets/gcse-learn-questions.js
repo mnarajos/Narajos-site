@@ -28,7 +28,7 @@ export const gcseLearnQuestions = {
   ...gcseLearnQuestionsP6
 };
 
-function toStep(entry, extra) {
+export function toStep(entry, extra) {
   const [prompt, answer, reasoning, ...wrong] = entry;
   return {prompt, answer, reasoning, options: wrong.map(([label, feedback]) => ({label, feedback})), ...extra};
 }

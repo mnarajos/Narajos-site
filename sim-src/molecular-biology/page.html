@@ -30,7 +30,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Narajos">
 <meta property="og:title" content="Gene expression and mutation simulation | A-level Biology">
-<meta property="og:description" content="Interactive A-level Biology models of gene mutations and the control of gene expression: frame shifts, epigenetics, transcription factors, oestrogen and RNA interference.">
+<meta property="og:description" content="Interactive A-level Biology models of gene mutations, the control of gene expression, and cancer: frame shifts, epigenetics, transcription factors, oestrogen, RNA interference, and tumour suppressor genes.">
 <meta property="og:url" content="https://narajos.com/teaching/simulations/gene-expression-mutation/">
 <meta property="og:image" content="https://narajos.com/assets/social/narajos-v1.png">
 <meta property="og:image:width" content="1200">
@@ -39,12 +39,12 @@
 <meta property="og:image:alt" content="Narajos logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gene expression and mutation simulation | A-level Biology">
-<meta name="twitter:description" content="Interactive A-level Biology models of gene mutations and the control of gene expression: frame shifts, epigenetics, transcription factors, oestrogen and RNA interference.">
+<meta name="twitter:description" content="Interactive A-level Biology models of gene mutations, the control of gene expression, and cancer: frame shifts, epigenetics, transcription factors, oestrogen, RNA interference, and tumour suppressor genes.">
 <meta name="twitter:image" content="https://narajos.com/assets/social/narajos-v1.png">
 <meta name="twitter:image:alt" content="Narajos logo">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="description" content="Interactive A-level Biology models of gene mutations and the control of gene expression: frame shifts, epigenetics, transcription factors, oestrogen and RNA interference.">
+<meta name="description" content="Interactive A-level Biology models of gene mutations, the control of gene expression, and cancer: frame shifts, epigenetics, transcription factors, oestrogen, RNA interference, and tumour suppressor genes.">
 <!--@@ end -->
 <style>
 :root{
@@ -65,11 +65,42 @@ h1{font-size:19px;margin:0 0 2px;letter-spacing:.2px}
 #mut{max-width:1000px}
 .mu-now{border-left:4px solid var(--accent);background:var(--panel2);padding:.45rem .7rem;border-radius:0 9px 9px 0;margin:.5rem 0;font-weight:700;line-height:1.45;max-width:62ch}
 .mu-now[hidden]{display:none}
+/* Cancer (AQA 3.8.2.3): a text panel like Gene mutations */
+#can[hidden]{display:none}
+#can .ca-who{color:var(--txt);font-size:14px}
+#can .ca-br{flex:0 0 100%;height:0}
+#can .mu-row{margin:1.1rem 0}
+#can button.act.ca-mut{border-radius:999px;border:2px dashed #ff9d95;background:transparent;color:#ffc9c4;padding:7px 16px}
+#can button.act.ca-mut[aria-pressed="true"]{border-style:solid;background:#ff9d95;color:#2a1210}
+.ca-h{font-size:15px;margin:2rem 0 .5rem}.ca-h .stepnum{display:block;margin-bottom:3px}
+#ca-model>.ca-h:first-of-type{margin-top:1rem}
+.ca-panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 14px;margin:.9rem 0}
+.ca-gene+.ca-gene{margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.ca-gene>b{display:block;font-size:14px;margin:0 0 .15rem}
+.ca-gene>p{font-size:13px;color:var(--dim);margin:0 0 .6rem;line-height:1.5;max-width:62ch}
+.ca-facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 12px;font-size:14px;line-height:1.4;margin:0}
+.ca-facts dt{color:var(--dim);font-weight:700;font-size:12.5px;align-self:center}
+.ca-facts dd{margin:0;font-weight:700}
+.ca-facts dd.bad{color:#ffb3ac}
+.ca-me{display:inline-flex;gap:3px;vertical-align:-2px;margin-right:.5rem}
+.ca-me i{width:11px;height:11px;border-radius:50%;border:1px dashed var(--dim)}
+.ca-me i.on{background:var(--accent);border:1px solid var(--accent)}
+.ca-cells{display:flex;flex-wrap:wrap;gap:4px;max-width:260px;margin:.6rem 0 0}
+.ca-cells i{width:20px;height:20px;border-radius:50%;border:2px solid var(--dim);background:var(--panel2)}
+.ca-cells.tumour i{border-color:#ff9d95}
+.ca-state{font-size:15px;font-weight:800;margin:0}
+.ca-state.bad{color:#ffb3ac}
+.ca-key{font-size:13px;color:var(--dim);margin:.7rem 0 0;line-height:1.6;max-width:62ch}
+.ca-tum{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px 14px;align-items:center}
+.ca-tum svg{width:92px;height:62px;display:block}
+.ca-tum b{display:block;font-size:14px;margin-bottom:.2rem}
+.ca-tum ul{margin:0;padding-left:1.1rem;font-size:14px;line-height:1.5}
+@media(min-width:1100px){#can{max-width:none}#ca-cols{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}#ca-side{position:sticky;top:10px}#ca-side .mu-task{margin-top:.3rem}}
 @media(min-width:1100px){#mut{max-width:none}#mu-cols{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}#mu-side{position:sticky;top:10px}#mu-side .mu-task{margin-top:.3rem}.mu-now{display:none}}
 .mu-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
 .mu-row>span.mu-lab{font-size:13px;font-weight:700;color:var(--dim)}
-#mut button.act{min-height:44px;font-size:14px}
-#mut button.act[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#12212b}
+#mut button.act,#can button.act{min-height:44px;font-size:14px}
+#mut button.act[aria-pressed="true"],#can button.act[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#12212b}
 #mut button.act:disabled{opacity:.45;cursor:not-allowed}
 .mu-h{font-size:15px;margin:.9rem 0 .15rem}.mu-h .stepnum{display:block;margin-bottom:1px}
 .mu-note{font-size:14px;color:var(--dim);margin:.1rem 0 .4rem;max-width:62ch;line-height:1.5}
@@ -97,6 +128,18 @@ button.mu-b:focus-visible{outline:3px solid #fff;outline-offset:1px}
 .mu-result{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:9px 0;font-size:1rem;line-height:1.55;max-width:70ch}
 .mu-result p{margin:.2rem 0}
 .mu-count{font-weight:700}
+.mu-pp{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 12px 12px;margin:14px 0 0}
+.mu-pp .mu-cap{margin:0 0 .5rem}
+.mu-pp-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 10px;align-items:center}
+.mu-pp-grid>b{font-size:12px;font-weight:700;color:var(--txt)}
+.mu-pp-row{display:flex;gap:2px;align-items:center;min-width:0}
+.mu-pb{flex:1 1 0;min-width:0;max-width:14px;height:14px;border-radius:50%;background:var(--dim)}
+.mu-pb.chg{background:var(--accent);border-radius:3px;box-shadow:0 0 0 2px #fff inset}
+.mu-pb.none{background:transparent;border:1px dashed var(--dim)}
+.mu-pb.gap{background:transparent}
+.mu-pp-key{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:12.5px;color:var(--dim);margin:.7rem 0 0;line-height:1.5}
+.mu-pp-key .mu-pb{display:inline-block;flex:none;width:12px;height:12px;vertical-align:-1px;margin-right:.35rem}
+@media(max-width:430px){.mu-pp-grid{grid-template-columns:minmax(0,1fr);gap:3px}.mu-pp-grid>b:not(:first-child){margin-top:6px}.mu-pb{height:11px}}
 .mu-task{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-top:.8rem;max-width:70ch}
 .mu-task h3.stepnum{margin:0 0 .35rem}
 .mu-task p,.mu-task li{font-size:1rem;line-height:1.55}
@@ -109,10 +152,24 @@ button.mu-b:focus-visible{outline:3px solid #fff;outline-offset:1px}
 .mu-fb.ok{border-left-color:#7ef2b0}
 .mu-fb.no{border-left-color:#ff9d95}
 .mu-fb:focus{outline:2px solid var(--accent);outline-offset:2px}
+/* Reteach: Check across the full width, then Hint and Reteach side by side */
+.rt-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.8rem 0}
+.rt-row .go{grid-column:1/-1}
+.rt-row .act{min-height:48px}
+.rt-row .act:only-child,.rt-row .rt-ans{grid-column:1/-1}
+.rt-row .rt-ans[hidden]{display:none}
+.rt-box{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin:.8rem 0;background:var(--panel2)}
+.rt-box:focus{outline:2px solid var(--accent);outline-offset:2px}
+.rt-box h4{margin:0 0 .6rem;font-size:1rem}
+.rt-box ol{margin:0 0 .8rem;padding:0;list-style:none}
+.rt-box li{position:relative;padding:.1rem 0 .1rem 1.6rem;margin:.55rem 0}
+.rt-box li+li::before{content:"↓";content:"↓"/"";position:absolute;left:.2rem;top:.1rem;color:var(--accent);font-weight:700}
+.rt-box .plain li::before,.rt-box li:first-child::before{content:"•";content:"•"/"";position:absolute;left:.35rem;color:var(--accent);font-weight:700}
+.rt-box p{margin:.6rem 0}
 .mu-code{columns:2 13rem;font-size:14px;line-height:1.7;margin:.4rem 0 0;padding:0;list-style:none}
 .mu-code b{display:inline-block;min-width:2.7em}
-#mut details>summary{cursor:pointer;font-weight:700;padding:.5em 0}
-#mut details>summary:focus-visible,.mu-task textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#mut details>summary,#can details>summary{cursor:pointer;font-weight:700;padding:.5em 0}
+#mut details>summary:focus-visible,#can details>summary:focus-visible,.mu-task textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #mut select.act{min-height:44px;font-size:14px}
 @media(max-width:430px){.mu-b{width:17px}.mu-strip{padding:8px 6px}.mu-line{gap:3px}.mu-t{padding:3px 1px 4px}.mu-legend{width:52px;font-size:10.5px}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -126,9 +183,13 @@ button.mu-b:focus-visible{outline:3px solid #fff;outline-offset:1px}
 @media(max-width:1080px){.main{grid-template-columns:1fr}}
 .stage{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px}
 canvas{width:100%;display:block;border-radius:9px}
+@media(max-width:600px){ #step-cue{min-height:3.3em} }   /* a longer instruction must not push the model down */
 .side{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 13px}
 .card h3{margin:0 0 8px;font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:var(--dim)}
+details.card summary{cursor:pointer;min-height:24px;color:var(--dim)}
+details.card summary h3{display:inline;margin:0}
+details.card[open] summary{margin-bottom:8px}
 .stepbar{background:var(--panel2);border:1px solid var(--line);border-radius:10px;
   padding:9px 12px;margin-block:9px}
 .stepnum{font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--accent);text-transform:uppercase}
@@ -192,6 +253,7 @@ ul.facts li{margin-bottom:5px}
 <!--@@ end -->
 
 <!--@@ gx -->
+  <p class="moved-note related-note">Also in Topic 8: <a href="/teaching/simulations/gene-technologies/">Gene technologies</a> (PCR, genetic fingerprinting, recombinant DNA, and DNA probes).</p>
   <section id="mut" aria-labelledby="mu-title" hidden>
     <h2 class="mu-h" id="mu-title">Gene mutations</h2>
     <p class="mu-note">A gene mutation is a change in the base sequence of DNA. This is part of a real gene, for a polypeptide of haemoglobin. A few triplets are shown at a time.</p>
@@ -215,6 +277,7 @@ ul.facts li{margin-bottom:5px}
       <p class="mu-cap" id="mu-after-h">After the mutation</p>
       <div class="mu-line" id="mu-after" role="group" aria-labelledby="mu-after-h"></div>
     </div>
+    <div class="mu-pp" id="mu-pp"></div>
     <div class="mu-result" id="mu-result" role="status" aria-live="polite"></div>
     <div class="mu-row"><button type="button" class="act" id="mu-reset">↺ Start again with the original gene</button></div>
     <details id="mu-allwrap"><summary>Show the whole gene (24 triplets)</summary>
@@ -224,6 +287,35 @@ ul.facts li{margin-bottom:5px}
     </div><div id="mu-side">
     <div class="mu-row" id="mu-areas" role="group" aria-label="Tasks"></div>
     <div class="mu-task" id="mu-task"></div>
+    </div></div>
+  </section>
+  <section id="can" aria-labelledby="ca-title" hidden>
+    <h2 class="mu-h" id="ca-title">Cancer</h2>
+    <p class="mu-note">Every normal cell has tumour suppressor genes and proto-oncogenes, which control cell division. In a cancer cell these genes have changed, so cell division is not controlled. Change them and see what happens.</p>
+    <div id="ca-cols"><div id="ca-model">
+    <p class="mu-now" id="ca-now" aria-hidden="true" hidden></p>
+
+    <h3 class="ca-h"><span class="stepnum">Step 1</span> Change a gene</h3>
+    <div class="mu-row" id="ca-tsg" role="group" aria-label="Tumour suppressor gene"></div>
+    <div class="mu-row" id="ca-onc" role="group" aria-label="Proto-oncogene"></div>
+    <div class="mu-row" id="ca-oest" role="group" aria-label="Oestrogen reaching a breast cell"></div>
+    <div class="ca-panel" id="ca-genes"></div>
+
+    <h3 class="ca-h"><span class="stepnum">Step 2</span> See the effect on cell division</h3>
+    <div class="ca-panel" id="ca-div"></div>
+    <div class="mu-result" id="ca-result" role="status" aria-live="polite"></div>
+    <div class="mu-row"><button type="button" class="act" id="ca-reset">↺ Start again</button></div>
+
+    <h3 class="ca-h"><span class="stepnum">Step 3</span> Compare two kinds of tumour</h3>
+    <div class="ca-panel"><div class="ca-tum">
+      <svg viewBox="0 0 92 62" role="img" aria-label="A benign tumour: the cells stay together in one group"><ellipse cx="46" cy="31" rx="30" ry="23" fill="none" stroke="#8fa8b8" stroke-width="2"/><g fill="#0e1c27" stroke="#8fa8b8" stroke-width="2"><circle cx="34" cy="24" r="7"/><circle cx="50" cy="21" r="7"/><circle cx="60" cy="33" r="7"/><circle cx="46" cy="36" r="7"/><circle cx="32" cy="39" r="7"/></g></svg>
+      <div><b>Benign tumour</b><ul><li>Its cells stay together.</li><li>It does not invade neighbouring tissues.</li><li>Its cells cannot spread to other parts of the body.</li></ul></div>
+      <svg viewBox="0 0 92 62" role="img" aria-label="A malignant tumour: some cells have broken away from the group"><g fill="#0e1c27" stroke="#ff9d95" stroke-width="2"><circle cx="30" cy="26" r="7"/><circle cx="45" cy="22" r="7"/><circle cx="42" cy="38" r="7"/><circle cx="27" cy="42" r="7"/><circle cx="57" cy="32" r="7"/><circle cx="74" cy="16" r="6"/><circle cx="82" cy="46" r="6"/><circle cx="64" cy="53" r="6"/></g></svg>
+      <div><b>Malignant tumour</b><ul><li>It invades neighbouring tissues.</li><li>Its cells can break away and spread to other parts of the body.</li><li>The cells that spread can form new tumours.</li></ul></div>
+    </div></div>
+    </div><div id="ca-side">
+    <div class="mu-row" id="ca-areas" role="group" aria-label="Tasks"></div>
+    <div class="mu-task" id="ca-task"></div>
     </div></div>
   </section>
 <!--@@ end -->
@@ -273,7 +365,7 @@ ul.facts li{margin-bottom:5px}
         </div>
         <div class="note" id="keynote">A–T pair with 2 hydrogen bonds; C–G with 3.</div>
       </div>
-      <div class="card"><h3 id="tally-label">Running totals</h3><div id="tally"></div></div>
+      <details class="card" id="tally-card"><summary><h3 id="tally-label">Running totals</h3></summary><div id="tally"></div></details>
       <div class="card"><h3>Key points</h3><ul class="facts" id="facts"></ul></div>
     </div>
   </div>
@@ -288,14 +380,52 @@ const cv=document.getElementById("cv"), ctx=cv.getContext("2d");
 const CW=940, CH=560; let DPR=1, VS=1, OX=0, OY=0;
 function size(){
   const w=cv.parentElement.clientWidth; DPR=window.devicePixelRatio||1;
-  const h=Math.round(w*CH/CW);
-  cv.style.height=h+"px"; cv.width=Math.round(w*DPR); cv.height=Math.round(h*DPR);
-  VS=w/CW; OX=0; OY=0;
+  // Phones: DNA replication is drawn turned a quarter turn, so the strands run down
+  // the screen and the whole molecule fits without sideways scrolling.
+  // Meselson-Stahl and translation are not turned: their parts are re-arranged instead (FLOW).
+  // Wide screens never reach either branch.
+  const D = w<560 ? (S.sub==="genex" ? GXDIM[S.gxView-1] : PDIM[S.sub]) : null;
+  PORT = !!D && !D.flow; FLOW = !!D && !!D.flow; if(D){ PW=D.w; PH=D.h; PTOP=D.top; PSHIFT=D.shift; }
+  LF = FLOW?1.3:1;
+  Object.assign(MS, FLOW?MS_TALL:MS_WIDE); Object.assign(MSP, FLOW?MSP_TALL:MSP_WIDE);
+  const LW = D?PW:CW, LH = D?PH:CH;
+  const h=Math.round(w*LH/LW);
+  // resizing a canvas clears and reallocates it, so only do it when the size really changes
+  const bw=Math.round(w*DPR), bh=Math.round(h*DPR);
+  if(cv.width!==bw||cv.height!==bh){ cv.style.height=h+"px"; cv.width=bw; cv.height=bh; }
+  VS=w/LW; OX=0; OY=0;
+  RP.dx = PORT?40:52;
+}
+let PORT=false, FLOW=false, LF=1;   // LF enlarges lettering in the re-arranged phone drawings
+// Portrait drawing size for each model that has one; (x,y) is drawn at (top-y, x+shift).
+const PDIM={ replication:{w:456,h:712,top:522,shift:-152},
+             transcription:{w:522,h:940,top:546,shift:-60},
+             splicing:{w:522,h:940,top:546,shift:-60},
+             meselson:{w:440,h:803,flow:true},
+             translation:{w:440,h:640,flow:true} };
+// Control of gene expression: each of its five views is re-arranged upright on phones.
+const GXDIM=[{w:520,h:1064,flow:true},{w:480,h:680,flow:true},{w:480,h:640,flow:true},{w:480,h:660,flow:true},{w:480,h:590,flow:true}];
+let PW=456, PH=712, PTOP=522, PSHIFT=-152;
+/* Draw upright at a point of the drawing, whichever way the canvas is turned. */
+function up(x,y,fn){ ctx.save(); ctx.translate(x,y); if(PORT) ctx.rotate(-Math.PI/2); fn(); ctx.restore(); }
+/* Draw in screen terms (portrait only): for captions that must read across. */
+function screenLines(sx,sy,text,col,fs,maxW){
+  ctx.save(); ctx.setTransform(DPR*VS,0,0,DPR*VS,0,0);
+  ctx.font="800 "+fs+"px system-ui"; ctx.fillStyle=col; ctx.textAlign="center"; ctx.textBaseline="middle";
+  const lines=[]; let line="";
+  for(const word of text.split(" ")){ const t=line?line+" "+word:word;
+    if(line&&ctx.measureText(t).width>maxW){ lines.push(line); line=word; } else line=t; }
+  lines.push(line);
+  lines.forEach((l,i)=>ctx.fillText(l,sx,sy+i*fs*1.25));
+  ctx.restore();
 }
 window.addEventListener("resize",size);
+/* Draw in plain drawing units, ignoring any quarter turn. */
+function flat(fn){ ctx.save(); ctx.setTransform(DPR*VS,0,0,DPR*VS,0,0); fn(); ctx.restore(); }
 function enter(){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,cv.width,cv.height);
-  const g=ctx.createLinearGradient(0,0,0,CH*VS); g.addColorStop(0,"#14252f"); g.addColorStop(1,"#0d1a24");
-  ctx.fillStyle=g; ctx.fillRect(0,0,cv.width,cv.height); ctx.scale(VS,VS); }
+  const g=ctx.createLinearGradient(0,0,0,(FLOW?PH:CH)*VS); g.addColorStop(0,"#14252f"); g.addColorStop(1,"#0d1a24");
+  ctx.fillStyle=g; ctx.fillRect(0,0,cv.width,cv.height); ctx.scale(VS,VS);
+  if(PORT){ ctx.translate(PTOP,PSHIFT); ctx.rotate(Math.PI/2); } }
 if(!CanvasRenderingContext2D.prototype.roundRect){
   CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
     if(w<2*r)r=w/2; if(h<2*r)r=h/2; this.beginPath();
@@ -328,9 +458,9 @@ function drawBase(x,y,h,letter,dir,alpha,rna,stalkTo){
   ctx.fillStyle=(rna?RBASE[letter]:BASE[letter])||"#7a8a96";
   ctx.strokeStyle="rgba(6,16,24,.55)"; ctx.lineWidth=1.2;
   ctx.beginPath(); ctx.roundRect(x-w/2,top,w,h,5); ctx.fill(); ctx.stroke();
-  ctx.fillStyle="#0b1620"; ctx.font="800 13px system-ui";
+  ctx.fillStyle="#0b1620"; ctx.font="800 "+(PORT?16:13)+"px system-ui";
   ctx.textAlign="center"; ctx.textBaseline="middle";
-  ctx.fillText(letter,x,top+h/2);
+  up(x,top+h/2,()=>ctx.fillText(letter,0,0));
   ctx.restore();
 }
 function drawHBonds(x,y0,y1,n,alpha){
@@ -357,12 +487,20 @@ function drawFreeNuc(x,y,letter,sc,alpha,rna){
   ctx.fillStyle=(rna?RBASE[letter]:BASE[letter])||"#7a8a96";
   ctx.beginPath(); ctx.roundRect(x+3*sc,y-9*sc,20*sc,18*sc,4*sc); ctx.fill(); ctx.stroke();
   ctx.fillStyle="#0b1620"; ctx.font="800 "+(11*sc)+"px system-ui";
-  ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(letter,x+13*sc,y);
+  ctx.textAlign="center"; ctx.textBaseline="middle"; up(x+13*sc,y,()=>ctx.fillText(letter,0,0));
   ctx.restore();
 }
 function enzyme(x,y,w,h,col,label,fs){
   // always fully opaque, whatever alpha the caller happened to leave set
   ctx.save(); ctx.globalAlpha=1; ctx.fillStyle=col; ctx.strokeStyle="#dbe7ef"; ctx.lineWidth=1.6;
+  if(PORT){ up(x,y,()=>{ const words=label.replace(/[\u2190\u2192]/g,"").trim().split(" ");
+      // turned a quarter turn, so a rightward arrow points down and a leftward one up
+      if(/\u2192/.test(label)) words[words.length-1]+=" \u2193";
+      if(/\u2190/.test(label)) words[words.length-1]+=" \u2191";
+      ctx.beginPath(); ctx.roundRect(-48,-22,96,44,11); ctx.fill(); ctx.stroke();
+      ctx.fillStyle="#0b1620"; ctx.font="800 13px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      words.forEach((word,i)=>ctx.fillText(word,0,(i-(words.length-1)/2)*15)); });
+    ctx.restore(); return; }
   ctx.beginPath(); ctx.roundRect(x-w/2,y-h/2,w,h,11); ctx.fill(); ctx.stroke();
   ctx.fillStyle="#0b1620"; ctx.font="800 "+(fs||11)+"px system-ui";
   ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(label,x,y); ctx.restore();
@@ -376,13 +514,14 @@ function pill(x,y,txt,col,fs){
   ctx.fillText(txt,x,y+0.5); ctx.restore();
 }
 function label(x,y,txt,col,fs,al){
-  ctx.save(); ctx.font="800 "+(fs||11.5)+"px system-ui";
+  ctx.save(); ctx.font="800 "+((fs||11.5)*LF)+"px system-ui";
   ctx.textAlign=al||"center"; ctx.textBaseline="middle"; ctx.fillStyle=col; ctx.fillText(txt,x,y); ctx.restore();
 }
 function title(t,s){
   ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle";
-  ctx.fillStyle="#e9f3fa"; ctx.font="800 19px system-ui"; ctx.fillText(t,470,32);
-  ctx.fillStyle="#8fa8b8"; ctx.font="700 12px system-ui"; ctx.fillText(s,470,54); ctx.restore();
+  const mid=FLOW?PW/2:470;
+  ctx.fillStyle="#e9f3fa"; ctx.font="800 "+(FLOW?21:19)+"px system-ui"; ctx.fillText(t,mid,32);
+  ctx.fillStyle="#8fa8b8"; ctx.font="700 "+(FLOW?14:12)+"px system-ui"; ctx.fillText(s,mid,54); ctx.restore();
 }
 function curl(x,y,age){
   ctx.save(); ctx.globalAlpha=Math.max(0,1-age); ctx.strokeStyle="#ffe14d"; ctx.lineWidth=2.2;
@@ -513,11 +652,12 @@ function drawOkazakiGaps(made,LS){
 function drawOkazakiExtras(open,made,st,LS){
   ctx.save();
   ctx.fillStyle="rgba(90,40,110,.5)"; ctx.strokeStyle="#c07ad8"; ctx.lineWidth=1.4;
-  ctx.beginPath(); ctx.roundRect(620,48,296,40,9); ctx.fill(); ctx.stroke();
+  if(!PORT){ ctx.beginPath(); ctx.roundRect(620,48,296,40,9); ctx.fill(); ctx.stroke(); }
   ctx.fillStyle="#e6c6f5"; ctx.font="800 10.5px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
-  ctx.fillText("BEYOND THE AQA SPECIFICATION",768,62);
+  if(!PORT) ctx.fillText("BEYOND THE AQA SPECIFICATION",768,62);
   ctx.font="600 9.5px system-ui"; ctx.fillStyle="#cbb0dd";
-  ctx.fillText("leading / lagging strands are not examinable on 7402",768,78);
+  if(!PORT) ctx.fillText("leading / lagging strands are not examinable on 7402",768,78);
+  else screenLines(PW/2,PH-9,"Beyond the AQA specification","#e6c6f5",15,PW-24);
   ctx.restore();
   if(made<=0.5) return;
   const sealedFrags=sealedFragsOf(LS);
@@ -525,14 +665,15 @@ function drawOkazakiExtras(open,made,st,LS){
   for(let j=1;j<=LS.frag;j++){ if(j<=sealedFrags) continue;
     const x=(RP.X(j*FRAG-1)+RP.X(j*FRAG))/2;
     enzyme(x,RP.yNewBotBB-42,74,24,"#3fae8f","DNA ligase",9.5); }
-  if(st<=3) label(470,532,"DNA polymerase works right \u2192 left on the lagging strand, then detaches and jumps back towards the fork","#e6c6f5",11.5);
+  if(st<=3&&!PORT) label(470,532,"DNA polymerase works right \u2192 left on the lagging strand, then detaches and jumps back towards the fork","#e6c6f5",11.5);
 }
 /* antiparallel ends, top to bottom on the left: 3′ 5′ 3′ 5′ (reversed on the right) */
+const bbEnd=()=>RP.bbX-5;
 function drawPrimes(ys, rights){
   const P=["3′","5′","3′","5′"];
   for(let i=0;i<4;i++){ if(ys[i]==null) continue;
-    label(190,ys[i],P[i],"#c3d4e0",11,"right");
-    if(rights[i]!=null) label(rights[i]+20,ys[i],P[i]==="3′"?"5′":"3′","#c3d4e0",11,"left"); }
+    up(PORT?bbEnd(0):190,ys[i],()=>label(0,0,P[i],"#c3d4e0",PORT?14:11,PORT?"center":"right"));
+    if(rights[i]!=null) up(rights[i]+(PORT?16:20),ys[i],()=>label(0,0,P[i]==="3′"?"5′":"3′","#c3d4e0",PORT?14:11,PORT?"center":"left")); }
 }
 function drawRP(){
   const R=rp(), st=R.step, f=Math.min(1,R.t/RSTEPS[st].d), t=rpElapsed();
@@ -546,17 +687,19 @@ function drawRP(){
   const wind = finished ? Math.max(0,(split-0.42)/0.58) : 0;   // winds only once the bases have gone
   const tw = st===0 ? 1 : (st===1 ? 1-ez(Math.min(1,f/0.42)) : 0);  // helicase unwinds first
   const intact = tw>0.02 || open<0.01;
-  title("DNA replication","Nucleus \u00b7 semi-conservative");
+  if(!PORT) title("DNA replication","Nucleus \u00b7 semi-conservative");
+  const END = PORT?738:905;              // right-hand end of the molecule
 
   // free nucleotides drifting about, in both pools
   const poolAl = finished ? Math.max(0,1-split*2.6) : 1;   // clear away as the helices reform
   if(poolAl>0.02){
-    const pools=[[276,RP.poolTop[0],632,RP.poolTop[1]],[300,RP.poolBot[0],836,RP.poolBot[1]]];
+    const pools=[[276,RP.poolTop[0],PORT?600:632,RP.poolTop[1]],[300,RP.poolBot[0],PORT?700:836,RP.poolBot[1]]];
     const letters="ATCGTAGC";
-    for(let k=0;k<5;k++){ const p=wander(k,t,pools[0],5); drawFreeNuc(p[0],p[1],letters[k],0.74,0.85*poolAl); }
-    for(let k=0;k<5;k++){ const p=wander(k,t,pools[1],5); drawFreeNuc(p[0],p[1],letters[7-k],0.74,0.85*poolAl); }
+    for(let k=0;k<5;k++){ const p=wander(k,t,pools[0],5); drawFreeNuc(p[0],p[1],letters[k],PORT?0.95:0.74,0.85*poolAl); }
+    for(let k=0;k<5;k++){ const p=wander(k,t,pools[1],5); drawFreeNuc(p[0],p[1],letters[7-k],PORT?0.95:0.74,0.85*poolAl); }
     ctx.save(); ctx.globalAlpha=poolAl;
-    label(126,92,"free DNA nucleotides","#7f97a8",10.5,"right"); ctx.restore(); }
+    if(PORT) screenLines(PW/2,PH-96,"loose shapes: free DNA nucleotides","#9fb4c4",15,PW-24);
+    else label(126,92,"free DNA nucleotides","#7f97a8",10.5,"right"); ctx.restore(); }
 
   // ---- a nucleotide arriving for each new base as the fork advances ----
   if(st===3){ const nx=Math.floor(made);
@@ -569,13 +712,13 @@ function drawRP(){
         drawFreeNuc(L(RP.X(nx)-54,RP.X(nx)-16,u), by2, comp(RP.bot[nx]), 0.82, bv); } } }
   // ---- parent backbones: intact on the right, opened on the left ----
   if(finished){                                    // two complete molecules, moving apart and rewinding
-    duplexPair(RP.bbX,905,RP.yTopBB-shift,RP.yNewTopBB-shift,OLD,NEW,wind);
-    duplexPair(RP.bbX,905,RP.yNewBotBB+shift,RP.yBotBB+shift,NEW,OLD,wind);
+    duplexPair(RP.bbX,END,RP.yTopBB-shift,RP.yNewTopBB-shift,OLD,NEW,wind);
+    duplexPair(RP.bbX,END,RP.yNewBotBB+shift,RP.yBotBB+shift,NEW,OLD,wind);
   } else if(intact){                                // still one molecule: a helix that unwinds
-    duplexPair(RP.bbX,905,RP.yDupTop,RP.yDupBot,OLD,OLD,tw);
+    duplexPair(RP.bbX,END,RP.yDupTop,RP.yDupBot,OLD,OLD,tw);
   } else {
-    drawBackbone([[RP.bbX,RP.yTopBB],[forkX-22,RP.yTopBB],[forkX,RP.yDupTop],[905,RP.yDupTop]],OLD);
-    drawBackbone([[RP.bbX,RP.yBotBB],[forkX-22,RP.yBotBB],[forkX,RP.yDupBot],[905,RP.yDupBot]],OLD);
+    drawBackbone([[RP.bbX,RP.yTopBB],[forkX-22,RP.yTopBB],[forkX,RP.yDupTop],[END,RP.yDupTop]],OLD);
+    drawBackbone([[RP.bbX,RP.yBotBB],[forkX-22,RP.yBotBB],[forkX,RP.yDupBot],[END,RP.yDupBot]],OLD);
   }
   // ---- new backbones, only where nucleotides have been joined ----
   const jN=Math.floor(Math.min(joined,RP.n));         // whole nucleotides only
@@ -636,19 +779,18 @@ function drawRP(){
       const yy=L(RP.yNewTopBase[0]-4,RP.yNewTopBase[0]-4,u)+bk*56;
       drawFreeNuc(L(x-168,x-16,u)+bk*136, yy, wrong, 0.9, a);
       if(a>0.02){ ctx.save(); ctx.globalAlpha=a;
-        label(250,220,"not complementary","#ff9d95",11);
-        label(250,233,"\u2014 it bounces off","#ff9d95",11); ctx.restore(); }
+        if(PORT) screenLines(PW/2,PH-66,"not complementary \u2014 it bounces off","#ff9d95",16,PW-24);
+        else { label(250,220,"not complementary","#ff9d95",11);
+        label(250,233,"\u2014 it bounces off","#ff9d95",11); } ctx.restore(); }
       if(f>0.22&&f<0.25) R.curls.push({x:x,y:RP.yNewTopBase[0]-6,age:0.4}); }
     else if(f<0.66){ const u=seg(f,0.40,0.99);                    // arrives, THEN binds at f = 0.66
       const cy1=L(RP.poolTop[1],RP.yNewTopBase[0]-4,u);
       drawFreeNuc(L(x-30,x-16,u), cy1, need, 0.9, Math.max(0,Math.min(1,(cy1-RP.yTopBase[1]-4)/12)));
-      if(f>0.58){ label(250,220,"complementary \u2014 hydrogen bonds form","#9fe8bd",11);
-        label(250,233,"but not yet joined to each other","#9fe8bd",11); } }
+      if(f>0.58){ complementaryNote(); } }
     else if(f<0.92){ const x2=RP.X(1), u=seg(f,0.68,0.99);        // and again for the next base
       const cy2=L(RP.poolTop[1],RP.yNewTopBase[0]-4,u);
       drawFreeNuc(L(x2-30,x2-16,u), cy2, comp(RP.top[1]), 0.9, Math.max(0,Math.min(1,(cy2-RP.yTopBase[1]-4)/12)));
-      label(250,220,"complementary \u2014 hydrogen bonds form","#9fe8bd",11);
-      label(250,233,"but not yet joined to each other","#9fe8bd",11); } }
+      complementaryNote(); } }
 
   if(useOka) drawOkazakiGaps(made,LS);      // under the enzymes
   // ---- enzymes ----
@@ -656,7 +798,8 @@ function drawRP(){
     enzyme(forkX+4,my,90,36,"#3fae8f","");
     ctx.save();ctx.fillStyle="#0b1620";ctx.font="800 10.5px system-ui";
     ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.fillText("DNA",forkX+4,my-8); ctx.fillText("helicase",forkX+4,my+7); ctx.restore(); }
+    if(PORT) ctx.font="800 14px system-ui";
+    up(forkX+4,my,()=>{ ctx.fillText("DNA",0,-8); ctx.fillText("helicase",0,8); }); ctx.restore(); }
   if(st===3){ const px=RP.X(Math.max(0,jN-1))+18;           // sits on the base it has just joined
     enzyme(px,RP.yNewTopBB+2,104,30,"#c07ad8","DNA polymerase \u2192",10);
     if(!S.okazaki) enzyme(px,RP.yNewBotBB-2,96,30,"#c07ad8","DNA polymerase",10);
@@ -668,7 +811,8 @@ function drawRP(){
         ctx.save(); ctx.strokeStyle="#c07ad8"; ctx.lineWidth=2; ctx.setLineDash([5,5]);
         ctx.beginPath(); ctx.moveTo(RP.X(LS.start),RP.yNewBotBB-46); ctx.lineTo(RP.X(nxtEnd),RP.yNewBotBB-46);
         ctx.stroke(); ctx.setLineDash([]); ctx.restore();
-        label((RP.X(LS.start)+RP.X(nxtEnd))/2,RP.yNewBotBB-60,"detaches, jumps back","#e6c6f5",10);
+        if(PORT) screenLines(PW/2,PH-66,"DNA polymerase detaches and jumps back","#e6c6f5",15,PW-24);
+        else label((RP.X(LS.start)+RP.X(nxtEnd))/2,RP.yNewBotBB-60,"detaches, jumps back","#e6c6f5",10);
       } else {
         const lx=RP.X(LS.end)-Math.min(LS.s,FRAG-1)*RP.dx;
         enzyme(lx,RP.yNewBotBB-2,104,30,"#c07ad8","\u2190 DNA polymerase",10);
@@ -683,24 +827,33 @@ function drawRP(){
   if(S.okazaki) drawOkazakiExtras(open,made,st,LS);
   // ---- labels ----
   const lblX = S.okazaki?168:200;
-  label(lblX,finished?RP.yTopBB-shift:RP.yTopBB,"original strand",OLD,11,"right");
-  label(lblX,finished?RP.yBotBB+shift:RP.yBotBB,"original strand",OLD,11,"right");
-  if(joined>0.5){ label(lblX,finished?RP.yNewTopBB-shift:RP.yNewTopBB,S.okazaki?"leading strand":"new strand",NEW,11,"right");
-    label(lblX,finished?RP.yNewBotBB+shift:RP.yNewBotBB,S.okazaki?"lagging strand":"new strand",NEW,11,"right"); }
+  const name=(y,txt,col)=>{ if(!PORT){ label(lblX,y,txt,col,11,"right"); return; }
+    const words=txt.split(" ");
+    up(179,Math.min(y,488),()=>words.forEach((word,i)=>label(0,(i-(words.length-1)/2)*15,word,col,14))); };
+  name(finished?RP.yTopBB-shift:RP.yTopBB,"original strand",OLD);
+  name(finished?RP.yBotBB+shift:RP.yBotBB,"original strand",OLD);
+  if(joined>0.5){ name(finished?RP.yNewTopBB-shift:RP.yNewTopBB,S.okazaki?"leading strand":"new strand",NEW);
+    name(finished?RP.yNewBotBB+shift:RP.yNewBotBB,S.okazaki?"lagging strand":"new strand",NEW); }
   if(S.okazaki){ const nx = joined>0.5 ? RP.X(Math.min(joined,RP.n)-1)+14 : null;
     drawPrimes(
       finished ? [RP.yTopBB-shift,RP.yNewTopBB-shift,RP.yNewBotBB+shift,RP.yBotBB+shift]
                : [RP.yTopBB, joined>0.5?RP.yNewTopBB:null, joined>0.5?RP.yNewBotBB:null, RP.yBotBB],
-      finished ? [905,905,905,905] : [905,null,null,905]); }   // growing ends get no 3\u2032 label
-  if(st===4&&f>0.5) label(470,532,"the two molecules separate \u2014 one has become two","#ffd98a",12.5);
-  if(st>=5) label(470,532,"each molecule has ONE original strand and ONE new strand \u2014 semi-conservative","#ffd98a",12.5);
+      finished ? [END,END,END,END] : [END,null,null,END]); }   // growing ends get no 3\u2032 label
+  const caption=txt=>{ if(PORT) screenLines(PW/2,PH-52,txt,"#ffd98a",16,PW-24); else label(470,532,txt,"#ffd98a",12.5); };
+  if(st===4&&f>0.5) caption("the two molecules separate \u2014 one has become two");
+  if(st>=5) caption("each molecule has ONE original strand and ONE new strand \u2014 semi-conservative");
 
   for(const c of R.curls) curl(c.x,c.y,c.age);
   ctx.save(); ctx.textAlign="left"; ctx.textBaseline="middle"; ctx.font="700 11px system-ui";
   ctx.fillStyle="#c3d4e0";
-  ctx.fillText("base pairs opened "+Math.floor(open)+"    nucleotides added "+(2*Math.floor(made))+
+  if(!PORT) ctx.fillText("base pairs opened "+Math.floor(open)+"    nucleotides added "+(2*Math.floor(made))+
     "    joined into a strand "+(2*Math.floor(joined))+"    molecules completed "+Math.round(R.cum.bp/RP.n), 76, 550);
   ctx.restore();
+}
+function complementaryNote(){
+  const a="complementary \u2014 hydrogen bonds form", b="but not yet joined to each other";
+  if(PORT) screenLines(PW/2,PH-66,a+", "+b,"#9fe8bd",16,PW-24);
+  else { label(250,220,a,"#9fe8bd",11); label(250,233,b,"#9fe8bd",11); }
 }
 
 /* =======================================================================
@@ -745,7 +898,7 @@ function bracket(x0,x1,y,txt,col,dir){
   dir=dir||1;                                  // dir -1 puts the bracket above the strand
   ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=1.6; ctx.lineCap="round";
   ctx.beginPath(); ctx.moveTo(x0,y-6*dir); ctx.lineTo(x0,y); ctx.lineTo(x1,y); ctx.lineTo(x1,y-6*dir);
-  ctx.stroke(); ctx.restore(); label((x0+x1)/2,y+16*dir,txt,col,11);
+  ctx.stroke(); ctx.restore(); up((x0+x1)/2,y+16*dir,()=>label(0,0,txt,col,PORT?14:11));
 }
 function drawTR(){
   const R=tr(), A=TS(), st=R.step, ph=A[st].p, f=Math.min(1,R.t/A[st].d), t=trElapsed();
@@ -755,15 +908,16 @@ function drawTR(){
   const done=!growing;
   const rew = finish ? ez(f) : (done?1:0);
   const wind = Math.max(0,(rew-0.42)/0.58);
-  if(!S.bare) title("Transcription","Nucleus \u00b7 DNA \u2192 pre-mRNA");
+  if(!S.bare&&!PORT) title("Transcription","Nucleus \u00b7 DNA \u2192 pre-mRNA");
 
   // free RNA nucleotides, cleared away once transcription has finished
   const poolAl = done ? Math.max(0,1-rew*1.8) : 1;
   if(poolAl>0.02){ const letters="AUCGUACG";
     for(let k=0;k<5;k++){ const q=wander(k,t,[286,TR.poolY[0],664,TR.poolY[1]],5);
-      drawFreeNuc(q[0],q[1],letters[k],0.70,0.85*poolAl,true); }
+      drawFreeNuc(q[0],q[1],letters[k],PORT?0.95:0.70,0.85*poolAl,true); }
     ctx.save(); ctx.globalAlpha=poolAl;
-    if(!S.bare) label(TR.lblX,92,"free RNA nucleotides","#7f97a8",10.5,"right"); ctx.restore(); }
+    if(!S.bare){ if(PORT) screenLines(PW/2,PH-58,"loose shapes: free RNA nucleotides","#9fb4c4",17,PW-24);
+      else label(TR.lblX,92,"free RNA nucleotides","#7f97a8",10.5,"right"); } ctx.restore(); }
 
   // ---- zones trailing the polymerase ----
   const run0 = Math.max(2,46*open+2);     // a long shoulder, so a base descends gently
@@ -810,12 +964,15 @@ function drawTR(){
     if(hbAl>0.02) drawHBonds(x,TR.yTmplBase[1],TR.yPairBase[0],hbonds(GENE.tmpl[i]),hbAl); }
 
   // ---- labels, in the margin to the left of the strands ----
-  if(!S.bare){ label(TR.lblX,TR.yTmplBB,"template strand","#a8cfe4",11,"right");
-    label(TR.lblX,TR.yPairBB,"coding strand","#8fa8b8",11,"right"); }
+  // strand names: beside each strand when wide, above it on two lines on phones
+  const name=(y,txt,col,fs)=>{ if(!PORT){ label(TR.lblX,y,txt,col,fs,"right"); return; }
+    const words=txt.split(" ");
+    up(84,y,()=>words.forEach((word,i)=>label(0,(i-(words.length-1)/2)*18,word,col,17))); };
+  if(!S.bare){ name(TR.yTmplBB,"template strand","#a8cfe4",11); name(TR.yPairBB,"coding strand","#8fa8b8",11); }
 
   // ---- RNA polymerase, in the bubble right beside the growing strand ----
   if(pol>-1&&growing&&pol<TR.n+2){ const px=TR.X(Math.max(0,Math.min(pol,TR.n-1)));
-    enzyme(px,TR.polY,138,32,"#c07ad8","RNA polymerase",11); }
+    enzyme(px-(PORT?16:0),TR.polY+(PORT?40:0),138,32,"#c07ad8","RNA polymerase",11); }
 
   // ---- the next RNA nucleotide arriving from the pool and base-pairing ----
   if(ph==="grow" && pol>=-0.5 && pol<TR.n-0.5){
@@ -844,18 +1001,19 @@ function drawTR(){
       drawBase(x,y-8,24,GENE.pre[i],-1,1,true,y);
       if(sep(i)) drawHBonds(x,TR.yTmplBase[1],y-32,hbonds(GENE.tmpl[i]));   // paired inside the bubble
     }
-    if((done||pol>=5.5)&&!S.bare) label(TR.lblX,TR.yTrailBB,"pre-mRNA",RNAC,11.5,"right");
+    if((done||pol>=5.5)&&!S.bare) name(TR.yTrailBB,"pre-mRNA",RNAC,11.5);
   }
   if(done&&!S.bare) for(const r of GENE.regions)
     bracket(TR.X(r.a)-11,TR.X(r.b)+11,TR.yBracket,r.ex?"exon":"intron",r.ex?"#9fe8bd":"#ff9d95");
 
 
-  if(finish&&f>0.5&&!S.bare) label(470,530,"the pre-mRNA is fully separate, and the DNA is a double helix again","#ffd98a",12);
+  if(finish&&f>0.5&&!S.bare) { const txt="the pre-mRNA is fully separate, and the DNA is a double helix again";
+    if(PORT) screenLines(PW/2,PH-42,txt,"#ffd98a",18,PW-24); else label(470,530,txt,"#ffd98a",12); }
 
   for(const c of R.curls) curl(c.x,c.y,c.age);
   ctx.save(); ctx.textAlign="left"; ctx.textBaseline="middle"; ctx.font="700 11px system-ui";
   ctx.fillStyle="#c3d4e0";
-  ctx.fillText("RNA nucleotides base-paired "+Math.max(0,Math.min(TR.n,Math.floor(pol)+1))+
+  if(!PORT) ctx.fillText("RNA nucleotides base-paired "+Math.max(0,Math.min(TR.n,Math.floor(pol)+1))+
     "    joined "+jN+"    pre-mRNA made "+R.cum.pre, 76, 550);
   ctx.restore();
 }
@@ -867,6 +1025,10 @@ const HEAVY="#a8703c", LIGHTN="#93c5fd";   // ¹⁵N brown, ¹⁴N pale blue
 const MS={ cols:[168,366,564], yGen:98, yMol:130, tubeTop:296, tubeBot:474, tubeW:62,
   yProp:496 };
 const MSP={ x:686, w:244, cx:808, yTop:160, yBot:414, off:7 };
+const MS_WIDE={...MS}, MSP_WIDE={...MSP};
+// phones: the three generations across, with the copying panel underneath
+const MS_TALL={ cols:[138,260,378], yGen:118, yMol:150, tubeTop:250, tubeBot:420, tubeW:62, yProp:444 };
+const MSP_TALL={ x:14, w:412, cx:220, yTop:567, yBot:717, off:7 };
 const MSTEPS=[
   {d:3.0,cue:"Find the isotope used in the original DNA.",t:"Bacteria are grown for many generations in a medium where the only nitrogen available is the isotope shown. Every base in their DNA is made using it, so both strands of every molecule contain it."},
   {d:3.0,cue:"Check which isotope the new strands will contain.",t:"The bacteria are moved to a medium containing only the other isotope. From now on, every NEW strand must be built from that one \u2014 the original strands cannot change."},
@@ -900,7 +1062,7 @@ function drawMSmol(x,yTop,pair,len){
   len=len||52;
   ctx.save(); ctx.lineCap="round"; ctx.lineWidth=5.5;
   for(let k=0;k<2;k++){ ctx.strokeStyle=msIso(pair[k]);
-    const xx=x+(k?7:-7);
+    const xx=x+(k?1:-1)*(FLOW?4.5:7);
     ctx.beginPath(); ctx.moveTo(xx,yTop); ctx.lineTo(xx,yTop+len); ctx.stroke(); }
   ctx.restore(); }
 function drawTube(cx,bands){
@@ -973,19 +1135,20 @@ function drawMS(){
   const gen=msGen(st,f), startHeavy=S.msHeavy;
   const first=startHeavy?"\u00b9\u2075N":"\u00b9\u2074N", second=startHeavy?"\u00b9\u2074N":"\u00b9\u2075N";
   title("The Meselson\u2013Stahl experiment","Evidence for semi-conservative replication");
-  label(470,72,"grown on "+first+"  \u2192  then moved to "+second,"#ffd98a",13);
-  label(38,MS.tubeTop+8,"less dense","#7f97a8",10,"left");
-  label(38,MS.tubeTop+22,"(lighter)","#7f97a8",10,"left");
-  label(38,MS.tubeBot-22,"more dense","#7f97a8",10,"left");
-  label(38,MS.tubeBot-8,"(heavier)","#7f97a8",10,"left");
+  label(FLOW?PW/2:470,FLOW?84:72,"grown on "+first+"  \u2192  then moved to "+second,"#ffd98a",13);
+  const dx=FLOW?8:38;
+  label(dx,MS.tubeTop+8,"less dense","#7f97a8",10,"left");
+  label(dx,MS.tubeTop+(FLOW?26:22),"(lighter)","#7f97a8",10,"left");
+  label(dx,MS.tubeBot-(FLOW?26:22),"more dense","#7f97a8",10,"left");
+  label(dx,MS.tubeBot-8,"(heavier)","#7f97a8",10,"left");
   ctx.save(); ctx.strokeStyle="#2c4454"; ctx.lineWidth=1.4;
-  ctx.beginPath(); ctx.moveTo(114,MS.tubeTop); ctx.lineTo(114,MS.tubeBot); ctx.stroke(); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(FLOW?100:114,MS.tubeTop); ctx.lineTo(FLOW?100:114,MS.tubeBot); ctx.stroke(); ctx.restore();
   drawHelixPanel(M.helix);
   for(let g=0;g<=2;g++){
     const cx=MS.cols[g], shown=g<=gen;
-    label(cx,MS.yGen,g===0?"before the move":"generation "+g,shown?"#dbe8f2":"#3d5262",12);
+    label(cx,MS.yGen,g===0?"before the move":"generation "+g,shown?"#dbe8f2":"#3d5262",FLOW?10.5:12);
     if(!shown){ ctx.save(); ctx.globalAlpha=0.18; drawTube(cx,[]); ctx.restore(); continue; }
-    const mols=msMolecules(g), sp=52, mx0=cx-(mols.length-1)*sp/2;
+    const mols=msMolecules(g), sp=FLOW?28:52, mx0=cx-(mols.length-1)*sp/2;
     for(let i=0;i<mols.length;i++) drawMSmol(mx0+i*sp, MS.yMol, mols[i]);
     label(cx,MS.yMol+70,mols.length+(mols.length===1?" molecule":" molecules"),"#8fa8b8",10.5);
     const hyb=g===0?0:2, pure=Math.pow(2,g)-hyb, tot=Math.pow(2,g);
@@ -996,10 +1159,13 @@ function drawMS(){
     drawTube(cx,bands);
     const txt = g===0 ? ("all "+first) : g===1 ? "all intermediate"
       : (hyb+" intermediate, "+pure+" "+second);
-    label(cx,MS.yProp,txt,"#c3d4e0",11.5);
+    if(FLOW) txt.split(", ").forEach((part,i)=>label(cx,MS.yProp+i*18,part,"#c3d4e0",10.5));
+    else label(cx,MS.yProp,txt,"#c3d4e0",11.5);
   }
-  if(st>=4) label(470,528,"even after two generations, only TWO molecules contain an original strand","#ffd98a",12.5);
-  else label(470,528,"\u00b9\u2075N strands are brown  \u00b7  \u00b9\u2074N strands are pale blue","#7f97a8",11.5);
+  const last=st>=4, note=last?"even after two generations, only TWO molecules contain an original strand"
+    : "\u00b9\u2075N strands are brown  \u00b7  \u00b9\u2074N strands are pale blue";
+  if(FLOW) screenLines(PW/2,492,note,last?"#ffd98a":"#9fb4c4",15,PW-24);
+  else label(470,528,note,last?"#ffd98a":"#7f97a8",last?12.5:11.5);
 }
 
 /* =======================================================================
@@ -1086,7 +1252,7 @@ function drawTRNA(x,yTop,yBot,anti,aa,col,alpha,bound,noAA,mono){
   if(!noAA){                                   // a tRNA that has handed its amino acid over carries none
     ctx.beginPath(); ctx.arc(x,yTop-18,13,0,6.29); ctx.fillStyle=col; ctx.fill();
     ctx.strokeStyle="rgba(6,16,24,.5)"; ctx.stroke();
-    ctx.fillStyle="#0b1620"; ctx.font="800 9px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillStyle="#0b1620"; ctx.font="800 "+(FLOW?11:9)+"px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
     ctx.fillText(aa,x,yTop-18); }
   if(mono){ ctx.fillStyle="#8a5f5c"; ctx.strokeStyle="rgba(6,16,24,.5)"; ctx.lineWidth=1.2;
     for(let k=0;k<3;k++){ ctx.beginPath();
@@ -1101,20 +1267,20 @@ function drawRibosome(cx){
   ctx.fill(); ctx.stroke();
   ctx.beginPath(); ctx.ellipse(cx,(TL.ySmallTop+TL.ySmallBot)/2,TL.smallRx,(TL.ySmallBot-TL.ySmallTop)/2,0,0,6.29);
   ctx.fill(); ctx.stroke();
-  ctx.fillStyle="#0e2a26"; ctx.font="800 10.5px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillStyle="#0e2a26"; ctx.font="800 "+10.5*LF+"px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
   ctx.fillText("ribosome",cx,TL.ySmallBot-13);
   ctx.restore();
 }
 /* Beyond the AQA specification: the directions everything runs in. */
 function drawDirections(pts,nDrawn,polP,released){
-  ctx.save();
+  if(!FLOW){ ctx.save();
   ctx.fillStyle="rgba(90,40,110,.5)"; ctx.strokeStyle="#c07ad8"; ctx.lineWidth=1.4;
   ctx.beginPath(); ctx.roundRect(618,506,300,40,9); ctx.fill(); ctx.stroke();
   ctx.fillStyle="#e6c6f5"; ctx.font="800 10.5px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
   ctx.fillText("BEYOND THE AQA SPECIFICATION",768,520);
   ctx.font="600 9.5px system-ui"; ctx.fillStyle="#cbb0dd";
   ctx.fillText("directions are not examinable on 7402",768,536);
-  ctx.restore();
+  ctx.restore(); }
   // the mRNA is read 5' to 3'
   label(TL.X(0)-24,443,"5\u2032","#c9b6f5",12,"right");
   label(TL.X(TL.n-1)+24,443,"3\u2032","#c9b6f5",12,"left");
@@ -1122,10 +1288,11 @@ function drawDirections(pts,nDrawn,polP,released){
   const ay=443, x0=TL.X(0)-10, x1=TL.X(TL.n-1)+10;      // clear of the small subunit
   ctx.beginPath(); ctx.moveTo(x0,ay); ctx.lineTo(x1,ay);
   ctx.moveTo(x1-9,ay-4); ctx.lineTo(x1,ay); ctx.lineTo(x1-9,ay+4); ctx.stroke(); ctx.restore();
-  label(470,522,"the ribosome reads the mRNA 5\u2032 \u2192 3\u2032","#c9b6f5",10.5);
+  if(!FLOW) label(470,522,"the ribosome reads the mRNA 5\u2032 \u2192 3\u2032","#c9b6f5",10.5);
   // the polypeptide starts at its N-terminus — shown once it is clear of the subunit
   if(nDrawn>0 && pts[0][0] < TL.cx(polP)-TL.largeRx-4){ const q=pts[0];
-    label(q[0]-17,q[1],"N-terminus   H\u2082N\u2013","#e6c6f5",10.5,"right");
+    if(FLOW) label(q[0]+18,q[1]-30,"N-terminus H\u2082N\u2013","#e6c6f5",10.5);
+    else label(q[0]-17,q[1],"N-terminus   H\u2082N\u2013","#e6c6f5",10.5,"right");
     if(released){ const e=pts[pts.length-1];          // the newest residue is the C-terminus
       const txt="\u2013COOH   C-terminus";
       ctx.save(); ctx.font="800 10.5px system-ui";
@@ -1140,7 +1307,7 @@ function drawTL(){
   const {p,chain,bond,slide,from,newestC,anchorC,pC,aC,arrive}=tlProgress(st,f);
   const pInt=Math.round(p), rcx=TL.cx(p), aaY=TL.yBodyTop-18;
   const pSiteAA=[TL.cx(newestC),aaY];
-  const rel = st===6 ? seg(f,0.52,1) : 0, relX=-rel*306, relY=-rel*32;   // floats clear, stays fully visible
+  const rel = st===6 ? seg(f,0.52,1) : 0, relX=-rel*(FLOW?34:306), relY=-rel*(FLOW?24:32);   // floats clear, stays fully visible
   const nAA=Math.max(0,Math.min(chain,TL.nc-1)), nDrawn=Math.max(0,nAA-1);
   // every residue shifts back one slot as a new one joins, so nothing jumps
   const gs=ez(slide);
@@ -1153,12 +1320,18 @@ function drawTL(){
   const noAAat = c => nAA>0 && (c===newestC || c===from);
   if(rel>0) for(const q of pts){ q[0]+=relX; q[1]+=relY; }         // the ribosome is centred on the codon in the P site
   title("Translation","Ribosome \u00b7 mRNA \u2192 polypeptide");
+  // Phones: show a window that travels with the ribosome, large enough to read.
+  // Sentences are collected and written underneath, where they can wrap.
+  const notes=[], say=(x,y,txt,col,fs,al)=>{ if(FLOW) notes.push([txt,col]); else label(x,y,txt,col,fs,al); };
+  const camX = FLOW ? PW*0.54-rcx : 0;
+  ctx.save(); ctx.translate(camX,0);
 
   // free tRNA drifting about
   const spare=[1,2,3,4];
-  for(let k=0;k<4;k++){ const q=wander(k,t,[280,TL.poolY[0],470,TL.poolY[1]],4);
+  for(let k=0;k<4;k++){ const q=wander(k,t,FLOW?[rcx-150,100,rcx+140,110]:[280,TL.poolY[0],470,TL.poolY[1]],4);
     const cd=TL.codon(spare[k%4]), a=CODE[cd];
-    drawTRNAsmall(q[0],q[1],anticodon(cd),a[0],a[1],0.85); }
+    if(FLOW){ ctx.save(); ctx.translate(q[0],q[1]); ctx.scale(1.35,1.35); drawTRNAsmall(0,0,anticodon(cd),a[0],a[1],0.85); ctx.restore(); }
+    else drawTRNAsmall(q[0],q[1],anticodon(cd),a[0],a[1],0.85); }
 
   // ---- mRNA (a short untranslated stretch either side so the ribosome sits on it) ----
   drawBackbone([[TL.X(0)-64,TL.yMrnaBB],[TL.X(TL.n-1)+30,TL.yMrnaBB]],RNAC,6);
@@ -1184,11 +1357,11 @@ function drawTL(){
       const yTop=L(TL.poolY[1]+40,TL.yBodyTop,u)-ex*66;
       drawTRNA(x, yTop, yTop+(TL.yAnti[0]-TL.yBodyTop), anticodon(wrong),
         CODE[wrong][0], CODE[wrong][1], Math.max(0,1-ex*1.3), false);
-      if(f>0.20&&f<0.32) label(rcx+TL.largeRx+18,300,"anticodon not complementary \u2014 it leaves again","#ff9d95",11,"left"); }
+      if(f>0.20&&f<0.32) say(rcx+TL.largeRx+18,300,"anticodon not complementary \u2014 it leaves again","#ff9d95",11,"left"); }
     else if(f<0.82){ const u=seg(f,0.52,0.80);
       drawTRNA(L(TL.cx(pC)-176,TL.cx(pC),u), L(TL.poolY[1]+40,TL.yBodyTop,u),
         L(TL.poolY[1]+66,TL.yAnti[0],u), anticodon(pc), CODE[pc][0], CODE[pc][1], 1, false);
-      if(f>0.72) label(rcx+TL.largeRx+18,300,"anticodon complementary \u2014 it binds","#9fe8bd",11,"left"); } }
+      if(f>0.72) say(rcx+TL.largeRx+18,300,"anticodon complementary \u2014 it binds","#9fe8bd",11,"left"); } }
   if(showP){ drawTRNA(TL.cx(pC),TL.yBodyTop,TL.yAnti[0],anticodon(pc),CODE[pc][0],CODE[pc][1],1,true,noAAat(pC));
     codonHBonds(pC); }
   if(showA && CODE[ac][0]!=="STOP"){
@@ -1203,8 +1376,8 @@ function drawTL(){
     const c0=TL.codon(0);
     drawTRNA(L(TL.cx(0),TL.cx(0)-140,u), L(TL.yBodyTop,TL.poolY[1]+40,u),
       L(TL.yAnti[0],TL.poolY[1]+66,u), anticodon(c0), CODE[c0][0], CODE[c0][1], Math.max(0,1-u*1.15), false, true);
-    if(u>0.25) label(924,TL.poolLbl+34,"the first tRNA leaves without its amino acid","#9fb8c9",10,"right");
-    label(rcx,TL.capY,"the ribosome moves one codon along","#ffd98a",11.5); }
+    if(u>0.25) say(924,TL.poolLbl+34,"the first tRNA leaves without its amino acid","#9fb8c9",10,"right");
+    say(rcx,TL.capY,"the ribosome moves one codon along","#ffd98a",11.5); }
 
   // ---- the polypeptide, forming INSIDE the large subunit and threading out ----
   if(nAA>0){
@@ -1216,24 +1389,35 @@ function drawTL(){
       ctx.fillStyle="#0b1620"; ctx.font="800 9px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
       ctx.fillText(a[0],q[0],q[1]); ctx.restore(); }
     if(nDrawn>0 && !S.dirs){ const lx=Math.max(80,pts[0][0]-18);
-      if(nAA>=3) label(Math.min(lx,rcx-TL.largeRx-8),pts[0][1]-4,"polypeptide","#c3d4e0",11,"right"); }
+      if(nAA>=3){ if(FLOW) label(pts[0][0]+24,pts[0][1]+32,"polypeptide","#c3d4e0",11);
+        else label(Math.min(lx,rcx-TL.largeRx-8),pts[0][1]-4,"polypeptide","#c3d4e0",11,"right"); } }
     if(rel>0) ctx.restore();
     if(S.dirs) drawDirections(pts,nDrawn,p,rel>0); }   // the instant it detaches
   else if(S.dirs) drawDirections([],0,p,false);
 
-  if(st===3&&f>0.52) label(rcx,TL.capY,"a peptide bond forms inside the ribosome","#ffd98a",11.5);
-  if(st===5) label(rcx,TL.capY,"the ribosome repeats the cycle as the chain grows","#c9b6f5",11);
+  if(st===3&&f>0.52) say(rcx,TL.capY,"a peptide bond forms inside the ribosome","#ffd98a",11.5);
+  if(st===5) say(rcx,TL.capY,"the ribosome repeats the cycle as the chain grows","#c9b6f5",11);
   if(st===6){ const sc=Math.min(TL.nc-1,pInt+1), u=seg(f,0.08,0.46);
     drawTRNA(L(TL.cx(sc)+230,TL.cx(sc),u), L(TL.poolY[1]+40,TL.yBodyTop,u),
       L(TL.poolY[1]+66,TL.yAnti[0],u), "   ", "", "#7f5350", 1, true, true, true);
-    label(470,TL.capY,"when the stop codon is reached, the polypeptide chain is released from the ribosome","#ffd98a",11.5); }
+    say(470,TL.capY,"when the stop codon is reached, the polypeptide chain is released from the ribosome","#ffd98a",11.5); }
 
   // drawn last so nothing can obscure them
-  label(924,90,"free tRNA, each carrying its amino acid","#7f97a8",10.5,"right");
-  label(TL.X(0)-74,TL.yMrnaBB,"mRNA",RNAC,11,"right");
+  if(!FLOW) label(924,90,"free tRNA, each carrying its amino acid","#7f97a8",10.5,"right");
+  if(FLOW){ if(TL.X(0)-70+camX>60) label(TL.X(0)-70,TL.yMrnaBB,"mRNA",RNAC,11,"right");
+    else label(8-camX,TL.yMrnaBB+24,"mRNA",RNAC,11,"left"); }
+  else label(TL.X(0)-74,TL.yMrnaBB,"mRNA",RNAC,11,"right");
   for(let c=0;c<TL.nc;c++){ const cd=TL.codon(c);
     label(TL.cx(c),TL.yCodon,cd,"#8fa8b8",10.5);
-    label(TL.cx(c),TL.yAAname,CODE[cd][0],CODE[cd][1],10.5); }
+    label(TL.cx(c),TL.yAAname+(FLOW?6:0),CODE[cd][0],CODE[cd][1],10.5); }
+  ctx.restore();
+  if(FLOW){
+    screenLines(PW/2,80,"free tRNA, each carrying its amino acid","#9fb4c4",14,PW-24);
+    let y=508; for(const [txt,col] of notes){ screenLines(PW/2,y,txt,col,15,PW-24); y+=40; }
+    screenLines(PW/2,PH-44,"codons read "+(Math.min(pInt+1,TL.nc-1))+" \u00b7 amino acids joined "+nAA+
+      " \u00b7 peptide bonds "+Math.max(0,nAA-1)+" \u00b7 polypeptides made "+T2.cum.poly,"#c3d4e0",14,PW-24);
+    if(S.dirs) screenLines(PW/2,PH-84,"Beyond the AQA specification: read 5\u2032 \u2192 3\u2032","#e6c6f5",14,PW-24);
+    return; }
   ctx.save(); ctx.textAlign="left"; ctx.textBaseline="middle"; ctx.font="700 11px system-ui";
   ctx.fillStyle="#c3d4e0";
   ctx.fillText("codons read "+(Math.min(pInt+1,TL.nc-1))+"    amino acids joined "+nAA+
@@ -1330,6 +1514,50 @@ function spProtect(g){
     ctx.fillText("ribosome",rx2,ry2); ctx.restore(); }
   if(g>0.72) label(470,yB+70,"the ends are protected, and a ribosome binds at the cap \u2014 so it lasts and can be translated","#9fe8bd",10.5);
 }
+/* ---- phone versions of the two "beyond the specification" panels ---- */
+function spBadgeTall(y){ screenLines(PW/2,y||24,"BEYOND THE AQA SPECIFICATION","#e6c6f5",15,PW-24); }
+function spProtectTall(g){
+  const mid=PW/2, x0=130, x1=380;
+  label(mid,150,"what the cap and tail are for","#e6c6f5",19);
+  const strand=(a,b,y)=>{ ctx.save(); ctx.strokeStyle=EXC; ctx.lineWidth=9; ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(a,y); ctx.lineTo(b,y); ctx.stroke(); ctx.restore(); };
+  const yA=280, ap=Math.min(1,g*1.6), eat=ap*60;
+  label(mid,yA-50,"no cap or tail","#c9b6f5",17);
+  strand(x0+eat,x1-eat,yA);
+  enzyme(L(x0-60,x0+eat-40,ap),yA,76,32,"#e0743f","enzyme",14);
+  enzyme(L(x1+60,x1-eat+40,ap),yA,76,32,"#e0743f","enzyme",14);
+  if(g>0.45) screenLines(mid,yA+68,"the ends are exposed \u2014 enzymes break the mRNA down quickly","#ff9d95",16,PW-40);
+  const yB=540, bo=g>0.42?ez(seg(g,0.42,0.72)):0;
+  label(mid,yB-80,"with cap and tail","#c9b6f5",17);
+  strand(x0-6,x1,yB);
+  ctx.save(); ctx.beginPath(); ctx.arc(x0-24,yB,13,0,6.29); ctx.fillStyle="#6ddcc4"; ctx.fill(); ctx.restore();
+  for(let k=0;k<4;k++) drawBase(x1+18+k*28,yB-8,24,"A",-1,1,true,yB);
+  enzyme(L(x0-80,x0-50,Math.min(1,g*2))-bo*20,yB+52,76,32,"#e0743f","enzyme",14);
+  enzyme(L(x1+110,x1+80,Math.min(1,g*2))+bo*20,yB+52,76,32,"#e0743f","enzyme",14);
+  if(bo>0.25){ ctx.save(); ctx.globalAlpha=Math.min(1,bo*2);
+    ctx.fillStyle="rgba(46,116,104,.93)"; ctx.strokeStyle="#6ddcc4"; ctx.lineWidth=1.8;
+    ctx.beginPath(); ctx.ellipse(L(mid,x0+10,bo),yB-36,48,24,0,0,6.29); ctx.fill(); ctx.stroke();
+    ctx.fillStyle="#eaf4f8"; ctx.font="800 14px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText("ribosome",L(mid,x0+10,bo),yB-36); ctx.restore(); }
+  if(g>0.72) screenLines(mid,yB+120,"the ends are protected, and a ribosome binds at the cap \u2014 so it lasts and can be translated","#9fe8bd",16,PW-40);
+}
+function spAltTall(u){
+  const mid=PW/2;
+  screenLines(mid,120,"the same pre-mRNA \u2014 four of the mRNAs it could give","#e6c6f5",18,PW-40);
+  SPALTS.forEach((r,i)=>{
+    const ry=230+i*120, on=Math.max(0,Math.min(1,u*4.4-i*0.85));
+    if(on<=0.02) return;
+    const w=110, gap=10, x=mid-(r.b.length*(w+gap)-gap)/2;
+    ctx.save(); ctx.globalAlpha=on;
+    label(mid,ry-34,r.t,"#c9b6f5",17);
+    r.b.forEach((bk,j)=>{ const ex=bk[0]==="E", bx=x+j*(w+gap);
+      ctx.fillStyle=ex?EXC:INC; ctx.beginPath(); ctx.roundRect(bx,ry-17,w,34,7); ctx.fill();
+      ctx.fillStyle="#0b1620"; ctx.font="800 15px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText((ex?"exon ":"intron ")+bk[1],bx+w/2,ry); });
+    label(mid,ry+36,"\u2192 a different polypeptide","#9fb8c9",14);
+    ctx.restore(); });
+  if(u>0.82) screenLines(mid,720,"exons are always joined in the order they occur \u2014 what changes is which ones are included","#e6c6f5",16,PW-40);
+}
 function spBadge(txt){
   ctx.save();
   ctx.fillStyle="rgba(90,40,110,.5)"; ctx.strokeStyle="#c07ad8"; ctx.lineWidth=1.4;
@@ -1351,17 +1579,19 @@ function spDrawStrand(y,q,alt,scale,lab){
   // backbone, coloured by region
   for(const g of segs){
     const off = -q.join*before(g.a)*TR.dx;
-    const up  = g.rem ? -(q.cut*36 + q.rel*76)*scale : 0;   // excised pieces drop away below
+    const drop = g.rem ? -(q.cut*36 + q.rel*76)*scale : 0;   // excised pieces drop away below
     const al  = g.rem ? Math.max(0,1-q.rel*1.3) : 1;
     if(al<0.02) continue;
     const col = q.lift>0.45 ? (g.rem?INC:EXC) : RNAC;
     ctx.save(); ctx.globalAlpha=al; ctx.strokeStyle=col; ctx.lineWidth=7; ctx.lineCap="round";
-    ctx.beginPath(); ctx.moveTo(TR.X(g.a)-13+off,y-up); ctx.lineTo(TR.X(g.b)+13+off,y-up); ctx.stroke(); ctx.restore();
-    for(let i=g.a;i<=g.b;i++) drawBase(TR.X(i)+off, y-up-8, 24, GENE.pre[i], -1, al, true, y-up);
+    ctx.beginPath(); ctx.moveTo(TR.X(g.a)-13+off,y-drop); ctx.lineTo(TR.X(g.b)+13+off,y-drop); ctx.stroke(); ctx.restore();
+    for(let i=g.a;i<=g.b;i++) drawBase(TR.X(i)+off, y-drop-8, 24, GENE.pre[i], -1, al, true, y-drop);
     if(q.lift>0.45 && (!g.rem||q.rel<0.9) && lab){
       const cx2=(TR.X(g.a)+TR.X(g.b))/2+off;
-      label(cx2, y-up+30, g.rem?"intron":"exon", g.rem?INC:"#c9b6f5", 10.5);
-      if(g.rem&&q.rel<0.5) label(cx2, y-up+44, "to be removed", INC, 9.5); }
+      if(PORT) up(cx2,y-drop+60,()=>{ label(0,0,g.rem?"intron":"exon",g.rem?"#aab4be":"#c9b6f5",17);
+        if(g.rem&&q.rel<0.5) label(0,19,"to be removed","#aab4be",13); });
+      else { label(cx2, y-drop+30, g.rem?"intron":"exon", g.rem?INC:"#c9b6f5", 10.5);
+      if(g.rem&&q.rel<0.5) label(cx2, y-drop+44, "to be removed", INC, 9.5); } }
   }
   // the cuts
   if(q.cut>0.02&&q.rel<0.15){ ctx.save(); ctx.strokeStyle="#ffd98a"; ctx.lineWidth=2.4;
@@ -1373,7 +1603,7 @@ function spDrawStrand(y,q,alt,scale,lab){
 function spAltOut(i){ return isIntron(i) || (i>=12&&i<=17); }   // exon 2 skipped as well
 function drawSP(){
   const R=sp(), A=spSteps(), st=R.step, ph=A[st].p, f=Math.min(1,R.t/A[st].d);
-  title("Post-transcriptional processing","Nucleus \u00b7 pre-mRNA \u2192 mRNA");
+  if(!PORT) title("Post-transcriptional processing","Nucleus \u00b7 pre-mRNA \u2192 mRNA");
   if(ph==="transcribe"){                        // hand over to the real transcription animation
     const TB=T_BASE, tot=TB.reduce((x,z)=>x+z.d,0); let t=f*tot;
     const R2=tr();
@@ -1381,11 +1611,16 @@ function drawSP(){
     S.bare=true; drawTR(); S.bare=false;
     return; }
   const q=spState(ph,f), y=L(TR.yTrailBB,SP.yUp,q.lift);
+  // phones: the two extra comparison panels replace the strand, in the same space
+  if(PORT&&(ph==="protect"||ph==="alt")){
+    flat(()=>{ PORT=false; if(ph==="protect") spProtectTall(q.prot); else spAltTall(q.alt); spBadgeTall(); PORT=true; }); return; }
   if(q.dnaAl>0.02){ ctx.save(); ctx.globalAlpha=q.dnaAl;
     duplexPair(TR.bbX,900,TR.yTmplBB,TR.yPairBB,"#a8cfe4",OLD,1); ctx.restore(); }
   spDrawStrand(y,q,false);
-  label(TR.lblX-(q.cap>0.02?62:0), y, q.join>0.6?"mRNA":"pre-mRNA", q.join>0.6?EXC:RNAC, 12, "right");
-  if(q.cut>0.05&&q.rel<0.2) label(470,146,"cut at both ends of each intron","#ffd98a",12);
+  if(PORT) up(TR.X(0)-8, y+78<PTOP-50 ? y+78 : y-88,()=>label(0,0,q.join>0.6?"mRNA":"pre-mRNA",q.join>0.6?EXC:RNAC,17));
+  else label(TR.lblX-(q.cap>0.02?62:0), y, q.join>0.6?"mRNA":"pre-mRNA", q.join>0.6?EXC:RNAC, 12, "right");
+  if(q.cut>0.05&&q.rel<0.2){ if(PORT) screenLines(PW/2,PH-66,"cut at both ends of each intron","#ffd98a",17,PW-24);
+    else label(470,146,"cut at both ends of each intron","#ffd98a",12); }
 
   if(q.cap>0.02){ const u=q.cap, kept=[...Array(TR.n).keys()].filter(i=>!isIntron(i));
     const lx=TR.X(kept[0])-13, rx=TR.X(kept[kept.length-1])+13-q.join*12*TR.dx;
@@ -1401,8 +1636,10 @@ function drawSP(){
       ctx.strokeStyle=EXC; ctx.lineWidth=6; ctx.lineCap="round";
       ctx.beginPath(); ctx.moveTo(rx-4,y); ctx.lineTo(rx+8+(nA-1)*TR.dx+10,y); ctx.stroke(); ctx.restore();
       for(let k=0;k<nA;k++) drawBase(rx+8+k*TR.dx, y-8, 24, "A", -1, Math.min(1,u*2), true, y); }
-    label(lx-38,y-36,"5\u2032 cap","#6ddcc4",10.5);
-    if(nA>2) label(rx+8+(nA-1)*TR.dx/2, y+62, "poly(A) tail \u2014 many adenine nucleotides", "#2c9159",10.5);
+    if(PORT){ up(lx-38,y-62,()=>label(0,0,"5\u2032 cap","#6ddcc4",15));
+      if(nA>2) screenLines(PW/2,PH-36,"poly(A) tail \u2014 many adenine nucleotides","#7fd6a2",16,PW-24); }
+    else { label(lx-38,y-36,"5\u2032 cap","#6ddcc4",10.5);
+    if(nA>2) label(rx+8+(nA-1)*TR.dx/2, y+62, "poly(A) tail \u2014 many adenine nucleotides", "#2c9159",10.5); }
   }
 
   if(q.prot>0.02) spProtect(q.prot);
@@ -1430,6 +1667,10 @@ function drawSP(){
   }
 
   const showCap=q.cap>0.02||q.prot>0.02, showAlt=q.alt>0.02;
+  if(PORT){ if(showCap||showAlt) flat(()=>spBadgeTall(PH-63));
+    screenLines(PW/2,PH-90,"introns removed "+(q.rel>=1?2:0)+" \u00b7 exons kept "+(q.join>0.6?3:0)+
+      " \u00b7 mRNA made "+R.cum.mrna,"#c3d4e0",15,PW-24);
+    return; }
   if(showCap||showAlt) spBadge(showCap&&showAlt ? "cap, tail, and alternative splicing are not on the AQA specification"
     : showCap ? "cap and tail are not on the AQA specification"
     : "alternative splicing is not on the AQA specification");
@@ -1528,7 +1769,7 @@ function gxFactor(cx,cy,active,recept,filled,site){
     else { ctx.moveTo(cx-14,b); ctx.lineTo(cx-14,b-15); ctx.lineTo(cx+14,b-15); ctx.lineTo(cx+14,b); }
     ctx.stroke(); }
   ctx.restore();
-  label(cx,cy,"transcription factor","#eaf4f8",10.5);
+  label(cx,cy,"transcription factor","#eaf4f8",FLOW?9:10.5);
   if(filled){ ctx.save(); ctx.beginPath(); ctx.arc(cx,cy-24,12,0,6.29);
     ctx.fillStyle="#f4a259"; ctx.fill(); ctx.strokeStyle="rgba(8,18,26,.5)"; ctx.lineWidth=1.2; ctx.stroke(); ctx.restore(); }
 }
@@ -1546,18 +1787,28 @@ function gxTag(x,y,txt,col,r){
   ctx.fillText(txt,x,y); ctx.restore();
 }
 function gxRate(v,txt){
-  const x0=690,w=150,y=74;
+  const x0=FLOW?PW/2-75:690,w=150,y=FLOW?98:74;
   ctx.save(); ctx.fillStyle="rgba(18,34,46,.9)"; ctx.strokeStyle="#3d5262"; ctx.lineWidth=1.4;
   ctx.beginPath(); ctx.roundRect(x0,y-9,w,18,6); ctx.fill(); ctx.stroke();
   ctx.fillStyle=v>0.5?"#7ef2b0":v>0.15?"#ffd98a":"#ff9d95";
   if(v>0.01){ ctx.beginPath(); ctx.roundRect(x0+2,y-7,(w-4)*v,14,5); ctx.fill(); }
   ctx.restore();
-  label(x0+w/2,y-22,"rate of transcription","#9fb8c9",10.5);
+  label(x0+w/2,y-22,S.gxView===5?"translation of the mRNA":"rate of transcription","#9fb8c9",10.5);   /* RNA interference acts after transcription */
   label(x0+w/2,y+22,txt,v>0.5?"#7ef2b0":"#ff9d95",10.5);
 }
+/* A line that wraps on phones; on wider screens it is a single label, as before. */
+function gxLine(x,y,txt,col,fs,maxW){
+  if(!FLOW){ label(x,y,txt,col,fs); return; }
+  ctx.save(); ctx.font="800 "+((fs||11.5)*LF)+"px system-ui";
+  const lines=[]; let line="";
+  for(const w of txt.split(" ").filter(Boolean)){ const t=line?line+" "+w:w;
+    if(line&&ctx.measureText(t).width>(maxW||PW-24)){ lines.push(line); line=w; } else line=t; }
+  lines.push(line); ctx.restore();
+  lines.forEach((t,i)=>label(x,y+i*(fs||11.5)*LF*1.3,t,col,fs));
+}
 /* two-line captions, in the clear band above the DNA */
-function gxNo(x,y,a,b){ label(x,y,a,"#ff9d95",11); label(x,y+15,b,"#ff9d95",11); }
-function gxYes(x,y,a,b){ label(x,y,a,"#7ef2b0",11); if(b) label(x,y+15,b,"#7ef2b0",11); }
+function gxNo(x,y,a,b){ label(x,y,a,"#ff9d95",11); label(x,y+(FLOW?18:15),b,"#ff9d95",11); }
+function gxYes(x,y,a,b){ label(x,y,a,"#7ef2b0",11); if(b) label(x,y+(FLOW?18:15),b,"#7ef2b0",11); }
 /* mRNA that grows one nucleotide at a time */
 function gxMRNA(x0,x1,y,g,n){
   const k=Math.floor(g*n); if(k<1) return;
@@ -1830,6 +2081,7 @@ function gxDrawOverview(st,f,t){
   const q=gx().sel;
   GXHIT=[];
   title("Where gene expression is controlled","Most body cells share the same genes");
+  ctx.save(); if(FLOW){ ctx.translate(-38,0); LF=1.15; }
   ctx.save();
   ctx.fillStyle="rgba(18,34,46,.45)"; ctx.strokeStyle="#5d7a8c"; ctx.lineWidth=2.4;
   ctx.beginPath(); ctx.roundRect(48,110,500,400,24); ctx.fill(); ctx.stroke();
@@ -1873,33 +2125,39 @@ function gxDrawOverview(st,f,t){
   for(const q2 of aa){ ctx.save(); ctx.beginPath(); ctx.arc(q2[0],q2[1],8,0,6.29);
     ctx.fillStyle="#7fb8e8"; ctx.fill(); ctx.strokeStyle="rgba(8,18,26,.5)"; ctx.lineWidth=1.2; ctx.stroke(); ctx.restore(); }
   gxHit("poly",428,282,492,362); label(458,272,"polypeptide","#7fb8e8",10.5);
-  gxPanel();
+  ctx.restore();
+  if(!FLOW){ gxPanel(); return; }
+  // the same panel, enlarged, under the cell
+  ctx.save(); LF=1; ctx.translate(PW/2,526); ctx.scale(1.38,1.38); ctx.translate(-(572+356/2),-118); gxPanel(); ctx.restore(); LF=1.3;
 }
 /* ---------- view 1: transcription factors ---------- */
 function gxDrawTF(st,f,t){
-  const railY=396, cx=380;
-  title("Transcriptional control \u2014 transcription factors","Nucleus \u00b7 AQA 3.8.2.2");
-  gxRail(railY,110,900); gxPromoter(cx,railY);
+  const M=FLOW, railY=396, cx=M?140:380, capX=M?PW/2:716, midX=M?PW/2:470;
+  const area=(a,b)=>M?b:a, rx=M?464:900, gx0=M?228:470, gx1=M?456:880;
+  title(M?"Transcription factors":"Transcriptional control \u2014 transcription factors",M?"Transcriptional control \u00b7 AQA 3.8.2.2":"Nucleus \u00b7 AQA 3.8.2.2");
+  if(M) gxRate(st>=4?1:0, st>=4?"switched on":"switched off");
+  ctx.save(); if(M) ctx.translate(0,50);
+  gxRail(railY,M?16:110,rx); gxPromoter(cx,railY);
   ctx.save(); ctx.strokeStyle="#9fb8c9"; ctx.lineWidth=1.5;
-  ctx.beginPath(); ctx.moveTo(470,railY+46); ctx.lineTo(470,railY+54); ctx.lineTo(880,railY+54); ctx.lineTo(880,railY+46);
+  ctx.beginPath(); ctx.moveTo(gx0,railY+46); ctx.lineTo(gx0,railY+54); ctx.lineTo(gx1,railY+54); ctx.lineTo(gx1,railY+46);
   ctx.stroke(); ctx.restore();
-  label(675,railY+68,"the gene","#9fb8c9",11);
+  label((gx0+gx1)/2,railY+68,"the gene","#9fb8c9",11);
   const restY=180, bindY=371;
   if(st===1){                                   // wrong shape: arrives, contacts, leaves again
     const inU=ez(Math.min(1,f/0.42)), out=f>0.62?ez(seg(f,0.62,1)):0;
-    const d=wander(3,t,[240,140,560,220],4);
-    const fx=L(L(d[0],cx,inU),cx+330,out), fy=L(L(d[1],bindY-2,inU),restY-60,out);
+    const d=wander(3,t,area([240,140,560,220],[90,150,390,220]),4);
+    const fx=L(L(d[0],cx,inU),cx+(M?250:330),out), fy=L(L(d[1],bindY-2,inU),restY-60,out);
     gxFactor(fx,fy,false,false,false,"#8fa8b8");
-    if(f>0.44&&f<0.72) gxNo(cx,242,"this promoter's base sequence is not","complementary to its binding site");
+    if(f>0.44&&f<0.72) gxNo(M?PW/2:cx,242,"this promoter's base sequence is not","complementary to its binding site");
   } else if(st===2){                            // right shape: arrives and binds on contact
     const inU=ez(Math.min(1,f/0.66));
-    const d=wander(1,t,[220,140,540,220],4);
+    const d=wander(1,t,area([220,140,540,220],[90,150,390,220]),4);
     gxFactor(L(d[0],cx,inU),L(d[1],bindY,inU),true,false,false,"#e0a021");
-    if(f>0.66) gxYes(cx,242,"complementary to this promoter","so it binds");
+    if(f>0.66) gxYes(M?PW/2:cx,242,"complementary to this promoter","so it binds");
   } else if(st>=3) gxFactor(cx,bindY,true,false,false,"#e0a021");
-  else { const d=wander(1,t,[220,140,540,220],4); gxFactor(d[0],d[1],true,false,false,"#e0a021"); }
-  label(120,124,"nucleoplasm","#7f97a8",11,"left");
-  if(st<=1) label(470,488,"transcription factors moving at random in the nucleoplasm","#7f97a8",10.5);
+  else { const d=wander(1,t,area([220,140,540,220],[90,150,390,220]),4); gxFactor(d[0],d[1],true,false,false,"#e0a021"); }
+  label(M?20:120,124,"nucleoplasm","#7f97a8",11,"left");
+  if(st<=1) gxLine(midX,488,"transcription factors moving at random in the nucleoplasm","#7f97a8",10.5);
   if(st>=3){                                   // down from the nucleoplasm, onto the factor, then the DNA
     const dock = st===3 ? ez(Math.min(1,f/0.52)) : 1;
     const sit  = st===3 ? ez(Math.max(0,seg(f,0.60,0.96))) : 1;
@@ -1907,60 +2165,68 @@ function gxDrawTF(st,f,t){
     enzyme(px,py,150,34,"#c07ad8","RNA polymerase",11);
     if(st===3){
       if(dock<0.92) label(px,112,"in from the nucleoplasm","#c9a6f0",11);
-      else if(sit<0.55) gxYes(716,250,"it binds to the transcription","factor, not to the DNA");
-      else gxYes(716,250,"and only then does it","settle onto the DNA"); }
+      else if(sit<0.55) gxYes(capX,250,"it binds to the transcription","factor, not to the DNA");
+      else gxYes(capX,250,"and only then does it","settle onto the DNA"); }
   }
-  if(st>=4) gxMRNA(cx+150,880,railY+92,st===4?f:1,12);
-  if(st>=5) label(470,516,"the gene is being expressed","#7ef2b0",12.5);
-  else if(st<=2) label(470,516,"the gene is switched off","#ff9d95",12.5);
-  gxRate(st>=4?1:0, st>=4?"switched on":"switched off");
+  if(st>=4) gxMRNA(M?110:cx+150,M?456:880,railY+92,st===4?f:1,12);
+  if(st>=5) label(midX,516,"the gene is being expressed","#7ef2b0",12.5);
+  else if(st<=2) label(midX,516,"the gene is switched off","#ff9d95",12.5);
+  ctx.restore();
+  if(!M) gxRate(st>=4?1:0, st>=4?"switched on":"switched off");   /* wide screens: drawn last, so it stays in front */
 }
 /* ---------- view 2: oestrogen ---------- */
 function gxDrawOest(st,f,t){
-  const memY=120, envY=322, railY=424, cx=380, tfx=252, tfy=228;
-  title("Transcriptional control \u2014 oestrogen","A steroid hormone \u00b7 AQA 3.8.2.2");
+  const M=FLOW, memY=120, envY=322, railY=424, cx=M?170:380, tfx=M?130:252, tfy=228;
+  const x1=M?464:640, side=M?352:716, roam=(a,b)=>M?b:a;
+  title(M?"Oestrogen":"Transcriptional control \u2014 oestrogen",M?"Transcriptional control \u00b7 AQA 3.8.2.2":"A steroid hormone \u00b7 AQA 3.8.2.2");
+  if(M) gxRate(st>=5?1:0, st>=5?"switched on":"switched off");
+  ctx.save(); if(M) ctx.translate(0,80);
   ctx.save();                                    // phospholipid bilayer, heads and tails
   for(const [yy,dir] of [[memY-13,-1],[memY+13,1]]){
-    for(let x=76;x<=640;x+=17){
+    for(let x=M?16:76;x<=x1;x+=17){
       ctx.strokeStyle="#5d7a8c"; ctx.lineWidth=1.4;
       ctx.beginPath(); ctx.moveTo(x-2,yy+dir*5); ctx.lineTo(x-3,yy+dir*15);
       ctx.moveTo(x+2,yy+dir*5); ctx.lineTo(x+3,yy+dir*15); ctx.stroke();
       ctx.beginPath(); ctx.arc(x,yy,5.5,0,6.29); ctx.fillStyle="#7fa8c9"; ctx.fill(); ctx.stroke(); } }
   ctx.strokeStyle="#3d5262"; ctx.lineWidth=3;
-  ctx.beginPath(); ctx.moveTo(76,envY); ctx.lineTo(cx-58,envY); ctx.moveTo(cx+58,envY); ctx.lineTo(904,envY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(M?16:76,envY); ctx.lineTo(cx-58,envY); ctx.moveTo(cx+58,envY); ctx.lineTo(M?464:904,envY); ctx.stroke();
   ctx.restore();
-  label(96,memY-30,"outside the cell","#7f97a8",11,"left");
-  label(96,memY+30,"cytoplasm","#7f97a8",11,"left");
-  label(cx+152,envY-14,"nuclear pore","#7f97a8",10.5);
-  label(96,envY+26,"nucleus","#7f97a8",11,"left");
-  gxRail(railY,110,900); gxPromoter(cx,railY);
+  label(M?20:96,memY-(M?40:30),"outside the cell","#7f97a8",11,"left");
+  label(M?20:96,memY+(M?40:30),"cytoplasm","#7f97a8",11,"left");
+  label(cx+(M?110:152),envY-14,"nuclear pore","#7f97a8",10.5);
+  label(M?20:96,envY+26,"nucleus","#7f97a8",11,"left");
+  gxRail(railY,M?16:110,M?464:900); gxPromoter(cx,railY);
   const complexY = st===4 ? L(tfy,railY-25,ez(f)) : st>=5 ? railY-25 : tfy;
   const complexX = st===4 ? L(tfx,cx,ez(f)) : st>=5 ? cx : tfx;
   if(st<=2){
     gxFactor(tfx,tfy,false,true,false);
     let ox,oy;
-    if(st===0){ const d=wander(2,t,[300,52,700,88],3); ox=d[0]; oy=d[1]; }
-    else if(st===1){ const u=ez(f); const d=wander(2,t,[300,52,700,88],3);
+    const above=roam([300,52,700,88],[220,52,440,88]);
+    if(st===0){ const d=wander(2,t,above,3); ox=d[0]; oy=d[1]; }
+    else if(st===1){ const u=ez(f); const d=wander(2,t,above,3);
       ox=L(d[0],tfx+120,u); oy=L(d[1],memY+72,u); }
-    else { const u=ez(Math.min(1,f/0.7)); const d=wander(2,t,[300,150,640,206],3);
+    else { const u=ez(Math.min(1,f/0.7)); const d=wander(2,t,roam([300,150,640,206],[250,150,440,206]),3);
       ox=L(L(d[0],tfx+120,0.001),tfx,u); oy=L(d[1],tfy-24,u); }
     gxOestrogen(ox,oy);
     if((oy<memY-32||oy>memY+32) && !(st===2&&f>0.32)) label(ox-22,oy,"oestrogen","#f4a259",11,"right");
-    if(st===1&&f>0.22){ label(660,memY+44,"NON-POLAR, so lipid-soluble","#f4a259",12.5,"left");
-      label(660,memY+66,"it passes straight between the fatty","#f4a259",11,"left");
-      label(660,memY+82,"acid tails by simple diffusion — no","#f4a259",11,"left");
-      label(660,memY+98,"carrier or channel protein is needed","#f4a259",11,"left"); }
-    if(st===2&&f>0.62){ gxYes(716,150,"a receptor site on a","transcription factor");
-      label(716,190,"only target cells have this receptor","#9fb8c9",10.5); }
+    if(st===1&&f>0.22){
+      if(M) gxLine(348,memY+92,"NON-POLAR, so lipid-soluble: it diffuses between the fatty acid tails, with no carrier or channel protein","#f4a259",11,240);
+      else { label(660,memY+44,"NON-POLAR, so lipid-soluble","#f4a259",12.5,"left");
+        label(660,memY+66,"it passes straight between the fatty","#f4a259",11,"left");
+        label(660,memY+82,"acid tails by simple diffusion — no","#f4a259",11,"left");
+        label(660,memY+98,"carrier or channel protein is needed","#f4a259",11,"left"); } }
+    if(st===2&&f>0.62){ gxYes(side,M?250:150,"a receptor site on a","transcription factor");
+      gxLine(side,M?290:190,"only target cells have this receptor","#9fb8c9",10.5,210); }
   } else {
     gxFactor(complexX,complexY,st>=3,true,true);
-    if(st===3&&f>0.4) gxYes(complexX+230,complexY-16,"the shape changes","DNA-binding site now active");
+    if(st===3&&f>0.4) gxYes(M?side:complexX+230,complexY-16,"the shape changes","DNA-binding site now active");
   }
   if(st>=5){ const dock=ez(Math.min(1,f/0.40)), sit=ez(Math.max(0,seg(f,0.44,0.68)));
     enzyme(cx+160,L(L(362,railY-25,dock),railY+11,sit),150,34,"#c07ad8","RNA polymerase",11);
-    gxMRNA(cx+160,884,railY+90,Math.max(0,seg(f,0.68,1)),12);
-    if(sit>0.9) label(716,236,"the complex stimulates RNA polymerase","#c9a6f0",11); }
-  gxRate(st>=5?1:0, st>=5?"switched on":"switched off");
+    gxMRNA(M?120:cx+160,M?456:884,railY+90,Math.max(0,seg(f,0.68,1)),12);
+    if(sit>0.9) gxLine(M?PW/2:716,236,"the complex stimulates RNA polymerase","#c9a6f0",11); }
+  ctx.restore();
+  if(!M) gxRate(st>=5?1:0, st>=5?"switched on":"switched off");   /* wide screens: drawn last, so it stays in front */
 }
 /* ---------- view 3: epigenetics ---------- */
 function gxMinus(P,gap,al){
@@ -1971,25 +2237,25 @@ function gxMinus(P,gap,al){
   ctx.restore();
 }
 function gxDrawEpi(st,f,t){
-  title("Epigenetic control","Histone acetylation and DNA methylation \u00b7 AQA 3.8.2.2");
-  const cx=430;
+  const M=FLOW, cx=M?240:430;
+  title("Epigenetic control",M?"Histones and methylation \u00b7 AQA 3.8.2.2":"Histone acetylation and DNA methylation \u00b7 AQA 3.8.2.2");
   if(st<=1){                                    // build one nucleosome
     const core = st===0 ? 0 : Math.min(1,f/0.22);
     const wrap = st===0 ? 0 : ez(Math.max(0,Math.min(1,(f-0.22)/0.62)));
     gxNuc(cx,286,76,wrap,{len:520,lw:6,charge:1,coreAl:core});
     label(cx,150,st===0?"a DNA double helix":(core<0.99?"a core of eight histone proteins":"the DNA winds almost twice around it"),"#a8cfe4",12.5);
-    if(st===0) label(cx,410,"negatively charged, because of its phosphate groups","#8fd0f0",11.5);
+    if(st===0) gxLine(cx,410,"negatively charged, because of its phosphate groups","#8fd0f0",11.5);
     else { if(core>0.6) label(cx,404,"the histones are positively charged","#c9a6f0",11.5);
-      if(wrap>0.8){ label(cx,432,"opposite charges attract, so the DNA is held on","#a8cfe4",11.5);
-        label(cx,460,"DNA + histones = a NUCLEOSOME","#ffd98a",13); } }
+      if(wrap>0.8){ gxLine(cx,432,"opposite charges attract, so the DNA is held on","#a8cfe4",11.5);
+        label(cx,M?480:460,"DNA + histones = a NUCLEOSOME","#ffd98a",13); } }
     gxRate(1,"high"); return; }
   if(st===2){                                   // repeat into chromatin
     const u=ez(Math.min(1,f/0.62));
     const nb=u<0.34?1:u<0.68?3:5;
-    gxBeadString(cx,282,nb,L(210,118,u),L(76,30,u),{lw:5,charge:1});
+    gxBeadString(cx,282,nb,M?L(140,84,u):L(210,118,u),M?L(58,24,u):L(76,30,u),{lw:5,charge:1});
     label(cx,158,"nucleosomes repeat all along the DNA","#a8cfe4",12.5);
     if(u>0.72){ label(cx,378,"the DNA between them is linker DNA","#a8cfe4",11.5);
-      label(cx,406,"DNA + histones together = CHROMATIN","#ffd98a",13); }
+      gxLine(cx,406,"DNA + histones together = CHROMATIN","#ffd98a",13); }
     gxRate(1,"high"); return; }
   // ---- the two routes ----
   const meC = st===6 ? ez(Math.min(1,f/0.40)) : 0;               // methyl groups going on
@@ -1997,9 +2263,9 @@ function gxDrawEpi(st,f,t){
   const coil = st===4 ? ez(Math.max(0,seg(f,0.46,0.90)))
              : st===5 ? 1-ez(Math.min(1,f/0.7))
              : st===6 ? ez(Math.max(0,seg(f,0.34,0.88))) : (st===7?1:0);
-  const n=5, y=292, gap=100, r=26;
+  const n=5, y=292, gap=M?74:100, r=M?20:26;
   const P=gxBeadPos(cx,y,n,gap,r,coil);
-  const spread=51*(1-coil);
+  const spread=(M?34:51)*(1-coil);
   for(let i=0;i<n;i++) P[i][0]+= i<=2 ? -spread : spread;
   const pm=[(P[2][0]+P[3][0])/2,(P[2][1]+P[3][1])/2];
   const eL=P[2][0]+r*1.37, eR=P[3][0]-r*1.37;                   // the linker carrying the promoter
@@ -2013,79 +2279,90 @@ function gxDrawEpi(st,f,t){
         ctx.restore(); }
       if(coil<0.5) gxMinus(P,gap,0.9*(1-coil*2)); } });
   if(coil<0.4) label(pm[0],y+56,"promoter region","#e0a021",11);
-  label(cx,y+96,"the DNA is negatively charged \u2013   the histones are positively charged +","#9fb8c9",11);
-  if(st===3||st===4) label(cx,y+118, acet>0.5
+  if(M){ label(cx,y+86,"the DNA is negatively charged \u2013","#9fb8c9",11);
+    label(cx,y+104,"the histones are positively charged +","#9fb8c9",11); }
+  else label(cx,y+96,"the DNA is negatively charged \u2013   the histones are positively charged +","#9fb8c9",11);
+  if(st===3||st===4) gxLine(cx,y+(M?130:118), acet>0.5
     ? "acetyl groups (Ac) reduce the positive charge, so the DNA is held less tightly"
     : "no acetyl groups \u2014 the histones are more positive and hold the DNA tightly",
     acet>0.5?"#7ef2b0":"#ff9d95",11);
-  if(st===6||st===7) label(cx,y+118,"methyl groups (Me) are added to cytosine bases in the DNA","#ffd98a",11);
-  if(coil>0.55) label(cx,y+140,"the chromatin condenses and supercoils","#ff9d95",11);
+  if(st===6||st===7) gxLine(cx,y+(M?130:118),"methyl groups (Me) are added to cytosine bases in the DNA","#ffd98a",11);
+  if(coil>0.55) gxLine(cx,y+(M?172:140),"the chromatin condenses and supercoils","#ff9d95",11);
   // one transcription factor, always the right shape: it can reach the promoter or it cannot
   const cyc=(t*0.40)%1, appr=ez(Math.min(1,cyc/0.5)), away=cyc>0.55?ez(seg(cyc,0.55,1)):0;
   const open2 = coil<0.4 && meC<0.25;
   const reach = open2 ? pm[1]-46 : pm[1]-116;
-  const d=wander(0,t,[178,128,318,152],2);
-  const fx=L(d[0],pm[0],appr), fy=L(L(d[1],reach,appr),140,away);
+  const d=wander(0,t,M?[90,150,390,170]:[178,128,318,152],2);
+  const fx=L(d[0],pm[0],appr), fy=L(L(d[1],reach,appr),M?156:140,away);
   gxFactor(fx,fy,true,false,false,"#e0a021");
-  if(st===3){ label(760,160,"its binding site and the promoter","#e0a021",11);
-    label(760,175,"region are the same colour","#e0a021",11); }
+  if(st===3){ if(M) gxLine(cx,y+240,"its binding site and the promoter region are the same colour","#e0a021",11);
+    else { label(760,160,"its binding site and the promoter","#e0a021",11);
+      label(760,175,"region are the same colour","#e0a021",11); } }
   if(cyc>0.5&&cyc<0.9){
-    if(open2) gxYes(760,206,"it binds the promoter region","transcription is activated");
-    else gxNo(760,206,"it cannot bind to the promoter region,","so transcription is not activated"); }
+    const qx=M?cx:760, qy=M?y+204:206;
+    if(open2) gxYes(qx,qy,"it binds the promoter region","transcription is activated");
+    else gxNo(qx,qy,"it cannot bind to the promoter region,","so transcription is not activated"); }
   const rate = 1-0.85*coil;
   gxRate(rate, rate>0.75?"high":rate>0.4?"reduced":"low");
-  if(st===7) label(470,528,"the base sequence has not changed \u2014 both changes are epigenetic","#e6c6f5",12);
+  if(st===7) gxLine(M?cx:470,M?y+244:528,"the base sequence has not changed \u2014 both changes are epigenetic","#e6c6f5",12);
 }
 /* ---------- view 4: siRNA ---------- */
-const GXSI={ x0:196, dx:31, mY:242, sY:364 };
+const GXSI={ get x0(){ return FLOW?26:196; }, get dx(){ return FLOW?25:31; }, mY:242, sY:364 };
 GXSI.seq=GENE.mrna; GXSI.a=5; GXSI.b=12;
 GXSI.si=[...GENE.mrna.slice(5,13)].map(b=>comp(b,true)).join("");
 GXSI.X=i=>GXSI.x0+i*GXSI.dx;
 function gxDrawSi(st,f,t){
-  title("Post-transcriptional control \u2014 RNA interference","RNAi \u00b7 AQA 3.8.2.2");
+  const M=FLOW, midX=M?PW/2:470, eOff=M?80:118;
+  title(M?"RNA interference":"Post-transcriptional control \u2014 RNA interference",M?"Post-transcriptional control \u00b7 AQA 3.8.2.2":"RNAi \u00b7 AQA 3.8.2.2");
   const n=GXSI.seq.length;
   const cut = st>=5 ? (st===5?ez(Math.max(0,seg(f,0.45,1))):1) : 0;
   const bound = st>=4 ? ez(Math.min(1,f/0.72)) : 0;
-  const shift = i => cut*( i<GXSI.a ? -44 : i>GXSI.b ? 44 : (i<9?-14:14) );
+  const shift = i => cut*( i<GXSI.a ? (M?-13:-44) : i>GXSI.b ? (M?13:44) : (i<9?(M?-4:-14):(M?4:14)) );
+  if(M) gxRate(cut>0.5?0.02:1, cut>0.5?"translation blocked":"can be translated");
+  ctx.save(); if(M) ctx.translate(0,30);
   ctx.save(); ctx.strokeStyle=RNAC; ctx.lineWidth=7; ctx.lineCap="round";
   const runs = cut>0.02 ? [[0,GXSI.a-1],[GXSI.a,8],[9,GXSI.b],[GXSI.b+1,n-1]] : [[0,n-1]];
   for(const [a,b] of runs){ ctx.beginPath();
-    ctx.moveTo(GXSI.X(a)-14+shift(a),GXSI.mY); ctx.lineTo(GXSI.X(b)+14+shift(b),GXSI.mY); ctx.stroke(); }
+    ctx.moveTo(GXSI.X(a)-(M?9:14)+shift(a),GXSI.mY); ctx.lineTo(GXSI.X(b)+(M?9:14)+shift(b),GXSI.mY); ctx.stroke(); }
   ctx.restore();
   for(let i=0;i<n;i++) drawBase(GXSI.X(i)+shift(i),GXSI.mY+8,24,GXSI.seq[i],1,1,true,GXSI.mY);
-  label(GXSI.x0-24,GXSI.mY-30,"mRNA",RNAC,11.5,"right");
+  if(M) label(GXSI.x0-12,GXSI.mY-30,"mRNA",RNAC,11.5,"left"); else label(GXSI.x0-24,GXSI.mY-30,"mRNA",RNAC,11.5,"right");
   const drawSi=(y2,dbl)=>{ ctx.save(); ctx.strokeStyle="#f0a3c8"; ctx.lineWidth=6; ctx.lineCap="round";
     ctx.beginPath(); ctx.moveTo(GXSI.X(GXSI.a)-14,y2); ctx.lineTo(GXSI.X(GXSI.b)+14,y2); ctx.stroke();
     if(dbl){ ctx.beginPath(); ctx.moveTo(GXSI.X(GXSI.a)-14,y2+26); ctx.lineTo(GXSI.X(GXSI.b)+14,y2+26); ctx.stroke(); }
     ctx.restore();
-    label(GXSI.X(GXSI.a)-26,y2+(dbl?13:0),dbl?"siRNA (double-stranded)":"siRNA","#f0a3c8",11,"right"); };
-  if(st===1){ const d=wander(4,t,[300,452,660,486],3); drawSi(d[1],true); }
-  else if(st===2){ const u=ez(Math.min(1,f/0.66)), d=wander(4,t,[300,452,660,486],3);
+    const name=dbl?"siRNA (double-stranded)":"siRNA";
+    if(M) label((GXSI.X(GXSI.a)+GXSI.X(GXSI.b))/2,y2+(dbl?48:24),name,"#f0a3c8",11);
+    else label(GXSI.X(GXSI.a)-26,y2+(dbl?13:0),name,"#f0a3c8",11,"right"); };
+  if(st===1){ const d=wander(4,t,M?[240,440,250,470]:[300,452,660,486],3); drawSi(d[1],true); }
+  else if(st===2){ const u=ez(Math.min(1,f/0.66)), d=wander(4,t,M?[240,440,250,470]:[300,452,660,486],3);
     drawSi(470,true);
-    enzyme(L(886,GXSI.X(GXSI.b)+118,u),483,128,34,"#3fae8f","interference",11);
-    if(u>0.96) gxYes(470,410,"the protein binds the siRNA","");
+    enzyme(L(M?PW+70:886,GXSI.X(GXSI.b)+eOff,u),483,128,34,"#3fae8f","interference",11);
+    if(u>0.96) gxYes(midX,410,"the protein binds the siRNA","");
   } else if(st===3){ const y2=L(470,GXSI.sY+70,ez(f));
-    drawSi(y2,f<0.5); enzyme(GXSI.X(GXSI.b)+118,y2+(f<0.5?13:0),128,34,"#3fae8f","interference",11); }
+    drawSi(y2,f<0.5); enzyme(GXSI.X(GXSI.b)+eOff,y2+(f<0.5?13:0),128,34,"#3fae8f","interference",11); }
   else if(st>=4){ const y2=L(GXSI.sY+70,GXSI.sY,bound);
     drawSi(y2,false);
     for(let i=0;i<GXSI.si.length;i++) drawBase(GXSI.X(GXSI.a+i),y2-8,24,GXSI.si[i],-1,1,true,y2);
     if(bound>0.94) for(let i=0;i<GXSI.si.length;i++)
       drawHBonds(GXSI.X(GXSI.a+i)+shift(GXSI.a+i),GXSI.mY+32,y2-32,2);
-    enzyme(GXSI.X(GXSI.b)+118,y2,128,34,"#3fae8f","interference",11); }
-  if(st===4&&bound>0.94) gxYes(470,150,"complementary base pairing holds it on the mRNA","");
+    enzyme(GXSI.X(GXSI.b)+eOff,y2,128,34,"#3fae8f","interference",11); }
+  if(st===4&&bound>0.94) gxLine(midX,150,"complementary base pairing holds it on the mRNA","#7ef2b0",11);
   if(st===5){ const u=ez(Math.min(1,f/0.4));
-    enzyme(L(872,GXSI.X(9),u),GXSI.mY-64,130,32,"#e0743f","RNA hydrolase",10.5);
-    if(u>0.96) label(470,150,"the mRNA is cut into fragments","#ff9d95",11.5); }
-  if(st>=6) label(470,150,"the mRNA is cut into fragments","#ff9d95",11.5);
-  if(st>=6) label(470,186,"no polypeptide is made \u2014 the gene has been silenced","#ff9d95",12.5);
-  gxRate(cut>0.5?0.02:1, cut>0.5?"translation blocked":"can be translated");
+    enzyme(L(M?PW+70:872,GXSI.X(9),u),GXSI.mY-64,130,32,"#e0743f","RNA hydrolase",10.5);
+    if(u>0.96) label(midX,150,"the mRNA is cut into fragments","#ff9d95",11.5); }
+  if(st>=6) label(midX,150,"the mRNA is cut into fragments","#ff9d95",11.5);
+  if(st>=6) gxLine(midX,186,"no polypeptide is made \u2014 the gene has been silenced","#ff9d95",12.5);
+  ctx.restore();
+  if(!M) gxRate(cut>0.5?0.02:1, cut>0.5?"translation blocked":"can be translated");   /* wide screens: drawn last, so it stays in front */
 }
 function drawGX(){
   const R=gx(), A=gxSteps(), st=R.step, f=Math.min(1,R.t/A[st].d), t=gxElapsed();
   [gxDrawOverview,gxDrawEpi,gxDrawTF,gxDrawOest,gxDrawSi][S.gxView-1](st,f,t);
   ctx.save(); ctx.textAlign="left"; ctx.textBaseline="middle"; ctx.font="700 11px system-ui";
   ctx.fillStyle="#c3d4e0";
-  ctx.fillText("genes switched on "+R.cum.on+"    genes switched off "+R.cum.off, 76, 552);
+  if(FLOW) ctx.font="700 14px system-ui";
+  ctx.fillText("genes switched on "+R.cum.on+"    genes switched off "+R.cum.off, FLOW?20:76, FLOW?PH-22:552);
   ctx.restore();
 }
 
@@ -2098,6 +2375,21 @@ function drawGX(){
    The gene is the first 24 triplets of the human beta-globin gene (HBB). The DNA row is the template strand,
    so the mRNA row is complementary to it. Task mutations are ones recorded in people (see sim-src README).
    ======================================================================= */
+/* Reteach, shared by the task panels: a button beside Hint, and a box that opens under the question.
+   An explanation is [heading, steps, closing line]. The steps are linked by arrows; a fourth item, true, makes them a plain list. */
+const rtButton=(px,open)=>`<button type="button" class="act" id="${px}-teachb" aria-expanded="${!!open}" aria-controls="${px}-teach">Reteach</button>`;
+const rtBox=(px,T,open)=>T?`<section class="rt-box" id="${px}-teach" tabindex="-1" aria-labelledby="${px}-teachh"${open?"":" hidden"}><h4 id="${px}-teachh">${T[0]}</h4><ol${T[3]?' class="plain"':""}>${T[1].map(x=>"<li>"+x+"</li>").join("")}</ol><p>${T[2]}</p><button type="button" class="act" id="${px}-teachx">Back to the question</button></section>`:"";
+function rtToggle(store,id,btn,box){ const $=k=>document.getElementById(k), open=store[id]=!store[id]; $(btn).setAttribute("aria-expanded",open); $(box).hidden=!open; $(open?box:btn).focus(); }
+/* Show answer (site rule U3): appears 10 seconds after Hint is opened, with no countdown, on its own line under Hint and Reteach.
+   It shows the answer in place. It does not mark the task: the student still answers and presses Check. */
+const SHOW_AFTER=10000, ansReady=(at,id)=>at[id]!==undefined&&Date.now()-at[id]>=SHOW_AFTER;
+const ansButton=(px,at,open,id)=>`<button type="button" class="act rt-ans" id="${px}-ansb" aria-expanded="${!!open}" aria-controls="${px}-ans"${ansReady(at,id)?"":" hidden"}>Show answer</button><span class="sr-only" role="status" id="${px}-ansn"></span>`;
+const ansBox=(px,html,open)=>`<section class="rt-box" id="${px}-ans" tabindex="-1" aria-labelledby="${px}-ansh"${open?"":" hidden"}><h4 id="${px}-ansh">Answer</h4>${html}<button type="button" class="act" id="${px}-ansx">Back to the question</button></section>`;
+function ansWait(px,at,id,still){ // called when Hint opens and when a task is redrawn
+  if(at[id]===undefined||ansReady(at,id)) return;
+  setTimeout(()=>{ const b=document.getElementById(px+"-ansb"); if(!b||!b.hidden||still()!==id||!ansReady(at,id)) return;
+    b.hidden=false; document.getElementById(px+"-ansn").textContent="Show answer is available."; },SHOW_AFTER-(Date.now()-at[id])+20);
+}
 const MU=(function(){
   const CODING="ATGGTGCACCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAACGTGGATGAAGTT";
   const COMP={A:"T",T:"A",C:"G",G:"C"}, RNA={A:"U",T:"A",C:"G",G:"C"};
@@ -2112,7 +2404,7 @@ const MU=(function(){
     {k:"inv",name:"Inversion",year:13,pick:"Choose the first base of the section to reverse.",n:true,def:4,min:2},
     {k:"tra",name:"Translocation",year:13,pick:"Choose the first base of the section that moves to a different chromosome.",n:true,def:4}
   ];
-  const M={win:0,per:6,year:13,type:"sub",n:1,base:"A",mut:null,area:"core",ti:{core:0,more:0,apply:0},done:{},hint:{},pick:{},wrong:{},mystery:false,focus:3};
+  const M={win:0,per:6,year:13,type:"sub",n:1,base:"A",mut:null,area:"core",ti:{core:0,more:0,apply:0},done:{},hint:{},teach:{},ans:{},at:{},pick:{},wrong:{},mystery:false,focus:3};
   const $=id=>document.getElementById(id);
   const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const tripletOf=pos=>Math.floor(pos/3)+1;
@@ -2207,6 +2499,28 @@ const MU=(function(){
     return h;
   }
   const rows=(T,kind,A,rest)=>{ let h=""; for(let i=0;i<T.length||(!i&&rest&&rest.length);i+=M.per){ const last=i+M.per>=T.length; h+=`<div class="mu-line">${lineHTML(T.slice(i,i+M.per),kind,A,last?rest:null)}</div>`; } return h; };
+  /* The polypeptide as two rows of beads, one above the other, one bead for each amino acid and no bases.
+     Columns pair each amino acid after the mutation with the one it replaces. An untouched triplet keeps its own column,
+     so one missing or extra amino acid leaves a gap and does not make everything after it look changed. */
+  function ppColumns(A){
+    const cols=[], No=O.T.length; let o=0, pend=[];
+    const flush=upto=>{ for(const t of pend){ cols.push([o<upto?o++:-1,t]); } pend=[]; while(o<upto) cols.push([o++,null]); };
+    for(const t of A.R.T){ if(t.intact){ flush(t.from); cols.push([o++,t]); } else pend.push(t); }
+    flush(No);
+    return cols;
+  }
+  function ppHTML(A){
+    const bead=c=>`<span class="mu-pb${c?" "+c:""}"></span>`;
+    const cols=A?ppColumns(A):O.T.map((t,i)=>[i,null]);
+    const top=cols.map(([o])=>bead(o<0?"gap":"")).join("");
+    let made=0, diff=0;
+    const bot=!A?"":cols.map(([o,t])=>{ if(!t) return bead("none"); if(t.untr||t.aa==="stop") return bead("none"); made++; const same=o>=0&&O.T[o].aa===t.aa; if(!same) diff++; return bead(same?"":"chg"); }).join("");
+    return '<p class="mu-cap" id="mu-pp-h">The polypeptide: one bead for each amino acid</p>'
+      +`<div class="mu-pp-grid" role="img" aria-label="${A?`Original polypeptide: ${O.T.length} amino acids. After the mutation: ${made} amino acids, ${diff} of them different from the original.`:`Original polypeptide: ${O.T.length} amino acids. No mutation yet.`}">`
+      +`<b>Original</b><span class="mu-pp-row" id="mu-pp-orig">${top}</span>`
+      +(A?`<b>After the mutation</b><span class="mu-pp-row" id="mu-pp-after" data-made="${made}" data-diff="${diff}">${bot}</span>`:"")+"</div>"
+      +(A?`<p class="mu-pp-key" aria-hidden="true"><span>${bead("")}same amino acid</span><span>${bead("chg")}different amino acid</span><span>${bead("none")}not made</span></p>`:"");
+  }
   function drawView(A){
     M.win=Math.max(0,Math.min(M.win,O.T.length-M.per));
     $("mu-orig").innerHTML=lineHTML(O.T.slice(M.win,M.win+M.per),"pick",A);
@@ -2227,6 +2541,7 @@ const MU=(function(){
     // show as many triplets as fit on one line (3 to 6): enough to see the change and what follows it, and no more
     M.per=6; drawView(A); const line=$("mu-orig");
     while(M.per>3&&line.scrollWidth>line.clientWidth){ M.per--; drawView(A); }
+    $("mu-pp").innerHTML=ppHTML(A);
     $("mu-all-orig").innerHTML=rows(O.T,"orig",A); $("mu-all-after").innerHTML=A?rows(A.R.T,"after",A,A.R.rest):'<p class="mu-note">No mutation yet.</p>';
     $("mu-result").innerHTML='<p class="stepnum">Result</p>'+(!A?"<p>Choose a type of mutation, then choose a base.</p>":M.mystery?`<p><span class="mu-count">${ORIG.length} bases before, ${A.len} bases after.</span> Compare the two genes to work out which mutation happened.</p>`:sentences(M.mut,A).map(x=>"<p>"+x+"</p>").join(""));
   }
@@ -2243,6 +2558,8 @@ const MU=(function(){
 
   /* ---- tasks ---- */
   const inT=(m,t)=>m&&tripletOf(m.pos)===t;
+  /* Options are written with the correct one first; they are shown in a fixed, mixed order that differs from task to task. */
+  function optOrder(id,n){let h=7;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=(Math.imul(h,1103515245)+12345)>>>0;const j=(h>>>16)%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
   const K=t=>({t,ok:true}), X=(t,fb)=>({t,fb});
   const TASKS={core:[
     {id:"c1",at:3,type:"make",q:"Triplet 3 codes for His. Make a substitution in triplet 3 that leaves the sequence of amino acids unchanged.",
@@ -2256,7 +2573,7 @@ const MU=(function(){
     {id:"c3",type:"mcq",q:"A student writes: “The substitution caused a frame shift.” Is the student correct?",
      hint:"Look at the count of bases before and after the substitution.",
      opts:[K("No. A substitution does not change the number of bases, so only one triplet is changed."),X("Yes. Changing any base changes all the triplets after it.","A base was replaced, not removed or added, so the triplets after it are still grouped the same way."),X("Yes, because an amino acid changed.","An amino acid can change without a frame shift. A frame shift needs a change in the number of bases."),X("No. Only a deletion can cause a frame shift.","The answer is no, but the reason is wrong: an addition or a duplication can also cause a frame shift.")],
-     ok:"Examiners report this error often. Only mutations that change the number of bases can cause a frame shift."},
+     ok:"Only mutations that change the number of bases can cause a frame shift."},
     {id:"c4",at:7,type:"make",q:"Delete one base from triplet 7.",
      hint:"Choose Deletion, keep the number of bases at 1, then choose any base in triplet 7.",
      check:m=>m&&m.type==="del"&&m.n===1&&inT(m,7)?true:"Delete exactly one base, in triplet 7.",
@@ -2322,6 +2639,30 @@ const MU=(function(){
      points:["Names a mutation: addition, deletion or duplication of bases (not a multiple of three), or a substitution.","Explains it: a frame shift changes the triplets after the mutation, so a stop codon is produced early; or the substitution changes a triplet to a stop codon, so translation stops early. “A frame shift occurs” alone is not enough."],
      model:"A deletion of one base. It causes a frame shift, so all the triplets after the deletion are changed. One of the new triplets is a stop codon, so translation stops early and the polypeptide is shorter."}
   ]};
+  /* Reteach: one short explanation for each idea, shared by the tasks that use it. */
+  const TEACH={
+    silent:["A substitution with no effect on the polypeptide",["A substitution changes one base, so one triplet is changed.","Most amino acids are coded for by more than one triplet.","The new triplet may code for the same amino acid.","The sequence of amino acids is then unchanged."],"This is because the genetic code is degenerate. Often only the third base of the triplet differs."],
+    sub:["From one base to the shape of a protein",["A substitution changes one triplet.","The triplet codes for a different amino acid, so the sequence of amino acids is changed.","Hydrogen, ionic, and disulfide bonds form in different places.","The tertiary structure of the protein is changed."],"Name the bonds in an answer. They link the sequence of amino acids to the shape."],
+    frame:["What a frame shift is",["Bases are read in groups of three, from a fixed start.","Adding or deleting one base moves every later base along by one place.","All the triplets after the mutation are grouped differently.","The sequence of amino acids after the mutation is changed, and a stop codon may come early."],"A substitution swaps one base for another. No base moves along, so there is no frame shift."],
+    three:["Adding or removing three bases",["Bases are read in groups of three.","Three bases make up the length of one whole triplet.","The later bases move along by exactly three places, so they are still grouped in the same way.","There is no frame shift."],"The polypeptide has one amino acid more or fewer, and one next to the change may also differ. The same is true for any multiple of three."],
+    stop:["Why a polypeptide can be shorter",["A mutation can change a triplet so that the mRNA has a stop codon there.","The ribosome detaches when it reaches a stop codon.","Translation ends early.","The polypeptide is shorter than normal."],"One changed base can do this directly. A frame shift can also do it, because the new triplets may include a stop codon."],
+    types:["Types of gene mutation",["<b>Substitution:</b> one base is swapped for another.","<b>Inversion:</b> a section of bases is turned round.","<b>Addition:</b> an extra base is added.","<b>Deletion:</b> a base is lost.","<b>Duplication:</b> one or more bases are repeated.","<b>Translocation:</b> a section of bases moves to a different place, often on another chromosome."],"To compare two genes, count the bases first. Then find the first place where they differ.",true],
+    agent:["Mutations and mutagenic agents",["Gene mutations happen spontaneously when DNA is replicated.","They are rare.","A mutagenic agent makes them happen more often."],"Ionising radiation, ultraviolet light, and some chemicals are mutagenic agents. Mutations still happen without them."],
+    intron:["What happens to an intron",["The whole gene is transcribed, so pre-mRNA contains the introns.","Splicing removes the introns.","The mRNA contains only exons.","Only the exons are translated."],"Ask whether the changed base is still there when the ribosome reads the mRNA."]
+  };
+  const IDEA={c1:"silent",c2:"sub",c3:"frame",c4:"frame",c5:"frame",c6:"three",c7:"three",c8:"stop",c9:"sub",c10:"types",m1:"frame",m2:"three",m3:"types",m4:"types",m5:"types",m6:"agent",m7:"intron",a1:"sub",a2:"stop"};
+  /* Show answer for the tasks done in the model: what to press. */
+  const HOW={
+    c1:"Choose Substitution, set the replacement base to A, then choose the third base of triplet 3.",
+    c2:"Choose Substitution, set the replacement base to A, then choose the second base of triplet 7.",
+    c4:"Choose Deletion with 1 base, then choose any base in triplet 7.",
+    c6:"Choose Deletion with 3 bases, then choose the first base of triplet 7.",
+    c8:"Choose Substitution, set the replacement base to T, then choose the second or third base of triplet 16.",
+    m1:"Choose Addition and any base to add, then choose any base in triplet 9.",
+    m2:"Choose Duplication with 3 bases, then choose any base.",
+    m3:"Choose Inversion with 4 bases, then choose the first base of the section.",
+    m4:"Choose Translocation, then choose the first base of the section that moves."
+  };
   const AREAS=[["core","Core"],["more","Investigate further"],["apply","Apply"]];
   const list=()=>TASKS[M.area].filter(t=>(t.year||12)<=M.year);
   function aim(){ const L=list(), t=L[Math.min(M.ti[M.area],L.length-1)]; if(t&&t.at){ showTriplet(t.at); draw(); } }
@@ -2333,16 +2674,19 @@ const MU=(function(){
       h+=`<p><label for="mu-w"><b>${esc(t.q)}</b> (${t.marks} marks)</label></p><textarea id="mu-w" aria-describedby="mu-wn"></textarea><p class="mu-note" id="mu-wn">Write your answer here or on paper. It is not saved or marked: compare it with the marking points yourself.</p>`
         +`<details><summary>Compare with the marking points</summary><ol>${t.points.map(p=>"<li>"+esc(p)+"</li>").join("")}</ol><p><b>An answer that gains full marks:</b> ${esc(t.model)}</p></details>`;
     } else {
-      if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${t.opts.map((o,j)=>`<label><input type="radio" name="mu-o" value="${j}"${M.pick[t.id]===j?" checked":""}${M.done[t.id]?" disabled":""}><span>${esc(o.t)}</span></label>`).join("")}</fieldset>`;
+      if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${optOrder("mu-o"+t.id,t.opts.length).map(j=>`<label><input type="radio" name="mu-o" value="${j}"${M.pick[t.id]===j?" checked":""}${M.done[t.id]?" disabled":""}><span>${esc(t.opts[j].t)}</span></label>`).join("")}</fieldset>`;
       else h+=`<p><b>${esc(t.q)}</b></p><p class="mu-note">Make the change in the model, then press Check.</p>`;
       if(t.mystery&&!M.done[t.id]) h+=`<div class="mu-row"><button type="button" class="act" id="mu-myst">Show the mutated gene</button></div>`;
-      if(M.hint[t.id]&&!M.done[t.id]) h+=`<p class="mu-fb" id="mu-hint" tabindex="-1"><b>Hint:</b> ${esc(t.hint)}</p>`;
       if(M.done[t.id]) h+=`<p class="mu-fb ok" id="mu-fb" tabindex="-1"><b>Correct.</b> ${esc(t.ok)}</p>`;
-      else if(M.wrong[t.id]) h+=`<p class="mu-fb no" id="mu-fb" tabindex="-1"><b>Not yet.</b> ${esc(M.wrong[t.id])}</p>`;
-      if(!M.done[t.id]) h+=`<div class="mu-row"><button type="button" class="act go" id="mu-check">Check</button>${M.hint[t.id]?"":'<button type="button" class="act" id="mu-hintb">Hint</button>'}</div>`;
+      else if(M.wrong[t.id]) h+=`<p class="mu-fb no" id="mu-fb" tabindex="-1"><b>Not quite.</b> ${esc(M.wrong[t.id])}</p>`;
+      h+=`<div class="rt-row">${M.done[t.id]?"":`<button type="button" class="act go" id="mu-check">Check</button><button type="button" class="act" id="mu-hintb" aria-expanded="${!!M.hint[t.id]}" aria-controls="mu-hint">Hint</button>`}${rtButton("mu",M.teach[t.id])}${M.done[t.id]?"":ansButton("mu",M.at,M.ans[t.id],t.id)}</div>`;
+      if(!M.done[t.id]) h+=`<p class="mu-fb" id="mu-hint" tabindex="-1"${M.hint[t.id]?"":" hidden"}><b>Hint:</b> ${esc(t.hint)}</p>`;
     }
+    if(t.type==="write") h+=`<div class="rt-row">${rtButton("mu",M.teach[t.id])}</div>`;
+    h+=rtBox("mu",TEACH[IDEA[t.id]],M.teach[t.id]);
+    if(t.type!=="write"&&!M.done[t.id]) h+=ansBox("mu",`<p><b>${esc(t.type==="mcq"?t.opts.find(o=>o.ok).t:HOW[t.id])}</b></p><p>${esc(t.ok)}</p>`,M.ans[t.id]);
     h+=`<div class="mu-row">${i>0?'<button type="button" class="act" id="mu-prev">← Previous task</button>':""}${i<L.length-1?`<button type="button" class="act${M.done[t.id]?" go":""}" id="mu-next">Next task →</button>`:""}</div>`;
-    $("mu-task").innerHTML=h;
+    $("mu-task").innerHTML=h; ansWait("mu",M.at,t.id,()=>list()[M.ti[M.area]].id);
     const now=$("mu-now"), show=t.type==="make"&&!M.done[t.id]; now.hidden=!show; now.textContent=show?"Task: "+t.q:"";
     if(focusFb){ const f=$(focusFb); if(f) f.focus({preventScroll:false}); }
   }
@@ -2368,7 +2712,9 @@ const MU=(function(){
       if(b.id==="mu-y12"||b.id==="mu-y13") return setYear(b.id==="mu-y12"?12:13,true);
       if(b.id==="mu-reset"){ M.mut=null; M.mystery=false; draw(); return; }
       if(b.id==="mu-check") return check();
-      if(b.id==="mu-hintb"){ M.hint[list()[M.ti[M.area]].id]=true; return drawTasks("mu-hint"); }
+      if(b.id==="mu-hintb"){ const id=list()[M.ti[M.area]].id; if(M.at[id]===undefined) M.at[id]=Date.now(); ansWait("mu",M.at,id,()=>list()[M.ti[M.area]].id); return rtToggle(M.hint,id,"mu-hintb","mu-hint"); }
+      if(b.id==="mu-ansb"||b.id==="mu-ansx") return rtToggle(M.ans,list()[M.ti[M.area]].id,"mu-ansb","mu-ans");
+      if(b.id==="mu-teachb"||b.id==="mu-teachx") return rtToggle(M.teach,list()[M.ti[M.area]].id,"mu-teachb","mu-teach");
       if(b.id==="mu-myst"){ const t=list()[M.ti[M.area]]; M.mut={...t.mystery}; M.mystery=true; showTriplet(t.at); draw(); $("mu-view").scrollIntoView({block:"nearest"}); return; }
       if(b.id==="mu-back"||b.id==="mu-fwd"){ M.win+=(b.id==="mu-fwd"?1:-1)*Math.max(1,M.per-1); draw(); const again=$(b.id); (again.disabled?$(b.id==="mu-fwd"?"mu-back":"mu-fwd"):again).focus(); return; }
       if(b.id==="mu-next"||b.id==="mu-prev"){ M.ti[M.area]+=b.id==="mu-next"?1:-1; aim(); drawTasks(); const h=$("mu-task"); h.setAttribute("tabindex","-1"); h.focus(); return; }
@@ -2418,6 +2764,7 @@ const STAGES={
     note:"Four views: splicing alone, or with the 5\u2032 cap and poly(A) tail, alternative splicing, or both." },
 //@@ gx
   mutation:{ name:"Gene mutations", type:"mut", facts:[], note:"" },
+  cancer:{ name:"Cancer", type:"can", facts:[], note:"" },
 //@@ end
   genex:{ name:"Control of gene expression", type:"gx",
     facts:["A transcription factor binds the promoter region so RNA polymerase can start transcription.",
@@ -2445,7 +2792,7 @@ const STAGES={
 //@@ mol
 const ORDER=["replication","meselson","transcription","splicing","translation"];
 //@@ gx
-const ORDER=["mutation","genex"];
+const ORDER=["mutation","genex","cancer"];
 //@@ end
 const S={ sub:"replication", playing:false, speed:1.0, okazaki:false, msHeavy:true, dirs:false,
   spView:1, spCap:false, spAlt:false, gxView:1, bare:false, ff:false };
@@ -2457,8 +2804,9 @@ ORDER.forEach(k=>{ const b=document.createElement("button");
 tabsEl.hidden=ORDER.length<2;   // a page with one section needs no tab bar
 
 // The gene mutations section is a text panel, not a canvas view: show it in place of the canvas and stop there.
-function showMutation(k){ const m=document.getElementById("mut"); if(!m) return false;
-  const on=k==="mutation"; m.hidden=!on; document.querySelector(".main").hidden=on; if(on){ setRun(false); MU.shown(); } return on; }
+// The cancer section is a text panel too.
+function showMutation(k){ const m=document.getElementById("mut"), c=document.getElementById("can"); if(!m) return false;
+  const on=k==="mutation"||k==="cancer"; m.hidden=k!=="mutation"; if(c) c.hidden=k!=="cancer"; document.querySelector(".main").hidden=on; if(on){ setRun(false); if(k==="mutation") MU.shown(); } return on; }
 function select(k){ S.sub=k;
   [...tabsEl.children].forEach(b=>b.classList.toggle("on",b.dataset.k===k));
   if(showMutation(k)) return;
@@ -2479,6 +2827,8 @@ function seekTo(fr){ const R=STATE(),A=STEPS(); let t=Math.max(0,Math.min(1,fr))
 
 function refresh(){
   const st=STAGES[S.sub];
+  const tc=document.getElementById("tally-card");   // counts stay folded, except Meselson–Stahl where they are the result
+  if(tc.dataset.sub!==S.sub){ tc.dataset.sub=S.sub; tc.open=S.sub==="meselson"; }
   document.getElementById("facts").innerHTML=st.facts.map(f=>"<li>"+f+"</li>").join("");
   document.getElementById("keynote").textContent = st.note;
   document.getElementById("keynote").textContent += (S.sub==="transcription"||S.sub==="translation") ? "  RNA bases are shown in a darker shade than DNA bases." : "";
@@ -2577,7 +2927,8 @@ sT.addEventListener("input",()=>{ seekTo(+sT.value/1000);
 
 function gxPick(e){
   const r=cv.getBoundingClientRect();
-  const x=(e.clientX-r.left)/VS, y=(e.clientY-r.top)/VS;
+  // measured from the canvas as displayed, which can be narrower than the size it was drawn for
+  const x=(e.clientX-r.left)*(FLOW?PW:CW)/r.width+(FLOW?38:0), y=(e.clientY-r.top)*(FLOW?PH:CH)/r.height;
   for(let i=GXHIT.length-1;i>=0;i--){ const h=GXHIT[i];
     if(x>=h.x0&&x<=h.x1&&y>=h.y0&&y<=h.y1) return h.k; }
   return null;
@@ -2596,7 +2947,7 @@ function showStepText(id,value){
 }
 let last=performance.now();
 function frame(now){
-  if(S.sub==="mutation"){ last=now; requestAnimationFrame(frame); return; }
+  if(S.sub==="mutation"||S.sub==="cancer"){ last=now; requestAnimationFrame(frame); return; }
   let dt=(now-last)/1000; last=now;
   if(dt>0.12) dt=0.12;
   dt*=0.5;                                  // everything runs at half the old pace
@@ -2639,18 +2990,235 @@ const GX_VIEW_KEYS=["over","epi","tf","oest","si"];
   select(tab);
 })();
 //@@ gx
+/* Cancer (AQA 3.8.2.3). A text panel, like Gene mutations: one cell, two genes that control cell division, and oestrogen.
+   Normal cells have tumour suppressor genes and proto-oncogenes; in a cancer cell a proto-oncogene has become an oncogene,
+   by a mutation or by decreased methylation (Marco, 23 December 2026). AQA's mark
+   schemes write "oncogene" and ignore "proto-oncogene" (Paper 2, June 2022, question 10.5). The breast cell responds to
+   oestrogen that reaches it in the blood; a drug can block its oestrogen receptor (same paper, question 10.3).
+   The model treats a change as affecting both copies of a gene. */
+const CA=(function(){
+  const C={tsg:{me:"normal",mut:false},onc:{me:"normal",mut:false},oest:false,drug:false,area:"core",ti:{core:0,more:0,apply:0},done:{},hint:{},teach:{},ans:{},at:{},pick:{},wrong:{},seen:{}};
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const DOTS={fewer:0,normal:1,more:3}, WORD={fewer:"less than normal",normal:"normal",more:"more than normal"};
+  /* ---- the model ---- */
+  const tsgTranscribed=()=>C.tsg.me!=="more";
+  const tsgWorks=()=>tsgTranscribed()&&!C.tsg.mut;
+  const oestActs=()=>C.oest&&!C.drug;
+  const isOnc=()=>C.onc.mut||C.onc.me==="fewer";            // the proto-oncogene has become an oncogene
+  const oncLevel=()=>C.onc.me==="more"?"less":(C.onc.me==="fewer"||oestActs())?"more":"normal";
+  const oncOver=()=>oncLevel()==="more"||C.onc.mut;
+  const uncontrolled=()=>!tsgWorks()||oncOver();
+  const changed=()=>C.tsg.me!=="normal"||C.tsg.mut||C.onc.me!=="normal"||C.onc.mut||C.oest||C.drug;
+  const dots=me=>`<span class="ca-me" aria-hidden="true">${[0,1,2].map(i=>`<i${i<DOTS[me]?' class="on"':""}></i>`).join("")}</span>${WORD[me]}`;
+  const fact=(k,v,bad)=>`<dt>${k}</dt><dd${bad?' class="bad"':""}>${v}</dd>`;
+  function genesHTML(){
+    const tT=tsgTranscribed(), oL=oncLevel();
+    return `<div class="ca-gene" id="ca-g-tsg"><b>Tumour suppressor gene</b><p>Its protein slows cell division.</p><dl class="ca-facts">`
+        +fact("Methylation",dots(C.tsg.me))+fact("Base sequence",C.tsg.mut?"changed by a mutation":"normal")
+        +fact("Transcription",tT?"transcribed":"not transcribed",!tT)
+        +fact("Protein",!tT?"not made":C.tsg.mut?"made, but it does not work":"made, and it works",!tsgWorks())+"</dl></div>"
+      +`<div class="ca-gene" id="ca-g-onc"><b>${isOnc()?"Oncogene":"Proto-oncogene"}</b><p>${C.onc.mut?"The mutation has changed the proto-oncogene into an oncogene.":isOnc()?"Decreased methylation has changed the proto-oncogene into an oncogene.":"Its protein stimulates cell division when new cells are needed."}</p><dl class="ca-facts">`
+        +fact("Methylation",dots(C.onc.me))+fact("Base sequence",C.onc.mut?"changed by a mutation":"normal")
+        +fact("Transcription",oL==="more"?"transcribed more than normal":oL==="less"?"transcribed less than normal":"transcribed only when needed",oL==="more")
+        +fact("Protein",C.onc.mut?"always active":oL==="more"?"too much is made":oL==="less"?"less is made":"made only when needed",oncOver())+"</dl></div>"
+      +'<p class="ca-key">Each yellow dot stands for methyl groups on the DNA of the gene. More dots mean more methylation. Methylation does not change the base sequence.</p>';
+  }
+  function divHTML(){
+    const u=uncontrolled();
+    return `<p class="ca-state${u?" bad":""}" id="ca-state">Cell division: ${u?"not controlled":"controlled"}</p>`
+      +`<div class="ca-cells${u?" tumour":""}" id="ca-cells" role="img" aria-label="${u?"Many cells: a tumour is forming":"A few cells"}">${"<i></i>".repeat(u?30:4)}</div>`
+      +`<p class="ca-key">${u?"The cells keep dividing, so a tumour forms.":"Cells divide only when new cells are needed."}</p>`;
+  }
+  function why(){
+    if(!changed()) return ["Nothing has been changed. The tumour suppressor gene slows cell division and the proto-oncogene stimulates it only when new cells are needed."];
+    const s=[];
+    if(C.tsg.me==="more") s.push("<b>Increased methylation of the tumour suppressor gene means it is not transcribed.</b> The protein that slows cell division is not made.");
+    else if(C.tsg.mut) s.push("<b>The tumour suppressor gene has a mutation.</b> The amino acid sequence of its protein is altered, so the protein does not slow cell division.");
+    if(C.tsg.me==="fewer"&&!C.tsg.mut) s.push("Methylation of the tumour suppressor gene has decreased. It is still transcribed, so its protein still slows cell division.");
+    if(C.onc.mut) s.push("<b>A mutation has changed the proto-oncogene into an oncogene.</b> Its protein is always active, so it stimulates cell division all the time.");
+    else if(C.onc.me==="fewer") s.push("<b>Decreased methylation of the proto-oncogene means it is transcribed more.</b> It is now an oncogene: too much of the protein that stimulates cell division is made.");
+    else if(C.onc.me==="more") s.push("Increased methylation of the proto-oncogene means it is transcribed less. Less of the protein that stimulates cell division is made.");
+    if(C.oest&&C.drug) s.push("<b>The drug binds to the oestrogen receptor, so oestrogen cannot bind.</b> Transcription of the proto-oncogene is not stimulated, even though more oestrogen is reaching the cell.");
+    else if(C.oest) s.push("<b>More oestrogen reaches the breast cell from the blood.</b> Oestrogen binds to its receptor in the cell. This activates a transcription factor, which stimulates transcription of the proto-oncogene. This can lead to a tumour in breast tissue.");
+    else if(C.drug) s.push("The drug binds to the oestrogen receptor in the breast cell, so oestrogen cannot bind to it.");
+    return s;
+  }
+  function draw(){
+    // the mutation button sits beside the name of the gene it changes, and looks different from the methylation buttons
+    const me=(g,name)=>`<span class="mu-lab ca-who">${name}</span><button type="button" class="act ca-mut" data-g="${g}" data-mut="1" aria-pressed="${C[g].mut}" aria-label="${C[g].mut?"Remove the mutation from":"Mutate"} the ${name.toLowerCase()}">${C[g].mut?"Mutated":"Mutate"}</button><span class="ca-br"></span>`
+      +'<span class="mu-lab">Methylation</span>'+[["fewer","Less"],["normal","Normal"],["more","More"]].map(([k,t])=>`<button type="button" class="act" data-g="${g}" data-me="${k}" aria-label="${t==="Normal"?"Normal methylation":t+" methylation"}" aria-pressed="${C[g].me===k}">${t}</button>`).join("");
+    $("ca-tsg").innerHTML=me("tsg","Tumour suppressor gene"); $("ca-onc").innerHTML=me("onc",isOnc()?"Oncogene":"Proto-oncogene");
+    $("ca-oest").innerHTML='<span class="mu-lab ca-who">Oestrogen reaching a breast cell</span><span class="ca-br"></span><span class="mu-lab">Concentration in the blood</span>'+[[false,"Normal"],[true,"High"]].map(([k,t])=>`<button type="button" class="act" data-oest="${k?1:0}" aria-label="${t} oestrogen concentration" aria-pressed="${C.oest===k}">${t}</button>`).join("")
+      +`<span class="ca-br"></span><span class="mu-lab">Drug</span><button type="button" class="act" data-drug="1" aria-pressed="${C.drug}">Block the oestrogen receptor</button>`;
+    $("ca-genes").innerHTML=genesHTML(); $("ca-div").innerHTML=divHTML();
+    $("ca-result").innerHTML='<p class="stepnum">Result</p>'+why().map(x=>"<p>"+x+"</p>").join("");
+    if(uncontrolled()){ if(!tsgWorks()) C.seen.tsg=true; if(oncOver()) C.seen.onc=true; } else if(changed()) C.seen.harmless=true;
+  }
+  function reset(){ C.tsg={me:"normal",mut:false}; C.onc={me:"normal",mut:false}; C.oest=false; C.drug=false; draw(); }
+
+  /* ---- tasks ---- */
+  function optOrder(id,n){let h=7;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=(Math.imul(h,1103515245)+12345)>>>0;const j=(h>>>16)%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+  const K=t=>({t,ok:true}), X=(t,fb)=>({t,fb});
+  const onlyTsg=()=>C.onc.me==="normal"&&!C.onc.mut&&!C.oest&&!C.drug, onlyOnc=()=>C.tsg.me==="normal"&&!C.tsg.mut&&!C.oest&&!C.drug;
+  const TASKS={core:[
+    {id:"k1",type:"make",q:"Cell division in this cell is controlled. Change only the tumour suppressor gene so that cell division is no longer controlled.",
+     hint:"The protein of this gene slows cell division. What would stop the protein being made, or stop it working?",
+     check:()=>!onlyTsg()?"Change only the tumour suppressor gene. Press Start again, then try once more.":!uncontrolled()?"Cell division is still controlled. Try a different change to the tumour suppressor gene.":true,
+     ok:"Increased methylation stops the gene being transcribed. A mutation alters the protein so that it does not work. Either way, nothing slows cell division."},
+    {id:"k2",type:"mcq",q:"How can increased methylation of a tumour suppressor gene lead to a tumour?",
+     hint:"Follow the four lines for the tumour suppressor gene after choosing More methylation.",
+     opts:[K("The gene is not transcribed, so the protein that slows cell division is not made."),X("The base sequence of the gene is changed, so a different protein is made.","Methyl groups do not change the base sequence. They stop the gene being transcribed."),X("The gene is transcribed more, so too much of its protein is made.","Increased methylation inhibits transcription."),X("Methyl groups bind to the protein and stop it working.","The methyl groups are added to the DNA. The protein is not made at all.")],
+     ok:"AQA's mark scheme: methyl groups added to (both copies of) a tumour suppressor gene; transcription is inhibited; leading to uncontrolled cell division."},
+    {id:"k3",type:"mcq",q:"How can a mutation in a tumour suppressor gene lead to a tumour?",
+     hint:"A mutation changes the base sequence. What does that change in the protein?",
+     opts:[K("The amino acid sequence of the protein is altered, so the protein does not slow cell division."),X("Methyl groups are added to the gene, so it is not transcribed.","That is methylation. A mutation is a change in the base sequence."),X("The protein is made in larger amounts, so cell division is faster.","This protein slows cell division. The mutation stops it working."),X("The mutation destroys the cell, and other cells divide to replace it.","The cell survives. It divides without control.")],
+     ok:"AQA credits: mutation in the tumour suppressor gene; amino acid sequence altered; rapid or uncontrollable cell division."},
+    {id:"k4",type:"make",q:"Start again. Now change only the methylation of the proto-oncogene so that cell division is no longer controlled.",
+     hint:"The protein of this gene stimulates cell division. Which change makes more of it?",
+     check:()=>!onlyOnc()||C.onc.mut?"Change only the methylation of the proto-oncogene. Press Start again, then try once more.":!uncontrolled()?"Cell division is still controlled. Try the other change.":true,
+     ok:"With decreased methylation the gene is transcribed more, so too much of the protein that stimulates cell division is made. The proto-oncogene has become an oncogene."},
+    {id:"k5",type:"mcq",q:"Which statement about the two genes is correct?",
+     hint:"Compare what goes wrong with each protein when cell division is not controlled.",
+     opts:[K("A tumour suppressor gene causes harm when its protein is not made or does not work; a proto-oncogene when its protein is made too much or is always active."),X("Both genes cause harm when their methylation increases.","Increased methylation of the proto-oncogene means less of its protein, which does not cause a tumour."),X("Both genes code for proteins that slow cell division.","The protein of the proto-oncogene stimulates cell division."),X("A proto-oncogene causes harm when it is not transcribed.","With less of its protein, cell division is stimulated less.")],
+     ok:"The two genes act in opposite ways, so opposite changes in methylation are the abnormal ones. In a cancer cell the proto-oncogene has already become an oncogene, so AQA's questions and mark schemes write oncogene. Proto-oncogene is not on the specification and is neither credited nor penalised."},
+    {id:"k9",type:"mcq",q:"When the methylation of a gene changes, what happens to the base sequence of the gene?",
+     hint:"Change the methylation of either gene, then read its Base sequence line.",
+     opts:[K("It stays the same. Methylation is not a mutation."),X("It changes, because methylation is a type of gene mutation.","A mutation is a change in the base sequence. Methylation adds methyl groups to the DNA and leaves every base in place."),X("Bases are deleted where the methyl groups are added.","No bases are removed. The methyl groups are added to bases that stay in the sequence."),X("The DNA base sequence stays the same, but mRNA with a different base sequence is made.","The mRNA has the same base sequence as before. Methylation changes how much mRNA is made.")],
+     ok:"Methylation changes whether a gene is transcribed, not its base sequence. AQA's mark schemes reject an answer that calls methylation a mutation."},
+    {id:"k6",type:"make",q:"Start again. Find out what happens when a high concentration of oestrogen in the blood reaches a breast cell.",
+     hint:"Use the oestrogen buttons, and change nothing else.",
+     check:()=>C.oest&&!C.drug&&C.tsg.me==="normal"&&!C.tsg.mut&&C.onc.me==="normal"&&!C.onc.mut?true:"Set the oestrogen concentration to High and leave everything else unchanged.",
+     ok:"Increased oestrogen concentrations are linked to the development of some breast cancers."},
+    {id:"k7",type:"mcq",q:"How could a high concentration of oestrogen lead to a tumour in breast tissue?",
+     hint:"Read the result. What does oestrogen bind to, and what does that do to transcription?",
+     opts:[K("Oestrogen binds to its receptor in the cell, which leads to more transcription of genes that stimulate cell division."),X("Oestrogen adds methyl groups to tumour suppressor genes.","Oestrogen acts through a transcription factor, not by adding methyl groups."),X("Oestrogen changes the base sequence of the proto-oncogene.","Oestrogen does not cause a mutation. It increases transcription."),X("Oestrogen is made in the breast cell and uses up its amino acids.","The oestrogen reaches the cell in the blood. It acts by binding to its receptor.")],
+     ok:"The receptor is an inactive transcription factor until oestrogen binds to it. The Control of gene expression tab shows this step by step."},
+    {id:"k8",type:"mcq",q:"What is the main difference between a malignant tumour and a benign tumour?",
+     hint:"Compare the two lists in Step 3.",
+     opts:[K("Cells of a malignant tumour can spread to other parts of the body; cells of a benign tumour cannot."),X("A benign tumour is caused by a mutation; a malignant tumour is caused by methylation.","Either kind of change can lead to either kind of tumour."),X("Only a malignant tumour is made of cells that divide without control.","Both kinds of tumour form by uncontrolled cell division."),X("A benign tumour can never harm the body.","A benign tumour can still cause harm, for example by pressing on an organ.")],
+     ok:"AQA's mark scheme: cells of benign tumours cannot spread to other parts of the body (metastasise) or invade neighbouring tissues."}
+  ],more:[
+    {id:"j1",type:"make",q:"Find a change to the methylation of one gene that does not lead to a tumour.",
+     hint:"Try the opposite of the change that caused a tumour for that gene.",
+     check:()=>(C.tsg.me!=="normal"||C.onc.me!=="normal")&&!uncontrolled()&&!C.oest&&!C.drug&&!C.tsg.mut&&!C.onc.mut?true:"Change the methylation of one gene so that cell division stays controlled.",
+     ok:"Only abnormal methylation in one direction is harmful: increased for a tumour suppressor gene, decreased for a proto-oncogene."},
+    {id:"j2",type:"mcq",q:"A drug inhibits the enzyme that adds methyl groups to DNA. How could it treat a cancer caused by increased methylation of a tumour suppressor gene?",
+     hint:"What happens to the tumour suppressor gene when its methylation decreases?",
+     opts:[K("Methylation of the gene decreases, so it is transcribed and its protein slows cell division."),X("The drug changes the base sequence of the gene back to normal.","The base sequence was never changed. Only the methyl groups differ."),X("The drug kills every cell that is dividing.","This drug acts on methylation. It lets the gene be transcribed again."),X("The drug increases methylation of the tumour suppressor gene.","The drug inhibits the enzyme that adds methyl groups, so methylation decreases.")],
+     ok:"AQA credits: the promoter region of the tumour suppressor gene cannot be methylated, so transcription factors can bind."},
+    {id:"j3",type:"mcq",q:"Why would that drug not treat every cancer?",
+     hint:"Look back at the different changes that made cell division uncontrolled.",
+     opts:[K("Not all cancers are caused by increased methylation of a tumour suppressor gene."),X("The drug only works on benign tumours.","The kind of tumour is not what matters here. The cause is."),X("Methyl groups cannot be removed once they are added.","Methylation can change, which is why such a drug can work at all."),X("All cancers are caused by mutations of proto-oncogenes.","There are several causes, including methylation, mutation, and oestrogen.")],
+     ok:"A treatment aimed at one cause works only for cancers with that cause."},
+    {id:"j4",type:"mcq",q:"In a study of many countries, the death rate from breast cancer was higher where people ate more fat. What can be concluded?",
+     hint:"The study measured two things in each country. It did not change one of them to see the effect.",
+     opts:[K("There is a positive correlation, but this does not show that eating more fat causes breast cancer."),X("Eating more fat causes breast cancer.","A correlation does not show a cause. Other factors could differ between the countries."),X("Fat in the diet has no link with breast cancer.","The data show a correlation, which is a link."),X("Breast cancer causes people to eat more fat.","Nothing in the data supports this.")],
+     ok:"Evaluating a correlation means asking what else could explain it, and whether any points do not fit the trend."}
+    ,{id:"j5",type:"make",q:"Start again. A high concentration of oestrogen is reaching the breast cell. Without lowering it, keep cell division controlled.",
+     hint:"Oestrogen only has its effect after it binds to something in the cell.",
+     check:()=>C.oest&&C.drug&&!uncontrolled()?true:!C.oest?"Set the oestrogen concentration to High first.":"Cell division is not controlled yet. What could stop oestrogen having its effect?",
+     ok:"A drug that blocks the oestrogen receptor is one way to treat breast cancers that depend on oestrogen. Lowering the oestrogen concentration is another."},
+    {id:"j6",type:"mcq",q:"How does a drug that binds to the oestrogen receptor slow the growth of some breast tumours?",
+     hint:"Follow what oestrogen normally does after it binds to its receptor.",
+     opts:[K("It prevents oestrogen binding to the receptor, so transcription of genes that stimulate cell division is not stimulated."),X("It breaks down the oestrogen in the blood.","The drug acts at the receptor. The oestrogen concentration in the blood is unchanged."),X("It binds to the active site of the receptor and forms an enzyme-substrate complex.","A receptor is not an enzyme. AQA's mark scheme rejects active site here."),X("It increases methylation of the tumour suppressor gene.","That would stop the tumour suppressor gene being transcribed, and it is not how this drug acts.")],
+     ok:"The drug binds to the oestrogen receptor; prevents oestrogen binding; fewer transcription factors bind to the promoter, or RNA polymerase is not activated."}
+  ],apply:[
+    {id:"v1",type:"write",marks:3,q:"Explain how increased methylation could lead to cancer.",
+     points:["Methyl groups are added to (both copies of) a tumour suppressor gene.","The transcription of the tumour suppressor gene is inhibited.","This leads to uncontrolled cell division."],
+     model:"Methyl groups are added to both copies of a tumour suppressor gene. This inhibits transcription of the gene, so the protein that slows cell division is not made. Cell division is then uncontrolled, and a tumour forms."},
+    {id:"v2",type:"write",marks:3,q:"Describe how alterations to tumour suppressor genes can lead to the development of tumours.",
+     points:["Increased methylation of tumour suppressor genes. (Abnormal methylation is accepted.)","Mutation in tumour suppressor genes.","Tumour suppressor genes are not transcribed, or the amino acid sequence of the protein is altered.","This results in rapid or uncontrollable cell division. (Any three points.)"],
+     model:"A tumour suppressor gene can be altered by increased methylation or by a mutation. Increased methylation means the gene is not transcribed. A mutation alters the amino acid sequence of the protein. In both cases there is no working protein to slow cell division, so cell division is uncontrollable and a tumour develops."}
+  ]};
+  /* Reteach: one short explanation for each idea, shared by the tasks that use it. [heading, linked steps, a line to finish] */
+  const TEACH={
+    tsgMe:["Methylation of a tumour suppressor gene",["A tumour suppressor gene codes for a protein that slows cell division.","More methylation of the gene stops it being transcribed.","No mRNA is made, so the protein is not made.","Nothing slows cell division, so it is not controlled."],"The gene itself is still there, with the same base sequence. It is not being used."],
+    tsgMut:["Mutation of a tumour suppressor gene",["A mutation changes the base sequence of the gene.","The gene is still transcribed, but the protein has a different sequence of amino acids.","The tertiary structure of the protein changes, so it does not work.","Nothing slows cell division, so it is not controlled."],"Compare this with methylation, where the protein is not made at all."],
+    onc:["When a proto-oncogene becomes an oncogene",["The normal gene codes for a protein that stimulates cell division when it is needed.","A mutation or less methylation changes this gene into an oncogene.","The oncogene is too active: too much protein is made, or the protein is active all the time.","Cell division is stimulated all the time, so it is not controlled."],"The two genes do opposite jobs. A tumour suppressor gene slows cell division, and this gene stimulates it. AQA writes \"oncogene\" in its questions."],
+    me:["Methylation and base sequence",["Methyl groups are added to bases in the DNA.","Every base stays in place, in the same order.","The gene is transcribed less, so less mRNA is made.","Less protein is made."],"A mutation is a change in the base sequence. Look at the Base sequence line in the model as you change each one."],
+    oest:["Oestrogen and breast cells",["Oestrogen reaches the breast cell in the blood.","It binds to a receptor in the cell. The receptor is a transcription factor.","The transcription factor binds to the promoter of genes that stimulate cell division.","More transcription of these genes means more cell division."],"If oestrogen cannot bind to the receptor, the rest of the steps do not happen."],
+    tum:["Benign and malignant tumours",["Both kinds are a mass of cells made by uncontrolled cell division."],"In a benign tumour, the cells stay together in one place, often inside a capsule. In a malignant tumour, cells can break off, travel in the blood or lymph, and form new tumours in other parts of the body."],
+    treat:["Matching a treatment to the cause",["Find the step that has gone wrong in this cancer.","Ask what the drug changes.","Decide whether that puts the step right."],"Uncontrolled cell division has several causes: methylation, a mutation, or a high concentration of oestrogen. A drug that corrects one cause does not correct the others."],
+    corr:["Correlation and cause",["A correlation means that two things change together.","It does not show that one causes the other.","Another factor could affect both."],"People in different countries differ in many ways, such as age, exercise, and health care. Any of these could affect the death rate."]
+  };
+  const IDEA={k1:"tsgMe",k2:"tsgMe",k3:"tsgMut",k4:"onc",k5:"onc",k9:"me",k6:"oest",k7:"oest",k8:"tum",j1:"tsgMe",j2:"treat",j3:"treat",j4:"corr",j5:"oest",j6:"oest",v1:"tsgMe",v2:"tsgMut"};
+  /* Show answer for the tasks done in the model: what to press. */
+  const HOW={
+    k1:"Press Start again. Set the methylation of the tumour suppressor gene to More. Pressing Mutate beside it instead also works.",
+    k4:"Press Start again. Set the methylation of the proto-oncogene to Less.",
+    k6:"Press Start again. Set the oestrogen concentration to High, and change nothing else.",
+    j1:"Press Start again. Set the methylation of the tumour suppressor gene to Less, or of the proto-oncogene to More.",
+    j5:"Press Start again. Set the oestrogen concentration to High, then press Block the oestrogen receptor."
+  };
+  const AREAS=[["core","Core"],["more","Investigate further"],["apply","Apply"]];
+  const cur=()=>TASKS[C.area][Math.min(C.ti[C.area],TASKS[C.area].length-1)];
+  function drawTasks(focusId){
+    $("ca-areas").innerHTML='<span class="mu-lab">Tasks</span>'+AREAS.map(([k,n])=>`<button type="button" class="act" data-area="${k}" aria-pressed="${k===C.area}">${n}</button>`).join("");
+    const L=TASKS[C.area], i=Math.min(C.ti[C.area],L.length-1), t=L[i]; C.ti[C.area]=i;
+    let h=`<h3 class="stepnum">Task ${i+1} of ${L.length}</h3>`;
+    if(t.type==="write"){
+      h+=`<p><label for="ca-w"><b>${esc(t.q)}</b> (${t.marks} marks)</label></p><textarea id="ca-w" aria-describedby="ca-wn"></textarea><p class="mu-note" id="ca-wn">Write your answer here or on paper. It is not saved or marked: compare it with the marking points yourself.</p>`
+        +`<details><summary>Compare with the marking points</summary><ol>${t.points.map(p=>"<li>"+esc(p)+"</li>").join("")}</ol><p><b>An answer that gains full marks:</b> ${esc(t.model)}</p></details>`;
+    } else {
+      if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${optOrder("ca-o"+t.id,t.opts.length).map(j=>`<label><input type="radio" name="ca-o" value="${j}"${C.pick[t.id]===j?" checked":""}${C.done[t.id]?" disabled":""}><span>${esc(t.opts[j].t)}</span></label>`).join("")}</fieldset>`;
+      else h+=`<p><b>${esc(t.q)}</b></p><p class="mu-note">Do it in the model, then press Check.</p>`;
+      if(C.done[t.id]) h+=`<p class="mu-fb ok" id="ca-fb" tabindex="-1"><b>Correct.</b> ${esc(t.ok)}</p>`;
+      else if(C.wrong[t.id]) h+=`<p class="mu-fb no" id="ca-fb" tabindex="-1"><b>Not quite.</b> ${esc(C.wrong[t.id])}</p>`;
+      h+=`<div class="rt-row">${C.done[t.id]?"":`<button type="button" class="act go" id="ca-check">Check</button><button type="button" class="act" id="ca-hintb" aria-expanded="${!!C.hint[t.id]}" aria-controls="ca-hint">Hint</button>`}${rtButton("ca",C.teach[t.id])}${C.done[t.id]?"":ansButton("ca",C.at,C.ans[t.id],t.id)}</div>`;
+      if(!C.done[t.id]) h+=`<p class="mu-fb" id="ca-hint" tabindex="-1"${C.hint[t.id]?"":" hidden"}><b>Hint:</b> ${esc(t.hint)}</p>`;
+    }
+    if(t.type==="write") h+=`<div class="rt-row">${rtButton("ca",C.teach[t.id])}</div>`;
+    h+=rtBox("ca",TEACH[IDEA[t.id]],C.teach[t.id]);
+    if(t.type!=="write"&&!C.done[t.id]) h+=ansBox("ca",`<p><b>${esc(t.type==="mcq"?t.opts.find(o=>o.ok).t:HOW[t.id])}</b></p><p>${esc(t.ok)}</p>`,C.ans[t.id]);
+    h+=`<div class="mu-row">${i>0?'<button type="button" class="act" id="ca-prev">← Previous task</button>':""}${i<L.length-1?`<button type="button" class="act${C.done[t.id]?" go":""}" id="ca-next">Next task →</button>`:""}</div>`;
+    $("ca-task").innerHTML=h; ansWait("ca",C.at,t.id,()=>cur().id);
+    const now=$("ca-now"), show=t.type==="make"&&!C.done[t.id]; now.hidden=!show; now.textContent=show?"Task: "+t.q:"";
+    if(focusId){ const f=$(focusId); if(f) f.focus(); }
+  }
+  function check(){
+    const t=cur(); let r;
+    if(t.type==="mcq"){ const c=document.querySelector('input[name="ca-o"]:checked'); if(!c){ C.wrong[t.id]="Choose an answer first."; return drawTasks("ca-fb"); }
+      C.pick[t.id]=+c.value; const o=t.opts[+c.value]; r=o.ok?true:o.fb; } else r=t.check();
+    if(r===true){ C.done[t.id]=true; delete C.wrong[t.id]; } else C.wrong[t.id]=r;
+    drawTasks("ca-fb");
+  }
+  function init(){
+    const root=$("can"); if(!root) return;
+    root.addEventListener("click",e=>{
+      const b=e.target.closest("button"); if(!b||b.disabled) return;
+      const back=sel=>{ const f=root.querySelector(sel); if(f) f.focus(); };
+      if(b.dataset.me){ C[b.dataset.g].me=b.dataset.me; draw(); return back(`[data-g="${b.dataset.g}"][data-me="${b.dataset.me}"]`); }
+      if(b.dataset.mut){ const g=b.dataset.g; C[g].mut=!C[g].mut; draw(); return back(`[data-g="${g}"][data-mut]`); }
+      if(b.dataset.oest){ C.oest=b.dataset.oest==="1"; draw(); return back(`[data-oest="${C.oest?1:0}"]`); }
+      if(b.dataset.drug){ C.drug=!C.drug; draw(); return back("[data-drug]"); }
+      if(b.id==="ca-reset"){ reset(); return back('[data-g="tsg"][data-me="normal"]'); }
+      if(b.dataset.area){ C.area=b.dataset.area; drawTasks(); return back(`[data-area="${C.area}"]`); }
+      if(b.id==="ca-check") return check();
+      // Opened in place, not by redrawing, so a chosen option or a written answer is kept.
+      if(b.id==="ca-hintb"){ const id=cur().id; if(C.at[id]===undefined) C.at[id]=Date.now(); ansWait("ca",C.at,id,()=>cur().id); return rtToggle(C.hint,id,"ca-hintb","ca-hint"); }
+      if(b.id==="ca-ansb"||b.id==="ca-ansx") return rtToggle(C.ans,cur().id,"ca-ansb","ca-ans");
+      if(b.id==="ca-teachb"||b.id==="ca-teachx") return rtToggle(C.teach,cur().id,"ca-teachb","ca-teach");
+      if(b.id==="ca-next"||b.id==="ca-prev"){ C.ti[C.area]+=b.id==="ca-next"?1:-1; drawTasks(); const h=$("ca-task"); h.setAttribute("tabindex","-1"); h.focus(); }
+    });
+    draw(); drawTasks();
+  }
+  return {init,C};
+})();
 /* The page opens on Gene mutations. A lesson can open one part: ?tab=mutation&year=12 (Year 12 mutations only),
-   ?tab=genex (the gene expression overview) or ?view=tf (one gene expression view). */
+   ?tab=genex (the gene expression overview), ?view=tf (one gene expression view) or ?tab=cancer. */
 (function(){
   let view=1, tab="mutation", year=13;
   try{
     const q=new URLSearchParams(location.search), v=GX_VIEW_KEYS.indexOf(q.get("view"));
     if(v>-1) view=v+1;
     if(q.has("view")||q.get("tab")==="genex") tab="genex";   // an unknown view opens the gene expression overview
+    else if(q.get("tab")==="cancer") tab="cancer";
     if(q.get("year")==="12") year=12;
   }catch(e){}
   S.gxView=view;
   MU.init(); if(year===12) MU.setYear(12);
+  CA.init();
   select(tab);
 })();
 //@@ end

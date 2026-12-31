@@ -574,10 +574,11 @@ window.ALevelTeachingFamilies = {
     topics: ["a2"],
     papers: ["p1", "p3"],
     principle:
-      "Magnification = ⟦image size|actual size⟧, with both in the same unit. Resolution is how close two objects can be and still be seen as separate.",
+      "Use the same unit for image size and actual size.\nmagnification = ⟦image size|actual size⟧\nResolution is how close two objects can be and still be seen as separate.",
     figureFamily: "micro",
     keyFigure: 0,
     stepFigures: [null, 0, 1, 2, 3, 0, null],
+    stepPhotos: {4: ["tem-mitochondrion", "sem-blood-cells"]},
     stepHeadings: [
       "",
       "Magnification",
@@ -589,7 +590,7 @@ window.ALevelTeachingFamilies = {
     ],
     model: [
       "",
-      "Magnification is how many times bigger the image is than the real object: magnification = ⟦image size|actual size⟧.",
+      "Magnification compares image size with actual size.\nmagnification = ⟦image size|actual size⟧",
       "Both sizes must be in the same unit. To change to a smaller unit, multiply by 1000: mm to µm, or µm to nm.",
       "Resolution is the smallest distance apart two objects can be and still be seen as separate. Electron microscopes have a much higher resolution than light microscopes, because electrons have a shorter wavelength than light.",
       "A transmission electron microscope (TEM) gives 2D images of thin sections with the highest resolution. A scanning electron microscope (SEM) gives 3D images of surfaces. Both need a vacuum, so the specimens are dead.",
@@ -597,8 +598,8 @@ window.ALevelTeachingFamilies = {
       "The same method, with different numbers.",
     ],
     checks: [
-      {"label": "Prior learning check", "kind": "number", "prompt": "How many micrometres (µm) are in 1 millimetre (mm)?", "answer": 1000, "why": "1 mm = 1000 µm.", "hints": ["Micro- means one millionth of a metre; milli- means one thousandth."], "numberFeedback": {"100": "1 mm = 1000 µm.", "10": "1 mm = 1000 µm."}},
-      {"label": "Quick check", "kind": "choice", "prompt": "Which equation gives the actual size?", "options": [["image size × magnification", "That gives a size bigger than the image."], ["image size ÷ magnification", ""], ["magnification ÷ image size", "Cover A in the triangle: I over M."]], "answer": 1, "why": "Actual size = ⟦image size|magnification⟧.", "hints": ["Start with magnification = ⟦image size|actual size⟧. How can you rearrange it?"]},
+      {"label": "Prior learning check", "kind": "number", "prompt": "How many micrometres (µm) are in 1 millimetre (mm)?", "answer": 1000, "unit": "µm", "why": "1 mm = 1000 µm.", "hints": ["Micro- means one millionth of a metre; milli- means one thousandth."], "numberFeedback": {"100": "1 mm = 1000 µm.", "10": "1 mm = 1000 µm."}},
+      {"label": "Quick check", "kind": "choice", "prompt": "Which equation gives the actual size?", "options": [["image size × magnification", "That gives a size bigger than the image."], ["image size ÷ magnification", ""], ["magnification ÷ image size", "Rearrange the equation: actual size is image size divided by magnification."]], "answer": 1, "why": "Actual size = ⟦image size|magnification⟧.", "hints": ["Start with magnification = ⟦image size|actual size⟧. How can you rearrange it?"]},
       {"label": "Quick check", "kind": "number", "prompt": "Convert 2.5 mm into µm.", "answer": 2500, "why": "2.5 × 1000 = 2500 µm.", "hints": ["µm is the smaller unit, so multiply by 1000."], "unit": "µm", "numberFeedback": {"0.0025": "Going to a smaller unit, multiply by 1000.", "250": "Multiply by 1000, not 100."}},
       {"label": "Quick check", "kind": "choice", "prompt": "Why do electron microscopes have a higher resolution?", "options": [["Electrons have a shorter wavelength than light", ""], ["They magnify more", "Magnification alone does not separate objects; resolution does."], ["They use coloured stains", "Stains add contrast, not resolution."], ["Their lenses are made of better glass", "Electron microscopes use electromagnets, not glass lenses. Resolution depends on wavelength."]], "answer": 0, "why": "A shorter wavelength lets objects closer together be seen as separate.", "hints": ["Think about wavelength."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which microscope gives a 3D image of a cell's surface?", "options": [["TEM", "TEM gives 2D images of thin sections."], ["SEM", ""], ["Light microscope", "Light microscopes do not give 3D surface images at this detail."]], "answer": 1, "why": "SEM scans the surface to give a 3D image.", "hints": ["Compare how the electron microscopes examine a specimen."]},
@@ -624,7 +625,7 @@ window.ALevelTeachingFamilies = {
       "HIV infects helper T cells. Without helper T cells, the immune system cannot respond properly, leading to AIDS. Monoclonal antibodies bind one specific antigen; in an ELISA test they show whether an antibody or antigen is present.",
     figureFamily: "hiv",
     keyFigure: 0,
-    stepFigures: [null, 0, 1, null, null, 2, 2, null],
+    stepFigures: [null, 0, 1, null, null, null, 2, 2, null],
     stepPhotos: {4: "lateral-flow"},
     stepHeadings: [
       "",
@@ -632,6 +633,7 @@ window.ALevelTeachingFamilies = {
       "How HIV replicates",
       "How HIV causes AIDS",
       "Monoclonal antibodies",
+      "Ethical issues",
       "Indirect ELISA",
       "Put it together",
       "Try another",
@@ -642,6 +644,7 @@ window.ALevelTeachingFamilies = {
       "HIV's attachment proteins bind CD4 receptors on helper T cells. Its RNA and reverse transcriptase enter. DNA is made, joined into the cell's DNA, and the cell then makes new viruses.",
       "HIV destroys helper T cells. With too few helper T cells, B cells and cytotoxic T cells are not stimulated. The person then catches other infections, which is AIDS.",
       "Monoclonal antibodies come from one clone of plasma cells, so they are identical and bind only one antigen. They are used in pregnancy tests, to target drugs to cancer cells, and in ELISA tests.",
+      "An ethical issue is about what is right or wrong, so give the reason and then the other view. Mice are often used to make monoclonal antibodies, and they are killed so that their B cells can be collected. Some people object because animals suffer for a human benefit. Others say that the tests and treatments save lives. People who take part in a trial take a risk, so they must be told about it and agree to it (informed consent).",
       "An indirect ELISA tests for an antibody, for example against HIV. HIV antigen is fixed in a well, the patient's serum is added and washed off, then an enzyme-linked second antibody is added and washed off. A substrate is added: a colour change means the patient's antibody is present.",
       "Now use the ELISA steps on a result. Try it first. If you get stuck, open Show the working.",
       "Use the same reasoning on a different result.",
@@ -652,6 +655,7 @@ window.ALevelTeachingFamilies = {
       {"label": "Quick check", "kind": "choice", "prompt": "Why does HIV infect helper T cells in particular?", "options": [["Its attachment proteins bind CD4 receptors on them", ""], ["Helper T cells have no cell membrane", "All cells have a membrane."], ["It is engulfed by them", "Phagocytes engulf; HIV binds to receptors."], ["They are the most common cells in the blood", "HIV targets helper T cells because they carry CD4 receptors, not because they are the most numerous."]], "answer": 0, "why": "HIV attachment proteins are complementary to CD4 receptors on helper T cells.", "hints": ["What needs to match between a viral attachment protein and a host cell for binding?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why do people with AIDS get many infections?", "options": [["Too few helper T cells to stimulate the immune response", ""], ["HIV makes other pathogens stronger", "The pathogens do not change; the immune system is weakened."], ["Antibodies attack the body's own cells", "That is not how HIV causes AIDS."], ["The body makes too many antibodies and uses up its resources", "Too few helper T cells means the immune response is not stimulated. Antibody production does not rise."]], "answer": 0, "why": "Without helper T cells, B cells and cytotoxic T cells are not activated.", "hints": ["Which cells does HIV destroy?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why does a monoclonal antibody bind only one antigen?", "options": [["All its binding sites have the same shape, complementary to one antigen", ""], ["It has only one binding site", "Antibodies have two binding sites."], ["It is made by many different B cells", "It is made by one clone, so the antibodies are identical."], ["Its binding sites change shape to fit different antigens", "Binding sites have a fixed shape. Each one is complementary to a single antigen."]], "answer": 0, "why": "Identical variable regions are complementary to one antigen.", "hints": ["How might antibodies from one clone compare in the shapes of their binding sites?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "A student writes: “Using monoclonal antibodies is unethical.” Which sentence should the student add?", "options": [["Mice are killed to collect their B cells, so animals suffer for a human benefit.", ""], ["Many people think that this is wrong, so monoclonal antibodies should not be used.", "This repeats the opinion. It does not say why some people think that it is wrong."], ["Each monoclonal antibody binds only to one antigen, so it can target one type of cell.", "This explains how monoclonal antibodies work. It is not an ethical issue."], ["Monoclonal antibodies cost a lot to make, so some patients may not be offered them.", "Cost is a financial issue. The student wrote about an ethical issue, so the reason must fit it."]], "answer": 0, "why": "An ethical point needs its reason: what happens, and why some people think that it is wrong.", "hints": ["Which sentence says why some people think that it is wrong?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why is the well washed after each step?", "options": [["To remove unbound antibodies, so colour only shows where antibodies have bound", ""], ["To kill any HIV", "Washing removes unbound molecules; it is not for killing virus."], ["To add the substrate", "The substrate is added at the end."], ["To make the antibodies bind more strongly", "Washing removes unbound antibodies. It does not strengthen binding."]], "answer": 0, "why": "Without washing, unbound enzyme-linked antibody would give a false positive.", "hints": ["What could cause colour if it were left in the well?"]},
       {"label": "Try this question", "kind": "choice", "prompt": "A patient's well turns blue. A control well with no patient serum stays colourless. What do you conclude?", "options": [["The patient has antibodies against HIV", ""], ["The patient does not have antibodies against HIV", "Colour only appears if the second antibody, with its enzyme, stayed bound."], ["The test did not work", "The control stayed colourless, so the test worked."]], "answer": 0, "why": "The second antibody only stays if the patient's antibody bound to the antigen, so the patient has HIV antibodies.", "hints": ["What must be bound for the enzyme to stay?"], "worked": ["Colour needs the enzyme, so the enzyme-linked second antibody must still be in the well.", "After washing, the second antibody only stays if it is bound to the patient's antibody.", "The patient's antibody only stays if it bound to the HIV antigen.", "The control shows colour does not appear without patient serum.", "So the patient has antibodies against HIV."]},
       {"label": "Try another", "kind": "choice", "prompt": "In another test, the control well with no patient serum also turns blue. What is the most likely explanation?", "options": [["The wells were not washed well enough, so unbound enzyme-linked antibody remained", ""], ["The patient has a very strong infection", "The control had no patient serum at all."], ["The substrate was missing", "Without substrate there would be no colour."], ["The patient sample contained the substrate", "The control well has no patient serum, so the patient cannot be the source of the colour."]], "answer": 0, "why": "Colour in the control means the second antibody stayed without patient antibody: a washing problem.", "hints": ["What could remain in the well after washing and still produce a colour?"]},
@@ -1132,7 +1136,7 @@ window.ALevelTeachingFamilies = {
           "Aortic valve opens",
         ],
         answer: 0,
-        why: "Aortic pressure now exceeds ventricular pressure, tending to drive blood back and closing the semilunar valve.",
+        why: "Aortic pressure now exceeds ventricular pressure, tending to drive blood back and closing the semi-lunar valve.",
         hints: ["At D, decide which trace is higher just to the right of the crossing.", "Which way would blood tend to move after the crossing, and how does the valve respond to backflow?"],
         visual: "pressure",
       },
@@ -1932,7 +1936,7 @@ window.ALevelTeachingFamilies.a2fractionation = {
     "The table compares two fractions. Marker activity is measured per mg of total protein; one unit (U) converts 1 µmol of substrate per minute under the assay conditions. The mitochondrial marker is an enzyme associated with mitochondria; the lysosomal marker is associated with lysosomes.",
     "Fraction B has a higher mitochondrial marker activity per mg protein than A (8 versus 2 U mg⁻¹), which supports mitochondrial enrichment in B relative to A. B also has lysosomal marker activity (1 U mg⁻¹): these measurements do not establish that it contains only mitochondria.",
     "Now suppose pellet B contains 3 mg of total protein. Its total mitochondrial marker activity is 3 mg × 8 U mg⁻¹ = 24 U. If the starting homogenate had 60 U, the percentage recovered in B is ⟦24|60⟧ × 100% = 40%. This is activity recovered, not the percentage of mitochondria.",
-    "If that starting homogenate contained 30 mg protein, its specific mitochondrial marker activity was ⟦60|30⟧ = 2 U mg⁻¹. B has ⟦8|2⟧ = 4 times this activity per mg protein. This compares the same marker in the two samples; neither calculation proves purity or intactness."
+    "If that starting homogenate contained 30 mg protein, its specific mitochondrial marker activity, measured in U mg⁻¹, was ⟦60|30⟧ = 2. For B, the ratio is ⟦8|2⟧ = 4. B therefore has four times this activity per mg protein. This compares the same marker in the two samples; neither calculation proves purity or intactness."
   ],
   evidence:["Worked comparison: pellet marker activity per mg total protein",["Pellet","Mitochondrial marker (U mg⁻¹)","Lysosomal marker (U mg⁻¹)"],[["A","2","6"],["B","8","1"]]],
   tasks:[
@@ -2059,6 +2063,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Sample with quadrats placed at random (for an even habitat) or along a transect (where conditions change). Scale the sample mean up to the whole area.",
     keyFigure: 0,
     stepFigures: [null, 0, 1, null, null, null],
+    stepPhotos: {2: "rocky-shore"},
     stepHeadings: [
       "",
       "Random sampling",
@@ -2118,7 +2123,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "choice", "prompt": "80 animals are marked. In the second sample, ¼ are marked. Roughly how big is the population?", "options": [["320", ""], ["80", "That is just the marked number."], ["20", "That is ¼ of 80."]], "answer": 0, "why": "If 80 is ¼ of the population, the population is 80 × 4 = 320.", "hints": ["80 is what fraction of the population?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which assumption does the method need?", "options": [["Marks do not affect survival and are not lost", ""], ["The population changes a lot between samples", "It must stay about the same."], ["Marked animals stay in one place", "They must mix back into the population."], ["Every animal in the population has been marked", "Only a sample is marked. The method does not need every animal marked."]], "answer": 0, "why": "Marks must not change survival or fall off, and there must be no big births, deaths or migration.", "hints": ["What could make the marked fraction wrong?"]},
       {"label": "Try this question", "kind": "number", "prompt": "80 animals are marked and released. Later, 60 are caught, of which 12 are marked. Estimate the population size.", "answer": 400, "why": "80 × ⟦60|12⟧ = 400.", "hints": ["Use ⟦marked × caught|recaptured marked⟧."], "numberFeedback": {"16": "That divides 80 by 5 the wrong way round. Use 80 × ⟦60|12⟧.", "9": "Use 80 × ⟦60|12⟧."}, "worked": ["Marked first time: 80.", "Second sample: 60 caught, 12 marked.", "Population = 80 × ⟦60|12⟧.", "= ⟦4800|12⟧ = 400."]},
-      {"label": "Quick check", "kind": "number", "prompt": "50 snails are marked. Later, 40 are caught and 8 are marked. Estimate the population.", "answer": 250, "why": "50 × ⟦40|8⟧ = 250.", "hints": ["⟦marked × caught|recaptured marked⟧."], "numberFeedback": {"10": "Multiply first: 50 × 40, then ÷ 8."}},
+      {"label": "Quick check", "kind": "number", "prompt": "50 snails are marked. Later, 40 are caught and 8 are marked. Estimate the population.", "answer": 250, "why": "50 × ⟦40|8⟧ = 250.", "hints": ["⟦marked × caught|recaptured marked⟧."], "numberFeedback": {"10": "Multiply first: 50 × 40, then divide by 8."}},
     ],
     tasks:[
       {kind:"number", guided:true, prompt:"A second sample contains 12 marked animals among 60 caught. What proportion of the sample is marked? Give your answer as a decimal.", answer:0.2, unit: "decimal", hints:["Divide the number marked by the total caught in the second sample."], why:"⟦12|60⟧ = 0.2."},
@@ -2221,7 +2226,8 @@ Object.assign(window.ALevelTeachingFamilies, {
     principle:
       "When gene flow between populations stops, they can change separately until they can no longer interbreed to produce fertile offspring: a new species.",
     keyFigure: 0,
-    stepFigures: [null, 0, 0, 1, null],
+    stepFigures: [null, 0, null, 1, null],
+    stepPhotos: {2: "galapagos-mockingbirds", 4: "elephant-seals"},
     stepHeadings: [
       "",
       "Gene flow",
@@ -2255,7 +2261,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "During succession, organisms can change the conditions so other species can establish. Biodiversity often increases as new habitats develop. The resulting community depends on local conditions.",
     keyFigure: 0,
     stepFigures: [null, null, 0, 1, null],
-    stepPhotos: {1: "lichen-granite"},
+    stepPhotos: {1: "lichen-granite", 4: "heather-heathland"},
     stepHeadings: [
       "",
       "Pioneer species",
@@ -2435,6 +2441,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "A population is one species in a habitat; a community is all the populations. Each species occupies a niche, and its population size depends on biotic and abiotic factors.",
     keyFigure: 0,
     stepFigures: [null, 0, null, null],
+    stepPhotos: {1: "water-striders"},
     stepHeadings: [
       "",
       "Populations and communities",
@@ -2559,6 +2566,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Conservation manages succession and habitats to keep biodiversity, weighing ecological benefits against costs to people.",
     keyFigure: 0,
     stepFigures: [null, 0, 1, null],
+    stepPhotos: {1: "pasqueflowers", 3: "goats-on-grassland"},
     stepHeadings: [
       "",
       "Why manage succession",
@@ -2596,8 +2604,9 @@ Object.assign(window.ALevelTeachingFamilies, {
     papers: ["p1", "p3"],
     principle:
       "Each organelle in a eukaryotic cell has a job. Link the structure to its function, and follow proteins from ribosome to rough ER to Golgi to secretion.",
-    keyFigure: "ALevelCatchupFigures:euk/0",
-    stepFigures: [null, "ALevelCatchupFigures:euk/0", "ALevelCatchupFigures:euk/0", "ALevelCatchupFigures:euk/1", "ALevelCatchupFigures:euk/1", "ALevelPlantFungus:euk/2", "ALevelCellOrganisation:euk/2"],
+    keyFigure: "ALevelCompactCells:euk/0",
+    stepFigures: [null, "ALevelCompactCells:euk/0", "ALevelCompactCells:euk/0", "ALevelCatchupFigures:euk/1", "ALevelCatchupFigures:euk/1", "ALevelPlantFungus:euk/2", "ALevelCellOrganisation:euk/2"],
+    stepPhotos: {6: "oesophagus-section"},
     stepHeadings: [
       "",
       "The nucleus",
@@ -2648,8 +2657,8 @@ Object.assign(window.ALevelTeachingFamilies, {
     papers: ["p1", "p3"],
     principle:
       "Prokaryotic cells are smaller, have no nucleus or membrane-bound organelles, and have a murein cell wall and circular DNA. Viruses are not cells.",
-    keyFigure: "ALevelCatchupFigures:prok/0",
-    stepFigures: [null, "ALevelCatchupFigures:prok/0", "ALevelCatchupFigures:prok/0", "ALevelCatchupFigures:prok/0", null],
+    keyFigure: "ALevelCompactCells:prok/0",
+    stepFigures: [null, "ALevelCompactCells:prok/0", "ALevelCompactCells:prok/0", "ALevelCompactCells:prok/0", null],
     stepHeadings: [
       "",
       "No nucleus, no membrane-bound organelles",
@@ -2752,7 +2761,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "It is fluid because the phospholipids move around. It is a mosaic because proteins are scattered through it, like tiles.",
       "Glycoproteins and glycolipids act as receptors and for cell recognition. Cholesterol restricts the movement of phospholipids, making the membrane more stable.",
       "Beetroot cells contain a red pigment. If the membranes are damaged, more pigment leaks into the water. A colorimeter measures how much: more absorbance means more leakage.",
-      "For a fair test, keep everything else the same: disc size and number, volume of water, time and the source of the beetroot. Rinse the discs first to remove pigment from cut cells.",
+      "Control the other variables by keeping them the same: disc size and number, volume of water, time and the source of the beetroot. Rinse the discs first to remove pigment from cut cells.",
       "Beetroot pigment is red: it lets most red light through and absorbs more green light. So use green light (a green filter). The reading then changes more as more pigment leaks out.",
     ],
     checks: [
@@ -2781,8 +2790,8 @@ Object.assign(window.ALevelTeachingFamilies, {
     papers: ["p1", "p3"],
     principle:
       "Diffusion is the net movement of molecules down a concentration gradient. Small non-polar molecules cross the bilayer directly; ions and polar molecules need channel or carrier proteins. Neither uses ATP.",
-    keyFigure: "ALevelCatchupFigures:diffusion/0",
-    stepFigures: [null, "ALevelCatchupFigures:diffusion/0", "ALevelCatchupFigures:diffusion/0", "ALevelCatchupFigures:diffusion/0", null, "ALevelCellReuseFigures:diffusion/1"],
+    keyFigure: "ALevelCompactCells:diffusion/0",
+    stepFigures: [null, "ALevelCompactCells:diffusion/0", "ALevelCompactCells:diffusion/0", "ALevelCompactCells:diffusion/10", null, "ALevelCellReuseFigures:diffusion/1"],
     stepHeadings: [
       "",
       "Simple diffusion",
@@ -2890,6 +2899,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       null,
       null
     ],
+    "stepPhotos": {"7": "barley-and-meadow"},
     "stepHeadings": [
       "",
       "Richness is not enough",
@@ -3151,6 +3161,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       null,
       null
     ],
+    stepPhotos: {2: "sheep"},
     "stepHeadings": [
       "",
       "Gross and net production",
@@ -3760,6 +3771,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       null,
       null
     ],
+    "stepPhotos": {"7": "sarcomeres-tem"},
     "stepHeadings": [
       "",
       "Parts of a sarcomere",
@@ -4026,6 +4038,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       null,
       null
     ],
+    "stepPhotos": {"2": "woodlouse"},
     "stepHeadings": [
       "",
       "Taxis and kinesis",
@@ -4129,7 +4142,7 @@ Object.assign(window.ALevelTeachingFamilies, {
         "prompt": "In a choice chamber experiment on humidity, which of these should be kept the same on both sides?",
         "options": [
           [
-            "The temperature and the light level",
+            "The temperature and the light intensity",
             ""
           ],
           [
@@ -4216,7 +4229,7 @@ Object.assign(window.ALevelTeachingFamilies, {
           ],
           [
             "Use more woodlice",
-            "More woodlice improve reliability. They do not show the type of response."
+            "More woodlice make the sample more representative. They do not show the type of response."
           ]
         ],
         "answer": 0,

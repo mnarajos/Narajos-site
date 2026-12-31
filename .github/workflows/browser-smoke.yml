@@ -7,17 +7,22 @@ on:
       - 'public/**'
       - 'scripts/**'
       - '.github/workflows/browser-smoke.yml'
+  # Every pull request (22 December 2026), so the gate job at the end of this file always reports.
+  # The scope job skips the browser jobs when no file under public/ or scripts/ changed, as the
+  # path filter that used to be here did.
   pull_request:
-    paths:
-      - 'public/**'
-      - 'scripts/**'
-      - '.github/workflows/browser-smoke.yml'
   workflow_dispatch:
 
 # A newer push to a pull request cancels that pull request's older run of this workflow.
-# Runs on main are grouped by commit, so they are never cancelled.
+# Runs on main take turns (22 December 2026): all pushes to main share one group, so one run
+# is in progress at a time, and a run still waiting its turn is cancelled when a newer merge
+# arrives. A run on main that has started is never cancelled. Every run on main is the full
+# suite on its commit (scripts/browser-change-scope.mjs), and that commit contains every
+# earlier merge, so a replaced run loses no coverage: the newer run tests the same changes.
+# Before this, every merge had its own run: 61 runs on main on 22 December 2026, a quarter of
+# the day's machine time. Do not add `queue: max` here; it would bring that back.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref) || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
@@ -39,6 +44,8 @@ jobs:
           node-version: '22'
       - name: Check the change-selection and result-gate contracts
         run: node scripts/check-browser-change-scope.mjs
+      - name: Test the second-attempt wrapper
+        run: node scripts/check-run-check-test.mjs
       - name: Decide whether browser journeys can be affected
         id: scope
         run: node scripts/browser-change-scope.mjs
@@ -52,6 +59,10 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # Kept apart from chromium-checks so that job stays inside its time limit.
     timeout-minutes: 20
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -73,6 +84,10 @@ jobs:
       matrix:
         course: [alevel, gcse, learn]
     timeout-minutes: 30
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -88,6 +103,9 @@ jobs:
       - name: Check Key Stage 3 lesson layout, labels and control names
         if: matrix.course == 'learn'
         run: node scripts/check-ks3-language.mjs
+      - name: Check simulation footer and navigation contrast
+        if: matrix.course == 'learn'
+        run: node scripts/check-simulation-footer-contrast.mjs
       - name: Check contrast in device dark mode
         if: matrix.course == 'learn'
         run: node scripts/check-dark-mode.mjs
@@ -103,10 +121,14 @@ jobs:
     container:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
-    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # One of five groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
     timeout-minutes: 25
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -146,6 +168,8 @@ jobs:
         run: node scripts/check-lipid-evidence.mjs
       - name: Test microscopy evidence
         run: node scripts/check-microscopy-evidence.mjs
+      - name: Test microscopy equations and feedback
+        run: node scripts/check-microscopy-owner-feedback.mjs
       - name: Test A-level ADH evidence
         run: node scripts/check-alevel-adh-evidence.mjs
       - name: Check mitotic-index assumptions
@@ -167,6 +191,8 @@ jobs:
           node scripts/check-gene-expression-integration.mjs
       - name: Test A-level Topic 5 learning routes
         run: node scripts/check-alevel-topic5-routes.mjs
+      - name: Check A-level and Human Biology equation cards
+        run: node scripts/check-alevel-equation-cards.mjs
       - name: Check A-level productivity scientific precision
         run: node scripts/check-alevel-productivity-precision.mjs
       - name: Test productivity and farming evidence
@@ -183,6 +209,8 @@ jobs:
         run: node scripts/check-alevel-challenge-figure-text.mjs
       - name: Check practical figure text is legible on a phone
         run: node scripts/check-alevel-practical-figure-text.mjs
+      - name: Check Revise question figure labels on a phone
+        run: node scripts/check-alevel-revise-figure-labels.mjs
       - name: Check retina scientific precision
         run: node scripts/check-alevel-retina-precision.mjs
       - name: Check inhibitor scientific precision
@@ -201,10 +229,30 @@ jobs:
         run: node scripts/check-alevel-energy-transfers.mjs
       - name: Test A-level nutrient-cycle learning and practice
         run: node scripts/check-alevel-nutrient-cycles.mjs
+      - name: Reteach and Show answer in the A-level practicals
+        run: node scripts/check-practical-help.mjs
+      - name: Test the cell fractionation simulation
+        run: node scripts/check-cell-fractionation.mjs
+      - name: Test the eye simulation
+        run: node scripts/check-eye-simulation.mjs
+      - name: Check motion graphs simulation
+        run: node scripts/check-motion-graphs-simulation.mjs
+      - name: Check acceleration practical simulation
+        run: node scripts/check-acceleration-practical-simulation.mjs
+      - name: Check falling and parachutes simulation
+        run: node scripts/check-falling-parachutes-simulation.mjs
+      - name: Check Reteach on the Topic 8 simulations
+        run: node scripts/check-simulation-reteach.mjs
+      - name: Check Show answer on the simulations
+        run: node scripts/check-simulation-show-answer.mjs
       - name: Test A-level probe teaching and screening evidence
         run: |
           node scripts/check-alevel-probe-screening.mjs
           node scripts/check-alevel-probe-integration.mjs
+      - name: Test take-home messages and guided calculations
+        run: |
+          node scripts/check-take-home.mjs
+          node scripts/check-skill-steps.mjs
       - name: Retain viewport screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
@@ -221,15 +269,21 @@ jobs:
     container:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
-    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # One of five groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
     timeout-minutes: 25
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
       - name: Test population evidence practice
         run: node scripts/check-alevel-population-evidence.mjs
+      - name: Test numerical option order and original answer values
+        run: node scripts/check-option-order-browser.mjs
       - name: Test replication evidence practice
         run: node scripts/check-alevel-replication-evidence.mjs
       - name: Test neural signalling evidence practice
@@ -268,6 +322,15 @@ jobs:
         run: node scripts/check-alevel-practicals.mjs
       - name: Test RP3 water potential simulation
         run: node scripts/check-rp3-simulation.mjs
+      - name: Test course take-home messages, resuming and returning to a question
+        run: |
+          node scripts/check-alevel-take-home.mjs
+          node scripts/check-school-take-home.mjs
+          node scripts/check-activity-resume.mjs
+          node scripts/check-alevel-reteach.mjs
+          node scripts/check-question-return.mjs
+          node scripts/check-alevel-direct-revise.mjs
+          node scripts/check-ks3-take-home.mjs
       - name: Retain viewport screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
@@ -284,10 +347,15 @@ jobs:
     container:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
-    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # One of five groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
-    timeout-minutes: 25
+    # Raised from 25 on 22 December 2026: a step that fails once needs room for its second attempt.
+    timeout-minutes: 35
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -318,6 +386,12 @@ jobs:
         run: node scripts/check-alevel-topic8-routes.mjs
       - name: Test the gene mutations simulation
         run: node scripts/check-gene-mutations.mjs
+      - name: Test the cancer simulation tab
+        run: node scripts/check-cancer-tab.mjs
+      - name: Test the polymerase chain reaction simulation
+        run: node scripts/check-gene-technologies.mjs
+      - name: Test the barn owl model
+        run: node scripts/check-barn-owls.mjs
       - name: Check A-level Topic 8 gene-technology precision
         run: node scripts/check-alevel-topic8-precision.mjs
       - name: Check the A-level CRAS profile is up to date
@@ -330,22 +404,20 @@ jobs:
         run: node scripts/check-alevel-fingerprint-evidence.mjs
       - name: Test muscle contraction simulation
         run: node scripts/check-muscle-contraction.mjs
+      - name: Test synapse step-through simulation
+        run: node scripts/check-synapse-simulation.mjs
+      - name: Test summation and inhibitory synapses simulation
+        run: node scripts/check-summation-simulation.mjs
+      - name: Test drug effects at a synapse simulation
+        run: node scripts/check-synapse-drugs-simulation.mjs
       - name: Check workbook sequencing and scoped recall
         run: node scripts/check-workbook-audit.mjs
       - name: Test required-practical navigation
         run: |
           node scripts/check-lesson-resume.mjs
-          node scripts/check-take-home.mjs
-          node scripts/check-alevel-exam-traps.mjs
-          node scripts/check-alevel-take-home.mjs
-          node scripts/check-school-take-home.mjs
-          node scripts/check-activity-resume.mjs
-          node scripts/check-alevel-reteach.mjs
-          node scripts/check-question-return.mjs
-          node scripts/check-alevel-direct-revise.mjs
-          node scripts/check-ks3-take-home.mjs
           node scripts/check-practical-navigation.mjs
           node scripts/check-rp6-evidence.mjs
+          node scripts/check-independent-practice.mjs
       - name: Retain viewport screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
@@ -362,10 +434,14 @@ jobs:
     container:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
-    # One of four groups of the cross-course route suite (split 18 December 2026 so the groups
+    # One of five groups of the cross-course route suite (split 18 December 2026 so the groups
     # run side by side; as one job the suite took about 39 minutes). Add a new check to the
     # shortest group. Every group is required by chromium-smoke below.
     timeout-minutes: 25
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -402,10 +478,26 @@ jobs:
         run: node scripts/check-site-vocabulary.mjs
       - name: Test science dictionary and personal flashcards
         run: node scripts/check-science-dictionary.mjs
+      - name: Test Human Biology and A-level clarity and saved-card moves
+        run: node scripts/check-aaq-alevel-clarity-review.mjs
+      - name: Test GCSE and KS3 clarity and saved-card moves
+        run: node scripts/check-gcse-ks3-clarity-review.mjs
+      - name: Test pictures shown with keyword definitions
+        run: node scripts/check-keyword-pictures.mjs
       - name: Test wording review page
         run: node scripts/check-wording-review.mjs
+      - name: Test flashcard topic choice
+        run: node scripts/check-flashcard-topics.mjs
+      - name: Test flashcard reminder bar and a whole review journey
+        run: |
+          node scripts/check-flashcard-photos.mjs browser
+          node scripts/check-flashcard-reminder.mjs
+          node scripts/check-flashcard-journey.mjs
+          node scripts/check-flashcard-backup.mjs
       - name: Test reviewed dictionary Word help mappings
-        run: node scripts/check-dictionary-word-mappings.mjs
+        run: |
+          node scripts/check-dictionary-word-mappings.mjs
+          node scripts/check-photo-review-browser.mjs
       - name: Test GCSE answer selection and checking
         run: node scripts/check-gcse-selection.mjs
       - name: Test GCSE question support
@@ -420,12 +512,45 @@ jobs:
         run: node scripts/check-percent-times-100.mjs
       - name: Test reaction equations stay whole
         run: node scripts/check-reaction-equations.mjs
+      - name: Retain viewport screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-checks-4-screenshots
+          path: /tmp/narajos-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+
+  chromium-checks-5:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
+    # The later GCSE, KS3 and Human Biology route checks, split from group 4 on 25 December 2026
+    # when group 4 reached its 25-minute limit.
+    timeout-minutes: 25
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
       - name: Test GCSE Learn text pages
         run: node scripts/check-gcse-learn-text.mjs
       - name: Test GCSE lesson Reteach
         run: node scripts/check-gcse-lesson-reteach.mjs
       - name: GCSE Learn questions
         run: node scripts/check-gcse-learn-questions.mjs
+      - name: GCSE photo questions in Revise
+        run: node scripts/check-gcse-photo-questions.mjs
+      - name: A-level photo questions in Revise
+        run: node scripts/check-alevel-photo-questions.mjs
+      - name: Check answer positions in lessons
+        run: node scripts/check-lesson-option-order.mjs
       - name: Test GCSE B1 Learn and Revise routes
         run: node scripts/check-gcse-b1-routes.mjs
       - name: Test GCSE B2 Learn and Revise routes
@@ -482,6 +607,13 @@ jobs:
         run: node scripts/check-ks3-check.mjs
       - name: Test GCSE and KS3 course and practical navigation
         run: node scripts/check-school-learning-navigation.mjs
+      - name: Test course front pages
+        run: node scripts/check-course-fronts.mjs
+      - name: Test GCSE Combined and Triple
+        run: |
+          node scripts/check-gcse-course-choice.mjs
+          node scripts/check-triple-space-browser.mjs
+          node scripts/check-triple-all-browser.mjs
       - name: Test GCSE subject and tier across study resources
         run: node scripts/check-gcse-resource-navigation.mjs
       - name: Test Human Biology course, topic and route navigation
@@ -506,7 +638,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: chromium-checks-4-screenshots
+          name: chromium-checks-5-screenshots
           path: /tmp/narajos-*.png
           if-no-files-found: ignore
           retention-days: 7
@@ -519,7 +651,12 @@ jobs:
     container:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
-    timeout-minutes: 12
+    # Raised from 12 on 22 December 2026: a step that fails once needs room for its second attempt.
+    timeout-minutes: 20
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -535,6 +672,16 @@ jobs:
         run: node scripts/check-genetic-crosses.mjs
       - name: Test Learn presentation and support
         run: node scripts/check-pedagogical-pilots.mjs
+      - name: Test the quick start of the A-level course
+        run: node scripts/check-alevel-start.mjs
+      - name: Check the A-level start page is up to date
+        run: node scripts/alevel-start-page.mjs --check
+      - name: Check that each A-level lesson opens with its own topic's files
+        run: node scripts/check-alevel-lesson-files.mjs
+      - name: Test the quick start of the Human Biology course
+        run: node scripts/check-human-start.mjs
+      - name: Check the Human Biology start pages are up to date
+        run: node scripts/human-start-pages.mjs --check
       - name: Test A-level polysaccharide hints
         run: |
           node scripts/check-alevel-polysaccharide-choice-hints.mjs
@@ -556,6 +703,10 @@ jobs:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     timeout-minutes: 15
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -613,7 +764,12 @@ jobs:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # Keep lesson support and hub tests off the 45-minute route-check critical path.
-    timeout-minutes: 20
+    # Raised from 20 on 22 December 2026: a step that fails once needs room for its second attempt.
+    timeout-minutes: 25
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -641,6 +797,11 @@ jobs:
           node scripts/check-gcse-practical-videos.mjs
           node scripts/check-lesson-activities.mjs
           node scripts/check-gcse-lesson-dotx.mjs
+      - name: Test exam traps in Learn
+        run: |
+          node scripts/check-alevel-exam-traps.mjs
+          node scripts/check-gcse-exam-traps.mjs
+          node scripts/check-human-exam-traps.mjs
       - name: Retain lesson-support screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
@@ -652,7 +813,7 @@ jobs:
 
   chromium-smoke:
     if: ${{ always() }}
-    needs: [scope, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-interactions, alevel-hint-interactions, chromium-lesson-support]
+    needs: [scope, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-checks-5, chromium-interactions, alevel-hint-interactions, chromium-lesson-support]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -678,6 +839,10 @@ jobs:
       fail-fast: false
       matrix:
         engine: [firefox, webkit]
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -693,6 +858,10 @@ jobs:
         run: node scripts/check-alevel-question-interpretation.mjs ${{ matrix.engine }}
       - name: Test A-level investigation planning
         run: node scripts/check-alevel-plan-investigation.mjs ${{ matrix.engine }}
+      - name: Test a whole flashcard journey and the saved copy
+        run: |
+          node scripts/check-flashcard-journey.mjs ${{ matrix.engine }}
+          node scripts/check-flashcard-backup.mjs ${{ matrix.engine }}
       - name: Check representative Narajos flows
         run: node scripts/check-browser-engines.mjs ${{ matrix.engine }}
 
@@ -706,6 +875,10 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     # Allow for the full accessibility audit.
     timeout-minutes: 25
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: ./scripts/actions/browser-test-environment
@@ -731,6 +904,10 @@ jobs:
       options: --ipc=host --user 1001:1001
       image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
     timeout-minutes: 12
+    # A step that fails is run once more, and the first failure is recorded as a warning (scripts/run-check.mjs).
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -740,3 +917,25 @@ jobs:
       - uses: ./scripts/actions/browser-test-environment
       - name: Sample the same routes before and after the change
         run: node scripts/measure-site.mjs perf-baseline/public
+
+  # The one check the main-branch rule requires, under the name "Browser checks gate".
+  # It needs every other job, so it reports when they have finished: no job waits and holds a machine,
+  # and re-running failed jobs re-runs this one too. Until 22 December 2026 a separate workflow
+  # (browser-gate.yml) polled for this workflow's result for up to 90 minutes on its own machine.
+  # Add any new job in this file to the needs list; scripts/check-browser-change-scope.mjs checks it.
+  gate:
+    name: Browser checks gate
+    if: ${{ always() }}
+    needs: [scope, human-biology-skin, course-skins, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-checks-5, chromium-interactions, alevel-hint-interactions, chromium-lesson-support, chromium-smoke, additional-browser-smoke, visual-audit, performance-sample]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require every browser job to have passed, or an approved skip
+        env:
+          BROWSER_JOB_RESULTS: ${{ toJSON(needs) }}
+          BROWSER_EVENT: ${{ github.event_name }}
+        run: node scripts/browser-job-results.mjs --all

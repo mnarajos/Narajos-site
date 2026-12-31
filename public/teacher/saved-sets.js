@@ -27,11 +27,12 @@
  $('#load-set').addEventListener('click',()=>{
   const set=sets.find(x=>x.id===$('#saved-set').value);if(!set)return;
   const c=set.draft.config;
-  if(!TODAY[c.year]?.includes(c.lesson)||!set.draft.questions.length||set.draft.questions.length>40){status('This saved set is no longer compatible. Choose another set.');return;}
+  const key=c.hb===true&&c.year>=12?'hb':c.year;
+  if(!TODAY[c.year]||!TODAY[key].includes(c.lesson)||!set.draft.questions.length||set.draft.questions.length>40){status('This saved set is no longer compatible. Choose another set.');return;}
   if(customised&&!confirm('Replace the current selection with this saved set?'))return;
   // Use the same normalisation as ordinary draft recovery, without writing a
   // temporary draft: failure to write storage must not prevent opening a set.
-  Object.assign(S,{...c,sources:Array.isArray(c.sources)?c.sources:null,related:c.related===true,timed:c.timed===true,count:[5,10,15,20].includes(c.count)?c.count:5});
+  Object.assign(S,{...c,tier:c.tier==='F'?'F':'H',triple:c.triple===true,hb:key==='hb',sources:Array.isArray(c.sources)?c.sources:null,related:c.related===true,timed:c.timed===true,count:[5,10,15,20].includes(c.count)?c.count:5});
   sugg=JSON.parse(JSON.stringify(set.draft.questions));extQ=set.draft.extension||null;customised=true;
   initYears();initLessons();
   setPill('modes',S.mode);setPill('know',S.know);setPill('cls',S.cls);

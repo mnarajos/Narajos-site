@@ -5,6 +5,8 @@
 @media (max-width:480px){.hub-topic-actions .btn{flex:1 1 0;gap:5px;padding:8px 6px;font-size:.88rem}.hub-topic-actions .hub-icon-svg{width:18px;height:18px}}
 .hub-icon-svg{flex:none;width:24px;height:24px;color:var(--ink,#24323e)}
 ul.concepts:has(> .hub-row){display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
+/* Every box in a list is the same height. A practical with an extra link may be taller. */
+ul.concepts:has(> .hub-row):not(:has(> .hub-row .hub-row-notes a)){grid-auto-rows:1fr}
 li.concept.hub-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:2px 12px;margin:0;padding:.55rem .8rem;cursor:pointer}
 li.concept.hub-row:hover,li.concept.hub-row:focus-within{border-color:var(--acc)}
 .hub-row .chead{grid-column:1;grid-row:1;margin:0;min-width:0}

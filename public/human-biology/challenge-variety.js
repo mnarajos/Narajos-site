@@ -115,7 +115,7 @@ var additions=[
 {
  id:"var-f171-copd-impact",unit:"f171",area:1,section:"1.2.1",type:"written",level:"stretch",
  register:"1.2.1-r06, 1.2.1-r20",cras:"Complexity and Resources: link the disease to three levels of effect without a list being given.",
- stem:"Explain how COPD can affect the person, their family and wider society. Give one effect for each.",
+ stem:"Outline one effect of COPD on the person, one effect on their family and one effect on wider society.",
  markPoints:["Person: breathlessness limits activity, work or independence.","Family: relatives may become carers or lose income.","Society: costs to the NHS, such as treatment and hospital admissions, or lost working days."],
  model:"The person becomes breathless, so daily activities and work become difficult. Family members may need to care for them and may lose income. Society pays for NHS treatment and hospital admissions and loses working days.",
  explain:"Effects spread outwards from the individual. A strong answer links each effect back to the breathlessness caused by damaged airways and alveoli.",
@@ -227,7 +227,7 @@ var additions=[
 {
  id:"var-f171-fasciolosis-evidence",unit:"f171",area:1,section:"1.3.2",type:"written",level:"apply",
  register:"1.3.2-r10",cras:"Resources: select the sign from mixed information and judge its limits.",
- stem:"A patient ate wild watercress. They have pain under the right ribs and nausea. A doctor feels an enlarged, tender liver. Which finding is a sign, and why can it not confirm fasciolosis on its own?",
+ stem:"A patient ate wild watercress. They have pain under the right ribs and nausea. A doctor feels an enlarged, tender liver. Identify the finding that is a sign, and explain why it cannot confirm fasciolosis on its own.",
  markPoints:["The enlarged liver is the sign, because the doctor found it by examination (pain and nausea are symptoms).","An enlarged liver has other possible causes, so it is not specific to fasciolosis.","Eating watercress shows possible exposure but does not prove infection.","Diagnosis needs appropriate investigations, such as examination of faeces for eggs or blood tests interpreted with the history and examination."],
  model:"The enlarged liver is a sign because the doctor found it by examination; pain and nausea are symptoms. Many conditions enlarge the liver, and eating watercress only shows possible exposure. Further investigations may include examination of faeces for eggs or blood tests, interpreted alongside the history and examination. Blood tests can provide indirect evidence of infection.",
  explain:"Signs and exposure history guide further investigation. Finding characteristic eggs is direct evidence; appropriate blood tests can provide indirect evidence. A diagnosis does not always require finding the organism itself.",
@@ -249,13 +249,13 @@ var additions=[
 {
  id:"var-f171-data-type-sort",unit:"f171",area:5,section:"5.3",type:"sort",level:"core",
  register:"5.3-r03",
- stem:"Sort each item from a patient record.",
- groups:["Identifies the person (personal data)","About the person's health (health data)"],
+ stem:"Each detail comes from a named patient’s record. Sort the details by what they reveal.",
+ groups:["Personal detail only","Personal detail about health"],
  rows:[["Home address",0],["Date of birth",0],["Email address",0],["Blood test result",1],["List of current medicines",1],["Diagnosis of asthma",1]],
- model:"Personal data: address, date of birth, email. Health data: blood test result, medicines, diagnosis.",
+ model:"The address, date of birth and email are personal details. The test result, medicines and diagnosis also give information about the patient’s health.",
  explain:"All of these are personal data when linked to a named person. Health data is a special category of personal data, so it needs extra protection.",
  misconception:"Health data is not separate from personal data; it is a more sensitive type of it.",
- hintCue:"Does the item tell you who the person is, or about their health?"
+ hintCue:"What can you learn about the patient’s health from this detail alone?"
 },
 {
  id:"var-f171-sharing-rules-match",unit:"f171",area:5,section:"5.3",type:"match",level:"core",
@@ -282,11 +282,11 @@ var additions=[
  id:"var-f171-employer-request",unit:"f171",area:5,section:"5.3",type:"written",level:"apply",
  register:"5.3-r01, 5.3-r04",cras:"Abstractness: apply confidentiality rules to an everyday request.",
  stem:"A patient's employer phones the GP surgery to ask why the patient has been off work. Explain how the receptionist should respond, and why.",
- markPoints:["The receptionist should not give any health information to the employer.","Staff have a duty of confidentiality, and data protection law protects health data.","Information can be shared only with the patient's consent, for example the patient chooses to give a fit note.","The employer's request is not a legal requirement and does not involve a risk of serious harm."],
- model:"The receptionist should not share any information, not even whether the person is a patient. Health data is protected by the duty of confidentiality and data protection law. It can be shared with the patient's consent. An employer's request is not a legal duty or a risk of serious harm.",
- explain:"Without consent, sharing is only justified in narrow situations such as a legal duty or preventing serious harm.",
+ markPoints:["The receptionist should not give any health information to the employer.","Staff have a duty of confidentiality, and data protection law protects health data.","No authority to disclose is apparent from this call. The patient could choose to give the employer a fit note.","The employer's request is not a legal requirement and does not involve a risk of serious harm."],
+ model:"The receptionist should keep the diagnosis private and avoid confirming whether the person attends the surgery. Staff owe patients a duty of confidentiality. The call gives no authority to disclose and describes no risk of serious harm. The patient could choose to give the employer a fit note.",
+ explain:"An employer can ask about absence without being entitled to a diagnosis. A legal requirement to disclose particular information would change what staff should do.",
  misconception:"Being the patient's employer does not give a right to see health information.",
- hintCue:"Who must agree before health information can be shared?"
+ hintCue:"What authority does this employer’s phone call establish?"
 },
 
 /* ---------- F170 1.1 Cells ---------- */
@@ -355,7 +355,7 @@ var additions=[
  id:"var-f170-red-cell-water-best",unit:"f170",area:1,section:"1.1.4",type:"best",level:"stretch",
  cras:"Complexity: link osmosis to the lack of a cell wall to explain bursting.",
  stem:"Red blood cells placed in pure water swell and burst. Which explanation is correct, and why?",
- options:["Water moves into the cells by osmosis","Solutes diffuse out of the cells, making them swell","Water is pumped into the cells by active transport","The cell membrane dissolves in pure water"],
+ options:["Water moves into the cells by osmosis","Solutes diffuse out of the cells, making them swell","Water is pumped into the cells by active transport","Water moves in, because the cells have fewer solutes than the water"],
  correct:0,
  reasons:["The cytoplasm is more concentrated than pure water, and no cell wall stops swelling","Water always moves from a lower to a higher water concentration across a membrane","Cells use energy from ATP to take in water whenever they are surrounded by it","Phospholipids dissolve in pure water, so the membrane breaks apart and lets water in"],
  reasonCorrect:0,
@@ -367,7 +367,7 @@ var additions=[
 {
  id:"var-f170-atp-secretion",unit:"f170",area:1,section:"1.1.3",type:"written",level:"stretch",
  cras:"Complexity and Strategy: predict a new outcome by linking ATP supply to several organelles.",
- stem:"A drug stops mitochondria from releasing ATP. Predict and explain the effect on insulin secretion by a pancreatic cell.",
+ stem:"A drug stops mitochondria from releasing ATP. Explain the effect on insulin secretion by a pancreatic cell.",
  markPoints:["Less ATP is available in the cell.","Protein synthesis, vesicle transport and exocytosis all need ATP.","So less insulin is made and secreted."],
  model:"Less ATP is released, so there is less energy for making insulin on ribosomes, moving it through the ER and Golgi in vesicles and releasing it by exocytosis. Less insulin is secreted.",
  explain:"Secretion depends on organelles working together, and several steps need ATP from aerobic respiration in mitochondria.",
@@ -411,7 +411,7 @@ var additions=[
 {
  id:"var-f170-microbiota-mechanism",unit:"f170",area:4,section:"4.2",type:"written",level:"stretch",
  cras:"Complexity and Strategy: two plausible explanations for one result, then choose evidence to separate them.",
- stem:"In a lab dish, Salmonella grows less when a resident gut bacterium is also present. Give two possible explanations. Then describe one extra test to help decide between them.",
+ stem:"In a lab dish, Salmonella grows less when a resident gut bacterium is also present. Outline two possible explanations. Then describe one extra test to help decide between them.",
  markPoints:["The resident bacterium uses up nutrients that Salmonella needs (competition).","The resident bacterium releases a substance that inhibits Salmonella.","Test: remove resident bacteria from their growth liquid, replenish nutrients and compare Salmonella growth with a fresh-medium control, using matched pH, temperature and starting Salmonella numbers.","Reduced growth in the treated liquid supports a retained inhibitory substance; normal growth is consistent with nutrient competition but does not rule out an inhibitor lost during preparation."],
  model:"Either the resident bacterium uses up the nutrients Salmonella needs, or it releases a substance that inhibits Salmonella. Remove the resident bacteria from their growth liquid and replenish nutrients. Compare Salmonella growth in this liquid with growth in fresh medium, matching pH, temperature and starting Salmonella numbers. Reduced growth supports a retained inhibitory substance. Normal growth is consistent with nutrient competition but does not rule out an inhibitor removed or inactivated during preparation.",
  explain:"The comparison tests for an inhibitory effect remaining after nutrient replacement. Matched conditions reduce alternative explanations; preparation can remove or alter an inhibitor, so neither outcome establishes a unique cause.",

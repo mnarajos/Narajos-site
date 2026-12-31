@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="290" viewBox="0 0 340 290" role="img" aria-labelledby="title desc">
+<title id="title">Membrane potential at one point on a neurone</title>
+<desc id="desc">Line graph of membrane potential in millivolts against time from 0 to 4 milliseconds. The line starts at minus 70, rises quickly to plus 30, falls to minus 80 and returns to minus 70. Point A is on the flat line at the start. Point B is on the steep rise. Point C is on the fall. Point D is at the lowest part. A dashed line marks minus 70.</desc>
+<rect width="340" height="290" rx="12" fill="#fff"/>
+<g font-family="system-ui,sans-serif" font-size="14" fill="#111">
+<path d="M64 238.0H322" stroke="#dfe6e9" stroke-width="1"/>
+<path d="M64 209.1H322" stroke="#dfe6e9" stroke-width="1"/>
+<path d="M64 180.3H322" stroke="#dfe6e9" stroke-width="1"/>
+<path d="M64 151.4H322" stroke="#dfe6e9" stroke-width="1"/>
+<path d="M64 122.6H322" stroke="#dfe6e9" stroke-width="1"/>
+<path d="M64 93.7H322" stroke="#dfe6e9" stroke-width="1"/>
+<path d="M64 64.9H322" stroke="#dfe6e9" stroke-width="1"/>
+<path d="M64 36.0H322" stroke="#dfe6e9" stroke-width="1"/>
+<text x="57" y="41.0" text-anchor="end">+40</text>
+<text x="57" y="69.9" text-anchor="end">+20</text>
+<text x="57" y="98.7" text-anchor="end">0</text>
+<text x="57" y="127.6" text-anchor="end">−20</text>
+<text x="57" y="156.4" text-anchor="end">−40</text>
+<text x="57" y="185.3" text-anchor="end">−60</text>
+<text x="57" y="214.1" text-anchor="end">−80</text>
+<text x="57" y="243.0" text-anchor="end">−100</text>
+<path d="M64 194.7H322" stroke="#586c78" stroke-width="1.2" stroke-dasharray="5 4"/>
+<path d="M64 36.0V238.0H322" fill="none" stroke="#111" stroke-width="1.5"/>
+<path d="M64.0 238.0v5" stroke="#111" stroke-width="1.5"/><text x="64.0" y="258.0" text-anchor="middle">0</text>
+<path d="M128.5 238.0v5" stroke="#111" stroke-width="1.5"/><text x="128.5" y="258.0" text-anchor="middle">1</text>
+<path d="M193.0 238.0v5" stroke="#111" stroke-width="1.5"/><text x="193.0" y="258.0" text-anchor="middle">2</text>
+<path d="M257.5 238.0v5" stroke="#111" stroke-width="1.5"/><text x="257.5" y="258.0" text-anchor="middle">3</text>
+<path d="M322.0 238.0v5" stroke="#111" stroke-width="1.5"/><text x="322.0" y="258.0" text-anchor="middle">4</text>
+<text x="193.0" y="282" text-anchor="middle">Time (ms)</text><text x="10" y="20">Membrane potential (mV)</text>
+<path d="M64.0 194.7C74.4 194.7 85.8 194.7 96.2 194.7C109.8 194.7 115.0 189.9 120.2 176.7C128.5 149.0 134.7 50.4 150.3 50.4C166.0 50.4 169.1 114.2 189.9 161.0C210.7 207.9 218.0 209.1 231.5 209.1C250.2 209.1 261.7 194.7 282.5 194.7C295.0 194.7 308.5 194.7 322.0 194.7" fill="none" stroke="#156d66" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="83.3" cy="194.7" r="4.2" fill="#111"/><text x="83.3" y="184.7" text-anchor="middle" font-size="17" font-weight="700">A</text>
+<circle cx="129.6" cy="122.6" r="4.2" fill="#111"/><text x="115.6" y="127.6" text-anchor="middle" font-size="17" font-weight="700">B</text>
+<circle cx="176.7" cy="122.6" r="4.2" fill="#111"/><text x="190.7" y="127.6" text-anchor="middle" font-size="17" font-weight="700">C</text>
+<circle cx="231.5" cy="209.1" r="4.2" fill="#111"/><text x="231.5" y="229.1" text-anchor="middle" font-size="17" font-weight="700">D</text>
+</g></svg>

@@ -172,6 +172,7 @@
       { type: "set", id: "reflux", heading: "Link the change to its effect", reteachInput: "reflux", qs: set1 },
       { type: "input", key: "worked", heading: "Trace the change from stomach position to heartburn", visual: true, paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
+      { type: "input", key: "ct", visual: true, heading: "Find a large hiatus hernia on CT", paragraphs: ["This is a different person, with a much larger hernia. Three views of one chest. Find the orange hernia in each."], figures: () => lesson.ctDiagrams || [] },
       { type: "input", key: "daily", heading: "Effects on daily life", paragraphs: [lesson.explain[2]], figures: () => fig(lesson.explainDiagrams, 2) },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -287,27 +288,27 @@
       ["What happens to working tissue as cysts grow?"], "Read the first paragraph and the diagram.");
 
     const set1 = [
-      mc("volume", "Interpret", "Urine volume is similar at two visits, but blood tests show reduced clearance. Which conclusion fits?", 1,
-        "Urine volume does not measure how well wastes are cleared.",
-        [["Kidney function must be unchanged between visits.", "Blood tests indicate reduced clearance."],
-         ["The blood tests must have been carried out wrongly.", "The two measures assess different things."],
-         ["Urine volume measures how well wastes were removed.", "Volume measures the fluid passed, not clearance."]],
-        "The volume measures the amount of fluid passed. It does not measure how effectively wastes were removed from the blood.",
-        ["What does each measure tell you?"], "Go back to the table and the paragraph on function."),
+      mc("urea", "Interpret", "Scans show cysts at two visits. Blood tests show that urea in the blood has risen between them. Which conclusion fits?", 1,
+        "The kidneys are now filtering less well.",
+        [["Kidney function must be unchanged, as cysts were seen both times.", "The rise in urea shows a change in function."],
+         ["The kidneys are now filtering more blood.", "Filtering more blood would not make urea build up."],
+         ["The cysts are making the extra urea.", "Cysts do not make urea. Less of it is being removed."]],
+        "When less blood is filtered each day, urea builds up in the blood.",
+        ["What does a rise in urea show?"], "Go back to the table and the paragraph on function."),
       mc("tissue", "Predict", "An image shows large cysts and less functioning kidney tissue. Which effect is plausible?", 2,
         "The kidneys may remove wastes from blood less effectively.",
-        [["The remaining tissue must compensate fully.", "Kidney function can decline even while urine is passed."],
+        [["The remaining tissue must compensate fully.", "Damaged tissue may not be made up for by the rest."],
          ["Normal urine colour is enough to confirm normal filtration.", "Colour does not measure filtration."],
-         ["The kidneys must now make more urine.", "Cysts do not necessarily increase urine volume."]],
+         ["The kidneys must now make more urine.", "Less working tissue does not improve kidney function."]],
         "Less functioning tissue can leave less capacity to regulate the blood and remove waste.",
         ["What happens when there is less working tissue?"], "Go back to the first paragraph."),
       mc("colour", "Evaluate", "A person's urine looks normal in colour. A student says this shows filtration is normal. Which response is best?", 3,
         "Disagree: filtration needs blood-test evidence, not colour.",
         [["Agree: colour measures how well the kidney filters.", "Colour does not measure filtration."],
-         ["Agree: the kidneys cannot be affected if urine passes.", "Function can decline while urine is still passed."],
+         ["Agree: the kidneys cannot be affected if urine passes.", "A normal colour does not show how well the kidneys filter."],
          ["Disagree: urine colour can never change in any condition.", "Urine can contain blood, which is a sign."]],
-        "Urine colour is not a measure of filtration. Kidney function can decline while the person continues to pass urine.",
-        ["What evidence measures clearance?"], "Go back to the paragraph on function.")
+        "Urine colour is not a measure of filtration. A blood test is needed.",
+        ["What evidence shows filtering?"], "Go back to the paragraph on function.")
     ];
 
     const recap = [
@@ -333,7 +334,7 @@
       { type: "ask", id: "capacity", q: cysts },
       { type: "input", key: "evidence", heading: "Evidence about structure and function", paragraphs: [lesson.explain[1]], table: true, figures: () => fig(lesson.explainDiagrams, 1) },
       { type: "set", id: "evidence", heading: "Interpret the evidence", reteachInput: "evidence", qs: set1 },
-      { type: "input", key: "worked", heading: "Separate urine production from filtration", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
+      { type: "input", key: "worked", heading: "From cysts to a blood test result", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
       { type: "input", key: "daily", heading: "Effects on daily life", paragraphs: [lesson.explain[2]], figures: () => fig(lesson.explainDiagrams, 2) },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }

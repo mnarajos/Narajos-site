@@ -16,7 +16,11 @@
   window.KeystoneHumanLessons[key] = lesson;
   const kit = window.KeystoneHumanFlowKit.begin(key);
   kit.finish([
-    {type: "input", key: "data", heading: "What could the recipient learn about a person?", paragraphs: [
+    {type: "input", key: "data", heading: "What could the recipient learn about a person?", figures: [{
+      src: "/assets/clinical-photos/reception-overheard.webp", width: 960, height: 539,
+      alt: "An older man leans over a reception desk and speaks to a receptionist. A woman and a younger man stand close behind him and look towards him.",
+      caption: "Other people can hear what this patient says. Staff could offer him a private room."
+    }], paragraphs: [
       ...lesson.explain,
       "Removing a name may leave someone identifiable. For example, an unusual condition, age and small village together may point to one person. Counts for larger groups can sometimes answer the same question while reducing that risk."
     ]},

@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import vm from 'node:vm';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8'),box={window:{}};vm.createContext(box);
+for(const p of ['public/gcse/cards-physics.js','public/gcse/flashcard-rules.js','public/assets/flashcard-match.js'])vm.runInContext(read(p),box,{filename:p});
+const rows=box.window.KeystoneGcseDecks.p8;assert.equal(rows.length,37);const rules=box.window.KeystoneGcseFlashRules,match=box.window.KeystoneFlashMatch.create({alts:rules.ALTS,strict:rules.STRICT,twins:rules.TWINS,flip:rules.FLIP,terms:()=>rows.flatMap(r=>[r[1],...(r[2]||[])])});
+for(const row of rows){assert.equal(row[4],'triple');assert(['F','H'].includes(row[3]));assert.equal(row[3],row[0].startsWith('In a stable circular orbit')?'H':'F',row[0]+' tier');for(const a of [row[1],...row[2]])assert.equal(match.match(a,[row[1],...row[2]]),'exact',row[0]+' accepts '+a);const rule=rules.ALTS.reject.find(r=>r[0]===row[1]);assert(rule,'reject recorded for '+row[1]);for(const wrong of rule[1]){assert.equal(match.match(wrong,[row[1],...row[2]]),'',row[0]+' rejects '+wrong);assert(match.reject(),'definite reject');}}
+const entries=new Map(JSON.parse(read('public/dictionary/data.json')).entries.map(e=>[e.id,e]));
+for(let n=1591;n<=1606;n++){const id='SCI-'+n,e=entries.get(id);assert(e?.courses.includes('gcse'),id+' has GCSE course');assert.equal(!!e.triple,n!==1606,id+' has expected Triple label');}
+for(const id of ['SCI-0675','SCI-0810','SCI-0862','SCI-0944'])assert(entries.get(id).courses.includes('gcse')&&!entries.get(id).triple,id+' also occurs in Combined contexts');
+assert(entries.get('SCI-0836').triple&&entries.get('SCI-0597').triple,'solar system and nuclear fusion are Triple only');console.log('Triple space: p8 scope, tiers, accepted and rejected answers and dictionary tags checked.');

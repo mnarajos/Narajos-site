@@ -77,7 +77,7 @@ try {
   await page.locator('#tasks [data-act="write"]').click();
   assert.match(await page.locator('#tasks').innerText(),/Limit the conclusion to these two sampled areas/);
   await openTask('core','core',['c1','c2','c3','c4','c5','c6','c7','c8']);
-  await page.getByText(/They improve estimates for these areas/).click();
+  await page.locator('.otext').getByText(/They improve estimates for these areas/).click();
   await page.locator('#tasks [data-act="check"]').click();
   assert.match(await page.locator('#tasks').innerText(),/independently replicate across multiple suitable areas/);
   await openTask('explore','elight',['l1']);
@@ -95,12 +95,12 @@ try {
   assert.match(samplingReview.opts.find(o=>o.ok).t,/stays broadly stable/);
   assert.match(samplingReview.why,/A short plateau alone does not guarantee a representative estimate/);
   await openTask('apply','apply',['a1','a2']);
-  await page.getByText('Student’s t-test',{exact:true}).click();
+  await page.locator('.otext').getByText('Student’s t-test',{exact:true}).click();
   await page.locator('#tasks [data-act="check"]').click();
   assert.match(await page.locator('#tasks').innerText(),/independent group means/);
   await openTask('apply','apply',['a1','a2','a3']);
   assert.match(await page.locator('#tasks').innerText(),/P = 0.02/);
-  await page.getByText(/Reject the null hypothesis of equal mean growth/).click();
+  await page.locator('.otext').getByText(/Reject the null hypothesis of equal mean growth/).click();
   await page.locator('#tasks [data-act="check"]').click();
   assert.match(await page.locator('#tasks').innerText(),/probability of a result at least as extreme/);
   await openTask('explore','etrans',[]);

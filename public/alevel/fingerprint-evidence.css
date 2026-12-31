@@ -1,6 +1,7 @@
 /* Tables are locally scrollable, with values and locus labels available as text. */
 .fingerprint-table-scroll { max-width: 100%; overflow-x: auto; margin: 1rem 0; border-radius: .5rem; }
 .fingerprint-table { width: 100%; min-width: 32rem; border-collapse: collapse; font-size: 1rem; }
+.fingerprint-table-short { min-width: 0; }
 .fingerprint-table caption { padding: .35rem 0; font-weight: 700; text-align: left; }
 .fingerprint-table th, .fingerprint-table td { border: 1px solid var(--osm-line, #aebeb9); padding: .5rem; text-align: left; vertical-align: top; }
 .fingerprint-table thead { background: var(--acc-soft, #e6f2ef); color: var(--ink, #183e3b); }

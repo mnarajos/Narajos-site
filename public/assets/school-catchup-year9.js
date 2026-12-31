@@ -1,6 +1,7 @@
 import { applyNotices } from "./school-catchup-notices.js";
 import { applyYear9Scaffolds, dissolvedIons, efficiencyExample, groupOneExamples, readings } from "./school-catchup-year9-scaffolds.js";
 import { question } from "./school-catchup-journey.js";
+import { photo } from "./catchup-photos.js";
 import { enzymeHeated, enzymeMechanism, enzymeRateGraph, enzymeSpecific, alveoliSurface, maintainedGradient, osmosisQuestionDiagram, year9Visual } from "./school-catchup-visuals.js";
 
 // A lesson animation placed after the written explanation of its section.
@@ -46,7 +47,7 @@ export const year9 = {
       ["Ribosomes", "Make proteins"], ["Chloroplasts in green plant cells", "Absorb light for photosynthesis"]]],
     [
       teach("Inside a cell", "The nucleus holds DNA. Ribosomes are tiny structures that build proteins. A diagram may show them as dots.", q("Which structure makes proteins?", "Ribosomes", "Ribosomes assemble proteins.", ["Chloroplasts", "Chloroplasts absorb light for photosynthesis. Ribosomes make proteins."], ["The cell wall", "The cell wall supports the cell. Ribosomes make proteins."])),
-      teach("A working muscle", "Muscle cells need a steady supply of energy when they contract. Aerobic respiration **takes place in mitochondria**. Both plant and animal cells have them.",
+      teach("A working muscle", "Muscle cells need a steady supply of energy when they contract. Aerobic respiration **takes place in mitochondria**. Both plant and animal cells have them. The photo below shows real mitochondria.",
         guided("Think about how a muscle gets energy for contraction.", q("Which structure would a working muscle cell often need in large numbers?", "Mitochondria", "Aerobic respiration in mitochondria transfers energy for muscle contraction.", ["Chloroplasts", "Chloroplasts absorb light for photosynthesis. Muscle cells get energy for contraction through respiration."], ["Cell walls", "Cell walls support plant cells. Muscle cells are animal cells and need mitochondria for aerobic respiration."]))),
       teach("Jobs in a plant", "A leaf cell absorbs light. A root hair cell takes up water and mineral ions. The structures in each cell suit its job.", q("A root hair cell lacks chloroplasts. Which explanation is most useful?", "Its job is absorption, and it usually grows out of the light.", "Plant cells can be specialised for different jobs.", ["It is an animal cell, not a plant cell.", "Some plant cells, including root hair cells, do not have chloroplasts. Look for other features, such as a cell wall."], ["Every plant cell must contain chloroplasts.", "Chloroplasts help with photosynthesis. Many plant cells with other jobs, such as root hair cells, do not contain them."])),
       teach("Put it together", "To decide what kind of cell you are looking at, use the structures you can see. A cell wall suggests a plant cell. Chloroplasts are not the only sign, because many plant cells have none.",
@@ -77,7 +78,7 @@ export const year9 = {
         q("A potato piece loses mass in a concentrated salt solution. What most directly explains the loss?", "Water moves out by osmosis.", "The solution outside is more concentrated than the cell contents, so there is net movement out.", ["Salt leaves the potato by osmosis.", "Osmosis describes the movement of water, not salt."], ["The potato cells burst.", "A potato cell losing water shrinks. It does not burst."])),
         after: animationFigure("osmosis-plant-cells")},
       teach("When there is no change in mass",
-        "If the solution outside a potato cell has the same concentration as the cell contents, there is no net movement of water. Water still crosses the membrane in both directions, but the amounts are equal, so the mass stays the same.",
+        "If the solution outside a potato cell has the same concentration as the cell contents, there is no net movement of water. Water still crosses the membrane in both directions, but the amounts are equal, so the mass stays the same. The photo below shows a potato piece on a balance.",
         q("A potato piece has the same mass before and after time in a sugar solution. What does this suggest?", "The solution had the same concentration as the potato cell contents.", "There was no net movement of water, so the mass did not change.", ["The membrane stopped water moving.", "Water still crosses in both directions. The amounts are equal."], ["The solution was pure water.", "In pure water the potato would gain mass."])),
       {...teach("Put it together",
         "To decide the direction, compare the solution outside the cells with the contents inside. Water moves net **from a higher to a lower water concentration**, which is from the more dilute side to the more concentrated side. Then say what this does to the mass or the shape of the cell.",
@@ -97,7 +98,7 @@ export const year9 = {
       ["Active transport in this example", "Lower to higher concentration", "Yes"]]],
     [
       teach("Two possible directions", "In diffusion, particles spread from higher to lower concentration. A membrane can also move some substances from lower to higher concentration. This is active transport.", q("A root cell takes up ions from lower concentration outside to higher concentration inside. What process is this?", "Active transport", "The movement goes against the concentration gradient.", "Osmosis", "Diffusion")),
-      teach("Where the energy comes from", "Moving ions against their concentration gradient takes energy. Respiration supplies this energy.",
+      teach("Where the energy comes from", "Moving ions against their concentration gradient takes energy. Respiration supplies this energy. The photo below shows root hairs, which take up mineral ions from the soil.",
         guided("Compare the direction of the ions with the concentration gradient.", q("Which change could reduce this uptake?", "A reduced energy supply from respiration", "Active transport requires energy.", "Keeping the membrane intact", "Keeping the soil wetter in every situation"))),
       teach("The same idea in the gut", "Gut cells absorb dissolved nutrients. Compare their concentration on each side of the cell membrane.", {
         ...q("Cells in the gut take up a dissolved nutrient when its concentration is lower in the gut than inside the cells. What is needed?", "Active transport using energy", "There is net movement against a concentration gradient.", "Diffusion down the gradient", "Water moving by osmosis"),
@@ -132,7 +133,7 @@ export const year9 = {
       ["Sodium atom", "11", "12", "11"], ["Sodium ion", "11", "12", "10"], ["Different sodium isotope", "11", "13", "11"]]],
     [
       {...teach("Protons identify the element",
-        "An atom has a nucleus made of protons and neutrons, with electrons around it. The **number of protons is the atomic number**. It identifies the element: every sodium atom has 11 protons.",
+        "An atom has a nucleus made of protons and neutrons, with electrons around it. The **number of protons is the atomic number**. It identifies the element: every sodium atom has 11 protons. The photo shows two pieces of sodium.",
         q("Which number tells you all three examples are sodium?", "11 protons", "Every sodium nucleus contains 11 protons.", "12 neutrons", "11 electrons")),
         after: () => year9Visual("atomic-number")},
       teach("Ions and charge",
@@ -188,7 +189,7 @@ export const year9 = {
       teach("Stores during the fall", "Energy is stored in different ways. A raised ball has energy in a gravitational potential store. As it falls and speeds up, energy is transferred to its kinetic store.", q("Which store gains energy while the ball speeds up?", "Kinetic store", "A moving object has energy in its kinetic store.", "Chemical store", "Gravitational potential store")),
       teach("Energy after the impact", "When the ball stops, its kinetic store is empty, but the energy has not gone. It is transferred to the thermal stores of the ball and the surface, and some spreads out as sound.", guided("The final speed is zero. Look for transfers made during the impact.",
         q("Why can surfaces warm up when the ball stops?", "Energy has been transferred to thermal stores.", "A decrease in kinetic energy can be accounted for by transfers elsewhere.", "The ball creates extra energy on contact.", "Stopping destroys its energy."))),
-      teach("Braking", "Brakes use friction to slow a bicycle. Friction transfers energy from the cyclist’s kinetic store to thermal stores in the brakes and the surroundings.", q("A cyclist brakes until the bicycle stops. What happens to much of the energy from the kinetic store?", "It is transferred to thermal stores and spreads to the surroundings.", "Braking transfers energy as the bicycle slows. The brakes can warm up.", "It vanishes when the speed reaches zero.", "It is transferred to the brakes’ gravitational potential store.")),
+      teach("Braking", "Brakes use friction to slow a bicycle. Friction transfers energy from the cyclist’s kinetic store to thermal stores in the brakes and the surroundings. The photo below shows this in a racing car.", q("A cyclist brakes until the bicycle stops. What happens to much of the energy from the kinetic store?", "It is transferred to thermal stores and spreads to the surroundings.", "Braking transfers energy as the bicycle slows. The brakes can warm up.", "It vanishes when the speed reaches zero.", "It is transferred to the brakes’ gravitational potential store.")),
       teach("Put it together", "**Energy is conserved**, but each transfer spreads some of it to the thermal stores of the surroundings, where less of it is useful. To explain a loss, name the stores the energy moved to.",
         q("Why does a bouncing ball reach a lower height each time?", "Some energy spreads to the surroundings at each bounce.", "Less energy returns to the ball’s kinetic and gravitational potential stores after each impact.", "Some energy is used up and lost at each bounce.", "Its weight falls after each bounce."))
     ]),
@@ -201,21 +202,21 @@ export const year9 = {
       ["A", "100 W", "2 s", "200 J"], ["B", "50 W", "10 s", "500 J"]]],
     [
       {...teach("Power",
-        "Power is **the rate at which energy is transferred**. It is measured in watts. One watt is one joule transferred each second.",
+        "Power is **the rate at which energy is transferred**. It is measured in watts. One watt is one joule transferred each second. The photo shows a meter that measures the power of an appliance.",
         q("Which device transfers energy faster?", "A, because its power is higher.", "Watts show joules transferred each second.", "B, because it runs for longer.", "They transfer energy at the same rate.")),
         after: () => year9Visual("energy-transfer")},
       teach("Total energy transferred",
-        "The total energy transferred depends on the power and on how long the device runs. Energy transferred in joules equals power in watts multiplied by time in seconds.",
+        "The total energy transferred depends on the power and on how long the device runs. You can calculate it with this equation.\n[[equation:energypt]]\nThe time must be in seconds.",
         q("Why does B transfer more energy overall?", "It runs for longer, enough to make up for its lower power.", "B transfers 50 J each second for 10 s, which gives 500 J. A transfers 100 J each second for 2 s, which gives 200 J.", "Its power is higher.", "It wastes less energy.")),
       teach("Efficiency",
-        "Efficiency compares the useful energy transferred with the total energy supplied: efficiency = ⟦useful energy transferred by the device|total energy supplied to the device⟧. Multiply by 100 to give a percentage.",
-        q("A device receives 200 J and transfers 70 J usefully. What is its efficiency?", "35%, because ⟦70|200⟧ = 0.35", "Efficiency compares useful output with total input.", "70%, because 70 J is useful.", "65%, because that is the fraction wasted.")),
+        "Efficiency compares the useful energy transferred with the total energy supplied.\n[[equation:efficiency]]\nMultiply by 100 to give a percentage.",
+        q("A device receives 200 J and transfers 70 J usefully. What is its efficiency?", "35%, because ⟦70|200⟧ = 0.35", "Efficiency = ⟦useful output|total input⟧ = ⟦70|200⟧ = 0.35.", "70%, because 70 J is useful.", "65%, because that is the fraction wasted.")),
       {...teach("Put it together",
         "To compare devices, work out the total energy from power × time. To compare how well they use that energy, calculate the efficiency from the useful output and the total input.",
         q("One lamp transfers 24 J of useful light from 60 J supplied. What fraction of its input was useful?", "0.4, or 40%", "Divide the useful 24 J by the total 60 J.", "0.6, or 60%", "2.5, or 250%")),
         worked: {title: "Calculate efficiency", lines: [
           "Efficiency = ⟦useful output|total input⟧. Use the same unit for both.",
-          "A lamp transfers 30 J by useful light from 120 J supplied. ⟦30|120⟧ = 0.25.",
+          "A lamp transfers 30 J by useful light from 120 J supplied. Efficiency = ⟦useful output|total input⟧ = ⟦30|120⟧ = 0.25.",
           "0.25 is the decimal efficiency. Multiply by 100 to write it as 25%."], visual: efficiencyExample}}
     ]),
 
@@ -230,7 +231,7 @@ export const year9 = {
       ["Muscle capillaries", "Oxygen diffuses from blood into muscle cells"]]],
     [
       {...teach("What gas exchange is",
-        "Gas exchange is the movement of oxygen into the blood and carbon dioxide out of it by diffusion across an exchange surface. In the lungs this happens in millions of tiny air sacs called alveoli. Each alveolus is surrounded by capillaries.",
+        "Gas exchange is the movement of oxygen into the blood and carbon dioxide out of it by diffusion across an exchange surface. In the lungs this happens in millions of tiny air sacs called alveoli. Each alveolus is surrounded by capillaries. The photo below shows real alveoli.",
         q("In the lungs, which way does oxygen diffuse across the wall of an alveolus?", "From the air in the alveolus into the blood", "The concentration of oxygen is higher in the alveolus than in the blood, so oxygen diffuses into the blood.", ["From the blood into the air in the alveolus", "Carbon dioxide moves in this direction. Oxygen moves into the blood."], ["It is pumped across by active transport", "Oxygen crosses by diffusion, which does not need energy from the cell."])),
         after: animationFigure("gas-exchange-alveolus")},
       {...teach("Why a large surface area helps",
@@ -263,7 +264,7 @@ export const year9 = {
       ["After denaturation by high heat", "Shape has changed", "Fewer substrates can bind"]]],
     [
       {...teach("What an enzyme is",
-        "Enzymes are proteins that act as biological catalysts. A catalyst speeds up a reaction and is not used up. A protein is a long chain of amino acids folded into a particular three-dimensional shape, and that shape decides what the enzyme can do.",
+        "Enzymes are proteins that act as biological catalysts. A catalyst speeds up a reaction and is not used up. A protein is a long chain of amino acids folded into a particular three-dimensional shape, and that shape decides what the enzyme can do. The photo below shows a reaction that enzymes speed up.",
         q("What are enzymes made of?", "Protein", "An enzyme is a protein folded into a particular shape.", "Carbohydrate", "Fat"))},
       {...teach("How the lock and key model works",
         "Each enzyme has an active site with a particular shape. A substrate with a complementary shape fits into it, like a key in a lock, and they form an enzyme–substrate complex. The reaction happens while the substrate is bound. Then the products are released, and the enzyme is unchanged, ready to be used again.",
@@ -352,7 +353,7 @@ export const year9 = {
         q("What happens to a water molecule when ice melts?", "It remains a water molecule.", "The attractions between molecules are partly overcome as they move past each other.", "It breaks into hydrogen and oxygen atoms.", "It becomes an ionic compound.")),
         after: animationFigure("ice-melting")},
       {...teach("Why the melting point is low",
-        "Only the weak attractions between molecules need to be overcome, not the covalent bonds. This needs relatively little energy, so many simple molecular substances have low melting and boiling points.",
+        "Only the weak attractions between molecules need to be overcome, not the covalent bonds. This needs relatively little energy, so many simple molecular substances have low melting and boiling points. The photo below shows an example.",
         q("Why do many simple molecular substances melt at relatively low temperatures?", "Relatively little energy is needed to overcome attractions between their molecules.", "Melting leaves the strong covalent bonds within the molecules intact.", "All the covalent bonds in their molecules are weak.", "Their molecules contain no particles to hold together."))},
       {...teach("Put it together",
         "To explain melting or boiling a molecular substance, say which attractions are overcome and which bonds stay. The attractions between molecules are overcome. The covalent bonds within molecules stay intact.",
@@ -390,5 +391,25 @@ year9["energy-stores"].steps[0].after = () => year9Visual("energy-stores");
 {
   const first = year9["active-transport"].steps[0];
   first.after = figures(() => animationFigure("diffusion-solute")(), first.after);
+}
+// Photographs of the real thing, after any drawing in the same section. The section's text refers to each one.
+const realPhoto = (...entry) => () => {
+  const figure = photo(...entry);
+  figure.classList.add("ks3-real-photo");
+  return figure;
+};
+for (const [id, index, ...entry] of [
+  ["enzymes", 0, "browned-avocado-slices", "Enzymes at work in an avocado", "Parts of these avocado slices have turned brown. When an avocado is cut, its enzymes speed up a reaction with oxygen from the air. The reaction makes brown substances."],
+  ["active-transport", 1, "root-hairs-on-seedling", "Root hairs on a seedling", "The brown part is the seed, and a root is growing out of it. Each white thread is a root hair."],
+  ["cell-structures", 1, "mitochondria-in-a-cell-tem", "Real mitochondria", "Part of a cell seen with an electron microscope. Each oval structure with folds inside is a mitochondrion."],
+  ["osmosis", 4, "potato-cylinder-balance", "Finding the mass of a potato piece", "This balance reads 6.70 g. It measures to 0.01 g, so it can detect a very small change in mass."],
+  ["energy-stores", 2, "racing-car-hot-brakes", "Brakes hot enough to glow", "The red glow is the brake disc inside the front wheel of a racing car. Friction has made it very hot."],
+  ["gas-exchange", 0, "air-sacs-in-a-lung-sem", "Alveoli in a lung", "Lung tissue seen with a scanning electron microscope. Each hollow is an alveolus. The colour is added by computer."],
+  ["atomic-number", 0, "sodium-pieces-on-glass", "Two pieces of sodium", "Sodium is a soft metal. The shiny side was freshly cut. Each piece is made of a huge number of sodium atoms."],
+  ["energy-transfer", 0, "plug-in-power-meter", "Measuring the power of an appliance", "An appliance is plugged into this meter. The display reads 10 watts, so the appliance transfers 10 joules of energy each second."],
+  ["molecular-melting", 2, "dry-ice-turning-to-gas", "Dry ice in water", "Dry ice is solid carbon dioxide, a simple molecular substance. It turns into a gas far below 0 °C. The white fog is water vapour from the air that has condensed in the cold."]
+]) {
+  const step = year9[id].steps[index], build = realPhoto(...entry);
+  step.after = step.after ? figures(step.after, build) : build;
 }
 applyNotices(year9);

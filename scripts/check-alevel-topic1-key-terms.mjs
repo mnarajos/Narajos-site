@@ -1,8 +1,9 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import vm from "node:vm";
 // Topic 1 key-term cards added 12 December 2026 (AQA 7402 section 3.1) and the near-miss guards that go with them.
-const html=readFileSync("public/alevel/index.html","utf8");
+const html=alevelSource();
 const ctx={};vm.createContext(ctx);
 // The cards and answer rules are in flashcard-data.js; the matcher is shared; the page wires them together.
 vm.runInContext(readFileSync("public/assets/flashcard-match.js","utf8"),ctx);vm.runInContext(readFileSync("public/alevel/flashcard-data.js","utf8"),ctx);

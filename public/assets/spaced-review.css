@@ -117,3 +117,56 @@ body.course-dictionary{--skin-accent:#203b5d;--skin-accent-soft:#e6edf5;--kr-ora
 .kr-result .kr-typed-feedback{margin:10px 0 14px}
 .kr-retype{display:grid;gap:6px;margin-top:12px}
 .kr-retype .kr-typed{width:100%;box-sizing:border-box}
+.kr-flag{display:inline-block;align-self:center;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:var(--kr-orange-soft,#fbe9dc);color:var(--kr-orange-ink,#7a3d12);font-weight:800;font-size:.9rem}
+.kr-relearn{margin:8px 0 0;text-align:center}
+.kr-backup h3{margin:20px 0 4px;font-size:1rem}
+.kr-backup .kr-subtle{margin:0 0 10px}
+.kr-topics{margin:14px 0 0;text-align:left}
+.kr-topics>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.kr-topics>summary::-webkit-details-marker{display:none}
+.kr-topics>summary::after{content:"▾";font-size:.9em}
+.kr-topics[open]>summary::after{content:"▴"}
+.kr-topics-first h2{margin:0 0 4px;font-size:1.15rem}
+.kr-topic-group{border:0;margin:10px 0 0;padding:0}
+.kr-topic-group legend{padding:0;font-weight:700;font-size:.95rem}
+.kr-topic-fold{border-top:1px solid var(--line,#d3d1c8);margin:0}
+.kr-topic-fold:last-of-type{border-bottom:1px solid var(--line,#d3d1c8)}
+.kr-topic-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;cursor:pointer;font-weight:700;list-style:none}
+.kr-topic-fold>summary::-webkit-details-marker{display:none}
+.kr-topic-fold>summary .kr-topic-count{margin-left:auto;font-weight:400;color:var(--muted)}
+.kr-topic-fold>summary::after{content:"▾";font-size:.9em}
+.kr-topic-fold[open]>summary::after{content:"▴"}
+.kr-topic-all{display:block}
+.kr-topics-go{margin:14px 0 4px}
+.kr-topic{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 0;cursor:pointer}
+.kr-topic input{width:22px;height:22px;flex:none;accent-color:var(--skin-accent,var(--acc,#0f766e))}
+.kr-topic-add-row{margin:10px 0 14px}
+.kr-topic-add{min-height:44px}
+@media (max-width:480px){.kr-topic-add{width:100%;margin-inline:0}}
+.kr-topic-add[aria-pressed="true"]{font-weight:700}
+.kr-remind{display:flex;align-items:stretch;gap:6px;margin:0 0 14px;border-radius:12px;background:var(--kr-orange-soft,#fff0e0);border:1px solid var(--kr-orange,#e97620);color:var(--kr-orange-ink,#8a3f00)}
+.kr-remind-go{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:48px;padding:8px 14px;color:inherit;text-decoration:none}
+.kr-remind-go span{text-decoration:underline;font-weight:700}
+.kr-remind-hide{flex:none;width:48px;min-height:48px;border:0;border-left:1px solid var(--kr-orange,#e97620);background:none;color:inherit;font:inherit;font-size:1.4rem;line-height:1;cursor:pointer;border-radius:0 12px 12px 0}
+.kr-remind-go:focus-visible,.kr-remind-hide:focus-visible{outline:3px solid var(--skin-accent,var(--acc,#0f766e));outline-offset:2px}
+
+/* Photo cards: the photo comes first and is never cropped. Its height leaves room for the question and the answer box. */
+.kr-photo{display:block;width:auto;height:auto;max-width:100%;max-height:min(30vh,340px);border-radius:12px}
+.kr-with-photo{gap:12px}
+.kr-with-photo:focus{outline:none}
+.kr-setting{margin:0;max-width:740px;font-size:1.08rem;line-height:1.45}
+.kr-review-card.kr-lively.kr-with-photo .kr-question{font-size:clamp(1.25rem,3.4vw,1.7rem)}
+.kr-credit{margin:10px 0 0;font-size:.8rem;color:var(--muted)}
+.kr-decks{grid-auto-rows:1fr}
+
+/* Soft shapes at the top of a review card and the flashcards panel: the flashcard orange with the course colour. */
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-review-card.kr-lively{position:relative;border-top:0;padding-top:62px;box-shadow:0 6px 16px rgba(120,60,10,.12);background:radial-gradient(circle at 96% -52px,color-mix(in srgb,var(--kr-orange) 55%,transparent) 0 90px,transparent 91px),radial-gradient(circle at 66% -96px,color-mix(in srgb,var(--skin-accent,#317462) 42%,transparent) 0 130px,transparent 131px),radial-gradient(circle at -4% 10px,color-mix(in srgb,var(--card) 75%,transparent) 0 72px,transparent 73px),radial-gradient(circle at 30% -50px,color-mix(in srgb,var(--kr-orange) 22%,transparent) 0 84px,transparent 85px),linear-gradient(var(--kr-orange-soft) 0 52px,var(--card) 52px);background-repeat:no-repeat}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-review-card.kr-lively .kr-label{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--card);color:var(--kr-orange-ink);box-shadow:0 1px 0 color-mix(in srgb,var(--kr-orange) 45%,transparent)}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-entry.kr-lively{box-shadow:0 6px 16px rgba(120,60,10,.12);background:radial-gradient(circle at 96% -40px,color-mix(in srgb,var(--kr-orange) 55%,transparent) 0 84px,transparent 85px),radial-gradient(circle at 68% -86px,color-mix(in srgb,var(--skin-accent,#317462) 42%,transparent) 0 124px,transparent 125px),linear-gradient(var(--kr-orange-soft) 0 58px,var(--card) 58px);background-repeat:no-repeat}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary) .kr-progress{height:10px}
+
+/* Dark mode: the same shapes, orange with violet and pink. */
+@media (prefers-color-scheme: dark){
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary)[data-skin-dark] .kr-review-card.kr-lively{background:radial-gradient(circle at 96% -52px,color-mix(in srgb,#ff8a2a 45%,transparent) 0 90px,transparent 91px),radial-gradient(circle at 66% -96px,color-mix(in srgb,#8b5cf6 42%,transparent) 0 130px,transparent 131px),radial-gradient(circle at -4% 10px,color-mix(in srgb,var(--card) 75%,transparent) 0 72px,transparent 73px),radial-gradient(circle at 30% -50px,color-mix(in srgb,#e0489a 30%,transparent) 0 84px,transparent 85px),linear-gradient(var(--kr-orange-soft) 0 52px,var(--card) 52px);background-repeat:no-repeat}
+:is(body.course-alevel,body.course-gcse,body.course-human-biology,body.course-dictionary)[data-skin-dark] .kr-entry.kr-lively{background:radial-gradient(circle at 96% -40px,color-mix(in srgb,#ff8a2a 45%,transparent) 0 84px,transparent 85px),radial-gradient(circle at 68% -86px,color-mix(in srgb,#8b5cf6 42%,transparent) 0 124px,transparent 125px),linear-gradient(var(--kr-orange-soft) 0 58px,var(--card) 58px);background-repeat:no-repeat}
+}

@@ -1,3 +1,4 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -7,7 +8,7 @@ import {findQuestion,checkQuestionReturns} from './alevel-pairs-route-checks.mjs
 
 // Assert the original question positions and keyed answers as well as every
 // corrected distractor and explanation, independent of the shuffled UI order.
-const source=readFileSync('public/alevel/index.html','utf8');
+const source=alevelSource();
 function section(start,end){
  const from=source.indexOf(`{id:"${start}"`),to=source.indexOf(`{id:"${end}"`,from);
  assert(from>=0&&to>from,`${start} source section exists`);
@@ -16,7 +17,7 @@ function section(start,end){
 function questions(start,end){return section(start,end).split('\n').map(x=>x.trim()).filter(x=>x.startsWith('{"t":')).map(x=>JSON.parse(x.replace(/,$/,'')));}
 const fragments=questions('fragments','invivo'),invivo=questions('invivo','probes');
 const fingerprint=questions('fingerprint','endtx'),endtx=questions('endtx','linkp2'),ctx=questions('ctx8','pass8');
-assert.equal(fragments.length,16);assert.equal(invivo.length,13);assert.equal(fingerprint.length,16);assert.equal(ctx.length,15);assert.equal(endtx.length,10);
+assert.equal(fragments.length,16);assert.equal(invivo.length,16);assert.equal(fingerprint.length,16);assert.equal(ctx.length,15);assert.equal(endtx.length,10);
 assert(readFileSync('public/alevel/catchup-promoter-terminator.js','utf8').includes('href="#catchup-a8-endtx">(beyond spec)</a>'),'terminator caption links to the Beyond Spec lesson');
 assert.match(section('fragments','invivo'),/DNA polymerase<\/b> extend the primers at their 3′ ends/i);
 assert.match(section('invivo','probes'),/marker genes<\/b> can show which cells.*taken up the vector or gene.*depending on their design.*additional insert-specific check/is);

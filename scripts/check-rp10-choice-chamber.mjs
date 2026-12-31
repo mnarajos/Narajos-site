@@ -11,9 +11,9 @@ try{
   const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>({tag:e.tagName,cls:e.className?.baseVal||e.className,right:Math.round(e.getBoundingClientRect().right)}))}));
   assert.ok(overflow.width<=overflow.viewport,`overflow at ${width}: ${JSON.stringify(overflow)}`);
   await page.locator('#task-c1 button[data-act="hint"]').click();assert.match(await page.locator('#task-c1').innerText(),/Hint:/);
-  assert.equal(await page.locator('#task-c1 button[data-act="explain"]').count(),0);
-  await page.evaluate(()=>{const x=window.__rp10;x.st().hintAt['c1:0']-=10001;x.renderTasks();});
-  await page.locator('#task-c1 button[data-act="explain"]').click();assert.match(await page.locator('#task-c1').innerText(),/Answer and explanation/);
+  // The 10-second wait itself is covered by check-practical-help.mjs.
+  assert.equal(await page.locator('#task-c1 .rt-ans').isVisible(),false);
+  await page.locator('#task-c1 .rt-ans').click({timeout:15000});assert.match(await page.locator('#ans-c1').innerText(),/taxis/);
   const right=await page.evaluate(()=>window.__rp10.find('c1').v[0].opts.findIndex(o=>o.ok));
   await page.locator(`#task-c1 input[value="${right}"]`).check();await page.locator('#task-c1 button[data-act="check"]').click();
   assert.match(await page.locator('#task-c1').innerText(),/Correct/);

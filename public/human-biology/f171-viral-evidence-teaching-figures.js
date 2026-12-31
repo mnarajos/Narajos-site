@@ -14,10 +14,7 @@
  const evidence=fig('f171-sign-symptom',295,
   'A thermometer represents a measured temperature, a sign. A speech bubble represents a person reporting fatigue, a symptom. Both can occur for different reasons.',
   'Compare how each finding is obtained: a temperature is measured; fatigue is reported. Neither alone identifies a particular infection.');
- const prevention=fig('f171-air-blood-prevention',335,
-  'A schematic open window allows indoor air to be replaced, reducing the build-up of infectious respiratory particles. In a separate route, donor blood is screened before use to reduce blood-borne infection risk. One measure does not substitute for the other.',
-  'Match each measure to its exposure: ventilation changes shared air; screening addresses donated blood. Other measures address other routes.');
  lesson.explainDiagrams={...lesson.explainDiagrams,0:[stage],1:[evidence]};
- lesson.comparisonFigures={...lesson.comparisonFigures,0:[prevention],1:[prevention],2:[stage]};
- lesson.modelDiagrams={...lesson.modelDiagrams,0:evidence,1:evidence,2:prevention};
+ lesson.comparisonFigures={...lesson.comparisonFigures,2:[stage]};
+ lesson.modelDiagrams={...lesson.modelDiagrams,0:evidence,1:evidence};
 }());

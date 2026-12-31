@@ -65,20 +65,46 @@ export async function checkAboutNavigation(browser, base) {
   await page.close();
  }
  const page=await browser.newPage({viewport:{width:1280,height:800}});
- // Course highlighting follows the course entrance, including shared GCSE lessons
- // that were originally filed under Year 9.
- await page.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1");
- assert.equal(await page.locator('.site-nav [aria-current="location"]').textContent(),"KS3 Science");
- await page.goto(base+"/gcse/#topic-b1");
- const learn=page.locator('li.hub-row a.hub-row-title[href="/science-catch-up/lesson/?topic=cell-structures&from=gcse"]').first();
- assert.equal(await learn.getAttribute("href"),"/science-catch-up/lesson/?topic=cell-structures&from=gcse");
- await learn.click();
- await page.waitForURL(base+"/science-catch-up/lesson/?topic=cell-structures&from=gcse");
- assert.equal(await page.locator('.site-nav [aria-current="location"]').textContent(),"GCSE Science");
- await page.goto(base+"/science-catch-up/?year=9");
- assert.equal(await page.locator('.site-nav [aria-current="page"]').textContent(),"Year 9");
+ // Course highlighting follows the course entrance, including a Year 9 lesson
+ // that is opened from GCSE.
+ // Key Stage 3 and Science by year pages carry a course bar like the GCSE, A-level and Human
+ // Biology apps: the keystone logo and course name lead to the course front, then the Narajos
+ // home link. The Learning Tools and Teaching Tools menus stay on the site's own pages.
+ for(const [width,height] of [[1280,800],[320,568]]){
+  await page.setViewportSize({width,height});
+  for(const [route,course,front,dictionary] of [
+   ["/ks3/","KS3 Science","/ks3/",true],["/ks3/lesson/?topic=states-of-matter&guided=1","KS3 Science","/ks3/",true],["/ks3/cells/","KS3 Science","/ks3/",true],
+   ["/science-catch-up/lesson/?topic=osmosis&from=gcse","GCSE Science","/gcse/",false],["/science-catch-up/?year=9","GCSE Science","/gcse/",false],
+   ["/science-catch-up/?year=8","KS3 Science","/ks3/",false],["/science-catch-up/","Science by year","/science-catch-up/",false],
+   ["/alevel/independent-practice/hiv-evidence/","AQA A-level Biology","/alevel/",false],["/alevel/haemoglobin-evidence/","AQA A-level Biology","/alevel/",false],["/gcse/practicals/","GCSE Science","/gcse/",false]]){
+   const where=route+" at "+width+" px";
+   await page.goto(base+route);
+   const bar=page.getByRole("banner");
+   const brand=bar.locator("a.course-brand");
+   await brand.locator("[data-course-name]").filter({hasText:course}).waitFor();
+   assert.equal((await brand.innerText()).replace(/\s+/g," ").trim().toLowerCase(),("Narajos Keystone "+course).toLowerCase(),where);
+   assert.equal(await brand.getAttribute("href"),front,where);
+   assert(await brand.locator("svg").isVisible(),where+": keystone logo");
+   assert.equal(await page.locator(".site-nav").count(),0,where+" has no site menus");
+   assert.equal(await bar.getByText(/Learning Tools|Teaching Tools/).count(),0,where);
+   assert.equal(await bar.locator("a.narajos-course").count(),0,where+": one course name only");
+   const home=bar.getByRole("link",{name:"Narajos homepage",exact:true});
+   assert.equal(await home.getAttribute("href"),"/",where);
+   assert.equal(await bar.getByRole("link",{name:"Science Dictionary",exact:true}).count(),dictionary?1:0,where);
+   for(const link of await bar.getByRole("link").all()){const box=await link.boundingBox();assert(box.height>=44&&box.width>=44,where+": a bar link is too small to touch");}
+   assert((await bar.boundingBox()).height<=80,where+": the course bar is one row");
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),where+" scrolls sideways");
+  }
+ }
+ await page.setViewportSize({width:1280,height:800});
+ await page.goto(base+"/ks3/");
+ await page.getByRole("banner").locator("a.course-brand").click();
+ await page.waitForURL(base+"/ks3/");
+ await page.goto(base+"/science-catch-up/lesson/?topic=osmosis&from=gcse");
+ await page.getByRole("banner").locator("a.course-brand").click();
+ await page.waitForURL(base+"/gcse/");
  await page.goto(base+"/about/");
- assert.deepEqual(await page.locator("main h2").allTextContents(),["About the resources","About me","Educational philosophy","Influences","Support the development of these resources","Feedback and suggestions"]);
+ assert.deepEqual(await page.locator("main h2").allTextContents(),["About the resources","Where the course colours come from","About me","Educational philosophy","Influences","Support the development of these resources","Feedback and suggestions"]);
  assert.match(await page.locator("main").innerText(),/not produced or endorsed by AQA or Cambridge OCR/);
  for(const [route,code] of [["/gcse/","8464"],["/alevel/","7401.*7402"],["/human-biology/","H049.*H149"]]) {
   assert.match(await page.locator(`main a[href="${route}"]`).innerText(),new RegExp(code));

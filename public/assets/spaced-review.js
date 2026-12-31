@@ -23,20 +23,38 @@
     n.stage=Math.min(STEPS.length,repeatSameDay?(old.stage||1):(old.stage||0)+1);
     n.due=now+STEPS[n.stage-1]*DAY;
    } else {
-    n.stage=0;n.due=now+10*60000;
+    // A miss brings the card straight back. A secure card keeps a little of its history: its next gap is 3 days, not 1.
+    n.stage=(old.stage||0)>=4?1:0;n.due=now+10*60000;
    }
    return n;
  }
+ /* One copy of a course's records per page: the flashcards page and the review screen both ask for it, and a second
+    copy would not see the cards just answered. */
+ var opened={};
  function open(course){
   if(!/^[a-z0-9-]+$/.test(course))throw new Error("Invalid course");
-  var key="narajos-keystone-review-v1-"+course, records={};
-  try{var stored=JSON.parse(localStorage.getItem(key)||"null");if(stored&&stored.v===1&&stored.cards&&typeof stored.cards==="object"&&!Array.isArray(stored.cards))records=stored.cards;}catch(_){}
-  function persist(){try{localStorage.setItem(key,JSON.stringify({v:1,cards:records}));return true;}catch(_){return false;}}
+  return Object.prototype.hasOwnProperty.call(opened,course)?opened[course]:(opened[course]=load(course));
+ }
+ function load(course){
+  var key="narajos-keystone-review-v1-"+course, records=read()||{}, unsaved=false;
+  function read(){try{var stored=JSON.parse(localStorage.getItem(key)||"null");if(stored&&stored.v===1&&stored.cards&&typeof stored.cards==="object"&&!Array.isArray(stored.cards))return stored.cards;}catch(_){}return null;}
+  function persist(){try{localStorage.setItem(key,JSON.stringify({v:1,cards:records}));unsaved=false;return true;}catch(_){unsaved=true;return false;}}
+  // Another tab may have saved answers since this page read them. Start from what is stored, so neither tab loses the other's work.
+  function refresh(){var latest=unsaved?null:read();if(latest)records=latest;}
+  if(root.addEventListener)root.addEventListener("storage",function(ev){if(ev.key===key&&ev.newValue!==null)refresh();else if(ev.key===key||ev.key===null)records={};});
   function get(id){return Object.prototype.hasOwnProperty.call(records,id)?records[id]:null;}
   function mark(id,gotIt,when,evidence){
    if(typeof id!=="string"||!id||id.length>120)throw new Error("Invalid card id");
-   var n=nextRecord(get(id),gotIt,when,evidence);
+   refresh();var n=nextRecord(get(id),gotIt,when,evidence);
    records[id]=n;persist();return n;
+  }
+  // Undo: put a card's record back to what it was before its last answer. No earlier record means the card was new.
+  function restore(id,previous){refresh();if(previous)records[id]=previous;else delete records[id];persist();}
+  // Add another device's records, keeping whichever review of each card is the more recent. Returns how many changed.
+  function merge(cards){
+   refresh();var changed=0;
+   Object.keys(cards).forEach(function(id){var mine=get(id);if(mine&&mine.last>=cards[id].last)return;records[id]=cards[id];changed++;});
+   if(changed)persist();return changed;
   }
   function due(id,when){var n=get(id);return !!(n&&n.seen&&n.due<=(Number.isFinite(when)?when:Date.now()));}
   // Secure: recalled on four separate days, so the next gap is 14 days or more. A miss resets the stage, so the card leaves the pile.
@@ -59,7 +77,7 @@
    });
   }
   function snapshot(){return JSON.parse(JSON.stringify(records));}
-  return {get:get,mark:mark,due:due,weak:weak,secure:secure,stats:stats,matches:matches,normal:normal,snapshot:snapshot,storageKey:key};
+  return {get:get,mark:mark,restore:restore,merge:merge,due:due,weak:weak,secure:secure,stats:stats,matches:matches,normal:normal,snapshot:snapshot,storageKey:key};
  }
  // A revealed card stays revealed on resume. Only a typed match made before
  // that reveal can be recorded as a checked answer.

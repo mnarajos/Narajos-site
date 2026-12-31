@@ -1,5 +1,6 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
-import {existsSync,readFileSync} from 'node:fs';
+import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 const ids=['lightdep','chemios','calvin','limiting','chromat','dcpip','glycolysis','anaerobic','krebs','oxphos','substrates','respiro','biomass','productivity','farming','nitrogen','phosphorus','fertil'];
@@ -59,7 +60,7 @@ try{
  }
  assert.deepEqual(errors,[]);await page.close();
  // Cover every distinct question-specific destination, including worked-example query variants.
- const source=readFileSync('public/alevel/index.html','utf8');
+ const source=alevelSource();
  const topicSource=source.slice(source.indexOf('DATA.a5={'),source.indexOf('DATA.a6={'));
  const targets=[...new Set(Array.from(topicSource.matchAll(/"teaching":"([^"]+)"/g),m=>m[1]))].sort();
  const reviewedTargets=['#catchup-a5-biomass','#catchup-a5-calvin','#catchup-a5-chemios','#catchup-a5-ctx5','#catchup-a5-farming','#catchup-a5-glycolysis','#catchup-a5-limiting','#catchup-a5-nitrogen','#catchup-a5-oxphos','#catchup-a5-substrates','#practical-7?route=learn&task=learn-rf','#practical-7?route=learn&task=learn-setup','#practical-8','#practical-8-simulation','#practical-9','#practice-prodeff?example=consumer','#practice-prodeff?example=eff','#practice-prodeff?example=npp','#practice-respvol','#practice-rf'].sort();
@@ -75,7 +76,7 @@ try{
   if(target==='#catchup-a5-ctx5'){
    const worked=destination.locator('figure').filter({hasText:'Energy transfer efficiency'});
    assert(await worked.isVisible(),'efficiency worked figure is visible');
-   assert.match(await worked.innerText(),/100\s*(?:÷\s*)?1000 × 100[\s\S]*10%/);
+   assert.match(await worked.innerText(),/100\s*(?:÷\s*)?1000\s*× 100[\s\S]*10%/);
   }
   assert.deepEqual(destinationErrors,[],`${target}: no page error`);
   await destination.close();
@@ -208,31 +209,44 @@ try{
   };
   // A specific worked calculation, another practice question, and the original draft.
   await seekTarget('respiro','#practice-respvol');
-  const originalQuestion=await p.locator('#qf legend').innerText();
+  const originalQuestion=await p.locator('#qf legend').first().innerText();
   await p.locator('#numin').fill('9.87');
   await p.locator('#qf a:not([data-fallback])[href="#practice-respvol"]').press('Enter');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).waitFor();
   assert.match(await p.locator('main').innerText(),/Volume = πr²l/,'matching capillary-volume worked example');
   await p.getByRole('button',{name:'Now try one'}).press('Enter');
-  const practiceQuestion=await p.locator('#qf legend').innerText();
-  const firstOption=p.locator('#qf input[type="radio"]').first();
-  await firstOption.focus();await p.keyboard.press('Space');
-  await p.locator('#act').press('Enter');await p.locator('#fb').waitFor({state:'visible'});
+  const practiceQuestion=await p.locator('#qf legend').first().innerText();
+  // The first level is one calculation in steps. Finished steps must survive leaving and coming back.
+  const working=p.locator('#steps .stepwork li'),number=text=>Number(/([\d.]+)/.exec(text)[1]);
+  const moved=number(/moved ([\d.]+)/.exec(practiceQuestion)[0]),minutes=number(/in ([\d.]+) minutes/.exec(practiceQuestion)[0]),radius=number(/diameter of ([\d.]+)/.exec(practiceQuestion)[0])/2;
+  const volume=3.14*radius*radius*moved;
+  await p.locator('#steps input[value="0"]').check();await p.locator('#act').press('Enter');
+  await p.locator('#stepin').fill(String(radius));await p.locator('#stepin').press('Enter');
+  assert.equal(await working.count(),2,'finished steps are kept as working');
+  await p.getByRole('link',{name:'Return to your topic question',exact:true}).press('Enter');
+  await p.locator('#numin').waitFor();
+  await p.locator('#qf a:not([data-fallback])[href="#practice-respvol"]').press('Enter');
+  await p.getByRole('link',{name:'Return to your topic question',exact:true}).waitFor();
+  assert.equal(await working.count(),2,'a half-finished calculation comes back at the same step');
+  await p.locator('#stepin').fill(volume.toFixed(3));await p.locator('#stepin').press('Enter');
+  await p.locator('#steps input[value="0"]').check();await p.locator('#act').press('Enter');
+  await p.locator('#stepin').fill((volume/minutes).toFixed(3));await p.locator('#stepin').press('Enter');
+  await p.locator('#fb').waitFor({state:'visible'});
   const practiceFeedback=await p.locator('#fb').innerText();
   await p.locator('#act').press('Enter');
-  assert.notEqual(await p.locator('#qf legend').innerText(),practiceQuestion,'another practice question opens');
+  assert.notEqual(await p.locator('#qf legend').first().innerText(),practiceQuestion,'another practice question opens');
   await p.locator('#qback').press('Enter');
-  assert.equal(await p.locator('#qf legend').innerText(),practiceQuestion,'practice Back returns to first question');
-  assert(await firstOption.isChecked(),'practice Back restores response');
+  assert.equal(await p.locator('#qf legend').first().innerText(),practiceQuestion,'practice Back returns to first question');
+  assert.equal(await working.count(),5,'practice Back restores response');
   assert.equal(await p.locator('#fb').innerText(),practiceFeedback,'practice Back restores feedback');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).press('Enter');
   await p.locator('#numin').waitFor();
-  assert.equal(await p.locator('#qf legend').innerText(),originalQuestion);
+  assert.equal(await p.locator('#qf legend').first().innerText(),originalQuestion);
   assert.equal(await p.locator('#numin').inputValue(),'9.87','calculation detour restores original draft');
   await p.locator('#qf a:not([data-fallback])[href="#practice-respvol"]').press('Enter');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).waitFor();
-  assert.equal(await p.locator('#qf legend').innerText(),practiceQuestion,'reopening practice restores its question');
-  assert(await firstOption.isChecked(),'reopening practice restores its response');
+  assert.equal(await p.locator('#qf legend').first().innerText(),practiceQuestion,'reopening practice restores its question');
+  assert.equal(await working.count(),5,'reopening practice restores its response');
   assert.equal(await p.locator('#fb').innerText(),practiceFeedback,'reopening practice restores feedback');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).press('Enter');
   await p.locator('#numin').waitFor();
@@ -244,8 +258,8 @@ try{
   assert.equal(await p.locator('#numin').inputValue(),'9.87','other teaching preserves original draft');
   await p.locator('#qf a:not([data-fallback])[href="#practice-respvol"]').press('Enter');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).waitFor();
-  assert.equal(await p.locator('#qf legend').innerText(),practiceQuestion,'practice survives another teaching visit');
-  assert(await firstOption.isChecked(),'practice response survives another teaching visit');
+  assert.equal(await p.locator('#qf legend').first().innerText(),practiceQuestion,'practice survives another teaching visit');
+  assert.equal(await working.count(),5,'practice response survives another teaching visit');
   assert.equal(await p.locator('#fb').innerText(),practiceFeedback,'practice feedback survives another teaching visit');
   await p.getByRole('link',{name:'Return to your topic question',exact:true}).press('Enter');
   await p.locator('#numin').waitFor();

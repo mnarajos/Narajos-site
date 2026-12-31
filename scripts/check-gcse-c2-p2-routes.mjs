@@ -3,20 +3,34 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
-// Source positions are an independent oracle for the prompt-and-tier lookup.
+// No question in these topics opens a shared lesson. Exam traps are checked in check-gcse-lesson-reteach.mjs.
 const audit = {
   c2: {
-    'ionic-conduction': {ionic2:[5], ioniccmp:[3,4,7,10], traps:[4,5,12]},
-    'molecular-melting': {covalent:[3,4], traps:[11]}
+    'ionic-conduction': {},
+    'molecular-melting': {}
   },
   p2: {
-    'parallel-circuits': {series:[1,2,9,12,13], current:[1,5], traps:[2,3,4,10]},
-    'current-potential-difference': {resistance:[3,8], series:[14], components:[3,11], traps:[1,6,7,8,11]},
-    'circuit-resistance': {power:[2,4,6,7,8,11]},
-    'domestic-electricity': {mains:[1,2,3,4,5,6,7,8,9,10]},
-    'national-grid': {grid:[1,2,3,4,6,7,9], traps:[9], power:[]}
+    'parallel-circuits': {},
+    'current-potential-difference': {},
+    'national-grid': {}
   }
 };
+// These lessons have their own written Learn page, so no question in them is matched to a shared lesson.
+// The shared lesson still links to their question sets at its end.
+const endLinksOnly = {'ionic-conduction':['ionic2','ioniccmp'], 'molecular-melting':['covalent'], 'parallel-circuits':['current','series'], 'current-potential-difference':['resistance','series','components'], 'national-grid':['power','grid']};
+// A lesson with its own written Learn page: the topic row, the Learn tab and Reteach open that page.
+async function writtenLesson(page,base,topic,set,title){
+ await page.goto(base+'/gcse/#topic-'+topic);
+ assert.match(await page.locator(`[data-lesson="${topic}-${set}"] a.hub-row-title`).getAttribute('href'),new RegExp('generic=1&topic='+topic+'-'+set+'&'));
+ await page.goto(base+'/gcse/#lesson-'+topic+'-'+set);
+ const lessonLearn=page.locator('#lesson-learn');await lessonLearn.waitFor();
+ assert.equal(await lessonLearn.getAttribute('aria-label'),'Reteach: '+title);
+ assert.equal(await page.locator('#question-learn').count(),0,set+': no question is matched to a shared lesson');
+ await lessonLearn.press('Enter');
+ await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:title,exact:true}).waitFor();
+ await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
+ await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
+}
 const {server, base} = await servePublic();
 let browser;
 try {
@@ -34,7 +48,7 @@ try {
   const frame = dialog.frameLocator('iframe');
   for (const [topic, lessons] of Object.entries(audit)) {
     await page.goto(base + '/gcse/#topic-' + topic);
-    const actual = await state(`DATA.${topic}.concepts.flatMap(c=>c.qs.flatMap((q,i)=>{
+    const actual = await state(`DATA.${topic}.concepts.filter(c=>c.id!=='traps').flatMap(c=>c.qs.flatMap((q,i)=>{
       if(q.t==='gen') return [];
       const target=questionLearnPair('${topic}',c.id,q,q);
       return target ? [[target.id,c.id,i+1]] : [];
@@ -57,7 +71,7 @@ try {
       await tab.locator('.school-b1-routes').waitFor();
       assert.equal(await tab.locator('.school-breadcrumb').getAttribute('href'), '/science-catch-up/?year='+(topic==='p2'?'10':'9'));
       assert.deepEqual(await tab.locator('.school-b1-routes a').evaluateAll(nodes=>nodes.map(a=>a.hash).sort()),
-        Object.keys(sets).filter(set=>set!=='traps').map(set=>'#lesson-'+topic+'-'+set).sort());
+        [...Object.keys(sets).filter(set=>set!=='traps'),...(endLinksOnly[lesson]||[])].map(set=>'#lesson-'+topic+'-'+set).sort());
       if (lesson === 'current-potential-difference') {
         await tab.getByRole('navigation',{name:'Learning routes',exact:true}).getByRole('link',{name:'Challenge',exact:true}).click();
         await tab.waitForURL('**/gcse/#practical-16?route=challenge');
@@ -82,8 +96,7 @@ try {
     await page.getByRole('radio',{name:tier==='F'?'Foundation only':'Higher',exact:true}).check();
     await page.keyboard.press('Escape');
     for (const [topic,set,position,prompt,lesson,input,value] of [
-      ['c2','ioniccmp',7,'Explain why sodium chloride conducts electricity when molten but not when solid.','Ionic compounds and conductivity','#sa','Molten sodium chloride contains ions that can move.'],
-      ['p2','resistance',8,'Use the table. Calculate the resistance of the resistor.','The current–potential difference practical','#numin','20']
+      ['p2','traps',7,'A resistor has a potential difference of 6.7 V','Potential difference and resistance','#numin','67']
     ]) {
       await reach(topic,set,position);
       const legend = page.locator('#qf legend');
@@ -98,7 +111,7 @@ try {
       if (checked) await activate(page.locator('#act'));
       const fb = page.locator('#fb');
       const feedback = checked ? await fb.innerText() : '';
-      if (checked) assert.match(feedback,/20\s*Ω/);
+      if (checked) assert.match(feedback,/67\s*Ω/);
       await activate(learn);
       await frame.getByRole('heading',{name:lesson,exact:true}).waitFor();
       await activate(close);
@@ -113,11 +126,7 @@ try {
   }
   // Force each generator branch, then inspect the rendered prompt and destination.
   for (const [set,position,easy,random,prompt,destination] of [
-    ['power',1,false,0.25,/Calculate its power/,'circuit-resistance'],
-    ['power',9,true,0.25,/Calculate its power/,'circuit-resistance'],
-    ['power',9,false,0.25,/Calculate the current through it/,'national-grid'],
-    ['power',9,false,0.75,/Calculate the power.*Use P/,'national-grid'],
-    ['resistance',12,false,0.25,/Calculate its resistance/,'current-potential-difference'],
+    ['resistance',12,false,0.25,/Calculate its resistance/,null],
     ['resistance',12,false,0.75,/Calculate the current through it/,null],
     ['resistance',12,true,0.25,/Calculate the potential difference/,null],
     ['resistance',2,false,0.25,/Calculate the potential difference/,null]
@@ -138,6 +147,16 @@ try {
       await dialog.waitFor({state:'detached'});
     } else assert.equal(await learn.count(),0);
   }
+  await writtenLesson(page,base,'c2','covalent','Covalent bonding and small molecules (part 1)');
+  await writtenLesson(page,base,'p2','resistance','Potential difference and resistance');
+  await writtenLesson(page,base,'p2','components','Resistors and I–V characteristics');
+  await writtenLesson(page,base,'p2','series','Series and parallel circuits');
+  await writtenLesson(page,base,'c2','ionic2','Ionic bonding (part 2)');
+  await writtenLesson(page,base,'c2','ioniccmp','Properties of ionic compounds');
+  await writtenLesson(page,base,'p2','power','Power and energy transfer');
+  await writtenLesson(page,base,'p2','mains','Mains electricity');
+  await writtenLesson(page,base,'p2','grid','The National Grid');
+  await writtenLesson(page,base,'p2','current','Circuits, charge, and current');
   assert.deepEqual(errors,[]);
 } finally {
   await browser?.close();

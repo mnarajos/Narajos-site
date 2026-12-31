@@ -28,7 +28,7 @@ export const schoolTakeHome = {
  "mass-conservation": [
   "Mass is conserved in a reaction, but the reading on a balance falls if a gas escapes from an open container.",
   "Relative formula mass is the sum of the relative atomic masses of all the atoms in the formula.",
-  "Concentration in g/dm³ = mass in g ÷ volume in dm³, and 1 dm³ = 1,000 cm³."
+  "For an answer in g/dm³, divide the mass in g by the volume in dm³. Remember that 1 dm³ = 1,000 cm³."
  ],
  "salt-electrolysis": [
   "Electrolysis needs mobile ions: positive ions move to the negative electrode and negative ions move to the positive electrode.",
@@ -64,7 +64,7 @@ export const schoolTakeHome = {
  ],
  "chromatography": [
   "In paper chromatography the solvent is the mobile phase and the paper is the stationary phase; substances move different distances because they distribute differently between the phases.",
-  "Rf = ⟦distance moved by the spot|distance moved by the solvent front⟧, both measured from the baseline (to the centre of the spot).",
+  "Rf = ⟦distance moved by the spot|distance moved by the solvent front⟧. Measure both from the baseline, to the centre of the spot.",
   "Gas tests: carbon dioxide turns limewater cloudy, oxygen relights a glowing splint, and hydrogen gives a squeaky pop with a lit splint."
  ],
  "greenhouse": [
@@ -81,7 +81,7 @@ export const schoolTakeHome = {
  "forces-motion": [
   "Opposite forces along the same line subtract; a resultant force of zero means no acceleration, so a stationary object stays still and a moving object continues at constant velocity.",
   "The resultant force acts in the direction of the acceleration; if it acts against the velocity, the object slows down.",
-  "Stopping distance = thinking distance + braking distance; driver reactions affect thinking distance and tyre grip affects braking distance."
+  "Stopping distance = thinking distance + braking distance. Driver reactions affect thinking distance and tyre grip affects braking distance."
  ],
  "wave-motion": [
   "A wave transfers energy; a marked point on the rope oscillates around its position as the wave passes, and the point itself does not travel along the rope.",
@@ -105,7 +105,7 @@ export const schoolTakeHome = {
   "Anaerobic respiration in yeast cells is called fermentation: glucose → ethanol + carbon dioxide. It is used to make bread and alcoholic drinks."
  ],
  "density-and-gas-pressure": [
-  "Density = ⟦mass|volume⟧, so equal volumes of different substances can have different masses.",
+  "Density = ⟦mass|volume⟧. So equal volumes of different substances can have different masses.",
   "At fixed volume, heating a gas increases the average speed of its particles.",
   "Faster particles hit the container walls more often and transfer more momentum per collision, so the pressure rises."
  ],
@@ -169,7 +169,7 @@ export const schoolTakeHome = {
   "Step-up transformers raise the potential difference for transmission and step-down transformers lower it again for use."
  ],
  "solution-concentration": [
-  "Mass concentration = ⟦mass of dissolved substance|volume of the solution⟧.",
+  "To find mass concentration, use: ⟦mass of dissolved substance|volume of the solution⟧.",
   "In g/dm³ the mass is in grams and the volume is in dm³; 1 dm³ = 1,000 cm³, so convert cm³ to dm³ first.",
   "Rearrange to find the mass in a given volume: mass = concentration × volume."
  ],
@@ -221,7 +221,7 @@ export const schoolTakeHome = {
  "reacting-masses": [
   "Use the balanced equation to compare the amounts of substances in moles.",
   "The limiting reactant is the reactant that runs out first, so it sets the maximum amount of product.",
-  "Convert masses to moles with moles = ⟦mass|relative formula mass⟧."
+  "To convert masses to moles, use: moles = ⟦mass|relative formula mass⟧."
  ],
  "temperature-evidence": [
   "Measure the temperature change of the mixture as energy is transferred between the reaction and the surroundings.",

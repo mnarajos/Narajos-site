@@ -37,7 +37,7 @@ try {
         assert.ok(target.inBox, 'Keep the target within the figure');
         assert.equal(target.overlap, false, 'Do not cover a formula label');
       }
-      assert.match(await figure.locator('svg').getAttribute('aria-label'), /Leaders from positions 1 to 4/);
+      assert.match(await figure.locator('svg').getAttribute('aria-label'), /Numbered circles 1 to 4 sit beside/);
       await page.locator('.spot').nth(1).focus();
       await page.keyboard.press('Enter');
       await page.getByRole('button', { name: 'Check', exact: true }).press('Enter');

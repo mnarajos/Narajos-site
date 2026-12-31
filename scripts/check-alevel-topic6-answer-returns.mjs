@@ -1,10 +1,11 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
-import {existsSync,readFileSync} from 'node:fs';
+import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 import {findQuestion} from './alevel-pairs-route-checks.mjs';
 
-const source=readFileSync('public/alevel/index.html','utf8');
+const source=alevelSource();
 const teachingPredicate=source.match(/function topicLessonRestorable\(L\)\{[^\n]+/)[0];
 assert.doesNotMatch(teachingPredicate,/pass6|ebeyond/,'teaching navigation is not expanded');
 const courseKey='keystone-aqa-alevel-biology-v1';

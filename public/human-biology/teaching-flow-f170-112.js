@@ -68,7 +68,7 @@
        ["×4,000", ""],
        ["×400", "8 mm is 8,000 µm, not 800 µm. Check the conversion."],
        ["×0.00025", "That divides the actual length by the image length. Magnification is image size ÷ actual size."]],
-      "8 mm = 8,000 µm. The image is ⟦8,000|2⟧ = 4,000 times its actual size.",
+      "Magnification = ⟦image size|actual size⟧. 8 mm = 8,000 µm. Magnification = ⟦8,000|2⟧ = × 4,000. The image is 4,000 times its actual size.",
       ["Convert both lengths to the same unit, then divide image length by actual length."],
       "Go back to the magnification paragraph and the printed bar diagram.")
   ];

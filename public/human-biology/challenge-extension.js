@@ -32,10 +32,10 @@ var additions=[
     "section": "2.1.1",
     "type": "single",
     "level": "core",
-    "stem": "Which investigation primarily studies physiology rather than anatomy?",
-    "options": ["Measuring breathing-rate changes during exercise","Naming the four chambers of a dissected heart","Locating the pancreas in a dissected abdomen","Describing the shape of a vertebra in a skeleton"],
+    "stem": "Which of these is a study of physiology, not anatomy?",
+    "options": ["Measuring breathing rate during exercise","Naming the chambers of a dissected heart","Finding the pancreas in a dissected body","Describing the shape of a vertebra"],
     "correct": 0,
-    "model": "Measuring breathing-rate changes during exercise",
+    "model": "Measuring breathing rate during exercise",
     "explain": "Physiology concerns how living systems function and respond; anatomy describes their structures and locations.",
     "misconception": "Naming or locating a structure does not in itself show how that structure functions.",
     "hintCue": "Choose an investigation of a changing bodily function, rather than a description of structure."
@@ -57,7 +57,7 @@ var additions=[
     "correct": 0,
     "model": "It forms a physical barrier to pathogen entry.",
     "explain": "Intact skin is a first-line physical defence, part of the innate immune system.",
-    "misconception": "A barrier is non-specific; producing antigen-specific antibodies belongs to adaptive immunity.",
+    "misconception": "The skin does not make antibodies.",
     "hintCue": "Consider whether intact skin must recognise a particular antigen before protecting the body."
   },
   {
@@ -76,7 +76,7 @@ var additions=[
     ],
     "model": "Recognition → engulfment → fusion with lysosome → digestion.",
     "explain": "Neutrophils and macrophages can engulf pathogens and digest material within intracellular compartments.",
-    "misconception": "Antibodies may help recognition, but they do not themselves engulf bacteria.",
+    "misconception": "Antibodies do not engulf bacteria. Phagocytes do.",
     "hintCue": "Identify the step that brings the pathogen inside the cell before enzymes can digest it."
   },
   {
@@ -96,7 +96,7 @@ var additions=[
     "correct": 0,
     "model": "Mast cell",
     "explain": "Activated mast cells release histamine and other mediators that contribute to local inflammation and allergy symptoms.",
-    "misconception": "Plasma cells mainly secrete antibodies; they are not the main histamine-releasing cells in tissues.",
+    "misconception": "Plasma cells make antibodies. They do not release histamine.",
     "hintCue": "Think of the granule-containing cells found in tissues that contribute to immediate allergic reactions."
   },
   {
@@ -150,7 +150,7 @@ var additions=[
     ],
     "model": "Specific binding; complexes can aid immune clearance.",
     "explain": "Antibodies bind specific antigenic sites; the resulting complexes can neutralise targets or help other immune mechanisms remove them.",
-    "misconception": "Antigens do not transform into antibodies, and erythrocytes do not produce immunoglobulins.",
+    "misconception": "An antigen does not turn into an antibody.",
     "hintCue": "What recognises a particular part of an antigen, and how might that help other immune cells?"
   },
   {
@@ -170,7 +170,7 @@ var additions=[
     "correct": 0,
     "model": "The immune response mistakenly targets self tissues.",
     "explain": "Autoimmunity involves inappropriate immune responses against components of the person's own body.",
-    "misconception": "An immunodeficiency is impaired defence; it is not the same as an autoimmune attack on self.",
+    "misconception": "An immunodeficiency is a weak immune system. It is not an attack on the body’s own cells.",
     "hintCue": "Whose tissues are affected by the immune response in this condition?"
   },
   {
@@ -201,7 +201,7 @@ var additions=[
     ],
     "model": "Primary → inherited defect; acquired → develops later; autoimmune → self tissue; rejection → donor tissue.",
     "explain": "Problems with immune function can involve insufficient defence or an inappropriate immune response against particular targets.",
-    "misconception": "An autoimmune disease should not be described as a general lack of immunity.",
+    "misconception": "In an autoimmune disease, the immune system is active, but it attacks the wrong target.",
     "hintCue": "Ask whether the issue is too little defence, a response against self, or recognition of donor tissue."
   },
   {
@@ -230,7 +230,7 @@ var additions=[
     "section": "3.2.1",
     "type": "written",
     "level": "apply",
-    "stem": "Why can immunosuppressant medicines help after an organ transplant, yet create a new health risk? Give TWO linked points.",
+    "stem": "Explain why immunosuppressant medicines can help after an organ transplant but also create a new health risk.",
     "markPoints": [
       "Reduced immune activation can lower the risk of immune rejection of donor tissue.",
       "Suppressing immune defence can increase susceptibility to infection (and may have other adverse effects)."
@@ -278,18 +278,18 @@ var additions=[
     "section": "3.2.2",
     "type": "single",
     "level": "apply",
-    "stem": "What is the main role of mRNA delivered by an mRNA vaccine?",
+    "stem": "What does the mRNA in an mRNA vaccine do?",
     "options": [
-      "It instructs some recipient cells to make a selected antigen",
-      "It directly supplies ready-made antibodies to the recipient",
-      "It acts as a living attenuated bacterium in the body",
-      "It inserts itself into the recipient's chromosomal DNA"
+      "It tells cells how to make an antigen.",
+      "It gives the body ready-made antibodies.",
+      "It puts weakened pathogens into the body.",
+      "It changes the DNA in the person’s cells."
     ],
     "correct": 0,
-    "model": "Instructions for making a selected antigen",
-    "explain": "Delivered mRNA can be translated by cells into a protein antigen, which can provoke an adaptive immune response.",
-    "misconception": "mRNA vaccination does not require integration into the cell's chromosomal DNA.",
-    "hintCue": "Think about what ribosomes do with a messenger RNA molecule."
+    "model": "It tells cells how to make an antigen.",
+    "explain": "Ribosomes in the cell use the mRNA to make the antigen. The immune system then responds to it.",
+    "misconception": "The mRNA does not change a person’s DNA.",
+    "hintCue": "What do ribosomes do with mRNA?"
   },
   {
     "id": "f171-vaccine-live",
@@ -298,7 +298,7 @@ var additions=[
     "section": "3.2.2",
     "type": "written",
     "level": "apply",
-    "stem": "Give ONE potential benefit and ONE limitation of using a live attenuated vaccine.",
+    "stem": "Outline one potential benefit and one limitation of using a live attenuated vaccine.",
     "markPoints": [
       "A weakened replicating organism can provoke a broad, often strong immune response.",
       "It may be unsuitable in some severely immunocompromised individuals because even a weakened organism can cause disease."
@@ -325,7 +325,7 @@ var additions=[
     "correct": 0,
     "model": "Improve quality of life and relieve suffering.",
     "explain": "Palliative care can manage symptoms and support quality of life alongside other appropriate care, not solely at the very end of life.",
-    "misconception": "Palliative care is not synonymous with giving up all disease-directed treatment.",
+    "misconception": "Palliative care does not mean that all other treatment stops.",
     "hintCue": "Distinguish control of symptoms and distress from removal of the disease's underlying cause."
   },
   {
@@ -366,18 +366,18 @@ var additions=[
     "section": "4.2.2",
     "type": "single",
     "level": "apply",
-    "stem": "Why are measurements repeated under similar conditions when monitoring a chronic condition?",
+    "stem": "A patient has a chronic condition. Why are measurements repeated under similar conditions?",
     "options": [
-      "To compare change over time more meaningfully",
-      "To check whether the condition has been cured",
-      "To find the single reading closest to the true value",
-      "To avoid asking the patient about symptoms"
+      "To see how the condition changes over time",
+      "To check that the condition has been cured",
+      "To find one reading that is the true value",
+      "To replace questions about symptoms"
     ],
     "correct": 0,
-    "model": "To make changes over time more comparable.",
-    "explain": "Standardised repeat measurements help distinguish trends from variation caused by technique or changing conditions.",
-    "misconception": "A series of results needs interpretation; identical values are not expected or necessary.",
-    "hintCue": "Think about whether a difference between visits reflects the patient or a changed measurement method."
+    "model": "To see how the condition changes over time",
+    "explain": "If the conditions are the same, a change in the results probably comes from the patient.",
+    "misconception": "Results do not need to be the same each time. Look for a pattern.",
+    "hintCue": "A chronic condition lasts for a long time. What can happen to it?"
   },
   {
     "id": "f171-pkd-physiology",
@@ -386,12 +386,12 @@ var additions=[
     "section": "1.2.1",
     "type": "single",
     "level": "apply",
-    "stem": "Polycystic kidney disease damages kidney tissue over time. Which body function may be reduced?",
-    "options": ["Removing metabolic wastes and regulating body-fluid composition","Secreting digestive enzymes into the small intestine","Moving air into and out of the lungs during breathing","Producing antibodies in the lymph nodes and spleen"],
+    "stem": "Polycystic kidney disease damages the kidneys over time. Which function becomes weaker?",
+    "options": ["Removing urea from the blood","Digesting food in the small intestine","Moving air into and out of the lungs","Making antibodies against pathogens"],
     "correct": 0,
-    "model": "Kidney filtration and regulation of body-fluid composition.",
-    "explain": "Loss of functioning kidney tissue can impair removal of wastes and regulation of water and dissolved ions.",
-    "misconception": "The kidney's main role is not the digestion of food or ventilation of the lungs.",
+    "model": "Removing urea from the blood",
+    "explain": "Healthy kidneys filter the blood. They remove urea and control the balance of water and salt.",
+    "misconception": "The kidneys do not digest food, and they do not move air.",
     "hintCue": "What normally passes through the kidneys, and how do they help maintain the internal environment?",
     "samAligned": false
   },
@@ -409,7 +409,7 @@ var additions=[
     ],
     "model": "Malaria can destroy infected erythrocytes; reduced red-cell mass decreases oxygen-carrying capacity.",
     "explain": "Connect the pathogen's effect on a particular blood cell to the physiological consequence, rather than listing symptoms.",
-    "misconception": "Anaemia is not caused simply by an absence of oxygen in inhaled air.",
+    "misconception": "In anaemia, there is enough oxygen in the air. The blood carries too little of it.",
     "hintCue": "Identify which blood cells Plasmodium infects and what those cells normally transport.",
     "samAligned": false
   },
@@ -420,18 +420,18 @@ var additions=[
     "section": "2.3",
     "type": "single",
     "level": "core",
-    "stem": "Why is routine vaccination primarily a preventative intervention?",
+    "stem": "Why is vaccination a preventative treatment?",
     "options": [
-      "It prepares specific immune responses before a later infection",
-      "It treats the symptoms once an infection has started",
-      "It kills the pathogens already inside the body",
-      "It restores organs already damaged by a disease"
+      "It gives immunity before an infection.",
+      "It treats the symptoms of an infection.",
+      "It kills pathogens that are already in the body.",
+      "It repairs organs that a disease has damaged."
     ],
     "correct": 0,
-    "model": "Vaccination primes adaptive immunity in advance of future exposure.",
-    "explain": "Vaccination aims to reduce the risk or severity of subsequent illness by stimulating an antigen-specific immune response.",
-    "misconception": "Vaccination is generally preventative, not a treatment that immediately cures an existing infection.",
-    "hintCue": "Consider the timing: how does the immune system change before the pathogen is encountered?",
+    "model": "It gives immunity before an infection.",
+    "explain": "The immune system makes memory cells after a vaccine. They are ready before the pathogen enters.",
+    "misconception": "A vaccine does not cure an infection that a person already has.",
+    "hintCue": "Is a vaccine given before or after an infection?",
     "samAligned": false
   },
   {
@@ -465,19 +465,20 @@ var additions=[
     "section": "5.1.2",
     "type": "order",
     "level": "apply",
-    "stem": "Order the main stages of a simplified healthcare data-analysis workflow.",
+    "assessmentRevision": 1,
+    "stem": "A hospital wants to know why patients miss appointments. Put the stages of the process of analytics in order.",
     "items": [
-      "Collect data",
-      "Extract the relevant data",
-      "Transform or clean the data",
-      "Analyse the prepared data",
-      "Interpret the findings",
-      "Report the results"
+      "Data collection: record who missed an appointment",
+      "Interpretation: work out what each code in the records means",
+      "Reporting: set out the records in a clear table",
+      "Extraction: take out the records for the last year",
+      "Transformation: put all of the dates into the same format",
+      "Analysis: look for a pattern in the missed appointments"
     ],
-    "model": "Collection → extraction → transformation → analysis → interpretation → reporting.",
-    "explain": "Raw data need selection and preparation before analysis; findings then require interpretation and communication.",
-    "misconception": "Presenting a chart is not the same stage as cleaning, analysing, or interpreting the underlying data.",
-    "hintCue": "Start by obtaining observations; finish by communicating the meaning of the findings.",
+    "model": "Data collection → interpretation → reporting → extraction → transformation → analysis.",
+    "explain": "Give the six stages in this order in the exam. The data are interpreted and reported before they are extracted.",
+    "misconception": "Extraction does not come straight after data collection. Interpretation and reporting come first.",
+    "hintCue": "Start with the stage that gathers raw data. Finish with the stage that finds patterns.",
     "samAligned": false
   },
   {
@@ -519,18 +520,18 @@ var additions=[
     "section": "4.2.1",
     "type": "single",
     "level": "apply",
-    "stem": "Why might an asthma clinic monitor a patient's breathing measurements over several visits?",
+    "stem": "Why does an asthma clinic measure a patient’s breathing at every visit?",
     "options": [
-      "To recognise changes in control and inform care decisions",
-      "To check that the readings are the same at each appointment",
+      "To see if the treatment controls the asthma",
+      "To check that every reading is the same",
       "To show that the asthma has been cured",
-      "To avoid asking about symptoms and triggers"
+      "To find out which other person gave them asthma"
     ],
     "correct": 0,
-    "model": "Monitor changes and help guide care.",
-    "explain": "Repeated measurements, interpreted alongside symptoms and context, may reveal deterioration or improvement in asthma control.",
-    "misconception": "A single reading does not capture the whole clinical picture, and physiological measurements naturally vary.",
-    "hintCue": "Think about how a trend across visits can be more useful than one isolated result.",
+    "model": "To see if the treatment controls the asthma",
+    "explain": "Asthma changes over time. Results from several visits show if it is getting better or worse.",
+    "misconception": "One reading does not show if asthma is under control.",
+    "hintCue": "What can several results show that one result cannot?",
     "samAligned": false
   },
   {
@@ -540,18 +541,18 @@ var additions=[
     "section": "1.3.1",
     "type": "single",
     "level": "core",
-    "stem": "Which route is most relevant to the spread of infectious pulmonary tuberculosis?",
+    "stem": "How does TB of the lungs usually spread?",
     "options": [
-      "Inhaling airborne particles containing the bacterium",
-      "Receiving a bite from an infected tick",
-      "Swallowing food containing a tapeworm egg",
-      "Touching intact skin briefly without exposure to respiratory particles"
+      "By breathing in droplets from a cough",
+      "By a bite from an infected tick",
+      "By eating food that contains tapeworm eggs",
+      "By shaking hands with an infected person"
     ],
     "correct": 0,
-    "model": "Inhaling airborne particles containing Mycobacterium tuberculosis.",
-    "explain": "Pulmonary TB can spread through inhalation of infectious airborne particles released by someone with infectious disease.",
-    "misconception": "The mode of transmission depends on the pathogen; tick-borne and helminth infections spread differently.",
-    "hintCue": "Consider the organ system primarily affected and how particles from the respiratory tract travel.",
+    "model": "By breathing in droplets from a cough",
+    "explain": "The bacteria leave the lungs in tiny droplets when a person coughs. Another person can breathe them in.",
+    "misconception": "Each pathogen spreads in its own way. Ticks do not spread TB.",
+    "hintCue": "Which organ is infected? How could the bacteria leave it?",
     "samAligned": false
   },
   {
@@ -591,7 +592,7 @@ var additions=[
       "A fairer comparison allocates reminder or no reminder within the same clinic, ideally at random.",
       "Follow-up should be recorded over the same period using the same definition of attendance."
     ],
-    "model": "Attendance was 80% at clinic A and 70% at clinic B, so the reminder clinic was 10 percentage points higher. This is consistent with a benefit, but the comparison also changes the clinic. Easier transport or more convenient appointments at clinic A could explain part of the difference. Comparing people randomly allocated to reminder and no-reminder groups within the same clinic would give better evidence about the effect of reminders.",
+    "model": "Attendance was 80% at clinic A and 70% at clinic B, so the reminder clinic was 10 percentage points higher. This is consistent with a benefit, but the comparison also changes the clinic. Easier transport or more convenient appointments at clinic A could explain part of the difference.\n\nComparing people randomly allocated to reminder and no-reminder groups within the same clinic would give better evidence about the effect of reminders.",
     "explain": "Compare proportions because the groups differ in size. Then explain exactly what else differs and why it matters.",
     "misconception": "A higher percentage in a different clinic is evidence of an association. Other differences between clinics can contribute.",
     "hints": [
@@ -642,7 +643,7 @@ var additions=[
       "The unknown records should be checked against original records using the same rules at both sites.",
       "Until they are checked, unknowns should stay visible or be reported as a range, not as a single figure."
     ],
-    "model": "Site A has 36 confirmed returns and Site B has 28, out of 50 loans each. However, B also has 15 unknown records and A only two. If ten of B's unknown records were confirmed as returned, B's total would rise to 38 and the comparison could change. I would verify the missing records in both sites using the same rules and report unresolved cases separately.",
+    "model": "Site A has 36 confirmed returns and Site B has 28, out of 50 loans each. However, B also has 15 unknown records and A only two. If ten of B's unknown records were confirmed as returned, B's total would rise to 38 and the comparison could change.\n\nI would verify the missing records in both sites using the same rules and report unresolved cases separately.",
     "explain": "A missing value should stay visible. Check how it could alter the comparison before ranking the sites.",
     "misconception": "An empty field cannot be interpreted as a confirmed non-return.",
     "hints": [
@@ -672,7 +673,7 @@ var additions=[
       "The purpose is to explain overall patterns, so aggregated data may be enough to meet it.",
       "A justified recommendation weighs the benefit of detail against the privacy risk and states the safeguards."
     ],
-    "model": "I would publish grouped counts because the purpose is to explain overall patterns in attendance. Local counts can still disclose information where a group contains only one or two visits, so I would combine small groups and explain how the figures were prepared. Coded visit records could help an authorised team check causes in more detail, but exact dates and ages could be combined with other information to work out who attended. Restrict those records to staff with a defined need and share only the fields required for that analysis.",
+    "model": "I would publish grouped counts because the purpose is to explain overall patterns in attendance. Local counts can still disclose information where a group contains only one or two visits, so I would combine small groups and explain how the figures were prepared.\n\nCoded visit records could help an authorised team check causes in more detail, but exact dates and ages could be combined with other information to work out who attended. Restrict those records to staff with a defined need and share only the fields required for that analysis.",
     "explain": "Tie the recommendation to the intended audience, the required detail and the possibility of identifying someone from several fields together.",
     "misconception": "Replacing a name with a code does not always prevent identification.",
     "hints": [
@@ -930,7 +931,7 @@ additions.push(...[
     "options": [
       "Record one after exercise and one after rest",
       "Hold the arm at heart level for both readings",
-      "Use a different cuff size each time regardless of fit",
+      "Use the left arm once and the right arm once",
       "Take the second reading while the person is speaking"
     ],
     "correct": 1
@@ -958,7 +959,7 @@ additions.push(...[
     "unit": "f171",
     "area": 4,
     "section": "4.2.2",
-    "stem": "Two resting systolic readings are 123 and 125 mmHg. A third of 147 mmHg was recorded while the person moved their arm. Explain what should happen next.",
+    "stem": "Two resting systolic readings are 123 and 125 mmHg. A third of 147 mmHg was recorded while the person moved their arm. Describe what should happen next.",
     "model": "Record the original reading and annotate the different measurement conditions. Repeat under the same standardised conditions before judging whether the higher value represents a sustained change.",
     "explain": "Repeat the measurement under comparable conditions and keep its context.",
     "misconception": "A reading made under different conditions cannot by itself establish a trend.",
@@ -994,22 +995,22 @@ additions.push(...[
   },
   {
     "id": "visual-f171-cast-followup",
-    "hintCue": "Consider whether the fracture can maintain its alignment during healing without extra support.",
+    "hintCue": "What must the bones do while they heal?",
     "unit": "f171",
     "area": 2,
     "section": "2.1",
-    "stem": "Two fractures have similar positions. What difference would be most relevant to considering additional fixation?",
-    "model": "How stable the bone ends are after alignment",
-    "explain": "Stability and maintenance of alignment are relevant to the method of support.",
-    "misconception": "The choice depends on characteristics of the fracture and the person, not the cast colour.",
+    "stem": "Two fractures look similar on X-rays. Which difference could mean that one patient needs plates or screws?",
+    "model": "How stable the bone ends are",
+    "explain": "If the bones can move out of line, a cast may not be enough. Plates or screws hold them in place.",
+    "misconception": "Not every broken bone needs plates or screws.",
     "level": "apply",
     "samAligned": false,
     "type": "single",
     "options": [
-      "How stable the bone ends are after alignment",
-      "Whether both scans are printed at the same scale",
-      "Which cast colour the person prefers",
-      "Whether both forearms were measured on the same day"
+      "How stable the bone ends are",
+      "Which arm the patient uses for writing",
+      "How painful the arm was on the day of the accident",
+      "How many days ago the X-rays were taken"
     ],
     "correct": 0
   },
@@ -1060,8 +1061,8 @@ additions.push(...[
     "unit": "f171",
     "area": 4,
     "section": "4.2.2",
-    "stem": "A trainee says the higher readings after a walk show that a monitor is unreliable. Analyse the evidence and suggest a better check of repeatability.",
-    "model": "Readings within each condition are close together: 122 to 124 mmHg at rest and 146 to 150 mmHg after walking, so the monitor gives repeatable results. The mean rises from about 123 to 148 mmHg, which is the direction expected after exercise, so the data do not support the claim that the monitor is unreliable; the change in condition is the more likely cause. To check repeatability properly, take several readings from the same person with the same device, arm, posture and rest time, and compare how far they vary. Accuracy would need a separate comparison with a validated reference device.",
+    "stem": "A trainee says the higher readings after a walk show that a monitor is unreliable. Analyse the evidence and outline a better check of repeatability.",
+    "model": "Readings within each condition are close together: 122 to 124 mmHg at rest and 146 to 150 mmHg after walking, so the monitor gives repeatable results. The mean rises from about 123 to 148 mmHg, which is the direction expected after exercise, so the data do not support the claim that the monitor is unreliable; the change in condition is the more likely cause.\n\nTo check repeatability properly, take several readings from the same person with the same device, arm, posture and rest time, and compare how far they vary. Accuracy would need a separate comparison with a validated reference device.",
     "explain": "Compare both sets and separate measurement variation from changes in the person.",
     "misconception": "Higher readings under a different condition do not by themselves show an instrument fault.",
     "level": "stretch",
@@ -1104,7 +1105,7 @@ additions.push(...[
     "area": 5,
     "section": "5.2",
     "stem": "A fictional service compares outcomes for two approaches to supporting fractures. Discuss whether the results justify choosing either approach for a new patient.",
-    "model": "Alignment was maintained in 90% of external cast cases (36/40) and 86% of internal fixation cases (43/50), a small difference. However, only 15% of cast cases were unstable at the start, compared with 68% of fixation cases, so the groups are not comparable and the starting condition may explain much of the difference. Fixation kept alignment in most cases despite the far higher proportion of unstable fractures, but the table does not give outcomes separately for stable and unstable fractures. Alignment is also only one outcome: recovery, pain and complications matter, and alignment should be measured in the same way and at the same time in both groups. For a new patient, fracture stability and results in comparable cases should guide the choice; these data alone do not show which approach is better.",
+    "model": "Alignment was maintained in 90% of external cast cases (36/40) and 86% of internal fixation cases (43/50), a small difference.\n\nHowever, only 15% of cast cases were unstable at the start, compared with 68% of fixation cases, so the groups are not comparable and the starting condition may explain much of the difference. Fixation kept alignment in most cases despite the far higher proportion of unstable fractures, but the table does not give outcomes separately for stable and unstable fractures. Alignment is also only one outcome: recovery, pain and complications matter, and alignment should be measured in the same way and at the same time in both groups.\n\nFor a new patient, fracture stability and results in comparable cases should guide the choice; these data alone do not show which approach is better.",
     "explain": "Weigh what the comparison shows, the systematic group differences and the information needed for a decision.",
     "misconception": "A higher percentage in one group does not remove confounding by the initial severity.",
     "level": "stretch",
@@ -1153,38 +1154,38 @@ additions.push(...[
 // A small set of independent transfers from the assessment audit.
 additions.push({
  id:"cell-testis-photo-evidence",unit:"f170",area:3,section:"3.3.1",catchup:"3.3.1",type:"diagram",level:"apply",
- stem:"Which interpretation is best supported by the cell arrangement around the pale space in this field?",
- figure:{src:"/assets/micrographs/hb-testis.webp",width:479,height:590,
-  alt:"A pale central space has several layers of cells along its edge. Some profiles project into the space.",
-  credit:"Nephron",licenceName:"CC BY-SA 3.0",adaptation:"Resized and converted to WebP",
-  source:"https://commons.wikimedia.org/wiki/File:Seminiferous_tubule_and_sperm.jpg",
-  licence:"https://creativecommons.org/licenses/by-sa/3.0/"},
- options:["A seminiferous tubule because developing cells form layers towards its lumen","An ovarian follicle because a large oocyte occupies the centre","Endometrium because separate glands lie below a free epithelial surface","A blood vessel because a single thin lining surrounds red blood cells"],
- correct:0,model:"Layers of developing germ cells around a lumen support identification of a seminiferous tubule.",
- explain:"Identify the boundary of the space first. The lining contains multiple cell layers rather than a single cell at the centre.",
- optionFeedback:[null,"A follicle identification needs evidence of an oocyte surrounded by follicle cells. The central feature here is a space.","Endometrial glands would appear as separate profiles within supporting tissue beneath a surface.","A vessel lumen has an endothelial lining. The multiple layers shown support a different structure."],
- hintCue:"Compare the cell arrangement around the pale space with the arrangement each explanation requires.",
- misconception:"Colour can vary with stains. Use spatial features to distinguish tissue."
+ stem:"This photograph shows round tubes cut across. Each tube is packed with layers of small cells. Which organ is this tissue from?",
+ figure:{src:"/assets/micrographs/hb-tubule-teaching.webp",width:1000,height:875,
+  alt:"Several round and curved tubes cut across. Each has a wall made of many layers of small cells.",
+  credit:"CoRus13",licenceName:"CC BY-SA 4.0",adaptation:"Left-middle field cropped, resized and converted to WebP.",
+  source:"https://commons.wikimedia.org/wiki/File:Normal_spermatogenesis,_intermed._mag.jpg",
+  licence:"https://creativecommons.org/licenses/by-sa/4.0/"},
+ options:["Testis, where sperm are made","Ovary, where eggs mature","Uterus, where an embryo implants","Vagina, which receives the penis"],
+ correct:0,model:"This is testis tissue.",
+ explain:"A testis is full of narrow tubes called seminiferous tubules. Sperm develop in the layers of cells in the tube walls.",
+ optionFeedback:[null,"An ovary has follicles. Each follicle has one large egg cell, not a tube.","The uterus has a lining with glands and a thick muscle wall.","The wall of the vagina has a flat lining and muscle. It is not full of tubes."],
+ hintCue:"Which organ makes millions of new cells every day?",
+ misconception:"The colour depends on the stain. Look at the shapes and how the cells are arranged."
 },{
  id:"f171-rested-pressure-interpret",independentFollowups:["p-health-bp-repeat-diagnostic"],unit:"f171",area:4,section:"4.2.2",type:"single",level:"apply",
- stem:"A teammate says the first and last visits prove that resting pressure rose. Which conclusion follows from these fictional records?",
+ stem:"A student says that these records show a rise in blood pressure at rest. What do the records show?",
  evidenceTable:{caption:"Systolic readings (mmHg)",columns:["Visit","First","Second","Conditions"],
   rows:[["1","132","134","Rested"],["2","131","133","Rested"],["3","151","Missing","Just after cycling"]],focus:[[0,3],[1,3],[2,3]]},
- options:["The rested readings overlap. Visit 3 gives insufficient evidence about resting change.","Visit 3 shows a higher resting pressure because the first reading was 151.","The missing value can be treated as zero to estimate the visit 3 mean.","The higher value proves a systematic error in the monitor, which should be recalibrated."],
- correct:0,model:"The comparable rested readings overlap. A measurement under different conditions does not establish a resting trend.",
- explain:"Visits 1 and 2 used comparable conditions. A single post-activity value cannot establish resting pressure. The second value is unknown.",
- optionFeedback:[null,"The conditions differ. The value of 151 was taken after activity, not under the rested conditions used earlier.","Zero is a value. A missing measurement cannot be included as measured evidence.","There is no instrument comparison. A physiological response to exercise could account for the difference."],
- hintCue:"Compare the test conditions before deciding which visits can be compared.",
- misconception:"An association in the record does not identify what caused the difference."
+ options:["The rested readings are similar. Visit 3 does not show the pressure at rest.","The pressure at rest rose, because the reading at visit 3 was 151.","The mean at visit 3 is 75.5 mmHg, because the missing value counts as zero.","The monitor is faulty, because the reading at visit 3 is too high."],
+ correct:0,model:"The rested readings are similar. Visit 3 does not show the pressure at rest.",
+ explain:"Visits 1 and 2 were at rest, and the readings are almost the same. Visit 3 was just after cycling, so it is not a fair comparison.",
+ optionFeedback:[null,"This reading was taken just after cycling, not at rest.","A missing value is not zero. The mean cannot include it.","Exercise raises blood pressure, so the reading may be correct."],
+ hintCue:"Look at the conditions of each visit first.",
+ misconception:"Compare readings only if they were taken under the same conditions."
 },{
  id:"f171-trial-conclusion-interval",independentFollowups:["p-f171-research-designs-diagnostic"],unit:"f171",area:5,section:"5.2",type:"single",level:"stretch",
- stem:"In a fictional randomised trial, a walking aid group improved by 4 m more on average after four weeks. The 95% confidence interval for that difference runs from −3 to +11 m. Which conclusion fits the evidence?",
- options:["The estimated benefit is 4 m, but the interval includes no difference and the trial gives limited long-term evidence.","The result establishes a benefit because most of the interval lies above zero, so the walking aid group did better.","Random allocation guarantees that sampling uncertainty has been removed, so the 4 m difference can be treated as exact.","Four weeks of improvement establish that rare harms are unlikely after a year, so the aid can be judged safe long term."],
- correct:0,model:"The 4 m estimate is uncertain. Compatible values include zero difference. Longer follow-up and adequate sample sizes are needed for longer-term outcomes and rare harms.",
- explain:"Random allocation reduces systematic imbalance on average. It does not remove sampling uncertainty. Trial duration limits the outcomes it can inform.",
- optionFeedback:[null,"The interval includes zero, so the stated result is compatible with no difference.","Random allocation helps make groups comparable. Estimates can still vary between samples.","A short study cannot establish safety at later times or reliably rule out rare events."],
- hintCue:"Consider whether there are plausible values on both sides of no difference and which outcomes were actually observed.",
- misconception:"Separate sampling uncertainty from differences in how groups were formed."
+ stem:"In a trial, patients with a walking aid improved by 4 m more than the control group. The 95% confidence interval is −3 m to +11 m. Which conclusion is correct?",
+ options:["The mean difference was 4 m, but the true difference could be zero.","The aid works, because most of the interval is above zero.","The aid works, because the patients were put into groups at random.","The aid is safe for a year, because it was safe for four weeks."],
+ correct:0,model:"The mean difference was 4 m, but the true difference could be zero.",
+ explain:"The interval goes from −3 m to +11 m, so it includes zero. A larger trial could give a clearer answer.",
+ optionFeedback:[null,"The interval includes zero, so there may be no real difference.","Random groups make the test fair. They do not make the result certain.","A trial of four weeks cannot show the effects after a year."],
+ hintCue:"Is zero inside the interval?",
+ misconception:"Random groups make a trial fair. They do not make the result certain."
 });
 // Context-first method selection uses the same question session and outcome model.
 additions.push({
@@ -1200,7 +1201,7 @@ additions.push({
  id:"f171-method-baseline-change",unit:"f171",area:5,section:"5.1.2",methodOrder:2,type:"number",level:"apply",
  stem:"A fictional monitoring service recorded 80 late reports at baseline and 68 after a reminder. What percentage of the baseline count was the fall? Give your answer to the nearest whole percent.",
  correct:15,answerUnit:"%",tolerance:1e-6,model:"15%",
- explain:"The fall is 80 − 68 = 12. Relative to the original count, ⟦12|80⟧ × 100% = 15%.",
+ explain:"The fall is 80 − 68 = 12. Percentage decrease = ⟦decrease|starting value⟧ × 100% = ⟦12|80⟧ × 100% = 15%.",
  numberFeedback:[[12,"12 is the number of reports, not the percentage."],[18,"This uses 68 as the denominator. The baseline count is 80."],[85,"This is the proportion that remained. Use the amount of change."]],
  safeNumberFeedback:[1],
  misconception:"The baseline is the denominator.",
@@ -1233,91 +1234,91 @@ additions.push({
  hintCue:"Count observed values before choosing the denominator."
 },{
  id:"f171-method-interpret-reading",unit:"f171",area:4,section:"4.2.2",methodOrder:6,type:"single",level:"stretch",
- stem:"A monitor gives three similar readings with a mean of 132 mmHg. A checked reference taken under comparable conditions gives 124 mmHg. Which interpretation is warranted?",
- options:["The monitor shows repeatability within the set. The difference warrants checking its accuracy.","The similar readings establish accuracy. The reference must be wrong.","The monitor readings lack repeatability because they differ from the reference.","The 8 mmHg difference establishes that the person's resting pressure rose."],
- correct:0,model:"Agreement inside the set is evidence of repeatability. Comparison against a checked reference helps assess accuracy.",
- explain:"A close group of readings can share an offset. The measurements compare devices under comparable conditions and do not establish biological change.",
- optionFeedback:[null,"Agreement among readings shows repeatability. A consistent error can remain.","Repeatability compares repeated readings from the monitor. The reference comparison raises a different issue.","The evidence compares measurement methods. It does not establish a change over time."],
- misconception:"Agreement between readings and agreement with a reference answer different questions.",
- hintCue:"Distinguish comparisons within the group of readings from comparisons with the reference."
+ stem:"A monitor gives three similar readings with a mean of 132 mmHg. A checked monitor gives 124 mmHg under similar conditions. What does this show?",
+ options:["The readings are repeatable, but they may not be accurate.","The readings are accurate, because they are similar.","The readings are not repeatable, because the checked monitor shows 124.","The patient’s blood pressure rose by 8 mmHg."],
+ correct:0,model:"The readings are repeatable, but they may not be accurate.",
+ explain:"Repeatable means that the readings agree with each other. Accurate means that they are close to the true value.",
+ optionFeedback:[null,"Similar readings are repeatable. They can all be wrong by the same amount.","The three readings agree with each other, so they are repeatable.","The two monitors were used under similar conditions. The monitors may differ, not the patient."],
+ misconception:"Repeatable does not mean accurate.",
+ hintCue:"First compare the three readings with each other. Then compare them with 124 mmHg."
 });
 additions.push({
  id:"f170-microscopy-preparation-transfer",unit:"f170",area:1,section:"1.1.2",type:"single",level:"apply",
- stem:"A team needs to compare the beating of cilia on living epithelial cells over a short period. Which preparation would let them record the required observation?",
- options:["A living specimen observed with a light microscope.","A fixed, very thin section examined with a TEM.","A prepared, coated surface examined with SEM.","An enlarged print of a stained, fixed section."],
- correct:0,model:"Light microscopy of a living specimen can show movement over time.",
+ stem:"A team wants to record cilia beating on living cells. Which preparation should they use?",
+ options:["A living sample, viewed with a light microscope","A thin fixed section, viewed with a TEM","A coated sample, viewed with a SEM","A stained fixed slide, viewed with a light microscope"],
+ correct:0,model:"A living sample, viewed with a light microscope",
  explain:"The required evidence is change in position. A fixed electron micrograph can reveal detail of a structure, and an enlarged still image cannot record its movement.",
- optionFeedback:[null,"TEM can show internal structure in a thin fixed section. That does not record live movement.","SEM can show surface detail. The preparation does not show living cilia beating.","A larger still image cannot supply a record over time."],
+ optionFeedback:[null,"Fixing kills the cells, so the cilia cannot beat.","SEM preparation kills the cells, so no movement can be recorded.","A fixed slide shows one moment. The cells are dead."],
  misconception:"Higher resolution is useful only when the method records the feature being investigated.",
  hintCue:"Decide whether the evidence needs to show fine structure or movement over time."
 },{
  id:"f171-expiratory-evidence-transfer",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
- stem:"Two fictional records show technically acceptable readings under comparable conditions. Which comparison is supported?",
+ stem:"The table shows readings from two people. Which statement do the readings support?",
  evidenceTable:{caption:"Fictional respiratory measurements",columns:["Record","Peak expiratory flow (L/min)","Volume expired in the first second (L)","Estimated oxygen saturation (%)"],
   rows:[["A","400","2.0","97"],["B","400","2.6","97"]],focus:[[0,2],[1,2]]},
- options:["A and B must have expelled the same volume in the first second.","B had the higher peak expiratory flow, because it expelled more air overall.","B expelled more air in the first second, despite reaching the same recorded peak flow.","B achieved higher oxygen saturation because the expired volume was larger."],
- correct:2,model:"Record B shows 2.6 L in the first second, compared with 2.0 L in A. The highest measured flow was the same.",
- explain:"Peak expiratory flow is the highest recorded rate. The volume over the first second depends on flow throughout that second. The recorded saturations are also equal.",
- optionFeedback:["The first-second volumes are shown in their own column. A matching peak rate does not imply matching volumes.","The peak-flow column is 400 L/min for both records.",null,"The recorded estimates are both 97%. Volume expired is a different measurement."],
- misconception:"A peak rate and the amount moved over an interval are different measurements.",
- hintCue:"Find the column measuring the amount of air moved in the first second."
+ options:["A and B breathed out the same volume in the first second.","B had a higher peak flow, because it breathed out more air.","B breathed out more air than A in the first second.","B had more oxygen in the blood, because it breathed out more air."],
+ correct:2,model:"B breathed out more air than A in the first second.",
+ explain:"Peak flow is the fastest flow of air. The volume in one second is a different measurement.",
+ optionFeedback:["The volume in the first second was 2.0 L for A and 2.6 L for B.","The peak flow was the same for A and B.",null,"The oxygen saturation was the same for A and B."],
+ misconception:"Peak flow and the volume in one second are different measurements.",
+ hintCue:"Find the column with the volume of air in the first second."
 });
 additions.push({
  id:"f170-cell-counting-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2.counting",type:"single",level:"apply",
- stem:"Two small samples contain round intact cells and irregular fragments of similar volume. The aim is to estimate the concentration of the intact cells only. What approach provides the most useful evidence?",
- options:["Take a Coulter count and treat each pulse as an intact cell.","Use a haemocytometer and count cells that meet the visible criteria in the known grid volume.","Use a Coulter counter and assume particles of the target volume are intact cells.","Count intact cells in one area of an ordinary slide and report the total as cells per mL."],
- correct:1,model:"Inspect and count intact cells in the haemocytometer’s known volume, then account for any dilution.",
+ stem:"A sample has intact cells and broken pieces of about the same volume. How should the intact cells be counted?",
+ options:["Use a Coulter counter and count every pulse as one intact cell","Use a haemocytometer and count only the round, intact cells","Use a Coulter counter and only count pulses of the usual cell size","Count the cells in one field of an ordinary slide"],
+ correct:1,model:"Use a haemocytometer and count only the round, intact cells",
  explain:"The distinction depends on appearance rather than volume alone. The chamber allows visual selection and supplies the volume needed for concentration.",
- optionFeedback:["Both fragments and cells can produce pulses.","", "Fragments overlap the cells in volume. This size filter cannot reliably distinguish them.","Visible identification is useful, but concentration also needs a known sampled volume."],
+ optionFeedback:["Fragments of similar size also make pulses.","", "The fragments have a similar volume, so size cannot separate them.","An ordinary slide has no known volume, so no concentration can be found."],
  safeOptionFeedback:[2],
  misconception:"An electrical pulse indicates a particle. It does not identify that particle as an intact cell.",
  hintCue:"Decide what distinguishes the intact cells in this particular mixture."
 },{
  id:"f171-hiatus-mechanism-transfer",figure:"practice-hiatus",unit:"f171",area:1,section:"1.2.1",catchup:"1.2.1.hiatus",type:"single",level:"apply",
- stem:"A fictional image shows the stomach junction above the diaphragm. After a meal, stomach contents are detected in the lower oesophagus and the person reports a sour taste. Which mechanism best connects the findings?",
- options:["The shifted junction increases acid secretion, which explains the findings even with an effective reflux barrier.","The findings are better explained by a sensitive oesophagus, with no change in the movement of stomach contents.","The raised junction establishes that slowed gastric emptying is driving reflux after meals.","Displacement can weaken the barrier to backflow, allowing stomach contents to reach the oesophagus."],
- correct:3,model:"Weaker resistance to backflow can explain why stomach contents reached the oesophagus.",
- explain:"The junction normally works with the diaphragm to reduce reflux. If the two no longer align, the barrier can be less effective. Finding a hernia on its own would not establish that reflux occurred.",
- optionFeedback:["The evidence records the presence of stomach contents in the oesophagus. Increased secretion was not measured.","Sensitivity might affect how the person feels. It does not explain the detected movement of contents.","The observations show reflux but do not measure how quickly the stomach empties.",""],
+ stem:"A scan shows that the top of a patient’s stomach is above the diaphragm. After a meal, stomach contents enter the oesophagus and the patient has a sour taste. Which explanation fits?",
+ options:["The stomach makes more acid when it is in the chest.","The oesophagus is sensitive, but nothing has entered it.","Food leaves the stomach too slowly after every meal.","The barrier that keeps acid down is weaker."],
+ correct:3,model:"The barrier that keeps acid down is weaker.",
+ explain:"The diaphragm normally helps to keep the top of the stomach closed. When the stomach moves up, acid can enter the oesophagus.",
+ optionFeedback:["A hernia changes the position of the stomach. It does not increase the acid.","The question says that stomach contents were found in the oesophagus.","The image shows the position of the stomach, not how fast it empties.",""],
  safeOptionFeedback:[0],
- misconception:"Reflux describes movement of existing contents rather than production of more acid.",
- hintCue:"Trace which way the stomach contents have travelled and what would normally resist that movement."
+ misconception:"In reflux, acid moves up. The stomach does not make more of it.",
+ hintCue:"What normally stops acid from moving up?"
 },{
  id:"f171-hodgkin-mechanism-transfer",unit:"f171",area:1,section:"1.2.1",catchup:"1.2.1.hodgkin",type:"single",level:"apply",
- stem:"In a fictional case, a biopsy confirms Hodgkin lymphoma. Imaging shows enlarged lymph nodes alongside the oesophagus. The person reports difficulty swallowing. Which conclusion is best supported?",
- options:["Expansion of affected lymphatic tissue can press on the oesophagus and contribute to the swallowing difficulty.","Difficulty swallowing shows that the cancer began in the oesophagus rather than in the lymph nodes.","Lymphoma mainly affects immunity, so the location of the nodes does not explain the symptom.","Enlarged nodes establish that stomach acid has damaged the oesophageal lining and caused the symptom."],
- correct:0,model:"The enlarged lymph nodes could compress the adjacent oesophagus.",
- explain:"Tumour tissue and accompanying inflammation can enlarge lymph nodes. A nearby structure may then be compressed, providing a plausible mechanism for the symptom. The symptom alone would not identify the cause.",
- optionFeedback:["","The biopsy identifies the disease in lymphatic tissue. A symptom can come from pressure outside the oesophagus.","An enlarged node can have a local effect on another structure as well as lymphatic or immune effects.","Neither the location of the nodes nor the report of difficulty swallowing measures reflux or injury to the lining."],
+ stem:"A biopsy shows that a patient has Hodgkin lymphoma. A scan shows large lymph nodes next to her oesophagus. Why does she find it hard to swallow?",
+ options:["The large lymph nodes press on her oesophagus.","The cancer started in her oesophagus.","The cancer has made her whole immune system weaker.","Stomach acid has damaged her oesophagus."],
+ correct:0,model:"The large lymph nodes press on her oesophagus.",
+ explain:"Lymph nodes get larger in Hodgkin lymphoma. Large nodes can press on organs next to them.",
+ optionFeedback:["","The biopsy shows Hodgkin lymphoma, which starts in lymphatic tissue.","This can cause infections. It does not explain why food cannot pass.","The scan shows large nodes. There is no evidence of acid."],
  safeOptionFeedback:[2],
- misconception:"Symptoms can arise from the position of an enlarged lymph node rather than from where a person feels the effect.",
- hintCue:"Use the location of the enlarged nodes in relation to the structure involved in swallowing."
+ misconception:"A lymph node can cause a symptom because it presses on another organ.",
+ hintCue:"Where are the large lymph nodes?"
 });
 additions.push({
  id:"f170-organelle-coordination-transfer",unit:"f170",area:1,section:"1.1.3",type:"single",level:"apply",
- stem:"In a fictional cell model, one nuclear gene stops producing a protein normally imported into mitochondria for aerobic respiration. The mitochondrial DNA has not changed. What is the most direct prediction?",
- options:["ATP production stays normal because imported proteins cannot affect mitochondria.","ATP production may fall because mitochondria rely on some proteins encoded by nuclear genes.","ATP production rises because mitochondria can translate the missing nuclear gene directly.","ATP production moves to the nucleolus because it assembles ribosome subunits."],
- correct:1,model:"Loss of a nuclear-encoded mitochondrial protein may reduce ATP production.",
+ stem:"One gene in the nucleus stops making a protein that mitochondria need for aerobic respiration. What is the most likely result?",
+ options:["ATP production stays the same, because mitochondria have their own DNA","ATP production may fall, because mitochondria need that protein","ATP production rises, because mitochondria make the missing protein themselves","ATP production stops in the nucleus, because that is where the gene is"],
+ correct:1,model:"ATP production may fall, because mitochondria need that protein",
  explain:"The nucleus supplies instructions for most mitochondrial proteins. A protein made in the cytoplasm may be imported and act inside mitochondria. Unchanged mitochondrial DNA does not guarantee unchanged mitochondrial function.",
- optionFeedback:["The stated protein is needed inside the mitochondrion. Its source does not make it dispensable.","","Mitochondria cannot replace every missing nuclear-encoded protein using their own DNA.","The nucleolus makes ribosomal components. It does not take over aerobic ATP production."],
+ optionFeedback:["Mitochondrial DNA codes for only some of the proteins that mitochondria need.","","Mitochondria cannot read a gene that is in the nucleus.","ATP is mainly made in mitochondria, not in the nucleus."],
  misconception:"Having its own DNA does not make a mitochondrion independent of nuclear gene expression.",
  hintCue:"Separate where the protein is encoded from where it acts."
 },{
  id:"f170-microvilli-transfer",unit:"f170",area:1,section:"1.1.1",type:"single",level:"apply",
- stem:"Two fictional epithelial samples have the same number of cells and the same footprint. In sample P the exposed membranes have many short projections; in sample Q they are relatively flat. With similar transporter density per unit of membrane, which prediction is most reasonable?",
- options:["P could transfer solute faster because more exposed membrane is available for transport.","P could transfer solute faster because the projections pump liquid along the surface.","Both must transfer solute at the same rate because cell number and footprint match.","Q could transfer solute faster because a flat surface provides more membrane per cell."],
- correct:0,model:"Microvilli increase the exposed cell membrane area and can increase transport capacity.",
+ stem:"Sample P has cells with many microvilli. Sample Q has flat cells. Both have the same number of cells. Which takes in solute faster?",
+ options:["P is faster, because it has more membrane for transport","P is faster, because its projections beat and move the liquid along","Both are equal, because they have the same number of cells","Q is faster, because a flat surface lets the solute spread more easily"],
+ correct:0,model:"P is faster, because it has more membrane for transport",
  explain:"The projections are extensions of the membrane. They increase the area available for transport even when the cell count and footprint are unchanged.",
- optionFeedback:["","This confuses microvilli with motile cilia, whose movement can move material along a surface.","The footprint omits the extra membrane covering the projections.","A flat surface has less area than the same footprint with membrane projections."],
+ optionFeedback:["","Beating hairs are cilia. Microvilli add surface area.","The same number of cells can have very different amounts of membrane.","A flat surface has less membrane, so there are fewer transport proteins."],
  misconception:"Microvilli increase membrane area. Motile cilia have a different function.",
  hintCue:"Compare the exposed membrane area rather than the overall footprint."
 },{
  id:"f170-microscopy-slide-transfer",unit:"f170",area:1,section:"1.1.2",type:"single",level:"apply",
- stem:"A wet mount drifts and wrinkles on its slide, and its cell boundaries are difficult to see. A separate thick fixed tissue sample shows many overlapping layers. Which plan best addresses the problems?",
- options:["Stain both samples more strongly, because stronger staining makes the fixed tissue thinner and keeps the wet mount still.","Use a coverslip to improve contrast, and cut thicker fixed sections so that more cells stay in view in each layer.","Use a coverslip to hold the wet mount flat and a suitable stain if compatible with the aim; cut a thin fixed section with a microtome.","Use higher magnification for the wet mount and increase lamp brightness for the fixed sample so the layers separate."],
- correct:2,model:"Use physical support for the wet mount, suitable contrast and a thin section for overlapping layers.",
+ stem:"A liquid sample drifts and wrinkles on a slide. A thick tissue sample shows overlapping layers. What would help?",
+ options:["Use more stain on both samples, to hold them still and make them thinner","Put a coverslip on the liquid sample, and cut the fixed tissue more thickly","Add a coverslip to the liquid sample, and cut a thinner tissue section","Use a higher magnification for both samples"],
+ correct:2,model:"Add a coverslip to the liquid sample, and cut a thinner tissue section",
  explain:"The slide supports the sample and the coverslip steadies and flattens it. A stain can improve contrast. In the fixed sample, cutting a thin slice reduces overlapping layers and lets transmitted light pass through.",
- optionFeedback:["Stain changes contrast. It does not remove overlapping layers.","A coverslip holds the mount flat. Cutting a thicker section increases overlap.","","Magnification and brightness do not stabilise a wet mount or remove overlying cells."],
+ optionFeedback:["Stain adds contrast. It does not hold or thin a sample.","A thicker section has even more overlapping layers.","","Magnification does not stop drifting or separate layers."],
  misconception:"Physical support, optical contrast and tissue thickness are distinct preparation choices.",
  hintCue:"Identify which problem is due to movement, weak contrast or superimposed layers."
 },{
@@ -1331,13 +1332,13 @@ additions.push({
  hintCue:"Check which term is squared and what the resulting units describe."
 },{
  id:"f171-next-investigation-transfer",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
- stem:"In a fictional investigation, two breast images show a similar patch of altered density. The team needs to distinguish benign (harmless) changes from malignant (cancerous) cells within that specific patch. Which test gives evidence directly relevant to that decision?",
- options:["Compare repeat mammograms to see whether the patch remains visible.","Examine a targeted tissue sample to inspect cell and tissue features in the patch.","Measure a blood-cell count to see whether it is outside the reference range.","Collect a urine sample to check for a change in protein concentration."],
- correct:1,model:"Examine a biopsy sample taken from the patch to assess its tissue and cell features.",
- explain:"Repeat imaging can compare appearance or change over time. A biopsy can provide evidence directly from the tissue in question. The result still depends on adequate sampling and appropriate examination.",
- optionFeedback:["Further images can show persistence or change, but they do not directly inspect the cell types in the patch.","","A blood count is useful for different questions. It does not directly show the cells in the patch.","Urine protein measures a different biological feature and cannot characterise the patch."],
- misconception:"A test must provide the evidence needed for the inference, even when another test can measure a related change.",
- hintCue:"Decide whether the requested evidence concerns location, blood composition or the nature of the tissue."
+ stem:"A mammogram shows a white patch. Doctors need to know if it is benign or malignant. Which test should they use next?",
+ options:["Another mammogram, to see if the patch is still there","A biopsy, to look at cells from the patch","A blood test, to count the blood cells","A urine test, to measure the protein"],
+ correct:1,model:"A biopsy, to look at cells from the patch",
+ explain:"Benign and malignant cells look different under a microscope. Only a sample of the patch shows its cells.",
+ optionFeedback:["This shows the patch again. It does not show the cells.","","This does not show the cells in the patch.","This gives information about the kidneys, not the breast."],
+ misconception:"Choose the test that gives the information that you need.",
+ hintCue:"What must doctors look at to know if cells are cancer cells?"
 });
 additions.push({
  id:"f171-polypharmacy-meaning",unit:"f171",area:1,section:"1.2.2",type:"single",level:"core",
@@ -1352,20 +1353,20 @@ additions.push({
 additions.push({
  id:"f171-polypharmacy-benefit",unit:"f171",area:1,section:"1.2.2",type:"single",level:"apply",
  stem:"A patient has diabetes, high blood pressure and arthritis. Why may taking several medicines be justified?",
- options:["Each medicine treats a different condition", "Taking more medicines always cures the diseases", "The medicines never affect one another", "It means fewer check-ups are ever needed"],
+ options:["Each medicine treats a different condition.", "Several medicines will cure all three diseases.", "Several medicines never affect one another.", "Several medicines mean fewer check-ups."],
  correct:0,model:"Each medicine treats a different condition.",
  explain:"Several conditions may need several treatments, so taking more than one medicine can be the right choice.",
- optionFeedback:["", "Medicines can manage conditions, but more medicines do not always cure them.", "Medicines can interact, so this is not a reason to take several.", "Regular reviews are still needed to check that the medicines are working and safe."],
+ optionFeedback:["", "These diseases can be controlled, but they are not usually cured.", "Medicines can interact, so this is a risk of polypharmacy.", "A person who takes several medicines needs more checks, not fewer."],
  misconception:"Several medicines can be justified when each treats a different condition.",
  hintCue:"Ask what each medicine is for."
 });
 additions.push({
  id:"f171-polypharmacy-limit",unit:"f171",area:1,section:"1.2.2",type:"single",level:"apply",
  stem:"An older patient takes eight medicines. Which is a limitation of this polypharmacy?",
- options:["The medicines may interact and cause side effects", "Each medicine works faster when taken with others", "The patient is certain to be cured", "Fewer doctors then need to see the patient"],
+ options:["The medicines may interact and cause side effects.", "Each medicine works faster when it is taken with the others.", "The body becomes immune to the medicines.", "Each medicine treats a different condition."],
  correct:0,model:"The medicines may interact and cause side effects.",
  explain:"Taking many medicines increases the chance of interactions and side effects, so the medicines need regular review.",
- optionFeedback:["", "Taking medicines together does not make each one work faster, and it can change how they act.", "Several medicines do not make a cure certain.", "Taking more medicines usually means more reviews, not fewer."],
+ optionFeedback:["", "Medicines do not simply speed each other up. They can interact in harmful ways.", "Immunity is a response to pathogens, not to medicines.", "This is a reason to take several medicines. It is not a limitation."],
  misconception:"More medicines mean a higher chance of interactions and side effects.",
  hintCue:"Think about what can happen when different medicines act in the same body."
 });
@@ -1394,18 +1395,18 @@ additions.push({
  hintCue:"Which names refer to worms or yeasts? Then distinguish the remaining pathogen groups."
 },{
  id:"f171-route-prevention-transfer",unit:"f171",area:1,section:"1.3.1",type:"single",level:"apply",
- stem:"A youth centre improves ventilation to reduce respiratory infection risk. Its report calls this an HIV prevention measure too, since HIV and SARS-CoV-2 are both viruses. Which revision is justified?",
- options:["Keep the claim because ventilation reduces exposure to airborne viruses, including HIV and SARS-CoV-2.","Explain the respiratory benefit. For HIV, describe a measure such as condom use that addresses sexual transmission.","Replace ventilation with blood-product screening to prevent both infections in shared air.","Remove both claims because ventilation does not guarantee that nobody will become infected."],
- correct:1,model:"Ventilation addresses shared air. Condoms address one route by which HIV can be transmitted.",
- explain:"The biological group does not specify the exposure. HIV is not acquired by sharing air. Blood-product screening addresses a blood route.",
- optionFeedback:["Viral classification does not imply a shared route.","","Screening donated blood does not reduce exposure to respiratory particles in a room.","A measure can reduce risk without preventing every case."],
+ stem:"A youth centre opens its windows to stop COVID-19 from spreading. A leader says that this also prevents HIV. Which reply is correct?",
+ options:["Fresh air lowers the risk of both, because both are viruses.","Fresh air lowers the risk of COVID-19. Condoms lower the risk of HIV.","Fresh air lowers the risk of HIV, but not of COVID-19.","Fresh air helps with neither, because some people will still be infected."],
+ correct:1,model:"Fresh air lowers the risk of COVID-19. Condoms lower the risk of HIV.",
+ explain:"SARS-CoV-2 spreads through the air. HIV spreads through some body fluids, for example during sex.",
+ optionFeedback:["HIV does not spread through the air.","","It is the other way round. SARS-CoV-2 spreads through the air.","A measure can lower a risk without stopping every infection."],
  safeOptionFeedback:[0],
- misconception:"Preventive measures must act on the relevant route of exposure.",
- hintCue:"Identify the route affected by each proposed measure.",catchup:"1.3.1.viruses"
+ misconception:"To prevent an infection, block the way that it spreads.",
+ hintCue:"How does each virus spread?",catchup:"1.3.1.viruses"
 });
 additions.push({
  id:"f170-gamete-contributions",unit:"f170",area:1,section:"1.1.1",catchup:"3.3.1",type:"written",level:"apply",
- stem:"A student argues that either gamete could supply all the materials for the first stages of development because both contribute a set of chromosomes. Use one feature of each gamete to evaluate that argument.",
+ stem:"A student argues that either gamete could supply all the materials for the first stages of development because both contribute a set of chromosomes. Use one feature of each gamete to explain whether that argument is correct.",
  markPoints:["A feature of the sperm is linked to delivery of its haploid nucleus, such as the flagellum providing propulsion or the acrosome helping penetration.", "The oocyte contributes substantial cytoplasm containing organelles and stored molecules used in early development.", "Equal numbers of chromosomes do not imply equal contributions of cytoplasmic material."],
  model:"A sperm transports its chromosomes in a small, mobile cell. The large oocyte supplies chromosomes and most of the cytoplasm, including organelles and stored molecules for early development. A chromosome count misses that functional difference.",
  explain:"Connect the structure of each gamete to a contribution. Accept egg cell or ovum for the female gamete here, and tail or flagellum for the sperm's propulsive structure.",
@@ -1413,19 +1414,19 @@ additions.push({
 });
 additions.push({
  id:"f170-nucleolus-export",unit:"f170",area:1,section:"1.1.3",catchup:"1.1.3.evidence",type:"single",level:"apply",
- stem:"A label enters newly assembled ribosomal subunits in a human cell. The labelled subunits build up inside the nucleus and few reach the cytoplasm. Which interpretation uses both observations?",
- options:["Nucleolar assembly has stopped, since few labelled subunits reach the cytoplasm.","The subunits are made in the Golgi and then transferred into the nucleus.","Assembly still occurs. Investigate transport out through the nuclear pores.","Translation has moved into the nucleolus, where the subunits accumulate."],correct:2,
- model:"Subunits are being assembled in the nucleolus, but their appearance in the cytoplasm is reduced.",
+ stem:"New ribosome subunits are labelled. They build up in the nucleus and few reach the cytoplasm. What does this suggest?",
+ options:["The nucleolus has stopped making subunits","The subunits are made in the Golgi body","Subunits are made, but few leave the nucleus","The cytoplasm is making more subunits than usual"],correct:2,
+ model:"Subunits are made, but few leave the nucleus",
  explain:"The build-up distinguishes production inside the nucleus from export through its envelope. A failure somewhere in the export process fits these data. They do not identify a particular defective pore.",
- optionFeedback:["The presence of newly assembled labelled subunits is evidence that assembly still occurs.","The Golgi sorts cellular products. Ribosomal subunit assembly occurs mainly in the nucleolus.","","Finding subunits in a location does not show that they make polypeptides there."],
+ optionFeedback:["The label is in new subunits, so they were made.","The nucleolus assembles the subunits.","","Few labelled subunits reach the cytoplasm."],
  misconception:"A low amount at the destination can reflect delivery even when assembly continues.",hintCue:"Where was the newly assembled material actually found?"
 },{
  id:"f170-ribosome-fractions",unit:"f170",area:1,section:"1.1.3",catchup:"1.1.3.evidence",type:"single",level:"apply",
- stem:"A lab mixes two purified preparations, typical bacterial ribosomes and human cytoplasmic ribosomes. It then separates particles by sedimentation. Peak X is 70S and peak Y is 80S. Which result would fit a reagent that acts only on these bacterial ribosomes?",
- options:["Protein synthesis falls in X, while Y remains active.","Protein synthesis falls in Y, because attachment to human rough ER produces 70S particles.","Both peaks stop working because all ribosomes have the same sedimentation behaviour.","X loses the ability to make lipids, while Y can still assemble proteins."],correct:0,
- model:"The bacterial 70S preparation is affected. The human cytoplasmic 80S preparation remains active.",
+ stem:"A reagent acts only on bacterial (70S) ribosomes. It is added to these and to human (80S) ribosomes. What happens to protein synthesis?",
+ options:["The 70S ribosomes stop, and the 80S ones carry on","The 80S ribosomes stop, and the 70S ones carry on","Both stop, because all ribosomes are the same","Both carry on, because the reagent cannot enter a ribosome"],correct:0,
+ model:"The 70S ribosomes stop, and the 80S ones carry on",
  explain:"Both preparations make polypeptides. Their different sedimentation properties distinguish the two populations specified here. Attachment of a human cytoplasmic ribosome to ER does not make it 70S.",
- optionFeedback:["","This reverses the two preparations and confuses location with type.","A shared function does not make the two particles structurally identical.","Ribosomes join amino acids to make polypeptides."],
+ optionFeedback:["","The reagent acts on bacterial ribosomes, which are 70S.","70S and 80S ribosomes differ.","The information says that the reagent acts on 70S ribosomes."],
  misconception:"A shared job does not imply identical ribosome structure.",hintCue:"Use the two stated sources of the purified particles."
 },{
  id:"f170-lysosome-evidence",unit:"f170",area:1,section:"1.1.3",catchup:"1.1.3.evidence",type:"written",level:"apply",
@@ -1436,11 +1437,11 @@ additions.push({
  misconception:"Finding an enzyme in the right place does not establish that conditions support its activity.",hintCue:"Which observation tests delivery, and which changes the conditions for digestion?"
 },{
  id:"f170-graft-recognition",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"single",level:"apply",
- stem:"Recipient immune cells respond strongly to donor cells but weakly to the recipient's own cells. Masking particular external donor HLA proteins reduces the response. Donor cells remain alive and still take up glucose. Which conclusion fits?",
- options:["Masking the donor cells blocked most membrane transport.","The donor proteins normally carry glucose through the bilayer.","Masking the proteins proves that rejection is impossible in the recipient.","Recognition of accessible donor antigens contributes to the immune response."],correct:3,
- model:"Recognition of the donor's surface antigens contributes to immune activation and can lead to tissue rejection.",
+ stem:"Immune cells react strongly to donor cells. Covering some donor surface proteins (HLA) weakens the reaction, and the cells stay healthy. What does this show?",
+ options:["The masked proteins are the ones that carry glucose into the cells","Masking the proteins has killed most of the donor cells","Masking shows that this transplant can never be rejected","Immune cells recognise these proteins on donor cells"],correct:3,
+ model:"Immune cells recognise these proteins on donor cells",
  explain:"The response falls when the donor markers are masked while uptake of glucose continues. The experiment supports a role for surface recognition, without measuring the eventual outcome of a transplant.",
- optionFeedback:["Glucose uptake continues, so general transport failure does not fit.","The evidence links the protein to recognition and provides no evidence that it carries glucose.","A reduced response in this experiment cannot predict every immune pathway in a recipient.",""],
+ optionFeedback:["The cells still take up glucose when the proteins are masked.","The donor cells remain alive.","One test on cells cannot show this.",""],
  misconception:"Recognition and transport can be tested separately.",hintCue:"Which measured function changed when the external marker was masked?"
 },{
  id:"f170-vesicle-directions",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"written",level:"apply",
@@ -1452,11 +1453,11 @@ additions.push({
 });
 additions.push({
  id:"f170-division-variation",unit:"f170",area:1,section:"1.1.5",catchup:"1.1.5.meiosis",type:"single",level:"apply",
- stem:"In a cell that will form gametes, one chromosome of a homologous pair carries A and B together and its partner carries a and b. A gamete has a chromosome carrying A and b. No mutations occurred. Which event explains this new combination?",
- options:["Independent orientation of intact homologous pairs at metaphase I, without exchange of DNA.","A crossover between the two positions on non-sister chromatids during prophase I.","Copying an intact AB chromosome during the interval between meiosis I and II.","Separating unchanged sister chromatids during mitosis."],correct:1,
- model:"Crossing over between the loci can put A and b on the same chromatid.",
+ stem:"One chromosome carries A and B. Its partner carries a and b. A gamete gets a chromosome with A and b. What caused this?",
+ options:["Independent assortment of the two chromosomes at metaphase I","Crossing over between the chromosomes in prophase I","Sister chromatids separating during anaphase II","DNA being copied again between meiosis I and meiosis II"],correct:1,
+ model:"Crossing over between the chromosomes in prophase I",
  explain:"Independent orientation changes which whole chromosomes from different homologous pairs travel together. It cannot alone rearrange two alleles on the same chromosome. Exchanging corresponding segments between the chromosomes of a homologous pair can.",
- optionFeedback:["Orientation can change the combination across chromosomes. These markers are on the same chromosome.","","There is no additional S phase between the divisions. Copying an intact AB sequence also keeps the two alleles together.","Separating unchanged copies does not exchange their segments."],
+ optionFeedback:["Assortment moves whole chromosomes. It does not mix A and b on one chromosome.","","This separates copies. It does not exchange sections.","DNA is not copied between the two divisions."],
  safeOptionFeedback:[0],
  misconception:"Recombination within a chromosome and assortment of entire homologous pairs can give different evidence.",hintCue:"Are the two markers on one chromosome or on separate pairs?"
 });
@@ -1481,18 +1482,18 @@ additions.push({
  misconception:"Cilia move material along a surface; they do not increase surface area for absorption.",hintCue:"Look at the edge of the cell that faces the filtrate."
 },{
  id:"f170-tubule-liver-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"written",level:"core",
- stem:"Reabsorbing glucose uses active transport. Explain why renal tubule cells contain many mitochondria.",
+ stem:"Reabsorbing glucose uses active transport. Outline why renal tubule cells contain many mitochondria.",
  markPoints:["Mitochondria release energy.", "Active transport needs energy, so these cells need many mitochondria."],
  model:"Mitochondria release energy. Active transport of glucose needs energy, so renal tubule cells have many mitochondria.",
  explain:"The number of an organelle in a cell matches the job of the cell. Reabsorbing glucose by active transport needs a lot of energy, and mitochondria release it.",
  misconception:"Mitochondria release energy; they do not make it, and they do not move substances themselves.",hintCue:"Which organelle releases energy, and which process in the stem needs it?"
 },{
  id:"f170-hepatocyte-rer-id",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"single",level:"core",
- figure:{src:"/assets/micrographs/hb-hepatocyte-tem.webp",width:720,height:798,
-  alt:"An electron micrograph of part of a liver cell. Rounded and elongated profiles coloured green lie in the cytoplasm, and a blue-tinted nucleus edge is at the left. Between them are pale, branching membrane-bound spaces with small dark dots along their edges. A 1 micrometre scale bar is at the bottom right.",
-  credit:"Bochimoto and colleagues, PLoS ONE 2017",licenceName:"CC BY 4.0",adaptation:"Normal pig liver cell, cropped and resized; green and blue colours are the authors' own",
+ figure:{src:"/assets/micrographs/hb-hepatocyte-rer-close.webp",width:640,height:540,
+  alt:"A close view inside a liver cell. Pale channels are surrounded by membranes lined with small dark dots. X points to one of these membranes. Parts of green organelles are at the edges.",
+  credit:"Bochimoto and colleagues, PLoS ONE 2017",licenceName:"CC BY 4.0",adaptation:"Normal pig liver cell; part cropped, enlarged and labelled X; green colour is the authors' own",
   source:"https://commons.wikimedia.org/wiki/File:Hepatocito_TEM.png",licence:"https://creativecommons.org/licenses/by/4.0/"},
- stem:"The micrograph shows part of a liver cell. The pale branching membranes have small dark dots, which are ribosomes. Which organelle is this?",
+ stem:"X points to a membrane lined with small dark dots. The dots are ribosomes. Which organelle is this membrane part of?",
  options:["Rough endoplasmic reticulum","Smooth endoplasmic reticulum","Golgi body","Mitochondrion"],correct:0,
  model:"Membranes with ribosomes attached are rough endoplasmic reticulum.",
  explain:"Rough endoplasmic reticulum has ribosomes on its surface, which look like small dark dots on the membranes. Smooth endoplasmic reticulum has none.",
@@ -1509,16 +1510,16 @@ additions.push({
 });
 additions.push({
  id:"f170-fractionation-guided",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"single",level:"core",
- stem:"A filtered cell homogenate (mixture of broken cell parts) is spun at a low speed. Most nuclei form pellet P. The supernatant is transferred into a clean tube and spun faster; many mitochondria form pellet Q. Which material was spun a second time?",
- options:["Pellet P, containing most of the nuclei, which stayed in the first tube.","The liquid above pellet P, containing particles that had not sedimented in the first spin.","The original filtered homogenate, which was returned to the centrifuge with pellet P.","Only mitochondria that had already formed pellet Q before the second spin began."],
- correct:1,model:"The first supernatant is transferred and spun again. It contains the particles that remained suspended after the first spin.",
+ stem:"Broken cells are spun slowly. Nuclei form pellet P. Some material is moved to a new tube and spun faster, giving pellet Q. What was spun again?",
+ options:["Pellet P, which held most of the nuclei after the first spin","The liquid left above pellet P","The whole mixture, after pellet P was stirred back into it","Pellet Q, which already held many of the mitochondria"],
+ correct:1,model:"The liquid left above pellet P",
  explain:"Follow the actual material moved between tubes. Pellet P stays behind, so it is not spun in the second tube. The second pellet forms from particles in the transferred liquid.",
- optionFeedback:["The first pellet is left in its tube. Follow the liquid transferred into the clean tube.","","The first pellet is not transferred with the supernatant in this procedure.","Pellet Q forms during the second spin; it cannot already be the starting material for that spin."],
+ optionFeedback:["The pellet stays in the first tube. The liquid above it is moved.","","This would put the nuclei back into the mixture.","Pellet Q only forms during the second spin."],
  safeOptionFeedback:[0,2,3],
  misconception:"Each new pellet forms from the supernatant transferred from the preceding spin, not from the pellet left behind.",hintCue:"Which part of the first tube moves to the clean tube?"
 },{
- id:"f170-fractionation-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"written",level:"apply",
- stem:"A laboratory spins a filtered homogenate (mixture of broken cells). Pellet A is removed. The remaining liquid is spun more strongly, producing pellet B and liquid C. A microscopic count identifies many intact target organelles in B and some in both A and C. Explain how the organelles reached B and evaluate the claim that B is a pure preparation of those organelles.",
+ id:"f170-fractionation-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"written",level:"stretch",
+ stem:"A laboratory spins a filtered homogenate (mixture of broken cells). Pellet A is removed. The remaining liquid is spun more strongly, producing pellet B and liquid C. A microscopic count identifies many intact target organelles in B and some in both A and C. Explain how the organelles reached B and explain whether B is a pure preparation of those organelles.",
  markPoints:["Some of the organelles remained suspended in the supernatant after the first spin; that liquid was carried forward.", "During the stronger second spin, some sedimented and collected in pellet B.", "Target organelles identified in A and C show that they are not all in B.", "Finding many in B does not show that other components are absent, so further evidence is needed to establish purity."],
  model:"Some of the organelles remained in the first supernatant and were transferred to the second tube. They sedimented into B in the stronger spin. Intact target organelles were also identified in A and C. Finding many in B does not show that B contains no other material, so its purity needs further evidence.",
  explain:"Separate recovery from purity. The count identifies where the target organelles are found; identifying possible contaminants requires evidence about other components.",
@@ -1567,50 +1568,50 @@ additions.push({
  misconception:"A route of transmission and a portal of entry describe different parts of an exposure.",hintCue:"Find how the pathogen travels before identifying where it enters."
 },{
  id:"f171-risk-evidence-transfer",unit:"f171",area:1,section:"1.2.2",catchup:"1.2.1.airways",type:"single",level:"apply",
- stem:"In a fictional observational study, COPD was more common in a group exposed to workplace dust than in a group without that exposure. Smoking histories and ages were not recorded. Which conclusion is justified?",
- options:["Dust exposure is associated with COPD in these groups, but age or smoking could contribute to the difference.","Dust exposure is the main cause of COPD in the first group, since the groups differ in exposure.","Smoking is unlikely to affect COPD because dust exposure was measured and smoking was not recorded.","The association proves that changing dust exposure will prevent most cases of COPD in future."],correct:0,
- model:"The groups show an association. The unmeasured differences prevent this comparison alone from establishing the size of a causal effect.",
- explain:"A risk factor changes the probability of an outcome, not the certainty for an individual. COPD can involve multiple factors; an observational difference can also reflect differences between groups.",
- optionFeedback:["","A group association does not establish a sole cause for each individual.","The study did not measure smoking, so it cannot rule out its contribution.","An association alone does not establish causation or guarantee prevention."],
- misconception:"A risk factor is neither a certain diagnosis nor necessarily the only cause.",hintCue:"Consider what else might differ between the groups."
+ stem:"In a study, COPD was more common in people who worked with dust. The study did not record age or smoking. Which conclusion is correct?",
+ options:["Dust is linked with COPD, but age or smoking may explain it.","Dust is the main cause of COPD in this group of workers.","Smoking does not affect COPD, because it was not recorded.","Less dust at work would prevent most cases of COPD."],correct:0,
+ model:"Dust is linked with COPD, but age or smoking may explain it.",
+ explain:"The people who worked with dust may also be older or smoke more. The study cannot separate these factors.",
+ optionFeedback:["","The study did not check smoking or age, so the cause is not clear.","A factor can matter even if nobody recorded it.","The study shows a link. It does not show what would happen if the dust changed."],
+ misconception:"A risk factor makes a disease more likely. It does not make it certain.",hintCue:"Consider what else might differ between the groups."
 },{
  id:"f170-receptor-response-transfer",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"single",level:"apply",
- stem:"In a fictional experiment, cells exposed to a signalling molecule normally increase glucose uptake. A treatment blocks the molecule's binding to a surface receptor; uptake no longer rises. The cells still take up glucose without the signal. Which interpretation best fits?",
- options:["The receptor helps trigger a response that increases uptake; the evidence does not show it transports glucose itself.","The receptor is probably the glucose channel because uptake changed when its binding was blocked.","The treatment stopped all glucose transport into the cells, so the receptor is essential for uptake.","The signal probably passed through the lipid bilayer to bind DNA and change gene expression."],correct:0,
- model:"Surface binding contributes to the response that increases uptake. Baseline uptake continues, and the experiment does not identify the glucose transporter.",
+ stem:"A signal molecule makes cells take up more glucose. Blocking its surface receptor stops the increase, but some glucose still enters. What does this suggest?",
+ options:["The receptor starts a response that increases uptake","The receptor is the channel that glucose passes through","Blocking the receptor stops all glucose from entering","The signal molecule carries glucose into the cell"],correct:0,
+ model:"The receptor starts a response that increases uptake",
  explain:"A receptor can relay a signal to processes inside the cell. A change in uptake after blocking binding does not establish that the receptor carries glucose across the membrane.",
- optionFeedback:["","The response depends on binding, but the experiment does not identify the protein that transports glucose.","Baseline glucose uptake continues.","The stated observation concerns binding at the cell surface, not entry to the nucleus."],
+ optionFeedback:["","Cells still take up glucose without the signal.","The cells still take up some glucose.","The signal binds a receptor. It does not carry glucose."],
  misconception:"A membrane receptor can change transport without being the transporter.",hintCue:"Separate detection of the signal from movement of glucose."
 },{
  id:"f170-cytokinesis-evidence-transfer",unit:"f170",area:1,section:"1.1.5",catchup:"1.1.5",type:"single",level:"apply",
- stem:"A time-lapse of an animal cell shows separated chromosome groups, then two nuclei inside one boundary. Later a furrow closes and two cells are visible. What does the later change show?",
- options:["Cytokinesis has divided the cytoplasm into two cells after nuclear division.","DNA replication has produced two nuclei without nuclear division.","The furrow is the separation of sister chromatids at anaphase.","Two nuclei prove that two cells existed before the furrow closed."],correct:0,
- model:"The closing furrow divides the cytoplasm, completing cytokinesis and producing two cells.",
+ stem:"An animal cell has two nuclei. Then a furrow closes and two cells form. What is the furrow doing?",
+ options:["Cytokinesis is dividing the cytoplasm","The DNA is being copied before the nucleus divides","The sister chromatids are being pulled apart","The second nucleus is being formed"],correct:0,
+ model:"Cytokinesis is dividing the cytoplasm",
  explain:"Chromosome separation and re-formation of nuclei are events of nuclear division. Cytokinesis separates the cell contents; two nuclei alone do not establish two separate cells.",
- optionFeedback:["","DNA replication precedes nuclear division and does not itself form two nuclei.","Chromatids separated earlier. The furrow divides the cell's cytoplasm.","The observation describes one cell boundary around both nuclei before the furrow closes."],
+ optionFeedback:["","DNA is copied earlier, in interphase.","The chromosome groups had already separated.","Both nuclei were already there."],
  misconception:"Nuclear division and division of the whole cell are distinguishable events.",hintCue:"Track the cell boundary as well as the nuclei."
 },{
  id:"f171-tb-symptom-evidence-transfer",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.bacteria",type:"single",level:"apply",
- stem:"A fictional patient reports a persistent cough and fatigue, and has a measured fever. A student concludes that these findings alone prove pulmonary tuberculosis. Which evaluation is best?",
- options:["The findings can occur in TB but also have other causes; further investigation is needed.","Fever proves TB because it is measured rather than reported by the patient.","Fatigue rules out TB because it is a symptom rather than a sign.","A cough proves TB is present and that the patient is infectious to others."],correct:0,
- model:"The findings are compatible with TB but are not specific enough to establish the diagnosis.",
- explain:"A measured fever is an observable sign; fatigue and cough are experienced or reported symptoms. These findings can prompt investigation, but other illnesses can produce them too.",
- optionFeedback:["","An objective sign is not necessarily specific to one disease.","A symptom can be relevant evidence, even though it is not sufficient on its own.","Cough has several possible causes and cannot establish infectiousness by itself."],
- misconception:"A genuine sign or symptom can be useful evidence without identifying one disease.",hintCue:"Consider whether the same findings could have another cause."
+ stem:"A patient has a cough, fatigue and a measured fever. A student says that this proves TB. Which reply is correct?",
+ options:["These findings fit TB, but other diseases also cause them.","These findings prove TB, because the fever was measured.","These findings rule out TB, because fatigue is only a symptom.","These findings show that he can infect other people."],correct:0,
+ model:"These findings fit TB, but other diseases also cause them.",
+ explain:"Signs and symptoms tell a doctor what to test for. A test of the sputum can confirm TB.",
+ optionFeedback:["","A measured fever is a sign. It does not show the cause.","Fatigue is common in TB.","The cause is not known yet, so this cannot be decided."],
+ misconception:"A symptom can fit more than one disease.",hintCue:"Could another disease cause the same findings?"
 });
 additions.push({
  id:"f170-phage-micrograph-evidence",unit:"f170",area:4,section:"4.1.5",catchup:"4.1.5",type:"diagram",level:"apply",
- stem:"Which identification is best supported by the shapes visible in this electron micrograph?",
+ stem:"The image was taken with an electron microscope. Many of the particles have a head and a thin tail. What are they?",
  figure:{src:"/assets/micrographs/hb-phage-tem.png",width:893,height:1214,
   alt:"A grey electron micrograph shows several small particles. Many have a roughly polygonal head with a narrow tail-like extension. Two particles have numbered pointers; a scale bar is shown.",
   credit:"Šimoliūnas and colleagues",licenceName:"CC BY 4.0",adaptation:"Unchanged Commons extract",
   source:"https://commons.wikimedia.org/wiki/File:Viruses-07-02932-g002B-T4.png",licence:"https://creativecommons.org/licenses/by/4.0/"},
- options:["Tailed bacteriophages, because several particles have a head and a narrow tail","Bacterial cells, because each particle shows a cell wall surrounding cytoplasm","Mitochondria, because each particle shows folded inner membranes","Red blood cells, because each particle has a biconcave disc shape"],
- correct:0,model:"The repeated head-and-tail shapes support identification as tailed bacteriophages.",
- explain:"Several particles show a roughly polygonal head joined to a thin tail. This visible arrangement is consistent with a tailed bacteriophage. The image alone does not show the genetic material or prove how any particle interacts with a host.",
- optionFeedback:[null,"A cell wall and cytoplasm cannot be distinguished in these particles; the repeated head-and-tail arrangement supports a different identification.","The image does not show the internal folded membranes used to recognise a mitochondrion.","The particles have narrow tail-like extensions, rather than the biconcave disc form of a red blood cell."],
- misconception:"Identify structures from visible evidence; do not infer a feature that the image does not resolve.",
- hintCue:"Compare the outline of several particles, including the extension attached to each head."
+ options:["Bacteriophages, which are viruses that infect bacteria","Bacteria, which have a cell wall and cytoplasm","Mitochondria, which have a folded inner membrane","Sperm cells, which have a head, a tail and a nucleus"],
+ correct:0,model:"They are bacteriophages.",
+ explain:"A bacteriophage has a head with straight sides and a thin tail. The head contains its genetic material.",
+ optionFeedback:[null,"Bacteria are much larger. Most are rods, spheres or spirals.","A mitochondrion is a larger oval shape with folded membranes inside.","A sperm cell is far larger. Look at the scale bar. The heads here also have straight sides."],
+ misconception:"A head and a tail do not always mean a sperm cell. Use the scale bar to check the size.",
+ hintCue:"Use the scale bar. Are these particles larger or smaller than a cell?"
 },{
  id:"f170-microbe-scale-comparison",unit:"f170",area:4,section:"4.1.5",type:"number",level:"apply",
  stem:"In one image, a scale bar representing 200 nm spans 24 image units and a bacterium spans 144 of the same units. A virus is 80 nm across. How many times greater is the bacterium's stated linear dimension?",
@@ -1621,7 +1622,7 @@ additions.push({
  hintCue:"First find how many scale-bar lengths span the bacterium, then compare the actual dimensions in the same unit."
 },{
  id:"f170-phage-entry-evidence",unit:"f170",area:4,section:"4.1.5",catchup:"4.1.5",type:"written",level:"stretch",
- stem:"Equal numbers of two phage types are mixed with comparable bacterial cultures. Later, less phage genetic material is detected inside cells in the culture given type B. Does this establish that type B attached less well? Suggest an observation that would help distinguish possible explanations.",
+ stem:"Equal numbers of two phage types are mixed with comparable bacterial cultures. Later, less phage genetic material is detected inside cells in the culture given type B. Explain whether this shows that type B attached less well. Describe one observation that would test this.",
  model:"No. The result could reflect less attachment, less delivery after attachment, or a change in the amount of detectable viral material after entry. Compare how many particles of each type bind to bacterial surfaces under comparable conditions. Less binding would support an attachment explanation; similar binding would leave delivery and post-entry changes as possible explanations. Neither observation alone proves a unique cause.",
  explain:"The evidence concerns material detected inside cells at a later time. Attachment, delivery and changes after entry are distinct possibilities, and the result does not measure attachment directly. Other valid observations that distinguish the steps can also be credited.",
  markPoints:["Less genetic material detected inside cells does not by itself establish less attachment to the surface.","Reduced delivery after attachment, or a change in detectable material after entry, could also explain the result.","A count of particles bound to bacterial surfaces under comparable conditions would test attachment more directly. Less binding would support that explanation; similar binding would leave delivery or post-entry changes possible. Neither result establishes a unique cause."],
@@ -1636,7 +1637,7 @@ additions.push({
   "catchup": "1.1.3",
   "type": "written",
   "level": "stretch",
-  "stem": "Before and after a treatment, cells make a secretory protein at the same rate. After treatment, more of that protein is found in the Golgi of these cells and less is released per hour. A student says the ribosomes have stopped working. Suggest a better explanation and explain why the observations do not identify the exact cause.",
+  "stem": "Before and after a treatment, cells make a secretory protein at the same rate. After treatment, more of that protein is found in the Golgi of these cells and less is released per hour. A student says the ribosomes have stopped working. Outline a better explanation, and explain why the observations do not identify the exact cause.",
   "markPoints": [
     "The unchanged production rate does not support the claim that ribosomes stopped making this protein.",
     "A later step in processing or export could be affected; for example, fewer vesicles may leave the Golgi, so protein could accumulate there and less reach the cell surface.",
@@ -1684,7 +1685,7 @@ additions.push({
   "level": "stretch",
   "marks": 6,
   "caseTitle": "What do the readings show?",
-  "stem": "A person with asthma uses an inhaler each morning and records peak flow before breakfast. The timing of the inhaler relative to each reading is unknown. By day 3 they report easier breathing. Analyse the readings and whether the inhaler caused the change. Suggest how to improve the evidence.",
+  "stem": "A person with asthma uses an inhaler each morning and records peak flow before breakfast. The timing of the inhaler relative to each reading is unknown. By day 3 they report easier breathing. Analyse the readings and whether the inhaler caused the change. Outline how to improve the evidence.",
   "evidenceTable": {
     "caption": "Fictional peak-flow record",
     "columns": [
@@ -1768,7 +1769,7 @@ additions.push({
       ]
     }
   ],
-  "model": "The recorded day 3 value is 40 L/min above day 1, although day 2 was higher, so the record does not show a steady rise. Easier breathing is useful information alongside the readings, but neither establishes what happened throughout each day. The day 2 attempt without a full prior breath and one attempt per day make comparisons less reliable. The inhaler might reduce airway narrowing and improve airflow, but other influences and measurement variation are not controlled, the timing relative to each reading is unknown, and there is no comparison without it. Using the agreed method, taking three attempts at each measurement and recording the highest valid reading, noting inhaler timing and tracking symptoms would give the clinician a more useful pattern. The record alone does not prove the inhaler caused the change.",
+  "model": "The recorded day 3 value is 40 L/min above day 1, although day 2 was higher, so the record does not show a steady rise. Easier breathing is useful information alongside the readings, but neither establishes what happened throughout each day. The day 2 attempt without a full prior breath and one attempt per day make comparisons less reliable.\n\nThe inhaler might reduce airway narrowing and improve airflow, but other influences and measurement variation are not controlled, the timing relative to each reading is unknown, and there is no comparison without it.\n\nUsing the agreed method, taking three attempts at each measurement and recording the highest valid reading, noting inhaler timing and tracking symptoms would give the clinician a more useful pattern. The record alone does not prove the inhaler caused the change.",
   "explain": "Separate observations and reported symptoms from a causal explanation. Consider the timing, technique and what the measurements do not cover before suggesting comparable follow-up.",
   "misconception": "A higher reading after a treatment does not by itself show that the treatment caused the difference or that function stayed improved all day.",
   "hintCue": "What changed in the readings and how comparable are the attempts?",
@@ -1783,7 +1784,7 @@ additions.push({
   credit:"Samah Abd-Elrahim Batran and colleagues, figure 5a", licenceName:"CC BY 4.0", adaptation:"Control panel extracted and converted to WebP.",
   source:"https://doi.org/10.21203/rs.3.rs-7919116/v1", licence:"https://creativecommons.org/licenses/by/4.0/"
  },
- stem:"This light micrograph shows a human cheek cell treated with a stain that binds to DNA. Identify the most prominent stained organelle and justify your identification using the image.",
+ stem:"This light micrograph shows a human cheek cell treated with a stain that binds to DNA. Identify the most prominent stained organelle and explain your answer using the image.",
  markPoints:["The organelle is the nucleus.","One relatively large region within the cell stains strongly, showing that DNA is concentrated there. Accept equivalent descriptions."],
  model:"The nucleus is visible as one large dark patch within the paler cell. Strong staining there indicates a concentration of DNA.",
  explain:"Saying that a nucleus contains genetic material gives its biology. Connect that knowledge to the location and staining you can see in this particular cell.",
@@ -1791,7 +1792,7 @@ additions.push({
  hintCue:"Compare the staining inside the cell with the surrounding cell material."
 },{
  id:"f171-hearing-study-design", unit:"f171", area:5, section:"5.2", catchup:"5.2.method", type:"written", level:"apply",
- stem:"All staff working in a car factory initially had normal hearing. Five years of noise measurements and hearing checks are available.\n\nChoose a cohort or case-control design to compare hearing-loss risk in quieter and noisier jobs. Explain how to compare risks and give one limitation.",
+ stem:"All staff working in a car factory initially had normal hearing. Five years of noise measurements and hearing checks are available.\n\nChoose a cohort or case-control design to compare hearing-loss risk in quieter and noisier jobs. Explain how to compare risks and state one limitation.",
  markPoints:["Use a cohort design. Group staff by their earlier noise exposure.","Within each group, divide the number who developed hearing loss by the number at risk at the start (with suitable follow-up). Compare the proportions.","Different use of hearing protection could affect hearing loss as well as the recorded workplace noise. Accept another reasoned limitation."],
  model:"Use the records as a cohort. Group staff by their noise exposure, then use the later checks to calculate the proportion in each group who developed hearing loss. If staff in noisier jobs used hearing protection more often, their measured workplace noise could overstate the difference in noise reaching their ears.",
  explain:"Historical records can support either design. Here the clinic has the whole starting group, so it can estimate risk within each exposure group. Selecting cases and controls by hearing outcome would lose those denominators.",
@@ -1858,12 +1859,12 @@ additions.push({
  catchup:"3.3.1.variation",
  type:"single",
  level:"apply",
- stem:"A person has a variation in sex traits (intersex). Which statement about how this could arise is best supported?",
- options:["It happens only when a person produces too many gametes after puberty.", "Hormone levels, or cell responses to them, differ from the usual pattern in development.", "It is always caused by an infection that begins after birth.", "It means the person can never develop any secondary sexual characteristics."],
+ stem:"A person has a variation in sex traits (intersex). What could cause this?",
+ options:["A person makes too many gametes after puberty", "Hormones, or the body’s response to them, differ", "An infection after birth always causes it", "The person can never develop adult sexual features"],
  correct:1,
- model:"During development, hormone levels or the way cells respond to hormones can differ from the usual pattern. This can change which reproductive structures form.",
+ model:"Hormones, or the body’s response to them, differ",
  explain:"Hormones help to direct development before birth and affect secondary sexual characteristics and gamete production later. Differences in them can lead to differences in structures.",
- optionFeedback:["Variations in sex traits are linked to development, not to how many gametes are made after puberty.", "", "Variations in sex traits are present from development. A later infection is not the usual cause.", "Hormone levels can affect secondary sexual characteristics, but that does not mean they cannot develop."],
+ optionFeedback:["Sex traits mostly form before birth and at puberty.", "", "It is not caused by an infection.", "Many people do develop them."],
  misconception:"A variation in sex traits is not an illness, and it arises from differences in development, not from a later infection.",
  correctionHint:"Think about what hormones do during development.",
  hintCue:"Ask what hormones do before birth and which structures they help to direct."
@@ -1930,12 +1931,12 @@ additions.push({
  catchup:"2.2.3.tools",
  type:"single",
  level:"apply",
- stem:"A doctor suspects bleeding from the lining of the colon. Why might a colonoscopy be chosen rather than a radial pulse reading?",
- options:["It measures how fast the heart beats and whether the rhythm is regular.", "It needs no preparation of the bowel and carries no risk at all.", "It shows the oxygen concentration in the blood leaving the lungs.", "It shows the colon lining directly and allows a tissue sample."],
+ stem:"A doctor thinks the lining of the colon is bleeding. Why use a colonoscopy?",
+ options:["It measures the pulse rate of the blood vessels in the colon", "It takes an X-ray picture through the wall of the abdomen", "It measures how much blood has been lost in the past week", "It shows the lining directly and can take a sample"],
  correct:3,
- model:"A colonoscopy lets the doctor see the lining of the colon directly and take a biopsy. A radial pulse gives only heart rate and rhythm.",
+ model:"It shows the lining directly and can take a sample",
  explain:"Choose the tool that can show the colon. A radial pulse cannot show where bleeding is. A colonoscopy can.",
- optionFeedback:["That describes a radial pulse reading, which does not show the colon.", "A colonoscopy needs the bowel emptied first and has a small risk of damaging the bowel wall.", "Oxygen concentration is not what a colonoscopy shows.", ""],
+ optionFeedback:["A colonoscopy is a camera. It does not measure a pulse.", "A colonoscopy uses a camera inside the colon.", "It shows where bleeding comes from, not how much was lost.", ""],
  misconception:"A tool must be able to show the part of the body in question. A pulse reading cannot locate bleeding in the colon.",
  correctionHint:"Which tool can show the inside of the colon?",
  hintCue:"Ask which tool can show the inside of the colon."
@@ -1948,11 +1949,11 @@ additions.push({
  type:"single",
  level:"apply",
  stem:"On a hot day, the blood vessels supplying the skin widen. How does this help thermoregulation?",
- options:["Less blood flows near the skin, so less heat is lost to the air.", "More heat is made in the skin cells by increased respiration.", "More blood flows near the skin, so more heat can be lost to the surroundings.", "Sweat glands stop working, so less water is lost from the body."],
+ options:["Less blood flows near the skin, so less heat is lost", "More blood flows near the skin, so more heat is made", "More blood flows near the skin, so more heat is lost", "The vessels move nearer the surface, so sweat can leak out"],
  correct:2,
- model:"Widening of the skin blood vessels (vasodilation) increases blood flow near the surface, so more heat can be lost to the surroundings.",
+ model:"More blood flows near the skin, so more heat is lost",
  explain:"The blood carries heat from the body to the skin. More blood near the surface means more heat can be transferred to cooler surroundings.",
- optionFeedback:["Widening vessels increase the blood flow near the surface.", "Widening vessels carry more heat to the skin. They do not make heat.", "", "Sweating is a separate response. Widening vessels do not switch sweat glands off."],
+ optionFeedback:["Wider vessels let more blood flow near the skin.", "The blood carries heat there. It does not make more.", "", "Vessels do not move. Sweat comes from sweat glands."],
  misconception:"The circulatory system helps thermoregulation by changing how much blood flows near the skin surface.",
  correctionHint:"What does the blood carry to the skin when the vessels widen?",
  hintCue:"Ask what the blood carries and where more of it flows."
@@ -1964,13 +1965,13 @@ additions.push({
  catchup:"2.1.diet",
  type:"single",
  level:"apply",
- stem:"A clinic gives a dietary programme to a person with iron-deficiency anaemia. Which statement best describes its role?",
- options:["It removes the need to look for the cause of the anaemia.", "It works just as well whether or not the person follows it.", "It cures the underlying cause of every type of anaemia.", "It helps replace a nutrient the body lacks, alongside other treatment."],
+ stem:"A person with iron-deficiency anaemia gets a diet plan. How does the plan help?",
+ options:["It cures every type of anaemia.", "It replaces the need for a blood test.", "It makes red blood cells live longer.", "It gives the body more iron."],
  correct:3,
- model:"A dietary programme can help replace a missing nutrient, such as iron, and supports other treatment. The cause of the anaemia still needs to be found.",
- explain:"Reasons for a dietary programme include replacing a missing nutrient and supporting treatment. It does not by itself cure a cause, and it works only if the person can follow it.",
- optionFeedback:["The cause still needs to be found. Diet alone may not address it.", "A programme only helps if the person can follow it.", "A dietary programme supports other treatment. It cannot cure the cause of every anaemia.", ""],
- misconception:"A dietary programme supports treatment. It does not by itself cure a disease or replace the search for a cause.",
+ model:"It gives the body more iron.",
+ explain:"Red blood cells need iron to make haemoglobin. The doctor also looks for the reason why the iron is low.",
+ optionFeedback:["Some types of anaemia, such as sickle cell anaemia, are inherited. Iron does not cure them.", "Doctors still need to find out why her iron is low.", "Red blood cells live for about four months. The plan does not change this.", ""],
+ misconception:"A diet plan supports treatment. It does not show why the iron is low.",
  correctionHint:"What is the programme replacing, and does it remove the cause?",
  hintCue:"Ask what the diet adds and what it leaves unchanged."
 },{
@@ -1981,12 +1982,12 @@ additions.push({
  catchup:"2.2.therapies",
  type:"single",
  level:"apply",
- stem:"A person with a long-term illness has cognitive therapy to help with worry. What is the most reasonable benefit to expect?",
- options:["The illness is cured and no further treatment is needed.", "Damaged nerve tissue is repaired and works again.", "Better coping strategies for daily life, though the illness remains.", "The immune system stops attacking the person's own tissues."],
+ stem:"A person with a long-term illness has cognitive therapy because she worries a lot. What benefit is most likely?",
+ options:["The illness is cured by the therapy.", "Damaged nerves are repaired by the therapy.", "She copes better with worry in daily life.", "Her immune system becomes more active."],
  correct:2,
- model:"Cognitive therapy can help a person cope with worry and manage daily life. It does not cure the illness.",
- explain:"Management therapies aim to improve how a person lives with a disease. Cognitive therapy works on thinking and coping, not on the cause of the disease.",
- optionFeedback:["Cognitive therapy helps with coping. It does not cure the illness.", "It helps with thinking and coping. It does not repair nerve tissue.", "", "It helps with coping and thinking. It does not change the immune response."],
+ model:"She copes better with worry in daily life.",
+ explain:"Cognitive therapy changes how a person thinks about problems. It does not remove the illness.",
+ optionFeedback:["The therapy helps her to live with the illness. It does not remove it.", "Talking therapy does not repair nerves.", "", "The therapy works on thoughts and actions, not on the immune system."],
  misconception:"Management therapies change how a person copes with a disease. They do not remove its cause.",
  correctionHint:"Is the therapy aimed at the cause of the disease or at coping with it?",
  hintCue:"Ask what the therapy works on: the cause of the illness or how the person copes."
@@ -1998,12 +1999,12 @@ additions.push({
  catchup:"3.2.1.cancer",
  type:"single",
  level:"apply",
- stem:"Which statement about cancer and the immune system is best supported?",
- options:["The immune system always destroys every abnormal cell.", "Cancer is caused by too many antibodies in the blood.", "An immunodeficiency never changes the risk of cancer.", "Some abnormal cells can escape the immune system and keep dividing."],
+ stem:"The immune system can destroy abnormal cells. Why can cancer still develop?",
+ options:["The immune system acts only against bacteria.", "Cancer cells enter the body from another person.", "Too many antibodies make cells divide.", "Some abnormal cells escape and keep dividing."],
  correct:3,
- model:"The immune system can remove some abnormal cells, but some escape and keep dividing, which is how cancer can develop.",
- explain:"Cancer develops when abnormal cells divide without control and are not removed. An immunodeficiency can raise the risk of some cancers.",
- optionFeedback:["Some abnormal cells escape the immune system, which is why cancer can develop.", "Cancer is a growth of abnormal cells. It is not caused by a high antibody count.", "An immunodeficiency can raise the risk of some cancers as well as infections.", ""],
+ model:"Some abnormal cells escape and keep dividing.",
+ explain:"Cancer develops when abnormal cells divide without control and the immune system does not destroy them.",
+ optionFeedback:["It also destroys cells that contain viruses, and some abnormal cells.", "Cancer cells come from the person’s own cells.", "Antibodies bind to antigens. They do not make cells divide.", ""],
  misconception:"The immune system removes many abnormal cells but not all of them, so cancer can still develop.",
  correctionHint:"Does the immune system remove every abnormal cell?",
  hintCue:"Ask whether the immune system removes every abnormal cell."
@@ -2050,11 +2051,11 @@ additions.push({
  type:"single",
  level:"core",
  stem:"A nutrient broth is cloudy after incubation. Which statement is a limitation of this observation?",
- options:["It shows that no growth took place", "It cannot show how many kinds of bacteria grew", "It proves that aseptic technique failed", "It gives an exact count of living cells"],
+ options:["It shows that no bacteria grew at all", "It cannot show how many kinds of bacteria grew", "It proves that aseptic technique failed", "It gives an exact count of living cells"],
  correct:1,
- model:"Cloudiness shows growth but not how many kinds of bacteria are present.",
+ model:"It cannot show how many kinds of bacteria grew",
  explain:"A cloudy broth shows that microbes have grown. It does not separate different kinds, and dead cells still add to the cloudiness.",
- optionFeedback:["Cloudiness is evidence that growth took place.", "", "Growth is expected if the broth was inoculated on purpose.", "Cloudiness gives only a rough idea, and dead cells are included."],
+ optionFeedback:["A cloudy broth suggests growth.", "", "The broth may hold the sample that was added on purpose.", "Cloudiness is not a count."],
  misconception:"A cloudy broth shows growth but not which bacteria, how many kinds or how many are alive.",
  correctionHint:"What can you not see in a cloudy liquid?",
  hintCue:"Ask what cloudiness cannot tell you."
@@ -2066,12 +2067,12 @@ additions.push({
  catchup:"1.2.2.causes",
  type:"single",
  level:"core",
- stem:"Why is occupation described as a major cause of economic loss as well as of injury and disease?",
- options:["Ill or injured workers cannot work and need care", "Every job causes an inherited disorder", "Workers are paid more when they are ill", "Injuries at work never need treatment"],
+ stem:"Injuries and diseases caused by work cost a country money. Why?",
+ options:["Workers who are ill need care and lose work.", "Workers who are ill are paid more money.", "Workers who are injured pay more tax.", "Workers with injuries never go back to work."],
  correct:0,
- model:"Injured or ill workers cannot work and need care, which costs money.",
- explain:"Occupational injury and disease take people out of work and use health and care services, so there is a cost to the person, the employer and the country.",
- optionFeedback:["", "Occupation does not cause inherited disorders.", "Illness usually reduces earnings.", "Many injuries at work need treatment and time off."],
+ model:"Workers who are ill need care and lose work.",
+ explain:"There is a cost for lost work, for health care and for support at home.",
+ optionFeedback:["", "Many people earn less when they are ill.", "People who cannot work usually earn less, so they pay less tax.", "Many people return after treatment."],
  misconception:"Occupational injury and disease cause lost work and care costs as well as harm to health.",
  correctionHint:"What happens to a person's work when they are injured?",
  hintCue:"Think about lost work and the cost of care."
@@ -2101,11 +2102,11 @@ additions.push({
  type:"single",
  level:"apply",
  stem:"In a glucose tolerance test, two people drink the same glucose solution. After two hours, person A's blood glucose is back near the starting value. Person B's is still very high. What does this suggest?",
- options:["Person A may have diabetes", "Person B may have diabetes", "Both people have diabetes", "Neither result means anything"],
+ options:["Person A may have diabetes", "Person B may have diabetes", "Both people have diabetes", "The results differ, so the test must be repeated"],
  correct:1,
  model:"Person B may have diabetes, because their blood glucose stays high for longer.",
  explain:"In a healthy response, insulin brings blood glucose back towards the starting value within about two hours. A concentration that stays high suggests that this control is not working well.",
- optionFeedback:["Person A's glucose returned to the starting value, which is the expected response.", "", "Only person B's glucose stayed high.", "The test compares how quickly glucose returns to the starting value."],
+ optionFeedback:["Person A's glucose returned to the starting value, which is the expected response.", "", "Only person B's glucose stayed high.", "Two people can have different results. Compare each result with its starting value."],
  misconception:"A glucose tolerance test shows how well the body brings blood glucose back down after a glucose drink.",
  correctionHint:"Whose blood glucose stayed high?",
  hintCue:"Compare the two readings at two hours."
@@ -2118,11 +2119,11 @@ additions.push({
  type:"single",
  level:"core",
  stem:"Why must a person fast before a glucose tolerance test?",
- options:["So that recent food does not raise the starting blood glucose", "So that the stomach is empty for an ultrasound scan", "So that the person makes no insulin during the test", "So that the glucose drink tastes sweeter"],
+ options:["So that food does not raise the starting level", "So that the kidneys can remove all glucose first", "So that no insulin is made during the test", "So that the drink is digested more slowly"],
  correct:0,
- model:"Fasting gives a true starting value, so any rise is caused by the glucose drink.",
+ model:"So that food does not raise the starting level",
  explain:"Recent food would raise blood glucose before the test begins. Fasting gives a baseline, so the change after the drink can be interpreted.",
- optionFeedback:["", "A glucose tolerance test uses blood samples, not a scan.", "The test relies on the person's own insulin response.", "Taste has nothing to do with the result."],
+ optionFeedback:["", "Healthy kidneys keep glucose in the blood. Fasting does not remove it all.", "The test needs the body to release insulin.", "The aim is a steady starting level."],
  misconception:"A fasting baseline means that the rise and fall in blood glucose are caused by the test drink alone.",
  correctionHint:"What would a recent meal do to blood glucose?",
  hintCue:"Ask what a meal would do to the first reading."
@@ -2169,11 +2170,11 @@ additions.push({
  type:"single",
  level:"core",
  stem:"A patient has had a cough for eight weeks. Which question in the medical history is most useful for finding the cause?",
- options:["What is your favourite food?", "Do you smoke, or have you smoked?", "How tall were your grandparents?", "Which school did you go to?"],
+ options:["Has anyone in your family had diabetes?", "Do you smoke, or have you ever smoked?", "Do you have any problems with your sight?", "Have you ever broken a bone?"],
  correct:1,
- model:"Asking about smoking, because smoking is a common cause of a long-lasting cough.",
- explain:"A medical history collects information that could explain the symptoms, such as when they began, what affects them, lifestyle, occupation, medicines and family history.",
- optionFeedback:["Favourite food is unlikely to explain a cough.", "", "Grandparents' height does not explain a cough.", "The school attended does not explain a cough."],
+ model:"Do you smoke, or have you ever smoked?",
+ explain:"Smoking is a common cause of a long cough. The best questions are linked to the patient’s symptoms.",
+ optionFeedback:["Diabetes does not usually cause a long cough.", "", "Problems with sight do not explain a cough.", "A broken bone does not explain a cough."],
  misconception:"A medical history is chosen to find information linked to the symptoms.",
  correctionHint:"Which answer could be linked to the lungs?",
  hintCue:"Pick the question linked to the symptom."
@@ -2203,11 +2204,11 @@ additions.push({
  type:"single",
  level:"core",
  stem:"What is the main aim of treatment for multiple sclerosis and rheumatoid arthritis at present?",
- options:["To cure the disease completely", "To relieve symptoms and slow damage", "To remove the immune system", "To prevent infection by a pathogen"],
+ options:["To cure the disease completely", "To relieve symptoms and slow damage", "To replace the damaged cells", "To prevent infection by a pathogen"],
  correct:1,
  model:"To relieve symptoms, improve quality of life and slow further damage, because neither disease can be cured at present.",
  explain:"Both are autoimmune diseases that cannot yet be cured. Medication and supportive therapies manage them.",
- optionFeedback:["Neither disease can be cured at present.", "", "The immune system is needed for defence; medicines only lower its activity.", "These are autoimmune diseases, not infections."],
+ optionFeedback:["Neither disease can be cured at present.", "", "Present treatments cannot replace the damaged cells.", "These are autoimmune diseases, not infections."],
  misconception:"Management relieves symptoms and slows damage; it does not remove the cause.",
  correctionHint:"Can these diseases be cured at present?",
  hintCue:"Ask whether the cause can be removed."
@@ -2220,14 +2221,75 @@ additions.push({
  type:"single",
  level:"core",
  stem:"Why are diabetic retinopathy and macular degeneration managed and monitored, and not cured?",
- options:["Damaged cells of the retina cannot be replaced", "The retina is infected by a virus", "Glasses fully correct both conditions", "Both conditions always clear up alone"],
+ options:["Damaged cells of the retina cannot be replaced.", "The retina is infected by a virus.", "Glasses correct both diseases.", "Both diseases usually get better without any treatment."],
  correct:0,
- model:"Damage to the retina cannot be reversed at present, so treatment aims to slow further loss of sight.",
- explain:"Treatment such as laser therapy or injections can slow damage, and regular eye checks find changes early. Lost retinal cells are not replaced.",
- optionFeedback:["", "Neither condition is an infection.", "Glasses correct focusing; they do not repair the retina.", "Without treatment both tend to get worse."],
+ model:"Damaged cells of the retina cannot be replaced.",
+ explain:"Treatment, such as laser therapy or injections, can slow the damage. It cannot bring back lost cells.",
+ optionFeedback:["", "These diseases are not infections.", "Glasses focus light. They cannot replace damaged cells.", "Without treatment, sight can get worse."],
  misconception:"Management slows further damage to the retina; it does not restore lost cells.",
  correctionHint:"Can the retina repair itself?",
  hintCue:"Ask whether the damage can be reversed."
+});
+additions.push({
+  id: "f171-diary-comparison", unit: "f171", area: 5, section: "5.1.1",
+  source: "f171/a5#health-data-sources", register: "5.1.1-r03", level: "apply", type: "written",
+  tariff: 2, listTitle: "Comparing two drinks diaries", listGroup: "sentences",
+  tariffNote: "One mark for explaining the limitation and one for a fair comparison.",
+  stem: "A patient’s drinks diary records 1.6 L on Monday and 0.9 L on Tuesday. Monday covers the whole day. Tuesday ends at noon. Explain why the totals cannot establish a fall in daily intake and how to compare the days fairly.",
+  markPoints: [
+    "Tuesday’s afternoon and evening intake is unknown, so the smaller recorded total could reflect the shorter recording period.",
+    "Compare complete records over the same period, or compare morning intake on both days and limit the conclusion to mornings."
+  ],
+  markNotes: [
+    {accept: ["Drinks after noon may be missing from Tuesday’s total."], notEnough: ["Tuesday is 0.7 L lower. That compares the records without checking their coverage."]},
+    {accept: ["Obtain Tuesday’s afternoon and evening entries before comparing full days."], notEnough: ["Double Tuesday’s total. There is no evidence that the person drank the same amount after noon."]}
+  ],
+  model: "The Tuesday diary stops at noon, so 0.9 L could omit drinks later that day. Record a complete Tuesday before comparing daily totals.",
+  explain: "If Monday’s morning entries can be separated, the two mornings can be compared straight away. That comparison answers a narrower question.",
+  misconception: "An unrecorded afternoon does not establish zero intake.",
+  hintCue: "What period does each total cover?"
+});
+additions.push({
+  id: "f171-heat-data-sources", unit: "f171", area: 5, section: "5.1.1",
+  source: "f171/a5#health-data-sources", register: "5.1.1-r01", level: "apply", type: "written",
+  tariff: 3, listTitle: "Choosing sources for a heat study", listGroup: "sentences",
+  tariffNote: "One mark for a suitable source for each quantity.",
+  stem: "A health team is studying hot weather. Identify a source for each of three quantities: the pulse a nurse measured at a visit, what the patient drank before the visit, and the outdoor temperature in the district that day.",
+  markPoints: [
+    "The clinical record can give the pulse recorded by the nurse.",
+    "A patient’s drinks diary or account can describe their intake before the visit.",
+    "A dated local weather-station record can give outdoor temperature for the district."
+  ],
+  markNotes: [
+    {accept: ["The nurse’s observation chart."], notEnough: ["A watch reading is a different observation from the nurse’s measurement."]},
+    {accept: ["Ask the patient what they drank, or use their time-stamped food and drink log."], notEnough: ["The clinic’s recommended fluid intake records advice, not what was consumed."]},
+    {accept: ["A local meteorological service’s measured temperature for that date."], notEnough: ["The patient’s thermometer reading describes body temperature unless the record specifies outdoor air."]}
+  ],
+  model: "Use the nurse’s observation chart for the measured pulse, the patient’s earlier drinks log for intake, and a local weather station’s daily record for outdoor temperature.",
+  explain: "Match each source to the quantity, place and time. A patient’s diary can be incomplete, but it records a different kind of evidence from the nurse’s observation.",
+  misconception: "One clinical record need not contain every quantity needed for a population study.",
+  hintCue: "Who observed each quantity?"
+}, {
+  id: "f171-heat-report-finding", unit: "f171", area: 5, section: "5.1.2",
+  source: "f171/a5#workflow", register: "5.1.2-r04", level: "apply", type: "written",
+  tariff: 3, listTitle: "Reporting a clinic finding", listGroup: "sentences",
+  tariffNote: "One mark for each proportion and one for a conclusion limited to the evidence.",
+  evidenceTable: {caption: "Fictional clinic visits during two weeks", columns: ["Week", "Visits", "Visits reporting dizziness"], rows: [["Cooler week", "60", "9"], ["Hotter week", "100", "12"]]},
+  stem: "A clinic manager says dizziness was more common among visits in the hotter week. Compare the proportions and state what the clinic should report.",
+  markPoints: [
+    "In the cooler week, dizziness was reported at 9 of 60 visits (15%).",
+    "In the hotter week, dizziness was reported at 12 of 100 visits (12%).",
+    "The proportion was lower in the hotter week despite the larger count. The comparison describes these clinic visits."
+  ],
+  markNotes: [
+    {accept: ["15 per 100 visits in the cooler week."], notEnough: ["Nine visits. Compare the count with the total for its own week."]},
+    {accept: ["12 per 100 visits in the hotter week."], notEnough: ["Dividing 12 by all 160 visits uses the wrong denominator."]},
+    {accept: ["Among the recorded visits, the proportion fell by three percentage points."], notEnough: ["Heat prevents dizziness. The records cannot establish that cause."]}
+  ],
+  model: "Dizziness was reported at 15% of visits in the cooler week and 12% in the hotter week. The hotter week had more reports, but a smaller proportion of visits involved dizziness.",
+  explain: "The clinic saw more visits in the hotter week. These figures describe the attendees and cannot establish how common dizziness was among all residents.",
+  misconception: "A larger count can represent a smaller share when the number of visits increases.",
+  hintCue: "Which total belongs with each count?"
 });
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});

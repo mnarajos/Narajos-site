@@ -1,10 +1,10 @@
+import {alevelSource} from './alevel-source.mjs';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { servePublic } from './browser-test-site.mjs';
 // Verify the inventory and reserve the generated direct-route identifiers.
-const source=await readFile(new URL('../public/alevel/index.html',import.meta.url),'utf8');
+const source=alevelSource();
 const sections=[...source.matchAll(/^ \{id:"([a-z0-9]+)".*?title:"[^"]+"/gm)];
 let bypassed=0;
 for(let i=0;i<sections.length;i++) {

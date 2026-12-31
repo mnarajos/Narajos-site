@@ -97,12 +97,8 @@ try {
   await fits();
 
   await open("/human-biology/#catchup/f170/3.2.1");
-  // One-page lesson: the reflex tracer sits with the pathway teaching.
   await page.locator(".hb-sequence").waitFor({ state: "visible" });
-  await page.getByText("Trace a withdrawal reflex", { exact: true }).click();
-  const reflex = page.locator('science-sequence[kind="reflex"]');
-  await reflex.getByRole("button", { name: "Next step" }).click();
-  assert((await reflex.getByRole("status").innerText()).trim());
+  assert((await page.locator('img[src$="/reflex-pathway.svg"]').count()) >= 1);
   await fits();
 
   await open("/human-biology/?pilot=meiosis#catchup/f170/1.1.5.meiosis");

@@ -5,10 +5,12 @@ import { checkALevelStatistics } from "./check-alevel-statistics.mjs";
 import { checkALevelInterpretData } from "./check-alevel-interpret-data.mjs";
 import { checkALevelScientificPrecision } from "./check-alevel-scientific-precision.mjs";
 import { checkQuestionInterpretation } from "./check-alevel-question-interpretation.mjs";
+import { tickAllFlashcardTopics } from "./flashcard-topics-test.mjs";
 
 export async function checkExistingRoutes(browser, base) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
   await page.addInitScript(()=>{try{localStorage.setItem("narajos-alevel-review-mode-v1","flip");}catch(_){}});
+  await page.addInitScript(tickAllFlashcardTopics);
   const route = hash => page.goto(base + "/alevel/#" + hash);
   const main = page.locator("main");
   try {
@@ -46,9 +48,8 @@ export async function checkExistingRoutes(browser, base) {
     }
     await route("flashcards");
     await main.getByRole("heading", { name: "Flashcards", exact: true }).waitFor();
-    await main.locator('a[href="#spaced"]').click();
     await main.getByRole("heading", { name: "Flashcard review" }).waitFor();
-    await main.locator('a[href="#spaced-new"]').click();
+    await main.getByRole("link", { name: "Learn new cards", exact: true }).click();
     const current = await main.locator(".kr-question").innerText();
     await page.reload();
     assert.equal(await main.locator(".kr-question").innerText(), current);
@@ -147,7 +148,7 @@ export async function checkALevelExam(browser, base) {
         let expected;
         if (first.kind === "choice") {
           const wrong = first.answer === 0 ? 1 : 0;
-          await card.getByRole("radio").nth(wrong).check();
+          await card.locator(`input[type="radio"][value="${wrong}"]`).check();
           expected = first.options[wrong][1];
         } else {
           const slip = Object.keys(first.numberFeedback)[0];
@@ -156,7 +157,7 @@ export async function checkALevelExam(browser, base) {
         }
         await card.getByRole("button", { name: "Check", exact: true }).click();
         assert.match(await card.locator(".al-feedback").innerText(), new RegExp(expected.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-        if (first.kind === "choice") await card.getByRole("radio").nth(first.answer).check();
+        if (first.kind === "choice") await card.locator(`input[type="radio"][value="${first.answer}"]`).check();
         else await card.getByRole("textbox").fill(String(first.answer));
         await card.getByRole("button", { name: "Try again", exact: true }).click();
         assert.equal(await card.locator('.al-feedback[data-kind="correct"]').count(), 1);
@@ -224,7 +225,8 @@ export async function checkALevelExam(browser, base) {
           form = scope.locator(".al-teaching form");
         if (q.stimulus) {
           const stimulus = scope.locator(".al-task-stimulus");
-          assert.equal(await stimulus.locator(":scope > p").first().innerText(), q.stimulus);
+          const normaliseStimulus = text => text.replace(/\s+/g, " ").trim().replace(/\.$/, "");
+          assert.equal(normaliseStimulus(await stimulus.locator(":scope > p").first().innerText()), normaliseStimulus(q.stimulus));
           const label = q.examQuestion ? "Exam-style question to analyse" : "Evidence to analyse";
           assert(await stimulus.getByRole("heading", { name: label, exact: true }).isVisible());
           assert(await scope.getByRole("heading", { name: "Your task", exact: true }).isVisible());

@@ -181,9 +181,9 @@
       route: 'challenge', title: 'Evaluate the conclusion',
       intro: `${fructanTable}<p>A student concludes: “Agavin releases fructose faster than inulin only because agavin is branched.”</p>`,
       prompt: 'Evaluate this conclusion. (3 marks)', kind: 'written',
-      hints: ['What do the results support? Then: what else could differ between the two molecules, and how reliable are the results?'],
-      criteria: marks(['Supports: the rate is higher for agavin (3.0 µmol min⁻¹) than inulin (1.2 µmol min⁻¹) / 2.5 times higher.', 'Supports: branching gives more chain ends where fructose can be removed.', 'Against: other differences could affect the rate, such as chain length / number of molecules / number of ends in the samples.', 'Against: one result for each / no repeats, so we cannot tell whether the difference is reliable.', 'Against: the results are simulated.']) + '<p>Any three, including at least one point for and one against.</p>',
-      model: 'The rate is higher for agavin (3.0 µmol min⁻¹) than for inulin (1.2 µmol min⁻¹), and branching gives more chain ends where fructose can be removed, so the data fit the conclusion. But “only” is not shown: the two samples may differ in chain length or number of molecules, so the number of ends may differ for other reasons. There is one result for each, so the difference needs repeats.', next: null
+      hints: ['What do the results support? Then: what else could differ between the two molecules, and how strong is the evidence?'],
+      criteria: marks(['Supports: the rate is higher for agavin (3.0 µmol min⁻¹) than inulin (1.2 µmol min⁻¹) / 2.5 times higher.', 'Supports: branching gives more chain ends where fructose can be removed.', 'Against: other differences could affect the rate, such as chain length / number of molecules / number of ends in the samples.', 'Against: one result for each / no repeats, so we cannot tell whether the difference is due to chance.', 'Against: the results are simulated.']) + '<p>Any three, including at least one point for and one against.</p>',
+      model: 'The rate is higher for agavin (3.0 µmol min⁻¹) than for inulin (1.2 µmol min⁻¹), and branching gives more chain ends where fructose can be removed, so the data fit the conclusion. But “only” is not shown: the two samples may differ in chain length or number of molecules, so the number of ends may differ for other reasons. There is one result for each, with no repeats, so we cannot tell whether the difference is due to chance.', next: null
     }
   };
   const polysacPrevious = {'poly-learn-branch': 'poly-learn-read', 'poly-learn-compare': 'poly-learn-branch', 'poly-challenge-reaction': 'poly-challenge-monomer', 'poly-challenge-water': 'poly-challenge-reaction', 'poly-challenge-compare': 'poly-challenge-water', 'poly-challenge-store': 'poly-challenge-compare', 'poly-challenge-branch': 'poly-challenge-store', 'poly-challenge-rate': 'poly-challenge-branch', 'poly-challenge-evaluate': 'poly-challenge-rate'};
@@ -247,7 +247,7 @@
       prompt: 'Which is the best judgement?', kind: 'choice',
       choices: [['two', 'Answer 2 scores more, because it names the active site, links it to tertiary structure and says no enzyme–substrate complexes form'], ['same', 'They score the same, because both say “not complementary”'], ['one', 'Answer 1 scores more, because it is more concise'], ['twolong', 'Answer 2 scores more, because it is longer']],
       answer: 'two', hints: ['Which answer says where on the enzyme cellulose would need to bind?'],
-      correct: 'Answer 1 does not name the active site, which AQA examiners reported as a common reason for losing marks.', retry: 'Check each answer for the active site, tertiary structure and enzyme–substrate complexes.',
+      correct: 'Answer 1 does not name the active site.', retry: 'Check each answer for the active site, tertiary structure and enzyme–substrate complexes.',
       model: 'Answer 2 scores more: it names the active site, links its shape to tertiary structure and says no enzyme–substrate complexes form.', next: 'enz-challenge-explain'
     },
     'enz-challenge-explain': {

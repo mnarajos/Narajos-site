@@ -3,6 +3,7 @@
   const storage = await import('/assets/dictionary-storage.js');
   const $ = id => document.getElementById(id), content = $('content'), notice = $('notice'), course = $('course'), search = $('search');
   const key = 'narajos-dictionary-cards-v1';
+  let keywordPicture = null; // assets/keyword-pictures.js: the page works without it
   let entries = [], cards = [], view = 'browse', reviewing = false, loadFailed = false, unreadable = false, page = 0;
   const pageSize = 50, setSize = 12;
   const courseKey = 'narajos-dictionary-course-v1', activeKey = 'narajos-dictionary-review-active-v1';
@@ -24,23 +25,21 @@
       // Avoid moving focus or interrupting a review already in progress.
       if (view === 'browse') content.querySelectorAll('[data-card-id]').forEach(action => {
         const saved = Boolean(findCard(action.dataset.cardId, action.dataset.cardCourse));
-        const suffix = action.dataset.courseSuffix || '';
-        updateFlashcardButton(action, saved, suffix);
-        updateChooser(action.closest('details'));
+        updateFlashcardButton(action, saved);
       });
       else if (!reviewing && !content.contains(document.activeElement)) render();
     } catch (_) { unreadable = true; warning('Saved flashcards could not be read. Changes will remain in this session so the existing data is not overwritten.'); }
   });
   const node = (tag, text) => { const el = document.createElement(tag); if (text != null) el.textContent = text; return el; };
   function button(text, handler) { const el = node('button', text); el.type = 'button'; el.addEventListener('click', handler); return el; }
-  function updateFlashcardButton(action, saved, suffix) {
+  function updateFlashcardButton(action, saved) {
     const icon = node('span', saved ? '✓' : '+');
     icon.setAttribute('aria-hidden', 'true');
     icon.className = 'flashcard-icon';
-    action.replaceChildren(icon, node('span', suffix ? suffix.slice(3) : saved ? 'Saved' : 'Flashcard'));
+    action.replaceChildren(icon, node('span', saved ? 'Saved' : 'Flashcard'));
     action.className = 'flashcard-toggle';
     action.setAttribute('aria-pressed', String(saved));
-    const label = (saved ? 'Saved — remove flashcard' : 'Add flashcard') + suffix;
+    const label = saved ? 'Saved — remove flashcard' : 'Add flashcard';
     action.setAttribute('aria-label', label);
     action.title = label;
   }
@@ -71,48 +70,30 @@
     return [...new Set(terms)].filter(term => close(norm(term))).slice(0, 3);
   }
   function findCard(id, c) { return cards.find(x => x.id === id && x.course === c); }
-  function cardCourse(e) { return course.value !== 'all' ? course.value : e.courses.length === 1 ? e.courses[0] : ''; }
   async function toggle(e, c, shouldAdd) {
     if (!c) return;
     await change(latest => { const index = latest.findIndex(x => x.id === e.id && x.course === c); if (shouldAdd && index < 0) latest.push({id:e.id,course:c}); else if (!shouldAdd && index >= 0) latest.splice(index,1); else return false; });
     render();
     const action = [...content.querySelectorAll('[data-card-id]')].find(el => el.dataset.cardId === e.id && el.dataset.cardCourse === c);
-    const chooser = action?.closest('details');
-    if (chooser) chooser.open = true;
     action?.focus();
   }
-  // A term used by several courses gets one "Flashcard" control that opens the course choices, so a card
-  // never shows a row of near-identical buttons.
-  function updateChooser(details) {
-    if (!details) return;
-    const saved = details.querySelectorAll('button[aria-pressed="true"]').length, summary = details.querySelector('summary');
-    const icon = node('span', saved ? '✓' : '+'); icon.setAttribute('aria-hidden', 'true'); icon.className = 'flashcard-icon';
-    summary.replaceChildren(icon, node('span', saved ? 'Saved' : 'Flashcard'));
-    summary.classList.toggle('is-saved', saved > 0);
-  }
-  function conceal(text, term) { const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return String(text).replace(new RegExp('(?<![\\p{L}\\p{N}])' + escaped + '(?![\\p{L}\\p{N}])', 'giu'), '…'); }
+  const conceal = window.KeystoneFlashMatch.conceal;
   function entryCard(e) {
     const a = node('article'), title = node('h2', e.term);
     a.className = 'dictionary-word-card';
     a.append(title);
+    if (e.triple && course.value === 'gcse') { const tag = node('p', 'Triple only'); tag.className = 'dictionary-triple'; a.append(tag); }
     if (meaning(e)) { const meta = node('p', meaning(e)); meta.className = 'meta'; a.append(meta); }
     a.append(node('p',e.definition));
     if (e.note) a.append(node('p',e.note));
-    (e.links || []).forEach(link => { if ((course.value === 'all' || !link.course || link.course === course.value) && typeof link.href === 'string' && link.href.startsWith('/') && !link.href.startsWith('//')) { const p = node('p'), l = node('a',link.label); l.href = link.href; p.append(l); a.append(p); } });
-    const choices = course.value === 'all' ? e.courses : [course.value];
-    const chooser = choices.length > 1 ? node('details') : null, holder = chooser ? node('div') : a;
-    // Equal-width level buttons, two to a row.
-    if (chooser) { chooser.className = 'flashcard-chooser'; holder.className = 'flashcard-levels'; chooser.append(node('summary'), holder); a.append(chooser); }
-    choices.forEach(c => {
-      const suffix = choices.length > 1 ? ` · ${level(c, choices)}` : '';
-      const action = button('', () => toggle(e, c, !findCard(e.id, c)));
-      action.dataset.cardId = e.id;
-      action.dataset.cardCourse = c;
-      action.dataset.courseSuffix = suffix;
-      updateFlashcardButton(action, Boolean(findCard(e.id, c)), suffix);
-      holder.append(action);
-    });
-    if (chooser) updateChooser(chooser);
+    const figure = keywordPicture && keywordPicture(e.id + '@' + course.value);
+    if (figure) a.append(figure);
+    (e.links || []).forEach(link => { if ((!link.course || link.course === course.value) && typeof link.href === 'string' && link.href.startsWith('/') && !link.href.startsWith('//')) { const p = node('p'), l = node('a',link.label); l.href = link.href; p.append(l); a.append(p); } });
+    const action = button('', () => toggle(e, course.value, !findCard(e.id, course.value)));
+    action.dataset.cardId = e.id;
+    action.dataset.cardCourse = course.value;
+    updateFlashcardButton(action, Boolean(findCard(e.id, course.value)));
+    a.append(action);
     return a;
   }
   function render() {
@@ -121,12 +102,15 @@
     $('collection').setAttribute('aria-pressed', String(view === 'collection'));
     if (loadFailed) { notice.textContent = 'The dictionary could not be loaded. Please try again later.'; return; }
     if (!entries.length) { notice.textContent = 'Dictionary entries are awaiting departmental review and are not yet available.'; return; }
-    if (!course.value) { notice.textContent = 'Choose a course to see relevant terms, or select All sciences.'; return; }
+    if (!course.value) { notice.textContent = 'Choose your course to see its words.'; return; }
     document.querySelector('.controls').hidden = false;
-    search.hidden = view !== 'browse'; if (search.labels[0]) search.labels[0].hidden = view !== 'browse';
+    // One word can have a different meaning or picture in each course, so words are looked up one course at a time.
+    // "All sciences" is for My flashcards, where it shows every saved card together.
+    const lookup = view === 'browse' && course.value !== 'all';
+    search.hidden = !lookup; if (search.labels[0]) search.labels[0].hidden = !lookup;
     if (view === 'browse') {
       const query = norm(search.value);
-      if (course.value === 'all' && !query) { notice.textContent = 'Search for a science term, or choose a course to browse.'; return; }
+      if (!lookup) { notice.textContent = 'Choose your course to look up a word. “All sciences” is for My flashcards.'; return; }
       const found = entries.filter(matches);
       if (query) found.sort((x, y) => Number(norm(y.term) === query) - Number(norm(x.term) === query));
       const pages = Math.ceil(found.length / pageSize);
@@ -183,6 +167,172 @@
   const reviewId = c => c.id + '@' + c.course;
   function cardFor(id) { const at = String(id).lastIndexOf('@'); return at < 0 ? null : findCard(id.slice(0, at), id.slice(at + 1)) || null; }
   const entryFor = c => c ? entries.find(e => e.id === c.id && e.courses.includes(c.course)) : null;
+  // When a course gets its own entry for a term, the old entry loses that course. A saved card then moves to the
+  // new entry and keeps its review history, but only for the reviewed pairs listed here: matching by term alone
+  // could move a card to a different meaning (an electrical cell to a living cell). One line per split:
+  // 'old ID|course': 'new ID'. A line does nothing until the data has made the change.
+  const MOVED = {
+    'SCI-0187|aaq': 'SCI-1301', // aaq-concentration
+    'SCI-1159|aaq': 'SCI-1302', // aaq-microscopy-resolution
+    'SCI-0638|aaq': 'SCI-1303', // aaq-pathogen
+    'SCI-0035|aaq': 'SCI-1304', // aaq-allele
+    'SCI-0158|aaq': 'SCI-1306', // aaq-chromatography
+    'SCI-0540|aaq': 'SCI-1307', // aaq-metabolism
+    'SCI-0540|alevel-biology': 'SCI-1308', // metabolism
+    'SCI-0840|alevel-biology': 'SCI-1309', // solute
+    'SCI-0842|alevel-biology': 'SCI-1310', // solvent
+    'SCI-0549|alevel-biology': 'SCI-1311', // mitosis
+    'SCI-0114|alevel-biology': 'SCI-1312', // capillary
+    'SCI-0667|alevel-biology': 'SCI-1313', // phloem
+    'SCI-0570|alevel-biology': 'SCI-1314', // natural-selection
+    'SCI-0065|alevel-biology': 'SCI-1315', // aseptic-technique
+    'SCI-0158|alevel-biology': 'SCI-1316', // chromatography
+    'SCI-0865|alevel-biology': 'SCI-1317', // stationary-phase
+    'SCI-0754|alevel-biology': 'SCI-1318', // sensory-receptor
+    'SCI-0823|alevel-biology': 'SCI-1320', // selective-reabsorption
+    'SCI-0201|alevel-biology': 'SCI-1323', // conservation
+    'SCI-0390|alevel-biology': 'SCI-1324', // genetic-counselling
+    'SCI-0004|alevel-biology': 'SCI-1325', // absorbance
+    'SCI-0718|alevel-biology': 'SCI-1326', // proportional
+    'SCI-0717|alevel-biology': 'SCI-1327', // proportion
+    'SCI-0833|alevel-biology': 'SCI-1328', // significant-figures
+    'SCI-0329|alevel-biology': 'SCI-1329', // error-bars
+    'SCI-0219|alevel-biology': 'SCI-1330', // correlation
+    'SCI-0336|alevel-biology': 'SCI-1331', // evaluate
+    'SCI-0869|gcse': 'SCI-1259', // gcse-stem-cell
+    'SCI-0869|ks3': 'SCI-1260', // dictionary-ks3-stem-cell
+    'SCI-0092|ks3': 'SCI-1261', // dictionary-ks3-biodiversity
+    'SCI-0748|gcse': 'SCI-1200', // gcse-reactant
+    'SCI-0583|gcse': 'SCI-1201', // gcse-newton
+    'SCI-0602|gcse': 'SCI-1202', // gcse-nucleus-cell
+    'SCI-0229|gcse': 'SCI-1203', // gcse-cytoplasm
+    'SCI-0617|gcse': 'SCI-1204', // gcse-organ
+    'SCI-0254|gcse': 'SCI-1205', // gcse-digestion
+    'SCI-0089|gcse': 'SCI-1206', // gcse-bile
+    'SCI-0114|gcse': 'SCI-1207', // gcse-capillary
+    'SCI-0026|gcse': 'SCI-1208', // gcse-aerobic-respiration
+    'SCI-0047|gcse': 'SCI-1209', // gcse-anaerobic-respiration
+    'SCI-0795|gcse': 'SCI-1210', // gcse-respiration
+    'SCI-0430|gcse': 'SCI-1211', // gcse-homeostasis
+    'SCI-0466|gcse': 'SCI-1212', // gcse-insulin
+    'SCI-0874|gcse': 'SCI-1213', // gcse-stimulus
+    'SCI-0160|gcse': 'SCI-1214', // gcse-chromosome
+    'SCI-0394|gcse': 'SCI-1215', // gcse-genotype
+    'SCI-0271|gcse': 'SCI-1216', // gcse-dominant
+    'SCI-0756|gcse': 'SCI-1217', // gcse-recessive
+    'SCI-0570|gcse': 'SCI-1218', // gcse-natural-selection
+    'SCI-0177|gcse': 'SCI-1219', // gcse-community
+    'SCI-0920|gcse': 'SCI-1220', // gcse-transect
+    'SCI-0308|gcse': 'SCI-1221', // gcse-element
+    'SCI-0223|gcse': 'SCI-1222', // gcse-covalent-bond
+    'SCI-0468|gcse': 'SCI-1223', // gcse-intermolecular-forces
+    'SCI-0158|gcse': 'SCI-1224', // gcse-chromatography
+    'SCI-0842|gcse': 'SCI-1225', // gcse-solvent
+    'SCI-0980|gcse': 'SCI-1226', // gcse-work-done
+    'SCI-0790|gcse': 'SCI-1227', // gcse-resistance
+    'SCI-0559|gcse': 'SCI-1228', // gcse-momentum
+    'SCI-0973|gcse': 'SCI-1229', // gcse-wavelength
+    'SCI-0718|gcse': 'SCI-1230', // gcse-proportional
+    'SCI-0781|gcse': 'SCI-1231', // gcse-repeatable
+    'SCI-0654|gcse': 'SCI-1232', // gcse-periodic-table
+    'SCI-0174|gcse': 'SCI-1233', // gcse-combustion
+    'SCI-0930|gcse': 'SCI-1234', // gcse-transverse-wave
+    'SCI-0304|gcse': 'SCI-1235', // gcse-electronic-structure
+    'SCI-0512|gcse': 'SCI-1236', // gcse-longitudinal-wave
+    'SCI-0416|gcse': 'SCI-1237', // gcse-group-7
+    'SCI-0588|gcse': 'SCI-1238', // gcse-noble-gases
+    'SCI-0957|gcse': 'SCI-1239', // gcse-vector-physics
+    'SCI-0652|gcse': 'SCI-1240', // gcse-period-wave
+    'SCI-0838|gcse': 'SCI-1241', // gcse-solid
+    'SCI-0510|gcse': 'SCI-1242', // gcse-liquid
+    'SCI-0635|gcse': 'SCI-1243', // gcse-particle
+    'SCI-0267|gcse': 'SCI-1244', // gcse-distillation
+    'SCI-0482|gcse': 'SCI-1245', // gcse-joule
+    'SCI-0409|gcse': 'SCI-1246', // gcse-gravity
+    'SCI-0081|gcse': 'SCI-1247', // gcse-balanced-forces
+    'SCI-0595|gcse': 'SCI-1248', // gcse-north-pole
+    'SCI-0845|gcse': 'SCI-1249', // gcse-south-pole
+    'SCI-0844|gcse': 'SCI-1250', // gcse-sound
+    'SCI-0499|gcse': 'SCI-1251', // gcse-light
+    'SCI-0939|gcse': 'SCI-1252', // gcse-unbalanced-forces
+    'SCI-0229|ks3': 'SCI-1253', // ks3-cytoplasm
+    'SCI-0636|ks3': 'SCI-1254', // ks3-particle-model
+    'SCI-0144|ks3': 'SCI-1255', // ks3-change-of-state
+    'SCI-0185|ks3': 'SCI-1256', // ks3-compound
+    'SCI-0026|ks3': 'SCI-1257', // ks3-aerobic-respiration
+    'SCI-0323|ks3': 'SCI-1258', // ks3-enzyme
+    'SCI-0542|gcse': 'SCI-1199', // metallic bonding
+    'SCI-0507|alevel-biology': 'SCI-1198', // lipase
+    'SCI-0513|alevel-biology': 'SCI-1196', // lymphocyte
+    'SCI-0827|alevel-biology': 'SCI-1197', // serial dilution
+    'SCI-0940|alevel-biology': 'SCI-1195', // uncertainty
+    'SCI-0940|gcse': 'SCI-1263', // GCSE uncertainty
+    'SCI-0769|gcse': 'SCI-1262', // GCSE refraction
+    'SCI-0453|gcse': 'SCI-1264', // GCSE independent variable
+    'SCI-0846|gcse': 'SCI-1194', // specialised cell
+    'SCI-0720|alevel-biology': 'SCI-1193', // protein
+    'SCI-0716|alevel-biology': 'SCI-1192', // prokaryotic cell
+    'SCI-0678|alevel-biology': 'SCI-1190', // plasmid
+    'SCI-0157|alevel-biology': 'SCI-1191', // chloroplast
+    'SCI-0890|gcse': 'SCI-1189', // surface area
+    'SCI-0388|gcse': 'SCI-1188', // gene
+    'SCI-0179|alevel-biology': 'SCI-1187', // compare
+    'SCI-1159|alevel-biology': 'SCI-1186', // resolving power
+    'SCI-0548|alevel-biology': 'SCI-1182', // mitochondrion
+    'SCI-0802|alevel-biology': 'SCI-1183', // ribosome
+    'SCI-0269|alevel-biology': 'SCI-1184', // DNA
+    'SCI-0057|alevel-biology': 'SCI-1185', // antibody
+    'SCI-0214|gcse': 'SCI-1181', // control variable
+    'SCI-0015|alevel-chemistry': 'SCI-1180', // activation energy
+    'SCI-0057|aaq': 'SCI-1179', // antibody
+    'SCI-0622|gcse': 'SCI-1177', // osmosis
+    'SCI-0622|ks3': 'SCI-1177', // osmosis
+    'SCI-0670|gcse': 'SCI-1178', // photosynthesis
+    'SCI-0670|ks3': 'SCI-1178', // photosynthesis
+    'SCI-0686|alevel-biology': 'SCI-1168', // polymer
+    'SCI-0092|gcse': 'SCI-1169', // biodiversity
+    'SCI-0430|alevel-biology': 'SCI-1170', // homeostasis
+    'SCI-0394|alevel-biology': 'SCI-1171', // genotype
+    'SCI-0666|alevel-biology': 'SCI-1172', // phenotype
+    'SCI-0688|alevel-biology': 'SCI-1173', // population
+    'SCI-0897|gcse': 'SCI-1174', // systematic error
+    'SCI-0897|alevel-chemistry': 'SCI-1174', // systematic error
+    'SCI-0897|alevel-biology': 'SCI-1174', // systematic error
+    'SCI-0561|alevel-biology': 'SCI-1175', // monomer
+    'SCI-0388|alevel-biology': 'SCI-1153', // gene
+    'SCI-0058|alevel-biology': 'SCI-1155', // antigen
+    'SCI-0340|alevel-biology': 'SCI-1165', // evolution
+    'SCI-0534|alevel-biology': 'SCI-1166', // meiosis
+    'SCI-0568|alevel-biology': 'SCI-1167', // mutation
+    'SCI-0391|gcse': 'SCI-1157', // genetic engineering
+    'SCI-0870|gcse': 'SCI-1158', // stent
+    'SCI-0793|gcse': 'SCI-1159', // resolving power
+    'SCI-1094|gcse': 'SCI-1160', // species
+    'SCI-0235|gcse': 'SCI-1161', // decomposer
+    'SCI-0400|gcse': 'SCI-1162', // glycogen
+    'SCI-0135|gcse': 'SCI-1163', // cell differentiation
+    'SCI-0574|gcse': 'SCI-1164', // negative feedback
+  };
+  function successor(c) {
+    if (entryFor(c)) return null;
+    const id = MOVED[c.id + '|' + c.course];
+    return id ? entries.find(e => e.id === id && e.courses.includes(c.course)) || null : null;
+  }
+  async function carryOver() {
+    if (!cards.some(successor)) return;
+    await change(latest => {
+      let moved = false;
+      for (const c of latest.slice()) {
+        const next = successor(c); if (!next) continue;
+        const there = latest.find(x => x.id === next.id && x.course === c.course);
+        // Already saved under the new entry as well: keep one card, with whichever history has more reviews.
+        if (there) { if (((c.review && c.review.seen) || 0) > ((there.review && there.review.seen) || 0)) there.review = c.review; latest.splice(latest.indexOf(c), 1); }
+        else c.id = next.id;
+        moved = true;
+      }
+      return moved ? undefined : false;
+    });
+  }
   const esc = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const engine = {
     get: id => cardFor(id)?.review || null,
@@ -216,6 +366,7 @@
     lookup(id) { const e = entryFor(cardFor(id)); return e ? {id, deck: 'dict', front: conceal(e.definition, e.term), back: e.term, aliases: e.aliases || [], note: ''} : null; },
     // A long term cannot be typed word for word, so those cards use Flip it even in Type it mode.
     typeable: base => String(base.back).trim().split(/\s+/).length <= 5,
+    learn(base) { const c = cardFor(base.id), e = entryFor(c), l = e && (e.links || []).find(x => (!x.course || x.course === c.course) && typeof x.href === 'string' && x.href.startsWith('/') && !x.href.startsWith('//')); return l ? {href: l.href} : null; },
     leaveHref: '#saved', leaveLabel: '✕ Leave flashcards',
     context(base) { const c = cardFor(base.id), e = entryFor(c); return e ? [course.value === 'all' ? level(c.course) : '', conceal(meaning(e), e.term)].filter(Boolean).join(' · ') : ''; },
     fmatch: matcher.match, fnote: matcher.note, freject: matcher.reject, fhintAuto: matcher.hintAuto,
@@ -297,7 +448,7 @@
     else content.append(node('h2', 'Saved cards'));
     selected.forEach(c => {
       const e = entries.find(x => x.id === c.id && x.courses.includes(c.course)), a = node('article'); a.className = 'dictionary-word-card';
-      const state = engine.secure(id(c)) ? 'Secure' : c.review?.seen && c.review.due <= Date.now() ? 'Ready to review' : c.review?.seen ? 'Reviewed' : 'Not reviewed yet';
+      const state = engine.secure(id(c)) ? 'Secure' : (c.review?.again || 0) >= 4 ? 'Needs more work 💪🏼' : c.review?.seen && c.review.due <= Date.now() ? 'Ready to review' : c.review?.seen ? 'Reviewed' : 'Not reviewed yet';
       a.append(node('h2', e ? e.term : 'Unavailable flashcard'), node('p', e ? [course.value === 'all' ? level(c.course) : '', meaning(e), state].filter(Boolean).join(' · ') : `The saved meaning ${c.id} is no longer available. ${level(c.course)}.`),
         button('Remove', async () => { await change(latest => { const i = latest.findIndex(x => x.id === c.id && x.course === c.course); if (i < 0) return false; latest.splice(i, 1); }); render(); $('collection').focus(); }));
       content.append(a);
@@ -324,6 +475,7 @@
   const options = [...course.options].map(o => o.value), requested = new URLSearchParams(location.search).get('course');
   let remembered = ''; try { remembered = localStorage.getItem(courseKey) || ''; } catch (_) {}
   if (options.includes(requested)) course.value = requested; else if (remembered && options.includes(remembered)) course.value = remembered;
-  fetch('/dictionary/data.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{if(data.version!==1 || !Array.isArray(data.entries))throw Error();entries=data.entries;route(true);}).catch(()=>{loadFailed=true;render();});
+  const pictures = import('/assets/keyword-pictures.js').then(module => { keywordPicture = module.keywordPicture; }).catch(() => {});
+  fetch('/dictionary/data.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>pictures.then(()=>data)).then(data=>{if(data.version!==1 || !Array.isArray(data.entries))throw Error();entries=data.entries;return carryOver();}).then(()=>{route(true);}).catch(()=>{loadFailed=true;render();});
 })();
 

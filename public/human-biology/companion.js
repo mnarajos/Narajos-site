@@ -110,7 +110,7 @@ var notes={
   },
   "f172": {
     "a1": {
-      "title": "Genetics foundations",
+      "title": "Genes and chromosomes",
       "lines": [
         "DNA carries genetic information. A gene is a DNA sequence that can contribute to a functional product.",
         "Alleles are versions of a gene. Typical human body cells have paired homologous chromosomes.",
@@ -327,6 +327,16 @@ function unitKind(unit){return unit==="f170"||unit==="f171"?"Externally assessed
 const focusedLessons={
  "f170/3.3.3.pregnancy":{area:"a3",section:"3.3.3",title:"How can later pregnancy affect different people?",practice:"3.3.3",lines:["Compare biological changes with individual circumstances."]},
  "f171/5.2.method": {area:"a5",section:"5.2",title:"Choosing a feasible research method",practice:"a5",lines:["Match the evidence collected to the question and the resources available."]},
+ "f172/a1.meiosis":{area:"a1",section:"a1",title:"Meiosis and variation",practice:"a1",lines:["Follow one pair of chromosomes through meiosis."]},
+ "f172/a1.mitosis":{area:"a1",section:"a1",title:"Comparing mitosis and meiosis",practice:"a1",lines:["Compare what the daughter cells receive."]},
+ "f172/a1.dna":{area:"a1",section:"a1",title:"DNA and making proteins",practice:"a1",lines:["Copying DNA, making proteins and protecting chromosome ends."]},
+ "f172/a1.expression":{area:"a1",section:"a1",title:"Gene expression",practice:"a1",lines:["Why cells with the same genes can differ."]},
+"f172/a3.types":{area:"a3",section:"a3",title:"Types of genetic test",practice:"a3",lines:["Compare tests in adults, before birth and in newborns."]},
+"f172/a3.counselling":{area:"a3",section:"a3",title:"Counselling, consent and privacy",practice:"a3",lines:["Explain how people are supported and their data protected."]},
+ "f172/a4.delivery":{area:"a4",section:"a4",title:"Delivering a gene therapy",practice:"a4",lines:["Compare vectors, places of treatment and types of cell."]},
+ "f172/a4.engineering":{area:"a4",section:"a4",title:"Genetic engineering and CRISPR",practice:"a4",lines:["Compare genetic engineering with gene therapy."]},
+ "f172/a2.patterns":{area:"a2",section:"a2",title:"Codominance, sex linkage and pedigrees",practice:"a2",lines:["Predict X-linked outcomes and read a family tree."]},
+ "f172/a2.mutations":{area:"a2",section:"a2",title:"Mutations and chromosome changes",practice:"a2",lines:["Describe mutations and read a karyotype."]},
  "f172/1.1":{area:"a1",section:"1.1",title:"How can a cell use the same DNA in different ways?",practice:"a1",lines:["Compare replication, transcription and translation by following their products."]},
  "f172/1.3.1":{area:"a1",section:"1.3.1",title:"How can inheritance help map a human gene?",practice:"a1",lines:["Use the proportion of changed combinations to compare genetic markers."]},
  "f172/2.3.3":{area:"a2",section:"2.3.3",title:"Why can a condition run in families without a simple inheritance pattern?",practice:"a2",lines:["Explain genetic predisposition using family and group evidence."]},
@@ -336,10 +346,14 @@ const focusedLessons={
  "f174/4.2.1":{area:"a4",section:"4.2.1",title:"Reading a child’s growth chart",practice:"a4",lines:["Use serial measurements to compare a child’s growth with reference curves."]},
  "f174/2.1.2":{area:"a2",section:"2.1.2",title:"What does a percentage on a food label mean?",practice:"a2",lines:["Compare food mass, portion mass and a daily reference intake."]},
  "f174/2.2.3":{area:"a2",section:"2.2.3",title:"How can a nutrient build up in the body?",practice:"a2",lines:["Compare energy storage with altered amino acid metabolism."]},
- "f175/1.4":{area:"a1",section:"1.4",title:"How do contraceptive methods differ?",practice:"a1",lines:["Trace the routes of the gametes to compare where contraceptive methods act."]},
+ "f175/a1.cycle":{area:"a1",section:"a1",title:"The menstrual cycle and fertile window",practice:"a1",lines:["Link each hormone to what it does."]},
+ "f175/a1.fertilisation":{area:"a1",section:"a1",title:"Fertilisation and early development",practice:"a1",lines:["Follow the zygote to implantation."]},
+"f175/a3.investigations":{area:"a3",section:"a3",title:"Causes and tests for infertility",practice:"a3",lines:["Link common causes to the tests used."]},
+ "f175/a4.compare":{area:"a4",section:"a4",title:"Comparing IUI, IVF and ICSI",practice:"a4",lines:["Compare the methods and how clinics are regulated."]},
+ "f175/1.4":{area:"a1",section:"1.4",title:"How do contraceptive methods differ?",practice:"lesson-1.4-revise",lines:["Trace the routes of the gametes to compare where contraceptive methods act."]},
  "f175/2.4":{area:"a2",section:"2.4",title:"Interpreting signs of pre-eclampsia",practice:"a2",lines:["Explain why the team assesses both the pregnant patient and the baby."]},
  "f175/4.2":{area:"a4",section:"4.2",title:"What does a fertility treatment success rate measure?",practice:"a4",lines:["Compare like outcomes for the group that answers the question."]},
- "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"a5",lines:["How researchers select groups determines which comparison they can make."]},
+ "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"lesson-5.2-revise",lines:["How researchers select groups determines which comparison they can make."]},
  "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
   "A Coulter counter registers electrical pulses when particles pass through an aperture, allowing rapid counting and size estimation. Clumps and similarly sized debris can distort the result."
@@ -357,7 +371,7 @@ const focusedLessons={
  "f170/2.2.3.tools":{area:"a2",section:"2.2.3",title:"How do a radial pulse reading and a colonoscopy help diagnosis?",practice:"2.2.3",lines:["Say what each tool shows, and give a benefit and a limit of each."]},
  "f170/3.2.2.planes":{area:"a3",section:"3.2.2",title:"How do a vertical and a transverse section show the brain and spinal cord?",practice:"3.2.2",lines:["Decide which kind of section an image shows and what it can and cannot show."]},
  "f170/1.1.5.inheritance":{area:"a1",section:"1.1.5",title:"How are characteristics inherited?",practice:"1.1.5",lines:["Predict offspring with a Punnett square and explain mitochondrial inheritance."]},
- "f170/1.2.2.nervousblood":{area:"a1",section:"1.2.2",title:"How are nervous tissue and blood organised?",practice:"1.2.2",lines:["Explain why neurones differ and why blood is a tissue."]},
+ "f170/1.2.2.nervousblood":{area:"a1",section:"1.2.2",title:"How are bone, nervous tissue and blood organised?",practice:"1.2.2",lines:["Explain why neurones differ and why blood is a tissue."]},
  "f170/2.1.2.vessels":{area:"a2",section:"2.1.2",title:"How does the structure of a blood vessel suit its function?",practice:"2.1.2",lines:["Compare arteries, veins and capillaries."]},
  "f170/2.1.2.liver":{area:"a2",section:"2.1.2",title:"How is the liver built to process blood?",practice:"2.1.2",lines:["Describe the two blood supplies, sinusoids and canaliculi."]},
  "f170/2.1.2.gut":{area:"a2",section:"2.1.2",title:"What happens in each part of the gut?",practice:"2.1.2",lines:["Link the stomach and intestines to their functions."]},
@@ -379,6 +393,27 @@ const focusedLessons={
  "f171/2.2.autoimmune":{area:"a2",title:"How are multiple sclerosis and rheumatoid arthritis managed?",practice:"a2",lines:["Explain why these diseases are managed, and what each kind of management does."]},
  "f170/3.3.1.variation":{area:"a3",section:"3.3.1",title:"Why can a reproductive system differ from the typical male or female pattern?",practice:"3.3.1",lines:["Explain how differences in hormone levels during development can lead to variations in sex traits."]},
  "f170/3.3.2.pregnancy":{area:"a3",section:"3.3.2",title:"What do hormones do in pregnancy and at birth?",practice:"3.3.2",lines:["Describe how oestrogen and progesterone support a pregnancy and how hormone changes help to start birth."]},
+ "f170/1.1.2.units":{area:"a1",section:"1.1.2",title:"How do we compare sizes and find the volume of a cell?",practice:"1.1.2",lines:["Convert micrometres to nanometres and calculate how many times larger."]},
+ "f170/1.1.2.powers":{area:"a1",section:"1.1.2",title:"How do you compare sizes in powers of 10?",practice:"1.1.2",lines:["Write small sizes in standard form and compare them by order of magnitude."]},
+ "f170/1.1.2.uncertainty":{area:"a1",section:"1.1.2",title:"How can you check a measurement and a calculation?",practice:"1.1.2",lines:["Find a percentage uncertainty, and use an estimate to check an answer."]},
+ "f170/1.1.4.linegraph":{area:"a1",section:"1.1.4",title:"How do you read a straight-line graph?",practice:"1.1.4",lines:["Find the slope and the intercept, and say what they mean."]},
+ "f170/2.2.2.sketches":{area:"a2",section:"2.2.2",title:"What shape will the graph have?",practice:"2.2.2",lines:["Choose the shape of a sketch graph and sensible scales for real data."]},
+ "f170/3.2.2.cord":{area:"a3",section:"3.2.2",title:"What can you see in a slice across the spinal cord?",practice:"3.2.2",lines:["Identify grey matter, white matter, the central canal and the meninges."]},
+ "f170/3.3.1.male":{area:"a3",section:"3.3.1",title:"What does the male reproductive system look like from the side?",practice:"3.3.1",lines:["Name the parts in a side view and trace the route of sperm."]},
+ "f170/4.1.1.capsule":{area:"a4",section:"4.1.1",title:"What is the outermost layer of some bacteria?",practice:"4.1.1",lines:["Name the layers around a bacterial cell in order and describe the capsule."]},
+ "f171/3.1.antibodies":{area:"a3",title:"How do antibodies help to destroy pathogens?",practice:"a3",lines:["Explain neutralisation, opsonisation and complement activation."]},
+ "f171/4.1.goodpractice":{area:"a4",title:"How do you take a measurement correctly?",practice:"a4",lines:["Describe good practice for six measurements and explain how a mistake changes a result."]},
+ "f171/4.1.ranges":{area:"a4",title:"How do you compare a test result with the normal range?",practice:"a4",lines:["Compare results with a normal range and state the uncertainty of a reading."]},
+ "f171/1.3.1.hospital":{area:"a1",title:"How are infections in hospital found and prevented?",practice:"a1",lines:["Explain how a swab finds the cause of a wound infection, and give exact precautions."]},
+ "f171/2.1.plates":{area:"a2",title:"How do you test which antibiotic works best?",practice:"a2",lines:["Compare clear zones, explain the control disc and calculate an area."]},
+ "f171/2.1.casts":{area:"a2",title:"Plaster or fibreglass: which cast is better?",practice:"a2",lines:["Compare two types of cast and choose one for a patient."]},
+ "f171/2.2.nocure":{area:"a2",title:"Why can some diseases be managed but not cured?",practice:"a2",lines:["Explain why inherited, autoimmune and neurodegenerative diseases are managed."]},
+ "f171/2.2.lines":{area:"a2",title:"What does y = mx + c tell you about a patient?",practice:"a2",lines:["Use the slope and the intercept of a line to describe and predict a change."]},
+ "f171/4.2.1.averages":{area:"a4",title:"Which average should you use?",practice:"a4",lines:["Find the mean, the median and the mode, and choose the best one."]},
+ "f171/4.1.calculations":{area:"a4",title:"How do you calculate with patient data?",practice:"a4",lines:["Round to significant figures, and calculate a percentage change, a fraction and a ratio."]},
+ "f171/4.2.2.choosing":{area:"a4",title:"Which monitoring method suits the patient?",practice:"a4",lines:["Compare ways to monitor a patient and give reasons that fit the patient."]},
+ "f171/5.2.trials":{area:"a5",title:"What makes a clinical trial fair?",practice:"a5",lines:["Explain control groups, placebos and samples, and find weaknesses in a plan."]},
+ "f171/4.2.1.growth":{area:"a4",title:"What does a growth chart tell us about a child’s health?",practice:"4.2.1",lines:["Read percentile lines and explain what a fall across them could mean."]},
  "f171/2.1.diet":{area:"a2",title:"Why is a dietary programme introduced?",practice:"a2",lines:["Give reasons for introducing a dietary programme and say what it can and cannot do."]},
  "f171/2.2.therapies":{area:"a2",title:"What can exercise and cognitive therapy add to managing a disease?",practice:"a2",lines:["Say what exercise and cognitive therapy add to management, and why they do not cure."]},
  "f171/3.2.1.cancer":{area:"a3",title:"Why is cancer a topic in clinical immunology?",practice:"a3",lines:["Link a weaker immune response to cancer and say how clinical immunology tests help."]},
@@ -390,7 +425,7 @@ const focusedLessons={
  "f172/1.3.1.evolution":{area:"a1",section:"1.3.1",title:"How do gene variants and recombination feed evolution?",practice:"a1",lines:["Explain how new alleles and new combinations give variation for natural selection."]},
  "f172/1.3.2.nationaldata":{area:"a1",section:"1.3.2",title:"When can a class's measurements be compared with national figures?",practice:"a1",lines:["Say what limits a comparison between a group and national statistics."]},
  "f173/3.1.strips":{area:"a3",section:"3.1",title:"What do reagent test strips tell us, and how far can we trust them?",practice:"a3",lines:["Say what a strip measures, how it is read, its limits and what a result can point to."]},
- "f173/3.2.1.cations":{area:"a3",section:"3.2.1",title:"How do we test for metal ions (cations)?",practice:"a3",lines:["Choose and read hydroxide, ammonium and flame tests."]},
+ "f173/3.2.1.cations":{area:"a3",section:"3.2.1",title:"How can we identify positive ions (cations)?",practice:"a3",lines:["Choose and read hydroxide, ammonium and flame tests."]},
  "f173/3.2.1.anions":{area:"a3",section:"3.2.1",title:"How do we test for anions?",practice:"a3",lines:["Choose and read the tests for carbonate, halide, sulfate and nitrate ions."]},
  "f173/3.5.2.colorimetry":{area:"a3",section:"3.5.2",title:"How does a colorimeter find a concentration?",practice:"a3",lines:["Explain blanks, wavelength, serial dilution and calibration curves."]},
  "f173/3.2.2.instruments":{area:"a3",section:"3.2.2",title:"How can instruments identify and measure ions?",practice:"a3",lines:["Compare AAS, AES and ICP-MS."]},
@@ -416,13 +451,14 @@ const focusedLessons={
  "f174/3.3.3.saltwater":{area:"a3",section:"3.3.3",title:"Why must salt and water be kept in balance?",practice:"a3",lines:["Explain salt, water potential and changing needs."]},
  "f174/4.2.2.biomarkers":{area:"a4",section:"4.2.2",title:"What can biomarkers in blood, urine, saliva and tissue show?",practice:"a4",lines:["Compare biomarkers and samples."]},
  "f174/4.3.1.management":{area:"a4",section:"4.3.1",title:"How are nutritional disorders treated, and who helps?",practice:"a4",lines:["Match treatments and describe who supports the person."]},
+ "f175/3.2.images":{area:"a3",section:"3.2",title:"What can ultrasound and laparoscopy images show?",practice:"a3",lines:["Look for causes of infertility on ultrasound and laparoscopy images."]},
  "f175/3.3.preconception":{area:"a3",section:"3.3",title:"How can preconception care and fertility tests help?",practice:"a3",lines:["Describe preconception care and the main fertility tests."]},
  "f175/4.1.treatments":{area:"a4",section:"4.1",title:"Which treatment suits which cause of infertility?",practice:"a4",lines:["Match treatments to causes and describe regulation."]},
  "f173/4.2.skills":{area:"a1",section:"4.2",title:"What do hypothesis, variable, hazard and risk mean?",practice:"a1",lines:["Use the general terms of planning: hypotheses, variables, contamination, hazards and risks."]},
  "f173/4.3.recording":{area:"a1",section:"4.3",title:"How should data be recorded?",practice:"a1",lines:["Distinguish types of data and set out a results table."]},
  "f173/5.1.errors":{area:"a1",section:"5.1.2",title:"How are anomalies and errors recognised?",practice:"a1",lines:["Tell anomalies, measurement errors and systematic errors apart."]},
  "f173/2.1.count":{area:"a2",section:"2.1",title:"How many red blood cells are in a microlitre?",practice:"a2",lines:["Estimate red cell concentration from a known volume and dilution."]},
- "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"a5",lines:["Identify the purpose, the authority and the minimum information needed."]},
+ "f171/5.3":{area:"a5",section:"5.3",title:"When can patient information be shared?",practice:"5.3",lines:["Identify the purpose, the authority and the minimum information needed."]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
   "In a sliding hiatus hernia, the junction between the oesophagus and stomach and part of the upper stomach move above the diaphragm.",
   "This can weaken the barrier to reflux. Reflux can irritate the oesophagus and cause heartburn, but a hernia may cause no symptoms."
@@ -430,7 +466,7 @@ const focusedLessons={
  "f170/3.1.2.water":{area:"a3",section:"3.1.2",title:"What can blood measurements tell us about water balance?",practice:"3.1.2",lines:["Compare the effects of water loss on plasma concentration and arterial pressure."]},
  "f171/1.2.1.pkd":{area:"a1",title:"Polycystic kidney disease and filtration",practice:"1.2.1",lines:[
   "In autosomal dominant polycystic kidney disease, enlarging cysts can damage functioning kidney tissue.",
-  "Someone may pass urine while the kidneys become less able to clear wastes from the blood."
+  "As the kidneys filter less well, urea builds up in the blood."
  ]},
  "f170/3.2.1.trace":{area:"a3",section:"3.2.1",title:"How do you read a nerve impulse trace?",practice:"3.2.1",lines:["Follow the voltage at one point on an axon over time."]},
  "f174/1.1":{area:"a1",section:"1.1",title:"How do you draw glucose and an amino acid?",practice:"a1",lines:["Draw the units that form starch and proteins."]},
@@ -484,6 +520,7 @@ function practiceScope(unit,id){
  return point&&window.KeystoneHumanProgressions?.get(point)?point:null;
 }
 function topicPracticeScope(unit,id){
+ if(lessonFor(unit,id)?.reviseWith)return "lesson-"+id+"-revise";
  // Lessons marked practice:false use their own authored Revise set when one exists (catchup = lesson id, non-stretch).
  // These lessons' earlier mapped scopes did not open a Revise set, so they use their own lesson set.
  const ownRevise={"f171/1.3.1.bacteria":1,"f171/1.3.1.protozoa":1,"f171/1.3.1.worms":1};
@@ -491,6 +528,8 @@ function topicPracticeScope(unit,id){
   const own=(window.KeystoneHumanChallenges?.questions||[]).some(q=>q.unit===unit&&q.catchup===id&&q.level!=="stretch");
   return own?"lesson-"+id+"-revise":null;
  }
+ // An applied lesson (such as 4.1.ranges) with at least four Revise questions of its own opens those, not the set for the whole topic or section.
+ if(/^\d+(?:\.\d+)*\.[a-z]/.test(id)&&(window.KeystoneHumanChallenges?.questions||[]).filter(q=>q.unit===unit&&q.catchup===id&&q.level!=="stretch").length>=4)return "lesson-"+id+"-revise";
  return focusedLessons[unit+"/"+id]?.practice||lessonFor(unit,id)?.practice||({"f173/a3":"3.4","f177/a3":"2.6","f174/3.1.2":"a3","f174/4.3.3":"a4"})[unit+"/"+id]||id;
 }
 function buildLink(unit,id,origin){
@@ -519,14 +558,15 @@ function skillLinks(unit,id,lesson){
 function practiceLabel(unit,id,topic){
  var labels={"2.1":"Practise treatment decisions","2.3":"Practise prevention and early detection","3.2.1":"Practise immune dysfunction","3.2.2":"Practise vaccine types","4.2.1":"Practise interpreting screening results","4.2.2":"Practise monitoring and repeat measurements"};
  if(unit==="f170"&&id==="1.1.5.meiosis")return "Practise crossing over";
- return (unit==="f171"&&labels[id])||"Practise "+topic.toLowerCase();
+ return (unit==="f171"&&labels[id])||"Practise "+topic.replace(/\S+/g,function(w){return /[A-Z].*[A-Z]/.test(w)?w:w.toLowerCase();});
 }
-// Lessons that open the bacteria-and-antibiotics simulation: F170 4.1.3 and 4.1.4 (sampling, aseptic technique, bacterial growth) and F171 2.1 (treating disease).
-var simulationLessons={"f170/4.1.3":1,"f170/4.1.4":1,"f171/a2":1};
+// Lessons that open a simulation. Bacteria and antibiotics: F170 4.1.3 and 4.1.4 (sampling, aseptic technique, bacterial growth) and F171 2.1 (treating disease). F173 2.1 calibration opens the cheek cell page; F173 a3 opens the A-level chromatography (Rf) page. Cell fractionation: F170 1.1.2 and F173 3.4 (centrifugation).
+var BACTERIA_SIM="/human-biology/bacteria-antibiotics/",FRACTION_SIM="/teaching/simulations/cell-fractionation/?course=hb";
+var simulationLessons={"f170/4.1.3":BACTERIA_SIM,"f170/4.1.4":BACTERIA_SIM,"f171/a2":BACTERIA_SIM,"f170/1.1.2":FRACTION_SIM,"f173/3.4.centrifugation":FRACTION_SIM,"f173/2.1.calibration":"/human-biology/cheek-cells/","f173/a3":"/alevel/chromatography/"};
 function simulationLink(unit,id){
  if(!simulationLessons[unit+"/"+id])return "";
  var eye=window.KeystoneHumanChallenge&&window.KeystoneHumanChallenge.icon?window.KeystoneHumanChallenge.icon("eye"):"";
- return '<p class="hb-model-link"><a data-hb-simulation href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener">'+eye+'Open simulation<span class="sr-only"> (opens in a new tab)</span></a></p>';
+ return '<p class="hb-model-link"><a data-hb-simulation href="'+simulationLessons[unit+"/"+id]+'" target="_blank" rel="noopener">'+eye+'Open simulation<span class="sr-only"> (opens in a new tab)</span></a></p>';
 }
 // The unit overviews show the simulation under the last F170 bacteria lesson (4.1.4) and under F171 Area 2 (treating disease), so it can be found without opening a lesson first.
 function simulationRow(unit,id){
@@ -662,7 +702,24 @@ function areaLessonItems(unit,a){
   const num=unit==="f170"?(/<span class="num">([\s\S]*?)<\/span>/.exec(m[4])||[])[1]:"";
   items.push({unit,id:m[3],area:a.code,title:stripTags(strong?strong[1]:m[4]),num:num||"",sub:/hb-lesson-sub/.test(m[1])});
  }
- return items;
+ return placeAfter(unit==="f170"?items:inSpecOrder(items));
+}
+/* Outside F170 the list is built in several parts, so lessons are put in the order of the specification numbers. Without this, a topic page repeats
+   its headings (2.1, 2.3, 2.2, 2.1 …). The topic overview stays first, and lessons with the same number keep the order in which they are registered. */
+const lessonAfter={"1.3.1.hospital":"1.3.1.bacteria","1.1.4.linegraph":"1.1.4.surface"};
+function inSpecOrder(items){
+ const parts=id=>(/^\d+(?:\.\d+)*/.exec(id)||["0"])[0].split(".").map(Number);
+ const compare=(x,y)=>{const a=parts(x.id),b=parts(y.id);for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]??-1)-(b[i]??-1);if(d)return d;}return (/[a-z]/.test(x.id)&&/^\d/.test(x.id)?1:0)-(/[a-z]/.test(y.id)&&/^\d/.test(y.id)?1:0);};
+ return items.map((item,i)=>({item,i})).sort((x,y)=>compare(x.item,y.item)||x.i-y.i).map(x=>x.item);
+}
+/* A few lessons come straight after a named lesson of the same section. */
+function placeAfter(items){
+ const sorted=[...items];
+ for(const [id,after] of Object.entries(lessonAfter)){
+  const from=sorted.findIndex(x=>x.id===id),to=sorted.findIndex(x=>x.id===after);
+  if(from>=0&&to>=0&&from<to){const [moved]=sorted.splice(from,1);sorted.splice(to,0,moved);}
+ }
+ return sorted;
 }
 function lessonSequence(unit){
  const u=units.find(item=>item.id===unit);
@@ -722,6 +779,7 @@ function lessonExtras(unit,id){
  if(prac?.href)out.push({kind:"practical",label:"Required practical: "+(prac.name||"this lesson"),text:"Required practical",href:prac.href});
  if(lesson.exam?.href)out.push({kind:"exam",label:"Exam skill: "+(lesson.exam.name||"this lesson"),text:"Exam skill",href:lesson.exam.href});
  if((unit==="f170"&&id==="4.1.4")||(unit==="f171"&&id==="a2"))out.push({kind:"simulation",label:"Simulation: bacteria and antibiotics",text:"Simulation",href:"/human-biology/bacteria-antibiotics/",newTab:true});
+ if(simulationLessons[unit+"/"+id]===FRACTION_SIM)out.push({kind:"simulation",label:"Simulation: cell fractionation",text:"Simulation",href:FRACTION_SIM,newTab:true});
  (lessonFor(unit,id)?.skills||[]).map(k=>library?.get(k)).filter(Boolean).forEach(skill=>out.push({kind:"skill",label:"Maths skill: "+skill.name,text:skill.name,href:"#skills/"+skill.unit+"/"+skill.id}));
  const t=lessonRouteTargets(unit,id);
  if(t.challenge)out.push({kind:"challenge",label:"Challenge",text:"Challenge",href:"#"+t.challenge,tab:true});
@@ -744,8 +802,9 @@ function areaRows(unit,a,compact=false){
  if(!items.length)return "";
  const hasSpec=!!specTitles[unit],links=hubFinePointer();let current="",upNext="",group="",out="",open=false;
  const close=()=>{if(open){out+='</ul>';open=false;}};
+ let numbered="";
  items.forEach(item=>{
-  let label=item.num,title=item.title,sub=item.sub,head="";
+  let label=item.num,title=unit==="f172"&&item.id==="a1"?"Genes and chromosomes":item.title,sub=item.sub,head="";
   if(hasSpec){
    const r=rowLabel(unit,item);title=r.title;label=r.num;sub=!r.main;
    const section=(/^\d+(?:\.\d+)*/.exec(item.id)||[""])[0];
@@ -769,6 +828,10 @@ function areaRows(unit,a,compact=false){
   if(!open){out+='<ul class="hb-lesson-rows hub-rows">';open=true;}
   const done=isDone(unit,item.id),next=!done&&!upNext;if(next)upNext=item.id;
   const more=lessonExtras(unit,item.id);
+  // A smaller lesson under a numbered row has no button of its own: that row's Revise includes its questions,
+  // and the lesson keeps its Revise tab.
+  if(!sub)numbered=/^\d+(?:\.\d+)*$/.test(item.id)&&more.targets.revise?item.id:"";
+  const revise=numbered&&item.id.startsWith(numbered+".")?"":more.targets.revise;
   if(compact){
    const prefix=sub?'Lesson':label;
    const state=done?'Done':next?(items[0]===item?'Start here':'Up next'):'';
@@ -776,14 +839,14 @@ function areaRows(unit,a,compact=false){
     (prefix?'<small>'+esc(prefix)+'</small> ':'')+'<strong>'+esc(title)+'</strong>'+
     (state?' <span class="hb-topic-state">'+state+'</span>':'')+'</span><span aria-hidden="true">›</span></a>'+
     more.extras.map(x=>hubRowIcon(x,title,true)).join('')+
-    (more.targets.revise?'<a class="hub-row-revise" href="#'+esc(more.targets.revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+'</li>';
+    (revise?'<a class="hub-row-revise" href="#'+esc(revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+'</li>';
    return;
   }
   out+='<li class="hb-lesson-row hub-row'+(sub?' hb-lesson-row-sub':'')+(done?' is-done':'')+(next?' is-next':'')+'">'+
    '<div class="hub-row-head"><a class="hb-lesson-title hub-row-title" href="#catchup/'+unit+'/'+esc(item.id)+'">'+
    (label?'<span class="num">'+esc(label)+'</span> ':'')+'<strong>'+esc(title)+'</strong></a>'+
    (done?'<span class="hb-row-state hb-row-done"><span aria-hidden="true">✓</span> Done</span>':next?'<span class="hb-row-state hb-row-next">Up next</span>':'')+'</div>'+
-   (more.targets.revise?'<a class="hub-row-revise" href="#'+esc(more.targets.revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+
+   (revise?'<a class="hub-row-revise" href="#'+esc(revise)+'">Revise<span class="sr-only">: '+esc(title)+'</span></a>':'')+
    '<p class="hub-row-icons">'+more.extras.map(x=>hubRowIcon(x,title,links)).join("")+'</p></li>';
  });
  close();
@@ -859,7 +922,7 @@ const recapFigureMap = {
  "f170/4.1.1/2": [nutritionRecap("f170-mesosome-artefact", "A conceptual bacterial membrane is shown before and after a possible alteration during chemical fixation. A membrane infolding is a possible preparation artefact; the drawing is not an actual observation and not every preparation causes it.", "Compare the membrane outlines: chemical fixation can create an infolding that was historically called a mesosome. This is a schematic possibility, not proof that all infoldings or preparations are artefacts.", 365)],
  "f175/2.1/1": [["f175/2.1", "explainDiagrams", 1]],
  "f170/3.3.1/2": [["f170/3.3.1", "explainPhotos", 0]],
- "f170/3.3.1/1": [nutritionRecap("f170-sperm-route", "A simplified pathway shows sperm from a testis moving into the epididymis, then along the vas deferens towards the urethra. The seminal vesicle and prostate add fluid to the route. The drawing is not a body section or to scale.", "Follow the sperm route from testis to epididymis and vas deferens. The labelled accessory glands contribute fluid; the simplified layout does not show anatomical positions.", 400)],
+ "f170/3.3.1/1": [nutritionRecap("f170-male-side-view", "A simplified side view with the front of the body on the left. Labels name the vas deferens, bladder, seminal vesicle, prostate, epididymis, testis and urethra. The vas deferens runs from the epididymis up and over the bladder.", "Follow sperm from the testis into the epididymis, along the vas deferens and out through the urethra. The seminal vesicle and the prostate add fluid. Simplified side view, not to scale; only one testis is shown.", 280)],
  "f170/3.1.2/2": [nutritionRecap("f170-glucose-testing-context", "A fasting period precedes one blood sample, providing a more standardised starting condition. A wearable sensor measures glucose in fluid beneath the skin and provides a trend over time; sensor readings can lag behind blood glucose.", "Compare the single fasting blood sample with the sensor trend. Fasting standardises recent food intake; interstitial-fluid readings can differ from or lag behind blood glucose.", 393)],
  "f171/1.2.1.tissues/1": [["f171/1.2.1.tissues", "explainDiagrams", 1]],
  "f171/1.2.1.tissues/2": [["f171/1.2.1.tissues", "explainDiagrams", 2]],
@@ -902,8 +965,8 @@ const recapFigureMap = {
  "f170/2.1.3/2": [nutritionRecap("dexa-scan", "A simplified side view shows a person on a DXA table, an X-ray source underneath and a detector above. An X-ray beam with two energy peaks passes through tissue and bone; absorption is used to estimate bone mineral density.", "Follow the X-rays from source to detector. The beam has two energy peaks; their different absorption helps estimate bone mineral density.", 330)],
  "f170/2.1.3.cirrhosis/1": [["f170/2.1.3.cirrhosis", "explainDiagrams", 1]],
  "f170/1.2.1/2": [nutritionRecap("gut-wall-tissues", "A simplified cutaway of gut wall shows the epithelium at the lumen, underlying connective tissue and a nerve plexus between layers of smooth muscle.", "Locate each tissue in this simplified wall. The epithelium lines the lumen, connective tissue supports it, and nerves help coordinate smooth muscle.", 350)],
- "f170/2.1.2/1": [["f170/1.1.1.surfaces", "comparisonFigures", 3], nutritionRecap('f170-alveolar-area', 'A model compares one sphere with eight spheres, each half its radius. The eight smaller spheres have the same total volume but greater combined surface area. The spheres are mathematical models, not a drawing of the exact shape or surface area of real alveoli.', 'Compare the model spheres: eight at half the radius have the same combined volume and more surface area than the single larger sphere. Numerous alveoli provide a large exchange surface; real alveoli are not separate spheres.', 390), ["f174/a3", "teachingDiagram"], nutritionRecap('f170-colon-water', 'A schematic section of colon lining shows net water movement from intestinal contents across the epithelium, through tissue fluid and into blood. The small intestine also absorbs much water. The drawing is not to scale.', 'Follow net water movement from the colon lumen to blood. Much water is also absorbed in the small intestine; this section is simplified.', 335)],
- "f170/2.1.3/1": [nutritionRecap("artery-plaque-comparison", "Two schematic cross-sections have the same outer diameter; one has an artery-wall plaque projecting into and narrowing the lumen.", "Compare the open lumens. A plaque can narrow an artery and restrict blood supply; these sections are simplified models.", 290), ["f171/1.2.1", "explainDiagrams", 0]],
+ "f170/2.1.2/1": [["f170/1.1.1.surfaces", "comparisonFigures", 3], nutritionRecap('f170-alveolar-area', 'A model compares one sphere with eight spheres, each half its radius. The eight smaller spheres have the same total volume but greater combined surface area. The spheres are mathematical models, not a drawing of the exact shape or surface area of real alveoli.', 'Compare the model spheres: eight at half the radius have the same combined volume and more surface area than the single larger sphere. Numerous alveoli provide a large exchange surface; real alveoli are not separate spheres.', 390), ["f174/a3", "teachingDiagram"], nutritionRecap('f170-colon-water', 'A schematic section of colon lining shows net water movement from intestinal contents across the epithelium, through tissue fluid and into blood. The small intestine also absorbs much water. The drawing is not to scale.', 'Follow net water movement from the colon lumen to blood. Much water is also absorbed in the small intestine; this section is simplified.', 256)],
+ "f170/2.1.3/1": [nutritionRecap("artery-plaque-comparison", "Two schematic cross-sections have the same outer diameter; one has an artery-wall plaque projecting into and narrowing the lumen.", "Compare the open lumens. A plaque can narrow an artery and restrict blood supply; these sections are simplified models.", 230), ["f171/1.2.1", "explainDiagrams", 0]],
  "f170/1.2.1/1": [["f170/1.2.1", "explainDiagrams", 0]],
  "f170/1.1.5/1": [["f170/1.1.5.meiosis", "explainDiagrams", 0], ["f170/1.1.5.meiosis", "explainDiagrams", 1], ["f170/1.1.5.meiosis", "modelDiagrams", 2]],
  "f170/2.2.1/0": [["f170/2.1.3", "explainDiagrams", 0]],
@@ -926,9 +989,9 @@ const recapFigureMap = {
  "f170/1.2.3/2": [nutritionRecap("organoid-context", "A simplified organoid represents selected tissue features, while a body has interconnected systems. Models vary and do not reproduce the whole body.", "Compare selected tissue features with whole-body context. Some organoids include vascular or immune components, but no organoid reproduces the entire body's physiology.", 290)],
  "f170/3.2.2/2": [nutritionRecap("meninges-csf", "A schematic section shows skull, dura, arachnoid, a cerebrospinal-fluid-filled subarachnoid space, pia, and brain tissue containing a ventricle with cerebrospinal fluid.", "Locate the CSF-filled space around the brain and the ventricle within it. The layers are exaggerated for clarity.", 360)],
  "f170/3.2.2/0": [["f176/a1", "explanationDiagram"]],
- "f170/3.2.2/1": [nutritionRecap("f170-medulla-control", "A side-view schematic highlights the medulla in the lower brainstem above the spinal cord. Arrows connect it to heart-rate regulation and the muscles of breathing. The arrows indicate functions, not anatomical nerve routes; other brainstem regions also contribute.", "Locate the medulla, then follow its contribution to heart-rate regulation and breathing muscles. The pons and other circuits also influence breathing; arrows are functional, not nerve maps.", 350), nutritionRecap("hypothalamus-pituitary", "A simplified side view locates the hypothalamus within the brain and the pituitary below it, linked by a stalk. The hypothalamus helps regulate homeostasis and influences pituitary activity.", "Locate the hypothalamus and the pituitary below it. The hypothalamus helps regulate homeostasis and influences pituitary activity.", 300)],
+ "f170/3.2.2/1": [nutritionRecap("f170-medulla-control", "A side-view schematic highlights the medulla in the lower brainstem above the spinal cord. Arrows connect it to heart-rate regulation and the muscles of breathing. The arrows indicate functions, not anatomical nerve routes; other brainstem regions also contribute.", "Locate the medulla, then follow its contribution to heart-rate regulation and breathing muscles. The pons and other circuits also influence breathing; arrows are functional, not nerve maps.", 326), nutritionRecap("hypothalamus-pituitary", "A simplified side view locates the hypothalamus within the brain and the pituitary below it, linked by a stalk. The hypothalamus helps regulate homeostasis and influences pituitary activity.", "Locate the hypothalamus and the pituitary below it. The hypothalamus helps regulate homeostasis and influences pituitary activity.", 276)],
  "f170/1.2.2/2": [nutritionRecap("connective-tissue-comparison", "A compact-bone schematic shows concentric matrix around a central canal, with cells marked. A hyaline-cartilage schematic shows cells in spaces within extracellular matrix.", "Compare the selected examples: both contain cells within extracellular matrix; the matrix and arrangement differ. These drawings are not to scale.", 300), nutritionRecap("blood-components", "Red blood cells, a white blood cell and small platelets are shown suspended in plasma. The symbols are schematic and not to scale.", "Locate red cells, a white cell and platelets within the plasma. Colours and sizes are schematic.", 320)],
- "f170/1.2.2/0": [nutritionRecap("epithelia-comparison", "Three schematic epithelial layers: a thin squamous layer, ciliated cells with surface cilia, and cuboidal cells. An arrow indicates movement over the cilia.", "Compare the cell shapes. The thin layer supports exchange; cilia move surface material, while many cuboidal cells absorb or secrete.", 350)],
+ "f170/1.2.2/0": [nutritionRecap("epithelia-comparison", "Three types of epithelium. Thin, flat squamous cells, with a wavy arrow crossing them. Ciliated cells with an arrow moving material over their surface. Block-shaped cuboidal cells.", "Compare the cell shapes. The thin layer supports exchange; cilia move surface material, while many cuboidal cells absorb or secrete.", 340)],
  "f170/1.2.2/1": [nutritionRecap("muscle-tissue-comparison", "Three simplified muscle shapes: a long striated skeletal fibre, a branched striated cardiac cell, and a spindle-shaped smooth muscle cell without striations.", "Compare the striations and branching. The drawings show selected features, not size or an identification test.", 320)],
  "f170/1.1.3.evidence/1": [["f170/1.1.3.evidence", "explainDiagrams", 1]],
  "f170/1.1.3.evidence/2": [["f170/1.1.3.evidence", "explainDiagrams", 2]],
@@ -1144,7 +1207,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
   render('<div class="k-wrap k-catchup-concept" data-unit="'+esc(unit)+'">'+breadcrumb+'<h1>'+esc(topic)+'</h1>'+routes+holding+'</div>');
   return;
  }
- if(scope!==id&&!focus&&unit!=="f170")label=unit==="f173"?"Practise chromatogram interpretation":"Practise medicine safety surveillance";
+ if(scope!==id&&!focus&&unit!=="f170"&&!/^lesson-/.test(scope||""))label=unit==="f173"?"Practise chromatogram interpretation":"Practise medicine safety surveillance";
  var related=relatedLinks(unit,id,origin,practice,label,resume);
  var lesson=lessonFor(unit,id),teaching=window.KeystoneHumanTeaching;
  var learningContext=unit.toUpperCase()+" · Learn";

@@ -171,9 +171,30 @@
     return false;
   }
 
+  // A button is a box of its own, so a line can break between it and the full stop
+  // or comma after it. <word-keep> holds the two together.
+  function keepPunctuation(button, block) {
+    let node = button;
+    while (!node.nextSibling && node.parentElement !== block && node.parentElement?.matches("b,strong,em,i") &&
+        !node.parentElement.attributes.length) node = node.parentElement;
+    let next = node.nextSibling;
+    while (next?.nodeType === Node.TEXT_NODE && !next.data) next = next.nextSibling;
+    if (next?.nodeType !== Node.TEXT_NODE) return;
+    const tail = next.data.match(/^(?:[’']s)?[.,;:?!)\]”"]*/)[0];
+    if (!tail) return;
+    if (tail.length < next.length) next.splitText(tail.length);
+    const keep = document.createElement("word-keep");
+    keep.style.whiteSpace = "nowrap";
+    button.style.whiteSpace = "normal"; // a long term can still wrap inside itself
+    node.before(keep);
+    keep.append(node, next);
+  }
+
   function removeTrigger(button) {
-    const parent = button.parentNode;
+    const keep = button.closest("word-keep");
+    const parent = (keep || button).parentNode;
     button.replaceWith(...button.childNodes);
+    keep?.replaceWith(...keep.childNodes);
     parent.normalize();
   }
 
@@ -217,9 +238,9 @@
           parts.push({ previous: child, authored });
         } else if (child.nodeType === Node.ELEMENT_NODE) {
           const explicit = byId.get(child.dataset.contextVocabulary);
-          const allowed = child.matches("b,strong,em,i,span,mark,small,u") &&
+          const allowed = child.matches("b,strong,em,i,span,mark,small,u,word-keep") &&
             !child.matches(skipSelector) && !child.matches(proseSelector);
-          if (allowed && !child.attributes.length) {
+          if (allowed && (!child.attributes.length || child.localName === "word-keep")) {
             visit(child, authored);
           } else {
             split(authored);
@@ -256,10 +277,12 @@
     range.setStart(start.node, start.offset);
     range.setEnd(end.node, end.offset + 1);
     const contents = range.extractContents();
-    range.insertNode(makeTrigger(entry, contents, block));
+    const button = makeTrigger(entry, contents, block);
+    range.insertNode(button);
     for (const element of endpoints) {
       if (!element.attributes.length && !element.childElementCount && !element.textContent) element.remove();
     }
+    keepPunctuation(button, block);
   }
 
   function annotate(block, seen, context) {
@@ -357,34 +380,36 @@
     // Reviewed mappings only: never infer a meaning from the word alone.
     const mappings = {
       "ks3-independent-variable": ["SCI-0453", "ks3"], "ks3-diffusion": ["SCI-0253", "ks3"],
-      "ks3-enzyme": ["SCI-0323", "ks3"], "gcse-independent-variable": ["SCI-0453", "gcse"],
-      "gcse-diffusion": ["SCI-0253", "gcse"], "gcse-osmosis": ["SCI-0622", "gcse"],
+      "ks3-enzyme": ["SCI-1258", "ks3"], "gcse-independent-variable": ["SCI-1264", "gcse"],
+      "gcse-diffusion": ["SCI-0253", "gcse"], "gcse-osmosis": ["SCI-1177", "gcse"],
       "gcse-active-transport": ["SCI-0017", "gcse"], "gcse-concentration-gradient": ["SCI-0188", "gcse"],
       "gcse-enzyme": ["SCI-0323", "gcse"], "gcse-quadrat": ["SCI-0727", "gcse"],
       "aaq-diffusion": ["SCI-0253", "aaq"],
       "ks3-dependent-variable": ["SCI-0241", "ks3"], "ks3-control-variable": ["SCI-0214", "ks3"],
-      "ks3-cell-membrane": ["SCI-0137", "ks3"], "ks3-cytoplasm": ["SCI-0229", "ks3"],
+      "ks3-cell-membrane": ["SCI-0137", "ks3"], "ks3-cytoplasm": ["SCI-1253", "ks3"],
       "ks3-cell-wall": ["SCI-0138", "ks3"], "ks3-vacuole": ["SCI-0948", "ks3"],
       "ks3-atom": ["SCI-0068", "ks3"], "ks3-element": ["SCI-0308", "ks3"],
-      "ks3-compound": ["SCI-0185", "ks3"], "ks3-mixture": ["SCI-0550", "ks3"],
+      "ks3-compound": ["SCI-1256", "ks3"], "ks3-mixture": ["SCI-0550", "ks3"],
       "ks3-balanced-forces": ["SCI-0081", "ks3"], "ks3-resultant-force": ["SCI-0797", "ks3"],
       "ks3-pollination": ["SCI-0685", "ks3"], "ks3-chemical-reaction": ["SCI-0151", "ks3"],
       "ks3-nutrient": ["SCI-0604", "ks3"], "ks3-group": ["SCI-0412", "ks3"],
-      "gcse-dependent-variable": ["SCI-0241", "gcse"], "gcse-control-variable": ["SCI-0214", "gcse"],
-      "gcse-repeatable": ["SCI-0781", "gcse"],
+      "gcse-dependent-variable": ["SCI-0241", "gcse"], "gcse-control-variable": ["SCI-1181", "gcse"],
+      "gcse-repeatable": ["SCI-1231", "gcse"], "gcse-vector-gene": ["SCI-1156", "gcse"],
       "aaq-cell": ["SCI-0133", "aaq"], "aaq-tissue": ["SCI-0917", "aaq"],
       "aaq-homeostasis": ["SCI-0430", "aaq"], "aaq-antigen": ["SCI-0058", "aaq"],
-      "aaq-antibody": ["SCI-0057", "aaq"], "aaq-pathogen": ["SCI-0638", "aaq"],
-      "aaq-allele": ["SCI-0035", "aaq"], "aaq-genotype": ["SCI-0394", "aaq"],
+      "aaq-antibody": ["SCI-1179", "aaq"], "aaq-pathogen": ["SCI-1303", "aaq"],
+      "aaq-allele": ["SCI-1304", "aaq"], "aaq-genotype": ["SCI-0394", "aaq"],
       "aaq-phenotype": ["SCI-0666", "aaq"], "aaq-zygote": ["SCI-0989", "aaq"],
       "aaq-fertilisation": ["SCI-0356", "aaq"], "aaq-ovulation": ["SCI-0625", "aaq"],
-      "enzyme": ["SCI-0323", "alevel-biology"], "mitosis": ["SCI-0549", "alevel-biology"],
+      "enzyme": ["SCI-0323", "alevel-biology"], "mitosis": ["SCI-1311", "alevel-biology"],
+      "evolution": ["SCI-1165", "alevel-biology"], "meiosis": ["SCI-1166", "alevel-biology"],
       "diffusion": ["SCI-0253", "alevel-biology"], "osmosis": ["SCI-0622", "alevel-biology"],
-      "gene": ["SCI-1153", "alevel-biology"], "genotype": ["SCI-0394", "alevel-biology"],
-      "phenotype": ["SCI-0666", "alevel-biology"], "homeostasis": ["SCI-0430", "alevel-biology"]
+      "gene": ["SCI-1153", "alevel-biology"], "antigen": ["SCI-1155", "alevel-biology"], "genotype": ["SCI-1171", "alevel-biology"],
+      "phenotype": ["SCI-1172", "alevel-biology"], "homeostasis": ["SCI-1170", "alevel-biology"]
     };
     const card = (!policy || policy.completed) ? mappings[entry.id] : undefined;
-    panel.showDefinition({ ...entry, catchup, dictionaryCard: card }, { origin, excerpt });
+    // A labelled picture could give the answer away, so it waits until the question is answered.
+    panel.showDefinition({ ...entry, catchup, dictionaryCard: card, picture: !policy || Boolean(policy.completed) }, { origin, excerpt });
   }
 
   function open(entry, origin, block) {

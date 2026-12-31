@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 const {server,base}=await servePublic();
-const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
+const browser=readPracticeContent(await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined}));
 const errors=[];
 try {
  for(const width of [320,1280]){
@@ -21,9 +22,10 @@ try {
   await pilot.getByRole('link',{name:/Back: Explain the advantage/}).click();await pilot.getByRole('heading',{name:'Explain the advantage'}).waitFor();assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'review');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await page.screenshot({path:`/tmp/haemoglobin-challenge-${width}.png`,fullPage:true});
   await page.goto(base+'/alevel/independent-practice/haemoglobin-evidence/');
-  assert.deepEqual(await page.locator('table tbody tr').evaluateAll(rows=>rows.map(r=>Array.from(r.querySelectorAll('td'),x=>Number(x.textContent)))),[[95,98],[68,80],[42,57]]);
-  await page.getByRole('group').count();
-  await page.locator('summary[aria-label="Review answer 3"]').press('Enter');assert.match(await page.locator('details').filter({has:page.locator('summary[aria-label="Review answer 3"]')}).innerText(),/106.*82/s);
+  assert.deepEqual(await page.locator('table tbody tr').evaluateAll(rows=>rows.map(r=>Array.from(r.querySelectorAll('td'),x=>Number(x.textContent)))),[[95,98],[68,80],[42,57],[11,8],[8,5],[5,2]]);
+  const reviews=page.locator('details.answer');assert.equal(await reviews.count(),5);
+  await reviews.nth(3).locator('summary').press('Enter');assert.match(await reviews.nth(3).innerText(),/Water potential[\s\S]*not oxygen/);
+  await reviews.nth(0).locator('summary').press('Enter');assert.match(await reviews.nth(0).innerText(),/106 cm³/);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   await page.close();
  }

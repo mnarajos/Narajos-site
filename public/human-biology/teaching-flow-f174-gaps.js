@@ -113,7 +113,7 @@
       ], { review: [1], figures: [RECAP.iron] }),
       ask("anaemia", anaemia),
       { type: "set", id: "deficiency", heading: "Link a deficiency to its signs", reteachInput: "deficiency", qs: deficiency },
-      input("handling", "Intolerance, coeliac disease and allergy", [lesson.explain[1]], { review: [2], figures: [fig("f174-coeliac-villi", 340, "Healthy small intestine has tall villi with a large surface. In coeliac disease the villi are flattened, leaving a small surface.", "Schematic, not to scale: flattened villi absorb fewer nutrients.")], photos: () => [].concat(window.KeystoneCourseworkPhotos?.coeliac || []) }),
+      input("handling", "Intolerance, coeliac disease and allergy", [lesson.explain[1]], { review: [2], figures: [Object.assign(fig("f174-coeliac-villi", 530, "Two sections of small intestine lining. The healthy lining has tall, narrow villi. In coeliac disease the villi are short and wide, with many immune cells in the tissue.", "In coeliac disease the villi are short and wide, so there is less surface to absorb nutrients."), { width: 320 })], photos: () => [].concat(window.KeystoneCourseworkPhotos?.coeliac || []) }),
       { type: "set", id: "handling", heading: "Tell the conditions apart", reteachInput: "handling", qs: handling },
       input("excess", "Excess, PKU and dehydration", [lesson.explain[2]], { review: [3], figures: [RECAP.water, RECAP.body] }),
       ask("recap", recap, "Check the lesson"),
@@ -158,15 +158,15 @@
   add("f174/a3", mc => [
     input("villi", "Villi, blood and lymph", [
       "A villus is a projection of the small-intestine lining. Its surface is one cell thick. Microvilli on the exposed surface of the epithelial cells add still more area for absorption. Capillaries carry absorbed glucose and amino acids away in the blood.",
-      "Most dietary fat takes a different route. After digestion, cells in the intestinal lining package much of the absorbed fat into small lipid-rich particles. These enter a lacteal, the lymph vessel inside the villus. Lymph later returns them to the blood.",
+      "Fat takes a different route. Fats are digested to fatty acids and glycerol. These are absorbed into a lacteal, the lymph vessel in the centre of the villus. Lymph later carries the fat to the blood.",
       "Absorption moves nutrients across the intestinal lining into the body. Assimilation happens when cells incorporate or use absorbed nutrients. An amino acid entering the blood has been absorbed. Incorporating it into a new muscle protein is assimilation."
-    ], { figures: [fig("f174-villus-lacteal", 386, "One villus has an outer epithelial lining, a loop of blood capillaries and a central lacteal. Glucose and amino acids enter capillary blood. Particles carrying most dietary fat enter the lacteal.", "Trace the two transport routes. The microvilli are enlarged. Wavy arrows show the route taken by lipid-rich particles.")] }),
-    ask("x-lacteal", mc("x-lacteal", "Link", "Which vessel first carries particles containing most of the fat absorbed after a meal?", 3,
+    ], { figures: [Object.assign(fig("f174-villus-lacteal", 366, "One villus has an outer epithelium covered in microvilli, a lacteal in the centre and a blood capillary running round it. Wavy arrows labelled glucose and amino acids start outside the villus and end in the capillary. Wavy arrows labelled fatty acids and glycerol start outside the villus and end in the lacteal.", "Trace the two routes. Glucose and amino acids pass into the capillary. Fatty acids and glycerol pass into the lacteal. The microvilli are drawn larger than they are."), { width: 408 })] }),
+    ask("x-lacteal", mc("x-lacteal", "Link", "Which vessel in a villus do fatty acids and glycerol pass into?", 3,
       "The lacteal, a lymph vessel in the villus.",
-      [["The capillaries, with glucose and amino acids.", "Glucose and amino acids enter the capillaries. Most absorbed fat travels first in lymph."],
-       ["The hepatic portal vein directly from the stomach.", "The particles leave the lining of the small intestine and first enter lymph."],
+      [["The capillaries, with glucose and amino acids.", "Glucose and amino acids enter the capillaries. Fatty acids and glycerol enter the lacteal."],
+       ["The hepatic portal vein directly from the stomach.", "Fatty acids and glycerol are absorbed in the small intestine and first enter lymph."],
        ["The large intestine, which absorbs most fats.", "The large intestine is an organ. The question asks for a vessel inside a villus."]],
-      "Lipid-rich particles leave intestinal epithelial cells and enter the lacteal. They travel in lymph before reaching the bloodstream.",
+      "Fatty acids and glycerol pass into the lacteal. They travel in lymph before reaching the bloodstream.",
       ["Which vessel in a villus carries lymph?"], "Read the paragraph on villi.")),
     ask("absorb-or-use", window.KeystoneHumanTeaching.written(
       "After a meal, glucose from the intestine appears in the blood. Later, liver cells incorporate some of that glucose into glycogen. Identify where absorption ends in this example and explain which observation demonstrates assimilation.",

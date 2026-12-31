@@ -5,11 +5,13 @@ import { servePublic } from './browser-test-site.mjs';
 
 // Independent one-based positions in the 9a33b8a audit. The UI uses prompt and tier.
 const approved = {
-  'ruler-drop': { nervous: [8, 15] },
-  'reflex-response': { nervous: [2, 4, 5, 6, 7, 9, 10, 11], homeo: [5], traps: [1, 5, 11] },
-  'glucose-control': { glucose: [1, 2, 5, 8, 9, 10, 11], traps: [3, 6, 9, 10, 2, 12] },
-  'reproductive-hormones': { repro: [1, 3, 5], endocrine: [1, 5], contra: [3, 5], fertility: [1], traps: [7] }
+  'reflex-response': {},
+  'glucose-control': {},
+  'reproductive-hormones': {}
 };
+// Every B5 lesson has its own written Learn lesson, so no question in them is
+// matched to a shared lesson. The shared lesson still links to their question sets at its end.
+const endLinksOnly = { 'reproductive-hormones': ['endocrine', 'contra', 'fertility', 'repro'], 'reflex-response': ['homeo', 'nervous'], 'glucose-control': ['glucose'] };
 const { server, base } = await servePublic();
 let browser;
 try {
@@ -32,7 +34,7 @@ try {
   const dialog = page.locator('#gcse-learn-dialog');
   const learn = page.locator('#question-learn');
   await page.goto(base + '/gcse/#topic-b5');
-  const actual = await state(`DATA.b5.concepts.flatMap(c => c.qs.flatMap((q,i) => {
+  const actual = await state(`DATA.b5.concepts.filter(c => c.id !== 'traps').flatMap(c => c.qs.flatMap((q,i) => {
     const pair = questionLearnPair("b5", c.id, q, q);
     return pair ? [[pair.id, c.id, i + 1, pair.focus || ""]] : [];
   }))`);
@@ -40,7 +42,7 @@ try {
   for (const [topic, sets] of Object.entries(approved)) {
     for (const [set, positions] of Object.entries(sets)) {
       for (const i of positions) {
-        const higher = (set === 'glucose' && i >= 10) || (set === 'traps' && [2,12].includes(i)) || set === 'fertility';
+        const higher = set === 'traps' && [2,12].includes(i);
         expected.push([topic, set, i, higher ? 'higher' : '']);
       }
     }
@@ -58,7 +60,7 @@ try {
     await page.goto(revise.href);
     await page.locator(".school-b1-routes").waitFor();
     const destinations = await page.locator('.school-b1-routes a').evaluateAll(links => links.map(a => a.getAttribute('href')));
-    assert.deepEqual(destinations.sort(), Object.keys(sets).filter(set=>set!=='traps').map(set => '/gcse/#lesson-b5-' + set).sort());
+    assert.deepEqual(destinations.sort(), [...Object.keys(sets).filter(set=>set!=='traps'), ...(endLinksOnly[id] || [])].map(set => '/gcse/#lesson-b5-' + set).sort());
   }
 
   const prompt = 'Required practical: some catchers watch the dropper’s hand and guess when the ruler will fall. How can this be improved?';
@@ -68,18 +70,9 @@ try {
     await page.locator('#gear > summary').press('Enter');
     await page.getByRole('radio',{name:chosenTier==='F'?'Foundation only':'Higher',exact:true}).check();
     await page.keyboard.press('Escape');
-    await page.goto(base + '/gcse/#lesson-b5-repro');
-    await reach(5);
-    assert.equal(await learn.getAttribute('aria-label'), 'Reteach: Hormones and the menstrual cycle');
     const activate = (control, key = 'Enter') => mode === 'touch' ? control.tap() : control.press(key);
-    await page.goto(base + '/gcse/#topic-b5');
-    await activate(page.getByRole('link', {name:/(^|\. )Learn: Reaction time$/}));
-    await page.getByRole('heading', {name: 'Reaction time', exact: true}).waitFor();
-    await activate(page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Revise: The nervous system and reflexes', exact: true}));
-    await page.waitForURL('**/gcse/#lesson-b5-nervous');
-    await reach(8);
-    assert.equal(await page.getByRole('button', {name: /^Reteach:/}).count(), 1);
-    assert.equal(await learn.getAttribute('aria-label'), 'Reteach: Reaction time');
+    const lessonLearn = page.locator('#lesson-learn');
+    await page.goto(base + '/gcse/#lesson-b5-nervous');
     await reach(15);
     const legend = page.locator('#qf legend');
     assert((await legend.innerText()).includes(prompt));
@@ -91,8 +84,8 @@ try {
     await activate(second, 'Space');
     const mark = page.locator('#p1 .right .mark');
     assert.equal(await mark.innerText(), '✓ Your answer');
-    await activate(learn);
-    await frame.getByRole('heading', {name: 'Reaction time', exact: true}).waitFor();
+    await activate(lessonLearn);
+    await frame.getByRole('heading', {name: 'The nervous system and reflexes', exact: true}).waitFor();
     await activate(close);
     await dialog.waitFor({state: 'detached'});
     assert.equal(await legend.innerText(), before);
@@ -100,7 +93,7 @@ try {
     assert(await first.isChecked() && await second.isChecked());
     assert.equal(await mark.innerText(), '✓ Your answer');
     assert(await second.isEnabled());
-    assert(await learn.evaluate(el => el === document.activeElement));
+    assert(await lessonLearn.evaluate(el => el === document.activeElement));
   }
   await page.goto(base + '/gcse/#lesson-b5-glucose');
   await reach(10);
@@ -111,32 +104,31 @@ try {
   await page.locator('#act').press('Enter');
   const feedback = await page.locator('#fb').innerText();
   assert(feedback.trim());
-  await learn.press('Enter');
-  await frame.getByText(/The pancreas releases glucagon\. Liver cells/).waitFor({state:'visible'});
-  const higherSummary = frame.getByText('Higher Tier', {exact: true});
-  async function assertHigherInView() {
-    assert(await higherSummary.evaluate(el => {
-      const {top, bottom} = el.getBoundingClientRect();
-      return el.parentElement.open && bottom > 0 && top < innerHeight;
-    }), 'The open Higher explanation is in the lesson viewport');
-  }
-  await assertHigherInView();
+  await page.locator('#lesson-learn').press('Enter');
+  await frame.getByRole('heading', {name: 'Control of blood glucose', exact: true}).waitFor();
+  await frame.getByRole('heading', {name: 'Higher tier: glucagon', exact: true}).waitFor();
   await close.press('Enter');
   await dialog.waitFor({state:'detached'});
   assert.equal(await page.locator('#qf legend').innerText(), higherPrompt);
   assert.equal(await state('L.tier'), 'FH');
   assert(await selected.isChecked());
   assert.equal(await page.locator('#fb').innerText(), feedback);
-  await page.goto(base + '/gcse/#lesson-b5-fertility');
-  await reach(1);
-  await learn.press('Enter');
-  await frame.getByText(/In fertility treatment, FSH and LH can be used/).waitFor();
-  await assertHigherInView();
-  await close.press('Enter');
-  await dialog.waitFor({state: 'detached'});
-  await reach(2);
-  assert.match(await page.locator('#qf legend').innerText(), /Put the stages of IVF in order/);
-  assert.equal(await learn.count(), 0);
+  // Lessons with their own Learn page: the topic row, the Learn tab and Reteach all open that page.
+  for (const [set, title] of [['contra', 'Contraception'], ['fertility', 'Treating infertility'], ['nervous', 'The nervous system and reflexes'], ['glucose', 'Control of blood glucose'], ['repro', 'Hormones in human reproduction']]) {
+    await page.goto(base + '/gcse/#topic-b5');
+    const row = page.locator(`[data-lesson="b5-${set}"] a.hub-row-title`);
+    assert.match(await row.getAttribute('href'), new RegExp('generic=1&topic=b5-' + set + '&'));
+    await page.goto(base + '/gcse/#lesson-b5-' + set);
+    await reach(1);
+    assert.equal(await learn.count(), 0, set + ': no question is matched to a shared lesson');
+    const lessonLearn = page.locator('#lesson-learn');
+    assert.equal(await lessonLearn.getAttribute('aria-label'), 'Reteach: ' + title);
+    await lessonLearn.press('Enter');
+    await frame.getByRole('heading', {name: title, exact: true}).waitFor();
+    if (set === 'contra' || set === 'fertility') await frame.getByRole('heading', {name: 'An ethical issue', exact: true}).waitFor();
+    await close.press('Enter');
+    await dialog.waitFor({state: 'detached'});
+  }
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

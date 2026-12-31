@@ -44,6 +44,15 @@ function files(root) {
   });
 }
 
+// Until 22 December 2026 the browser workflow started only when one of these paths changed, and a
+// separate gate passed at once for anything else. The workflow now starts on every pull request, so
+// that its own gate job can report without a second job waiting for it; a pull request that touches
+// none of these paths is skipped exactly as it was before.
+export function coveredByBrowserTests(changes) {
+  const covered=path=>/^(?:public|scripts)\//.test(path||'')||path==='.github/workflows/browser-smoke.yml';
+  return changes.some(change=>covered(change.path)||covered(change.oldPath));
+}
+
 export function classifyChanges(changes,root=process.cwd()) {
   const full=reason=>({browserRequired:true,scope:'full',reason});
   if(!changes.length)return full('No complete change list; keep full coverage.');
@@ -86,7 +95,11 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
     const range=mergeDiffRange(event.pull_request,sha,parents);
     if(range){
       const raw=execFileSync('git',['diff','--name-status','-z','--find-renames',...range],{encoding:'utf8',maxBuffer:16*1024*1024});
-      result=classifyChanges(parseChanges(raw));
+      const changes=parseChanges(raw);
+      result=classifyChanges(changes);
+      // An empty list is not proof of anything, so it keeps full coverage.
+      if(result.browserRequired&&changes.length&&!coveredByBrowserTests(changes))
+        result={browserRequired:false,scope:'not-covered',reason:'No file under public/ or scripts/ changed, and not the browser workflow itself.'};
     }else result={browserRequired:true,scope:'full',reason:'The checkout is not the expected PR merge; retain full coverage.'};
   }
   console.log(JSON.stringify(result));

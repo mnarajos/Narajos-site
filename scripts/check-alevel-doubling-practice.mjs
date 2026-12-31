@@ -19,7 +19,7 @@ try {
       await route.fulfill({response,body});
     });
     await page.addInitScript(()=>{window.name='kstest';});
-    await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});
+    await page.goto(base+'/alevel/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ALevelStart?.stage===3);
     for(const kind of ['bacteria','pcr']) for(const level of [1,2]) for(const [edge,n,answer] of [[0,4,16],[.999,10,1024]]) {
       const q=await page.evaluate(([k,e,l])=>window.__auditShow(k,e,l),[kind,edge,level]);
       assert.ok(q.q.includes(`after ${n} `));

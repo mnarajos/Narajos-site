@@ -7,8 +7,8 @@
 (function () {
  'use strict';
  const lesson=window.KeystoneHumanLessons?.['f171/2.3'];if(!lesson)return;
- const activity={src:'/human-biology/f171-risk-prevention.svg',width:280,height:275,compact:true,
-  alt:'A schematic person walks along a path. Regular activity can reduce the risk of some diseases, but does not guarantee that a person remains disease-free.',
+ const activity={src:'/human-biology/f171-risk-prevention.svg',width:280,height:292,compact:true,
+  alt:'A flow chart: regular physical activity improves blood pressure and the response to insulin, lowering the risk of heart disease and type 2 diabetes.',
   caption:'The example targets risk before disease develops. Physical activity can reduce the risk of some conditions; it does not guarantee prevention.'};
  const sequence={src:'/human-biology/f171-screen-diagnose-monitor.svg',width:280,height:390,compact:true,assessmentSensitive:true,
   alt:'A schematic sequence shows a screen flagging a possible condition, a further assessment investigating whether it is present, and, if confirmed, repeat observations tracking change. A positive screen is not a diagnosis. The small graph is symbolic, not measured data.',

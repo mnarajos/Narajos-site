@@ -55,7 +55,7 @@ try {
  await page.reload();
  assert((await page.evaluate(()=>window.__mc.runs())).some(r=>r.s.ev==='A3'));
  await page.locator('#nav [data-area="revise"]').click();
- await page.getByText('The I-band',{exact:true}).click();
+ await page.locator('.otext').getByText('The I-band',{exact:true}).click();
  await page.locator('#tasks [data-act="check"]').click();
  assert.match(await page.locator('#tasks').innerText(),/Spot on!/);
  await page.reload();

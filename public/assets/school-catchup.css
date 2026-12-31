@@ -130,6 +130,9 @@
 .ks3-particle-models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; align-items: start; }
 .ks3-particle-models-single { grid-template-columns: minmax(0, 22rem); }
 .ks3-particle-note { grid-column: 1 / -1; margin: 0; }
+.ks3-particle-models figure { position: relative; }
+/* Pause and Play sit on the corner of the drawing, small but still a full touch target. */
+.ks3-particle-control { position: absolute; top: .4rem; right: .4rem; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--skin-accent, #175e59); border-radius: 50%; background: var(--skin-panel, #fff); color: var(--skin-accent, #175e59); cursor: pointer; }
 .catchup-picture {
   margin: 0; display: grid; align-content: start; min-width: 0; width: 100%;
   background: #f4f9f8; border: 1px solid #bdcfce; border-radius: .55rem; overflow: hidden;
@@ -142,12 +145,15 @@
 .catchup-picture figcaption small { font-size: .825rem; line-height: 1.45; }
 .catchup-picture .own-work-credit { color: inherit; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .2em; }
 .catchup-drawing { display: grid; align-items: center; justify-items: center; min-width: 0; }
-.catchup-drawing svg { display: block; width: min(100%, 25rem); height: auto; padding: .25rem; }
+.catchup-drawing :is(svg, img) { display: block; width: min(100%, 25rem); height: auto; padding: .25rem; }
 .catchup-picture img.catchup-photo { display: block; width: 100%; max-width: none; height: auto; border-radius: 0; background: #fff; }
 .catchup-picture img.catchup-photo[src$="/copper-deposit.webp"] { max-width: 640px; margin-inline: auto; }
 .catchup-picture img.catchup-photo[src$="/molten-salt.webp"] { max-width: 400px; margin-inline: auto; }
 .catchup-picture img.catchup-photo[src$="/potassium-water.webp"] { max-width: 400px; margin-inline: auto; }
 .catchup-picture img.catchup-photo[src$="/blood-film-neutrophil.webp"] { max-width: 300px; margin-inline: auto; }
+/* KS3: a photo of the real thing follows a drawing, so keep a gap between the two. */
+.catchup-picture.ks3-real-photo { margin-top: 1rem; }
+.ks3-real-photo img.catchup-photo[src$="/magnesium-in-hydrochloric-acid.webp"] { max-width: 240px; margin-inline: auto; }
 .catchup-picture img.catchup-photo-tile { aspect-ratio: 4 / 3; object-fit: contain; }
 @media (max-width: 40rem) {
   .ks3-food-comparison .catchup-picture { display: flex; align-items: center; }
@@ -455,3 +461,57 @@ label.self-review-point{display:flex;gap:.7rem;align-items:flex-start;min-height
 .ks3-lesson .school-guided-prompt { margin-block: 1rem .75rem; }
 .ks3-lesson .school-take-home { margin-block: 2.25rem 1.5rem; }
 .ks3-lesson .school-completion { margin-block-start: 2.25rem; }
+/* Worked examples keep each line of working on its own line. */
+.school-step-notes p { white-space: pre-line; }
+
+/* Equations (gcse-equations.js): one quantity on each line, and each quantity keeps one colour. The name and the symbol are
+   always written too, so the colour is never the only clue. */
+.equation-card { margin: .9rem 0; padding: .85rem 1rem; border: 1px solid var(--line, #e3e4e2); border-radius: 12px; background: #fff; }
+.ks3-lesson .equation-card p { margin: 0; }
+.eq-rows { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); row-gap: .55rem; line-height: 1.45; }
+.eq-next { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); }
+.eq-block { display: grid; row-gap: .55rem; }
+.eq-middle { align-self: center; }
+.eq-fraction { display: flex; align-items: center; gap: .6rem; margin-top: .4rem; }
+.eq-stack { display: grid; min-width: 0; text-align: center; }
+.eq-top { padding: 0 .4rem .5rem; border-bottom: 2px solid #24323e; }
+.eq-bottom { padding: .5rem .4rem 0; }
+.eq-top .eq-block { justify-content: center; }
+.eq-top .eq-next { text-align: left; }
+.eq-percent { flex: none; font-weight: 650; }
+.eq-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.eq-sign { font-weight: 650; }
+.eq-unit { display: block; color: var(--muted, #586677); font-size: .92em; }
+.eq-0, .eq-number { color: #24323e; }
+.eq-1, .eq-1 * { color: #1d5fa8; }
+.eq-2, .eq-2 * { color: #a84a13; }
+.eq-3, .eq-3 * { color: #8a2a78; }
+.eq-4, .eq-4 * { color: #146c69; }
+.eq-name, .eq-symbol, .eq-value { font-weight: 650; }
+.ks3-lesson .equation-card .eq-label { margin-top: .85rem; padding-top: .75rem; border-top: 1px solid var(--line, #e3e4e2); }
+.ks3-lesson .equation-card .eq-line { font-size: 1.25em; white-space: nowrap; }
+.ks3-lesson .equation-card .eq-line-words { font-size: 1em; white-space: normal; }
+.ks3-lesson .equation-card .eq-note { margin-top: .35rem; white-space: normal; }
+.eq-whole { white-space: nowrap; }
+.eq-working { display: block; margin-block: .2em; }
+.eq-working .frac > span, .eq-line .frac > span { align-self: stretch; padding-inline: .7em; }
+
+/* One reading column on larger screens (owner, 27 December 2026): the same page width as A-level lessons,
+   with text, answer choices and buttons sharing its edges. */
+@media (min-width: 541px) {
+  main.practice-page.wrap:has(.ks3-lesson) { width: min(100% - 16px, 782px); }
+  .practice-page .ks3-lesson :is(p, .ks3-choices li) { max-width: none; }
+}
+
+/* KS3 Revise: type a number, or tap steps in order. */
+.ks3-typed-task { border: 0; padding: 0; margin: .6rem 0; min-width: 0; }
+.ks3-number-row { display: flex; align-items: center; gap: .5rem; margin-top: .35rem; }
+.ks3-number-row input { width: 8rem; min-height: 44px; padding: .4rem .6rem; font: inherit; color: inherit; background: var(--narajos-choice-fill,#eff5f4); border: 1px solid var(--narajos-choice-line,#78938f); border-radius: .5rem; }
+.ks3-typed-task p { margin: 0 0 .5rem; }
+.ks3-order-list { margin: 0 0 .8rem; padding-left: 1.6rem; display: grid; gap: .45rem; }
+.ks3-order-bank { display: grid; gap: .45rem; }
+.ks3-typed-task button { width: 100%; min-height: 44px; padding: .5rem .75rem; text-align: left; font: inherit; color: inherit; background: var(--narajos-choice-fill,#eff5f4); border: 1px solid var(--narajos-choice-line,#78938f); border-radius: .5rem; cursor: pointer; }
+.ks3-order-list button { background: var(--narajos-choice-selected,#dceeea); }
+.ks3-typed-task button:disabled { cursor: default; opacity: 1; }
+.school-check-inline > img { display: block; max-width: 100%; height: auto; margin-block: .45rem; }
+.school-check-inline > img[src*="/ks3-diagrams/particles/"] { width: min(100%, 13rem); }

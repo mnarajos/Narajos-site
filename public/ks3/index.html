@@ -30,6 +30,8 @@
  <link rel="stylesheet" href="/assets/science-practice.css">
 
  <link rel="stylesheet" href="/assets/topic-finder.css">
+ <link rel="stylesheet" href="/assets/course-front.css">
+ <script defer src="/assets/course-front.js"></script>
  <script defer src="/assets/topic-finder.js"></script>
  <script type="module" src="/assets/ks3-catalogue.js"></script>
  <script defer src="/assets/site-nav.js"></script>
@@ -45,14 +47,13 @@
 <body class="course-ks3" data-skin-learn data-skin-dark>
  <a class="skip" href="#main">Skip to main content</a>
  <header class="topbar"><div class="wrap topbar-inner">
-  <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
+  <div class="narajos-header-start"><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a><a class="narajos-course" href="/ks3/" aria-current="page">KS3 Science</a></div>
  </div></header>
  <main id="main" class="wrap practice-page">
-  <div class="page-hero">
-
-   <h1>KS3 Science</h1>
-   <p class="lead">Find the science you have studied.</p>
-
+  <div class="page-hero cf-front">
+   <p class="cf-greet" data-cf-greet hidden></p>
+   <h1 class="cf-title" data-cf-title>What are we learning today?</h1>
+   <p class="cf-sub">KS3 Science. Find the science you have studied.</p>
   </div>
   <section class="ks3-year-menu" aria-labelledby="year-heading">
    <h2 id="year-heading">Choose your year</h2>

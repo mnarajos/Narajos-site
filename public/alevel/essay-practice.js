@@ -101,4 +101,57 @@
       reviewNote: "For a full 25-mark essay on this title, choose at least four distinct topic areas that each let you explain a movement within a cell. Check that every developed example answers the whole title before inviting teacher feedback.",
     },
   ],
+  /* Model essays: original titles. Each just meets AQA’s conditions for 24: four areas, importance in each, one paragraph beyond the specification. */
+  essays: [
+    {
+      "title": "The importance of gradients in organisms",
+      "parts": [
+        [
+          "Area 1: digestion and absorption",
+          "In the ileum, sodium–potassium pumps use ATP to move sodium ions out of epithelial cells into the blood. This keeps the sodium ion concentration inside the cells lower than in the lumen. Sodium ions diffuse into a cell through a co-transport protein, down their concentration gradient, and carry glucose in with them, even against the glucose concentration gradient. Glucose then leaves the cell for the blood by facilitated diffusion. The sodium ion gradient is important because glucose can still be absorbed when its concentration in the lumen is low. Less glucose is lost in faeces, and more reaches cells to be used in respiration."
+        ],
+        [
+          "Area 2: gas exchange",
+          "In the gills of a fish, water flows over the lamellae in the opposite direction to the blood inside them. This countercurrent flow means that blood always meets water with a higher concentration of oxygen. A diffusion gradient is therefore maintained along the whole length of each lamella, and oxygen keeps diffusing into the blood. If both flowed in the same direction, the two concentrations would become equal part of the way along and net diffusion would stop. The gradient is important because water holds little oxygen. It allows the fish to absorb enough oxygen for the aerobic respiration that powers swimming."
+        ],
+        [
+          "Area 3: respiration",
+          "In a mitochondrion, reduced NAD and reduced FAD are oxidised and pass electrons along carriers in the inner membrane. Energy released by this electron transfer is used to move protons from the matrix into the intermembrane space. The protons diffuse back down their gradient through ATP synthase, which joins ADP and inorganic phosphate to make ATP. Oxygen accepts the electrons and protons at the end, forming water. This proton gradient is important because it produces far more ATP per glucose molecule than glycolysis alone. Cells with a high demand, such as muscle fibres, can then keep contracting without relying on anaerobic respiration and building up lactate."
+        ],
+        [
+          "Area 4: nerve impulses",
+          "At rest, a neurone’s sodium–potassium pumps move three sodium ions out for every two potassium ions in, and potassium ions diffuse back out more easily than sodium ions diffuse in. The inside of the axon is therefore negative compared with the outside. When a stimulus is large enough, voltage-gated sodium ion channels open and sodium ions diffuse rapidly in, depolarising the membrane. Local currents depolarise the next region, so the impulse travels along the axon. The gradients are important because they are set up before the stimulus arrives. Sodium ions can move at once when channels open, so a hand can be withdrawn from a hot object quickly, limiting damage to tissue."
+        ],
+        [
+          "Beyond the specification: cholera",
+          "The cholera bacterium releases a toxin that enters intestinal epithelial cells and raises the concentration of a signalling molecule, cyclic AMP. This keeps a chloride channel protein, called CFTR, open. Chloride ions move into the lumen, and sodium ions follow them. The water potential of the lumen falls, so water moves out of the cells and tissues by osmosis, causing severe diarrhoea and dehydration. Oral rehydration solution contains both glucose and sodium ions. The toxin does not stop their co-transport, so both are still absorbed. This lowers the water potential inside the epithelial cells and water follows by osmosis. This shows that restoring a gradient in the right direction can save a person’s life."
+        ]
+      ]
+    },
+    {
+      "title": "The importance of proteins in organisms",
+      "parts": [
+        [
+          "Area 1: transport of oxygen",
+          "Haemoglobin is a protein with four polypeptide chains, each with a haem group that binds oxygen. When the first oxygen binds, the shape of the molecule changes, making it easier for more oxygen to bind. In respiring tissues, the higher concentration of carbon dioxide lowers the pH and changes the shape of haemoglobin, so its affinity for oxygen falls and more oxygen is released. This is important because the tissues that are respiring fastest receive the most oxygen. During exercise, muscle fibres can continue aerobic respiration and make the ATP needed for contraction."
+        ],
+        [
+          "Area 2: control of blood glucose",
+          "When blood glucose concentration rises, beta cells in the pancreas release insulin, a protein hormone. Insulin binds to specific receptor proteins on liver and muscle cells. This leads to more glucose carrier proteins being added to the cell-surface membrane and activates enzymes that convert glucose to glycogen. Glucose moves into the cells faster by facilitated diffusion. The importance of this response is that blood glucose falls back towards its normal value. If it stayed high, the water potential of the blood would be lower, and water would leave cells by osmosis, disrupting their function."
+        ],
+        [
+          "Area 3: immunity",
+          "When a pathogen enters the body, B lymphocytes with a complementary receptor are selected and divide to form plasma cells, which secrete antibodies. Each antibody is a protein with two binding sites that fit one antigen. Antibodies can bind two pathogens at once and clump them together, so phagocytes can engulf many at the same time. This response is important because the pathogens are destroyed before they can damage many more cells. Memory cells remain, so a second infection by the same antigen produces antibodies faster and in greater amounts, often before symptoms appear."
+        ],
+        [
+          "Area 4: control of transcription",
+          "Some cells respond to a signal by changing which proteins they make. Oestrogen is lipid soluble, so it diffuses into a target cell and binds to a receptor on a transcription factor. This changes the shape of the transcription factor, a protein, allowing it to enter the nucleus and bind to DNA, where it stimulates transcription of particular genes. This is important because only cells with the receptor respond, and they make new proteins when the signal arrives. In the uterus lining, this allows cells to divide and the lining to thicken in preparation for an embryo."
+        ],
+        [
+          "Beyond the specification: botulinum toxin",
+          "At a neuromuscular junction, vesicles of acetylcholine must fuse with the presynaptic membrane. This needs a set of proteins called SNAREs, which pull the vesicle and membrane together. Botulinum toxin, made by a bacterium, is an enzyme that cuts SNARE proteins. Calcium ions still enter the neurone, but vesicles cannot fuse, so acetylcholine is not released. The sarcolemma is not depolarised and the muscle does not contract. If the muscles used for breathing are affected, this can be fatal. In very small doses, doctors use the same effect to relax muscles that are overactive. This shows that control of contraction depends on these proteins, not only on the nerve impulse."
+        ]
+      ]
+    }
+  ],
 };

@@ -23,10 +23,10 @@
     <rect x="376" y="91" width="55" height="25" rx="3" fill="#fff"/>
     <path fill="#cd729a" d="M338 78h19v20h-19z"/>
     <path fill="#fff" d="M338 60h19v18h-19z"/>
-    <text x="403" y="110" fill="#203c4c" stroke="none" font-family="system-ui,sans-serif" text-anchor="middle" font-size="20">530</text>
+    <text x="403" y="112" fill="#203c4c" stroke="none" font-family="system-ui,sans-serif" text-anchor="middle" font-size="24">530</text>
   </g>
-  <g fill="#203c4c" font-family="system-ui,sans-serif" text-anchor="middle" font-size="20">
-    <g font-weight="700"><text x="75" y="24">Discs in</text><text x="75" y="46">solvent</text><text x="240" y="24">Pigment moves</text><text x="240" y="46">out of cells</text><text x="384" y="46">Colorimeter</text></g>
-    <text x="42" y="218">20 °C</text><text x="109" y="218">60 °C</text>
+  <g fill="#203c4c" font-family="system-ui,sans-serif" text-anchor="middle" font-size="26">
+    <g font-weight="700"><text x="75" y="27">Discs in</text><text x="75" y="61">solvent</text><text x="238" y="27">Pigment moves</text><text x="238" y="61">out of cells</text><text x="384" y="81" font-size="24">Colorimeter</text></g>
+    <text x="39" y="223" font-size="24">20 °C</text><text x="118" y="223" font-size="24">60 °C</text>
   </g>
 </svg>

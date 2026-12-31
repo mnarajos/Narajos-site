@@ -13,7 +13,7 @@
  const myelin=fig('f171-myelin-change',305,
   'A schematic central nervous system axon is shown with intact myelin and then with a damaged section. Damage to myelin can slow or block nerve signalling; outcomes vary.',
   'Compare the insulating myelin segments. In MS, immune-mediated damage can disrupt signalling along central nervous system axons; this is a simplified example.',true);
- const joint=fig('f171-inflamed-joint',300,
+ const joint=fig('f171-inflamed-joint',326,
   'A simplified joint section shows two bone ends, their cartilage and an inflamed synovial lining around the joint. In rheumatoid arthritis inflammation can contribute to pain, swelling and restricted movement.',
   'Locate the inflamed lining around the joint space. Inflammation can contribute to swelling, pain and stiffness; this section is schematic.');
  const melanoma=fig('f171-melanocytes',300,

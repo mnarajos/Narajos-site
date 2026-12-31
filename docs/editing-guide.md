@@ -20,6 +20,7 @@ Then read only the specialist sources needed for the change:
 | Accepted answers, definite rejects, spelling rules and automatic hints for flashcards | [Flashcard wording instructions](flashcard-wording-instructions.md) |
 | Who owns flashcard, dictionary and glossary files; where definitions are written; how wording is checked | [Flashcard, dictionary and glossary programme](flashcard-programme.md) |
 | Diagrams, photographs, graphs and accessible alternatives | [Diagram standard](diagram-standard.md) and [diagram checklist](diagram-audit-checklist.md) |
+| Animations and simulations, and why a moving picture can be hard to follow | [Visual learning guidance](visual-learning-guidance.md) (guidance, not checks) |
 | Opening enquiry and return to it | [Big Picture Questions](big-picture-question-standard.md), including the practice/consolidation exception |
 | Proposed sequence/demand refinements | [Sequence and progression draft](learning-sequence-and-progression-standard.md); its draft status matters |
 | Overcrowding audit or a layout sample | [Cognitive-load brief](cognitive-load-and-overcrowding-brief.md), including its pilot boundaries |
@@ -156,6 +157,32 @@ The owner does not check every item. Each session makes review quick:
 - Run applicable repository checks and inspect relevant rendered states. Diagnose
   failures before rerunning. Review the final head and overlap with main; release
   only under existing authorisation and applicable protections, then verify production.
+  The **Live site** check on `main` passes once narajos.com serves the merge (README,
+  "Publishing").
+- Browser runs on main take turns (owner decision, 22 December 2026; README, "Runs of
+  the browser workflow on `main` take turns"). A browser run on main shown as
+  cancelled, with no job started, was replaced by a newer merge's run and needs no
+  action. Judge main by its latest finished browser run, not by your own commit's.
+- Guidance from the browser-checks work (22 December 2026; evidence in the pull
+  requests named). When a browser check fails for a reason outside your change,
+  update the branch from main and let the checks run afresh. Re-running the failed
+  job repeats the old merge with main and does not pick up fixes made on main since.
+  When writing or editing a browser check: wait for the result of an action before
+  asserting it (a `count()` or text read on the line after a click or key press is a
+  race, #1308); measure where to click, tap or drag only once the page has stopped
+  moving (#1308); leave a moment between a touch tap and a key press on the same
+  control (#1308); and do not pin the checks below Playwright 1.57.0, because 1.56.1
+  loses fake-clock jumps (#1286). A check that fails now and then on unchanged code
+  is diagnosed with a repeat run on a scratch branch, on unchanged code first and then
+  with the fix, and the temporary workflow is left out of the pull request.
+- Guidance from measured check use (22 December 2026). Push to a pull request once
+  per finished change, not after each edit. Every push that touches `public/` or
+  `scripts/` starts about 20 browser jobs (about 2.3 machine-hours), and the account
+  runs 40 jobs at a time, shared by every chat. On 22 December 2026, 83 of 260 browser
+  runs were cancelled by a newer push to the same pull request, and they used 81 of
+  the day's 502 machine-hours. Run the relevant check scripts locally first, collect
+  follow-up edits into one push, and change a pull request's description by editing
+  it, not by pushing.
 - The [assessable rules](assessable-rules.md) page is the one permitted short list of rules (owner decision, 17 December 2026). It indexes the standards and adds no rule; where it differs from a standard, the standard governs and the list is corrected in the same change. Do not create another.
 - A handover should link this guide and the specific task/register/PR, not paste a
   new condensed set of rules that can drift from the sources.

@@ -1,12 +1,13 @@
 // Punnett-square, flow-diagram and complete-the-table questions: every one in the A-level bank marks a
 // right answer correct and a wrong answer wrong at phone width, with no axe violations or sideways scroll.
-import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {alevelSource} from './alevel-source.mjs';
+import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {servePublic} from './browser-test-site.mjs';
 
-const html=readFileSync('public/alevel/index.html','utf8');
+const html=alevelSource();
 const found=[];let topic=null,concept=null;
 for(const line of html.split('\n')){
  const t=line.match(/^DATA\.(\w+)=\{/);if(t)topic=t[1];
@@ -23,8 +24,10 @@ for(const {q} of found){
 }
 const P3G={controls:'practical',methods:'practical',investwords:'practical',measwords:'practical',uncert:'practical',graphs:'graphstats',bstats:'graphstats',dilutions:'graphstats',usedata:'evidence',stock:'evidence',evidwords:'evidence',conclude:'evidence',echecks:'drills',efix1:'drills',efix2:'drills',erel:'drills',edepth:'drills',eacc:'drills',ewhw:'paragraph',ewhy:'paragraph',elink:'paragraph',etopic:'paragraph',etitle:'paragraph',eareas:'planning',eplan:'planning',eplan2:'planning',espo:'planning',epara:'writing',emini2:'writing',epick:'writing',efull:'writing'};
 const lessonOf=f=>(f.topic==='p3s'||f.topic==='p3e'||f.topic==='p3w')&&P3G[f.concept]?P3G[f.concept]:f.concept;
-const inject=f=>`;(function(){var c=DATA[${JSON.stringify(f.topic)}].concepts.find(function(x){return x.id===${JSON.stringify(lessonOf(f))}});c.qs=c.qs.filter(function(x){return x.q===${JSON.stringify(f.q.q)}});})();\n`;
-function served(f){const pos=html.indexOf('/* ---------- Prepare data ---------- */');assert(pos>0,'prepare-data marker');return html.slice(0,pos)+inject(f)+html.slice(pos);}
+// The questions arrive in their own file, so leave only the one under test once they have been added.
+const inject=f=>`;(function(){var add=window.ALevelAddQuestions;window.ALevelAddQuestions=function(t,sets){add(t,sets);if(t!==${JSON.stringify(f.topic)})return;var c=DATA[t].concepts.find(function(x){return x.id===${JSON.stringify(lessonOf(f))}});c.qs=c.qs.filter(function(x){return x.q===${JSON.stringify(f.q.q)}});};})();\n`;
+const pageSource=readFileSync('public/alevel/index.html','utf8');
+function served(f){const pos=pageSource.indexOf('/* ---------- Prepare data ---------- */');assert(pos>0,'prepare-data marker');return pageSource.slice(0,pos)+inject(f)+pageSource.slice(pos);}
 const {server,base}=await servePublic();
 const browser=await chromium.launch();
 try{

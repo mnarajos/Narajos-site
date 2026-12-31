@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 // A division is drawn as a stacked fraction, so compare text without line breaks or the fraction marker.
 const squash = (value) => value.replace(/⟦([^|⟧]*)\|([^⟧]*)⟧/g, '$1$2').replace(/\s+/g, '');
+const normaliseWorked = text => squash(text.replace(/[.,](?=\s|$)/g, "").replace(/\s*÷\s*/g, " "));
 import {readFileSync} from "node:fs";
 import axe from "axe-core";
 import {completeInlineLesson, answerWrong} from "./senior-lesson-helpers.mjs";
@@ -61,7 +62,7 @@ export async function checkGCSECatchup(browser, base) {
             else text.style.removeProperty("font-family");
           });
           const labels = texts.map(text => ({
-            name: text.textContent, box: text.getBBox(), size: parseFloat(getComputedStyle(text).fontSize) * scale
+            name: text.textContent, fraction: text.closest('.frac-drawn'), box: text.getBBox(), size: parseFloat(getComputedStyle(text).fontSize) * scale
           }));
           for (const label of labels) {
             const b = label.box;
@@ -70,6 +71,8 @@ export async function checkGCSECatchup(browser, base) {
               failures.push(`${fontName} clipped: ${label.name}`);
           }
           for (let i = 0; i < labels.length; i++) for (let j = i + 1; j < labels.length; j++) {
+            // The top and bottom of one drawn fraction sit close to its line, so their line boxes meet although the letters do not.
+            if (labels[i].fraction && labels[i].fraction === labels[j].fraction) continue;
             const a = labels[i].box, b = labels[j].box;
             if (a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height)
               failures.push(`${fontName} overlapping: ${labels[i].name} / ${labels[j].name}`);
@@ -182,7 +185,7 @@ export async function checkGCSECatchup(browser, base) {
           assert.equal(await lines.count(), lesson.steps[0].worked.lines.length, `${id}: worked line count`);
           for (let index = 0; index < lesson.steps[0].worked.lines.length; index++) {
             const item = lines.nth(index);
-            assert.equal(squash((await item.locator("p:not(.ks3-figure-ref)").innerText()).replace(/\s*÷\s*/g, " ")), squash(lesson.steps[0].worked.lines[index].replace(/\s*÷\s*/g, " ")), `${id}: worked line ${index + 1}`);
+            assert.equal(normaliseWorked(await item.locator("p:not(.ks3-figure-ref)").innerText()), normaliseWorked(lesson.steps[0].worked.lines[index]), `${id}: worked line ${index + 1}`);
             assert.equal(Boolean(await item.locator("figure, table, .ks3-figure-ref").count()), Boolean(lesson.steps[0].worked.lineVisuals[index]),
               `${id}: figure belongs beside line ${index + 1}`);
           }
@@ -354,7 +357,7 @@ export async function checkGCSECatchup(browser, base) {
       await page.evaluate(key => localStorage.removeItem(key), key);
       await page.reload();
       const evidence = page.locator("#catchup-evidence");
-      const brine = evidence.locator("figure").filter({hasText: "Electrolysis of brine"});
+      const brine = evidence.locator("figure").filter({hasText: "Electrolysis of sodium chloride solution"});
       assert.equal(await brine.count(), 1);
       assert.match(await brine.locator("svg").getAttribute("aria-label"), /hydrogen bubbles.*negative electrode.*chlorine bubbles.*positive electrode.*can still move/i);
       const progressBefore = await page.evaluate(key => localStorage.getItem(key), key);
@@ -373,9 +376,9 @@ export async function checkGCSECatchup(browser, base) {
       assert.equal(await page.evaluate(key => localStorage.getItem(key), key), progressBefore,
         "opening Higher Tier visual must not change progress");
       await page.reload();
-      assert.equal(await page.locator("#catchup-evidence figure").filter({hasText: "Electrolysis of brine"}).count(), 1,
+      assert.equal(await page.locator("#catchup-evidence figure").filter({hasText: "Electrolysis of sodium chloride solution"}).count(), 1,
         "aqueous figure appears once, with the lesson teaching");
-      assert.equal(await page.locator("article.practice-card figure").filter({hasText: "Electrolysis of brine"}).count(), 0,
+      assert.equal(await page.locator("article.practice-card figure").filter({hasText: "Electrolysis of sodium chloride solution"}).count(), 0,
         "aqueous figure must not appear in the independent check");
       await page.evaluate(key => localStorage.removeItem(key), key);
     }
@@ -460,7 +463,7 @@ export async function checkGCSECatchup(browser, base) {
             const hasVisual = Boolean(lesson.steps[0].worked.lineVisuals[index]);
             assert.equal(Boolean(await item.locator("figure, table, .ks3-figure-ref").count()), hasVisual,
               `${id} worked line ${index + 1}: incorrect adjacent visual`);
-            assert.equal(squash((await item.locator(":scope > p:not(.ks3-figure-ref)").textContent()).replace(/\s*÷\s*/g, " ")), squash(lesson.steps[0].worked.lines[index].replace(/\s*÷\s*/g, ' ')));
+            assert.equal(normaliseWorked(await item.locator(":scope > p:not(.ks3-figure-ref)").textContent()), normaliseWorked(lesson.steps[0].worked.lines[index]));
             if (hasVisual) assert(await item.evaluate(node => {
               const visual = node.querySelector("figure, table, .ks3-figure-ref");
               const explanation = node.querySelector(":scope > p:not(.ks3-figure-ref)");

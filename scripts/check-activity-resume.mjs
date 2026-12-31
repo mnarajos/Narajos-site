@@ -69,7 +69,7 @@ try{
  // Skills practice: answer one question, leave, resume in the questions (not the worked example).
  page=await open();
  await page.goto(base+"/alevel/");
- await page.goto(base+"/alevel/#practice-basefreq");
+ await page.goto(base+"/alevel/#practice-rf");
  await page.locator("#tryone").click();
  await page.locator("#qf").waitFor();
  if(await page.locator("#qf input[type=radio]").count())await page.locator("#qf input[type=radio]").first().check();
@@ -79,7 +79,7 @@ try{
  await page.goBack();
  await noBox(page,"skills practice");
  assert(await saved(page,"slop:"),"skills practice saved");
- await page.goto(base+"/alevel/#practice-basefreq");
+ await page.goto(base+"/alevel/#practice-rf");
  await page.locator("#qf").waitFor({timeout:15000});
  assert.equal(await page.locator("#tryone").count(),0,"skills practice resumes in the questions");
  await page.close();

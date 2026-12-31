@@ -6,9 +6,9 @@
   if (!L || !FK || !T) return;
   const meade = (src, width, height, alt, caption, changes) => ({
     src, width, height, alt, caption,
-    source: "https://github.com/mnarajos/Narajos-site/blob/main/docs/meade-photo-bank.md",
+    source: "/terms/",
     credit: "Mr R Meade, with permission", licence: "Used with permission",
-    licenceUrl: "https://github.com/mnarajos/Narajos-site/blob/main/docs/catchup-visual-asset-sources.md", changes
+    licenceUrl: "/terms/", changes
   });
   const series = () => meade("/assets/contributed-photos/benedicts-glucose-series-0-to-10.webp", 750, 580,
     "Six test tubes in a wooden rack, numbered 0, 2, 4, 6, 8 and 10 from left to right. The liquids change from bright blue, through blue-green and green, to olive green.",

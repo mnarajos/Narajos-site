@@ -11,7 +11,7 @@ Count source for every film and comparator below is the indexed YouTube watch-pa
 | Course and placement | Film and useful window | Visual and scientific review | Public likes / views |
 | --- | --- | --- | --- |
 | [England KS3, nutrition and digestion](https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study). Year 8 Health and Lifestyle, after the first explanation. | [What is a calorie? · Emma Bryce, TED-Ed](https://www.youtube.com/watch?v=VEQaH4LruUo&t=51s), 0:51–1:05 | The water, its mass and the thermometer show what a food kilocalorie measures. The prompt connects kcal with kJ and returns to the lesson’s distinction between energy and nutrients. Stop before the later discussion of energy release. [Publisher film and transcript](https://www.ted.com/talks/emma_bryce_what_is_a_calorie?view=transcript) · [Timed English captions](https://eng.lish.video/watch/TED-Ed/en/VEQaH4LruUo). | 99,000 / 5,531,792 ≈ 1.79% |
-| [AQA Trilogy 8464, 4.2.2.1](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content). B2 Digestive enzymes and bile, beside the droplet example. | [What does the liver do? · Emma Bryce, TED-Ed](https://www.youtube.com/watch?v=wbh3SjzydnQ&t=152s), 2:32–2:40 | The labelled reservoir and outlet show storage and release to the intestine. AQA needs the difference between emulsification and enzymic digestion. The excerpt stops before the film’s ambiguous phrase about breaking down fats. The first-party example explains the increased surface area for lipase. [Publisher film and transcript](https://www.ted.com/talks/emma_bryce_what_does_the_liver_do?view=transcript) · [Timed English captions](https://eng.lish.video/watch/TED-Ed/en/wbh3SjzydnQ). | 67,000 / 3,369,931 ≈ 1.99% |
+| [AQA Trilogy 8464, 4.2.2.1](https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content). B2 Digestive enzymes and bile, after the part on bile. | [What does the liver do? · Emma Bryce, TED-Ed](https://www.youtube.com/watch?v=wbh3SjzydnQ&t=152s), 2:32–2:40 | The labelled reservoir and outlet show storage and release to the intestine. AQA needs the difference between emulsification and enzymic digestion. The excerpt stops before the film’s ambiguous phrase about breaking down fats. The first-party example explains the increased surface area for lipase. [Publisher film and transcript](https://www.ted.com/talks/emma_bryce_what_does_the_liver_do?view=transcript) · [Timed English captions](https://eng.lish.video/watch/TED-Ed/en/wbh3SjzydnQ). | 67,000 / 3,369,931 ≈ 1.99% |
 | [AQA Biology 7402, 3.4.2](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms). Topic 4 Translation, next to the codon–anticodon diagram. | [From DNA to protein – 3D · yourgenome](https://www.youtube.com/watch?v=gG7uCskUOrA&t=108s), 1:48–2:20 | tRNA brings an amino acid, bases pair at the ribosome and the chain grows. Learners distinguish the anticodon from the amino acid being delivered. The on-site figure supplies codon and anticodon labels and strand direction. The animation simplifies molecular shape and timing. [Creator’s page](https://www.yourgenome.org/theme/from-dna-to-protein/) · [Archived upload reviewed](https://preservetube.com/watch?t=0&v=gG7uCskUOrA) · [English UK caption track](https://filmot.com/sidebyside/gG7uCskUOrA/en-GB/es/English%2B%28United%2BKingdom%29/Spanish/From%2BDNA%2Bto%2Bprotein%2B-%2B3D). | 442,000 / 24,592,955 ≈ 1.80% |
 | [Cambridge OCR AAQ Human Biology, F170 Fundamentals of human biology, 2.1.3](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf#page=40). Cirrhosis worked example, “Change in function”. | [What does the liver do? · Emma Bryce, TED-Ed](https://www.youtube.com/watch?v=wbh3SjzydnQ&t=126s), 2:06–2:13 | The animation distinguishes transport proteins and proteins involved in clotting. The learner selects the function relevant to bruising and connects liver damage to prolonged bleeding with the lesson diagram. The film illustrates healthy function. The lesson supplies the disease mechanism. [Timed English captions](https://eng.lish.video/watch/TED-Ed/en/wbh3SjzydnQ). | Same upload, 67,000 / 3,369,931 ≈ 1.99% |
 
@@ -54,6 +54,36 @@ Both videos play in full in a closed box, as the site owner, a science teacher, 
 - **Review.** The person adding them saw the titles and four stills from each video, but could not play them. The descriptions above come from those stills. Length, sound and captions have not been checked.
 - **Reception.** Views and likes could not be read, so none are recorded.
 - **Limits.** The balloon video uses the American formula style HC2H3O2 for ethanoic acid, so the prompt gives the GCSE names. The amount of vinegar was not visible in the stills, so the prompt does not state it.
+
+## Four more short demonstrations, added 22 December 2026
+
+The site owner asked for more demonstration videos for GCSE Learn lessons without a picture: short ones play whole, each in a closed box. Lengths and embedding status were read from YouTube's embedded player on 22 December 2026.
+
+| Course and placement | Video | Length | What it adds |
+| --- | --- | --- | --- |
+| GCSE C4 Extraction of metals, after “Using carbon” | [Copper(ii) Oxide and Carbon · Rugby School Chemistry](https://www.youtube.com/watch?v=HrS7ENLxoIc) (ID HrS7ENLxoIc) | 1:07 | Copper oxide heated with carbon, with written notes on reduction as loss of oxygen. |
+| GCSE C2 The three types of bond, after “Ionic bonding” | [Sodium and chlorine - small scale reaction · Nigel Baldwin](https://www.youtube.com/watch?v=EPsN_XdMTRM) (ID EPsN_XdMTRM) | 0:22 | A piece of sodium reacts under a gas jar of chlorine and a white solid forms. |
+| GCSE C1 Atoms, elements and compounds, after “Compounds” | [Iron + Sulfur · Scott Milam](https://www.youtube.com/watch?v=hFaxkBYuH2o) (ID hFaxkBYuH2o) | 2:07 | Iron and sulfur are mixed, tested with a magnet, then heated. |
+| GCSE P6 Wave speed, after “Speed of sound” | [Measuring the speed of sound using a single echo · Physics with Simon Poliakoff](https://www.youtube.com/watch?v=kbY7Lu1SP54) (ID kbY7Lu1SP54) | 0:23 | A clap and its echo from a building, replayed at one eighth speed. It needs sound. |
+
+- **Review.** The person adding them saw each title, description and three or four stills, but could not play them. Sound and captions have not been checked. The owner has been asked to watch them.
+- **Lengths of the earlier whole videos.** Dyes in agar 0:31. Glow sticks 1:27. Limiting reactant balloons 5:25, which is longer than the owner may have expected; the link text now says so.
+- **Reception.** Views and likes could not be read, so none are recorded.
+- **Limits.** The sodium and copper oxide films show teacher demonstrations, and each box says not to try them. The iron and sulfur prompt asks only what the stills and description confirm.
+
+## Four longer demonstrations played whole, added 22 December 2026
+
+The owner decided that longer demonstrations should also play whole, without start and stop times, and that these closed boxes should be labelled "Demonstration video" instead of "Optional video". TED-Ed animations keep "Optional video".
+
+| Course and placement | Video | Length | What it adds |
+| --- | --- | --- | --- |
+| GCSE P5 Acceleration required practical, after “The set-up” | [Required Practical AQA P10.1 Acceleration · Moseley School](https://www.youtube.com/watch?v=_0oDbrVYePc) (ID _0oDbrVYePc) | 12:35 | Two teachers do the practical on an air track, with results on a screen. |
+| GCSE C5 Bond energies, after “Two steps” | [Hydrogen Explosions (slow motion) · Periodic Videos](https://www.youtube.com/watch?v=qOTgeeTB_kA) (ID qOTgeeTB_kA) | 5:34 | Hydrogen balloons exploded and filmed in slow motion. |
+| GCSE C7 Properties of hydrocarbons, after “Chain length” | [burning fractions of crude oil · AQA Chemistry Videos By Mrs Roberts](https://www.youtube.com/watch?v=nXNCelwqUYw) (ID nXNCelwqUYw) | 6:54 | Colour, viscosity, ease of ignition and smokiness of flame compared across fractions. |
+| GCSE P5 Newton's second law, after “The law” | [Newton's Second Law · The Physics Classroom](https://www.youtube.com/watch?v=kAWB772aM-0) (ID kAWB772aM-0) | 3:24 | A cart on a track with a live graph of acceleration against force. |
+
+- **Review.** Chosen from titles, descriptions and stills; not played by the person adding them. The owner chose to use them whole.
+- **Limits.** The hydrogen film is made for a general audience and may go beyond GCSE. Sound and captions are unchecked.
 
 ## Exploring isotopes
 

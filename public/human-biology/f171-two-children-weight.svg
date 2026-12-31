@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="310" viewBox="0 0 330 310" role="img" aria-labelledby="title desc">
+<title id="title">Weight of two children from birth to 18 months</title>
+<desc id="desc">Graph of weight in kilograms against age from 0 to 18 months. Child A rises steadily from 3.4 to 9.9 kilograms. Child B rises faster to 9.5 at 9 months, stays at about 9.5 until 15 months, and then rises to 10.0 at 18 months. Example data.</desc>
+<rect width="330" height="310" rx="12" fill="#fff"/>
+<g font-family="system-ui,sans-serif" font-size="14" fill="#111">
+<text x="43" y="261.0" text-anchor="end">2</text>
+<path d="M50 213.2H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="43" y="218.2" text-anchor="end">4</text>
+<path d="M50 170.4H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="43" y="175.4" text-anchor="end">6</text>
+<path d="M50 127.6H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="43" y="132.6" text-anchor="end">8</text>
+<path d="M50 84.8H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="43" y="89.8" text-anchor="end">10</text>
+<path d="M50 42.0H316" stroke="#ccd6da" stroke-width="1"/>
+<text x="43" y="47.0" text-anchor="end">12</text>
+<path d="M50.0 256v5" stroke="#111" stroke-width="1.4"/><text x="50.0" y="276" text-anchor="middle">0</text>
+<path d="M94.3 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M94.3 256v5" stroke="#111" stroke-width="1.4"/><text x="94.3" y="276" text-anchor="middle">3</text>
+<path d="M138.7 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M138.7 256v5" stroke="#111" stroke-width="1.4"/><text x="138.7" y="276" text-anchor="middle">6</text>
+<path d="M183.0 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M183.0 256v5" stroke="#111" stroke-width="1.4"/><text x="183.0" y="276" text-anchor="middle">9</text>
+<path d="M227.3 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M227.3 256v5" stroke="#111" stroke-width="1.4"/><text x="227.3" y="276" text-anchor="middle">12</text>
+<path d="M271.7 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M271.7 256v5" stroke="#111" stroke-width="1.4"/><text x="271.7" y="276" text-anchor="middle">15</text>
+<path d="M316.0 256V42" stroke="#e8eef0" stroke-width="1"/>
+<path d="M316.0 256v5" stroke="#111" stroke-width="1.4"/><text x="316.0" y="276" text-anchor="middle">18</text>
+<path d="M50 38V256H316" fill="none" stroke="#111" stroke-width="1.5"/><text x="10" y="21">Weight (kg)</text><text x="183.0" y="298" text-anchor="middle">Age (months)</text>
+<path d="M50.0 226.0L94.3 179.0L138.7 144.7L183.0 127.6L227.3 110.5L271.7 97.6L316.0 86.9" fill="none" stroke="#156d66" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="50.0" cy="226.0" r="3" fill="#156d66"/>
+<circle cx="94.3" cy="179.0" r="3" fill="#156d66"/>
+<circle cx="138.7" cy="144.7" r="3" fill="#156d66"/>
+<circle cx="183.0" cy="127.6" r="3" fill="#156d66"/>
+<circle cx="227.3" cy="110.5" r="3" fill="#156d66"/>
+<circle cx="271.7" cy="97.6" r="3" fill="#156d66"/>
+<circle cx="316.0" cy="86.9" r="3" fill="#156d66"/>
+<path d="M50.0 223.9L94.3 161.8L138.7 116.9L183.0 95.5L227.3 93.4L271.7 95.5L316.0 84.8" fill="none" stroke="#a3480c" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="50.0" cy="223.9" r="3" fill="#a3480c"/>
+<circle cx="94.3" cy="161.8" r="3" fill="#a3480c"/>
+<circle cx="138.7" cy="116.9" r="3" fill="#a3480c"/>
+<circle cx="183.0" cy="95.5" r="3" fill="#a3480c"/>
+<circle cx="227.3" cy="93.4" r="3" fill="#a3480c"/>
+<circle cx="271.7" cy="95.5" r="3" fill="#a3480c"/>
+<circle cx="316.0" cy="84.8" r="3" fill="#a3480c"/>
+<text x="221.4" y="140.4" fill="#156d66" font-weight="600">Child A</text>
+<text x="116.5" y="78.4" fill="#a3480c" font-weight="600">Child B</text>
+</g></svg>

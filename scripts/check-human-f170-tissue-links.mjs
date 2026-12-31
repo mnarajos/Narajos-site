@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { chromium } from "playwright";
 import { servePublic } from "./browser-test-site.mjs";
+import { watchReturn, waitWithReturnState } from "./human-learning-route-checks.mjs";
 
 const { server, base } = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync("/usr/bin/chromium") ? { executablePath: "/usr/bin/chromium" } : {});
@@ -128,6 +129,7 @@ try {
       const grouped = page.getByRole("navigation", { name: "Learning routes" }).getByRole("link", { name: /Revise/i });
       const dedicated = page.locator("[data-hb-resume]");
       await dedicated.waitFor({ state: "visible" });
+      await watchReturn(page);
       const returnHref = await dedicated.getAttribute("href");
       assert.equal(await page.locator(`a[href="${returnHref}"]`).count(), 1, "Learn has just one direct return to the unfinished question");
       const returnLabel = "Resume question set";
@@ -141,7 +143,7 @@ try {
       } else {
         await dedicated.press("Enter");
       }
-      await page.locator(".k-question-view").waitFor();
+      await waitWithReturnState(page, ".k-question-view");
       const restored = await saved(page, item.scope);
       assert.deepEqual(restored.answers[state.queue[0]].selected, selected, `${returnPath} return preserves selection`);
       assert.equal(restored.returnTo, item.origin, `${returnPath} return preserves the original Learn step`);
