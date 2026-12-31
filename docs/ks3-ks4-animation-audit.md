@@ -77,8 +77,10 @@ Layout is stacked: the animation sits directly above the still diagram, and no s
 | `membrane-glucose-carrier` | Human Biology 1.1.4 "Cell membranes and transport" | the carrier diffusion diagram |
 | `membrane-active-transport` (added 30 December 2026) | A-level "Active transport and co-transport" (step "How the carrier works") | "Active transport" |
 | `membrane-active-transport` | Human Biology 1.1.4 "Cell membranes and transport" | the osmosis and active transport diagram |
+| `axon-resting-potential` (added 31 December 2026) | A-level "Neurones and the resting potential" (Key ideas, after the numbered explanation) | "Maintaining the resting potential" |
 | `membrane-sodium-potassium-pump` (added 30 December 2026) | A-level "Neurones and the resting potential" (Key ideas, second chunk) | "Maintaining the resting potential" |
 | `axon-voltage-gated-channels` (added 30 December 2026) | A-level "Action potentials" (Key ideas, first chunk) | "An action potential over time" |
+| `axon-action-potential-propagation` (added 31 December 2026) | A-level "Speed of conduction and the refractory period" (Key ideas, first chunk) | "Conduction along a myelinated axon" |
 | `synapse-calcium-channels` (added 30 December 2026) | A-level "Synaptic transmission" ("Release acetylcholine") | "Calcium triggers transmitter release" |
 
 The oxygen diffusion diagram in Human Biology 1.1.4 has no animation.

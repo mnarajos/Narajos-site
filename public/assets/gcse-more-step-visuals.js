@@ -71,7 +71,7 @@ function quadratMeanWorked() {
   return fig('Estimate a whole-field population',
     'Four randomly placed one-square-metre quadrats contain 2, 4, 5 and 5 plants. Their mean is 16 divided by 4, or 4 plants per square metre. For a 200-square-metre field, the estimate is 4 times 200, or 800 plants.',
     text(160,24,'Four 1 m² quadrats',ink,15)+sample(20,2)+sample(95,4)+sample(170,5)+sample(245,5)+
-    text(160,155,'Mean = ⟦16|4⟧ = 4 / m²',blue,15)+text(160,190,'200 m² × 4 / m² = 800',teal,15),
+    text(160,152,'Mean = ⟦16|4⟧ = 4 / m²',blue,15)+text(160,196,'200 m² × 4 / m² = 800',teal,15),
     'Count each quadrat, find the mean per square metre, then multiply by the field area. The dots represent plants in the worked example.',210);
 }
 function randomCoordinates() {
@@ -1052,7 +1052,7 @@ function concentrationExample() {
     'A sample contains 3 grams of solute in 0.20 cubic decimetres of solution. Three divided by 0.20 equals 15 grams per cubic decimetre.',
     '<path d="M35 30 V135 H137 V30" fill="none" stroke="'+ink+'" stroke-width="2"/><path d="M37 62 H135 V133 H37 Z" fill="#dceef5"/>'+
     circle(59,86,4,rust,rust)+circle(85,105,4,rust,rust)+circle(111,81,4,rust,rust)+text(86,157,'0.20 dm³',ink,15)+
-    text(229,46,'3 g solute',ink,15)+text(229,77,'÷ 0.20 dm³',blue,15)+text(229,112,'= 15 g/dm³',teal,16)+text(160,189,'0.20 dm³ = 200 cm³',ink,15),
+    text(229,30,'Concentration',ink,15)+text(229,70,'⟦3 g|0.20 dm³⟧',blue,15)+text(229,112,'= 15 g/dm³',teal,16)+text(160,189,'0.20 dm³ = 200 cm³',ink,15),
     'Divide the solute mass by the total solution volume in dm³. One dm³ is 1,000 cm³. The dots represent solute, not actual concentration.',205);
 }
 function methaneStructure() {
@@ -1556,8 +1556,8 @@ function dilution() {
     beaker(15,104)+circle(37,121,4,rust,rust)+circle(60,128,4,rust,rust)+circle(83,120,4,rust,rust)+
     arrow(111,85,185,85,teal,2)+text(148,46,'Add',teal,14)+text(148,74,'water',teal,14)+
     beaker(210,53)+circle(232,91,4,rust,rust)+circle(255,112,4,rust,rust)+circle(279,72,4,rust,rust)+
-    text(60,165,'100 cm³',ink,14)+text(255,165,'250 cm³',ink,14)+text(160,192,'3 g solute throughout',ink,15)+text(160,224,'⟦3|0.250⟧ = 12 g/dm³',blue,15),
-    'Compare the same solute amount in a larger total volume. The dots are a model, not the real number of particles.',245);
+    text(60,165,'100 cm³',ink,14)+text(255,165,'250 cm³',ink,14)+text(160,193,'3 g solute throughout',ink,15)+text(160,234,'⟦3|0.250⟧ = 12 g/dm³',blue,15),
+    'Compare the same solute amount in a larger total volume. The dots are a model, not the real number of particles.',256);
 }
 function momentum() {
   return fig('Momentum in a closed system',
@@ -1793,7 +1793,7 @@ function moleCalculation() {
   return fig('Convert mass to amount',
     'An illustrative 4.8 gram sample of magnesium has a molar mass of 24 grams per mole. Dividing 4.8 grams by 24 grams per mole gives 0.20 moles of magnesium.',
     '<rect x="30" y="42" width="92" height="72" rx="8" fill="#e2eef4" stroke="'+blue+'" stroke-width="2"/>'+text(76,72,'Mg',blue,18)+text(76,98,'4.8 g',ink,16)+
-    arrow(129,78,164,78,rust,2)+text(238,45,'Molar mass',ink,14)+text(238,76,'24 g/mol',blue,15)+text(238,106,'⟦4.8|24⟧',ink,15)+text(238,139,'= 0.20 mol',teal,16),
+    arrow(129,78,164,78,rust,2)+text(238,24,'Molar mass',ink,14)+text(238,50,'24 g/mol',blue,15)+text(238,92,'⟦4.8|24⟧',ink,15)+text(238,136,'= 0.20 mol',teal,16),
     'Divide mass by molar mass before using the balanced equation ratio. The values are a worked example.',160);
 }
 function molesAndRatio(){return grouped(moleCalculation,molarRatio,oxygenRequirement);}
@@ -1812,7 +1812,7 @@ function lightRatePlateau() {
     line(45,145,295,145)+line(45,145,45,35)+text(45,24,'Rate of photosynthesis',ink,15,'start')+
     '<path d="M45 143 Q70 60 105 60 H285" fill="none" stroke="'+teal+'" stroke-width="3"/>'+
     line(105,60,105,145,blue,1.5,'4 4')+line(285,60,285,145,blue,1.5,'4 4')+circle(105,60,4,rust,rust)+circle(285,60,4,rust,rust)+
-    text(105,173,'I ÷ 4',blue,15)+text(285,173,'I',blue,15)+text(165,205,'Light intensity',ink,15),
+    text(105,173,'¼ I',blue,15)+text(285,173,'I',blue,15)+text(165,205,'Light intensity',ink,15),
     'Compare the two marked intensities on the same illustrative plateau. Another factor limits the rate, so here the rate does not fall fourfold.',225);
 }
 function inverseSquareAndLimit(){return grouped(inverseSquare,()=>limitingTwoLines(true),lightRatePlateau);}
