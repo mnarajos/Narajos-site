@@ -73,7 +73,7 @@
 
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "targets", heading: "Four kinds of immune problem", paragraphs: [lesson.explain[0]], figures: () => lesson.explainDiagrams[0] },
+      { type: "input", key: "targets", heading: "Four kinds of immune problem", paragraphs: [lesson.explain[0], "In allergic asthma, an inhaled allergen can trigger mast cells in the airway to release histamine. Nearby small blood vessels become more permeable. Fluid moves into the airway lining, which swells and leaves less space for air to flow."], figures: () => lesson.explainDiagrams[0] },
       { type: "set", id: "targets", heading: "Name the target and the mechanism", reteachInput: "targets", qs: targets },
       { type: "input", key: "graft", heading: "Rejection and suppression", paragraphs: [lesson.model[0], lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [1]) },
       { type: "set", id: "graft", heading: "Link the medicine to both outcomes", reteachInput: "graft", qs: graft },

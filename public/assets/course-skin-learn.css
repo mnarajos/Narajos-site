@@ -35,6 +35,13 @@ html body.course-ks3[data-skin-learn] .topbar .site-nav > details:is([open],.sit
 html body.course-ks3[data-skin-learn] .ks3-year-menu summary{background:var(--skin-accent);color:var(--skin-on-accent);box-shadow:0 3px 0 rgba(0,0,0,.28)}
 html body.course-ks3[data-skin-learn] :is(.school-check,.ks3-lesson [data-catchup-check]){border:3px solid var(--skin-accent)}
 
+/* A-level: white menu words on the dark green header (pages that show the site menu). */
+html body.course-alevel[data-skin-learn] .topbar .site-nav > a,
+html body.course-alevel[data-skin-learn] .topbar .site-nav > details > summary{color:var(--skin-header-ink)}
+html body.course-alevel[data-skin-learn] .topbar .site-nav > a:hover,
+html body.course-alevel[data-skin-learn] .topbar .site-nav > details > summary:hover,
+html body.course-alevel[data-skin-learn] .topbar .site-nav > details:is([open],.site-section-current) > summary{background:#fff;color:#1d4d40}
+
 /* GCSE: white header with a subject-colour line, and a subject-colour top edge on question panels. */
 html body.course-gcse[data-skin-learn] .topbar{background:var(--skin-header-bg);border-top:0;border-bottom:3px solid var(--skin-accent)}
 html body.course-gcse[data-skin-learn] :is(.school-check,.school-check-inline){border-top:5px solid var(--skin-accent)}

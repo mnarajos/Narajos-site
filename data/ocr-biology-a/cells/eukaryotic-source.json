@@ -1,0 +1,989 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "sourceCommit": "31724eb4688b1b2989067345651a523e92edc119",
+  "source": {
+    "concept": "public/alevel/index.html",
+    "family": "public/alevel/teaching-data.js",
+    "revise": "public/alevel/questions/a2.js",
+    "challenge": "public/alevel/lesson-challenges/topic2.js",
+    "examNotes": "public/alevel/exam-notes-data.js",
+    "examTraps": "public/alevel/exam-traps-data.js",
+    "takeHome": "public/alevel/take-home-data-1.js"
+  },
+  "concept": {
+    "id": "euk",
+    "title": "Eukaryotic cell structure",
+    "spec": "3.2.1.1",
+    "needs": [],
+    "key": [
+      "The nucleus contains chromosomes, made of <b>protein-bound, linear DNA</b>, and one or more <b>nucleoli</b>. It is surrounded by a nuclear envelope with pores.",
+      "<b>Mitochondria</b> are the site of aerobic respiration. <b>Chloroplasts</b> (in plants and algae) are the site of photosynthesis.",
+      "<b>Ribosomes</b> make proteins. <b>Rough endoplasmic reticulum</b> has ribosomes and processes proteins; <b>smooth ER</b> makes and processes lipids.",
+      "The <b>Golgi apparatus</b> modifies and packages proteins and lipids into <b>Golgi vesicles</b>. For example, it adds carbohydrate to make <b>glycoproteins</b> and <b>glycolipids</b>. Ribosomes are not made in the Golgi apparatus. <b>Lysosomes</b> are membrane-bound organelles, formed from Golgi vesicles, that release hydrolytic enzymes to break down materials inside cells.",
+      "Plants and algae have a cellulose <b>cell wall</b> and a <b>cell vacuole</b>. Fungi have a cell wall made of <b>chitin</b>.",
+      "In complex multicellular organisms, specialised cells are organised into tissues, tissues into organs, and organs into systems."
+    ],
+    "gate": "Every later topic – transport, the immune system, protein synthesis – assumes you can link an organelle to its job.",
+    "st": 1,
+    "qs": []
+  },
+  "teachingFamily": {
+    "id": "a2euk",
+    "title": "Eukaryotic cell structure",
+    "topics": [
+      "a2"
+    ],
+    "papers": [
+      "p1",
+      "p3"
+    ],
+    "principle": "Each organelle in a eukaryotic cell has a job. Link the structure to its function, and follow proteins from ribosome to rough ER to Golgi to secretion.",
+    "keyFigure": "ALevelCompactCells:euk/0",
+    "stepFigures": [
+      null,
+      "ALevelCompactCells:euk/0",
+      "ALevelCompactCells:euk/0",
+      "ALevelCatchupFigures:euk/1",
+      "ALevelCatchupFigures:euk/1",
+      "ALevelPlantFungus:euk/2",
+      "ALevelCellOrganisation:euk/2"
+    ],
+    "stepHeadings": [
+      "",
+      "The nucleus",
+      "Mitochondria and chloroplasts",
+      "Ribosomes and ER",
+      "Golgi and lysosomes",
+      "Cell-surface membrane, cell walls and vacuoles",
+      "Cells, tissues and organs"
+    ],
+    "model": [
+      "",
+      "The nucleus contains chromosomes: long, linear DNA wound around proteins (histones). A nucleolus makes ribosomes. The nuclear envelope has pores that let mRNA out.",
+      "Mitochondria are the site of aerobic respiration, which makes ATP. Chloroplasts, in plants and algae, are the site of photosynthesis.",
+      "Ribosomes make proteins. Rough ER is covered in ribosomes and processes the proteins they make. Smooth ER has no ribosomes and makes and processes lipids.",
+      "The Golgi apparatus modifies proteins and lipids, for example by adding carbohydrate to make glycoproteins and glycolipids, and packages them into vesicles. It does not make ribosomes. Some vesicles carry proteins to the cell surface for secretion. Others become lysosomes, a type of Golgi vesicle that holds digestive enzymes, including lysozymes.",
+      "Every eukaryotic cell is surrounded by a cell-surface membrane, which controls what enters and leaves the cell. Plant and algal cells also have a cellulose cell wall outside the membrane, and a vacuole filled with cell sap. Fungi have a cell wall made of chitin.",
+      "In multicellular organisms, cells specialise. Similar cells form a tissue, tissues form an organ, and organs work together in an organ system."
+    ],
+    "checks": [
+      {
+        "label": "Prior learning check",
+        "kind": "choice",
+        "prompt": "Which type of cell has a nucleus?",
+        "options": [
+          [
+            "Eukaryotic",
+            ""
+          ],
+          [
+            "Prokaryotic",
+            "Prokaryotic cells have no nucleus."
+          ],
+          [
+            "Both",
+            "Only eukaryotic cells have a nucleus."
+          ]
+        ],
+        "answer": 0,
+        "why": "Animal, plant, fungal and protist cells are eukaryotic and have a nucleus.",
+        "hints": [
+          "Eu- means 'true' nucleus."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "What leaves the nucleus through the nuclear pores?",
+        "options": [
+          [
+            "mRNA",
+            ""
+          ],
+          [
+            "Chromosomes",
+            "Chromosomes stay inside the nucleus."
+          ],
+          [
+            "Mitochondria",
+            "Mitochondria are in the cytoplasm."
+          ]
+        ],
+        "answer": 0,
+        "why": "mRNA leaves through pores to reach ribosomes.",
+        "hints": [
+          "What carries the code to ribosomes?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "A muscle cell uses a lot of energy. Which organelle would it have many of?",
+        "options": [
+          [
+            "Mitochondria",
+            ""
+          ],
+          [
+            "Chloroplasts",
+            "Animal cells have no chloroplasts."
+          ],
+          [
+            "Lysosomes",
+            "Lysosomes break down materials; they do not release energy."
+          ]
+        ],
+        "answer": 0,
+        "why": "Aerobic respiration in mitochondria releases ATP.",
+        "hints": [
+          "Where is ATP made?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which organelle makes and processes lipids?",
+        "options": [
+          [
+            "Smooth ER",
+            ""
+          ],
+          [
+            "Rough ER",
+            "Rough ER processes proteins."
+          ],
+          [
+            "Ribosome",
+            "Ribosomes make proteins."
+          ]
+        ],
+        "answer": 0,
+        "why": "Smooth ER makes lipids.",
+        "hints": [
+          "What does the presence of ribosomes suggest about which molecules are made or processed there?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Put the route of a secreted protein in order.",
+        "options": [
+          [
+            "Ribosome → rough ER → Golgi → vesicle → cell membrane",
+            ""
+          ],
+          [
+            "Golgi → ribosome → rough ER → cell membrane",
+            "Proteins are made on ribosomes first."
+          ],
+          [
+            "Rough ER → nucleus → Golgi → cell membrane",
+            "Proteins do not go back into the nucleus."
+          ]
+        ],
+        "answer": 0,
+        "why": "Made on ribosomes, processed in rough ER, modified and packaged by the Golgi, then secreted.",
+        "hints": [
+          "Where is the protein made?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "What is a fungal cell wall made of?",
+        "options": [
+          [
+            "Chitin",
+            ""
+          ],
+          [
+            "Cellulose",
+            "Cellulose is in plant and algal cell walls."
+          ],
+          [
+            "Murein",
+            "Murein is in bacterial cell walls."
+          ]
+        ],
+        "answer": 0,
+        "why": "Fungal walls contain chitin.",
+        "hints": [
+          "Not the plant polysaccharide."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "A group of similar cells working together is a…",
+        "options": [
+          [
+            "Tissue",
+            ""
+          ],
+          [
+            "Organ",
+            "An organ is made of several tissues."
+          ],
+          [
+            "Organ system",
+            "An organ system is made of several organs."
+          ]
+        ],
+        "answer": 0,
+        "why": "Similar cells form a tissue.",
+        "hints": [
+          "Smallest level above a cell."
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "guided": true,
+        "prompt": "Which organelle is the site of aerobic respiration?",
+        "options": [
+          "Mitochondrion",
+          "Ribosome",
+          "Golgi apparatus"
+        ],
+        "answer": 0,
+        "hints": [
+          "Where is ATP made?"
+        ],
+        "why": "Mitochondria carry out aerobic respiration and make ATP."
+      },
+      {
+        "kind": "choice",
+        "prompt": "Which structure controls which substances enter and leave a eukaryotic cell?",
+        "options": [
+          "Cell-surface membrane",
+          "Nuclear envelope",
+          "Golgi apparatus"
+        ],
+        "answer": 0,
+        "hints": [
+          "Which structure surrounds every eukaryotic cell?"
+        ],
+        "why": "The cell-surface membrane surrounds the cell and controls what enters and leaves it."
+      },
+      {
+        "kind": "choice",
+        "prompt": "A pancreas cell secretes large amounts of enzyme. Which pair of organelles would it have many of?",
+        "options": [
+          "Rough ER and Golgi apparatus",
+          "Chloroplasts and vacuoles",
+          "Smooth ER and lysosomes"
+        ],
+        "answer": 0,
+        "hints": [
+          "Enzymes are proteins."
+        ],
+        "why": "Enzymes are proteins: made on rough ER, packaged by the Golgi."
+      },
+      {
+        "kind": "choice",
+        "photo": {
+          "src": "/assets/micrographs/pancreas-acinar-tem.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Grey electron micrograph of a pancreatic cell with four lettered markers. A, in the centre: a very large, mottled round structure of pale and dark patches. B, just right of that structure: many thin, closely packed parallel membranes. C, at the lower left: a small oval structure with fine stripes across it. D, at the right edge: a dark, round, solid body. The scale bar in the bottom left corner is 500 nm.",
+          "credit": "Pancreatic acinar cells, transmission electron micrograph. Louisa Howard, Dartmouth Electron Microscope Facility, public domain. Letters added."
+        },
+        "prompt": "In this electron micrograph of a pancreatic cell, which structure is labelled A?",
+        "options": [
+          "Mitochondrion",
+          "Nucleus",
+          "Vesicle",
+          "Golgi apparatus"
+        ],
+        "answer": 1,
+        "hints": [
+          "Which structure is the largest in the cell and holds the cell's DNA?"
+        ],
+        "why": "A is the nucleus. It is the largest structure in the cell and contains the DNA."
+      },
+      {
+        "kind": "choice",
+        "photo": {
+          "src": "/assets/micrographs/pancreas-acinar-tem.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Grey electron micrograph of a pancreatic cell with four lettered markers. A, in the centre: a very large, mottled round structure of pale and dark patches. B, just right of that structure: many thin, closely packed parallel membranes. C, at the lower left: a small oval structure with fine stripes across it. D, at the right edge: a dark, round, solid body. The scale bar in the bottom left corner is 500 nm.",
+          "credit": "Pancreatic acinar cells, transmission electron micrograph. Louisa Howard, Dartmouth Electron Microscope Facility, public domain. Letters added."
+        },
+        "prompt": "In this electron micrograph of a pancreatic cell, which structure is labelled B?",
+        "options": [
+          "Lysosomes and vesicles",
+          "Endoplasmic reticulum",
+          "Cell-surface membrane",
+          "Mitochondrion"
+        ],
+        "answer": 1,
+        "hints": [
+          "Look for the many thin parallel membranes that fill much of this cell."
+        ],
+        "why": "B is endoplasmic reticulum, a network of flattened membrane sacs. In a cell that secretes enzymes, rough ER makes the proteins."
+      },
+      {
+        "kind": "choice",
+        "photo": {
+          "src": "/assets/micrographs/pancreas-acinar-tem.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Grey electron micrograph of a pancreatic cell with four lettered markers. A, in the centre: a very large, mottled round structure of pale and dark patches. B, just right of that structure: many thin, closely packed parallel membranes. C, at the lower left: a small oval structure with fine stripes across it. D, at the right edge: a dark, round, solid body. The scale bar in the bottom left corner is 500 nm.",
+          "credit": "Pancreatic acinar cells, transmission electron micrograph. Louisa Howard, Dartmouth Electron Microscope Facility, public domain. Letters added."
+        },
+        "prompt": "In this electron micrograph of a pancreatic cell, which structure is labelled C?",
+        "options": [
+          "Golgi apparatus",
+          "Lysosome",
+          "Mitochondrion",
+          "Nucleus"
+        ],
+        "answer": 2,
+        "hints": [
+          "Which organelle has an oval outline and a folded inner membrane?"
+        ],
+        "why": "C is a mitochondrion. Its inner membrane is folded into cristae. It is the site of aerobic respiration, which makes ATP."
+      },
+      {
+        "kind": "choice",
+        "photo": {
+          "src": "/assets/micrographs/pancreas-acinar-tem.webp",
+          "width": 960,
+          "height": 720,
+          "alt": "Grey electron micrograph of a pancreatic cell with four lettered markers. A, in the centre: a very large, mottled round structure of pale and dark patches. B, just right of that structure: many thin, closely packed parallel membranes. C, at the lower left: a small oval structure with fine stripes across it. D, at the right edge: a dark, round, solid body. The scale bar in the bottom left corner is 500 nm.",
+          "credit": "Pancreatic acinar cells, transmission electron micrograph. Louisa Howard, Dartmouth Electron Microscope Facility, public domain. Letters added."
+        },
+        "prompt": "In this electron micrograph of a pancreatic cell, which structure is labelled D?",
+        "options": [
+          "Vesicle",
+          "Ribosome",
+          "Nucleolus",
+          "Mitochondrion"
+        ],
+        "answer": 0,
+        "hints": [
+          "Which membrane-bound sac carries enzyme to the cell surface to be secreted?"
+        ],
+        "why": "D is a vesicle, a membrane-bound sac. In this cell, vesicles like this hold digestive enzymes until they are secreted."
+      },
+      {
+        "kind": "writing",
+        "prompt": "Describe how a protein to be secreted is made and leaves the cell.",
+        "hints": [
+          "What carries the instructions out of the nucleus, and which structures make, modify and move the protein?"
+        ],
+        "points": [
+          "mRNA leaves the nucleus through a nuclear pore.",
+          "The protein is made on ribosomes on the rough ER and processed in the rough ER.",
+          "It is moved in a vesicle to the Golgi apparatus, where it is modified and packaged into vesicles.",
+          "The vesicle fuses with the cell-surface membrane, releasing the protein (exocytosis)."
+        ]
+      }
+    ],
+    "relatedLesson": [
+      "Microscopy evidence",
+      "#catchup-a2-micro",
+      "A real electron micrograph of a cell is in the microscopy lesson."
+    ],
+    "catchup": "a2-euk",
+    "misconception": "Saying ribosomes make lipids, or that the Golgi makes proteins rather than modifying them.",
+    "specification": "3.2.1.1",
+    "schemaVersion": 1
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "prerequisiteOnly": true,
+      "q": "From GCSE: which part of a typical animal cell contains most of its DNA?",
+      "opts": [
+        "Nucleus",
+        "Cell membrane",
+        "Cytoplasm",
+        "Ribosome"
+      ],
+      "a": 0,
+      "why": "In a typical animal cell, most DNA is held in chromosomes in the nucleus.",
+      "hintPrompt": "Consider which structures organise the information that is passed to daughter cells.",
+      "nomnem": true
+    },
+    {
+      "t": "tap",
+      "tier": "F",
+      "mode": "label",
+      "fig": "eukCell",
+      "q": "Label this animal cell, as seen with an electron microscope.",
+      "pts": [
+        [
+          14,
+          120
+        ],
+        [
+          14,
+          40
+        ],
+        [
+          386,
+          190
+        ],
+        [
+          386,
+          250
+        ],
+        [
+          14,
+          250
+        ],
+        [
+          386,
+          100
+        ]
+      ],
+      "labels": [
+        "nucleolus",
+        "rough endoplasmic reticulum",
+        "Golgi apparatus",
+        "mitochondrion",
+        "lysosome",
+        "cell-surface membrane"
+      ],
+      "why": "The nucleolus is the dark body in the nucleus. Rough endoplasmic reticulum is membranes covered in ribosomes. The Golgi is a stack of curved sacs with vesicles. The mitochondrion has folded inner membranes (cristae).",
+      "extra": [
+        "chloroplast"
+      ],
+      "hintPrompt": "Compare the internal shapes, membrane folds, stacks and small sacs. Trace each pointer to its feature before choosing a label."
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Compare a typical photosynthetic plant cell with a typical animal cell. Sort each structure.",
+      "cats": [
+        "Only in the plant cell",
+        "In both cell types"
+      ],
+      "items": [
+        [
+          "Cell wall made of cellulose",
+          0
+        ],
+        [
+          "Chloroplast",
+          0
+        ],
+        [
+          "Large permanent vacuole",
+          0
+        ],
+        [
+          "Mitochondrion",
+          1
+        ],
+        [
+          "Golgi apparatus",
+          1
+        ],
+        [
+          "Ribosome",
+          1
+        ]
+      ],
+      "why": "Both cell types have mitochondria, Golgi apparatus and ribosomes. The typical photosynthetic plant cell also has a cellulose wall, chloroplasts and a large permanent vacuole.",
+      "hintPrompt": "Consider the needs of a photosynthesising cell and the processes both cell types perform. Relate each structure to those needs.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What is the cell wall of a fungus made of?",
+      "opts": [
+        "Chitin",
+        "Cellulose",
+        "Murein",
+        "Glycogen"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Cellulose makes the cell walls of plants and algae.",
+        "Murein makes the cell walls of bacteria.",
+        "Glycogen is a storage polysaccharide, not a wall material."
+      ],
+      "why": "Plants and algae: cellulose. Fungi: chitin. Bacteria: murein.",
+      "hintPrompt": "Fungal walls contain a structural polysaccharide. Which options describe a bacterial wall material or a storage carbohydrate instead?"
+    },
+    {
+      "t": "order",
+      "tier": "F",
+      "q": "Put these in order to show how a protein is made and secreted from a cell.",
+      "items": [
+        "The protein is made on ribosomes on the rough endoplasmic reticulum",
+        "It is transported through the rough endoplasmic reticulum",
+        "It is carried in a vesicle to the Golgi apparatus",
+        "The Golgi apparatus modifies and packages it",
+        "A Golgi vesicle fuses with the cell-surface membrane"
+      ],
+      "why": "Ribosome → rough endoplasmic reticulum → vesicle → Golgi → vesicle → cell-surface membrane (exocytosis).",
+      "hintPrompt": "Follow the newly made protein across compartments. Which steps require it to exist, be enclosed or be processed before it can be sent onwards?",
+      "nomnem": true
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about the nucleus.",
+      "text": "The nucleus is surrounded by a nuclear {envelope}, which has {pores} that let substances such as mRNA leave. Inside, chromosomes are made of linear DNA bound to {proteins}. The {nucleolus} produces rRNA and assembles ribosomal subunits.",
+      "extra": [
+        "wall",
+        "lipids"
+      ],
+      "why": "The nuclear envelope has pores; chromosomes contain protein-bound linear DNA. The nucleolus produces rRNA and assembles ribosomal subunits.",
+      "hintPrompt": "Relate the nuclear boundary and internal components to keeping DNA organised, allowing material to move and supporting ribosome production.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Which structure is the odd one out?",
+      "opts": [
+        "Ribosome",
+        "Rough endoplasmic reticulum",
+        "Lysosome",
+        "Golgi apparatus"
+      ],
+      "a": 0,
+      "q2": "Why is it the odd one out?",
+      "opts2": [
+        "It is the only one without a membrane",
+        "It is the only one that contains enzymes",
+        "It is the only one found in animal cells",
+        "It is the only one that contains protein"
+      ],
+      "a2": 0,
+      "why": "Ribosomes are made of RNA and protein and have no membrane. The other three are membrane-bound organelles.",
+      "hintPrompt": "Compare the structural organisation of all four. Look for a consistent grouping feature, rather than a function of just one example.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "A question asks: “Explain why cells in the muscle of the heart have many mitochondria.” (2 marks) Which answer would score more marks?",
+      "cards": [
+        "Mitochondria produce energy in aerobic respiration. Heart muscle contracts continuously, so it needs a lot of energy.",
+        "Mitochondria synthesise ATP during aerobic respiration. Heart muscle contracts continuously, so it needs a lot of ATP."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 1,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "A says energy is produced, but energy is released; B names ATP",
+        "A does not mention aerobic respiration",
+        "B says the heart contracts continuously, which A leaves out",
+        "Both mention respiration, so only the length decides the mark"
+      ],
+      "a2": 0,
+      "why": "Energy from respiration is used to synthesise ATP, which supplies energy for muscle contraction.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Cells in the pancreas secrete large amounts of digestive enzymes. Which organelles would you expect them to have a lot of?",
+      "opts": [
+        "Rough endoplasmic reticulum and Golgi apparatus",
+        "Smooth endoplasmic reticulum and many lysosomes",
+        "Chloroplasts and cell vacuoles"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Enzymes are proteins, made on rough endoplasmic reticulum, packaged by Golgi",
+        "Enzymes are lipids, so they are made and packaged by the smooth endoplasmic reticulum for secretion",
+        "Lysosomes release the enzymes out of the cell into the gut",
+        "Animal cells use chloroplasts to make the energy needed for secretion"
+      ],
+      "a2": 0,
+      "why": "Enzymes are proteins. Lots of rough endoplasmic reticulum makes and transports them; lots of Golgi packages them into vesicles for secretion.",
+      "fixed": true,
+      "hintPrompt": "What type of molecule is a digestive enzyme, and how does a cell make and package it for secretion?"
+    },
+    {
+      "t": "short",
+      "tier": "F",
+      "q": "Describe how the structure of the nucleus is related to its function.",
+      "marks": [
+        "Chromosomes contain DNA that codes for proteins",
+        "DNA is bound to proteins (histones) in linear chromosomes",
+        "Nuclear envelope (double membrane) separates DNA from the cytoplasm",
+        "Pores allow mRNA to leave the nucleus",
+        "The nucleolus produces rRNA and assembles ribosomal subunits"
+      ],
+      "hintPrompt": "Choose a nuclear feature, then explain what it allows the cell to do. Link the organisation, separation or movement of material to a function.",
+      "noAnswerHints": true,
+      "nomnem": true
+    },
+    {
+      "t": "pairs",
+      "tier": "F",
+      "q": "Match each organelle to its function.",
+      "pairs": [
+        [
+          "Rough endoplasmic reticulum",
+          "Synthesises and transports proteins"
+        ],
+        [
+          "Smooth endoplasmic reticulum",
+          "Synthesises and processes lipids"
+        ],
+        [
+          "Golgi apparatus",
+          "Modifies proteins and packages them into vesicles"
+        ],
+        [
+          "Lysosome",
+          "Breaks down materials using hydrolytic enzymes"
+        ],
+        [
+          "Mitochondrion",
+          "Site of aerobic respiration"
+        ]
+      ],
+      "decoys": [
+        "Contains hydrolytic enzymes that make proteins"
+      ],
+      "why": "Rough endoplasmic reticulum has ribosomes, so it makes proteins; smooth endoplasmic reticulum has none and makes lipids. Lysosomes contain hydrolytic enzymes that break down materials inside cells.",
+      "hintPrompt": "Distinguish making, modifying or packaging, and breaking down materials. For sites of manufacture, consider whether ribosomes are attached.",
+      "nomnem": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about organelles. Tap the word that is wrong.",
+      "text": "The rough endoplasmic reticulum is covered in ribosomes. Its function is to synthesise and transport lipids.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "lipids"
+        ]
+      ],
+      "why": "Rough endoplasmic reticulum makes and transports proteins. Smooth endoplasmic reticulum makes lipids.",
+      "hintPrompt": "Use the role of attached ribosomes to check what the named organelle would make and transport.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "A nectary cell transports sugars into nectar against the sugars’ concentration gradient. It contains many mitochondria. Suggest why.",
+      "opts": [
+        "The sugars are moved out by active transport, which needs ATP",
+        "The mitochondria make the sugars that are secreted",
+        "The mitochondria store the nectar until it is released",
+        "The sugars diffuse out, which needs energy from respiration"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The large number of mitochondria supports ATP supply, rather than showing that sugars are made there.",
+        "Mitochondria are the site of aerobic respiration, not storage.",
+        "Diffusion is passive – and the question says ‘against a concentration gradient’."
+      ],
+      "why": "‘Against a concentration gradient’ tells you it is active transport. Many mitochondria → more aerobic respiration → more ATP.",
+      "hintPrompt": "Relate the stated direction of sugar movement to the work required. How could the mitochondria support that work?",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "A student says the Golgi apparatus makes ribosomes. Which statement about the Golgi apparatus is correct?",
+      "opts": [
+        "It adds carbohydrate to proteins to make glycoproteins",
+        "It makes the ribosomal subunits that leave through nuclear pores",
+        "It makes the proteins that are carried to the cell surface",
+        "It is the site where mRNA is translated into polypeptides"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Ribosomal subunits are assembled in the nucleolus, not the Golgi apparatus.",
+        "Proteins are made on ribosomes; the Golgi apparatus modifies and packages them.",
+        "Translation happens on ribosomes, not in the Golgi apparatus."
+      ],
+      "why": "The Golgi apparatus modifies proteins and lipids, for example by adding carbohydrate to make glycoproteins and glycolipids, and packages them into vesicles. It does not make ribosomes or proteins.",
+      "hintPrompt": "Decide where ribosomes and proteins are made, then what the Golgi apparatus does to them afterwards.",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Describe two functions of the Golgi apparatus.",
+      "marks": [
+        "One function, for example modifies and packages proteins (adds carbohydrate to make glycoproteins) or modifies lipids (makes glycolipids)",
+        "A different function, for example forms vesicles, including lysosomes, or releases vesicles that carry material to the cell surface"
+      ],
+      "hintPrompt": "Give two different functions. Two actions that are part of the same function earn one mark, so choose functions that are not the same job described twice.",
+      "noAnswerHints": true,
+      "nomnem": true
+    }
+  ],
+  "challenge": {
+    "teaching": "<p>The nucleus holds chromosomes (protein-bound, linear DNA) and nucleoli inside a nuclear envelope with pores. Mitochondria are the site of aerobic respiration; chloroplasts of photosynthesis. Ribosomes make proteins; rough ER has ribosomes and processes proteins; smooth ER makes and processes lipids. The Golgi apparatus modifies and packages proteins and lipids into vesicles. Lysosomes contain digestive enzymes. Plants and algae have cellulose cell walls and a vacuole; fungi have chitin walls. Cells form tissues, tissues form organs and organs form systems.</p>",
+    "tasks": {
+      "eu-fungus": {
+        "route": "challenge",
+        "title": "Which organism?",
+        "intro": "<p>A cell has a nucleus, mitochondria and a cell wall made of chitin, but no chloroplasts.</p>",
+        "prompt": "Which kind of organism is it from?",
+        "kind": "choice",
+        "choices": [
+          [
+            "fungus",
+            "A fungus"
+          ],
+          [
+            "plant",
+            "A plant"
+          ],
+          [
+            "animal",
+            "An animal"
+          ],
+          [
+            "bacterium",
+            "A bacterium"
+          ]
+        ],
+        "answer": "fungus",
+        "hints": [
+          "Which cell wall is made of chitin?"
+        ],
+        "correct": "Fungi have cell walls made of chitin; plant walls are cellulose and animal cells have no wall.",
+        "retry": "Animal cells have no cell wall; plant walls are cellulose.",
+        "model": "A fungus.",
+        "next": "eu-pancreas"
+      },
+      "eu-pancreas": {
+        "route": "challenge",
+        "title": "A secretory cell",
+        "intro": "<figure class=\"osm-figure lesson-challenge-figure lesson-challenge-photo\" style=\"margin:1rem 0;width:100%;max-width:30rem\"><img src=\"/assets/micrographs/hb-pancreas-tem.webp\" width=\"640\" height=\"480\" alt=\"Transmission electron micrograph of part of a pancreatic cell. A large nucleus fills the centre. Around it, many parallel stacks of membranes run through the cytoplasm. Scale bar 500 nm.\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:6px\"><figcaption style=\"font-size:.8rem\">Louisa Howard, Dartmouth Electron Microscope Facility. Public domain.</figcaption></figure><p>Cells in the pancreas secrete large amounts of digestive enzymes, which are proteins. The electron micrograph shows part of one of these cells.</p>",
+        "prompt": "Which organelles would you expect these cells to have in large numbers?",
+        "kind": "choice",
+        "choices": [
+          [
+            "rer",
+            "Rough endoplasmic reticulum and Golgi apparatus"
+          ],
+          [
+            "ser",
+            "Smooth endoplasmic reticulum and chloroplasts"
+          ],
+          [
+            "lys",
+            "Lysosomes and vacuoles"
+          ],
+          [
+            "wall",
+            "Cell walls and nucleoli"
+          ]
+        ],
+        "answer": "rer",
+        "hints": [
+          "Proteins are made on ribosomes, then processed and packaged."
+        ],
+        "correct": "Ribosomes on rough ER make and process the proteins; the Golgi apparatus modifies and packages them into vesicles for secretion.",
+        "retry": "Smooth ER makes lipids, not proteins.",
+        "model": "Rough ER and Golgi apparatus.",
+        "next": "eu-order"
+      },
+      "eu-order": {
+        "route": "challenge",
+        "title": "Follow the protein",
+        "intro": "<p>A protein is made for secretion from a cell.</p>",
+        "prompt": "Which is the correct order of structures it passes through?",
+        "kind": "choice",
+        "choices": [
+          [
+            "right",
+            "Ribosome on rough ER → Golgi apparatus → vesicle → cell-surface membrane"
+          ],
+          [
+            "golgi",
+            "Golgi apparatus → rough ER → nucleus → membrane"
+          ],
+          [
+            "lys",
+            "Ribosome → lysosome → mitochondrion → membrane"
+          ],
+          [
+            "ser",
+            "Smooth ER → nucleus → Golgi apparatus → membrane"
+          ]
+        ],
+        "answer": "right",
+        "hints": [
+          "Made, processed, packaged, released."
+        ],
+        "correct": "Made on ribosomes on rough ER, modified and packaged by the Golgi apparatus, carried in a vesicle to the membrane.",
+        "retry": "The Golgi apparatus packages proteins after the ER.",
+        "model": "Ribosome/RER → Golgi → vesicle → membrane.",
+        "next": "eu-mito"
+      },
+      "eu-mito": {
+        "route": "challenge",
+        "title": "Count the mitochondria",
+        "intro": "<p>A student counted mitochondria in electron micrographs of three cell types (simulated means).</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Mitochondria in three cell types\"><table><caption>Mean mitochondria per cell</caption><thead><tr><th scope=\"col\">Cell type</th><th scope=\"col\">Mitochondria</th></tr></thead><tbody><tr><th scope=\"row\">Heart muscle</th><td>5,000</td></tr><tr><th scope=\"row\">Liver</th><td>2,000</td></tr><tr><th scope=\"row\">Fat storage</th><td>200</td></tr></tbody></table></div>",
+        "prompt": "How many times more mitochondria does a heart muscle cell have than a fat storage cell?",
+        "kind": "number",
+        "answer": 25,
+        "tolerance": 0,
+        "unitLabel": "times",
+        "hints": [
+          "⟦5,000|200⟧."
+        ],
+        "correct": "⟦5,000|200⟧ = 25 times.",
+        "retry": "Divide the larger value by the smaller one.",
+        "model": "25 times.",
+        "next": "eu-explain"
+      },
+      "eu-explain": {
+        "route": "challenge",
+        "title": "Explain the difference",
+        "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Mitochondria in three cell types\"><table><caption>Mean mitochondria per cell</caption><thead><tr><th scope=\"col\">Cell type</th><th scope=\"col\">Mitochondria</th></tr></thead><tbody><tr><th scope=\"row\">Heart muscle</th><td>5,000</td></tr><tr><th scope=\"row\">Liver</th><td>2,000</td></tr><tr><th scope=\"row\">Fat storage</th><td>200</td></tr></tbody></table></div>",
+        "prompt": "Explain why heart muscle cells have many more mitochondria than fat storage cells. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "What happens in mitochondria, and which cell needs more of it?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Mitochondria are the site of aerobic respiration, which releases energy / makes ATP.</li><li>Heart muscle contracts continuously, so needs much more energy (ATP) than fat storage cells.</li></ul>",
+        "model": "Mitochondria are the site of aerobic respiration, which provides ATP. Heart muscle contracts continuously and needs a lot of energy, whereas fat storage cells are much less active.",
+        "next": "eu-lysosome"
+      },
+      "eu-lysosome": {
+        "route": "challenge",
+        "title": "A lysosome disease",
+        "intro": "<p>In Tay–Sachs disease, one enzyme in lysosomes does not work. A lipid that it normally breaks down builds up inside nerve cells.</p>",
+        "prompt": "Explain why the lipid builds up. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "What do lysosomes normally do?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Lysosomes contain (hydrolytic) enzymes that break down materials in the cell.</li><li>Without the working enzyme, the lipid is not broken down, so it accumulates.</li></ul>",
+        "model": "Lysosomes contain enzymes that break down unwanted materials inside cells. Because the enzyme for this lipid does not work, the lipid is not broken down and builds up.",
+        "next": "eu-evaluate"
+      },
+      "eu-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the claim",
+        "intro": "<p>A student looks at a light micrograph of onion epidermis cells. She sees a cell wall, cytoplasm and a nucleus, but no mitochondria or ribosomes. She concludes: “Onion epidermis cells do not have mitochondria or ribosomes.”</p>",
+        "prompt": "Evaluate her conclusion. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Could a light microscope show these organelles?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Ribosomes are too small to be resolved with a light microscope.</li><li>Mitochondria are small and often not visible without staining / at this magnification.</li><li>All eukaryotic cells that respire aerobically contain mitochondria and ribosomes; an electron microscope is needed to check, so the conclusion is not supported.</li></ul><p>Any three.</p>",
+        "model": "Not seeing them does not mean they are absent. Ribosomes are far too small for a light microscope, and mitochondria are hard to see without suitable staining. Onion cells make proteins and respire aerobically, so they will have both; an electron micrograph would show them.",
+        "next": null
+      }
+    },
+    "ids": [
+      "eu-fungus",
+      "eu-pancreas",
+      "eu-order",
+      "eu-mito",
+      "eu-explain",
+      "eu-lysosome",
+      "eu-evaluate"
+    ],
+    "previousTask": {
+      "eu-pancreas": "eu-fungus",
+      "eu-order": "eu-pancreas",
+      "eu-mito": "eu-order",
+      "eu-explain": "eu-mito",
+      "eu-lysosome": "eu-explain",
+      "eu-evaluate": "eu-lysosome"
+    }
+  },
+  "examNotes": [],
+  "examTraps": [
+    {
+      "exam": "Describe two functions of the Golgi apparatus in a eukaryotic cell.",
+      "marks": 2,
+      "pupil": "It modifies lipids. It also produces glycolipids.",
+      "ask": "Why does this answer gain only 1 mark?",
+      "opts": [
+        "The Golgi apparatus modifies proteins only, and does not modify lipids",
+        "Both sentences describe one function, the modification of lipids",
+        "Glycolipids are produced in the nucleus",
+        "The answer should include making ribosomes"
+      ],
+      "a": 1,
+      "fb": [
+        "The Golgi apparatus does modify lipids.",
+        null,
+        "Carbohydrate is added to lipids in the Golgi apparatus.",
+        "Ribosomes are not made in the Golgi apparatus."
+      ],
+      "hint": "How is a glycolipid made from a lipid? Is that a second function?",
+      "why": "Adding carbohydrate to a lipid is one way to modify it, so the two sentences make the same point.",
+      "write": "It modifies lipids and proteins, for example by adding carbohydrate. It forms vesicles or lysosomes.",
+      "from": "AQA report, June 2023, Paper 1: some students gave two actions that amounted to one function."
+    }
+  ],
+  "takeHome": [
+    "Each organelle has a job, so link structure to function.",
+    "Follow proteins from ribosome to rough ER to Golgi to secretion.",
+    "Name the organelle, then state its function; for protein secretion, trace the route ribosome → rough ER → Golgi → vesicle."
+  ],
+  "photoQuestions": [
+    {
+      "t": "mcq",
+      "tier": "H",
+      "fig": "photo:hb-pancreas-tem",
+      "q": "The electron micrograph shows part of a pancreas cell. The nucleus is in the centre. The thin lines close together around it are the membranes of the rough endoplasmic reticulum. A scientist gives cells like this radioactive amino acids.\nWhere does radioactive protein appear first?",
+      "opts": [
+        "On the rough endoplasmic reticulum",
+        "In the nucleus",
+        "In the Golgi apparatus",
+        "In vesicles at the cell-surface membrane"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The nucleus contains DNA and makes mRNA. Polypeptides are not made there.",
+        "Proteins reach the Golgi apparatus after they have been made. It modifies and packages them.",
+        "These vesicles carry finished proteins, so they become radioactive last."
+      ],
+      "hint": "Which organelles join amino acids together?",
+      "why": "Ribosomes on the rough endoplasmic reticulum join the amino acids to make polypeptides. The protein then moves to the Golgi apparatus and leaves the cell in vesicles."
+    }
+  ],
+  "photos": {
+    "hb-pancreas-tem": {
+      "src": "/assets/micrographs/hb-pancreas-tem.webp",
+      "w": 640,
+      "h": 480,
+      "alt": "A grey electron micrograph. A large, mottled nucleus fills the centre. Many thin, dark lines run close together beside its edges, with small dark dots along them. The scale bar at the bottom is 500 nm.",
+      "credit": [
+        [
+          "Mammalian pancreatic tissue, nuclear pores and rough endoplasmic reticulum",
+          "https://commons.wikimedia.org/wiki/File:Mammalian_pancreatic_tissue,_nuclear_pores_and_rough_endoplasmic_reticulum.jpg"
+        ],
+        [
+          "Louisa Howard"
+        ],
+        [
+          "Public domain"
+        ],
+        [
+          "converted to WebP"
+        ]
+      ]
+    }
+  }
+}

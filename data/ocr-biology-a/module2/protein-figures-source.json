@@ -1,0 +1,22 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "files": {
+    "public/alevel/catchup-protein-detail.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/protein-figures/alevel/catchup-protein-detail.js",
+      "sha256": "9d31e45f94544f0a704452d1e3642dbc3fe60bf516ffba5f0040c9de801f04e6"
+    },
+    "public/alevel/catchup-molecules-figures.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/protein-figures/alevel/catchup-molecules-figures.js",
+      "sha256": "67ae7c87aaa96ab191850b481aebf2dd3957bc75899cca848776438803efb0f7"
+    },
+    "public/alevel/catchup-biomolecule-extra-figures.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/protein-figures/alevel/catchup-biomolecule-extra-figures.js",
+      "sha256": "3be40f322e20a3f2cc532e94dd34744beef429d922bfef4b3b77802798b19dbe"
+    },
+    "public/alevel/lesson-photos.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/protein-figures/alevel/lesson-photos.js",
+      "sha256": "69815e3c3300c71ad4aa90c2a3c33d9500ee0addc5aa05f1e54f292aaffb52cf"
+    }
+  }
+}
