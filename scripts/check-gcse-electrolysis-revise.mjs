@@ -67,7 +67,6 @@ try {
   await card.getByRole('button', {name: 'Continue', exact: true}).press('Enter');
   await card.getByRole('heading', {name: second}).waitFor();
   await page.locator('.school-current-stage').getByRole('button', {name: 'Back', exact: true}).press('Enter');
-  await card.getByRole('button', {name: 'Try again', exact: true}).press('Enter');
   assert(await card.getByRole('radio', {name: answers[0], exact: true}).isChecked());
   await page.goto(url + '&route=learn');
   assert(await page.getByText('Mobile ions', {exact: true}).first().isVisible(), 'Existing teaching remains accessible');

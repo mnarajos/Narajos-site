@@ -29,7 +29,7 @@ export async function checkPlantTransportPilot(browser, base) {
       assert.equal(await host.locator("#osm-task-heading").innerText(), heading);
       assert.equal((await host.locator('.osm-routes [aria-current="page"]').innerText()).toLowerCase(), route);
       assert(await host.getByRole("button", { name: "Hint", exact: true }).isEnabled());
-      const reteach = route === "revise" ? host.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }) : host.locator(".osm-teaching summary");
+      const reteach = route === "revise" ? host.locator(".osm-actions").getByRole("link", { name: "Reteach", exact: true }) : host.locator(".osm-reteach");
       assert(await reteach.isVisible(), "Reteach is available immediately on every route");
     }
     // Each lesson has its own Challenge; the root contexts are optional extras.
@@ -103,7 +103,7 @@ export async function checkPlantTransportPilot(browser, base) {
     await go("revise", "revise-cohesion");
     const response = host.getByRole("radio", { name: "ATP bonds joining adjacent water molecules" });
     await response.check();
-    await host.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).press("Enter");
+    await host.locator(".osm-actions").getByRole("link", { name: "Reteach", exact: true }).press("Enter");
     await host.getByRole("heading", { name: "Explain the transpiration pull" }).waitFor();
     await host.getByRole("link", { name: "Return to question", exact: true }).press("Enter");
     await host.getByRole("heading", { name: "Retrieve a link in xylem transport" }).waitFor();
@@ -114,7 +114,7 @@ export async function checkPlantTransportPilot(browser, base) {
     assert.equal(await reviseFeedback.locator('[data-learning-feedback="correct"]').count(), 1);
     assert.match(await reviseFeedback.innerText(), /hydrogen bonds.*cohesion/i);
     assert.equal(await reviseFeedback.getByText(/Reteach|another explanation/i).count(), 0);
-    assert.equal(await host.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).count(), 1);
+    assert.equal(await host.locator(".osm-actions").getByRole("link", { name: "Reteach", exact: true }).count(), 1);
     assert.match(await host.getByRole("link", { name: /Continue: Apply a change in humidity/ }).getAttribute("class") || "", /osm-primary/);
     for (const [id, heading] of [
       ["apoplast", "Cellulose and the apoplast"], ["casparian", "The Casparian strip and mineral uptake"],
