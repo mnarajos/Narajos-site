@@ -13,6 +13,7 @@
   // General skills from topic areas 4 and 5 (terms, data types, errors) sit with area 1. Writing the assessed investigation and report stays excluded.
   const base = (id, section, level, support, source, cras) => ({
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
+    ...(["a2-cytology", "a2-prep-order"].includes(id) ? {catchup: "2.2.1"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -121,6 +122,55 @@
      ["It shows the surface topography of a specimen coated in a thin metal layer", "That describes SEM."],
      ["It needs no light at all, because it detects heat given off by the cells", "Confocal microscopes use laser light."]],
     "A pinhole collects light from one plane, so each optical section is sharp and they can be stacked.", "What does the pinhole do?");
+  // F173 2.2.1: sample quality, visual evidence and interpretation.
+  X("cytology-aspirate", "2.2.1", "apply", "produce", "f173/2.2.1#collect", "C:M R:L A:M S:M", {
+    catchup: "2.2.1", type: "written", stem: "A clinician needs cells from inside a lump beneath an intact surface. Choose between surface brushing and fine-needle aspiration. Explain your choice.",
+    markPoints: ["Fine-needle aspiration can collect cells from the selected site below the surface.", "A brushing would mainly collect cells from the overlying surface."],
+    markNotes: [{accept:["target the lump with an aspirate"],notEnough:["a needle is more accurate"]},{accept:["surface cells may not represent the lump"],notEnough:["the brush is smaller"]}],
+    model: "The aspirate can sample cells within the lump. Brushing the intact surface could give well-preserved cells from the wrong location.",
+    explain: "Choose a method that reaches the tissue of interest.", misconception: "A clear image cannot compensate for sampling a different site.", hintCue: "Where would each sample come from?" });
+  X("cytology-negative", "2.2.1", "apply", "transfer", "f173/2.2.1#collect", "C:M R:M A:M S:M", {
+    catchup: "2.2.1", type: "written", stem: "Only normal-looking cells are found in a small aspirate from a lump containing several distinct areas. Explain one limit to the conclusion.",
+    markPoints: ["The finding describes the cells that entered the sample.", "An abnormal area elsewhere in the lump might have been missed."],
+    markNotes: [{accept:["those particular cells look normal"],notEnough:["the whole lump is normal"]},{accept:["sampling one region can miss a local change"],notEnough:["the slide is small"]}],
+    model: "The observed cells look normal, but the needle sampled only part of the lump. The result cannot exclude abnormal cells in another region.",
+    explain: "Representativeness depends on the site sampled.", misconception: "Counting more cells from the same spot need not cover another region.", hintCue: "Which parts of the lump contributed cells?" });
+  X("cytology-fix", "2.2.1", "core", "produce", "f173/2.2.1#biopsy", "C:L R:L A:L S:L", {
+    catchup: "2.2.1", type: "short", stem: "Name the preparation process used to preserve cell structure before a stored tissue sample is examined.",
+    accepted: ["fixation", "fixing", "fixing the tissue", "chemical fixation", "tissue fixation"], model: "Fixation",
+    explain: "Fixation helps preserve cell and tissue structure for later examination.", misconception: "Staining mainly changes contrast.", hintCue: "Which step limits structural change after collection?" });
+  X("cytology-stain", "2.2.1", "apply", "produce", "f173/2.2.1#film", "C:M R:M A:L S:M", {
+    catchup: "2.2.1", type: "written", stem: "After methylene blue is added to a cheek-cell preparation, the nucleus is easier to see at the same magnification. Explain why.",
+    markPoints: ["The nucleus stains more strongly than the surrounding material.", "The difference in contrast makes its outline easier to distinguish."],
+    markNotes: [{accept:["the nucleus appears darker"],notEnough:["the cell is blue"]},{accept:["it stands out from the cytoplasm"],notEnough:["the microscope enlarges it more"]}],
+    model: "The nucleus takes up the stain more strongly than the surrounding cytoplasm. The difference in shade makes its boundary easier to see.",
+    explain: "A change in contrast can improve visibility at a fixed magnification.", misconception: "The stain does not enlarge the nucleus.", hintCue: "Compare the nucleus with the material around it." });
+  X("cytology-mount", "2.2.1", "core", "produce", "f173/2.2.1#biopsy", "C:L R:L A:L S:L", {
+    catchup: "2.2.1", type: "short", stem: "Name the preparation step that supports and protects a stained section on a slide for examination.",
+    accepted: ["mounting", "mounting the section", "mounting the specimen", "mounting the sample", "slide mounting"],
+    model: "Mounting", explain: "The mounted section is supported on the slide and protected for viewing.", misconception: "Fixation preserves structure before viewing.", hintCue: "The section has already been stained." });
+  X("cytology-red-shape", "2.2.1", "apply", "transfer", "f173/2.2.1#film", "C:M R:M A:M S:M", {
+    catchup: "2.2.1", type: "written", stem: "Compare the central red cell with neighbouring red cells. Describe one visible difference and explain what it could indicate.",
+    figure: {src: "/assets/micrographs/hb-sickle-cell-blood-film.webp", width: 600, height: 600,
+      alt: "Blood film. Many cells have rounded outlines and pale centres. A narrow cell near the centre is bent with pointed ends.",
+      credit: "Gregory Kato", source: "https://commons.wikimedia.org/wiki/File:Red_Blood_Cells_in_Sickle_Cell_Disease.jpg",
+      licenceName: "CC BY-SA 4.0", licence: "https://creativecommons.org/licenses/by-sa/4.0/", adaptation: "Resized and converted to WebP."},
+    markPoints: ["The central cell is elongated and curved with pointed ends compared with the rounder neighbouring cells.", "This appearance is consistent with sickling. The image alone cannot establish a diagnosis."],
+    markNotes: [{accept:["narrow and pointed compared with the round red cells"],notEnough:["it looks different"]},{accept:["a sickled red cell is possible"],notEnough:["the image proves a particular genotype"]}],
+    model: "The central cell has a long, curved outline and pointed ends. Most nearby red cells look round. The shape suggests sickling, although the film alone cannot establish its cause.",
+    explain: "Compare cells of the same type and separate the visible change from the interpretation.", misconception: "A cell outline does not reveal a person's genotype.", hintCue: "Trace the outlines of the central cell and two neighbours." });
+  X("cytology-section-angle", "2.2.1", "apply", "transfer", "f173/2.2.1#biopsy", "C:M R:M A:M S:M", {
+    catchup: "2.2.1", type: "written", stem: "In one intestinal section a villus looks short. The cut might have crossed the villus at an angle. What evidence would strengthen a claim of genuine shortening?",
+    markPoints: ["Examine suitably oriented sections showing the full extent from base to tip.", "Short villi across several well-oriented profiles support a change in the tissue."],
+    markNotes: [{accept:["check sections along the long axis"],notEnough:["increase the magnification"]},{accept:["the finding persists in multiple correctly oriented villi"],notEnough:["one short profile proves damage"]}],
+    model: "Check that the base and tip are visible in the same plane. Repeatedly finding shortened villi in well-oriented sections would make an accidental cut through part of a villus a less likely explanation.",
+    explain: "The plane of a section affects the profile it reveals.", misconception: "Magnifying an oblique cut cannot recover the missing part of the structure.", hintCue: "What would let you see the entire height?" });
+  X("cytology-disposal", "2.2.1", "apply", "produce", "f173/2.2.1#disposal", "C:M R:L A:M S:M", {
+    catchup: "2.2.1", type: "written", stem: "A chipped glass slide carries a human cell sample. Explain why it belongs in the laboratory’s designated contaminated-sharps container.",
+    markPoints: ["The chipped glass could cut someone handling waste.", "The sample could contaminate a wound, so the container must be suitable for contaminated sharps."],
+    markNotes: [{accept:["the rigid container contains sharp glass"],notEnough:["glass can be recycled"]},{accept:["it protects handlers against exposure to biological material"],notEnough:["the cells are definitely infectious"]}],
+    model: "The slide can cut a handler and expose the cut to human material. A designated contaminated-sharps container addresses both hazards during disposal.",
+    explain: "Select the waste stream for both the material and the contamination risk.", misconception: "Ordinary glass recycling does not address the biological hazard.", hintCue: "Consider both the glass and what is on it." });
   S("a2-cytology", "2.2.1", "core", "recognise", "f173/a2#preparing", "C:M R:M A:M S:L",
     "Cells brushed from the surface of the cervix are examined on a slide. What kind of sample is this?",
     [["An exfoliative cytology sample", ""],

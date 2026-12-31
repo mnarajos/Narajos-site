@@ -714,7 +714,7 @@ Five photographs from Wikimedia Commons, in `public/assets/micrographs/`. Licenc
 | --- | --- | --- | --- | --- | --- |
 | `hb-agar-plate-colonies.webp` | [Colonies of Escherichia coli on agar plate.jpg](https://commons.wikimedia.org/wiki/File:Colonies_of_Escherichia_coli_on_agar_plate.jpg) | Gaurav | CC BY 4.0, credit shown | Cropped, resized, WebP | F170 growing microorganisms |
 | `hb-mechanical-heart-valves.webp` | [Mechanical heart valves.jpg](https://commons.wikimedia.org/wiki/File:Mechanical_heart_valves.jpg) | Z22 | CC BY-SA 4.0, credit shown | Resized, WebP | F170 artificial organs |
-| `hb-sickle-cell-blood-film.webp` | [Red Blood Cells in Sickle Cell Disease.jpg](https://commons.wikimedia.org/wiki/File:Red_Blood_Cells_in_Sickle_Cell_Disease.jpg) | Gregory Kato | CC BY-SA 4.0, credit shown | Resized, WebP | F173 haematology |
+| `hb-sickle-cell-blood-film.webp` | [Red Blood Cells in Sickle Cell Disease.jpg](https://commons.wikimedia.org/wiki/File:Red_Blood_Cells_in_Sickle_Cell_Disease.jpg) | Gregory Kato | CC BY-SA 4.0, credit shown | Resized, WebP | F173 haematology and F173 cytology Revise (`f173-r-cytology-red-shape`) |
 | `hb-blood-group-card.webp` | [Bedside card.jpg](https://commons.wikimedia.org/wiki/File:Bedside_card.jpg) | Apers0n, English Wikipedia | CC BY 2.0, credit shown | Cropped to the anti-A and anti-B circles, WebP | F173 haematology |
 | `hb-elisa-plate-blue-wells.webp` | [ELISA TMB.jpg](https://commons.wikimedia.org/wiki/File:ELISA_TMB.jpg) | Ajpolino | CC0 1.0 | Resized, WebP | F173 immunoassays |
 
