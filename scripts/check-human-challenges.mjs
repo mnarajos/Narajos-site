@@ -883,6 +883,8 @@ load("human-biology/f172-complex-risk.js");
 load("human-biology/f173-graticule-lesson.js");
 load("human-biology/f173-sample-evidence.js");
 load("human-biology/teaching-flow-f173-gaps.js");
+load("human-biology/teaching-flow-f174-nutrition.js");
+load("human-biology/teaching-flow-f174-gaps.js");
 load("human-biology/f173-reference-variation.js");
 load("human-biology/f173-laboratory-disciplines.js");
 load("human-biology/f174-growth-reference.js");
