@@ -509,8 +509,56 @@ db.questions.concat((window.KeystoneHumanKnowledge&&window.KeystoneHumanKnowledg
 });
 /* Lines written beside their questions in other files. Each was reviewed on 30 December 2026: it says why
    the chosen option is wrong without giving the answer, so it can be shown before Help. Each entry is the start of one wrong option, long enough to match no other.
-   Lines in F170 and F171 that are not listed here give the answer away, so they wait for Help. */
+   Lines in F170, F171 and F174 that are not listed here give the answer away, so they wait for Help. */
 var reviewed={
+ "ls-f174-a1-challenge":["Too much protein","Too much calcium","Too much fibre, "],
+ "ls-f174-a2-challenge":["About 53.9 — obe","About 18.5 — hea","About 24.0 — hea"],
+ "ls-f174-a3-challenge":["The pancreas releases m","The kidneys make","The muscles stor"],
+ "ls-f174-a4-challenge":["It makes the pan","It stops the bod","It replaces the "],
+ "ls-f174-3.1.2-challenge":["Active people ha","Food energy is o","Sitting uses mor"],
+ "ls-f174-4.3.3-challenge":["Herbal products ","Ten reviews are ","Supplements are "],
+ "f174-photo-counselling-evidence":["The counselling ","Counselling work","A small study is"],
+ "f174-photo-endoscopy-evidence":["The activity of ","The concentratio","The thickness of"],
+ "f174-photo-growth-chart":["Exactly what the","Whether the baby","The baby’s genet"],
+ "f174-photo-urine-evidence":["The strip gives ","The clear cup sh","The gloves show "],
+ "f174-photo-drv-use":["They are the exa","They are a list ","They measure the"],
+ "f174-photo-activity-energy":["Muscles make new","Respiration stop","Cells use less e"],
+ "f174-r-a1-protein":["Chains of glucos","Glycerol and thr","Single sugar mol"],
+ "f174-r-a1-vitmin":["Minerals are nee","Vitamins are onl","Vitamins supply "],
+ "f174-r-a1-surface":["It breaks every ","It absorbs nutri","It removes the n"],
+ "f174-r-a1-hydrolysis":["Oxygen, to burn ","Heat from the st","Light energy"],
+ "f174-r-a1-villi":["Muscle that push","A thick wall to ","A small blood su"],
+ "f174-r-a1-assimilation":["Absorption, beca","Digestion","Egestion"],
+ "f174-r-a2-drv":["Older adults nee","Teenagers do not","Reference values"],
+ "f174-r-a2-scurvy":["Vitamin C carrie","Vitamin C makes ","Vitamin C is a s"],
+ "f174-r-a2-protein-energy":["Muscles store al","Starvation cause","Muscles stop rec"],
+ "f174-r-a2-coeliac":["The teeth, which","The stomach musc","The kidney tubul"],
+ "f174-r-a2-anaphylaxis":["An injection of i","A lactase tablet","A glass of milk"],
+ "f174-r-a2-pku":["Phenylalanine ca","They cannot abso","Phenylalanine is"],
+ "f174-r-a3-glycogen":["Glucagon","Starch","Urea"],
+ "f174-r-a3-deamination":["They are excrete","They are turned ","They are stored "],
+ "f174-r-a3-bile":["Digests proteins","Absorbs glucose ","Makes urea from "],
+ "f174-r-a3-ghrelin":["Water reabsorpti","Fat stores relea","Blood glucose fa"],
+ "f174-r-a3-leptin":["Leptin causes hu","Leptin has no li","Their fat tissue"],
+ "f174-r-a3-glucagon":["Insulin","Glycogen","Leptin"],
+ "f174-r-a4-athlete":["The player must ","BMI is only calc","Muscle has no ma"],
+ "f174-r-a4-biosensor":["It works on any ","It stores glucos","It turns glucose"],
+ "f174-r-a4-cgm":["Finger-prick tes","The monitor meas","Exercise raises "],
+ "f174-r-a4-endoscopy":["A blood glucose ","A growth chart","An endoscopy"],
+ "f174-r-a4-mri":["CT cannot image ","MRI takes a biop","MRI uses more X-"],
+ "f174-r-a1-lipid":["Triglyceride, th","Glycogen","Collagen"],
+ "f174-r-a4-percentile":["She is 75% of he","Her height is 75"],
+ "f174-r-a4-obesity":["Regular insulin ","A low-phenylalan","Iron supplements"],
+ "f174-r-a3-transamination":["Transamination ma","Both processes r","Transamination r"],
+ "f174-r-a3-cholesterol-liver":["It is only harmf","It is a vitamin ","It is made only "],
+ "f174-r-a3-liver-store":["It is excreted i","It is turned str","It cannot be abs"],
+ "f174-r-a3-detox-drugs":["It passes them t","It stores them a","It turns them in"],
+ "f174-r-a3-salt-limit":["150%","3%"],
+ "f174-r-a4-staff-info":["The pressure in ","The detailed str","The person's blo"],
+ "f174-r-a4-hba1c":["Blood glucose at","The amount of in","The level of cho"],
+ "f174-r-a4-saliva-sample":["It contains the ","It never varies ","It shows the lin"],
+ "f174-r-a4-nafld-plan":["Removing the liv","Insulin injectio","A high-energy fe"],
+ "f174-r-a4-specialist-nurse":["Interpreting X-r","Studying biopsie","Performing baria"],
  "f170-ribosome-fractions":["Both carry on, because the reagent cannot enter a ribosome","Both stop, b"],
  "f171-diet-iron-role":["It makes red blood cells live longer.","It cures eve","It replaces "],
  "f171-occupation-impact":["Workers who are injured pay more tax.","Workers who are ill a","Workers with"],
@@ -944,7 +992,7 @@ var reviewed={
  "p-f171-research-designs-diagnostic":["Healthy peop","The supplement w"],
  "f171-personal-health-data":["A person's n","A person's e","A person's d"]
 };
-db.questions.forEach(function(q){
+db.questions.concat(((window.KeystoneHumanKnowledge&&window.KeystoneHumanKnowledge.questions)||[]).filter(function(q){return q.unit==="f174";})).forEach(function(q){
  var list=reviewed[q.id];if(!list||!Array.isArray(q.options)||!Array.isArray(q.optionFeedback))return;
  var safe=Array.isArray(q.safeOptionFeedback)?q.safeOptionFeedback.slice():[];
  list.forEach(function(text){
