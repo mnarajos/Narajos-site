@@ -13,6 +13,7 @@
   // General skills from topic areas 4 and 5 (terms, data types, errors) sit with area 1. Writing the assessed investigation and report stays excluded.
   const base = (id, section, level, support, source, cras) => ({
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
+    ...(source.startsWith("f173/4.2.skills#") ? {catchup: "4.2.skills"} : {}),
     ...(source.startsWith("f173/5.1.errors#") ? {catchup: "5.1.errors"} : {}),
     ...(source.startsWith("f173/3.2.1.cations#") ? {catchup: "3.2.1.cations"} : {}),
     ...(source.startsWith("f173/3.2.1.anions#") ? {catchup: "3.2.1.anions"} : {}),
@@ -560,6 +561,31 @@
     "A bottle carries a hazard symbol showing a flame. What does it mean?",
     [["The contents are flammable", ""], ["The contents are corrosive", "Corrosive is shown by liquid damaging a hand and a surface."], ["The contents are a biohazard", "A biohazard has its own symbol."], ["The contents must be heated", "A symbol is a warning, not an instruction."]],
     "A flame symbol warns that the substance catches fire easily.", "What does a flame suggest?");
+  X("skills-outcome", "4.2.2", "core", "produce", "f173/4.2.skills#method", "C:L R:M A:L S:L", {
+    type: "short", stem: "A student changes the thickness of a glove and measures the time taken to fasten six buttons. Which type of variable is the time taken?",
+    accepted: ["dependent", "dependent variable", "response variable", "outcome variable"], model: "Dependent variable.",
+    explain: "Time is the measured outcome. Glove thickness is the factor deliberately changed.", misconception: "A variable can change without being deliberately set by the investigator.", hintCue: "Which term describes the outcome?" });
+  X("skills-rate", "4.2.2", "apply", "produce", "f173/4.2.skills#method", "C:M R:M A:L S:M", {
+    type: "number", stem: "A breathing monitor records 18 complete breaths in 45 seconds. Calculate the breathing rate in breaths per minute.",
+    correct: 24, tolerance: 0.001, answerUnit: "breaths/min", model: "24 breaths per minute.",
+    explain: "18 ÷ 45 gives breaths per second. Multiply by 60 to express the same rate per minute.", misconception: "18 is a count over 45 seconds. It needs converting to a rate over a minute.", hintCue: "How many seconds are in the time unit requested?" });
+  X("skills-control", "4.2.2", "apply", "transfer", "f173/4.2.skills#method", "C:M R:M A:M S:M", {
+    type: "written", stem: "A student compares two insulating sleeves. Identical cups of water begin at 60 °C in the same room. One cup is measured after five minutes and the other after ten. Explain one change that would make the temperature comparison fair.",
+    markPoints: ["Measure both cups after the same elapsed time.", "A longer interval gives water more time to cool, so the measured difference could be due to time as well as the sleeve."],
+    markNotes: [{accept:["Use the same measurement times for both cups."],notEnough:["Keep conditions the same. Identify the condition."]},{accept:["Extra cooling time could account for a lower temperature."],notEnough:["It makes it more accurate. Explain what could affect the comparison."]}],
+    model: "Read both cups after five minutes. Otherwise the second cup has longer to lose heat, which could account for a temperature difference between the sleeves.",
+    explain: "Either common interval is suitable. What matters is comparing the sleeves over equal cooling times.", misconception: "Equal starting temperatures alone do not control cooling time.", hintCue: "Which condition differs alongside the sleeve?" });
+  X("skills-resolution", "4.2.2", "apply", "transfer", "f173/4.2.skills#method", "C:M R:M A:L S:M", {
+    type: "written", stem: "A technician expects a mass change of about 0.04 g. One balance displays mass to 0.1 g and another to 0.01 g. Both cover the sample mass. Justify a choice of balance.",
+    markPoints: ["Select the balance displaying 0.01 g increments.", "The expected change spans four display increments on that balance but is smaller than one increment on the other."],
+    markNotes: [{accept:["Choose the balance reading to the nearest hundredth of a gram."],notEnough:["Use the better balance. Identify it."]},{accept:["The finer scale can distinguish changes this small."],notEnough:["It is more accurate. Display spacing alone does not establish accuracy."]}],
+    model: "I would use the 0.01 g balance. A 0.04 g change spans four of its display increments, so it can resolve the expected change.",
+    explain: "Resolution describes the smallest displayed step. A check against a reference mass addresses a different question about agreement with a known value.", misconception: "More decimal places alone do not guarantee agreement with a reference.", hintCue: "Compare the expected change with each display increment." });
+  X("skills-hypothesis", "4.2.1", "apply", "produce", "f173/4.2.skills#hypothesis", "C:M R:M A:L S:M", {
+    type: "written", stem: "People read the same printed text under two light levels. Describe a null hypothesis for the time taken to finish reading.",
+    markPoints: ["Use reading time as the outcome.", "Predict no difference between the two light levels."],
+    markNotes: [{accept:["Time to finish the passage."],notEnough:["Reading ability is too broad for the stated measurement."]},{accept:["The mean time will be the same under both lights."],notEnough:["Dim light slows reading predicts a difference."]}],
+    model: "Mean reading time will be the same at both light levels.", explain: "A null hypothesis names the measured outcome and predicts no effect of the changed condition.", misconception: "A question about whether light affects reading does not state a prediction.", hintCue: "What would no effect mean for these two readings?" });
   S("a1-data-continuous", "4.3", "core", "produce", "f173/4.3.recording#types", "C:M R:M A:M S:M",
     "Which is an example of continuous data?",
     [["The absorbance of a solution", ""], ["The number of colonies", "A count is discrete."], ["The colour of a precipitate", "Colour is qualitative."], ["The blood group of a sample", "Blood group is a category."]],
