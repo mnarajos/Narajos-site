@@ -32,7 +32,7 @@
   base.flow = take(["ask:pre", "input:steps", "set:steps", "input:blocked", "set:blocked", "ask:apply"]);
 
   // Each short lesson's Revise set holds only the questions on what it teaches.
-  const HOME = {"steps": "a3", "blocked": "a3", "causes": "a3.investigations", "semen-report": "a3.investigations", "male-hormones": "a3.investigations"};
+  const HOME = {"steps": "a3", "blocked": "a3", "causes": "a3.investigations", "semen-report": "a3.investigations", "male-hormones": "a3.investigations", "progesterone-timing": "a3.investigations"};
   const OLDER = {"ls-f175-a3-challenge": "a3.investigations"};
   const taught = new Set();
   (window.KeystoneHumanChallenges?.questions || []).forEach(q => {
