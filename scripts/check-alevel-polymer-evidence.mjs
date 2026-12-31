@@ -71,7 +71,6 @@ try {
       await pilot.locator('#osmosis-answer').fill('4');
       await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
       assert.match(await pilot.locator('.osm-feedback').innerText(),/not quite/i);
-      await pilot.getByRole('button',{name:'Try again'}).press('Enter');
       await pilot.locator('#osmosis-answer').fill('3');
       await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
       await pilot.getByRole('link',{name:/Continue: Branched or unbranched/}).press('Enter');
@@ -103,7 +102,6 @@ try {
       await pilot.locator('#osmosis-answer').fill('30');
       await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
       assert.match(await pilot.locator('.osm-feedback').innerText(),/Count bonds, not units/);
-      await pilot.getByRole('button',{name:'Try again'}).press('Enter');
       await pilot.locator('#osmosis-answer').fill('29');
       await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
       assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'correct');

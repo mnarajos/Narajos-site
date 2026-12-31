@@ -1,0 +1,1084 @@
+{
+  "status": "science-and-scope-reviewed-not-for-learner-display",
+  "course": "OCR Biology A H420",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "scope": "OCR H420 v4.1 2.1.5(a–c): membrane roles and components, receptors, and temperature/solvent investigations. OCR June 2024 H420/01 Q22(a,b)(i) credits sample dimensions, time and solvent volume as controls and disruption of the phospholipid bilayer leading to pigment leakage. The copied activities are not official OCR questions.",
+  "changes": [
+    "Retained the original AQA teaching family, questions, figures, photo and seven Challenge activities before adaptation.",
+    "Replaced the AQA required-practical number with the investigation context; added membrane reaction sites, signalling and drug receptors.",
+    "Qualified cholesterol effects, removed an unsupported temperature threshold and avoided inferring complete destruction or a percentage concentration change from absorbance alone.",
+    "Reframed the ethanol mark-comparison question as a scientific comparison and corrected a control-variable distractor.",
+    "Adapted the source take-home practical reference and added OCR membrane roles.",
+    "Added a fourth misconception-based option to each copied three-choice teaching check or practice question.",
+    "Aligned the ethanol explanation and investigation controls with OCR H420/01 June 2024 Q22(a,b)(i).",
+    "Removed the AQA practical number from the teaching-family title and step heading.",
+    "Qualified the absorbance sorting task to avoid assuming a response beyond a release plateau.",
+    "Mounted the 18 copied topic questions using the original question engine; the colorimeter photo and credit are retained.",
+    "Adapted the copied cholesterol exam trap into an original membrane-damage context grounded in OCR H420/01 June 2024 Q21(c)(iii), rather than asserting an unsupported peptide mechanism.",
+    "Qualified heat damage as a possible mechanism and made the colorimeter linear-range assumption explicit when comparing sensitivity.",
+    "Made OCR’s internal membrane barriers and reaction sites explicit, and added an original check on membrane-bound receptors.",
+    "Removed a duplicated practice option and qualified the temperature and colorimeter comparisons, while retaining every copied source activity.",
+    "Qualified the original self-review model points to describe possible membrane disruption and protein denaturation.",
+    "Qualified the cholesterol Learn feedback by temperature to match the lipid teaching."
+  ],
+  "family": {
+    "id": "a2membrane",
+    "title": "The fluid-mosaic model and membrane permeability",
+    "topics": [
+      "a2"
+    ],
+    "papers": [],
+    "principle": "A membrane is a phospholipid bilayer with proteins scattered through it. Heat or solvents can disrupt membranes and increase their permeability; beetroot pigment leakage can be used to investigate this.",
+    "keyFigure": "ALevelCatchupFigures:membrane/0",
+    "stepFigures": [
+      null,
+      "ALevelCatchupFigures:membrane/0",
+      "ALevelMembraneFluidity:membrane/0",
+      "ALevelExchangeDiseaseFigures:membrane/1",
+      null,
+      null,
+      null
+    ],
+    "stepPhotos": {
+      "6": "colorimeter-red-green"
+    },
+    "stepHeadings": [
+      "",
+      "The phospholipid bilayer",
+      "Fluid and mosaic",
+      "Other parts",
+      "Measuring permeability",
+      "Controlling variables",
+      "Choosing the colour of light"
+    ],
+    "model": [
+      "",
+      "Phospholipids form two layers. The hydrophilic heads face the water on each side, and the hydrophobic tails face inwards. Water-soluble substances cannot easily cross the middle. Membranes at the cell surface, around organelles and within organelles can act as partially permeable barriers.",
+      "It is fluid because the phospholipids move around. It is a mosaic because proteins are scattered through it, like tiles.",
+      "Glycoproteins and glycolipids can act in cell recognition. Membrane receptors bind specific signalling molecules; some drugs bind to membrane-bound receptors. Cholesterol helps stabilise animal cell membranes. At higher temperatures it can restrict phospholipid movement; at lower temperatures it helps prevent phospholipids packing too closely. Some membrane proteins act as enzymes, providing sites for chemical reactions.",
+      "Beetroot cells contain a red pigment. When membranes become more permeable, more pigment can leak into the water. Under matched conditions, greater absorbance indicates more pigment in the solution.",
+      "Control the other variables by keeping them the same: disc size and number, volume of water, time and the source of the beetroot. Rinse the discs first to remove pigment from cut cells.",
+      "Beetroot pigment is red: it lets most red light through and absorbs more green light. So use green light (a green filter). The reading then changes more as more pigment leaks out. This comparison assumes measurements stay within the colorimeter’s linear range."
+    ],
+    "checks": [
+      {
+        "label": "Prior learning check",
+        "kind": "choice",
+        "prompt": "Which part of a phospholipid is hydrophobic?",
+        "options": [
+          [
+            "The fatty acid tails",
+            ""
+          ],
+          [
+            "The phosphate head",
+            "The phosphate head is hydrophilic."
+          ],
+          [
+            "Both parts",
+            "The head is hydrophilic."
+          ],
+          [
+            "The glycerol backbone",
+            "The fatty acid tails form the hydrophobic region."
+          ]
+        ],
+        "answer": 0,
+        "why": "Fatty acid tails repel water.",
+        "hints": [
+          "Which part faces inwards in a bilayer?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Why can't ions pass easily through the bilayer?",
+        "options": [
+          [
+            "The hydrophobic core repels them",
+            ""
+          ],
+          [
+            "The heads are too tightly packed",
+            "The barrier is the hydrophobic core."
+          ],
+          [
+            "Ions are too large",
+            "Ions are small; their charge is the problem."
+          ],
+          [
+            "They need light energy to move",
+            "The barrier is the hydrophobic core, not a need for light."
+          ]
+        ],
+        "answer": 0,
+        "why": "Charged ions pass through the hydrophobic core very slowly without a suitable transport protein.",
+        "hints": [
+          "Ions are charged."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Why is the model called 'mosaic'?",
+        "options": [
+          [
+            "Proteins are scattered through it like tiles",
+            ""
+          ],
+          [
+            "The phospholipids move",
+            "That is why it is fluid."
+          ],
+          [
+            "It has two layers",
+            "That is the bilayer."
+          ],
+          [
+            "Its components form one fixed row",
+            "The membrane is a mixed arrangement, not a fixed row."
+          ]
+        ],
+        "answer": 0,
+        "why": "The scattered proteins make a mosaic pattern.",
+        "hints": [
+          "Think of a tiled picture."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "What does cholesterol do in a membrane?",
+        "options": [
+          [
+            "Helps regulate membrane fluidity",
+            ""
+          ],
+          [
+            "Acts as a receptor",
+            "Some glycoproteins can act as receptors; that is not cholesterol’s role."
+          ],
+          [
+            "Carries ions across",
+            "Carrier and channel proteins do that."
+          ],
+          [
+            "Produces ATP for membrane transport",
+            "ATP is produced by metabolic processes, not by cholesterol."
+          ]
+        ],
+        "answer": 0,
+        "why": "Cholesterol regulates membrane fluidity; its effect depends on temperature.",
+        "hints": [
+          "How might a molecule between phospholipids affect their movement?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Beetroot discs are kept at 70 °C. Why does the water turn redder than at 30 °C?",
+        "options": [
+          [
+            "Heat damages membrane proteins and makes the bilayer more fluid, so pigment leaks out",
+            ""
+          ],
+          [
+            "Heat makes beetroot produce more pigment",
+            "The pigment is already there; it leaks out."
+          ],
+          [
+            "Heat makes the water evaporate",
+            "The colour comes from leaked pigment."
+          ],
+          [
+            "The water itself produces a red dye",
+            "The colour comes from pigment released by the beetroot."
+          ]
+        ],
+        "answer": 0,
+        "why": "High temperature denatures proteins and disrupts the bilayer.",
+        "hints": [
+          "What happens to proteins at high temperature?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Why rinse the beetroot discs before the experiment?",
+        "options": [
+          [
+            "To remove pigment released from cells cut during preparation",
+            ""
+          ],
+          [
+            "To make them warmer",
+            "Rinsing does not set temperature."
+          ],
+          [
+            "To make the membranes more permeable",
+            "Rinsing removes surface pigment only."
+          ],
+          [
+            "To dissolve the cell membranes before testing",
+            "That would disrupt the membranes rather than remove surface pigment."
+          ]
+        ],
+        "answer": 0,
+        "why": "Otherwise pigment from cut cells adds to the reading.",
+        "hints": [
+          "Where else could pigment come from?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "The same sample of beetroot pigment let 97.5% of red light and 74.0% of green light through. Assuming readings stay within the linear range, which colour is better for comparing pigment concentrations?",
+        "options": [
+          [
+            "Green, because the sample absorbs more of it",
+            ""
+          ],
+          [
+            "Red, because more of it passes through the sample",
+            "Light that passes straight through tells you little about the pigment."
+          ],
+          [
+            "Either, because it is the same sample",
+            "The two readings differ, so the colour of light matters."
+          ],
+          [
+            "Green, because more of it passes through the sample",
+            "Less green light passed through: 74.0% compared with 97.5% of red."
+          ]
+        ],
+        "answer": 0,
+        "why": "26.0% of the green light did not pass through, compared with 2.5% of the red. A larger effect makes differences between samples easier to measure.",
+        "hints": [
+          "Work out how much of each colour did not pass through."
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "guided": true,
+        "prompt": "Which part of the membrane allows cells to recognise each other?",
+        "options": [
+          "Glycoproteins",
+          "Cholesterol",
+          "Phospholipid tails",
+          "Phosphate heads"
+        ],
+        "answer": 0,
+        "hints": [
+          "How might an outward-facing part of the membrane carry a recognition signal?"
+        ],
+        "why": "Glycoproteins act as recognition sites and receptors."
+      },
+      {
+        "kind": "choice",
+        "prompt": "In this beetroot investigation, which reading shows the most pigment in the surrounding solution?",
+        "options": [
+          "The highest absorbance",
+          "The lowest absorbance",
+          "An absorbance of zero",
+          "The same absorbance in every sample"
+        ],
+        "answer": 0,
+        "hints": [
+          "How does the amount of pigment in solution affect the light absorbed?"
+        ],
+        "why": "More pigment leaks out, so the solution absorbs more light."
+      },
+      {
+        "kind": "writing",
+        "prompt": "Explain why beetroot membranes can become more permeable when heated from 20 °C to 60 °C.",
+        "hints": [
+          "How might temperature affect phospholipid movement and protein structure, and what could that mean for pigment escape?"
+        ],
+        "points": [
+          "Phospholipids gain kinetic energy and move more, so the bilayer becomes more fluid.",
+          "The bilayer can become disrupted, so pigment can leak out.",
+          "At high temperatures, membrane proteins can denature.",
+          "This can increase membrane permeability, so more pigment leaks out."
+        ]
+      },
+      {
+        "kind": "choice",
+        "prompt": "A hormone binds to a membrane-bound receptor. Which statement describes the receptor’s role?",
+        "options": [
+          "It binds a specific signalling molecule and helps the cell respond",
+          "It makes every substance pass freely through the membrane",
+          "It hydrolyses ATP to transport all hormones into the nucleus",
+          "It provides the fatty acid tails of every phospholipid"
+        ],
+        "answer": 0,
+        "hints": [
+          "What does a receptor bind, and what does that allow the cell to do?"
+        ],
+        "why": "A membrane-bound receptor binds a specific signalling molecule, contributing to cell communication."
+      }
+    ],
+    "catchup": "a2-membrane",
+    "misconception": "Confusing cell walls with membranes, or assuming cholesterol has the same effect on fluidity at every temperature.",
+    "specification": "OCR Biology A H420 2.1.5(a–c)",
+    "schemaVersion": 1
+  },
+  "concept": {
+    "id": "membrane",
+    "title": "The fluid-mosaic model and membrane permeability",
+    "spec": "OCR Biology A H420 2.1.5(a–c)",
+    "needs": [
+      "euk"
+    ],
+    "key": [
+      "The basic structure of all cell membranes is the <b>fluid-mosaic model</b>: a <b>phospholipid bilayer</b> with proteins scattered through it.",
+      "It is <b>fluid</b> because the phospholipids can move; it is a <b>mosaic</b> because the proteins are scattered like tiles.",
+      "Membranes can contain <b>glycoproteins</b> and <b>glycolipids</b>; animal cell membranes also contain <b>cholesterol</b>. Some membrane proteins act as receptors where hormones or drugs bind; membrane components also contribute to cell recognition.",
+      "Investigate how a named variable affects membrane permeability, for example using beetroot. Pigment released into the solution can be measured with a colorimeter.",
+      "Membranes act as partially permeable barriers at the cell surface, around organelles and within organelles; they also provide sites for reactions and enable cell communication."
+    ],
+    "gate": "Membrane structure helps explain how substances move into and out of cells.",
+    "st": 1,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "prerequisiteOnly": true,
+      "q": "From GCSE: what does the cell membrane do?",
+      "opts": [
+        "Controls what enters and leaves the cell",
+        "Makes proteins for the cell",
+        "Releases energy by respiration",
+        "Contains the cell’s genetic material"
+      ],
+      "a": 0,
+      "why": "The cell membrane controls the movement of substances into and out of the cell.",
+      "hintPrompt": "Think about a boundary that lets some substances cross more easily than others. How could that help a cell maintain different conditions inside and outside?",
+      "nomnem": true,
+      "fb": [
+        null,
+        "Ribosomes assemble polypeptides; protein synthesis is not control of exchange across the cell boundary.",
+        "Respiration releases energy from respiratory substrates; this is not control of exchange across the cell boundary.",
+        "Genetic material carries inherited information; storing it is not control of exchange across the cell boundary."
+      ]
+    },
+    {
+      "t": "tap",
+      "tier": "F",
+      "mode": "label",
+      "fig": "fluidMosaic",
+      "q": "Label this diagram of the fluid-mosaic model.",
+      "pts": [
+        [
+          14,
+          30
+        ],
+        [
+          14,
+          300
+        ],
+        [
+          14,
+          230
+        ],
+        [
+          386,
+          40
+        ],
+        [
+          386,
+          300
+        ],
+        [
+          386,
+          230
+        ]
+      ],
+      "labels": [
+        "glycoprotein",
+        "channel protein",
+        "cholesterol",
+        "glycolipid",
+        "carrier protein",
+        "phospholipid"
+      ],
+      "why": "Glycoproteins and glycolipids have carbohydrate chains on the outside. Channel proteins span the bilayer with a pore. Cholesterol sits among the fatty acid tails.",
+      "extra": [
+        "cellulose"
+      ],
+      "hintPrompt": "For each branch, look at what it is attached to. Compare the shapes crossing the membrane with the smaller units around them.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Why is the membrane described as ‘fluid’?",
+      "opts": [
+        "The phospholipids can move",
+        "The membrane is mostly made of water",
+        "The proteins are fixed in a regular pattern across the bilayer",
+        "Water can pass freely through the membrane"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The bilayer is mainly lipid and protein.",
+        "A fixed pattern would not describe fluid movement.",
+        "Water crosses, but that is not why the membrane is called fluid."
+      ],
+      "why": "‘Fluid’ refers to the phospholipids moving; ‘mosaic’ refers to the scattered proteins.",
+      "hintPrompt": "Picture a membrane over time rather than as a fixed drawing. What could its components do while the bilayer remains intact?",
+      "nomnem": true
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each membrane component to its role.",
+      "pairs": [
+        [
+          "Cholesterol",
+          "Helps regulate membrane fluidity"
+        ],
+        [
+          "Channel protein",
+          "Lets ions pass through the membrane"
+        ],
+        [
+          "Glycoprotein",
+          "Acts as a receptor or for cell recognition"
+        ],
+        [
+          "Phospholipid",
+          "Forms a barrier to water-soluble substances"
+        ]
+      ],
+      "why": "The bilayer forms a barrier; proteins transport; glycoproteins recognise; cholesterol regulates fluidity.",
+      "hintPrompt": "Relate each component’s structure or position to its possible role. Distinguish effects on the bilayer from movement through it and recognition at its surface.",
+      "nomnem": true
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "A student investigated the effect of temperature on the permeability of beetroot membranes. Sort each variable.",
+      "cats": [
+        "Independent variable",
+        "Dependent variable",
+        "Control variable"
+      ],
+      "items": [
+        [
+          "Temperature of the water",
+          0
+        ],
+        [
+          "Absorbance of the solution",
+          1
+        ],
+        [
+          "Size of the beetroot pieces",
+          2
+        ],
+        [
+          "Time the pieces are left in the water",
+          2
+        ]
+      ],
+      "why": "Temperature is changed. Absorbance shows how much pigment leaked out. Size and time must be kept the same.",
+      "hintPrompt": "Identify what the investigator deliberately changes, what is recorded, and what must stay comparable for the temperature test.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "In this controlled investigation, what does the rise in absorbance suggest about membrane permeability between 40 and 70 °C?",
+      "opts": [
+        "It increases",
+        "It decreases",
+        "It stays the same"
+      ],
+      "setOk": true,
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Heat can disrupt membrane proteins and increase bilayer fluidity, so more pigment leaks out",
+        "The beetroot cells respire faster at higher temperatures, so they make and release more of the red pigment",
+        "The pigment becomes darker at higher temperatures",
+        "Cholesterol is broken down, so the cells stop leaking"
+      ],
+      "a2": 0,
+      "why": "In this dataset, more pigment leaked as temperature increased. Increased bilayer fluidity and heat damage to membrane proteins can make the membranes more permeable.",
+      "fig": "beetGraph",
+      "fixed": true,
+      "hintPrompt": "What does higher absorbance tell you about pigment in the surrounding solution, and how could it get there?"
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fixed": true,
+      "q": "Which method would make the beetroot investigation invalid?",
+      "opts": [
+        "Leaving the pieces in the water for different times at each temperature",
+        "Rinsing the pieces before starting, to remove pigment from the cut cells",
+        "Using a cork borer to cut pieces of the same diameter and length",
+        "Zeroing the colorimeter with distilled water"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Rinsing is valid: it removes pigment that leaked from cells damaged by cutting.",
+        "Equal diameter and length give comparable surface areas and volumes, so specimen size is controlled.",
+        "Distilled water is the reference for zero absorbance in this water-based method."
+      ],
+      "why": "Time is a control variable. Different exposure times can affect how much pigment leaks, so the effect of temperature cannot be separated from the effect of time.",
+      "hintPrompt": "Identify the variable being investigated. Could any other difference between the samples affect pigment release and prevent a fair comparison?",
+      "nomnem": true
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about the membrane.",
+      "text": "The membrane is a phospholipid {bilayer}. The phosphate heads are {hydrophilic} and face outwards. The fatty acid tails are {hydrophobic}, so water-soluble substances cannot easily pass through. {Cholesterol} helps regulate membrane fluidity.",
+      "extra": [
+        "hydrolysis",
+        "cellulose"
+      ],
+      "why": "Hydrophilic heads face the water; hydrophobic tails form the core of the bilayer.",
+      "hintPrompt": "Distinguish the arrangement of lipid molecules, the water-facing surfaces and the core away from water. How could a component between the lipids affect their movement?",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Which explanation more clearly links ethanol to pigment release from beetroot cells?",
+      "cards": [
+        "Ethanol is toxic and kills the beetroot cells, so the membrane breaks down and more of the red pigment leaks out into the liquid.",
+        "Ethanol disrupts the phospholipid bilayer, increasing membrane permeability so more pigment leaks into the liquid."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "Both explanations are equally clear",
+        "Neither explanation mentions pigment"
+      ],
+      "fixed": true,
+      "a": 1,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "B explains how the membrane is damaged; ‘kills the cells’ does not",
+        "A does not mention that the pigment leaks out",
+        "Using one scientific word automatically explains the whole mechanism",
+        "The shorter explanation must always be less accurate"
+      ],
+      "a2": 0,
+      "why": "Ethanol can disrupt the phospholipid bilayer and increase membrane permeability.",
+      "hint": "Compare how each explanation links ethanol to changes in the membrane."
+    },
+    {
+      "t": "pairs",
+      "tier": "F",
+      "q": "Match each term to its description.",
+      "pairs": [
+        [
+          "Glycoprotein",
+          "Protein with a carbohydrate chain attached"
+        ],
+        [
+          "Glycolipid",
+          "Lipid with a carbohydrate chain attached"
+        ],
+        [
+          "Cholesterol",
+          "Helps regulate membrane fluidity"
+        ],
+        [
+          "Fluid",
+          "Phospholipids can move within the bilayer"
+        ],
+        [
+          "Mosaic",
+          "Proteins are scattered through the bilayer"
+        ]
+      ],
+      "decoys": [
+        "Protein with a lipid chain attached"
+      ],
+      "why": "Fluid describes movement within the bilayer; mosaic describes its mixed components. Cholesterol helps regulate fluidity.",
+      "hintPrompt": "For attached chains, identify what carries the chain. For the model terms, distinguish an arrangement from movement over time.",
+      "nomnem": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about cell membranes. Tap the word that is wrong.",
+      "text": "Phospholipids form a bilayer in water. The hydrophobic heads face the water and the tails face each other.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "hydrophobic"
+        ]
+      ],
+      "why": "The phosphate heads are hydrophilic, so they face the water. The fatty acid tails are hydrophobic, so they face away from water.",
+      "hintPrompt": "Check whether each part’s interaction with water agrees with where it is placed in the bilayer.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "A small, lipid-soluble drug is more concentrated outside a cell. Which route can it use to enter down its concentration gradient without a transport protein?",
+      "opts": [
+        "By simple diffusion through the phospholipid bilayer",
+        "By facilitated diffusion through a channel protein",
+        "By binding to a glycoprotein that carries the drug in",
+        "By active transport through a carrier protein"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Channels provide pores for ions and some polar molecules that do not readily cross the bilayer.",
+        "A receptor binds a signalling molecule; binding alone does not establish how a drug crosses the bilayer.",
+        "Active transport is for movement against a concentration gradient."
+      ],
+      "why": "Small, lipid-soluble molecules can pass through the phospholipid bilayer down a concentration gradient.",
+      "hintPrompt": "Compare the molecule’s size and solubility with the properties of the membrane’s interior. Would that interior present the same barrier as it does to a charged ion?",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "alt": "a2-membrane-b1",
+      "tier": "F",
+      "q": "In a beetroot membrane investigation, a student forgets to rinse the beetroot pieces after cutting them. What is a likely effect on the absorbance readings?",
+      "opts": [
+        "Likely higher, as pigment from cut cells may already be in the liquid",
+        "Lower, as rinsing would have added more pigment to the liquid",
+        "No effect, as the pigment stays inside the cells until heated",
+        "The absorbance becomes zero for every one of the samples"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Rinsing removes pigment; it does not add any.",
+        "Cutting bursts some cells, releasing pigment.",
+        "Pigment from cut cells can increase absorbance; forgetting to rinse does not force it to zero."
+      ],
+      "why": "Rinsing reduces the amount of pigment already released from cut cells before the temperature treatment starts.",
+      "hintPrompt": "Consider pigment released at newly cut surfaces before the intended treatment. What else could then contribute to the colour being measured?",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In a beetroot membrane investigation, why are all the beetroot pieces cut to the same dimensions and shape?",
+      "opts": [
+        "So the surface area for pigment to leak across is equal",
+        "So they start with exactly the same shade of red colour",
+        "So that each piece fits into the cuvette of the colorimeter",
+        "So the temperature of the water bath cannot change"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Pieces can vary in pigment concentration even when cut to the same size.",
+        "The pieces are not put in the cuvette; the liquid is.",
+        "The water bath temperature is set separately; the size of each piece does not prevent it changing."
+      ],
+      "why": "Using comparable dimensions controls surface area and the amount of tissue, both of which can affect pigment release.",
+      "hintPrompt": "Which quantities change when a beetroot piece is larger? Could they affect pigment release independently of the variable being investigated?",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "In a beetroot membrane investigation, some beetroot pieces were left in their tubes for longer than others before absorbance was measured. What does this affect most?",
+      "opts": [
+        "Validity: time, as well as temperature, now affects how much pigment leaks",
+        "Resolution: the colorimeter cannot detect small changes in absorbance",
+        "Precision: the colorimeter readings will agree more closely with each other",
+        "Accuracy of the thermometer used to measure the water bath temperature"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The colorimeter is not the problem here.",
+        "Different times confound the results; they do not necessarily change agreement between repeats.",
+        "The thermometer is not affected by the timing."
+      ],
+      "why": "Time in the water is a variable that must be controlled. If it varies, the effect of temperature cannot be separated from the effect of time.",
+      "hintPrompt": "Compare tubes with the same membrane condition but different exposure times. Would the measured pigment amounts still provide a fair comparison?",
+      "nomnem": true
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "alt": "a2-membrane-b1",
+      "q": "In a beetroot membrane investigation, assume pigment release has not reached a plateau and other conditions are controlled. Sort each change by its likely effect on absorbance.",
+      "cats": [
+        "Absorbance higher",
+        "Absorbance lower"
+      ],
+      "items": [
+        [
+          "Raising the temperature from 30 °C to 70 °C",
+          0
+        ],
+        [
+          "Using a higher concentration of ethanol",
+          0
+        ],
+        [
+          "Not rinsing the beetroot after cutting",
+          0
+        ],
+        [
+          "Lowering the temperature from 30 °C to 10 °C",
+          1
+        ],
+        [
+          "Leaving the pieces in the solution for less time",
+          1
+        ],
+        [
+          "Using fewer pieces of beetroot in each tube",
+          1
+        ]
+      ],
+      "why": "Under the stated conditions, more pigment in the solution gives higher absorbance. Heat and ethanol can disrupt membranes; cut cells that are not rinsed add pigment to the solution. Lower temperature, less time and less beetroot are likely to reduce pigment release.",
+      "hintPrompt": "Separate changes to membrane permeability from changes in the amount of tissue or time available for pigment release. How would each affect pigment in the measured solution?",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Use the graph. Suggest and explain why the absorbance is much higher at 70 °C than at 30 °C.",
+      "marks": [
+        "At the higher temperature, membrane proteins can denature and the phospholipid bilayer becomes more fluid",
+        "So the membranes are more permeable and more pigment leaks out",
+        "A more concentrated pigment solution absorbs more light"
+      ],
+      "why": "Membrane first, then the pigment, then the colorimeter reading.",
+      "fig": "beetGraph"
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "fig": "photo:colorimeter-red-and-green-readings",
+      "q": "A student put one sample of beetroot pigment in a colorimeter. The two pictures show the percentage of light that passes through the sample. The reading is 97.5% with red light and 74.0% with green light.\nAssume readings stay within the colorimeter’s linear range. Which colour of light should the student use to compare the pigment in different samples?",
+      "opts": [
+        "Green",
+        "Red"
+      ],
+      "setOk": true,
+      "a": 0,
+      "q2": "Why?",
+      "opts2": [
+        "The pigment absorbs more of this light, so the readings differ more between samples",
+        "The pigment absorbs none of this light, so every sample gives the same reading",
+        "This light makes the pigment diffuse faster out of the cells, so it takes less time",
+        "This light has the higher reading, so the readings are more accurate for each sample"
+      ],
+      "a2": 0,
+      "hint": "Which colour does the pigment absorb more of?",
+      "why": "Only 74.0% of green light passes through, so the pigment absorbs more green light. Within the stated linear range, a concentration change can give a larger absorbance change."
+    }
+  ],
+  "photoRecords": {
+    "colorimeter-red-and-green-readings": {
+      "src": "/assets/own-photos/colorimeter-red-and-green-readings.webp",
+      "w": 1136,
+      "h": 720,
+      "alt": "Two views of one hand-held colorimeter. On the left, red light shines on the sample and the screen shows 97.5. On the right, green light shines on the sample and the screen shows 74.0.",
+      "credit": [
+        [
+          "Author’s own photograph",
+          "/terms/"
+        ]
+      ]
+    }
+  },
+  "challenge": {
+    "teaching": "<p>Membranes follow the fluid-mosaic model: a phospholipid bilayer (fluid, because phospholipids move) with proteins scattered through it (a mosaic). Some glycoproteins and glycolipids act as receptors or in cell recognition; cholesterol can restrict phospholipid movement and help stabilise the membrane. In a beetroot membrane investigation, damaged membranes let more red pigment leak from beetroot, measured with a colorimeter.</p>",
+    "tasks": {
+      "me-fluid": {
+        "route": "challenge",
+        "title": "Why “fluid mosaic”?",
+        "intro": "<p>Cell membranes are described by the fluid-mosaic model.</p>",
+        "prompt": "Which explains the name?",
+        "kind": "choice",
+        "choices": [
+          [
+            "right",
+            "Phospholipids can move (fluid); proteins are scattered like tiles (mosaic)"
+          ],
+          [
+            "liquid",
+            "Membranes are made of water (fluid) and sugars (mosaic)"
+          ],
+          [
+            "rigid",
+            "Proteins move (fluid); phospholipids are fixed (mosaic)"
+          ],
+          [
+            "colour",
+            "The membrane is liquid and multicoloured"
+          ]
+        ],
+        "answer": "right",
+        "hints": [
+          "Which molecules move, and which are scattered?"
+        ],
+        "correct": "The phospholipids can move within the bilayer, and proteins are scattered through it like tiles in a mosaic.",
+        "retry": "Think about phospholipids and proteins.",
+        "model": "Moving phospholipids; scattered proteins.",
+        "next": "me-read"
+      },
+      "me-read": {
+        "route": "challenge",
+        "title": "Read the results",
+        "intro": "<p>Beetroot cylinders were placed in water at different temperatures. A colorimeter measured how much red pigment leaked out.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Beetroot pigment results\"><table><caption>Absorbance of the surrounding solution after 30 minutes (simulated)</caption><thead><tr><th scope=\"col\">Temperature / °C</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">20</th><td>0.10</td></tr><tr><th scope=\"row\">40</th><td>0.14</td></tr><tr><th scope=\"row\">50</th><td>0.35</td></tr><tr><th scope=\"row\">60</th><td>0.80</td></tr><tr><th scope=\"row\">70</th><td>0.95</td></tr></tbody></table></div>",
+        "prompt": "Between which two temperatures does absorbance increase the most?",
+        "kind": "choice",
+        "choices": [
+          [
+            "5060",
+            "50 and 60 °C"
+          ],
+          [
+            "2040",
+            "20 and 40 °C"
+          ],
+          [
+            "4050",
+            "40 and 50 °C"
+          ],
+          [
+            "6070",
+            "60 and 70 °C"
+          ]
+        ],
+        "answer": "5060",
+        "hints": [
+          "Find the biggest difference between neighbouring rows."
+        ],
+        "correct": "From 0.35 to 0.80: an increase of 0.45, the largest.",
+        "retry": "Subtract each value from the next.",
+        "model": "50 and 60 °C.",
+        "next": "me-percent"
+      },
+      "me-percent": {
+        "route": "challenge",
+        "title": "How much did absorbance increase?",
+        "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Beetroot pigment results\"><table><caption>Absorbance of the surrounding solution after 30 minutes (simulated)</caption><thead><tr><th scope=\"col\">Temperature / °C</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">20</th><td>0.10</td></tr><tr><th scope=\"row\">40</th><td>0.14</td></tr><tr><th scope=\"row\">50</th><td>0.35</td></tr><tr><th scope=\"row\">60</th><td>0.80</td></tr><tr><th scope=\"row\">70</th><td>0.95</td></tr></tbody></table></div>",
+        "prompt": "Calculate the percentage increase in absorbance from 50 °C to 60 °C. Give your answer to the nearest whole number.",
+        "kind": "number",
+        "answer": 129,
+        "tolerance": 0.5,
+        "unitLabel": "%",
+        "hints": [
+          "⟦0.80 − 0.35|0.35⟧ × 100."
+        ],
+        "correct": "⟦0.80 − 0.35|0.35⟧ × 100% = 128.6%, so 129%.",
+        "retry": "Divide the increase by the 50 °C value.",
+        "model": "129%.",
+        "next": "me-explain"
+      },
+      "me-explain": {
+        "route": "challenge",
+        "title": "Explain the leak",
+        "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Beetroot pigment results\"><table><caption>Absorbance of the surrounding solution after 30 minutes (simulated)</caption><thead><tr><th scope=\"col\">Temperature / °C</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">20</th><td>0.10</td></tr><tr><th scope=\"row\">40</th><td>0.14</td></tr><tr><th scope=\"row\">50</th><td>0.35</td></tr><tr><th scope=\"row\">60</th><td>0.80</td></tr><tr><th scope=\"row\">70</th><td>0.95</td></tr></tbody></table></div>",
+        "prompt": "Explain why more pigment leaks out at 60 °C than at 20 °C.",
+        "kind": "written",
+        "hints": [
+          "What happens to phospholipids and to proteins as temperature rises?"
+        ],
+        "criteria": "<p>Review points:</p><ul><li>Phospholipids gain kinetic energy and move more, so the membrane becomes more permeable / fluid.</li><li>At high temperatures, membrane proteins may denature, disrupting membrane structure and increasing permeability.</li><li>Pigment from the vacuole passes through the vacuolar and cell-surface membranes more easily, giving higher absorbance.</li></ul>",
+        "model": "At higher temperature, phospholipids move more, so membranes can become more permeable. High temperatures can denature membrane proteins and increase permeability. More red pigment leaks out, so absorbance is higher.",
+        "next": "me-control"
+      },
+      "me-control": {
+        "route": "challenge",
+        "title": "Control the variables",
+        "intro": "<p>A student repeats the investigation.</p>",
+        "prompt": "Which variable must be kept the same so that the results are comparable?",
+        "kind": "choice",
+        "choices": [
+          [
+            "size",
+            "The size of the beetroot cylinders and the volume of water"
+          ],
+          [
+            "temp",
+            "The temperature of the water"
+          ],
+          [
+            "abs",
+            "The absorbance of the solution"
+          ],
+          [
+            "leak",
+            "The amount of pigment that leaks out"
+          ]
+        ],
+        "answer": "size",
+        "hints": [
+          "Temperature is the independent variable."
+        ],
+        "correct": "Cylinder size (surface area) and water volume affect how much pigment ends up in the solution, so they must be kept the same.",
+        "retry": "Temperature is being changed on purpose.",
+        "model": "Cylinder size and volume of water.",
+        "next": "me-cholesterol"
+      },
+      "me-cholesterol": {
+        "route": "challenge",
+        "title": "Role of cholesterol",
+        "intro": "<p>Cholesterol molecules sit between phospholipids in animal cell membranes.</p>",
+        "prompt": "At a temperature where cholesterol restricts phospholipid movement, predict and explain the effect of removing it from an animal cell-surface membrane.",
+        "kind": "written",
+        "hints": [
+          "What does cholesterol do to phospholipid movement?"
+        ],
+        "criteria": "<p>Review points:</p><ul><li>Cholesterol restricts the movement of phospholipids / makes the membrane more stable.</li><li>Without it, the membrane would be more fluid, so more permeable / substances would leak out more easily.</li></ul>",
+        "model": "Under the condition stated, cholesterol restricts phospholipid movement and helps stabilise the membrane. Removing it can increase fluidity and permeability.",
+        "next": "me-evaluate"
+      },
+      "me-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the conclusion",
+        "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Beetroot pigment results\"><table><caption>Absorbance of the surrounding solution after 30 minutes (simulated)</caption><thead><tr><th scope=\"col\">Temperature / °C</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">20</th><td>0.10</td></tr><tr><th scope=\"row\">40</th><td>0.14</td></tr><tr><th scope=\"row\">50</th><td>0.35</td></tr><tr><th scope=\"row\">60</th><td>0.80</td></tr><tr><th scope=\"row\">70</th><td>0.95</td></tr></tbody></table></div><p>Each temperature was tested once.</p>",
+        "prompt": "A student concludes: “Beetroot cell membranes are completely destroyed above 50 °C.” Evaluate this conclusion.",
+        "kind": "written",
+        "hints": [
+          "Does absorbance keep rising? How many repeats?"
+        ],
+        "criteria": "<p>Review points:</p><ul><li>The rise in absorbance is consistent with more pigment leakage and increased permeability.</li><li>Absorbance alone does not establish that membranes were completely destroyed or identify an exact threshold.</li><li>Each temperature was tested once, so repeatability cannot be assessed.</li></ul>",
+        "model": "Absorbance rises, consistent with more pigment leaking out. The reading does not establish complete membrane destruction or an exact threshold. Each temperature was tested once, so repeatability cannot be assessed.",
+        "next": null
+      }
+    },
+    "ids": [
+      "me-fluid",
+      "me-read",
+      "me-percent",
+      "me-explain",
+      "me-control",
+      "me-cholesterol",
+      "me-evaluate"
+    ],
+    "previousTask": {
+      "me-read": "me-fluid",
+      "me-percent": "me-read",
+      "me-explain": "me-percent",
+      "me-control": "me-explain",
+      "me-cholesterol": "me-control",
+      "me-evaluate": "me-cholesterol"
+    }
+  },
+  "takeHome": [
+    "A membrane is a phospholipid bilayer with proteins scattered through it (fluid-mosaic model); the carbohydrate chains project outside.",
+    "Heat or solvents can disrupt membranes and increase their permeability.",
+    "In a beetroot membrane investigation, pigment in the surrounding solution can be measured to compare permeability.",
+    "Membranes can be partially permeable barriers, sites of reactions and sites of cell signalling."
+  ],
+  "remaining": [
+    "Review the complete lesson, word help and supporting materials before removing In development."
+  ],
+  "questionEvidence": [
+    {
+      "sourceIndex": 1,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+    },
+    {
+      "sourceIndex": 2,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+    },
+    {
+      "sourceIndex": 3,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+    },
+    {
+      "sourceIndex": 4,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2018 Q17(c)(i) credits regulation of membrane fluidity and ignores stability alone."
+    },
+    {
+      "sourceIndex": 5,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+    },
+    {
+      "sourceIndex": 6,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+    },
+    {
+      "sourceIndex": 7,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+    },
+    {
+      "sourceIndex": 8,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2018 Q17(c)(i) credits regulation of membrane fluidity and ignores stability alone. OCR H420/02 October 2021 Q18(a) credits hydrophilic phosphate heads and hydrophobic fatty-acid tails."
+    },
+    {
+      "sourceIndex": 9,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2024 Q22(b)(i) credits ethanol increasing membrane permeability and pigment release."
+    },
+    {
+      "sourceIndex": 10,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2018 Q17(c)(i) credits regulation of membrane fluidity and ignores stability alone."
+    },
+    {
+      "sourceIndex": 11,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/02 October 2021 Q18(a) credits hydrophilic phosphate heads facing water."
+    },
+    {
+      "sourceIndex": 12,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2019 Q19(b) credits lipid solubility or non-polarity enabling passage through the phospholipid bilayer. The question specifies the protein-free route, avoiding an unsupported claim about other possible transport routes."
+    },
+    {
+      "sourceIndex": 13,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+    },
+    {
+      "sourceIndex": 14,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2024 Q22(a) credits controlling beetroot-piece dimensions."
+    },
+    {
+      "sourceIndex": 15,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2024 Q22(a) credits controlling exposure time."
+    },
+    {
+      "sourceIndex": 16,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2024 Q22(b)(i) links increased ethanol concentration with increased permeability and pigment release."
+    },
+    {
+      "sourceIndex": 17,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+    },
+    {
+      "sourceIndex": 18,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open."
+    }
+  ],
+  "examTrap": {
+    "exam": "A reactive chemical oxidises phospholipids in beetroot membranes. Suggest how this could affect pigment leakage.",
+    "marks": 2,
+    "ask": "Which answer links membrane damage to pigment leakage?",
+    "opts": [
+      "The bilayer can be disrupted, increasing permeability so more pigment can escape",
+      "The cell wall produces new pigment because the phospholipids are oxidised",
+      "Oxidation guarantees that every pigment molecule disappears",
+      "DNA replication prevents pigment from leaving the cell"
+    ],
+    "a": 0,
+    "fb": [
+      null,
+      "The observation concerns pigment crossing damaged membranes, not pigment made by a cell wall.",
+      "Oxidation of membrane components does not establish that pigment disappears.",
+      "DNA replication does not explain the effect of membrane damage on pigment leakage."
+    ],
+    "hint": "What could happen to the phospholipid bilayer and its permeability?",
+    "why": "Oxidation can disrupt the phospholipid bilayer and increase membrane permeability, allowing more pigment to escape.",
+    "write": "Oxidation disrupts the phospholipid bilayer, increasing permeability so more pigment can leak out.",
+    "from": "OCR H420/01 June 2024 Q21(c)(iii) credits oxidation of phospholipids, disruption of the bilayer and increased permeability. This is an original practice context."
+  }
+}
