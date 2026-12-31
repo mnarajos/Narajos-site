@@ -178,10 +178,11 @@
           "An empty container reads 12.0 g and the filled container reads 32.0 g. The measured mass of the contents is 20.0 g. Each reading can be up to 0.1 g above or below its true value.",
           "The largest possible difference occurs when the filled mass is highest and the empty mass is lowest. The two 0.1 g bounds add, giving 20.0 ± 0.2 g. As a percentage of the measured mass, the maximum uncertainty is (0.2 ÷ 20.0) × 100 = 1%."]],
         ["i", "terms", "Repeatable, accurate and valid", [
-          "Results are repeatable when repeats give similar values. A result is accurate when it is close to the true value. A method is valid when it measures what it is meant to measure, with the other variables controlled. Results can be repeatable without being accurate: a balance that reads 0.2 g too high gives repeats that agree but are all wrong."]],
+          "Results are repeatable when repeats give similar values. A result is accurate when it is close to the true value. A balance that reads 0.2 g too high can give very similar repeats. They agree, but the offset makes them inaccurate.",
+          "Validity depends on the question. To compare the absorbency of two dressings, a technician tests a larger piece of one material. It takes up more liquid. The difference could be due to the size of the piece or the material. Use equal-sized pieces and keep the test conditions the same."]],
         ["w", "systematic-written", "Explain why taking more repeats does not remove a systematic error.",
-          ["A systematic error shifts every reading in the same direction by a similar amount.", "So every repeat is affected in the same way, and so is the mean.", "Calibrating or zeroing the equipment removes it."],
-          "A systematic error shifts every reading in the same direction, so each repeat, and the mean, is wrong by the same amount. Calibrating or zeroing the equipment removes the error.", "What happens to every reading?"]
+          ["A systematic error shifts every reading in the same direction by a similar amount.", "So every repeat is affected in the same way, and so is the mean.", "Identify the cause. For a zero offset, zero the instrument and check it against a reference."],
+          "If a balance reads 0.2 g high each time, its mean also reads 0.2 g high. Repeating the weighing leaves the offset in place. Zero the balance and check it with a known mass.", "What happens to every reading?"]
       ] },
     { k: "f174/3.2.2.liverjobs", p: "a3", t: "What does the liver do with fats, stores and toxins?",
       g: "Describe the liver's roles in fat metabolism, storage of nutrients and detoxification.",
