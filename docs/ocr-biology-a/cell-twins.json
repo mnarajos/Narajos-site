@@ -3248,6 +3248,18 @@
       "aqa": "f500978adfdea6eed147a80e9532af23bf4578982fe4a9e4551d39fccece5ea2",
       "ocr": "c1be563b6ead53ce5198621a7e9bc45f6405810d69b8a9cbba1a26d1cd301cd2",
       "reason": "The AQA change is a different number in an example calculation, or the shared Continue button after a right answer, which OCR loads from the same file. The OCR change is its own course colours and links. Neither lesson needs the other's change."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "d27d146636c626a543de2b8cb7ca7c5dbd5d358243dd1d10211a3946c07b0094",
+      "ocr": "e1a916d2de41a350e315eb27b6fe1ff0b271781349abe48e0506950df079255a",
+      "reason": "Shared question engine: Reteach beside Hint and Continue after a right answer load from the same file in both courses. OCR's own wording, where changed, is a sample Reteach for each question awaiting the owner's view."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "e96014df36618dc2b8fcef82ff1f40456d989471b9efa2e369405ef9b57e6f1b",
+      "ocr": "615fecd0d429247d5768a27dfc3e2aeaca3ca17073f4193d751484c91a066668",
+      "reason": "Shared question engine: Reteach beside Hint and Continue after a right answer load from the same file in both courses. OCR's own wording, where changed, is a sample Reteach for each question awaiting the owner's view."
     }
   ]
 }
