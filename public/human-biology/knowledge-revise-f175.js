@@ -13,6 +13,7 @@
   const base = (id, section, level, support, source, cras) => ({
     id: "f175-r-" + id, unit: "f175", area: Number(section[0]), section, level, support, source, cras,
     ...(id === "a2-pe" ? {catchup: "2.4"} : {}),
+    ...(id === "a4-clomiphene" ? {catchup: "4.1.treatments"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -481,6 +482,64 @@
     "On an ultrasound image, a thin, dark band splits the pale lining of the uterus into two parts. What does this suggest?",
     [["Scarring in the uterus", ""], ["A fibroid in the uterus", "A fibroid is a large, solid, round lump joined to the uterus."], ["A polycystic ovary", "A polycystic ovary has many small black circles around its edge."], ["A blocked oviduct", "A blocked oviduct is found by testing whether dye can pass through it."]],
     "In a normal uterus, the pale lining is one area. Scar tissue can split it.", "What can form in the lining after an infection or an operation?");
+  // F175 4.1: link the treatment to the affected part of reproduction.
+  const treatmentLesson = "f175/4.1.treatments";
+  function treatmentResponse(id, step, stem, points, model, misconception, hintCue) {
+    X("treatment-" + id, step === "rules" ? "4.3" : "4.1", "apply", "produce",
+      treatmentLesson + "#" + step, "C:M R:M A:M S:M", {
+        type: "written", catchup: "4.1.treatments", stem,
+        markPoints: points.map(point => point[0]),
+        markNotes: points.map(point => ({accept: [point[1]], notEnough: [point[2]]})),
+        model, explain: model, misconception, hintCue
+      });
+  }
+  treatmentResponse("tubes", "options", "Both oviducts are blocked. Eggs are released normally. Explain how repairing an oviduct could help where stimulating ovulation alone would not.",
+    [["Repair could restore a route for the gametes to meet.", "Sperm could reach the egg through an open tube.", "Surgery helps."],
+     ["More eggs would still face the same blockage.", "Egg release is already occurring.", "Hormones are ineffective in everyone."]],
+    "Opening a tube could allow sperm to reach an egg. Stimulating egg release alone would leave the blockage in place.",
+    "Repair offers a possible route to fertilisation, without guaranteeing pregnancy.", "Where is the barrier in this case?");
+  treatmentResponse("donation", "options", "A person produces no sperm. Their partner ovulates regularly. Explain why donor sperm could address the finding and donor eggs alone could not.",
+    [["Donor sperm supply the missing male gamete.", "A donated sperm could fertilise an egg.", "Donation helps fertility."],
+     ["An egg is already available but still needs a sperm for fertilisation.", "Donated eggs would still lack a sperm.", "Eggs are unnecessary."]],
+    "The partner already releases eggs. A donor can supply sperm for fertilisation. Providing another egg alone would leave the missing gamete unchanged.",
+    "Gamete donation supplies a gamete. It does not restart sperm production.", "Which gamete is missing?");
+  treatmentResponse("twins", "options", "After ovarian stimulation, two eggs are released. Explain how this could result in non-identical twins.",
+    [["Each egg can be fertilised by a different sperm.", "Two separate fertilisations occur.", "Two eggs exist."],
+     ["Both resulting embryos must implant and develop.", "Both fertilised eggs develop in the uterus.", "Twins are certain."]],
+    "A different sperm may fertilise each egg. If both embryos implant and develop, the twins arise from two separate fertilisations.",
+    "Releasing two eggs does not mean both will result in a birth.", "What must happen after egg release?");
+  treatmentResponse("consent", "rules", "Two people agreed to store embryos. A clinic now proposes a different use outside their agreement. Why must the clinic check what each person has authorised?",
+    [["Consent specifies permitted uses.", "Permission to store does not cover every use.", "They signed a form."],
+     ["The new use requires valid consent from the people whose gametes formed the embryos.", "The clinic must confirm both have agreed to that use.", "The clinic chooses."]],
+    "Storage was authorised for a particular purpose. The clinic needs valid consent covering the proposed use from both gamete providers before proceeding.",
+    "A clinic licence does not replace individual consent.", "What did the original agreement cover?");
+  treatmentResponse("funding", "rules", "In England, two licensed clinics describe different local NHS funding arrangements. Why does having the same regulator not guarantee the same funded offer?",
+    [["The HFEA licenses and inspects clinics.", "The regulator oversees clinic standards.", "They follow rules."],
+     ["Local NHS commissioners make funding decisions.", "Integrated care boards decide what is funded locally.", "The HFEA pays for cycles."]],
+    "HFEA licensing concerns safe, lawful treatment. Local NHS commissioning decisions affect what treatment is funded.",
+    "Licensing, clinical guidance and commissioning have different purposes.", "Who oversees standards, and who funds treatment?");
+  X("treatment-roles", "4.3", "core", "complete", treatmentLesson + "#rules", "C:M R:M A:L S:L", {
+    catchup: "4.1.treatments", type: "sort", stem: "Sort these responsibilities in England.",
+    groups: ["HFEA", "NICE", "Local NHS commissioners"],
+    rows: [["Inspect a licensed fertility clinic", 0], ["Publish national clinical guidance", 1], ["Decide local NHS funding provision", 2], ["Publish licensed clinics’ outcome data", 0]],
+    model: "The HFEA inspects clinics and publishes outcomes. NICE issues guidance. Local NHS commissioners make funding decisions.",
+    explain: "A recommendation can inform a decision without being the decision itself.", misconception: "NICE does not issue fertility clinic licences.", hintCue: "Which tasks involve regulating clinics?" });
+  X("treatment-targets", "4.1", "core", "complete", treatmentLesson + "#options", "C:M R:M A:L S:L", {
+    catchup: "4.1.treatments", type: "sort", stem: "Group the examples by how they address infertility.",
+    groups: ["Stimulate ovarian activity", "Change a physical structure", "Supply a gamete"],
+    rows: [["FSH treatment", 0], ["Repair an oviduct", 1], ["Use an egg from a donor", 2], ["Remove a fibroid that distorts the uterine cavity", 1]],
+    model: "FSH stimulates the ovaries. Tubal repair and fibroid removal change structures. A donor egg supplies a gamete.",
+    explain: "Identify what the treatment changes in the body or supplies from outside it.", misconception: "A donated egg does not cause the recipient’s ovaries to release eggs.", hintCue: "Which examples require an operation?" });
+  treatmentResponse("fibroid", "options", "A fibroid distorts the uterine cavity. Eggs are released and fertilisation can occur. Explain which later stage may be affected and how removing this fibroid could help.",
+    [["The embryo may have difficulty implanting.", "Attachment to the uterine lining may be affected.", "The egg cannot leave the ovary."],
+     ["Removal may reduce the distortion of the cavity.", "Surgery may improve conditions for attachment.", "Surgery guarantees success."]],
+    "An embryo may form but have difficulty implanting. Removing a fibroid that distorts the cavity could improve conditions for implantation.",
+    "The location matters. Fibroids do not all affect fertility in the same way.", "Where does the embryo attach?");
+  treatmentResponse("outcomes", "rules", "A clinic reports that one in four people in a group similar to Maya had a live birth after one cycle. What does the figure tell Maya, and what remains uncertain?",
+    [["It describes an observed proportion in a comparable group.", "A quarter of that group had a live birth.", "The clinic works."],
+     ["It does not predict Maya’s individual outcome with certainty.", "It cannot promise a birth after four cycles.", "Exactly one of Maya’s first four cycles will work."]],
+    "One quarter of that group had a live birth. The figure gives Maya context for a discussion, but it cannot tell her whether her own cycle will result in a birth.",
+    "A group proportion is not a schedule of individual outcomes.", "Whose outcomes were actually observed?");
   S("a4-clomiphene", "4.1", "core", "produce", "f175/4.1.treatments#options", "C:M R:M A:M S:M",
     "What is clomiphene used for in fertility treatment?",
     [["To start ovulation", ""], ["To unblock the oviducts", "Surgery, not clomiphene, treats blocked oviducts."], ["To increase sperm movement", "Clomiphene is used to bring about ovulation."], ["To prevent implantation", "That would prevent pregnancy."]],
