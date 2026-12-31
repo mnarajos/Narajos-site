@@ -335,7 +335,7 @@
     misconception: "Type 1 diabetes is not treated by diet alone because insulin is missing.",
     hintCue: "What is missing in each condition?" });
   X("a4-written", "4.2.2", "stretch", "transfer", "f174/a4#records", "C:H R:M A:H S:H", {
-    type: "written", stem: "A patient's food diary suggests a good iron intake, but a blood test shows low iron. Suggest two explanations.",
+    type: "written", stem: "A patient's food diary suggests a good iron intake, but a blood test shows low iron. Explain two possible reasons for this.",
     markPoints: ["The diary may not record what was actually eaten.", "Iron may be poorly absorbed, for example because of coeliac disease.", "Iron may be lost, for example through bleeding.", "Sampling or measurement conditions may affect the blood result."],
     model: "The diary may be inaccurate, or iron may be poorly absorbed or lost, or the sample conditions may affect the result.",
     explain: "A record shows intake; a biomarker shows status. Absorption, loss and measurement link the two.",
