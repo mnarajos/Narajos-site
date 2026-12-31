@@ -118,3 +118,11 @@ The owner chose to add the two examined Human Biology units, F170 and F171, so t
 Walking the Year 11 sets at 390 px found two faults, both fixed: an equation written in words (density, efficiency, percentage change) ran off the right of the board, and the board was headed "MWB quiz" during Step by step. `check-focused-progression.mjs` covers both.
 
 On the board, a question that opens with an equation shows it on its own line with no full stop, then a gap, then the words (owner, 31 December).
+
+## Higher or Foundation (31 December 2026)
+
+Years 9 to 11 have a Higher / Foundation switch beside the year. Higher is the default. Foundation leaves out every question, calculation and challenge labelled HT in Do Now, MWB quiz, Step by step, follow-ups, saved sets and copied links; topics with only Higher questions (free body diagrams, momentum) are not listed; reteach cards drop their Higher sentences.
+
+The HT labels follow AQA Combined Science: Trilogy (8464), version 1.3. A new question on Higher-only content must carry `t:"HT"`, or be added to the list in `index.html` beside the other corrections.
+
+A copied Step by step link now opens as Step by step (`st=1`), and a Foundation link carries `tier=f`.

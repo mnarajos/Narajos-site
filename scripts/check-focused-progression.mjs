@@ -171,6 +171,15 @@ try{
  assert(await ph.evaluate(()=>[...document.querySelectorAll('#sbody .frac')].every(e=>e.getBoundingClientRect().right<=innerWidth)));
  // The equation has its own line, with no full stop after it, and the words follow underneath.
  assert(await ph.evaluate(()=>{const e=document.querySelector('#sbody .bigq .eqline');return !!e&&!e.textContent.trim().endsWith('.')&&getComputedStyle(e).display==='block'&&document.querySelector('#sbody .bigq').textContent.includes('A motor');}));
+ // Foundation (Years 9 to 11) leaves out every Higher question and Higher-only topic, and travels with a copied link.
+ await ph.goto(base+'/teacher/?y=11&t=fs-moles&a=quiz&st=1');assert(await ph.evaluate(()=>S.step&&sugg.some(q=>q.t==='HT')));
+ await ph.tap('#tierpick [data-v=F]');
+ assert(await ph.evaluate(()=>sugg.length>0&&sugg.every(q=>q.t!=='HT')&&![...document.querySelectorAll('#lesson option')].some(o=>o.value==='fc18')));
+ assert.deepEqual(await ph.evaluate(()=>[9,10,11].flatMap(y=>{S.year=y;S.step=false;return topicKeys().flatMap(k=>['donow','quiz'].flatMap(mode=>{S.lesson=k;S.mode=mode;S.seq=mode==='quiz'?'build':'ind';S.count=20;const l=generate();
+  return [...l,...l.map(similar),...l.map(followUp),extQ].filter(q=>q&&q.t==='HT').map(q=>q.id).concat(l.length?[]:['empty '+k]);}));})),[]);
+ await ph.goto(base+'/teacher/?y=11&t=fc10&a=donow&tier=f');
+ assert(await ph.evaluate(()=>S.tier==='F'&&sugg.every(q=>q.t!=='HT')&&settingsLink(false).includes('tier=f')));
+ await ph.tap('#tierpick [data-v=H]');await ph.getByRole('button',{name:'Year 12',exact:true}).click();assert(await ph.locator('#tierpick').isHidden());
  await phone.close();
  await page.hover('#copyms');assert.equal(await page.locator('#tip').textContent(),'Copy mark scheme');
  const shared=await browser.newContext({viewport:{width:1280,height:800}}),desk=await shared.newPage();desk.on('pageerror',e=>errors.push(e.message));
