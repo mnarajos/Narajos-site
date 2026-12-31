@@ -124,9 +124,11 @@
     correct: 70, tolerance: 0, answerUnit: "µm", model: "70 µm",
     explain: "Seven divisions span 0.07 mm. Multiplying by 1000 gives 70 µm.", misconception: "A division of 0.01 mm is 10 µm, not 0.01 µm.", hintCue: "Convert the distance after finding the number of intervals." });
   X("graticule-factor", "2.1", "apply", "produce", "f173/2.1.calibration#worked", "C:M R:M A:L S:M", {
-    catchup: "2.1.calibration", type: "number", stem: "At two alignments, the eyepiece readings are 8 and 38. The corresponding stage readings are 1 and 7, with 10 µm per stage division. How many µm does one eyepiece unit represent?",
-    correct: 2, tolerance: 0, answerUnit: "µm", model: "2 µm",
-    explain: "The stage span is 6 × 10 = 60 µm. Divide by the eyepiece span of 30 units to get 2 µm per unit.", misconception: "Dividing the eyepiece span by the stage length gives units per µm, the reciprocal of the required factor.", hintCue: "Which scale gives the known length?" });
+    catchup: "2.1.calibration", type: "number", stem: "Use the aligned scales to find the length of one eyepiece unit in µm.",
+    figure: {src: "/human-biology/f173-graticule-scales.svg", width: 320, height: 178,
+      alt: "Two horizontal scales. Eyepiece marks 10, 15 and 20 align with stage marks 2, 4 and 6 respectively. Each stage division represents 10 µm."},
+    correct: 4, tolerance: 0, answerUnit: "µm", model: "4 µm",
+    explain: "Eyepiece marks 10 to 20 span stage marks 2 to 6. Four stage divisions cover 40 µm, so one eyepiece unit represents 40 ÷ 10 = 4 µm.", misconception: "Dividing the eyepiece span by the stage length gives units per µm, the reciprocal of the required factor.", hintCue: "Which scale gives the known length?" });
   X("graticule-width", "2.1", "apply", "produce", "f173/2.1.calibration#worked", "C:M R:M A:L S:M", {
     catchup: "2.1.calibration", type: "number", stem: "At this objective, 1 eyepiece unit represents 1.5 µm. A nucleus extends from eyepiece mark 14 to mark 22. Find its width in µm.",
     correct: 12, tolerance: 0, answerUnit: "µm", model: "12 µm",
