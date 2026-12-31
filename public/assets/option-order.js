@@ -14,7 +14,7 @@
     var fraction = source.match(/^<span\b(?=[^>]*\bclass=["'][^"']*\bfrac\b[^"']*["'])[^>]*>\s*<span\b[^>]*>([^<>]+)<\/span>\s*<span\b[^>]*>([^<>]+)<\/span>\s*<\/span>$/i);
     if (fraction) source = fraction[1] + "/" + fraction[2];
     else if (/\bclass=["'][^"']*\bfrac\b/.test(source)) return source;
-    source = source.replace(/^⟦([^|⟧]+)\|([^⟧]+)⟧/, "$1/$2");
+    source = source.replace(/^\u27e6([^|\u27e7]+)\|([^\u27e7]+)\u27e7/, "$1/$2");
     return source.replace(/<sup>(.*?)<\/sup>/gi, "^$1")
       .replace(/<[^>]*>/g, "").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, s => "^" + [...s].map(c => supers[c]).join(""))
       .replace(/−/g, "-").replace(/μ/g, "µ").trim();
@@ -44,7 +44,10 @@
     if (conversion) n *= conversion[1];
     return Number.isFinite(n) ? { n, unit: conversion ? conversion[0] : unit } : null;
   }
-  const tail = value => /^(?:all|none) of the above[.!]?$/i.test(text(value));
+  // Catch-all options read last: "Both ...", "Neither ...", "None of them", "All of the above".
+  const tail = value => /^(?:both|neither)\b|^(?:all|none) of (?:the above|them|these)[.!]?$/i.test(text(value));
+  // Labels keep their order: A, B, C; Enzyme A, Enzyme B; Cell X, Cell Y.
+  const label = value => text(value).match(/^((?:the )?[a-z]+ )?([A-Z])[.!]?$/i);
   function natural(options) {
     const phases = ["interphase", "prophase", "metaphase", "anaphase", "telophase", "cytokinesis"];
     const stageKeys = options.map(o => text(o).toLowerCase());
@@ -52,6 +55,9 @@
       return options.map((_, i) => i).sort((a, b) => phases.indexOf(stageKeys[a]) - phases.indexOf(stageKeys[b]));
     const indices = options.map((_, i) => i).filter(i => !tail(options[i]));
     const values = indices.map(i => quantity(options[i]));
+    const labels = indices.map(i => label(options[i]));
+    if (labels.length > 1 && labels.every(m => m && m[2] === m[2].toUpperCase() && (m[1] || "") === (labels[0][1] || "")))
+      return indices.slice().sort((a, b) => labels[indices.indexOf(a)][2] < labels[indices.indexOf(b)][2] ? -1 : 1).concat(options.map((_, i) => i).filter(i => tail(options[i])));
     if (values.length < 2 || values.some(v => !v) || values.some(v => v.unit !== values[0].unit)) return null;
     return indices.slice().sort((a, b) => values[indices.indexOf(a)].n - values[indices.indexOf(b)].n || a - b).concat(options.map((_, i) => i).filter(i => tail(options[i])));
   }

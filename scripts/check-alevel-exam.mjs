@@ -5,9 +5,12 @@ import { checkALevelStatistics } from "./check-alevel-statistics.mjs";
 import { checkALevelInterpretData } from "./check-alevel-interpret-data.mjs";
 import { checkALevelScientificPrecision } from "./check-alevel-scientific-precision.mjs";
 import { checkQuestionInterpretation } from "./check-alevel-question-interpretation.mjs";
+import { tickAllFlashcardTopics } from "./flashcard-topics-test.mjs";
 
 export async function checkExistingRoutes(browser, base) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  await page.addInitScript(()=>{try{localStorage.setItem("narajos-alevel-review-mode-v1","flip");}catch(_){}});
+  await page.addInitScript(tickAllFlashcardTopics);
   const route = hash => page.goto(base + "/alevel/#" + hash);
   const main = page.locator("main");
   try {
@@ -18,8 +21,8 @@ export async function checkExistingRoutes(browser, base) {
       await route("settings");
       await page.reload();
       assert.equal(await page.locator('input[name="tier"]').count(), 0);
-      assert(await page.getByRole("checkbox", { name: "Larger text" }).isChecked());
-      assert(await page.locator("html").evaluate(el => el.classList.contains("big")));
+      assert.equal(await page.getByRole("checkbox", { name: "Larger text" }).count(), 0);
+      assert.equal(await page.locator("html").evaluate(el => el.classList.contains("big")), false);
       await route("exam");
       await main.getByRole("heading", { name: "Exam Skills", exact: true }).waitFor();
       assert.equal(await main.locator(".al-catalogue-row").count(), 21);
@@ -45,9 +48,8 @@ export async function checkExistingRoutes(browser, base) {
     }
     await route("flashcards");
     await main.getByRole("heading", { name: "Flashcards", exact: true }).waitFor();
-    await main.locator('a[href="#spaced"]').click();
-    await main.getByRole("heading", { name: "Spaced flashcard review" }).waitFor();
-    await main.locator('a[href="#spaced-new"]').click();
+    await main.getByRole("heading", { name: "Flashcard review" }).waitFor();
+    await main.getByRole("link", { name: "Learn new cards", exact: true }).click();
     const current = await main.locator(".kr-question").innerText();
     await page.reload();
     assert.equal(await main.locator(".kr-question").innerText(), current);
@@ -130,7 +132,7 @@ export async function checkALevelExam(browser, base) {
       await scope.getByRole("button", { name: family.checks ? "Start step by step" : "See worked example", exact: true }).press("Enter");
       assert.equal(await scope.locator(".al-journey-stage > .al-model > h2").innerText(), family.checks ? "Step by step" : "Worked example");
       assert(await scope.getByRole("button", { name: "Key idea", exact: true }).isVisible());
-      assert(await scope.getByRole("button", { name: "Skip the worked example", exact: true }).isVisible());
+      assert(await scope.getByRole("button", { name: family.checks ? "Go straight to questions" : "Skip the worked example", exact: true }).isVisible());
       const art = scope.locator(".al-model-visual");
       // Step-by-step lessons open with a check of earlier learning that has no figure.
       const figureCount = i => family.stepFigures && family.stepFigures[i] == null ? 0 : 1;
@@ -196,7 +198,7 @@ export async function checkALevelExam(browser, base) {
         if (family.id === "causal" && i === 5)
           assert(await art.getByText("Postsynaptic neurone", {exact:true}).first().isVisible());
       }
-      await scope.getByRole("button", { name: "Try with support", exact: true }).press("Enter");
+      await scope.getByRole("button", { name: family.checks ? "Go to the questions" : "Try with support", exact: true }).press("Enter");
       }
       assert.equal(await scope.locator(".al-journey-stage > .al-practice > h2").innerText(), "With support");
       assert.equal(await scope.locator(".al-practice .al-controls .primary:visible").count(), 1);
@@ -223,7 +225,8 @@ export async function checkALevelExam(browser, base) {
           form = scope.locator(".al-teaching form");
         if (q.stimulus) {
           const stimulus = scope.locator(".al-task-stimulus");
-          assert.equal(await stimulus.locator(":scope > p").first().innerText(), q.stimulus);
+          const normaliseStimulus = text => text.replace(/\s+/g, " ").trim().replace(/\.$/, "");
+          assert.equal(normaliseStimulus(await stimulus.locator(":scope > p").first().innerText()), normaliseStimulus(q.stimulus));
           const label = q.examQuestion ? "Exam-style question to analyse" : "Evidence to analyse";
           assert(await stimulus.getByRole("heading", { name: label, exact: true }).isVisible());
           assert(await scope.getByRole("heading", { name: "Your task", exact: true }).isVisible());

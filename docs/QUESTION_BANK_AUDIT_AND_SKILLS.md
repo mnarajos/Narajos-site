@@ -89,22 +89,27 @@ existing renderer policy. Equivalent values preserve authored relative order.
 
 ### Coordination and mathematical review
 
-Open PR scope was checked before editing. #1102 owns the pending shared fraction
-formatter and page/generator hooks; #1126 owns explicit A-level fraction working;
-#1107 owns mathematical/hint standards. #1129 also touches A-level `index.html`;
-#1108 touches Human Biology challenge/index/standards/checks. This branch makes
-small separate renderer/dependency changes; it neither replaces those heads nor
-claims their formatting work. Reconcile these exact locations and rerun both sets
-of checks when sequencing merges. Older content/diagram PRs retain their own scope.
+The initial review coordinated #1102, #1126, #1107, #1129 and #1108 rather than
+replacing their work. On 31 December 2026, refreshed to main `2077ab64`, reread
+AGENTS and the current standards, and checked active overlaps and PR comments.
 
-Current main now includes the approved explicit fraction component from
-`ba2a3aa8` and #1126: authored `⟦numerator|denominator⟧` markers become the maintained
-accessible `.frac` component. The ordering helper recognises numeric markers and
-the component's two-part HTML without concatenating numerator and denominator.
-The old #1102 automatic prose parser is being replaced by this maintained component;
-its operand inference is not approved for release. Existing GCSE/A-level `fmt`
-continues to render caret powers. #1102 retains its page/generator hooks and focused
-math verification, while preserving current main's authored fractions and working.
+The owner closed #1102 in favour of #1185, now merged. Its maintained
+`fractions.js` renders explicit markers and plain-text division, preserves units,
+and uses the shared accessible fraction component. Later approved rules cover
+separate equation lines, quantity subscripts and percentage notation. This task
+preserves that implementation; it does not restore the old inferred parser or
+replace the current test with the earlier branch's test. #1863 continues work on
+equation cards and drawings; its shared formatter changes remain on that branch.
+The remaining mathematical review is covered by the canonical fraction checks and
+representative course/rendering journeys. The initial #1102 authored conversions
+and its additional malformed/editable-marker checks were not released by this PR.
+
+Merged #1453 adopted this task's `option-order.js` and much of its lesson integration,
+adding labelled-set ordering and pinning Both/Neither/None. Preserve those additions.
+#1132 now finishes core fixed/generated numerical order, the remaining KS3 and Human
+Biology renderers, new challenge orders, practicals, colorimeter and simulations.
+The selected practical input is graded by its original value, and already-saved
+Human Biology permutations are retained. Neither shared-file branch is overwritten.
 
 ### Verification and limits
 
@@ -218,3 +223,35 @@ authored-first answer in the same position. Regression coverage verifies all fou
 positions across varied items sharing one prompt, while each item's permutation
 remains repeatable and independent of its correct-answer flag. Existing saved
 Human Biology permutations remain untouched.
+
+
+### Reconciled verification — 31 December 2026
+
+Current-main integration is based on `2077ab64`. #1453 already released the helper
+and several lesson permutations; this change preserves its extended catch-all and
+label rules. #1185 replaced the closed #1102, and current main's complete equation
+and fraction renderer is retained. #1863 remains the active equation-card/drawing
+follow-up. The original rejected/incomplete browser runs were diagnosed, rather
+than treating earlier-head passes as release evidence: the math run compared raw
+hint text after rendering, while an ordering job was cancelled. Current main's
+updated test infrastructure and Playwright 1.57.0 are used for this integration.
+
+Passed locally on the reconciled source: site integrity (133 pages, 49 inline
+scripts, 1,148 links), option counts, shared ordering and dependency checks, generated
+agar consistency, canonical fractions (52 practice-page fractions / 2,084 markers),
+Human Biology banks (2,259 questions / 987 lesson stems / 822 curriculum rows), and
+24 numerical-skill families / 38,400 seeded tasks including complete reload/resume.
+The real saved numerical bank-question regression retains a reversed historical
+display order and selected original index. The real GCSE/A-level renderers pass at
+320/1280px with original values, keyboard selection, accessible names and reflow;
+refreshed specimens and live-question screenshots are retained above. Current
+fraction browser checks pass at 320/390/1024px. All ten colorimeter tasks pass,
+including wrong/correct feedback and restored selected label/value.
+
+The source review covers the named shared renderers and template paths, rather
+than every newly added lesson or every future generated seed. The earlier dated
+verification records describe the source at that time; they are not claims that
+every historical suite was rerun against this head. Hosted current-head checks
+remain the release gate. Physical-device and screen-reader-user testing, complete
+scientific judgement on mixed/range choices, and the pre-existing logReadQ distractor
+cue remain outside the completed verification.

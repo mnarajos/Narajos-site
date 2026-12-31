@@ -14,7 +14,7 @@ export async function checkHumanSequencePilot(browser, base) {
     assert.equal(await page.getByText(/Question \d+ of \d+/).count(), 0, "no question counters");
     assert.equal(await page.getByRole("button", { name: "Review the key ideas" }).count(), 0);
     assert.equal(await page.locator("summary", { hasText: "Review the key ideas" }).count(), 0, "the recap disclosure is gone");
-    const headings = await page.locator(".hb-sequence h2").allInnerTexts();
+    const headings = await page.locator(".hb-sequence h2:not(.hb-contents h2)").allInnerTexts(); // the contents list heading is not a lesson section
     // The prior-understanding check comes first; Take home messages follow the final practice (learning-and-ui-standards.md, Opening and End).
     assert.deepEqual(headings.slice(0, 3), ["Check your prior understanding", "Red blood cells", "Recognise a white blood cell"]);
     assert(headings.indexOf("Take home messages") > headings.indexOf("Try it yourself"), "take home messages come after the final practice");

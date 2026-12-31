@@ -6,10 +6,10 @@
   'use strict';
   const lesson = window.KeystoneHumanLessons?.['f171/1.2.1.airways'];
   if (!lesson) return;
-  const route = {src:'/human-biology/f171-bronchiole-alveoli.svg',width:280,height:350,compact:true,
-    alt:'A simplified branching airway narrows into bronchioles leading to a cluster of alveoli. The cluster is shown enlarged and the model is not to scale.',
-    caption:'Follow a small airway branch towards the alveoli. The air sacs are enlarged and branching is simplified.'};
-  const barrier = {src:'/human-biology/f170-alveolar-barrier.svg',width:280,height:295,compact:true,
+  const route = {src:'/human-biology/f171-airways-to-alveoli.svg',width:300,height:290,compact:true,
+    alt:'A simplified airway branches from the trachea into two bronchi, then into smaller bronchioles that end in clusters of alveoli. Only a few branches and alveoli are drawn.',
+    caption:'Follow air from the trachea into each bronchus, through smaller bronchioles and into the alveoli (air sacs). Only a few of the many branches and air sacs are shown.'};
+  const barrier = {src:'/human-biology/f170-alveolar-barrier.svg',width:280,height:288,compact:true,
     alt:'Oxygen moves from alveolar air across a thin alveolar cell and capillary wall into the blood, while carbon dioxide moves in the opposite direction. The layers are enlarged for clarity.',
     caption:'Follow oxygen across the short barrier to blood. Alveolar and capillary layers are enlarged so their arrangement can be seen.'};
   const area = {src:'/human-biology/f170-alveolar-area.svg',width:280,height:390,compact:true,

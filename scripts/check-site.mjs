@@ -100,7 +100,7 @@ const required=[
  "teaching/index.html","teaching/simulations/index.html","privacy/index.html","about/index.html","teaching-for-lasting-learning/index.html"
 ];
 for(const p of required)requireTrue(existsSync(path.join(root,p)),"Missing public page: "+p);
-const simSlugs=["enzyme-kinetics","enzyme-inhibition","molecular-biology","bioenergetics","cardiac-cycle"];
+const simSlugs=["enzyme-kinetics","enzyme-inhibition","cell-fractionation","eye","molecular-biology","gene-expression-mutation","gene-technologies","bioenergetics","cardiac-cycle","barn-owls","lac-operon","mitosis-apoptosis","gene-control"];
 for(const slug of simSlugs)requireTrue(existsSync(path.join(root,"teaching/simulations",slug,"index.html")),"Missing simulation: "+slug);
 requireTrue(existsSync(path.join(root, "favicon.svg")) && /<svg\b/.test(read("favicon.svg")), "Missing Narajos SVG favicon");
 requireTrue(pngSize("apple-touch-icon.png") === "180x180", "Expected a 180×180 PNG Apple touch icon");
@@ -126,6 +126,12 @@ for(const full of htmlFiles){
  });
  checkSharing(relative, withoutScripts);
  const footers=(withoutScripts.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi)||[]).join("\n");
+ const footerLinks=[...footers.matchAll(/<nav class="narajos-footer-links"[^>]*>([\s\S]*?)<\/nav>/g)];
+ requireTrue(footerLinks.length===1,"Expected one shared footer navigation: "+relative);
+ const footerHrefs=[...(footerLinks[0]?.[1]||"").matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
+ requireTrue(JSON.stringify(footerHrefs)===JSON.stringify(["/about/","/about/#feedback","/privacy/","/terms/"]),"Incorrect footer links or order: "+relative);
+ requireTrue(html.includes('/assets/site-footer.css'),"Missing shared footer styles: "+relative);
+ requireTrue(html.includes('/assets/coloured-overlay.js') && html.includes('/assets/coloured-overlay.css'),"Missing site-wide coloured overlay: "+relative);
  const copyright=footers.match(/<p\b[^>]*\bclass="[^"]*\bsite-copyright\b[^"]*"[^>]*>([\s\S]*?)<\/p>/i)?.[1];
  requireTrue(copyright?.replace(/\s+/g," ").trim()==="© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em>","Missing or incorrect footer copyright: "+relative);
  requireTrue((footers.match(/\/nerr-RA-hoss\//g)||[]).length===1,"Expected one footer pronunciation: "+relative);
@@ -178,7 +184,7 @@ for(const href of ["https://my.chartered.college/impact_article/feedback-is-not-
  requireTrue(about.includes('href="'+href+'"'),"About publication link missing: "+href);
 }
 requireTrue(sharedNav.indexOf('id="nav-courses"') < sharedNav.indexOf('Models and simulations') && sharedNav.indexOf('Models and simulations') < sharedNav.indexOf('id="nav-years"'),"Courses and simulations must precede year links in shared navigation");
-requireTrue(sharedNav.includes('["/about/","About"]') && sharedNav.includes('["/about/#feedback","Feedback & Suggestions"]'),"Shared footer links missing");
+
 for(const p of ["gcse/index.html","alevel/index.html","human-biology/index.html","teacher/index.html","alevel/respiration/index.html"]){
  const html=read(p);
  requireTrue(html.includes('href="/about/"') && html.includes('href="/about/#feedback"'),"Resource footer links missing: "+p);
@@ -197,22 +203,25 @@ const support=read("support/index.html");
 requireTrue(home.includes('<a href="/support/">Support this website</a>'),"Footer support link missing");
 requireTrue(support.includes("I am aged 18 or over")&&support.includes("current students"),"Support declaration is incomplete");
 requireTrue(!support.includes('href="https://ko-fi.com/narajos"'),"Ko-fi link must only be enabled after both declarations");
-for(const [route,label] of [["/ks3/","KS3 Science"],["/gcse/","AQA GCSE Combined Science"],["/alevel/","AQA A-level Biology"],["/human-biology/","Cambridge OCR AAQ Human Biology"]]){
+for(const [route,label] of [["/ks3/","KS3 Science"],["/alevel/","AQA A-level Biology"],["/human-biology/","Cambridge OCR AAQ Human Biology"]]){
  // The card holds a decorative drawing, the exam-board line, the subject name and an arrow; its text must still read as the course label.
  const card=home.match(new RegExp(`<a class="home-course[^"]*" href="${route}">([^]*?)</a>`));
  const cardText=card?card[1].replace(/<svg[\s\S]*?<\/svg>/g,"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim():"";
  requireTrue(cardText===label,`Homepage course entrance missing: ${label}`);
 }
+// GCSE is one card with a button for each course.
+for(const [course,label] of [["combined","Combined"],["triple","Triple"]])
+ requireTrue(home.includes(`<a href="/gcse/?course=${course}" aria-label="${label} Science">${label}<svg`),`Homepage GCSE ${label} button missing`);
 requireTrue((home.match(/class="home-icon"/g)||[]).length===2,"Homepage tools must have distinctive icons");
 const simulated=read("teaching/simulations/index.html");
 const simulationCards=htmlTags(simulated,"a").filter(tag=>tag.class?.split(/\s+/).includes("sim-card"));
 const simulationDestinations=[
- "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/",
- "/alevel/muscle-contraction/", "/alevel/water-potential/",
- "/teaching/simulations/cardiac-cycle/", "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
+ "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/?board=ocr",
+ "/alevel/muscle-contraction/", "/alevel/synapse/", "/alevel/summation/", "/alevel/synapse-drugs/", "/alevel/water-potential/",
+ "/teaching/simulations/cardiac-cycle/?board=ocr", "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
  "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
  "/alevel/species-distribution/",
- "/alevel/glucose-calibration/", "/alevel/antimicrobial-agar/", "/teaching/simulations/molecular-biology/",
+ "/alevel/glucose-calibration/", "/alevel/antimicrobial-agar/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/lac-operon/", "/teaching/simulations/gene-control/", "/teaching/simulations/mitosis-apoptosis/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/acceleration-practical/", "/teaching/simulations/falling-and-parachutes/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
  "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
 ];
 for(const href of simulationDestinations)requireTrue(simulationCards.filter(card=>card.href===href).length===1,"Missing or duplicate simulation card: "+href);
@@ -233,7 +242,7 @@ try{
  for(const [u,id] of [["a1","monopoly"],["a2","osmosis"],["a5","chemios"],["f171","3.2.2"]]){
   requireTrue(visual.render(u,id).includes('role="img"'),"Missing accessible catch-up diagram "+u+"/"+id);
  }
- requireTrue(visual.render("f170","3.2.1").includes('<science-sequence kind="reflex">')&&humanIndex.includes('src="/assets/science-sequences.js"'),"F170 reflex sequence is not wired");
+requireTrue(!visual.render("f170","3.2.1").includes('<science-sequence kind="reflex">')&&humanIndex.includes('src="/assets/science-sequences.js"'),"F170 reflex arc should be drawn once");
  requireTrue(visual.render("f175","a1").indexOf("kc-simulation-link")<0,"Unrelated simulation link in F175 knowledge recap");
  requireTrue(humanIndex.includes("reproduction-simulation.js")&&humanIndex.includes("reproduction-simulation.css"),"F175 interactive model assets missing");
  requireTrue(read("human-biology/reproduction-simulation.js").includes("LH surge")&&read("human-biology/companion.js").includes("KeystoneReproductionSimulation.mount"),"F175 hormone-sequence model must be available in catch-up");
@@ -244,7 +253,7 @@ for(const [name,html] of [["GCSE",gcse],["A-level",alevel]]){
  requireTrue(html.includes('class="narajos-home"'),name+" main site return link missing");
  requireTrue(html.includes("beforeunload"),name+" browser exit protection missing");
 }
-requireTrue(alevel.includes('"The stage of the cell cycle in which DNA replicates","S phase"'),"A-level replication card missing");
+requireTrue(read("alevel/flashcard-data.js").includes('"The stage of the cell cycle in which DNA replicates","S phase"'),"A-level replication card missing");
 const sitemap=[...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
 requireTrue(new Set(sitemap).size===sitemap.length,"Sitemap contains duplicate URLs");
 requireTrue(sitemap.includes("https://narajos.com/science-catch-up/"),"Sitemap must contain the catch-up catalogue");
@@ -258,6 +267,9 @@ for(const href of sitemap){
 }
 requireTrue(existsSync(path.join(root,"assets/site.css")),"Site CSS missing");
 requireTrue(existsSync(path.join(root,"assets/simulation-shell.css")),"Simulation shell CSS missing");
+// The website makes no reference to GitHub (site owner, 25 December 2026); credits for Narajos material link to /terms/.
+for(const file of fileList.filter(f=>/\.(html|js|json|css|xml|txt|svg)$/.test(f)))
+ requireTrue(!/github|mnarajos/i.test(readFileSync(file,"utf8")),"Reference to GitHub on the website: "+path.relative(root,file));
 
 if(failures.length){
  console.error("Website check failed ("+failures.length+" issue(s)):");

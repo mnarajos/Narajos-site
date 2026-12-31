@@ -235,7 +235,7 @@ async function checkPhone(page) {
 
 async function checkAssessment(page) {
   await page.evaluate(({ key, state }) => localStorage.setItem(key, JSON.stringify(state)), {
-    key: progressKey, state: { tier: "F", quick: false, sound: false, best: {} }
+    key: progressKey, state: { tier: "F", best: {} }
   });
   await page.goto(course + "#lesson-a1-monopoly");
   await page.reload();
@@ -244,7 +244,7 @@ async function checkAssessment(page) {
   const check = page.locator("#act");
   for (let i = 0; i < 3; i++) {
     assert.doesNotMatch(await question.innerText(), /what is a hydrolysis reaction/i);
-    await correct.check();
+    await correct.press("Space");
     await check.click();
     await check.click();
   }
@@ -258,7 +258,7 @@ async function checkAssessment(page) {
   assert.equal(await reveal.count(), 1);
   assert.doesNotMatch(await panel(page).innerText(), /water.*break.*bond/i, "Lookup applies the target-knowledge gate");
   await closeHelp(page).click();
-  await correct.check();
+  await correct.press("Space");
   await trigger(page, "hydrolysis").first().press("Space");
   assert(await correct.isChecked(), "Opening help keeps the chosen answer");
   assert.doesNotMatch(await panel(page).innerText(), /water.*break.*bond/i, "Inline definition applies the same gate");
@@ -273,7 +273,7 @@ async function checkAssessment(page) {
   await trigger(page, "hydrolysis").first().press("Enter");
   assert(await reveal.isVisible());
   await closeHelp(page).click();
-  await correct.check();
+  await correct.press("Space");
   await check.click();
   assert.doesNotMatch(await page.locator("#fb").innerText(), /quick check is next/i, "Dismissing the gate does not report assistance");
 

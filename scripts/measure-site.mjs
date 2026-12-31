@@ -9,7 +9,7 @@ const routes = [
   ["/gcse/", 'input[type="search"]', 'input[type="search"]', null],
   ["/alevel/", 'input[type="search"]', 'input[type="search"]', null],
   ["/human-biology/", ".k-home-unit", ".k-home-unit", "main h1"],
-  ["/teacher/", "#qlist .q", 'button:text-is("Do Now")', "#qlist .q"]
+  ["/teacher/", "#years .pill", '#years .pill:text-is("9")', "#qlist .q"]
 ];
 const device = [
   { label: "desktop", width: 1280, height: 850, cpu: 1, bandwidth: 1000000, latency: 25 },
@@ -27,6 +27,9 @@ try {
     });
     try {
       const page = await context.newPage();
+      const waiting = new Set(); // requests still open, to name them if the page never loads
+      page.on("request", request => waiting.add(request.url()));
+      for (const done of ["requestfinished", "requestfailed"]) page.on(done, request => waiting.delete(request.url()));
       if (fallbackFonts) await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
       const cdp = await context.newCDPSession(page);
       await cdp.send("Network.enable");
@@ -52,7 +55,7 @@ try {
       try {
         await page.goto(site.base + path, { waitUntil: "domcontentloaded", timeout: 30000 });
       } catch (error) {
-        if (error.name === "TimeoutError") error.performanceNavigationTimeout = true;
+        if (error.name === "TimeoutError") { error.performanceNavigationTimeout = true; error.waitingOn = [...waiting].slice(0, 8); }
         throw error;
       }
       await page.locator(ready).first().waitFor({ state: ready === "#lesson option" ? "attached" : "visible", timeout: 15000 });
@@ -86,12 +89,6 @@ try {
           loadedPoppins: Array.from(document.fonts).filter(font => font.family.includes("Poppins") && font.status === "loaded").length
         };
       });
-      // Retrieval now opens in quiz mode, where the Do Now regenerate button is hidden.
-      // Set up the measured interaction through the visible mode control in both revisions.
-      if (path === "/teacher/") {
-        await page.locator('#modes [data-v="donow"]').click();
-        await page.locator(action).first().waitFor({state:"visible"});
-      }
       const started = Date.now();
       await page.locator(action).first().click();
       if (result) await page.locator(result).first().waitFor({ state: "visible" });
@@ -111,14 +108,17 @@ try {
   }
 
   async function sample(label, site, profile, route, fallbackFonts = false) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
+    for (let attempt = 1; attempt <= 3; attempt++) {
       try {
         return { ...await measure(site, profile, route, fallbackFonts), navigationAttempts: attempt };
       } catch (error) {
         // measure closes its context in finally. Retry only initial navigation,
-        // in a new cold context; readiness, interaction and second failures still fail.
-        if (!error.performanceNavigationTimeout || attempt === 2) throw error;
-        console.warn("Performance navigation timeout " + JSON.stringify({ label, path: route[0], profile: profile.label, attempt, timeoutMs: 30000, retry: "fresh context" }));
+        // in a new cold context; readiness, interaction and third failures still fail.
+        if (!error.performanceNavigationTimeout || attempt === 3) {
+          if (error.waitingOn) console.warn("Still waiting on: " + (error.waitingOn.join(", ") || "nothing listed"));
+          throw error;
+        }
+        console.warn("Performance navigation timeout " + JSON.stringify({ label, path: route[0], profile: profile.label, attempt, timeoutMs: 30000, waitingOn: error.waitingOn, retry: "fresh context" }));
       }
     }
   }

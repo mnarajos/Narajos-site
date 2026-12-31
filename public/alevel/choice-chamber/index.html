@@ -9,6 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Narajos"><meta property="og:title" content="Woodlice in a choice chamber – Narajos Keystone"><meta property="og:description" content="Explore simulated animal responses in a choice chamber."><meta property="og:url" content="https://narajos.com/alevel/choice-chamber/"><meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Woodlice in a choice chamber – Narajos Keystone"><meta name="twitter:description" content="Explore simulated animal responses in a choice chamber."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-help.js"></script>
 <style>
 /* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
 :root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
@@ -299,6 +300,9 @@ svg.inl{width:20px;height:20px;display:inline!important;max-width:none!important
 #resbox{margin-top:.4rem}#resbox .dt{font-size:.88rem}
 .tleg{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.3rem 0 0;font-size:.92rem;color:var(--muted)}.tleg span{display:inline-flex;align-items:center;gap:.35rem}.tleg svg{display:inline!important;width:auto!important;margin:0!important}
 </style>
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
 <script src="/assets/option-order.js"></script>
 </head>
 <body data-tc="a2">
@@ -312,9 +316,8 @@ svg.inl{width:20px;height:20px;display:inline!important;max-width:none!important
 <main id="main" class="wrap" tabindex="-1">
   <p class="spec">3.6.1.1 · Required practical 10</p>
   <h1>Woodlice in a choice chamber</h1>
-  <p class="lead">Do woodlice end up on the damp side, and how? Explore simulated animals and counts.</p>
+  <p class="lead">Do woodlice end up on the damp side, and how?</p>
   <p><a href="/alevel/#practical-10">Back to required practical 10</a> · <a href="/alevel/#practical-10-simulation">Open the original choice-chamber model</a></p>
-  <p id="storage-status" class="spec" role="status">Completed runs and answers are saved in this browser when storage is available. An unfinished chamber run resets on reload.</p>
   <nav class="phases" id="nav" aria-label="Sections"></nav>
   <div class="lab">
   <div class="col-tasks"><section id="tasks" aria-label="Current task"></section></div>
@@ -340,8 +343,11 @@ svg.inl{width:20px;height:20px;display:inline!important;max-width:none!important
       <li><b>The track</b> in the Track tab is a simulated record of one woodlouse, drawn in the style of exam figures: short lines across the path mark the end of each 10 s period and dots mark where it stopped.</li>
     </ul>
   </details>
+  <div class="page-more">
+  <p id="storage-status" class="spec" role="status">Completed runs and answers are saved in this browser when storage is available. An unfinished chamber run resets on reload.</p>
+  </div>
 </main>
-<footer class="wrap"><p>This simulation is an unofficial revision tool, not a substitute for practical work, and is not produced or endorsed by AQA.</p><div class="resource-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="resource-footer-links" aria-label="Footer navigation"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of Use</a> <a href="/about/">About</a> <a href="/about/#feedback">Feedback &amp; Suggestions</a></nav></div></footer>
+<footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><p>Use this simulation alongside hands-on practical work.</p></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 <script>
 {
 const NS="http://www.w3.org/2000/svg";
@@ -641,7 +647,7 @@ function chiTable(r,showE,showC){const c=chiOf(r);
   `<tr${showE?"":' class="dim"'}><th scope="row">(O − E)² ÷ E</th><td>${showC?r2(c.c1):"–"}</td><td>${showC?r2(c.c2):"–"}</td></tr></table>`;}
 function chiWork(r){const c=chiOf(r),w=ST.chiw||{},cell=(k,ans)=>{const v=w[k]||"",ok=v!==""&&Math.abs(parseNum(v)-ans)<=.011;
   return`<td>${ok?`<span class="ok">${esc(v)} ✓</span>`:`<input inputmode="decimal" data-chiw="${k}" aria-label="${k}" value="${esc(v)}">`}</td>`;};
- return`<details class="chiw"${ST.chiwOpen?" open":""}><summary>Show the working: O − E and (O − E)²</summary><p class="spec">Optional working space. Each box is ticked when it is right; it does not count as help.</p><table class="dt"><tr><th></th><th>Damp</th><th>Dry</th></tr>`+
+ return`<details class="chiw"${ST.chiwOpen?" open":""}><summary>Show the working: O − E and (O − E)²</summary><p class="spec">Working space. Each box is ticked when it is right.</p><table class="dt"><tr><th></th><th>Damp</th><th>Dry</th></tr>`+
   `<tr><th scope="row">O − E</th>${cell("d1",c.O1-c.E)}${cell("d2",c.O2-c.E)}</tr><tr><th scope="row">(O − E)²</th>${cell("s1",(c.O1-c.E)**2)}${cell("s2",(c.O2-c.E)**2)}</tr>`+
   `<tr><th scope="row">(O − E)² ÷ E</th>${cell("q1",c.c1)}${cell("q2",c.c2)}</tr></table><div class="row"><button type="button" class="btn small" data-act="chiw">Check my working</button></div></details>`;}
 $("#tasks").addEventListener("input",e=>{const k=e.target.dataset.chiw;if(k){ST.chiw=ST.chiw||{};ST.chiw[k]=e.target.value;save();}});
@@ -665,9 +671,9 @@ function showTaskPanel(tp){curTaskPanel=tp||null;if(tp)$("#p-task").innerHTML=di
 /* ================= Task engine (from RP11) =================
  Areas: Core investigation (what every student should do), Investigate further (independent cards, any order), Apply.
  Task types: info, predict (outcome + reason, locked, observed in a run; a wrong prediction must be corrected before
- it counts as "right after support"), mcq (variants: a fresh question after feedback), num (bound to one saved run),
+ it is recorded as "sup"), mcq (variants: a fresh question after feedback), num (bound to one saved run),
  multi, control (set something in the model, then check), write (self-checked against criteria: never automatic).
- Results: "ind" right first time with no help; "sup" right after feedback, a hint, a fresh question, a correction or
+ Results, recorded but never shown to the student: "ind" right first time with no help; "sup" right after feedback, a hint, a fresh question, a correction or
  a revealed answer (construction lines or the results table); "self:n/m"; "seen" for information.
  Runs are saved with progress, so evidence survives reloads and later experiments. */
 let ST={area:"core",sec:null,res:{},adv:{},pick:{},vr:{},wr:{},lock:{},hint:{},txt:{},self:{},seen:{},bind:{},peek:{},rt:{},tried:{},lost:{}},fresh=null;
@@ -714,12 +720,30 @@ function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=NarajosOptionOr
  return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
   return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
 const nw=id=>fresh===id?" new":"";
-const resultBadge=id=>{const r=ST.res[id];return r==="ind"?'<span class="badge b-ind">Answer checked</span>':r==="sup"?'<span class="badge b-sup">Answer checked</span>':String(r||"").startsWith("self")?`<span class="badge b-self">Self-checked: ${r.slice(5)} points</span>`:r==="seen"?'<span class="badge">Viewed</span>':"";};
-const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>`;
-const hintTimers={};
-const hintBtn=t=>{if(ST.res[t.id])return "";const key=t.id+":"+(ST.vr[t.id]||0),shown=!!(ST.hintAt||{})[key];if(!shown)return `<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint</button></div>`;
- const since=ST.hintAt[key],remaining=10000-(Date.now()-since);if(remaining>0&&!hintTimers[key])hintTimers[key]=setTimeout(()=>{delete hintTimers[key];if(activeTask()===t)renderTasks();},remaining+20);let h=`<p class="hint"><b>Hint:</b> ${t.v?.[ST.vr[t.id]||0]?.hint||t.hint||`Focus on ${esc((t.skill||"the evidence and the question").toLowerCase())}.`}</p>`;
- if(Date.now()-since>=10000){h+=`<div class="row"><button type="button" class="btn small" data-act="explain" data-id="${t.id}">Show answer</button></div>`;if((ST.explain||{})[key]){const v=t.v?t.v[ST.vr[t.id]||0]:t;const why=v.why||t.because||t.why;const r=t.m?taskRun(t):null;const explanation=typeof why==="function"?why(r):why;const options=v.opts||t.opts;const correct=options?options.filter(o=>o.ok).map(o=>o.t).join("; "):"";h+=`<div class="worked"><p><b>Answer and explanation</b></p>${correct?`<p>${correct}</p>`:""}<p>${explanation||t.help||"Compare the evidence with the question."}</p></div>`;}}return h;};
+const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>${afterRow(t)}`;
+/* Reteach: a short explanation of the idea behind each question, by question id. Worked examples use different values from
+   the question (site rule L5). Form: [heading, [steps], closing line, true for a plain list rather than an ordered one]. */
+const TEACH={};
+[
+ ["c1 l1 l2 a1",["Taxis and kinesis", ["<b>Taxis:</b> the organism moves towards or away from a stimulus. The direction depends on where the stimulus is.", "<b>Kinesis:</b> the organism changes its speed, or how often it turns. The direction is random."], "Look at the path of the organism, not only at where it ends up.", true]],
+ ["c3",["Checking the independent variable", ["The two sides should differ in the variable you are testing.", "Check the difference before you start. Do not assume it.", "Cobalt chloride paper is blue when it is dry, and pink when it is moist."], "If the check does not show the difference you want, correct the set-up and check again."]],
+ ["c4 a5",["Three kinds of variable", ["<b>Independent:</b> the one you change on purpose.", "<b>Dependent:</b> the one you measure.", "<b>Control:</b> any other variable that could affect the result. Keep it the same."], "Example: to test the effect of wind on transpiration, change the speed of the air and measure the uptake of water. Keep the light, temperature, and humidity the same.", true]],
+ ["c5 c7",["How a kinesis gathers animals", ["In unfavourable conditions, the animal moves quickly, so it soon leaves.", "In favourable conditions, it moves slowly, turns more, or stops, so it stays for longer.", "Over time, more animals are found in the favourable conditions."], "The animal does not need to sense the favourable side from a distance, or to choose it."]],
+ ["c6 a2",["Mean speed from a track", ["Add the distances for all the periods.", "Add the times for the same periods.", "Divide the total distance by the total time.", "To compare two speeds, divide one by the other."], "Example: 25 mm, 20 mm, and 30 mm in three periods of 10 s. ⟦75 mm|30 s⟧ = 2.5 mm s⁻¹."]],
+ ["c9 q2",["Expected values", ["The null hypothesis says that the variable has no effect.", "If so, the animals should be spread evenly between the sections.", "Divide the total number of animals by the number of sections."], "Example: 60 animals and 3 sections. ⟦60|3⟧ = 20 expected in each section."]],
+ ["c10 q4 a3",["Calculating chi-squared", ["For each category, find the difference between observed and expected: O − E.", "Square it, then divide by E.", "Add the values for every category."], "Example: O is 14 and 26, so E is 20 for each. ⟦(−6)²|20⟧ + ⟦6²|20⟧ = 1.8 + 1.8 = 3.6."]],
+ ["c11 q5",["Using a critical value", ["Degrees of freedom = number of categories − 1.", "Find the critical value at p = 0.05.", "If χ² is greater than the critical value, there is a less than 5% probability that the difference is due to chance. Reject the null hypothesis.", "If χ² is smaller, do not reject it."], "Example: with 2 degrees of freedom, the critical value is 5.99. A χ² of 4.20 is smaller, so the null hypothesis is not rejected."]],
+ ["q3",["Degrees of freedom", ["Degrees of freedom depend on the number of categories, not on the number of animals.", "Subtract 1 from the number of categories."], "Example: a test with 6 categories has 6 − 1 = 5 degrees of freedom."]],
+ ["c12",["Validity and ethics", ["One result should not affect the next.", "Anything that could favour one side should be balanced or removed.", "Animals should be handled gently, disturbed as little as possible, and returned."], "For each idea, ask whether it improves the evidence or protects the animals.", true]],
+ ["l3",["Confounding variables", ["A confounding variable changes at the same time as the independent variable.", "Either of them could then have caused the result.", "Remove it, or measure it to show that it stayed the same."], "Example: moving a plant closer to a window changes its temperature as well as its light."]],
+ ["q6",["Two responses at once", ["An organism can respond to more than one stimulus.", "Work out what each response does on its own.", "Then find the conditions that suit both."], "Say which response is a taxis, which is a kinesis, and how you know."]],
+ ["v2 v3 s2 a4",["When to count", ["After being handled, animals may stop, hide, or roll up.", "They are not yet responding to the variable you are testing.", "Leave them undisturbed for long enough, then count.", "Record separately any that have not responded."], "Example: a pulse taken straight after climbing stairs is not a resting pulse."]],
+ ["v4",["What a model can show", ["A model follows the rules that were written for it.", "Its results show what those rules lead to.", "They are not evidence about real animals."], "Ask where a difference between two results in a model must come from."]],
+ ["s3",["Independent results", ["A statistical test treats each animal as separate evidence.", "If one animal follows another, their results are not separate.", "The evidence then looks stronger than it is."], "Example: asking one person the same question five times does not give you five opinions."]],
+ ["s4",["A representative sample", ["A small sample can be unusual by chance.", "A larger sample of different individuals is more likely to represent the population.", "Using the same individuals again adds nothing new about the others."], "Ask of each idea: does it include more different animals?"]]
+].forEach(([ids,x])=>ids.split(" ").forEach(id=>TEACH[id]=x));
+/* Hint, Reteach and Show answer: shared with the other practicals, in /assets/sim-help.js. The explanations are in TEACH. */
+const HELP=simHelp({st:()=>ST,save:()=>save(),say,run:t=>taskRun(t),teach:TEACH}),{helpRow,afterRow}=HELP;
 const okIdx=opts=>opts.findIndex(o=>o.ok);
 
 function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;if(t.title)h+=`<h3>${t.title}${t.beyond?' <span class="badge b-beyond">Beyond the written exam</span>':""}</h3>`;if(t.beyond)h+=`<p class="beyondnote">${t.beyond}</p>`;h+=lostNote(t);
@@ -729,7 +753,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   return h+`<p>${t.text}</p>${R?`<div class="fb good${nw(t.id)}"><p>${t.res(R)}</p></div>`+nextBtn(t):needLine(t,help)}</div>`;}
  if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id],r=ST.seen[t.id];
   if(!r){h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset><fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
-   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock in my prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+   if(!L)return h+`<div class="row ask"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock in my prediction and reason</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
    return h+`<p class="gate">Locked in. Now observe: run the method with this set-up.</p>${needLine(t,help)}</div>`;}
   const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];
   h+=`<p class="obs"><b>Observed</b> (run ${r.id}): ${t.res(r)}</p>`;
@@ -741,18 +765,18 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
-   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div>${afterRow(t)}</div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${NarajosOptionOrder.order(t.opts.map(o=>o.t),()=>shuffled(t.opts.length,hash(t.id))).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
-  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="control"){const res=ST.res[t.id],r=t.m?latestRun(t.m,t.need,t.filt):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   h+=`<p><b>${t.q}</b></p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id];if(wm)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p></div>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
+  return h+`<div class="row ask"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div>${helpRow(t)}</div>`;}
  if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,res=ST.res[t.id];
   if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   if(t.pre)h+=t.pre(r,res);
@@ -761,24 +785,23 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
   h+=`<p><b>${typeof V.q==="function"?V.q(r):V.q}</b></p>`;
   h+=`<label class="numlab" for="in-${t.id}">Your answer</label><div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" id="in-${t.id}" value="${esc(ST.txt[t.id+":"+vi]||"")}"${res?" disabled":""}><span class="unit">${t.unit}</span>${res?"":`<button type="button" class="btn primary" data-act="num" data-id="${t.id}">Check</button>`}</div>`;
-  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"Showing construction lines on the graph counts as help for this question."}</p>`;
-  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why(r)}</p>${ST.peek[t.id]&&res==="sup"?'<p class="spec">Counted as right after support: the construction lines showed the value.</p>':""}</div>${nextBtn(t)}</div>`;
+  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"You can show construction lines on the graph to help you read it."}</p>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why(r)}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id+":"+vi];if(wm){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
    if(t.v&&vi+1<t.v.length)h+=`<div class="row"><button type="button" class="btn" data-act="freshq" data-id="${t.id}">Try a fresh question</button></div>`;}
-  return h+hintBtn(t)+"</div>";}
+  return h+helpRow(t)+"</div>";}
  if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
   h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
-  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row ask"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;
   h+=`<div class="crit"><p><b>Self-check (not marked automatically).</b> Tick each point your answer makes. You decide: the page does not judge your wording.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
   const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Revise my answer</button>`;
   if(res)return h+`<p class="spec">Saved: you judged that your answer makes ${res.slice(5)} points.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
   return h+`<div class="row"><button type="button" class="btn primary" data-act="selfdone" data-id="${t.id}">Save my self-check</button>${rv}</div></div>`;}
  return h+"</div>";}
 
-function sectionSummary(sec,i){const T=sec.tasks,ind=T.filter(t=>t.skill&&ST.res[t.id]==="ind"),sup=T.filter(t=>t.skill&&ST.res[t.id]==="sup"),wr=T.filter(t=>t.type==="write");
+function sectionSummary(sec,i){const T=sec.tasks,done=T.filter(t=>t.skill&&["ind","sup"].includes(ST.res[t.id])),wr=T.filter(t=>t.type==="write");
  let h=`<div class="task done"><h3>${sec.name}: complete</h3>`;
- if(ind.length)h+=`<p><b>Answers checked:</b></p><ul>${ind.map(t=>`<li>${t.skill}</li>`).join("")}</ul>`;
- if(sup.length)h+=`<p><b>Answers checked:</b></p><ul>${sup.map(t=>`<li>${t.skill}</li>`).join("")}</ul>`;
+ if(done.length)h+=`<p><b>Answers checked:</b></p><ul>${done.map(t=>`<li>${t.skill}</li>`).join("")}</ul>`;
  wr.forEach(t=>{const r=ST.res[t.id]||"";h+=`<p><b>Written answer:</b> self-checked, ${r.slice(5)} points.</p>`;});
  h+=sec.outro||"";
  if(sec.area==="explore")h+=`<p class="spec">Each card in Investigate further covers a different kind of exam question about this practical.</p><div class="row"><button type="button" class="btn primary" data-act="hub">Back to Investigate further</button><button type="button" class="btn" data-act="goarea" data-a="apply">Go to Apply</button></div>`;
@@ -799,7 +822,7 @@ function renderTasks(scroll){if(!cr)return;const hub=ST.area==="explore"&&ST.sec
   h+=`<p class="prog">Task ${Math.min(i+1,sec.tasks.length)} of ${sec.tasks.length}</p><div class="pbar"><span style="width:${(i/sec.tasks.length*100).toFixed(0)}%"></span></div></div>`;
   h+=at?renderTask(at,help):sectionSummary(sec,ST.sec);
   const doneT=sec.tasks.filter(t=>ST.adv[t.id]);
-  if(doneT.length)h+=`<details class="donelist"><summary>Completed here (${doneT.length})</summary><ul>${doneT.map(t=>`<li>${t.title} ${resultBadge(t.id)}</li>`).join("")}</ul></details>`;}
+  if(doneT.length)h+=`<details class="donelist"><summary>Completed here (${doneT.length})</summary><ul>${doneT.map(t=>`<li>${t.title}</li>`).join("")}</ul></details>`;}
  fresh=null;const ae=document.activeElement,aid=ae&&ae.id,pos=ae&&ae.selectionStart;
  $("#tasks").innerHTML=h;if(aid&&(aid.startsWith("in-")||aid.startsWith("wr-"))){const el=$("#"+aid);if(el&&!el.disabled){el.focus();try{el.setSelectionRange(pos,pos);}catch(e){}}}
  const sec=hub?null:SECTIONS[ST.sec],raw=at&&at.panel?at.panel:null,isS=typeof raw==="string",tp=raw&&!isS?raw:null,want=at?(isS?raw:tp?"task":sec.model):(sec?sec.model:"lab");
@@ -823,8 +846,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="open"){ST.area="explore";ST.sec=+b.dataset.sec;const s=SECTIONS[ST.sec];if(s.start&&!secStarted(ST.sec))applyStart(s);renderTasks(true);return;}
  if(act==="start"){applyStart(SECTIONS[ST.sec]);toLab();renderTasks();return;}
  if(act==="adv"){ST.adv[t.id]=true;if(t.onAdv)t.onAdv();if(!ST.res[t.id])ST.res[t.id]="seen";renderTasks(true);return;}
- if(act==="hint"){ST.hint[t.id]=true;ST.hintAt=ST.hintAt||{};ST.hintAt[t.id+":"+(ST.vr[t.id]||0)]=Date.now();renderTasks();setTimeout(()=>{if(activeTask()===t)renderTasks();},10020);return;}
- if(act==="explain"){const key=t.id+":"+(ST.vr[t.id]||0);if(Date.now()-((ST.hintAt||{})[key]||Date.now())<10000)return;ST.explain=ST.explain||{};ST.explain[key]=true;renderTasks();return;}
+ if(t&&HELP.press(act,t))return;
  if(act==="setup"){cApply(t.need);toLab();renderTasks();return;}
  if(act==="rebind"){const r=newerRun(t);if(r){ST.bind[t.id]=r.id;showRun=r;}renderTasks();return;}
  if(act==="lock"){if(ST.pick[t.id+"o"]==null||ST.pick[t.id+"r"]==null){$("#m-"+t.id).textContent="Choose a prediction and a reason first.";return;}
@@ -838,7 +860,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
   fresh=t.id;const ok=t.v[vi].opts[p].ok,anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":")&&ST.wr[k].length);
   if(ok)resolveCheck(t,anyWrong||vi>0);else(ST.wr[key]=w).push(p);
   renderTasks();say(ok?"Correct.":"Not quite. "+t.v[vi].opts[p].fb);return;}
- if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
+ if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;HELP.reset(t);renderTasks();return;}
  if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
   const issues=[];let missing=false;t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)missing=true;if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});if(missing)issues.push("Some correct choices are still missing. Revisit the question and hint.");
@@ -925,12 +947,12 @@ const SECTIONS=[
   because:"In this model, woodlice are not directed towards damp air. They move faster in dry air and slow down or stop more in damp air, so over time more tend to accumulate on the damp side. Individual runs vary."},
  {id:"c6",type:"num",title:"Follow one woodlouse",skill:"Calculate mean speed from a track",panel:"track",
   hint:"Which distances and time periods belong to the damp half, and how can they give a mean speed?",
-  worked:`<p>Dry half: 3 periods of 10 s. Distance = 41 + 38 + 41 = 120 mm. Time = 30 s.</p><p>Mean speed = distance ÷ time = 120 ÷ 30 = <b>4.0 mm s⁻¹</b></p>`,
+  worked:`<p>Dry half: 3 periods of 10 s. Distance = 41 + 38 + 41 = 120 mm. Time = 30 s.</p><p>Mean speed = ⟦distance|time⟧ = ⟦120|30⟧ = <b>4.0 mm s⁻¹</b></p>`,
   q:`The Track tab shows one woodlouse. Use the distances under the track to calculate its mean speed in the damp half.`,unit:"mm s⁻¹",tol:.05,
   ans:()=>TRD()/TRT(),
   errs:()=>[[TRD(),`That is the total distance in the damp half. Divide it by the time: ${TRK.damp.length} periods × 10 s = ${TRT()} s.`],[TRD()/TRK.damp.length,"That is the mean distance per 10 s period. Divide the total distance by the time in seconds instead."],[TRD()/10,"Divide by the total time in the damp half, not by 10."],[TRD()/(TRT()+30),"Use only the time spent in the damp half."]],
   why:()=>`${TRD()} mm ÷ ${TRT()} s = ${(TRD()/TRT()).toFixed(1)} mm s⁻¹: less than a third of its speed in the dry half (4.0 mm s⁻¹).`,
-  help:"Mean speed = total distance ÷ total time. Count the periods in the damp half to find the time."},
+  help:"Mean speed = ⟦total distance|total time⟧. Count the periods in the damp half to find the time."},
  {id:"c7",type:"mcq",title:"What the track shows",skill:"Describe and explain a kinesis from a track",panel:"track",v:[
   {q:"Compare the track in the dry half with the track in the damp half. Which is correct?",hint:"Compare distance travelled in equal times, turning and pauses in the two halves.",
    opts:[K("In damp air it moves more slowly, turns more and stops more, so it stays in the damp half"),O("In damp air it moves faster, so it gets further into the damp half","The distance in each 10 s period is shorter in damp air."),O("It turns towards the damp side as soon as it detects moisture","Its direction is random: only its speed and turning change."),O("In dry air it turns more often, searching for water","In dry air the track is long and fairly straight.")],
@@ -948,7 +970,7 @@ const SECTIONS=[
   why:r=>`No effect means an equal split: ${chiOf(r).N} ÷ 2 = ${chiOf(r).E} on each side.`},
  {id:"c10",type:"num",title:"Chi-squared: the test statistic",skill:"Calculate chi-squared",m:"x",need:ALL5,panel:"data",missing:"Do the five repeats first.",
   hint:"How does each observed count differ from its expected count, and how do both contributions combine?",
-  pre:(r,res)=>chiTable(r,true,!!res)+`<p class="spec">χ² = Σ (O − E)² ÷ E: work out (O − E)² ÷ E for each side, then add them.</p>`+(res?"":chiWork(r)),
+  pre:(r,res)=>chiTable(r,true,!!res)+`<p class="spec">χ² = Σ⟦(O − E)²|E⟧: work out (O − E)² ÷ E for each side, then add them.</p>`+(res?"":chiWork(r)),
   q:"Calculate χ². Give your answer to 2 decimal places.",unit:"",tol:.0049,decimals:2,
   ans:r=>Math.round(chiOf(r).chi*100)/100,
   errs:r=>{const c=chiOf(r);return[[Math.abs(c.O1-c.E)/c.E+Math.abs(c.O2-c.E)/c.E,"Square (O − E) before dividing by E."],[(c.O1-c.E)**2/c.O1+(c.O2-c.E)**2/c.O2,"Divide by the expected value, E, not the observed value."],[c.c1,"That is one side only. Add (O − E)² ÷ E for both sides."],[(c.O1-c.E)**2+(c.O2-c.E)**2,"Divide each (O − E)² by E before adding."]];},
@@ -1001,7 +1023,7 @@ const SECTIONS=[
   {q:"How many degrees of freedom are there for this test?",opts:[K("3"),O("4","Degrees of freedom = number of categories − 1."),O("1","That was for two categories."),O("39","Degrees of freedom depend on the number of categories, not the number of woodlice.")],why:"Degrees of freedom = number of categories − 1 = 4 − 1 = 3."}]},
  {id:"q4",type:"num",title:"Chi-squared",skill:"Calculate chi-squared for four categories",m:"x",need:{ev:"quad4",scen:"quad"},panel:"lab",missing:"Run the four repeats first.",
   hint:"How can each category’s difference from expectation contribute to the final statistic?",
-  pre:(r,res)=>chiQTable(r,true,!!res),q:"Calculate χ² = Σ (O − E)² ÷ E. Give your answer to 2 decimal places.",unit:"",tol:.0049,decimals:2,
+  pre:(r,res)=>chiQTable(r,true,!!res),q:"Calculate χ² = Σ⟦(O − E)²|E⟧. Give your answer to 2 decimal places.",unit:"",tol:.0049,decimals:2,
   ans:r=>Math.round(chiQ(r).chi*100)/100,errs:r=>{const c=chiQ(r);return[[c.O.reduce((a,o)=>a+Math.abs(o-c.E)/c.E,0),"Square (O − E) before dividing by E."],[c.O.reduce((a,o)=>a+(o-c.E)**2,0),"Divide each (O − E)² by E before adding."]];},
   why:r=>{const c=chiQ(r);return c.T.map(r2).join(" + ")+` = <b>${r2(c.chi)}</b>`;}},
  {id:"q5",type:"mcq",title:"The conclusion",skill:"Use a critical value with 3 degrees of freedom",panel:"lab",hint:"Compare the statistic with the critical value, then consider the test assumptions.",v:[
@@ -1034,18 +1056,18 @@ const SECTIONS=[
  {id:"s3",type:"mcq",title:"Independent counts",skill:"Explain why counts must be independent",panel:"lab",hint:"How could one animal’s movement be related to another’s when they cluster?",v:[
   {q:"Woodlice often cluster together. Why is that a problem for a chi-squared test?",opts:[K("The test assumes each woodlouse is independent; if they follow each other, one response is counted several times"),O("Clusters are hard to count","Counting is not the main issue."),O("Clustering makes the chamber damper","It does not change the set-up."),O("Chi-squared only works with fewer than 10 animals","Larger samples are better.")],
    why:"Chi-squared treats every woodlouse as an independent result. Clustering, or reusing the same woodlice straight away, breaks that assumption, which makes a result look more certain than it is."}]},
- {id:"s4",type:"mcq",title:"A bigger sample",skill:"Improve reliability",panel:"lab",hint:"How could you obtain more information about variation without relying on one group or one run?",v:[
-  {q:"How could you make the conclusion more reliable?",opts:[K("Do more repeats with fresh woodlice, so the total count is larger"),O("Use the same 10 woodlice again straight away","They would not be independent, and they may be stressed."),O("Count more often during one run","Counts in one run are not independent of each other."),O("Use a smaller chamber","That crowds them, so they are less independent.")],
-   why:"Repeat independent groups and analyse the experimental units appropriately. Animals in the same chamber can affect one another; simply adding more animals does not guarantee independence."}]}]},
+ {id:"s4",type:"mcq",title:"A bigger sample",skill:"Make a sample more representative",panel:"lab",hint:"How could you obtain more information about variation without relying on one group or one run?",v:[
+  {q:"How could you make your sample of woodlice more representative?",opts:[K("Do more repeats with fresh woodlice, so the total count is larger"),O("Use the same 10 woodlice again straight away","They would not be independent, and they may be stressed."),O("Count more often during one run","Counts in one run are not independent of each other."),O("Use a smaller chamber","That crowds them, so they are less independent.")],
+   why:"A larger sample of different woodlice is more representative. Repeat independent groups and analyse the experimental units appropriately. Animals in the same chamber can affect one another; simply adding more animals does not guarantee independence."}]}]},
 {id:"apply",area:"apply",name:"Apply",model:"lab",intro:"New organisms and new data: the same ideas.",tasks:[
  {id:"a1",type:"mcq",title:"Taxis or kinesis?",skill:"Classify responses in unfamiliar organisms",hint:"Which response depends on direction relative to the stimulus, and which changes movement without a directed response?",v:[
   {q:"Blowfly larvae crawl directly away from a light. Flatworms move faster in brighter light, in random directions. Which is which?",opts:[K("Blowfly larvae: a taxis. Flatworms: a kinesis"),O("Blowfly larvae: a kinesis. Flatworms: a taxis","Moving directly away is directional: a taxis. A change in speed is a kinesis."),O("Both are taxes","The flatworms' direction is random."),O("Both are kineses","The larvae move in a direction relative to the light.")],why:"Direction relative to the stimulus means a taxis; a change in speed or turning, in random directions, means a kinesis."}]},
  {id:"a2",type:"num",title:"Speed from a track",skill:"Calculate a ratio of mean speeds",hint:"How can you calculate each mean speed when the times differ, then compare them as a ratio?",q:"A beetle moved 42 mm in 3 periods of 10 s in dry air, and 18 mm in 6 periods of 10 s in damp air. How many times faster was its mean speed in dry air?",unit:"times",tol:.05,
   ans:()=>(42/30)/(18/60),errs:()=>[[42/18,"Use speeds, not distances: the times are different."],[42/30,"That is the mean speed in dry air. Divide it by the mean speed in damp air."]],
-  why:()=>"Dry: 42 ÷ 30 = 1.4 mm s⁻¹. Damp: 18 ÷ 60 = 0.3 mm s⁻¹. 1.4 ÷ 0.3 = <b>4.7</b> times faster.",help:"Work out each mean speed (distance ÷ time) first, then divide one by the other."},
+  why:()=>"Dry: ⟦42|30⟧ = 1.4 mm s⁻¹. Damp: ⟦18|60⟧ = 0.3 mm s⁻¹. ⟦1.4|0.3⟧ = <b>4.7</b> times faster.",help:"Work out each mean speed (distance ÷ time) first, then divide one by the other."},
  {id:"a3",type:"num",title:"A maze",skill:"Calculate chi-squared from given counts",hint:"What expected counts follow from equal choice, and how will each observation be compared with its expectation?",q:"In a T-maze, 30 woodlice turned towards the damp arm and 18 towards the dry arm. Calculate χ² to 2 decimal places.",unit:"",tol:.0049,decimals:2,
   ans:()=>3,errs:()=>[[(6/24)*2,"Square (O − E) before dividing by E."],[72,"Divide each (O − E)² by E (24)."],[1.5,"Add the values for both arms."]],
-  why:()=>"E = 48 ÷ 2 = 24. (30 − 24)² ÷ 24 + (18 − 24)² ÷ 24 = 1.5 + 1.5 = <b>3.00</b>. This is below 3.84, so the difference could be due to chance."},
+  why:()=>"E = ⟦48|2⟧ = 24. (30 − 24)² ÷ 24 + (18 − 24)² ÷ 24 = 1.5 + 1.5 = <b>3.00</b>. This is below 3.84, so the difference could be due to chance."},
  {id:"a4",type:"mcq",title:"Pill woodlice",skill:"Evaluate data that include rolled animals",hint:"What can the position of animals that remain rolled tell you about their movement during the trial?",v:[
   {q:"A student counted 20 A. vulgare after 2 minutes: 7 on the damp side, 5 on the dry side and 8 rolled up near the centre. What is the main problem?",opts:[K("Counting too soon: 8 had not responded yet, so the counts do not show the effect of humidity"),O("The chamber was too big","Size was not the problem here."),O("20 woodlice is too many to count","20 is a reasonable sample."),O("The rolled ones should have been counted as dry","They have not responded at all.")],why:"Rolled woodlice have not responded to humidity. Wait longer, avoid disturbance and record rolled animals separately."}]},
  {id:"a5",type:"mcq",title:"Plan an investigation",skill:"Plan a choice-chamber investigation",hint:"Which condition must differ to test temperature, and what should be kept comparable?",v:[

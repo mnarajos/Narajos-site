@@ -12,7 +12,7 @@ assert.deepEqual(sorted(['10', '-2', '0', '1']), [1,2,3,0]);
 assert.deepEqual(sorted(['2 × 10^-3 m','1 mm','0.01 m','500 µm']), [3,1,0,2]);
 assert.deepEqual(sorted(['1/2','0.25','1/4','2e-1']), [3,1,2,0]);
 assert.deepEqual(sorted(['2 × 10³','5 × 10²','1 × 10<sup>4</sup>']), [1,0,2]);
-for(const labels of [['2 g','1 m'],['2 cells divide','1 cell dies'],['1–3','4–6'],['1/0','2'],['A','B']]) assert.equal(natural(labels),null);
+for(const labels of [['2 g','1 m'],['2 cells divide','1 cell dies'],['1–3','4–6'],['1/0','2'],['Cell A','Enzyme B']]) assert.equal(natural(labels),null);
 const labels=['3 mm','1 cm','2 mm'], feedback=['three','ten','two'];
 const saved={selected:[1],optionOrder:[1,0,2]};
 const before=JSON.stringify(saved), indices=Array.from(order(labels));
@@ -60,3 +60,9 @@ for(let i=0;i<100;i++) {
  sharedPromptPositions.add(indices.indexOf(0));
 }
 assert.equal(sharedPromptPositions.size,4,'Different questions sharing a generic prompt must not put the authored-first answer in one predictable position');
+
+// Labelled sets stay in label order, and a catch-all option reads last.
+assert.deepEqual(sorted(['Enzyme B','None of them','Enzyme A','Enzyme C']),[2,0,3,1]);
+assert.deepEqual(sorted(['B','A']),[1,0]);
+assert.equal(Array.from(stable(['claim','Neither claim','another claim'],'q')).at(-1),1);
+console.log('Option order: labelled sets, catch-all options and page dependencies passed.');

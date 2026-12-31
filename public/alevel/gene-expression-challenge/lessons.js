@@ -77,8 +77,8 @@
         intro: '<p>A eukaryotic gene is 1800 base pairs long. Its exons have a total length of 450 base pairs; the rest of the gene is introns.</p>',
         prompt: 'How many amino acids does this gene code for? Ignore any triplet that does not code for an amino acid.', kind: 'number', answer: 150, tolerance: 0,
         hints: ['Only the exons code for amino acids.'],
-        correct: 'Only exons code for amino acids: 450 ÷ 3 = 150.', retry: 'Introns do not code for amino acids. Use only the exons.',
-        model: '150 (450 ÷ 3).', next: 'code-evaluate'
+        correct: 'Only exons code for amino acids: ⟦450|3⟧ = 150.', retry: 'Introns do not code for amino acids. Use only the exons.',
+        model: '150 (⟦450|3⟧).', next: 'code-evaluate'
       },
       'code-evaluate': {
         route: 'challenge', title: 'Evaluate the claim',
@@ -146,15 +146,15 @@
         route: 'challenge', title: 'Calculate the effect',
         intro: amanitinTable,
         prompt: 'Calculate the percentage decrease in labelled RNA with α-amanitin.', unitLabel: '%', kind: 'number', answer: 88, tolerance: 0,
-        hints: ['(100 − 12) ÷ 100 × 100.'],
-        correct: '(100 − 12) ÷ 100 × 100 = 88%.', retry: 'Find the decrease, divide by the original value and multiply by 100.',
+        hints: ['⟦100 − 12|100⟧ × 100.'],
+        correct: '⟦100 − 12|100⟧ × 100% = 88%.', retry: 'Find the decrease, divide by the original value and multiply by 100.',
         model: '88%.', next: 'tr-evaluate'
       },
       'tr-evaluate': {
         route: 'challenge', title: 'Evaluate the conclusion',
         intro: `${amanitinTable}<p>A student concludes: “α-Amanitin inhibits RNA polymerase.”</p>`,
         prompt: 'Evaluate this conclusion. (3 marks)', kind: 'written',
-        hints: ['What do the data show? What else could reduce the RNA made? How reliable are the results?'],
+        hints: ['What do the data show? What else could reduce the RNA made? How strong is the evidence?'],
         criteria: marks(['For: labelled RNA fell by 88%, so much less RNA was made / transcription was reduced.', 'For: RNA polymerase joins RNA nucleotides, so inhibiting it would reduce RNA made.', 'Against: the data do not show which step or molecule is affected, e.g. it could reduce nucleotide supply or DNA unwinding.', 'Against: simulated data / no repeats / one concentration.']) + '<p>Any three, including at least one point for and one against.</p>',
         model: 'Labelled RNA fell by 88%, so much less RNA was made, which fits inhibition of RNA polymerase. But the data only show that less RNA was made, not which step was affected: α-amanitin could, for example, reduce the supply of RNA nucleotides. The results are simulated, from one concentration, with no repeats.', next: null
       }
@@ -223,7 +223,7 @@
         route: 'challenge', title: 'Evaluate the claim',
         intro: `${tetracyclineTable}<p>A student concludes: “Tetracycline cannot affect protein synthesis in humans.”</p>`,
         prompt: 'Use the data and your knowledge of cells to evaluate this conclusion. (3 marks)', kind: 'written',
-        hints: ['Compare the two cell types. Are human ribosomes all the same type? How reliable are the data?'],
+        hints: ['Compare the two cell types. Are human ribosomes all the same type? How strong is the evidence?'],
         criteria: marks(['For: protein synthesis in human cells fell only to 95%, compared with 10% in bacteria.', 'For: bacterial (70S) ribosomes are smaller than human cytoplasmic (80S) ribosomes, so tRNA binding may be affected differently.', 'Against: synthesis in human cells still fell by 5%, so it was affected slightly.', 'Against: mitochondria contain 70S ribosomes, like bacteria.', 'Against: simulated data / one concentration / no repeats.']) + '<p>Any three, including at least one point for and one against.</p>',
         model: 'Protein synthesis in human cells stayed at 95%, compared with 10% in bacteria, which fits tetracycline affecting bacterial 70S ribosomes more than human 80S ribosomes. But synthesis in human cells still fell by 5%, and mitochondria contain 70S ribosomes, so “cannot affect” is not shown. These are simulated results from one concentration.', next: null
       }
@@ -277,15 +277,15 @@
         route: 'challenge', title: 'Testing a chemical',
         intro: `<p>Researchers spread equal numbers of bacteria on plates with and without chemical X, then counted colonies with a particular mutation.</p>${mutagenTable}`,
         prompt: 'How many times more mutant colonies grew with chemical X?', kind: 'number', answer: 9, tolerance: 0,
-        hints: ['180 ÷ 20.'],
-        correct: '180 ÷ 20 = 9 times more.', retry: 'Divide the number with chemical X by the number without it.',
-        model: '9 times (180 ÷ 20).', next: 'mu-evaluate'
+        hints: ['⟦180|20⟧.'],
+        correct: '⟦180|20⟧ = 9 times more.', retry: 'Divide the number with chemical X by the number without it.',
+        model: '9 times (⟦180|20⟧).', next: 'mu-evaluate'
       },
       'mu-evaluate': {
         route: 'challenge', title: 'Evaluate the claim',
         intro: `${mutagenTable}<p>A student concludes: “Chemical X is a mutagen in humans.”</p>`,
         prompt: 'Evaluate this conclusion. (3 marks)', kind: 'written',
-        hints: ['What do the data show, and in which organism? How reliable are they?'],
+        hints: ['What do the data show, and in which organism? How strong is the evidence?'],
         criteria: marks(['For: nine times more mutant colonies with chemical X, so it increased the mutation rate in these bacteria.', 'Against: tested on bacteria, not human cells; it may not enter or affect human cells in the same way.', 'Against: one plate each / no repeats / one concentration / simulated data.', 'Against: mutations can arise without a mutagen (20 colonies on the control plate).']) + '<p>Any three, including at least one point for and one against.</p>',
         model: 'Chemical X gave nine times more mutant colonies, so it increased the mutation rate in these bacteria. But it was tested on bacteria, not human cells, so the effect in humans is not shown. There is one simulated plate for each condition at one concentration, with no repeats.', next: null
       }

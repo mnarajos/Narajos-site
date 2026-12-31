@@ -12,9 +12,9 @@
       "In pre-eclampsia, new high blood pressure arises after 20 weeks of pregnancy alongside evidence that organs or the placenta are affected. Protein in the urine can provide evidence of kidney involvement. Some patients have other signs of organ or placental dysfunction without detectable protein in the urine."
     ],
     takeHome: [
-      "Blood pressure and urine protein give different information about a pregnancy.",
-      "New hypertension after 20 weeks calls for assessment. Pre-eclampsia can involve maternal organs or the placenta.",
-      "Monitoring considers both the pregnant patient and the baby, and the effects of uncertainty and extra appointments."
+      "Pre-eclampsia is new high blood pressure after 20 weeks of pregnancy, with signs that organs or the placenta are affected.",
+      "Protein in the urine can show that the kidneys are affected, but some patients have pre-eclampsia without it.",
+      "If the placenta works less well, the baby may grow slowly. Measuring growth over time can show this."
     ]
   };
   window.KeystoneHumanLessons[key] = lesson;

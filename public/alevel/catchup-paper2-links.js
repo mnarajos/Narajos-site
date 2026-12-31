@@ -20,7 +20,7 @@
    case 'wordp2/1':
     return draw('ALevelMuscleFigures','a6','sliding',1)
       +draw('ALevelMuscleFigures','a6','sliding',2)
-      +draw('ALevelEnergyRecapFigures','a5','traps5',0);
+      +draw('ALevelEnergyRecapFigures','a5','carriers',0);
    default: return '';
   }
  }};

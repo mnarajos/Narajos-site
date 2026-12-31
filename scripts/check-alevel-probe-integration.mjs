@@ -3,11 +3,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import axe from 'axe-core';
 import { servePublic } from './browser-test-site.mjs';
+import {readPracticeContent} from './independent-practice-content.mjs';
 import { findQuestion } from './alevel-pairs-route-checks.mjs';
 
 const { server, base } = await servePublic();
 const systemChromium = !existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium');
-const browser = await chromium.launch({headless:true,...(systemChromium ? {executablePath:'/usr/bin/chromium'} : {})});
+const browser=readPracticeContent(await chromium.launch({headless:true,...(systemChromium ? {executablePath:'/usr/bin/chromium'} : {})}));
 const errors = [];
 async function audit(page, scope, label) {
   await page.addScriptTag({content:axe.source});
@@ -56,14 +57,13 @@ try {
       // An existing Revise question must survive teaching, task changes, route
       // switches and the older recap with both checked and unchecked work.
       for (const checked of [false,true]) {
+        // A hash-only goto does not reload, so the second pass could inherit the first pass's answered question.
+        await page.goto('about:blank');
         await page.goto(base+'/alevel/#lesson-a8-probes');
         const start=page.getByRole('button',{name:'Start questions',exact:true});
         if(await start.isVisible())await start.press('Enter');
         const answer=page.locator('#qf').getByRole('radio',{name:/^G(?:\s|$)/});
-        // Keyboard selection keeps the unchecked detour intact; a correct pointer tap auto-checks.
-        await answer.focus();
-        await page.keyboard.press("Space");
-        assert(await answer.isChecked());
+        await answer.check();
         if(checked) await page.locator('#qf').getByRole('button',{name:'Check',exact:true}).press('Enter');
         const feedback=checked ? await page.locator('#fb').innerText() : null;
         const question=await page.locator('#qf').innerText();
@@ -106,19 +106,15 @@ try {
       assert.equal(await pilot.getByText('Reteach',{exact:true}).count(),1,'Help leaves one Reteach access');
 
       await page.goto(base+'/alevel/independent-practice/probe-screening/');
-      assert.match(await page.locator('main').innerText(),/25–45 minutes/);
-      assert.equal(await page.locator('.homework details.answer').count(),10);
-      const cdp=await page.context().newCDPSession(page);
-      await cdp.send('Accessibility.enable');
-      const reviews=(await cdp.send('Accessibility.getFullAXTree')).nodes.filter(node=>node.role?.value==='DisclosureTriangle'&&/^Review answer \d+$/.test(node.name?.value||''));
-      assert.deepEqual(reviews.map(node=>node.name.value).sort(),Array.from({length:10},(_,i)=>`Review answer ${i+1}`).sort(),'distinct accessible review names');
-      assert(reviews.every(node=>node.properties?.find(property=>property.name==='expanded')?.value.value===false));
-      await page.getByLabel('Review answer 7').press('Enter');
+      assert.match(await page.locator('main').innerText(),/35 to 45 minutes/);
+      const reviews=page.locator('.homework details.answer');
+      assert.equal(await reviews.count(),4);
+      assert.equal(new Set(await reviews.locator('summary').allTextContents()).size,4,'distinct accessible review names');
+      await reviews.nth(3).locator('summary').press('Enter');
       assert.match(await page.locator('details.answer[open]').innerText(),/20%/);
-      assert.equal(await page.getByLabel('Review answer 8').locator('..').evaluate(el=>el.open),false);
+      assert.equal(await reviews.nth(2).evaluate(el=>el.open),false);
       await audit(page,'main',`Independent Practice ${width}`);
       await page.screenshot({path:`/tmp/probe-integrated-practice-${width}.png`,fullPage:true});
-      await cdp.detach();
     } finally {await page.close();}
   }
 

@@ -69,69 +69,69 @@
     "Better wellbeing is a real benefit, but it does not show that the underlying condition has been treated."
   ],
   "f175/2.1": [
-    "The first antenatal appointment establishes the pregnancy, the health history, any support needs and starting measurements such as blood pressure.",
-    "Later appointments track the baby's development, for example by measuring growth, or offer screening and diagnostic tests.",
-    "A booking history and a later growth measurement give different evidence: the first shows the starting point, the second shows change."
+    "At the first appointment, the midwife asks about health, family history and support needs, and takes starting measurements such as blood pressure.",
+    "Booking tests can find problems early. For example, a full blood count can show low haemoglobin, and blood tests screen for HIV, hepatitis B and syphilis.",
+    "Later appointments compare new measurements with earlier ones to follow the baby's growth. One measurement alone cannot show a change."
   ],
   "f175/a1": [
-    "Sperm travel from the epididymis along the vas deferens; semen leaves through the urethra.",
-    "Accessory glands add secretions to make semen.",
-    "Fimbriae help collect the released oocyte, then cilia and muscle contractions move it along the oviduct."
+    "Sperm travel from the epididymis along the vas deferens and leave through the urethra in semen. The oocyte moves from the ovary into an oviduct, where fertilisation usually takes place.",
+    "FSH helps a follicle to grow. A surge of LH triggers ovulation. Progesterone then maintains the lining of the uterus.",
+    "The zygote divides as it moves along the oviduct. It becomes a blastocyst, which can implant in the lining of the uterus (the endometrium)."
   ],
   "f175/a2": [
-    "The umbilical cord carries foetal blood between the foetus and the placenta.",
-    "Chorionic villi contain foetal blood vessels and are bathed in maternal blood; the two circulations stay largely separate.",
-    "A large surface area and short diffusion distances help exchange."
+    "In the placenta, foetal blood flows through vessels in the chorionic villi, and maternal blood surrounds the villi. The two circulations stay largely separate.",
+    "Oxygen diffuses from maternal blood to foetal blood, and carbon dioxide diffuses the other way. A large surface area and short diffusion distances help this exchange.",
+    "Screening gives the chance that the foetus has a condition. Diagnostic tests, such as amniocentesis, can confirm it, but they carry a small risk of miscarriage."
   ],
   "f175/a3": [
-    "Fertility can be affected at gamete production, ovulation, gamete transport, fertilisation or implantation.",
-    "Link each cause to the step it affects, for example blocked oviducts affect gamete transport and a low sperm count affects gamete production.",
-    "A finding at one step can have several explanations, so one result does not identify the cause."
+    "Fertility can be affected at different steps: making gametes, ovulation, gamete transport, fertilisation or implantation.",
+    "Link each cause to its step. For example, in anovulation no oocyte is released, and blocked oviducts can stop the sperm and oocyte from meeting.",
+    "One test rarely explains everything. The team combines the patient's history with tests such as semen analysis, hormone tests and imaging."
   ],
   "f175/a4": [
-    "IVF: oocytes are fertilised by sperm outside the body, and an embryo is transferred to the uterus later.",
-    "ICSI: a single sperm is injected into an oocyte as part of an IVF cycle, so it helps when sperm cannot fertilise an oocyte unaided.",
-    "Choose the method by the step that is not working: IVF helps when fertilisation inside the body is not happening, and ICSI helps when sperm cannot fertilise the oocyte."
+    "IUI places prepared sperm in the uterus. Fertilisation still takes place in an oviduct, so at least one oviduct must be open.",
+    "In IVF, sperm fertilise oocytes outside the body. An embryo may then be placed in the uterus, but it might not implant.",
+    "ICSI is a form of IVF in which one sperm is injected into an oocyte. It helps when there are few sperm or they move poorly."
   ],
   "f176/a1": [
-    "The CNS is the brain and spinal cord; peripheral nerves connect it to receptors and effectors.",
-    "Cerebrum: conscious processing; cerebellum: coordinates movement and balance; medulla: helps control involuntary functions such as heart rate and breathing.",
-    "Trace a response from the receptor, along a sensory neurone to the CNS, then along a motor neurone to the effector."
+    "The central nervous system (CNS) is the brain and spinal cord. Peripheral nerves connect it to receptors and effectors.",
+    "The cerebrum supports conscious thought, the cerebellum coordinates movement, and the medulla helps control involuntary functions such as heart rate and breathing.",
+    "A signal travels from a receptor along a sensory neurone to the CNS, then along a motor neurone to an effector such as a muscle."
   ],
   "f176/a2": [
-    "During depolarisation, voltage-gated sodium channels open and sodium enters the neurone.",
-    "Potassium leaving the neurone helps repolarisation.",
-    "At a chemical synapse, neurotransmitters carry the signal to receptors on the next cell."
+    "In an action potential, sodium ions enter the neurone (depolarisation), then potassium ions leave (repolarisation).",
+    "At a chemical synapse, calcium ions enter the presynaptic terminal and neurotransmitter is released. It diffuses across the synaptic cleft and binds to receptors on the next cell.",
+    "More excitation or less inhibition can bring a neurone closer to threshold. It fires only if it reaches threshold."
   ],
   "f176/a3": [
-    "Nociceptors are sensory receptors that detect potentially damaging stimuli.",
-    "Nociception is the nervous system's encoding and processing of those stimuli.",
-    "Pain is an experience shaped by processing in the brain, context and other influences, so the same stimulus can be felt differently."
+    "Nociceptors are sensory receptors that detect stimuli that could damage the body, such as a very hot object.",
+    "Nociception is how the nervous system detects and processes these stimuli. Pain is the experience, and it involves the brain.",
+    "The same stimulus can feel different to different people, because context and other influences affect the experience of pain."
   ],
   "f176/a4": [
-    "Symptoms depend on which structures and pathways of the nervous system are affected, for example damage to motor pathways causes weakness.",
-    "Similar symptoms can have several causes, so a symptom alone does not identify the condition.",
-    "Anatomical evidence (what the structure looks like) and functional evidence (what it does) answer different questions."
+    "Symptoms depend on which part of the nervous system is affected. For example, an injury near the cerebellum can affect coordination.",
+    "Different conditions can cause similar symptoms, so one symptom alone does not identify the cause.",
+    "A structural scan shows what the tissue looks like. It does not show how well the tissue is working, so other evidence is needed too."
   ],
   "f176/a5": [
-    "EEG records changes in electrical activity at the scalp.",
-    "MRI gives anatomical images and can tell soft tissues apart.",
-    "CT uses X-rays to build cross-sectional images."
+    "Use EEG to follow brain activity over time. Sensors on the scalp record electrical changes that happen within milliseconds.",
+    "Use structural MRI for detailed images of soft tissue, such as the cerebellum.",
+    "CT uses X-rays to build cross-sectional images. It can show bone clearly, such as the edge of a skull fracture."
   ],
   "f177/a1": [
     "An agonist binds to a receptor and activates it.",
-    "An antagonist binds to a receptor without activating it, so it blocks the agonist from binding and reduces activation.",
-    "Use this to predict a drug's effect: an agonist increases signalling through that receptor, and an antagonist reduces it."
+    "An antagonist binds to a receptor without activating it, and reduces activation by the agonist.",
+    "To predict a drug's effect, first ask what the receptor normally does. If the receptor normally reduces secretion, an antagonist can increase secretion."
   ],
   "f177/a2": [
-    "Preclinical research, for example on cells or animals, informs the decision to test a drug in people.",
-    "Randomisation allocates people to groups by chance, and a comparison group (control) shows what might have happened without the treatment.",
-    "Blinding reduces bias from knowing who received which treatment."
+    "A comparison group helps to show what might have happened without the treatment, because some people improve anyway.",
+    "Randomisation puts people into groups by chance. This makes the groups more likely to be similar at the start.",
+    "Blinding means that participants or assessors do not know who received which treatment. This reduces bias."
   ],
   "f177/a3": [
-    "Preclinical evidence can justify further research, but cannot show benefit in patients.",
-    "Clinical studies test safety and effectiveness in people under set conditions.",
-    "Post-market surveillance can flag rare or delayed harms after a drug is in use; investigating them needs more evidence before cause is established."
+    "Preclinical tests, for example on cells or animals, can justify testing a drug in people. They cannot show that it helps patients.",
+    "Clinical trials test safety and effectiveness in people, but a small or short trial can miss rare or delayed harms.",
+    "Once a drug is in wide use, reports can suggest a rare side effect. More evidence is needed to show that the drug caused it."
   ]
 };
   Object.keys(TH).forEach(key => { if (L[key]) L[key].takeHome = TH[key]; });

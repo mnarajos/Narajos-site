@@ -40,7 +40,8 @@ export function particleAnimations(names) {
   let running = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const control = document.createElement("button");
   control.type = "button";
-  control.className = "button secondary";
+  // A small symbol in the corner of the last drawing; anything that moves by itself needs a way to pause it.
+  control.className = "ks3-particle-control";
   const scope = names.length > 1 ? "solid" : names[0];
   function motion(active) {
     running = active;
@@ -49,17 +50,18 @@ export function particleAnimations(names) {
       still.srcset = src;
       image.src = src;
     }
-    control.textContent = running ? "Stop" : "Play";
-    control.setAttribute("aria-label", `${running ? "Stop" : "Play"} ${scope} animation`);
+    control.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="${running ? "M6 5h4v14H6zM14 5h4v14h-4z" : "M8 5l11 7-11 7z"}"/></svg>`;
+    control.setAttribute("aria-label", `${running ? "Pause" : "Play"} ${scope} animation`);
+    control.title = running ? "Pause" : "Play";
   }
   control.addEventListener("click", () => motion(!running));
   motion(running);
-  group.append(control);
+  group.lastElementChild.append(control);
   const note = document.createElement("p");
   note.className = "ks3-particle-note";
   note.textContent = names.includes("liquid")
-    ? "This model shows circulation like gentle warming from below; liquids do not always move in this pattern. The model is not to scale, and the loop restarts."
-    : "These are separate models, not one sample changing state. The drawings and speeds are not to scale, and the loops restart.";
+    ? "Model, not to scale. Liquids do not always move in this pattern."
+    : names.length > 1 ? "Models, not to scale." : "Model, not to scale.";
   group.append(note);
   return group;
 }

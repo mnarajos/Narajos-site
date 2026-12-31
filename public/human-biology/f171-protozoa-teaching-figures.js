@@ -15,7 +15,7 @@
  const cells=fig('f171-malaria-blood-cells',300,
   'A conceptual comparison shows more and fewer red blood cells after red-cell loss. Malaria can damage and destroy red cells, contributing to anaemia and reducing oxygen-carrying capacity. Symbols do not represent measured cell counts.',
   'Compare the red-cell symbols. Their loss can reduce the haemoglobin available to carry oxygen; the numbers are illustrative, not blood-test results.');
- const toxo=fig('f171-toxoplasma-routes',345,
+ const toxo=fig('f171-toxoplasma-routes',372,
   'A schematic shows undercooked infected meat and soil contaminated by cat faeces as two possible routes by which Toxoplasma can be swallowed. Contact with a cat alone does not establish infection.',
   'Follow the two possible ingestion routes. Thorough cooking and handwashing after soil contact can reduce risk; contact with a cat alone does not establish infection.');
  const micro={src:'/assets/micrographs/hb-plasmodium-rings.webp',width:680,height:474,assessmentSensitive:true,

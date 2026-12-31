@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { waitForHint } from './alevel-test-waits.mjs';
 
 const { server, base } = await servePublic();
 let browser;
@@ -28,7 +29,8 @@ try {
     assert.equal(await page.locator('#ms').innerText(), '');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.locator('#hint').click();
-    const hint = await page.locator('#hintbox').innerText();
+    await waitForHint(page);
+        const hint = await page.locator('#hintbox').innerText();
     assert(!/t-test|7\.82|5\.99|reject|significant|negative/i.test(hint));
     await page.locator('#sa').fill('My response');
     await page.locator('#act').click();

@@ -159,7 +159,7 @@ export const topics = {
       label(["1", "2", "3"], "Ammeter in series. Voltmeter across the component."),
       point("Where is the meter that measures charge passing through the component each second?", "1", "Charge per second is current, measured by the ammeter."),
       choose("Two points on the graph for a fixed resistor are 1.0 V at 0.10 A and 2.0 V at 0.20 A. What does this show?", ["The resistance doubled", "The resistance halved", "Resistance stayed constant across these readings"], 2, "The ratio V/I is 10 Ω in both readings."),
-      number("Calculate the resistance when the meters read 3.0 V and 0.30 A.", 10, "Ω", "Use R = V/I. 3.0 ÷ 0.30 = 10 Ω."),
+      number("Calculate the resistance when the meters read 3.0 V and 0.30 A.", 10, "Ω", "Use R = V/I. ⟦3.0|0.30⟧ = 10 Ω."),
       written("To investigate more points on the graph, suggest one circuit change and one condition to control.", ["Vary the supply or use a variable resistor to change the potential difference across the component.", "Keep the tested resistor at a constant temperature."])
     ]
   },
@@ -169,7 +169,7 @@ export const topics = {
     states: [["electrolysis", "Copper chloride solution", "This is a teaching diagram of products at inert electrodes. The arrows represent movement of oppositely charged ions.", "Two electrodes in solution connected to a power supply. The left is negative and gains an orange coating. The right is positive and has bubbles."]],
     parts: { A: part(220, 155, "Electrode connected to the minus terminal", "Cathode", "Copper ions gain electrons here."),
       B: part(393, 154, "Electrode connected to the plus terminal", "Anode", "Chloride ions lose electrons here."),
-      C: part(302, 210, "Liquid carrying the ions", "Electrolyte", "Contains mobile ions that carry charge.") },
+      C: part(456, 276, "Liquid carrying the ions", "Electrolyte", "Contains mobile ions that carry charge.") },
     questions: [
       label(["A", "B", "C"], "Use the supply signs to identify the electrodes. The electrolyte is the liquid."),
       point("Select the electrode that gains a copper coating.", "A", "Positive copper ions are attracted to the negative cathode."),
@@ -182,10 +182,10 @@ export const topics = {
     group: "GCSE Combined Science", title: "Leaf structure and gas exchange",
     cue: "The upward arrow from below shows carbon dioxide entering the leaf; the downward arrow above shows light. Compare the densely packed upper cells with the lower layer.",
     states: [["leaf", "Leaf cross-section", "The upper cells receive light. Carbon dioxide can pass through a stoma into the air spaces. This diagram shows selected tissues in one section.", "A cuticle covers the upper surface. Closely packed cells containing many chloroplasts are above a layer with open spaces. A pore interrupts the lower surface."]],
-    parts: { A: part(183, 189, "Column of cells with many small green bodies", "Palisade mesophyll", "Contains many chloroplasts for photosynthesis."),
-      B: part(360, 266, "Gap between the irregular cells", "Air space", "Lets gases diffuse within the leaf."),
-      C: part(302, 293, "Opening between two curved cells", "Stoma", "Allows gases to move between the leaf and outside air."),
-      D: part(428, 91, "Thin waterproof layer at the top", "Waxy cuticle", "Reduces water loss at the surface.") },
+    parts: { A: part(424, 168, "Column of cells with many small green bodies", "Palisade mesophyll", "Contains many chloroplasts for photosynthesis."),
+      B: part(410, 276, "Gap between the irregular cells", "Air space", "Lets gases diffuse within the leaf."),
+      C: part(312, 376, "Opening between two curved cells", "Stoma", "Allows gases to move between the leaf and outside air."),
+      D: part(430, 72, "Thin waterproof layer at the top", "Waxy cuticle", "Reduces water loss at the surface.") },
     questions: [
       label(["A", "B", "C", "D"], "Distinguish a tissue, an air space, a surface pore and the outer coating."),
       point("Select the opening through which carbon dioxide enters from outside air.", "C", "A stoma is a pore. Guard cells surround it."),

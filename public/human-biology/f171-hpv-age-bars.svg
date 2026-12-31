@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 330" role="img" aria-labelledby="title desc">
+<title id="title">Abnormal cells at first cervical screening, by age when offered the HPV vaccine</title>
+<desc id="desc">Bar chart of women with abnormal cells per 1,000 women screened. Not offered the vaccine: 57. Offered at 16 to 18 years: 36. Offered at 14 to 15 years: 17. Offered at 12 to 13 years: 4. Example data.</desc>
+<rect width="320" height="330" rx="12" fill="#fff"/>
+<g font-family="system-ui,sans-serif" font-size="14" fill="#111">
+<text x="65" y="255.0" text-anchor="end">0</text>
+<path d="M72 230.7H312" stroke="#e9eef0" stroke-width="1"/>
+<path d="M72 211.3H312" stroke="#cfd8dc" stroke-width="1"/>
+<text x="65" y="216.3" text-anchor="end">10</text>
+<path d="M72 192.0H312" stroke="#e9eef0" stroke-width="1"/>
+<path d="M72 172.7H312" stroke="#cfd8dc" stroke-width="1"/>
+<text x="65" y="177.7" text-anchor="end">20</text>
+<path d="M72 153.3H312" stroke="#e9eef0" stroke-width="1"/>
+<path d="M72 134.0H312" stroke="#cfd8dc" stroke-width="1"/>
+<text x="65" y="139.0" text-anchor="end">30</text>
+<path d="M72 114.7H312" stroke="#e9eef0" stroke-width="1"/>
+<path d="M72 95.3H312" stroke="#cfd8dc" stroke-width="1"/>
+<text x="65" y="100.3" text-anchor="end">40</text>
+<path d="M72 76.0H312" stroke="#e9eef0" stroke-width="1"/>
+<path d="M72 56.7H312" stroke="#cfd8dc" stroke-width="1"/>
+<text x="65" y="61.7" text-anchor="end">50</text>
+<path d="M72 37.3H312" stroke="#e9eef0" stroke-width="1"/>
+<path d="M72 18.0H312" stroke="#cfd8dc" stroke-width="1"/>
+<text x="65" y="23.0" text-anchor="end">60</text>
+<rect x="83.0" y="29.6" width="38" height="220.4" fill="#7fa8c9" stroke="#3f6f95" stroke-width="1.5"/>
+<text x="102.0" y="270" text-anchor="middle">Not</text>
+<text x="102.0" y="287" text-anchor="middle">offered</text>
+<rect x="143.0" y="110.8" width="38" height="139.2" fill="#7fa8c9" stroke="#3f6f95" stroke-width="1.5"/>
+<text x="162.0" y="270" text-anchor="middle">16 to 18</text>
+<rect x="203.0" y="184.3" width="38" height="65.7" fill="#7fa8c9" stroke="#3f6f95" stroke-width="1.5"/>
+<text x="222.0" y="270" text-anchor="middle">14 to 15</text>
+<rect x="263.0" y="234.5" width="38" height="15.5" fill="#7fa8c9" stroke="#3f6f95" stroke-width="1.5"/>
+<text x="282.0" y="270" text-anchor="middle">12 to 13</text>
+<path d="M72 14V250H312" fill="none" stroke="#111" stroke-width="1.6"/>
+<text x="192.0" y="316" text-anchor="middle">Age when offered the vaccine (years)</text>
+<text transform="translate(20 134.0) rotate(-90)" text-anchor="middle">Women with abnormal cells</text>
+<text transform="translate(38 134.0) rotate(-90)" text-anchor="middle">(per 1,000 women screened)</text>
+</g></svg>

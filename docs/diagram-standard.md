@@ -1,6 +1,6 @@
 # Diagram standard
 
-For the step-by-step working method (planning, drawing, labelling, arrows, avoiding clashes and checking), see `docs/diagram-making-guide.md`.
+For the step-by-step working method (planning, drawing, labelling, arrows, avoiding clashes and checking), see `docs/diagram-making-guide.md`. For animations and simulations, see the [visual learning guidance](visual-learning-guidance.md).
 
 This standard describes what makes a scientific diagram, graph or figure good enough to teach with on Narajos. It covers diagrams, graphs, photographs and generated images in KS3 Science, GCSE Science, A-level Biology and Human Biology, in Learn, Revise and Challenge.
 
@@ -65,14 +65,20 @@ How the three are kept apart is decided **case by case**, not by a fixed colour 
 - Put the label as close to the part as possible. Use a leader line only when it cannot sit beside the part.
 - A leader line ends on the part it names. It has no dot, arrowhead or other mark at the end, and it is a thin, straight line. Use one elbow only in the rare case where the layout needs it to reach the label.
 - Labels and leader lines are black. Colour belongs to the drawing, so students can tell what is part of the drawing and what is a label. Do not colour a label to match its part.
+- **Neurone names take their neurone's colour (Dr Narajos, 20 December 2026, reflex arc).** In a neurone diagram, the name of each neurone ("sensory neurone", "relay neurone", "motor neurone") is written in exactly the colour of that neurone and sits right beside it, with no leader line. The match tells the reader which neurone is named, so a line is not needed. This is the case-by-case departure described in section 3, and it applies to neurone names only; other labels stay black. Check that each colour reaches at least 4.5:1 against the white panel (the site's blue #3b6fb6, purple #7d5ba6 and red #c0392b reach 5.1, 5.4 and 5.4). Do not fill a structure that contains the neurones, such as the spinal cord, with a neurone's colour; use a neutral fill.
 - Approach a part from an angle that cannot be mistaken for part of it. A leader line must not run along, or continue the line of, a bond, edge or arrow, so that it seems to be part of that line.
 - Leader lines must not cross each other, or cross other parts, where they can be avoided.
+- **Thinner than the drawing (Dr Narajos, 23 December 2026).** A leader line is about 1 unit thick on a 280 to 300 unit canvas, and no more than half the thickness of the thinnest drawn line it touches or runs beside. A leader line that is close in thickness to the line it names looks as if it merges with it.
+- **Straight first; one elbow at most.** Check every leader line: it is a single straight line unless a straight line truly cannot reach the label. If an elbow is needed, there is only one, and the angle at the bend is greater than 90 degrees.
+- **Leave room round the drawing for labels.** Draw the picture smaller and keep a clear margin or column for the labels, so labels never crowd the drawing. Label text never lies across the drawing, and a leader line does not cross another part of the same kind on its way to the one it names (for example, not across one vessel to reach another).
+- **Do not squash detail together.** Show fewer parts with space between them. If a figure still has too much going on, simplify it or split it into two figures.
 - A leader line must never look like part of the drawing. In diagrams made of lines (neurones, vessels, tubes, connections), draw structures thick and coloured, put labels beside the part with no leader line where possible, and make any leader line thin, black and dotted, ending at the part. (Dr Narajos, 18 December 2026, after a reflex arc whose label lines read as extra neurones.) Fan them out.
 - When a label names one of several similar items (a set of dots, vesicles or receptors), the line ends on the item with the clearest path from the label, such as the lowest dot in a group, so the line crosses none of the others. Where the label sits under its line, start the text at the line's x position so the line clearly belongs to the first letter.
+- **Each label reads as one unit (Dr Narajos, 20 December 2026).** A label that runs over several lines keeps its lines close together (about 20 units apart at 18 px) and is drawn as one text element. Leave clearly more space between separate labels than between the lines of one label, so a reader counts labels, not lines. Labels use normal weight, not bold. Put a short label on one line where it fits.
 - A name that fits directly beside the thing it names, such as a knocked-off electron or a resulting ion, needs no leader line. Leave the line out rather than add one that could be mistaken for part of the drawing.
 - If the only route from a margin label to a part would cross a ray, arrow or other part, put the label in a clear space inside the larger shape instead, with a very short line to the part, and note it in the audit entry.
 - Text must never sit on top of a line, edge, shading or another label. If a label does not fit inside a shape, make the shape bigger or move the label outside.
-- Text must be readable on a phone: supporting labels at least 14px as displayed, as set in the [visual conventions](visual-conventions.md), and larger where there is room. This is the one minimum for label size (owner decision, 17 December 2026): it is measured on the page as the student sees it, whatever size the figure was drawn at. The "18 SVG units" in the next point is the working number that achieves it in the GCSE step figures, not a second rule. For A-level Challenge figures the minimum is checked on every figure by `scripts/check-alevel-challenge-figure-text.mjs`, which also fails on clipped or overlapping labels and on a figure wider than the phone column; draw those figures on a canvas about 300 units wide so a 14-unit label is 14px.
+- Text must be readable on a phone: supporting labels at least 14px as displayed, as set in the [visual conventions](visual-conventions.md), and larger where there is room. This is the one minimum for label size (owner decision, 17 December 2026): it is measured on the page as the student sees it, whatever size the figure was drawn at. The "18 SVG units" in the next point is the working number that achieves it in the GCSE step figures, not a second rule. For A-level Challenge figures the minimum is checked on every figure by `scripts/check-alevel-challenge-figure-text.mjs`, which also fails on clipped or overlapping labels and on a figure wider than the phone column; draw those figures on a canvas about 300 units wide so a 14-unit label is 14px. The A-level practical pages' paired and task figures are checked the same way at 320 px by `scripts/check-alevel-practical-figure-text.mjs`; a page joins its list once its figures meet the rule.
 - Size boxes for the rendered text, not the number in the source. The GCSE step figures raise every label to at least 18 SVG units, so a label written as 13 draws about 40% wider. A label such as “Vaccine” or “Cu²⁺” inside a circle needs a circle wide enough for the 18-unit version, or the label goes beside or below the shape.
 - Use the words the lesson uses, spelled the same way. Do not introduce a term only in the figure.
 - Name every part the student needs. Do not label parts they do not need.
@@ -102,6 +108,7 @@ Where a figure shows a tube that carries something (a nephron, a blood vessel, t
 ## 4. Arrows and symbols
 
 - Give each arrow type one meaning in a figure: movement, causation, heat flow, or net change. Say what it means, in a label or the caption.
+- **Gases and other substances moving between blood, cells or spaces are shown with thin wavy arrows (Dr Narajos, 23 December 2026)**, for example oxygen and carbon dioxide across the placenta. They are never blue, because blue wavy arrows mean water. Each arrow starts outside the structure it enters and ends inside the place the substance reaches, and each substance has its own clearly different colour.
 - Arrows that show a substance moving into or out of a cell are thick, coloured and cross the cell membrane, and the cell wall as well in a plant cell, so they cannot be mistaken for leader lines. Name the substance in black text beside the arrow, with no leader line.
 - Arrows that run next to each other are hard to tell apart. Separate them and label them, or use different styles for different meanings.
 - Direction must be unambiguous. Arrowheads must be clearly visible at phone size.
@@ -195,6 +202,8 @@ Students move between topics, so conventions should not change between pages. Th
 - thermal energy arrows from the hotter place to the cooler place
 
 Each course follows its own specification where that sets a form: AQA GCSE for KS3 and GCSE, AQA A-level for A-level Biology, and OCR for Human Biology.
+
+Guidance (30 December 2026), not a merge check: draw glucose as a hexagon where the figure allows it.
 
 Until a convention is settled, follow the one already used on the course and do not mix them within a lesson.
 

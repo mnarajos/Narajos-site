@@ -251,6 +251,10 @@ body:has(.hb-teaching[data-common-support]) .vocabulary-lookup-again { display: 
      sideways scroll or changing the list's semantics. */
   .hb-model-path .hb-teach-photo:has(.hb-teaching-diagram-compact) { margin-inline: -.75rem; }
   .hb-model-path .hb-teach-photo:has(.hb-teaching-diagram-compact) figcaption { padding-inline: .75rem; }
+  /* One-page lessons: the same for figures in a reading card, so a 280-unit figure is about 272px
+     wide on a 320px phone and its 14-unit labels stay close to 14px. */
+  .hb-seq-input .hb-teach-photo:has(.hb-teaching-diagram-compact) { margin-inline: -.75rem; }
+  .hb-seq-input .hb-teach-photo:has(.hb-teaching-diagram-compact) figcaption { padding-inline: .75rem; }
   /* Reclaim the list indentation so F175 labels fit inside the card. */
   [data-unit="f175"] .hb-model-path li:has(img[src*="/f175-placenta-"]) { margin-inline-start: -1.25rem; }
   .hb-model-steps:not(.hb-model-path) .hb-teach-photo:has(.hb-teaching-diagram-compact) { margin-inline-start: -1.25rem; }
