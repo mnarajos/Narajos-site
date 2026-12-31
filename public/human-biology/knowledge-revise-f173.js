@@ -142,7 +142,7 @@
     correct: 42, tolerance: 0, answerUnit: "µm", model: "42 µm",
     explain: "The span is largest when the two edges move apart. (20 + 0.5 + 0.5) × 2 = 42 µm.", misconception: "Allowing for just one edge understates the possible width.", hintCue: "Which way would each edge move to give the widest span?" });
   X("graticule-reference", "2.1", "core", "produce", "f173/2.1.calibration#scales", "C:M R:M A:M S:M", {
-    catchup: "2.1.calibration", type: "written", stem: "Which scale provides a known length when you calibrate a microscope? Explain why you need it.",
+    catchup: "2.1.calibration", type: "written", stem: "Describe the scale that provides a known length for microscope calibration and explain why it is needed.",
     markPoints: ["The stage micrometer has divisions of known physical length.", "Matching a span on it to the eyepiece divisions gives those divisions a length at the chosen objective."],
     model: "The stage micrometer has divisions of known physical length. Matching a span on it to the eyepiece divisions gives those divisions a length at the chosen objective.", explain: "The eyepiece divisions alone give a count. Their physical length depends on the objective.",
     misconception: "The spacing of marks seen in the eyepiece does not specify their length on the specimen.", hintCue: "Which scale goes on the microscope stage?" });
@@ -152,12 +152,12 @@
     model: "Use the two coincident pairs as the start and end of the same span. Divide the known stage length between them by the number of eyepiece intervals in that span.", explain: "Zero marks need not coincide. Both scales must describe the same span.",
     misconception: "A single coincident pair gives a position, not a length.", hintCue: "What do two coincident pairs let you compare?" });
   X("graticule-objective", "2.1", "apply", "produce", "f173/2.1.calibration#scales", "C:M R:M A:M S:M", {
-    catchup: "2.1.calibration", type: "written", stem: "A student changes to a higher-power objective. The same cell takes up more eyepiece units. Predict the effect on the calculated width if the student reuses the old factor. Explain.",
+    catchup: "2.1.calibration", type: "written", stem: "A student changes to a higher-power objective. The same cell takes up more eyepiece units. Explain how reusing the old factor would affect the calculated width.",
     markPoints: ["The calculated width will be too large.", "At higher power each eyepiece unit spans a shorter specimen distance. The old factor assigns too many micrometres to every unit."],
     model: "The calculated width will be too large. At higher power each eyepiece unit spans a shorter specimen distance. The old factor assigns too many micrometres to every unit.", explain: "The physical width of the cell stays the same when its image is enlarged.",
     misconception: "Keeping the same eyepiece does not preserve its calibration after the objective changes.", hintCue: "Does each unit cover more or less of the specimen now?" });
   X("graticule-bias", "2.1", "apply", "produce", "f173/2.1.calibration#reading-range", "C:M R:M A:M S:M", {
-    catchup: "2.1.calibration", type: "written", stem: "Repeat measurements of a reference line agree closely, but their mean is twice its known length. Explain why taking more repeats may leave the discrepancy and give one calibration check.",
+    catchup: "2.1.calibration", type: "written", stem: "Repeat measurements of a reference line agree closely, but their mean is twice its known length. Explain why taking more repeats may leave the discrepancy and describe one calibration check.",
     markPoints: ["Close repeats can share the same incorrect conversion factor. Averaging preserves that bias.", "Check the factor against a stage micrometer at the objective used, or check the stage units and the interval counts used to calculate it."],
     model: "Close repeats can share the same incorrect conversion factor. Averaging preserves that bias. Check the factor against a stage micrometer at the objective used, or check the stage units and the interval counts used to calculate it.", explain: "Agreement between repeats describes repeatability. It does not establish that the length scale is correct.",
     misconception: "More readings cannot correct a factor that doubles every converted length.", hintCue: "Which part of the calculation is shared by every repeat?" });
