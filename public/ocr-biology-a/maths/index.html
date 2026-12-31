@@ -2923,7 +2923,7 @@ GEN.zone=function(h){
 };
 GEN.rf=function(h){
  var sf=pick([6,7,8,9,10,12]),rf=pick([0.15,0.2,0.25,0.3,0.4,0.45,0.5,0.6,0.7,0.75,0.8,0.9,0.95]),d=Math.round(sf*rf*10)/10;rf=Math.round(d/sf*100)/100;
- if(!h)return numQ("In a chromatogram, the solvent front moved "+sf+".0 cm from the origin. A pigment spot moved "+d+" cm. Calculate its Rf value. Give your answer to 2 decimal places.",rf,"","Rf = ⟦distance moved by spot|distance moved by solvent⟧ = "+"⟦"+d+"|"+sf+"⟧"+" = "+rf+".",{tol:0.011});
+ if(!h)return numQ("In a chromatogram, the solvent front moved "+sf+".0 cm from the origin. The centre of a pigment spot moved "+d+" cm. Calculate its Rf value. Give your answer to 2 decimal places.",rf,"","Rf = ⟦distance moved by spot|distance moved by solvent⟧ = "+"⟦"+d+"|"+sf+"⟧"+" = "+rf+".",{tol:0.011});
  return numQ("A pigment has an Rf value of "+rf+". The solvent front is "+sf+".0 cm from the origin. How far from the origin is the pigment spot? Give your answer to 1 decimal place.",d,"cm","Distance = Rf × solvent distance = "+rf+" × "+sf+" = "+d+" cm.",{tol:0.06});
 };
 GEN.npp=function(h){

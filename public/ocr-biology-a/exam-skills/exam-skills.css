@@ -1,0 +1,11 @@
+/* OCR A Exam Skills: the course header, colours and rows come from lesson-screen.css and front.css. */
+.ocr-skills nav { margin: 1rem 0 1.6rem; }
+.ocr-skills section { margin: 0 0 1.2rem; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); scroll-margin-top: 1rem; }
+.ocr-skills section h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+.ocr-skills .table-scroll { overflow-x: auto; }
+.ocr-skills table { width: 100%; border-collapse: collapse; }
+.ocr-skills :is(th, td) { padding: .5rem .6rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.ocr-skills details:not(.site-overlay-settings) > summary { display: flex; align-items: center; min-height: 44px; color: var(--acc); font-weight: 700; cursor: pointer; }
+.ocr-skills details:not(.site-overlay-settings) > summary::before { content: "▸"; margin-right: .5rem; }
+.ocr-skills details[open]:not(.site-overlay-settings) > summary::before { content: "▾"; }
+.ocr-skills .example { padding: .8rem 1rem; border-radius: 8px; background: var(--acc-soft); color: var(--ink); }

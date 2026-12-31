@@ -3035,381 +3035,189 @@
     },
     {
       "id": "microscopy",
-      "aqa": "f8804f8351464137e833fd095a1ec6cfca62aee7c4e589d716fa0a014376fde0",
-      "ocr": "92fac61aa8dc14e436e48d2ae56ced155546d89f64b005919e3b2cc9cf51f76b",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "microscopy",
       "aqa": "b68649713d4173ddbe5a319e796f27fbd96d4f6c84abe8467b89572fe080bd2a",
-      "ocr": "6c7322701660eaf61cd218d20ba3511e787c9697bf6d6a8bc0f8651c2d987916",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "a3159ce5614639bb139b9a95766b71c9bd18906e26b7cde3a0e8d1ad8d527ebf",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "eukaryotic",
       "aqa": "f8169012c1bca0b80bcf7d38ad5fc3c90e839178192ca7f02ef00252101404dc",
-      "ocr": "8c1d24486097648f5363dda9a1f201e479943fe8433d39f155f92c75752e8d54",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "bc403b619bd518e28bc966d92ad3fb3f988f181a63715964b4f68dad6d0a2c01",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "prokaryotic",
       "aqa": "5ab25283ab5d2069651f21efb95d26201a277ab77ef49196dff004e3024c0d91",
-      "ocr": "288cf8343000b7c72c1f7246dc96d30e9ffa5dd706b302f257d6619a9510ff21",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "862c39fc3cb0b05363eb496a7eaae39383867fce79101ea5ed67866a18a483ca",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-membrane",
       "aqa": "51d8ae6843787b799325ce56423ebfebac2d0d7c2d318539731705f217caa3ce",
-      "ocr": "2dfafe57651cd067c3e2a5e4445d09479c2b3f4f6dc52a320f68fb115d5bd987",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "0e68b80d87e0abbcc31d483ee9904eb08eb84c0857dccbd38311f537e92ff256",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-diffusion",
       "aqa": "18a03f25d5abc878061d67fbef6dbff565cd63a75dd68dbb5a486f65626abc9b",
-      "ocr": "573ba77f48f1ec3d8dd833f352adabf7e09353ae1f962327eec610a4908cd6f6",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "7af039e9da8aa1a1c0182bdb1cf19062deebc364c4457f85e4c055f02e6c9a05",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-active",
       "aqa": "a9a8614b7e4da45e2697ab7e9b2c738d0b156fa912a19b33713fdbd0fcb188b0",
-      "ocr": "c03f955a49b781deafcf064d5436012c902c959f2bc7e58bbc3f8643af277cac",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "9c3146a6665562fef002d0cdfcfe8a91b77247686cd1f02aa9fb7d4771951a35",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-osmosis",
       "aqa": "3c84804d67032f60413a09f6b04ac75f88f2aff8d62fc75fd6b5c90cbced5f57",
-      "ocr": "96737656227c3e6870d8273506df094865867310b3a47605ad57a1b78601b946",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "8fb7ba96d2a963eb32598f7cba916ead8fa5e83682a82f19aec992459daf562d",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-monomers",
       "aqa": "69efacf349a848747ed3011bd98c98f034ab4b0b4d226f6dd8136c17974d946c",
-      "ocr": "5c0b142841f70a4605b595a50dadddf0cf31f03c4bc65fc1480eb0db36451293",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "efab1654469c7622a38668e0435048a16899fe2d70e440147b3c092824d64b93",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-sugars",
       "aqa": "a9b417322830329ee4cb1a5db423ea4757a0097731a6f226b69cda526dcd0f96",
-      "ocr": "abb4c2dc9f393efa3af52f1f7ce6fe6b5e1e86eb6f4363c04427adc54e5c1667",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "9dc41219a906449a20341dbb718a4d8719f1a4e5075d9544b75702da0bac42a1",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-polysaccharides",
       "aqa": "28a1440c058219343ec73240b85639ebe016c896e39387192582f656fa43de0b",
-      "ocr": "9d03a4c06025bee5dd0283bb66c592b42c173a0d1606935c8bcda837fd922282",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "0e4cf4ee2e06394056d34d713330d6fb32946517f1189aa31286aa4f72f290db",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-lipids",
       "aqa": "676a74d9c83036538503a5c2acf7cc856d9933f8d9d223f43440c20f272a8ed5",
-      "ocr": "341be59cc1083d4a59db6c0afe6d2e778c1ce7ddfd8fd98f02b60d8b11a2a4a1",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "5ebcc8805e865fde85b91b630864c7dc38c8a58ddf6f231dc051918b9107ea7f",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-nucleic",
       "aqa": "7809de3449d3d65f145c5c61f246f1339059600954e509d8aa2073f13b9c3374",
-      "ocr": "0e437a49917a9fe41ac8ae8cba418e7d37812c3833b55fb52ae83a3f7a3dc57a",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "61fb172c0c98e62e12da23f50f46564d9a60597085ae9c2df827323f4858116e",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-atp",
       "aqa": "c757e6f60db70a7cbbda466f2f1b482c8addcfe6ae95c9fbd2929b2973a6d348",
-      "ocr": "7df9feed45bff0b5642a681f3c5ab2bdd08a5ab3c91b4e510aed2605155ef05c",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "235dd9d7bdb4b25edfbc7f5016f60a79a18676d2861c2995aeacfffd86a40cac",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-tests",
       "aqa": "7ee135d379fa2fa5786a92b2783472624aa8799ea9208d97705909cdfde0f2e0",
-      "ocr": "b5e66dc8f5e9c19a81f8d96be3b69f5a12459eb66e9a4cdbfaac6f156a2e4580",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "fc1e1b371ab5e32712a708346c9d44de028e51ba56563f760a97c7e029c5baea",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-mitosis",
       "aqa": "f44c912f8d23496d81026006af0647cea81b8b1fa0a36c494ab7c3ce929a4781",
-      "ocr": "640db0c89e5015ab0d20456a251d6e757be128350b6e26fc43895f1e59013a18",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "b77520589487eae2515b98c8bfd1b57c9104d3472ac3471e9ae5d7e1d27032ef",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-mitindex",
       "aqa": "01bd2c07aa2ddce45afd03adad8328381895bbeba2a2f94aa26c5932b48a5567",
-      "ocr": "ef83a104465fd666caba031dba4506b21a09ce82a0ad19ffac687a6d1c3deaa8",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "09f519b372d548a89f5219d4ff9fcb9fbfbf83acaf7694fa503b173c76ad9208",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-meiosis",
       "aqa": "03f01f38826b5508ae824e142d03c7dc72146c6c3574458fd9eab41a5d197d46",
-      "ocr": "9c2c6308742935eab819cc2eab242332e38d6f90eb91367efc30c90ea1e47139",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "2dd678085abab0dece766b49367707d7fd07c0504f442f2dfa535aab655f7639",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-meiosis-variation",
       "aqa": "862c260f29251357ced90c03f862930e714623f758b08750397cfdb44e763daa",
-      "ocr": "0f6ca0557db90f7d01398ac9fa5079533b867322723e2d153f0312ed648ca5c9",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "cb45927c9319af0a56e20dddbbceb24d6a7470c434a288ee5c86d17c89d86692",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-proteins",
       "aqa": "f4f4c3363e4b54e6e692b5bee05ba27b8ed30a914c69ad95cfd1a9a24e529ca5",
-      "ocr": "65b7a7bc6235442bfc7c432c1081eacb99cf5d8113b8aa3a030e9455c55de8dc",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "dd970f38d78535c8ceb1e7df38ecb91d08090679e0d162ebf44ec15154caaf41",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-enzymes",
       "aqa": "4602cb4e73d752a5916b3df6ffd96f7ccddf873f7968bda3b6d135794977d215",
-      "ocr": "a8b37fb4f5db6ee5909eaf914202485c596b634f141530efa520cac1e73b14ad",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "9b56dff0520ee994305f7d9bc4f70c4843b3a7e16cc16f755a72ffb0be5a5b46",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-enzyme-factors",
       "aqa": "c97257199aeb78de78c3767096748a985a18e6673254dcc20868e0ebed4ecbb6",
-      "ocr": "bfb12dc965398d72e267d21e792ea75f27cfaaa3e4450c5d531ee1d38f11c3f9",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "f802d4fabb73e14f6848ca553285967f6685de848788f2689e0cba429bd58ff7",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-enzyme-inhibitors",
       "aqa": "7cce59cde827b635d3c9fe9296a083a3905b21b16598c85bc3477f48169adfcc",
-      "ocr": "4c5f452e4a6b4f42fe16ac7de58bac635f27b6faf62e1a703772ee2ee2774ffb",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "5a116c5cca0ad793fc784f146cbd5bce9b093f86b93398b474bbdf68d69724c5",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-water",
       "aqa": "30a0c62930a40fe585f94c283c7bb721a34fe44db4ed1aad1d59a5c396ca3d25",
-      "ocr": "925b9707e4e45b9e934996c4b0164b046cb53cede64cdb5dbb34000af56ec7b1",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "c68e1ba1e1bb9b7c17e1b0b06fd64ec21c9e39bf1477db5bcbbd96fe31e752c6",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-replication",
       "aqa": "6e4251e16a357c38a985701a88fd4d2667e046ef27449c96c9fb82337a200d6f",
-      "ocr": "e903cd765ee9e8bceda61828f30a00718c21240fb05b16102fc76a3aae613b00",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "38c41a5807a86524d70b801eb74d35fe9e3e461ce5461acbbda31e460d745821",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-gene-code",
       "aqa": "5ca4e9e43028d2e3c3a12d6b6cf2ea2966c0b0849eb59bce4c196e3c784aceec",
-      "ocr": "344d8ac2aa38c45794a64529a64440a1661d07213f27dd103073308031c1d521",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "dbe78ef7d89a15eea3d5bd71e21f857087c10517d426b5261d8a531197532721",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-gene-transcription",
       "aqa": "58220a2a80af355279dd5f9be0b2c1b906c2a6d9261822389357c6942e3139d5",
-      "ocr": "912ddee35abbe50794fad755b3cb5a21392a156d119fda6cddb6943215fe1a45",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "122f7a41952cb1a49814d52bb70bc1715860ec5ed91892eb4f820d3750202edc",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-gene-translation",
       "aqa": "c6e28febd4cde7059dc9430491481dd861893dc72eb1b60b2365d24ea94ecc38",
-      "ocr": "eb5949b76c36da620319926eca6fa20d7c82ec54a880a627ffb8e7596d5973da",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "3398826358e4bde624dd751884a478219cfd4b90fb2e7113f754347afa6cfd4d",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-stem-cells",
       "aqa": "776fcaeee56d02fadc48bc4147dc737d58f46421238d8d1375a14832e3e14bb4",
-      "ocr": "bb10297e2e2706bbde1efe0b733269cb43a2918586d5af41787457205604e3eb",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "5dfd8dad6453a953dfe488bf2a4213bf2c74303b58389b40cfa596b2b38e0d7f",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-specialised-cells",
       "aqa": "771fde4066186ed86fe6ea845f7e9365fc4c09ef19c21826d998ba4ddcd7d472",
-      "ocr": "8c110cbd91e8559a40ea157ffc8b4bda7533c06ca4812b536f6171a502db43fb",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "4fa464f268411e6b112a4e6bf45fccb588862eb13d6f947a404597b114d4d556",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-cell-differentiation",
       "aqa": "f500978adfdea6eed147a80e9532af23bf4578982fe4a9e4551d39fccece5ea2",
-      "ocr": "851e4b3ea868721363651c2c2e0bc535e434db0e55c7726c4c21ff06b0962aed",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
+      "ocr": "aae72d1330250e2969cea24fe88345f7b39bbc8b694041448cc3a8c6e7b5393e",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     },
     {
       "id": "module2-chromatography",
       "aqa": "fd887793096d1caf6fe0b995f5e2e0a78e2cfbe925803d1c0c914eca6d479eea",
-      "ocr": "a4148a04f4d37db24703cf8e5eaa9d5d251fe94cd2ab29272b7a88970e14ec9d",
-      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
-    },
-    {
-      "id": "microscopy",
-      "aqa": "b68649713d4173ddbe5a319e796f27fbd96d4f6c84abe8467b89572fe080bd2a",
-      "ocr": "50b8464e0f2fa595978f3538c4791fe2ed042fc2d4f67c0c05a8e34a3f0aa6d9",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "eukaryotic",
-      "aqa": "f8169012c1bca0b80bcf7d38ad5fc3c90e839178192ca7f02ef00252101404dc",
-      "ocr": "5668f13e5b2e93642c446c87447b55855acc274b3572f2fcaaeb4471d6752e80",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "prokaryotic",
-      "aqa": "5ab25283ab5d2069651f21efb95d26201a277ab77ef49196dff004e3024c0d91",
-      "ocr": "d10d5ffa40bbe45c905f90e86082e9d3b550e3f087a56f0e9f88c93cf664b88b",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-membrane",
-      "aqa": "51d8ae6843787b799325ce56423ebfebac2d0d7c2d318539731705f217caa3ce",
-      "ocr": "3d205a2e1134c27d3c2a45718431ee2ec9538d8c69c0adbbe67cddbc48b016ca",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-diffusion",
-      "aqa": "18a03f25d5abc878061d67fbef6dbff565cd63a75dd68dbb5a486f65626abc9b",
-      "ocr": "705b1804b9c16dedf36b36ea051687511637d399866ac5dfd1b82318dd99df02",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-active",
-      "aqa": "a9a8614b7e4da45e2697ab7e9b2c738d0b156fa912a19b33713fdbd0fcb188b0",
-      "ocr": "107248a9aab49da1e90bb8e036112d3e8174cf1b1867eacf39d3d831f21ce1c7",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-osmosis",
-      "aqa": "3c84804d67032f60413a09f6b04ac75f88f2aff8d62fc75fd6b5c90cbced5f57",
-      "ocr": "55790d323cf2858ee103c4d050ef819bed2a483b0f3f5712ff1b2f5de6d4b390",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-monomers",
-      "aqa": "69efacf349a848747ed3011bd98c98f034ab4b0b4d226f6dd8136c17974d946c",
-      "ocr": "413b2c226fefece579e3c6a049bd7d72a95003ce0b7f5ba0e97ff4b26afbb983",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-sugars",
-      "aqa": "a9b417322830329ee4cb1a5db423ea4757a0097731a6f226b69cda526dcd0f96",
-      "ocr": "78ba66b40e400f55297307b2d241604f7d4f3ae29705c58bda084e03a16b0064",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-polysaccharides",
-      "aqa": "28a1440c058219343ec73240b85639ebe016c896e39387192582f656fa43de0b",
-      "ocr": "5e4ff9df7c8eeae484985bcc7cd22d1713c9bd94d140ed883f286c6313bc6c9b",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-lipids",
-      "aqa": "676a74d9c83036538503a5c2acf7cc856d9933f8d9d223f43440c20f272a8ed5",
-      "ocr": "0602d172cfa86f0cf40c2f1ffd66713fc1cba1cd772a8a82dfa2f0901b71debd",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-nucleic",
-      "aqa": "7809de3449d3d65f145c5c61f246f1339059600954e509d8aa2073f13b9c3374",
-      "ocr": "82e77ab18f6b042312dd2b3b202da965291ee4d869e80bf088c4698840b8a78c",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-atp",
-      "aqa": "c757e6f60db70a7cbbda466f2f1b482c8addcfe6ae95c9fbd2929b2973a6d348",
-      "ocr": "c8857a840ef9d92669f920b2e5622110490cde4dc653a39fcdf6ddd39d138e9a",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-tests",
-      "aqa": "7ee135d379fa2fa5786a92b2783472624aa8799ea9208d97705909cdfde0f2e0",
-      "ocr": "67fecdfa35951f3b26e79b64b662f93a92223005d65e53ec98ee8f2b6fe3062e",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-mitosis",
-      "aqa": "f44c912f8d23496d81026006af0647cea81b8b1fa0a36c494ab7c3ce929a4781",
-      "ocr": "1ef979e634bf35f9156e8d9ddca3711de422b031ad5f911d40dfb5c427753768",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-mitindex",
-      "aqa": "01bd2c07aa2ddce45afd03adad8328381895bbeba2a2f94aa26c5932b48a5567",
-      "ocr": "b9dcd79fd4e6f49beebc58a14d55c0a2aa72556a0d225aa53b715c8e246a8f7e",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-meiosis",
-      "aqa": "03f01f38826b5508ae824e142d03c7dc72146c6c3574458fd9eab41a5d197d46",
-      "ocr": "c4c2f0d5b0adba876e3865e15fdb0fd5743c1a1827bac5780b229b630b2af10a",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-meiosis-variation",
-      "aqa": "862c260f29251357ced90c03f862930e714623f758b08750397cfdb44e763daa",
-      "ocr": "bcd3f5439969d360be354ca3df6212f4fdba2d68f27ade57db23bbc9a0319877",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-proteins",
-      "aqa": "f4f4c3363e4b54e6e692b5bee05ba27b8ed30a914c69ad95cfd1a9a24e529ca5",
-      "ocr": "e147ca9cbc12674e9f16641321b87c502ab7221e6722587327876fe8bd8ed677",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-enzymes",
-      "aqa": "4602cb4e73d752a5916b3df6ffd96f7ccddf873f7968bda3b6d135794977d215",
-      "ocr": "0bc9713cc98f79babc3d05662809b4c915874bd9f7b91ec2960e8979a06f1264",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-enzyme-factors",
-      "aqa": "c97257199aeb78de78c3767096748a985a18e6673254dcc20868e0ebed4ecbb6",
-      "ocr": "90e5f060cebde8b18799325fdca9d710568988582f94c368872445aad7bde97f",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-enzyme-inhibitors",
-      "aqa": "7cce59cde827b635d3c9fe9296a083a3905b21b16598c85bc3477f48169adfcc",
-      "ocr": "70aa0f2c70be4080de6c0190bb87b2aef63798f800440254c811eaa30028cbd8",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-water",
-      "aqa": "30a0c62930a40fe585f94c283c7bb721a34fe44db4ed1aad1d59a5c396ca3d25",
-      "ocr": "65af00e05fd1dfd1a2647d8ae49b340c78d077c337aeef6687f68fc823600a5c",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-replication",
-      "aqa": "6e4251e16a357c38a985701a88fd4d2667e046ef27449c96c9fb82337a200d6f",
-      "ocr": "0473d6bf113ad871b08fa893e7cfff78100d1cc667e047f9584299dde1f3f9ee",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-gene-code",
-      "aqa": "5ca4e9e43028d2e3c3a12d6b6cf2ea2966c0b0849eb59bce4c196e3c784aceec",
-      "ocr": "21c2546d587de59131c1f28e44dd43eb198043bf927867984a43b69031627e06",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-gene-transcription",
-      "aqa": "58220a2a80af355279dd5f9be0b2c1b906c2a6d9261822389357c6942e3139d5",
-      "ocr": "52903e4fb36e842aa3beda33d1c00def7755912fbe567a9123567f3532470aff",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-gene-translation",
-      "aqa": "c6e28febd4cde7059dc9430491481dd861893dc72eb1b60b2365d24ea94ecc38",
-      "ocr": "3ad99c164a598f2d1347dc74c77f072bdd007a5091e12b0a7c6b5f78193a4532",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-stem-cells",
-      "aqa": "776fcaeee56d02fadc48bc4147dc737d58f46421238d8d1375a14832e3e14bb4",
-      "ocr": "56cbf1e862d5b7729d09c79b6dec2acb98683cfaeec62156fc4268d5be1196b8",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-specialised-cells",
-      "aqa": "771fde4066186ed86fe6ea845f7e9365fc4c09ef19c21826d998ba4ddcd7d472",
-      "ocr": "db859d222077a3cb70b6091ecf5172b93dac0cb3f7035356bb60e04287d0f3dc",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-cell-differentiation",
-      "aqa": "f500978adfdea6eed147a80e9532af23bf4578982fe4a9e4551d39fccece5ea2",
-      "ocr": "6b80d658559c726eb5d3dfb065a70e72b41a0e6510f9b9dbe17d74c6403f415d",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
-    },
-    {
-      "id": "module2-chromatography",
-      "aqa": "fd887793096d1caf6fe0b995f5e2e0a78e2cfbe925803d1c0c914eca6d479eea",
-      "ocr": "9c01c8a40f4c7692edaf3f6d74dd155d73c0f9521568179413b7b338d9ebb57c",
-      "reason": "OCR-only change: the Exam traps button is registered once and phagocytosis keeps its own screens. No AQA change is needed."
+      "ocr": "e2bade0a95e24ea8f98ac4954939b792ab582d27f35daaca30cea7cc2df111d1",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     }
   ]
 }

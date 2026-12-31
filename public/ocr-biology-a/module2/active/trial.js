@@ -50,10 +50,6 @@
     });
   }
   function mount(nextRoute) {
-    if (nextRoute === 'challenge') {
-      location.assign('/ocr-biology-a/cells/revise/?lesson=active-challenge#lesson-a2-pass2');
-      return;
-    }
     if (nextRoute === 'revise') {
       location.assign('/ocr-biology-a/cells/revise/?lesson=active#lesson-a2-active');
       return;
@@ -74,7 +70,7 @@
       window.OcrLessonChecks.page(lesson, notes);
     }
   }
-  document.querySelectorAll('[data-route]').forEach(button=>button.addEventListener('click',()=>mount(button.dataset.route)));
+  document.querySelectorAll('[data-route]').forEach(button=>button.addEventListener('click',()=>{const next=button.dataset.route;if(next==='challenge'&&challengePilot){const hash=`#ocr-active-challenge?route=challenge&task=${challenge.first}`;if(location.hash===hash)mount('challenge');else location.hash=hash;}else{if(next==='learn')history.replaceState(null,'',location.pathname);mount(next);}}));
   window.addEventListener('hashchange', () => {
     if (challengePilot && location.hash.startsWith('#ocr-active-challenge?')) mount('challenge');
   });

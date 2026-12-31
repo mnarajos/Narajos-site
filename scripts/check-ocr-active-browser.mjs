@@ -11,11 +11,11 @@ try{
   await page.locator('#lesson .ocr-check').first().waitFor();const cards=await page.locator('#lesson .ocr-check').count();
   assert(await page.locator('#lesson svg').count()>0,'Copied figures should render');
   const text=await page.locator('#lesson').textContent();assert.match(text,/endocytosis/i);assert.match(text,/exocytosis/i);assert.doesNotMatch(await page.locator('main').innerText(),/\bAQA\b/);
-  await page.goto(base+'/ocr-biology-a/module2/active/');await page.getByRole('button',{name:/^Challenge/}).click();await page.waitForURL(url=>url.searchParams.get('lesson')==='active-challenge');await page.waitForSelector('#qf',{timeout:45000});
-  assert.match(await page.locator('#main').innerText(),/cholera/i);assert.match(await page.locator('.ocr-prototype-head').innerText(),/In development/);assert.equal(await page.locator('#ocr-back').getAttribute('href'),'/ocr-biology-a/module2/active/');
+  await page.goto(base+'/ocr-biology-a/module2/active/');await page.getByRole('button',{name:/^Challenge/}).click();await page.waitForURL(url=>url.hash.startsWith('#ocr-active-challenge?'));await page.getByText('Challenge · 1 of 7').first().waitFor();
+  assert.doesNotMatch(await page.locator('main').innerText(),/cholera|passage/i);
   await page.goto(base+'/ocr-biology-a/module2/active/');await page.getByRole('button',{name:/^Revise/}).click();await page.waitForURL(url=>url.searchParams.get('lesson')==='active');await page.waitForSelector('#qf',{timeout:45000});
   assert.match(await page.locator('.ocr-prototype-head').innerText(),/In development/);assert.equal(await page.locator('#ocr-back').getAttribute('href'),'/ocr-biology-a/module2/active/');
   assert.equal(await page.evaluate(()=>localStorage.getItem('keystone.alevel.exam-skills.v1')),'{"sentinel":true}');
-  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.deepEqual(errors,[]);console.log(`OCR active working copy at ${width}px: ${cards} question cards, figures, passage Challenge and Revise entry passed.`);await page.close();
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.deepEqual(errors,[]);console.log(`OCR active working copy at ${width}px: ${cards} question cards, figures, Challenge and Revise entry passed.`);await page.close();
  }
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

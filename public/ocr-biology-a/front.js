@@ -47,7 +47,7 @@
   const home = document.createElement('div');
   home.className = 'ocr-home cf-front';
   home.innerHTML = front.heading('What are we revising today?') + front.flashcards('/ocr-biology-a/flashcards/') +
-    front.label('Or go straight to') + '<nav class="cf-row" aria-label="Course content"><a href="#practicals">Practicals</a><a href="/ocr-biology-a/maths/#practice">Maths skills</a><a href="#papers">By paper</a></nav>' +
+    front.label('Or go straight to') + '<nav class="cf-row" aria-label="Course content"><a href="#practicals">Practicals</a><a href="/ocr-biology-a/exam-skills/">Exam Skills</a><a href="#papers">By paper</a></nav>' +
     '<h2 class="cf-section">Modules</h2><ul class="ocr-cards">' + names.map((_, index) => card(index)).join('') + '</ul>' +
     '<exam-countdown data-course="ocr-biology-a" data-layout="panel" hidden></exam-countdown>' +
     (finder ? front.label('Looking for something?') + finder.markup : '');
