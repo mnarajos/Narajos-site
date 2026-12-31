@@ -991,6 +991,11 @@
      ["Local NHS commissioners make funding decisions.", "Integrated care boards decide what is funded locally.", "The HFEA pays for cycles."]],
     "HFEA licensing concerns safe, lawful treatment. Local NHS commissioning decisions affect what treatment is funded.",
     "Licensing, clinical guidance and commissioning have different purposes.", "Who oversees standards, and who funds treatment?");
+  treatmentResponse("guidance", "rules", "A patient in England reads a NICE guideline about IVF and assumes the NHS will pay for their treatment. Explain what the guideline tells the patient and what still needs checking.",
+    [["NICE gives evidence-based recommendations about clinical care.", "NICE advises when IVF may be appropriate.", "NICE licenses the clinic."],
+     ["The local NHS funding policy and the patient’s eligibility must be checked.", "Check the integrated care board’s criteria against the patient’s circumstances.", "NICE has already approved payment for this patient."]],
+    "NICE gives recommendations about when IVF may be appropriate. To find out whether the NHS will fund this patient’s treatment, the clinic needs to check the local funding criteria and whether the patient meets them.",
+    "A national clinical guideline alone cannot establish an individual funding decision.", "Who gives clinical guidance, and whose funding criteria apply locally?");
   X("treatment-roles", "4.3", "core", "complete", treatmentLesson + "#rules", "C:M R:M A:L S:L", {
     catchup: "4.1.treatments", type: "sort", stem: "Sort these responsibilities in England.",
     groups: ["HFEA", "NICE", "Local NHS commissioners"],
