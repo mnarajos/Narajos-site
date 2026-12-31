@@ -122,6 +122,13 @@
       caption: "The grasses, bracken and other living things here form a community. With the rocks, soil, water and weather around them, they make up an ecosystem.",
       description: "The view turns slowly across a hillside of rough grass and brown bracken. Beyond it are green fields divided by walls, groups of trees, a few buildings and distant hills under a cloudy sky."
     },
+    "own-mimosa-leaves-folding-when-touched": {
+      own: true, file: "/assets/own-photos/video-bank/own-mimosa-leaves-folding-when-touched.mp4", poster: "/assets/own-photos/video-bank/own-mimosa-leaves-folding-when-touched-poster.webp",
+      width: 720, height: 1280,
+      title: "Leaves that fold when touched",
+      caption: "A finger touches the leaves of a Mimosa, or sensitive plant. The leaflets fold together. This is a mechanical adaptation that may deter animals from feeding.",
+      description: "A small potted plant with leaves made of many tiny leaflets. A finger taps several leaves in turn. The pairs of leaflets on a touched leaf close up together, so the leaf looks much narrower."
+    },
     "own-zip-wire-ride": {
       own: true, file: "/assets/own-photos/video-bank/own-zip-wire-ride.mp4", poster: "/assets/own-photos/video-bank/own-zip-wire-ride-poster.webp",
       width: 720, height: 1280,
