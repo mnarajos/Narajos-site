@@ -12,7 +12,6 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f175-r-" + id, unit: "f175", area: Number(section[0]), section, level, support, source, cras,
-    ...(["a4-rate", "a4-eligible"].includes(id) ? {catchup: "4.2"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.

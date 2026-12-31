@@ -5,7 +5,7 @@
   const lesson = {
     title: "What does a fertility treatment success rate measure?",
     goal: "Choose a denominator for a specific question and explain why a group rate cannot predict one person’s outcome.",
-    practice: false, revision: 1,
+    practice: "4.2", revision: 1,
     takeHome: [
       "Before comparing success rates, check the outcome counted (such as live births), who was included and the time period.",
       "A rate per transfer leaves out cycles that did not reach transfer. It can be higher than the rate per cycle started, even when the number of births is the same.",
