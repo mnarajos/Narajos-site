@@ -174,6 +174,9 @@
         ["c", "systematic", "A colorimeter was not zeroed, so every reading is 0.05 too high. What type of error is this?", "A systematic error.",
           [["A measurement error that averages out.", "Every reading is shifted the same way, so it does not average out."], ["An anomalous result in one reading.", "All the readings are affected, not only one."], ["No error, as the readings agree.", "The readings are all too high, so they are not accurate."]],
           "A systematic error shifts all the readings in the same direction.", "Are all the readings affected in the same way?"],
+        ["i", "uncertainty", "How uncertain is a difference between readings?", [
+          "An empty container reads 12.0 g and the filled container reads 32.0 g. The measured mass of the contents is 20.0 g. Each reading can be up to 0.1 g above or below its true value.",
+          "The largest possible difference occurs when the filled mass is highest and the empty mass is lowest. The two 0.1 g bounds add, giving 20.0 ± 0.2 g. As a percentage of the measured mass, the maximum uncertainty is (0.2 ÷ 20.0) × 100 = 1%."]],
         ["i", "terms", "Repeatable, accurate and valid", [
           "Results are repeatable when repeats give similar values. A result is accurate when it is close to the true value. A method is valid when it measures what it is meant to measure, with the other variables controlled. Results can be repeatable without being accurate: a balance that reads 0.2 g too high gives repeats that agree but are all wrong."]],
         ["w", "systematic-written", "Explain why taking more repeats does not remove a systematic error.",

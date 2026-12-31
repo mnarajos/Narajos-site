@@ -601,6 +601,11 @@
     type: "number", stem: "Three valid mass readings are 6.2, 6.4 and 6.3 g. Calculate the mean mass in grams.",
     correct: 6.3, tolerance: 0.001, answerUnit: "g", model: "6.3 g.",
     explain: "Mean = ⟦6.2 + 6.4 + 6.3|3⟧ = 6.3 g.", misconception: "Divide by the number of readings after adding them.", hintCue: "How many masses contribute to the total?" });
+  X("errors-volume-bound", "5.1.1", "apply", "transfer", "f173/5.1.errors#uncertainty", "C:M R:M A:M S:M", {
+    type: "number", stem: "A burette reads 3.20 mL before delivery and 23.20 mL afterwards. Each reading has a maximum uncertainty of 0.05 mL. Calculate the maximum percentage uncertainty in the volume delivered from these readings.",
+    correct: 0.5, tolerance: 0, answerUnit: "%", model: "0.5%.",
+    explain: "The delivered volume is 23.20 − 3.20 = 20.00 mL. The two readings could err in opposite directions, giving a maximum uncertainty of 0.10 mL. Percentage uncertainty = (0.10 ÷ 20.00) × 100 = 0.5%.",
+    misconception: "An answer of 0.25% counts the uncertainty of only one reading.", hintCue: "Which two readings determine the delivered volume?" });
   X("errors-reference", "5.1.2", "apply", "produce", "f173/5.1.errors#errors", "C:M R:M A:L S:M", {
     type: "number", stem: "A thermometer reads 22.4 °C in a reference bath at 22.0 °C. It has the same offset in a sample and displays 25.1 °C. Calculate the corrected sample temperature.",
     correct: 24.7, tolerance: 0.001, answerUnit: "°C", model: "24.7 °C.",
