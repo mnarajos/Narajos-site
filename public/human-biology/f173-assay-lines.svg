@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 148" width="340" height="148" role="img" aria-labelledby="title desc">
+ <title id="title">Two test windows</title><desc id="desc">Strip L has lines at C and T. Strip M has a line at T only.</desc>
+ <rect width="340" height="148" fill="#fff"/>
+ <g font-family="Arial, sans-serif" font-size="16" fill="#192b34">
+  <text x="180" y="22" text-anchor="middle">C</text><text x="250" y="22" text-anchor="middle">T</text>
+  <text x="19" y="58">Strip L</text><text x="19" y="116">Strip M</text>
+  <g fill="#f4f6f6" stroke="#586b72" stroke-width="2"><rect x="95" y="32" width="220" height="38" rx="6"/><rect x="95" y="90" width="220" height="38" rx="6"/></g>
+  <path d="M180 38v26 M250 38v26 M250 96v26" stroke="#72364c" stroke-width="6"/>
+ </g>
+</svg>

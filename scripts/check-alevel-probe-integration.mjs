@@ -42,7 +42,6 @@ try {
       await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
       assert.match(await pilot.locator('.osm-feedback').innerText(),/Not quite/i);
       assert.equal(await pilot.getByText('Reteach',{exact:true}).count(),1);
-      await pilot.getByRole('button',{name:'Try again'}).press('Enter');
       assert(await pilot.getByRole('radio',{name:/Sample L, because every absence/}).isChecked());
       await pilot.getByRole('radio',{name:/Sample M, because its common-DNA control failed/}).check();
       await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
@@ -186,7 +185,7 @@ try {
     await unavailable.addInitScript(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('Unavailable','SecurityError');}})});
     await unavailable.goto(base+'/alevel/#theory-a8-probes?route=learn');
     assert.match(await unavailable.locator('#probe-screening-pilot .osm-storage').innerText(),/kept on this page only/i);
-    assert.equal(await unavailable.locator('#probe-screening-pilot .osm-teaching summary').innerText(),'Reteach');
+    assert.equal(await unavailable.locator('#probe-screening-pilot .osm-reteach').innerText(),'Reteach');
   } finally {await unavailable.close();}
   assert.deepEqual(errors,[],'no browser errors');
   console.log('Probe routes: desktop/320, Poppins/fallback, existing-question returns, legacy links, support, self-review, accessibility and unavailable storage passed.');
