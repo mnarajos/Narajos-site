@@ -432,17 +432,18 @@ var additions=[
  hintCue:"Is the immune system too weak, too strong against something harmless, or attacking the body?"
 },
 {
- id:"var3-f171-dysfunction-evidence-best",unit:"f171",area:3,section:"3.2.1",type:"best",level:"stretch",
- register:"3.2.1-r07",cras:"Resources and Strategy: choose the category from limited evidence.",
- stem:"A patient has frequent severe infections, a normal allergy test and no joint or tissue damage. Which category fits best, and why?",
+ id:"var3-f171-dysfunction-evidence-best",unit:"f171",area:3,section:"3.2.1",catchup:"3.2.1",type:"best",level:"apply",
+ stepLegends:["Choose the condition to investigate","Choose the reason"],
+ register:"3.2.1-r07",cras:"Interpret a pattern in a clinical history and select the reason it supports further investigation.",
+ stem:"A patient has repeatedly needed hospital treatment for unusually severe infections. A skin-prick test for grass pollen was negative. Which immune condition does the infection history give most reason to investigate, and why?",
  options:["Immunodeficiency","Allergy","Autoimmune disease","A healthy immune response"],
  correct:0,
- reasons:["Frequent severe infections suggest that the immune response is too weak","An allergy is a response to a harmless substance, and the allergy test is normal","Autoimmune disease always causes infections, which are the main sign","A healthy immune response normally causes severe infections"],
+ reasons:["The repeated severe infections suggest the body may have difficulty clearing pathogens.","The pollen test shows the patient has a weak response to pathogens.","Repeated illness suggests the immune system is attacking the patient’s own tissues.","Needing treatment shows that the immune response is working normally."],
  reasonCorrect:0,
- model:"Immunodeficiency, because frequent severe infections suggest the immune response is too weak.",
- explain:"The evidence points to a weak response: infections are common and severe, with no sign of allergy or attack on the body's own tissue.",
- misconception:"A normal test result is evidence too: it helps to rule out a category.",
- hintCue:"Which type of problem would make infections more common?"
+ model:"Immunodeficiency. Repeated unusually severe infections can be a sign of reduced immune defence.",
+ explain:"The pattern warrants investigation. It cannot establish a diagnosis on its own. The skin-prick test concerns one allergen and does not measure the ability to clear an infection.",
+ misconception:"A negative test for grass pollen cannot exclude every allergy. An autoimmune condition involves a response against the body’s own tissues.",
+ hintCue:"Which observation tells you about the response to infections?"
 },
 {
  id:"var3-f171-asthma-immune-order",unit:"f171",area:3,section:"3.2.1",type:"order",level:"apply",
