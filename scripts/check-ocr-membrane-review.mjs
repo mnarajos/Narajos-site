@@ -44,5 +44,5 @@ const copy=JSON.parse(JSON.stringify(context.window.OcrCellCopy)),challenge=JSON
 assert.deepEqual(copy.family,review.family);assert.deepEqual(copy.catchup.key,review.concept.key);assert.deepEqual(copy.takeHome,review.takeHome);
 assert.deepEqual(JSON.parse(JSON.stringify(context.window.OcrExamTraps['module2-membrane'][0])),review.examTrap);assert.match(review.examTrap.from,/OCR H420\/01 June 2024 Q21/);
 assert.deepEqual(challenge.tasks,review.challenge.tasks);assert.equal(challenge.first,review.challenge.ids[0]);
-const page=readFileSync('public/ocr-biology-a/module2/membranes/index.html','utf8');assert(page.includes('noindex, nofollow')&&page.includes('Revise · In development'));
+const page=readFileSync('public/ocr-biology-a/module2/membranes/index.html','utf8');assert(page.includes('noindex, nofollow')&&page.includes('Revise'));
 console.log('Membrane copy: 18 question positions, seven Challenge tasks, source fields and adaptations checked; route remains In development.');

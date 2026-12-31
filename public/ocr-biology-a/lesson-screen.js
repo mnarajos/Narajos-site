@@ -39,7 +39,7 @@
     buildHeader(header);
     back.classList.add('ocr-back');
     if (note && note.textContent.trim() === 'In development') { note.classList.add('ocr-status'); note.textContent = 'Lesson in development'; main.querySelector('h1').after(note); }
-    main.querySelectorAll('a').forEach(link => { link.innerHTML = link.innerHTML.replace(' · In development', '<span class="ocr-sr"> · In development</span>'); });
+    main.querySelectorAll('a').forEach(link => { link.innerHTML = link.innerHTML.replace('', '<span class="ocr-sr"></span>'); });
     return;
   }
   document.body.classList.add('ocr-screen');
@@ -48,7 +48,8 @@
 
   const heading = main.querySelector('h1');
   const course = main.querySelector('p.course');
-  const status = course && course.nextElementSibling;
+  const next = course && course.nextElementSibling;
+  const status = next && /^In development$/.test(next.textContent.trim()) ? next : null;
   /* Back goes to the module's list of lessons, as AQA goes back to its topic. */
   const number = (location.pathname.match(/\/module(\d)\//) || [0, 2])[1];
   course.insertAdjacentHTML('beforebegin', '<p class="ocr-back"><a href="/ocr-biology-a/#module-' + number + '">\u2190 Module ' + number + ': ' + MODULES[number] + '</a></p>');
@@ -314,5 +315,5 @@
   nav.addEventListener('click', () => setTimeout(tidy, 0));
   tidy();
   /* The star on the module page opens the lesson at its Challenge (address ending #challenge). */
-  if (location.hash === '#challenge') window.addEventListener('load', () => nav.querySelector('[data-route="challenge"]')?.click(), {once: true});
+  if (/^#(challenge|revise)$/.test(location.hash)) window.addEventListener('load', () => nav.querySelector('[data-route="' + location.hash.slice(1) + '"]')?.click(), {once: true});
 })();

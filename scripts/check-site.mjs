@@ -210,7 +210,7 @@ for(const [route,label] of [["/ks3/","KS3 Science"],["/human-biology/","Cambridg
  requireTrue(cardText===label,`Homepage course entrance missing: ${label}`);
 }
 // A-level Biology offers the two exam boards as separate course choices.
-for(const [route,label] of [["/alevel/","AQA A-level Biology"],["/ocr-biology-a/","OCR Biology A, in development"]])
+for(const [route,label] of [["/alevel/","AQA A-level Biology"],["/ocr-biology-a/","OCR Biology A"]])
  requireTrue(home.includes(`<a href="${route}" aria-label="${label}">`),`Homepage course entrance missing: ${label}`);
 // GCSE is one card with a button for each course.
 for(const [course,label] of [["combined","Combined"],["triple","Triple"]])

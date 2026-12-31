@@ -477,7 +477,7 @@ try {
   const isolated=await browser.newPage({viewport:{width:390,height:844}});
   await isolated.goto(investigationUrl);
   assert.equal(await isolated.getAttribute('meta[name="robots"]','content'),'noindex, nofollow');
-  assert.match(await isolated.locator('main').innerText(),/In development/);
+  assert.doesNotMatch(await isolated.locator('main').innerText(),/In development/);
   await isolated.evaluate(()=>localStorage.setItem('kst-rp11-v3','{"sentinel":true}'));
   await isolated.locator('#prediction').selectOption('rise');
   await isolated.reload();

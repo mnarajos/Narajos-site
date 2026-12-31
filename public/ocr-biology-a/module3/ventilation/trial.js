@@ -11,7 +11,7 @@
   if(route==='revise'){location.assign('/ocr-biology-a/module3/ventilation/revise/?lesson=ventilation#lesson-a3-ventilation');return;}
   unmount();host.replaceChildren();document.querySelectorAll('[data-route]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.route===(route==='practice'?'challenge':route))));
   if(route==='challenge'||route==='practice'){unmount=(route==='practice'?extra:pilot).mount(host,{route:'challenge',task:task||null});host.querySelector('.osm-routes')?.remove();}
-  else{window.OcrLessonChecks.page(host,notes);const p=document.createElement('p');p.innerHTML='<a href="/ocr-biology-a/module3/ventilation/revise/?lesson=lungdata#lesson-a3-lungdata">Revise: spirometer data</a> · <a href="#ocr-ventilation-data?route=challenge&task='+spirometryPractice.ids[0]+'">Additional spirometry practice</a>';host.querySelector('.ocr-return').before(p);}
+  else{window.OcrLessonChecks.page(host,notes);}
  }
  function openHash(){const which=location.hash.startsWith('#ocr-ventilation-challenge?')?'challenge':location.hash.startsWith('#ocr-ventilation-data?')?'practice':null;if(which){const p=new URLSearchParams(location.hash.split('?')[1]||'');mount(which,p.get('task'));}}
  document.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>{const route=b.dataset.route;if(route==='challenge'){const hash='#ocr-ventilation-challenge?route=challenge&task='+challenge.ids[0];if(location.hash===hash)mount('challenge',challenge.ids[0]);else location.hash=hash;}else{if(route==='learn')history.replaceState(null,'',location.pathname);mount(route);}}));

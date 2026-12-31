@@ -14,7 +14,7 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(base + '/ocr-biology-a/module2/osmosis/practical/');
   await page.getByRole('heading', { name: 'Water potential of potato tissue' }).waitFor();
-  assert.equal(await page.getAttribute('meta[name="robots"]','content'),'noindex, nofollow');assert.match(await page.locator('main').innerText(),/In development/);await page.evaluate(()=>localStorage.setItem('nj-rp3-v1','{"sentinel":true}'));
+  assert.equal(await page.getAttribute('meta[name="robots"]','content'),'noindex, nofollow');assert.doesNotMatch(await page.locator('main').innerText(),/In development/);await page.evaluate(()=>localStorage.setItem('nj-rp3-v1','{"sentinel":true}'));
   assert.equal(await page.getByRole('link', { name: /Back to the osmosis lesson/ }).getAttribute('href'), '/ocr-biology-a/module2/osmosis/');
   assert.equal(await page.locator('#journey [aria-current="step"]').innerText(),'Predict');
   assert(await page.locator('#call').isDisabled());

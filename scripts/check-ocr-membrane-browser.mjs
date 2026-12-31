@@ -8,7 +8,7 @@ try{
   const page=await browser.newPage({viewport:{width,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'/ocr-biology-a/module2/membranes/');
   await page.waitForSelector('#lesson .al-key');
-  assert.match(await page.locator('main').innerText(),/In development/);
+  assert.doesNotMatch(await page.locator('main').innerText(),/In development/);
   assert.equal(await page.getAttribute('meta[name="robots"]','content'),'noindex, nofollow');
   await page.evaluate(()=>localStorage.setItem('keystone.alevel.exam-skills.v1','{"sentinel":true}'));
   await page.getByRole('button',{name:'Start step by step'}).click();

@@ -131,10 +131,12 @@
       "topic": "exchange-and-ventilation",
       "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
       "lessonId": "pulmonary-ventilation-rate",
-      "answer": "pulmonary ventilation rate",
-      "kind": "copied",
-      "sourceCard": "a3-6",
-      "evidence": "OCR H420 specification 3.1.1(d–e)"
+      "answer": "ventilation rate",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(d–e)",
+      "acceptedAlternatives": [
+        "pulmonary ventilation rate"
+      ]
     },
     {
       "topic": "exchange-and-ventilation",

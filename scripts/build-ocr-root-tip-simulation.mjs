@@ -7,7 +7,7 @@ html=html.replaceAll('https://narajos.com/alevel/root-tip-mitosis/','https://nar
 rep('href="/alevel/" aria-label="AQA A-level Biology, Narajos Keystone"','href="/ocr-biology-a/module2/mitosis/" aria-label="OCR Biology A mitosis"');
 rep('AQA A-level&nbsp;Biology</span></a>','OCR Biology A</span></a>');
 rep('<p><a href="/alevel/#practical-2">← Return to required practical 2</a></p>','<p><a href="/ocr-biology-a/module2/mitosis/">← Return to mitosis</a></p>');
-rep('<p class="spec">3.2.2 · Required practical 2</p>','<p class="spec">OCR Biology A · In development</p>');
+rep('<p class="spec">3.2.2 · Required practical 2</p>','<p class="spec">OCR Biology A</p>');
 rep('<h1>Mitosis in root tips</h1>','<h1>Mitosis in root tips</h1><p><small style="font-size:1em">Source: AQA handbook. The method and drawing guidance are examples, not OCR requirements.</small></p>');
 rep('const SKEY="kst-rp2-v1";','const SKEY="narajos.ocr-a.biology.mitosis.root-tip.v1";');
 rep('These cells stop dividing. They get longer, then become specialised.', 'Many cells leave the dividing region, elongate and differentiate; the positions of these regions vary with the root.');

@@ -8,7 +8,7 @@ try{
  for(const width of [390,1280]){
   const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   const root=base+'/ocr-biology-a/module2/model-cell/';await page.goto(root);
-  assert.match(await page.locator('main').innerText(),/In development/);assert.equal(await page.getAttribute('meta[name=robots]','content'),'noindex, nofollow');
+  assert.doesNotMatch(await page.locator('main').innerText(),/In development/);assert.equal(await page.getAttribute('meta[name=robots]','content'),'noindex, nofollow');
   assert.match(await page.locator('#lesson').innerText(),/indicator|agar/i);assert(await page.locator('#lesson figure').count());
   await page.addScriptTag({content:axe.source});assert.deepEqual(await page.evaluate(async()=>(await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>v.id)),[]);
   await page.getByRole('button',{name:/^Exam traps/}).click();await page.locator('.exam-traps').waitFor({state:'visible'});assert.deepEqual(await page.evaluate(async()=>(await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>v.id)),[]);assert.equal(await page.locator('.exam-traps input[type=radio]').count(),4);

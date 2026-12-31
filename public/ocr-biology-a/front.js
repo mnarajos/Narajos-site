@@ -13,7 +13,9 @@
   document.body.toggleAttribute('data-skin-dark', true);
   window.OcrCourse.buildHeader(header);
 
-  const READY = ['module-2'];
+  /* Modules with every lesson in place. The others open too, and say how many lessons they have so far. */
+  const COMPLETE = ['module-2'];
+  const soFar = module => { const n = module.querySelectorAll('.lesson-list li').length; return COMPLETE.includes(module.id) ? '' : n ? n + (n === 1 ? ' lesson' : ' lessons') + ' so far' : 'Coming soon'; };
   /* Names and modules: H420 specification, assessment overview. */
   const PAPERS = [
     ['p1', 'Paper 1', 'Biological processes', [1, 2, 3, 5], '100 marks · 2 hours 15 minutes · 37% of the A-level'],
@@ -35,9 +37,9 @@
 
   const names = modules.map(module => module.querySelector('h2').textContent.split(': '));
   const card = index => {
-    const [code, name] = names[index], ready = READY.includes(modules[index].id);
+    const [code, name] = names[index], note = soFar(modules[index]);
     return '<li><a class="ocr-card ocr-m' + (index + 1) + '" href="#module-' + (index + 1) + '"><span class="ocr-code">' + code + '</span><span>' + name +
-      (ready ? '' : '<small>Coming soon</small>') + '</span></a></li>';
+      (note ? '<small>' + note + '</small>' : '') + '</span></a></li>';
   };
   const screen = (id, html) => {
     const section = document.createElement('section');
@@ -67,20 +69,27 @@
     heading.insertAdjacentHTML('beforebegin', '<p class="ocr-back"><a href="#">← OCR A course</a></p>');
     const papers = PAPERS.filter(paper => paper[3].includes(index + 1)).map(paper => paper[1]);
     heading.insertAdjacentHTML('afterend', '<p class="ocr-note">' + papers.join(', ').replace(/, ([^,]*)$/, ' and $1') + '</p>' +
-      (READY.includes(module.id) ? '<p><a class="ocr-pill" href="/ocr-biology-a/flashcards/">' + FLASH_ICON + 'Flashcards</a></p>' : '<p class="ocr-note">More lessons are coming soon.</p>'));
+      '<p><a class="ocr-pill" href="/ocr-biology-a/flashcards/">' + FLASH_ICON + 'Flashcards</a></p>' + (COMPLETE.includes(module.id) || module.querySelector('.course-topic:not(:has(.lesson-list))') ? '' : '<p class="ocr-note">More lessons are coming soon.</p>'));
     module.querySelectorAll('.lesson-list li').forEach(item => {
       const link = item.querySelector('a'), path = link.getAttribute('href');
       item.querySelector('.status')?.classList.add('ocr-sr');
-      const revise = /\/module[456]\//.test(path) ? path + 'revise/' : '/ocr-biology-a/cells/revise/?lesson=' + path.split('/').at(-2);
-      link.insertAdjacentHTML('afterend', '<a class="ocr-pill" href="' + revise + '">Revise<span class="ocr-sr">: ' + link.textContent + '</span></a>');
+      const slug = path.split('/').at(-2);
+      /* The enzyme-rate page is Challenge questions only, so it has no Revise button. */
+      const revise = path.includes('/enzymes/practical/') ? '' : /\/practical\/|\/root-tip\//.test(path) ? path + '#revise' :
+        (/\/module[3456]\//.test(path) ? path + 'revise/' : '/ocr-biology-a/cells/revise/') + '?lesson=' + slug;
+      if (revise) link.insertAdjacentHTML('afterend', '<a class="ocr-pill" href="' + revise + '">Revise<span class="ocr-sr">: ' + link.textContent + '</span></a>');
       const icons = (window.OcrLessonLinks || {})[path];
       if (icons) item.insertAdjacentHTML('beforeend', '<span class="lesson-row-icons"><span class="ocr-sr">This lesson also has: </span>' + icons.map(([kind, href, name]) =>
         '<a class="lesson-icon" data-icon="' + kind + '" data-tip="' + name + '" href="' + href + '">' + window.OcrCourse.icon(kind, 'currentColor', 'ocr-row-icon') +
         '<span class="ocr-sr">' + name + ': ' + link.textContent + '</span></a>').join('') + '</span>');
       if (!entries.some(entry => entry.path === path)) entries.push({path, title: link.textContent, context: code + ': ' + name,
-        keywords: item.closest('.course-topic').querySelector('h3').textContent, actions: [['Learn', path], ['Revise', revise]]});
+        keywords: item.closest('.course-topic').querySelector('h3').textContent, actions: [['Learn', path], ...(revise ? [['Revise', revise]] : [])]});
     });
-    module.querySelectorAll('.course-topic > p.status').forEach(status => { if (status.previousElementSibling.matches('.lesson-list')) status.remove(); else status.textContent = 'Coming soon'; });
+    /* Finished lessons come first. The topics still to come are one short list at the end. */
+    const waiting = [...module.querySelectorAll('.course-topic')].filter(topic => !topic.querySelector('.lesson-list'));
+    module.querySelectorAll('.course-topic > p.status').forEach(status => status.remove());
+    waiting.forEach(topic => topic.remove());
+    if (waiting.length) module.insertAdjacentHTML('beforeend', '<section class="ocr-waiting"><h2>Coming soon</h2><ul>' + waiting.map(topic => '<li>' + topic.querySelector('h3').innerHTML + '</li>').join('') + '</ul></section>');
   });
 
   /* Parts of the module: headings one level under the title, and a "Jump to" list as on AQA. */

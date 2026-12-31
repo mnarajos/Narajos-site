@@ -24,7 +24,7 @@ for(const [slug,id,family] of rows){
  assert.deepEqual(snapshot.photoQuestions,clone(photoQuestions),slug+': photo questions differ from source');
  assert.deepEqual(snapshot.photos,clone(photos),slug+': photo credits or description differ from source');
  const page=readFileSync('public/ocr-biology-a/cells/'+slug+'/index.html','utf8');
- assert(page.includes('noindex, nofollow')&&page.includes('data-route=\"revise\"')&&!page.includes('Revise · In development'),slug+': hidden completed Revise route');
+ assert(page.includes('noindex, nofollow')&&page.includes('data-route=\"revise\"'),slug+': completed Revise route');
  assert(page.includes('data-route="challenge"'),slug+': checked Challenge route missing');
  console.log(slug+': source snapshot verified; '+snapshot.revise.length+' Revise questions and '+Object.keys(snapshot.challenge.tasks).length+' source Challenge tasks and '+snapshot.photoQuestions.length+' extra photo questions recorded.');
 }

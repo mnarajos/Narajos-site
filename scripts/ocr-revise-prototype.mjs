@@ -208,7 +208,7 @@ const photoScript='window.ALEVEL_PHOTO_QUESTIONS='+JSON.stringify({photos,questi
 let s=fs.readFileSync('public/alevel/index.html','utf8');
 function replace(a,b){if(!s.includes(a))throw Error('Missing source anchor: '+a);s=s.replace(a,b);}
 replace('<head>','<head><meta name="robots" content="noindex,nofollow"><script>const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};window.ocrSlug=new URLSearchParams(location.search).get("lesson")||"microscopy";window.ocrId=ocrNames[window.ocrSlug]||"micro";if(!location.hash)history.replaceState(null,"","#lesson-a2-"+window.ocrId);</script><style>body>.top,body>.skip{display:none!important}.ocr-prototype-head{padding:1rem;max-width:60rem;margin:auto}.ocr-prototype-head a{color:inherit}.ocr-prototype-head p{margin:.5rem 0;font-weight:700}</style>');
-replace('<body class="course-alevel" data-skin-dark>','<body class="course-alevel" data-skin-dark><header class="ocr-prototype-head"><a id="ocr-back" href="../cells/microscopy/">← Back to the OCR lesson</a><p>OCR Biology A · Revise · In development</p></header><script>document.getElementById("ocr-back").href="../cells/"+window.ocrSlug+"/";</script>');
+replace('<body class="course-alevel" data-skin-dark>','<body class="course-alevel" data-skin-dark><header class="ocr-prototype-head"><a id="ocr-back" href="../cells/microscopy/">← Back to the OCR lesson</a><p>OCR Biology A · Revise</p></header><script>document.getElementById("ocr-back").href="../cells/"+window.ocrSlug+"/";</script>');
 for(const [a,b] of [['keystone-aqa-alevel-biology-v1','narajos-ocr-prototype-v1'],['keystone-aqa-alevel-paused-lessons-v1','narajos-ocr-prototype-paused-v1'],['keystone-aqa-alevel-paused-activities-v1','narajos-ocr-prototype-activities-v1'],['src="/alevel/questions/a2.js"','src="/ocr-biology-a/engine-prototype/questions.js"'],['src="/alevel/photo-questions.js"','src="/ocr-biology-a/engine-prototype/photos.js"']])replace(a,b);
 replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a2"&&window.OcrPrototypeConcepts){Object.keys(window.OcrPrototypeConcepts).forEach(function(id){var c=DATA.a2.byId[id],copy=window.OcrPrototypeConcepts[id];c.key=copy.key;c.gate=copy.gate;if(copy.passage)c.passage=copy.passage;if(copy.title)c.title=copy.title;if(copy.spec)c.spec=copy.spec;});}');
 replace('function subtopicHasRoutes(t,c){','function subtopicHasRoutes(t,c){if(window.ocrId)return false;');
@@ -225,10 +225,10 @@ if(cellsReviewed){
  replace('if(!window.ocrId)window.ALevelVocabulary.mount(main);','window.ALevelVocabulary.mount(main);');
  replace('function questionWordHelp(form){if(window.ocrId)return;','function questionWordHelp(form){');
  replace('if(!window.ocrId)window.ALevelVocabulary?.setAssessment(f,{completed:true});','window.ALevelVocabulary?.setAssessment(f,{completed:true});');
- s=s.replace('<p>OCR Biology A · Revise · In development</p>','<p id="ocr-course-label">OCR Biology A · Revise · In development</p>');
- replace('document.getElementById("ocr-back").href="../cells/"+window.ocrSlug+"/";', 'document.getElementById("ocr-back").href="../cells/"+window.ocrSlug+"/";document.getElementById("ocr-course-label").textContent="OCR Biology A · "+({microscopy:"Microscopy",eukaryotic:"Eukaryotic cells",prokaryotic:"Prokaryotic cells"})[window.ocrSlug]+" · Revise · In development";');
- s=s.replace('+\" · Revise · In development\";', '+\" · Revise\";');
- s=s.replace('<p id="ocr-course-label">OCR Biology A · Revise · In development</p>','<p id="ocr-course-label">OCR Biology A · Revise</p>');
+ s=s.replace('<p>OCR Biology A · Revise</p>','<p id="ocr-course-label">OCR Biology A · Revise</p>');
+ replace('document.getElementById("ocr-back").href="../cells/"+window.ocrSlug+"/";', 'document.getElementById("ocr-back").href="../cells/"+window.ocrSlug+"/";document.getElementById("ocr-course-label").textContent="OCR Biology A · "+({microscopy:"Microscopy",eukaryotic:"Eukaryotic cells",prokaryotic:"Prokaryotic cells"})[window.ocrSlug]+" · Revise";');
+ s=s.replace('+\" · Revise\";', '+\" · Revise\";');
+ s=s.replace('<p id="ocr-course-label">OCR Biology A · Revise</p>','<p id="ocr-course-label">OCR Biology A · Revise</p>');
  s=s.replaceAll('/ocr-biology-a/engine-prototype/','/ocr-biology-a/cells/revise/').replaceAll('../cells/','../').replaceAll('narajos-ocr-prototype-','narajos-ocr-microscopy-revise-');
  replace('const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};window.ocrSlug=new URLSearchParams(location.search).get("lesson")||"microscopy";', 'const ocrNames={microscopy:"micro",eukaryotic:"euk",prokaryotic:"prok"};const requested=new URLSearchParams(location.search).get("lesson");window.ocrSlug=Object.prototype.hasOwnProperty.call(ocrNames,requested)?requested:"microscopy";');
  replace('<title>AQA A-level Biology | Narajos Keystone</title>','<title>OCR Biology A · Revision | Narajos</title>');
@@ -248,27 +248,27 @@ if(includeDiffusion){
  replace('src="/ocr-biology-a/module2/vocabulary.js"></script>','src="/ocr-biology-a/module2/vocabulary.js"></script><script src="/ocr-biology-a/module2/diffusion-vocabulary.js"></script>');
  replace('prokaryotic:"prok",membranes:"membrane"','prokaryotic:"prok",membranes:"membrane",diffusion:"diffusion"');
  replace('window.ocrReturn=window.ocrSlug==="membranes"?"/ocr-biology-a/module2/membranes/":','window.ocrReturn=window.ocrSlug==="diffusion"?"/ocr-biology-a/module2/diffusion/":window.ocrSlug==="membranes"?"/ocr-biology-a/module2/membranes/":');
- replace('membranes:"Cell membranes"})','membranes:"Cell membranes",diffusion:"Diffusion (In development)"})');
+ replace('membranes:"Cell membranes"})','membranes:"Cell membranes",diffusion:"Diffusion"})');
 }
 if(includeActive){
  replace("numbered lines. Scroll to read them all.</p><ol>'+p.lines.map", "numbered lines. Scroll to read them all.</p><ol tabindex=\"0\" aria-label=\"Passage text\">'+p.lines.map");
  replace('src="/ocr-biology-a/module2/diffusion-vocabulary.js"></script>','src="/ocr-biology-a/module2/diffusion-vocabulary.js"></script><script src="/ocr-biology-a/module2/active-vocabulary.js"></script>');
  replace('membranes:"membrane",diffusion:"diffusion"','membranes:"membrane",diffusion:"diffusion",active:"active","active-challenge":"pass2"');
  replace('window.ocrReturn=window.ocrSlug==="diffusion"?', 'window.ocrReturn=(window.ocrSlug==="active"||window.ocrSlug==="active-challenge")?"/ocr-biology-a/module2/active/":window.ocrSlug==="diffusion"?');
- replace('diffusion:"Diffusion (In development)"})','diffusion:"Diffusion (In development)",active:"Active transport (In development)","active-challenge":"Active transport challenge (In development)"})');
+ replace('diffusion:"Diffusion"})','diffusion:"Diffusion",active:"Active transport","active-challenge":"Active transport challenge"})');
 }
 if(includeOsmosis){
  replace('src="/ocr-biology-a/module2/active-vocabulary.js"></script>','src="/ocr-biology-a/module2/active-vocabulary.js"></script><script src="/ocr-biology-a/module2/osmosis-vocabulary.js"></script>');
  replace('active:"active","active-challenge":"pass2"','active:"active","active-challenge":"pass2",osmosis:"osmosis"');
  replace('window.ocrReturn=(window.ocrSlug===','window.ocrReturn=window.ocrSlug==="osmosis"?"/ocr-biology-a/module2/osmosis/":(window.ocrSlug===');
- replace('"active-challenge":"Active transport challenge (In development)"})','"active-challenge":"Active transport challenge (In development)",osmosis:"Osmosis (In development)"})');
+ replace('"active-challenge":"Active transport challenge"})','"active-challenge":"Active transport challenge",osmosis:"Osmosis"})');
 }
 if(includeMonomers){
  replace('data-for="a2" src="/ocr-biology-a/cells/revise/questions.js"','data-for="a1 a2" src="/ocr-biology-a/cells/revise/questions.js"');
  replace('src="/ocr-biology-a/module2/osmosis-vocabulary.js"></script>','src="/ocr-biology-a/module2/osmosis-vocabulary.js"></script><script src="/ocr-biology-a/module2/monomers-vocabulary.js"></script>');
  replace('"active-challenge":"pass2",osmosis:"osmosis"','"active-challenge":"pass2",osmosis:"osmosis",monomers:"monopoly"');
  replace('window.ocrReturn=window.ocrSlug==="osmosis"?', 'window.ocrReturn=window.ocrSlug==="monomers"?"/ocr-biology-a/module2/monomers/":window.ocrSlug==="osmosis"?');
- replace('osmosis:"Osmosis (In development)"})','osmosis:"Osmosis (In development)",monomers:"Monomers and polymers (In development)"})');
+ replace('osmosis:"Osmosis"})','osmosis:"Osmosis",monomers:"Monomers and polymers"})');
  replace('if(!location.hash)history.replaceState', 'window.ocrTopic=window.ocrSlug==="monomers"?"a1":"a2";if(!location.hash)history.replaceState');
  s=s.replaceAll('#lesson-a2-"+window.ocrId','#lesson-"+window.ocrTopic+"-"+window.ocrId');
  replace('window.ALevelAddQuestions=function(t,sets){', 'window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrMonomerConcept){var m=DATA.a1.byId.monopoly;m.key=window.OcrMonomerConcept.key;m.gate=window.OcrMonomerConcept.gate;m.title=window.OcrMonomerConcept.title;m.spec=window.OcrMonomerConcept.spec;}');
@@ -277,7 +277,7 @@ if(includeSugars){
  replace('src="/ocr-biology-a/module2/monomers-vocabulary.js"></script>','src="/ocr-biology-a/module2/monomers-vocabulary.js"></script><script src="/ocr-biology-a/module2/sugars-vocabulary.js"></script>');
  replace('osmosis:"osmosis",monomers:"monopoly"','osmosis:"osmosis",monomers:"monopoly",sugars:"sugars"');
  replace('window.ocrReturn=window.ocrSlug==="monomers"?', 'window.ocrReturn=window.ocrSlug==="sugars"?"/ocr-biology-a/module2/sugars/":window.ocrSlug==="monomers"?');
- replace('monomers:"Monomers and polymers (In development)"})','monomers:"Monomers and polymers (In development)",sugars:"Sugars (In development)"})');
+ replace('monomers:"Monomers and polymers"})','monomers:"Monomers and polymers",sugars:"Sugars"})');
  replace('window.ocrSlug==="monomers"?"a1":"a2"','(window.ocrSlug==="monomers"||window.ocrSlug==="sugars")?"a1":"a2"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrSugarConcept){var z=DATA.a1.byId.sugars;z.key=window.OcrSugarConcept.key;z.gate=window.OcrSugarConcept.gate;z.title=window.OcrSugarConcept.title;z.spec=window.OcrSugarConcept.spec;}');
 }
@@ -285,7 +285,7 @@ if(includePolysaccharides){
  replace('src="/ocr-biology-a/module2/sugars-vocabulary.js"></script>','src="/ocr-biology-a/module2/sugars-vocabulary.js"></script><script src="/ocr-biology-a/module2/polysaccharides-vocabulary.js"></script>');
  replace('monomers:"monopoly",sugars:"sugars"','monomers:"monopoly",sugars:"sugars",polysaccharides:"polysac"');
  replace('window.ocrReturn=window.ocrSlug==="sugars"?', 'window.ocrReturn=window.ocrSlug==="polysaccharides"?"/ocr-biology-a/module2/polysaccharides/":window.ocrSlug==="sugars"?');
- replace('sugars:"Sugars (In development)"})','sugars:"Sugars (In development)",polysaccharides:"Polysaccharides (In development)"})');
+ replace('sugars:"Sugars"})','sugars:"Sugars",polysaccharides:"Polysaccharides"})');
  replace('window.ocrSlug==="monomers"||window.ocrSlug==="sugars"','window.ocrSlug==="monomers"||window.ocrSlug==="sugars"||window.ocrSlug==="polysaccharides"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrPolysacConcept){var p=DATA.a1.byId.polysac;p.key=window.OcrPolysacConcept.key;p.gate=window.OcrPolysacConcept.gate;p.title=window.OcrPolysacConcept.title;p.spec=window.OcrPolysacConcept.spec;}');
 }
@@ -293,7 +293,7 @@ if(includeLipids){
  replace('src="/ocr-biology-a/module2/polysaccharides-vocabulary.js"></script>','src="/ocr-biology-a/module2/polysaccharides-vocabulary.js"></script><script src="/ocr-biology-a/module2/lipids-vocabulary.js"></script>');
  replace('sugars:"sugars",polysaccharides:"polysac"','sugars:"sugars",polysaccharides:"polysac",lipids:"lipids"');
  replace('window.ocrReturn=window.ocrSlug==="polysaccharides"?', 'window.ocrReturn=window.ocrSlug==="lipids"?"/ocr-biology-a/module2/lipids/":window.ocrSlug==="polysaccharides"?');
- replace('polysaccharides:"Polysaccharides (In development)"})','polysaccharides:"Polysaccharides (In development)",lipids:"Lipids (In development)"})');
+ replace('polysaccharides:"Polysaccharides"})','polysaccharides:"Polysaccharides",lipids:"Lipids"})');
  replace('window.ocrSlug==="sugars"||window.ocrSlug==="polysaccharides"','window.ocrSlug==="sugars"||window.ocrSlug==="polysaccharides"||window.ocrSlug==="lipids"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrLipidsConcept){var l=DATA.a1.byId.lipids;l.key=window.OcrLipidsConcept.key;l.gate=window.OcrLipidsConcept.gate;l.title=window.OcrLipidsConcept.title;l.spec=window.OcrLipidsConcept.spec;}');
 }
@@ -301,7 +301,7 @@ if(includeNucleic){
  replace('src="/ocr-biology-a/module2/lipids-vocabulary.js"></script>','src="/ocr-biology-a/module2/lipids-vocabulary.js"></script><script src="/ocr-biology-a/module2/nucleic-vocabulary.js"></script>');
  replace('polysaccharides:"polysac",lipids:"lipids"','polysaccharides:"polysac",lipids:"lipids",nucleic:"nucleic"');
  replace('window.ocrReturn=window.ocrSlug==="lipids"?', 'window.ocrReturn=window.ocrSlug==="nucleic"?"/ocr-biology-a/module2/nucleic/":window.ocrSlug==="lipids"?');
- replace('lipids:"Lipids (In development)"})','lipids:"Lipids (In development)",nucleic:"Nucleic acids (In development)"})');
+ replace('lipids:"Lipids"})','lipids:"Lipids",nucleic:"Nucleic acids"})');
  replace('window.ocrSlug==="polysaccharides"||window.ocrSlug==="lipids"','window.ocrSlug==="polysaccharides"||window.ocrSlug==="lipids"||window.ocrSlug==="nucleic"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrNucleicConcept){var n=DATA.a1.byId.nucleic;n.key=window.OcrNucleicConcept.key;n.gate=window.OcrNucleicConcept.gate;n.title=window.OcrNucleicConcept.title;n.spec=window.OcrNucleicConcept.spec;}');
 }
@@ -309,7 +309,7 @@ if(includeAtp){
  replace('src="/ocr-biology-a/module2/nucleic-vocabulary.js"></script>','src="/ocr-biology-a/module2/nucleic-vocabulary.js"></script><script src="/ocr-biology-a/module2/atp-vocabulary.js"></script>');
  replace('lipids:"lipids",nucleic:"nucleic"','lipids:"lipids",nucleic:"nucleic",atp:"atp"');
  replace('window.ocrReturn=window.ocrSlug==="nucleic"?', 'window.ocrReturn=window.ocrSlug==="atp"?"/ocr-biology-a/module2/atp/":window.ocrSlug==="nucleic"?');
- replace('nucleic:"Nucleic acids (In development)"})','nucleic:"Nucleic acids (In development)",atp:"ATP (In development)"})');
+ replace('nucleic:"Nucleic acids"})','nucleic:"Nucleic acids",atp:"ATP"})');
  replace('window.ocrSlug==="lipids"||window.ocrSlug==="nucleic"','window.ocrSlug==="lipids"||window.ocrSlug==="nucleic"||window.ocrSlug==="atp"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrAtpConcept){var a=DATA.a1.byId.atp;a.key=window.OcrAtpConcept.key;a.gate=window.OcrAtpConcept.gate;a.title=window.OcrAtpConcept.title;a.spec=window.OcrAtpConcept.spec;}');
 }
@@ -317,7 +317,7 @@ if(includeTests){
  replace('src="/ocr-biology-a/module2/atp-vocabulary.js"></script>','src="/ocr-biology-a/module2/atp-vocabulary.js"></script><script src="/ocr-biology-a/module2/tests-vocabulary.js"></script>');
  replace('nucleic:"nucleic",atp:"atp"','nucleic:"nucleic",atp:"atp",tests:"tests"');
  replace('window.ocrReturn=window.ocrSlug==="atp"?', 'window.ocrReturn=window.ocrSlug==="tests"?"/ocr-biology-a/module2/tests/":window.ocrSlug==="atp"?');
- replace('atp:"ATP (In development)"})','atp:"ATP (In development)",tests:"Biochemical tests (In development)"})');
+ replace('atp:"ATP"})','atp:"ATP",tests:"Biochemical tests"})');
  replace('window.ocrSlug==="nucleic"||window.ocrSlug==="atp"','window.ocrSlug==="nucleic"||window.ocrSlug==="atp"||window.ocrSlug==="tests"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrTestsConcept){var b=DATA.a1.byId.tests;b.key=window.OcrTestsConcept.key;b.gate=window.OcrTestsConcept.gate;b.title=window.OcrTestsConcept.title;b.spec=window.OcrTestsConcept.spec;}');
 }
@@ -325,20 +325,20 @@ if(includeMitosis){
  replace('src="/ocr-biology-a/module2/tests-vocabulary.js"></script>','src="/ocr-biology-a/module2/tests-vocabulary.js"></script><script src="/ocr-biology-a/module2/mitosis-vocabulary.js"></script>');
  replace('atp:"atp",tests:"tests"','atp:"atp",tests:"tests",mitosis:"mitosis"');
  replace('window.ocrReturn=window.ocrSlug==="tests"?', 'window.ocrReturn=window.ocrSlug==="mitosis"?"/ocr-biology-a/module2/mitosis/":window.ocrSlug==="tests"?');
- replace('tests:"Biochemical tests (In development)"})','tests:"Biochemical tests (In development)",mitosis:"Mitosis (In development)"})');
+ replace('tests:"Biochemical tests"})','tests:"Biochemical tests",mitosis:"Mitosis"})');
 }
 if(includeMitindex){
  replace('src="/ocr-biology-a/module2/mitosis-vocabulary.js"></script>','src="/ocr-biology-a/module2/mitosis-vocabulary.js"></script><script src="/ocr-biology-a/module2/mitindex-vocabulary.js"></script>');
  replace('tests:"tests",mitosis:"mitosis"','tests:"tests",mitosis:"mitosis",mitindex:"mitindex"');
  replace('window.ocrReturn=window.ocrSlug==="mitosis"?', 'window.ocrReturn=window.ocrSlug==="mitindex"?"/ocr-biology-a/module2/mitindex/":window.ocrSlug==="mitosis"?');
- replace('mitosis:"Mitosis (In development)"})','mitosis:"Mitosis (In development)",mitindex:"Mitotic index (In development)"})');
+ replace('mitosis:"Mitosis"})','mitosis:"Mitosis",mitindex:"Mitotic index"})');
 }
 if(includeMeiosis){
  replace('data-for="a1 a2" src="/ocr-biology-a/cells/revise/questions.js"','data-for="a1 a2 a4" src="/ocr-biology-a/cells/revise/questions.js"');
  replace('src="/ocr-biology-a/module2/mitindex-vocabulary.js"></script>','src="/ocr-biology-a/module2/mitindex-vocabulary.js"></script><script src="/ocr-biology-a/module2/meiosis-vocabulary.js"></script>');
  replace('mitosis:"mitosis",mitindex:"mitindex"','mitosis:"mitosis",mitindex:"mitindex",meiosis:"meiosis"');
  replace('window.ocrReturn=window.ocrSlug==="mitindex"?', 'window.ocrReturn=window.ocrSlug==="meiosis"?"/ocr-biology-a/module2/meiosis/":window.ocrSlug==="mitindex"?');
- replace('mitindex:"Mitotic index (In development)"})','mitindex:"Mitotic index (In development)",meiosis:"Meiosis (In development)"})');
+ replace('mitindex:"Mitotic index"})','mitindex:"Mitotic index",meiosis:"Meiosis"})');
  replace('window.ocrTopic=(window.ocrSlug===', 'window.ocrTopic=window.ocrSlug==="meiosis"?"a4":(window.ocrSlug===');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a4"&&window.OcrMeiosisConcept){var m4=DATA.a4.byId.meiosis;m4.key=window.OcrMeiosisConcept.key;m4.gate=window.OcrMeiosisConcept.gate;m4.title=window.OcrMeiosisConcept.title;m4.spec=window.OcrMeiosisConcept.spec;}');
 }
@@ -349,7 +349,7 @@ if(includeMeiosisVariation){
  replace('src="/ocr-biology-a/module2/meiosis-vocabulary.js"></script>','src="/ocr-biology-a/module2/meiosis-vocabulary.js"></script><script src="/ocr-biology-a/module2/meiosis-variation-vocabulary.js"></script>');
  replace('mitindex:"mitindex",meiosis:"meiosis"','mitindex:"mitindex",meiosis:"meiosis","meiosis-variation":"meiosisvar"');
  replace('window.ocrReturn=window.ocrSlug==="meiosis"?', 'window.ocrReturn=window.ocrSlug==="meiosis-variation"?"/ocr-biology-a/module2/meiosis-variation/":window.ocrSlug==="meiosis"?');
- replace('meiosis:"Meiosis (In development)"})','meiosis:"Meiosis (In development)","meiosis-variation":"Meiosis variation (In development)"})');
+ replace('meiosis:"Meiosis"})','meiosis:"Meiosis","meiosis-variation":"Meiosis variation"})');
  replace('window.ocrTopic=window.ocrSlug==="meiosis"?"a4"', 'window.ocrTopic=(window.ocrSlug==="meiosis"||window.ocrSlug==="meiosis-variation")?"a4"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a4"&&window.OcrMeiosisVariationConcept){var mv=DATA.a4.byId.meiosisvar;mv.key=window.OcrMeiosisVariationConcept.key;mv.gate=window.OcrMeiosisVariationConcept.gate;mv.title=window.OcrMeiosisVariationConcept.title;mv.spec=window.OcrMeiosisVariationConcept.spec;}');
 }
@@ -357,7 +357,7 @@ if(includeProteins){
  replace('src="/ocr-biology-a/module2/meiosis-variation-vocabulary.js"></script>','src="/ocr-biology-a/module2/meiosis-variation-vocabulary.js"></script><script src="/ocr-biology-a/module2/proteins-vocabulary.js"></script>');
  replace('meiosis:"meiosis","meiosis-variation":"meiosisvar"','meiosis:"meiosis","meiosis-variation":"meiosisvar",proteins:"proteins","protein-challenge":"pass1b"');
  replace('window.ocrReturn=window.ocrSlug==="meiosis-variation"?', 'window.ocrReturn=(window.ocrSlug==="proteins"||window.ocrSlug==="protein-challenge")?"/ocr-biology-a/module2/proteins/":window.ocrSlug==="meiosis-variation"?');
- replace('"meiosis-variation":"Meiosis variation (In development)"})','"meiosis-variation":"Meiosis variation (In development)",proteins:"Proteins (In development)","protein-challenge":"Protein application (In development)"})');
+ replace('"meiosis-variation":"Meiosis variation"})','"meiosis-variation":"Meiosis variation",proteins:"Proteins","protein-challenge":"Protein application"})');
  replace('window.ocrSlug==="atp"||window.ocrSlug==="tests"','window.ocrSlug==="atp"||window.ocrSlug==="tests"||window.ocrSlug==="proteins"||window.ocrSlug==="protein-challenge"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrProteinConcept){var pr=DATA.a1.byId.proteins;pr.key=window.OcrProteinConcept.key;pr.gate=window.OcrProteinConcept.gate;pr.title=window.OcrProteinConcept.title;pr.spec=window.OcrProteinConcept.spec;var sp=DATA.a1.byId.pass1b;sp.key=window.OcrSpiderSilkConcept.key;sp.gate=window.OcrSpiderSilkConcept.gate;sp.passage=window.OcrSpiderSilkConcept.passage;sp.title=window.OcrSpiderSilkConcept.title;sp.spec=window.OcrSpiderSilkConcept.spec;}');
 }
@@ -365,7 +365,7 @@ if(includeEnzymes){
  replace('src="/ocr-biology-a/module2/proteins-vocabulary.js"></script>','src="/ocr-biology-a/module2/proteins-vocabulary.js"></script><script src="/ocr-biology-a/module2/enzymes-vocabulary.js"></script>');
  replace('proteins:"proteins","protein-challenge":"pass1b"','proteins:"proteins","protein-challenge":"pass1b",enzymes:"enzymes"');
  replace('window.ocrReturn=(window.ocrSlug==="proteins"', 'window.ocrReturn=window.ocrSlug==="enzymes"?"/ocr-biology-a/module2/enzymes/":(window.ocrSlug==="proteins"');
- replace('"protein-challenge":"Protein application (In development)"})','"protein-challenge":"Protein application (In development)",enzymes:"Enzymes (In development)"})');
+ replace('"protein-challenge":"Protein application"})','"protein-challenge":"Protein application",enzymes:"Enzymes"})');
  replace('window.ocrSlug==="protein-challenge")?"a1":"a2"','window.ocrSlug==="protein-challenge"||window.ocrSlug==="enzymes")?"a1":"a2"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrEnzymeConcept){var en=DATA.a1.byId.enzymes;en.key=window.OcrEnzymeConcept.key;en.gate=window.OcrEnzymeConcept.gate;en.title=window.OcrEnzymeConcept.title;en.spec=window.OcrEnzymeConcept.spec;}');
 }
@@ -373,7 +373,7 @@ if(includeEnzymeFactors){
  replace('src="/ocr-biology-a/module2/enzymes-vocabulary.js"></script>','src="/ocr-biology-a/module2/enzymes-vocabulary.js"></script><script src="/ocr-biology-a/module2/enzyme-factors-vocabulary.js"></script>');
  replace('enzymes:"enzymes"','enzymes:"enzymes","enzyme-factors":"enzfactors","enzyme-inhibitors":"enzfactors2"');
  replace('window.ocrReturn=window.ocrSlug==="enzymes"', 'window.ocrReturn=window.ocrSlug==="enzyme-factors"?"/ocr-biology-a/module2/enzyme-factors/":window.ocrSlug==="enzyme-inhibitors"?"/ocr-biology-a/module2/enzyme-inhibitors/":window.ocrSlug==="enzymes"');
- replace('enzymes:"Enzymes (In development)"})','enzymes:"Enzymes (In development)","enzyme-factors":"Enzyme factors (In development)","enzyme-inhibitors":"Enzyme inhibitors (In development)"})');
+ replace('enzymes:"Enzymes"})','enzymes:"Enzymes","enzyme-factors":"Enzyme factors","enzyme-inhibitors":"Enzyme inhibitors"})');
  replace('window.ocrSlug==="enzymes")?"a1":"a2"','window.ocrSlug==="enzymes"||window.ocrSlug==="enzyme-factors"||window.ocrSlug==="enzyme-inhibitors")?"a1":"a2"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrEnzymeFactorsConcept){for(var pair of [["enzfactors",window.OcrEnzymeFactorsConcept],["enzfactors2",window.OcrEnzymeInhibitorsConcept]]){var ef=DATA.a1.byId[pair[0]],ec=pair[1];ef.key=ec.key;ef.gate=ec.gate;ef.title=ec.title;ef.spec=ec.spec;}}');
 }
@@ -381,7 +381,7 @@ if(includeWater){
  replace('src="/ocr-biology-a/module2/enzyme-factors-vocabulary.js"></script>','src="/ocr-biology-a/module2/enzyme-factors-vocabulary.js"></script><script src="/ocr-biology-a/module2/water-vocabulary.js"></script>');
  replace('"enzyme-inhibitors":"enzfactors2"','"enzyme-inhibitors":"enzfactors2",water:"water"');
  replace('window.ocrReturn=window.ocrSlug==="enzyme-factors"?', 'window.ocrReturn=window.ocrSlug==="water"?"/ocr-biology-a/module2/water/":window.ocrSlug==="enzyme-factors"?');
- replace('"enzyme-inhibitors":"Enzyme inhibitors (In development)"})','"enzyme-inhibitors":"Enzyme inhibitors (In development)",water:"Water and ions (In development)"})');
+ replace('"enzyme-inhibitors":"Enzyme inhibitors"})','"enzyme-inhibitors":"Enzyme inhibitors",water:"Water and ions"})');
  replace('window.ocrSlug==="enzyme-inhibitors")?"a1":"a2"','window.ocrSlug==="enzyme-inhibitors"||window.ocrSlug==="water")?"a1":"a2"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrWaterConcept){var wa=DATA.a1.byId.water;wa.key=window.OcrWaterConcept.key;wa.gate=window.OcrWaterConcept.gate;wa.title=window.OcrWaterConcept.title;wa.spec=window.OcrWaterConcept.spec;}');
 }
@@ -389,7 +389,7 @@ if(includeReplication){
  replace('src="/ocr-biology-a/module2/water-vocabulary.js"></script>','src="/ocr-biology-a/module2/water-vocabulary.js"></script><script src="/ocr-biology-a/module2/replication-vocabulary.js"></script>');
  replace('"enzyme-inhibitors":"enzfactors2",water:"water"','"enzyme-inhibitors":"enzfactors2",water:"water",replication:"replication"');
  replace('window.ocrReturn=window.ocrSlug==="water"?', 'window.ocrReturn=window.ocrSlug==="replication"?"/ocr-biology-a/module2/replication/":window.ocrSlug==="water"?');
- replace('water:"Water and ions (In development)"})','water:"Water and ions (In development)",replication:"DNA replication (In development)"})');
+ replace('water:"Water and ions"})','water:"Water and ions",replication:"DNA replication"})');
  replace('window.ocrSlug==="water")?"a1":"a2"','window.ocrSlug==="water"||window.ocrSlug==="replication")?"a1":"a2"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a1"&&window.OcrReplicationConcept){var rp=DATA.a1.byId.replication;rp.key=window.OcrReplicationConcept.key;rp.gate=window.OcrReplicationConcept.gate;rp.title=window.OcrReplicationConcept.title;rp.spec=window.OcrReplicationConcept.spec;}');
 }
@@ -397,7 +397,7 @@ if(includeGeneExpression){
  replace('src="/ocr-biology-a/module2/replication-vocabulary.js"></script>','src="/ocr-biology-a/module2/replication-vocabulary.js"></script><script src="/ocr-biology-a/module2/gene-code-vocabulary.js"></script><script src="/ocr-biology-a/module2/gene-transcription-vocabulary.js"></script><script src="/ocr-biology-a/module2/gene-translation-vocabulary.js"></script>');
  replace('water:"water",replication:"replication"','water:"water",replication:"replication","gene-code":"code","gene-transcription":"transcription","gene-translation":"translation"');
  replace('window.ocrReturn=window.ocrSlug==="replication"?', 'window.ocrReturn=window.ocrSlug.startsWith("gene-")?"/ocr-biology-a/module2/"+window.ocrSlug+"/":window.ocrSlug==="replication"?');
- replace('replication:"DNA replication (In development)"})','replication:"DNA replication (In development)","gene-code":"Genetic code (In development)","gene-transcription":"Transcription (In development)","gene-translation":"Translation (In development)"})');
+ replace('replication:"DNA replication"})','replication:"DNA replication","gene-code":"Genetic code","gene-transcription":"Transcription","gene-translation":"Translation"})');
  replace('window.ocrSlug==="meiosis-variation")?"a4"','window.ocrSlug==="meiosis-variation"||window.ocrSlug.startsWith("gene-"))?"a4"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a4"&&window.OcrGeneConcepts){for(var id of ["code","transcription","translation"]){var gc=window.OcrGeneConcepts[id],gd=DATA.a4.byId[id];gd.key=gc.key;gd.gate=gc.gate;gd.title=gc.title;gd.spec=gc.spec;}}');
 }
@@ -406,14 +406,14 @@ if(includeStemCells){
  replace('src="/ocr-biology-a/module2/gene-translation-vocabulary.js"></script>','src="/ocr-biology-a/module2/gene-translation-vocabulary.js"></script><script src="/ocr-biology-a/module2/stem-cells-vocabulary.js"></script>');
  replace('"gene-translation":"translation"','"gene-translation":"translation","stem-cells":"stemcells"');
  replace('window.ocrReturn=window.ocrSlug.startsWith("gene-")?', 'window.ocrReturn=window.ocrSlug==="stem-cells"?"/ocr-biology-a/module2/stem-cells/":window.ocrSlug.startsWith("gene-")?');
- replace('"gene-translation":"Translation (In development)"})','"gene-translation":"Translation (In development)","stem-cells":"Stem cells (In development)"})');
+ replace('"gene-translation":"Translation"})','"gene-translation":"Translation","stem-cells":"Stem cells"})');
  replace('window.ocrTopic=(window.ocrSlug==="meiosis"', 'window.ocrTopic=window.ocrSlug==="stem-cells"?"a8":(window.ocrSlug==="meiosis"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a8"&&window.OcrStemCellConcept){var sc=DATA.a8.byId.stemcells;sc.key=window.OcrStemCellConcept.key;sc.gate=window.OcrStemCellConcept.gate;sc.title=window.OcrStemCellConcept.title;sc.spec=window.OcrStemCellConcept.spec;}');
 }
 if(includeSpecialised){
  replace('"stem-cells":"stemcells"','"stem-cells":"stemcells","specialised-cells":"specialised","cell-differentiation":"differentiation"');
  replace('window.ocrReturn=window.ocrSlug==="stem-cells"?', 'window.ocrReturn=(window.ocrSlug==="specialised-cells"||window.ocrSlug==="cell-differentiation")?"/ocr-biology-a/module2/"+window.ocrSlug+"/":window.ocrSlug==="stem-cells"?');
- replace('"stem-cells":"Stem cells (In development)"})','"stem-cells":"Stem cells (In development)","specialised-cells":"Specialised cells (In development)","cell-differentiation":"Cell differentiation (In development)"})');
+ replace('"stem-cells":"Stem cells"})','"stem-cells":"Stem cells","specialised-cells":"Specialised cells","cell-differentiation":"Cell differentiation"})');
  replace('window.ocrTopic=window.ocrSlug==="stem-cells"?"a8"','window.ocrTopic=(window.ocrSlug==="stem-cells"||window.ocrSlug==="specialised-cells"||window.ocrSlug==="cell-differentiation")?"a8"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a8"&&window.OcrSpecialisedConcepts){for(var id of ["specialised","differentiation"]){if(!DATA.a8.byId[id]){var cc=window.OcrSpecialisedConcepts[id];cc.qs=[];cc.needs=[];cc.unlocks=[];cc.learnRoutes=true;DATA.a8.concepts.push(cc);DATA.a8.byId[id]=cc;RAW.a8[id]=cc;}}}');
 }
@@ -422,7 +422,7 @@ if(includeChromatography){
  replace('src="/ocr-biology-a/module2/stem-cells-vocabulary.js"></script>','src="/ocr-biology-a/module2/stem-cells-vocabulary.js"></script><script src="/ocr-biology-a/module2/chromatography-vocabulary.js"></script>');
  replace('"cell-differentiation":"differentiation"','"cell-differentiation":"differentiation",chromatography:"chromat"');
  replace('window.ocrReturn=(window.ocrSlug==="specialised-cells"', 'window.ocrReturn=window.ocrSlug==="chromatography"?"/ocr-biology-a/module2/chromatography/":(window.ocrSlug==="specialised-cells"');
- replace('"cell-differentiation":"Cell differentiation (In development)"})','"cell-differentiation":"Cell differentiation (In development)",chromatography:"Chromatography (In development)"})');
+ replace('"cell-differentiation":"Cell differentiation"})','"cell-differentiation":"Cell differentiation",chromatography:"Chromatography"})');
  replace('window.ocrTopic=(window.ocrSlug==="stem-cells"', 'window.ocrTopic=window.ocrSlug==="chromatography"?"a5":(window.ocrSlug==="stem-cells"');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a5"&&window.OcrChromatographyConcept){var ch=DATA.a5.byId.chromat;ch.key=window.OcrChromatographyConcept.key;ch.gate=window.OcrChromatographyConcept.gate;ch.title=window.OcrChromatographyConcept.title;ch.spec=window.OcrChromatographyConcept.spec;ch.needs=[];ch.learnRoutes=true;}');
 }
@@ -431,7 +431,7 @@ if(includeModelCell){
  replace('src="/ocr-biology-a/module2/chromatography-vocabulary.js"></script>','src="/ocr-biology-a/module2/chromatography-vocabulary.js"></script><script src="/ocr-biology-a/module2/model-cell-vocabulary.js"></script>');
  replace('chromatography:"chromat"','chromatography:"chromat","model-cell":"sav"');
  replace('window.ocrReturn=window.ocrSlug==="chromatography"?', 'window.ocrReturn=window.ocrSlug==="model-cell"?"/ocr-biology-a/module2/model-cell/":window.ocrSlug==="chromatography"?');
- replace('chromatography:"Chromatography (In development)"})','chromatography:"Chromatography (In development)","model-cell":"Surface area to volume (In development)"})');
+ replace('chromatography:"Chromatography"})','chromatography:"Chromatography","model-cell":"Surface area to volume"})');
  replace('window.ocrTopic=window.ocrSlug==="chromatography"?', 'window.ocrTopic=window.ocrSlug==="model-cell"?"a3":window.ocrSlug==="chromatography"?');
  replace('window.ALevelAddQuestions=function(t,sets){','window.ALevelAddQuestions=function(t,sets){\n if(t==="a3"&&window.OcrModelCellConcept){var mc=DATA.a3.byId.sav,oc=window.OcrModelCellConcept;mc.key=oc.key;mc.gate=oc.gate;mc.title=oc.title;mc.spec=oc.spec;mc.needs=[];mc.learnRoutes=true;}');
 }

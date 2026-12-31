@@ -195,7 +195,7 @@
     "SCI-1841",
     "SCI-0961",
     "SCI-0915",
-    "SCI-1462",
+    "SCI-1846",
     "SCI-1842",
     "SCI-1843",
     "SCI-1844",
@@ -678,10 +678,11 @@
       "evidence": "OCR H420 specification 3.1.1(d–e)"
     },
     {
-      "id": "SCI-1462",
+      "id": "SCI-1846",
       "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
       "lessonId": "pulmonary-ventilation-rate",
-      "evidence": "OCR H420 specification 3.1.1(d–e)"
+      "evidence": "OCR H420 specification 3.1.1(d–e)",
+      "new": true
     },
     {
       "id": "SCI-1842",

@@ -17,5 +17,5 @@ vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/mitosis/lesson.js'
 const rendered=JSON.parse(JSON.stringify(context.window.OcrMitosisCopy));
 for(const key of ['concept','takeHome','challenge'])assert.deepEqual(rendered[key],draft[key]);
 const html=readFileSync('public/ocr-biology-a/module2/mitosis/index.html','utf8');
-assert(html.includes('noindex, nofollow')&&html.includes('Revise · In development'));
+assert(html.includes('noindex, nofollow')&&html.includes('Revise'));
 console.log('Mitosis working copy retains all 17 source questions, the photo question and seven Challenge tasks; scientific review is in progress.');

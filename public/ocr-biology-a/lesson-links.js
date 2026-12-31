@@ -1,5 +1,9 @@
 /* Built by scripts/build-ocr-lesson-links.mjs from the links on each lesson. Do not edit by hand. */
 window.OcrLessonLinks = {
+  "/ocr-biology-a/module2/osmosis/practical/learn/": [["simulation","/ocr-biology-a/module2/osmosis/practical/","Simulation"],["challenge","/ocr-biology-a/module2/osmosis/practical/learn/#challenge","Challenge"]],
+  "/ocr-biology-a/module2/membranes/practical/learn/": [["simulation","/ocr-biology-a/module2/membranes/practical/","Simulation"]],
+  "/ocr-biology-a/module2/mitosis/root-tip/learn/": [["simulation","/ocr-biology-a/module2/mitosis/root-tip/","Simulation"],["challenge","/ocr-biology-a/module2/mitosis/root-tip/learn/#challenge","Challenge"]],
+  "/ocr-biology-a/module2/enzymes/practical/learn/": [],
   "/ocr-biology-a/cells/microscopy/": [["practice","/ocr-biology-a/independent-practice/microscopy/","Independent practice"],["maths","/ocr-biology-a/maths/?from=cells/microscopy#practice-magu","Maths skill: Magnification and units"],["challenge","/ocr-biology-a/cells/microscopy/#challenge","Challenge"]],
   "/ocr-biology-a/cells/eukaryotic/": [["challenge","/ocr-biology-a/cells/eukaryotic/#challenge","Challenge"]],
   "/ocr-biology-a/cells/prokaryotic/": [["challenge","/ocr-biology-a/cells/prokaryotic/#challenge","Challenge"]],
@@ -31,5 +35,9 @@ window.OcrLessonLinks = {
   "/ocr-biology-a/module2/meiosis-variation/": [["video","/ocr-biology-a/module2/meiosis-variation/","Video in this lesson"],["challenge","/ocr-biology-a/module2/meiosis-variation/#challenge","Challenge"]],
   "/ocr-biology-a/module2/specialised-cells/": [["video","/ocr-biology-a/module2/specialised-cells/","Video in this lesson"],["challenge","/ocr-biology-a/module2/specialised-cells/#challenge","Challenge"]],
   "/ocr-biology-a/module2/cell-differentiation/": [["video","/ocr-biology-a/module2/cell-differentiation/","Video in this lesson"],["challenge","/ocr-biology-a/module2/cell-differentiation/#challenge","Challenge"]],
-  "/ocr-biology-a/module2/stem-cells/": [["practice","/ocr-biology-a/module2/stem-cells/practice/","Independent practice"],["challenge","/ocr-biology-a/module2/stem-cells/#challenge","Challenge"]]
+  "/ocr-biology-a/module2/stem-cells/": [["practice","/ocr-biology-a/module2/stem-cells/practice/","Independent practice"],["challenge","/ocr-biology-a/module2/stem-cells/#challenge","Challenge"]],
+  "/ocr-biology-a/module3/ventilation/": [["practice","/ocr-biology-a/module3/ventilation/practice/","Independent practice"],["challenge","/ocr-biology-a/module3/ventilation/#challenge","Challenge"]],
+  "/ocr-biology-a/module4/phagocytosis/": [["video","/ocr-biology-a/module4/phagocytosis/","Video in this lesson"],["challenge","/ocr-biology-a/module4/phagocytosis/#challenge","Challenge"]],
+  "/ocr-biology-a/module5/homeostasis/": [["challenge","/ocr-biology-a/module5/homeostasis/#challenge","Challenge"]],
+  "/ocr-biology-a/module6/biomass/": [["challenge","/ocr-biology-a/module6/biomass/#challenge","Challenge"]]
 };

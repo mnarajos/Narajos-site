@@ -62,6 +62,12 @@ try{
   if(/revise|maths/.test(path))assert.equal(await view.locator('.ocr-prototype-head').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)',path);
   else{await view.locator('header.ocr-bar, header.topbar .course-brand').first().waitFor();assert.match(await view.locator('body > header').innerText(),/OCR A-level Biology A/i,path);}
  }
+ // Every module opens, and every Revise button reaches a question.
+ await view.goto(base+root);
+ const buttons=await view.locator('.course-module .ocr-pill[href*="revise"]').evaluateAll(links=>[...new Set(links.map(link=>link.getAttribute('href')))]);
+ for(let module=1;module<=6;module++)assert(await view.locator(`#module-${module} .lesson-list li`).count()>0,`Module ${module} has a lesson`);
+ assert(buttons.length>=30,'Revise buttons');
+ for(const href of buttons){await view.goto('about:blank');await view.goto(base+href);await view.locator('#qf, .osm-task form').first().waitFor({timeout:30000});}
  await view.goto(base+root+'cells/revise/?lesson=osmosis');
  assert.deepEqual(await view.locator('.ocr-routes a').allInnerTexts(),['Learn','Revise','Challenge']);
  assert.equal(await view.locator('.ocr-routes a').last().getAttribute('href'),root+'module2/osmosis/#challenge');

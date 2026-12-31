@@ -30,7 +30,7 @@
       wrongDec: sf3(s.p[0] / s.h[0] * 100), pP: sf3(s.p[0] / s.p[1] * 100), qP: sf3(s.q[0] / s.q[1] * 100)
     };
   }
-  var lungdata = { href: '/ocr-biology-a/module3/ventilation/', label: 'Learn: pulmonary ventilation rate and lung disease data' };
+  var lungdata = { href: '/ocr-biology-a/module3/ventilation/', label: 'Learn: spirometer data' };
 
   window.NARAJOS_IP = {
     id: 'ocr-biology-a/ventilation-practice',

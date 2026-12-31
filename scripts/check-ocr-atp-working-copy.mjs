@@ -15,5 +15,5 @@ vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/atp/lesson.js','ut
 const rendered=JSON.parse(JSON.stringify(context.window.OcrAtpCopy));
 for(const key of ['concept','takeHome','challenge'])assert.deepEqual(rendered[key],draft[key]);
 const html=readFileSync('public/ocr-biology-a/module2/atp/index.html','utf8');
-assert(html.includes('noindex, nofollow')&&html.includes('Revise · In development'));
+assert(html.includes('noindex, nofollow')&&html.includes('Revise'));
 console.log('ATP working copy retains all 17 source questions and seven Challenge tasks; scientific review is in progress.');

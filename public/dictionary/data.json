@@ -20973,8 +20973,7 @@
       "definition": "The volume of air breathed per minute.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology",
-        "ocr-biology-a-h420"
+        "alevel-biology"
       ],
       "note": "Tidal volume × breathing rate.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
@@ -26813,6 +26812,20 @@
         "ocr-biology-a-h420"
       ],
       "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1846",
+      "term": "ventilation rate",
+      "sense": "OCR A-level Biology",
+      "definition": "The volume of air breathed per minute.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "Tidal volume × breathing rate. Also called pulmonary ventilation rate.",
       "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
       "aliases": [],
       "links": []

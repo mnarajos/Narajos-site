@@ -18,7 +18,7 @@
   var code = { href: '/ocr-biology-a/module2/gene-code/', label: 'Learn: the genetic code' };
   var transcription = { href: '/ocr-biology-a/module2/gene-transcription/', label: 'Learn: transcription' };
   var translation = { href: '/ocr-biology-a/module2/gene-translation/', label: 'Learn: translation' };
-  var mutation = { href: '/ocr-biology-a/module2/gene-code/', label: 'Genetic code · In development' };
+  var mutation = { href: '/ocr-biology-a/module2/gene-code/', label: 'Genetic code' };
   var main = transcription;
 
   window.NARAJOS_IP = {

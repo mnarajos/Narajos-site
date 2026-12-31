@@ -5,6 +5,6 @@ assert.deepEqual(draft.questions.slice(0,source.revise.length+source.photoQuesti
 const context={window:{}};for(const file of ['lesson.js','exam-tips.js'])vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/monomers/'+file,'utf8'),context,{filename:file});
 const copy=JSON.parse(JSON.stringify(context.window.OcrMonomersCopy));assert.deepEqual(copy.concept,draft.concept);assert.deepEqual(copy.takeHome,draft.takeHome);assert.deepEqual(copy.challenge,draft.challenge);
 assert.deepEqual(JSON.parse(JSON.stringify(context.window.OcrExamTraps['module2-monomers'][0])),draft.examTrap);
-const html=readFileSync('public/ocr-biology-a/module2/monomers/index.html','utf8');assert(html.includes('noindex, nofollow')&&html.includes('Revise · In development'));
+const html=readFileSync('public/ocr-biology-a/module2/monomers/index.html','utf8');assert(html.includes('noindex, nofollow')&&html.includes('Revise'));
 assert.deepEqual(draft.photos,source.photos);assert.deepEqual(draft.sourceExamTraps,source.examTraps);assert.equal(draft.questionEvidence.length,draft.questions.length);assert.equal(draft.challengeEvidence.length,draft.challenge.ids.length);assert(draft.remaining.length);
 console.log('Monomers working copy retains all 14 source question positions, seven Challenge tasks and source exam support; review is in progress.');

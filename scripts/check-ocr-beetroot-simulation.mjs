@@ -13,7 +13,7 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(base + '/ocr-biology-a/module2/membranes/practical/');
   await page.getByRole('heading', { name: 'Membrane permeability in beetroot' }).waitFor();
-  assert.equal(await page.getAttribute('meta[name="robots"]','content'),'noindex, nofollow');assert.match(await page.locator('main').innerText(),/In development/);
+  assert.equal(await page.getAttribute('meta[name="robots"]','content'),'noindex, nofollow');assert.doesNotMatch(await page.locator('main').innerText(),/In development/);
   assert.equal(await page.getByRole('link', { name: /Back to the membrane lesson/ }).getAttribute('href'), '/ocr-biology-a/module2/membranes/');
   assert.equal(await page.getByRole('link', { name: 'Review membrane structure and permeability' }).getAttribute('href'), '/ocr-biology-a/module2/membranes/');
   await page.evaluate(()=>localStorage.setItem('kst-rp4-v1','{"sentinel":true}'));

@@ -1,9 +1,12 @@
 # OCR modules 3–6: working status
 
-These hidden working copies are for owner review. They must not be merged or
-described as a complete OCR course. Each overlapping lesson starts with the
-whole AQA lesson and its attached material before adaptation against OCR H420.
-These routes and the three initial cell lessons are labelled In development on the integrated preview.
+**Released 31 December 2026 (owner decision).** The course is open from the home page. Module 2 is complete.
+Modules 1, 3, 4, 5 and 6 open with the lessons they have so far, and list their other topics as coming soon.
+Finished lessons carry no "In development" label. Add new lessons to `public/ocr-biology-a/index.html`; the
+module pages, counts and icons follow from it. The course front is in the sitemap. Lesson pages still ask
+search engines not to list them.
+
+The notes below record how the first lessons were made.
 
 ## Module 3: surface area to volume
 

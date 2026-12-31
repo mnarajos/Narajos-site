@@ -8,7 +8,7 @@
   const learn = head.querySelector('#ocr-back'), label = head.querySelector('p');
   /* "In development" is said on the lesson itself. Here it stays for screen readers. */
   label.innerHTML = label.innerHTML.replace('OCR Biology A', 'OCR A-level Biology A')
-    .replace(/ \(In development\)/, '<span class="ocr-sr"> (In development)</span>').replace(/ · Revise$/, '<span class="ocr-sr"> · Revise</span>');
+    .replace(/ \(In development\)/, '<span class="ocr-sr"></span>').replace(/ · Revise$/, '<span class="ocr-sr"> · Revise</span>');
   const lesson = new URL(learn.href).pathname;
   if (location.pathname.includes('/maths/') || lesson === '/ocr-biology-a/') return;
   const number = (lesson.match(/\/module(\d)\//) || [0, 2])[1];

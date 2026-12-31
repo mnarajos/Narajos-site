@@ -37,5 +37,5 @@ vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/tests/lesson.js','
 const rendered=JSON.parse(JSON.stringify(context.window.OcrTestsCopy));
 for(const key of ['concept','takeHome','challenge'])assert.deepEqual(rendered[key],draft[key]);
 const html=readFileSync('public/ocr-biology-a/module2/tests/index.html','utf8');
-assert(html.includes('noindex, nofollow')&&html.includes('Revise · In development'));
+assert(html.includes('noindex, nofollow')&&html.includes('Revise'));
 console.log('Biochemical-tests working copy retains all 18 source questions, one photo question and seven Challenge tasks; scientific review is in progress.');
