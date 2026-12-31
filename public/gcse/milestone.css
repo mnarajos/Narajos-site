@@ -34,7 +34,7 @@
 .ms-pt{fill:var(--card);stroke:currentColor;stroke-width:2}
 .ms-axl,.ms-lab,.ms-tick,.ms-ptl{fill:currentColor;font-size:12px}.ms-ptl{font-size:14px;font-weight:700}.ms-axl{font-weight:600}
 .ms-tablewrap{overflow-x:auto;margin:.5rem 0 1rem}.ms-table{border-collapse:collapse;background:var(--card)}
-.ms-table th,.ms-table td{border:1px solid var(--line);padding:.45rem .7rem;text-align:center}.ms-table th[scope=row]{text-align:left}
+.ms-table{width:100%}.ms-table th,.ms-table td{border:1px solid var(--line);padding:.45rem .7rem;text-align:center}@media(max-width:480px){.ms-table{font-size:.92rem}.ms-table th,.ms-table td{padding:.4rem .3rem}}.ms-table th[scope=row]{text-align:left}
 .ms-score{font-size:1.5rem;margin:.3rem 0}.ms-score b{font-size:2.2rem}
 .ms-time{color:var(--muted);margin:.2rem 0 1rem}
 .ms-lessons{list-style:none;padding:0;margin:.4rem 0}

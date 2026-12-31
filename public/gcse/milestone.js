@@ -30,6 +30,9 @@ function create(ctx){
  function norm(v){return String(v==null?"":v).trim().toLowerCase().replace(/,/g,"").replace(/\s+/g," ");}
  function numOf(v){var m=/^-?\d+(?:\.\d+)?/.exec(norm(v).replace(/^\+/,""));return m?parseFloat(m[0]):NaN;}
  function slipOf(p,v){var s=p.slips&&p.slips[norm(v).replace(/[^\d.\-].*$/,"")];return s?(typeof s==="string"?{m:0,why:s}:s):null;}
+ /* One typed answer: spaces are ignored; capitals matter only for formulae (cs). */
+ function wnorm(p,v){var t=String(v==null?"":v).trim().replace(/[−–]/g,"-").replace(/\s+/g,"").replace(/[₀-₉]/g,function(c){return "₀₁₂₃₄₅₆₇₈₉".indexOf(c);});return p.cs?t:t.toLowerCase();}
+ function wordSlip(p,v){for(var k in p.slips||{})if(wnorm(p,k)===wnorm(p,v))return p.slips[k];return "";}
  /* A typed word counts when it is spelt as an accepted answer. */
  function canon(p,g){if(p.a.indexOf(g)>-1)return g;for(var k in p.alt||{})if(p.alt[k].indexOf(g)>-1)return k;return g;}
  function near(a,b){if(Math.abs(a.length-b.length)>2)return false;var d=[],i,j;for(i=0;i<=a.length;i++){d[i]=[i];}for(j=1;j<=b.length;j++)d[0][j]=j;
@@ -38,7 +41,7 @@ function create(ctx){
   if(p.t==="mcq")return v===p.a?pm(p):0;
   if(p.t==="multi")return (v||[]).filter(function(i){return p.a.indexOf(i)>-1;}).length*(pm(p)/p.a.length);
   if(p.t==="num"){if(Math.abs(numOf(v)-p.a)<=(p.tol||0))return pm(p);var sl=slipOf(p,v);return sl&&sl.m||0;}
-  if(p.t==="word")return p.a.indexOf(norm(v))>-1?pm(p):0;
+  if(p.t==="word")return p.a.some(function(a){return wnorm(p,a)===wnorm(p,v);})?pm(p):0;
   if(p.t==="gap"){var got=(v||[]).map(norm),sw=p.swap||[],n=0,pair=sw.map(function(i){return p.a[i];}),seen=[];
    p.a.forEach(function(w,i){var g=canon(p,got[i]);if(sw.indexOf(i)<0){if(g===w)n++;}else if(pair.indexOf(g)>-1&&seen.indexOf(g)<0){seen.push(g);n++;}});
    return p.link?(n===p.a.length?pm(p):0):n*(pm(p)/p.a.length);}
@@ -89,7 +92,7 @@ function create(ctx){
     h+='<label class="opt"><input type="'+(multi?"checkbox":"radio")+'" name="'+k+'" value="'+o+'"'+(on?" checked":"")+'><span class="otext">'+rich(esc(p.opts[o]))+'</span></label>';});
    return h+'</fieldset>';}
   if(p.t==="num")return '<div class="ms-part" data-k="'+k+'"><label class="ms-numl" for="in-'+k+'">'+label+'</label><p class="ms-numrow"><input class="ms-num" id="in-'+k+'" inputmode="decimal" autocomplete="off" value="'+esc(v||"")+'">'+(p.unit?' <span>'+esc(p.unit)+'</span>':'')+'</p></div>';
-  if(p.t==="word")return '<div class="ms-part" data-k="'+k+'"><label class="ms-numl" for="in-'+k+'">'+label+'</label><p class="ms-numrow"><input class="ms-word" id="in-'+k+'" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+esc(v||"")+'">'+(p.unit?' <span>'+esc(p.unit)+'</span>':'')+'</p><p class="ms-how">Type your answer. Spelling counts.</p></div>';
+  if(p.t==="word")return '<div class="ms-part" data-k="'+k+'"><label class="ms-numl" for="in-'+k+'">'+label+'</label><p class="ms-numrow"><input class="ms-word" id="in-'+k+'" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+esc(v||"")+'">'+(p.unit?' <span>'+esc(p.unit)+'</span>':'')+'</p><p class="ms-how">'+esc(p.how||"Type your answer. Spelling counts.")+'</p></div>';
   if(p.t==="gap"){var text=p.text.split("\n").map(function(line){return '<span class="ms-eqline">'+esc(line).replace("→",p.arrow?'<span class="ms-arrow"><small>'+esc(p.arrow)+'</small>→</span>':"→").replace(/\[(\d)\]/g,function(_,g){
      return '<input class="ms-word gap" data-g="'+g+'" aria-label="Gap '+(+g+1)+'" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+esc(v&&v[g]||"")+'">';})+'</span>';}).join("");
    return '<div class="ms-part" data-k="'+k+'" role="group" aria-label="'+esc(p.q)+'"><p class="ms-q">'+label+'</p><p class="ms-gaptext">'+text+'</p><p class="ms-how">Type each word. Spelling counts.</p></div>';}
@@ -155,8 +158,9 @@ function create(ctx){
   function spell(g,want){g=norm(g);return want.some(function(w){return near(g,w);})?'<p class="ms-why">Check your spelling. You typed “'+esc(g)+'”.</p>':'';}
   if(p.t==="num"){var slip=slipOf(p,v);
    if(full)h+=line("right","✓ Your answer:",esc(v));else h+=line("wrong",isBlank?"✗":"✗ Your answer:",isBlank?"No answer":esc(v))+(slip?'<p class="ms-why">'+esc(slip.why)+'</p>':'')+line("right","✓ Working:",esc(p.work));}
-  if(p.t==="word"){if(full)h+=line("right","✓ Your answer:",esc(v));
-   else h+=line("wrong",isBlank?"✗":"✗ Your answer:",isBlank?"No answer":esc(v))+(isBlank?"":spell(v,p.a))+line("right","✓ Correct:",esc(p.a[0]))+'<p class="ms-why">'+esc(p.why)+'</p>';}
+  if(p.t==="word"){var ws=isBlank?"":wordSlip(p,v),caps=!isBlank&&!ws&&p.cs&&p.a.some(function(a){return a.toLowerCase()===wnorm(p,v).toLowerCase();});
+   if(full)h+=line("right","✓ Your answer:",esc(v));
+   else h+=line("wrong",isBlank?"✗":"✗ Your answer:",isBlank?"No answer":esc(v))+(ws?'<p class="ms-why">'+rich(esc(ws))+'</p>':caps?'<p class="ms-why">Check your capital letters. A symbol starts with one capital letter.</p>':isBlank||p.cs?"":spell(v,p.a))+line("right","✓ Correct:",rich(esc(p.a[0].replace(/([A-Za-z])(\d)/g,"$1_$2").replace(/([A-Za-z])([+-])$/,"$1^$2"))))+'<p class="ms-why">'+rich(esc(p.why))+'</p>';}
   if(p.t==="gap"){var g=(v||[]).map(norm),sw=p.swap||[],pair=sw.map(function(n){return p.a[n];}),used=[],sp="";
    var filled=esc(p.text).replace(/\n/g," ").replace(/\[(\d)\]/g,function(_,n){n=+n;var c=canon(p,g[n]||""),ok=sw.indexOf(n)<0?c===p.a[n]:pair.indexOf(c)>-1&&used.indexOf(c)<0;if(ok&&sw.indexOf(n)>-1)used.push(c);
     if(!ok&&g[n])sp=sp||spell(g[n],sw.indexOf(n)<0?[p.a[n]]:pair);return '<span class="ms-fill '+(ok?"right":"wrong")+'">'+(ok?"✓ ":"✗ ")+esc(g[n]||"blank")+'</span>';});

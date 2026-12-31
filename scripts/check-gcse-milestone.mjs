@@ -13,7 +13,7 @@ async function answer(page,q,right){
   if(p.t==='mcq')await page.check(`${box} input[value="${right?p.a:(p.a+1)%p.opts.length}"]`);
   if(p.t==='multi')for(const v of right?p.a:p.opts.map((_,n)=>n).filter(n=>!p.a.includes(n)).slice(0,p.pick))await page.check(`${box} input[value="${v}"]`);
   if(p.t==='num')await page.fill(`${box} input`,right?String(p.a):Object.keys(p.slips).find(k=>typeof p.slips[k]==='string'));
-  if(p.t==='word')await page.fill(`${box} input`,right?p.a[0]:'chlorophyll');
+  if(p.t==='word')await page.fill(`${box} input`,right?p.a[0]:Object.keys(p.slips||{})[0]||'chlorophyll');
   if(p.t==='gap'){const boxes=page.locator(`${box} input`);for(let g=0;g<p.a.length;g++)await boxes.nth(g).fill(right?p.a[g]:'nitrogen');}
  }
 }
@@ -36,13 +36,14 @@ try{
     const mix=[0,0,0,0];qs.forEach(q=>q.parts.forEach(p=>{assert([1,2,3].includes(p.ao),`${q.id}: assessment objective`);mix[p.ao]+=p.marks||1;}));
     assert(mix[1]>=9&&mix[1]<=13&&mix[2]>=10&&mix[2]<=14&&mix[3]>=5&&mix[3]<=8,`${id} set ${set.id} ${H?'Higher':'Foundation'} mix of marks is ${mix.slice(1).join(' : ')}`);
     for(const q of qs){assert(M.lessons.some(l=>l[0]===q.l),`${q.id}: lesson ${q.l} is listed`);assert(q.tip,`${q.id}: has a next-time line`);
+     if(q.cras)assert(q.cras.length===4&&q.cras.every(n=>[1,2,3].includes(n)),`${q.id}: demand ratings`);
      if(!H)assert.notEqual(q.l,'limitht',`${q.id}: Foundation has no Higher-only lesson`);
      for(const p of q.parts){assert(['recall','practical','calc','graph','apply'].includes(p.skill),`${q.id}: skill`);
       if(p.t==='mcq'||p.t==='multi'){const right=[].concat(p.a);p.opts.forEach((o,n)=>assert(right.includes(n)?!p.fb[n]:p.fb[n],`${q.id}: "${o}" ${right.includes(n)?'is right, so has no reason':'needs a reason'}`));
        const longest=Math.max(...p.opts.map(o=>o.length));if(p.t==='mcq'&&p.opts[p.a].length===longest&&longest>24)assert(p.opts.some((o,n)=>n!==p.a&&o.length>=longest-10),`${q.id}: the right answer does not stand out by length`);}
       if(p.t==='num'){assert(p.work&&Object.keys(p.slips).length,`${q.id}: working and slips`);assert(!(String(p.a) in p.slips),`${q.id}: the answer is not a slip`);}
       if(p.t==='gap'){assert.equal((p.text.match(/\[\d\]/g)||[]).length,p.a.length);assert(p.why,`${q.id}: why`);if(p.link)assert.equal(p.marks,1,`${q.id}: a linked question is one mark`);}
-      if(p.t==='word')assert(p.a.length&&p.why,`${q.id}: accepted answers and a reason`);
+      if(p.t==='word'){assert(p.a.length&&p.why,`${q.id}: accepted answers and a reason`);for(const k of Object.keys(p.slips||{}))assert(!p.a.includes(k),`${q.id}: a slip is not also an answer`);}
      }}
    }
    for(const q of set.q)for(const x of [q,q.f].filter(Boolean)){
@@ -58,6 +59,10 @@ try{
    g._mark(cell,['cellulose','wall']),g._mark(cell,['cellulose','walls']),g._mark(cell,['cellulose','membrane']),g._mark(cell,['celulose','wall']),
    g._mark(inv,'100'),g._mark(inv,'100 units'),g._mark(inv,'200'),g._mark(inv,'1600'),g._mark(ins,'Insoluble'),g._mark(ins,'insolible')];});
  assert.deepEqual(marks,[3,3,2,2, 1,1,0,0, 2,2,1,0, 1,0]);
+ const chem=await page.evaluate(()=>{const g=window.GcseMilestone.create({esc:String,rich:String,say(){},render(){},getTier:()=>'FH'}),q=id=>window.GcseMilestoneData['c2-ionic'].sets[0].q.find(x=>x.id===id).parts;
+  const f=q('a12')[0],ch=q('a4')[0],es=q('a2')[0];
+  return [g._mark(f,'MgCl2'),g._mark(f,'MgCl₂'),g._mark(f,'mgcl2'),g._mark(f,'MgCl'),g._mark(ch,'2+'),g._mark(ch,'+2'),g._mark(ch,'2−'),g._mark(es,'2, 8, 2'),g._mark(es,'2,8,8')];});
+ assert.deepEqual(chem,[1,1,0,0, 1,1,0, 1,0]);
 
  // Time allowed: 75 minutes for 70 marks, to the nearest minute. 30 marks is 32 minutes; extra time is 8.
  await link.click();
@@ -78,6 +83,17 @@ try{
   assert.match(await page.locator('.ms-score').innerText(),/^30 out of 30$/,tier+' all right');
   assert.equal(await page.locator('.ms-lessons .band2').count(),tier==='higher'?4:3);
   assert.equal(await page.locator('.ms-stretch a').count(),3,'a high score is sent to harder work');
+ }
+
+ // Every other Milestone: all right is 30 out of 30, and a set rated for demand starts low and ends high.
+ for(const [id,X] of Object.entries(data)){if(id==='b4-photo')continue;
+  const rated=X.sets[0].q.filter(q=>q.cras),sum=q=>q.cras.reduce((a,b)=>a+b,0);
+  if(rated.length){assert(sum(rated[0])<=5,`${id}: the first question is low demand`);assert(sum(rated[rated.length-1])>=10,`${id}: the last question is high demand`);}
+  await page.evaluate(k=>localStorage.removeItem(k),KEY);await page.goto(base+'/gcse/?tier=higher#milestone-'+id);await page.reload();
+  await page.locator('#ms-go').click();
+  for(const q of X.sets[0].q){await page.locator(`[data-k="${q.id}.0"]`).waitFor();await answer(page,q,true);await page.locator('#msf button[type=submit]').click();}
+  await page.locator('.ms-score').waitFor();assert.match(await page.locator('.ms-score').innerText(),/^30 out of 30$/,id+' all right');
+  for(const href of await page.locator('.ms-stretch a, .ms-lessons a').evaluateAll(a=>a.map(x=>x.getAttribute('href')))){await page.goto(base+'/gcse/?tier=higher'+href);await page.locator('#qf, main h1').first().waitFor();}
  }
 
  // Wrong answers: each gets its own reason; weak lessons lead to Learn, and the links open.
