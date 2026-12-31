@@ -134,7 +134,7 @@ written("virus-cycle", "4.1.5", "apply", 3, "describe", "How a virus makes more 
  "Plan the answer in three stages: in, copy, out.",
  "A virus does not divide. It cannot copy itself without the ribosomes and other parts of a host cell.", "Think of three stages: how it gets in, what the cell makes, and how the new viruses get out.");
 written("later-pregnancy", "3.3.3.pregnancy", "apply", 3, "describe", "Pregnancy later in life",
- "The table shows how many couples in each age group are expecting a baby within a year of trying.\n\nDescribe and explain the trend. Then give one possible advantage of having a baby later in life.",
+ "The table shows how many couples in each age group are expecting a baby within a year of trying.\n\nDescribe and explain the trend. Then state one possible advantage of having a baby later in life.",
  [["The percentage falls as age increases, from 92% to 57%.", ["a trend with two figures from the table"], ["it goes down (without figures)"]],
   ["Fewer follicles remain in the ovaries, or errors in chromosome separation in eggs become more common.", ["fewer eggs are left", "more eggs have the wrong number of chromosomes"], ["she is older", "the body is weaker"]],
   ["Advantage: for example, the parents may have more support, a settled home or finished training.", ["any benefit that fits the parents’ circumstances"], ["they are more mature (without a reason)"]]],
@@ -279,7 +279,7 @@ var physiologyShares = {
  "xp-f170-2-1-1": [2, "one for each reason."],
  "f170-liver-double-supply": [2, "one for each vessel with what it carries."],
  "var2-f170-kidney-failure": [2, "any two of these effects."],
- "lp-f170-dialysis-wait": [2, "any two of these changes, each with its reason."],
+ "lp-f170-dialysis-wait": [2, "any two of these changes."],
  "f170-circulation-transports": [4, "one for each thing transported (three), and one for the other function.", 2]
 };
 [
@@ -437,5 +437,5 @@ var systemsShares = {
 });
 if (byId["micro-aseptic"]) byId["micro-aseptic"].stem = "State TWO reasons aseptic technique is important during a bacterial culture investigation.";
 /* The two effects are asked for separately, so each has its own mark. */
-if (byId["var2-f170-thyroxine-written"]) byId["var2-f170-thyroxine-written"].stem = "A person's thyroid gland makes too little thyroxine. Predict the effect on their metabolic rate, and give one symptom.";
+if (byId["var2-f170-thyroxine-written"]) byId["var2-f170-thyroxine-written"].stem = "A person's thyroid gland makes too little thyroxine. State the effect on their metabolic rate and one symptom.";
 })();
