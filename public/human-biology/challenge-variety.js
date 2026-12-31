@@ -150,10 +150,10 @@ var additions=[
  id:"var-f171-route-sort",unit:"f171",area:1,section:"1.3.1",type:"sort",level:"apply",
  register:"1.3.1-r07",cras:"Complexity: three routes to tell apart, with the same pathogen in two groups.",
  stem:"Sort each example by how the infection is passed on.",
- groups:["Vector","Blood","Mother to baby (perinatal)"],
+ groups:["Vector","Blood","Mother to baby"],
  rows:[["Malaria passed on by a mosquito bite",0],["Lyme disease passed on by a tick bite",0],["HIV passed on by sharing needles",1],["Infection after a transfusion of unscreened donated blood",1],["HIV passed from mother to baby during birth",2],["Toxoplasma crossing the placenta during pregnancy",2]],
  model:"Vector: mosquito, tick. Blood: shared needles, unscreened transfusion. Mother to baby: HIV at birth, Toxoplasma across the placenta.",
- explain:"A vector is another organism that carries the pathogen. Blood routes move infected blood directly into another person. Perinatal routes pass from mother to baby before, during or soon after birth.",
+ explain:"A vector is another organism that carries the pathogen. Blood routes move infected blood directly into another person. The two mother-to-baby examples differ in timing. One occurs during pregnancy and the other during birth. Perinatal refers to the period around birth.",
  misconception:"The same pathogen can have more than one route: HIV appears in two groups.",
  hintCue:"Is another animal involved? Is blood moved between people? Is it passed from mother to baby?"
 },
@@ -207,7 +207,7 @@ var additions=[
  groups:["By eye or on a scan (macroscopic)","With a microscope (microscopic)"],
  rows:[["Plasmodium inside red blood cells on a blood film",1],["A bull's-eye rash on the skin",0],["A liver cyst on an ultrasound scan",0],["Candida cells in a swab sample",1],["White patches inside the mouth",0],["Fluke eggs in a faeces sample",1]],
  model:"Macroscopic: rash, liver cyst on a scan, white patches in the mouth. Microscopic: Plasmodium in blood, Candida cells in a swab, fluke eggs in faeces.",
- explain:"Microscopic findings usually identify the organism itself, so they are stronger evidence of the cause than a visible sign.",
+ explain:"Microscopic describes the scale of the observation. A report can describe what was visible without establishing the cause of the person’s symptoms.",
  misconception:"A scan shows large structures inside the body; it does not need a microscope, so a cyst on a scan is macroscopic.",
  hintCue:"Is the finding big enough to see without magnification?"
 },
