@@ -17,14 +17,14 @@ A local Chromium audit resolved the Revise destination for every registered Lear
 
 ### Integration checkpoint on main `63ffb82b`
 
-The coordinator tested all 19 pending batches together. All 219 lesson routes opened 10–20 questions. The last production audit found 204 in range. Keep the production figure until the individual releases are verified. The bank and register checks passed in the combined tree. On branches affecting the same summary, recount from the merged unit rows.
+The coordinator tested all 20 pending batches together. All 219 lesson routes opened 10–20 questions. The last production audit found 204 in range. Keep the production figure until the individual releases are verified. The bank and register checks passed in the combined tree. On branches affecting the same summary, recount from the merged unit rows.
 
 | Owner | Pending integration | What students gain |
 | --- | --- | --- |
 | F170 and coordinator | #1884, #1886 | Four lessons open full section sets. Liver circulation and valve function gain independent written application. |
 | F171 and coordinator | #1888, #1890, #1892 | More independent questions on clinical measurements, confidentiality, fracture care and disease mechanisms. |
 | F172 | #1896, #1901 | Two-trait crosses, risk and genetic mapping have focused sets. Students interpret probabilities and distinguish a linked marker from a cause. |
-| F173 | #1878, #1882, #1893, #1898, #1904 | Chromatography, measurement errors, graticule calibration, red-cell counts and specimen mounts have focused practice. Biological variability reuses three selections and adds eight questions on reference populations, sampling and interpretation. |
+| F173 | #1878, #1882, #1893, #1898, #1904, #1905 | Chromatography, measurement errors, graticule calibration, red-cell counts and specimen mounts have focused practice. Biological variability reuses three selections and adds eight questions on reference populations, sampling and interpretation. Cytology adds eight questions, reuses two and covers the explicit disposal requirement as a fourth ledger row. |
 | F174 | #1895, #1897, #1902, #1903 | Named deficiencies gain causal explanations. Processing, food labels, growth-chart readings and molecular structures each have a ten-question set. The nutrient excess session has eleven questions across four requirement rows. |
 | F175 | #1879, #1900 | Booking, pre-eclampsia and treatment outcomes have separate sets. Students choose investigations or denominators for a stated purpose. |
 | Coordinator | #1883 | Verify each release, preserve old session IDs and update this checkpoint. |
@@ -32,11 +32,11 @@ The coordinator tested all 19 pending batches together. All 219 lesson routes op
 **Remaining work in priority order**
 
 1. **F174 content owner.** Verify the released growth-chart and molecular-drawing routes after #1902. Each has nine new questions and one reused question. Verify the nutrient excess route after #1903. It includes an independent energy-balance calculation and explanations of coronary oxygen supply and insulin compensation.
-2. **F173 and F172 content owners.** Verify the F173 reference values release (#1904). Check specimen preparation (2.2.1) and laboratory disciplines (1.1.2), then F172 incomplete dominance (2.1.1.incomplete) and DNA fundamentals (1.1). The remaining four lessons open area-wide queues. The F173 area 2 pool includes questions on choosing wet or dry mounts, staining for contrast and recognising exfoliative cytology. Check fixation, intervention sampling and interpretation of abnormal cells against the full pool before authoring more.
-3. **Examined-unit owners.** Inspect the seven remaining F170/F171 routes without an exact lesson-source tag against their statement rows. Actual sampled queues already contained relevant microbiota, organ coordination, diagnostic, CNS, disease, prevention and research-design questions. Add content only where the specific teaching or independent response is missing.
+2. **F170 content owner and coordinator.** Prioritise 2.2.2 (oxygen delivery). A clean opening queue included the three linked opening items but also gut-order, chart-axis and lymph questions. Inspect the shared progression selection against #1884 before changing it. Reuse `rx-os-exercise`, `rx-ex-stroke`, `rx-ex-redistribute`, `phys-homeostasis-cross-v2` and `phys-homeostasis-cross-v3` where demand and family rotation fit. Check the entire queue for relevance and retain the existing saved route.
+3. **F173 and F172 content owners.** Verify #1904 and #1905 after release. Next check laboratory disciplines (1.1.2), then incomplete dominance (2.1.1.incomplete) and DNA fundamentals (1.1). All three currently open area-wide queues. **Examined-unit owners:** the other six F170/F171 routes without exact tags do select relevant material. For example, F170 4.2 includes `rx-mb-cdiff`, and F171 5.2 includes `f171-hearing-study-design`. Check statement and response-format coverage before adding items.
 4. **F175 and coordinator.** Check the remaining antenatal complication rows against the area pool, including ectopic pregnancy and glucose evidence. Record the limits of any fictional eligibility rule separately from current local eligibility.
 
-Eleven routes lack an exact lesson-source or catch-up tag after integration. This is a search aid. Question counts, matching tags and the number of distinct assessed objectives are separate measures. Continue to record distinct objectives and question IDs in the unit ledgers.
+Ten routes lack an exact lesson-source or catch-up tag after integration. This is a search aid. Question counts, matching tags and the number of distinct assessed objectives are separate measures. Continue to record distinct objectives and question IDs in the unit ledgers.
 
 **Assessment materials.** The internal copies of F170 January and June 2026 and F171 June 2026 question papers, mark schemes and examiners’ reports were still readable. Both units’ samples, annotated guides and practice papers were also readable. A limited wording check found no ten-word verbatim run in the scanned single-line double-quoted JavaScript strings against the live papers and schemes. That check does not cover diagrams, dataset similarity or close paraphrase. See the [assessment evidence record](HUMAN_BIOLOGY_EXAM_EVIDENCE.md) for calibration.
 
