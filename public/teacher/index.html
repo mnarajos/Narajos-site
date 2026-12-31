@@ -156,7 +156,9 @@ dialog textarea{width:100%;height:260px;font:14px/1.4 ui-monospace,Menlo,Consola
 .bigans .parts{margin:0;padding-left:1.3em}.bigans .parts li{margin:.35em 0;padding-left:.2em}.bigans .parts li.wait{visibility:hidden}
 .tag.how{font-size:clamp(.95rem,1.7vw,1.5rem);color:inherit;text-transform:none;letter-spacing:0}
 .bigans .anyof{display:block;font-size:.6em;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.eqn{white-space:nowrap}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.2;margin:0 .12em}.frac span:first-child{border-bottom:.07em solid currentColor;padding:0 .25em .05em}.frac span:last-child{padding:.05em .25em 0}
+.eqn{white-space:nowrap}
+/* on a phone a long equation in words wraps inside the fraction instead of running off the screen */
+@media (max-width:600px){.eqn{white-space:normal}}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.2;margin:0 .12em}.frac span:first-child{border-bottom:.07em solid currentColor;padding:0 .25em .05em}.frac span:last-child{padding:.05em .25em 0}
 .bigans .why{display:block;font-size:.62em;color:var(--muted);margin-top:1vh}
 .clock{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:clamp(1.4rem,3vw,2.6rem);font-weight:700}
 .count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-family:var(--display);font-size:30vh;font-weight:700;color:var(--brand);background:color-mix(in srgb,var(--paper) 88%,transparent);z-index:30}
@@ -3831,7 +3833,7 @@ function answerInBooks(){
 function feedbackStart(){ R.i=0; R.phase="fb"; boardQuestion(); }
 function boardQuestion(){
   const q=R.list[R.i]; const dn=S.mode==="donow";
-  $("#where").textContent=`${dn?"Do Now answers":"MWB quiz"} · Question ${R.i+1} of ${R.list.length}${q.isFollow?" · ask again":""}`;
+  $("#where").textContent=`${dn?"Do Now answers":S.step?"Step by step":"MWB quiz"} · Question ${R.i+1} of ${R.list.length}${q.isFollow?" · ask again":""}`;
   $("#sbody").innerHTML=(isNeed(q)&&!q.isFollow?aimTag:"")+qHTML(q)+`<div class="tag how">${dn&&!q.isFollow?"Copy your answer onto your whiteboard. Keep it hidden.":(howFor(q)||"Write your answer on your whiteboard.")+" Keep it hidden."}</div>`;
   if(dn&&!q.isFollow){ clearTimer(); ctrls(["|",{t:"3, 2, 1, show me",solid:true,f:showMe}]); }
   else { R.phase="q"; if(S.timed){startTimer(Math.ceil(secsOf(q,true)/5)*5,()=>showMe());}else clearTimer();

@@ -163,6 +163,12 @@ try{
  assert.equal(await tip.textContent(),'Show answers');assert.equal(await ph.locator('#showans').getAttribute('aria-pressed'),'false');
  const box=await tip.boundingBox();assert(box.x>=0&&box.x+box.width<=390);
  await ph.tap('#showans');await ph.waitForFunction(()=>document.querySelector('#showans').getAttribute('aria-pressed')==='true');
+ // On a phone, an equation written in words stays on the screen, and the board is headed with the activity.
+ await ph.goto(base+'/teacher/');await ph.getByRole('button',{name:'Year 11',exact:true}).click();
+ await ph.getByRole('button',{name:'Step by step',exact:true}).click();await ph.selectOption('#lesson','fs-calc');
+ await ph.evaluate(()=>{sugg=sugg.filter(q=>q.q.startsWith('Efficiency'));render();});await ph.click('#start');
+ assert.match(await ph.locator('#where').textContent(),/^Step by step · Question 1 of 1$/);
+ assert(await ph.evaluate(()=>[...document.querySelectorAll('#sbody .frac')].every(e=>e.getBoundingClientRect().right<=innerWidth)));
  await phone.close();
  await page.hover('#copyms');assert.equal(await page.locator('#tip').textContent(),'Copy mark scheme');
  const shared=await browser.newContext({viewport:{width:1280,height:800}}),desk=await shared.newPage();desk.on('pageerror',e=>errors.push(e.message));
