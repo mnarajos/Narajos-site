@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 182" width="340" height="182" role="img" aria-labelledby="title desc">
+  <title id="title">Sample chromatogram</title>
+  <desc id="desc">Two signal peaks centred at two and four minutes. The second is taller.</desc>
+  <rect width="340" height="182" fill="white"/>
+  <g font-family="Arial, sans-serif" font-size="14" fill="#172b34">
+    <text x="14" y="21">Detector signal (arbitrary units)</text>
+    <path d="M32 32V132H312 M32 132v5 M86 132v5 M140 132v5 M194 132v5 M248 132v5 M302 132v5" fill="none" stroke="#465962" stroke-width="1.5"/>
+    <path d="M32 127H121 C132 127 133 85 140 85 S149 127 160 127 H225 C238 127 241 42 248 42 S259 127 272 127 H304" fill="none" stroke="#165675" stroke-width="3"/>
+    <g text-anchor="middle"><text x="32" y="152">0</text><text x="86" y="152">1</text><text x="140" y="152">2</text><text x="194" y="152">3</text><text x="248" y="152">4</text><text x="302" y="152">5</text><text x="167" y="173">Time after injection (minutes)</text></g>
+  </g>
+</svg>
