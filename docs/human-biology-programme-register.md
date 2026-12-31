@@ -53,7 +53,7 @@ The coordinator tested the pending changes together. All 219 lesson routes opene
 
 | Unit and lessons | PR | Retained + new questions per lesson | What students practise independently |
 | --- | --- | --- | --- |
-| F172 population data; acquired mutations; evolution | #1896, #1929, #1930 | 1+9; 3+7; 1+9 | Compare denominators and sampling, explain expression in a new glucose-transport context, evaluate evidence of selection. |
+| F172 population data; acquired mutations; evolution | #1896, #1929, #1930 | 1+9; 3+7; 1+9 | Compare denominators and sampling, explain expression in a new glucose-transport context, evaluate evidence of selection. Evolution (#1930) verified on production at 320 and 1280 pixels after merge at `653a4733`: the Revise link opened ten distinct lesson questions including allele frequency, and the set reopened after reload. |
 | F173 colorimetry; biosensors; reagent strips | #1893 | 4+6; 1+9; 3+7 | Select calibration and quality controls, interpret thresholds and read two labelled pad scales. |
 | F173 blotting; electrophoresis | #1926 | 1+9 each | Select a method and interpret separation, migration or detection. The four-lane gel is familiar from Learn; unseen-gel transfer remains open. |
 | F173 titration | #1928 | 2+8 | Interpret delivered volume, concentration and endpoint evidence. |
