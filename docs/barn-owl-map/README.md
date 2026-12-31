@@ -1,6 +1,6 @@
 # Barn owls: the map as the game (plan and prototype)
 
-Status: **proposal and prototype**. Nothing in this folder is on the website, and merging it approves nothing. The only agreed parts are the owner decisions in section 3, which carry their date. Written by Claude on 31 December 2026 for the owner and for a second review by Codex. That review is done (issue #1907); section 12 has each finding and Claude's answer. Section 13 is Claude's own play test of the same day, the research on game design it drew on, and what changed in the prototype and on the live page because of it. Section 14 is the owner's feedback that afternoon on the graph and the symbols, what changed, and a proposal, not built, for a choice that makes no difference to the owls. Section 15 is the owner's nine comments on the prototype later that afternoon, what changed because of them, the three choices of section 14.6 now decided, and a proposal, not built, for putting what people want the land for into the game.
+Status: **proposal and prototype**. Nothing in this folder is on the website, and merging it approves nothing. The only agreed parts are the owner decisions in section 3, which carry their date. Written by Claude on 31 December 2026 for the owner and for a second review by Codex. That review is done (issue #1907); section 12 has each finding and Claude's answer. Section 13 is Claude's own play test of the same day, the research on game design it drew on, and what changed in the prototype and on the live page because of it. Section 14 is the owner's feedback that afternoon on the graph and the symbols, what changed, and a proposal, not built, for a choice that makes no difference to the owls. Section 15 is the owner's nine comments on the prototype later that afternoon, what changed because of them, the three choices of section 14.6 now decided, and a proposal, not built, for putting what people want the land for into the game. Section 16 is the agreed words for the parts of the game.
 
 ## 1. What is in this folder
 
@@ -595,7 +595,7 @@ Between A and C, the pieces that can help if done well would each make a round w
 
 ### 15.8 Choices for the owner
 
-Put to the owner on 31 December 2026. Each has Claude's lean first.
+Put to the owner on 31 December 2026. Each has Claude's lean first. **Decided at 17:01 the same day: "Go with your leans."** So the first option of each stands: the screen to read first, "still 2 pairs", "too far" after the first run, the owner's opening text, and one new round on what people want the land for, to be prototyped off the site.
 
 - **Reading before the map.** A: a short screen to read, with Begin, then the map (built). B: one screen, with the opening text cut to one sentence.
 - **Round 1's goal.** A: "Goal: still 2 pairs after 10 years" (built). B: start with one pair and one empty barn, with a goal of two pairs.
@@ -614,3 +614,22 @@ Put to the owner on 31 December 2026. Each has Claude's lean first.
 - The student test script (a separate document, not in this repository) now says that nothing marks the far squares before the first run, and asks what the hatching means when it appears.
 
 The check scripts are not in the repository. Still not checked by anyone: students, a physical phone, a screen reader, Firefox and Safari.
+
+## 16. Words for the parts of the game (owner decision, 31 December 2026)
+
+The owner asked: "Round vs level vs stage? Do we need consensus nomenclature". Claude had used the three loosely. Claude proposed one meaning for each word, with three options for "level", and the owner replied "Go with your leans." So, from 31 December 2026:
+
+| Word | Means | Example |
+| --- | --- | --- |
+| Story | One species in one place. | Barn owls of Hugglescote; red squirrels next. |
+| Level | A set of rounds at one difficulty, with the lesson that explains them. | Level 1, what limits a population: the rounds on food, homes, what people want the land for, and the road. Level 2, chance. |
+| Round | One part of the game: one new idea, one goal, one verdict. | Round 1: food. |
+| Run | One press of "Run 10 years". | "20 runs". |
+| Year | One step of the model. | Year 3. |
+| Step | One predict, run, explain item in a level's lesson. | "Step 2 of 5". |
+| Stage | Not used for any part of the game. The site has Key Stages, and later stories will teach the stages of succession. | |
+
+- A red squirrel game is a new story with its own levels, not "Level 4".
+- In planning notes the parts of the plan are "phases". Older sections of this plan and of `docs/barn-owl-simulation.md` keep the words they were written with.
+- **Nothing on the live page changes yet.** Its switch reads "Play", "Level 1", "Level 2", where Play holds three rounds and each level is a lesson of five steps. At the rebuild (section 10, step 5) each level would hold its own rounds and its own lesson, called "Why it works".
+- The options not chosen: drop "level" from the screen and have one ladder of rounds; or leave the page as it is and only write the definitions down. One cost of the choice made: "Level 3" also names a course on the site, Level 3 Human Biology.
