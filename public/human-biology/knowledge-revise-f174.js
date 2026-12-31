@@ -11,8 +11,8 @@
   const K = window.KeystoneHumanKnowledge;
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
-    id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
     ...(id === "a3-salt-limit" ? {catchup: "3.3.3.saltwater"} : {}),
+    id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
