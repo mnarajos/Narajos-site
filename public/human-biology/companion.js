@@ -520,6 +520,7 @@ function practiceScope(unit,id){
  return point&&window.KeystoneHumanProgressions?.get(point)?point:null;
 }
 function topicPracticeScope(unit,id){
+ if(lessonFor(unit,id)?.reviseWith)return "lesson-"+id+"-revise";
  // Lessons marked practice:false use their own authored Revise set when one exists (catchup = lesson id, non-stretch).
  // These lessons' earlier mapped scopes did not open a Revise set, so they use their own lesson set.
  const ownRevise={"f171/1.3.1.bacteria":1,"f171/1.3.1.protozoa":1,"f171/1.3.1.worms":1};
