@@ -19,7 +19,7 @@
           "In an exam, naming the factor is only the start. Say what the factor does in the body, then how this causes the disorder."], null,
           { caption: "From factor to disorder", head: ["Factor and disorder", "How the factor leads to the disorder"], rows: [
             ["Smoking and COPD", "Smoke irritates and inflames the airways. It damages the cilia, so mucus builds up, and it damages the walls of the alveoli."],
-            ["Obesity and hypertension", "The heart has to pump blood to more body tissue, so the pressure in the arteries rises."],
+            ["Obesity and hypertension", "The heart may pump more blood each minute to supply extra tissue. If blood vessels do not widen enough to carry that extra flow, arterial pressure can rise."],
             ["Air pollution and asthma", "Polluted air irritates and inflames the airways, so they become narrower."],
             ["Inherited alleles and cystic fibrosis", "Two disease-causing alleles disrupt salt and water movement across cells lining the airways. The mucus becomes thick and difficult to clear."],
             ["Autoimmunity and rheumatoid arthritis", "The immune system attacks the joints, so they become inflamed."]] }],
