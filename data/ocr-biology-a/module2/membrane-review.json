@@ -353,12 +353,18 @@
         "Controls what enters and leaves the cell",
         "Makes proteins for the cell",
         "Releases energy by respiration",
-        "Contains the genetic material"
+        "Contains the cell’s genetic material"
       ],
       "a": 0,
       "why": "The cell membrane controls the movement of substances into and out of the cell.",
       "hintPrompt": "Think about a boundary that lets some substances cross more easily than others. How could that help a cell maintain different conditions inside and outside?",
-      "nomnem": true
+      "nomnem": true,
+      "fb": [
+        null,
+        "Ribosomes assemble polypeptides; protein synthesis is not control of exchange across the cell boundary.",
+        "Respiration releases energy from respiratory substrates; this is not control of exchange across the cell boundary.",
+        "Genetic material carries inherited information; storing it is not control of exchange across the cell boundary."
+      ]
     },
     {
       "t": "tap",
