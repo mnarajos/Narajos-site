@@ -50,6 +50,7 @@
     },
     "f171/1.2.1": {
       reviseWith: "1.2.1.airways",
+      reviseQuestions: ["f171-photo-emphysema-drawing"],
       revision: 1,
       goal: "Explain how a change in airway or alveolar structure affects a different part of breathing.",
       activate: ["How do ventilation and gas exchange differ?", "Ventilation moves air into and out of the lungs. Gas exchange moves oxygen and carbon dioxide across the surfaces of the alveoli."],
