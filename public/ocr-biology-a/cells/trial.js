@@ -60,14 +60,15 @@
     unmount = () => {};
     lesson.replaceChildren();
     window.ALevelExamSkillsConfig.storageKey = `narajos.ocr-a.biology.cells.${route}.v1`;
-    document.querySelectorAll('[data-route]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.route===route)));
+    document.querySelector('[data-exam-traps]')?.addEventListener('click',()=>window.ALevelExamTrapPanel.open());
+  document.querySelectorAll('[data-route]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.route===route)));
     if (route === 'challenge' && challengePilot) {
       const params = new URLSearchParams(location.hash.split('?')[1] || '');
       unmount = challengePilot.mount(lesson, {route:'challenge', task:params.get('task')});
       // The three course route controls above already show the active route.
       lesson.querySelector('.osm-routes')?.remove();
     } else {
-      window.ALevelExamSkills.mountCourseLesson(lesson, family, {revise:route==='revise'});
+      window.OcrLessonChecks.page(lesson, notes);
     }
   }
   document.querySelectorAll('[data-route]').forEach(button=>button.addEventListener('click',()=>mount(button.dataset.route)));

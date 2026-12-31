@@ -3032,6 +3032,12 @@
       "aqa": "22dd562b3c49cd32d76bd6b8cc2e5abcfb72ce95886a78fd04df14d75e7cf1e1",
       "ocr": "6ea2c538568bce147312874462e1b6f74be2af36a52017531ea156730110d0a1",
       "reason": "The shared OCR Revise bank changed: question feedback was added or clarified (#1885). The AQA science is unchanged."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "f8804f8351464137e833fd095a1ec6cfca62aee7c4e589d716fa0a014376fde0",
+      "ocr": "92fac61aa8dc14e436e48d2ae56ced155546d89f64b005919e3b2cc9cf51f76b",
+      "reason": "OCR Learn now shows question cards in place of the step-by-step lesson. The AQA A-level lessons are being brought to the same standard in a separate change."
     }
   ]
 }

@@ -7,20 +7,14 @@ try{
  for(const width of [390,1280]){
   const page=await browser.newPage({viewport:{width,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'/ocr-biology-a/module2/diffusion/');
-  await page.waitForSelector('#lesson .al-key');
+  await page.waitForSelector('#lesson .ocr-check');
   assert.match(await page.locator('main').innerText(),/In development/);
   assert.equal(await page.getAttribute('meta[name="robots"]','content'),'noindex, nofollow');
   await page.evaluate(()=>localStorage.setItem('keystone.alevel.exam-skills.v1','{"sentinel":true}'));
-  await page.getByRole('button',{name:'Start step by step'}).click();
-  const family=await page.evaluate(()=>window.OcrCellCopy.family);let visuals=0,photos=0;
-  for(let i=0;i<family.model.length;i++){
-   assert.doesNotMatch(await page.locator('main').innerText(),/\b(?:RP4|AQA)\b/);
-   const q=family.checks[i];await page.locator(`.al-step-check input[value="${q.answer}"]`).check();
-   await page.locator('.al-step-check button[type="submit"]').click();
-   visuals+=await page.locator('.al-model-visual svg').count();photos+=await page.locator('.al-model-visual img').count();
-   if(i+1<family.model.length)await page.getByRole('button',{name:'Next step',exact:true}).click();
-  }
-  assert(visuals>0,'Copied membrane figures should render');
+  await page.locator('#lesson .ocr-check').first().waitFor();
+  const cards=await page.locator('#lesson .ocr-check').count();assert(cards>=4,'Question cards should render');
+  assert(await page.locator('#lesson svg').count()>0,'Copied membrane figures should render');
+  assert.doesNotMatch(await page.locator('main').innerText(),/\b(?:RP4|AQA)\b/);
   await page.getByRole('button',{name:'Challenge',exact:true}).click();
   await page.waitForSelector('#lesson .osm-task');assert.match(await page.locator('#lesson').innerText(),/diffus/i);
   await page.goto(base+'/ocr-biology-a/module2/diffusion/');await page.getByRole('button',{name:/^Revise/}).click();
@@ -28,9 +22,8 @@ try{
   assert.match(await page.locator('.ocr-prototype-head').innerText(),/Diffusion.*In development/);assert.equal(await page.locator('#ocr-back').getAttribute('href'),'/ocr-biology-a/module2/diffusion/');
   assert.doesNotMatch(await page.locator('body').innerText(),/\b(?:RP4|AQA)\b/);
   assert.equal(await page.evaluate(()=>localStorage.getItem('keystone.alevel.exam-skills.v1')),'{"sentinel":true}');
-  assert(await page.evaluate(()=>localStorage.getItem('narajos.ocr-a.biology.module2.diffusion.learn.v1')),'Diffusion Learn progress should have its own lesson-specific key');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.deepEqual(errors,[]);
-  console.log(`OCR diffusion working copy at ${width}px: ${family.model.length} steps, figures and Challenge entry passed.`);
+  console.log(`OCR diffusion working copy at ${width}px: ${cards} question cards, figures and Challenge entry passed.`);
   await page.close();
  }
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
