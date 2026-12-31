@@ -7,6 +7,27 @@ var kit=window.KeystoneRevisePointKit;
 if(!kit)return;
 var s=kit.s,n=kit.n,match=kit.match,order=kit.order,sort=kit.sort,w=kit.w;
 kit.add([
+/* 5.2: interpreting groups selected by outcome or exposure. */
+w("f171-controls-source","5.2","apply","A district register lists everyone newly diagnosed with a rare joint disorder. Researchers want to compare their past work with that of controls. Explain whom they should recruit as controls.",
+ [["Recruit people without the disorder from the population that supplied the cases.",["District residents who would have been included in the register if diagnosed."],["Healthy people from anywhere."]],
+  ["Select controls independently of the work they did so their past jobs can be compared fairly with those of cases.",["Include people with and without the exposure among the eligible controls."],["Choose only people who never did the suspected job."]]],
+ "Recruit district residents without this disorder who would have appeared on the same register if diagnosed. Choose them without using their jobs as a selection rule. Then compare job histories in cases and controls.",
+ "People enter the comparison according to whether they have the disorder. Their work history is what the study will compare.",
+ "Choosing only unexposed controls would build an exposure difference into the comparison.","Who could have become a case on this register?"),
+w("f171-recall-history","5.2","apply","People with persistent headaches describe past solvent use in a long interview. Controls without headaches tick one box about solvent use. Explain how this could affect the apparent link.",
+ [["The interview may uncover exposures that a single tick box misses.",["Cases have more opportunities to report solvent use."],["The methods differ."]],
+  ["Solvent use could appear more common among cases even if actual use was similar.",["Differences in measurement could exaggerate the association."],["Solvents cause headaches."]]],
+ "The interviewer can prompt cases to remember past solvent use. The single box might miss comparable exposures among controls. This could make solvent use appear more strongly linked to headaches than it really is.",
+ "Connect the difference in questioning to the direction of the possible error.","An association can arise partly from how information was collected.","Which group has more opportunities to recall an exposure?"),
+n("f171-cohort-risk-gap","5.2","apply","Everyone began with normal hearing and completed four years of follow-up. Hearing loss developed in 9 of 60 people in group A and 12 of 120 in group B. Calculate how many percentage points higher the risk was in group A.",5,"percentage points",
+ "Group A: 9 ÷ 60 × 100 = 15%. Group B: 12 ÷ 120 × 100 = 10%. The difference is 5 percentage points.",
+ [[3,"You may have compared counts of new cases. The two groups started at different sizes."],[50,"This is the relative percentage increase. The question asks for a difference in percentage points."]],
+ "Compare risks over the same period using each group’s starting number at risk.","Find the percentage in each group before comparing them."),
+w("f171-cohort-missing","5.2","apply","A study follows runners and walkers for a year. More runners stop replying after a knee injury. Only people who reply are counted in the final comparison. Explain how this could affect the estimated risk for runners.",
+ [["Some injured runners are missing from the final responses.",["Injury affects who continues to report."],["There are fewer replies."]],
+  ["The runners who reply may look less prone to injury than the starting group.",["The study could underestimate injury risk in runners."],["Running prevents injury."]]],
+ "Injured runners are more likely to stop replying. The remaining runners can therefore have a lower proportion with injuries than the original group. The study could underestimate risk among runners.",
+ "The reason people leave matters when it is linked to the outcome.","A larger starting group does not remove this source of error.","How might those who still reply differ from those who left?"),
 /* ---------- 1.2.1 MS, arthritis, melanoma and rickets ---------- */
 sort("f171-tissue-causes","1.2.1.tissues","core","Does the immune system attack the body in this disease?",["Yes","No"],
  [["Multiple sclerosis",0],["Rheumatoid arthritis",0],["Melanoma",1],["Rickets",1]],

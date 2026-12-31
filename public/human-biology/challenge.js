@@ -228,8 +228,10 @@ function filter(unit,scope){
  const lesson=challengeLessonId(scope);
  if(lesson)list=list.filter(q=>q.level==="stretch"&&(q.catchup||q.section)===lesson);
  else if(reviseLessonId(scope)){
-  const id=reviseLessonId(scope),shared=window.KeystoneHumanLessons?.[unit+"/"+id]?.reviseWith;
-  list=list.filter(q=>q.level!=="stretch"&&(q.catchup===id||(shared&&q.catchup===shared)));
+  const id=reviseLessonId(scope),teaching=window.KeystoneHumanLessons?.[unit+"/"+id];
+  const extra=teaching?.reviseQuestions||[];
+  list=list.filter(q=>q.level!=="stretch"&&(q.catchup===id||
+   (teaching?.reviseWith&&q.catchup===teaching.reviseWith)||extra.includes(q.id)||extra.includes(q.family)));
  }
  else if(learning)list=list.filter(q=>q.area===Number(learning[1].slice(1))&&(learning[2]==="challenge"?q.level==="stretch":q.level!=="stretch"));
  else if(/^a[1-5]$/.test(scope))list=list.filter(function(q){return q.area===Number(scope.slice(1));});
