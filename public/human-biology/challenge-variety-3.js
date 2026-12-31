@@ -134,14 +134,14 @@ var additions=[
  hintCue:"Which feature belongs to only one system?"
 },
 {
- id:"var3-f170-skin-blood-flow",unit:"f170",area:2,section:"2.2.2",type:"written",level:"apply",
- register:"2.2.2-r02",cras:"Abstractness: apply circulation to temperature control.",
- stem:"Describe how the circulatory system helps the body lose heat when it is too hot.",
- markPoints:["Blood vessels near the skin surface widen.","More blood flows near the skin surface.","More heat is transferred to the surroundings."],
- model:"Blood vessels near the skin widen, so more blood flows near the surface and more heat is transferred to the surroundings.",
- explain:"The circulatory system carries heat around the body, so changing the flow of blood to the skin changes how much heat is lost.",
- misconception:"Blood vessels do not move closer to the surface; they widen so more blood flows through them.",
- hintCue:"Think about how much blood flows through the skin when you are hot."
+ id:"var3-f170-skin-blood-flow",unit:"f170",area:2,section:"2.2.2",catchup:"3.1.2.temperature",type:"written",level:"apply",
+ register:"2.2.2-r02",cras:"Apply the link between circulation and heat transfer in a recovery period.",
+ stem:"After a run, Sam rests in air cooler than his skin. His core temperature is still raised. Explain how a change in the blood vessels supplying his skin can help him lose heat.",
+ markPoints:["Arterioles supplying the skin widen.","More warm blood flows through vessels near the skin surface.","Heat transfers from the skin to the cooler surroundings."],
+ model:"The arterioles supplying Sam’s skin widen. More warm blood reaches the skin, carrying heat from his core. Heat can then pass from his skin to the cooler air.",
+ explain:"Follow the heat from the core to the skin in the blood, then from the skin to the surroundings.",
+ misconception:"The vessels stay in place. Widening the arterioles increases blood flow through the skin.",
+ hintCue:"How could more heat from Sam’s core reach the skin?"
 },
 {
  id:"var3-f170-gut-order",unit:"f170",area:2,section:"2.2.2",type:"order",level:"core",
