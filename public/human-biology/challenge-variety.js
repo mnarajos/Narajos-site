@@ -235,14 +235,25 @@ var additions=[
  hintCue:"Which finding did the doctor detect, rather than the patient describe?"
 },
 {
- id:"var-f171-hydatid-scan",unit:"f171",area:1,section:"1.3.2",type:"written",level:"stretch",
- register:"1.3.2-r11",cras:"Abstractness and Complexity: interpret a scan for a patient with no symptoms and link it to exposure.",
- stem:"An ultrasound scan shows a fluid-filled cyst in the liver of a sheep farmer who feels well. Explain how this supports hydatid disease, and what limits the conclusion.",
- markPoints:["The cyst is a sign seen on a scan and matches the cysts formed by tapeworm larvae.","Working with sheep and farm dogs increases exposure to tapeworm eggs.","Feeling well does not rule it out, because cysts grow slowly and may cause no symptoms for years.","Other types of cyst look similar, so a blood test or further imaging is needed to confirm."],
- model:"The scan shows a cyst, which fits hydatid disease, and farm work with sheep and dogs increases exposure to tapeworm eggs. Feeling well does not rule it out because cysts grow slowly. Other cysts look similar, so further tests such as a blood test are needed.",
- explain:"Strong answers weigh the evidence for the disease against what the evidence cannot show.",
- misconception:"No symptoms does not mean no disease.",
- hintCue:"Give one point for the conclusion, then one point against it."
+ id:"var-f171-hydatid-scan",unit:"f171",area:1,section:"1.3.2",type:"written",level:"apply",
+ register:"1.3.2-r11",tariff:4,listGroup:"sentences",listTitle:"Interpreting a liver scan",tariffNote:"One mark for each relevant point.",
+ stem:"A sheep farmer feels well. An ultrasound scan shows a fluid-filled liver cyst. Explain why hydatid disease is possible and why neither the scan nor the person’s occupation confirms it.",
+ markPoints:["A liver cyst is an observable sign compatible with hydatid disease.","The job title alone does not establish this person’s exposure history.","A cyst may be present for years without symptoms.","Other conditions can also cause liver cysts."],
+ model:"A liver cyst can occur in hydatid disease, and the person may feel well while it grows. Other causes can produce a similar scan finding. Knowing the patient works on a farm does not tell us their individual exposure history.",
+ explain:"Interpret the scan, the absence of symptoms and the occupational history separately before combining them.",
+ misconception:"A job title is background information. It cannot establish the cause of a lesion.",
+ hintCue:"What did the scan actually show?"
+},
+{
+ id:"f171-toxo-evidence",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.protozoa",type:"written",level:"apply",
+ register:"1.3.2-r09",tariff:3,listGroup:"sentences",listTitle:"Separating signs from reported symptoms",tariffNote:"One mark for each classification and one for qualifying the conclusion.",
+ stem:"A clinician notes enlarged lymph nodes. The patient describes tiredness. Explain how the clinician should classify these findings and why they are insufficient to confirm toxoplasmosis.",
+ markPoints:["Enlarged lymph nodes are a sign observed on examination.","Tiredness is a symptom experienced and reported by the patient.","Both findings can occur in other conditions, so they do not establish the cause."],
+ markNotes:[{accept:["The clinician can detect the enlarged nodes on examination."],notEnough:["Both findings are signs because they appear in the notes."]},{accept:["Only the patient can report how tired they feel."],notEnough:["The clinician wrote it down, so it is a sign."]},{accept:["Another illness could produce the same pair of findings."],notEnough:["It cannot be toxoplasmosis. The evidence leaves that possibility open."]}],
+ model:"The enlarged nodes are a sign the clinician observed. Tiredness is a symptom the patient reported. Both can occur in toxoplasmosis and in other illnesses, so this combination cannot confirm the diagnosis.",
+ explain:"Classifying a finding explains how the evidence was obtained. Diagnosis also depends on how well it distinguishes between possible causes.",
+ misconception:"A finding that fits a condition may fit several others.",
+ hintCue:"Who could observe each finding?"
 },
 
 /* ---------- F171 5.3 Confidentiality and data sharing ---------- */
