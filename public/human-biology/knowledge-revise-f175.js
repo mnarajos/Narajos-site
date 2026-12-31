@@ -15,6 +15,7 @@
     ...(id === "a2-pe" ? {catchup: "2.4"} : {}),
     ...(id === "a4-clomiphene" ? {catchup: "4.1.treatments"} : {}),
     ...(source.startsWith("f175/3.2.images#") ? {catchup: "3.2.images"} : {}),
+    ...(source.startsWith("f175/3.3.preconception#") ? {catchup: "3.3.preconception"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -555,6 +556,47 @@
     "Why can some other medicines make the contraceptive pill less effective?",
     [["They lower the level of its hormones", ""], ["They make condoms split more easily", "The pill does not involve condoms."], ["They increase the number of eggs", "The issue is the hormone level from the pill."], ["They block the oviducts", "Medicines do not block the oviducts."]],
     "Some medicines speed up the breakdown of the pill's hormones or reduce their absorption.", "What does the pill depend on?");
+  X("precon-timing", "3.3", "apply", "transfer", "f175/3.3.preconception#care", "C:M R:M A:M S:M", {
+    type:"written",stem:"Explain why folic acid is advised before a pregnancy is confirmed when its protective effect concerns the developing embryo.",
+    markPoints:["The neural tube develops very early, potentially before pregnancy is recognised.", "Having enough folate at that time reduces the risk of neural tube defects."],
+    markNotes:[{accept:["early development of the brain and spinal cord"],notEnough:["babies grow"]},{accept:["reduces the chance of spina bifida"],notEnough:["guarantees a healthy pregnancy"]}],
+    model:"The neural tube forms early, so waiting for pregnancy confirmation could miss part of this period. Adequate folate at that stage lowers the risk of defects such as spina bifida.",
+    explain:"Link the timing of the advice to the timing of development.",misconception:"Folic acid reduces risk without guaranteeing prevention.",hintCue:"Which structure forms early?" });
+  X("precon-progesterone", "3.3", "core", "produce", "f175/3.3.preconception#tests", "C:L R:L A:L S:L", {
+    type:"short",stem:"Which hormone can be measured in a blood sample timed after expected ovulation to look for evidence that ovulation occurred?",
+    accepted:["progesterone","serum progesterone"],model:"Progesterone",
+    explain:"Progesterone usually rises after ovulation. Interpretation depends on when in the cycle the sample was taken.",misconception:"A dye X-ray assesses passage through the oviducts.",hintCue:"Which hormone is released by the corpus luteum?" });
+  X("precon-dye-evidence", "3.3", "apply", "transfer", "f175/3.3.preconception#tests", "C:M R:M A:M S:M", {
+    type:"written",stem:"Dye appears white on this X-ray. Compare its path on the two sides of the uterus and explain what the difference suggests about the oviducts.",
+    figure:pelvicScan("radiopaedia-one-blocked-oviduct-hysterosalpingogram",760,571,"Above a ridged rod, a bright central shape narrows at the bottom. A thin wavy white line extends to the viewer’s right and widens farther out. No corresponding line is visible on the viewer’s left.",35635,"Kewal Arunkumar Mistry","Cropped and converted to WebP"),
+    markPoints:["Dye extends from the central uterus along one side; there is no corresponding track on the other.", "The visible passage supports an open tube on that side. The other tube may be blocked."],
+    markNotes:[{accept:["a wavy white track on the viewer’s right only"],notEnough:["there is white in the uterus"]},{accept:["one tube fills while obstruction is possible on the other side"],notEnough:["the X-ray proves pregnancy is impossible"]}],
+    model:"A white dye track extends from the uterus on the viewer’s right. No matching track is visible on the other side. Dye passage supports an open oviduct on the first side; the other may be blocked.",
+    explain:"Compare the paths leaving the uterus. You do not need to name the patient's anatomical left or right.",misconception:"Dye inside the uterus alone does not establish that either oviduct is open.",hintCue:"Look beyond the two upper corners of the central white shape." });
+  X("precon-choose-test", "3.3", "apply", "transfer", "f175/3.3.preconception#tests", "C:M R:M A:M S:M", {
+    type:"written",stem:"A semen sample contains many sperm, but few move forwards. Explain why the count alone gives an incomplete account of the sample's potential for fertilisation.",
+    markPoints:["The count measures how many sperm are present.", "Forward movement helps sperm reach the egg, so motility gives additional information."],
+    markNotes:[{accept:["abundance does not measure motility"],notEnough:["there are many sperm"]},{accept:["few may move effectively towards the egg"],notEnough:["fertilisation is impossible"]}],
+    model:"The count measures abundance. It does not show whether sperm can move effectively towards the egg. Low forward motility can therefore matter even when many sperm are present.",
+    explain:"Semen analysis reports several characteristics because they answer different questions.",misconception:"A single result cannot predict the outcome for a couple with certainty.",hintCue:"What must sperm do before they can meet the egg?" });
+  X("precon-compare-outcomes", "3.3", "apply", "transfer", "f175/3.3.preconception#care", "C:M R:M A:M S:M", {
+    type:"written",stem:"Participants report less stress after acupuncture. A clinic claims the treatment improves fertility. Explain which part of that claim the reported result leaves untested.",
+    markPoints:["The measured outcome was stress, not pregnancy or another fertility outcome.", "Evidence comparing fertility outcomes with an appropriate comparison group would be needed."],
+    markNotes:[{accept:["improved wellbeing does not measure conception"],notEnough:["participants liked it"]},{accept:["compare pregnancy outcomes in comparable groups"],notEnough:["collect more stress ratings only"]}],
+    model:"The reports describe how participants felt. They do not show whether pregnancy was more likely. That would require a fertility outcome and a suitable comparison group.",
+    explain:"The outcome measured must match the claimed benefit.",misconception:"A possible wellbeing benefit cannot establish a fertility benefit.",hintCue:"What did the participants actually report?" });
+  X("precon-bmi", "3.3", "apply", "transfer", "f175/3.3.preconception#care", "C:M R:M A:M S:M", {
+    type:"written",stem:"Two people have the same BMI. Explain whether that measurement establishes that both ovulated during their most recent cycle.",
+    markPoints:["BMI describes mass relative to height.", "It does not measure ovarian activity; cycle-specific evidence is needed."],
+    markNotes:[{accept:["body size is a possible risk factor rather than a test for ovulation"],notEnough:["their BMI is the same"]},{accept:["a suitably timed progesterone result would be relevant"],notEnough:["measure their height again"]}],
+    model:"BMI uses mass and height. It can be relevant to preconception health but cannot show whether ovulation occurred in a particular cycle. A suitably timed hormone test would address that question.",
+    explain:"Distinguish a general health measure from evidence of an event.",misconception:"People with the same BMI need not have identical reproductive function.",hintCue:"What biological event are you trying to detect?" });
+  X("precon-direct-view", "3.3", "apply", "transfer", "f175/3.3.preconception#tests", "C:M R:M A:M S:M", {
+    type:"written",stem:"A hormone result supports recent ovulation, but pelvic symptoms still need investigation. Explain what a laparoscopy could add and one reason to weigh its use carefully.",
+    markPoints:["It provides a direct view of pelvic organs, for example to look for endometriosis.", "It involves surgery and anaesthesia, so the expected information must justify the risks."],
+    markNotes:[{accept:["can look for tissue changes outside the uterus"],notEnough:["it gives more information without saying which"]},{accept:["it is more invasive than blood sampling"],notEnough:["it is always the final test"]}],
+    model:"The hormone result gives evidence about ovulation. Laparoscopy can reveal visible abnormalities such as endometriosis on pelvic surfaces. It involves surgery and anaesthesia, so the team considers the likely benefit for the individual.",
+    explain:"Different tests answer different clinical questions.",misconception:"Evidence of ovulation cannot rule out all pelvic disease.",hintCue:"What can a camera show that a hormone concentration cannot?" });
   S("a3-folic-acid", "3.3", "core", "produce", "f175/3.3.preconception#care", "C:M R:M A:M S:M",
     "Which is part of preconception care?",
     [["Taking folic acid before conception", ""], ["Measuring the nuchal translucency", "That is a screening scan during pregnancy."], ["Transferring an embryo to the uterus", "That is part of IVF."], ["Amniocentesis at about 16 weeks", "That is a diagnostic test in pregnancy."]],
