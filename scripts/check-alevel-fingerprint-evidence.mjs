@@ -48,10 +48,10 @@ try {
   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
   assert.match(await pilot.locator('.osm-feedback').innerText(),/Not quite/i);
   assert.equal(await pilot.getByText('Reteach',{exact:true}).count(),1);
-  await pilot.locator('.osm-teaching summary').press('Enter');
+  await pilot.locator('.osm-reteach').press('Enter');
   assert.match(await pilot.locator('.osm-teaching').innerText(),/shorter fragments travel further/i);
   assert(await pilot.getByRole('radio',{name:'260 bp'}).isChecked());
-  await pilot.locator('.osm-teaching summary').press('Enter');
+  await pilot.locator('.osm-reteach').press('Enter');
   await pilot.getByRole('radio',{name:'180 bp'}).check();
   await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
   assert.match(await pilot.locator('.osm-feedback').innerText(),/180 bp fragment is shorter/i);

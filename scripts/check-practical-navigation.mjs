@@ -260,7 +260,7 @@ try {
     await page.getByRole('heading',{name:/fluid-mosaic model and membrane permeability/i}).waitFor();
     await page.goto(base+'/alevel/#practical-4?route=revise&task=revise-method');
     await page.locator('#membrane-pilot input[value="pq"]').check();
-    await page.locator('#membrane-pilot .osm-teaching').getByRole('link',{name:'Reteach'}).click();
+    await page.locator('#membrane-pilot .osm-actions').getByRole('link',{name:'Reteach'}).click();
     await page.getByRole('heading',{name:'Revisit membrane permeability'}).waitFor();
     await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true}).click();
     await page.getByRole('link',{name:'Review membrane structure and permeability',exact:true}).click();

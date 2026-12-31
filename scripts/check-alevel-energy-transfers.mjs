@@ -32,7 +32,7 @@ try {
   await host.getByRole('radio',{name:'Into the thylakoid space'}).check();
   await host.getByRole('button',{name:'Check answer'}).press('Enter');
   assert.match(await host.locator('.osm-feedback').innerText(),/thylakoid space/i);
-  await host.locator('.osm-teaching summary').press('Enter');
+  await host.locator('.osm-reteach').press('Enter');
   assert.match(await host.locator('.osm-teaching').innerText(),/proton gradient/i);
   await host.locator('.learning-routes').getByRole('link',{name:'Learn',exact:true}).press('Enter');
   await page.locator('.learning-routes [aria-current="page"]').filter({hasText:'Learn'}).waitFor();
@@ -65,7 +65,7 @@ try {
    assert.equal(await host.getByRole('button',{name:/Show answer/}).count(),0,'Help is not immediate');
    await host.getByRole('button',{name:/Show answer/}).waitFor({state:'visible',timeout:12000});
    await host.getByRole('button',{name:/Show answer/}).press('Enter');
-   assert.equal(await host.locator('.osm-teaching summary').count(),1,'only one Reteach disclosure');
+   assert.equal(await host.locator('.osm-reteach').count(),1,'only one Reteach disclosure');
   }
   await host.getByRole('textbox').fill('Less ATP and reduced NADP, so GP builds up.');
   await host.getByRole('button',{name:'Review answer'}).press('Enter');
