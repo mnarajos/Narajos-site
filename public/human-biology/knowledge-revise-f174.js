@@ -76,7 +76,7 @@
   S("a1-surface", "1.3.1", "core", "recognise", "f174/a3#digestion", "C:M R:H A:M S:L",
     "How does chewing help chemical digestion?",
     [["It breaks food into smaller pieces, giving enzymes more surface to act on", ""],
-     ["It breaks all large molecules into glucose", "Chewing breaks food up; enzymes break the molecules."],
+     ["It breaks all large molecules into glucose", "Chewing does not break the bonds inside large molecules."],
      ["It absorbs nutrients into the blood", "Absorption happens in the small intestine."],
      ["It removes the need for enzymes", "Enzymes are still needed to hydrolyse large molecules."]],
     "Mechanical digestion increases the surface area that enzymes can act on.", "What does chewing change about the food pieces?");
@@ -84,7 +84,7 @@
     "Digestive enzymes break large food molecules by hydrolysis. What does hydrolysis use?",
     [["Water, to break bonds between units", ""],
      ["Oxygen, to burn the molecules", "That describes respiration, not hydrolysis."],
-     ["Heat from the stomach", "Enzymes work at body temperature; heat from the stomach is not the reactant used in this reaction."],
+     ["Heat from the stomach", "Enzymes work at body temperature. Heat does not break the bonds here."],
      ["Light energy", "Light is not involved in digestion."]],
     "Hydrolysis breaks bonds by adding water, splitting polymers into their units.", "Hydro- means water.");
   S("a1-villi", "1.3.2", "apply", "produce", "f174/a3#villi", "C:M R:M A:M S:M",
@@ -120,7 +120,7 @@
     "Why does a lack of vitamin C cause poor wound healing?",
     [["Vitamin C is needed to make collagen", ""],
      ["Vitamin C carries oxygen in the blood", "Haemoglobin carries oxygen; vitamin C is not the oxygen-carrying molecule."],
-     ["Vitamin C makes platelets stick together", "Platelets clot blood; collagen strengthens tissues."],
+     ["Vitamin C makes platelets stick together", "Platelets help blood to clot. Vitamin C has a different job in healing."],
      ["Vitamin C is a source of energy for cells", "Vitamins do not supply significant energy."]],
     "Collagen strengthens skin, gums and blood vessels, so too little slows healing.", "Which protein needs vitamin C?");
   S("a2-protein-energy", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:H S:M",
@@ -198,9 +198,9 @@
   S("a3-ghrelin", "3.3.1", "apply", "produce", "f174/a3#liver", "C:M R:H A:M S:M",
     "Ghrelin levels rise before a meal and fall after eating. What effect does this have?",
     [["Hunger increases before a meal and falls after", ""],
-     ["Blood glucose falls before a meal", "A blood glucose reading alone does not describe how hungry someone feels."],
-     ["Water reabsorption increases", "ADH acts on the kidneys to regulate water reabsorption; it does not describe the effect of ghrelin."],
-     ["Fat stores release leptin before a meal", "Leptin is released by fat tissue; this does not explain the changing ghrelin levels in the question."]],
+     ["Blood glucose falls before a meal", "Blood glucose is controlled by several hormones; this choice does not describe ghrelin’s main role before a meal."],
+     ["Water reabsorption increases", "A different hormone, ADH, controls water reabsorption."],
+     ["Fat stores release leptin before a meal", "Fat tissue does release leptin, but ghrelin does not cause this."]],
     "Ghrelin from the stomach increases hunger; levels fall after eating.", "Which hormone signals hunger?");
   S("a3-leptin", "3.3.1", "apply", "produce", "f174/a3#liver", "C:H R:H A:H S:M",
     "A study finds high leptin in some people with obesity, yet they still feel hungry. What is a cautious conclusion?",
@@ -308,7 +308,7 @@
   S("a3-transamination", "3.2.1", "apply", "produce", "f174/3.2.1.aminogroups#two", "C:H R:M A:H S:M",
     "Which statement correctly separates transamination from deamination in the liver?",
     [["Transamination moves an amino group to another molecule; deamination removes it, leading to urea", ""],
-     ["Transamination makes urea; deamination makes glucose", "Urea is a nitrogen-containing waste product; this description misstates the role of transamination."],
+     ["Transamination makes urea; deamination makes glucose", "Transamination does not make urea."],
      ["Both processes release the amino group as free protein", "Neither process makes protein from the amino group."],
      ["Transamination removes the amino group from fats", "Both processes act on amino acids, not fats."]],
     "Transamination passes an amino group to a keto acid, making a different amino acid. Deamination removes it, and it is converted to urea for excretion.", "Is the amino group moved on or removed?");
@@ -324,7 +324,7 @@
     "Fat-soluble vitamins are stored in the liver, so an excess can build up.", "Is vitamin A stored or excreted?");
   S("a3-detox-drugs", "3.2.3", "core", "produce", "f174/3.2.2.liverjobs#detox", "C:M R:M A:M S:M",
     "How does the liver deal with many drugs?",
-    [["It makes them non-toxic", ""], ["It stores them as glycogen", "Glycogen is a store of glucose."], ["It turns them into bile salts", "Drugs are not made into bile salts."], ["It passes them to the lungs", "The lungs exchange gases; passing substances to them is not the liver’s general way of dealing with drugs."]],
+    [["It makes them non-toxic", ""], ["It stores them as glycogen", "Glycogen is a store of glucose."], ["It turns them into bile salts", "Drugs are not made into bile salts."], ["It passes them to the lungs", "The lungs exchange gases; passing drugs to them is not the liver’s main way of dealing with them."]],
     "The liver converts drugs into products that are not toxic and can be excreted.", "What does detoxification mean?");
   S("a3-salt-limit", "3.3.3", "core", "produce", "f174/3.3.3.saltwater#needs", "C:M R:M A:M S:M",
     "A person eats 9 g of salt a day. The limit is 6 g. By what percentage is their intake above the limit?",
@@ -340,7 +340,7 @@
     "Glucose attaches to haemoglobin over the life of red cells, so HbA1c reflects the average.", "Does HbA1c show a moment or an average?");
   S("a4-saliva-sample", "4.2.2", "core", "produce", "f174/4.2.2.biomarkers#samples", "C:M R:M A:M S:M",
     "What is one advantage of a saliva sample for measuring a hormone?",
-    [["It is easy and painless to collect", ""], ["It contains the highest hormone levels", "Hormone concentrations in saliva vary; saliva is not necessarily the sample with the highest level."], ["It never varies through the day", "Levels vary through the day."], ["It shows the lining of the gut", "A biopsy shows the gut lining."]],
+    [["It is easy and painless to collect", ""], ["It contains the highest hormone levels", "Hormone levels in saliva are low."], ["It never varies through the day", "Levels vary through the day."], ["It shows the lining of the gut", "A biopsy shows the gut lining."]],
     "Saliva can be collected without a needle, though levels are low and vary.", "Think about collecting the sample.");
   S("a4-nafld-plan", "4.3.1", "core", "produce", "f174/4.3.1.management#treat", "C:M R:M A:M S:M",
     "What is the first step in managing non-alcoholic fatty liver disease?",

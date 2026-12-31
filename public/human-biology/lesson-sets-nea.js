@@ -66,7 +66,7 @@ S("ls-f174-a1-challenge","f174",1,"a1","A fictional vegan teenager is tired and 
 S("ls-f174-a2-challenge","f174",2,"a2","A fictional adult is 1.80 m tall and has a mass of 97 kg. What is their BMI, and which category does it fall in (25–29.9 overweight; 30 or more obese)?",
  ["About 29.9 — overweight","About 53.9 — obese","About 18.5 — healthy","About 24.0 — healthy"],
  "BMI = mass ÷ height² = ⟦97|1.80 × 1.80⟧ = ⟦97|3.24⟧ ≈ 29.9, which is in the overweight range.",
- ["This estimate is much higher than expected for the measurements given.","This is far too low for these values.","This estimate is lower than expected for the measurements given."],
+ ["This divides by height, not height squared.","This is far too low for these values.","Check the square of 1.80."],
  "Square the height first.","What is 1.80 × 1.80?"),
 S("ls-f174-a3-challenge","f174",3,"a3","Several hours after a meal, a fictional person's blood glucose starts to fall. What does the body do to bring it back up?",
  ["The pancreas releases glucagon, so the liver converts glycogen to glucose.","The pancreas releases more insulin, so the liver converts glycogen to glucose.","The kidneys make glucose from urine and release it back into the blood plasma.","The muscles store more glycogen, so the blood glucose concentration rises again."],
