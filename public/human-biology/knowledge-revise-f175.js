@@ -13,6 +13,7 @@
   const base = (id, section, level, support, source, cras) => ({
     id: "f175-r-" + id, unit: "f175", area: Number(section[0]), section, level, support, source, cras,
     ...(source.startsWith("f175/1.4#") ? {catchup: "1.4"} : {}),
+    ...(["a1-blastocyst", "a1-fetus-week"].includes(id) ? {catchup: "1.3.development"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -66,11 +67,11 @@
     "The acrosome holds enzymes that help the sperm get through the zona pellucida.", "Which part is at the tip of the head?");
   S("a1-embryo", "1.3", "apply", "produce", "f175/a1#fusion", "C:M R:M A:M S:M",
     "Ten weeks after fertilisation, is the developing human called an embryo or a foetus, and why?",
-    [["A foetus, because the main organs have formed and it is now mostly growing", ""],
+    [["A foetus, because the main organs have begun to form and continue to mature", ""],
      ["An embryo, because it has not yet been born", "It is called a foetus from about eight weeks after fertilisation."],
      ["A blastocyst, because it is still a hollow ball of cells", "The blastocyst stage is in the first week."],
      ["A zygote, because it came from one fertilised cell", "Zygote describes the single fertilised cell only."]],
-    "From about eight weeks after fertilisation the organs have formed, and the term foetus is used.", "When do the main organs form?");
+    "After eight completed weeks from fertilisation the term foetus is used. Organs continue to grow and mature.", "When do the main organs form?");
 
   // ------------------------------------------------------------ Area 2 antenatal care
   S("a2-dating", "2.3", "warmup", "recognise", "f175/a2#screening", "C:L R:M A:L S:L",
@@ -394,10 +395,55 @@
     "Transfer places the embryo in the uterus; implantation into the lining may or may not follow.", "Is transfer the same as implantation?");
 
   // ---- Development, care plans and regulators (1.3, 2.2, 2.5, 3.4), added 21 Dec
+  X("development-cleavage", "1.3", "core", "produce", "f175/1.3.development#early", "C:L R:M A:L S:L", {
+    catchup: "1.3.development", type: "short", stem: "What is the collective name for the early cell divisions of a zygote?",
+    accepted: ["cleavage", "cleavage divisions", "embryonic cleavage"], model: "Cleavage",
+    explain: "Cleavage consists of repeated mitotic divisions. Cell number increases and individual cells get smaller.",
+    misconception: "Mitosis is the type of division. The question asks for the name of this early series of divisions.", hintCue: "Recall the term used before the blastocyst forms." });
+  X("development-cell-size", "1.3", "apply", "transfer", "f175/1.3.development#early", "C:M R:M A:L S:M", {
+    catchup: "1.3.development", type: "written", stem: "During observation of an early embryo, the cell count rises from four to eight. Its overall size barely changes. Explain how cleavage accounts for both observations.",
+    markPoints: ["Repeated mitotic divisions increase the number of cells.", "The existing material is divided among smaller cells, so cell number can rise with little change in overall size."],
+    markNotes: [{accept:["Each round of mitosis produces daughter cells."],notEnough:["It grows."]},{accept:["Each daughter cell takes a smaller share of the original cytoplasm."],notEnough:["The microscope changed the size."]}],
+    model: "During cleavage, the early cells divide by mitosis. The existing cytoplasm is shared among more, smaller cells, so the whole embryo can stay about the same size.",
+    explain: "Cell number and overall size measure different changes.", misconception: "Doubling the number of cells need not double the size of the embryo.", hintCue: "What happens to the cytoplasm when an early cell divides?" });
+  X("development-lining", "1.3", "core", "produce", "f175/1.3.development#early", "C:L R:M A:L S:L", {
+    catchup: "1.3.development", type: "short", stem: "Which tissue of the uterus receives the implanting blastocyst?",
+    accepted: ["endometrium", "the endometrium", "uterine lining", "the uterine lining", "lining of the uterus", "womb lining", "lining of the womb", "endometrial lining", "uterus lining", "uterine endometrium", "endometrial tissue"], model: "The endometrium (uterine lining)",
+    explain: "Implantation begins when the blastocyst attaches to the lining of the uterus.",
+    misconception: "The oviduct is the usual site of fertilisation.", hintCue: "Think of the layer inside the uterus." });
+  X("development-dating", "1.3", "apply", "produce", "f175/1.3.development#later", "C:M R:M A:L S:M", {
+    catchup: "1.3.development", type: "number", stem: "A pregnancy is dated at 15 completed weeks from the last menstrual period. Fertilisation took place two weeks after that period began. Calculate the number of completed weeks since fertilisation.",
+    correct: 13, tolerance: 0, answerUnit: "weeks", model: "13 weeks",
+    explain: "Fertilisation is the later starting point. The time since fertilisation is 15 − 2 = 13 weeks.",
+    misconception: "Adding two weeks would give a longer interval from the later starting point.", hintCue: "Which starting point gives the shorter interval?" });
+  X("development-movement", "1.3", "apply", "transfer", "f175/1.3.development#later", "C:M R:M A:M S:M", {
+    catchup: "1.3.development", type: "written", stem: "A scan showed fetal movement before the pregnant person first felt it at 19 weeks. Explain why the two observations agree.",
+    markPoints: ["The fetus can move before the pregnant person can feel the movement.", "The scan detected movement directly; the later date records when it was first felt."],
+    markNotes: [{accept:["Fetal movement begins earlier than the first movements a person notices."],notEnough:["The dates are different."]},{accept:["The two observations detect movement in different ways."],notEnough:["The scan must have been wrong."]}],
+    model: "The scan could show a movement too small for the pregnant person to feel. The later date records first awareness of movement, so it does not date the first movement itself.",
+    explain: "Distinguish the event from when someone can detect it.", misconception: "First feeling a movement does not mean movement began that day.", hintCue: "What did each observer detect?" });
+  X("development-maturity", "1.3", "apply", "transfer", "f175/1.3.development#later", "C:M R:M A:L S:M", {
+    catchup: "1.3.development", type: "written", stem: "A student says that because lungs begin forming in the embryo, a baby born at 32 weeks should have fully mature lungs. Explain the flaw in this reasoning.",
+    markPoints: ["An organ can be present while it is still developing.", "Lung maturation continues in the fetal period, so a preterm baby may need breathing support."],
+    markNotes: [{accept:["Starting to form does not mean that an organ is fully functional."],notEnough:["The lungs exist."]},{accept:["At 32 weeks the lungs may be less mature than at term."],notEnough:["All babies born early cannot breathe."]}],
+    model: "The lungs begin to form during embryonic development. They continue to mature during the fetal period, so at 32 weeks a baby may need help with breathing.",
+    explain: "Link the stage of organ formation to the later change in function.", misconception: "Birth before 37 completed weeks is preterm; breathing needs vary.", hintCue: "How does organ maturation differ from organ formation?" });
+  X("development-methods", "1.3", "apply", "transfer", "f175/1.3.development#early", "C:M R:H A:L S:M", {
+    catchup: "1.3.development", type: "written", stem: "Compare what happens just before and just after a zygote forms in conventional IVF and ICSI.",
+    markPoints: ["In conventional IVF, sperm and eggs are brought together; in ICSI a sperm is injected into an egg.", "If a zygote forms, early mitotic divisions can follow in both methods."],
+    markNotes: [{accept:["A sperm enters the egg in conventional IVF, while ICSI uses injection."],notEnough:["Both take place in a laboratory, without distinguishing the methods."]},{accept:["In both methods the zygote can undergo cleavage."],notEnough:["Every fertilised egg will implant."]}],
+    model: "With conventional IVF, sperm are placed with the eggs. With ICSI, a sperm is injected into an egg. After successful fertilisation, the resulting zygote can undergo cleavage in either method.",
+    explain: "Give one difference in how sperm enters the egg and one shared developmental step.", misconception: "Injection does not replace cleavage or guarantee further development.", hintCue: "Which step differs before there is a zygote?" });
+  X("development-location", "1.3", "apply", "transfer", "f175/1.3.development#early", "C:M R:M A:L S:M", {
+    catchup: "1.3.development", type: "written", stem: "After IUI, sperm have been placed in the uterus. Explain why this does not show that fertilisation or implantation has occurred.",
+    markPoints: ["A sperm must still reach and fertilise an egg, usually in an oviduct.", "The early embryo must develop to the blastocyst stage and attach to the uterine lining."],
+    markNotes: [{accept:["IUI places sperm, rather than a fertilised egg, in the uterus."],notEnough:["Treatment was given."]},{accept:["Implantation requires a blastocyst to attach to the endometrium."],notEnough:["Sperm are in the uterus."]}],
+    model: "IUI delivers sperm. A sperm must still meet and fertilise an egg in an oviduct. The early embryo then needs to develop into a blastocyst and implant in the uterine lining.",
+    explain: "Trace what happens between the procedure and implantation.", misconception: "The site where sperm is placed is not evidence of where fertilisation occurred.", hintCue: "What has the procedure actually placed in the uterus?" });
   S("a1-blastocyst", "1.3", "core", "produce", "f175/1.3.development#early", "C:M R:M A:M S:M",
-    "What is the correct order of early development?",
-    [["Zygote, blastocyst, embryo, fetus", ""], ["Blastocyst, zygote, fetus, embryo", "The zygote comes first, at fertilisation."], ["Zygote, fetus, embryo, blastocyst", "The fetus is the last of these stages."], ["Embryo, zygote, blastocyst, fetus", "The zygote comes before the embryo."]],
-    "Fertilisation gives a zygote, then a blastocyst, an embryo and a fetus.", "Which is a single cell?");
+    "Which sequence takes a fertilised egg to the start of implantation?",
+    [["Zygote, cleavage, blastocyst, attachment to the uterine lining", ""], ["Blastocyst, zygote, cleavage, attachment", "The blastocyst is already made of many cells."], ["Zygote, attachment, cleavage, blastocyst", "Cleavage starts before implantation."], ["Cleavage, zygote, blastocyst, attachment", "Cleavage begins after a zygote has formed."]],
+    "The zygote divides to form an early embryo. At the blastocyst stage it can begin to implant.", "Which stage is a single fertilised cell?");
   S("a1-fetus-week", "1.3", "core", "produce", "f175/1.3.development#later", "C:M R:M A:M S:M",
     "From about which time after fertilisation is the developing baby called a fetus?",
     [["From week 9", ""], ["From day 1", "At day 1 there is a zygote."], ["From week 2", "At week 2 implantation is finishing."], ["From week 30", "The fetal stage starts long before this."]],
