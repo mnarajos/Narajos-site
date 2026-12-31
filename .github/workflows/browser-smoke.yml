@@ -919,6 +919,8 @@ jobs:
           node scripts/check-ocr-mitosis-practical-pilot.mjs
           node scripts/check-ocr-mitosis-practical-accessibility.mjs
           node scripts/check-ocr-course-hub.mjs
+          node scripts/check-ocr-course-front.mjs
+          node scripts/build-ocr-lesson-links.mjs --verify
           node scripts/check-ocr-meiosis-variation-browser.mjs
           node scripts/check-ocr-meiosis-variation-revise-bank.mjs
           node scripts/check-ocr-meiosis-variation-revise-session.mjs

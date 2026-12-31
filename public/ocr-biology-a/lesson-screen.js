@@ -3,21 +3,44 @@
    Icons and logo are the ones the AQA course uses. */
 (() => {
   'use strict';
-  const ICONS = {"video": "<rect x=\"2.5\" y=\"4.5\" width=\"19\" height=\"15\" rx=\"3\" fill=\"var(--icon-paper)\"/><path d=\"M10 8.8l5.2 3.2-5.2 3.2z\" fill=\"#d94f4f\"/>", "learn": "<path d=\"M11.900 5.100C10.800 3.300 8 3.200 6.900 5c-2 .2-3.200 2.100-2.600 3.900-1.700 1.200-1.800 3.800-.1 5 -.3 2 1.300 3.700 3.200 3.500 1 1.700 3.500 1.800 4.500.2z\" fill=\"#f08aa6\"/><path d=\"M12.100 5.100C13.200 3.300 16 3.200 17.100 5c2 .2 3.200 2.100 2.600 3.900 1.700 1.200 1.800 3.800.1 5 .3 2-1.300 3.700-3.200 3.500-1 1.700-3.500 1.800-4.500.2z\" fill=\"#f08aa6\"/><path d=\"M12 5v12.700M6.800 8.300c1.300-.3 2.300.3 2.700 1.400M5.300 12.400c1.400.2 2.600-.3 3.300-1.300M8.600 15.400c.2-1 .900-1.700 1.900-1.900M17.200 8.300c-1.300-.3-2.300.3-2.700 1.400M18.700 12.400c-1.400.2-2.600-.3-3.300-1.300M15.400 15.400c-.2-1-.9-1.700-1.900-1.900\" stroke-width=\"1.200\"/><path d=\"M12 17.700v2.800\" />", "revise": "<path d=\"M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900\" stroke=\"#00a38a\" stroke-width=\"2.800\"/><path d=\"M18.100 3.200v4.200h-4.200M5.900 20.800v-4.200h4.200\" stroke=\"#00a38a\" stroke-width=\"2.800\"/>", "challenge": "<path d=\"M12 2.8l2.75 5.75 6.25.85-4.55 4.4 1.1 6.25L12 17.1l-5.55 2.95 1.1-6.25L3 9.4l6.25-.85z\" fill=\"#e8823f\"/>", "practical": "<path d=\"M9.2 3h5.6M10 3v5.8L5.2 18.3A1.8 1.8 0 0 0 6.8 21h10.4a1.8 1.8 0 0 0 1.6-2.7L14 8.8V3z\" fill=\"var(--icon-paper)\"/><path d=\"M7.9 14.5h8.2l1.9 3.7a.9.9 0 0 1-.8 1.3H6.8a.9.9 0 0 1-.8-1.3z\" fill=\"#2fa7a0\" stroke=\"none\"/>", "simulation": "<rect x=\"2.5\" y=\"3.5\" width=\"19\" height=\"17\" rx=\"2.5\" fill=\"var(--icon-paper)\"/><path d=\"M6 9h12M6 15h12\"/><circle cx=\"9.5\" cy=\"9\" r=\"2.4\" fill=\"#3b82c4\"/><circle cx=\"14.8\" cy=\"15\" r=\"2.4\" fill=\"#3b82c4\"/>", "exam": "<rect x=\"5\" y=\"4.500\" width=\"14\" height=\"16\" rx=\"2\" fill=\"var(--icon-paper)\"/><rect x=\"9\" y=\"2.800\" width=\"6\" height=\"3.400\" rx=\"1.200\" fill=\"#e0a526\"/><path d=\"M8.500 13.200l2.400 2.400 4.600-5.200\" stroke=\"#2f9e5b\" stroke-width=\"2.200\"/>", "practice": "<path d=\"M3.5 21h9\"/><path d=\"M19.6 3.6a2 2 0 0 1 1.9 3.3L10 19.5l-4.6 1.4 1.2-4.7z\" fill=\"#8a63d2\"/><path d=\"M16.2 6.2l3 3\"/>"};
+  const ICONS = {"maths": "<rect x=\"4.5\" y=\"2.5\" width=\"15\" height=\"19\" rx=\"2.5\" fill=\"var(--icon-paper)\"/><rect x=\"7.5\" y=\"5.5\" width=\"9\" height=\"4\" rx=\"1\" fill=\"#57b86b\"/><path d=\"M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01\" stroke-width=\"2.2\"/>", "video": "<rect x=\"2.5\" y=\"4.5\" width=\"19\" height=\"15\" rx=\"3\" fill=\"var(--icon-paper)\"/><path d=\"M10 8.8l5.2 3.2-5.2 3.2z\" fill=\"#d94f4f\"/>", "learn": "<path d=\"M11.900 5.100C10.800 3.300 8 3.200 6.900 5c-2 .2-3.200 2.100-2.600 3.900-1.700 1.200-1.800 3.800-.1 5 -.3 2 1.300 3.700 3.200 3.500 1 1.700 3.500 1.800 4.500.2z\" fill=\"#f08aa6\"/><path d=\"M12.100 5.100C13.200 3.300 16 3.200 17.100 5c2 .2 3.200 2.100 2.600 3.900 1.700 1.200 1.800 3.800.1 5 .3 2-1.300 3.700-3.200 3.500-1 1.700-3.500 1.800-4.500.2z\" fill=\"#f08aa6\"/><path d=\"M12 5v12.700M6.800 8.300c1.300-.3 2.300.3 2.700 1.400M5.300 12.400c1.400.2 2.600-.3 3.300-1.300M8.600 15.400c.2-1 .900-1.700 1.900-1.900M17.200 8.300c-1.300-.3-2.300.3-2.700 1.400M18.700 12.400c-1.400.2-2.600-.3-3.300-1.300M15.400 15.400c-.2-1-.9-1.700-1.900-1.900\" stroke-width=\"1.200\"/><path d=\"M12 17.700v2.800\" />", "revise": "<path d=\"M19.500 12a7.500 7.500 0 0 1-13.200 4.900M4.500 12a7.500 7.500 0 0 1 13.200-4.900\" stroke=\"#00a38a\" stroke-width=\"2.800\"/><path d=\"M18.100 3.200v4.200h-4.200M5.900 20.800v-4.200h4.200\" stroke=\"#00a38a\" stroke-width=\"2.800\"/>", "challenge": "<path d=\"M12 2.8l2.75 5.75 6.25.85-4.55 4.4 1.1 6.25L12 17.1l-5.55 2.95 1.1-6.25L3 9.4l6.25-.85z\" fill=\"#e8823f\"/>", "practical": "<path d=\"M9.2 3h5.6M10 3v5.8L5.2 18.3A1.8 1.8 0 0 0 6.8 21h10.4a1.8 1.8 0 0 0 1.6-2.7L14 8.8V3z\" fill=\"var(--icon-paper)\"/><path d=\"M7.9 14.5h8.2l1.9 3.7a.9.9 0 0 1-.8 1.3H6.8a.9.9 0 0 1-.8-1.3z\" fill=\"#2fa7a0\" stroke=\"none\"/>", "simulation": "<rect x=\"2.5\" y=\"3.5\" width=\"19\" height=\"17\" rx=\"2.5\" fill=\"var(--icon-paper)\"/><path d=\"M6 9h12M6 15h12\"/><circle cx=\"9.5\" cy=\"9\" r=\"2.4\" fill=\"#3b82c4\"/><circle cx=\"14.8\" cy=\"15\" r=\"2.4\" fill=\"#3b82c4\"/>", "exam": "<rect x=\"5\" y=\"4.500\" width=\"14\" height=\"16\" rx=\"2\" fill=\"var(--icon-paper)\"/><rect x=\"9\" y=\"2.800\" width=\"6\" height=\"3.400\" rx=\"1.200\" fill=\"#e0a526\"/><path d=\"M8.500 13.200l2.400 2.400 4.600-5.200\" stroke=\"#2f9e5b\" stroke-width=\"2.200\"/>", "practice": "<path d=\"M3.5 21h9\"/><path d=\"M19.6 3.6a2 2 0 0 1 1.9 3.3L10 19.5l-4.6 1.4 1.2-4.7z\" fill=\"#8a63d2\"/><path d=\"M16.2 6.2l3 3\"/>"};
   const LOGO = "<svg class=\"logo\" viewBox=\"4 12 92 60\" aria-hidden=\"true\" focusable=\"false\"><path class=\"lg-arch\" stroke-width=\"2.6\" stroke-linejoin=\"round\" d=\"M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z\"/><path fill=\"#F97316\" stroke=\"#F97316\" stroke-width=\"2.6\" stroke-linejoin=\"round\" d=\"M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z\"/><circle cx=\"42.4\" cy=\"38.6\" r=\"5.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.9\"/><path d=\"M46.3 35.1 L58 24.6\" stroke=\"#fff\" stroke-width=\"3.9\" stroke-linecap=\"round\"/><path d=\"M53.2 28.8 l2.9 3.3\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M56.7 25.8 l2.9 3.3\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></svg>";
   const svg = (kind, stroke, cls) => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ' + (cls ? 'class="' + cls + '" aria-hidden="true" focusable="false" ' : '') + 'fill="none" stroke="' + stroke + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ICONS[kind] + '</svg>';
+  /* One header for the course front and every lesson: course name, Narajos home, dictionary, settings. */
+  const DICTIONARY = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M8.5 7h7M8.5 10h4"/><circle cx="14" cy="14.2" r="2.6"/><path d="M16 16.2l2.2 2.2"/></svg>';
+  const SETTINGS = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
+  const buildHeader = header => {
+    header.classList.add('ocr-bar');
+    header.insertAdjacentHTML('afterbegin', '<a class="ocr-brand" href="/ocr-biology-a/">' + LOGO + '<span><span class="ocr-eyebrow">narajos keystone</span>OCR A-level Biology A</span></a>');
+    header.insertAdjacentHTML('beforeend', '<a class="ocr-bar-button" href="/dictionary/?course=ocr-biology-a-h420" aria-label="Science Dictionary" title="Science Dictionary">' + DICTIONARY + '</a>');
+    /* The settings control is made by coloured-overlay.js, which runs after a lesson's own scripts. */
+    const place = () => {
+      const settings = document.querySelector('.site-overlay-settings');
+      if (!settings) return false;
+      const summary = settings.querySelector('summary');
+      summary.setAttribute('aria-label', 'Settings');
+      summary.innerHTML = SETTINGS;
+      header.append(settings);
+      return true;
+    };
+    if (!place()) document.addEventListener('DOMContentLoaded', place, {once: true});
+  };
+  window.OcrCourse = {buildHeader, icon: svg};
   const main = document.querySelector('main');
   const nav = main && main.querySelector('nav.ocr-routes');
   const header = document.querySelector('body > header');
   if (!nav || !header) return;
   document.body.classList.add('ocr-screen');
 
-  header.insertAdjacentHTML('afterbegin', '<a class="ocr-brand" href="/ocr-biology-a/">' + LOGO + '<span><span class="ocr-eyebrow">Narajos Keystone</span>OCR A-level Biology A</span></a>');
+  buildHeader(header);
 
   const heading = main.querySelector('h1');
   const course = main.querySelector('p.course');
   const status = course && course.nextElementSibling;
-  course.insertAdjacentHTML('beforebegin', '<p class="ocr-back"><a href="/ocr-biology-a/">\u2190 OCR A course</a></p>');
+  /* Back goes to the module's list of lessons, as AQA goes back to its topic. */
+  const MODULES = {2: 'Foundations', 4: 'Biodiversity and disease', 5: 'Communication and energy', 6: 'Genetics and ecosystems'};
+  const number = (location.pathname.match(/\/module(\d)\//) || [0, 2])[1];
+  course.insertAdjacentHTML('beforebegin', '<p class="ocr-back"><a href="/ocr-biology-a/#module-' + number + '">\u2190 Module ' + number + ': ' + MODULES[number] + '</a></p>');
   if (status && status.textContent.trim() === 'In development') status.classList.add('ocr-status');
 
   /* "In development" is said once, under the title. It stays in each control's name for screen readers. */
@@ -37,15 +60,23 @@
     quiet(element);
     element.classList.remove('btn');
     element.classList.add('ocr-more-link');
+    element.dataset.kind = kind;
     element.insertAdjacentHTML('afterbegin', svg(kind, 'currentColor', 'ocr-more-icon'));
     list.append(element);
   };
   const extra = nav.nextElementSibling && nav.nextElementSibling.matches('p') ? nav.nextElementSibling : null;
   /* The icon follows what the link is. A link back to the parent lesson sits with the other back link. */
-  const kindOf = text => /simulation/i.test(text) ? 'simulation' : /practice|questions/i.test(text) ? 'practice' : /investigation|practical/i.test(text) ? 'practical' : /passage|exam/i.test(text) ? 'exam' : 'learn';
+  const SIMULATIONS = /\/(?:(?:enzymes|osmosis|membranes|chromatography)\/practical|mitosis\/root-tip|tests\/calibration)\/$/;
+  const kindOf = link => {
+    const text = link.textContent, path = link.pathname;
+    if (SIMULATIONS.test(path)) return 'simulation';
+    if (/evidence|thermal/.test(path) || /evidence challenge/i.test(text)) return 'challenge';
+    if (/\/(?:practical|root-tip)\/learn\/$/.test(path)) return 'practical';
+    return /practice|questions/i.test(text) ? 'practice' : /video/i.test(text) ? 'video' : /investigation|practical/i.test(text) ? 'practical' : /passage|exam/i.test(text) ? 'exam' : 'learn';
+  };
   if (extra) [...extra.querySelectorAll('a')].forEach(link => {
     if (link.textContent.trim().startsWith('\u2190')) { quiet(link); main.querySelector('.ocr-back').replaceChildren(link); }
-    else add(link, kindOf(link.textContent));
+    else add(link, kindOf(link));
   });
   nav.querySelectorAll('[data-route="questions"]').forEach(button => add(button, 'practice'));
   nav.querySelectorAll('[data-exam-traps]').forEach(button => add(button, 'exam'));
@@ -90,6 +121,7 @@
     'active': [['zn9ypKnhQZA', 'Co-transport']],
     'enzyme-factors': [['53lF5xi-eWk', 'Factors affecting enzyme activity']],
     'enzyme-inhibitors': [['53lF5xi-eWk', 'Enzyme concentration and inhibitors']],
+    'replication': [['QNZmc5aJgSI', 'DNA replication']],
     'meiosis': [['EoA82wF_dhQ', 'Meiosis']],
     'meiosis-variation': [['EoA82wF_dhQ', 'Meiosis and genetic variation']],
     'mitindex': [['nKRT0zWEEGw', 'Root-tip squash and mitotic index']],
@@ -102,9 +134,36 @@
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.className = 'ocr-more-link';
+    link.dataset.kind = 'video';
     link.textContent = name;
     link.insertAdjacentHTML('afterbegin', svg('video', 'currentColor', 'ocr-more-icon') + '<span class="ocr-sr">Video: </span>');
     link.insertAdjacentHTML('beforeend', '<span class="ocr-sr"> (opens YouTube in a new tab)</span>');
+    list.append(link);
+    if (!more.isConnected) nav.after(more);
+  });
+  /* Practicals and maths skills that the AQA lesson links to and this page's own HTML does not. */
+  const slug = page.replace('/ocr-biology-a/', '').replace(/\/$/, '');
+  const LINKS = {
+    'cells/microscopy': [['maths', 'magu', 'Magnification and units']],
+    'module2/tests': [['maths', 'dil', 'Dilution series']],
+    'module2/chromatography': [['maths', 'rf', 'Rf values']],
+    'module2/nucleic': [['practical', '/ocr-biology-a/module2/nucleic/extraction/', 'DNA extraction'], ['maths', 'basefreq', 'Base frequencies in DNA']],
+    'module2/atp': [['practice', '/ocr-biology-a/module2/active/practice/#kidney', 'ATP use in active transport']],
+    'module2/enzyme-factors': [['maths', 'arate', 'Rates from enzyme results']],
+    'module2/enzyme-inhibitors': [['maths', 'perr', 'Uncertainty and percentage error']],
+    'module2/osmosis': [['maths', 'pct', 'Percentage change in mass']],
+    'module2/model-cell': [['maths', 'savc', 'Surface area to volume ratio']],
+    'module2/mitindex': [['maths', 'mitidx', 'Mitotic index']],
+    'module2/meiosis': [['maths', 'chromo', 'Chromosome numbers in mitosis and meiosis']],
+  }[slug] || [];
+  LINKS.forEach(([kind, target, name]) => {
+    const link = document.createElement('a');
+    link.href = kind === 'maths' ? '/ocr-biology-a/maths/?from=' + slug + '#practice-' + target : target;
+    if ([...list.children].some(other => other.getAttribute('href') === target)) return;
+    link.className = 'ocr-more-link';
+    link.dataset.kind = kind;
+    link.innerHTML = svg(kind, 'currentColor', 'ocr-more-icon') + '<span class="ocr-sr">' + {maths: 'Maths skill: ', practical: 'Practical: ', practice: 'Independent practice: '}[kind] + '</span>';
+    link.append(name);
     list.append(link);
     if (!more.isConnected) nav.after(more);
   });
@@ -243,4 +302,6 @@
   if (lesson) observer.observe(lesson, { childList: true, subtree: true });
   nav.addEventListener('click', () => setTimeout(tidy, 0));
   tidy();
+  /* The star on the module page opens the lesson at its Challenge (address ending #challenge). */
+  if (location.hash === '#challenge') window.addEventListener('load', () => nav.querySelector('[data-route="challenge"]')?.click(), {once: true});
 })();

@@ -165,6 +165,8 @@ jobs:
         run: node scripts/build-ocr-cell-vocabulary.mjs --verify
       - name: Verify generated OCR cells Revise
         run: node scripts/build-ocr-cells-revise.mjs --verify
+      - name: Check the OCR maths skills page matches the shared practice engine
+        run: node scripts/build-ocr-maths-skills.mjs --verify
       - name: Check the microscopy Revise review
         run: node scripts/check-ocr-micro-revise-review.mjs
       - name: Check the eukaryotic Revise review

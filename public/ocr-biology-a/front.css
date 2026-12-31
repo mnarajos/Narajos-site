@@ -1,60 +1,42 @@
-/* OCR A course front, matched to the AQA A-level front. */
-body.ocr-front>header{display:flex;align-items:center;padding:.55rem 1rem;border-top:3px solid #c46a2b;border-bottom:1px solid var(--line)}
-.ocr-front #site-home{display:none}
-.ocr-front .ocr-brand{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:var(--ink);text-decoration:none;font-weight:800;line-height:1.15}
-.ocr-front .ocr-brand>span{display:flex;flex-direction:column}
-.ocr-front .ocr-eyebrow{font-size:.72rem;letter-spacing:.04em;color:var(--muted)}
-.ocr-front .ocr-brand .logo{width:2.3em;height:1.45em;flex:none}
-.ocr-front .ocr-greet{margin:1rem 0 0;font-weight:700;color:#8a4a12}
-.ocr-front h1{font-size:1.6rem;line-height:1.2;margin:.15rem 0 .8rem}
-.ocr-squiggle{display:block;width:150px;height:10px;margin-top:.3rem;fill:none;stroke:#e8782c;stroke-width:3;stroke-linecap:round}
-.ocr-front .ocr-note{color:var(--muted);margin:0 0 1rem}
-.ocr-front .course-module{margin:.5rem 0 2rem}
-.ocr-front .course-module[hidden],.ocr-home[hidden]{display:none}
-.ocr-front .ocr-back a{display:inline-flex;align-items:center;min-height:44px}
-.ocr-cards{list-style:none;padding:0;margin:0 0 2rem;display:grid;gap:.6rem}
-.ocr-card{display:flex;gap:.8rem;align-items:center;min-height:56px;padding:.7rem 1rem;border:1px solid var(--line);border-left:4px solid var(--m);border-radius:12px;background:color-mix(in srgb,var(--m) 9%,var(--card));color:var(--ink);text-decoration:none;font-weight:700}
-.ocr-card .ocr-code,.ocr-front h1 .ocr-code{color:var(--m);white-space:nowrap}
-.ocr-front h1 .ocr-code{display:block;font-size:1rem}
-.ocr-card small{display:block;font-weight:400;color:var(--muted)}
-.ocr-front .course-topic{background:none;border:0;padding:0;margin:1.4rem 0}
-.ocr-front .course-topic h3{font-size:1.05rem;margin:0 0 .5rem}
-.ocr-front .lesson-list{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
-.ocr-front .lesson-list li{margin:0}
-.ocr-front .lesson-list a{display:flex;align-items:center;min-height:52px;padding:.6rem 1rem;border:1px solid var(--line);border-left:4px solid var(--m);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}
-.ocr-front .ocr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.ocr-front a:focus-visible{outline:3px solid #a34b1c;outline-offset:3px}
+/* OCR A course front. The greeting, Flashcards card, shortcuts, photograph, exams panel and search are the
+   shared ones (assets/course-front.css, exam-countdown.css, topic-finder.css). This file holds only OCR A's
+   module list, screens and colours. The header is in lesson-screen.css, shared with the lessons. */
+html:root body.ocr-front { --skin-accent: #8a1f5c; background: var(--bg); }
+.ocr-front [hidden] { display: none !important; }
+.ocr-front main.wrap { padding-top: .1rem; padding-bottom: 2rem; }
+.ocr-front h1 { font-size: 1.6rem; line-height: 1.2; margin: .15rem 0 .5rem; color: var(--ink); }
+.ocr-front h1:focus { outline: none; }
+.ocr-front .ocr-code { color: var(--m); white-space: nowrap; }
+.ocr-front h1 .ocr-code { display: block; font-size: 1rem; }
+.ocr-front .ocr-note { margin: 0 0 .8rem; color: var(--muted); }
+.ocr-front .ocr-back { margin: 1rem 0 .4rem; font-weight: 700; }
+.ocr-front .ocr-back a { display: inline-flex; align-items: center; min-height: 44px; }
+.ocr-front .course-module { margin: 0 0 2rem; }
+
+/* Modules and practicals: plain rows with a line between them, as on AQA. */
+.ocr-cards, .ocr-rows { margin: 0; padding: 0; list-style: none; }
+.ocr-cards li, .ocr-rows li { margin: 0; }
+.ocr-card, .ocr-rows a { display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: .5rem 1rem; border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); color: var(--ink); font-weight: 700; text-decoration: none; }
+.ocr-front :is(.ocr-card, .ocr-rows a):hover { text-decoration: underline; text-underline-offset: .2em; }
+.ocr-card small { display: block; font-weight: 400; color: var(--muted); }
+.ocr-paper { margin: 1.4rem 0 2rem; }
+.ocr-paper h2 { margin: 0 0 .2rem; font-size: 1.15rem; }
+
+/* A lesson row opens Learn; the button beside it goes straight to Revise. */
+.ocr-front .course-topic { margin: 1.4rem 0; padding: 0; border: 0; background: none; }
+.ocr-front .course-topic h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.ocr-front .lesson-list { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.ocr-front .lesson-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: .5rem; margin: 0; padding-right: .7rem; border: 1px solid var(--line); border-left: 4px solid var(--m); border-radius: 12px; background: var(--card); }
+.ocr-front .lesson-list li > a:first-child { grid-column: 1; min-width: 0; display: flex; align-items: center; min-height: 52px; padding: .6rem 0 .6rem 1rem; color: var(--ink); font-weight: 700; text-decoration: none; }
+.ocr-front .lesson-list li > a:first-child:hover { text-decoration: underline; }
+.ocr-front .lesson-list .ocr-pill { grid-column: 2; grid-row: 1 / span 2; }
+.ocr-front .lesson-list li > .ocr-sr { grid-column: 1; }
+/* The same icons as AQA's topic lists: what else the lesson has, each one a link. */
+.ocr-front .lesson-row-icons { grid-column: 1; grid-row: 2; justify-self: start; margin: 0 0 .5rem .65rem; grid-auto-columns: 34px; cursor: default; }
+.ocr-front .lesson-icon { width: 34px; height: 34px; --icon-paper: var(--card); }
+.ocr-front .ocr-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 .9rem; border: 1px solid var(--acc); border-radius: 8px; background: var(--card); color: var(--acc); font-weight: 700; text-decoration: none; }
+.ocr-front a:focus-visible { outline: 3px solid #a34b1c; outline-offset: 3px; }
+
 .ocr-m1{--m:#0f6b66}.ocr-m2{--m:#2b5ca8}.ocr-m3{--m:#a8324a}.ocr-m4{--m:#6a4aa8}.ocr-m5{--m:#2e7d32}.ocr-m6{--m:#a04a14}
-body.ocr-front>header{position:relative}
-.ocr-front>header .site-overlay-settings{margin-left:auto}
-.ocr-front>header .site-overlay-settings>summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);list-style:none}
-.ocr-front>header .site-overlay-settings>summary::-webkit-details-marker{display:none}
-.ocr-front>header .site-overlay-panel{inset-inline:auto .75rem;inset-block:100% auto}
-/* Dark screens need lighter module colours and greeting. */
-@media (prefers-color-scheme:dark){.ocr-front .ocr-greet{color:#f0ae72}.ocr-m1{--m:#5ccfc4}.ocr-m2{--m:#93b7f5}.ocr-m3{--m:#f29cae}.ocr-m4{--m:#c3a9f0}.ocr-m5{--m:#8ed69a}.ocr-m6{--m:#f0ae72}}
-body.ocr-front .ocr-flash { display: flex; justify-content: space-between; margin: 0 0 1.5rem; padding: 1.1rem 1.25rem; border-radius: 16px; background: #0b6b66; color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-
-/* OCR A colours, from the owner's photograph of a pink flower (assets/own-photos/bank/own-557.webp). */
-html:root body { --brand: #8a1f5c; --acc: #8a1f5c; --acc-ink: #fff; --acc-soft: #f3e4ec; --bg: #faf6ec; }
-html:root body.ocr-front { background: var(--bg); }
-html:root body.ocr-front .ocr-flash { background: #6b4f00; color: #fff; }
-html:root body.ocr-front .ocr-brand, html:root body.ocr-front h1 { color: var(--ink, #24323e); }
-html:root body.ocr-front>header { border-top-color: #8a1f5c; }
-@media (prefers-color-scheme: dark) {
-  html:root body { --brand: #f3a6cb; --acc: #f3a6cb; --acc-ink: #2b0c1d; --acc-soft: #3a1d2c; --bg: #131518; }
-  html:root body.ocr-front .ocr-flash { background: #e6c46a; color: #241a00; }
-}
-
-/* The course photograph, as on the other course fronts (shared rules arrive with main). */
-.ocr-front .cf-photo { position: relative; display: grid; grid-template-columns: 100%; max-width: 46rem; margin: 1rem 0 .9rem; overflow: hidden; border-radius: 10px; background: #dfe3df; }
-.ocr-front .cf-photo::before { content: ""; grid-area: 1 / 1; padding-top: 33.333%; }
-.ocr-front .cf-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-.ocr-front .cf-photo + .ocr-greet { margin-top: 0; }
-.ocr-front .cf-photo-button { position: absolute; z-index: 1; left: .4rem; bottom: .4rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; font: italic 700 1rem/1 Georgia, "Times New Roman", serif; cursor: pointer; }
-.ocr-front .cf-photo-button span { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: rgba(20, 24, 20, .72); }
-.ocr-front .cf-photo.is-open .cf-photo-button span { font-style: normal; }
-.ocr-front .cf-photo-button:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
-.ocr-front .cf-photo-note { display: none; position: relative; grid-area: 1 / 1; align-self: end; margin: 0; padding: .55rem .75rem .6rem 3rem; background: rgba(20, 24, 20, .84); color: #fff; font-size: .9rem; line-height: 1.35; }
-.ocr-front .cf-photo-note a { color: #fff; font-size: .8rem; white-space: nowrap; }
-.ocr-front .cf-photo.is-open .cf-photo-note { display: block; }
-@media (max-width: 600px) { .ocr-front .cf-photo-note { margin-top: 3.5rem; } }
+/* Dark screens need lighter module colours. */
+@media (prefers-color-scheme:dark){html:root body.ocr-front{--skin-accent:#f3a6cb}.ocr-m1{--m:#5ccfc4}.ocr-m2{--m:#93b7f5}.ocr-m3{--m:#f29cae}.ocr-m4{--m:#c3a9f0}.ocr-m5{--m:#8ed69a}.ocr-m6{--m:#f0ae72}}
