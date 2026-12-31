@@ -67,6 +67,14 @@
     markNotes: [{accept:["reduced haemoglobin is evidence of anaemia"],notEnough:["the blood is weak"]},{accept:["the two findings together support iron-deficiency anaemia"],notEnough:["the patient must be eating too little iron"]}],
     model: "Low haemoglobin supports anaemia. Low ferritin adds evidence that iron stores are depleted. The clinician still needs the history to investigate why iron is low.",
     explain: "The findings answer different questions about the same patient.", misconception: "Neither value establishes how the iron deficiency arose.", hintCue: "What does each measurement tell you about?" });
+  X("discipline-method-comparison", "1.1.1", "apply", "transfer", "f173/1.1.2#questions", "C:M R:M A:L S:M", {
+    catchup: "1.1.2", type: "written",
+    stem: "A laboratory splits one blood sample and measures haemoglobin by two methods. The results differ. Explain what the comparison can tell the researchers and what evidence would be needed to monitor the patient.",
+    markPoints: ["The difference shows how closely the methods agreed on this sample. Both portions came from the same collection.", "Monitoring change requires comparable measurements from the patient at different times."],
+    markNotes: [{accept:["the methods gave different readings on the same material"],notEnough:["the patient’s haemoglobin fell between the two tests"]},{accept:["compare later blood samples with the earlier result using a consistent method"],notEnough:["measure the original tube again tomorrow"]}],
+    model: "The two readings show a difference between methods on this sample. They cannot show a change in the patient because the blood was collected only once. To monitor the patient, compare results from separate collections over time using a consistent method.",
+    explain: "Look at what changed between the measurements: the method or the time the blood was collected.",
+    misconception: "One disagreement does not establish which method is more accurate overall.", hintCue: "How many times was blood collected from the patient?" });
   X("discipline-description", "1.1.2", "core", "produce", "f173/1.1.2#anaemia", "C:L R:M A:L S:L", {
     type: "short", stem: "A blood-film report describes red cells as unusually pale. Which term classifies this finding by the kind of data reported?",
     accepted: ["qualitative", "qualitative data", "qualitative observation", "qualitative finding", "qualitative result"], model: "Qualitative",
