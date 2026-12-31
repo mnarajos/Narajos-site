@@ -11,6 +11,16 @@ if (!bank || !Array.isArray(bank.questions) || !window.KeystoneShortAnswerKit) r
 var made = window.KeystoneShortAnswerKit("f171"), add = made.add, written = made.written, sentences = made.sentences, calculate = made.calculate, hb = "/human-biology/";
 
 /* ---------- State, identify and outline ---------- */
+written("select-controls", "5.2", "apply", 3, "case", "Choosing controls for a study",
+ "One factory investigates vibrating tools and a hand disorder. Cases are workers with the disorder. Controls are workers without it who never used the tools. Explain how selecting these controls could distort the comparison. Describe a better way to select controls.",
+ [["The rule excludes tool users from the control group.", ["workers without the disorder who used tools cannot be recruited"], ["the groups are different"]],
+  ["Tool use can therefore appear more strongly linked to the disorder than it really is.", ["any past tool use among cases would stand out against no use among controls by design"], ["the results are biased (without explaining the effect)"]],
+  ["Select factory workers without the disorder regardless of past tool use.", ["sample at random from workers at the same factory without the disorder, then check their tool-use histories"], ["select all controls from a factory that uses no vibrating tools"]]],
+ "one for the exclusion, one for its effect and one for a suitable comparison group.",
+ "The rule excludes tool users who stayed free of the disorder. That can exaggerate the apparent link between tool use and illness. Sample workers without the disorder from the same factory, whether or not they used the tools.",
+ "Controls should represent the population that supplied the cases. Their earlier exposure is something to measure after selection.",
+ "A control in a case-control study can have the exposure being investigated.",
+ "Which workers have no chance of entering the control group under this rule?");
 written("terms", "1.1", "core", 2, "outline", "Two medical terms", "State what is meant by a medical sign and by a medical syndrome.",
  [["Sign: something about a disease that another person can see or measure.", ["a finding from an examination or a test, such as a rash or a high temperature"], ["something that the patient feels"]],
   ["Syndrome: a group of signs and symptoms that occur together.", ["a set of signs and symptoms"], ["a disease", "several diseases"]]],
