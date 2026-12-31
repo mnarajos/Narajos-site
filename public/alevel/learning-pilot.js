@@ -74,7 +74,7 @@
       const numberInput = `<input id="osmosis-answer" type="text" inputmode="${task.signed ? "text" : "decimal"}" autocomplete="off"${quantity.unit ? ' aria-describedby="osm-answer-unit"' : ""} value="${escapeText(state.answer || "")}">`;
       const numberEntry = `<div class="osm-number-entry">${quantity.prefix ? `<span aria-hidden="true">${escapeText(quantity.prefix)}</span>` : ""}${numberInput}${quantity.unit ? `<span id="osm-answer-unit">${escapeText(quantity.unit)}</span>` : ""}${quantity.notation ? `<span id="osm-answer-notation">${escapeText(quantity.notation)}</span>` : ""}</div><p>${escapeText(quantity.hint)}</p>`;
       const optionsHTML = task.kind === "choice" ? `<fieldset><legend>${task.prompt}</legend>${NarajosOptionOrder.stable(task.choices.map(choice => choice[1]), task.prompt).map(i => task.choices[i]).map(([value, label]) => `<label class="osm-choice"><input type="radio" name="osmosis-answer" value="${value}"${state.answer === value ? " checked" : ""}> ${label}</label>`).join("")}</fieldset>` : `<label for="osmosis-answer">${task.prompt}</label>${task.kind === "written" ? `<textarea id="osmosis-answer" rows="5">${escapeText(state.answer || "")}</textarea>${config.allowPaperResponses ? '<p>You can write in your book instead. Review your answer when you are ready.</p>' : ''}` : numberEntry}`;
-      host.innerHTML = `<section class="osmosis-pilot" aria-labelledby="${pageHeadingId}"><div class="osm-heading"><p>${routeInfo[route].description}</p>${showTopicLink ? `<a href="${topicHref}">Back to topic</a>` : ""}</div><nav class="osm-routes" aria-label="Learning routes">${navigation}</nav>${returnTask ? `<p class="osm-return"><a href="${questionReturnHref}">Return to question</a></p>` : ""}${modeReturn}${modeOverview}${contents}<section class="osm-task" aria-labelledby="osm-task-heading"><p class="osm-eyebrow">${routeInfo[route].title} · ${position} of ${routeTasks.length}</p><h2 id="osm-task-heading" tabindex="-1">${task.title}</h2>${previousTask[id] ? `<p class="osm-back"><a href="${taskHref(previousTask[id])}">Back: ${tasks[previousTask[id]].title}</a></p>` : ""}${task.intro}${extraIntro}<form novalidate>${optionsHTML}<div class="osm-actions"><button type="submit" class="osm-primary"${task.kind === "written" ? "" : ' aria-label="Check answer"'}>${task.kind === "written" ? "Review answer" : "Check"}</button><button type="button" class="osm-quiet osm-hint">Hint</button></div><p class="sr-only osm-hint-status" role="status" aria-live="polite"></p><div class="osm-hints"></div><div class="osm-help-slot" aria-live="polite"></div><div class="osm-feedback" role="status" aria-live="polite"></div></form><div class="osm-teaching"></div><p class="osm-storage" role="status">${canSave ? "Responses are saved in this browser tab while you work." : "Your response is kept on this page only. Keep this page open to avoid losing it; use the explanation above without leaving the task."}</p><div class="osm-next"></div></section></section>`;
+      host.innerHTML = `<section class="osmosis-pilot" aria-labelledby="${pageHeadingId}"><div class="osm-heading"><p>${routeInfo[route].description}</p>${showTopicLink ? `<a href="${topicHref}">Back to topic</a>` : ""}</div><nav class="osm-routes" aria-label="Learning routes">${navigation}</nav>${returnTask ? `<p class="osm-return"><a href="${questionReturnHref}">Return to question</a></p>` : ""}${modeReturn}${modeOverview}${contents}<section class="osm-task" aria-labelledby="osm-task-heading"><p class="osm-eyebrow">${routeInfo[route].title} · ${position} of ${routeTasks.length}</p><h2 id="osm-task-heading" tabindex="-1">${task.title}</h2>${previousTask[id] ? `<p class="osm-back"><a href="${taskHref(previousTask[id])}">Back: ${tasks[previousTask[id]].title}</a></p>` : ""}${task.intro}${extraIntro}<form novalidate>${optionsHTML}<div class="osm-actions"><button type="submit" class="osm-primary"${task.kind === "written" ? "" : ' aria-label="Check answer"'}>${task.kind === "written" ? "Review answer" : "Check"}</button><button type="button" class="osm-quiet osm-hint">Hint</button></div><p class="sr-only osm-hint-status" role="status" aria-live="polite"></p><div class="osm-hints"></div><div class="osm-help-slot" aria-live="polite"></div><div class="osm-teaching" hidden></div><div class="osm-feedback" role="status" aria-live="polite"></div></form><p class="osm-storage" role="status">${canSave ? "Responses are saved in this browser tab while you work." : "Your response is kept on this page only. Keep this page open to avoid losing it; use Reteach without leaving the task."}</p><div class="osm-next"></div></section></section>`;
       const form = host.querySelector("form");
       const feedback = host.querySelector(".osm-feedback");
       const hints = host.querySelector(".osm-hints");
@@ -88,7 +88,7 @@
       function remember() {
         state.answer = answer();
         memory[key] = { ...state };
-        if (canSave && !save(key, state)) { canSave = false; storage.textContent = "Your response could not be saved. Keep this page open to avoid losing it; use the explanation above without leaving the task."; drawTeachingAccess(); }
+        if (canSave && !save(key, state)) { canSave = false; storage.textContent = "Your response could not be saved. Keep this page open to avoid losing it; use Reteach without leaving the task."; drawTeachingAccess(); }
       }
       function updateWordHelp(completed) {
         const targets = wordHelpTargets[id] || [];
@@ -102,39 +102,40 @@
         const teachTask = config.reteachTarget(id, route);
         return `${href(teachTask)}&return=${encodeURIComponent(returnTask || id)}` + (modeFrom ? `&from=${encodeURIComponent(modeFrom)}` : "");
       }
+      // Reteach sits beside Hint. Hint is one clue; Reteach explains the idea again, in short separate points.
+      function readable(html) {
+        const box = document.createElement("div");
+        box.innerHTML = html;
+        box.querySelectorAll(":scope > p").forEach(p => {
+          if (p.children.length) return;
+          const points = p.textContent.trim().split(/(?<=[a-z0-9)%][.!?]) (?=[A-Zα-ω])/);
+          if (points.length < 3) return;
+          const list = document.createElement("ul");
+          points.forEach(point => { const item = document.createElement("li"); item.textContent = point; list.append(item); });
+          p.replaceWith(list);
+        });
+        return box.innerHTML;
+      }
       function drawTeachingAccess() {
-        const old = host.querySelector(".osm-teaching");
-        if (route === "revise" && canSave) {
-          const p = document.createElement("p");
-          p.className = "osm-teaching";
-          const link = document.createElement("a");
-          link.className = "osm-reteach";
-          link.href = reteachURL();
-          link.textContent = "Reteach";
-          p.append(link);
-          old.replaceWith(p);
-          return;
-        }
-        const details = document.createElement("details");
-        details.className = "osm-teaching";
-        details.innerHTML = `<summary>Reteach</summary>${targetedTeaching}`;
-        if (route === "revise") {
-          const back = document.createElement("button");
-          back.type = "button";
-          back.className = "osm-quiet";
-          back.textContent = "Return to question";
-          back.addEventListener("click", () => {
-            details.open = false;
-            const input = task.kind === "choice" ? form.querySelector('input[name="osmosis-answer"]:checked') || form.querySelector('input[name="osmosis-answer"]') : form.querySelector("#osmosis-answer");
-            input?.focus();
-          });
-          details.append(back);
-        } else {
-          const note = document.createElement("p");
-          note.textContent = "Close this explanation to return to your response.";
-          details.append(note);
-        }
-        old.replaceWith(details);
+        const box = host.querySelector(".osm-teaching");
+        host.querySelector(".osm-actions .osm-reteach")?.remove();
+        box.hidden = true;
+        const linked = route === "revise" && canSave;
+        const control = document.createElement(linked ? "a" : "button");
+        control.className = "osm-quiet osm-reteach";
+        control.textContent = "Reteach";
+        host.querySelector(".osm-actions").append(control);
+        if (linked) { control.href = reteachURL(); return; }
+        control.type = "button";
+        box.id = "osm-teaching";
+        box.innerHTML = readable(task.teaching || targetedTeaching);
+        control.setAttribute("aria-controls", box.id);
+        control.setAttribute("aria-expanded", "false");
+        control.addEventListener("click", () => {
+          box.hidden = !box.hidden;
+          control.setAttribute("aria-expanded", String(!box.hidden));
+          if (!box.hidden) box.scrollIntoView({ block: "nearest" });
+        });
       }
       drawTeachingAccess();
       function syncHelpContinuation() {
