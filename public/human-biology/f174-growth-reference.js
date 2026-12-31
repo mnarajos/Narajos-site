@@ -5,7 +5,7 @@
   const lesson = {
     title: "Reading a child’s growth chart",
     goal: "Read a weight for age, compare a series of measurements and explain what the pattern can tell you.",
-    practice: "a4",
+    practice: false,
     revision: 1,
     takeHome: [
       "Choose the chart for the measurement, age and sex. The axes give the age and measured value.",

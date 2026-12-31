@@ -12,6 +12,7 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
+    ...(id === "a4-percentile" ? {catchup: "4.2.1"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -289,6 +290,58 @@
      ["Glycogen", "Glycogen is a carbohydrate store in liver and muscle."],
      ["Collagen", "Collagen is a structural protein in skin and tendons."]],
     "Phospholipids form the bilayer of cell membranes.", "Which lipid has a phosphate group?");
+  // F174 §4.2.1: selected WHO reference values and new fictional visits.
+  const growthVisits = {src: "/human-biology/f174-growth-three-visits.svg", width: 300, height: 246,
+    alt: "Girls’ weight-for-age chart. At 6, 9 and 12 months the child weighs 8, 8.5 and 8.5 kg. Reference weights at these ages are 6.4, 7.3 and 7.9 kg for the 15th percentile, 7.3, 8.2 and 8.9 kg for the 50th, and 8.3, 9.3 and 10.2 kg for the 85th."};
+  X("growth-read", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "number", figure: growthVisits, stem: "Use the chart to read the child’s weight at the middle visit. Give your answer in kilograms.",
+    correct: 8.5, tolerance: 0, answerUnit: "kg", model: "8.5 kg",
+    explain: "At nine months the black dot is halfway between 8 and 9 kg, so the weight is 8.5 kg.", misconception: "The reference lines describe the distribution. The dots mark this child’s measurements.", hintCue: "Find the visit on the age axis before reading the weight axis." });
+  X("growth-change", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "number", figure: growthVisits, stem: "Use the chart to calculate the child’s weight gain from six to twelve months, in grams.",
+    correct: 500, tolerance: 0, answerUnit: "g", model: "500 g",
+    explain: "The weight increased from 8 to 8.5 kg. The difference of 0.5 kg is 500 g.", misconception: "The final weight is not the weight gained.", hintCue: "Find the difference in kilograms first." });
+  X("growth-expected", "4.2.1", "apply", "produce", "f174/4.2.1#axes", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "number", stem: "At a given age, about how many of 200 children from the reference population would you expect to weigh at or below the 15th percentile?",
+    correct: 30, tolerance: 0, answerUnit: "children", model: "30 children",
+    explain: "15% of 200 = 0.15 × 200 = 30 children.", misconception: "A percentile describes a proportion, not a fixed number of children in every group.", hintCue: "What proportion of the reference group lies at or below this point?" });
+  X("growth-shift", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "written", figure: growthVisits, stem: "Between the last two visits the child’s weight was unchanged. Use the curves to explain why her position relative to the median changed.",
+    markPoints: ["At nine months the child is above the median curve; at twelve months she is below it.", "The median weight rises with age over this interval while the child’s weight stays at 8.5 kg."],
+    markNotes: [{accept: ["first above, then below the 50th percentile"], notEnough: ["her weight fell"]}, {accept: ["the reference median increased"], notEnough: ["the axes changed"]}],
+    model: "At nine months the median is below 8.5 kg. By twelve months it is above 8.5 kg. The reference changed with age while the child’s measured weight stayed the same.", explain: "At nine months the child is above the median curve; at twelve months she is below it.", misconception: "Falling relative to a centile curve need not mean losing weight.",
+    hintCue: "Compare each dot with the solid 50th percentile curve." });
+  X("growth-choice", "4.2.1", "apply", "produce", "f174/4.2.1#axes", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "written", stem: "A record gives a girl’s length in centimetres at nine months. Why is the girls’ weight-for-age chart unsuitable, and which reference should be used?",
+    markPoints: ["The record gives length while the weight chart requires a mass in kilograms.", "Use a length-for-age chart appropriate for her age and sex."],
+    markNotes: [{accept: ["length is not mass"], notEnough: ["the number is too big"]}, {accept: ["girls’ length-for-age reference"], notEnough: ["any girls’ chart"]}],
+    model: "Plot the length on a girls’ length-for-age chart for this age. Centimetres measure a different quantity from the kilograms on a weight chart.", explain: "The record gives length while the weight chart requires a mass in kilograms.", misconception: "A chart for the right age and sex can still have the wrong measurement axis.",
+    hintCue: "Which quantity would go on the vertical axis?" });
+  X("growth-cause", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "written", stem: "A child’s weight crosses a centile curve downwards. Why is that observation alone insufficient to conclude that her diet supplies too little energy?",
+    markPoints: ["The chart records growth relative to a reference and does not measure dietary intake.", "Feeding history or other evidence, such as illness and repeat measurements, would help investigate the change."],
+    markNotes: [{accept: ["weight pattern rather than intake"], notEnough: ["the dot is lower"]}, {accept: ["review feeding history or recent illness"], notEnough: ["assume the child eats too little"]}],
+    model: "The plot shows a change in relative weight. It does not identify its cause. A feeding history and checks on illness or measurement quality can help interpret it.", explain: "The chart records growth relative to a reference and does not measure dietary intake.", misconception: "Crossing one curve does not diagnose a dietary cause.",
+    hintCue: "What information about food intake was actually measured?" });
+  X("growth-age-error", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "written", stem: "A weight measured at nine months was plotted at twelve months. The reference curves rise between those ages. Explain how this could affect the apparent centile.",
+    markPoints: ["The weight was compared with the reference for older children.", "The same weight can lie on a lower centile at the older age. Correct the age before interpreting the point."],
+    markNotes: [{accept: ["compared with older children"], notEnough: ["the scale is broken"]}, {accept: ["the plotted position may be lower relative to the reference"], notEnough: ["the child lost weight"]}],
+    model: "The point is too far right. Because reference weights rise across these ages, it may appear unusually low for age even though the weight measurement itself is correct.", explain: "The weight was compared with the reference for older children.", misconception: "A plotting error can change the comparison without changing the child’s actual mass.",
+    hintCue: "Which coordinate is wrong?" });
+  X("growth-same-end", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "written", stem: "Two girls weigh 8.5 kg at twelve months. One has gained 1.2 kg since six months and the other has gained 0.5 kg. What does their shared final weight establish, and what does it leave out?",
+    markPoints: ["They are at the same weight-for-age position on the same reference at twelve months.", "Their earlier weights and gains differ, so the final point cannot describe each growth trajectory."],
+    markNotes: [{accept: ["same age and weight gives the same plotted point"], notEnough: ["they grew equally fast"]}, {accept: ["different changes over time"], notEnough: ["same point means identical histories"]}],
+    model: "The girls can share a final centile while having reached it along different paths. Use serial measurements to compare their growth.", explain: "They are at the same weight-for-age position on the same reference at twelve months.", misconception: "Equal current weights do not imply equal growth rates.",
+    hintCue: "Which part of the record is missing from the final dot?" });
+  X("growth-single", "4.2.1", "apply", "produce", "f174/4.2.1#axes", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "written", stem: "A child’s only recorded weight lies near the 50th percentile. Explain one valid conclusion and one claim that would need more evidence.",
+    markPoints: ["The weight is near the median of the relevant age and sex reference group.", "One point cannot establish steady growth, nutritional adequacy or a cause. A supported example is sufficient."],
+    markNotes: [{accept: ["about half the reference group weighs less"], notEnough: ["the child is average in every respect"]}, {accept: ["cannot infer the earlier growth pattern"], notEnough: ["the child must have a balanced diet"]}],
+    model: "The child weighs about as much as the reference median at that age. Earlier weights would be needed to say whether growth has been steady.", explain: "The weight is near the median of the relevant age and sex reference group.", misconception: "A median weight cannot establish that all nutritional needs are met.",
+    hintCue: "What requires more than one visit?" });
+
   S("a4-percentile", "4.2.1", "core", "recognise", "f174/a4#monitoring", "C:M R:M A:M S:L",
     "A girl's height is on the 75th percentile. What does this mean?",
     [["She is taller than about 75% of girls of her age", ""],
