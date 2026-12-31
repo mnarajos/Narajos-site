@@ -468,6 +468,10 @@
     type: "written",
     stem: "Explain why a DNA change first found in one skin cell can later appear in a patch of skin but remain absent from the person’s eggs or sperm.",
     markPoints: ["The skin cell copies its DNA before division, passing the change to daughter cells.", "The patch can grow from that cell; skin cells do not produce gametes."],
+    markNotes: [
+      {accept: ["Copies of the altered sequence can enter daughter skin cells during mitosis."], notEnough: ["It spreads around the body. Describe transmission through cell division."]},
+      {accept: ["A patch can descend from the changed cell, whereas eggs and sperm arise from a different cell lineage."], notEnough: ["Every cell now has the change. Trace which cells descend from the original one."]}
+    ],
     model: "Descendants of the changed cell carry copies of its DNA. They form part of the skin. Eggs and sperm come from a different cell lineage.",
     explain: "Where a change first occurs determines which cells can inherit it.",
     misconception: "A larger patch does not mean the DNA change spreads to unrelated cells.",
@@ -477,6 +481,10 @@
     type: "written",
     stem: "A DNA change first appears in an egg and is present in the child formed from it. Explain how the child can carry the change even though neither parent shows the characteristic.",
     markPoints: ["The egg contributes the changed DNA at fertilisation.", "The child’s cells copy it as they divide; the parent need not show an effect from a change confined to an egg."],
+    markNotes: [
+      {accept: ["The altered allele enters the fertilised egg through the egg cell."], notEnough: ["The parent must show the characteristic."]},
+      {accept: ["Subsequent divisions copy the sequence into the child’s cells; a change confined to an egg need not affect the parent’s body."], notEnough: ["The child acquired it after birth. The change was already in the egg."]}
+    ],
     model: "The egg carried the change into the fertilised egg. It could therefore be copied throughout development even though it had no visible effect in the parent.",
     explain: "Distinguish when a change arose from how it reached the child.",
     misconception: "An affected parent is not required for a new change in a gamete.",
@@ -486,6 +494,10 @@
     type: "written",
     stem: "No unusual exposure is recorded for a person with a newly acquired mutation. Explain one way the mutation could have arisen.",
     markPoints: ["An error can occur by chance when DNA is copied.", "If the error persists, a daughter cell can receive a changed DNA sequence."],
+    markNotes: [
+      {accept: ["A copying error may occur during DNA replication without an unusual exposure."], notEnough: ["It happened randomly. Give a biological event that could alter the sequence."]},
+      {accept: ["An uncorrected change can be copied into a daughter cell."], notEnough: ["All copying errors become lasting mutations. Some are repaired."]}
+    ],
     model: "DNA copying can occasionally introduce an error. An error that escapes correction can remain in the copied DNA.",
     explain: "A mutagen increases risk; an external exposure is not required for every mutation.",
     misconception: "Lack of a recorded exposure does not establish inheritance.",
@@ -495,6 +507,10 @@
     type: "written",
     stem: "Two people have similar exposure to UV light. Only one has a detected mutation in the skin sample tested. Explain why these observations can be consistent with UV increasing risk.",
     markPoints: ["UV can damage DNA and increase the chance of a lasting change.", "Damage can be repaired, or the sampled cells may differ; exposure does not guarantee the same mutation."],
+    markNotes: [
+      {accept: ["UV can damage DNA, increasing the probability of a lasting sequence change."], notEnough: ["Similar exposure must cause identical mutations."]},
+      {accept: ["Repair can prevent a lasting change, and a sample represents only the cells tested."], notEnough: ["No mutation detected means UV cannot increase risk."]}
+    ],
     model: "UV can damage DNA. Some damage is repaired, so similar exposure need not leave the same changes in the sampled cells.",
     explain: "A risk factor changes probability. One comparison cannot establish the cause of an individual mutation.",
     misconception: "One negative sample does not show that UV cannot damage DNA.",
@@ -504,6 +520,10 @@
     type: "written",
     stem: "A protein carries glucose into cells. Each carrier works normally, but cells with a mutation take up less glucose under the same conditions. Explain how reduced expression of the carrier gene could account for this.",
     markPoints: ["Reduced expression can result in fewer carrier proteins.", "With fewer carriers, less glucose can enter in a given time even when each carrier works normally."],
+    markNotes: [
+      {accept: ["Less gene expression can mean fewer copies of the carrier protein are made."], notEnough: ["Each carrier moves glucose more slowly. Its function is stated to be normal."]},
+      {accept: ["With fewer carriers available, the cells can transport less glucose in the same time."], notEnough: ["Less glucose enters. Link the lower uptake to carrier number."]}
+    ],
     model: "The cells make fewer carriers. Fewer glucose molecules can be transported per minute even though each carrier still works.",
     explain: "Link the amount of protein to total activity and then to the observable characteristic.",
     misconception: "The evidence gives no reason to assume the carrier has a different shape.",
@@ -513,6 +533,10 @@
     type: "written",
     stem: "A DNA change is confirmed in a cell. The amount and activity of an enzyme are unchanged. Explain why the cell may still show the usual characteristic.",
     markPoints: ["A change in DNA need not alter the amount or function of the relevant protein.", "The enzyme can therefore support its usual reaction and the characteristic can remain unchanged."],
+    markNotes: [
+      {accept: ["The altered DNA may still produce the same amount of functional enzyme."], notEnough: ["No mutation happened. The DNA change was confirmed."]},
+      {accept: ["Unchanged enzyme activity can sustain the same reaction and observable characteristic."], notEnough: ["There is no effect. Connect the protein to the characteristic."]}
+    ],
     model: "A sequence change can leave enzyme function and expression unaffected. The cell can still make the usual amount of product.",
     explain: "Use the protein evidence when predicting an observable effect.",
     misconception: "An unchanged characteristic does not disprove a measured DNA change.",
