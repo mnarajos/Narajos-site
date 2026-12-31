@@ -540,8 +540,8 @@ var notes={
  [["cultured cells have no blood supply or other organs", "the drug's effect on the whole body cannot be seen"],["it might not work", "it is not real life"]]],
 "var3-f170-skin-blood-flow":[
  [["blood vessels in the skin widen (vasodilation)", "the skin arterioles dilate"],["the blood vessels change (with no mention of the skin or of widening)"]],
- [["more blood flows through the skin", "more blood is close to the surface"],["blood moves faster (with no mention of the skin)"]],
- [["more heat is lost to the surroundings", "more heat is radiated from the skin"],["the person feels cooler"]]],
+ [["increased blood flow carries more heat from the core to the skin", "warm blood reaching the skin raises its temperature"],["blood moves faster (with no mention of the skin)"]],
+ [["heat transfer to the cooler air helps lower core temperature", "heat leaves the body through the skin"],["the person feels cooler"]]],
 "var3-f170-ultrasound-evaluate":[
  [["shows soft tissue such as an unborn baby or the liver", "uses sound, not ionising radiation"],["it takes pictures of the inside of the body"]],
  [["images are poor through bone or gas", "image quality depends on the operator's skill"],["it is not accurate", "it is not good"]]],
