@@ -11,6 +11,7 @@
   const K = window.KeystoneHumanKnowledge;
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
+    ...(id === "a3-salt-limit" ? {catchup: "3.3.3.saltwater"} : {}),
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
     ...(id === "a1-protein" ? {catchup: "1.1"} : {}),
     ...(id === "a4-percentile" ? {catchup: "4.2.1"} : {}),
@@ -120,6 +121,41 @@
     explain: "45 g is 0.45 of 100 g, so 0.45 × 20 = 9 g of sugars.",
     misconception: "Reading 20 g as the portion value forgets the label is per 100 g.",
     hintCue: "Scale from 100 g to the portion size." });
+  X("a2-rickets", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "A child with vitamin D deficiency has calcium in their diet but develops rickets. Explain why their growing bones can still soften.",
+    markPoints: ["Less calcium is absorbed from the gut when vitamin D is in short supply.", "Less calcium is available to mineralise the growing bones, so they can soften or bend."],
+    markNotes: [{accept: ["less calcium passes from the intestine into the blood"], notEnough: ["the child needs more calcium"]},
+      {accept: ["less mineral is deposited in growing bone"], notEnough: ["bones are unhealthy"]}],
+    model: "Vitamin D helps the gut absorb calcium. Even with calcium in food, less may reach the growing bones, leaving them poorly mineralised and soft.",
+    explain: "Calcium intake and calcium absorption are different steps.", misconception: "Vitamin D helps make calcium available. It does not turn into calcium.", hintCue: "Trace the calcium from food to growing bone." });
+  X("a2-night-vision", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "A person with a confirmed vitamin A deficiency sees well in daylight but struggles at dusk. Explain the difference.",
+    markPoints: ["Vitamin A is needed to make the light-sensitive pigment in rod cells.", "Rods support vision in low light, so a shortage of their pigment makes dim-light vision worse."],
+    markNotes: [{accept: ["less visual pigment is available in retinal rods"], notEnough: ["vitamin A is good for eyes"]},
+      {accept: ["rods become less sensitive to weak light"], notEnough: ["it gets dark at dusk"]}],
+    model: "The retina needs vitamin A to make the pigment in rod cells. With less pigment, rods are less sensitive to weak light, so the difficulty is most noticeable at dusk.",
+    explain: "The light conditions help link the symptom to the affected cells.", misconception: "The symptom alone would not establish vitamin A deficiency.", hintCue: "Which retinal cells work in dim light?" });
+  X("a2-folate-timing", "2.2.1", "apply", "transfer", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "Explain how folic acid taken before pregnancy can lower the chance of spina bifida.",
+    markPoints: ["Folate supports cell division when the neural tube is forming and closing.", "Closure happens early, so taking folic acid beforehand can make folate available during that stage."],
+    markNotes: [{accept: ["folate supports early development and closure of the neural tube"], notEnough: ["the baby needs vitamins"]},
+      {accept: ["the neural tube closes before some people know they are pregnant"], notEnough: ["earlier is always better"]}],
+    model: "Cells divide as the neural tube forms and closes early in pregnancy. Taking folic acid before pregnancy helps supply folate at that time and reduces the risk of incomplete closure.",
+    explain: "Timing matters because the tube closes early in development.", misconception: "Lower risk does not mean every case of spina bifida can be prevented.", hintCue: "When does the structure affected in spina bifida develop?" });
+  X("a2-oedema", "2.2.1", "apply", "transfer", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "A child with kwashiorkor has lost muscle but their body mass has hardly changed. Explain how swelling could account for these measurements.",
+    markPoints: ["Oedema means extra fluid has collected in the tissues.", "The extra fluid adds mass and can mask the loss of muscle."],
+    markNotes: [{accept: ["the swollen tissues contain retained water"], notEnough: ["the child looks bigger"]},
+      {accept: ["fluid gain offsets tissue loss on the scales"], notEnough: ["the scales are inaccurate"]}],
+    model: "Fluid collects in the tissues in kwashiorkor. Its mass can offset the mass of muscle lost, so a similar body mass can hide worsening malnutrition.",
+    explain: "A scale measures the combined mass of tissues and body water.", misconception: "Swelling alone does not show that muscle has grown.", hintCue: "What else contributes to body mass besides muscle?" });
+  X("a2-iron-oxygen", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "A person with iron-deficiency anaemia breathes normally at rest. Explain why their blood can still carry less oxygen.",
+    markPoints: ["Iron is needed to make haemoglobin, so a shortage can reduce the amount of haemoglobin in the blood.", "Less haemoglobin is available to bind and carry oxygen."],
+    markNotes: [{accept: ["the blood contains less haemoglobin because iron is in short supply"], notEnough: ["the blood is weak"]},
+      {accept: ["there are fewer haemoglobin binding sites for oxygen"], notEnough: ["less air enters the lungs"]}],
+    model: "Iron is needed to make haemoglobin. With less haemoglobin available, a given volume of blood can carry less oxygen even when air is reaching the lungs normally.",
+    explain: "Breathing brings air to the lungs. Oxygen transport in blood also depends on haemoglobin.", misconception: "Iron deficiency affects oxygen transport even without an airway problem.", hintCue: "Which substance in red blood cells binds oxygen?" });
   S("a2-scurvy", "2.2.1", "core", "recognise", "f174/a2#deficiency", "C:M R:M A:M S:L",
     "Why does a lack of vitamin C cause poor wound healing?",
     [["Vitamin C is needed to make collagen", ""],
@@ -489,6 +525,106 @@
     "How does the liver deal with many drugs?",
     [["It makes them non-toxic", ""], ["It stores them as glycogen", "Glycogen is a store of glucose."], ["It turns them into bile salts", "Drugs are not made into bile salts."], ["It passes them to the lungs", "The liver changes drugs chemically."]],
     "The liver converts drugs into products that are not toxic and can be excreted.", "What does detoxification mean?");
+  X("salt-ion", "3.3.3", "core", "produce", "f174/3.3.3.saltwater", "C:L R:M A:L S:L", {
+    catchup: "3.3.3.saltwater",
+    type: "short",
+    stem: "Which positively charged ion in table salt is needed for nerve impulses?",
+    accepted: ["sodium", "sodium ion", "sodium ions", "Na+", "Na⁺"],
+    model: "Sodium (Na⁺).",
+    explain: "Sodium chloride contains sodium ions and chloride ions. Sodium ions help carry electrical signals in nerves.",
+    misconception: "Chloride is the negatively charged ion.",
+    hintCue: "Which part of the compound name identifies the positive ion?"
+  });
+  X("salt-portions", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "number",
+    stem: "A soup contains 0.8 g of salt per 100 g. An adult eats 250 g of it and gets another 3.4 g of salt from other food that day. Calculate their total salt intake. Give your answer in grams.",
+    correct: 5.4,
+    tolerance: 0.001,
+    answerUnit: "g",
+    model: "5.4 g",
+    explain: "The soup supplies 2.5 × 0.8 = 2.0 g. Adding the other food gives 5.4 g.",
+    misconception: "The label gives salt per 100 g, not per bowl.",
+    hintCue: "How many 100 g portions make up this bowl?"
+  });
+  X("salt-daily-mean", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "number",
+    stem: "A three-day food diary records 5.4 g, 7.2 g and 6.3 g of salt. By how many grams does the mean daily intake exceed an adult limit of 6 g per day?",
+    correct: 0.3,
+    tolerance: 0.001,
+    answerUnit: "g/day",
+    model: "0.3 g/day",
+    explain: "The total is 18.9 g. The daily mean is 18.9 ÷ 3 = 6.3 g, which exceeds 6 g by 0.3 g per day.",
+    misconception: "A total for three days cannot be compared directly with a one-day limit.",
+    hintCue: "First put the diary and the limit on the same time basis."
+  });
+  X("salt-cell-size", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "The fluid around a cell becomes more concentrated as its salt concentration rises. Explain what happens to the cell’s volume.",
+    markPoints: ["The surrounding fluid has a lower water potential than the cell contents.", "Water leaves the cell and its volume decreases."],
+    markNotes: [{"accept": ["The water potential outside falls relative to that inside."], "notEnough": ["The fluid gets saltier. Explain how water potential changes."]}, {"accept": ["The cell loses water and shrinks."], "notEnough": ["Salt pulls the whole cell out of shape. Identify what moves."]}],
+    model: "The water potential outside the cell falls. Water leaves the cell, so its volume decreases.",
+    explain: "Link the change outside the cell to the direction of water movement.",
+    misconception: "Salt pulls the whole cell out of shape. Identify what moves.",
+    hintCue: "Which side now has the lower water potential?"
+  });
+  X("salt-retention", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "A person loses water and their blood water potential falls. Explain how a change in kidney water reabsorption helps restore it.",
+    markPoints: ["The kidneys reabsorb more water into the blood.", "Retaining more water dilutes the blood and raises its water potential towards normal."],
+    markNotes: [{"accept": ["Less water is lost in urine."], "notEnough": ["The kidneys absorb salt. Follow the water."]}, {"accept": ["Blood solutes become less concentrated."], "notEnough": ["The blood returns to normal. Give the direction of change."]}],
+    model: "More water returns to the blood and less leaves in urine. This dilutes the blood and raises its water potential towards its usual value.",
+    explain: "The response opposes the original fall in water potential.",
+    misconception: "The blood returns to normal. Give the direction of change.",
+    hintCue: "Where must the retained water go?"
+  });
+  X("salt-dilute", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "A healthy adult drinks water after resting. Later they pass a larger volume of more dilute urine. Explain how this response helps regulate blood water potential.",
+    markPoints: ["The absorbed water initially dilutes the blood and raises its water potential.", "The kidneys reabsorb less water, removing some excess in urine."],
+    markNotes: [{"accept": ["Water potential rises after absorption."], "notEnough": ["The blood contains more salt after drinking."]}, {"accept": ["More water leaves the body, bringing water potential back down."], "notEnough": ["The kidneys make water. They change how much is excreted."]}],
+    model: "Drinking dilutes the blood, raising its water potential. Less water is reabsorbed, so excess water leaves in urine and blood water potential falls back towards normal.",
+    explain: "Start with the change caused by drinking.",
+    misconception: "The kidneys make water. They change how much is excreted.",
+    hintCue: "What does the extra absorbed water do to blood solute concentration?"
+  });
+  X("salt-work", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "Two people eat similar meals. One spends a shift sweating heavily in a hot kitchen. The other works in a cool office. Explain why their water and salt losses may differ.",
+    markPoints: ["The hot working conditions increase sweating.", "Sweat contains both water and dissolved salts, so greater sweating can increase losses of both."],
+    markNotes: [{"accept": ["The kitchen worker sweats more to lose heat."], "notEnough": ["They ate different foods. The question says the meals were similar."]}, {"accept": ["More sweat carries away more water and sodium chloride."], "notEnough": ["Sweating removes only water."]}],
+    model: "The kitchen worker sweats more to lose heat. Sweat carries both water and dissolved salts, so the worker may lose more of each despite similar meals.",
+    explain: "Compare losses rather than assuming a particular intake is needed.",
+    misconception: "Sweating removes only water.",
+    hintCue: "Which route of loss differs between the workers?"
+  });
+  X("salt-limit", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "An adult’s diary shows 4.8 g of salt in one day. A student says they must add 1.2 g to meet a 6 g daily maximum. Explain the error.",
+    markPoints: ["A maximum is an upper limit on intake.", "Being below it does not by itself show that the person needs more salt."],
+    markNotes: [{"accept": ["6 g is a ceiling."], "notEnough": ["4.8 is less than 6. Explain the meaning of the limit."]}, {"accept": ["The diary alone does not establish a deficiency."], "notEnough": ["Everyone must reach 6 g each day."]}],
+    model: "The 6 g value is an upper limit. Being 1.2 g below it does not establish a need to add salt.",
+    explain: "A maximum and an individual requirement answer different questions.",
+    misconception: "Everyone must reach 6 g each day.",
+    hintCue: "What does the word maximum tell you?"
+  });
+  X("salt-pressure", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "An adult often chooses foods high in salt. Explain how this pattern could increase the risk of stroke over time.",
+    markPoints: ["A high salt intake can contribute to higher blood pressure.", "Persistently raised blood pressure increases the risk of stroke."],
+    markNotes: [{"accept": ["Salt-related water retention can raise arterial pressure."], "notEnough": ["Salt is bad for the heart. Identify the intermediate change."]}, {"accept": ["Hypertension increases the chance of damage to blood vessels supplying the brain."], "notEnough": ["One salty meal proves a stroke will occur."]}],
+    model: "A high salt intake over time can raise blood pressure. Persistent high blood pressure increases stroke risk.",
+    explain: "Use a qualified causal link. Individual risk varies.",
+    misconception: "One salty meal proves a stroke will occur.",
+    hintCue: "Which long-term change in the circulation links the two?"
+  });
   S("a3-salt-limit", "3.3.3", "core", "produce", "f174/3.3.3.saltwater#needs", "C:M R:M A:M S:M",
     "A person eats 9 g of salt a day. The limit is 6 g. By what percentage is their intake above the limit?",
     [["50%", ""], ["33%", "Divide the extra 3 g by the limit of 6 g, not by 9 g."], ["150%", "150% is their intake as a percentage of the limit."], ["3%", "3 is the extra in grams, not a percentage."]],
