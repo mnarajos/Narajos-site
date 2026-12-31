@@ -57,6 +57,8 @@
     const key = "f171/5.2";
     const lesson = {
       title: "Choosing a healthcare study design",
+      reviseQuestions: ["f171-research-designs", "f171-hearing-study-design", "p-f171-research-designs-foundation",
+        "p-f171-research-designs-diagnostic", "lp-f171-which-experiment", "lp-f171-not-feasible"],
       goal: "Choose a study design for a health question and explain which conclusions its results support.",
       takeHome: [
         "A cohort study groups people by exposure and compares how often an outcome develops.",
@@ -65,7 +67,7 @@
       ],
       revision: 1,
       explain: [
-        "In a case-control study, researchers select people who already have a condition (cases) and comparable people from the same population who do not (controls). They compare earlier exposures. This is efficient for a rare condition because the cases have already been found. Records may be incomplete, or people may remember past exposures differently.",
+        "In a case-control study, researchers select people who already have a condition (cases) and comparable people from the same population who do not (controls). Choose controls without using exposure as a selection rule. Controls can have been exposed too. Compare the earlier exposures of both groups. This is efficient for a rare condition because the cases have already been found. Records may be incomplete, or people may remember past exposures differently.",
         "In a cohort study, researchers identify a group and compare outcomes according to exposure. For example, they can recruit adults without the condition, record their exposure and see who develops the condition over the same follow-up period. With complete follow-up, the number of new cases divided by the number initially at risk gives a risk for each group. Long follow-up costs time and people may leave the study.",
         "In a randomised controlled trial, chance determines which intervention a participant is offered. Random allocation helps balance other influences between groups. An intervention must be ethically acceptable. Researchers could randomly offer two acceptable forms of support, but could not deliberately assign a harmful exposure."
       ]
