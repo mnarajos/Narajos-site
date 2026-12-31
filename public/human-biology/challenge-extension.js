@@ -2275,7 +2275,7 @@ additions.push({
   tariff: 3, listTitle: "Reporting a clinic finding", listGroup: "sentences",
   tariffNote: "One mark for each proportion and one for a conclusion limited to the evidence.",
   evidenceTable: {caption: "Fictional clinic visits during two weeks", columns: ["Week", "Visits", "Visits reporting dizziness"], rows: [["Cooler week", "60", "9"], ["Hotter week", "100", "12"]]},
-  stem: "A clinic manager says dizziness was more common among visits in the hotter week. Use the table to write a finding for the clinic report.",
+  stem: "A clinic manager says dizziness was more common among visits in the hotter week. Compare the proportions and state what the clinic should report.",
   markPoints: [
     "In the cooler week, dizziness was reported at 9 of 60 visits (15%).",
     "In the hotter week, dizziness was reported at 12 of 100 visits (12%).",
