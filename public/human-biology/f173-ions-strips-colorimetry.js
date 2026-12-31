@@ -80,17 +80,17 @@
   // ------------------------------------------------------------ 3.2.1 cations
   (function () {
     const key = "f173/3.2.1.cations";
-    const l = lesson(key, "How do we test for metal ions (cations)?",
+    const l = lesson(key, "How can we identify positive ions (cations)?",
       "Choose and read a hydroxide, ammonium or flame test for the cations in the specification.",
-      ["Many cations are found by adding sodium hydroxide solution. Most form a coloured or white precipitate. Adding excess sodium hydroxide can dissolve some of them. Al\u00b3\u207a gives a white precipitate that dissolves in excess. Ca\u00b2\u207a and Mg\u00b2\u207a give white precipitates that do not. Cu\u00b2\u207a gives a pale blue precipitate. Fe\u00b2\u207a gives a green precipitate that turns brown in air, and Fe\u00b3\u207a gives a red-brown precipitate. Ni\u00b2\u207a gives a green precipitate and Mn\u00b2\u207a a pale precipitate that darkens in air.",
-       "Other cations use different tests. Warming NH\u2084\u207a with sodium hydroxide gives ammonia gas, which turns damp red litmus blue. Na\u207a and K\u207a form no precipitate, so a flame test is used: sodium burns yellow and potassium lilac. H\u207a is shown by a low pH."],
+      ["Many cations are found by adding sodium hydroxide solution. Several form a coloured or white solid called a precipitate. Adding excess sodium hydroxide can dissolve some of them. Al\u00b3\u207a gives a white precipitate that dissolves in excess. Ca\u00b2\u207a and Mg\u00b2\u207a give white precipitates that do not. Cu\u00b2\u207a gives a pale blue precipitate. Fe\u00b2\u207a gives a green precipitate that turns brown in air, and Fe\u00b3\u207a gives a red-brown precipitate. Ni\u00b2\u207a gives a green precipitate and Mn\u00b2\u207a a pale precipitate that darkens in air.",
+       "Other cations need different tests. Warming NH\u2084\u207a with sodium hydroxide gives ammonia gas, which turns damp red litmus blue. Na\u207a and K\u207a form no precipitate, so a flame test is used: sodium ions give a yellow flame and potassium ions give a lilac flame. A low pH indicates an acidic solution."],
       ["Sodium hydroxide gives precipitates whose colour, and whether they dissolve in excess, identify many cations.",
        "Ammonium gives ammonia gas on warming with sodium hydroxide; sodium and potassium are found by flame colour.",
        "Tests have hazards and errors; small amounts may be missed, and mixed ions can give confusing results."]);
     const kit = FK.begin(key);
     kit.finish([
       { type: "input", key: "hydroxide", heading: "The sodium hydroxide test", paragraphs: [l.explain[0],
-        "Add a few drops of sodium hydroxide to the solution, note the precipitate, then add more to see whether it dissolves. Sodium hydroxide is corrosive, so wear eye protection."],
+        "Add a few drops of sodium hydroxide to the solution, note the precipitate, then add more to see whether it dissolves. If both calcium and magnesium are possible, a white solid remaining in excess does not distinguish them. Sodium hydroxide is corrosive, so wear eye protection."],
         photos: () => [cuOH(), hydroxides()] },
       { type: "ask", id: "excess", q: kit.choice("excess", "Interpret", "A white precipitate forms with sodium hydroxide and dissolves when more is added. Which ion fits?", 2, [
         ["Mg\u00b2\u207a, because magnesium hydroxide is a white solid.", "A magnesium precipitate is white but stays when more sodium hydroxide is added."],
@@ -103,6 +103,7 @@
         ["Cu\u00b2\u207a, because its colour changes.", "A copper precipitate is pale blue and does not turn brown."]
       , ["Al³⁺, because its precipitate is white.", "A white precipitate would not be green or turn brown."]], "Green Fe(OH)\u2082 is oxidised by air and turns brown, so the green precipitate means iron(II).", ["What colour is the precipitate before it changes?"], "Revisit the paragraph on the sodium hydroxide test.") },
       { type: "input", key: "gas", heading: "Ammonium, sodium and potassium", paragraphs: [l.explain[1],
+        "Test a clean loop first. A yellow flame before any sample is added suggests contamination. Check known sodium and potassium samples for comparison. A strong yellow flame can mask a lilac one.",
         "A flame test uses a clean wire dipped in the sample. Sodium's yellow can hide other colours, so a mixture can be misleading. Calcium burns orange-red and copper blue-green."],
         photos: () => [flames()] },
       { type: "ask", id: "flame", q: kit.choice("flame", "Choose", "A sample gives a lilac flame. Which ion is most likely?", 1, [
@@ -123,15 +124,15 @@
     const key = "f173/3.2.1.anions";
     const l = lesson(key, "How do we test for anions?",
       "Choose and read the standard tests for carbonate, halide, sulfate and nitrate ions.",
-      ["Carbonate ions give off carbon dioxide when dilute acid is added, which makes limewater cloudy. For halides, add dilute nitric acid, then silver nitrate. Chloride gives a white precipitate and iodide a pale yellow one. Bromide, which is not in the specification, gives cream.",
-       "For sulfate, add dilute hydrochloric acid, then barium chloride. A white precipitate shows sulfate. For nitrate, warm with sodium hydroxide and aluminium foil: ammonia is given off and turns damp red litmus blue. Hydroxide ions make the sample alkaline, and phosphate has its own test."],
+      ["Dilute acid reacts with carbonate ions to release carbon dioxide. The gas turns limewater cloudy. For halides, add dilute nitric acid, then silver nitrate. Chloride gives a white precipitate and iodide a pale yellow one. Bromide, which is not in the specification, gives cream.",
+       "For sulfate, add dilute hydrochloric acid, then barium chloride. A white precipitate shows sulfate. For nitrate, warm with sodium hydroxide and aluminium foil: ammonia is given off and turns damp red litmus blue. Hydroxide ions make the sample alkaline. With acidified ammonium molybdate and gentle warming, phosphate gives a yellow precipitate."],
       ["Acid first, then the reagent: nitric acid and silver nitrate for halides, hydrochloric acid and barium chloride for sulfate.",
        "Carbonate fizzes with acid and the gas turns limewater cloudy; nitrate gives ammonia with sodium hydroxide and aluminium foil.",
        "Small amounts may be missed, colours depend on lighting, and silver and barium salts are hazardous."]);
     const kit = FK.begin(key);
     kit.finish([
       { type: "input", key: "halide", heading: "Halides: silver nitrate", paragraphs: [l.explain[0],
-        "The acid is added first to remove carbonate, which would otherwise also give a white precipitate. Silver nitrate stains skin and is harmful, so wear gloves and eye protection. Colours are judged by eye and depend on lighting."],
+        "Nitric acid removes interfering carbonate without introducing chloride. Hydrochloric acid would supply chloride and could produce a false positive. Silver nitrate stains skin and is harmful, so wear gloves and eye protection. Colours are judged by eye and depend on lighting."],
         photos: () => [halides(), halides2()] },
       { type: "ask", id: "iodide", q: kit.choice("iodide", "Interpret", "Dilute nitric acid and silver nitrate give a pale yellow precipitate. Which ion fits?", 1, [
         ["Chloride, because its precipitate is white.", "A chloride precipitate is white, not pale yellow."],
@@ -139,7 +140,7 @@
         ["Sulfate, because it gives a precipitate.", "Sulfate is tested with barium chloride, not silver nitrate."]
       , ["Carbonate, because it fizzes with the acid.", "Carbonate is removed by the acid and gives no yellow precipitate."]], "Silver iodide is pale yellow. Silver chloride is white.", ["Which silver halide is yellow?"], "Revisit the paragraph on halides.") },
       { type: "input", key: "others", heading: "Carbonate, sulfate and nitrate", paragraphs: [l.explain[1],
-        "Barium compounds are toxic, so wash hands after the test. Sulfate and carbonate both give white precipitates with some reagents, which is why the order of reagents and the acid matter."] },
+        "A known sulfate solution should give a white precipitate under the same conditions. A reagent blank using distilled water should stay clear. Soluble barium salts are toxic. Sulfate and carbonate both give white precipitates with some reagents, which is why the order of reagents and the acid matter."] },
       { type: "ask", id: "carbonate", q: kit.choice("carbonate", "Choose", "Dilute acid added to a sample makes it fizz. The gas turns limewater cloudy. Which ion is present?", 2, [
         ["Sulfate, because barium chloride is needed.", "Sulfate does not fizz; it gives a white precipitate with barium chloride."],
         ["Nitrate, because ammonia would be given off.", "Nitrate gives ammonia with sodium hydroxide and aluminium foil, not fizzing with acid."],
