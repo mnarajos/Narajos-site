@@ -62,7 +62,7 @@ try {
  assert.equal(await page.locator('#question-learn').count(),0,'Anomalies and deciding whether to omit a repeat are not taught by the amylase endpoint lesson');
  await loadQuestion('lungs2','Put these in the order that air passes through them when you breathe in.');
  assert.equal(await page.locator('#question-learn').count(),0,'Airway sequencing is not misrepresented by the partial gas-exchange lesson');
- await loadQuestion('transpiration2','A plant takes up 30 cm³ of water in 10 hours. Calculate the rate of water uptake in cm³ per hour.');
+ await loadQuestion('transpiration2','A plant takes up 67 cm³ of water in 10 hours. Calculate the rate of water uptake in cm³ per hour.');
  assert.equal(await page.locator('#question-learn').count(),0,'Rate calculation is not misrepresented by the partial plant-transport lesson');
  // These lessons have their own written Learn page. The topic row and Reteach both open it.
  for(const [set,title] of [['lungs2','Airways and carbon dioxide'],['transpiration2','Transpiration and its rate'],['lungs','Oxygen and the alveoli'],['transpiration','Xylem, phloem and translocation'],['enzymes','Enzymes and temperature'],['enzymes2','Amylase pH practical and data']]){

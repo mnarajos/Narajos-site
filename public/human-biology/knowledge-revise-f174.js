@@ -11,6 +11,7 @@
   const K = window.KeystoneHumanKnowledge;
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
+    ...(id === "a3-salt-limit" ? {catchup: "3.3.3.saltwater"} : {}),
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
     ...(id === "a2-pku" ? {catchup: "2.2.3"} : {}),
     samAligned: false, knowledgeOnly: true
@@ -420,6 +421,106 @@
     "How does the liver deal with many drugs?",
     [["It makes them non-toxic", ""], ["It stores them as glycogen", "Glycogen is a store of glucose."], ["It turns them into bile salts", "Drugs are not made into bile salts."], ["It passes them to the lungs", "The lungs exchange gases; passing drugs to them is not the liver’s main way of dealing with them."]],
     "The liver converts drugs into products that are not toxic and can be excreted.", "What does detoxification mean?");
+  X("salt-ion", "3.3.3", "core", "produce", "f174/3.3.3.saltwater", "C:L R:M A:L S:L", {
+    catchup: "3.3.3.saltwater",
+    type: "short",
+    stem: "Which positively charged ion in table salt is needed for nerve impulses?",
+    accepted: ["sodium", "sodium ion", "sodium ions", "Na+", "Na⁺"],
+    model: "Sodium (Na⁺).",
+    explain: "Sodium chloride contains sodium ions and chloride ions. Sodium ions help carry electrical signals in nerves.",
+    misconception: "Chloride is the negatively charged ion.",
+    hintCue: "Which part of the compound name identifies the positive ion?"
+  });
+  X("salt-portions", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "number",
+    stem: "A soup contains 0.8 g of salt per 100 g. An adult eats 250 g of it and gets another 3.4 g of salt from other food that day. Calculate their total salt intake. Give your answer in grams.",
+    correct: 5.4,
+    tolerance: 0.001,
+    answerUnit: "g",
+    model: "5.4 g",
+    explain: "The soup supplies 2.5 × 0.8 = 2.0 g. Adding the other food gives 5.4 g.",
+    misconception: "The label gives salt per 100 g, not per bowl.",
+    hintCue: "How many 100 g portions make up this bowl?"
+  });
+  X("salt-daily-mean", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "number",
+    stem: "A three-day food diary records 5.4 g, 7.2 g and 6.3 g of salt. By how many grams does the mean daily intake exceed an adult limit of 6 g per day?",
+    correct: 0.3,
+    tolerance: 0.001,
+    answerUnit: "g/day",
+    model: "0.3 g/day",
+    explain: "The total is 18.9 g. The daily mean is 18.9 ÷ 3 = 6.3 g, which exceeds 6 g by 0.3 g per day.",
+    misconception: "A total for three days cannot be compared directly with a one-day limit.",
+    hintCue: "First put the diary and the limit on the same time basis."
+  });
+  X("salt-cell-size", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "The fluid around a cell becomes more concentrated as its salt concentration rises. Explain what happens to the cell’s volume.",
+    markPoints: ["The surrounding fluid has a lower water potential than the cell contents.", "Water leaves the cell and its volume decreases."],
+    markNotes: [{"accept": ["The water potential outside falls relative to that inside."], "notEnough": ["The fluid gets saltier. Explain how water potential changes."]}, {"accept": ["The cell loses water and shrinks."], "notEnough": ["Salt pulls the whole cell out of shape. Identify what moves."]}],
+    model: "The water potential outside the cell falls. Water leaves the cell, so its volume decreases.",
+    explain: "Link the change outside the cell to the direction of water movement.",
+    misconception: "Salt pulls the whole cell out of shape. Identify what moves.",
+    hintCue: "Which side now has the lower water potential?"
+  });
+  X("salt-retention", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "A person loses water and their blood water potential falls. Explain how a change in kidney water reabsorption helps restore it.",
+    markPoints: ["The kidneys reabsorb more water into the blood.", "Retaining more water dilutes the blood and raises its water potential towards normal."],
+    markNotes: [{"accept": ["Less water is lost in urine."], "notEnough": ["The kidneys absorb salt. Follow the water."]}, {"accept": ["Blood solutes become less concentrated."], "notEnough": ["The blood returns to normal. Give the direction of change."]}],
+    model: "More water returns to the blood and less leaves in urine. This dilutes the blood and raises its water potential towards its usual value.",
+    explain: "The response opposes the original fall in water potential.",
+    misconception: "The blood returns to normal. Give the direction of change.",
+    hintCue: "Where must the retained water go?"
+  });
+  X("salt-dilute", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "A healthy adult drinks water after resting. Later they pass a larger volume of more dilute urine. Explain how this response helps regulate blood water potential.",
+    markPoints: ["The absorbed water initially dilutes the blood and raises its water potential.", "The kidneys reabsorb less water, removing some excess in urine."],
+    markNotes: [{"accept": ["Water potential rises after absorption."], "notEnough": ["The blood contains more salt after drinking."]}, {"accept": ["More water leaves the body, bringing water potential back down."], "notEnough": ["The kidneys make water. They change how much is excreted."]}],
+    model: "Drinking dilutes the blood, raising its water potential. Less water is reabsorbed, so excess water leaves in urine and blood water potential falls back towards normal.",
+    explain: "Start with the change caused by drinking.",
+    misconception: "The kidneys make water. They change how much is excreted.",
+    hintCue: "What does the extra absorbed water do to blood solute concentration?"
+  });
+  X("salt-work", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "Two people eat similar meals. One spends a shift sweating heavily in a hot kitchen. The other works in a cool office. Explain why their water and salt losses may differ.",
+    markPoints: ["The hot working conditions increase sweating.", "Sweat contains both water and dissolved salts, so greater sweating can increase losses of both."],
+    markNotes: [{"accept": ["The kitchen worker sweats more to lose heat."], "notEnough": ["They ate different foods. The question says the meals were similar."]}, {"accept": ["More sweat carries away more water and sodium chloride."], "notEnough": ["Sweating removes only water."]}],
+    model: "The kitchen worker sweats more to lose heat. Sweat carries both water and dissolved salts, so the worker may lose more of each despite similar meals.",
+    explain: "Compare losses rather than assuming a particular intake is needed.",
+    misconception: "Sweating removes only water.",
+    hintCue: "Which route of loss differs between the workers?"
+  });
+  X("salt-limit", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "An adult’s diary shows 4.8 g of salt in one day. A student says they must add 1.2 g to meet a 6 g daily maximum. Explain the error.",
+    markPoints: ["A maximum is an upper limit on intake.", "Being below it does not by itself show that the person needs more salt."],
+    markNotes: [{"accept": ["6 g is a ceiling."], "notEnough": ["4.8 is less than 6. Explain the meaning of the limit."]}, {"accept": ["The diary alone does not establish a deficiency."], "notEnough": ["Everyone must reach 6 g each day."]}],
+    model: "The 6 g value is an upper limit. Being 1.2 g below it does not establish a need to add salt.",
+    explain: "A maximum and an individual requirement answer different questions.",
+    misconception: "Everyone must reach 6 g each day.",
+    hintCue: "What does the word maximum tell you?"
+  });
+  X("salt-pressure", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "An adult often chooses foods high in salt. Explain how this pattern could increase the risk of stroke over time.",
+    markPoints: ["A high salt intake can contribute to higher blood pressure.", "Persistently raised blood pressure increases the risk of stroke."],
+    markNotes: [{"accept": ["Salt-related water retention can raise arterial pressure."], "notEnough": ["Salt is bad for the heart. Identify the intermediate change."]}, {"accept": ["Hypertension increases the chance of damage to blood vessels supplying the brain."], "notEnough": ["One salty meal proves a stroke will occur."]}],
+    model: "A high salt intake over time can raise blood pressure. Persistent high blood pressure increases stroke risk.",
+    explain: "Use a qualified causal link. Individual risk varies.",
+    misconception: "One salty meal proves a stroke will occur.",
+    hintCue: "Which long-term change in the circulation links the two?"
+  });
   S("a3-salt-limit", "3.3.3", "core", "produce", "f174/3.3.3.saltwater#needs", "C:M R:M A:M S:M",
     "A person eats 9 g of salt a day. The limit is 6 g. By what percentage is their intake above the limit?",
     [["50%", ""], ["33%", "Divide the extra 3 g by the limit of 6 g, not by 9 g."], ["150%", "This gives the total intake relative to the limit; the question asks for the amount above it."], ["3%", "3 is the extra in grams, not a percentage."]],
