@@ -12,7 +12,8 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
-    samAligned: false, knowledgeOnly: true
+    samAligned: false, knowledgeOnly: true,
+    ...(source.startsWith("f174/3.2.1.aminogroups") ? {catchup: "3.2.1.aminogroups"} : {})
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
   const LONGER = {
@@ -174,7 +175,7 @@
      ["Starch", "Starch is the plant store."],
      ["Urea", "Urea is a waste product from amino acids."]],
     "The liver stores glucose as glycogen and releases it when blood glucose falls.", "Glyco-gen: generates glucose.");
-  S("a3-deamination", "3.2.1", "core", "recognise", "f174/a3#liver", "C:M R:M A:M S:L",
+  S("a3-deamination", "3.2.1", "core", "recognise", "f174/3.2.1.aminogroups#two", "C:M R:M A:M S:L",
     "What happens to excess amino acids in the liver?",
     [["The amino group is removed and turned into urea", ""],
      ["They are stored as protein in the liver", "The body cannot store excess amino acids as protein."],
@@ -188,7 +189,7 @@
      ["Absorbs glucose into the blood", "Villi absorb glucose."],
      ["Makes urea from ammonia", "That happens in the liver."]],
     "Emulsifying gives lipase a larger surface of fat to act on.", "What does an emulsion do to fat?");
-  X("a3-order", "3.2.3", "core", "complete", "f174/a3#liver", "C:M R:M A:M S:M", {
+  X("a3-order", "3.2.3", "core", "complete", "f174/3.2.1.aminogroups#two", "C:M R:M A:M S:M", {
     type: "order", stem: "Put the steps from excess amino acid to excretion in order.",
     items: ["Amino group removed in the liver", "Ammonia formed", "Ammonia converted to urea", "Urea filtered and excreted by the kidneys"],
     model: "Deamination → ammonia → urea → excretion in urine",
@@ -305,6 +306,74 @@
     "Losing excess fat by changing energy balance can reduce fat in the liver.", "What caused the excess fat?");
 
   // ---- NEA gap fix (21 Dec): deamination and transamination (specification 3.2.1)
+  X("amino-transfer-term", "3.2.1", "core", "produce", "f174/3.2.1.aminogroups#two", "C:L R:M A:L S:L", {
+    type: "short",
+    stem: "A liver cell transfers an amino group from one molecule to another to make a different amino acid. Name this process.",
+    accepted: ["transamination"],
+    model: "Transamination.",
+    explain: "The nitrogen is reused in another amino acid.",
+    misconception: "Deamination removes an amino group and can release ammonia.",
+    hintCue: "Think about the destination of the amino group."
+  });
+  X("amino-toxic-product", "3.2.3", "core", "produce", "f174/3.2.1.aminogroups#two", "C:L R:M A:L S:L", {
+    type: "short",
+    stem: "Which toxic nitrogen-containing substance is released by deamination and converted to urea in the liver?",
+    accepted: ["ammonia", "NH3", "NH₃"],
+    model: "Ammonia.",
+    explain: "Conversion to urea allows waste nitrogen to be transported for excretion in a less toxic form.",
+    misconception: "Urea is the product of the next stage.",
+    hintCue: "Which substance must the liver convert?"
+  });
+  X("amino-label", "3.2.1", "apply", "transfer", "f174/3.2.1.aminogroups#two", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A harmless label follows the nitrogen of one amino group. Later, the label is in a different amino acid. Explain how transamination accounts for the observation.",
+    markPoints: ["The original amino group was transferred to another molecule.", "Its nitrogen became part of the newly formed amino acid."],
+    markNotes: [{"accept": ["The original amino acid donated its amino group."], "notEnough": ["The original molecule moved to another cell."]}, {"accept": ["The label follows the nitrogen into the product."], "notEnough": ["The nitrogen was excreted in urea."]}],
+    model: "The original amino acid donated its labelled amino group to another molecule. That molecule became a different amino acid containing the label.",
+    explain: "Track the group that carries the label.",
+    misconception: "The nitrogen was excreted in urea.",
+    hintCue: "Which part of the original amino acid contained the label?"
+  });
+  X("amino-carbon", "3.2.1", "apply", "transfer", "f174/3.2.1.aminogroups#two", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A learner says the whole of a surplus amino acid must leave the body in urine. Explain one possible use of its carbon part after deamination.",
+    markPoints: ["Deamination removes the nitrogen-containing amino group, leaving a carbon skeleton.", "The carbon skeleton can be used in respiration or converted to another substance such as fat."],
+    markNotes: [{"accept": ["The carbon part remains after the amino group is removed."], "notEnough": ["All of the amino acid becomes urea."]}, {"accept": ["It can provide a substrate for respiration."], "notEnough": ["It is useful. Identify a use."]}],
+    model: "Removal of the amino group leaves a carbon skeleton. The liver can use that skeleton in respiration while nitrogen is disposed of as urea.",
+    explain: "The nitrogen and carbon parts can follow different routes.",
+    misconception: "It is useful. Identify a use.",
+    hintCue: "Which part remains after removal of the amino group?"
+  });
+  X("amino-roles", "3.2.3", "apply", "transfer", "f174/3.2.1.aminogroups#two", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A learner says that finding urea in urine shows the kidneys made it. Explain how urea reaches the urine.",
+    markPoints: ["The liver produces urea from ammonia and releases it into the blood.", "The kidneys remove urea from the blood for excretion in urine."],
+    markNotes: [{"accept": ["Blood carries urea away from the liver."], "notEnough": ["The kidneys make urea from protein."]}, {"accept": ["Urea is filtered from blood in the kidneys."], "notEnough": ["The urine carries it to the kidneys."]}],
+    model: "The liver makes urea from ammonia. Blood carries urea to the kidneys, where it is filtered and can leave in urine.",
+    explain: "Distinguish production, transport and excretion.",
+    misconception: "The urine carries it to the kidneys.",
+    hintCue: "Which organ first converts ammonia?"
+  });
+  X("amino-essential", "3.2.1", "apply", "transfer", "f174/3.2.1.aminogroups#two", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A person eats very little of one essential amino acid. Explain why transamination alone cannot make up the shortfall.",
+    markPoints: ["Transamination can produce some amino acids by transferring amino groups.", "The body cannot make enough of an essential amino acid, so it must be supplied by the diet."],
+    markNotes: [{"accept": ["Nitrogen can be reused to form certain amino acids."], "notEnough": ["Transamination produces all amino acids."]}, {"accept": ["The missing essential amino acid must come from food."], "notEnough": ["More nitrogen alone solves the shortage."]}],
+    model: "Transamination lets the body make some amino acids. It cannot supply enough of an essential amino acid, so the diet must provide it.",
+    explain: "An amino group is only part of an amino acid.",
+    misconception: "More nitrogen alone solves the shortage.",
+    hintCue: "What does essential mean in nutrition?"
+  });
+  X("amino-detox", "3.2.3", "apply", "transfer", "f174/3.2.1.aminogroups#two", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Ammonia is still being formed, but liver cells convert less of it to urea. Explain one likely change in the blood and why it matters.",
+    markPoints: ["Ammonia can accumulate when less is converted to urea.", "Accumulation is harmful because ammonia is toxic."],
+    markNotes: [{"accept": ["Ammonia concentration may rise."], "notEnough": ["All liver functions have stopped."]}, {"accept": ["Less nitrogen is converted into its less toxic transport form."], "notEnough": ["The kidneys are damaged. The change described is in the liver."]}],
+    model: "Ammonia may build up in the blood because it is being produced faster than the liver converts it to urea. This is harmful because ammonia is toxic.",
+    explain: "Compare production with removal before predicting the change.",
+    misconception: "The kidneys are damaged. The change described is in the liver.",
+    hintCue: "What normally prevents ammonia from accumulating?"
+  });
   S("a3-transamination", "3.2.1", "apply", "produce", "f174/3.2.1.aminogroups#two", "C:H R:M A:H S:M",
     "Which statement correctly separates transamination from deamination in the liver?",
     [["Transamination moves an amino group to another molecule; deamination removes it, leading to urea", ""],
