@@ -439,6 +439,18 @@
     markNotes: [{"accept": ["the body synthesises sufficient quantities of one"], "notEnough": ["one is unnecessary"]}, {"accept": ["the other must be obtained from food"], "notEnough": ["one comes from plants"]}],
     model: "Both can be needed for protein synthesis. Essential describes the need for a dietary supply.", explain: "Cells can make enough of a non-essential amino acid. An essential amino acid must be supplied in the diet because the body cannot make enough.",
     misconception: "Non-essential does not mean that proteins can always be made without that amino acid.", hintCue: "Consider where each amino acid comes from." });
+  X("triglyceride-food", "1.1", "apply", "produce", "f174/1.1#lipids", "C:M R:L A:L S:L", {
+    catchup: "1.1", type: "written",
+    stem: "Describe a triglyceride molecule and give one example of a food rich in triglycerides.",
+    markPoints: ["One glycerol molecule is joined to three fatty acids.", "A suitable lipid-rich food is identified."],
+    markNotes: [
+      {accept: ["a glycerol backbone bonded to three fatty acid chains"], notEnough: ["three glycerol molecules and one fatty acid"]},
+      {accept: ["a food such as olive oil, butter, nuts or seeds"], notEnough: ["a food described only as high in energy"]}
+    ],
+    model: "A triglyceride has three fatty acids attached to one glycerol. Sunflower oil is one food rich in triglycerides.",
+    explain: "Count the fatty acids attached to a single glycerol. Other lipid-rich foods are valid.",
+    misconception: "Glucose units build starch. A triglyceride contains glycerol and fatty acids.",
+    hintCue: "Recall the backbone and what attaches to it." });
   X("source-pair", "1.1", "apply", "produce", "f174/1.1#glucose", "C:M R:L A:M S:M", {
     catchup: "1.1", type: "written", stem: "Describe a food source and a building unit for each nutrient: starch and protein.",
     markPoints: ["A valid starchy source is paired with glucose.", "A valid protein source is paired with amino acids."],
