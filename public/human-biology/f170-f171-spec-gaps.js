@@ -288,7 +288,8 @@
     practice: "a2", revision: 1,
     explain: [
       "Some diseases cannot be cured, so treatment aims to manage symptoms and keep function for as long as possible. Exercise can help a person keep muscle strength, balance and joint movement, for example in rheumatoid arthritis or Parkinson’s disease. In COPD, regular exercise makes the muscles stronger, so the person becomes less breathless during daily tasks. A physiotherapist can plan exercise that suits the person.",
-      "Cognitive therapy helps a person notice and change unhelpful thoughts and learn strategies to cope, for example with the worry or low mood that can come with a long-term disease. It can also teach strategies for memory and attention. It does not remove the disease. It can improve how well the person manages daily life."
+      "If arthritis severely damages a knee, surgery can replace the damaged joint surfaces. Exercise helps the muscles that move the knee.",
+      "Cognitive therapy helps a person notice and change unhelpful thoughts and learn strategies to cope, for example with the worry or low mood that can come with a long-term disease. It does not remove the disease. It can improve how well the person manages daily life."
     ],
     takeHome: [
       "Exercise can help keep strength, balance and movement. It manages the effects of a disease and does not cure it.",
@@ -301,10 +302,11 @@
       alt: "An older woman stands between two parallel bars in a physiotherapy gym. She holds the bars and lifts one foot off the floor. A physiotherapist stands beside her with his hands ready to support her.",
       caption: "A balance exercise. The physiotherapist stays close, so the patient can practise safely."
     }], paragraphs: [
-      "Some diseases cannot be cured, so treatment aims to manage symptoms and keep function for as long as possible. Exercise can help a person keep muscle strength, balance and joint movement, for example in rheumatoid arthritis or Parkinson’s disease. In COPD, regular exercise makes the muscles stronger, so the person becomes less breathless during daily tasks. A physiotherapist can plan exercise that suits the person."
+      "Some diseases cannot be cured, so treatment aims to manage symptoms and keep function for as long as possible. Exercise can help a person keep muscle strength, balance and joint movement, for example in rheumatoid arthritis or Parkinson’s disease. In COPD, regular exercise makes the muscles stronger, so the person becomes less breathless during daily tasks. A physiotherapist can plan exercise that suits the person.",
+      "If arthritis severely damages a knee, surgery can replace the damaged joint surfaces. Exercise helps the muscles that move the knee."
     ]},
     {type: "input", key: "cognitive", heading: "What can cognitive therapy add?", paragraphs: [
-      "Cognitive therapy helps a person notice and change unhelpful thoughts and learn strategies to cope, for example with the worry or low mood that can come with a long-term disease. It can also teach strategies for memory and attention.",
+      "Cognitive therapy helps a person notice and change unhelpful thoughts and learn strategies to cope, for example with the worry or low mood that can come with a long-term disease.",
       "It does not remove the disease. It can improve how well the person manages daily life and takes part in other treatment."
     ]},
     {type: "ask", id: "expect", q: kit.choice("expect", "Interpret", "A person with Parkinson’s disease starts a planned exercise programme. Which outcome is most reasonable to expect?", 2, [
