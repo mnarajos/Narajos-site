@@ -18,6 +18,7 @@
     ...(source.startsWith("f173/4.3.recording#") ? {catchup: "4.3.recording"} : {}),
     ...(source.startsWith("f173/4.2.skills#") ? {catchup: "4.2.skills"} : {}),
     ...(source.startsWith("f173/5.1.errors#") ? {catchup: "5.1.errors"} : {}),
+    ...(source.startsWith("f173/3.2.2.instruments#") ? {catchup: "3.2.2.instruments"} : {}),
     ...(source.startsWith("f173/3.2.1.cations#") ? {catchup: "3.2.1.cations"} : {}),
     ...(source.startsWith("f173/3.2.1.anions#") ? {catchup: "3.2.1.anions"} : {}),
     samAligned: false, knowledgeOnly: true
@@ -576,6 +577,86 @@
     "Each step doubles the total volume, so the concentration is halved: 80 to 40 to 20 mmol/dm\u00b3.", "How much does each step halve it?");
 
   // ---- Instruments, separation and biosensors (3.2.2, 3.4, 3.5.3), added 21 Dec
+  X("inst-lamp", "3.2.2", "core", "produce", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "An element-specific lamp shines through a cloud of sample atoms. Which technique measures the light lost from the beam?",
+    accepted: ["AAS", "atomic absorption", "atomic absorption spectroscopy", "atomic absorption spectrometry"],
+    model: "Atomic absorption spectroscopy (AAS).",
+    explain: "The atoms absorb light at a characteristic wavelength. The detector measures the reduction in transmitted light.",
+    misconception: "Atomic emission uses light given out by excited atoms.",
+    hintCue: "What happens to light from the lamp?"
+  });
+  X("inst-ratio", "3.2.2", "core", "produce", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Which ion property determines separation in the mass spectrometer of an ICP-MS instrument?",
+    accepted: ["mass-to-charge ratio", "mass to charge ratio", "mass/charge ratio", "mass-to-charge", "mass to charge", "m/z", "ratio of mass to charge"],
+    model: "Mass-to-charge ratio (m/z).",
+    explain: "Mass and charge together determine the separation. For ions with the same charge, different masses give different m/z values.",
+    misconception: "A wavelength belongs to the optical methods.",
+    hintCue: "Two properties of the ion enter the ratio."
+  });
+  X("inst-calibration", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#choosing", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "On a straight calibration line, 2 mg/L gives 18 signal units and 6 mg/L gives 42 units. An unknown gives 24 units. Calculate its concentration in mg/L.",
+    correct: 3,
+    tolerance: 0.001,
+    answerUnit: "mg/L",
+    model: "3 mg/L.",
+    explain: "The 24-unit rise between standards corresponds to 4 mg/L, so 6 signal units correspond to 1 mg/L. The unknown is 6 units above the lower standard: 2 + 1 = 3 mg/L.",
+    misconception: "Dividing the unknown signal by a standard signal assumes the line passes through zero.",
+    hintCue: "How far above the lower standard is the unknown?"
+  });
+  X("inst-optics", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Compare the source of the measured light in atomic absorption and atomic emission spectroscopy.",
+    markPoints: ["In AAS an external lamp supplies light; atoms absorb part of that beam.", "In AES excited atoms or ions in the sample give out the light being measured."],
+    markNotes: [{"accept": ["reduction of transmitted light from a lamp"], "notEnough": ["saying only both use light"]}, {"accept": ["light emitted as excited particles lose energy"], "notEnough": ["describing absorption as light given off"]}],
+    model: "AAS measures how much of the lamp beam is absorbed. AES detects light given out by excited particles in the sample.",
+    explain: "Follow the light from its source to the detector in each instrument.",
+    misconception: "A flame does not make both instruments emission instruments.",
+    hintCue: "Where did the measured light originate?"
+  });
+  X("inst-two-readings", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two samples give an emission line at the same wavelength. Sample B gives the stronger signal under identical calibrated conditions. Interpret the wavelength and the signal strength separately.",
+    markPoints: ["The matching characteristic wavelength supports the same element in both samples.", "Within the calibrated range, the stronger signal supports a higher concentration in B."],
+    markNotes: [{"accept": ["same element contributes that line"], "notEnough": ["assuming all elements in both samples are identical"]}, {"accept": ["greater concentration of that element in B"], "notEnough": ["saying that brighter means a heavier element"]}],
+    model: "The wavelength identifies the emitting element. With the same conditions and a valid calibration, the stronger line indicates more of that element per unit volume.",
+    explain: "Distinguish identity from amount.",
+    misconception: "One matching line does not show that the mixtures have identical composition.",
+    hintCue: "Which feature is used for identity?"
+  });
+  X("inst-blank", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#choosing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A reagent blank gives a lead signal similar to the signal from a blood sample. Explain why the sample reading alone is weak evidence of lead in the blood.",
+    markPoints: ["The blank contains no blood but gives a lead signal, suggesting background or contamination.", "The result does not show a clear contribution from the blood above that background."],
+    markNotes: [{"accept": ["lead may come from reagents or equipment"], "notEnough": ["assuming the blank contains a known lead standard"]}, {"accept": ["check the contamination or background and repeat with a suitable blank"], "notEnough": ["reporting the full sample signal as blood lead"]}],
+    model: "A similar signal appears without blood. Check the reagents and equipment and establish the background before attributing the signal to the patient sample.",
+    explain: "A sensitive instrument can detect contamination as well as an element from the sample.",
+    misconception: "Sensitivity does not establish where an element came from.",
+    hintCue: "What was missing from the blank?"
+  });
+  X("inst-element-only", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#choosing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "ICP-MS detects iron in a prepared solution made from tissue. Assess the claim that the result by itself identifies iron(III) in the original tissue.",
+    markPoints: ["The measurement supports the presence of iron as an element.", "The sample preparation and plasma measurement do not preserve evidence of the original oxidation state in this test."],
+    markNotes: [{"accept": ["iron was detected"], "notEnough": ["claiming that the tissue contained iron metal"]}, {"accept": ["separate chemical evidence would be needed to distinguish iron(II) from iron(III)"], "notEnough": ["treating a detected ion charge as its original state"]}],
+    model: "The result identifies elemental iron in the sample. The plasma produces ions for measurement. That does not establish which form of iron was present in the tissue.",
+    explain: "Keep the original chemical form separate from the ions measured inside the instrument.",
+    misconception: "Elemental analysis alone does not identify an original compound.",
+    hintCue: "At what stage were the measured ions produced?"
+  });
+  X("inst-choose", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#choosing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A laboratory needs results for five trace elements from one sample. Its AAS setup measures one element at a time. Justify using ICP-MS and describe one limitation.",
+    markPoints: ["ICP-MS can measure multiple elements at low concentrations in one run.", "It needs expensive equipment, trained staff or careful contamination control."],
+    markNotes: [{"accept": ["sensitivity and multi-element analysis match this sample"], "notEnough": ["saying it is the best machine without a reason"]}, {"accept": ["a specific cost or quality-control limitation"], "notEnough": ["claiming all alternatives cannot detect metals"]}],
+    model: "ICP-MS meets the need for several low-level measurements in one run. Contamination control is especially important because tiny amounts from reagents or equipment may also be detected.",
+    explain: "Tie the choice to both the number of elements and their concentration.",
+    misconception: "High sensitivity does not remove the need for calibration.",
+    hintCue: "Which two requirements must the technique meet?"
+  });
+
   S("a3-aas", "3.2.2", "core", "produce", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M",
     "In atomic emission spectroscopy, what identifies the element?",
     [["The wavelengths of light it gives out", ""], ["The mass of the pellet it forms", "A pellet belongs to centrifugation."], ["The time it takes to leave a column", "That is retention time, used in chromatography."], ["The colour of a reagent pad", "Reagent pads belong to test strips."]],
