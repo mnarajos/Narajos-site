@@ -192,7 +192,14 @@
     "SCI-1838",
     "SCI-1839",
     "SCI-1840",
-    "SCI-1841"
+    "SCI-1841",
+    "SCI-0961",
+    "SCI-0915",
+    "SCI-1462",
+    "SCI-1842",
+    "SCI-1843",
+    "SCI-1844",
+    "SCI-1845"
   ],
   "lessonOnlyReviewed": [
     "SCI-1037",
@@ -656,6 +663,52 @@
       "lessonFile": "public/ocr-biology-a/module6/biomass/vocabulary.js",
       "lessonId": "photoautotroph",
       "evidence": "OCR H420 specification 6.3.1(b)",
+      "new": true
+    },
+    {
+      "id": "SCI-0961",
+      "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+      "lessonId": "ventilation",
+      "evidence": "OCR H420 specification 3.1.1(d–e)"
+    },
+    {
+      "id": "SCI-0915",
+      "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+      "lessonId": "tidal-volume",
+      "evidence": "OCR H420 specification 3.1.1(d–e)"
+    },
+    {
+      "id": "SCI-1462",
+      "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+      "lessonId": "pulmonary-ventilation-rate",
+      "evidence": "OCR H420 specification 3.1.1(d–e)"
+    },
+    {
+      "id": "SCI-1842",
+      "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+      "lessonId": "intercostal-muscle",
+      "evidence": "OCR H420 specification 3.1.1(d–e)",
+      "new": true
+    },
+    {
+      "id": "SCI-1843",
+      "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+      "lessonId": "vital-capacity",
+      "evidence": "OCR H420 specification 3.1.1(d–e)",
+      "new": true
+    },
+    {
+      "id": "SCI-1844",
+      "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+      "lessonId": "spirometer",
+      "evidence": "OCR H420 specification 3.1.1(d–e)",
+      "new": true
+    },
+    {
+      "id": "SCI-1845",
+      "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+      "lessonId": "breathing-rate",
+      "evidence": "OCR H420 specification 3.1.1(d–e)",
       "new": true
     }
   ]

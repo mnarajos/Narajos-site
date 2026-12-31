@@ -19,6 +19,16 @@ window.OcrFlashcards = {
       ]
     },
     {
+      "title": "Module 3: Exchange and transport",
+      "topics": [
+        {
+          "id": "exchange-and-ventilation",
+          "label": "Ventilation and spirometry",
+          "learn": "/ocr-biology-a/module3/ventilation/"
+        }
+      ]
+    },
+    {
       "title": "Module 4: Biodiversity, evolution and disease",
       "topics": [
         {
@@ -1326,6 +1336,47 @@ window.OcrFlashcards = {
       [
         "An organism's feeding position in a food chain or food web.",
         "trophic level",
+        []
+      ]
+    ],
+    "exchange-and-ventilation": [
+      [
+        "Tidal volume × breathing rate",
+        "pulmonary ventilation rate",
+        [
+          "pulmonary ventilation rate"
+        ],
+        3
+      ],
+      [
+        "The volume of air breathed in or out in one normal breath",
+        "tidal volume",
+        [],
+        2
+      ],
+      [
+        "The movement of air into and out of the lungs.",
+        "ventilation",
+        []
+      ],
+      [
+        "A muscle between two ribs that helps move the ribcage during breathing.",
+        "intercostal muscle",
+        []
+      ],
+      [
+        "The maximum volume of air breathed out after a maximal inspiration.",
+        "vital capacity",
+        []
+      ],
+      [
+        "An instrument that records changes in the volume of air breathed in or out.",
+        "spirometer",
+        []
+      ],
+      [
+        "The number of breaths taken per minute.",
+        "breathing rate",
         []
       ]
     ]

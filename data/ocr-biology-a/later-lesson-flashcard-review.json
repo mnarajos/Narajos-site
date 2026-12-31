@@ -126,6 +126,64 @@
       "answer": "trophic level",
       "kind": "lesson",
       "evidence": "OCR H420 specification 6.3.1(b)"
+    },
+    {
+      "topic": "exchange-and-ventilation",
+      "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+      "lessonId": "pulmonary-ventilation-rate",
+      "answer": "pulmonary ventilation rate",
+      "kind": "copied",
+      "sourceCard": "a3-6",
+      "evidence": "OCR H420 specification 3.1.1(d–e)"
+    },
+    {
+      "topic": "exchange-and-ventilation",
+      "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+      "lessonId": "tidal-volume",
+      "answer": "tidal volume",
+      "kind": "copied",
+      "sourceCard": "a3-7",
+      "evidence": "OCR H420 specification 3.1.1(d–e)"
+    },
+    {
+      "topic": "exchange-and-ventilation",
+      "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+      "lessonId": "ventilation",
+      "answer": "ventilation",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(d–e)"
+    },
+    {
+      "topic": "exchange-and-ventilation",
+      "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+      "lessonId": "intercostal-muscle",
+      "answer": "intercostal muscle",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(d–e)"
+    },
+    {
+      "topic": "exchange-and-ventilation",
+      "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+      "lessonId": "vital-capacity",
+      "answer": "vital capacity",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(d–e)"
+    },
+    {
+      "topic": "exchange-and-ventilation",
+      "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+      "lessonId": "spirometer",
+      "answer": "spirometer",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(d–e)"
+    },
+    {
+      "topic": "exchange-and-ventilation",
+      "lessonFile": "public/ocr-biology-a/module3/ventilation/vocabulary.js",
+      "lessonId": "breathing-rate",
+      "answer": "breathing rate",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(d–e)"
     }
   ]
 }
