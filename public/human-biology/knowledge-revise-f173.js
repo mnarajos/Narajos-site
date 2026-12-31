@@ -18,6 +18,7 @@
     ...(source.startsWith("f173/4.3.recording#") ? {catchup: "4.3.recording"} : {}),
     ...(source.startsWith("f173/4.2.skills#") ? {catchup: "4.2.skills"} : {}),
     ...(source.startsWith("f173/5.1.errors#") ? {catchup: "5.1.errors"} : {}),
+    ...(source.startsWith("f173/2.3.haematology#") ? {catchup: "2.3.haematology"} : {}),
     ...(source.startsWith("f173/3.2.2.instruments#") ? {catchup: "3.2.2.instruments"} : {}),
     ...(source.startsWith("f173/3.2.1.cations#") ? {catchup: "3.2.1.cations"} : {}),
     ...(source.startsWith("f173/3.2.1.anions#") ? {catchup: "3.2.1.anions"} : {}),
@@ -277,7 +278,7 @@
     explain: "Fixing preserves the tissue, thin sections let light through, and stains add contrast.",
     misconception: "Staining before sectioning would not let stain reach every cell evenly.",
     hintCue: "What must happen before the tissue can be cut cleanly?" });
-  S("a2-fbc", "2.3", "apply", "produce", "f173/a2#preparing", "C:M R:H A:M S:M",
+  S("a2-fbc", "2.3", "apply", "produce", "f173/2.3.haematology#counts", "C:M R:H A:M S:M",
     "A full blood count shows haemoglobin below the reference range. Which symptom would this most likely help explain?",
     [["Tiredness, because less oxygen is carried", ""],
      ["Fever, because white cells are high", "The result concerns haemoglobin, not white cells."],
@@ -725,10 +726,82 @@
     "100% minus 80% is 20%.", "What is left after the transmitted light?");
 
   // ---- Specification coverage questions, added 22 Dec
+  X("haem-range", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "A laboratory reports haemoglobin of 109 g/L. The applicable reference range is 120–160 g/L. Calculate how far the result falls below the lower limit, in g/L.",
+    correct: 11,
+    tolerance: 0.001,
+    answerUnit: "g/L",
+    model: "11 g/L.",
+    explain: "Use the lower limit: 120 − 109 = 11 g/L.",
+    misconception: "Subtracting from 160 uses the upper limit rather than the boundary crossed.",
+    hintCue: "Which end of the range is nearest to the result?"
+  });
+  X("haem-film", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Compare the central cell with the surrounding round cells in this blood film. Use one visible feature to support identifying the central cell as a white blood cell.",
+    figure: {"src": "/assets/micrographs/hb-wbc-neutrophil.webp", "width": 300, "height": 300, "alt": "The central cell contains a dark structure with connected lobes. Surrounding round cells have pale centres.", "credit": "Echinaceapallida", "source": "https://commons.wikimedia.org/wiki/File:Blood-neutrophil1.jpg", "licence": "https://creativecommons.org/licenses/by-sa/4.0/", "adaptation": "Cropped to one cell, resized and converted to WebP; no colour or brightness change."},
+    markPoints: ["The central cell contains a dark, lobed structure consistent with a stained nucleus.", "The surrounding mature red cells show no such nucleus, supporting the distinction."],
+    markNotes: [{"accept": ["several connected dark lobes within the central cell"], "notEnough": ["saying only that it is purple"]}, {"accept": ["the round red cells have pale centres without a dark nucleus"], "notEnough": ["claiming the pale centres are nuclei"]}],
+    model: "The central cell has a dark, lobed nucleus. The surrounding round cells lack a visible nucleus. That contrast supports a white blood cell among mature red cells.",
+    explain: "Connect the location and shape of the stained structure to the identification.",
+    misconception: "The colour of the surrounding background is not a cell feature.",
+    hintCue: "Compare what is visible inside each cell."
+  });
+  X("haem-method", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A doctor asks whether the platelet count is low and whether red cells are unusually shaped. Justify using both a full blood count and a stained blood film.",
+    markPoints: ["The full blood count gives a platelet count per volume for comparison with a reference range.", "The film shows individual red-cell shapes, which a count alone cannot establish."],
+    markNotes: [{"accept": ["quantitative platelet result"], "notEnough": ["stating only that blood is tested"]}, {"accept": ["microscopic examination reveals morphology"], "notEnough": ["assuming a low count identifies the cells’ shape"]}],
+    model: "Use the count to compare platelets with the laboratory range. Examine the film to see individual red cells and assess their shape.",
+    explain: "Choose the measurement that answers each question.",
+    misconception: "The number of cells in one pictured field is not a platelet count per litre.",
+    hintCue: "Which question needs numbers and which needs an image?"
+  });
+  X("haem-iron", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A patient has low haemoglobin and low ferritin. Explain what each finding contributes to an assessment of iron deficiency anaemia.",
+    markPoints: ["Low haemoglobin relative to the applicable range supports anaemia.", "Low ferritin supports depleted iron stores and helps explain the anaemia."],
+    markNotes: [{"accept": ["reduced haemoglobin concentration"], "notEnough": ["assuming haemoglobin measures iron stores directly"]}, {"accept": ["supports iron deficiency as a cause"], "notEnough": ["claiming low ferritin establishes the reason the iron was lost"]}],
+    model: "Haemoglobin indicates whether anaemia is present. Ferritin adds evidence about iron stores. Together the results support iron deficiency anaemia, though they do not explain why stores are low.",
+    explain: "Separate evidence about the condition from evidence about its cause.",
+    misconception: "Low haemoglobin alone does not identify iron deficiency.",
+    hintCue: "Which result describes iron stores?"
+  });
+  X("haem-group", "2.3", "core", "produce", "f173/2.3.haematology#typing", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Red cells clump with both anti-A and anti-B reagents. What is their ABO group?",
+    accepted: ["AB", "group AB", "blood group AB", "type AB"],
+    model: "Group AB.",
+    explain: "Each reagent clumps cells carrying its matching antigen, so both A and B antigens are present.",
+    misconception: "Group O cells lack both antigens and would not clump with either reagent.",
+    hintCue: "Which two antigens were detected?"
+  });
+  X("haem-compatibility", "2.3", "apply", "transfer", "f173/2.3.haematology#typing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A group B patient has anti-A antibodies. Explain why transfusing group A red cells could harm this patient.",
+    markPoints: ["Anti-A in the recipient can bind to A antigens on the donor red cells.", "This can cause clumping and destruction of the transfused red cells."],
+    markNotes: [{"accept": ["recipient antibodies recognise donor A antigens"], "notEnough": ["reversing the source of the antibody and antigen"]}, {"accept": ["agglutination or haemolysis can cause a transfusion reaction"], "notEnough": ["saying only that the groups differ"]}],
+    model: "The recipient’s anti-A can bind to A antigens on the donated cells. They may clump and be destroyed, causing a transfusion reaction.",
+    explain: "Track which blood supplies the antibodies and which supplies their target.",
+    misconception: "ABO group alone does not cover every clinical compatibility check.",
+    hintCue: "Where are the A antigens in this scenario?"
+  });
+  X("haem-high-count", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A white cell count is above the laboratory reference range. Assess the conclusion that the patient definitely has an infection.",
+    markPoints: ["The count is compatible with infection but is not specific to it.", "Additional findings such as symptoms, examination or further investigations are needed to assess the cause."],
+    markNotes: [{"accept": ["other causes can increase white cell count"], "notEnough": ["treating above-range as a diagnosis"]}, {"accept": ["a blood film or other appropriate evidence can inform further assessment"], "notEnough": ["repeating the diagnostic claim without further evidence"]}],
+    model: "An infection could raise the count. The result measures the number of cells, not what made it rise. Other findings are needed to interpret it.",
+    explain: "State the observation before interpreting possible causes.",
+    misconception: "One result outside a range cannot identify a unique disease.",
+    hintCue: "What did the laboratory actually measure?"
+  });
+
   S("a2-iron-test", "2.3", "core", "produce", "f173/2.3.haematology#counts", "C:M R:M A:M S:M",
     "A patient has anaemia. Why is the iron level in the blood measured?",
-    [["To see if lack of iron is the cause", ""], ["To find the patient's ABO blood group", "Blood typing finds the blood group."], ["To count the white blood cells", "A blood count does that."], ["To check for a bacterial infection", "Iron level does not show infection."]],
-    "Anaemia has several causes. A low iron level points to iron deficiency.", "What might the anaemia be caused by?");
+    [["To investigate whether iron deficiency could be contributing", ""], ["To find the patient's ABO blood group", "Blood typing finds the blood group."], ["To count the white blood cells", "A blood count does that."], ["To check for a bacterial infection", "Iron level does not show infection."]],
+    "Anaemia has several causes. Iron studies help assess whether iron deficiency is contributing; serum iron alone does not establish the cause.", "What might the anaemia be caused by?");
   S("a2-blood-group-o", "2.3", "core", "produce", "f173/2.3.haematology#typing", "C:M R:M A:M S:M",
     "A blood sample does not clump with anti-A or with anti-B. What is the blood group?",
     [["Group O", ""], ["Group A", "Group A cells clump with anti-A."], ["Group B", "Group B cells clump with anti-B."], ["Group AB", "Group AB cells clump with both."]],
