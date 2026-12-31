@@ -12,6 +12,7 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
+    ...(id === "a1-protein" ? {catchup: "1.1"} : {}),
     ...(id === "a4-percentile" ? {catchup: "4.2.1"} : {}),
     samAligned: false, knowledgeOnly: true
   });
@@ -290,6 +291,55 @@
      ["Glycogen", "Glycogen is a carbohydrate store in liver and muscle."],
      ["Collagen", "Collagen is a structural protein in skin and tendons."]],
     "Phospholipids form the bilayer of cell membranes.", "Which lipid has a phosphate group?");
+  X("glucose-sketch", "1.1", "apply", "produce", "f174/1.1#glucose", "C:M R:L A:M S:M", {
+    catchup: "1.1", type: "written", stem: "Draw the alpha-glucose ring on paper. Label its ring oxygen, external carbon group and hydroxyl groups. Record one feature you checked.",
+    markPoints: ["Five carbons and one oxygen form the ring.", "The external CH₂OH and four ring OH groups occupy the correct positions."],
+    markNotes: [{"accept": ["O occupies one ring corner"], "notEnough": ["oxygen anywhere"]}, {"accept": ["OH directions are equivalent when the drawing is rotated"], "notEnough": ["four OH labels without bonds"]}],
+    model: "With O at the upper right, CH₂OH points up from the carbon to its left. From the carbon to its right, clockwise, the OH groups point down, down, up and down. An equivalent rotated drawing is valid.", explain: "Five carbons and one oxygen form the ring. The external CH₂OH and four ring OH groups occupy the correct positions.",
+    misconception: "Counting six carbons in the ring leaves an extra carbon when you add CH₂OH.", hintCue: "Start with the ring framework." });
+  X("amino-sketch", "1.1", "apply", "produce", "f174/1.1#amino", "C:M R:L A:M S:M", {
+    catchup: "1.1", type: "written", stem: "Draw a general amino acid on paper using R for the side chain. In the box, name the groups that attach through nitrogen and carbon.",
+    markPoints: ["The central carbon has four bonds, to H, R, the amino group and the carboxyl group.", "The amino group attaches through N and the carboxyl group through C."],
+    markNotes: [{"accept": ["H₂N–CH(R)–COOH"], "notEnough": ["a list of four groups without their bonds"]}, {"accept": ["NH₃⁺ and COO⁻ correctly attached in the charged form"], "notEnough": ["COOH attached through oxygen"]}],
+    model: "One condensed drawing is H₂N–CH(R)–COOH. Check each bond around the central carbon. Equivalent orientations and correctly charged forms are valid.", explain: "The central carbon has four bonds, to H, R, the amino group and the carboxyl group. The amino group attaches through N and the carboxyl group through C.",
+    misconception: "Attaching COOH through an oxygen changes the connectivity.", hintCue: "Trace each bond away from the central carbon." });
+  X("glucose-formula", "1.1", "core", "produce", "f174/1.1#glucose", "C:L R:L A:L S:L", {
+    catchup: "1.1", type: "short", stem: "In ring glucose, how many of the six carbon atoms lie outside the ring?", accepted: ["1", "one", "1 carbon", "one carbon"],
+    model: "1", explain: "Five carbons and one oxygen form the six-membered ring. The carbon in CH₂OH lies outside it.",
+    misconception: "The ring oxygen occupies a corner but does not count as a carbon.", hintCue: "Count carbon atoms separately from ring corners." });
+  X("amino-side", "1.1", "apply", "produce", "f174/1.1#amino", "C:M R:L A:M S:M", {
+    catchup: "1.1", type: "written", stem: "A drawing shows H₂N–CH₂–COOH. Explain how it fits the general amino acid structure even though no letter R appears.",
+    markPoints: ["The side chain in this molecule is hydrogen.", "Its central carbon still has an amino group, a carboxyl group and two hydrogen atoms."],
+    markNotes: [{"accept": ["R is H in glycine"], "notEnough": ["glycine has no side chain at all"]}, {"accept": ["both H atoms are on the central carbon"], "notEnough": ["two hydrogens somewhere in the molecule"]}],
+    model: "This is glycine. Replacing R with H gives a second hydrogen on the central carbon while retaining the amino and carboxyl groups.", explain: "The side chain in this molecule is hydrogen. Its central carbon still has an amino group, a carboxyl group and two hydrogen atoms.",
+    misconception: "R represents the variable group, so a particular amino acid need not contain the written letter R.", hintCue: "Account for both hydrogens on the middle carbon." });
+  X("protein-rebuild", "1.1", "apply", "produce", "f174/1.1#amino", "C:M R:L A:M S:M", {
+    catchup: "1.1", type: "written", stem: "Explain how protein in lentils supplies material for making human collagen.",
+    markPoints: ["Digestion breaks dietary protein into amino acids.", "Cells can join absorbed amino acids in the sequence needed for collagen."],
+    markNotes: [{"accept": ["protein is hydrolysed to amino acids"], "notEnough": ["protein gets smaller"]}, {"accept": ["cells assemble amino acids into collagen"], "notEnough": ["lentil protein becomes collagen intact"]}],
+    model: "Amino acids released by digestion are absorbed. Human cells use them as building blocks for collagen.", explain: "Digestion breaks dietary protein into amino acids. Cells can join absorbed amino acids in the sequence needed for collagen.",
+    misconception: "Eating a protein does not move that intact protein into a tendon.", hintCue: "Which units can cells reuse?" });
+  X("starch-unit", "1.1", "core", "produce", "f174/1.1#glucose", "C:L R:L A:L S:L", {
+    catchup: "1.1", type: "short", stem: "Name the sugar released when starch in rice is fully digested.", accepted: ["glucose", "d-glucose"],
+    model: "glucose", explain: "Starch consists of linked glucose units. Cells can use absorbed glucose in respiration.",
+    misconception: "Maltose can form during digestion and still needs breaking down.", hintCue: "Distinguish the chain from its individual units." });
+  X("essential-amino", "1.1", "apply", "produce", "f174/1.1#amino", "C:M R:L A:M S:M", {
+    catchup: "1.1", type: "written", stem: "Two amino acids are both needed for growth. Explain why only one might be essential in the diet.",
+    markPoints: ["Cells can make enough of a non-essential amino acid.", "An essential amino acid must be supplied in the diet because the body cannot make enough."],
+    markNotes: [{"accept": ["the body synthesises sufficient quantities of one"], "notEnough": ["one is unnecessary"]}, {"accept": ["the other must be obtained from food"], "notEnough": ["one comes from plants"]}],
+    model: "Both can be needed for protein synthesis. Essential describes the need for a dietary supply.", explain: "Cells can make enough of a non-essential amino acid. An essential amino acid must be supplied in the diet because the body cannot make enough.",
+    misconception: "Non-essential does not mean that proteins can always be made without that amino acid.", hintCue: "Consider where each amino acid comes from." });
+  X("source-pair", "1.1", "apply", "produce", "f174/1.1#glucose", "C:M R:L A:M S:M", {
+    catchup: "1.1", type: "written", stem: "Give one starchy food and one protein-rich food. Name the building unit of each nutrient.",
+    markPoints: ["A valid starchy source is paired with glucose.", "A valid protein source is paired with amino acids."],
+    markNotes: [{"accept": ["rice or bread, with glucose as the starch unit"], "notEnough": ["potato with no building unit"]}, {"accept": ["lentils or fish, with amino acids as the protein units"], "notEnough": ["eggs with no building unit"]}],
+    model: "Potatoes contain starch built from glucose. Eggs contain proteins built from amino acids. Other correctly paired examples are valid.", explain: "A valid starchy source is paired with glucose. A valid protein source is paired with amino acids.",
+    misconception: "Many foods contain more than one nutrient. Identify the nutrient you mean in each example.", hintCue: "Pair each food with its nutrient before naming the unit." });
+  X("amino-evidence", "1.1", "core", "produce", "f174/1.1#amino", "C:L R:L A:L S:L", {
+    catchup: "1.1", type: "short", stem: "Name the element in an amino group that distinguishes an amino acid from glucose.", accepted: ["nitrogen", "N"],
+    model: "nitrogen", explain: "NH₂ contains nitrogen. Glucose contains only carbon, hydrogen and oxygen.",
+    misconception: "Oxygen is present in both structures.", hintCue: "Compare the elements in each structure." });
+
   // F174 §4.2.1: selected WHO reference values and new fictional visits.
   const growthVisits = {src: "/human-biology/f174-growth-three-visits.svg", width: 300, height: 246,
     alt: "Girls’ weight-for-age chart. At 6, 9 and 12 months the child weighs 8, 8.5 and 8.5 kg. Reference weights at these ages are 6.4, 7.3 and 7.9 kg for the 15th percentile, 7.3, 8.2 and 8.9 kg for the 50th, and 8.3, 9.3 and 10.2 kg for the 85th."};
