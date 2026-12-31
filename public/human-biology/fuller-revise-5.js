@@ -23,6 +23,13 @@ w("f170-graft-antigens","1.1.4.surface","apply","A patient receives a kidney fro
   ["It attacks the donor cells.",["the immune response damages the kidney"],["the kidney fails (without the immune system)"]]],
  "The donor cells have different antigens on their surface. The patient’s immune system recognises them as foreign and attacks the cells of the new kidney.","Use the words ‘antigens’, ‘recognises’ and ‘foreign’.","The kidney may work perfectly. The problem is recognition.","What is on the surface of the donor cells? What recognises it?"),
 /* ---------- 1.1.5 Cell division ---------- */
+w("f170-chromosome-sites","1.1.5","core","Which letter marks the centromere region? Describe the visible evidence for your choice.",
+ [["B marks the centromere region.",["Position B."],["The middle. Give the letter shown."]],
+  ["The sister chromatids narrow and meet at B.",["The two chromatids are joined at the constriction."],["It lies halfway along the chromosome. Its position can vary."]]],
+ "B. The two sister chromatids narrow and meet at this constriction.",
+ "Trace the two chromatids along their length to see where they join.","A centromere can lie away from the midpoint of a chromosome.","Compare the outlines at the three positions.",
+ {tariff:2,listGroup:"sentences",listTitle:"Reading a chromosome outline",tariffNote:"Identify the region and support the identification with visible evidence.",
+  figure:{src:"/human-biology/f170-chromosome-sites.svg",width:320,height:136,alt:"Two elongated shapes lie alongside each other. At A they are apart. At B they narrow and touch. At C they are apart again."}}),
 w("f170-mitosis-photo-evidence","1.1.5","apply","Identify the stage of mitosis in this human cell. Explain how the arrangement of the chromosomes supports your answer.",
  [["The cell is in anaphase.",["Anaphase of mitosis."],["Mitosis names the whole process."]],
   ["Two groups of chromosomes are separated towards opposite sides of the cell.",["There is a gap between two groups, one towards each pole."],["There are two groups, without describing their positions."]],
