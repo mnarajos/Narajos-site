@@ -12,7 +12,6 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f175-r-" + id, unit: "f175", area: Number(section[0]), section, level, support, source, cras,
-    ...(id === "a2-obstetrician" ? {catchup: "2.2.careplan"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -32,13 +31,14 @@
       "a4-consent": "Consent makes the stored embryos more likely to implant later"
   };
   // Single choice: options are [text, feedback]; the correct option has empty feedback.
-  const S = (id, section, level, support, source, cras, stem, options, explain, hintCue) => {
+  const S = (id, section, level, support, source, cras, stem, options, explain, hintCue, catchup) => {
     if (LONGER[id]) options = options.map((o, i) => i === 1 ? [LONGER[id], o[1]] : o);
     let shift = 0;
     for (const ch of id) shift = (shift + ch.charCodeAt(0)) % options.length;
     const list = options.map((_, i) => options[(i + shift) % options.length]);
     const correct = list.findIndex(o => !o[1]);
     K.questions.push(Object.assign(base(id, section, level, support, source, cras), {
+      ...(catchup ? {catchup} : {}),
       type: "single", stem, options: list.map(o => o[0]), optionFeedback: list.map(o => o[1] || null),
       correct, model: list[correct][0], explain, misconception: list.find(o => o[1])[1], hintCue
     }));
@@ -444,7 +444,7 @@
   S("a2-obstetrician", "2.2", "core", "produce", "f175/2.2.careplan#people", "C:M R:M A:M S:M",
     "Which professional is a doctor specialising in higher-risk pregnancy?",
     [["Obstetrician", ""], ["Sonographer", "A sonographer carries out scans."], ["Health visitor", "A health visitor supports young families."], ["Embryologist", "An embryologist works in a fertility laboratory."]],
-    "Obstetricians specialise in pregnancy and birth.", "Think of the doctor for complications.");
+    "Obstetricians specialise in pregnancy and birth.", "Think of the doctor for complications.", careLesson);
   S("a2-icb", "2.5", "core", "produce", "f175/2.5.regulators#icb", "C:M R:M A:M S:M",
     "What does an integrated care board do for maternity care?",
     [["Plans and funds local services", ""], ["Writes national research guidance", "NICE writes national guidance."], ["Carries out each woman's scans", "Sonographers carry out scans."], ["Delivers babies on the ward", "Midwives and obstetricians deliver babies."]],
