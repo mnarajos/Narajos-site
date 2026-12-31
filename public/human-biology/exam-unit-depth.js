@@ -9,6 +9,8 @@ if (!bank) return;
 
 // (1) Existing questions that had no lesson of their own, tied to the lesson that teaches them.
 var LINKS = {
+ "rx-stem-differentiate":"1.1.1", "rx-stem-adult-limits":"1.1.1", "rx-stem-rbc":"1.1.1",
+ "cell-stem-benefits":"1.1.1", "cell-stem-benefits-v2":"1.1.1", "cell-stem-benefits-v3":"1.1.1",
  "rx-gen-monohybrid":"1.1.5.inheritance", "rx-gen-dihybrid":"1.1.5.inheritance",
  "rx-org-blood-tissue":"1.2.2.nervousblood", "var3-f170-tissue-feature-sort":"1.2.2.nervousblood",
  "rx-hs-artery":"2.1.2.vessels", "var2-f170-vessel-sort":"2.1.2.vessels",
