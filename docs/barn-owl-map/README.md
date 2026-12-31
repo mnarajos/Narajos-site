@@ -1,6 +1,6 @@
 # Barn owls: the map as the game (plan and prototype)
 
-Status: **proposal and prototype**. Nothing in this folder is on the website, and merging it approves nothing. The only agreed parts are the owner decisions in section 3, which carry their date. Written by Claude on 31 December 2026 for the owner and for a second review by Codex. That review is done (issue #1907); section 12 has each finding and Claude's answer.
+Status: **proposal and prototype**. Nothing in this folder is on the website, and merging it approves nothing. The only agreed parts are the owner decisions in section 3, which carry their date. Written by Claude on 31 December 2026 for the owner and for a second review by Codex. That review is done (issue #1907); section 12 has each finding and Claude's answer. Section 13 is Claude's own play test of the same day, the research on game design it drew on, and what changed in the prototype and on the live page because of it.
 
 ## 1. What is in this folder
 
@@ -101,13 +101,16 @@ Nothing moves while the student reads or chooses. Every film can be paused, step
 **Since 31 December 2026 the prototype plays on land B** (owner: "Go with leans", after the probe in section 6). Both barns stand side by side in the south-west corner, so 16 of the 25 squares start hatched as too far. Round 1 is unchanged apart from the land. Round 2 starts with two meadows by the barns and four in the north-east that no barn can reach, and the student places three nest boxes; goal, four pairs. The figures in section 6 for "the first land" describe the earlier version and are still reproduced by `board-numbers.mjs`; the land B figures come from `--land-b`. The model's own list of barns is untouched: the game passes its two barns to the model as the starting nest sites.
 
 - **The board.** 25 squares, each 1 km across, each a button. Two barns with a pair of owls in each. One owl face is one owl, and a pair is always drawn as two faces. Squares more than 2 km from every nest are hatched and labelled "too far". A ruler under the last column reads "1 km". The map is one Tab stop: the arrow keys move between squares, and Enter or Space places a piece.
+- **The first move.** Until the first piece is placed, the map itself carries the instruction: "Tap a square to plant a meadow" (round 2: "Tap a square to put up a nest box"). The pieces left are drawn as small copies of the piece, not as a button, and Run is an outline until a piece is on the map. Before 31 December's play test (section 13) the only instruction was the smallest text on the screen, under a full-width green button that did nothing.
+- **An answer to every tap.** The line under the map says what the piece just placed can do: "In reach: owls can hunt these voles." or "Too far: no owl can hunt here."; for a nest box, how many meadows are in reach of it. The hatching redraws at once when a nest box goes up.
 - **Round 1, food.** Four meadows to place. A meadow is 20 hectares of rough grass, drawn to scale as a band that covers a fifth of its square. Goal: 2 pairs after ten years.
 - **Round 2, homes.** Six meadows are already in place: two by the barns and four too far from them. Three nest boxes to place. Goal: four pairs after ten years. Boxes beside the barns give three pairs in the typical run, and boxes by the far meadows give five.
-- **Run 10 years.** A film of ten years, two beats a year, with Pause, Next year and Skip. Then the verdict, the record of the ten years, and "Watch again".
+- **Run 10 years.** The first ten years of a round wait for the student. Each year is one picture, the land as that year ends, and it stays until "Next year" is pressed: the owls at each nest, "+2" under a nest for two chicks raised there, a dashed outline for an owl lost from that nest, and under the map the year's line and its gains and losses. "Play" and "Skip" are beside "Next year". A later run in the same round plays by itself, one year a second, showing only the owls, with "Pause", "Next year" and "Skip". Then the verdict, the record of the ten years, and "Watch again". Before the play test every run played, with two beats a year: chick numbers showed for 0.4 seconds and a year lasted 0.9.
+- **What the pieces changed.** The verdict gives the result for the same land with none of the student's pieces: "With no meadows: 1 pair." or "With no nest boxes: 2 pairs." It is the same typical ten years, worked out the same way.
 - **The verdict judges one typical ten years.** The prototype runs the board 100 times with different luck (seeds 400 to 499). It takes the run whose number of pairs in year 10 is nearest the lower middle value of the 100. That run is shown, and the goal is met if its year 10 has enough pairs. A fold in the verdict, "How sure is this?", says in how many of the 100 runs the board reached the goal, as a count and a percentage.
 - **"Check".** After a second miss, one line points at what to look at: too few places to nest; nest boxes with no meadow within 2 km; meadows too far from any nest; or possibly too little food for this many pairs. It states what is so on the board. It does not test the cause through the model, so it does not say "held back by".
 - **The model** is a copy of the live page's model with the road taken out. The random draws the road would use are kept, so a run matches the page's model with its road switched off. Claude compared 500 runs (5 boards, seeds 400 to 499) with the page's model: 0 differences in pairs, chicks, deaths, departures and owls each year. The comparison script is not in the repository; Codex repeated the comparison independently and found the same (section 12). The copy also accepts a list of starting nest sites, which the prototype does not use and `board-numbers.mjs --land-b` does.
-- **Words.** Uncommon words are explained in the live page's own wording: the field vole in round 1's first lines, and field vole, rough grass, meadow, hectare, pair and nest box in a fold called "Words".
+- **Words.** Uncommon words are explained in the live page's own wording: the field vole in round 1's first lines, and field vole, rough grass, meadow, hectare, pair and nest box in a fold called "Words". The legend under the map names the barn ("barn: a place to nest"), the hatching ("too far: over 2 km from any nest") and the scale. The river that was drawn across the first versions has gone: it had no label and no part in the model.
 - **Not in it:** the road, chance, awards, the artwork, questions, and saved progress.
 
 ## 6. What tuning the prototype showed
@@ -184,7 +187,9 @@ Measured at 390 by 844 pixels.
 | Students who can explain why nest boxes alone failed | Not tested | Not tested | Not tested | 4 of 5 |
 | A whole round by keyboard, and by screen reader | Automatic accessibility check passed; not played through | Keyboard tested by script (Tab order; arrow keys on the 20 tiles); screen reader not tested | Keyboard tested by script: a whole round, with 5 Tab stops from the top of the page to Run; screen reader not tested | Playable by each |
 
-The prototype misses the first target by a wide margin: 87 words against 30. Of the 87, 25 are round 1's first lines, which explain what a field vole is, as the owner asks for every uncommon word. The 30 was Claude's own figure, and Codex calls it a trial target, not a proven threshold. Claude proposes to the owner that it be replaced by what the student test measures: whether a student places the first piece without help.
+**After the play test of 31 December (section 13), same screen size.** Prototype: 93 words on the first screen (7 more for what is at stake in round 1, 7 for the instruction on the map, 5 for the barn in the legend, and fewer in the piece tray); the verdict is 21 words and 4 numbers after a win and 28 words and 4 numbers after a second miss, with the fold closed; the first ten years of a round are stepped, and a later run plays in 10.4 seconds, one year a second. Live page: the first ten years of a round are stepped, and a later run plays in 10.2 seconds; the verdict of rounds 1 and 2 gains the four words "How sure is this?".
+
+The prototype misses the first target by a wide margin: 87 words against 30 when it was first measured, and 93 now. Of the 87, 25 are round 1's first lines, which explain what a field vole is, as the owner asks for every uncommon word. The 30 was Claude's own figure, and Codex calls it a trial target, not a proven threshold. Claude proposes to the owner that it be replaced by what the student test measures: whether a student places the first piece without help.
 
 ## 8. Limits
 
@@ -194,6 +199,7 @@ The prototype misses the first target by a wide margin: 87 words against 30. Of 
 - On screens 640 pixels tall (360 by 640 and 320 by 640) the pieces are below the first screen, and the Run bar covers the bottom tenth or so of the map until the student scrolls. The round cannot fit such a screen without squares smaller than 44 pixels.
 - Several model values are estimates. They are listed in `docs/barn-owl-simulation.md`.
 - The research behind the review was read as abstracts and summaries, not full papers.
+- The play test in section 13 is the builder looking again at phone size. It is not a test with students, and it was not done on a physical phone.
 
 ## 9. Questions for a second attacker
 
@@ -218,9 +224,10 @@ Each needs an answer with what was tried, the evidence, a severity on the site's
 
 1. Done: the second review, and Claude's answer to each finding (section 12).
 2. Done: the prototype plays on land B (owner, 31 December 2026).
-3. The student test with the owner.
-4. The owner decides whether to rebuild Play on the map, and which of A, B and C.
-5. If so: build it beside the present Play and swap when the numbers in section 7 are met. Then carry the map and the symbols into Levels 1 and 2.
+3. Done: Claude's own play test, the research on game design, and the changes that came from them (section 13).
+4. The student test with the owner.
+5. The owner decides whether to rebuild Play on the map, and which of A, B and C.
+6. If so: build it beside the present Play and swap when the numbers in section 7 are met. Then carry the map and the symbols into Levels 1 and 2.
 
 ## 11. Research read for the review
 
@@ -232,6 +239,8 @@ Read on 31 December 2026 as abstracts and summaries.
 - Galesic, Garcia-Retamero and Gigerenzer (2009), "Using Icon Arrays to Communicate Medical Risks: Overcoming Low Numeracy", Health Psychology.
 - Habgood and Ainsworth (2011), "Motivating Children to Learn Effectively: Exploring the Value of Intrinsic Integration in Educational Games", Journal of the Learning Sciences.
 - Sailer and Homner (2020), "The Gamification of Learning: a Meta-analysis", Educational Psychology Review 32(1).
+
+For the play test of 31 December, eight more sources were read. They are listed with what each says in section 13.3.
 
 ## 12. The second review, and Claude's answers
 
@@ -258,3 +267,77 @@ Codex reviewed the first version of this folder on 31 December 2026 (its comment
 
 **Still not checked by anyone:** a screen reader, a physical phone, and students.
 
+## 13. Claude's own play test, and what the research on game design says (31 December 2026)
+
+The owner asked: "Try it yourself, does it seem confusing if things are too symbolic? If instructions are hard to determine from contextual info? And if it goes too quickly with symbols flashing? research principles of game design to see how to improve it".
+
+### 13.1 How it was tried
+
+Claude played the prototype on land B, and Play on the live page, in Chrome at 390 by 844 pixels with touch input and motion allowed, as a first-time player would: the first screen, a first tap, a run with nothing useful placed, and a win. A picture was taken every quarter of a second through the first three years of each film, and every picture was looked at. This is the builder looking again at phone size. It is not a test with students.
+
+### 13.2 What was found
+
+| The owner's question | The prototype, before | Play on the live page, before |
+| --- | --- | --- |
+| Too symbolic? | Yes. The barn had no word, and the legend's "nest" was not tied to it. A blue river crossed the map with no label and no part in the model. A meadow was a thin strip whose voles were too small to recognise. A meadow planted out of reach looked the same as a useful one, and nothing said otherwise until two runs had failed. "20 ha" was not explained on the screen. | Partly. The picture is a scene, so less of it is symbolic. But what changes in it from year to year is one owl face about 10 pixels wide in a doorway, while the largest thing in the picture, the owl on the post, never changes and stands for nothing that is counted. The cost of a choice is shown as dots with no word. |
+| Instructions hard to work out from what is on the screen? | Yes. The first lines said "Plant your 4 meadows", but the only instruction for doing it was the smallest text on the screen. It sat under a full-width green "Meadow, 20 ha" button that did nothing when pressed, because it was the only kind of piece. Nothing on the squares said they could be tapped. The two full-width green buttons, Meadow and Run, looked alike. | Less so. The choices are ordinary buttons with the chosen one filled in. No line says to spend the points before running, and on the first screen the choices are below the picture. |
+| Too quick, with symbols flashing? | Yes. A year lasted 0.92 seconds, in two beats. Chick numbers ("+3") showed for 0.4 seconds and vanished, with nothing to show what became of the chicks. A year's gains and losses were hidden unless the film was paused. In a winning run the map looked the same for ten years, and after "Goal met" it looked exactly as it did at the start. | Yes. A year lasted 0.92 seconds, in two beats, so the label on the picture changed twice a year ("Year 2", then "Year 2: 1 pair") while almost nothing else in the picture changed. The caption did not change and the year table was blurred, so nothing told the story of a year unless the film was paused. |
+
+### 13.3 What the research says, and what it changed
+
+Read on 31 December 2026 as abstracts and summaries, and for the two design texts as secondary accounts. The studies support the direction, not a particular layout, and most were not done with school students playing a game.
+
+| Principle | Source | What it says | What it changed here |
+| --- | --- | --- | --- |
+| Let the learner set the pace | Rey and others (2019), a meta-analysis of the segmenting effect: 56 investigations, 88 comparisons. <https://doi.org/10.1007/s10648-018-9456-4> | People remembered and used more when a lesson came in segments they stepped through than as one continuous run, with small to medium effects. Pauses built in by the designer helped as well. | The first ten years of a round wait for "Next year". |
+| What disappears has to be held in mind | Wong, Leahy, Marcus and Sweller (2012), "Cognitive load theory, the transient information effect and e-learning", Learning and Instruction. <https://doi.org/10.1016/j.learninstruc.2012.05.004> | In an animation each state is replaced by the next. The authors predicted, and found in a paper-folding task, that over long sections an animation loses its advantage over still pictures. A later study with children did not always find this. | A stepped year stays on screen whole: its picture, its line, its gains and losses. A lost owl leaves a dashed outline. The year table keeps the record. Nothing is shown for less than a second. |
+| It must be possible to take in | Tversky, Morrison and Betrancourt (2002), "Animation: can it facilitate?", International Journal of Human-Computer Studies 57, 247 to 262 | Animations are often too complex or too fast to be perceived accurately. Letting the viewer control them may overcome this. | One picture a year, and no numbers that appear and vanish while the years play. |
+| Point at what matters | Alpizar, Adesope and Wong (2020), a meta-analysis of the signaling principle: 29 studies, 2,726 participants. <https://doi.org/10.1007/s11423-020-09748-7> | Cues that guide attention to the important part helped learning. A summary gives the average effect as d = 0.38. | The instruction sits on the map until the first piece is placed. The line under the map answers each tap. Run is an outline until there is something to run. |
+| Guide with the layout, not a paragraph | Podolefsky, Moore and Perkins (2013), implicit scaffolding in PhET simulations, <https://arxiv.org/abs/1306.6544>. Andersen and others (2012), "The impact of tutorials on games of varying complexity", CHI 2012, over 45,000 players | PhET frames exploration with what controls look like, limits, cues and feedback, without written guidance. In the games study, tutorials raised play time by up to 29% in the most complex of three games and made no significant difference in the two simpler ones. | No tutorial screen was added. The instruction is seven words at the place of action, and it goes once it has been followed. |
+| A choice must have a result the player can see | Salen and Zimmerman (2003), Rules of Play, on "meaningful play", read in secondary accounts | A player must be able to see that an action had an effect, and the effect must matter to the rest of the game. | Every tap is answered at once. The verdict says what the land does with none of the student's pieces. Round 1 now says what is at stake. |
+| Give a sign of what can be done | Norman (2008), "Signifiers, not affordances", Interactions 15(6) | What people need, and what a design must provide, is a perceivable sign of what can be done. | The full-width piece button pointed the wrong way: it looked like the thing to press and did nothing. It has gone, and the pieces left are small pictures of the piece. |
+| Feedback that informs, not decoration | Hicks and others (2019), "Juicy game design", CHI PLAY 2019: two studies, 40 and 32 players | Extra visual effects made games look better, but improved players' sense of competence only in some conditions. | No effects were added to make a win feel bigger. A win is made visible by the comparison with no pieces. |
+
+The site's own guidance (`docs/visual-learning-guidance.md`) already asks for most of this: hold each result for a second or two, leave evidence behind, show a control's effect at once and close to what it changes, and use the layout to suggest the first move.
+
+### 13.4 What changed in the prototype
+
+1. The instruction is on the map until the first piece is placed: "Tap a square to plant a meadow", or "Tap a square to put up a nest box".
+2. The piece button that did nothing has gone. The pieces left are drawn as small copies of the piece ("Meadows left", 4 of 4). Run is an outline until a piece is on the map, so the solid button is always the next thing to do.
+3. The legend names the barn, and in round 2 the nest box, as places to nest.
+4. The river has gone.
+5. The voles on a meadow are drawn larger.
+6. Every tap is answered on the line under the map: in reach or too far for a meadow, and the number of meadows in reach for a nest box.
+7. The first ten years of a round are stepped. Later runs play, one picture a year for a second each; while they play only the owls change, and the record below is blurred, as the site's guidance asks.
+8. In a stepped year the chick numbers stay for the whole year, a lost owl leaves a dashed outline, and a note explains only the marks that are on the map in that year. The piece tray and the legend are put away while the years run, so that a year's line and events fit above the Run bar on a screen 640 pixels tall.
+9. Round 1's first lines say what is at stake: "With too few voles, one pair here will probably be lost." That is true of this land: with no meadows, two or more pairs are left in 7 of 100 runs. Round 2's first lines say "top right" in place of "north-east".
+10. The verdict gives the result for the same land with none of the student's pieces.
+11. The fold "How sure is this?" is 46 pixels tall. It was 35, below the 44 the site asks for.
+
+### 13.5 What changed on the live page, in the same pull request
+
+1. The first ten years of a round wait for the student, as in the prototype. "Next year" is the main button, with "Play" and "Skip" beside it. This holds with reduced motion as well, because nothing plays by itself.
+2. Each year is one picture, the land as that year ends, held for a second when the years play. The label on the picture no longer changes twice a year.
+3. The three wordings owed from section 12: "found no nest site with enough food"; a fold "How sure is this?" in the verdict of rounds 1 and 2, with a count and a percentage; and "Most young barn owls leave".
+
+One departure from the site's guidance is recorded in `docs/barn-owl-simulation.md`: the picture no longer shows a year's summer as its own beat before its winter. The order, voles, then winter, then pairs, is kept in the year's line, which the student now reads at their own pace.
+
+Not changed on the live page: the picture, the choices, the points, the awards, round 3, and Levels 1 and 2.
+
+### 13.6 Found and not changed: choices for the owner
+
+- **How the first ten years run.** A: stepped the first time in each round, then played (built; Claude's lean, because the research on pace is the strongest of the eight). B: always played, at about two seconds a year, with the year's line under the picture. C: always stepped.
+- **Level 2's time-lapse of single runs.** Its caption of about ten words changes every 1.15 seconds, so it has to be read while it plays. A: step it the first time, as in Play (Claude's lean). B: keep it playing and move the numbers out of the caption into a table that fills in. C: leave it.
+- **The owl on the post in the live picture.** It is the largest thing in the picture and carries no information. A: leave it until the decision on the map (Claude's lean, because the picture would be replaced). B: make it smaller or remove it now.
+
+### 13.7 What was checked after the changes
+
+- The prototype's model against the live page's model: 500 runs, 0 differences.
+- The prototype played through by script at 390 by 844, 360 by 640 and 320 by 640 (dark): both rounds, misses and wins, no errors, no sideways scrolling, no button or fold under 44 pixels.
+- The map does not move when "Next year" is pressed by touch, and the year table keeps its place from year to year at all three sizes.
+- After three misses the verdict is at the top of the screen whether the years are skipped at once, skipped part-way, played or stepped.
+- By keyboard: 4 Tab stops from the top of the page to Run; focus goes to "Next year", then to the verdict; each stepped year and the verdict are announced.
+- A year's line and events fit above the Run bar at 390 by 664, the height a phone's browser leaves, and at 360 by 640.
+- The live page: `scripts/check-barn-owls.mjs` passes after being updated for the stepped years, the one picture a year, the wording and the fold.
+
+Still not checked by anyone: students, a physical phone, a screen reader, Firefox and Safari.
