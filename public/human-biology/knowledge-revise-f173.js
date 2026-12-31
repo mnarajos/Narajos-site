@@ -14,6 +14,7 @@
   const base = (id, section, level, support, source, cras) => ({
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
     ...(["a2-cytology", "a2-prep-order"].includes(id) ? {catchup: "2.2.1"} : {}),
+    ...(["a1-chem", "a1-match", "a1-anaemia"].includes(id) || source.startsWith("f173/1.1.2#") ? {catchup: "1.1.2"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -43,6 +44,45 @@
 
 
   // ------------------------------------------------------------ Area 1 biomedical laboratories
+  // F173 1.1.2: choose the discipline from the clinical question.
+  X("discipline-cells", "1.1.2", "core", "produce", "f173/1.1.2#questions", "C:L R:L A:L S:L", {
+    type: "short", stem: "Give the specific term for the study of disease through changes in individual sampled cells.",
+    accepted: ["cytopathology", "cytological pathology", "diagnostic cytology"], model: "Cytopathology",
+    explain: "Cytology is the study of cells. Cytopathology applies this to disease-related changes.", misconception: "Histopathology also examines disease but retains the arrangement of cells in tissue.", hintCue: "Include the disease aspect in the discipline’s name." });
+  X("discipline-boundary", "1.1.2", "apply", "transfer", "f173/1.1.2#questions", "C:M R:M A:M S:M", {
+    type: "written", stem: "A cell sample contains unusual cells. A clinician now needs to know whether the normal boundary between tissue layers has been disrupted. Choose a discipline and explain what its evidence adds.",
+    markPoints: ["Histopathology examines a section retaining the tissue arrangement.", "The section can show the position of cells relative to the boundary, which loose cells cannot show."],
+    markNotes: [{accept:["a histopathologist examines tissue"],notEnough:["look at more cells"]},{accept:["see whether the normal boundary is intact"],notEnough:["see greater detail"]}],
+    model: "Histopathology can show where the unusual cells lie within a section. Individual cells provide evidence about appearance but lose their original positions when separated.",
+    explain: "The clinical question concerns the arrangement of cells.", misconception: "Higher magnification cannot restore the original positions of loose cells.", hintCue: "Which sample preserves the layers?" });
+  X("discipline-iron", "1.1.2", "apply", "transfer", "f173/1.1.2#anaemia", "C:M R:M A:M S:M", {
+    type: "written", stem: "Haematology reports low haemoglobin. Clinical chemistry reports low ferritin. Explain how combining the results helps a clinician investigate tiredness.",
+    markPoints: ["Low haemoglobin supports anaemia.", "Low ferritin supports low iron stores as a possible explanation for the anaemia."],
+    markNotes: [{accept:["reduced haemoglobin is evidence of anaemia"],notEnough:["the blood is weak"]},{accept:["the two findings together support iron-deficiency anaemia"],notEnough:["the patient must be eating too little iron"]}],
+    model: "Low haemoglobin supports anaemia. Low ferritin adds evidence that iron stores are depleted. The clinician still needs the history to investigate why iron is low.",
+    explain: "The findings answer different questions about the same patient.", misconception: "Neither value establishes how the iron deficiency arose.", hintCue: "What does each measurement tell you about?" });
+  X("discipline-description", "1.1.2", "core", "produce", "f173/1.1.2#anaemia", "C:L R:M A:L S:L", {
+    type: "short", stem: "A blood-film report describes red cells as unusually pale. Which term classifies this finding by the kind of data reported?",
+    accepted: ["qualitative", "qualitative data", "qualitative observation", "qualitative finding", "qualitative result"], model: "Qualitative",
+    explain: "Pale describes appearance. A numerical haemoglobin concentration would be quantitative.", misconception: "Using a microscope does not make every observation numerical.", hintCue: "Does the report give a description or a measurement?" });
+  X("discipline-compatibility", "1.1.2", "apply", "transfer", "f173/1.1.2#questions", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two patients have the same haemoglobin concentration. Explain why this does not establish that the same donor unit would be compatible with both.",
+    markPoints: ["Haemoglobin concentration gives no information about the patients’ blood groups or relevant antibodies.", "Transfusion science assesses compatibility between donor blood and each recipient."],
+    markNotes: [{accept:["haemoglobin level does not identify blood group"],notEnough:["their blood is different"]},{accept:["group and check compatibility for each patient"],notEnough:["repeat the haemoglobin measurement"]}],
+    model: "Haemoglobin concentration measures an amount. People with the same concentration can have different blood groups. Transfusion science checks compatibility for each recipient.",
+    explain: "Choose evidence that answers the compatibility question.", misconception: "A repeat concentration can confirm the measurement but cannot establish compatibility.", hintCue: "What does a haemoglobin measurement leave unknown?" });
+  X("discipline-antibodies", "1.1.2", "apply", "transfer", "f173/1.1.2#questions", "C:M R:M A:M S:M", {
+    type: "written", stem: "Immunology detects an antibody in someone who recently developed joint pain. The antibody can persist for years. Explain why the clinician needs the patient's history.",
+    markPoints: ["The antibody provides evidence of an immune response that may predate the pain.", "The timing and other clinical findings help judge whether the response is relevant to the present symptoms."],
+    markNotes: [{accept:["the antibody may reflect an earlier response"],notEnough:["the test is inaccurate"]},{accept:["compare onset of symptoms with earlier findings"],notEnough:["a positive result proves the cause"]}],
+    model: "The antibody may have been present long before the pain began. The clinician can compare the history, examination and other results before deciding whether the findings are connected.",
+    explain: "Detection of an antibody alone does not date the response.", misconception: "Two findings in the same patient need not have the same cause.", hintCue: "Which event can the laboratory result date?" });
+  X("discipline-virology", "1.1.2", "apply", "produce", "f173/1.1.2#questions", "C:M R:L A:M S:L", {
+    type: "written", stem: "A referral requests specialist interpretation of evidence for a viral infection. Name the specialism and explain how its remit relates to medical microbiology.",
+    markPoints: ["Virology specialises in viruses and viral infection.", "Medical microbiology investigates infection more broadly, including infections caused by bacteria."],
+    markNotes: [{accept:["a virologist"],notEnough:["blood testing"]},{accept:["virology focuses on one group of infectious agents within the broader work on infection"],notEnough:["microbiology studies bacteria only"]}],
+    model: "Virology provides the virus-specific expertise. Medical microbiology has a broader remit covering infectious agents, including bacteria.",
+    explain: "The suspected agent determines which specialist expertise is relevant.", misconception: "A referral to virology does not by itself establish a viral diagnosis.", hintCue: "Which term describes the narrower specialism?" });
   S("a1-chem", "1.1.2", "warmup", "recognise", "f173/a1#roles", "C:L R:M A:L S:L",
     "Which laboratory discipline would measure the urea concentration in a blood sample?",
     [["Clinical chemistry", ""],

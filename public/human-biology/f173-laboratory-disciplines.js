@@ -5,7 +5,7 @@
   const lesson = {
     title: "Why can one patient need several laboratory disciplines?",
     goal: "Choose complementary laboratory findings and explain what each adds to the clinical picture.",
-    practice: "a1", revision: 1,
+    practice: false, revision: 1,
     takeHome: [
       "Start with the clinical question. The specimen alone does not determine which discipline examines it.",
       "Qualitative findings describe a feature or category. Quantitative findings measure an amount, count or concentration.",
@@ -18,7 +18,7 @@
     table: {caption:"Match the question to the evidence needed",head:["Discipline","Example of evidence"],rows:[
       ["Cytology and cytopathology","Cytology studies cells. Cytopathology uses changes in sampled cells to investigate disease."],
       ["Histopathology","A tissue section can show whether its normal layers or boundaries are disrupted."],
-      ["Immunology","An antibody result can support investigation of an immune response, alongside the clinical history."],
+      ["Immunology","Antibodies can persist after an immune response. A positive result alone may not tell the clinician when the response occurred."],
       ["Transfusion science","Blood grouping and compatibility testing help select suitable blood for a recipient."],
       ["Medical microbiology and virology","Medical microbiology investigates infections. Virology specialises in evidence of viral infection."]
     ]}
