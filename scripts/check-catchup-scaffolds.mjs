@@ -132,7 +132,7 @@ export async function checkCatchupScaffolds(browser, base) {
     await page.goto(base + "/ks3/lesson/?topic=forces&guided=1&route=revise&task=1");
     const forceQuestion = page.locator(".school-check-inline");
     await narrow(forceQuestion, "Balanced forces check");
-    for (const [answer, next] of [["The forward and backward forces balance", "Continue"], ["It speeds up. The resultant force is 40 N to the right.", "Continue"], ["It speeds up. The resultant force is 30 N to the right.", "Return to KS3 topics"]]) {
+    for (const [answer, next] of [["The forward and backward forces balance", "Continue"], ["It speeds up. The resultant force is 40 N to the right.", "Continue"], ["It speeds up. The resultant force is 30 N to the right.", "Continue"]]) {
       await forceQuestion.getByRole("radio", {name: answer, exact: true}).check();
       await forceQuestion.getByRole("button", {name: "Check", exact: true}).click();
       await forceQuestion.locator('[data-learning-feedback="correct"]').waitFor();
@@ -145,7 +145,7 @@ export async function checkCatchupScaffolds(browser, base) {
     assert(await momentsWorked.getByText(/10 N × 2 m|10 × 2 = 20 N m/).isVisible());
     await page.getByRole("navigation", {name: "Learning routes"}).getByRole("link", {name: "Revise", exact: true}).click();
     const momentsQuestion = page.locator(".school-check-inline");
-    for (const [answer, next] of [["2 m from the pivot", "Continue"], ["2 m to the right", "Continue"], ["Yes. Both moments are 40 N m in opposite directions.", "Continue"], ["Yes. The opposing moments are both 60 N m.", "Return to KS3 topics"]]) {
+    for (const [answer, next] of [["2 m from the pivot", "Continue"], ["2 m to the right", "Continue"], ["Yes. Both moments are 40 N m in opposite directions.", "Continue"], ["Yes. The opposing moments are both 60 N m.", "Continue"]]) {
       if (answer === "2 m from the pivot") assert(await momentsQuestion.getByRole("img", {name: /12 N acts down/}).isVisible());
       await momentsQuestion.getByRole("radio", {name: answer, exact: true}).check();
       await momentsQuestion.getByRole("button", {name: "Check", exact: true}).click();
