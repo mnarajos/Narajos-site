@@ -86,7 +86,7 @@
   "section": "1.1.1",
   "catchup": "1.1.1",
   "type": "written",
-  "level": "stretch",
+  "level": "apply",
   "samAligned": false,
   "stem": "A laboratory needs repeated supplies of one specialised human cell type. It keeps a population of pluripotent stem cells in one set of conditions and changes the signals for a separate group. Explain how this plan can maintain a source while producing specialised cells.",
   "markPoints": [
@@ -116,6 +116,22 @@
   "misconception": "Self-renewal maintains the source; differentiation changes cell features and function. Pluripotency is a capacity, not a guarantee that every desired cell appears without suitable conditions.",
   "hintCue": "Link each biological feature or process to its consequence in this case."
 });
+
+  db.questions.push({
+    id: "f170-stem-repair-evidence", unit: "f170", area: 1, section: "1.1.1", catchup: "1.1.1",
+    type: "written", level: "apply", samAligned: false,
+    stem: "After skin damage, a resting adult stem cell nearby starts dividing. Explain what could trigger this change. Describe one observation that would show a descendant had also differentiated.",
+    markPoints: ["A change in the local tissue environment can signal the resting cell to divide.",
+      "A descendant develops a specialised feature or function, for example producing a protective barrier as a mature skin cell."],
+    markNotes: [
+      {accept: ["Chemical signals from nearby damaged tissue activate the stem cell."], notEnough: ["The skin needs repair. Explain how that need can affect the resting cell."]},
+      {accept: ["A descendant starts making proteins characteristic of mature skin cells.", "A descendant develops a structure characteristic of a specialised skin cell."], notEnough: ["More cells are present. This shows division alone."]}
+    ],
+    model: "Signals from the damaged tissue can activate the nearby stem cell. Finding that a descendant now produces proteins characteristic of mature skin cells would give evidence of differentiation.",
+    explain: "A larger number of cells shows that division occurred. A new specialised feature or function is evidence of a change in cell type.",
+    misconception: "An increase in cell number alone cannot establish that descendants have specialised.",
+    hintCue: "Which change would you look for within an individual descendant?"
+  });
 
   // 1.1.1 stem cells and specialised cells
   Q("stem-differentiate", "1.1.1", "core", "Which statement describes differentiation?",
