@@ -36,7 +36,7 @@
          ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."],
          ["A membrane transporter uses energy to move the ion against its gradient.", ""],
          ["The ion passes through the lipid bilayer because the ion is small.", "Charged particles need a suitable transport protein, whatever their size."]],
-        "The ion enters the cell through a pump powered by ATP. This energy input identifies active transport.",
+        "ATP powers the pump that moves the ion into the cell. This uptake uses energy (active transport).",
         ["Compare the ion concentrations. Is the ion moving down or against its concentration gradient?", "Which process can move that particle uphill?"], lesson.guided.supportTeaching),
       choice("equal", "Predict", "A membrane channel opens when the concentration of an uncharged solute is equal on both sides. What happens?", 1,
         [["All crossings stop.", "Individual particles still move randomly."],

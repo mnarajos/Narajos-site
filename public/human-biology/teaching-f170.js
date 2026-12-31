@@ -401,7 +401,7 @@ window.KeystoneHumanLessons = {
       ],
       guided: choice("A membrane pump uses ATP while moving a mineral ion into an animal cell. The ion concentration is higher inside. Which explanation fits?", 2,
         [["Ions diffuse into the cell down their concentration gradient.", "The ion is already more concentrated inside. The stated pump uses ATP to drive uptake."], ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."], ["A membrane transporter uses energy to move the ion against its gradient.", ""]],
-        "The ion enters the cell through a pump powered by ATP. This energy input identifies active transport.", ["Compare the ion concentrations. Is the ion moving down or against its concentration gradient?", "Which process can move that particle uphill?"],
+        "ATP powers the pump that moves the ion into the cell. This uptake uses energy (active transport).", ["Compare the ion concentrations. Is the ion moving down or against its concentration gradient?", "Which process can move that particle uphill?"],
         {supportTeaching: "Diffusion, including facilitated diffusion through a protein, moves a substance down its concentration gradient. Active transport uses energy to move a substance against its concentration gradient."}),
       apply: {...written("An animal cell is placed in a solution of lower water potential than its cytoplasm. Explain its change in volume.",
         ["The membrane is partially permeable.", "There is net movement of water out, down its water potential gradient.", "Loss of water reduces cell volume."],
