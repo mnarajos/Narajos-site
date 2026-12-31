@@ -39,6 +39,20 @@ window.KeystoneShortAnswerKit = kit;
 var made = kit("f170"), written = made.written, sentences = made.sentences, calculate = made.calculate;
 
 /* ---------- State and outline ---------- */
+written("reproductive-section", "3.3.1", "apply", 2, "outline", "Identify tissue in a micrograph",
+ "This section is from a reproductive organ of a rhesus monkey. Identify the organ and describe one visible feature that supports your answer.",
+ [["Ovary.", ["ovarian tissue", "ovarian cortex"], ["female reproductive system"]],
+  ["A large cell is surrounded by a ring of smaller cells.", ["an oocyte surrounded by follicle cells", "follicles with a large central cell"], ["round shapes", "purple stain"]]],
+ "one for the organ and one for a distinguishing feature.",
+ "This is an ovary. At the upper left, one large cell sits inside a ring of much smaller cells. Together these form a follicle.",
+ "Look inside a round profile. The centre contains a cell with a visible nucleus. A gland cut across can also look round, but its centre is a lumen.",
+ "Shape alone is insufficient to distinguish a follicle from a gland.",
+ "Compare the centre and the edge of one round profile.", {
+  figure: {src:"/assets/catchup-photos/ovary-follicles-rhesus-monkey.webp", width:960, height:720,
+   alt:"Stained section. At the upper left a large pale cell with a visible nucleus is encircled by several rows of smaller, darker cells. Similar profiles lie below.",
+   credit:"Tulemo", source:"https://commons.wikimedia.org/wiki/File:Ovarian_cortex_in_a_rhesus_monkey.jpg",
+   licenceName:"CC BY-SA 4.0", licence:"https://creativecommons.org/licenses/by-sa/4.0/", adaptation:"Resized and converted to WebP."}
+ });
 written("muscle-compare", "1.1.1.muscle", "apply", 2, "outline", "Cardiac and skeletal muscle",
  "Compare cardiac muscle with skeletal muscle. Outline one similarity and one difference.",
  [["Similarity: both have a striped (striated) pattern.", ["both have contractile filaments in a regular arrangement", "both contract"], ["both are muscles"]],

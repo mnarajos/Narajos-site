@@ -9,6 +9,7 @@ window.KeystoneHumanScaffolds={
  "f170-vein-structure-explain":{"frame": ["Veins carry blood … at … pressure.", "Valves …", "The wide lumen …"], "hints": ["Think about what could make blood flow the wrong way."]},
  "f170-capillary-damage-case":{"frame": ["A thicker wall means that the diffusion distance …", "So oxygen and glucose …", "The muscle cells therefore …"], "hints": ["Which substances must cross the capillary wall to reach a muscle cell?"]},
  "lp-f170-large-intestine-parts":{"frame":["The five parts are …","The pouch is …"],"hints":["Trace the main passage first.","Then add the part attached to its side."]},
+ "sa-f170-reproductive-section":{"frame":["The organ is …","One feature I can see is …"],"hints":["Look for a nucleus. Is the pale centre a cell or an empty space?"]},
  "lp-f170-kidney-drainage":{"frame":["From the tip …","Urine then flows …"],"hints":["Start with the cup around the tip.","Which tube carries urine away from the kidney?"]},
  "lp-f170-colon-transit":{"frame":["When the contents move faster …","This leaves …"],"hints":["Think about the time spent in the colon.","Where does the water go?"]},
  "lp-f170-gut-route-recall":{"frame":["Start at …","After swallowing …","Then …"],"hints":["Follow the food itself.","Which intestine comes first?"]},
