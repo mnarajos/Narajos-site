@@ -1,6 +1,6 @@
 # Barn owls: the map as the game (plan and prototype)
 
-Status: **proposal and prototype**. Nothing in this folder is on the website, and merging it approves nothing. The only agreed parts are the owner decisions in section 3, which carry their date. Written by Claude on 31 December 2026 for the owner and for a second review by Codex. That review is done (issue #1907); section 12 has each finding and Claude's answer. Section 13 is Claude's own play test of the same day, the research on game design it drew on, and what changed in the prototype and on the live page because of it.
+Status: **proposal and prototype**. Nothing in this folder is on the website, and merging it approves nothing. The only agreed parts are the owner decisions in section 3, which carry their date. Written by Claude on 31 December 2026 for the owner and for a second review by Codex. That review is done (issue #1907); section 12 has each finding and Claude's answer. Section 13 is Claude's own play test of the same day, the research on game design it drew on, and what changed in the prototype and on the live page because of it. Section 14 is the owner's feedback that afternoon on the graph and the symbols, what changed, and a proposal, not built, for a choice that makes no difference to the owls.
 
 ## 1. What is in this folder
 
@@ -85,7 +85,7 @@ Play would give the experience of each idea. Levels 1 and 2 would name it, expla
 
 - **Goal outlines** that fill as pairs settle, so the goal is always in view.
 - **A year-by-year record** that stays on screen: pairs, voles (few, average, many) and the winter.
-- **Causes as symbols with a word**: chicks, arrived, died over winter, moved away, found no place to breed, killed on the road. Pull request #1899 makes the model count these.
+- **Causes as symbols with a word**: chicks, arrived, died over winter, moved away, found no nest site with enough food (first written here as "found no place to breed"), killed on the road. Pull request #1899 makes the model count these. Since the afternoon of 31 December each is a small picture of the thing (section 14).
 - **"What held them back"** after a second miss.
 - **Squares that are too far** from every nest are marked.
 - **A grid of 20 tiles for 20 runs** in the luck round. Pull request #1899 adds this to the live page.
@@ -105,7 +105,7 @@ Nothing moves while the student reads or chooses. Every film can be paused, step
 - **An answer to every tap.** The line under the map says what the piece just placed can do: "In reach: owls can hunt these voles." or "Too far: no owl can hunt here."; for a nest box, how many meadows are in reach of it. The hatching redraws at once when a nest box goes up.
 - **Round 1, food.** Four meadows to place. A meadow is 20 hectares of rough grass, drawn to scale as a band that covers a fifth of its square. Goal: 2 pairs after ten years.
 - **Round 2, homes.** Six meadows are already in place: two by the barns and four too far from them. Three nest boxes to place. Goal: four pairs after ten years. Boxes beside the barns give three pairs in the typical run, and boxes by the far meadows give five.
-- **Run 10 years.** The first ten years of a round wait for the student. Each year is one picture, the land as that year ends, and it stays until "Next year" is pressed: the owls at each nest, "+2" under a nest for two chicks raised there, a dashed outline for an owl lost from that nest, and under the map the year's line and its gains and losses. "Play" and "Skip" are beside "Next year". A later run in the same round plays by itself, one year a second, showing only the owls, with "Pause", "Next year" and "Skip". Then the verdict, the record of the ten years, and "Watch again". Before the play test every run played, with two beats a year: chick numbers showed for 0.4 seconds and a year lasted 0.9.
+- **Run 10 years.** The first ten years of a round wait for the student. Each year is one picture, the land as that year ends, and it stays until "Next year" is pressed: the owls at each nest, a chick in its shell with "+2" under a nest for two chicks raised there, an owl's face with crosses for eyes for an owl lost from that nest (a dashed outline until the afternoon of 31 December; section 14), and under the map the year's line and its gains and losses, then the graph of the ten years. "Play" and "Skip" are beside "Next year". A later run in the same round plays by itself, one year a second, showing only the owls, with "Pause", "Next year" and "Skip". Then the verdict, the record of the ten years, and "Watch again". Before the play test every run played, with two beats a year: chick numbers showed for 0.4 seconds and a year lasted 0.9.
 - **What the pieces changed.** The verdict gives the result for the same land with none of the student's pieces: "With no meadows: 1 pair." or "With no nest boxes: 2 pairs." It is the same typical ten years, worked out the same way.
 - **The verdict judges one typical ten years.** The prototype runs the board 100 times with different luck (seeds 400 to 499). It takes the run whose number of pairs in year 10 is nearest the lower middle value of the 100. That run is shown, and the goal is met if its year 10 has enough pairs. A fold in the verdict, "How sure is this?", says in how many of the 100 runs the board reached the goal, as a count and a percentage.
 - **"Check".** After a second miss, one line points at what to look at: too few places to nest; nest boxes with no meadow within 2 km; meadows too far from any nest; or possibly too little food for this many pairs. It states what is so on the board. It does not test the cause through the model, so it does not say "held back by".
@@ -308,8 +308,8 @@ The site's own guidance (`docs/visual-learning-guidance.md`) already asks for mo
 4. The river has gone.
 5. The voles on a meadow are drawn larger.
 6. Every tap is answered on the line under the map: in reach or too far for a meadow, and the number of meadows in reach for a nest box.
-7. The first ten years of a round are stepped. Later runs play, one picture a year for a second each; while they play only the owls change, and the record below is blurred, as the site's guidance asks.
-8. In a stepped year the chick numbers stay for the whole year, a lost owl leaves a dashed outline, and a note explains only the marks that are on the map in that year. The piece tray and the legend are put away while the years run, so that a year's line and events fit above the Run bar on a screen 640 pixels tall.
+7. The first ten years of a round are stepped. Later runs play, one picture a year for a second each; while they play only the owls change, and the record below is blurred, as the site's guidance asks. (The blur was taken out later the same day: section 14.)
+8. In a stepped year the chick numbers stay for the whole year, a lost owl leaves a dashed outline, and a note explains only the marks that are on the map in that year. (Section 14 replaces the outline with a picture and drops the note.) The piece tray and the legend are put away while the years run, so that a year's line and events fit above the Run bar on a screen 640 pixels tall.
 9. Round 1's first lines say what is at stake: "With too few voles, one pair here will probably be lost." That is true of this land: with no meadows, two or more pairs are left in 7 of 100 runs. Round 2's first lines say "top right" in place of "north-east".
 10. The verdict gives the result for the same land with none of the student's pieces.
 11. The fold "How sure is this?" is 46 pixels tall. It was 35, below the 44 the site asks for.
@@ -339,5 +339,120 @@ Not changed on the live page: the picture, the choices, the points, the awards, 
 - By keyboard: 4 Tab stops from the top of the page to Run; focus goes to "Next year", then to the verdict; each stepped year and the verdict are announced.
 - A year's line and events fit above the Run bar at 390 by 664, the height a phone's browser leaves, and at 360 by 640.
 - The live page: `scripts/check-barn-owls.mjs` passes after being updated for the stepped years, the one picture a year, the wording and the fold.
+
+Still not checked by anyone: students, a physical phone, a screen reader, Firefox and Safari.
+
+## 14. The owner's feedback on the graph and the symbols (31 December 2026, afternoon)
+
+### 14.1 What the owner said
+
+After trying the versions of section 13, the owner said:
+
+1. The plot of changes over time had "some kind of blur or opacity" over it, and that was distracting.
+2. The plot was not easy to interpret.
+3. The symbols for owls arriving and moving away were not intuitive, and nor were those for deaths and for new chicks.
+4. Would it be good to have something neutral, that does not affect the number of owls? Perhaps in a later round.
+
+He asked Claude to go with its leans and to "always return to the design principles for how we would like this educational simulation / game". This section is that return. Points 1 to 3 are changed in the prototype and on the live page (`docs/barn-owl-simulation.md`, "The graph and the symbols"). Point 4 is a proposal in 14.5 and is not built.
+
+### 14.2 The principles, read again
+
+The principles are the six points of `docs/visual-learning-guidance.md` and the eight in section 4.1. Read against the screen the owner saw:
+
+| Principle | What the screen did | Verdict |
+| --- | --- | --- |
+| Guidance 2: one place to look at a time; keep the rest on screen, blurred. With its limits: never blur a value the student needs, and a graph drawn in step with the action is justified when reading it is part of the idea. | The record was blurred while the years played, although it was filling in at the same time and holds the numbers the goal is judged on. | Claude misread the guidance in section 13. The graph was in use, so it should have been sharp. |
+| Guidance 3: put each word and number on the thing it describes. "Do not add a meter or key elsewhere." | The goal line said "goal" in grey. Only one column showed its number. Voles were bars with a key under the graph. | Not met. |
+| Principle 3: symbol first, a short word beside it, numbers last. Owner decision 3: a symbol always has a word. | Each event had a word, but the symbols were signs to be learned: an arrow and a bar, a circle with a line through it. | The word was carrying all of the meaning. |
+| Principle 2: one screen for each moment. | On the live page the record was below all the choices, so it was off the screen while the years ran. | Not met on the live page. |
+| Principle 5: show why, not only what. Guidance 5: the cause just before its effect. | The year's line gives voles, then winter, then pairs. The gains and losses follow. | Met, and kept. |
+| Principle 6: one new idea in each round. | Rounds 1 and 2 teach food and homes. | Met. It decides where a neutral choice could go (14.5). |
+
+### 14.3 What changed in the prototype
+
+1. **No blur.** The record is sharp while the years play and while they wait.
+2. **The graph.** Its heading says what is plotted: "Pairs of owls, year by year". The goal line carries its label in its own colour, "Goal: 2" in round 1 and "Goal: 4" in round 2. Each stack of pairs has its number under it, below a base line. Voles are drawn as one, two or three small voles. A run with a hard or wet winter has a row for the winter from its first year, so the graph does not change shape part-way. The key has gone, apart from a line of words for a hard or a wet winter the first time each happens. The base line and the goal line are borders, one piece in each column, because a line painted as a background came out uneven on some screens.
+3. **The five pictures** of 14.4, in the list of a year's gains and losses and on the map: the chick in its shell stands beside the number of chicks under a nest, and an owl lost from a nest is the face with crosses for eyes, where a dashed outline was.
+4. **The notes under a stepped year have gone.** They explained the marks on the map ("+2 under a nest: 2 chicks raised there." and "Dashed outline: an owl lost from that nest."). The marks are now the same pictures as in the list under the map, where each has its words.
+5. **A year keeps its place.** The space kept for the year's line and its list is set from a measurement: 13,274 different years, from 150 random boards run 100 times each, laid out at 23 widths from 320 to 1,280 pixels. The list is set in the same size as on the live page.
+
+The live page has the same graph and the same pictures, and there the graph also moves up under the picture while the years run.
+
+### 14.4 The symbols: what was drawn, and what was rejected
+
+| Event | Now | Why this one |
+| --- | --- | --- |
+| chicks | A chick's head, seen from the side with its beak, in a broken eggshell | It is a picture of hatching. The old round face was the same shape as the mark for a pair. |
+| arrived | A bird in flight coming down to a patch of grass | Two things a student can name: a bird and the ground. Which way it is going is shown by where the bird is and how it tilts. |
+| died over winter | An owl's face with crosses for eyes | It keeps the owl. The old circle with a line through it is the sign for "not allowed". |
+| moved away | The patch of grass, with the bird flying up and away from it | The mirror of "arrived". |
+| found no nest site with enough food | A nest box on its post, struck through | It keeps the nest box that the student places. |
+
+Rejected after being drawn and looked at:
+
+- A chick's face seen from the front in a filled shell: it read as the icon for a person.
+- A small bird with a diagonal arrow over a ground line: it read as a chart going down or up, which is the opposite of arriving and leaving.
+- A gravestone with a cross for a death: a religious sign, and a place more than an event.
+- A dashed face for a death: the goal already uses a dashed outline for "a pair still needed".
+
+Limits: no student has seen them. "Died" still rests on a convention from cartoons. "Arrived" and "moved away" differ only in where the bird is and which way it tilts, so the words still matter, and they stay. The student test script asks for eight symbols to be named without their words; its sheet has to be redrawn with these pictures before it is used.
+
+### 14.5 A choice that makes no difference to the owls (proposal, not built)
+
+Claude read the owner's question as: a piece or a choice that a student can spend on, that sounds helpful, and that does nothing for the owls.
+
+**Claude's view: yes, in a later round, on four conditions.** The conditions come from the principles.
+
+1. **Its own round, after food and homes** (principle 6). In rounds 1 and 2 it would be a second new idea.
+2. **True to the animal** (principle 8). It has to be something that really does little for barn owls, with a source.
+3. **The game says so afterwards, and says why** (principle 5). The verdict already has the line for it: "With no meadows: 1 pair." For a neutral piece it would read "With no wildflower strip: the same, 3 pairs", with one sentence of reason. Without that line the student learns nothing from the piece.
+4. **It costs points** (meaningful play, section 13.3). If it is free there is no reason not to take it and no consequence when it does nothing. With a cost, the lesson is a real one for conservation: money spent on the wrong thing is not spent on the right one. No award for or against it (principle 7).
+
+**What it would teach.** An action helps the species whose needs it meets. AQA's GCSE Biology specification lists "reintroduction of field margins and hedgerows in agricultural areas where farmers grow only one type of crop" among the ways of maintaining biodiversity (4.7.3.6, <https://filestore.aqa.org.uk/resources/biology/specifications/AQA-8461-SP-2016.PDF>). The round would add one step to that: which margin, for which animal.
+
+**Candidates.**
+
+| Candidate | For | Against |
+| --- | --- | --- |
+| A. A wildflower strip (Claude's lean) | A student is likely to expect it to help: it is a real conservation action, and it is good for bees and butterflies. It sits on the map like a meadow. There is a field study (below). | In life it is not exactly nothing for small mammals. The page must say "in this model". A student could conclude that wildflower strips are useless, so the verdict must say what they are for. |
+| B. Mown grass, or a hay meadow | The advice pages are clear that short grass with no litter layer holds few voles. It teaches that how grass is managed matters, not only that it is grass. | Fewer students would choose it, so fewer would meet the idea. "Meadow" is already the prototype's word for rough grass. |
+| C. A bird table | Every 11-year-old knows one, and it teaches that barn owls eat voles, not seed. | Wrong scale for a map of 25 square kilometres (principle 8), and too easy for older students. |
+| D. A pond, or new woodland | Both sound good for wildlife. | Not known to be neutral: trees take away open hunting ground. Set aside. |
+
+**Evidence read for A and B.**
+
+| Source | What it says | Limits |
+| --- | --- | --- |
+| McHugh and others (2025), Bird Study 72(2): 161 to 167, <https://doi.org/10.1080/00063657.2024.2392215>, read as the Game and Wildlife Conservation Trust's summary, <https://gwct.org.uk/research/paper-summaries/grass-margins-found-to-have-a-positive-relationship-with-barn-owl-fledging-success-and-prey-availability/> | Farmland in Dorset, Wiltshire and Hampshire. About 60 nest boxes were monitored from 2018 to 2021; the analysis used 14 squares of 1 km, each with one box. Squares with more rough grass had more small-mammal activity, and their boxes produced more chicks. Tracking tunnels beside wildflower-rich margins showed less small-mammal activity, and those margins did not give the breeding benefit seen with rough grass. Squares with more hedgerow also had more small-mammal activity. | Fourteen squares. A link, not a trial. The tunnels could not tell one small mammal from another. The summary notes that wildflower strips may be mown or sown differently. Whether a box was used at all was not linked to habitat or prey. |
+| Barn Owl Trust, "How to manage land for Barn Owls", <https://barnowltrust.org.uk/how-to-manage-land-for-barn-owls> | A litter layer about 70 mm deep gives field voles the cover they need for tunnels and nests. Rough grassland with a good litter layer can hold up to 400 field voles a hectare. A hay meadow has no litter layer. | An advice page. |
+| RSPB, "Barn Owl conservation: advice for farmers", <https://www.rspb.org.uk/helping-nature/what-we-do/influence-government-and-business/farming/advice-for-farmers-helping-bird-species/barn-owl-advice-for-farmers> | Barn owl prey is at its highest densities in rough grassland. Grass that is too short, has no litter layer or is overgrown with scrub is far less suitable. | An advice page. |
+| Agricology, "Mammals", <https://web2.agricology.co.uk/sites/default/files/Mammals.pdf> | Field voles do live in hay meadows that are mown each year, but without a permanent litter layer their numbers stay relatively low. | An advice page. |
+
+One thing in the first source bears on the live page as well: more hedgerow went with more small-mammal activity. In the model the tall hedges along the road only lift owls over the traffic and add no voles. That is a simplification to name in "What this model shows and leaves out" when the road round is next edited.
+
+**Where it could go.**
+
+- **A. A later Play round, "Spend wisely"** (Claude's lean). Rough grass, nest boxes and the wildflower strip all cost points, and the goal cannot be met if points go on the strip. One new idea, and the verdict's "With no wildflower strip: the same" line does the teaching.
+- **B. A step in Level 1.** Predict, run, explain: "The farm sows a wildflower strip. What happens to the number of pairs?" It would be tested in exam wording, which Play does not do.
+- **C. Level 2, as the case where nothing changed.** Two sets of 20 runs, with and without the strip, differ a little by chance alone. The question "is the difference chance?" has, for once, the answer yes. This is the part of chance that is hardest to teach, and it needs its own design: the two sets must use different luck, or they would be identical.
+
+**Draft words, for A.** On the piece: "Wildflower strip: food for bees and butterflies". In the verdict: "With no wildflower strip: the same, 3 pairs. Wildflowers feed bees and butterflies. Field voles need thick, tussocky grass." (21 words.) In "What this model shows and leaves out": "In this model a wildflower strip adds no voles. In life it holds a few."
+
+### 14.6 Choices for the owner
+
+- **A neutral choice.** Which: A, a wildflower strip (Claude's lean), or B, mown grass. Where: A, a later Play round (Claude's lean); B, a step in Level 1; C, Level 2. Or not at all.
+- **The site's guidance on blurring.** Claude blurred a graph that was filling in, and the guidance already says not to blur a value the student needs. A: leave the guidance as it is; it was misread, not wrong. B (Claude's lean): add one line, "Do not blur a part while it is changing", so that the next assistant does not make the same mistake. The guidance is shared, so it is not edited in this pull request.
+- **The words "immigration" and "emigration".** A (Claude's lean): the screen keeps "arrived" and "moved away", which an 11-year-old can read. B: add the two terms once, with their meanings, in Level 1 or the "Words" fold, after checking which specifications use them.
+
+The three choices in 13.6 are still open.
+
+### 14.7 What was checked
+
+- The prototype's model against the live page's model: 500 runs, 0 differences. `board-numbers.mjs --land-b` gives the same figures as before (7%, 81%, 170 of 400, 29%, 77%).
+- The prototype played through by script at 390 by 844, 360 by 640 and 320 by 640 (dark), both rounds, and round 1 by touch at 390 by 844: no errors, no sideways scrolling. While the years play the record's filter is "none" and its opacity is 1.
+- The graph keeps its place from year to year, and after three misses the verdict is at the top of the screen whether the years are skipped, played or stepped.
+- The base line and the goal line, measured on screenshots of the prototype and of the live page at 22 combinations of screen width and pixel ratio (0.75 to 3.5): the same thickness in every column.
+- By keyboard: 4 Tab stops from the top of the page to Run; each stepped year and the verdict are announced.
+- The live page: `scripts/check-barn-owls.mjs`, updated for the graph, the pictures and the removal of the blur, passes.
 
 Still not checked by anyone: students, a physical phone, a screen reader, Firefox and Safari.
