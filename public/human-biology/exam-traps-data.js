@@ -1386,6 +1386,31 @@ window.HumanExamTraps = {
    "from": "OCR examiners’ report, June 2026, Unit F171: in the 9-mark question, answers with lower marks often repeated the information given. The points needed to be developed, with a short conclusion that answers the brief."
   }
  ],
+ "f171/5.2.method": [
+   {
+     "exam": "Two clinics ask patients whether their exercise leaflet is hard to follow. At clinic A, 8 of 20 respondents say yes. At clinic B, 8 of 40 say yes. Compare the responses.",
+     "marks": 2,
+     "pupil": "Eight people at each clinic found the leaflet hard to follow.",
+     "ask": "Which answer uses both groups to make a fair comparison?",
+     "opts": [
+       "The same number said yes, so the leaflets were equally easy to follow.",
+       "Difficulty was more common among respondents at A (40%) than at B (20%).",
+       "Clinic B received twice as many replies, so twice as many people there had difficulty.",
+       "The leaflet at clinic A caused twice as many patients to struggle."
+     ],
+     "a": 1,
+     "fb": [
+       "Eight is a count. It represents a different share of each group.",
+       null,
+       "The number who reported difficulty was eight in each group. The total number of replies differed.",
+       "The responses describe two groups. They do not establish why their experiences differed."
+     ],
+     "hint": "Out of every 100 respondents, how many would each fraction represent?",
+     "why": "Use all respondents at each clinic as the denominator. Keep the conclusion about the people who replied.",
+     "write": "At A, 40% of respondents reported difficulty (8 of 20), compared with 20% at B (8 of 40). The proportion was twice as high at A.",
+     "from": "Original clinic example. OCR examiners’ report, June 2026, Unit F171, highlights the need for explicit comparisons supported by data."
+   }
+ ],
  "f171/a5": [
   {
    "exam": "A city measures the air pollution in its streets every hour. Explain why this monitoring is important for public health.",
@@ -1681,6 +1706,29 @@ window.HumanExamTraps = {
    "why": "A value on its own only describes. Compare it with the normal range or with the other patient.",
    "write": "Patient 1’s blood glucose is 8.7 mmol/L, which is higher than the normal range of 4.0 to 5.9.",
    "from": "OCR examiners’ report, June 2026, Unit F171: many reasons gained no credit because they described one patient’s results and did not compare them."
+  },
+  {
+   "exam": "A clinic scale shows 64.2 kg on three consecutive weighings. For this check, use one display step (0.1 kg) as the uncertainty of a reading. Explain what the identical readings tell you.",
+   "marks": 2,
+   "pupil": "The scale is exact because all three readings agree.",
+   "ask": "Which statement uses both pieces of evidence?",
+   "opts": [
+    "The repeats vary by 0.1 kg and their mean has zero uncertainty.",
+    "The range is zero and each reading has an uncertainty of ±0.1 kg.",
+    "The uncertainty is zero and the scale can detect any change in mass.",
+    "The range is 0.2 kg because a reading can lie above or below 64.2 kg."
+   ],
+   "a": 1,
+   "fb": [
+    "The display gave the same value each time, so the observed readings did not vary.",
+    null,
+    "A change smaller than a display step can leave the displayed mass unchanged.",
+    "This combines two uncertainty bounds. The observed range uses only the largest and smallest recorded values."
+   ],
+   "hint": "Calculate the spread of the readings, then apply the rule given for one reading.",
+   "why": "Agreement tells you about repeatability. Even identical readings can all differ from the true mass.",
+   "write": "The range is 64.2 − 64.2 = 0 kg. The stated uncertainty of each reading is still ±0.1 kg.",
+   "from": "OCR examiners’ report, June 2026, Unit F171, Q6(b)(i). Candidates confused the spread of several readings with the uncertainty assigned to one reading. The scale example is original."
   }
  ],
  "f171/4.2.1.growth": [
