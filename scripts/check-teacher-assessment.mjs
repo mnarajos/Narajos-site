@@ -25,6 +25,14 @@ for (const slug of await readdir(root)) {
   const student = [...(await readFile(root + slug + '/index.html', 'utf8')).matchAll(/class="ip-marks">\((\d) marks?\)/g)].map(m => Number(m[1]));
   const long = [...student, ...marks].filter(m => m > 5).sort();
   assert.deepEqual(long, html.includes('Human Biology F171') ? [6, 9] : [], `${slug}: long questions`);
+  // Questions use only the command words in Appendix B of OCR's specification.
+  const studentHtml = await readFile(root + slug + '/index.html', 'utf8');
+  for (const [where, text] of [['practice', studentHtml], ['teachers', html]]) {
+    const plain = text.replace(/<details class="answer">.*?<\/details>/gs, ' ').replace(/<\/?strong>/g, '');
+    const asked = [...plain.matchAll(/<p>([^<]+)<\/p>/g)].map(m => m[1]);
+    const wrong = asked.filter(p => /(^|[.?!”]\s+)(Name|Suggest|Evaluate|Predict|Justify|Define|Which|What|Why|How|Give(?! (your answer|the unit)))\b/.test(p));
+    assert.deepEqual(wrong, [], `${slug} ${where}: use a command word from OCR's list`);
+  }
   pages.push({ slug, path, marks });
 }
 assert.equal(pages.length, 9, 'four F170 topics and five F171 topics');
