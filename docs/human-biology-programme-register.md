@@ -1,28 +1,28 @@
 # F170/F171 programme coordination register
 
-## Learn and Revise lesson coverage after release `1fb95cea`
+## Learn and Revise lesson coverage after release `49de1486`
 
 The current commission covers F170–F175. Aim for **10–20 questions presented in each lesson’s Revise session**. Extra versions can rotate through question families. Count distinct assessed objectives separately when reviewing each lesson. Challenge and F176/F177 are deferred.
 
-A production Chromium audit resolved the Revise destination for every registered Learn lesson, opened it in the existing question engine, verified the session unit and scope, and counted its initial queue. It included the 17 F170 routes starting with `revise/f170/`. Counts describe the published lesson sessions following #1879.
+A production Chromium audit resolved the Revise destination for every registered Learn lesson, opened it in the existing question engine, verified the session unit and scope, and counted its initial queue. It included the 17 F170 routes starting with `revise/f170/`. Counts describe the published lesson sessions following #1890.
 
 | Unit | Lesson routes | Opening with 10–20 | Opening below 10 |
 | --- | ---: | ---: | --- |
 | F170 | 77 | 71 | 2.2.1 and 3.3.1 (1 each), 2.2.3 and 3.1.2 (3 each), 2.1.2.liver (8), 2.1.3.defects (9) |
-| F171 | 54 | 47 | 1.2.1.pkd, 1.2.1.airways, 1.3.1.protozoa and 4.1.goodpractice (8 each), 5.3, 2.1.plates and 2.1.casts (9 each) |
+| F171 | 54 | 49 | 1.2.1.pkd, 1.2.1.airways, 1.3.1.protozoa and 4.1.goodpractice (8 each), 5.3 (9) |
 | F172 | 24 | 24 | — |
 | F173 | 29 | 29 | — |
 | F174 | 16 | 16 | — |
 | F175 | 19 | 19 | — |
 
-### Integration checkpoint after #1879
+### Integration checkpoint after #1890
 
-The coordinator tested the 21 release batches together. All 219 lesson routes opened 10–20 questions locally. Production serves 206 in range. On the live F173 chromatography lesson, Revise opened ten questions, including the two new items. Entering 52 mm for the predicted spot distance produced the correct-answer feedback. On F175 antenatal booking the live lesson opened ten questions. The blood-test question accepted FBC for full blood count. Nineteen batches remain pending. The combined checks validated 823 register rows and 50 teaching sequences. The 11 affected coursework branches now use assignment command words in their revised written prompts (issue #1909). On branches affecting the same summary, recount from the merged unit rows.
+The coordinator tested the 21 release batches together. All 219 lesson routes opened 10–20 questions locally. Production serves 208 in range. The F171 antibiotic-results and fracture-cast sets each open ten. The area-ratio numerical question accepted 2.25; the cast comparison retained a written draft after reload and exposed its model from the keyboard at 390 and 1280 pixels. On the live F173 chromatography lesson, Revise opened ten questions, including the two new items. Entering 52 mm for the predicted spot distance produced the correct-answer feedback. On F175 antenatal booking the live lesson opened ten questions. The blood-test question accepted FBC for full blood count. Eighteen batches remain pending. The combined checks validated 823 register rows and 50 teaching sequences. The 11 affected coursework branches now use assignment command words in their revised written prompts (issue #1909). On branches affecting the same summary, recount from the merged unit rows.
 
 | Owner | Pending integration | What students gain |
 | --- | --- | --- |
 | F170 and coordinator | #1884, #1886 | Four lessons gain longer Revise sets. For oxygen delivery, twelve focused questions cover pulmonary transport, gas exchange, ventilation and working-muscle blood supply. Liver circulation and valve function gain independent written application. |
-| F171 and coordinator | #1888, #1890, #1892 | More independent questions on clinical measurements, confidentiality, fracture care and disease mechanisms. |
+| F171 and coordinator | #1888, #1892 | More independent questions on clinical measurements, confidentiality and disease mechanisms. |
 | F172 | #1896, #1901 | DNA copying and expression opens ten questions from fifteen section items. The DNA lesson opens eleven and gene expression opens thirteen. Four new written objectives cover limits to age inference from telomeres, the oxygen response, enzyme amount versus activity and interpretation of mean mRNA levels. Incomplete dominance, two-trait crosses, risk and genetic mapping have focused sets. The ten incomplete-dominance questions assess phenotype, genotype, crosses and evidence using an explicit single-gene model. Students interpret probabilities and distinguish a linked marker from a cause. |
 | F173 | #1882, #1893, #1898, #1904, #1905 | Chromatography, measurement errors, graticule calibration, red-cell counts and specimen mounts have focused practice. Biological variability reuses three selections and adds eight questions on reference populations, sampling and interpretation. Cytology adds eight questions, reuses two and covers the explicit disposal requirement as a fourth ledger row. Laboratory disciplines reuse three questions and add seven to assess four rows, including the interpretation of complementary findings. |
 | F174 | #1895, #1897, #1902, #1903 | Named deficiencies gain causal explanations. Processing, food labels, growth-chart readings and molecular structures each have a ten-question set. The nutrient excess session has eleven questions across four requirement rows. The digestion lesson opens fourteen questions, including independent explanations of villus surface area, blood and lymph transport, and evidence of assimilation. |
