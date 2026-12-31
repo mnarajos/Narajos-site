@@ -15,6 +15,7 @@
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
     ...(["a2-cytology", "a2-prep-order"].includes(id) ? {catchup: "2.2.1"} : {}),
     ...(["a1-chem", "a1-match", "a1-anaemia"].includes(id) || source.startsWith("f173/1.1.2#") ? {catchup: "1.1.2"} : {}),
+    ...(source.startsWith("f173/5.1.errors#") ? {catchup: "5.1.errors"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -505,11 +506,52 @@
     [["A line graph with a line of best fit", ""], ["A pie chart of the five readings", "A pie chart shows parts of a whole."], ["A bar chart of categories", "Both variables here are continuous."], ["A tally chart of the readings", "A tally chart counts items."]],
     "Two continuous variables are shown on a line graph.", "Are both variables continuous?");
   S("a1-anomaly-treat", "5.1.2", "core", "produce", "f173/5.1.errors#errors", "C:M R:M A:M S:M",
-    "Repeat readings are 0.41, 0.42, 0.40 and 0.67. How should the mean be found?",
+    "The cuvette was visibly dirty for the 0.67 reading only. The other absorbances were 0.41, 0.42 and 0.40. Which readings should be averaged?",
     [["Leave out 0.67 and average the rest", ""], ["Average all four readings", "0.67 does not fit and would distort the mean."], ["Use 0.67, as it is the largest", "The largest reading is not the best one."], ["Change 0.67 to 0.41 first", "Readings are never changed."]],
-    "0.67 is anomalous. It stays in the table but is left out of the mean.", "Which reading does not fit the others?");
+    "Record the contaminated reading and the reason for excluding it. Use the three clean-cuvette readings for the mean.", "Which readings were made under comparable conditions?");
   S("a1-valid-repeatable", "5.3", "core", "produce", "f173/5.1.errors#terms", "C:M R:M A:M S:M",
     "Three repeats give almost the same value, but the balance was not zeroed. How are the results described?",
     [["Repeatable, but not accurate", ""], ["Accurate, but not repeatable", "The repeats agree, so they are repeatable."], ["Both repeatable and accurate", "The balance error shifts every reading."], ["Neither repeatable nor accurate", "The repeats agree closely."]],
     "Close repeats are repeatable. A systematic error still makes them inaccurate.", "Do the repeats agree? Is the balance right?");
+  X("errors-random", "5.1.2", "core", "produce", "f173/5.1.errors#errors", "C:L R:M A:L S:L", {
+    type: "short", stem: "What type of measurement error causes unpredictable scatter between readings?",
+    accepted: ["random", "random error", "random errors", "random measurement error", "random variation"], model: "Random error.",
+    explain: "Its direction and size can vary between repeats.", misconception: "A systematic offset shifts readings consistently.", hintCue: "Think about whether the direction is predictable." });
+  X("errors-mean", "5.1.1", "apply", "produce", "f173/5.1.errors#errors", "C:M R:M A:L S:M", {
+    type: "number", stem: "Three valid mass readings are 6.2, 6.4 and 6.3 g. Calculate the mean mass in grams.",
+    correct: 6.3, tolerance: 0.001, answerUnit: "g", model: "6.3 g.",
+    explain: "Mean = ⟦6.2 + 6.4 + 6.3|3⟧ = 6.3 g.", misconception: "Divide by the number of readings after adding them.", hintCue: "How many masses contribute to the total?" });
+  X("errors-reference", "5.1.2", "apply", "produce", "f173/5.1.errors#errors", "C:M R:M A:L S:M", {
+    type: "number", stem: "A thermometer reads 22.4 °C in a reference bath at 22.0 °C. It has the same offset in a sample and displays 25.1 °C. Calculate the corrected sample temperature.",
+    correct: 24.7, tolerance: 0.001, answerUnit: "°C", model: "24.7 °C.",
+    explain: "The thermometer reads 0.4 °C high. Subtract 0.4 from 25.1 to obtain 24.7 °C.", misconception: "Adding the offset would increase the original error.", hintCue: "Decide which reading is higher in the reference bath." });
+  X("errors-unexplained", "5.1.2", "apply", "transfer", "f173/5.1.errors#errors", "C:M R:M A:M S:M", {
+    type: "written", stem: "One of five readings is unexpectedly low. The notebook records no problem. Describe the checks the technician should make before deciding whether to exclude it.",
+    markPoints: ["Keep the original result and check the record, equipment or procedure for a possible cause.", "Repeat under comparable conditions if possible. Any exclusion needs a reason beyond the result looking unusual."],
+    markNotes: [
+      {accept: ["Keep the original reading and compare it with the instrument record to check for a copying error."], notEnough: ["Check for mistakes. Say what you would check."]},
+      {accept: ["Repeat the measurement under the same conditions if possible. Record a reason for any exclusion, such as a confirmed equipment fault."], notEnough: ["Leave it out because it lowers the mean."]}
+    ],
+    model: "Keep the reading. Check the procedure and repeat the measurement under the same conditions if possible. Record the evidence used to decide whether the reading belongs in the analysis.",
+    explain: "An unusual value can be a real observation. Its distance from the others is a reason to investigate.", misconception: "Removing a result just to tighten the spread can hide real variation.", hintCue: "What evidence would distinguish a faulty measurement from real variation?" });
+  X("errors-plan", "5.1.2", "apply", "transfer", "f173/5.1.errors#errors", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two technicians time the same colour change. Their reaction times vary unpredictably. Explain why averaging several independent timings can improve the estimate.",
+    markPoints: ["Some timings may be early and others late.", "Opposing deviations can partly cancel in the mean, reducing the influence of any one timing."],
+    markNotes: [
+      {accept: ["Compared with the endpoint, some readings may be too short and others too long."], notEnough: ["The results vary. Say in which directions they could vary."]},
+      {accept: ["Early and late errors can offset one another, so a single mistimed reading has less influence on the mean."], notEnough: ["The average must be correct. A consistent delay could still affect it."]}
+    ],
+    model: "Early and late timings can partly offset one another. Averaging several reduces the influence of a single reaction time.", explain: "The improvement depends on variation in both directions. A consistent delay can still bias the mean.", misconception: "More readings cannot guarantee the true value.", hintCue: "How might an early and a late timing affect their average?" });
+  X("errors-validity", "5.3", "apply", "transfer", "f173/5.1.errors#terms", "C:M R:M A:M S:M", {
+    type: "written", stem: "A student compares two enzyme concentrations. Only the more concentrated sample is warmed. Each sample gives consistent repeat timings. Explain why these results cannot isolate the effect of concentration.",
+    markPoints: ["Temperature varies with concentration and can affect enzyme activity.", "Consistent repeats do not distinguish which change caused the difference. Use the same temperature for both concentrations."],
+    markNotes: [
+      {accept: ["Enzyme activity depends on temperature, and the concentrated sample is also warmer."], notEnough: ["It was an unfair test. Identify the second variable."]},
+      {accept: ["Hold temperature constant so a difference can be attributed to concentration. Repeating the original comparison keeps both differences."], notEnough: ["Take more readings at the two original temperatures. This leaves the variables changing together."]}
+    ],
+    model: "Temperature and concentration both changed. Either could affect the timings, so keep temperature constant to isolate the effect of concentration.", explain: "Repeating each condition tests repeatability. Controlling the comparison helps make it valid.", misconception: "Agreement between repeats does not remove a confounding variable.", hintCue: "Which two conditions differ between the samples?" });
+  X("errors-accuracy", "5.3", "core", "produce", "f173/5.1.errors#terms", "C:L R:M A:L S:L", {
+    type: "short", stem: "Which term describes how close a measurement is to an accepted reference value?",
+    accepted: ["accuracy", "accurate", "measurement accuracy"], model: "Accuracy.",
+    explain: "Use a reference to judge accuracy. Repeating measurements shows how closely they agree.", misconception: "Repeatability concerns agreement between repeats.", hintCue: "What is the measurement being compared with?" });
 })();

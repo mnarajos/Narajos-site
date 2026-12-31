@@ -280,6 +280,8 @@ jobs:
       - uses: ./scripts/actions/browser-test-environment
       - name: Test population evidence practice
         run: node scripts/check-alevel-population-evidence.mjs
+      - name: Test numerical option order and original answer values
+        run: node scripts/check-option-order-browser.mjs
       - name: Test replication evidence practice
         run: node scripts/check-alevel-replication-evidence.mjs
       - name: Test neural signalling evidence practice
