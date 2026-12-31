@@ -94,7 +94,6 @@ try {
   await task.getByRole('heading', {name: second}).waitFor();
   await page.locator('.school-current-stage').getByRole('button', {name: 'Back', exact: true}).press('Enter');
   assert(await task.getByRole('radio', {name: 'Oxygen', exact: true}).isChecked());
-  await task.getByRole('button', {name: 'Try again', exact: true}).press('Enter');
   assert(await task.getByRole('radio', {name: 'Oxygen', exact: true}).isChecked());
   await page.goto(url + '&task=6');
   await task.getByRole('heading', {name: /During a fast run/}).waitFor();

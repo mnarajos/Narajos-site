@@ -285,21 +285,12 @@ export function mountElectrolysisRevise(host, model, lesson) {
     modelAnswer.setAttribute("role", "status");
     if (state.helpViewed && !state.correct) modelAnswer.append(el("p", "Help: " + q.answer + " " + q.reasoning));
     const nextActions = el("div", "", "school-journey-actions school-b4-next");
-    const tryAgain = action("Try again", () => {
-      state.correct = false;
-      state.feedback = "";
-      delete state.outcome;
-      // Preserve the selected answer, and keep help history truthful.
-      persist(); render();
-      current.querySelector('input[name="answer"]:checked')?.focus();
-    });
-    tryAgain.hidden = !state.correct;
     const next = action(active === questions.length ? "Return to C4 revision" : "Continue", () => {
       if (active < questions.length) openTask(active + 1);
       else location.href = window.GcseTierJourney.courseHref("#topic-" + code.toLowerCase());
     }, "school-primary");
     next.hidden = !(state.correct || state.helpViewed);
-    nextActions.append(tryAgain, next);
+    nextActions.append(next);
     if (!next.hidden) check.className = "school-secondary";
     form.append(choices, controls, hints, hintStatus, teachingAccess, modelAnswer, feedback, nextActions);
     if (workedReview) teaching.after(workedReview);
@@ -346,7 +337,6 @@ export function mountElectrolysisRevise(host, model, lesson) {
         help.hidden = true;
         teaching.open = false;
         modelAnswer.replaceChildren();
-        tryAgain.hidden = false;
         next.hidden = false;
       } else {
         state.wrong = true;

@@ -132,7 +132,7 @@ try {
     const nested=p.locator('#membrane-pilot');
     await nested.locator('input[value="surface"]').check();
     await nested.getByRole('button',{name:'Check answer'}).press('Enter');
-    await nested.locator('.osm-teaching').getByRole('link',{name:'Reteach'}).press('Enter');
+    await nested.locator('.osm-actions').getByRole('link',{name:'Reteach'}).press('Enter');
     await nested.getByRole('heading',{name:'Revisit membrane permeability'}).waitFor();
     await p.locator('.osm-routes').getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Review membrane structure and permeability',exact:true}).press('Enter');
@@ -152,7 +152,7 @@ try {
     const pilot=p.locator('#membrane-pilot');
     await pilot.locator('input[value="tonoplast"]').check();
     await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
-    await pilot.locator('.osm-teaching').getByRole('link',{name:'Reteach'}).press('Enter');
+    await pilot.locator('.osm-actions').getByRole('link',{name:'Reteach'}).press('Enter');
     await pilot.getByRole('heading',{name:'Revisit membrane permeability'}).waitFor();
     await p.locator('.osm-routes').getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Review membrane structure and permeability',exact:true}).press('Enter');

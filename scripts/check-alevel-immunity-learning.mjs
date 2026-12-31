@@ -81,7 +81,6 @@ try {
       await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
       assert.match(await pilot.locator('.osm-feedback').innerText(),/not quite/i);
       assert.equal(await pilot.getByText('Reteach',{exact:true}).count(),1);
-      await pilot.getByRole('button',{name:'Try again'}).press('Enter');
       assert(await pilot.getByRole('radio',{name:'A red blood cell carrying haemoglobin'}).isChecked(),'retry retains answer');
       await pilot.getByRole('radio',{name:'A matching helper T cell'}).check();
       await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
@@ -234,7 +233,6 @@ try {
       await pilot.getByRole('radio',{name:/Report every patient as protected/}).check();
       await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
       assert.match(await pilot.locator('.osm-feedback').innerText(),/failed negative control/i);
-      await pilot.getByRole('button',{name:'Try again'}).press('Enter');
       await pilot.getByRole('radio',{name:/Investigate the unexpected control signal/}).check();
       await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
       assert.match(await pilot.locator('.osm-feedback').innerText(),/unbound enzyme-linked antibody/i);
@@ -296,7 +294,7 @@ try {
     await unavailable.addInitScript(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('Unavailable','SecurityError');}})});
     await unavailable.goto(app+'#immunity-humoral?route=learn');
     assert.match(await unavailable.locator('#immunity-pilot .osm-storage').innerText(),/kept on this page only/i);
-    assert.equal(await unavailable.locator('#immunity-pilot .osm-teaching summary').innerText(),'Reteach');
+    assert.equal(await unavailable.locator('#immunity-pilot .osm-reteach').innerText(),'Reteach');
   } finally {await unavailable.close();}
   assert.deepEqual(errors,[],'no runtime errors');
   console.log('Immunity Learn, Challenge, indirect ELISA and Independent Practice: desktop/320px, Poppins, checks, support and returns passed.');
