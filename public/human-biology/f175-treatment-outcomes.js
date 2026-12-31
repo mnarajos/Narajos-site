@@ -5,7 +5,7 @@
   const lesson = {
     title: "What does a fertility treatment success rate measure?",
     goal: "Choose a denominator for a specific question and explain why a group rate cannot predict one person’s outcome.",
-    practice: "a4", revision: 1,
+    practice: "4.2", revision: 1,
     takeHome: [
       "Before comparing success rates, check the outcome counted (such as live births), who was included and the time period.",
       "A rate per transfer leaves out cycles that did not reach transfer. It can be higher than the rate per cycle started, even when the number of births is the same.",
@@ -38,7 +38,8 @@
     ],"Match both the outcome and the denominator, and allow comparable time for outcomes to be recorded.",["What event goes on top and what group goes underneath?"],"Revisit the two rates calculated from the table.")},
     {type:"input",key:"hfea-rates",heading:"Which HFEA figures answer the same question?",paragraphs:[
       "In the HFEA’s Choose a fertility clinic guide, two measures are births per egg collection and births per embryo transferred. Read the unit carefully. If two embryos are placed in the uterus in one transfer procedure, that is two embryos but one procedure. The worked example above counted procedures.",
-      "For a fair comparison, select the same outcome, denominator, age group and reporting period. Look at how many cases contributed and the reliability range alongside the estimate. A small number of extra births can move a small clinic’s percentage considerably. Differences in the people treated can also affect the figures."
+      "For a fair comparison, select the same outcome, denominator, age group and reporting period. Look at how many cases contributed and the reliability range alongside the estimate. A small number of extra births can move a small clinic’s percentage considerably. Differences in the people treated can also affect the figures.",
+      "To combine groups, add the births and the denominators separately. For example, 4 live-birth cycles from 10 starts and 8 from 30 starts give 12 from 40 starts, or 30%. Simply averaging the two percentages would give the smaller group too much weight."
     ]},
     {type:"ask",id:"embryo-count",q:kit.choice("embryo-count","Interpret","In a fictional report, 18 procedures each transferred one embryo and 2 procedures each transferred two. Four births were recorded. What is the birth rate per embryo transferred, to the nearest whole percent?",1,[
       ["20%","Four divided by 20 uses the number of procedures."],
