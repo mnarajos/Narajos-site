@@ -843,6 +843,16 @@
     markNotes: [{accept:["47 chromosomes including two X chromosomes and one Y"],notEnough:["47 with no sex chromosome pattern"]},{accept:["Klinefelter syndrome"],notEnough:["Down syndrome because there are 47 chromosomes"]}],
     model: "The X group has two chromosomes and the Y group has one. Adding these three to 44 gives 47,XXY, the karyotype associated with Klinefelter syndrome.",
     explain: "Identify which group has an extra chromosome. A total of 47 alone does not identify the condition.", misconception: "Trisomy 21 would require an extra chromosome in group 21.", hintCue: "Read each labelled group before adding the autosomes." });
+  X("karyotype-report", "2.3.2", "apply", "transfer", "f172/a2#chromosomes", "C:M R:M A:M S:M", {
+    type: "written", stem: "A report describes this cell as 47,XY with an extra whole chromosome 21. Assess the report using the chromosome 21 group (third from the left on the bottom row) and the sex chromosomes (far right).",
+    figure: {src: "/assets/catchup-photos/human-male-chromosomes-in-pairs.webp", width: 960, height: 835,
+      alt: "Banded chromosomes in four rows. Groups 1 to 22 each contain two chromosomes. At the bottom right, one long chromosome is labelled X and one short chromosome is labelled Y.",
+      source: "https://wellcomecollection.org/works/zd7rdetc", credit: "Wessex Reg. Genetics Centre, Wellcome Collection",
+      licence: "https://creativecommons.org/licenses/by/4.0/", licenceName: "CC BY 4.0", adaptation: "Cropped, printed title removed, resized and converted to WebP."},
+    markPoints: ["The X and Y chromosomes support the XY part of the report.", "Group 21 contains two chromosomes. There is no third copy there; the 22 pairs of autosomes plus X and Y give 46,XY."],
+    markNotes: [{accept:["one X and one Y are visible"],notEnough:["there are two sex chromosomes"]},{accept:["the pair at 21 contradicts the reported extra chromosome 21"],notEnough:["the chromosomes look fine"]}],
+    model: "There is one X and one Y, as the report says. Group 21 contains two chromosomes. The extra whole chromosome claimed in the report would appear as a third copy. The 22 numbered pairs and the two sex chromosomes give 46,XY.",
+    explain: "Check the copy number in the named group as well as the sex chromosomes.", misconception: "Correctly identifying XY cannot establish the number of chromosome 21 copies.", hintCue: "Which part of the report does each group allow you to check?" });
   X("u-trisomy", "2.3.2", "apply", "produce", "f172/a2#chromosomes", "C:M R:M A:M S:M", {
     type: "number", stem: "A gamete with two copies of chromosome 21 joins a gamete with one copy. How many copies of chromosome 21 does the fertilised egg have?",
     correct: 3, tolerance: 0, answerUnit: "", model: "3",
