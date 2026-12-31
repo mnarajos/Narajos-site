@@ -381,8 +381,8 @@ var additions=[
  register:"2.3-r01",cras:"Complexity: separate two conditions that can look alike.",
  stem:"Sort each statement: food allergy or food intolerance?",
  groups:["Food allergy","Food intolerance"],
- rows:[["Involves the immune system",0],["Can cause anaphylaxis",0],["Can be tested with a skin prick test or a blood test",0],["Does not involve the immune system",1],["Symptoms usually affect digestion, such as bloating",1],["Often found by removing a food and then reintroducing it",1]],
- model:"Allergy: immune system, anaphylaxis, skin prick or blood test. Intolerance: no immune system, digestive symptoms, remove then reintroduce a food.",
+ rows:[["Involves the immune system",0],["Can cause anaphylaxis",0],["A skin prick test can support assessment of a suspected immediate reaction",0],["Does not involve the immune system",1],["Can result from too little lactase to digest lactose",1],["Undigested lactose can cause bloating",1]],
+ model:"A food allergy involves the immune system and can cause anaphylaxis. A skin prick test can support assessment of an immediate allergy. Lactose intolerance can cause bloating when lactose is poorly digested.",
  explain:"Allergy and intolerance have different mechanisms, so they are tested in different ways.",
  misconception:"An intolerance can be unpleasant, but it does not cause anaphylaxis.",
  hintCue:"Which condition involves the immune system?"
