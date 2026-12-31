@@ -325,7 +325,7 @@ var additions=[
 {
  id:"f171-treatment-goal-review",unit:"f171",area:2,section:"2.1",catchup:"2.1",type:"written",level:"apply",
  register:"2.2-r08",tariff:3,listGroup:"sentences",listTitle:"Judging whether a management goal was met",tariffNote:"One mark each for the intended benefit, the evidence of harm and the resulting judgement.",
- stem:"A tumour pressing on the stomach makes eating difficult. Chemotherapy aims to help the patient eat. The tumour shrinks, but nausea means the patient still manages only a few mouthfuls. Assess whether treatment has met its aim.",
+ stem:"A tumour pressing on the stomach makes eating difficult. Chemotherapy aims to help the patient eat. The tumour shrinks, but nausea means the patient still manages only a few mouthfuls. Explain whether treatment has met its aim.",
  markPoints:["Shrinkage may reduce the pressure on the stomach.","Nausea is still limiting food intake despite the scan improvement.","The intended improvement in eating has yet to be demonstrated."],
  markNotes:[{accept:["The smaller tumour could relieve some of the compression."],notEnough:["Chemotherapy worked. State what changed."]},{accept:["The patient still cannot eat a meal because they feel sick."],notEnough:["There are side effects. Use the case evidence."]},{accept:["The scan shows a response, but the daily-life goal is still unmet."],notEnough:["The cancer must be cured because the tumour is smaller."]}],
  model:"The smaller tumour may put less pressure on the stomach. However, nausea still prevents the patient from eating enough. The scan shows a treatment response, but the intended improvement in eating has yet to occur.",
