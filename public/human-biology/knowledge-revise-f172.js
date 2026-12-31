@@ -207,6 +207,110 @@
      ["A change only in chromosome shape", "There is an extra whole chromosome, so the number has changed."]],
     "An extra chromosome 21 (trisomy 21) is a change in chromosome number, as in Down syndrome.",
     "Count the copies.");
+  // F172 §1.3.1: interpret co-inheritance using fictional family records.
+  X("mapping-marker", "1.3.1", "core", "produce", "f172/1.3.1#markers", "C:L R:M A:L S:L", {
+    catchup: "1.3.1", type: "short", stem: "What is the term for an identifiable DNA sequence at a known position that can be tracked through a family?",
+    accepted: ["genetic marker","DNA marker","marker","molecular marker"], model: "genetic marker", explain: "A genetic marker provides a known position against which inheritance can be compared.",
+    misconception: "A marker need not be the gene responsible for a trait.", hintCue: "Think of an identifiable position." });
+  X("mapping-exchange", "1.3.1", "core", "produce", "f172/1.3.1#markers", "C:L R:M A:L S:L", {
+    catchup: "1.3.1", type: "short", stem: "Name the meiotic process in which non-sister chromatids of homologous chromosomes exchange corresponding sections.",
+    accepted: ["crossing over","crossing-over","crossover","cross over","homologous recombination"], model: "crossing over", explain: "Crossing over can separate a marker from the gene allele it previously accompanied.",
+    misconception: "Independent assortment involves the distribution of chromosomes, not an exchange of corresponding sections.", hintCue: "Which process exchanges parts of chromatids?" });
+  X("mapping-traceable", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "number", stem: "Of 100 family records, 80 reveal which combination was inherited. Six of those 80 contain a changed combination. What percentage of traceable inheritances changed?",
+    correct: 7.5, tolerance: 0, answerUnit: "%", model: "7.5%",
+    explain: "6 ÷ 80 × 100 = 7.5%. The other 20 records cannot be classified.", misconception: "Using all 100 records treats unknown combinations as unchanged.", hintCue: "Which records have a known outcome?" });
+  X("mapping-unchanged", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "number", stem: "In 120 traceable inheritances, a marker stayed with the same gene allele 108 times. What percentage showed a changed combination?",
+    correct: 10, tolerance: 0, answerUnit: "%", model: "10%",
+    explain: "120 − 108 = 12 changed combinations. 12 ÷ 120 × 100 = 10%.", misconception: "108 ÷ 120 gives the percentage that stayed together.", hintCue: "Which outcome does the question ask for?" });
+  X("mapping-estimate", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "number", stem: "A marker changed combination in 8% of a large group of traceable inheritances. At the same rate, how many changed combinations would you expect among another 150?",
+    correct: 12, tolerance: 0, answerUnit: "inheritances", model: "12 inheritances",
+    explain: "0.08 × 150 = 12 expected changes. The actual count may differ.", misconception: "Eight percent means eight per hundred, not eight in every group.", hintCue: "Scale the proportion to the new group size." });
+  X("mapping-pair", "1.3.1", "apply", "produce", "f172/1.3.1#markers", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "written", stem: "A parent’s two chromosomes carry T with R and t with r. A gamete contains T with r. Explain how this combination can form without a mutation.",
+    markPoints: ["Crossing over can occur between the gene and marker on non-sister chromatids of homologous chromosomes.", "Exchange between the positions brings existing T and r variants onto the same chromatid."],
+    markNotes: [{accept: ["exchange between gene and marker"], notEnough: ["chromosomes simply duplicate"]}, {accept: ["a new combination of existing variants"], notEnough: ["a new allele must form"]}],
+    model: "An exchange between the positions can give a chromatid T with r. Both variants were already present, so neither needs to change into another allele.", explain: "Exchange between the positions brings existing T and r variants onto the same chromatid.", misconception: "Crossing over elsewhere on the chromosome need not separate these two positions.",
+    hintCue: "Where must an exchange occur to separate the original pair?" });
+  X("mapping-compare", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "written", stem: "Marker U changed combination in 4 of 20 traceable inheritances. Marker V changed in 9 of 100. Which is the better lead for locating the same gene? Explain.",
+    markPoints: ["U changed in 20% and V in 9% of traceable inheritances.", "V has the smaller proportion, supporting closer linkage in these records."],
+    markNotes: [{accept: ["4/20 exceeds 9/100"], notEnough: ["U has only four changes"]}, {accept: ["V is separated less frequently"], notEnough: ["V must cause the trait"]}],
+    model: "V is the better lead. Although it had more changes, its proportion was lower: 9%, compared with 20% for U. It stayed with the gene more often.", explain: "V has the smaller proportion, supporting closer linkage in these records.", misconception: "A smaller raw count alone does not show closer linkage.",
+    hintCue: "Compare changes per hundred traceable inheritances." });
+  X("mapping-causal", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "written", stem: "A marker is usually inherited with a condition. Why could it be useful for locating a gene even if the marker has no effect on health?",
+    markPoints: ["The marker has a known position and can be inherited alongside a nearby gene.", "Frequent co-inheritance points to a region but does not demonstrate that the marker alters biological function."],
+    markNotes: [{accept: ["its position identifies a chromosome region"], notEnough: ["it cures the condition"]}, {accept: ["the nearby gene could cause the trait"], notEnough: ["the marker must be harmful"]}],
+    model: "The marker can act as a signpost. It can travel with a nearby variant that affects health without itself causing the condition.", explain: "Frequent co-inheritance points to a region but does not demonstrate that the marker alters biological function.", misconception: "Co-inheritance is evidence about position, not proof of a causal effect.",
+    hintCue: "Which fact about the marker is already known?" });
+  X("mapping-distance", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "written", stem: "A marker changed combination in 5% of the records. A student reports that it lies five DNA bases from the gene. Explain the error.",
+    markPoints: ["Five percent describes an observed proportion of inheritances, not a physical length.", "The data can indicate relative linkage but do not give a distance in bases."],
+    markNotes: [{accept: ["a fraction of recorded combinations"], notEnough: ["five crossing overs in each meiosis"]}, {accept: ["relative position only, not an exact base count"], notEnough: ["percent and bases are equivalent"]}],
+    model: "Five out of every hundred traceable inheritances showed separation in this sample. That frequency cannot be read as five bases of DNA.", explain: "The data can indicate relative linkage but do not give a distance in bases.", misconception: "A percentage has no unit of DNA length.",
+    hintCue: "What was counted to obtain the percentage?" });
+  X("mapping-none", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "written", stem: "In a small family sample, no changed combinations were recorded for a marker and a gene. Does this establish that they occupy the same position? Explain.",
+    markPoints: ["A small sample can miss a separation that occurs infrequently.", "The result is consistent with close linkage, but additional records could reveal changed combinations."],
+    markNotes: [{accept: ["an uncommon exchange may be absent by chance"], notEnough: ["the result is impossible"]}, {accept: ["close but distinct positions remain possible"], notEnough: ["the marker and gene must be identical"]}],
+    model: "No separation was observed in these records. A rare exchange between distinct nearby positions could have been missed.", explain: "The result is consistent with close linkage, but additional records could reveal changed combinations.", misconception: "Zero observed events does not establish zero probability.",
+    hintCue: "Could a rare event fail to appear in a small sample?" });
+
+  // F172 §2.3.3: family evidence and observed group risk.
+  X("complex-polygenic", "2.3.3", "core", "produce", "f172/2.3.3#inheritance", "C:L R:M A:L S:L", {
+    catchup: "2.3.3", type: "short", stem: "Which term describes inheritance in which variants at many genes contribute to a trait?",
+    accepted: ["polygenic","polygenic inheritance","polygenicity"], model: "polygenic", explain: "Polygenic inheritance involves more than one gene.",
+    misconception: "Having several alleles at one gene is a different idea.", hintCue: "What does the prefix for ‘many’ suggest?" });
+  X("complex-tendency", "2.3.3", "core", "produce", "f172/2.3.3#inheritance", "C:L R:M A:L S:L", {
+    catchup: "2.3.3", type: "short", stem: "Name the inherited tendency that increases a person’s chance of developing a condition.",
+    accepted: ["genetic predisposition","inherited predisposition","genetic susceptibility","inherited susceptibility","predisposition"], model: "genetic predisposition", explain: "A genetic predisposition changes the probability of developing a condition.",
+    misconception: "Inheriting a tendency does not mean the condition will develop.", hintCue: "The term describes susceptibility." });
+  X("complex-proportion", "2.3.3", "apply", "produce", "f172/2.3.3#groups", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "number", stem: "Of 160 people initially without type 2 diabetes, 24 developed it during eight years of follow-up. Everyone was followed for all eight years. What percentage developed the condition?",
+    correct: 15, tolerance: 0, answerUnit: "%", model: "15%",
+    explain: "24 ÷ 160 × 100 = 15% over eight years.", misconception: "Use everyone at risk at the start as the denominator.", hintCue: "Which group could develop the condition during follow-up?" });
+  X("complex-relative", "2.3.3", "apply", "produce", "f172/2.3.3#groups", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "number", stem: "Over the same period, 12 of 60 people with a family history developed a condition, compared with 15 of 150 without a family history. How many times as high was the observed risk in the first group?",
+    correct: 2, tolerance: 0, answerUnit: "times", model: "2 times",
+    explain: "12 ÷ 60 = 20%, while 15 ÷ 150 = 10%. The ratio is 20 ÷ 10 = 2.", misconception: "Comparing the case counts alone would overlook the different group sizes.", hintCue: "Find a risk for each group before comparing them." });
+  X("complex-difference", "2.3.3", "apply", "produce", "f172/2.3.3#groups", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "number", stem: "Over five years the observed risk was 14% in one group and 9% in another. What was the difference in percentage points?",
+    correct: 5, tolerance: 0, answerUnit: "percentage points", model: "5 percentage points",
+    explain: "14 − 9 = 5 percentage points.", misconception: "A percentage-point difference uses subtraction. A risk ratio uses division.", hintCue: "Which comparison asks for the gap between two percentages?" });
+  X("complex-pedigree", "2.3.3", "apply", "produce", "f172/2.3.3#family", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "written", stem: "Type 2 diabetes occurs in three successive generations. Explain why this observation alone does not establish dominant single-gene inheritance.",
+    markPoints: ["Many variants can contribute to susceptibility to type 2 diabetes.", "Relatives can share exposures as well as variants, so cases can cluster without one dominant allele."],
+    markNotes: [{accept: ["polygenic condition"], notEnough: ["it skips generations"]}, {accept: ["shared exposures may also contribute"], notEnough: ["all family disorders are dominant"]}],
+    model: "Affected people in successive generations show family clustering. Several genes and shared environments can produce that pattern without dominant inheritance at one gene.", explain: "Relatives can share exposures as well as variants, so cases can cluster without one dominant allele.", misconception: "A pattern that resembles dominant inheritance does not establish its mechanism.",
+    hintCue: "What else can make relatives resemble each other?" });
+  X("complex-siblings", "2.3.3", "apply", "produce", "f172/2.3.3#family", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "written", stem: "Two siblings grow up together. Only one develops a complex condition. Explain one inherited reason and one environmental reason their outcomes could differ.",
+    markPoints: ["Siblings can inherit different combinations of risk variants.", "They can have different exposures or activity patterns even while sharing a home."],
+    markNotes: [{accept: ["different combinations of risk alleles"], notEnough: ["one inherited the disease gene"]}, {accept: ["different diets or opportunities for activity"], notEnough: ["the environment matters"]}],
+    model: "Each sibling can inherit a different combination of variants and have different environmental exposures. Both can affect the chance of developing the condition.", explain: "They can have different exposures or activity patterns even while sharing a home.", misconception: "Sharing parents does not mean siblings inherit identical combinations of alleles.",
+    hintCue: "Which influences can vary within one household?" });
+  X("complex-activity", "2.3.3", "apply", "produce", "f172/2.3.3#family", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "written", stem: "Explain how regular physical activity could reduce the risk of type 2 diabetes in someone with an inherited predisposition.",
+    markPoints: ["Physical activity can improve the response of body cells to insulin.", "This can help regulate blood glucose even though the inherited risk variants remain."],
+    markNotes: [{accept: ["cells respond better to insulin"], notEnough: ["exercise is healthy"]}, {accept: ["improved blood glucose regulation"], notEnough: ["the risk alleles disappear"]}],
+    model: "Activity can improve insulin sensitivity and help control blood glucose. It can reduce risk without changing the alleles inherited from the parents.", explain: "This can help regulate blood glucose even though the inherited risk variants remain.", misconception: "A reduced risk does not guarantee prevention.",
+    hintCue: "What can change in body cells without their inherited alleles changing?" });
+  X("complex-association", "2.3.3", "apply", "produce", "f172/2.3.3#groups", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "written", stem: "A study finds more cases of a complex condition in families with a history of it. Researchers recorded family history but no information about diet or activity. What limits their explanation?",
+    markPoints: ["Family history captures both shared genetic and environmental influences.", "Without measuring other influences, the study cannot attribute the difference specifically to genes."],
+    markNotes: [{accept: ["shared environment as well as genes"], notEnough: ["the study is biased"]}, {accept: ["diet or activity may contribute to the difference"], notEnough: ["family history proves genetic causation"]}],
+    model: "The association could reflect inherited variants, shared exposures or both. The records cannot separate their contributions.", explain: "Without measuring other influences, the study cannot attribute the difference specifically to genes.", misconception: "A family association alone is insufficient evidence of a purely inherited cause.",
+    hintCue: "What could relatives share besides variants?" });
+  X("complex-individual", "2.3.3", "apply", "produce", "f172/2.3.3#groups", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "written", stem: "In a fictional group with a family history, 20% developed a condition over six years. A participant says that staying unaffected for six years means they have no inherited susceptibility. Assess that conclusion.",
+    markPoints: ["Most members of that group stayed unaffected during the study, even though some could carry risk variants.", "The six-year group result cannot determine one participant’s genotype or lifetime outcome."],
+    markNotes: [{accept: ["susceptibility can exist without disease"], notEnough: ["the chance is zero"]}, {accept: ["six years is not a lifetime prediction"], notEnough: ["everyone eventually develops it"]}],
+    model: "Remaining unaffected during the study is compatible with carrying risk variants. The figure describes the group over six years and does not establish this person’s genotype or future health.", explain: "The six-year group result cannot determine one participant’s genotype or lifetime outcome.", misconception: "A person can carry risk variants without developing the condition.",
+    hintCue: "Which facts about this individual did the study actually measure?" });
+
   X("a2-polygenic", "2.3.3", "stretch", "transfer", "f172/a2#mutation", "C:H R:M A:H S:H", {
     type: "written", stem: "A family pedigree for type 2 diabetes does not fit a simple dominant or recessive pattern. Explain why.",
     markPoints: ["Type 2 diabetes is influenced by many genes, each with a small effect (polygenic).", "Environmental factors such as diet and activity also affect whether it develops.", "So relatives share some risk alleles, but the condition does not follow single-gene ratios."],
