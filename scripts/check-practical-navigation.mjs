@@ -14,9 +14,12 @@ try {
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
     await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
     await page.goto(base+'/alevel/');
-    assert.deepEqual(await page.locator('.course-content-tabs a').evaluateAll(links=>links.map(a=>a.hash)),['#topics','#practicals','#flashcards','#exam','#papers']);
+    // The course front has Flashcards as its own card and the other sections on one row.
+    assert.deepEqual(await page.getByRole('navigation',{name:'Course content',exact:true}).getByRole('link').evaluateAll(links=>links.map(a=>a.hash)),['#practicals','#exam','#papers']);
     await page.getByRole('link',{name:/^Practicals$/}).first().click();
     await page.locator('.rp-entry').last().waitFor();
+    // Inside the course, the five sections stay as tabs.
+    assert.deepEqual(await page.locator('.course-content-tabs a').evaluateAll(links=>links.map(a=>a.hash)),['#topics','#practicals','#flashcards','#exam','#papers']);
     assert.equal(await page.locator('.rp-entry').count(),12);
     assert.equal(await page.locator('.rp-entry a, .rp-entry button').count(),0);
     for(let number=1;number<=12;number++) {
@@ -214,12 +217,11 @@ try {
       if(number===1||number===12){
         await practiceLink.press('Enter');
         await page.waitForURL(base+assignment);
-        const review=page.locator('main details > summary').first();
-        const answer=page.locator('main details').first();
-        assert.equal(await answer.getAttribute('open'),null);
+        const answer=page.locator('#q1 .model-answer');
+        assert.equal(await answer.count(),0);
         assert.equal(await page.locator('main input:not([type=hidden]):not([type=checkbox]),main textarea,main select').count(),0);
-        await review.press('Enter');
-        assert(await answer.evaluate(node=>node.open));
+        await page.locator('#q1').getByRole('button',{name:/^I've written my answers?$/}).press('Enter');
+        assert(await answer.isVisible());
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
         await page.getByRole('link',{name:`Required practical ${number}`,exact:true}).press('Enter');
         await page.waitForURL(`**/#practical-${number}`);

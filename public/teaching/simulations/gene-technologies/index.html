@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gene technologies simulation | A-level Biology</title>
+<link rel="canonical" href="https://narajos.com/teaching/simulations/gene-technologies/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Narajos">
+<meta property="og:title" content="Gene technologies simulation | A-level Biology">
+<meta property="og:description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), genetic fingerprinting, recombinant DNA technology, and DNA probes.">
+<meta property="og:url" content="https://narajos.com/teaching/simulations/gene-technologies/">
+<meta property="og:image" content="https://narajos.com/assets/social/narajos-v1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Narajos logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gene technologies simulation | A-level Biology">
+<meta name="twitter:description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), genetic fingerprinting, recombinant DNA technology, and DNA probes.">
+<meta name="twitter:image" content="https://narajos.com/assets/social/narajos-v1.png">
+<meta name="twitter:image:alt" content="Narajos logo">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), genetic fingerprinting, recombinant DNA technology, and DNA probes.">
+<link rel="stylesheet" href="/assets/simulation-shell.css">
+<link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
+<style>
+:root{
+  --bg:#0b1620; --panel:#122230; --panel2:#0e1c27; --line:#24404f;
+  --txt:#dbe8f2; --dim:#8fa8b8; --accent:#e0a021;
+  --A:#4ade80; --T:#f87171; --C:#60a5fa; --G:#fbbf24; --U:#c084fc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+.wrap{max-width:1280px;margin:0 auto;padding:14px 16px 28px}
+h1{font-size:19px;margin:0 0 2px;letter-spacing:.2px}
+.sub{font-size:12.5px;color:var(--dim);margin:0 0 12px}
+.related-note{margin:.1rem 0 .7rem;font-size:13px;color:var(--txt)}.related-note a{color:var(--accent)}
+.stepnum{font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--accent);text-transform:uppercase}
+button.act{background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:7px 13px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}
+button.act:hover{border-color:#3c6274}
+button.act:focus-visible,.tab:focus-visible,.gt-sec summary:focus-visible,.gt-sec textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button.act[aria-pressed="true"],button.go{border-color:var(--accent);background:var(--accent);color:#12212b}
+button.act:disabled{opacity:.45;cursor:not-allowed}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gt-h{font-size:15px;margin:2rem 0 .5rem}.gt-h .stepnum{display:block;margin-bottom:3px}
+.gt-now+.gt-h,.gt-cols>div>.gt-h:first-child{margin-top:1rem}
+.gt-title{font-size:16px;margin:.6rem 0 .3rem}
+.gt-note{font-size:14px;color:var(--dim);margin:.2rem 0 .8rem;max-width:62ch;line-height:1.55}
+.gt-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.7rem 0}
+.gt-lab{font-size:13px;font-weight:700;color:var(--dim)}
+.gt-now{border-left:4px solid var(--accent);background:var(--panel2);padding:.45rem .7rem;border-radius:0 9px 9px 0;margin:.5rem 0;font-weight:700;line-height:1.45;max-width:62ch}
+.gt-now[hidden]{display:none}
+.gt-panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 14px;margin:.9rem 0}
+.gt-result{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px 14px;margin:1.4rem 0 .9rem;font-size:1rem;line-height:1.6;max-width:70ch}
+.gt-result p{margin:.55rem 0}.gt-result p:first-child{margin-top:0}.gt-result p:last-child{margin-bottom:0}
+.gt-task{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-top:.3rem;max-width:70ch}
+.gt-task h3.stepnum{margin:0 0 .35rem}
+.gt-task p,.gt-task li{font-size:1rem;line-height:1.55}
+.gt-task fieldset{border:0;padding:0;margin:.4rem 0}
+.gt-task legend{font-weight:700;padding:0;margin-bottom:.3rem;line-height:1.5}
+.gt-task label{display:flex;gap:.55rem;align-items:flex-start;padding:.5rem .55rem;border:1px solid var(--line);border-radius:9px;margin:.3rem 0;cursor:pointer;line-height:1.45}
+.gt-task label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.gt-task textarea{width:100%;min-height:6.5rem;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:.6rem;font:inherit}
+.gt-fb{border-left:4px solid var(--accent);padding:.35rem .7rem;margin:.5rem 0;background:var(--panel2);border-radius:0 9px 9px 0}
+.gt-fb.ok{border-left-color:#7ef2b0}.gt-fb.no{border-left-color:#ff9d95}
+.gt-fb:focus{outline:2px solid var(--accent);outline-offset:2px}
+/* Reteach: Check across the full width, then Hint and Reteach side by side */
+.rt-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.8rem 0}
+.rt-row .go{grid-column:1/-1}
+.rt-row .act{min-height:48px}
+.rt-row .act:only-child,.rt-row .rt-ans{grid-column:1/-1}
+.rt-row .rt-ans[hidden]{display:none}
+.rt-box{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin:.8rem 0;background:var(--panel2)}
+.rt-box:focus{outline:2px solid var(--accent);outline-offset:2px}
+.rt-box h4{margin:0 0 .6rem;font-size:1rem}
+.rt-box ol{margin:0 0 .8rem;padding:0;list-style:none}
+.rt-box li{position:relative;padding:.1rem 0 .1rem 1.6rem;margin:.55rem 0}
+.rt-box li+li::before{content:"↓";content:"↓"/"";position:absolute;left:.2rem;top:.1rem;color:var(--accent);font-weight:700}
+.rt-box .plain li::before,.rt-box li:first-child::before{content:"•";content:"•"/"";position:absolute;left:.35rem;color:var(--accent);font-weight:700}
+.rt-box p{margin:.6rem 0}
+.gt-sec details>summary{cursor:pointer;font-weight:700;padding:.5em 0}
+/* the tube */
+.pc-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.45rem;margin:.4rem 0}
+.pc-shelf button{width:100%;text-align:left}
+/* the DNA */
+.pc-dna{display:grid;gap:2px;margin:.2rem 0}
+.pc-line{display:flex;align-items:center;gap:6px;min-height:26px}
+.pc-name{flex:0 0 86px;font-size:11px;line-height:1.1;font-weight:700;color:var(--txt)}
+.pc-cells{display:flex;gap:1px}
+.pc-b{width:19px;height:26px;display:inline-flex;align-items:center;justify-content:center;font:700 14px ui-monospace,Menlo,Consolas,monospace;color:#10202b;border-radius:4px}
+.pc-b.A{background:var(--A)}.pc-b.T{background:var(--T)}.pc-b.C{background:var(--C)}.pc-b.G{background:var(--G)}
+.pc-b.none{background:transparent}
+.pc-b.primer{box-shadow:0 0 0 2px #fff inset}
+.pc-b.new{box-shadow:0 0 0 2px var(--accent) inset}
+.pc-b.pol{background:transparent;border:2px dashed var(--accent);color:var(--accent);font-size:11px}
+.pc-bonds{color:var(--dim);font:700 12px ui-monospace,Menlo,Consolas,monospace;height:10px;line-height:10px}
+.pc-bonds span{width:19px;display:inline-block;text-align:center;margin-right:1px}
+.pc-gap{height:16px;font-size:12px;color:var(--dim);display:flex;align-items:center}
+.pc-key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:12.5px;color:var(--dim);margin:1rem 0 0}
+.pc-key .pc-b{width:14px;height:16px;font-size:0;vertical-align:middle;background:var(--dim);margin-right:.3rem}.pc-key .pc-b.primer,.pc-key .pc-b.new,.pc-key .pc-b.pol{background:var(--panel2)}
+.pc-wrong{font-size:13px;color:var(--dim);margin:.4rem 0 0;line-height:1.45}
+@media (prefers-reduced-motion:no-preference){.pc-b.in{animation:pcin .35s ease-out}.pc-wrong .pc-cells{animation:pcaway 1.6s ease-in-out both}}
+@keyframes pcin{from{transform:translateY(-9px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pcaway{0%{transform:translateX(0);opacity:1}35%{transform:translateX(0);opacity:1}100%{transform:translateX(26px);opacity:1}}
+.pc-therm{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;font-weight:800;font-size:15px;margin:.2rem 0 .5rem}
+.pc-therm b{display:inline-block;min-width:4.6em;padding:.2rem .5rem;border-radius:8px;background:var(--panel2);border:1px solid var(--line);text-align:center}
+.pc-graph{width:100%;max-width:520px;height:auto;display:block;margin:.3rem 0}
+.pc-table{border-collapse:collapse;font-size:14px}.pc-table th,.pc-table td{border:1px solid var(--line);padding:.25rem .6rem;text-align:right}
+@media(min-width:1100px){.gt-cols{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}.gt-side{position:sticky;top:10px}.gt-now{display:none}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{background:var(--panel2);border:1px solid var(--line);color:var(--dim);padding:8px 15px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;min-height:44px}
+.tab:hover{color:var(--txt)}
+.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#12212b}
+.gt-sec[hidden]{display:none}
+/* the gel */
+.ge-people{display:grid;gap:.5rem;margin:.1rem 0}
+.ge-copy{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;font-size:13px;line-height:1.3}
+.ge-who{flex:0 0 5.2em;font-weight:700}
+.ge-frag{display:inline-flex;gap:1px;align-items:center}
+.ge-frag i{display:inline-block;width:9px;height:14px;border-radius:2px;background:var(--C)}
+.ge-frag i.fl{width:14px;background:var(--dim)}
+.ge-len{color:var(--dim)}
+.ge-gel{width:100%;height:auto;display:block;margin:.2rem 0}
+.ge-key{font-size:13px;color:var(--dim);margin:.7rem 0 0;line-height:1.6;max-width:62ch}
+#ge-vntr[hidden]{display:none}
+/* DNA probes */
+button.pq-seq{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px}
+.pq-row{display:inline-flex;gap:1px;align-items:center}
+.pq-row .pc-b{width:18px;height:26px;font-size:14px}
+.pq-row .pc-b.diff{position:relative;z-index:1;box-shadow:0 0 0 2px #fff}
+.sq{display:grid;grid-template-columns:minmax(0,max-content) max-content minmax(0,1fr);gap:3px 12px;align-items:center;margin:.6rem 0 0}
+.sq>b{grid-column:1;font-size:12px;line-height:1.1;font-weight:700;color:var(--txt)}
+.sq-s{grid-column:2;display:inline-flex;align-items:center}
+.sq>.apart{margin-top:10px}.sq>.far{margin-top:24px}
+.sq-t{grid-column:1/-1;margin:1.4rem 0 .45rem;font-size:13.5px;line-height:1.5;color:var(--txt)}
+.sq-t:first-child{margin-top:0}
+.pq-star{margin-left:5px;color:var(--accent);font-size:15px;line-height:1}
+.pq-people{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:9px 8px;align-items:center;margin:.5rem 0 0;max-width:420px}
+.pq-people b{font-size:12.5px}
+.pq-bar{display:flex;align-items:center;justify-content:center;gap:4px;min-height:30px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);font-size:11.5px;color:var(--txt);text-align:center;line-height:1.15;padding:2px 4px}
+.pq-bar.lit{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.pq-bar .pq-star{margin:0}
+@media(max-width:430px){.pq-row .pc-b{width:16px;font-size:13px}}
+@media(max-width:359px){.pq-row .pc-b{width:13px;font-size:11.5px}.sq{column-gap:8px}}
+/* recombinant DNA */
+.rc-pieces{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;align-items:flex-end;margin:.5rem 0 0}
+.rc-piece{display:inline-flex;flex-direction:column;gap:6px}
+.rc-piece>b{font-size:11px;font-weight:700;color:var(--txt)}
+.rc-strip{display:inline-flex;gap:1px;align-items:stretch}
+.rc-col{display:inline-flex;flex-direction:column;gap:2px}
+.rc-col .pc-b{width:15px;height:24px;font-size:12.5px}
+.rc-col .pc-b.dots{background:transparent;color:var(--dim)}
+.rc-pieces.close{flex-wrap:nowrap;gap:1.1rem}
+.rc-stack{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;margin:.5rem 0 0}
+.rc-gap{display:inline-block;width:18px}
+.rc-col .pc-b.cut{position:relative}
+.rc-col .pc-b.cut::after{content:"";position:absolute;right:-2px;top:-3px;bottom:-3px;width:3px;border-radius:2px;background:#fff}
+#rc-fragview[hidden]{display:none}
+.rc-strip .rc-seg{min-height:0}
+.rc-h{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--dim);margin:1.3rem 0 .6rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.rc-h:first-child{margin-top:0;padding-top:0;border-top:0}
+.rc-map{display:flex;align-items:stretch;gap:2px;margin:.5rem 0 0;max-width:100%}
+.rc-map .rc-seg{flex:0 1 auto;min-width:0}
+.rc-seg{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:2px 7px;font-size:11.5px;font-weight:700;line-height:1.15;color:#10202b;background:var(--txt)}
+.rc-seg.reg{background:var(--accent)}
+.rc-seg.pl{background:var(--dim)}
+.rc-dish{display:grid;grid-template-columns:repeat(6,28px);gap:9px;margin:.2rem 0 .3rem}
+.rc-cell{width:28px;height:20px;border-radius:10px;border:2px solid var(--dim);display:inline-flex;align-items:center;justify-content:center}
+.rc-cell.has::after{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--accent)}
+.rc-cell.dead{border-style:dotted;border-color:var(--line)}
+@media(max-width:430px){.rc-col .pc-b{width:13px;font-size:11.5px}.rc-seg{font-size:10.5px;padding:2px 4px}}
+@media(max-width:430px){.pc-b{width:17px}.pc-bonds span{width:17px}.pc-name{flex-basis:62px;font-size:10.5px}.pc-line{gap:4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/teaching/simulations/">← All simulations</a><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a></nav>
+  <h1>Gene technologies</h1>
+  <p class="sub">AQA A-level Biology · Topic 8 · interactive models</p>
+  <p class="related-note">Also in Topic 8: <a href="/teaching/simulations/gene-expression-mutation/">Gene expression and mutation</a>.</p>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Models">
+    <button type="button" class="tab" data-tab="pcr" aria-pressed="true">PCR</button>
+    <button type="button" class="tab" data-tab="gel" aria-pressed="false">Genetic fingerprinting</button>
+    <button type="button" class="tab" data-tab="rec" aria-pressed="false">Recombinant DNA</button>
+    <button type="button" class="tab" data-tab="probe" aria-pressed="false">DNA probes</button>
+  </div>
+
+  <section id="gt" class="gt-sec" aria-labelledby="gt-title">
+    <h2 class="gt-title" id="gt-title">The polymerase chain reaction (PCR)</h2>
+    <p class="gt-note">PCR makes many copies of a fragment of DNA in a tube. The fragment here is part of the gene for a polypeptide of haemoglobin.</p>
+    <div id="gt-cols" class="gt-cols"><div id="gt-model">
+      <p class="gt-now" id="gt-now" aria-hidden="true" hidden></p>
+
+      <h3 class="gt-h"><span class="stepnum">Step 1</span> Put what PCR needs in the tube</h3>
+      <div class="pc-shelf" id="pc-shelf" role="group" aria-label="Things to put in the tube"></div>
+      <div class="gt-row"><button type="button" class="act go" id="pc-start">Start PCR</button>
+        <button type="button" class="act" id="pc-reset">↺ Start again</button></div>
+
+      <h3 class="gt-h"><span class="stepnum">Step 2</span> Change the temperature</h3>
+      <div class="gt-row" id="pc-temps" role="group" aria-label="Temperature">
+        <button type="button" class="act" data-temp="95">Heat to 95 °C</button>
+        <button type="button" class="act" data-temp="55">Reduce to 55 °C</button>
+        <button type="button" class="act" data-temp="72">Increase to 72 °C</button></div>
+
+      <div class="gt-panel" id="pc-view">
+        <p class="pc-therm"><span class="gt-lab">Temperature</span> <b id="pc-temp">20 °C</b> <span class="gt-lab" id="pc-count"></span></p>
+        <div class="pc-dna" id="pc-dna"></div>
+        <p class="pc-key" aria-hidden="true"><span><span class="pc-b"></span>original strand</span><span><span class="pc-b primer"></span>primer</span><span><span class="pc-b new"></span>new nucleotide</span><span><span class="pc-b pol" style="font-size:0;border-width:2px"></span>DNA polymerase</span><span>┆ hydrogen bonds</span></p>
+      </div>
+      <div class="gt-result" id="pc-result" role="status" aria-live="polite"></div>
+
+      <div id="pc-cycles" hidden>
+        <h3 class="gt-h"><span class="stepnum">Step 3</span> Repeat the cycle</h3>
+        <div class="gt-row"><button type="button" class="act" id="pc-one">Run one more cycle</button>
+          <button type="button" class="act" id="pc-all">Run 30 cycles</button></div>
+        <svg class="pc-graph" id="pc-graph" viewBox="0 0 520 250" role="img" aria-labelledby="pc-graph-t"><title id="pc-graph-t">Graph of the number of DNA molecules against the number of cycles</title></svg>
+        <details><summary>Graph values as a table</summary><div id="pc-tablewrap"></div></details>
+      </div>
+    </div><div id="gt-side" class="gt-side">
+      <div class="gt-row" id="gt-areas" role="group" aria-label="Tasks"></div>
+      <div class="gt-task" id="gt-task"></div>
+    </div></div>
+  </section>
+
+  <section id="ge" class="gt-sec" aria-labelledby="ge-title" hidden>
+    <h2 class="gt-title" id="ge-title">Gel electrophoresis and genetic fingerprinting</h2>
+    <p class="gt-note">A variable number tandem repeat (VNTR) is a stretch of DNA where a short base sequence is repeated. The number of repeats differs between people, so the fragments copied by PCR differ in length.</p>
+    <div class="gt-cols"><div id="ge-model">
+      <p class="gt-now" id="ge-now" aria-hidden="true" hidden></p>
+
+      <h3 class="gt-h"><span class="stepnum">Step 1</span> Choose the samples</h3>
+      <div class="gt-row" id="ge-gels" role="group" aria-label="Samples"></div>
+      <p class="gt-note" id="ge-about"></p>
+      <div class="gt-panel" id="ge-vntr"></div>
+
+      <h3 class="gt-h"><span class="stepnum">Step 2</span> Run the gel</h3>
+      <div class="gt-row" id="ge-ends" role="group" aria-label="The wells are at the end with the"><span class="gt-lab">Put the wells at the</span>
+        <button type="button" class="act" data-end="neg">Negative electrode</button>
+        <button type="button" class="act" data-end="pos">Positive electrode</button></div>
+      <div class="gt-row"><button type="button" class="act go" id="ge-run">Switch on the current</button>
+        <button type="button" class="act" id="ge-reset">↺ Reset the gel</button></div>
+
+      <div class="gt-panel">
+        <svg class="ge-gel" id="ge-svg" role="img" aria-labelledby="ge-svg-t"></svg>
+        <p class="ge-key" id="ge-key">The ladder is a mixture of DNA fragments of known lengths, shown in base pairs. To find the length of a fragment, compare the position of its band with the ladder.</p>
+        <details><summary>Band lengths as a table</summary><div id="ge-tablewrap"></div></details>
+      </div>
+      <div class="gt-result" id="ge-result" role="status" aria-live="polite"></div>
+    </div><div class="gt-side">
+      <div class="gt-row" id="ge-areas" role="group" aria-label="Tasks"></div>
+      <div class="gt-task" id="ge-task"></div>
+    </div></div>
+  </section>
+
+  <section id="rc" class="gt-sec" aria-labelledby="rc-title" hidden>
+    <h2 class="gt-title" id="rc-title">Recombinant DNA</h2>
+    <p class="gt-note">A fragment of DNA from one organism is transferred to another. Here the gene for human insulin is put into a plasmid, and the plasmid into bacteria.</p>
+    <div class="gt-cols"><div id="rc-model">
+      <p class="gt-now" id="rc-now" aria-hidden="true" hidden></p>
+
+      <h3 class="gt-h"><span class="stepnum">Step 1</span> Make the DNA fragment</h3>
+      <div class="gt-row" id="rc-methods" role="group" aria-label="Make it using"><span class="gt-lab">Make it using</span>
+        <button type="button" class="act" data-method="rt">Reverse transcriptase</button>
+        <button type="button" class="act" data-method="re">Restriction endonuclease</button>
+        <button type="button" class="act" data-method="gm">Gene machine</button></div>
+      <div class="gt-panel" id="rc-fragview" hidden></div>
+
+      <h3 class="gt-h"><span class="stepnum">Step 2</span> Add to the fragment</h3>
+      <div class="gt-row" id="rc-regs" role="group" aria-label="Regions to add to the fragment">
+        <button type="button" class="act" data-reg="promoter">Promoter</button>
+        <button type="button" class="act" data-reg="terminator">Terminator</button></div>
+
+      <h3 class="gt-h"><span class="stepnum">Step 3</span> Put the fragment into a plasmid</h3>
+      <p class="gt-note">A plasmid is a small circle of DNA from a bacterium. This one carries a marker gene: a gene for resistance to an antibiotic.</p>
+      <div class="gt-row" id="rc-cuts" role="group" aria-label="Cut the plasmid at"><span class="gt-lab">Cut the plasmid at</span>
+        <button type="button" class="act" data-cut="A">Recognition site 1</button>
+        <button type="button" class="act" data-cut="B">Recognition site 2</button></div>
+      <div class="gt-row"><button type="button" class="act" id="rc-ligase">Add ligase</button></div>
+      <div class="gt-panel" id="rc-view"></div>
+
+      <h3 class="gt-h"><span class="stepnum">Step 4</span> Put the plasmid into bacteria</h3>
+      <div class="gt-row"><button type="button" class="act" id="rc-mix">Add bacteria</button>
+        <button type="button" class="act" id="rc-select">Add the antibiotic</button></div>
+      <div class="gt-panel" id="rc-cells"></div>
+
+      <div class="gt-result" id="rc-result" role="status" aria-live="polite"></div>
+      <div class="gt-row"><button type="button" class="act" id="rc-reset">↺ Start again</button></div>
+    </div><div class="gt-side">
+      <div class="gt-row" id="rc-areas" role="group" aria-label="Tasks"></div>
+      <div class="gt-task" id="rc-task"></div>
+    </div></div>
+  </section>
+
+  <section id="pq" class="gt-sec" aria-labelledby="pq-title" hidden>
+    <h2 class="gt-title" id="pq-title">DNA probes and genetic screening</h2>
+    <p class="gt-note">A DNA probe can show whether a person has a particular allele. Here three people are screened for the allele that causes sickle cell disease.</p>
+    <div class="gt-cols"><div id="pq-model">
+      <p class="gt-now" id="pq-now" aria-hidden="true" hidden></p>
+
+      <h3 class="gt-h"><span class="stepnum">Step 1</span> Choose a probe</h3>
+      <div class="gt-panel" id="pq-alleles"></div>
+      <div class="gt-row" id="pq-probes" role="group" aria-label="Probe"><span class="gt-lab">Probe</span>
+        <button type="button" class="act pq-seq" data-probe="same">CCTGTGGAG</button>
+        <button type="button" class="act pq-seq" data-probe="S">GGACACCTC</button>
+        <button type="button" class="act pq-seq" data-probe="N">GGACTCCTC</button>
+        <button type="button" class="act pq-seq" data-probe="short">CAC</button></div>
+      <div class="gt-row"><button type="button" class="act" id="pq-label" aria-pressed="false">Add a label</button></div>
+
+      <h3 class="gt-h"><span class="stepnum">Step 2</span> Prepare the DNA</h3>
+      <div class="gt-row"><button type="button" class="act" id="pq-heat" aria-pressed="false">Heat the DNA</button></div>
+
+      <h3 class="gt-h"><span class="stepnum">Step 3</span> Find the allele</h3>
+      <div class="gt-row"><button type="button" class="act" id="pq-add">Add the probe</button>
+        <button type="button" class="act" id="pq-wash">Wash</button></div>
+      <div class="gt-panel" id="pq-view"></div>
+
+      <div class="gt-result" id="pq-result" role="status" aria-live="polite" tabindex="-1"></div>
+      <div class="gt-row"><button type="button" class="act" id="pq-reset">↺ Start again</button></div>
+    </div><div class="gt-side">
+      <div class="gt-row" id="pq-areas" role="group" aria-label="Tasks"></div>
+      <div class="gt-task" id="pq-task"></div>
+    </div></div>
+  </section>
+  <footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
+</div>
+<script>
+/* Polymerase chain reaction (AQA 3.8.4.1). Text and simple shapes, not a canvas, so every sequence is real text.
+   The fragment is twelve base pairs of the human beta-globin gene (triplets 5 to 8). Wording follows AQA's mark scheme
+   for the June 2021 Paper 2 question 08 (sat in the autumn 2021 series) and the examiners' reports named in the plan. */
+/* One task panel per model: Core, Investigate further, and Apply. px is the id prefix of that model's elements. */
+/* Options are written with the correct one first; they are shown in a fixed, mixed order that differs from task to task. */
+function optOrder(id,n){let h=7;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=(Math.imul(h,1103515245)+12345)>>>0;const j=(h>>>16)%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* Reteach, shared by the task panels: a button beside Hint, and a box that opens under the question.
+   An explanation is [heading, steps, closing line]. The steps are linked by arrows; a fourth item, true, makes them a plain list. */
+const rtButton=(px,open)=>`<button type="button" class="act" id="${px}-teachb" aria-expanded="${!!open}" aria-controls="${px}-teach">Reteach</button>`;
+const rtBox=(px,T,open)=>T?`<section class="rt-box" id="${px}-teach" tabindex="-1" aria-labelledby="${px}-teachh"${open?"":" hidden"}><h4 id="${px}-teachh">${T[0]}</h4><ol${T[3]?' class="plain"':""}>${T[1].map(x=>"<li>"+x+"</li>").join("")}</ol><p>${T[2]}</p><button type="button" class="act" id="${px}-teachx">Back to the question</button></section>`:"";
+function rtToggle(store,id,btn,box){ const $=k=>document.getElementById(k), open=store[id]=!store[id]; $(btn).setAttribute("aria-expanded",open); $(box).hidden=!open; $(open?box:btn).focus(); }
+/* Show answer (site rule U3): appears 10 seconds after Hint is opened, with no countdown, on its own line under Hint and Reteach.
+   It shows the answer in place. It does not mark the task: the student still answers and presses Check. */
+const SHOW_AFTER=10000, ansReady=(at,id)=>at[id]!==undefined&&Date.now()-at[id]>=SHOW_AFTER;
+const ansButton=(px,at,open,id)=>`<button type="button" class="act rt-ans" id="${px}-ansb" aria-expanded="${!!open}" aria-controls="${px}-ans"${ansReady(at,id)?"":" hidden"}>Show answer</button><span class="sr-only" role="status" id="${px}-ansn"></span>`;
+const ansBox=(px,html,open)=>`<section class="rt-box" id="${px}-ans" tabindex="-1" aria-labelledby="${px}-ansh"${open?"":" hidden"}><h4 id="${px}-ansh">Answer</h4>${html}<button type="button" class="act" id="${px}-ansx">Back to the question</button></section>`;
+function ansWait(px,at,id,still){ // called when Hint opens and when a task is redrawn
+  if(at[id]===undefined||ansReady(at,id)) return;
+  setTimeout(()=>{ const b=document.getElementById(px+"-ansb"); if(!b||!b.hidden||still()!==id||!ansReady(at,id)) return;
+    b.hidden=false; document.getElementById(px+"-ansn").textContent="Show answer is available."; },SHOW_AFTER-(Date.now()-at[id])+20);
+}
+/* One short explanation for each idea, shared by the tasks that use it. IDEAS[panel][task] names the explanation. */
+const TEACHING={
+  tube:["What PCR needs",["<b>DNA fragment:</b> the DNA to be copied.","<b>Primers:</b> short single strands of DNA that mark where copying starts.","<b>DNA nucleotides:</b> joined together to make the new strands.","<b>DNA polymerase:</b> the enzyme that joins the nucleotides."],"The new strands are DNA. That is why the enzyme is DNA polymerase, not RNA polymerase. If one of the four is missing, no new strands are completed.",true],
+  heat:["Separating the strands",["Hydrogen bonds hold the two strands of DNA together.","Heating to 95 °C breaks the hydrogen bonds.","The strands separate.","The bases on each strand are exposed, so each strand can be copied."],"The bonds along each strand, between its nucleotides, are stronger. They do not break."],
+  primer:["How primers bind",["Hydrogen bonds cannot hold primers in place at 95 °C.","The temperature is reduced to about 55 °C.","Hydrogen bonds form between complementary bases.","Each primer binds where the base sequence of the strand is complementary to its own."],"The two strands have different base sequences where copying starts, so they need two different primers."],
+  extend:["Making the new strands",["The temperature is increased to 72 °C, at which DNA polymerase works well.","Nucleotides line up beside each strand by complementary base pairing.","DNA polymerase joins the nucleotides together, starting from the primer.","Each new strand is complementary to the strand it was made on."],"One molecule of DNA has become two. This completes one cycle."],
+  double:["How the number of molecules rises",["Every molecule is copied in each cycle, so the number doubles.","One molecule becomes 2, then 4, then 8.","There are more molecules to copy each time, so the rise gets steeper.","In the end the primers or nucleotides are used up, and the number stops rising."],"Starting from one molecule, multiply by 2 once for each cycle."],
+  cycle:["One cycle of PCR",["Heat to 95 °C. Hydrogen bonds break and the strands separate.","Reduce the temperature to about 55 °C. Primers bind.","Increase the temperature to 72 °C. DNA polymerase joins nucleotides.","Repeat the cycle many times."],"For each step, give the temperature change and what it does to the DNA."],
+  charge:["Why DNA moves through a gel",["DNA is negatively charged.","The samples are put in wells in the gel.","An electric current is passed through the gel.","The DNA moves towards the positive electrode."],"Think about where the wells must be, so that the DNA travels through the whole gel."],
+  length:["Length and distance moved",["DNA fragments move through tiny gaps in the gel.","Shorter fragments move through more easily.","In the same time, shorter fragments move further.","Fragments of different lengths form separate bands."],"A ladder has fragments of known lengths. Compare the position of a band with the ladder to find its length."],
+  vntr:["VNTRs and bands",["A VNTR is a short base sequence repeated many times.","The number of repeats differs between people.","More repeats make a longer fragment.","Fragments of different lengths form bands in different places."],"Each person has two copies of a VNTR, one from each parent. If both copies are the same length, they form one band."],
+  many:["Why a genetic fingerprint is so distinctive",["A genome contains many VNTRs.","The number of repeats in each one differs between people.","Two people may share the length of one VNTR by chance.","The probability that they share the lengths of all of them is very low."],"Identical twins are the exception, because they have the same DNA."],
+  family:["Comparing a child with its parents",["A child inherits one copy of each VNTR from each parent.","Find the child's band that is also in the mother's lane.","The child's other band must have come from the father.","A man without that band cannot be the father."],"A man with the band could be the father. One shared band does not prove it, because other men may have it too."],
+  crime:["Comparing samples from a crime scene",["Look at every band in the crime scene lane.","Check whether the suspect has a band in the same position for each one.","If any band does not line up, the DNA came from a different person."],"Unrelated people can share some bands by chance, so one or two shared bands show very little."],
+  sample:["Why the DNA is copied first",["A sample from a crime scene may contain very little DNA.","Bands can only be seen if there is enough DNA in them.","PCR makes many copies of the fragments.","There is then enough DNA to run on the gel."],"PCR increases the amount of DNA. It does not change the lengths of the fragments."],
+  variety:["Bands and genetic variability",["Different band positions mean different lengths of VNTR.","Different lengths mean differences in the DNA.","The more the lanes in a population differ, the greater its genetic variability."],"Compare the lanes within one population first. Then compare the two populations."],
+  cdna:["Making a gene without introns",["In a human cell, splicing removes the introns, so mRNA has no introns.","Reverse transcriptase uses the mRNA to make DNA, called cDNA.","The cDNA has no introns.","Bacteria can use it to make the correct polypeptide."],"Bacteria cannot remove introns. A gene cut straight from human DNA still contains them."],
+  sticky:["Cutting DNA and sticky ends",["A restriction endonuclease cuts DNA at a specific base sequence, its recognition site.","The cut can leave short single strands, called sticky ends.","The same enzyme leaves complementary sticky ends on the plasmid and the fragment.","Complementary sticky ends can pair with each other."],"A different enzyme cuts at a different recognition site. Its sticky ends may not be complementary, so they do not pair."],
+  ligase:["Joining the fragment to the plasmid",["Complementary sticky ends pair, held by hydrogen bonds.","Ligase forms phosphodiester bonds between the fragment and the plasmid.","The two are now joined as one piece of recombinant DNA."],"A restriction endonuclease cuts DNA. Ligase joins it."],
+  marker:["Finding the transformed cells",["Only a few bacteria take up a plasmid.","The plasmid also carries a marker gene.","Cells with the marker gene can be told apart from the others.","These cells have taken up the plasmid."],"In this model the marker gene lets cells survive an antibiotic, so cells without a plasmid die."],
+  universal:["The same code in every organism",["A gene is a sequence of triplets.","The genetic code is universal: each triplet codes for the same amino acid in almost all organisms.","Transcription and translation also work in a similar way.","The bacterium makes the same sequence of amino acids as a human cell."],"This only works if the gene has no introns."],
+  promoter:["What a promoter does",["A promoter is a base sequence at the start of a gene.","RNA polymerase binds to it.","The gene is transcribed, so mRNA is made.","The mRNA is translated to make the protein."],"Take away the first step and follow what happens to the others."],
+  invivo:["Two ways to copy a gene",["<b>In vitro:</b> outside living cells. PCR copies the DNA in a tube.","<b>In vivo:</b> inside living cells. Bacteria copy the plasmid as they grow and divide."],"Both amplify the DNA, which means they make many copies of it.",true],
+  recomb:["From fragment to transformed cell",["The same restriction endonuclease cuts the plasmid and the fragment, leaving complementary sticky ends.","Ligase joins the fragment to the plasmid.","The plasmid is put into bacteria, and some take it up.","A marker gene shows which cells have taken it up."],"Name each enzyme and say what it does."],
+  probe:["What a DNA probe is",["A probe is a short single strand of DNA.","Its bases are complementary to part of the allele being looked for.","It binds to that allele by complementary base pairing.","Its label shows where it has bound."],"The label may be radioactive or fluorescent. A primer also binds to DNA, but its job is to start copying."],
+  single:["Why the DNA is heated first",["In double-stranded DNA, the bases are already paired.","Heating breaks the hydrogen bonds, so the strands separate.","The bases are exposed.","The probe can pair with the complementary bases."],"If the DNA is still double-stranded, there are no free bases for the probe to pair with."],
+  screen:["Reading the results of screening",["The labelled probe is added to single-stranded DNA.","It binds only to the allele it is complementary to.","Any probe that has not bound is washed away.","If the label can be seen, the person has that allele."],"Each person has two alleles of the gene, so the probe may bind to both, to one, or to neither. It shows nothing directly about a different allele."],
+  long:["How long a probe should be",["A very short base sequence occurs in many places in the DNA.","A very short probe binds in all of those places.","A longer sequence is much less likely to occur anywhere else.","A longer probe binds only to the allele being looked for."],"A useful probe is specific to one allele."],
+  uses:["Using the results of screening",["<b>Genetic counselling:</b> a genetic counsellor explains the results and the probability of a child inheriting a condition.","<b>Personalised medicine:</b> a doctor chooses a treatment that suits the patient's alleles."],"Screening shows which alleles a person has. These are two ways of using that information.",true]
+};
+const IDEAS={
+  gt:{c1:"tube",c2:"tube",c3:"heat",c4:"heat",c5:"primer",c6:"primer",c7:"extend",c8:"extend",c9:"double",c10:"double",m1:"primer",m2:"extend",m3:"primer",m4:"primer",m5:"double",a1:"cycle",a2:"double"},
+  ge:{g1:"charge",g2:"charge",g3:"length",g4:"length",g5:"vntr",g6:"vntr",g7:"family",g8:"family",g9:"crime",g10:"sample",h1:"charge",h2:"many",h3:"crime",h4:"variety",w1:"length",w2:"family"},
+  rc:{r1:"cdna",r1b:"cdna",r2:"cdna",r3:"sticky",r4:"sticky",r5:"sticky",r6:"ligase",r7:"ligase",r8:"marker",r9:"marker",r10:"universal",s1:"sticky",s2:"cdna",s3:"promoter",s4:"invivo",x1:"recomb",x2:"cdna"},
+  pq:{p1:"probe",p2:"probe",p3:"single",p4:"single",p5:"screen",p6:"screen",p7:"probe",p8:"long",p9:"uses",q1:"single",q2:"screen",q3:"screen",q4:"uses",y1:"probe",y2:"screen"}
+};
+/* Show answer for the tasks done in the model: what to press. */
+const HOWTO={
+  gt:{c1:"Put in the DNA fragment, primers, DNA nucleotides, and DNA polymerase. Then press Start PCR.",
+    c3:"Press Heat to 95 °C.",
+    c5:"After heating to 95 °C, press Reduce to 55 °C.",
+    c7:"After 95 °C and 55 °C, press Increase to 72 °C.",
+    m1:"Press Start again. Put in the DNA fragment, DNA nucleotides, and DNA polymerase, but no primers. Press Start PCR, then work through 95 °C, 55 °C, and 72 °C.",
+    m2:"Press Start again. Put in the DNA fragment, primers, and DNA polymerase, but no DNA nucleotides. Press Start PCR, then work through 95 °C, 55 °C, and 72 °C."},
+  ge:{g1:"Choose Negative electrode for the wells, then press Switch on the current.",
+    h1:"Press Reset the gel, choose Positive electrode for the wells, then press Switch on the current."},
+  rc:{r1:"In Step 1, choose Reverse transcriptase. Gene machine also works.",
+    r4:"In Step 3, choose Recognition site 1.",
+    r6:"After cutting the plasmid at recognition site 1, press Add ligase.",
+    r8:"In Step 4, press Add bacteria, then Add the antibiotic.",
+    s1:"Press Start again. Choose Reverse transcriptase in Step 1 and Recognition site 2 in Step 3, then press Add ligase.",
+    s2:"Press Start again. Choose Restriction endonuclease in Step 1 and Promoter in Step 2. Then choose Recognition site 1, Add ligase, Add bacteria, and Add the antibiotic.",
+    s3:"Press Start again. Choose Reverse transcriptase in Step 1 and leave out the promoter. Then choose Recognition site 1, Add ligase, Add bacteria, and Add the antibiotic."},
+  pq:{p1:"Choose GGACACCTC, then press Add a label.",
+    p3:"Press Heat the DNA, then Add the probe.",
+    p5:"Press Wash, then see which people still have the label.",
+    q1:"Press Start again. Choose GGACACCTC, then press Add the probe without heating the DNA.",
+    q2:"Press Start again. Choose GGACTCCTC, then press Add a label, Heat the DNA, Add the probe, and Wash."}
+};
+function TaskPanel(px,TASKS,root,onShow){
+  const TEACH=TEACHING, IDEA=IDEAS[px], HOW=HOWTO[px];
+  const T={area:"core",ti:{core:0,more:0,apply:0},done:{},hint:{},teach:{},ans:{},at:{},pick:{},wrong:{}};
+  const $=id=>document.getElementById(id), esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const AREAS=[["core","Core"],["more","Investigate further"],["apply","Apply"]];
+  const list=()=>TASKS[T.area], current=()=>list()[Math.min(T.ti[T.area],list().length-1)];
+  function draw(focusId){
+    $(px+"-areas").innerHTML='<span class="gt-lab">Tasks</span>'+AREAS.map(([k,n])=>`<button type="button" class="act" data-area="${k}" aria-pressed="${k===T.area}">${n}</button>`).join("");
+    const L=list(), i=Math.min(T.ti[T.area],L.length-1), t=L[i]; T.ti[T.area]=i;
+    let h=`<h3 class="stepnum">Task ${i+1} of ${L.length}</h3>`;
+    if(t.type==="write"){
+      h+=`<p><label for="${px}-w"><b>${esc(t.q)}</b> (${t.marks} marks)</label></p><textarea id="${px}-w" aria-describedby="${px}-wn"></textarea><p class="gt-note" id="${px}-wn">Write your answer here or on paper. It is not saved or marked: compare it with the marking points yourself.</p>`
+        +`<details><summary>Compare with the marking points</summary><ol>${t.points.map(p=>"<li>"+esc(p)+"</li>").join("")}</ol><p><b>An answer that gains full marks:</b> ${esc(t.model)}</p></details>`;
+    } else {
+      if(t.type==="mcq") h+=`<fieldset><legend>${esc(t.q)}</legend>${optOrder(px+t.id,t.opts.length).map(j=>`<label><input type="radio" name="${px}-o" value="${j}"${T.pick[t.id]===j?" checked":""}${T.done[t.id]?" disabled":""}><span>${esc(t.opts[j].t)}</span></label>`).join("")}</fieldset>`;
+      else h+=`<p><b>${esc(t.q)}</b></p><p class="gt-note">Do it in the model, then press Check.</p>`;
+      if(T.done[t.id]) h+=`<p class="gt-fb ok" id="${px}-fb" tabindex="-1"><b>Correct.</b> ${esc(t.ok)}</p>`;
+      else if(T.wrong[t.id]) h+=`<p class="gt-fb no" id="${px}-fb" tabindex="-1"><b>Not quite.</b> ${esc(T.wrong[t.id])}</p>`;
+      h+=`<div class="rt-row">${T.done[t.id]?"":`<button type="button" class="act go" id="${px}-check">Check</button><button type="button" class="act" id="${px}-hintb" aria-expanded="${!!T.hint[t.id]}" aria-controls="${px}-hint">Hint</button>`}${rtButton(px,T.teach[t.id])}${T.done[t.id]?"":ansButton(px,T.at,T.ans[t.id],t.id)}</div>`;
+      if(!T.done[t.id]) h+=`<p class="gt-fb" id="${px}-hint" tabindex="-1"${T.hint[t.id]?"":" hidden"}><b>Hint:</b> ${esc(t.hint)}</p>`;
+    }
+    if(t.type==="write") h+=`<div class="rt-row">${rtButton(px,T.teach[t.id])}</div>`;
+    h+=rtBox(px,TEACH[IDEA[t.id]],T.teach[t.id]);
+    if(t.type!=="write"&&!T.done[t.id]) h+=ansBox(px,`<p><b>${esc(t.type==="mcq"?t.opts.find(o=>o.ok).t:HOW[t.id])}</b></p><p>${esc(t.ok)}</p>`,T.ans[t.id]);
+    h+=`<div class="gt-row">${i>0?`<button type="button" class="act" id="${px}-prev">← Previous task</button>`:""}${i<L.length-1?`<button type="button" class="act${T.done[t.id]?" go":""}" id="${px}-next">Next task →</button>`:""}</div>`;
+    $(px+"-task").innerHTML=h; ansWait(px,T.at,t.id,()=>current().id);
+    const now=$(px+"-now"), show=t.type==="make"&&!T.done[t.id]; now.hidden=!show; now.textContent=show?"Task: "+t.q:"";
+    if(focusId){ const f=$(focusId); if(f) f.focus(); }
+  }
+  function check(){
+    const t=current(); let r;
+    if(t.type==="mcq"){ const c=root.querySelector(`input[name="${px}-o"]:checked`); if(!c){ T.wrong[t.id]="Choose an answer first."; return draw(px+"-fb"); }
+      T.pick[t.id]=+c.value; const o=t.opts[+c.value]; r=o.ok?true:o.fb; }
+    else r=t.check();
+    if(r===true){ T.done[t.id]=true; delete T.wrong[t.id]; } else T.wrong[t.id]=r;
+    draw(px+"-fb");
+  }
+  root.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b||b.disabled) return;
+    if(b.dataset.area){ T.area=b.dataset.area; if(onShow) onShow(current()); draw(); root.querySelector(`[data-area="${T.area}"]`).focus(); return; }
+    if(b.id===px+"-check") return check();
+    if(b.id===px+"-hintb"){ const id=current().id; if(T.at[id]===undefined) T.at[id]=Date.now(); ansWait(px,T.at,id,()=>current().id); return rtToggle(T.hint,id,px+"-hintb",px+"-hint"); }
+    if(b.id===px+"-ansb"||b.id===px+"-ansx") return rtToggle(T.ans,current().id,px+"-ansb",px+"-ans");
+    if(b.id===px+"-teachb"||b.id===px+"-teachx") return rtToggle(T.teach,current().id,px+"-teachb",px+"-teach");
+    if(b.id===px+"-next"||b.id===px+"-prev"){ T.ti[T.area]+=b.id===px+"-next"?1:-1; if(onShow) onShow(current()); draw(); const h=$(px+"-task"); h.setAttribute("tabindex","-1"); h.focus(); return; }
+  });
+  return {draw,current};
+}
+const K=t=>({t,ok:true}), X=(t,fb)=>({t,fb});
+
+/* Sequences to be compared sit one above the other, lined up base for base, each named on its left (Marco, 22 December 2026).
+   marks: the columns to outline in white. A space in a sequence leaves that column empty.
+   In seqGrid a row is [name, html, class]; the class "apart" or "far" moves the row away from the one above it. */
+const COMPLEMENT={A:"T",T:"A",C:"G",G:"C"};
+const notPaired=(a,b)=>[...a].map((x,i)=>b[i]&&b[i]!==" "&&COMPLEMENT[x]!==b[i]?i:-1).filter(i=>i>=0);
+const seqRow=(seq,marks)=>`<span class="pq-row">${[...seq].map((b,i)=>b===" "?'<span class="pc-b none"></span>':`<span class="pc-b ${b}${marks&&marks.includes(i)?" diff":""}">${b}</span>`).join("")}</span>`;
+const seqGrid=rows=>`<div class="sq">${rows.map(r=>typeof r==="string"?`<p class="sq-t">${r}</p>`:`<b class="${r[2]||""}">${r[0]}</b><span class="sq-s ${r[2]||""}">${r[1]}</span>`).join("")}</div>`;
+
+const PCR=(function(){
+  const S2="ACTCCTGAGGAG", COMP={A:"T",T:"A",C:"G",G:"C"};        // strand 2 as written; strand 1 is complementary to it
+  const S1=[...S2].map(b=>COMP[b]).join(""), LEN=S2.length, PRIMER=4, NEW=LEN-PRIMER;
+  const ITEMS=[
+    {k:"dna",name:"DNA fragment",need:true},
+    {k:"primers",name:"Primers",need:true},
+    {k:"nucs",name:"DNA nucleotides",need:true},
+    {k:"pol",name:"DNA polymerase",need:true},
+    {k:"rnapol",name:"RNA polymerase",why:"RNA polymerase joins RNA nucleotides to make mRNA in transcription. PCR makes DNA."},
+    {k:"rt",name:"Reverse transcriptase",why:"Reverse transcriptase makes cDNA from mRNA. Here the tube already holds DNA to copy."},
+    {k:"re",name:"Restriction endonuclease",why:"A restriction endonuclease cuts DNA at a specific base sequence. PCR copies DNA; it does not cut it."},
+    {k:"ligase",name:"Ligase",why:"Ligase joins DNA fragments together, for example a gene and a plasmid. It is not used in PCR."}
+  ];
+  const P={tube:new Set(),started:false,stage:0,temp:20,ext:0,cycles:0,msg:"",seen:{},run:null};
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const has=k=>P.tube.has(k);
+  const still=()=>window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- drawing ---- */
+  const cell=(b,cls)=>b?`<span class="pc-b ${b}${cls?" "+cls:""}">${b}</span>`:'<span class="pc-b none"></span>';
+  const line=(name,cells)=>`<div class="pc-line"><span class="pc-name">${name}</span><span class="pc-cells">${cells}</span></div>`;
+  const bonds=on=>`<div class="pc-line" aria-hidden="true"><span class="pc-name"></span><span class="pc-bonds">${[...Array(LEN)].map((_,i)=>`<span>${on(i)?"┆":""}</span>`).join("")}</span></div>`;
+  function dnaHTML(){
+    const s1=line("Original strand",[...S1].map(b=>cell(b)).join("")), s2=line("Original strand",[...S2].map(b=>cell(b)).join(""));
+    if(P.stage===0) return s1+bonds(()=>true)+s2;
+    // new strand on strand 1 grows left to right from its primer; on strand 2 right to left
+    const k=P.ext, fresh=i=>P.stage===3&&k>0;
+    const n1=[...S2].map((b,i)=>P.stage>=2&&i<PRIMER?cell(b,"primer"+(P.stage===2?" in":"")):P.stage===3&&i<PRIMER+k?cell(b,"new"+(i===PRIMER+k-1&&k<NEW?" in":"")):P.stage===3&&k<NEW&&i===PRIMER+k&&has("pol")?'<span class="pc-b pol" title="DNA polymerase">→</span>':cell("")).join("");
+    const n2=[...S1].map((b,i)=>P.stage>=2&&i>=LEN-PRIMER?cell(b,"primer"+(P.stage===2?" in":"")):P.stage===3&&i>=LEN-PRIMER-k?cell(b,"new"+(i===LEN-PRIMER-k&&k<NEW?" in":"")):P.stage===3&&k<NEW&&i===LEN-PRIMER-k-1&&has("pol")?'<span class="pc-b pol" title="DNA polymerase">←</span>':cell("")).join("");
+    const b1=i=>P.stage>=2&&(i<PRIMER||(P.stage===3&&i<PRIMER+k)), b2=i=>P.stage>=2&&(i>=LEN-PRIMER||(P.stage===3&&i>=LEN-PRIMER-k));
+    const lab=P.stage>=2?(P.stage===3&&k>0?"Primer and new strand":"Primer"):"";
+    let h=s1+bonds(b1)+line(lab,n1)+`<div class="pc-gap">${P.stage===1?"The two strands have separated.":""}</div>`+line(lab,n2)+bonds(b2)+s2;
+    if(P.stage===2) h+=`<p class="pc-wrong">A primer with a different base sequence meets the strand but does not stay bound: <span class="pc-cells" aria-label="primer G T C A">${[..."GTCA"].map(b=>cell(b,"primer")).join("")}</span></p>`;
+    return h;
+  }
+  function describe(){                                        // the same picture in words, for screen readers
+    if(P.stage===0) return "One double-stranded DNA fragment. The two strands are held together by hydrogen bonds between complementary bases.";
+    if(P.stage===1) return "The two strands are separate.";
+    if(P.stage===2) return "A primer is bound to one end of each strand, by hydrogen bonds between complementary bases.";
+    return P.ext<NEW?`A new strand is growing from each primer: ${P.ext} of ${NEW} nucleotides joined.`:"Two double-stranded DNA fragments. Each has one original strand and one new strand.";
+  }
+  function draw(){
+    $("pc-shelf").innerHTML=ITEMS.map(t=>`<button type="button" class="act" data-item="${t.k}" aria-pressed="${has(t.k)}"${P.started?" disabled":""}>${has(t.k)?'<span aria-hidden="true">✓ </span>':""}${t.name}</button>`).join("");
+    $("pc-start").disabled=P.started;
+    document.querySelectorAll("#pc-temps button").forEach(b=>{ b.disabled=!P.started||P.cycles>0||!!P.run; b.setAttribute("aria-pressed",P.started&&+b.dataset.temp===P.temp); });
+    $("pc-temp").textContent=P.temp+" °C";
+    $("pc-count").textContent=P.cycles?`After ${P.cycles} ${P.cycles===1?"cycle":"cycles"}: ${amount(P.cycles).toLocaleString("en-GB")} DNA molecules`:"";
+    $("pc-dna").innerHTML=dnaHTML()+`<p class="sr-only">${describe()}</p>`;
+    $("pc-result").innerHTML='<p class="stepnum">Result</p>'+(P.msg||"<p>Choose what goes in the tube, then press Start PCR.</p>");
+    $("pc-cycles").hidden=P.cycles===0;
+    if(P.cycles>0) drawGraph();
+  }
+  const say=(...ps)=>{ P.msg=ps.map(x=>"<p>"+x+"</p>").join(""); };
+
+  /* ---- the model ---- */
+  function start(){
+    const extra=ITEMS.filter(t=>!t.need&&has(t.k));
+    if(extra.length){ say(...extra.map(t=>`<b>${t.name} is not needed.</b> ${t.why}`),"Take it out, then press Start PCR."); return draw(); }
+    if(!P.tube.size){ say("The tube is empty. Choose what PCR needs."); return draw(); }
+    P.started=true; P.temp=20;
+    say(has("dna")?"The tube is ready. Now change the temperature.":"The tube is ready, but there is no DNA fragment in it, so there is nothing to copy.");
+    draw();
+  }
+  function setTemp(t){
+    if(!P.started||P.run) return;
+    P.temp=t;
+    if(!has("dna")){ say("There is no DNA fragment in the tube, so there is nothing to copy. Start again and add it."); return draw(); }
+    if(t===95){
+      if(P.stage===0||P.stage===1){ P.stage=1; say("<b>95 °C.</b> The hydrogen bonds between the complementary bases break, so the two strands separate.","The bonds that join the nucleotides within each strand do not break."); }
+      else say("<b>95 °C.</b> The primers come away from the strands again, because the hydrogen bonds break."), P.stage=1;
+    } else if(t===55){
+      if(P.stage===0) say("<b>55 °C.</b> Nothing changes. The two strands are still held together by hydrogen bonds, so primers cannot bind. Separate the strands first.");
+      else if(!has("primers")){ P.seen.noPrimers=true; say("<b>55 °C.</b> There are no primers in the tube, so nothing binds to the separated strands."); }
+      else { P.stage=2; say("<b>55 °C.</b> Reducing the temperature lets primers bind to the strands. Each primer binds where its base sequence is complementary to the base sequence of the strand.","The two primers are different, because the two strands have different base sequences."); }
+    } else {
+      if(P.stage===0) say("<b>72 °C.</b> Nothing changes. The strands have not been separated, so there is no single strand to copy.");
+      else if(P.stage===1){ if(!has("primers")){ P.seen.noPrimers=true; say("<b>72 °C.</b> No new strand is made. DNA polymerase can only add nucleotides to the end of a primer, and there are no primers."); } else say("<b>72 °C.</b> No new strand is made. The primers have not bound yet: reduce the temperature first."); }
+      else if(!has("nucs")){ P.seen.noNucs=true; say("<b>72 °C.</b> No new strand is made. There are no DNA nucleotides in the tube for DNA polymerase to join."); }
+      else if(!has("pol")){ P.seen.noPol=true; say("<b>72 °C.</b> No new strand is made. DNA nucleotides can pair with complementary bases, but with no DNA polymerase nothing joins them together."); }
+      else return extend();
+    }
+    draw();
+  }
+  function extend(){
+    P.stage=3; P.ext=0;
+    say("<b>72 °C.</b> DNA polymerase joins DNA nucleotides together, one at a time, starting at each primer. It forms phosphodiester bonds between the nucleotides.","Each nucleotide pairs with the complementary base on the original strand.");
+    const done=()=>{ P.ext=NEW; P.run=null; P.cycles=1;
+      say("<b>One cycle is complete.</b> There are now two DNA fragments. Each has one original strand and one new strand.","Repeat the three temperature changes and every fragment is copied again."); draw(); };
+    if(still()) return done();
+    draw();
+    P.run=setInterval(()=>{ P.ext++; if(P.ext>=NEW){ clearInterval(P.run); done(); } else draw(); },420);
+  }
+  function reset(){ if(P.run) clearInterval(P.run); Object.assign(P,{tube:new Set(),started:false,stage:0,temp:20,ext:0,cycles:0,msg:"",run:null}); draw(); }
+
+  /* ---- many cycles: the number doubles until nucleotides or primers run out ---- */
+  const SUPPLY=1.6*Math.pow(2,25);
+  function amount(c){ let n=1; for(let i=0;i<c;i++) n+=Math.min(n,Math.max(0,SUPPLY-n)); return Math.round(n); }
+  function drawGraph(){
+    const W=520,H=250,L=64,R=12,T=14,B=44, max=amount(30), x=c=>L+(W-L-R)*c/30, y=n=>H-B-(H-B-T)*n/max;
+    let h=`<title id="pc-graph-t">Graph of the number of DNA molecules against the number of cycles, up to cycle ${P.cycles}</title>`
+      +`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#8fa8b8"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#8fa8b8"/>`;
+    for(let c=0;c<=30;c+=5) h+=`<text x="${x(c)}" y="${H-B+16}" fill="#dbe8f2" font-size="12" text-anchor="middle">${c}</text>`;
+    h+=`<text x="${(L+W-R)/2}" y="${H-6}" fill="#dbe8f2" font-size="13" text-anchor="middle">Number of cycles</text>`
+      +`<text transform="translate(16 ${(T+H-B)/2}) rotate(-90)" fill="#dbe8f2" font-size="13" text-anchor="middle">DNA molecules / millions</text>`
+      +`<text x="${L-6}" y="${H-B+4}" fill="#dbe8f2" font-size="12" text-anchor="end">0</text>`;
+    for(const m of [10,20,30,40,50]) h+=`<line x1="${L-4}" y1="${y(m*1e6)}" x2="${L}" y2="${y(m*1e6)}" stroke="#8fa8b8"/><text x="${L-7}" y="${y(m*1e6)+4}" fill="#dbe8f2" font-size="12" text-anchor="end">${m}</text>`;
+    const pts=[]; for(let c=0;c<=P.cycles;c++) pts.push(x(c).toFixed(1)+","+y(amount(c)).toFixed(1));
+    h+=`<polyline points="${pts.join(" ")}" fill="none" stroke="#e0a021" stroke-width="3" stroke-linejoin="round"/>`
+      +`<circle cx="${x(P.cycles)}" cy="${y(amount(P.cycles))}" r="5" fill="#e0a021"/>`;
+    $("pc-graph").innerHTML=h;
+    const rows=[]; for(let c=0;c<=P.cycles;c+=(P.cycles>10?5:1)) rows.push(c); if(rows[rows.length-1]!==P.cycles) rows.push(P.cycles);
+    $("pc-tablewrap").innerHTML=`<table class="pc-table"><thead><tr><th scope="col">Number of cycles</th><th scope="col">Number of DNA molecules</th></tr></thead><tbody>${rows.map(c=>`<tr><td>${c}</td><td>${amount(c).toLocaleString("en-GB")}</td></tr>`).join("")}</tbody></table>`;
+  }
+  function more(all){
+    P.cycles=all?30:Math.min(30,P.cycles+1); P.seen.cycles=Math.max(P.seen.cycles||0,P.cycles);
+    const n=amount(P.cycles), prev=amount(P.cycles-1);
+    say(n===prev?`<b>After ${P.cycles} cycles the number has stopped rising.</b> The nucleotides or primers have been used up, so no more new strands can be made.`
+      :n<2*prev?`<b>After ${P.cycles} cycles the rise is slowing.</b> Nucleotides or primers are running out.`
+      :`<b>After ${P.cycles} cycles: ${n.toLocaleString("en-GB")} DNA molecules.</b> Every cycle copies every fragment, so the number doubles each cycle. This is an exponential increase.`);
+    draw();
+  }
+
+  /* ---- tasks ---- */
+  const exact=()=>ITEMS.every(t=>has(t.k)===!!t.need);
+  const TASKS={core:[
+    {id:"c1",type:"make",q:"Put everything PCR needs in the tube, and nothing else. Then press Start PCR.",
+     hint:"PCR makes new DNA strands. Think about what is copied, what the new strands are built from, where copying starts, and which enzyme does the joining.",
+     check:()=>!P.started?"Press Start PCR once the tube is ready.":exact()?true:"Something PCR needs is missing from the tube. Empty the tube and try again.",
+     ok:"PCR needs the DNA fragment, primers, DNA nucleotides and DNA polymerase. In an exam answer, name all of them."},
+    {id:"c2",type:"mcq",q:"Which enzyme joins the nucleotides together in PCR?",
+     hint:"The new strands are made of DNA. Give the full name of the enzyme.",
+     opts:[K("DNA polymerase"),X("RNA polymerase","RNA polymerase joins RNA nucleotides in transcription. The new strands here are DNA."),X("Polymerase","Not enough on its own. Name it in full, because RNA polymerase is a different enzyme."),X("Reverse transcriptase","Reverse transcriptase makes cDNA from mRNA. It is not what copies DNA in PCR.")],
+     ok:"Name DNA polymerase: the other enzymes have different roles."},
+    {id:"c3",type:"make",q:"Separate the two strands of the DNA fragment.",
+     hint:"The strands are held together by hydrogen bonds. Which temperature change breaks them?",
+     check:()=>P.stage>=1?true:"The strands are still joined. Start PCR, then choose a temperature.",
+     ok:"Heating to 95 °C breaks the hydrogen bonds between the complementary bases, so the strands separate."},
+    {id:"c4",type:"mcq",q:"What does heating to 95 °C do?",
+     hint:"Think about which bonds hold the two strands together.",
+     opts:[K("It breaks the hydrogen bonds between the two strands, so the strands separate."),X("It hydrolyses the hydrogen bonds between the two strands.","Hydrogen bonds are broken by heating here. Hydrolysis breaks bonds using water, such as phosphodiester bonds."),X("It breaks the phosphodiester bonds, so the strands separate.","Phosphodiester bonds join the nucleotides within one strand. They stay intact."),X("It denatures the DNA polymerase so that the primers can bind.","The DNA polymerase used in PCR is not denatured at this temperature, and primers bind when the temperature is reduced.")],
+     ok:"This is the point most often credited by examiners: heat (90 to 95 °C) breaks hydrogen bonds and separates the strands."},
+    {id:"c5",type:"make",q:"Let the primers bind to the strands.",
+     hint:"Primers bind by hydrogen bonds, and hydrogen bonds break at 95 °C.",
+     check:()=>P.stage>=2?true:"No primers are bound yet.",
+     ok:"The temperature is reduced so that primers can bind to the strands."},
+    {id:"c6",type:"mcq",q:"Why does each primer bind at one particular place on a strand?",
+     hint:"Look at the bases of the primer and the bases of the strand it is bound to.",
+     opts:[K("Its base sequence is complementary to the base sequence of the strand at that place."),X("Its base sequence is the same as the base sequence of the strand at that place.","Identical bases do not pair. A pairs with T, and C pairs with G."),X("It is complementary to the active site of DNA polymerase.","A primer binds to DNA by complementary base pairing, not to the enzyme's active site."),X("That is the only place on the strand that is cool enough.","The whole tube is at one temperature. The base sequence decides where a primer binds.")],
+     ok:"Say “complementary base sequence” so it is clear what is complementary."},
+    {id:"c7",type:"make",q:"Make the new strands, to complete one cycle.",
+     hint:"DNA polymerase works best at a higher temperature than the one at which primers bind.",
+     check:()=>P.cycles>=1?true:"The new strands are not complete yet.",
+     ok:"The temperature is increased to 72 °C and DNA polymerase joins nucleotides together to make the new strands."},
+    {id:"c8",type:"mcq",q:"What does DNA polymerase do in PCR?",
+     hint:"It works on nucleotides, and it makes the bonds within the new strand.",
+     opts:[K("It joins DNA nucleotides together, forming phosphodiester bonds."),X("It joins the bases together, forming phosphodiester bonds.","It joins nucleotides, not bases. Phosphodiester bonds are between nucleotides."),X("It forms the hydrogen bonds between complementary bases.","Hydrogen bonds form between complementary bases without the enzyme. DNA polymerase forms phosphodiester bonds."),X("It breaks the hydrogen bonds so that the strands separate.","Heating separates the strands in PCR.")],
+     ok:"DNA polymerase joins nucleotides and forms phosphodiester bonds; it does not form the hydrogen bonds between bases."},
+    {id:"c9",type:"mcq",q:"PCR starts with one DNA fragment. How many are there after 5 cycles?",
+     hint:"The number doubles every cycle: 1, 2, 4, …",
+     opts:[K("32"),X("10","That is 2 × 5. The number doubles each cycle, so it is 2 multiplied by itself 5 times."),X("25","That is 5². The number is 2⁵."),X("16","That is the number after 4 cycles.")],
+     ok:"After n cycles there are 2ⁿ fragments for each one at the start. 2⁵ = 32."},
+    {id:"c10",type:"mcq",q:"After many cycles the number of DNA molecules stops rising. Which is the best explanation?",
+     hint:"Run 30 cycles and read the result. What is every new strand built from?",
+     opts:[K("The nucleotides or primers have been used up, so no more new strands can be made."),X("The DNA polymerase has been used up.","An enzyme is not used up by the reaction it catalyses."),X("There are too many DNA fragments to fit in the tube.","The number of fragments is not what limits the reaction."),X("DNA polymerase reaches a stop codon.","Stop codons end translation. They have no effect on DNA polymerase.")],
+     ok:"The mark scheme credits: plateaus as no more nucleotides or primers. It also accepts that the enzyme eventually denatures."}
+  ],more:[
+    {id:"m1",type:"make",q:"Run PCR with no primers in the tube, as far as 72 °C. Find out what fails.",
+     hint:"Empty the tube, leave out the primers, start PCR and work through the temperatures.",
+     check:()=>P.seen.noPrimers?true:"Leave the primers out, start PCR, then change the temperature to 95 °C, 55 °C and 72 °C.",
+     ok:"With no primers, DNA polymerase has nowhere to start: it can only add nucleotides to the end of a primer."},
+    {id:"m2",type:"make",q:"Run PCR with no DNA nucleotides in the tube. Find out what fails.",
+     hint:"Empty the tube, leave out the DNA nucleotides, start PCR and work through the temperatures.",
+     check:()=>P.seen.noNucs?true:"Leave the DNA nucleotides out, start PCR, then work through 95 °C, 55 °C and 72 °C.",
+     ok:"The strands separate and the primers bind, but no new strand can be made. Free DNA nucleotides are needed to build the new strands."},
+    {id:"m3",type:"mcq",q:"Why are two different primers needed?",
+     hint:"Compare the base sequences at the two places where primers bind.",
+     opts:[K("The two strands have different base sequences where the primers bind, so each needs a primer with a complementary base sequence."),X("One primer starts the reaction and the other stops it.","Both primers are starting points. Each one starts a new strand."),X("One primer binds to DNA and the other binds to DNA polymerase.","Both primers bind to DNA, one to each strand."),X("A spare is needed in case one primer is denatured by heating.","Primers are not denatured. They simply come away from the strands at 95 °C and bind again when the temperature is reduced.")],
+     ok:"The primers also mark out the two ends of the fragment that is copied."},
+    {id:"m4",type:"mcq",q:"Why is the temperature reduced after the strands have separated?",
+     hint:"What has to bind to the strands before a new strand can be made, and by which bonds?",
+     opts:[K("So that primers can bind to the strands, by hydrogen bonds between complementary bases."),X("So that the DNA polymerase is not denatured.","The DNA polymerase used in PCR is not denatured at 95 °C."),X("So that the phosphodiester bonds can break.","Phosphodiester bonds are not broken in PCR."),X("So that the nucleotides are hydrolysed.","Nucleotides are joined together in PCR, not hydrolysed.")],
+     ok:"Leaving out one of the temperature changes was a common reason for losing marks."},
+    {id:"m5",type:"mcq",q:"Early on, a graph of the number of DNA molecules against the number of cycles curves upwards more and more steeply. Why?",
+     hint:"Explain it; do not just describe the shape. What happens to every fragment in every cycle?",
+     opts:[K("The number of DNA molecules doubles in each cycle, so the increase is exponential."),X("One more DNA molecule is made in each cycle.","That would give a straight line. Every fragment is copied in every cycle."),X("The graph rises slowly, then quickly, then levels off.","That describes the shape. The question asks for an explanation."),X("DNA polymerase works faster in each cycle.","The enzyme does not speed up. There are more fragments to copy each time.")],
+     ok:"Explain why the number increases rather than only describing the curve."}
+  ],apply:[
+    {id:"a1",type:"write",marks:4,q:"Describe and explain how the polymerase chain reaction (PCR) is used to amplify a DNA fragment.",
+     points:["The tube contains the DNA fragment, DNA polymerase, DNA nucleotides and primers.","Heat to 95 °C to break the hydrogen bonds and separate the strands. (90 to 95 °C is accepted.)","Reduce the temperature so that primers bind to the strands. (40 to 65 °C is accepted.)","Increase the temperature so that DNA polymerase joins nucleotides, and repeat the cycle. (70 to 75 °C is accepted.)"],
+     model:"The DNA fragment is mixed with primers, DNA nucleotides and DNA polymerase. The mixture is heated to 95 °C, which breaks the hydrogen bonds between the two strands so that they separate. The temperature is reduced to 55 °C so that primers bind to the strands. The temperature is then increased to 72 °C and DNA polymerase joins nucleotides together to form new strands. The cycle is repeated many times."},
+    {id:"a2",type:"write",marks:2,q:"In PCR, the number of DNA molecules rises more and more steeply, then levels off. Explain this pattern.",
+     points:["The number of DNA molecules doubles each cycle, giving an exponential increase.","It levels off because there are no more nucleotides or primers. (Also accepted: the enzyme eventually denatures.) Not: DNA polymerase is used up."],
+     model:"Every DNA molecule is copied in each cycle, so the number doubles each cycle and the increase is exponential. The number levels off when the nucleotides or primers have been used up, so no more new strands can be made."}
+  ]};
+  function init(){
+    const root=$("gt");
+    root.addEventListener("click",e=>{
+      const b=e.target.closest("button"); if(!b||b.disabled) return;
+      if(b.dataset.item){ const k=b.dataset.item; has(k)?P.tube.delete(k):P.tube.add(k); draw(); root.querySelector(`[data-item="${k}"]`).focus(); return; }
+      if(b.dataset.temp){ const t=+b.dataset.temp; setTemp(t); const again=root.querySelector(`[data-temp="${t}"]`); if(again&&!again.disabled) again.focus(); return; }
+      if(b.id==="pc-start"){ start(); (P.started?root.querySelector('[data-temp="95"]'):$("pc-start")).focus(); return; }
+      if(b.id==="pc-reset"){ reset(); root.querySelector("[data-item]").focus(); return; }
+      if(b.id==="pc-one"||b.id==="pc-all") return more(b.id==="pc-all");
+    });
+    draw(); TaskPanel("gt",TASKS,root).draw();
+  }
+  return {init,P,amount};
+})();
+/* Gel electrophoresis and genetic fingerprinting (AQA 3.8.4.3). The fragments are VNTRs copied by PCR, as the
+   specification describes. Every band is real text in the table below the gel. Lengths and people are invented. */
+const GEL=(function(){
+  const LADDER=[800,600,500,400,300,200,100];
+  const one=n=>40+20*n;                                    // a fragment: 20 base pairs each side plus 20 per repeat
+  const PEOPLE=[["Person A",3,6],["Person B",4,8],["Person C",5,5]];
+  const GELS={
+    one:{name:"One VNTR, three people",about:"PCR copied one VNTR from three people. Each person has two copies of this VNTR, one inherited from each parent.",
+      lanes:PEOPLE.map(([n,a,b])=>({name:n.split(" "),bands:[...new Set([one(a),one(b)])]}))},
+    family:{name:"A family",about:"PCR copied several VNTRs from a mother, her child, and two men. One of the men could be the child's father.",
+      lanes:[{name:["Mother"],bands:[120,200,260,340,450,600]},{name:["Child"],bands:[120,260,300,450,520,700]},{name:["Man 1"],bands:[150,300,340,520,600,780]},{name:["Man 2"],bands:[180,300,400,520,700,760]}]},
+    crime:{name:"A crime scene",about:"PCR copied several VNTRs from DNA found at a crime scene and from three suspects.",
+      lanes:[{name:["Crime","scene"],bands:[140,220,310,430,560,720]},{name:["Suspect","1"],bands:[140,250,310,480,600,760]},{name:["Suspect","2"],bands:[160,220,350,430,590,700]},{name:["Suspect","3"],bands:[140,220,310,430,560,720]}]},
+    pops:{name:"Two populations",about:"PCR copied several VNTRs from three animals in each of two populations of the same species, A and B.",
+      lanes:[{name:["A1"],bands:[150,300,450,600]},{name:["A2"],bands:[150,300,450,600]},{name:["A3"],bands:[150,300,480,600]},{name:["B1"],bands:[130,260,400,700]},{name:["B2"],bands:[180,330,520,640]},{name:["B3"],bands:[110,240,460,760]}]}
+  };
+  const G={gel:"one",end:null,p:0,lost:false,ran:false,run:null,msg:"",seen:{}};
+  const $=id=>document.getElementById(id);
+  const still=()=>window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const say=(...ps)=>{ G.msg=ps.map(x=>"<p>"+x+"</p>").join(""); };
+  const W0=38, LW=44, TOP=58, BOT=300, H=336, WELL=44;
+  const yOf=len=>TOP+(Math.log(900)-Math.log(len))/(Math.log(900)-Math.log(90))*(BOT-TOP);
+
+  function drawGel(){
+    const g=GELS[G.gel], lanes=[{name:["Ladder"],bands:LADDER,ladder:true},...g.lanes], W=W0+lanes.length*LW+6, top=G.end!=="pos";
+    const svg=$("ge-svg"); svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.style.maxWidth=(W*1.3)+"px";
+    const state=G.lost?"No bands: the DNA moved out of the gel.":G.p>=1?"The bands have separated.":G.p>0?"The fragments are moving.":"The samples are in the wells.";
+    let h=`<title id="ge-svg-t">Gel with a ladder and ${g.lanes.length} samples. ${state}</title>`
+      +`<rect x="${W0-4}" y="${WELL-8}" width="${W-W0}" height="${BOT-WELL+22}" rx="6" fill="#0e1c27" stroke="#24404f"/>`
+      +(G.end?`<text x="${W0}" y="12" fill="#dbe8f2" font-size="12" font-weight="700">${top?"− negative electrode":"+ positive electrode"}</text>`
+      +`<text x="${W0}" y="${H-4}" fill="#dbe8f2" font-size="12" font-weight="700">${top?"+ positive electrode":"− negative electrode"}</text>`:"");
+    lanes.forEach((l,i)=>{
+      const x=W0+i*LW, cx=x+LW/2-3;
+      l.name.forEach((t,k)=>{ h+=`<text x="${cx}" y="${(l.name.length>1?24:30)+k*11}" fill="#dbe8f2" font-size="10" text-anchor="middle">${t}</text>`; });
+      h+=`<rect x="${x+5}" y="${WELL}" width="${LW-16}" height="7" rx="2" fill="none" stroke="#8fa8b8"/>`;
+      l.bands.forEach(len=>{
+        const y=G.lost?WELL-G.p*10:WELL+2+(yOf(len)-WELL-2)*G.p, op=G.lost?Math.max(0,1-G.p*1.2):1;
+        h+=`<rect class="ge-band" x="${x+5}" y="${y.toFixed(1)}" width="${LW-16}" height="4" rx="1.5" fill="${l.ladder?"#8fa8b8":"#dbe8f2"}" opacity="${op.toFixed(2)}"/>`;
+        if(l.ladder&&G.p>=1&&!G.lost) h+=`<text x="${x+2}" y="${(yOf(len)+6).toFixed(1)}" fill="#8fa8b8" font-size="10" text-anchor="end">${len}</text>`;
+      });
+    });
+    svg.innerHTML=h;
+    $("ge-tablewrap").innerHTML=G.p>=1&&!G.lost?`<table class="pc-table"><thead><tr><th scope="col">Lane</th><th scope="col">Lengths of the fragments / base pairs</th></tr></thead><tbody>${lanes.map(l=>`<tr><th scope="row">${l.name.join(" ")}</th><td>${[...l.bands].sort((a,b)=>a-b).join(", ")}</td></tr>`).join("")}</tbody></table>`:"<p>Run the gel to see the lengths.</p>";
+  }
+  function draw(){
+    const g=GELS[G.gel];
+    $("ge-gels").innerHTML=Object.entries(GELS).map(([k,v])=>`<button type="button" class="act" data-gel="${k}" aria-pressed="${k===G.gel}">${v.name}</button>`).join("");
+    $("ge-about").textContent=g.about;
+    const v=$("ge-vntr"); v.hidden=G.gel!=="one";
+    if(G.gel==="one") v.innerHTML='<div class="ge-people">'+PEOPLE.map(([n,a,b])=>[a,b].map((r,k)=>`<div class="ge-copy"><span class="ge-who">${k?'<span class="sr-only">'+n+'</span>':n}</span><span class="ge-frag" aria-hidden="true"><i class="fl"></i>${"<i></i>".repeat(r)}<i class="fl"></i></span><span class="ge-len">${r} repeats · ${one(r)} base pairs</span></div>`).join("")).join("")+'</div><p class="ge-key">Each blue block is one repeat. More repeats give a longer fragment.</p>';
+    document.querySelectorAll("#ge-ends button").forEach(b=>{ b.setAttribute("aria-pressed",b.dataset.end===G.end); b.disabled=!!G.run||G.p>0; });
+    $("ge-run").disabled=!!G.run||G.p>0;
+    drawGel();
+    $("ge-result").innerHTML='<p class="stepnum">Result</p>'+(G.msg||"<p>The samples are in the wells. Choose which electrode the wells are nearest, then switch on the current.</p>");
+  }
+  const DONE=["<b>The fragments have separated into bands.</b> DNA is negatively charged, so the fragments moved towards the positive electrode. Shorter fragments moved further through the gel."];
+  function run(){
+    if(G.run||G.p>0) return;
+    if(!G.end){ say("Choose which electrode the wells are nearest, then switch on the current."); return draw(); }
+    G.lost=G.end==="pos";
+    if(G.lost){ G.seen.wrongEnd=true; say("<b>No bands form.</b> DNA is negatively charged, so it moves towards the positive electrode. With the wells at the positive electrode end, the DNA moves out of the gel.","Reset the gel and put the wells at the negative electrode end."); }
+    else say("<b>The current is on.</b> DNA is negatively charged, so the fragments move towards the positive electrode.");
+    const end=()=>{ G.p=1; G.run=null; if(!G.lost){ G.ran=true; say(...DONE); } draw(); };
+    if(still()) return end();
+    const t0=performance.now(), T=G.lost?1200:3200;
+    G.p=0.001; draw();
+    G.run=setInterval(()=>{ const p=(performance.now()-t0)/T; if(p>=1){ clearInterval(G.run); end(); } else { G.p=p; drawGel(); } },60);
+  }
+  function reset(){ if(G.run) clearInterval(G.run); Object.assign(G,{end:null,p:0,lost:false,ran:false,run:null,msg:""}); draw(); }
+  function setGel(k){
+    if(!GELS[k]||k===G.gel) return;
+    if(G.run){ clearInterval(G.run); G.run=null; }
+    G.gel=k;
+    if(G.ran){ G.p=1; G.lost=false; say(...DONE); } else { G.p=0; G.lost=false; G.msg=""; }   // a gel that has been run stays run
+    draw();
+  }
+
+  /* ---- tasks ---- */
+  const ranOK=()=>G.ran&&G.p>=1&&!G.lost;
+  const TASKS={core:[
+    {id:"g1",at:"one",type:"make",q:"Run the gel so that the DNA fragments separate into bands.",
+     hint:"DNA is negatively charged. Which electrode will it move towards? The wells must be at the other end.",
+     check:()=>ranOK()?true:G.lost?"No bands formed. Reset the gel and think about the charge on DNA.":"The fragments have not separated yet. Switch on the current.",
+     ok:"The wells go at the negative electrode end, so the DNA moves through the gel towards the positive electrode."},
+    {id:"g2",at:"one",type:"mcq",q:"Why do the DNA fragments move towards the positive electrode?",
+     hint:"Opposite charges attract.",
+     opts:[K("DNA is negatively charged."),X("DNA is positively charged.","A positive charge would be repelled by the positive electrode. DNA is negatively charged."),X("The fragments diffuse from a high concentration in the wells.","Diffusion would spread the fragments in every direction. The electric current moves them one way."),X("Shorter fragments are attracted more strongly than longer ones.","Length changes how far a fragment moves, not the direction. The direction depends on charge.")],
+     ok:"All DNA fragments are negatively charged, so they all move the same way. What separates them is their length."},
+    {id:"g3",at:"one",type:"mcq",q:"Look at Person B's two bands. Which fragment moved further?",
+     hint:"Compare the two bands with the lengths shown beside the ladder.",
+     opts:[K("The shorter fragment, 120 base pairs long."),X("The longer fragment, 200 base pairs long.","The 200 base pair band is nearer the wells. Longer fragments move more slowly through the gel."),X("Both moved the same distance.","There are two separate bands, so the two fragments moved different distances."),X("The fragment with the greater negative charge, whatever its length.","Fragments are separated by length in gel electrophoresis.")],
+     ok:"Shorter fragments move further through the gel, so the band furthest from the wells is the shortest fragment."},
+    {id:"g4",at:"one",type:"mcq",q:"How is the length of a fragment found from a gel?",
+     hint:"What is in the first lane, and what is known about it?",
+     opts:[K("Compare the position of its band with the ladder, which has fragments of known lengths."),X("Count the number of bands in the lane.","The number of bands shows how many different lengths there are, not what the lengths are."),X("Measure how thick the band is.","Thickness depends on how much DNA is in the band, not on its length."),X("Compare the position of its band with the wells.","Distance from the wells on its own gives no length. It has to be compared with fragments of known lengths run on the same gel.")],
+     ok:"AQA's mark scheme credits both parts: fragments of known lengths, and comparing the position of the bands with them."},
+    {id:"g5",at:"one",type:"mcq",q:"Why are the fragments from Person A and Person B different lengths?",
+     hint:"Look at the picture of the VNTR in Step 1.",
+     opts:[K("Their VNTRs have different numbers of repeats."),X("Their VNTRs repeat a different base sequence.","The same short base sequence is repeated in everyone. What differs is how many times it is repeated."),X("Different primers were used for each person.","The same primers are used for every sample, so that the same VNTR is copied from each person."),X("Person B's DNA was copied for more cycles of PCR.","More cycles make more copies of a fragment. They do not make the fragment longer.")],
+     ok:"More repeats give a longer fragment, which moves a shorter distance through the gel."},
+    {id:"g6",at:"one",type:"mcq",q:"Person C has one band for this VNTR. Persons A and B have two. What explains Person C's result?",
+     hint:"Each person has two copies of the VNTR, one from each parent. Look at Person C's two copies in Step 1.",
+     opts:[K("Both of Person C's copies of the VNTR have the same number of repeats."),X("Person C has only one copy of this VNTR.","Person C has two copies, one inherited from each parent."),X("One of Person C's fragments moved out of the gel.","Both fragments are in the gel. They are the same length, so they are in the same band."),X("PCR copied only one of Person C's fragments.","The primers bind to both copies, so both are copied.")],
+     ok:"Two bands are usually seen for each VNTR, one from each parent. Fragments of the same length form a single band."},
+    {id:"g7",at:"family",type:"mcq",q:"Which man could be the father of the child?",
+     hint:"First find the child's bands that match the mother's. The rest must have come from the father.",
+     opts:[K("Man 2"),X("Man 1","Man 1 has no band at 700 base pairs, but the child has one that did not come from the mother."),X("Both men","Check the child's band at 700 base pairs. Only one man has it."),X("Neither man","One man has all three of the child's bands that did not come from the mother.")],
+     ok:"The child's bands at 300, 520, and 700 base pairs are not in the mother's lane. Man 2 has all three."},
+    {id:"g8",at:"family",type:"mcq",q:"Which statement about the child's bands is correct?",
+     hint:"A child inherits half of its DNA from each parent.",
+     opts:[K("Every band in the child's lane is also in the mother's lane or the father's lane."),X("The child has every band that the mother has.","The child inherits only half of the mother's DNA, so only some of her bands."),X("The child's bands all match the father's bands.","Half of the child's DNA came from the mother."),X("The child has some bands that neither parent has.","Each of the child's VNTRs was inherited from one parent or the other.")],
+     ok:"Half of the child's bands match the mother's and the other half match the father's."},
+    {id:"g9",at:"crime",type:"mcq",q:"Which suspect's DNA matches the DNA from the crime scene?",
+     hint:"Check every band, not just the first one or two.",
+     opts:[K("Suspect 3"),X("Suspect 1","Suspect 1 shares only two bands with the crime scene sample. All the bands must match."),X("Suspect 2","Suspect 2 shares only two bands with the crime scene sample. All the bands must match."),X("Suspects 1 and 3","Suspect 1 shares the band at 140 base pairs, but four of Suspect 1's other bands are different.")],
+     ok:"All six of Suspect 3's bands are in the same positions as the bands from the crime scene."},
+    {id:"g10",at:"crime",type:"mcq",q:"Why is PCR used before the gel is run?",
+     hint:"Think about how much DNA is in a sample from a crime scene.",
+     opts:[K("The sample contains very little DNA, and PCR makes many copies of the VNTRs."),X("PCR cuts the DNA into fragments of different lengths.","PCR copies DNA. It does not cut it."),X("PCR gives the DNA a negative charge.","DNA is already negatively charged."),X("PCR separates the fragments by length.","Gel electrophoresis separates the fragments. PCR makes more of them.")],
+     ok:"The specification describes genetic fingerprinting as analysing DNA fragments that have been cloned by PCR."}
+  ],more:[
+    {id:"h1",at:"one",type:"make",q:"Run a gel with the wells at the positive electrode end. Find out what happens.",
+     hint:"Reset the gel, choose Positive electrode, then switch on the current.",
+     check:()=>G.seen.wrongEnd?true:"Reset the gel, put the wells at the positive electrode end, then switch on the current.",
+     ok:"The negatively charged DNA moves towards the positive electrode, which is now behind the wells, so it leaves the gel."},
+    {id:"h2",at:"crime",type:"mcq",q:"Why is it very unlikely that two people have the same genetic fingerprint?",
+     hint:"A genome contains many VNTRs. What differs between people at each one?",
+     opts:[K("A genome has many VNTRs, and the number of repeats in each one differs between people."),X("Every person has a different number of genes.","People have the same genes. VNTRs are not genes: they do not code for polypeptides."),X("Each person's DNA is cut by a different enzyme.","The samples are all treated in the same way."),X("Mutations change the VNTRs each time a cell divides.","A person's VNTRs are the same in all of their cells.")],
+     ok:"The specification says the probability of two individuals having the same VNTRs is very low. Identical twins are the exception."},
+    {id:"h3",at:"crime",type:"mcq",q:"Suspect 1 shares two bands with the crime scene sample. What does this show?",
+     hint:"Could two unrelated people have the same number of repeats at one VNTR?",
+     opts:[K("Very little: unrelated people can share some bands, so only a match of all the bands counts."),X("Suspect 1 was at the crime scene.","Two shared bands are not a match. Four of Suspect 1's bands differ."),X("Suspect 1 is the parent of the person who was at the crime scene.","A parent would share half of the bands, three of six here."),X("The gel was not run for long enough.","The ladder has separated fully, so the gel ran properly.")],
+     ok:"A genetic fingerprint is compared as a whole pattern of bands."},
+    {id:"h4",at:"pops",type:"mcq",q:"Which population has the greater genetic variability?",
+     hint:"Compare how similar the three lanes are within each population.",
+     opts:[K("Population B, because its animals have bands in different positions from each other."),X("Population A, because its animals have almost the same bands as each other.","Similar bands mean similar DNA, so low genetic variability."),X("Neither: all six animals have four bands.","The number of bands is the same. What matters is whether the bands are in the same positions."),X("Population A, because its bands are more evenly spaced.","Spacing does not measure variability. Compare the lanes with each other.")],
+     ok:"Similar banding means similar DNA. Breeders use this to choose animals that are not closely related."}
+  ],apply:[
+    {id:"w1",at:"one",type:"write",marks:3,q:"Describe how gel electrophoresis is used to separate DNA fragments and to find their lengths.",
+     points:["DNA is negatively charged, so the fragments move towards the positive electrode.","Shorter fragments move further (or faster) through the gel.","Compare the position of the bands with DNA fragments of known lengths (a ladder)."],
+     model:"The DNA samples are placed in wells in a gel and a current is switched on. DNA is negatively charged, so the fragments move towards the positive electrode. Shorter fragments move further through the gel, so fragments of different lengths separate into bands. The length of a fragment is found by comparing the position of its band with a ladder of fragments of known lengths."},
+    {id:"w2",at:"family",type:"write",marks:2,q:"Use the family gel to explain why Man 2 could be the child's father and Man 1 could not.",
+     points:["The child's bands that do not match the mother's (300, 520, and 700 base pairs) must have come from the father, and Man 2 has all of them.","Man 1 does not have the band at 700 base pairs."],
+     model:"Half of the child's bands match the mother's, at 120, 260, and 450 base pairs. The other three, at 300, 520, and 700 base pairs, must have come from the father. Man 2 has all three of these bands. Man 1 has no band at 700 base pairs, so he cannot be the father."}
+  ]};
+
+  function init(){
+    const root=$("ge");
+    const panel=TaskPanel("ge",TASKS,root,t=>{ if(t.at) setGel(t.at); });
+    root.addEventListener("click",e=>{
+      const b=e.target.closest("button"); if(!b||b.disabled) return;
+      if(b.dataset.gel){ setGel(b.dataset.gel); root.querySelector(`[data-gel="${G.gel}"]`).focus(); return; }
+      if(b.dataset.end){ G.end=b.dataset.end; draw(); root.querySelector(`[data-end="${G.end}"]`).focus(); return; }
+      if(b.id==="ge-run"){ run(); (G.end?$("ge-reset"):root.querySelector("[data-end]")).focus(); return; }
+      if(b.id==="ge-reset"){ reset(); $("ge-run").focus(); return; }
+    });
+    draw(); panel.draw();
+  }
+  return {init,G,GELS,yOf};
+})();
+
+/* Recombinant DNA technology (AQA 3.8.4.1). Simple shapes and real text. The recognition sequences are real
+   (GAATTC and GGATCC) but the enzymes are left unnamed, because their names are beyond the specification. */
+const REC=(function(){
+  const R={method:null,promoter:false,terminator:false,cut:null,joined:false,mixed:false,selected:false,msg:"",seen:{}};
+  const $=id=>document.getElementById(id);
+  const say=(...ps)=>{ R.msg=ps.map(x=>"<p>"+x+"</p>").join(""); };
+  const METHODS={
+    rt:["Reverse transcriptase made cDNA from the mRNA for insulin. DNA polymerase then made the cDNA double-stranded.","The mRNA has no introns, so the fragment has no introns. Sticky ends were then added to each end of the fragment."],
+    re:["A restriction endonuclease cut the insulin gene out of human DNA. It cut the DNA at a specific base sequence, its recognition site, on each side of the gene. It cut the two strands at different points, which left sticky ends.","The gene in human DNA contains introns, so this fragment contains introns."],
+    gm:["A gene machine made the fragment from nucleotides, using the base sequence worked out from the amino acid sequence of insulin.","The fragment has no introns. Sticky ends were then added to each end of the fragment."]};
+  const TRANSFORMED=[2,7,9];                                 // 3 of 12 cells take up a plasmid
+  /* ---- drawing ---- */
+  const c=(b,cls)=>b==="…"?'<span class="pc-b dots">…</span>':b?`<span class="pc-b ${b}${cls?" "+cls:""}">${b}</span>`:'<span class="pc-b none"></span>';
+  const cc=x=>x.endsWith("|")?c(x.slice(0,-1),"cut"):c(x);                 // "G|" means: the enzyme cuts this strand after this base
+  const cols=pairs=>pairs.map(([t,b])=>`<span class="rc-col">${cc(t)}${cc(b)}</span>`).join("");
+  /* Two pictures, to keep each one simple. The map shows the whole fragment in order, left to right, with no bases.
+     The close-up shows the bases at one join only; the other end of the fragment joins in the same way. */
+  const D=["…","…"];
+  const FRAG=[["A",""],["A",""],["T",""],["T",""],["C","G"],D], FRAGR=[D,["G","C"],["","T"],["","T"],["","A"],["","A"]];
+  const SITE={A:[["G|","C"],["A","T"],["A","T"],["T","A"],["T","A|"],["C","G"]],B:[["G|","C"],["G","C"],["A","T"],["T","A"],["C","G|"],["C","G"]]};
+  const PLAS={A:[D,["G","C"],["","T"],["","T"],["","A"],["","A"]],B:[D,["G","C"],["","C"],["","T"],["","A"],["","G"]]};
+  const PLASR={A:[["A",""],["A",""],["T",""],["T",""],["C","G"],D],B:[["G",""],["A",""],["T",""],["C",""],["C","G"],D]};
+  const JOIN=[D,...SITE.A.map(([t,b])=>[t.replace("|",""),b.replace("|","")]),D];
+  const piece=(name,inner)=>`<span class="rc-piece"><b>${name}</b><span class="rc-strip">${inner}</span></span>`;
+  const seg=(t,cls)=>`<span class="rc-seg${cls?" "+cls:""}">${t}</span>`;
+  const MARKS="The white marks show where the restriction endonuclease cuts each strand. The two cuts are not opposite each other.";
+  const stack=(...ps)=>`<div class="rc-stack">${ps.join("")}</div>`, NONE=["",""], GAP='<span class="rc-gap"></span>';
+  /* Step 1, only when the gene is cut from human DNA. After sits directly under before, with every base in the same column. */
+  function fragHTML(){
+    return '<p class="rc-h">The gene, cut out of human DNA</p>'+stack(
+        piece("Before cutting",cols([D,...SITE.A])+seg("insulin<br>gene")+cols([...SITE.A,D])),
+        piece("After cutting",cols([NONE,NONE,...FRAG.slice(0,5)])+seg("insulin<br>gene")+cols(FRAGR.slice(1))))
+      +`<p class="ge-key">There is a recognition site on each side of the gene. ${MARKS}</p>`
+      +'<p class="ge-key">So each end of the fragment has a short single strand, called a sticky end: AATT at one end and TTAA at the other.</p>';
+  }
+  function mapHTML(){
+    const parts=[R.promoter?"promoter":null,R.method==="re"?"insulin gene, with introns":"insulin gene",R.terminator?"terminator":null].filter(Boolean);
+    const mid=parts.map(t=>seg(t.replace(", ",",<br>"),t.startsWith("insulin")?"":"reg")).join("");
+    const ends=R.joined?[seg("plasmid","pl"),seg("plasmid","pl")]:["",""];
+    return `<p class="rc-h">${R.joined?"The recombinant plasmid, in order":"The DNA fragment, in order"}</p><div class="rc-map" role="img" aria-label="${(R.joined?"plasmid, ":"")+parts.join(", ")+(R.joined?", plasmid":"")}">${ends[0]}${mid}${ends[1]}</div>`;
+  }
+  /* Step 3. Before cutting: the two recognition sites, one above the other. After: the site before and after, one above the
+     other, then the two sticky ends lined up base for base, with any bases that are not complementary marked. */
+  const END={A:"TTAA",B:"CTAG"};
+  function viewHTML(){
+    if(!R.method) return '<p class="ge-key">Make a DNA fragment first.</p>';
+    let h=mapHTML();
+    if(R.joined) return h+'<p class="rc-h">Close-up of one join</p>'+stack(piece("Plasmid and fragment, joined",cols(JOIN)))+'<p class="ge-key">The fragment and the plasmid are now one molecule of DNA.</p>';
+    if(!R.cut) return h+'<p class="rc-h">The plasmid, before cutting</p>'+stack(piece("Recognition site 1",cols([D,...SITE.A,D])),piece("Recognition site 2",cols([D,...SITE.B,D])))
+      +`<p class="ge-key">Each recognition site is cut by a different restriction endonuclease. ${MARKS}</p>`
+      +'<p class="rc-h">One end of the fragment</p>'+stack(piece("Fragment",cols(FRAG)))+'<p class="ge-key">This end of the fragment has a sticky end with the bases AATT.</p>';
+    const m=notPaired("AATT",END[R.cut]);
+    return h+`<p class="rc-h">The plasmid, cut at recognition site ${R.cut==="A"?1:2}</p>`+stack(
+        piece("Before cutting",cols([D,...SITE[R.cut],D])),
+        piece("After cutting",cols(PLAS[R.cut])+GAP+cols(PLASR[R.cut])))
+      +'<p class="ge-key">The two cuts were not opposite each other, so each cut end has a short single strand: a sticky end.</p>'
+      +'<p class="rc-h">The two sticky ends, lined up</p>'+seqGrid([["Fragment",seqRow("AATT",m)],["Plasmid",seqRow(END[R.cut],m)]])
+      +`<p class="ge-key">${m.length?"The bases marked in white are not complementary, so these sticky ends do not pair.":"Every base is complementary to the one below it, so these sticky ends pair. The other end of the fragment is complementary to the other cut end in the same way."}</p>`;
+  }
+  function describe(){
+    if(R.joined) return "The fragment is joined into the plasmid.";
+    if(!R.method) return "No fragment yet.";
+    if(!R.cut) return "A fragment with a sticky end at each end: A A T T at one end and T T A A at the other. The plasmid has not been cut. Restriction endonuclease 1 cuts G A A T T C after the G on one strand, and four bases further along on the other strand. Restriction endonuclease 2 cuts G G A T C C in the same way.";
+    return R.cut==="A"?"Where the fragment has the sticky end A A T T, the cut plasmid has T T A A. Every base is complementary.":"Where the fragment has the sticky end A A T T, the cut plasmid has C T A G. The first and last bases are not complementary.";
+  }
+  function cellsHTML(){
+    if(!R.mixed) return '<p class="ge-key">Twelve bacteria will be shown here.</p>';
+    const n=TRANSFORMED.length;
+    return '<div class="rc-dish" aria-hidden="true">'+[...Array(12)].map((_,i)=>`<span class="rc-cell${TRANSFORMED.includes(i)?" has":R.selected?" dead":""}"></span>`).join("")+'</div>'
+      +`<p class="ge-key">${R.selected?`The ${n} cells with a plasmid survive and divide. The other ${12-n} are killed by the antibiotic.`:`${n} of the 12 cells have taken up a plasmid (shown with a ring inside). Most cells do not take one up.`}</p>`;
+  }
+  function draw(){
+    const lock=R.joined;
+    document.querySelectorAll("#rc-methods button").forEach(b=>{ b.setAttribute("aria-pressed",b.dataset.method===R.method); b.disabled=lock; });
+    document.querySelectorAll("#rc-regs button").forEach(b=>{ b.setAttribute("aria-pressed",!!R[b.dataset.reg]); b.disabled=lock||!R.method; });
+    document.querySelectorAll("#rc-cuts button").forEach(b=>{ b.setAttribute("aria-pressed",b.dataset.cut===R.cut); b.disabled=lock||!R.method; });
+    $("rc-ligase").disabled=lock||!R.cut;
+    $("rc-mix").disabled=!R.joined||R.mixed;
+    $("rc-select").disabled=!R.mixed||R.selected;
+    const fv=$("rc-fragview"); fv.hidden=R.method!=="re"; fv.innerHTML=R.method==="re"?fragHTML():"";
+    $("rc-view").innerHTML=viewHTML()+`<p class="sr-only">${describe()}</p>`;
+    $("rc-cells").innerHTML=cellsHTML();
+    $("rc-result").innerHTML='<p class="stepnum">Result</p>'+(R.msg||"<p>Start with Step 1: choose a way to make the DNA fragment.</p>");
+  }
+  /* ---- the model ---- */
+  function setMethod(k){ R.method=k; R.seen[k]=true; say(...METHODS[k]); draw(); }
+  function toggle(k){ R[k]=!R[k];
+    say(k==="promoter"?(R.promoter?"<b>Promoter added.</b> RNA polymerase binds to the promoter, so the gene can be transcribed in the bacterium.":"Promoter removed.")
+                      :(R.terminator?"<b>Terminator added.</b> Transcription stops at the terminator, at the end of the gene.":"Terminator removed.")); draw(); }
+  function cut(k){ R.cut=k;
+    say(k==="A"?"<b>The plasmid is cut at recognition site 1</b>, GAATTC. Compare its sticky end with the fragment's."
+               :"<b>The plasmid is cut at recognition site 2</b>, GGATCC. Compare its sticky end with the fragment's."); draw(); }
+  function ligase(){
+    if(R.cut!=="A"){ R.seen.noJoin=true; say("<b>The fragment does not join the plasmid.</b> The sticky ends are not complementary, so their bases cannot pair. Ligase has nothing to join.","Cut the plasmid at the recognition site that gives complementary sticky ends."); return draw(); }
+    R.joined=true;
+    say("<b>Recombinant DNA.</b> The complementary sticky ends pair, held by hydrogen bonds between the bases. Ligase then joins the fragment to the plasmid by forming phosphodiester bonds.","The plasmid is now a vector: it will carry the gene into a bacterium."); draw();
+  }
+  function mix(){ R.mixed=true; say("<b>The plasmids are mixed with bacteria.</b> A few cells take up a plasmid: these are transformed. Most do not.","The transformed cells look the same as the rest, so they have to be detected. The plasmid's marker gene makes this possible."); draw(); }
+  function outcome(){
+    if(R.method==="re"){ R.seen.introns=true; return "<b>The transformed bacteria make a polypeptide, but it is not insulin.</b> The fragment was cut from human DNA, so it contains introns. Bacteria cannot remove introns from the mRNA."; }
+    if(!R.promoter){ R.seen.noPromoter=true; return "<b>The transformed bacteria do not make insulin.</b> The fragment has no promoter, so RNA polymerase cannot bind and the gene is not transcribed."; }
+    if(!R.terminator){ R.seen.noTerminator=true; return "<b>The transformed bacteria do not make working insulin.</b> The fragment has no terminator, so transcription does not stop at the end of the gene."; }
+    R.seen.success=true; return "<b>The transformed bacteria make human insulin.</b> The genetic code is universal, and so are the mechanisms of transcription and translation. As the bacteria divide they also copy the plasmid: the gene is amplified in vivo.";
+  }
+  function select(){ R.selected=true; say("<b>The bacteria are grown on agar containing the antibiotic. Only the transformed bacteria grow.</b> The marker gene gives them resistance to the antibiotic. Cells with no plasmid are killed.",outcome()); draw(); }
+  function reset(){ Object.assign(R,{method:null,promoter:false,terminator:false,cut:null,joined:false,mixed:false,selected:false,msg:""}); draw(); }
+
+  /* ---- tasks ---- */
+  const TASKS={core:[
+    {id:"r1",type:"make",q:"The bacteria need to make working insulin. Make a DNA fragment that has no introns.",
+     hint:"Try each way of making the fragment in Step 1 and read the result. Which fragments have no introns?",
+     check:()=>R.method==="re"?"This fragment contains introns. Try another way of making it.":R.method?true:"Choose a way of making the fragment in Step 1.",
+     ok:"A fragment made from mRNA, or made in a gene machine, has no introns. A gene cut from human DNA contains introns."},
+    {id:"r1b",type:"mcq",q:"Why would bacteria not make working insulin from a gene cut out of human DNA?",
+     hint:"Compare the results of the three ways of making the fragment in Step 1.",
+     opts:[K("The gene contains introns, and bacteria cannot remove introns."),X("Bacteria read the genetic code differently from human cells.","The genetic code is universal: the same triplets code for the same amino acids."),X("A gene cut out of human DNA has no sticky ends.","The restriction endonuclease leaves sticky ends when it cuts the gene out."),X("The restriction endonuclease cuts the gene into many pieces.","It cuts only at its recognition site, on each side of the gene.")],
+     ok:"mRNA has already had its introns removed, so cDNA made from it has none. This is why reverse transcriptase is often used."},
+    {id:"r2",type:"mcq",q:"What does reverse transcriptase do?",
+     hint:"Transcription makes mRNA from DNA. This enzyme works in reverse.",
+     opts:[K("It makes cDNA from mRNA."),X("It makes mRNA from DNA.","That is transcription, carried out by RNA polymerase."),X("It cuts DNA at a specific base sequence.","That is what a restriction endonuclease does."),X("It joins the fragment to the plasmid.","That is what ligase does.")],
+     ok:"Do not confuse this enzyme with DNA polymerase, RNA polymerase, restriction endonucleases, or helicase."},
+    {id:"r3",type:"mcq",q:"What does a restriction endonuclease do?",
+     hint:"Look at where the plasmid is cut in Step 3.",
+     opts:[K("It cuts DNA at a specific base sequence, its recognition site."),X("It cuts DNA at any base sequence.","Each restriction endonuclease cuts only at its own recognition site."),X("It breaks the hydrogen bonds between the two strands of DNA.","It cuts through each strand, breaking phosphodiester bonds."),X("It joins sticky ends together.","Ligase joins. A restriction endonuclease cuts.")],
+     ok:"AQA credits: cuts DNA at a specific base sequence, or at a recognition site."},
+    {id:"r4",type:"make",q:"Cut the plasmid so that the fragment can be joined to it.",
+     hint:"Each sticky end of the plasmid must be complementary to a sticky end of the fragment. Cut the plasmid, then compare the two sticky ends base by base.",
+     check:()=>R.joined||R.cut==="A"?true:R.cut==="B"?"Compare the sticky ends. Those of the plasmid are not complementary to those of the fragment.":"Make a fragment, then choose a recognition site in Step 3.",
+     ok:"The plasmid is cut with the same restriction endonuclease, so its sticky ends are complementary to those of the fragment."},
+    {id:"r5",type:"mcq",q:"Why is the plasmid cut with the same restriction endonuclease that made the fragment's sticky ends?",
+     hint:"Compare the bases of the sticky ends after each enzyme.",
+     opts:[K("It produces sticky ends that are complementary to those of the fragment."),X("It produces sticky ends with the same base sequence as the fragment's, and identical bases pair.","Identical bases do not pair. A pairs with T, and C pairs with G."),X("Ligase only works on DNA cut by that enzyme.","Ligase joins any DNA ends that are held together by paired sticky ends."),X("It makes the plasmid the same length as the fragment.","Length does not matter. The sticky ends must be complementary.")],
+     ok:"Complementary sticky ends pair, which holds the fragment in place for ligase."},
+    {id:"r6",type:"make",q:"Join the fragment to the plasmid to make recombinant DNA.",
+     hint:"One more enzyme is needed after the sticky ends have paired.",
+     check:()=>R.joined?true:"The fragment and the plasmid are still separate.",
+     ok:"Ligase joins the fragment and the plasmid."},
+    {id:"r7",type:"mcq",q:"What does ligase do?",
+     hint:"Think about the bond that joins one nucleotide to the next along a strand.",
+     opts:[K("It joins the fragment to the plasmid, forming phosphodiester bonds."),X("It forms hydrogen bonds between the complementary bases of the sticky ends.","Hydrogen bonds form between complementary bases without an enzyme. AQA's mark scheme ignores references to hydrogen bonds here."),X("It cuts the plasmid at a recognition site.","A restriction endonuclease cuts the plasmid."),X("It makes many copies of the plasmid.","The plasmid is copied when the bacteria divide.")],
+     ok:"AQA credits: ligase joins the gene and the plasmid, or joins sticky ends, or forms phosphodiester bonds."},
+    {id:"r8",type:"make",q:"Put the recombinant plasmid into bacteria, then find the transformed cells.",
+     hint:"Use both buttons in Step 4, in order.",
+     check:()=>R.selected?true:R.mixed?"Some cells are transformed, but they have not been detected yet.":"Add bacteria first.",
+     ok:"Only cells that took up a plasmid have the marker gene, so only they survive the antibiotic."},
+    {id:"r9",type:"mcq",q:"What is the marker gene for?",
+     hint:"Most bacteria do not take up a plasmid.",
+     opts:[K("To detect the cells that have taken up the plasmid."),X("To make the bacteria take up the plasmid.","The marker gene has no effect on whether a cell takes up a plasmid."),X("To start transcription of the insulin gene.","That is the role of the promoter."),X("To cut the plasmid so that the fragment can be inserted.","A restriction endonuclease cuts the plasmid.")],
+     ok:"The specification asks for the use of marker genes to detect genetically modified cells. A named marker gene does not need to be recalled."},
+    {id:"r10",type:"mcq",q:"Why can a bacterium make a human protein from a human gene?",
+     hint:"Think about how a base sequence is read in different organisms.",
+     opts:[K("The genetic code is universal, and so are the mechanisms of transcription and translation."),X("Bacteria and humans have the same genes.","They have different genes. The same triplets code for the same amino acids in both."),X("The plasmid changes the bacterium's ribosomes into human ribosomes.","The bacterium's own ribosomes translate the mRNA."),X("The human gene replaces the bacterium's own DNA.","The plasmid is extra DNA. The bacterium keeps its own.")],
+     ok:"This is why DNA transferred from one species can be translated in the cells of another, a transgenic organism."}
+  ],more:[
+    {id:"s1",type:"make",q:"Cut the plasmid at recognition site 2, then add ligase. Find out what happens.",
+     hint:"Start again if needed. Make a fragment, choose Recognition site 2, then add ligase.",
+     check:()=>R.seen.noJoin?true:"Cut the plasmid at recognition site 2, then press Add ligase.",
+     ok:"The sticky ends are not complementary, so the fragment and the plasmid do not pair and cannot be joined."},
+    {id:"s2",type:"make",q:"Use a fragment cut from human DNA, and take it all the way to Step 4. Find out what the bacteria make.",
+     hint:"Start again. In Step 1 choose Restriction endonuclease, then complete every step.",
+     check:()=>R.seen.introns?true:"Make the fragment by cutting it from human DNA, then complete Steps 2 to 4.",
+     ok:"A gene cut from human DNA contains introns. Bacteria cannot remove introns, so the polypeptide is wrong."},
+    {id:"s3",type:"make",q:"Leave out the promoter, and take the fragment all the way to Step 4. Find out what happens.",
+     hint:"Start again. Use reverse transcriptase or the gene machine, do not add a promoter, then complete every step.",
+     check:()=>R.seen.noPromoter?true:"Use a fragment with no introns and no promoter, then complete Steps 3 and 4.",
+     ok:"With no promoter, RNA polymerase cannot bind, so the gene is not transcribed."},
+    {id:"s4",type:"mcq",q:"Growing the transformed bacteria makes many copies of the gene. What is this called?",
+     hint:"The copying happens inside living cells.",
+     opts:[K("Amplifying the DNA in vivo."),X("Amplifying the DNA in vitro.","In vitro means outside a living cell, as in PCR."),X("Genetic fingerprinting.","Genetic fingerprinting compares the VNTRs of individuals."),X("Reverse transcription.","Reverse transcription makes cDNA from mRNA.")],
+     ok:"PCR amplifies DNA in vitro. Culturing transformed host cells amplifies it in vivo."}
+  ],apply:[
+    {id:"x1",type:"write",marks:4,q:"Describe how a DNA fragment is inserted into a plasmid, and how bacteria that have taken up the plasmid are detected.",
+     points:["A restriction endonuclease cuts the plasmid (or: produces sticky ends).","Ligase joins the fragment and the plasmid (or: joins sticky ends; or: forms phosphodiester bonds).","The plasmid carries a marker gene, for example a gene for resistance to an antibiotic.","Grow the bacteria with the antibiotic: only cells that have taken up the plasmid survive."],
+     model:"The plasmid is cut with the same restriction endonuclease that produced the fragment's sticky ends, so the sticky ends are complementary. Ligase joins the fragment to the plasmid by forming phosphodiester bonds. The plasmid also carries a marker gene, such as a gene for resistance to an antibiotic. The bacteria are grown on agar containing the antibiotic, and only the cells that have taken up the plasmid survive."},
+    {id:"x2",type:"write",marks:2,q:"Bacteria given a gene cut from human DNA made a polypeptide that did not work. Bacteria given cDNA made from mRNA made a working protein. Explain the difference.",
+     points:["The gene cut from human DNA contains introns; cDNA made from mRNA does not.","Bacteria cannot remove introns (cannot splice the mRNA)."],
+     model:"The gene cut from human DNA contains introns. Bacteria cannot remove introns from the mRNA, so the polypeptide has the wrong amino acid sequence. mRNA has already had its introns removed, so cDNA made from it has no introns and codes for the working protein."}
+  ]};
+  function init(){
+    const root=$("rc");
+    const panel=TaskPanel("rc",TASKS,root);
+    root.addEventListener("click",e=>{
+      const b=e.target.closest("button"); if(!b||b.disabled) return;
+      const again=sel=>{ const f=root.querySelector(sel); if(f&&!f.disabled) f.focus(); else $("rc-result").focus(); };
+      if(b.dataset.method){ setMethod(b.dataset.method); return again(`[data-method="${R.method}"]`); }
+      if(b.dataset.reg){ toggle(b.dataset.reg); return again(`[data-reg="${b.dataset.reg}"]`); }
+      if(b.dataset.cut){ cut(b.dataset.cut); return again(`[data-cut="${R.cut}"]`); }
+      if(b.id==="rc-ligase"){ ligase(); return again(R.joined?"#rc-mix":"#rc-ligase"); }
+      if(b.id==="rc-mix"){ mix(); return again("#rc-select"); }
+      if(b.id==="rc-select"){ select(); return again("#rc-reset"); }
+      if(b.id==="rc-reset"){ reset(); return again("[data-method]"); }
+    });
+    $("rc-result").setAttribute("tabindex","-1");
+    draw(); panel.draw();
+  }
+  return {init,R};
+})();
+
+/* DNA probes and genetic screening (AQA 3.8.4.2). The two alleles are the normal and sickle cell alleles of the
+   beta-globin gene used elsewhere on this page (triplets 6 to 8 of the coding strand: CCT GAG GAG and CCT GTG GAG). */
+const PRB=(function(){
+  const ALLELE={N:"CCTGAGGAG",S:"CCTGTGGAG"};
+  const comp=x=>[...x].map(b=>COMPLEMENT[b]).join("");
+  const PROBES={same:ALLELE.S,S:comp(ALLELE.S),N:comp(ALLELE.N),short:"CAC"};
+  const PEOPLE=[["Person 1","N","N"],["Person 2","N","S"],["Person 3","S","S"]];
+  const Q={probe:null,label:false,heated:false,added:false,washed:false,msg:"",seen:{}};
+  const $=id=>document.getElementById(id);
+  const say=(...ps)=>{ Q.msg=ps.map(x=>"<p>"+x+"</p>").join(""); };
+  const binds=a=>Q.probe==="S"?a==="S":Q.probe==="N"?a==="N":Q.probe==="short"?a==="S":false;   // GTG is in the sickle cell allele only
+  const elsewhere=()=>Q.probe==="short";                                                    // three bases occur in many places
+  const star='<span class="pq-star" aria-hidden="true">★</span>';
+  const NAME={N:"Normal allele",S:"Sickle cell allele"};
+  /* The probe is always drawn under the alleles, lined up base for base. The three-base probe sits under the bases it could pair with. */
+  const lined=()=>Q.probe==="short"?"   CAC":PROBES[Q.probe];
+  const probeRow=(marks,cls)=>["Your probe",seqRow(lined(),marks)+(Q.label?star:""),cls];
+  function allelesHTML(){
+    const rows=[[NAME.N,seqRow(ALLELE.N,[4])],[NAME.S,seqRow(ALLELE.S,[4])]];
+    if(Q.probe) rows.push(probeRow([],"apart"));
+    return `<p class="rc-h">The two alleles${Q.probe?" and your probe":""}</p>`+seqGrid(rows)
+      +'<p class="ge-key">One strand of each allele is shown. The alleles differ by one base, marked in white.</p>'
+      +(Q.probe?'<p class="ge-key">A probe is a short single strand of DNA.'+(Q.label?" The star is its label, a fluorescent dye.":"")+"</p>":"");
+  }
+  function closeHTML(){                                       // same order as the alleles above: normal, then sickle cell
+    return seqGrid(["N","S"].flatMap(a=>{
+      const ok=binds(a), m=ok?[]:notPaired(ALLELE[a],lined());
+      return [ok?"<b>The probe binds.</b> All of its bases are complementary.":"<b>The probe does not bind.</b> The bases marked in white are not complementary.",
+        [NAME[a],seqRow(ALLELE[a],m)],probeRow(m,ok?"":"apart")];
+    }));
+  }
+  function viewHTML(){
+    if(!Q.added) return `<p class="rc-h">The DNA, ${Q.heated?"after":"before"} heating</p>`+seqGrid([["Strand 1",seqRow(ALLELE.S)],["Strand 2",seqRow(comp(ALLELE.S)),Q.heated?"far":""]])
+      +`<p class="ge-key">Both strands of the sickle cell allele are shown. ${Q.heated?"The strands have separated, so the bases are exposed.":"The DNA is double-stranded: the bases are paired with each other."}</p>`;
+    let h='<p class="rc-h">Close-up of the probe and each allele</p>'+closeHTML();
+    h+='<p class="rc-h">The three people</p><div class="pq-people">';
+    for(const [n,a,b] of PEOPLE){
+      const cell=(txt,bound)=>{ const lit=Q.label&&(Q.washed?bound:true); return `<span class="pq-bar${lit?" lit":""}">${txt}${lit?star:""}<span class="sr-only">${lit?", label seen":", no label"}</span></span>`; };
+      h+=`<b>${n}</b>`+cell("allele",binds(a))+cell("allele",binds(b))+cell("other DNA",elsewhere());
+    }
+    return h+`</div><p class="ge-key">Each person has two alleles of this gene. ${Q.washed?"A star shows where labelled probe is still bound.":"Before washing, probe is everywhere, bound or not."}</p>`;
+  }
+  function draw(){
+    const lock=Q.added;
+    document.querySelectorAll("#pq-probes button").forEach(b=>{ b.setAttribute("aria-pressed",b.dataset.probe===Q.probe); b.disabled=lock; });
+    const L=$("pq-label"); L.setAttribute("aria-pressed",Q.label); L.disabled=lock||!Q.probe;
+    const Hh=$("pq-heat"); Hh.setAttribute("aria-pressed",Q.heated); Hh.disabled=lock;
+    $("pq-add").disabled=lock||!Q.probe; $("pq-wash").disabled=!Q.added||Q.washed;
+    $("pq-alleles").innerHTML=allelesHTML(); $("pq-view").innerHTML=viewHTML();
+    $("pq-result").innerHTML='<p class="stepnum">Result</p>'+(Q.msg||"<p>Start with Step 1: choose a probe.</p>");
+  }
+  const WHY_SAME="Its base sequence is the same as the sickle cell allele's, not complementary to it. Identical bases do not pair.";
+  function add(){
+    if(!Q.heated){ Q.seen.noHeat=true; say("<b>The probe does not bind.</b> The DNA is double-stranded, so its bases are paired with each other and not exposed.","Heat the DNA to separate the strands, then add the probe."); return draw(); }
+    Q.added=true;
+    say(Q.probe==="same"?"<b>The probe does not bind to either allele.</b> "+WHY_SAME
+       :Q.probe==="S"?"<b>The probe binds to the sickle cell allele only.</b> This binding of complementary single strands is DNA hybridisation."
+       :Q.probe==="N"?"<b>The probe binds to the normal allele only.</b> This binding of complementary single strands is DNA hybridisation."
+       :"<b>The probe binds to the sickle cell allele, and to many other places in the DNA.</b> A sequence of three bases occurs many times.");
+    draw();
+  }
+  function wash(){
+    Q.washed=true;
+    const count=PEOPLE.map(([n,a,b])=>`${n}: ${["no label","label on one allele","label on both alleles"][+binds(a)+ +binds(b)]}`).join(". ")+".";
+    if(!Q.label){ Q.seen.noLabel=true; say("<b>Nothing can be seen.</b> The unbound probe has been washed away, but the probe has no label, so there is no way to tell where it is bound."); }
+    else if(Q.probe==="same"){ say("<b>No label is seen in any of the three people.</b> The probe did not bind, so all of it was washed away."); }
+    else if(Q.probe==="short"){ Q.seen.short=true; say("<b>The label is seen in all three people.</b> The probe is bound to other DNA as well as to the allele, so it cannot show who has the sickle cell allele."); }
+    else { Q.seen[Q.probe==="S"?"success":"normalProbe"]=true; say("<b>The unbound probe has been washed away.</b> "+count); }
+    draw();
+  }
+  function reset(){ Object.assign(Q,{probe:null,label:false,heated:false,added:false,washed:false,msg:""}); draw(); }
+
+  const TASKS={core:[
+    {id:"p1",type:"make",q:"Choose a probe that will show who has the sickle cell allele, and get it ready to use.",
+     hint:"The probe must bind to the sickle cell allele and not to the normal allele. You also need to be able to see where it has bound.",
+     check:()=>!Q.probe?"Choose a probe in Step 1.":Q.probe==="same"?"Look at the bases. "+WHY_SAME:Q.probe==="N"?"This probe is complementary to the normal allele, not the sickle cell allele.":Q.probe==="short"?"Three bases are too few. That sequence occurs in many places in a person's DNA.":!Q.label?"The probe is right, but once it is bound there is no way to see it.":true,
+     ok:"The probe has a base sequence complementary to the sickle cell allele, and a label so that it can be detected."},
+    {id:"p2",type:"mcq",q:"What is a DNA probe?",
+     hint:"Look at the picture of your probe in Step 1.",
+     opts:[K("A short single strand of DNA with bases complementary to those of the allele."),X("A short double-stranded copy of the allele.","A double-stranded molecule has no exposed bases, so it could not bind to the allele."),X("An enzyme that cuts DNA where the allele is.","A probe is DNA, not an enzyme. A restriction endonuclease cuts DNA."),X("A primer that starts the copying of the allele.","A primer is used in PCR, where DNA polymerase adds nucleotides to it. A probe is used to find an allele, and nothing is added to it.")],
+     ok:"AQA's mark schemes credit: a (short) single strand of DNA; with bases complementary to the DNA, allele, or gene. Probes and primers have different roles."},
+    {id:"p3",type:"make",q:"Get the probe to bind to the DNA.",
+     hint:"The probe pairs with exposed bases. Are the bases of the DNA exposed?",
+     check:()=>Q.added&&Q.probe!=="same"?true:Q.added?"This probe has not bound to anything. Start again with a different probe.":"The probe is not bound yet.",
+     ok:"The DNA is heated to separate its strands. The probe then binds where its bases are complementary."},
+    {id:"p4",type:"mcq",q:"Why does the DNA have to be single-stranded before the probe is added?",
+     hint:"Compare the two pictures of the DNA, before and after heating.",
+     opts:[K("So that its bases are exposed and the probe can pair with them."),X("So that the DNA is short enough to move through a gel.","Separating the strands does not shorten them."),X("So that the label can attach to the DNA.","The label is on the probe, not on the person's DNA."),X("So that the allele is cut out of the DNA.","Heating separates the two strands. It does not cut them.")],
+     ok:"AQA credits: (treat DNA to) form single strands, or expose bases."},
+    {id:"p5",type:"make",q:"Find out which of the three people have the sickle cell allele.",
+     hint:"Before washing, the probe is everywhere. What needs to be removed?",
+     check:()=>Q.washed&&Q.label&&(Q.probe==="S"||Q.probe==="N")?true:Q.washed?"This result cannot show who has the allele. Read the result, then start again.":"The label is still everywhere. One more step is needed.",
+     ok:"Washing removes the probe that is not bound, so the label is left only where the probe has bound."},
+    {id:"p6",type:"mcq",q:"With a labelled probe for the sickle cell allele, Person 2 shows the label on one of their two alleles. What does this show?",
+     hint:"Each person has two alleles of the gene, one from each parent.",
+     opts:[K("Person 2 has one sickle cell allele and one normal allele."),X("Person 2 has two sickle cell alleles.","The probe would then be bound to both alleles."),X("Person 2 has no sickle cell allele.","The probe has bound to one allele, so that allele is the sickle cell allele."),X("The probe did not work for Person 2.","The probe bound where its bases were complementary, which is what it is designed to do.")],
+     ok:"Person 2 is heterozygous: a carrier of the sickle cell allele."},
+    {id:"p7",type:"mcq",q:"Why does the probe have a label?",
+     hint:"Run the screening with no label and see what the result says.",
+     opts:[K("So that the position of the bound probe can be detected."),X("So that the probe can bind to the allele.","The probe binds because its bases are complementary. The label plays no part in binding."),X("So that the unbound probe can be washed away.","Unbound probe washes away with or without a label."),X("So that the DNA becomes single-stranded.","Heating makes the DNA single-stranded.")],
+     ok:"The label may be radioactive or fluorescent. It shows where the probe has bound."},
+    {id:"p8",type:"mcq",q:"A probe only three bases long is seen in all three people. Why?",
+     hint:"Think about how often one particular sequence of three bases would occur in all of a person's DNA.",
+     opts:[K("A sequence of three bases occurs in many places in the DNA, so the probe binds in many places."),X("A probe that short cannot bind to DNA at all.","It does bind, wherever its three bases are complementary. That is the problem."),X("All three people have the sickle cell allele.","Person 1 has two normal alleles. The label in Person 1 is on other DNA."),X("The label on a short probe is brighter.","The label is the same. The probe is bound in more places.")],
+     ok:"A short base sequence can occur in several places, so the probe must be long enough to be specific to the allele."},
+    {id:"p9",type:"mcq",q:"Person 2 is told that they carry the sickle cell allele. They want to know the chance of a child of theirs having sickle cell disease. Who would advise them?",
+     hint:"The specification names two uses of the information from screening.",
+     opts:[K("A genetic counsellor."),X("A doctor choosing which drug to prescribe: personalised medicine.","Personalised medicine uses a person's alleles to choose the most effective treatment for them."),X("A scientist making a genetic fingerprint.","A genetic fingerprint compares VNTRs to identify or relate individuals."),X("A scientist making recombinant DNA.","Recombinant DNA technology transfers DNA from one organism to another.")],
+     ok:"Genetic counselling uses the results of screening to advise people about heritable conditions, for example the probability of a child inheriting one."}
+  ],more:[
+    {id:"q1",type:"make",q:"Add the probe to DNA that has not been heated. Find out what happens.",
+     hint:"Start again, choose any probe, do not heat the DNA, then add the probe.",
+     check:()=>Q.seen.noHeat?true:"Start again and add a probe without heating the DNA.",
+     ok:"In double-stranded DNA the bases are paired with each other, so there are no exposed bases for the probe to pair with."},
+    {id:"q2",type:"make",q:"Screen the three people using the probe GGACTCCTC, with a label. Find out what it shows.",
+     hint:"Start again. Choose GGACTCCTC, add a label, heat the DNA, add the probe, then wash.",
+     check:()=>Q.seen.normalProbe?true:"Use GGACTCCTC with a label, and complete all three steps.",
+     ok:"This probe is complementary to the normal allele, so it shows who has a normal allele: both alleles in Person 1, one in Person 2, none in Person 3."},
+    {id:"q3",type:"mcq",q:"A probe for the normal allele shows no label in Person 3. What does this show?",
+     hint:"Person 3 has two alleles of the gene. Neither is the normal allele.",
+     opts:[K("Person 3 has two sickle cell alleles."),X("Person 3 has two normal alleles.","The probe for the normal allele would then be bound to both."),X("Person 3 has one allele of each type.","The probe would then be bound to one allele."),X("Person 3 has no alleles of this gene.","Everyone has two alleles of this gene. The probe is not complementary to either of Person 3's.")],
+     ok:"Using one probe for each allele gives the same answer in two ways."},
+    {id:"q4",type:"mcq",q:"Screening shows that a patient has an allele that makes a common drug ineffective. Their doctor prescribes a different drug. What is this an example of?",
+     hint:"The treatment is chosen to suit this patient's alleles.",
+     opts:[K("Personalised medicine."),X("Genetic counselling.","Genetic counselling advises people about heritable conditions, such as the chance of passing one on."),X("Genetic fingerprinting.","Genetic fingerprinting compares VNTRs between individuals."),X("Gene therapy.","Gene therapy would change the patient's alleles. Here the treatment is chosen to fit them.")],
+     ok:"The specification lists screening for heritable conditions, for drug responses, and for health risks."}
+  ],apply:[
+    {id:"y1",type:"write",marks:2,q:"What is a DNA probe?",
+     points:["A (short) single strand of DNA.","With bases complementary to those of the DNA, allele, or gene."],
+     model:"A DNA probe is a short single strand of DNA. Its base sequence is complementary to the base sequence of the allele it is used to find."},
+    {id:"y2",type:"write",marks:3,q:"Describe how a labelled DNA probe is used to find out whether a person has a particular allele.",
+     points:["The person's DNA is made single-stranded (or: the bases are exposed).","The probe binds (hybridises, base pairs) to the allele, because its bases are complementary.","Unbound probe is washed away and the label is detected, for example by fluorescence or on photographic film."],
+     model:"The person's DNA is heated so that it becomes single-stranded and its bases are exposed. The labelled probe is added and binds to the allele, because its base sequence is complementary to that of the allele. The probe that has not bound is washed away. If the label is then detected, the person has the allele."}
+  ]};
+  function init(){
+    const root=$("pq"), panel=TaskPanel("pq",TASKS,root);
+    root.addEventListener("click",e=>{
+      const b=e.target.closest("button"); if(!b||b.disabled) return;
+      const again=sel=>{ const f=root.querySelector(sel); if(f&&!f.disabled) f.focus(); else $("pq-result").focus(); };
+      if(b.dataset.probe){ Q.probe=b.dataset.probe; say("<b>Probe "+PROBES[Q.probe]+" chosen.</b> Compare it with each allele, base by base."); draw(); return again(`[data-probe="${Q.probe}"]`); }
+      if(b.id==="pq-label"){ Q.label=!Q.label; say(Q.label?"<b>Label added.</b> The label is a fluorescent dye attached to the probe.":"Label removed."); draw(); return again("#pq-label"); }
+      if(b.id==="pq-heat"){ Q.heated=!Q.heated; say(Q.heated?"<b>The DNA is heated.</b> The hydrogen bonds between its two strands break, so the strands separate and the bases are exposed.":"The DNA is double-stranded again."); draw(); return again("#pq-heat"); }
+      if(b.id==="pq-add"){ add(); return again(Q.added?"#pq-wash":"#pq-heat"); }
+      if(b.id==="pq-wash"){ wash(); return again("#pq-reset"); }
+      if(b.id==="pq-reset"){ reset(); return again("[data-probe]"); }
+    });
+    draw(); panel.draw();
+  }
+  return {init,Q,PROBES};
+})();
+
+/* ---- the models are tabs of one page: ?tab=pcr, ?tab=gel, ?tab=rec or ?tab=probe ---- */
+(function(){
+  const TABS={pcr:"gt",gel:"ge",rec:"rc",probe:"pq"}, bar=document.getElementById("tabs");
+  function show(k,push){
+    if(!TABS[k]) k="pcr";
+    for(const [t,id] of Object.entries(TABS)) document.getElementById(id).hidden=t!==k;
+    bar.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===k));
+    if(push){ try{ history.replaceState(null,"",k==="pcr"?location.pathname:"?tab="+k); }catch(e){} }
+  }
+  bar.addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) show(b.dataset.tab,true); });
+  PCR.init(); GEL.init(); REC.init(); PRB.init();
+  show(new URLSearchParams(location.search).get("tab")||"pcr",false);
+})();
+</script>
+</body>
+</html>

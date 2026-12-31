@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { waitForGood } from './alevel-test-waits.mjs';
 
 const cases = [0,4,5,9,10,11,12,13].map(index=>({id:'biochem-choice-'+index,topic:'a1',bank:'tests',index}));
 const { server, base } = await servePublic();
@@ -82,7 +83,7 @@ try {
       await page.locator('#act').press('Enter');
       if (q.t === 'two' && !step) await page.locator('#p2').waitFor();
     }
-    await page.locator('#fb.good').waitFor();
+    await waitForGood(page,30000);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     console.log(JSON.stringify({ width, id: c.id, retainedAndCompleted: true }));
     await page.close();

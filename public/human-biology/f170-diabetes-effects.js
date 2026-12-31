@@ -16,8 +16,11 @@
   };
   window.KeystoneHumanLessons[key] = lesson;
   const kit = window.KeystoneHumanFlowKit.begin(key);
+  const movement = {src:"/human-biology/f170-glucose-movement.svg",width:300,height:418,compact:true,
+    alt:"Glucose moves into a cell by facilitated diffusion through a carrier protein. A high glucose concentration outside lowers the water potential, so water leaves the cell by osmosis.",
+    caption:"Cells need glucose for respiration. A very high concentration outside cells also draws water out of them."};
   kit.finish([
-    {type: "input", key: "low", heading: "Why might someone with low glucose feel confused?", paragraphs: [
+    {type: "input", key: "low", heading: "Why might someone with low glucose feel confused?", figures: [movement], paragraphs: [
       ...lesson.explain,
       "For example, muscles can take up more glucose during activity. In a person using insulin, a change in activity or food intake can shift the balance between glucose entering and leaving the blood. A glucose measurement helps interpret symptoms that can also have other causes."
     ]},

@@ -22,13 +22,13 @@
   const apply = window.KeystoneHumanTeaching.written(
     "In another set of family records, marker R changed combination with the tracked gene in 3 of 30 traceable inheritances. Marker S did so in 5 of 100. Which marker gives the better lead for locating the gene? Explain why this evidence cannot establish that the marker causes the trait.",
     ["Compare proportions because the numbers of traceable inheritances differ.", "Link the smaller proportion to less frequent separation of marker and gene.", "Distinguish co-inheritance from a biological effect of the marker."],
-    "R changed combination in 3 ÷ 30 = 10% of traceable inheritances and S in 5 ÷ 100 = 5%. S is the better lead in these records. The lower observed proportion suggests closer linkage. S could be inherited alongside the relevant gene without affecting its function. Larger samples could change the estimates.",
+    "R changed combination in ⟦3|30⟧ = 10% of traceable inheritances and S in ⟦5|100⟧ = 5%. S is the better lead in these records. The lower observed proportion suggests closer linkage. S could be inherited alongside the relevant gene without affecting its function. Larger samples could change the estimates.",
     ["Out of 100 comparable inheritances, how often would each marker change combination at the observed rate?"]
   );
   kit.finish([
     {type: "input", key: "markers", heading: "What can a family pass on together?", paragraphs: lesson.explain},
     {type: "input", key: "comparison", heading: "How does a changed combination locate a region?", table: true, paragraphs: [
-      "Researchers compare inheritances in which they can tell which combination a parent passed on. Here each marker was traceable 80 times. P changed combination with the gene in 4 ÷ 80 = 5% of those inheritances. For Q the figure is 16 ÷ 80 = 20%.",
+      "Researchers compare inheritances in which they can tell which combination a parent passed on. Here each marker was traceable 80 times. P changed combination with the gene in ⟦4|80⟧ = 5% of those inheritances. For Q the figure is ⟦16|80⟧ = 20%.",
       "P stayed with the gene more often. For nearby positions on a chromosome, a smaller proportion of changed combinations suggests the positions are closer. Researchers can use the known position of P to narrow the region worth examining. The percentages do not give an exact distance in DNA bases."
     ]},
     {type: "ask", id: "new-combination", q: kit.choice("new-combination","Explain","In the example, a parent has A with M and a with m. Why could a gamete carry A with m?",1,[

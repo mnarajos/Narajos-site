@@ -7,9 +7,6 @@
   if(key==='ctx8/0')return (c?.render('a8','epigen',0)||'')+(c?.render('a8','epigen',1)||'');
   if(key==='ctx8/1')return (g?.render('a8','rnai',1)||'')+pack(cdna);
   if(key==='ctx8/2')return t?.render('a8','fragments',2)||'';
-  if(key==='traps8/0')return (t?.render('a8','mut8',1)||'')+(c?.render('a8','epigen',0)||'');
-  if(key==='traps8/1')return (c?.render('a8','epigen',1)||'')+(t?.render('a8','fragments',0)||'')+(g?.render('a8','fragments',1)||'');
-  if(key==='traps8/2')return g?.render('a8','fingerprint',1)||'';
   return '';
  }};
 })();

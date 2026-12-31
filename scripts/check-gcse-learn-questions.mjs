@@ -4,6 +4,7 @@ import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 import { gcseLearnText } from '../public/assets/gcse-learn-text.js';
 import { gcseLearnQuestions } from '../public/assets/gcse-learn-questions.js';
+import { gcseLearnTriple } from '../public/assets/gcse-learn-triple.js';
 
 // Static rules from the question-writing standards.
 const banned = /\b(all of the above|none of the above|none of them|true or false)\b/i;
@@ -33,6 +34,11 @@ for (const id of ids) {
   bank.parts.forEach((q, i) => check(q, id + ' part ' + i));
   check(bank.apply, id + ' apply');
 }
+// Triple-only parts follow the same question rules, and belong to a written lesson.
+for (const [id, parts] of Object.entries(gcseLearnTriple)) {
+  assert.ok(gcseLearnQuestions[id], id + ': Triple parts need a written lesson');
+  parts.forEach((part, i) => { assert.equal(part.teach.length, 2, id + ' Triple teaching ' + i); assert.ok(part.hint, id + ' Triple hint ' + i); check(part.question, id + ' Triple part ' + i); });
+}
 console.log('Question rules passed for', ids.length, 'lessons');
 
 // The GCSE app lists the lessons that have a written Learn page, so their Learn tab is available.
@@ -42,6 +48,17 @@ assert.deepEqual([...listed].sort(), Object.keys(gcseLearnText).sort(), 'GCSE_WR
 const {server, base} = await servePublic();
 const browser = await chromium.launch({headless: true});
 try {
+  // Owner's rule (23 December 2026): every Learn page has a Revise lesson with 10 to 20 questions.
+  {
+    const context = await browser.newContext();
+    await context.addInitScript(() => { window.name = 'kstest'; });
+    const page = await context.newPage();
+    await page.goto(base + '/gcse/');
+    const sets = JSON.parse(await page.evaluate(() => window.__k.ev("JSON.stringify(Object.keys(DATA).flatMap(t => (DATA[t].concepts || []).map(c => [t + '-' + c.id, c.qs.length])))")));
+    assert.ok(sets.length > 200, 'the GCSE Revise lessons are found');
+    assert.deepEqual(sets.filter(([, n]) => n < 10 || n > 20).map(([id, n]) => id + ' has ' + n), [], 'every GCSE Revise lesson has 10 to 20 questions');
+    await context.close();
+  }
   for (const width of [320, 1100]) {
     const page = await (await browser.newContext({viewport: {width, height: 900}})).newPage();
     const errors = []; page.on('pageerror', e => errors.push(e.message));
@@ -49,8 +66,9 @@ try {
       const n = gcseLearnText[id].parts.length + 2;
       await page.goto(`${base}/science-catch-up/lesson/?generic=1&topic=${id}&title=T&code=B1&year=10&from=gcse`);
       await page.getByRole('heading', {name: 'Key idea'}).waitFor();
-      assert.equal(await page.locator('[data-catchup-check]').count(), n, id + ': question count');
-      assert.equal(await page.locator('.school-step-notes').count(), n - 2, id + ': teaching sections');
+      assert.equal(await page.locator('[data-catchup-check]:not([data-triple] *)').count(), n, id + ': question count');
+      assert.equal(await page.locator('[data-triple] [data-catchup-check]').count(), gcseLearnTriple[id]?.length || 0, id + ': Triple question count');
+      assert.equal(await page.locator('.school-step-notes:not([data-triple] *)').count(), n - 2, id + ': teaching sections');
       const first = page.locator('[data-catchup-check]').first();
       assert.ok((await first.locator('.ks3-question-label').textContent()).startsWith('Prior learning check'), id + ' prior label');
       assert.ok(await page.getByText('Watch out').count() === 1, id + ' watch out');

@@ -28,17 +28,21 @@ for (const dir of readdirSync(root, { withFileTypes: true })) {
 // loads the script, and that the script's fallback CSS is the same as the .frac rules in site.css.
 const publicDir = new URL('../public/', import.meta.url).pathname;
 let markers = 0;
-const appFiles = ['alevel/index.html', 'gcse/index.html', 'alevel/teaching-data.js'];
-for (const rel of appFiles) {
-  const text = readFileSync(join(publicDir, rel), 'utf8');
+const walk = (dir) => readdirSync(dir, {withFileTypes: true}).flatMap((e) => e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]);
+const sources = walk(publicDir).filter((f) => /\.(js|html)$/.test(f) && !/assets\/(fractions|vocabulary-engine)\.js$/.test(f));
+for (const file of sources) {
+  const rel = file.slice(publicDir.length);
+  const text = readFileSync(file, 'utf8');
+  if (!text.includes('⟦')) continue;
   for (const m of text.matchAll(/⟦([^⟧]*)⟧/g)) {
     markers++;
     const parts = m[1].split('|');
     if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim() || /[<>^]/.test(m[1])) problems.push(`${rel}: malformed fraction marker ⟦${m[1]}⟧`);
   }
 }
-for (const page of ['alevel/index.html', 'gcse/index.html']) {
-  if (!readFileSync(join(publicDir, page), 'utf8').includes('/assets/fractions.js')) problems.push(`${page}: has fraction markers but does not load /assets/fractions.js`);
+// Every page loads the converter, so a marker in any shared script is turned into a fraction.
+for (const file of walk(publicDir).filter((f) => f.endsWith('.html'))) {
+  if (!readFileSync(file, 'utf8').includes('/assets/fractions.js')) problems.push(`${file.slice(publicDir.length)}: does not load /assets/fractions.js`);
 }
 const siteCss = readFileSync(join(publicDir, 'assets/site.css'), 'utf8');
 const script = readFileSync(join(publicDir, 'assets/fractions.js'), 'utf8');
@@ -49,4 +53,4 @@ if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log(`Fractions OK: ${fractions} stacked fractions on practice pages, ${markers} fraction markers in the apps, none written with ÷ or a bare slash on practice pages.`);
+console.log(`Fractions OK: ${fractions} stacked fractions on practice pages, ${markers} fraction markers across the site, none written with ÷ or a bare slash on practice pages.`);

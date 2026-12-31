@@ -110,9 +110,9 @@
       mc("vesicle", "Calculate", vesicle.prompt, 0,
         "TEM and 200 nm.",
         [["SEM and 200 nm.", "A small vesicle inside a thin section needs TEM, not SEM."],
-         ["TEM and 1,250 nm.", "16 ÷ 40 × 500 gives 200 nm, not 1,250 nm."],
+         ["TEM and 1,250 nm.", "⟦16|40⟧ × 500 gives 200 nm, not 1,250 nm."],
          ["SEM and 1,250 nm.", "SEM shows surfaces, and 1,250 nm is a calculation error."]],
-        "The vesicle is inside a thin tissue section, so TEM fits. Its width is 16 ÷ 40 × 500 nm = 200 nm.",
+        "The vesicle is inside a thin tissue section, so TEM fits. Its width is ⟦16|40⟧ × 500 nm = 200 nm.",
         ["Use the pixel ratio and the scale bar value."], "Go back to the scale bar step.")
     ];
 
@@ -188,9 +188,9 @@
       mc("rf-x", "Calculate", "A spot for standard X is 2 cm from the baseline and the solvent front is 10 cm. What is its Rf?", 1,
         "0.20",
         [["5.0", "That divides the front distance by the spot distance. Rf is spot ÷ front."],
-         ["0.02", "That is a decimal error. 2 ÷ 10 is 0.20."],
+         ["0.02", "That is a decimal error. ⟦2|10⟧ is 0.20."],
          ["8.0", "That subtracts the distances instead of dividing them."]],
-        "Measure from the same baseline. Divide the spot distance by the solvent-front distance: 2 ÷ 10 = 0.20.",
+        "Measure from the same baseline. Divide the spot distance by the solvent-front distance: ⟦2|10⟧ = 0.20.",
         ["Spot distance divided by solvent-front distance."], "Go back to the worked example."),
       mc("match", "Interpret", "One unknown spot also has an Rf of 0.20. Which conclusion is justified?", 3,
         "It is consistent with X, but other substances may share this Rf.",
@@ -201,11 +201,11 @@
         ["Does a match prove identity?"], "Go back to the worked example."),
       mc("second", "Interpret", "A second unknown spot is 5 cm from the baseline with the front at 10 cm. What does the run show?", 0,
         "Rf 0.50, which matches neither supplied reference.",
-        [["Rf 0.20, which matches standard X exactly in this run.", "5 ÷ 10 is 0.50, not 0.20."],
+        [["Rf 0.20, which matches standard X exactly in this run.", "⟦5|10⟧ is 0.50, not 0.20."],
          ["Rf 0.50, which matches standard Y within the same run.", "Standard Y is at 4 cm, so its Rf is 0.40."],
-         ["Rf 2.0, which cannot be correct.", "5 ÷ 10 is 0.50. Dividing the other way gives 2.0."]],
+         ["Rf 2.0, which cannot be correct.", "⟦5|10⟧ is 0.50. Dividing the other way gives 2.0."]],
         "The second spot has Rf 0.50 and does not match either supplied reference in this run.",
-        ["Compare 5 ÷ 10 with the Rf of each standard."], "Go back to the worked example.")
+        ["Compare ⟦5|10⟧ with the Rf of each standard."], "Go back to the worked example.")
     ];
 
     finishWith(k, [

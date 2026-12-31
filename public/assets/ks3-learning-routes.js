@@ -1,4 +1,5 @@
 import { createHintHelp } from "./school-catchup-revise-support.js";
+import { challengeFor, hasChallenge } from "./ks3-challenges.js";
 
 // Each entry corresponds to the authored, scaffolded question at that index.
 // Revise hints come from each question's own clue (see school-catchup-ks3.js).
@@ -26,6 +27,7 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
   try { states = JSON.parse(sessionStorage.getItem(key) || "{}"); } catch (_) { storageAvailable = false; }
   if (!states || typeof states !== "object" || Array.isArray(states)) states = {};
   let disposeSupport = () => {};
+  let challengeNode = null;
   const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
   const button = (text, fn, cls = "school-secondary") => { const b = el("button", text, cls); b.type = "button"; b.addEventListener("click", fn); return b; };
   const shell = el("section");
@@ -130,7 +132,7 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
       const origin = value === "learn" && route !== "learn" ? (route === "revise" ? task : null) : returnTask;
       const a = el("a", name, "school-secondary");
       if (value === "challenge") {
-        if (!writing) {
+        if (!writing && !hasChallenge(lesson.id)) {
           a.setAttribute("aria-label", "Challenge (in development)");
           a.append(el("small", "In development"));
         }
@@ -148,6 +150,15 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
     morePractice.hidden = route !== "learn" || reteach;
     topic.hidden = Boolean(original && route === "learn");
     storage.hidden = route !== "revise" && !reteach;
+    if (route === "challenge" && hasChallenge(lesson.id)) {
+      // An authored, step-by-step Challenge built around one of the author's own clips.
+      challengeNode ||= challengeFor(lesson.id);
+      const heading = el("h2", "Challenge"); heading.tabIndex = -1;
+      if (writing) writing.hidden = true;
+      content.append(heading, challengeNode, supportBox(), button("Back to Revise", () => navigate("revise"), "school-secondary"));
+      if (focus) heading.focus();
+      return;
+    }
     if (writing) {
       if (route === "challenge") {
         const heading = el("h2", "Challenge"); heading.tabIndex = -1;

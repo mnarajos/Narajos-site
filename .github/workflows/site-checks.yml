@@ -6,8 +6,17 @@ on:
     paths:
       - 'public/**'
       - 'scripts/check-site.mjs'
+      - 'sim-src/molecular-biology/**'
+      - 'scripts/build-molecular-sims.mjs'
       - 'scripts/check-flashcards.mjs'
+      - 'scripts/check-answer-reports-worker.mjs'
+      - 'scripts/check-flashcard-match.mjs'
+      - 'scripts/check-flashcard-photos.mjs'
+      - 'scripts/check-*-answer-wording.mjs'
+      - 'workers/**'
       - 'scripts/check-alevel-topic1-key-terms.mjs'
+      - 'scripts/check-alevel-card-ids.mjs'
+      - 'scripts/fixtures/alevel-card-ids.json'
       - 'scripts/check-alevel-flashcard-learn-links.mjs'
       - 'scripts/check-human-biology.mjs'
       - 'scripts/check-human-key-terms.mjs'
@@ -22,6 +31,8 @@ on:
       - 'scripts/check-ks3-explanation-visuals.mjs'
       - 'scripts/check-co-transport-routes.mjs'
       - 'scripts/check-option-counts.mjs'
+      - 'scripts/check-no-support-labels.mjs'
+      - 'scripts/check-option-order.mjs'
       - 'scripts/option-count-baseline.json'
       - 'scripts/browser-test-site.mjs'
       - '.github/workflows/site-checks.yml'
@@ -29,8 +40,17 @@ on:
     paths:
       - 'public/**'
       - 'scripts/check-site.mjs'
+      - 'sim-src/molecular-biology/**'
+      - 'scripts/build-molecular-sims.mjs'
       - 'scripts/check-flashcards.mjs'
+      - 'scripts/check-answer-reports-worker.mjs'
+      - 'scripts/check-flashcard-match.mjs'
+      - 'scripts/check-flashcard-photos.mjs'
+      - 'scripts/check-*-answer-wording.mjs'
+      - 'workers/**'
       - 'scripts/check-alevel-topic1-key-terms.mjs'
+      - 'scripts/check-alevel-card-ids.mjs'
+      - 'scripts/fixtures/alevel-card-ids.json'
       - 'scripts/check-alevel-flashcard-learn-links.mjs'
       - 'scripts/check-human-biology.mjs'
       - 'scripts/check-human-key-terms.mjs'
@@ -45,6 +65,8 @@ on:
       - 'scripts/check-ks3-explanation-visuals.mjs'
       - 'scripts/check-co-transport-routes.mjs'
       - 'scripts/check-option-counts.mjs'
+      - 'scripts/check-no-support-labels.mjs'
+      - 'scripts/check-option-order.mjs'
       - 'scripts/option-count-baseline.json'
       - 'scripts/browser-test-site.mjs'
       - '.github/workflows/site-checks.yml'
@@ -67,8 +89,14 @@ jobs:
       - name: Check HTML links, JavaScript syntax and key revision functions
         run: |
           node scripts/check-site.mjs
+          node scripts/build-molecular-sims.mjs --check
           node scripts/check-flashcards.mjs
+          node scripts/check-answer-reports-worker.mjs
+          node scripts/check-flashcard-match.mjs
+          node scripts/check-flashcard-photos.mjs
+          for check in scripts/check-*-answer-wording.mjs; do node "$check"; done # every answer-wording check, by name
           node scripts/check-alevel-topic1-key-terms.mjs
+          node scripts/check-alevel-card-ids.mjs
           node scripts/check-alevel-flashcard-learn-links.mjs
           node scripts/check-human-biology.mjs
           node scripts/check-human-key-terms.mjs
@@ -81,4 +109,6 @@ jobs:
           node scripts/check-ks3-explanation-visuals.mjs
           node scripts/check-co-transport-routes.mjs
           node scripts/check-option-counts.mjs
+          node scripts/check-no-support-labels.mjs
+          node scripts/check-option-order.mjs
 

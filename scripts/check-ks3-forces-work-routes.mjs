@@ -139,7 +139,7 @@ try {
     // lessons; directly linked tasks must not fall back to another topic's cue.
     await page.evaluate(() => sessionStorage.clear());
     const expectedHints = {
-      'journey-speed': [/120 ÷ 20/, /total distance/i, /in one second/i],
+      'journey-speed': [/120\s*(?:÷\s*)?20/, /total distance/i, /in one second/i],
       'balanced-moments': [/12 × 1/, /20 × 1/, /moment for each side/i, /Multiply each force/i],
       forces: [/zero resultant force/i, /sizes of the forces/i, /Subtract the smaller force/i],
       'work-done': [/force × distance/i, /Does the wall move/i, /Multiply the force by the distance/i]

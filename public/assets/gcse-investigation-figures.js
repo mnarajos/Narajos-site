@@ -1,4 +1,5 @@
 import {arrow, circle, diagram, ink, line, picture, text} from "./catchup-models.js";
+import {photo} from "./catchup-photos.js";
 
 const wavePoints = Array.from({length: 137}, (_, i) =>
   [20 + 2*i, (76 - 25*Math.cos(i*Math.PI/17)).toFixed(2)].join(",")).join(" ");
@@ -25,6 +26,10 @@ const figures = {
 };
 
 export function investigationFigure(id, guide = "") {
+  if (id === "resistance-wire-length") {
+    return photo("resistance-wire-apparatus-and-clip", "Resistance of a wire: set-up and clip",
+      "A: the ammeter, voltmeter and power supply with a metre rule. The wire lies along the rule. B: a crocodile clip grips the wire at a chosen length. In A the second clip is not yet on the wire, so the ammeter reads 0.00.");
+  }
   const [title, description, drawing] = figures[id];
   const figure = picture(title, diagram(description, drawing, 320, id === "ruler-drop" ? 180 : 165), guide);
   if (id === "spring-evidence") {

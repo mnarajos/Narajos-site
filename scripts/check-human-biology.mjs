@@ -12,6 +12,9 @@ const localStorage={getItem(k){return memory.has(k)?memory.get(k):null;},setItem
 const ctx=vm.createContext({window,document,location,localStorage,console,Date,Math});
 function load(p){vm.runInContext(read(p),ctx,{filename:p});}
 load("assets/spaced-review.js");
+load("assets/flashcard-match.js");
+load("human-biology/flashcard-rules.js");
+load("assets/flashcard-runner.js");
 load("assets/learning-feedback.js");
 load("human-biology/content-f170.js");
 load("human-biology/cards-f171.js");
@@ -40,9 +43,10 @@ const required=["1.1.1","1.1.2","1.1.3","1.1.4","1.1.5","1.2.1","1.2.2","1.2.3",
 assert.deepEqual([...sectionIds].sort(),required.slice().sort(),"F170 specification subtopic map differs");
 assert(D.areas[3].sections.some(s=>s.id==="4.1.2"&&s.cards.some(c=>c.a==="Tinea pedis")),"Fungal infection naming correction missing");
 assert(!JSON.stringify(D).match(/set assignment task|complete.*coursework|submit.*NEA/i),"Coursework content detected");
+load("assets/course-front.js");
 load("human-biology/app.js");
 assert.equal(window.KeystoneHumanApp.stats().cards,cards.length,"F170 app count differs from source data");
-assert(main.innerHTML.includes("<h1>Human Biology</h1>")&&main.innerHTML.includes("Fundamentals of human biology"),"Unit overview failed");
+assert(main.innerHTML.includes("What are we revising today?")&&main.innerHTML.includes("Cambridge OCR AAQ")&&main.innerHTML.includes("Fundamentals of human biology"),"Unit overview failed");
 location.hash="#topics";listeners.hashchange();
 assert(main.innerHTML.includes("Explore the specification")&&main.innerHTML.includes("Basics of microbiology"));
 for(const area of D.areas){
@@ -54,13 +58,13 @@ assert(main.innerHTML.includes("Measuring system activity")&&main.innerHTML.incl
 location.hash="#learn/3.2.1";listeners.hashchange();
 assert(/nodes of Ranvier/i.test(main.innerHTML)&&main.innerHTML.includes("Apply to a question"));
 location.hash="#flashcards";listeners.hashchange();
-assert(main.innerHTML.includes("Review due cards")&&main.innerHTML.includes("Learn new cards"));
+assert(main.innerHTML.includes("Flashcard review")&&main.innerHTML.includes("Learn new cards")&&main.innerHTML.includes("More ways to practise"));
 location.hash="#flashcards/f171";listeners.hashchange();
-assert(main.innerHTML.includes(`${f171Count} focused cards across all five topic areas.`),"Rendered F171 card count differs from source data");
+assert.equal([...main.innerHTML.matchAll(/<small>(\d+) cards<\/small>/g)].reduce((sum,match)=>sum+Number(match[1]),0),f171Count,"Rendered F171 card count differs from source data");
 location.hash="#practice";listeners.hashchange();
 assert(main.innerHTML.includes("Varied exam questions")&&main.innerHTML.includes("Explanation-only practice"));
 location.hash="#cards/area-4";listeners.hashchange();
-assert(main.innerHTML.includes("Recall the biology"),"Flashcard session failed to start");
+assert(main.innerHTML.includes("Flashcard review")&&main.innerHTML.includes("kr-review-card"),"Flashcard session failed to start");
 assert(memory.has("narajos-human-biology-session-v1"),"Flashcard session is not saved");
 assert.equal(window.KeystoneHumanApp.stats().seen,0,"New cards should not be marked completed");
 const current=JSON.parse(memory.get("narajos-human-biology-session-v1"));

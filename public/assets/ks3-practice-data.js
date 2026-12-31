@@ -53,7 +53,7 @@ export const inlineHints = {
     "Does the place where the gap is change whether the loop is complete?"],
   metals: ["Which metal took the other metal’s place in the compound?",
     "Is copper more or less reactive than iron? Can a less reactive metal displace a more reactive one?"],
-  "journey-speed": ["Divide the distance by the time: 15 m ÷ 5 s.",
+  "journey-speed": ["Divide the distance by the time: ⟦15 m|5 s⟧.",
     "The distances are equal. What does taking less time mean?"],
   "balanced-moments": ["Both weights are 10 N. The left one is 2 m from the pivot. Which position gives the same moment?",
     "The larger moment turns the seesaw. Which side has 6 N m?"]

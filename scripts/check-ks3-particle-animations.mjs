@@ -25,6 +25,11 @@ try {
         }
         for (const group of await groups.all()) {
           const control = group.getByRole("button");
+          // A small symbol on the drawing, not a full-width button, with a short line underneath.
+          const size = await control.boundingBox();
+          assert(size.width >= 44 && size.width <= 48 && size.height >= 44 && size.height <= 48, "pause control is a small touch target");
+          assert.equal(await group.locator("figure").last().getByRole("button").count(), 1);
+          assert.match(await group.locator(".ks3-particle-note").innerText(), /^Models?, not to scale\./);
           if (motion !== "reduce") await control.press("Enter");
           for (const image of await group.locator("img").all()) { await image.evaluate(el => el.decode()); assert.match(await image.evaluate(el => el.currentSrc), /-still\.png$/); }
           await control.press("Enter");
