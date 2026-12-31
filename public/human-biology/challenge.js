@@ -235,7 +235,7 @@ function filter(unit,scope){
  else if(learning)list=list.filter(q=>q.area===Number(learning[1].slice(1))&&(learning[2]==="challenge"?q.level==="stretch":q.level!=="stretch"));
  else if(/^a[1-5]$/.test(scope))list=list.filter(function(q){return q.area===Number(scope.slice(1));});
  // The Revise set of a main lesson (such as 1.1.3) is its section without the Challenge questions, which open from the Challenge tab.
- else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return (q.section===scope||q.catchup?.startsWith(scope+"."))&&q.level!=="stretch";});
+ else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return (q.section===scope||(unit==="f170"&&q.catchup===scope)||q.catchup?.startsWith(scope+"."))&&q.level!=="stretch";});
  else if(scope==="methods")list=list.filter(function(q){return q.methodOrder;});
  else if(scope==="focus-system-hierarchy")list=list.filter(function(q){return q.id==="p-phys-tissue-order-diagnostic";});
  else if(scope==="focus-ventilation")list=list.filter(function(q){return q.family==="phys-ventilation";});
