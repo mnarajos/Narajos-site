@@ -60,8 +60,7 @@
     unmount = () => {};
     lesson.replaceChildren();
     window.ALevelExamSkillsConfig.storageKey = `narajos.ocr-a.biology.cells.${route}.v1`;
-    document.querySelector('[data-exam-traps]')?.addEventListener('click',()=>window.ALevelExamTrapPanel.open());
-  document.querySelectorAll('[data-route]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.route===route)));
+    document.querySelectorAll('[data-route]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.route===route)));
     if (route === 'challenge' && challengePilot) {
       const params = new URLSearchParams(location.hash.split('?')[1] || '');
       unmount = challengePilot.mount(lesson, {route:'challenge', task:params.get('task')});
@@ -71,6 +70,7 @@
       window.OcrLessonChecks.page(lesson, notes);
     }
   }
+  document.querySelector('[data-exam-traps]')?.addEventListener('click',()=>window.ALevelExamTrapPanel.open());
   document.querySelectorAll('[data-route]').forEach(button=>button.addEventListener('click',()=>mount(button.dataset.route)));
   window.addEventListener('hashchange', () => {
     if (challengePilot && location.hash.startsWith('#ocr-cell-challenge?')) mount('challenge');
