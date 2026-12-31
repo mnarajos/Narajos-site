@@ -191,7 +191,14 @@
      ["It uses electrons to see inside thin sections", "That describes TEM."],
      ["It shows the surface topography of a specimen coated in a thin metal layer", "That describes SEM."],
      ["It needs no light at all, because it detects heat given off by the cells", "Confocal microscopes use laser light."]],
-    "A pinhole collects light from one plane, so each optical section is sharp and they can be stacked.", "What does the pinhole do?");
+    "The pinhole blocks much of the out-of-focus light. Images from successive depths can be stacked to show the three-dimensional arrangement.", "What does the pinhole do?");
+  X("confocal-depth", "2.1", "apply", "transfer", "f173/a2#fluorescence", "C:M R:M A:L S:M", {
+    type: "written", stem: "A fluorescent dye labels DNA in a cheek cell. One confocal image shows no clear signal at the centre of the cell. An image taken deeper down shows a bright patch there. Explain how both observations can be valid.",
+    markPoints: ["Each optical section mainly records light from a different depth in the same cell.", "Labelled DNA in the deeper layer can produce a bright patch even though no clear signal was detected at that position in the first layer."],
+    markNotes: [{accept:["the pinhole blocks much of the out-of-focus light"],notEnough:["the second image is more magnified"]},{accept:["one dark optical section cannot establish that the whole cell lacks DNA"],notEnough:["DNA appeared when the focus changed"]}],
+    model: "The images show the same position at different depths. The deeper section passes through a region containing labelled DNA. The first section can miss that region even though the DNA was present in the cell all along.",
+    explain: "The dye determines what produces the signal. The focal plane determines which depth contributes most clearly.",
+    misconception: "A dark area in one optical section does not show that the whole cell lacks the labelled molecule.", hintCue: "What changes when the focal plane moves deeper into the cell?" });
   // F173 2.2.1: sample quality, visual evidence and interpretation.
   X("cytology-aspirate", "2.2.1", "apply", "produce", "f173/2.2.1#collect", "C:M R:L A:M S:M", {
     catchup: "2.2.1", type: "written", stem: "A clinician needs cells from inside a lump beneath an intact surface. Justify using surface brushing or fine-needle aspiration for this sample.",
