@@ -370,11 +370,11 @@ var additions=[
  id:"var3-f171-prevention-match",unit:"f171",area:2,section:"2.3",type:"match",level:"core",
  register:"2.3-r02, r03, r05, r06",
  stem:"Match each preventive measure to what it does.",
- pairs:[["Screening","Looks for disease early in people with no symptoms"],["Vaccination","Prepares the immune system before an infection"],["Health education","Gives information to help people make healthy choices"],["Check-ups and well-child visits","Monitor health, growth and development"]],
- model:"Screening → finds disease early in people without symptoms; vaccination → prepares the immune system; health education → informs choices; check-ups → monitor health and development.",
+ pairs:[["Screening","Identifies people without symptoms who may need further tests"],["Vaccination","Prepares the immune system before an infection"],["Health education","Gives information to help people make healthy choices"],["Check-ups and well-child visits","Monitor health, growth and development"]],
+ model:"Screening → identifies people who may need diagnostic tests; vaccination → prepares the immune system; health education → informs choices; check-ups → monitor health and development.",
  explain:"Prevention aims to stop disease starting, find it early or reduce its effects.",
- misconception:"Screening does not prevent a disease starting. It finds it earlier, so treatment can start sooner.",
- hintCue:"Which measure is used before any infection happens?"
+ misconception:"A positive screen can prompt further tests. Those tests investigate whether the condition is present.",
+ hintCue:"Which measure prepares the immune system? Which one identifies who may need another test?"
 },
 {
  id:"var3-f171-allergy-intolerance-sort",unit:"f171",area:2,section:"2.3",type:"sort",level:"apply",
@@ -388,13 +388,13 @@ var additions=[
  hintCue:"Which condition involves the immune system?"
 },
 {
- id:"var3-f171-screening-vaccination",unit:"f171",area:2,section:"2.3",type:"written",level:"stretch",
+ id:"var3-f171-screening-vaccination",unit:"f171",area:2,section:"2.3",type:"written",level:"apply",
  register:"2.3-r07",cras:"Strategy: compare two measures using one similarity and one difference.",
  stem:"Outline one similarity and one difference between screening and vaccination as preventive measures.",
- markPoints:["Similarity: both are used before a person has symptoms, or both reduce harm from disease.","Difference: vaccination prevents an infection, but screening finds a disease early so treatment can start sooner."],
- model:"Both are used before a person has symptoms. Vaccination prevents an infection, whereas screening finds a disease early so treatment can start sooner.",
+ markPoints:["Both aim to reduce harm from disease.","Vaccination prepares the immune system to respond to an infection. Screening identifies people who may need diagnostic tests."],
+ model:"Both aim to reduce harm from disease. Vaccination prepares the immune system and can reduce the risk of serious illness. Screening identifies people without symptoms who may need further tests.",
  explain:"Comparison needs both a point they share and a point where they differ.",
- misconception:"Screening does not stop the disease starting.",
+ misconception:"A positive screen needs follow-up. A vaccinated person can still become ill.",
  hintCue:"Think about when each is used, and what each one does."
 },
 
