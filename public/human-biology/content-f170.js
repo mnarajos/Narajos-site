@@ -109,6 +109,13 @@ window.KeystoneHumanData={
               "a": "For example, bone marrow stem cells replace blood cells, and intestinal stem cells replace cells of the intestinal lining.",
               "aliases": [],
               "explain": "Skin stem cells renewing the epidermis are another example. Accept other accurate tissue and replacement-cell pairings."
+            },
+            {
+              "id": "1.1.1-11",
+              "q": "Define a cell.",
+              "a": "The basic structural and functional unit of living organisms.",
+              "aliases": [],
+              "explain": "Not accepted: ‘a small part of the body’. You must say it is the basic unit of structure and function."
             }
           ],
           "scenario": {
@@ -523,6 +530,13 @@ window.KeystoneHumanData={
                 "Nervous"
               ],
               "explain": ""
+            },
+            {
+              "id": "1.2.1-05",
+              "q": "Define a tissue.",
+              "a": "A group of similar cells working together to carry out a particular function.",
+              "aliases": [],
+              "explain": "Not accepted: a group of organs, or cells with no shared function."
             }
           ],
           "scenario": {
@@ -1141,6 +1155,13 @@ window.KeystoneHumanData={
                 "Musculo-skeletal system"
               ],
               "explain": "Musculoskeletal system."
+            },
+            {
+              "id": "2.2.1-05",
+              "q": "Define an organ system.",
+              "a": "A group of organs working together to carry out a particular function.",
+              "aliases": [],
+              "explain": "Not accepted: a group of cells or tissues, or a single organ."
             }
           ],
           "scenario": {
@@ -1300,6 +1321,13 @@ window.KeystoneHumanData={
               "a": "Negative feedback",
               "aliases": [],
               "explain": ""
+            },
+            {
+              "id": "3.1.1-05",
+              "q": "Define homeostasis.",
+              "a": "The maintenance of a relatively constant internal environment, despite changes inside or outside the body.",
+              "aliases": [],
+              "explain": "Not accepted: ‘keeping the body exactly the same’, naming only temperature, or ‘responding to changes’ without keeping conditions constant."
             }
           ],
           "scenario": {

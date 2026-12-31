@@ -35,17 +35,25 @@ window.KeystoneF171Recall = [
   ]]
 ,
   ["1.1", "Signs, symptoms and risk", [
-    ["What is a change that is experienced and reported by the patient, rather than measured, called?", "Symptom", ["A symptom", "Symptoms"], "A sign can be observed or measured. A symptom is experienced and reported."],
+    ["Define a medical symptom.", "A change in health that the patient experiences and reports.", [], "Not accepted: something another person observes or measures, such as temperature."],
     ["What is a characteristic that is associated with a higher chance of disease called?", "Risk factor", ["A risk factor"], "It is associated with a higher chance of disease, rather than determining who develops it."],
     ["What word describes a disease caused by a transmissible agent?", "Infectious", ["Infectious disease", "Communicable"], "An infectious cause involves a transmissible agent. An inherited cause involves genetic variation passed between generations."],
-    ["The WHO definition of health includes physical, mental and which other kind of well-being?", "Social", ["Social well-being", "Social wellbeing"], "Physical, mental and social well-being. The definition describes complete well-being, not merely the absence of disease or infirmity."],
+    ["Give the World Health Organization definition of health.", "A state of complete physical, mental and social well-being, and not merely the absence of disease or infirmity.", [], "Not accepted: ‘not being ill’ on its own, or an answer that leaves out physical, mental or social."],
     ["A person with a long-term condition has improved mobility but says they feel isolated. Why is mobility alone insufficient to describe their health?", "Mobility gives evidence about physical function. The person's reported isolation is relevant to social and mental well-being. A broader picture needs the person's experience as well as physical measures."],
-    ["What is a group of signs and symptoms that occur together called?", "Syndrome", ["A syndrome"], "Disease and disorder are often used interchangeably for impaired structure or function. Condition is a broad term for a state of health. A syndrome is a group of signs and symptoms that occur together; its cause is not necessarily established."]
+    ["Define a medical syndrome.", "A group of signs and symptoms that occur together.", [], "Not accepted: a single sign or symptom, or saying the cause must be known."],
+    ["Define physical health.", "How well the body and its systems function.", [], "Not accepted: ‘not having a disease’ on its own."],
+    ["Define mental health.", "A person’s emotional and psychological well-being, including how they think, feel and cope.", [], "Not accepted: only ‘not having a mental illness’."],
+    ["Define social health.", "The ability to form relationships and take part in society.", [], "Not accepted: how the body works, or only ‘having lots of friends’."],
+    ["Define a disease.", "A condition that impairs the normal structure or function of the body or mind.", [], "Not accepted: any feeling of being unwell, or only infections."],
+    ["Define a medical disorder.", "A disruption to the normal function of the body or mind. The terms disease and disorder are often used interchangeably.", [], "Not accepted: a single sign or symptom."],
+    ["Define a medical sign.", "Evidence of disease that another person can observe or measure.", [], "Not accepted: something only the patient can feel, such as pain."],
+    ["Define a medical condition.", "A broad term for a particular state of health, including diseases and disorders.", [], "Not accepted: only an infectious disease."]
   ]],
   ["1.2.2", "Effects of disease", [
     ["Losing alveolar walls reduces which feature of the lungs that is needed for diffusion?", "Surface area", ["The surface area", "Surface area for diffusion"], "It reduces the surface area available for diffusion."],
     ["Which tiny hair-like structures move mucus out of the airways?", "Cilia", ["Cilium"], "Reduced ciliary movement allows more mucus to accumulate in the airways."],
-    ["What property of healthy lung tissue, lost in emphysema, helps push air out?", "Elastic recoil", ["Elasticity", "Recoil"], "It reduces the pressure driving air out and can contribute to airway collapse."]
+    ["What property of healthy lung tissue, lost in emphysema, helps push air out?", "Elastic recoil", ["Elasticity", "Recoil"], "It reduces the pressure driving air out and can contribute to airway collapse."],
+    ["What is meant by polypharmacy?", "The use of several medicines by one person at the same time.", [], "Not accepted: taking one medicine several times a day, or misusing a drug."]
   ]],
   ["2.2", "Management therapies", [
     ["What type of treatment relieves symptoms and improves quality of life without curing the disease?", "Supportive treatment", ["Supportive", "Supportive therapy", "Supportive care", "Palliative treatment", "Palliative care"], "It can relieve symptoms, improve function or support quality of life."],
@@ -70,7 +78,7 @@ window.KeystoneF171Recall = [
     ["In a simplified IgG molecule, a change alters both antigen-binding sites but leaves the constant region unchanged. Explain one likely effect on antigen binding and one conclusion that does not follow.", "If the altered sites are no longer complementary to that antigen, binding may be reduced or prevented. This alone does not establish that the unchanged constant region cannot interact with other immune components. The actual effect depends on the change."]
   ]],
   ["3.2.1", "Immune dysfunction", [
-    ["What is an immune response directed against the body's own tissues called?", "Autoimmunity", ["Autoimmune response", "Autoimmune disease"], "Immunodeficiency weakens defence. Autoimmunity involves immune responses directed against self tissues."],
+    ["What is meant by autoimmunity?", "An immune response directed against the body’s own cells or tissues.", [], "Not accepted: a weak immune system (that is immunodeficiency), a response to a pathogen, or an allergy."],
     ["What tissue is targeted during an immune graft rejection?", "Donor tissue", ["the graft", "donor graft"]],
     ["What word describes drugs that lower immune activity to reduce graft rejection?", "Immunosuppressant", ["Immunosuppressants", "Immunosuppressive", "Immunosuppressive drugs", "Immunosuppressant drugs"], "Lower immune activity can also weaken responses to pathogens."]
   ]],

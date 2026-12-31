@@ -4412,12 +4412,12 @@
     {
       "course": "f171",
       "id": "f171-1.1-1",
-      "q": "What is a change that is experienced and reported by the patient, rather than measured, called?",
-      "a": "Symptom",
-      "entry": "SCI-0893",
-      "definition": "A change felt or reported by a patient, such as pain or nausea.",
-      "result": "agrees",
-      "reason": "The Human Biology entry covers the term this reworded card asks for."
+      "q": "Define a medical symptom.",
+      "a": "A change in health that the patient experiences and reports.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
     },
     {
       "course": "f171",
@@ -4443,12 +4443,12 @@
     {
       "course": "f171",
       "id": "f171-1.1-4",
-      "q": "The WHO definition of health includes physical, mental and which other kind of well-being?",
-      "a": "Social",
+      "q": "Give the World Health Organization definition of health.",
+      "a": "A state of complete physical, mental and social well-being, and not merely the absence of disease or infirmity.",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Reworded card: the dictionary has no entry for this answer yet."
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
     },
     {
       "course": "f171",
@@ -4462,11 +4462,12 @@
     {
       "course": "f171",
       "id": "f171-1.1-6",
-      "q": "What is a group of signs and symptoms that occur together called?",
-      "a": "Syndrome",
-      "entry": "SCI-0896",
-      "definition": "A recognised group of signs and symptoms that tend to occur together.",
-      "result": "agrees"
+      "q": "Define a medical syndrome.",
+      "a": "A group of signs and symptoms that occur together.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
     },
     {
       "course": "f171",
@@ -4673,11 +4674,12 @@
     {
       "course": "f171",
       "id": "f171-3.2.1-1",
-      "q": "What is an immune response directed against the body's own tissues called?",
-      "a": "Autoimmunity",
-      "entry": "SCI-0073",
-      "definition": "An immune response mistakenly directed against the body's own molecules or tissues.",
-      "result": "agrees"
+      "q": "What is meant by autoimmunity?",
+      "a": "An immune response directed against the body’s own cells or tissues.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
     },
     {
       "course": "f171",
@@ -13171,6 +13173,126 @@
       "definition": "The use of materials to reduce the rate of thermal energy transfer.",
       "result": "fixed",
       "reason": "The dictionary defines thermal insulation; the card asks about a practical investigation."
+    },
+    {
+      "course": "f170",
+      "id": "1.1.1-11",
+      "q": "Define a cell.",
+      "a": "The basic structural and functional unit of living organisms.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f170",
+      "id": "1.2.1-05",
+      "q": "Define a tissue.",
+      "a": "A group of similar cells working together to carry out a particular function.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f170",
+      "id": "2.2.1-05",
+      "q": "Define an organ system.",
+      "a": "A group of organs working together to carry out a particular function.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f170",
+      "id": "3.1.1-05",
+      "q": "Define homeostasis.",
+      "a": "The maintenance of a relatively constant internal environment, despite changes inside or outside the body.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.1-7",
+      "q": "Define physical health.",
+      "a": "How well the body and its systems function.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.1-8",
+      "q": "Define mental health.",
+      "a": "A person’s emotional and psychological well-being, including how they think, feel and cope.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.1-9",
+      "q": "Define social health.",
+      "a": "The ability to form relationships and take part in society.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.1-10",
+      "q": "Define a disease.",
+      "a": "A condition that impairs the normal structure or function of the body or mind.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.1-11",
+      "q": "Define a medical disorder.",
+      "a": "A disruption to the normal function of the body or mind. The terms disease and disorder are often used interchangeably.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.1-12",
+      "q": "Define a medical sign.",
+      "a": "Evidence of disease that another person can observe or measure.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.1-13",
+      "q": "Define a medical condition.",
+      "a": "A broad term for a particular state of health, including diseases and disorders.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.2.2-4",
+      "q": "What is meant by polypharmacy?",
+      "a": "The use of several medicines by one person at the same time.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
     }
   ]
 }
