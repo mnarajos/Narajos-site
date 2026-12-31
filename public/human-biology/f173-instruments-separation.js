@@ -129,21 +129,21 @@
   build("f173/3.5.3.biosensors", "How do biosensors detect and measure biological molecules?",
     "Explain the parts of a biosensor, choose one for a purpose and weigh its limits.",
     ["A biosensor uses a biological part, such as an enzyme or an antibody, to recognise one substance. A transducer turns the change into a signal, often an electrical current, and a display shows the result. In many blood glucose meters an enzyme on the test strip reacts with glucose, and more glucose gives a bigger current.",
-     "Other biosensors use antibodies, for example a pregnancy test that detects the hormone hCG. Biosensors are quick, need a small sample and can be used at home, which helps people with diabetes manage their glucose. Their limits: a strip can be spoiled by heat or damp, each detects only its target, some give only yes or no, and they are usually less accurate than a laboratory test."],
+     "A home pregnancy test uses antibodies to detect the hormone hCG. A line test reports whether the signal reaches a threshold. A glucose meter gives a numerical concentration within its stated range. The useful choice depends on the target and the type of result needed."],
     ["Biological recognition, transducer, signal, display.", "Enzymes and antibodies are specific to one substance.", "Quick and easy, but check accuracy and confirm important results."],
     (kit, e) => [
-      { type: "input", key: "parts", heading: "The parts of a biosensor", paragraphs: [e[0]], photos: () => [fig("diagram-bank/biosensor-signal-chain.svg", 360, 358,
+      { type: "input", key: "parts", heading: "The parts of a biosensor", paragraphs: [e[0], "Calibration links signal to concentration. For example, on a straight calibration line, a signal halfway between two standards corresponds to a concentration halfway between them."], photos: () => [fig("diagram-bank/biosensor-signal-chain.svg", 360, 358,
         "A biosensor in four steps: the sample, a recognition element such as an enzyme, a transducer that makes an electrical signal, and a display.",
-        "The signal grows with the concentration of the target substance.")] },
+        "In a calibrated glucose meter, the current indicates glucose concentration within the measuring range.")] },
       choice(kit, "recognises", "In a glucose biosensor, which part recognises the glucose?", "The enzyme on the test strip.",
         [["The screen showing the number.", "The display only shows the result."], ["The battery inside the meter.", "The battery supplies power and recognises nothing."], ["The plastic case of the meter.", "The case only holds the parts; it recognises nothing."]],
         "The enzyme is the biological part: its active site fits glucose.", "Which part is biological?", "Revisit the parts."),
-      { type: "input", key: "choose", heading: "Choosing and judging a biosensor", paragraphs: [e[1]] },
+      { type: "input", key: "choose", heading: "Choosing and judging a biosensor", paragraphs: [e[1], "A glucose meter needs only a small drop of blood and gives a quick result. Heat or damp can damage its strips. A control solution has a known concentration: a reading outside its expected range is a reason to check the strips and meter before relying on sample results.", "A negative line test means the target was not detected at the test threshold. A small amount may still be present. A line test cannot give the exact concentration."] },
       choice(kit, "which-sensor", "Someone needs to check blood glucose several times a day. Which suits best?", "A handheld enzyme glucose meter.",
         [["An antibody test strip for hCG.", "That detects a pregnancy hormone, not glucose."], ["HPLC in a hospital laboratory.", "It is too slow and costly for checks during the day."], ["A flame test on a blood sample.", "A flame test is for metal ions, not for glucose."]],
         "A glucose meter is specific, quick and needs only a drop of blood.", "Which is quick, portable and specific to glucose?", "Revisit choosing a biosensor."),
       written("biosensor-written", "Give one advantage and one disadvantage of a home biosensor compared with a laboratory test.",
         ["Advantage: quick result, small sample, or usable at home.", "Disadvantage: usually less accurate or less sensitive, or affected by storage and use."],
-        "A home biosensor gives a result within seconds from a very small sample, so action can be taken straight away. It is usually less accurate than a laboratory test, especially if strips are stored badly, so unexpected results should be checked.", "Think about speed and accuracy.")
+        "A home biosensor gives a result within seconds from a very small sample, so action can be taken straight away. Heat or damp can damage the strips, so an unexpected result needs checking.", "Think about speed and accuracy.")
     ]);
 })();

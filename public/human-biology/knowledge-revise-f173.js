@@ -14,6 +14,7 @@
   const base = (id, section, level, support, source, cras) => ({
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
     ...(source.startsWith("f173/3.5.2.colorimetry#") ? {catchup: "3.5.2.colorimetry"} : {}),
+    ...(source.startsWith("f173/3.5.3.biosensors#") ? {catchup: "3.5.3.biosensors"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -418,6 +419,53 @@
     "Which way does DNA move during electrophoresis, and why?",
     [["To the positive end, as DNA is negative", ""], ["To the negative end, as DNA is positive", "DNA carries a negative charge."], ["Upwards, as DNA is very light", "The voltage, not weight, moves it."], ["Nowhere, as DNA has no charge", "DNA is charged, so it moves."]],
     "Opposite charges attract.", "What is the charge on DNA?");
+  X("sensor-hormone", "3.5.3", "core", "produce", "f173/3.5.3.biosensors#choose", "C:L R:L A:L S:L", {
+    type: "short", stem: "Which hormone does a home pregnancy test detect?",
+    accepted: ["hCG", "human chorionic gonadotrophin", "human chorionic gonadotropin"], model: "Human chorionic gonadotrophin (hCG)",
+    explain: "Antibodies in the test bind hCG.", misconception: "The test detects a hormone rather than an embryo.", hintCue: "Which hormone is abbreviated to three letters?" });
+  X("sensor-binding", "3.5.3", "core", "produce", "f173/3.5.3.biosensors#choose", "C:L R:L A:L S:L", {
+    type: "short", stem: "Which type of protein binds the target hormone on a pregnancy test strip?",
+    accepted: ["antibody", "antibodies", "monoclonal antibody", "monoclonal antibodies", "immunoglobulin"], model: "Antibody",
+    explain: "An antibody has a binding site for the target. Glucose test strips typically use an enzyme instead.", misconception: "The hormone is the target rather than the recognition protein.", hintCue: "Which protein binds an antigen?" });
+  X("sensor-sequence", "3.5.3", "core", "complete", "f173/3.5.3.biosensors#parts", "C:M R:M A:M S:L", {
+    type: "order", stem: "Order the events in an enzyme-based glucose meter.",
+    items: ["Blood reaches the strip", "Glucose reacts at the enzyme layer", "The meter measures an electrical signal", "The display shows a glucose concentration"],
+    model: "Sample reaches strip → enzyme reaction → electrical measurement → displayed concentration.",
+    explain: "The meter uses its calibration to relate the measured signal to the amount of glucose.", misconception: "The display reports a measurement made earlier in the chain.", hintCue: "Which event needs the sample to have reached the enzyme?" });
+  X("sensor-range", "3.5.3", "apply", "transfer", "f173/3.5.3.biosensors#parts", "C:M R:M A:M S:M", {
+    type: "number", stem: "In its calibrated range, a sensor gives 8 µA at 4 mmol/L and 16 µA at 8 mmol/L. The relationship is linear. Calculate the concentration for 12 µA.",
+    correct: 6, tolerance: 0, answerUnit: "mmol/L", model: "6 mmol/L",
+    explain: "12 µA is halfway between 8 and 16 µA. The concentration is halfway between 4 and 8 mmol/L, which is 6 mmol/L.", misconception: "Current and concentration have different units.", hintCue: "Where does 12 lie between the two known signals?" });
+  X("sensor-threshold", "3.5.3", "apply", "transfer", "f173/3.5.3.biosensors#choose", "C:M R:M A:M S:M", {
+    type: "written", stem: "A valid strip test gives a negative result. Explain how the target molecule could still be present.",
+    markPoints: ["The test needs a minimum signal to give a positive result.", "A low target concentration can produce a signal below that threshold."],
+    markNotes: [{accept:["a detection limit"],notEnough:["the strip passed its check"]},{accept:["there may be too little target to detect"],notEnough:["there is definitely no target"]}],
+    model: "The target could be present at a concentration too low to generate a positive signal. The strip reports that it did not detect the target in this sample.",
+    explain: "A valid test can still have a detection limit.", misconception: "A negative result does not establish zero concentration.", hintCue: "How strong must a signal be to register?" });
+  X("sensor-control", "3.5.3", "apply", "transfer", "f173/3.5.3.biosensors#choose", "C:M R:M A:M S:M", {
+    type: "written", stem: "A control should read 4.8–5.2 mmol/L. A meter reads 6.4 mmol/L twice. Explain why agreement between the readings is insufficient for using this meter with these strips.",
+    markPoints: ["The readings agree with each other but both exceed the known range.", "The system may give consistently biased results and needs checking before sample results are trusted."],
+    markNotes: [{accept:["repeatable but outside the expected range"],notEnough:["the two results agree"]},{accept:["repeat the control with properly stored strips and investigate if it still fails"],notEnough:["average the two values"]}],
+    model: "Both readings are high for this control. Their agreement shows repeatability, but the check against a known value failed. Check the meter and strips before relying on a sample reading.",
+    explain: "Repeat measurements and a known control answer different questions.", misconception: "A repeatable error can affect both readings.", hintCue: "Compare 6.4 with the expected range." });
+  X("sensor-select", "3.5.3", "apply", "transfer", "f173/3.5.3.biosensors#choose", "C:M R:M A:M S:M", {
+    type: "written", stem: "A laboratory needs to track small changes in glucose concentration. Compare a positive-or-negative glucose strip with a calibrated glucose meter for this purpose.",
+    markPoints: ["A threshold strip can stay positive while the concentration changes.", "A numerical meter reading allows comparison over time within its range and precision."],
+    markNotes: [{accept:["a strip only shows which side of its threshold the sample lies"],notEnough:["both detect glucose"]},{accept:["compare numerical results if changes are large enough for the meter to resolve"],notEnough:["any meter detects every change"]}],
+    model: "The strip may give the same positive result at several concentrations. The meter gives numerical values, so it can show a change large enough to measure within its calibrated range.",
+    explain: "Match the output to the question being asked.", misconception: "Detecting a substance and measuring how much is present are different tasks.", hintCue: "Could two concentrations produce the same strip result?" });
+  X("sensor-specificity", "3.5.3", "apply", "transfer", "f173/3.5.3.biosensors#parts", "C:M R:M A:M S:M", {
+    type: "written", stem: "A student wants to measure a different sugar with a glucose strip by changing the display units. Explain why this change would be insufficient.",
+    markPoints: ["The enzyme on the strip recognises glucose.", "Changing the units cannot make the enzyme recognise the other sugar or generate a signal specific to it."],
+    markNotes: [{accept:["the active site is specific to glucose"],notEnough:["the screen is small"]},{accept:["a suitable recognition element for the other sugar is needed"],notEnough:["change the units again"]}],
+    model: "The enzyme determines which sugar produces the reaction. Changing display units changes how a value is reported, but leaves that recognition step unchanged.",
+    explain: "Choose the recognition element to match the target.", misconception: "The screen does not select the molecule.", hintCue: "Which part first interacts with the sugar?" });
+  X("sensor-storage", "3.5.3", "apply", "transfer", "f173/3.5.3.biosensors#choose", "C:M R:M A:M S:M", {
+    type: "written", stem: "An opened pack of glucose strips was left in a damp room. Explain why the effect on the reading cannot be corrected by simply adding a fixed amount.",
+    markPoints: ["Damp may impair the strips and alter the response to glucose.", "The size and direction of the error are unknown, so a fixed correction is unsupported."],
+    markNotes: [{accept:["the strips may no longer give their calibrated response"],notEnough:["the room was damp"]},{accept:["use correctly stored strips and check with a known control"],notEnough:["always add one unit"]}],
+    model: "Damp can damage the strips. The storage history gives no measurement of the resulting error. Use correctly stored strips and check the system with a known control.",
+    explain: "A storage problem identifies a possible source of error, not its magnitude.", misconception: "Damage need not cause the same shift in every reading.", hintCue: "What evidence gives the size of the error?" });
   S("a3-biosensor", "3.5.3", "core", "produce", "f173/3.5.3.biosensors#parts", "C:M R:M A:M S:M",
     "What does the transducer in a biosensor do?",
     [["Turns the change into a signal", ""], ["Recognises the target molecule", "The enzyme or antibody does the recognising."], ["Stores the sample until later", "It does not store samples."], ["Destroys any other molecules", "It does not remove other molecules."]],
