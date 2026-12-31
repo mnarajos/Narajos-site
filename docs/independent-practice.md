@@ -74,6 +74,8 @@ Command words (31 December 2026, owner: everything must fit exam board assessmen
 
 `/human-biology/independent-practice/fertility-pregnancy/` (F175) practises the skills inside the unit on short invented cases, pitched like simple A-level questions, ending in "what is the most important next step, and why". It never asks for a plan, report or presentation, and uses no assignment wording. The owner asked for it to go live; it is linked from the F175 unit page.
 
+Command words (31 December 2026, owner): questions in the four coursework sets use the words in OCR's list for assignments (Appendix B, non examined assessment): Adapt, Analyse, Assess, Calculate, Classify, Compare, Conclude, Describe, Discuss, Evaluate, Examine, Explain, Interpret, Investigate, Justify, Research, Summarise. State, Outline and Identify are on the exam list only, so they are not used here. The questions still never use the wording of a live assignment. `check-human-practice.mjs` checks this.
+
 ## Printed sheets (owner's standard, 28 December 2026)
 
 For every Independent Practice page. The shared component does this; labelling model answers by sub-question is done on the Human Biology page and is still to be done on the A-level pages.
