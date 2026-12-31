@@ -57,7 +57,7 @@ The coordinator tested the pending changes together. All 219 lesson routes opene
 | F173 colorimetry; biosensors; reagent strips | #1893 | 4+6; 1+9; 3+7 | Select calibration and quality controls, interpret thresholds and read two labelled pad scales. |
 | F173 blotting; electrophoresis | #1926 | 1+9 each | Select a method and interpret separation, migration or detection. The four-lane gel is familiar from Learn; unseen-gel transfer remains open. |
 | F173 titration | #1928 | 2+8 | Interpret delivered volume, concentration and endpoint evidence. |
-| F173 cations; anions | #1931 | 2+8 each | Identify ions from observations, interpret controls and distinguish a positive result from contamination. |
+| F173 cations; anions | [#1931](https://github.com/mnarajos/Narajos-site/pull/1931) | 2+8 each | Production verified after merge at `6e4b9fbc`. The visible Revise links opened ten distinct cation questions and ten distinct anion questions, each with its own lesson return link. |
 | F173 instrumental ion analysis; GC/LC–MS | #1934, #1935 | 2+8; 3+7 | Interpret calibration and elemental evidence; use a chromatogram alongside a conflicting spectrum. |
 | F173 haematology | #1937 | 3+7 | Compare cell morphology in a credited stained blood film, choose counts or microscopy, interpret haemoglobin and iron stores and reason from ABO agglutination (2.3-r01–r05). The photograph also appears in F170 Learn. |
 | F173 immunoassays | #1938 | 3+7 | Interpret antibody specificity, control and test lines, and a calibrated concentration. Distinguish an assay signal from a diagnosis (2.5-r01–r04). |
