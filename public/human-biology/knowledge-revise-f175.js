@@ -176,7 +176,7 @@
     model: "If placental function is impaired, less oxygen or fewer nutrients may reach the baby. This can limit growth.", explain: "Reduced transfer can limit the resources available for growth.",
     misconception: "Slow growth can also have other causes.", hintCue: "What does the growing baby receive through the placenta?" });
   X("pe-trend", "2.4", "apply", "produce", "f175/2.4#placenta", "C:M R:M A:M S:M", {
-    catchup: "2.4", type: "written", stem: "One scan shows a baby is smaller than average. What can a series of measurements tell the team that this single scan cannot?",
+    catchup: "2.4", type: "written", stem: "One scan shows a baby is smaller than average. Explain what a series of measurements can reveal about growth.",
     markPoints: ["One measurement shows size at one point in time.", "Measurements across visits can show whether growth has slowed relative to the expected pattern."],
     markNotes: [{accept: ["current size only"], notEnough: ["it is small"]}, {accept: ["change in growth over time"], notEnough: ["a second scan proves the cause"]}],
     model: "A single measurement cannot distinguish a baby growing steadily at a smaller size from one whose growth is slowing. Serial measurements help distinguish the two.", explain: "Measurements across visits can show whether growth has slowed relative to the expected pattern.",
@@ -188,7 +188,7 @@
     model: "A reassuring scan gives information about the baby. It does not measure the patient’s arterial pressure or explain why it has risen.", explain: "Blood pressure measures a maternal finding that the scan does not assess.",
     misconception: "Different investigations can give reassuring and concerning findings at the same visit.", hintCue: "Whose condition does each measurement assess?" });
   X("pe-timing", "2.4", "apply", "produce", "f175/2.4#pressure", "C:M R:M A:M S:M", {
-    catchup: "2.4", type: "written", stem: "A record shows high blood pressure before pregnancy and again at 28 weeks. Why are these two readings alone insufficient evidence of new-onset pre-eclampsia?",
+    catchup: "2.4", type: "written", stem: "A record shows high blood pressure before pregnancy and again at 28 weeks. Explain why these readings alone cannot establish new-onset pre-eclampsia.",
     markPoints: ["High blood pressure was present before pregnancy, so the later reading does not show new hypertension.", "The readings provide no evidence about new maternal organ or placental dysfunction."],
     markNotes: [{accept: ["the high pressure predates pregnancy"], notEnough: ["28 weeks is too early"]}, {accept: ["check for new organ or placental findings"], notEnough: ["pre-eclampsia is impossible"]}],
     model: "The record establishes pre-existing hypertension. The team would need other evidence to assess a new pregnancy complication, such as new kidney or placental findings.", explain: "The readings provide no evidence about new maternal organ or placental dysfunction.",
@@ -322,25 +322,25 @@
     model: "The pregnancy count includes outcomes that may never become live births. Compare live births per started cycle over comparable follow-up in both services.", explain: "Both clinics need to report live-birth outcomes for comparable groups of cycles and follow-up.",
     misconception: "A common denominator cannot correct different numerators.", hintCue: "What event was counted at each clinic?" });
   X("outcome-starts", "4.2", "apply", "produce", "f175/4.2#worked", "C:M R:M A:M S:M", {
-    catchup: "4.2", type: "written", stem: "Two clinics each report 20 live-birth cycles from 100 starts. One has fewer transfers and reports the higher rate per transfer. What can a person about to start a cycle conclude from these figures?",
+    catchup: "4.2", type: "written", stem: "Two clinics each report 20 live-birth cycles from 100 starts. One has fewer transfers and reports the higher rate per transfer. Interpret the figures for someone about to start a cycle.",
     markPoints: ["Both observed rates per start are 20%.", "With the same births, fewer transfers give a higher per-transfer rate. Cycles stopping before transfer are excluded."],
     markNotes: [{accept: ["equal observed rates among starts"], notEnough: ["they had the same transfers"]}, {accept: ["smaller transfer denominator raises the rate"], notEnough: ["the clinic guarantees better results"]}],
     model: "Both groups recorded 20 live-birth cycles per 100 starts. The higher per-transfer figure describes a selected group and does not establish an advantage for someone starting a cycle.", explain: "With the same births, fewer transfers give a higher per-transfer rate. Cycles stopping before transfer are excluded.",
     misconception: "A person's outcome cannot be read directly from either group percentage.", hintCue: "Which cycles still count from the point of starting treatment?" });
   X("outcome-small", "4.2", "apply", "produce", "f175/4.2#hfea-rates", "C:M R:M A:M S:M", {
-    catchup: "4.2", type: "written", stem: "Services X and Y report 3 live-birth cycles in 10 starts and 30 in 100 starts. Why would one additional live-birth outcome among the existing starts change X’s percentage more?",
+    catchup: "4.2", type: "written", stem: "Services X and Y report 3 live-birth cycles in 10 starts and 30 in 100 starts. Explain why one additional live-birth outcome among the existing starts would change X’s percentage more.",
     markPoints: ["The denominator at X is smaller.", "One more live-birth cycle changes X from 30% to 40%, but Y from 30% to 31%."],
     markNotes: [{accept: ["X has fewer starts"], notEnough: ["X is better"]}, {accept: ["one in ten changes the rate more than one in a hundred"], notEnough: ["both rise by one percentage point"]}],
     model: "One cycle accounts for 10 percentage points at X and one point at Y. A percentage based on fewer cycles is more sensitive to a single outcome.", explain: "One more live-birth cycle changes X from 30% to 40%, but Y from 30% to 31%.",
     misconception: "Equal observed percentages do not imply equal precision.", hintCue: "What fraction of each group is one cycle?" });
   X("outcome-age", "4.2", "apply", "produce", "f175/4.2#hfea-rates", "C:M R:M A:M S:M", {
-    catchup: "4.2", type: "written", stem: "Two clinics report live births per egg collection in the same year. Their patients have different age distributions. Why would comparing results within similar age groups be more informative?",
+    catchup: "4.2", type: "written", stem: "Two clinics report live births per egg collection in the same year. Their patients have different age distributions. Explain why comparing results within similar age groups would be more informative.",
     markPoints: ["Age can affect the chance of a live birth.", "Comparing similar age groups reduces the influence of patient mix on the difference between clinic rates."],
     markNotes: [{accept: ["age affects the outcome"], notEnough: ["the clinics are different"]}, {accept: ["reduce differences due to the mix of ages"], notEnough: ["matching age makes the groups identical"]}],
     model: "Part of the overall difference could reflect the ages of the people treated. Comparing similar age groups makes that explanation less influential, although other differences can remain.", explain: "Comparing similar age groups reduces the influence of patient mix on the difference between clinic rates.",
     misconception: "Matching age does not establish that the clinic caused a difference.", hintCue: "Besides the service, what differs between the groups?" });
   X("outcome-eligibility", "4.2", "apply", "produce", "f175/4.2#worked", "C:M R:M A:M S:M", {
-    catchup: "4.2", type: "written", stem: "A fictional service considers an applicant eligible when both a referral and a completed assessment are recorded. A patient has both. Can the patient infer their individual chance of a live birth from this decision? Explain.",
+    catchup: "4.2", type: "written", stem: "A fictional service considers an applicant eligible when both a referral and a completed assessment are recorded. A patient has both. Explain whether eligibility establishes the patient’s individual chance of a live birth.",
     markPoints: ["The patient meets the stated criteria to be considered.", "The decision concerns access and gives no individual probability of a live birth."],
     markNotes: [{accept: ["eligible under the stated rule"], notEnough: ["everyone is eligible"]}, {accept: ["access does not predict an individual outcome"], notEnough: ["eligibility guarantees success"]}],
     model: "Both records satisfy this service’s stated access rule. The eligibility decision gives no numerical estimate of how the patient will respond to treatment.", explain: "The decision concerns access and gives no individual probability of a live birth.",
@@ -508,12 +508,12 @@
      ["Both resulting embryos must implant and develop.", "Both fertilised eggs develop in the uterus.", "Twins are certain."]],
     "A different sperm may fertilise each egg. If both embryos implant and develop, the twins arise from two separate fertilisations.",
     "Releasing two eggs does not mean both will result in a birth.", "What must happen after egg release?");
-  treatmentResponse("consent", "rules", "Two people agreed to store embryos. A clinic now proposes a different use outside their agreement. Why must the clinic check what each person has authorised?",
+  treatmentResponse("consent", "rules", "Two people agreed to store embryos. A clinic now proposes a different use outside their agreement. Explain why the clinic must check what each person has authorised.",
     [["Consent specifies permitted uses.", "Permission to store does not cover every use.", "They signed a form."],
      ["The new use requires valid consent from the people whose gametes formed the embryos.", "The clinic must confirm both have agreed to that use.", "The clinic chooses."]],
     "Storage was authorised for a particular purpose. The clinic needs valid consent covering the proposed use from both gamete providers before proceeding.",
     "A clinic licence does not replace individual consent.", "What did the original agreement cover?");
-  treatmentResponse("funding", "rules", "In England, two licensed clinics describe different local NHS funding arrangements. Why does having the same regulator not guarantee the same funded offer?",
+  treatmentResponse("funding", "rules", "In England, two licensed clinics describe different local NHS funding arrangements. Explain why having the same regulator does not guarantee the same funded offer.",
     [["The HFEA licenses and inspects clinics.", "The regulator oversees clinic standards.", "They follow rules."],
      ["Local NHS commissioners make funding decisions.", "Integrated care boards decide what is funded locally.", "The HFEA pays for cycles."]],
     "HFEA licensing concerns safe, lawful treatment. Local NHS commissioning decisions affect what treatment is funded.",
@@ -535,7 +535,7 @@
      ["Removal may reduce the distortion of the cavity.", "Surgery may improve conditions for attachment.", "Surgery guarantees success."]],
     "An embryo may form but have difficulty implanting. Removing a fibroid that distorts the cavity could improve conditions for implantation.",
     "The location matters. Fibroids do not all affect fertility in the same way.", "Where does the embryo attach?");
-  treatmentResponse("outcomes", "rules", "A clinic reports that one in four people in a group similar to Maya had a live birth after one cycle. What does the figure tell Maya, and what remains uncertain?",
+  treatmentResponse("outcomes", "rules", "A clinic reports that one in four people in a group similar to Maya had a live birth after one cycle. Interpret the figure for Maya, including what remains uncertain.",
     [["It describes an observed proportion in a comparable group.", "A quarter of that group had a live birth.", "The clinic works."],
      ["It does not predict Maya’s individual outcome with certainty.", "It cannot promise a birth after four cycles.", "Exactly one of Maya’s first four cycles will work."]],
     "One quarter of that group had a live birth. The figure gives Maya context for a discussion, but it cannot tell her whether her own cycle will result in a birth.",
