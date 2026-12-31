@@ -154,14 +154,14 @@
           [["The colour of a test strip pad.", "Colour is a description, so it is qualitative."], ["The absorbance of a solution.", "Absorbance can take any value, so it is continuous."], ["The volume added from a burette.", "Volume can take any value, so it is continuous."]],
           "A count can only be a whole number, so it is discrete.", "Which is counted, not measured?"],
         ["i", "tables", "Tables and other records", [
-          "Record all the data as they are collected, including every repeat, not only the mean. In a results table, put the independent variable in the first column. Put the quantity and its unit in each heading, such as Volume / cm³, and not in the body of the table. Record every reading to the same number of decimal places, matching the precision of the instrument.",
+          "Record all the data as they are collected, including every repeat, not only the mean. In a results table, put the independent variable in the first column. Put the quantity and its unit in each heading, such as Volume / cm³, and not in the body of the table. For readings from the same instrument on the same setting, record the precision it supports. If it fails to take a reading, mark the entry as missing and note why. A zero means that zero was measured.",
           "Other formats suit other evidence. A labelled drawing or a photograph records what a slide looked like. A spreadsheet helps with calculations and graphs. A datalogger records many readings automatically over time."]],
         ["c", "heading", "Which column heading is written correctly?", "Volume of acid / cm³",
           [["Volume of acid (lots)", "A heading needs a unit, not a description."], ["cm³ only, with no name", "A heading needs the quantity as well as the unit."], ["Volume, with units in rows", "Units go in the heading, not in each row."]],
           "A heading gives the quantity and its unit.", "What two things does a heading need?"],
         ["w", "repeats", "Explain why every repeat reading is recorded, and not only the mean.",
           ["Repeats show how close together the readings are.", "An anomalous reading can be identified.", "The mean can be checked or recalculated."],
-          "Recording each repeat shows how close together the readings are and lets an anomalous reading be spotted. The mean can then be calculated, and checked, without the anomaly.", "What could you not see from the mean alone?"]
+          "Recording each repeat shows how close together the readings are and lets an anomalous reading be spotted. The mean can then be checked. Investigate an unusual reading before deciding whether there is evidence to exclude it.", "What could you not see from the mean alone?"]
       ] },
     { k: "f173/5.1.errors", p: "a1", t: "How are anomalies and errors recognised?",
       g: "Distinguish an anomalous result, random error and systematic error, and use the terms repeatable, accurate and valid.",
