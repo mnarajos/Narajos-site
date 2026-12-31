@@ -9,18 +9,19 @@
   window.KeystoneGapLessons([
     { k: "f171/1.2.2.causes", p: false, t: "Why do physiological disorders develop?",
       g: "Match named disorders to their causes, explain why occupation matters, and weigh the benefits and limits of polypharmacy.",
-      h: ["Most disorders have more than one cause.", "Occupation is a major cause of injury, disease and economic loss.", "Polypharmacy treats several conditions but gives an increased risk of side effects and interactions."],
+      h: ["Many disorders have more than one contributing factor.", "Occupation is a major cause of injury, disease and economic loss.", "Polypharmacy treats several conditions but gives an increased risk of side effects and interactions."],
       s: [
         ["i", "causes", "Many causes", [
-          "A physiological disorder is a condition in which part of the body does not work normally. Most disorders have more than one cause. Causes include inherited traits, diet and exercise, lifestyle, environment, infection, autoimmunity and occupation.",
-          "Cystic fibrosis is inherited: a child receives a faulty allele from each parent. Hypertension (high blood pressure) is more likely with obesity, which is linked to diet and too little exercise. Smoking is a lifestyle cause of COPD. Air pollution is an environmental factor that can trigger asthma and make it worse. In rheumatoid arthritis the cause is autoimmunity: the immune system attacks the body's own tissues, in this case the joints."]],
+          "A physiological disorder is a condition in which part of the body does not work normally. Many disorders have more than one contributing factor. Causes include inherited traits, diet and exercise, lifestyle, environment, infection, autoimmunity and occupation.",
+          "A carrier of cystic fibrosis has one working allele and one disease-causing allele. A carrier can pass the disease-causing allele on without having the condition. A child who inherits a disease-causing allele from each parent has cystic fibrosis.",
+          "Hypertension (high blood pressure) is more likely with obesity, which is linked to diet and too little exercise. Smoking is a lifestyle cause of COPD. Air pollution is an environmental factor that can trigger asthma and make it worse. Rheumatoid arthritis is autoimmune: the immune system attacks the body's own tissues, in this case the joints."]],
         ["i", "how", "How a factor leads to a disorder", [
           "In an exam, naming the factor is only the start. Say what the factor does in the body, then how this causes the disorder."], null,
           { caption: "From factor to disorder", head: ["Factor and disorder", "How the factor leads to the disorder"], rows: [
             ["Smoking and COPD", "Smoke irritates and inflames the airways. It damages the cilia, so mucus builds up, and it damages the walls of the alveoli."],
-            ["Obesity and hypertension", "The heart has to pump blood to more body tissue, so the pressure in the arteries rises."],
+            ["Obesity and hypertension", "The heart may pump more blood each minute to supply extra tissue. If blood vessels do not widen enough to carry that extra flow, arterial pressure can rise."],
             ["Air pollution and asthma", "Polluted air irritates and inflames the airways, so they become narrower."],
-            ["Inherited alleles and cystic fibrosis", "With two faulty alleles, cells make thick, sticky mucus, which blocks the airways."],
+            ["Inherited alleles and cystic fibrosis", "Two disease-causing alleles disrupt salt and water movement across cells lining the airways. The mucus becomes thick and difficult to clear."],
             ["Autoimmunity and rheumatoid arthritis", "The immune system attacks the joints, so they become inflamed."]] }],
         ["c", "how-check", "Which sentence explains how smoking can lead to COPD?", "Smoke damages the walls of the alveoli.",
           [["Smoking is bad for the lungs.", "This is true, but it does not say what smoke does in the lungs."], ["Many people with COPD smoke.", "This shows a link. It does not explain how smoking causes the damage."], ["The immune system attacks the lungs.", "Attacking the body’s own tissues is autoimmunity, as in rheumatoid arthritis."]],
@@ -95,29 +96,29 @@
       ] },
     { k: "f171/2.3.promotion", p: false, t: "How do preventive strategies protect health?",
       g: "State the aims of preventive care and give the reason for each strategy, including health education programmes.",
-      h: ["Preventive care promotes wellbeing and prevents disease, disability and death.", "Early detection of long-term disease improves outcomes.", "Each strategy has its own purpose: educate, protect, detect or support."],
+      h: ["Preventive care aims to improve wellbeing and reduce disease, disability and early death.", "Finding disease early can give treatment more time to help.", "Each strategy has its own purpose: educate, protect, detect or support."],
       s: [
         ["i", "aims", "The aims of preventive care", [
-          "Preventive care aims to keep people well. It promotes wellbeing and aims to prevent disease, disability and early death. Finding a long-term (chronic) disease early usually improves the outcome, because treatment can begin before much damage is done. For example, a small tumour is easier to remove before the cancer has spread."]],
+          "Preventive care aims to keep people well. It promotes wellbeing and aims to prevent disease, disability and early death. Finding a long-term condition early can allow treatment before lasting damage occurs. For example, detecting type 2 diabetes can allow earlier management of blood glucose."]],
         ["i", "strategies", "A reason for each strategy", [
-          "Health education programmes give people the knowledge to make choices, for example campaigns about smoking, healthy eating or checking for lumps. They reach many people at low cost, but they work only if people act on the message.",
-          "The table gives the reason for each of the other strategies."],
+          "Health education programmes give people the knowledge to make choices, for example campaigns about smoking, healthy eating or checking for lumps. A campaign can reach many people, but access to healthy food or places to exercise can affect whether they can follow its advice.",
+          "When an immediate food allergy is suspected, a skin prick test can show an immune response to a food. The clinician compares the result with what the person ate, their symptoms and when they began."],
           null, { caption: "Preventive strategies and the reason for each", head: ["Strategy", "Reason"], rows: [
-            ["Vaccination", "Prevents infectious diseases and helps to protect other people"],
-            ["Screening", "Tests people who seem healthy, to find a disease early"],
+            ["Vaccination", "Prepares the immune system and can reduce the risk of illness"],
+            ["Screening", "Identifies people without symptoms who may need further tests"],
             ["Check-ups", "Find problems before the person notices them"],
             ["Well baby and well child visits", "Follow growth and development over time, so that a change is noticed early"],
             ["Meal plans and counselling", "Support a person to change habits"],
-            ["Allergy and food intolerance testing", "Finds foods to avoid. An allergy involves the immune system. An intolerance does not."]] }],
+            ["Allergy and food intolerance testing", "Investigates symptoms after eating. Allergy involves an immune response to food. Intolerance can have other causes, such as difficulty digesting lactose."]] }],
         ["c", "education", "What is the main aim of a health education programme?", "To help people make healthier choices.",
           [["To diagnose disease in each person.", "Diagnosis needs an assessment of the individual."], ["To cure people who are already ill.", "Education is preventive; it does not cure."], ["To test how well a new drug works.", "That is the aim of a drug trial."]],
           "Education gives people knowledge so that they can choose to lower their risk.", "Does education treat or prevent?"],
-        ["c", "early", "Which strategy is designed to find a disease early in people with no symptoms?", "Screening.",
-          [["Vaccination.", "Vaccination prevents infection; it does not detect disease."], ["Counselling.", "Counselling supports a person to cope or change habits."], ["A meal plan.", "A meal plan guides what a person eats."]],
-          "Screening tests people who seem healthy, to find disease early.", "Which strategy involves a test?"],
+        ["c", "early", "Which strategy offers people without symptoms a test to identify who may need further assessment?", "Screening.",
+          [["Vaccination.", "Vaccination prepares the immune system for an infection."], ["Counselling.", "Counselling supports a person to cope or change habits."], ["A meal plan.", "A meal plan guides what a person eats."]],
+          "Screening identifies people who may have a condition. A positive result can lead to diagnostic tests.", "Which strategy involves a test?"],
         ["w", "compare", "A town wants to reduce type 2 diabetes. Compare a health education campaign with screening for this aim.",
-          ["Education aims to prevent diabetes by changing diet and activity; it reaches many people cheaply but depends on people acting.", "Screening finds people with early disease or at high risk, so support can start early; it does not prevent disease on its own."],
-          "A health education campaign aims to prevent diabetes by helping people to change their diet and activity. It reaches many people cheaply but works only if they act. Screening finds people who already have early disease or a high risk, so that support starts early, but it does not prevent the disease on its own.", "One prevents, one detects."]
+          ["Education can help people choose foods and activities that reduce risk. Access affects which choices people can make.", "Screening can identify people who need follow-up. If diabetes is confirmed, management can begin earlier."],
+          "A campaign can help people reduce their risk by changing diet or activity where feasible. Screening can identify people who need diagnostic tests. If the tests confirm diabetes, earlier treatment can reduce the risk of complications.", "What could happen after someone receives each offer?"]
       ] },
     { k: "f171/3.2.2.classes", p: false, t: "How do subunit, toxoid and viral vector vaccines work, and why are boosters given?",
       g: "Distinguish the vaccine types, give an advantage and a disadvantage of each, and explain priming, boosting and herd immunity.",

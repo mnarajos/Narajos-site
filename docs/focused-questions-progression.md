@@ -112,3 +112,28 @@ The owner chose to add the two examined Human Biology units, F170 and F171, so t
 - **Not built:** Step by step sets and number generators for Human Biology (not asked for; the owner finds step by step overloading for these pupils).
 
 **Target label, top four areas and A-level wording check (30 December 2026).** A question from earlier knowledge now shows a target icon and "100%" instead of "Prerequisite", because the tool cannot know what a teacher's lesson needs; the set-up option reads "Add questions from earlier topics". The essay practice asks students for their top four areas, those they can say most about (AQA: at least four topics; extra ones add no marks). The new A-level questions were reread against AQA's specification and published mark schemes and reports: denaturation, photoionisation, proton diffusion, sodium ions, counter-current flow and calcium ions with tropomyosin (troponin is not required) were reworded. This was a check of wording by topic, not a line-by-line match of every question to a mark scheme.
+
+## Step by step on a phone (31 December 2026)
+
+Walking the Year 11 sets at 390 px found two faults, both fixed: an equation written in words (density, efficiency, percentage change) ran off the right of the board, and the board was headed "MWB quiz" during Step by step. `check-focused-progression.mjs` covers both.
+
+On the board, a question that opens with an equation shows it on its own line with no full stop, then a gap, then the words (owner, 31 December).
+
+## Higher or Foundation (31 December 2026)
+
+Years 9 to 11 have a Higher / Foundation switch beside the year. Higher is the default. Foundation leaves out every question, calculation and challenge labelled HT in Do Now, MWB quiz, Step by step, follow-ups, saved sets and copied links; topics with only Higher questions (free body diagrams, momentum) are not listed; reteach cards drop their Higher sentences.
+
+The HT labels follow AQA Combined Science: Trilogy (8464), version 1.3. A new question on Higher-only content must carry `t:"HT"`, or be added to the list in `index.html` beside the other corrections.
+
+A copied Step by step link now opens as Step by step (`st=1`), and a Foundation link carries `tier=f`.
+
+## Combined or Triple (31 December 2026)
+
+Years 9 to 11 have Combined / Triple buttons beside Year; Combined is the default. Triple adds 25 Biology topics (197 questions, 45 of them Higher tier only) in `public/teacher/triple-biology.js`, listed after the Combined topics: cell biology from Year 9, infection and response from Year 10, and every topic in Year 11. Triple Chemistry and Physics are not written yet, and the button's tip says so.
+
+- Content and tiers were checked against AQA GCSE Biology (8461) on aqa.org.uk. "Watch for" notes use AQA's reports on the examination (Papers 1 and 2, 2018 to 2023) where a report covers the point; the rest are teacher-facing anticipations, not exam evidence.
+- Each Triple question carries the Triple tag. Combined never lists a Triple topic or draws a question from one.
+- A Do Now for a Triple topic uses earlier Biology topics and the Triple topics before it in the same unit, so it does not assume that other Triple units have been taught.
+- The choice is kept on reload, in saved sets, and in copied links (`sci=triple`).
+- Limit: the Combined homeostasis, inheritance and variation topics are not in this tool, so those Triple units build on cells, organisation, bioenergetics and ecology only.
+- `scripts/check-focused-progression.mjs` checks every Triple topic in both activities and both tiers.

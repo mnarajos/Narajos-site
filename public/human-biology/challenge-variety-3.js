@@ -102,7 +102,7 @@ var additions=[
 {
  id:"var3-f170-tissue-culture-evaluate",unit:"f170",area:1,section:"1.2.3",type:"written",level:"stretch",
  register:"1.2.3-r01, r04",cras:"Strategy: weigh a benefit against a limit without a structure being given.",
- stem:"Give one benefit and one limitation of testing a new drug on cultured human cells instead of on a whole animal.",
+ stem:"Outline one benefit and one limitation of testing a new drug on cultured human cells instead of on a whole animal.",
  markPoints:["Benefit: it is faster or cheaper, uses human cells, or uses fewer animals.","Limitation: cultured cells lack a blood supply and other organs, so they cannot show effects on the whole body."],
  model:"Benefit: it is quicker and uses human cells without using animals. Limitation: cultured cells have no blood supply or other organs, so they cannot show effects on the whole body.",
  explain:"Models are simpler than the real body, which makes them easier to use and less able to predict whole-body effects.",
@@ -134,14 +134,14 @@ var additions=[
  hintCue:"Which feature belongs to only one system?"
 },
 {
- id:"var3-f170-skin-blood-flow",unit:"f170",area:2,section:"2.2.2",type:"written",level:"apply",
- register:"2.2.2-r02",cras:"Abstractness: apply circulation to temperature control.",
- stem:"Explain how the circulatory system helps the body lose heat when it is too hot.",
- markPoints:["Blood vessels near the skin surface widen.","More blood flows near the skin surface.","More heat is transferred to the surroundings."],
- model:"Blood vessels near the skin widen, so more blood flows near the surface and more heat is transferred to the surroundings.",
- explain:"The circulatory system carries heat around the body, so changing the flow of blood to the skin changes how much heat is lost.",
- misconception:"Blood vessels do not move closer to the surface; they widen so more blood flows through them.",
- hintCue:"Think about how much blood flows through the skin when you are hot."
+ id:"var3-f170-skin-blood-flow",unit:"f170",area:2,section:"2.2.2",catchup:"3.1.2.temperature",type:"written",level:"apply",
+ register:"2.2.2-r02",cras:"Apply the link between circulation and heat transfer in a recovery period.",
+ stem:"Sam rests in a cool room after exercise. For a time, his skin gets warmer while his core temperature falls. Explain how a change in blood flow could account for both observations.",
+ markPoints:["Arterioles supplying the skin widen.","More warm blood flows to the skin, warming it.","Heat transfers from the skin to the cooler surroundings."],
+ model:"The arterioles supplying Sam’s skin widen. More warm blood reaches his skin from the core, so the skin warms. Heat passes from his skin to the cooler air, helping his core temperature fall.",
+ explain:"Follow the heat from the core to the skin in the blood, then from the skin to the surroundings.",
+ misconception:"The vessels stay in place. Widening the arterioles increases blood flow through the skin.",
+ hintCue:"How could more heat from Sam’s core reach the skin?"
 },
 {
  id:"var3-f170-gut-order",unit:"f170",area:2,section:"2.2.2",type:"order",level:"core",
@@ -187,7 +187,7 @@ var additions=[
 {
  id:"var3-f170-ultrasound-evaluate",unit:"f170",area:2,section:"2.2.3",type:"written",level:"stretch",
  register:"2.2.3-r04",cras:"Strategy: weigh a use against a limit for a test.",
- stem:"Give one use and one limitation of ultrasound as a medical test.",
+ stem:"Outline one use and one limitation of ultrasound as a medical test.",
  markPoints:["Use: it can show soft tissue, such as an unborn baby or the liver, without using ionising radiation.","Limitation: images are poor through bone or gas, or the quality depends on the skill of the operator."],
  model:"Use: it shows soft tissues such as an unborn baby without ionising radiation. Limitation: bone and gas block the image, so some organs cannot be seen well.",
  explain:"Sound waves reflect from boundaries between tissues. Bone and gas reflect most of the waves, so the images behind them are poor.",
@@ -261,7 +261,7 @@ var additions=[
 {
  id:"var3-f170-csf-written",unit:"f170",area:3,section:"3.2.2",type:"written",level:"apply",
  register:"3.2.2-r04, r05",cras:"Complexity: link a structure's role to a reason for testing.",
- stem:"Give one function of cerebrospinal fluid and one reason a doctor might take a sample of it.",
+ stem:"Outline one function of cerebrospinal fluid and one reason a doctor might take a sample of it.",
  markPoints:["Function: it cushions the brain and spinal cord, or supplies nutrients and removes waste.","Reason: to test for infection such as meningitis, or for bleeding around the brain."],
  model:"Cerebrospinal fluid cushions the brain and spinal cord. A sample may be taken to test for infection such as meningitis.",
  explain:"The fluid surrounds the brain and spinal cord, so changes in it can show problems in the central nervous system.",
@@ -310,6 +310,37 @@ var additions=[
  explain:"Treatments work at different levels: molecules, genes, cells and organs.",
  misconception:"Cell therapy is not the same as a transplant. It gives cells, not a whole organ.",
  hintCue:"Which treatment changes a gene, and which gives whole organs?"
+},
+{
+ id:"f171-monitoring-timescales",unit:"f171",area:4,section:"4.2.1",catchup:"4.2.1",type:"written",level:"apply",
+ register:"4.2.1-r01",tariff:3,listGroup:"sentences",listTitle:"Monitoring blood pressure over different timescales",tariffNote:"One mark for the purpose in each patient and one for linking the timing to the decision.",
+ stem:"After sudden blood loss, a ward team takes repeated blood pressure readings close together. For a patient with stable hypertension, a clinic reviews home readings across several weeks. Explain why the same measurement is used on different timescales.",
+ markPoints:["After blood loss, successive readings can reveal a rapid fall in blood pressure or a response to treatment.","For stable hypertension, readings across days or weeks show whether raised pressure persists or management is reducing it.","The ward needs to recognise a change promptly; the clinic needs a pattern that an isolated reading cannot establish."],
+ markNotes:[{accept:["The ward checks whether pressure is continuing to fall after the bleed."],notEnough:["Blood pressure tells the team exactly how much blood was lost. It does not measure blood volume directly."]},{accept:["A series of comparable home readings helps the clinic judge longer-term control."],notEnough:["People with high blood pressure always need less monitoring. The stated patient is stable."]},{accept:["Waiting weeks could miss rapid deterioration, while a single day need not represent the usual pressure."],notEnough:["One condition is acute and one is chronic. Explain why that changes the evidence needed."]}],
+ model:"After blood loss, pressure can fall quickly. Closely spaced readings help the ward recognise deterioration or improvement in time to reassess the patient. In stable hypertension, home readings across weeks show whether high pressure persists and how well it is controlled.",
+ explain:"Match the interval to how quickly the condition could change and what the team needs to decide. A person with a long-term condition may also have an acute episode.",
+ misconception:"The name of a condition alone does not determine a fixed monitoring interval.",hintCue:"What could be missed if the ward waited weeks?"
+},
+{
+ id:"f171-course-duration-outcome",unit:"f171",area:2,section:"2.1",catchup:"2.1",type:"written",level:"apply",
+ register:"2.1-r11",tariff:3,listGroup:"sentences",listTitle:"Comparing treatment courses",tariffNote:"One mark each for interpreting the outcome, explaining the difference between the groups and limiting the conclusion.",
+ evidenceTable:{caption:"Fictional clinic records one year after treatment",columns:["Planned course","Patients free of detectable disease"],rows:[["8 weeks","60%"],["12 weeks","75%"]]},
+ stem:"The clinic usually offered the longer course to patients with earlier-stage disease. A patient says, “Twelve weeks will cure me.” Use the records to explain what the patient can reasonably conclude.",
+ markPoints:["A higher proportion had no detectable disease at one year in the longer-course group (75% compared with 60%).","Disease stage could affect the outcome, so the difference cannot be attributed to course length alone.","The group result at one year cannot guarantee a lasting cure for this individual."],
+ markNotes:[{accept:["The longer-course group was 15 percentage points higher at that follow-up."],notEnough:["Twelve weeks cured 75%. The outcome measured was disease detectable at one year."]},{accept:["Earlier disease may respond better regardless of course length."],notEnough:["The groups differed. Identify the difference that matters."]},{accept:["A patient could have disease recur after the recorded follow-up."],notEnough:["The patient has exactly a 75% chance of permanent cure."]}],
+ model:"At one year, 75% of the longer-course group had no detectable disease, compared with 60% of the shorter-course group. Earlier disease may respond better, so course length alone cannot explain the difference. Neither percentage guarantees this patient a lasting cure.",
+ explain:"Compare the same outcome at the same time, then check who received each treatment.",
+ misconception:"A treatment course is a schedule. Completing it does not establish the outcome.",hintCue:"Who usually received each course?"
+},
+{
+ id:"f171-treatment-goal-review",unit:"f171",area:2,section:"2.1",catchup:"2.1",type:"written",level:"apply",
+ register:"2.2-r08",tariff:3,listGroup:"sentences",listTitle:"Judging whether a management goal was met",tariffNote:"One mark each for the intended benefit, the evidence of harm and the resulting judgement.",
+ stem:"A tumour pressing on the stomach makes eating difficult. Chemotherapy aims to help the patient eat. The tumour shrinks, but nausea means the patient still manages only a few mouthfuls. Explain whether treatment has met its aim.",
+ markPoints:["Shrinkage may reduce the pressure on the stomach.","Nausea is still limiting food intake despite the scan improvement.","The intended improvement in eating has yet to be demonstrated."],
+ markNotes:[{accept:["The smaller tumour could relieve some of the compression."],notEnough:["Chemotherapy worked. State what changed."]},{accept:["The patient still cannot eat a meal because they feel sick."],notEnough:["There are side effects. Use the case evidence."]},{accept:["The scan shows a response, but the daily-life goal is still unmet."],notEnough:["The cancer must be cured because the tumour is smaller."]}],
+ model:"The smaller tumour may put less pressure on the stomach. However, nausea still prevents the patient from eating enough. The scan shows a treatment response, but the intended improvement in eating has yet to occur.",
+ explain:"Judge the result against the aim agreed with the patient. Here the relevant outcome is how well they can eat.",
+ misconception:"A change in tumour size and a change in symptoms are different outcomes.",hintCue:"Which outcome did the patient want to improve?"
 },
 {
  id:"var3-f171-cure-rate",unit:"f171",area:2,section:"2.1",type:"number",level:"apply",
@@ -370,31 +401,31 @@ var additions=[
  id:"var3-f171-prevention-match",unit:"f171",area:2,section:"2.3",type:"match",level:"core",
  register:"2.3-r02, r03, r05, r06",
  stem:"Match each preventive measure to what it does.",
- pairs:[["Screening","Looks for disease early in people with no symptoms"],["Vaccination","Prepares the immune system before an infection"],["Health education","Gives information to help people make healthy choices"],["Check-ups and well-child visits","Monitor health, growth and development"]],
- model:"Screening → finds disease early in people without symptoms; vaccination → prepares the immune system; health education → informs choices; check-ups → monitor health and development.",
+ pairs:[["Screening","Identifies people without symptoms who may need further tests"],["Vaccination","Prepares the immune system before an infection"],["Health education","Gives information to help people make healthy choices"],["Check-ups and well-child visits","Monitor health, growth and development"]],
+ model:"Screening → identifies people who may need diagnostic tests; vaccination → prepares the immune system; health education → informs choices; check-ups → monitor health and development.",
  explain:"Prevention aims to stop disease starting, find it early or reduce its effects.",
- misconception:"Screening does not prevent a disease starting. It finds it earlier, so treatment can start sooner.",
- hintCue:"Which measure is used before any infection happens?"
+ misconception:"A positive screen can prompt further tests. Those tests investigate whether the condition is present.",
+ hintCue:"Which measure prepares the immune system? Which one identifies who may need another test?"
 },
 {
  id:"var3-f171-allergy-intolerance-sort",unit:"f171",area:2,section:"2.3",type:"sort",level:"apply",
  register:"2.3-r01",cras:"Complexity: separate two conditions that can look alike.",
  stem:"Sort each statement: food allergy or food intolerance?",
  groups:["Food allergy","Food intolerance"],
- rows:[["Involves the immune system",0],["Can cause anaphylaxis",0],["Can be tested with a skin prick test or a blood test",0],["Does not involve the immune system",1],["Symptoms usually affect digestion, such as bloating",1],["Often found by removing a food and then reintroducing it",1]],
- model:"Allergy: immune system, anaphylaxis, skin prick or blood test. Intolerance: no immune system, digestive symptoms, remove then reintroduce a food.",
+ rows:[["Involves the immune system",0],["Can cause anaphylaxis",0],["A skin prick test can support assessment of a suspected immediate reaction",0],["Does not involve the immune system",1],["Can result from too little lactase to digest lactose",1],["Undigested lactose can cause bloating",1]],
+ model:"A food allergy involves the immune system and can cause anaphylaxis. A skin prick test can support assessment of an immediate allergy. Lactose intolerance can cause bloating when lactose is poorly digested.",
  explain:"Allergy and intolerance have different mechanisms, so they are tested in different ways.",
  misconception:"An intolerance can be unpleasant, but it does not cause anaphylaxis.",
  hintCue:"Which condition involves the immune system?"
 },
 {
- id:"var3-f171-screening-vaccination",unit:"f171",area:2,section:"2.3",type:"written",level:"stretch",
+ id:"var3-f171-screening-vaccination",unit:"f171",area:2,section:"2.3",type:"written",level:"apply",
  register:"2.3-r07",cras:"Strategy: compare two measures using one similarity and one difference.",
- stem:"Give one similarity and one difference between screening and vaccination as preventive measures.",
- markPoints:["Similarity: both are used before a person has symptoms, or both reduce harm from disease.","Difference: vaccination prevents an infection, but screening finds a disease early so treatment can start sooner."],
- model:"Both are used before a person has symptoms. Vaccination prevents an infection, whereas screening finds a disease early so treatment can start sooner.",
+ stem:"Outline one similarity and one difference between screening and vaccination as preventive measures.",
+ markPoints:["Both aim to reduce harm from disease.","Vaccination prepares the immune system to respond to an infection. Screening identifies people who may need diagnostic tests."],
+ model:"Both aim to reduce harm from disease. Vaccination prepares the immune system and can reduce the risk of serious illness. Screening identifies people without symptoms who may need further tests.",
  explain:"Comparison needs both a point they share and a point where they differ.",
- misconception:"Screening does not stop the disease starting.",
+ misconception:"A positive screen needs follow-up. A vaccinated person can still become ill.",
  hintCue:"Think about when each is used, and what each one does."
 },
 

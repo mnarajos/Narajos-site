@@ -68,9 +68,15 @@ Long questions (30 December 2026, owner's request): each F171 student set ends w
 
 Teachers' assessments (30 December 2026, owner's request): each F170 and F171 topic has a 30-mark assessment (asthma and COPD has 39 marks) at `<page>/teachers/` with questions that are not on the student page. The mark scheme is published only locked (`scripts/lock-mark-scheme.mjs`); all of them open with the same password, which the owner holds. Never commit the readable mark scheme or the password.
 
+Command words (31 December 2026, owner: everything must fit exam board assessment): questions in the F170 and F171 sets, student and teachers', use only the command words in Appendix B of the specification: Analyse, Annotate, Calculate, Choose, Compare, Complete, Describe, Discuss, Draw, Explain, Give examples, Identify, Label, Outline, State. Do not ask with "Name", "Give", "Suggest", "Evaluate", "What", "Which" or "Why". `check-teacher-assessment.mjs` checks this.
+
 ## Human Biology coursework units (28 December 2026)
 
 `/human-biology/independent-practice/fertility-pregnancy/` (F175) practises the skills inside the unit on short invented cases, pitched like simple A-level questions, ending in "what is the most important next step, and why". It never asks for a plan, report or presentation, and uses no assignment wording. The owner asked for it to go live; it is linked from the F175 unit page.
+
+Command words (31 December 2026, owner): questions in the four coursework sets use the words in OCR's list for assignments (Appendix B, non examined assessment): Adapt, Analyse, Assess, Calculate, Classify, Compare, Conclude, Describe, Discuss, Evaluate, Examine, Explain, Interpret, Investigate, Justify, Research, Summarise. State, Outline and Identify are on the exam list only, so they are not used here. The questions still never use the wording of a live assignment. `check-human-practice.mjs` checks this.
+
+The written questions in the question bank for F172 to F175 follow the same list (31 December 2026, owner). Start a "Why" question with "Explain why", and replace "Suggest" with "Explain". `check-human-challenges.mjs` checks this.
 
 ## Printed sheets (owner's standard, 28 December 2026)
 

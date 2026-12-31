@@ -11,7 +11,10 @@
   const K = window.KeystoneHumanKnowledge;
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
+    ...(id === "a3-salt-limit" ? {catchup: "3.3.3.saltwater"} : {}),
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
+    ...(id === "a2-pku" ? {catchup: "2.2.3"} : {}),
+    ...(["a3-glycogen", "a3-bile"].includes(id) || source.startsWith("f174/3.2.2.liverjobs#") ? {catchup: "3.2.2.liverjobs"} : {}),
     samAligned: false, knowledgeOnly: true
   });
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
@@ -76,7 +79,7 @@
   S("a1-surface", "1.3.1", "core", "recognise", "f174/a3#digestion", "C:M R:H A:M S:L",
     "How does chewing help chemical digestion?",
     [["It breaks food into smaller pieces, giving enzymes more surface to act on", ""],
-     ["It breaks all large molecules into glucose", "Chewing breaks food up; enzymes break the molecules."],
+     ["It breaks all large molecules into glucose", "Chewing does not break the bonds inside large molecules."],
      ["It absorbs nutrients into the blood", "Absorption happens in the small intestine."],
      ["It removes the need for enzymes", "Enzymes are still needed to hydrolyse large molecules."]],
     "Mechanical digestion increases the surface area that enzymes can act on.", "What does chewing change about the food pieces?");
@@ -84,7 +87,7 @@
     "Digestive enzymes break large food molecules by hydrolysis. What does hydrolysis use?",
     [["Water, to break bonds between units", ""],
      ["Oxygen, to burn the molecules", "That describes respiration, not hydrolysis."],
-     ["Heat from the stomach", "Enzymes work at body temperature; hydrolysis uses water."],
+     ["Heat from the stomach", "Enzymes work at body temperature. Heat does not break the bonds here."],
      ["Light energy", "Light is not involved in digestion."]],
     "Hydrolysis breaks bonds by adding water, splitting polymers into their units.", "Hydro- means water.");
   S("a1-villi", "1.3.2", "apply", "produce", "f174/a3#villi", "C:M R:M A:M S:M",
@@ -108,7 +111,7 @@
     [["Needs change with age, growth and activity", ""],
      ["Older adults need no vitamins", "Adults still need vitamins; amounts may differ."],
      ["Teenagers do not need protein", "Growing teenagers need protein for new tissue."],
-     ["Reference values are the same for everyone", "Values depend on age, sex, pregnancy and activity."]],
+     ["Reference values are the same for everyone", "One reference value is not suitable for every individual."]],
     "Growth, age, sex, pregnancy and activity all change how much of a nutrient a person needs.", "What changes as people grow and age?");
   X("a2-label-calc", "2.1.2", "core", "produce", "f174/a2#labels", "C:M R:M A:L S:M", {
     type: "number", stem: "A cereal has 20 g of sugars per 100 g. How many grams of sugars are in a 45 g portion?",
@@ -116,25 +119,60 @@
     explain: "45 g is 0.45 of 100 g, so 0.45 × 20 = 9 g of sugars.",
     misconception: "Reading 20 g as the portion value forgets the label is per 100 g.",
     hintCue: "Scale from 100 g to the portion size." });
+  X("a2-rickets", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "A child with vitamin D deficiency has calcium in their diet but develops rickets. Explain why their growing bones can still soften.",
+    markPoints: ["Less calcium is absorbed from the gut when vitamin D is in short supply.", "Less calcium is available to mineralise the growing bones, so they can soften or bend."],
+    markNotes: [{accept: ["less calcium passes from the intestine into the blood"], notEnough: ["the child needs more calcium"]},
+      {accept: ["less mineral is deposited in growing bone"], notEnough: ["bones are unhealthy"]}],
+    model: "Vitamin D helps the gut absorb calcium. Even with calcium in food, less may reach the growing bones, leaving them poorly mineralised and soft.",
+    explain: "Calcium intake and calcium absorption are different steps.", misconception: "Vitamin D helps make calcium available. It does not turn into calcium.", hintCue: "Trace the calcium from food to growing bone." });
+  X("a2-night-vision", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "A person with a confirmed vitamin A deficiency sees well in daylight but struggles at dusk. Explain the difference.",
+    markPoints: ["Vitamin A is needed to make the light-sensitive pigment in rod cells.", "Rods support vision in low light, so a shortage of their pigment makes dim-light vision worse."],
+    markNotes: [{accept: ["less visual pigment is available in retinal rods"], notEnough: ["vitamin A is good for eyes"]},
+      {accept: ["rods become less sensitive to weak light"], notEnough: ["it gets dark at dusk"]}],
+    model: "The retina needs vitamin A to make the pigment in rod cells. With less pigment, rods are less sensitive to weak light, so the difficulty is most noticeable at dusk.",
+    explain: "The light conditions help link the symptom to the affected cells.", misconception: "The symptom alone would not establish vitamin A deficiency.", hintCue: "Which retinal cells work in dim light?" });
+  X("a2-folate-timing", "2.2.1", "apply", "transfer", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "Explain how folic acid taken before pregnancy can lower the chance of spina bifida.",
+    markPoints: ["Folate supports cell division when the neural tube is forming and closing.", "Closure happens early, so taking folic acid beforehand can make folate available during that stage."],
+    markNotes: [{accept: ["folate supports early development and closure of the neural tube"], notEnough: ["the baby needs vitamins"]},
+      {accept: ["the neural tube closes before some people know they are pregnant"], notEnough: ["earlier is always better"]}],
+    model: "Cells divide as the neural tube forms and closes early in pregnancy. Taking folic acid before pregnancy helps supply folate at that time and reduces the risk of incomplete closure.",
+    explain: "Timing matters because the tube closes early in development.", misconception: "Lower risk does not mean every case of spina bifida can be prevented.", hintCue: "When does the structure affected in spina bifida develop?" });
+  X("a2-oedema", "2.2.1", "apply", "transfer", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "A child with kwashiorkor has lost muscle but their body mass has hardly changed. Explain how swelling could account for these measurements.",
+    markPoints: ["Oedema means extra fluid has collected in the tissues.", "The extra fluid adds mass and can mask the loss of muscle."],
+    markNotes: [{accept: ["the swollen tissues contain retained water"], notEnough: ["the child looks bigger"]},
+      {accept: ["fluid gain offsets tissue loss on the scales"], notEnough: ["the scales are inaccurate"]}],
+    model: "Fluid collects in the tissues in kwashiorkor. Its mass can offset the mass of muscle lost, so a similar body mass can hide worsening malnutrition.",
+    explain: "A scale measures the combined mass of tissues and body water.", misconception: "Swelling alone does not show that muscle has grown.", hintCue: "What else contributes to body mass besides muscle?" });
+  X("a2-iron-oxygen", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "A person with iron-deficiency anaemia breathes normally at rest. Explain why their blood can still carry less oxygen.",
+    markPoints: ["Iron is needed to make haemoglobin, so a shortage can reduce the amount of haemoglobin in the blood.", "Less haemoglobin is available to bind and carry oxygen."],
+    markNotes: [{accept: ["the blood contains less haemoglobin because iron is in short supply"], notEnough: ["the blood is weak"]},
+      {accept: ["there are fewer haemoglobin binding sites for oxygen"], notEnough: ["less air enters the lungs"]}],
+    model: "Iron is needed to make haemoglobin. With less haemoglobin available, a given volume of blood can carry less oxygen even when air is reaching the lungs normally.",
+    explain: "Breathing brings air to the lungs. Oxygen transport in blood also depends on haemoglobin.", misconception: "Iron deficiency affects oxygen transport even without an airway problem.", hintCue: "Which substance in red blood cells binds oxygen?" });
   S("a2-scurvy", "2.2.1", "core", "recognise", "f174/a2#deficiency", "C:M R:M A:M S:L",
     "Why does a lack of vitamin C cause poor wound healing?",
     [["Vitamin C is needed to make collagen", ""],
-     ["Vitamin C carries oxygen in the blood", "Haemoglobin carries oxygen; vitamin C helps make collagen."],
-     ["Vitamin C makes platelets stick together", "Platelets clot blood; collagen strengthens tissues."],
+     ["Vitamin C carries oxygen in the blood", "Haemoglobin carries oxygen; vitamin C is not the oxygen-carrying molecule."],
+     ["Vitamin C makes platelets stick together", "Platelets help blood to clot. Vitamin C has a different job in healing."],
      ["Vitamin C is a source of energy for cells", "Vitamins do not supply significant energy."]],
     "Collagen strengthens skin, gums and blood vessels, so too little slows healing.", "Which protein needs vitamin C?");
   S("a2-protein-energy", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:H S:M",
     "During long-term starvation, why do muscles waste?",
     [["Muscle protein is broken down to supply energy and amino acids", ""],
      ["Muscles store all the body's glucose", "Glycogen stores are small and are used early."],
-     ["Starvation causes muscles to fill with fat", "Fat stores are used up, not added to muscle."],
+     ["Starvation causes muscles to fill with fat", "Starvation is a shortage of food energy; filling muscle with fat does not explain the wasting."],
      ["Muscles stop receiving oxygen", "The cause is lack of food energy, not oxygen."]],
     "When energy and protein intake are too low, the body breaks down muscle protein.", "Where does the body get energy when food runs out?");
   S("a2-coeliac", "2.2.2", "core", "recognise", "f174/a2#handling", "C:M R:M A:M S:L",
     "In coeliac disease, which structures are damaged by the immune reaction to gluten?",
     [["The villi of the small intestine", ""],
-     ["The teeth", "The reaction affects the small intestine lining."],
-     ["The stomach muscles", "The villi are damaged, not the stomach muscle."],
+     ["The teeth", "Chewing is a mechanical process; the immune reaction does not damage the teeth."],
+     ["The stomach muscles", "The stomach muscles are not the structures damaged by this immune reaction."],
      ["The kidney tubules", "The kidneys are not the site of the reaction."]],
     "Damage to the villi reduces the surface for absorption.", "Where are nutrients absorbed?");
   X("a2-sort", "2.2.2", "apply", "complete", "f174/a2#handling", "C:H R:M A:M S:M", {
@@ -153,32 +191,90 @@
     "Anaphylaxis is life-threatening and is treated with adrenaline, then emergency care.", "Which hormone opens the airways?");
   S("a2-pku", "2.2.3", "apply", "produce", "f174/a2#excess", "C:H R:H A:H S:M",
     "Why do people with PKU follow a diet low in phenylalanine?",
-    [["They cannot convert phenylalanine, so it builds up and harms the brain", ""],
+    [["They convert phenylalanine too slowly, so it can accumulate and harm the brain", ""],
      ["Phenylalanine causes an allergic reaction", "PKU is an enzyme disorder, not an allergy."],
      ["They cannot absorb any amino acids", "Other amino acids are absorbed normally."],
      ["Phenylalanine is a sugar they cannot digest", "Phenylalanine is an amino acid."]],
-    "A missing enzyme means phenylalanine accumulates; limiting it in the diet prevents harm.", "What does the missing enzyme normally do?");
+    "Reduced enzyme activity slows conversion to tyrosine. Limiting dietary phenylalanine helps keep its level within the managed range.", "Which conversion is slower?");
   X("a2-written", "2.2.3", "stretch", "transfer", "f174/a2#excess", "C:H R:M A:H S:H", {
     type: "written", stem: "Explain how a long-term energy intake greater than energy use can increase the risk of type 2 diabetes.",
-    markPoints: ["Extra energy is stored as fat, so body fat increases.", "Obesity is linked to target cells responding less to insulin.", "Reduced insulin response means blood glucose stays high."],
-    model: "Excess energy is stored as fat; obesity is linked to reduced response to insulin, so blood glucose stays raised, which is type 2 diabetes.",
+    markPoints: ["Extra energy is stored as fat, so body fat increases.", "Obesity is linked to target cells responding less to insulin.", "Blood glucose can stay high if extra insulin secretion cannot compensate."],
+    model: "A sustained energy surplus can increase fat storage. Greater adiposity can reduce how effectively tissues respond to insulin. If insulin secretion cannot compensate, blood glucose may remain high.",
     explain: "Link the stored energy to obesity, then obesity to insulin response.",
     misconception: "Do not credit 'eating sugar causes diabetes' on its own; the link is through energy balance and insulin response.",
     hintCue: "What happens to extra energy, and what does that change about insulin?" });
+
+  // OCR F174 2.2.3. Independent practice uses fictional observations.
+  X("excess-balance", "2.2.3", "apply", "produce", "f174/2.2.3#energy", "C:M R:M A:L S:M", {
+    catchup: "2.2.3", type: "number", stem: "Over 20 days, mean daily energy intake is 9,100 kJ and mean daily use is 8,800 kJ. Calculate the total surplus in kJ.",
+    correct: 6000, tolerance: 0, answerUnit: "kJ", model: "6,000 kJ",
+    explain: "The daily difference is 300 kJ. Over 20 days the surplus is 20 × 300 = 6,000 kJ.",
+    misconception: "300 kJ is the daily surplus. The question asks for the whole period.", hintCue: "What period does each mean cover?" });
+  X("excess-product", "2.2.3", "core", "produce", "f174/2.2.3#pku", "C:L R:L A:L S:L", {
+    catchup: "2.2.3", type: "short", stem: "Name the amino acid normally formed when the enzyme affected in PKU acts on phenylalanine.",
+    accepted: ["tyrosine", "L-tyrosine"], model: "Tyrosine", explain: "The enzyme converts phenylalanine into tyrosine.",
+    misconception: "Phenylalanine is the substance the enzyme acts on.", hintCue: "Recall the product of the conversion." });
+  X("excess-pressure", "2.2.3", "core", "produce", "f174/2.2.3#energy", "C:L R:L A:L S:L", {
+    catchup: "2.2.3", type: "short", stem: "Name the condition in which arterial blood pressure remains persistently high.",
+    accepted: ["hypertension", "arterial hypertension", "systemic hypertension"], model: "Hypertension",
+    explain: "Hypertension describes persistently raised blood pressure. A person may have no symptoms.",
+    misconception: "High blood cholesterol is a different measurement.", hintCue: "Recall the term for persistently high pressure." });
+  X("excess-exertion", "2.2.3", "apply", "transfer", "f174/2.2.3#artery", "C:M R:L A:M S:M", {
+    catchup: "2.2.3", type: "written", stem: "A narrowed coronary artery supplies enough blood at rest. Explain why the person may experience chest pain when climbing stairs.",
+    markPoints: ["The working heart muscle needs more oxygen during exertion.", "The narrowed artery can limit the rise in blood flow needed to meet that demand."],
+    markNotes: [{accept:["greater oxygen demand for respiration"],notEnough:["the person needs air"]},{accept:["oxygen delivery cannot rise sufficiently"],notEnough:["there is no blood flow"]}],
+    model: "The heart works harder on the stairs. Blood flow through the narrowed artery may fail to increase enough to supply the oxygen the heart muscle now needs, which can cause pain.",
+    explain: "Compare oxygen supply with demand during activity.", misconception: "A narrowed artery can still carry blood.", hintCue: "Which muscle does the artery supply?" });
+  X("excess-liver", "2.2.3", "core", "produce", "f174/2.2.3#energy", "C:M R:L A:M S:L", {
+    catchup: "2.2.3", type: "written", stem: "A scan shows excess fat within liver cells. Explain why this finding alone cannot establish a long-term dietary energy surplus.",
+    markPoints: ["The scan shows a store of fat in liver cells.", "It gives no comparison of energy intake and expenditure over time."],
+    markNotes: [{accept:["evidence of fat accumulation"],notEnough:["the liver is unhealthy"]},{accept:["other causes could explain the finding"],notEnough:["the scan might be wrong"]}],
+    model: "The scan shows where fat has accumulated. It does not record how much energy the person consumed or used over previous months.",
+    explain: "An observation about storage cannot by itself establish the cause.", misconception: "A single observation cannot measure a long-term balance.", hintCue: "What quantities would establish a surplus?" });
+  X("excess-compensation", "2.2.3", "apply", "transfer", "f174/2.2.3#energy", "C:M R:M A:M S:M", {
+    catchup: "2.2.3", type: "written", stem: "Muscle cells respond less strongly to insulin. After a meal, blood glucose still returns to its usual range. Explain how extra insulin secretion could account for this.",
+    markPoints: ["Each given amount of insulin now has a smaller effect on glucose uptake.", "More insulin can compensate sufficiently for glucose uptake to continue."],
+    markNotes: [{accept:["lower insulin sensitivity"],notEnough:["there is no response to insulin"]},{accept:["more insulin can overcome part of this resistance"],notEnough:["the pancreas makes glucose"]}],
+    model: "The muscle cells can still respond. A higher insulin concentration can stimulate sufficient glucose uptake despite their lower sensitivity.",
+    explain: "Reduced sensitivity does not imply complete loss of response.", misconception: "Insulin resistance can be present before glucose stays elevated.", hintCue: "Is some response to insulin still possible?" });
+  X("excess-thirst", "2.2.3", "apply", "transfer", "f174/2.2.3#energy", "C:M R:M A:M S:M", {
+    catchup: "2.2.3", type: "written", stem: "A person with high blood glucose has glucose in their urine. Explain how this could contribute to thirst.",
+    markPoints: ["More water leaves the body with the glucose in the urine.", "The extra water loss can increase thirst."],
+    markNotes: [{accept:["urinary glucose increases water loss by osmosis"],notEnough:["sugar leaves the body"]},{accept:["the body needs to replace lost water"],notEnough:["sugar tastes sweet"]}],
+    model: "When glucose is lost in the urine, it keeps more water in the urine too. Losing that extra water can make the person thirsty.",
+    explain: "Follow the water from the body into the urine.", misconception: "Thirst alone has many possible causes.", hintCue: "Which loss increases the need to drink?" });
+  X("excess-essential", "2.2.3", "apply", "transfer", "f174/2.2.3#pku", "C:M R:L A:M S:M", {
+    catchup: "2.2.3", type: "written", stem: "Explain why a child with PKU still needs some phenylalanine in their diet.",
+    markPoints: ["Phenylalanine is an essential amino acid needed to make proteins for growth.", "A limited intake balances this need with the risk of accumulation."],
+    markNotes: [{accept:["dietary phenylalanine supplies a building block for new proteins"],notEnough:["all nutrients are good"]},{accept:["supply has to match the limited capacity to process it"],notEnough:["give unlimited protein"]}],
+    model: "Growth requires new proteins containing phenylalanine. The diet must supply this essential amino acid while allowing for slower conversion to tyrosine.",
+    explain: "A reduced ability to process phenylalanine does not remove the need for it.", misconception: "Complete exclusion would remove an essential building block.", hintCue: "What does a growing child use amino acids for?" });
+  X("excess-salt", "2.2.3", "apply", "transfer", "f174/2.2.3#energy", "C:M R:M A:M S:M", {
+    catchup: "2.2.3", type: "written", stem: "A food diary shows a high salt intake. The person feels well. Explain what further evidence would help establish whether they have hypertension.",
+    markPoints: ["Blood pressure should be measured repeatedly under appropriate conditions.", "High salt intake can raise risk and hypertension can occur without symptoms."],
+    markNotes: [{accept:["a series of blood pressure readings"],notEnough:["measure salt again"]},{accept:["feeling well cannot exclude hypertension"],notEnough:["salt proves high pressure"]}],
+    model: "Repeated blood pressure measurements can show whether pressure stays high. The diary shows a risk factor and the absence of symptoms cannot exclude hypertension.",
+    explain: "Distinguish evidence of persistent high pressure from evidence about diet.", misconception: "A risk factor cannot establish an individual diagnosis.", hintCue: "Which quantity defines this condition?" });
+  X("excess-cholesterol", "2.2.3", "core", "produce", "f174/2.2.3#artery", "C:M R:L A:L S:M", {
+    catchup: "2.2.3", type: "written", stem: "Explain how raised LDL cholesterol can reduce the space available for blood to flow through a coronary artery.",
+    markPoints: ["Cholesterol can accumulate in plaques within the artery wall.", "A plaque can project into the lumen and narrow it."],
+    markNotes: [{accept:["fatty deposits develop in the wall"],notEnough:["fat floats in the blood"]},{accept:["the channel through the artery becomes narrower"],notEnough:["the blood is thicker"]}],
+    model: "Raised LDL cholesterol can contribute to plaque formation in the artery wall. As plaque grows it may narrow the lumen.",
+    explain: "Locate the change in the wall and then describe its effect on the lumen.", misconception: "Atherosclerotic narrowing is not caused by a lump of dietary fat travelling from a meal.", hintCue: "Distinguish the wall from the space inside it." });
 
   // ------------------------------------------------------------ Area 3 metabolism and its control
   S("a3-glycogen", "3.2.2", "warmup", "recognise", "f174/a3#liver", "C:L R:M A:M S:L",
     "In which form does the liver store glucose?",
     [["Glycogen", ""],
-     ["Glucagon", "Glucagon is a hormone; glycogen is the store. The words look alike."],
+     ["Glucagon", "Glucagon is a hormone involved in blood glucose control; it is not the storage molecule."],
      ["Starch", "Starch is the plant store."],
      ["Urea", "Urea is a waste product from amino acids."]],
     "The liver stores glucose as glycogen and releases it when blood glucose falls.", "Glyco-gen: generates glucose.");
-  S("a3-deamination", "3.2.1", "core", "recognise", "f174/a3#liver", "C:M R:M A:M S:L",
+  S("a3-deamination", "3.2.1", "core", "recognise", "f174/3.2.1.aminogroups#two", "C:M R:M A:M S:L",
     "What happens to excess amino acids in the liver?",
     [["The amino group is removed and turned into urea", ""],
-     ["They are stored as protein in the liver", "The body cannot store excess amino acids as protein."],
-     ["They are excreted unchanged in urine", "They are deaminated first; urea is excreted."],
+     ["They are stored as protein in the liver", "The liver can use amino acids to make proteins, but it does not store surplus amino acids for later."],
+     ["They are excreted unchanged in urine", "Urine removes waste products; excess amino acids are normally processed in the liver first."],
      ["They are turned into bile", "Bile is made from other substances and emulsifies fat."]],
     "Deamination removes the amino group, which becomes ammonia and then urea.", "What contains nitrogen?");
   S("a3-bile", "3.2.3", "core", "recognise", "f174/a3#liver", "C:M R:M A:M S:L",
@@ -188,7 +284,7 @@
      ["Absorbs glucose into the blood", "Villi absorb glucose."],
      ["Makes urea from ammonia", "That happens in the liver."]],
     "Emulsifying gives lipase a larger surface of fat to act on.", "What does an emulsion do to fat?");
-  X("a3-order", "3.2.3", "core", "complete", "f174/a3#liver", "C:M R:M A:M S:M", {
+  X("a3-order", "3.2.3", "core", "complete", "f174/3.2.1.aminogroups#two", "C:M R:M A:M S:M", {
     type: "order", stem: "Put the steps from excess amino acid to excretion in order.",
     items: ["Amino group removed in the liver", "Ammonia formed", "Ammonia converted to urea", "Urea filtered and excreted by the kidneys"],
     model: "Deamination → ammonia → urea → excretion in urine",
@@ -198,9 +294,9 @@
   S("a3-ghrelin", "3.3.1", "apply", "produce", "f174/a3#liver", "C:M R:H A:M S:M",
     "Ghrelin levels rise before a meal and fall after eating. What effect does this have?",
     [["Hunger increases before a meal and falls after", ""],
-     ["Blood glucose falls before a meal", "Ghrelin affects appetite, not glucose directly."],
-     ["Water reabsorption increases", "That is ADH."],
-     ["Fat stores release leptin before a meal", "Leptin comes from fat tissue and reduces appetite."]],
+     ["Blood glucose falls before a meal", "Blood glucose is controlled by several hormones; this choice does not describe ghrelin’s main role before a meal."],
+     ["Water reabsorption increases", "A different hormone, ADH, controls water reabsorption."],
+     ["Fat stores release leptin before a meal", "Fat tissue does release leptin, but ghrelin does not cause this."]],
     "Ghrelin from the stomach increases hunger; levels fall after eating.", "Which hormone signals hunger?");
   S("a3-leptin", "3.3.1", "apply", "produce", "f174/a3#liver", "C:H R:H A:H S:M",
     "A study finds high leptin in some people with obesity, yet they still feel hungry. What is a cautious conclusion?",
@@ -234,7 +330,7 @@
   S("a4-athlete", "4.2.1", "core", "recognise", "f174/a4#bmi", "C:M R:M A:M S:L",
     "A rugby player has a BMI of 31 but little body fat. Why?",
     [["BMI cannot tell muscle mass from fat mass", ""],
-     ["The player must have too much body fat", "BMI does not measure fat directly."],
+     ["The player must have too much body fat", "A high BMI alone does not prove that a person has excess body fat."],
      ["BMI is only calculated for children", "BMI is used for adults."],
      ["Muscle has no mass", "Muscle is dense and adds to mass."]],
     "BMI uses total mass, so a lot of muscle can give a high BMI without much fat.", "Does BMI separate muscle from fat?");
@@ -242,15 +338,15 @@
     "Why does a glucose biosensor use the enzyme glucose oxidase?",
     [["It reacts only with glucose, so the signal reflects glucose", ""],
      ["It turns glucose into insulin", "No enzyme turns glucose into insulin."],
-     ["It works on any sugar equally", "Its specificity is why it is used."],
+     ["It works on any sugar equally", "Glucose oxidase does not react equally with every sugar."],
      ["It stores glucose for later", "It is used to measure glucose, not store it."]],
     "The enzyme's specificity means the electrical signal depends on glucose concentration.", "What makes the reading specific?");
   S("a4-cgm", "4.2.3", "apply", "produce", "f174/a4#monitoring", "C:H R:M A:H S:M",
     "A continuous monitor reads normal while a finger-prick test, taken just after exercise, reads low. Which explanation fits?",
     [["The monitor reads tissue fluid, which lags behind blood glucose", ""],
      ["Finger-prick tests always read too low", "The difference is explained by timing, not a fixed error."],
-     ["The monitor measures insulin, not glucose", "It measures glucose in tissue fluid."],
-     ["Exercise raises blood glucose", "Exercise usually lowers blood glucose."]],
+     ["The monitor measures insulin, not glucose", "A continuous monitor measures glucose, not insulin."],
+     ["Exercise raises blood glucose", "Exercise can change blood glucose; a rise would not explain the low finger-prick reading described."]],
     "Glucose in tissue fluid follows blood glucose after a delay, so rapid changes show first in blood.", "Where does each device measure?");
   S("a4-endoscopy", "4.1.2", "core", "recognise", "f174/a4#imaging", "C:M R:H A:M S:L",
     "Which investigation shows bone best?",
@@ -274,7 +370,7 @@
     misconception: "Type 1 diabetes is not treated by diet alone because insulin is missing.",
     hintCue: "What is missing in each condition?" });
   X("a4-written", "4.2.2", "stretch", "transfer", "f174/a4#records", "C:H R:M A:H S:H", {
-    type: "written", stem: "A patient's food diary suggests a good iron intake, but a blood test shows low iron. Suggest two explanations.",
+    type: "written", stem: "A patient's food diary suggests a good iron intake, but a blood test shows low iron. Explain two possible reasons for this.",
     markPoints: ["The diary may not record what was actually eaten.", "Iron may be poorly absorbed, for example because of coeliac disease.", "Iron may be lost, for example through bleeding.", "Sampling or measurement conditions may affect the blood result."],
     model: "The diary may be inaccurate, or iron may be poorly absorbed or lost, or the sample conditions may affect the result.",
     explain: "A record shows intake; a biomarker shows status. Absorption, loss and measurement link the two.",
@@ -285,7 +381,7 @@
   S("a1-lipid", "1.1", "core", "recognise", "f174/a1#macro", "C:M R:M A:M S:L",
     "Which molecule forms the main structure of cell membranes?",
     [["Phospholipid", ""],
-     ["Triglyceride, the main fat stored for energy", "Triglycerides are energy stores; membranes are mainly phospholipid."],
+     ["Triglyceride, the main fat stored for energy", "Triglycerides are mainly energy stores; they do not form the main structure of cell membranes."],
      ["Glycogen", "Glycogen is a carbohydrate store in liver and muscle."],
      ["Collagen", "Collagen is a structural protein in skin and tendons."]],
     "Phospholipids form the bilayer of cell membranes.", "Which lipid has a phosphate group?");
@@ -305,30 +401,239 @@
     "Losing excess fat by changing energy balance can reduce fat in the liver.", "What caused the excess fat?");
 
   // ---- NEA gap fix (21 Dec): deamination and transamination (specification 3.2.1)
+  X("amino-transfer-term", "3.2.1", "core", "produce", "f174/3.2.1.aminogroups#two", "C:L R:M A:L S:L", {
+    type: "short",
+    stem: "A liver cell transfers an amino group from one molecule to another to make a different amino acid. Name this process.",
+    accepted: ["transamination"],
+    model: "Transamination.",
+    explain: "The nitrogen is reused in another amino acid.",
+    misconception: "Deamination removes an amino group and can release ammonia.",
+    hintCue: "Think about the destination of the amino group."
+  });
+  X("amino-toxic-product", "3.2.3", "core", "produce", "f174/3.2.1.aminogroups#two", "C:L R:M A:L S:L", {
+    type: "short",
+    stem: "Which toxic nitrogen-containing substance is released by deamination and converted to urea in the liver?",
+    accepted: ["ammonia", "NH3", "NH₃"],
+    model: "Ammonia.",
+    explain: "Conversion to urea allows waste nitrogen to be transported for excretion in a less toxic form.",
+    misconception: "Urea is the product of the next stage.",
+    hintCue: "Which substance must the liver convert?"
+  });
+  X("amino-label", "3.2.1", "apply", "transfer", "f174/3.2.1.aminogroups#two", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A harmless label follows the nitrogen of one amino group. Later, the label is in a different amino acid. Explain how transamination accounts for the observation.",
+    markPoints: ["The original amino group was transferred to another molecule.", "Its nitrogen became part of the newly formed amino acid."],
+    markNotes: [{"accept": ["The original amino acid donated its amino group."], "notEnough": ["The original molecule moved to another cell."]}, {"accept": ["The label follows the nitrogen into the product."], "notEnough": ["The nitrogen was excreted in urea."]}],
+    model: "The original amino acid donated its labelled amino group to another molecule. That molecule became a different amino acid containing the label.",
+    explain: "Track the group that carries the label.",
+    misconception: "The nitrogen was excreted in urea.",
+    hintCue: "Which part of the original amino acid contained the label?"
+  });
+  X("amino-carbon", "3.2.1", "apply", "transfer", "f174/3.2.1.aminogroups#two", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A learner says the whole of a surplus amino acid must leave the body in urine. Explain one possible use of its carbon part after deamination.",
+    markPoints: ["Deamination removes the nitrogen-containing amino group, leaving a carbon skeleton.", "The carbon skeleton can be used in respiration or converted to another substance such as fat."],
+    markNotes: [{"accept": ["The carbon part remains after the amino group is removed."], "notEnough": ["All of the amino acid becomes urea."]}, {"accept": ["It can provide a substrate for respiration."], "notEnough": ["It is useful. Identify a use."]}],
+    model: "Removal of the amino group leaves a carbon skeleton. The liver can use that skeleton in respiration while nitrogen is disposed of as urea.",
+    explain: "The nitrogen and carbon parts can follow different routes.",
+    misconception: "It is useful. Identify a use.",
+    hintCue: "Which part remains after removal of the amino group?"
+  });
+  X("amino-roles", "3.2.3", "apply", "transfer", "f174/3.2.1.aminogroups#two", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A learner says that finding urea in urine shows the kidneys made it. Explain how urea reaches the urine.",
+    markPoints: ["The liver produces urea from ammonia and releases it into the blood.", "The kidneys remove urea from the blood for excretion in urine."],
+    markNotes: [{"accept": ["Blood carries urea away from the liver."], "notEnough": ["The kidneys make urea from protein."]}, {"accept": ["Urea is filtered from blood in the kidneys."], "notEnough": ["The urine carries it to the kidneys."]}],
+    model: "The liver makes urea from ammonia. Blood carries urea to the kidneys, where it is filtered and can leave in urine.",
+    explain: "Distinguish production, transport and excretion.",
+    misconception: "The urine carries it to the kidneys.",
+    hintCue: "Which organ first converts ammonia?"
+  });
+  X("amino-essential", "3.2.1", "apply", "transfer", "f174/3.2.1.aminogroups#two", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A person eats very little of one essential amino acid. Explain why transamination alone cannot make up the shortfall.",
+    markPoints: ["Transamination can produce some amino acids by transferring amino groups.", "The body cannot make enough of an essential amino acid, so it must be supplied by the diet."],
+    markNotes: [{"accept": ["Nitrogen can be reused to form certain amino acids."], "notEnough": ["Transamination produces all amino acids."]}, {"accept": ["The missing essential amino acid must come from food."], "notEnough": ["More nitrogen alone solves the shortage."]}],
+    model: "Transamination lets the body make some amino acids. It cannot supply enough of an essential amino acid, so the diet must provide it.",
+    explain: "An amino group is only part of an amino acid.",
+    misconception: "More nitrogen alone solves the shortage.",
+    hintCue: "What does essential mean in nutrition?"
+  });
+  X("amino-detox", "3.2.3", "apply", "transfer", "f174/3.2.1.aminogroups#two", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Ammonia is still being formed, but liver cells convert less of it to urea. Explain one likely change in the blood and why it matters.",
+    markPoints: ["Ammonia can accumulate when less is converted to urea.", "Accumulation is harmful because ammonia is toxic."],
+    markNotes: [{"accept": ["Ammonia concentration may rise."], "notEnough": ["All liver functions have stopped."]}, {"accept": ["Less nitrogen is converted into its less toxic transport form."], "notEnough": ["The kidneys are damaged. The change described is in the liver."]}],
+    model: "Ammonia may build up in the blood because it is being produced faster than the liver converts it to urea. This is harmful because ammonia is toxic.",
+    explain: "Compare production with removal before predicting the change.",
+    misconception: "The kidneys are damaged. The change described is in the liver.",
+    hintCue: "What normally prevents ammonia from accumulating?"
+  });
   S("a3-transamination", "3.2.1", "apply", "produce", "f174/3.2.1.aminogroups#two", "C:H R:M A:H S:M",
     "Which statement correctly separates transamination from deamination in the liver?",
     [["Transamination moves an amino group to another molecule; deamination removes it, leading to urea", ""],
-     ["Transamination makes urea; deamination makes glucose", "Urea comes from the amino group removed by deamination."],
+     ["Transamination makes urea; deamination makes glucose", "Transamination does not make urea."],
      ["Both processes release the amino group as free protein", "Neither process makes protein from the amino group."],
      ["Transamination removes the amino group from fats", "Both processes act on amino acids, not fats."]],
     "Transamination passes an amino group to a keto acid, making a different amino acid. Deamination removes it, and it is converted to urea for excretion.", "Is the amino group moved on or removed?");
 
+  for (const question of K.questions) {
+    if (question.source?.startsWith("f174/3.2.1.aminogroups#")) question.catchup = "3.2.1.aminogroups";
+  }
+
   // ---- Specification coverage questions, added 22 Dec
+  X("liver-iron", "3.2.2", "core", "produce", "f174/3.2.2.liverjobs#fats", "C:L R:L A:L S:L", {
+    type:"short",stem:"Which mineral stored in the liver can later be used to make haemoglobin?",
+    accepted:["iron","Fe"],model:"Iron",
+    explain:"Iron is part of the haem group in haemoglobin.",misconception:"Glycogen is a carbohydrate store.",hintCue:"Which element helps haemoglobin carry oxygen?" });
+  X("liver-between-meals", "3.2.2", "apply", "transfer", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M", {
+    type:"written",stem:"Between meals, glucose absorption from the intestine falls. Explain how the liver can use a stored carbohydrate to help maintain blood glucose.",
+    markPoints:["Liver cells break down glycogen.", "They release glucose into the blood, helping supply other tissues."],
+    markNotes:[{accept:["glycogen is converted to glucose"],notEnough:["the liver breaks down glucagon"]},{accept:["glucose enters the circulation"],notEnough:["the liver releases glycogen"]}],
+    model:"Liver cells break down glycogen and release glucose into the blood. Other tissues can then take up glucose even when little is entering from the intestine.",
+    explain:"Glycogen is the store. Glucose is the substance released.",misconception:"Glucagon is a hormone, not a carbohydrate store.",hintCue:"In what form does carbohydrate travel in blood?" });
+  X("liver-fat-synthesis", "3.2.1", "apply", "transfer", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M", {
+    type:"written",stem:"A meal supplies more carbohydrate than is needed immediately. Describe how some of its carbon can end up in stored fat.",
+    markPoints:["The liver can use excess carbohydrate to make fatty acids.", "Fatty acids can be incorporated into fat for storage."],
+    markNotes:[{accept:["excess glucose can be converted to fatty acids"],notEnough:["carbohydrate is absorbed"]},{accept:["the fatty acids form triglycerides that can be stored"],notEnough:["all the glucose must become fat"]}],
+    model:"Liver cells can use excess glucose to make fatty acids. Those fatty acids can be incorporated into triglycerides and stored.",
+    explain:"The carbon atoms can become part of a different type of molecule.",misconception:"Storage as glycogen is one possible fate of excess carbohydrate.",hintCue:"Which components of stored fat can the liver make?" });
+  X("liver-nitrogen-route", "3.2.3", "core", "complete", "f174/3.2.2.liverjobs#detox", "C:M R:M A:M S:L", {
+    type:"order",stem:"Order these events in the removal of nitrogen from excess amino acids.",
+    items:["Amino groups are removed from excess amino acids","The liver converts the resulting ammonia into urea","Blood carries the urea to the kidneys","Urea leaves the body in urine"],
+    model:"Removal of amino groups → urea formation in the liver → transport in blood → excretion in urine.",
+    explain:"The liver makes the less toxic nitrogenous waste. The kidneys excrete it.",misconception:"Making urea and removing it from the body are different processes.",hintCue:"Where is urea formed before the blood carries it away?" });
+  X("liver-bile-surface", "3.2.3", "apply", "transfer", "f174/3.2.2.liverjobs#detox", "C:M R:M A:M S:M", {
+    type:"written",stem:"Less bile reaches the small intestine, but lipase is still present. Explain why fat digestion could be slower.",
+    markPoints:["Less emulsification leaves larger fat droplets.", "These provide less surface area for lipase to act on for the same amount of fat."],
+    markNotes:[{accept:["fewer small droplets form"],notEnough:["there is less fat"]},{accept:["there is less contact between lipase and fat"],notEnough:["bile is the enzyme"]}],
+    model:"With less bile, fewer large droplets are dispersed into small ones. The same amount of fat then has less exposed surface for lipase, so digestion can be slower.",
+    explain:"Bile salts help expose fat to lipase. Lipase catalyses digestion.",misconception:"Emulsification changes droplet size without breaking down the fat molecules.",hintCue:"Which part of a droplet is accessible to lipase?" });
+  X("liver-alcohol-rate", "3.2.3", "apply", "transfer", "f174/3.2.2.liverjobs#detox", "C:M R:M A:M S:M", {
+    type:"written",stem:"Alcohol is entering the bloodstream faster than the body removes it. Explain why the amount in the body can rise while liver enzymes are breaking it down.",
+    markPoints:["The liver is metabolising some alcohol during this time.", "More enters than is removed over the same interval, so the total rises."],
+    markNotes:[{accept:["breakdown and absorption can occur at the same time"],notEnough:["the liver stops working"]},{accept:["net gain because the input rate exceeds removal"],notEnough:["all alcohol stays in the body"]}],
+    model:"Liver enzymes are metabolising alcohol, but they remove less than is entering over the same time. The difference adds to the amount already in the body.",
+    explain:"The direction of change depends on both rates.",misconception:"A rising amount does not show that metabolism has stopped.",hintCue:"Compare what enters with what leaves over the same minute." });
+  X("liver-storage-evidence", "3.2.2", "apply", "transfer", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M", {
+    type:"number",stem:"A teaching model starts with 80 g of liver glycogen. Its store rises to 96 g after a meal. Calculate the percentage increase relative to the starting store.",
+    correct:20,tolerance:0,answerUnit:"%",model:"20%",explain:"The store gained 16 g. Relative to its starting value, 16 ÷ 80 × 100% = 20%.",
+    misconception:"16 g is the mass gained, not the percentage increase.",hintCue:"Which value was the starting store?" });
   S("a3-cholesterol-liver", "3.2.1", "core", "produce", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M",
     "Which statement about cholesterol is correct?",
-    [["The liver makes it, and cells need some", ""], ["It is only harmful and has no use", "Cholesterol is needed for cell membranes."], ["It is a vitamin stored in bones", "Cholesterol is a lipid, not a vitamin."], ["It is made only in the kidneys", "The liver makes cholesterol."]],
+    [["The liver makes it, and cells need some", ""], ["It is only harmful and has no use", "Cholesterol is needed for cell membranes."], ["It is a vitamin stored in bones", "Cholesterol is a lipid, not a vitamin."], ["It is made only in the kidneys", "Several tissues make cholesterol, so it is not made only in the kidneys."]],
     "Cholesterol is needed for membranes and some hormones, but too much in the blood raises the risk of heart disease.", "Where is cholesterol made?");
   S("a3-liver-store", "3.2.2", "core", "produce", "f174/3.2.2.liverjobs#fats", "C:M R:M A:M S:M",
     "Why can taking too much vitamin A over time be harmful?",
-    [["It is stored in the liver and builds up", ""], ["It is excreted in urine each day", "Fat-soluble vitamins are stored, not quickly excreted."], ["It is turned straight into glucose", "Vitamin A is not converted to glucose."], ["It cannot be absorbed from food", "Vitamin A is absorbed from food."]],
+    [["It is stored in the liver and builds up", ""], ["It is excreted in urine each day", "Vitamin A is fat-soluble and is not quickly removed from the body in urine."], ["It is turned straight into glucose", "Vitamin A is not converted to glucose."], ["It cannot be absorbed from food", "Vitamin A is absorbed from food."]],
     "Fat-soluble vitamins are stored in the liver, so an excess can build up.", "Is vitamin A stored or excreted?");
   S("a3-detox-drugs", "3.2.3", "core", "produce", "f174/3.2.2.liverjobs#detox", "C:M R:M A:M S:M",
     "How does the liver deal with many drugs?",
-    [["It makes them non-toxic", ""], ["It stores them as glycogen", "Glycogen is a store of glucose."], ["It turns them into bile salts", "Drugs are not made into bile salts."], ["It passes them to the lungs", "The liver changes drugs chemically."]],
-    "The liver converts drugs into products that are not toxic and can be excreted.", "What does detoxification mean?");
+    [["It changes their chemical structure", ""], ["It stores them as glycogen", "Glycogen is a store of glucose."], ["It turns them into bile salts", "Drugs are not made into bile salts."], ["It passes them to the lungs", "The lungs exchange gases; passing drugs to them is not the liver’s main way of dealing with them."]],
+    "Liver enzymes metabolise many drugs. This can aid excretion, but some products are still active or harmful.", "What does detoxification mean?");
+  X("salt-ion", "3.3.3", "core", "produce", "f174/3.3.3.saltwater", "C:L R:M A:L S:L", {
+    catchup: "3.3.3.saltwater",
+    type: "short",
+    stem: "Which positively charged ion in table salt is needed for nerve impulses?",
+    accepted: ["sodium", "sodium ion", "sodium ions", "Na+", "Na⁺"],
+    model: "Sodium (Na⁺).",
+    explain: "Sodium chloride contains sodium ions and chloride ions. Sodium ions help carry electrical signals in nerves.",
+    misconception: "Chloride is the negatively charged ion.",
+    hintCue: "Which part of the compound name identifies the positive ion?"
+  });
+  X("salt-portions", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "number",
+    stem: "A soup contains 0.8 g of salt per 100 g. An adult eats 250 g of it and gets another 3.4 g of salt from other food that day. Calculate their total salt intake. Give your answer in grams.",
+    correct: 5.4,
+    tolerance: 0.001,
+    answerUnit: "g",
+    model: "5.4 g",
+    explain: "The soup supplies 2.5 × 0.8 = 2.0 g. Adding the other food gives 5.4 g.",
+    misconception: "The label gives salt per 100 g, not per bowl.",
+    hintCue: "How many 100 g portions make up this bowl?"
+  });
+  X("salt-daily-mean", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "number",
+    stem: "A three-day food diary records 5.4 g, 7.2 g and 6.3 g of salt. By how many grams does the mean daily intake exceed an adult limit of 6 g per day?",
+    correct: 0.3,
+    tolerance: 0.001,
+    answerUnit: "g/day",
+    model: "0.3 g/day",
+    explain: "The total is 18.9 g. The daily mean is 18.9 ÷ 3 = 6.3 g, which exceeds 6 g by 0.3 g per day.",
+    misconception: "A total for three days cannot be compared directly with a one-day limit.",
+    hintCue: "First put the diary and the limit on the same time basis."
+  });
+  X("salt-cell-size", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "The fluid around a cell becomes more concentrated as its salt concentration rises. Explain what happens to the cell’s volume.",
+    markPoints: ["The surrounding fluid has a lower water potential than the cell contents.", "Water leaves the cell and its volume decreases."],
+    markNotes: [{"accept": ["The water potential outside falls relative to that inside."], "notEnough": ["The fluid gets saltier. Explain how water potential changes."]}, {"accept": ["The cell loses water and shrinks."], "notEnough": ["Salt pulls the whole cell out of shape. Identify what moves."]}],
+    model: "The water potential outside the cell falls. Water leaves the cell, so its volume decreases.",
+    explain: "Link the change outside the cell to the direction of water movement.",
+    misconception: "Salt pulls the whole cell out of shape. Identify what moves.",
+    hintCue: "Which side now has the lower water potential?"
+  });
+  X("salt-retention", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "A person loses water and their blood water potential falls. Explain how a change in kidney water reabsorption helps restore it.",
+    markPoints: ["The kidneys reabsorb more water into the blood.", "Retaining more water dilutes the blood and raises its water potential towards normal."],
+    markNotes: [{"accept": ["Less water is lost in urine."], "notEnough": ["The kidneys absorb salt. Follow the water."]}, {"accept": ["Blood solutes become less concentrated."], "notEnough": ["The blood returns to normal. Give the direction of change."]}],
+    model: "More water returns to the blood and less leaves in urine. This dilutes the blood and raises its water potential towards its usual value.",
+    explain: "The response opposes the original fall in water potential.",
+    misconception: "The blood returns to normal. Give the direction of change.",
+    hintCue: "Where must the retained water go?"
+  });
+  X("salt-dilute", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "A healthy adult drinks water after resting. Later they pass a larger volume of more dilute urine. Explain how this response helps regulate blood water potential.",
+    markPoints: ["The absorbed water initially dilutes the blood and raises its water potential.", "The kidneys reabsorb less water, removing some excess in urine."],
+    markNotes: [{"accept": ["Water potential rises after absorption."], "notEnough": ["The blood contains more salt after drinking."]}, {"accept": ["More water leaves the body, bringing water potential back down."], "notEnough": ["The kidneys make water. They change how much is excreted."]}],
+    model: "Drinking dilutes the blood, raising its water potential. Less water is reabsorbed, so excess water leaves in urine and blood water potential falls back towards normal.",
+    explain: "Start with the change caused by drinking.",
+    misconception: "The kidneys make water. They change how much is excreted.",
+    hintCue: "What does the extra absorbed water do to blood solute concentration?"
+  });
+  X("salt-work", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "Two people eat similar meals. One spends a shift sweating heavily in a hot kitchen. The other works in a cool office. Explain why their water and salt losses may differ.",
+    markPoints: ["The hot working conditions increase sweating.", "Sweat contains both water and dissolved salts, so greater sweating can increase losses of both."],
+    markNotes: [{"accept": ["The kitchen worker sweats more to lose heat."], "notEnough": ["They ate different foods. The question says the meals were similar."]}, {"accept": ["More sweat carries away more water and sodium chloride."], "notEnough": ["Sweating removes only water."]}],
+    model: "The kitchen worker sweats more to lose heat. Sweat carries both water and dissolved salts, so the worker may lose more of each despite similar meals.",
+    explain: "Compare losses rather than assuming a particular intake is needed.",
+    misconception: "Sweating removes only water.",
+    hintCue: "Which route of loss differs between the workers?"
+  });
+  X("salt-limit", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "An adult’s diary shows 4.8 g of salt in one day. A student says they must add 1.2 g to meet a 6 g daily maximum. Explain the error.",
+    markPoints: ["A maximum is an upper limit on intake.", "Being below it does not by itself show that the person needs more salt."],
+    markNotes: [{"accept": ["6 g is a ceiling."], "notEnough": ["4.8 is less than 6. Explain the meaning of the limit."]}, {"accept": ["The diary alone does not establish a deficiency."], "notEnough": ["Everyone must reach 6 g each day."]}],
+    model: "The 6 g value is an upper limit. Being 1.2 g below it does not establish a need to add salt.",
+    explain: "A maximum and an individual requirement answer different questions.",
+    misconception: "Everyone must reach 6 g each day.",
+    hintCue: "What does the word maximum tell you?"
+  });
+  X("salt-pressure", "3.3.3", "apply", "transfer", "f174/3.3.3.saltwater", "C:M R:M A:M S:M", {
+    catchup: "3.3.3.saltwater",
+    type: "written",
+    stem: "An adult often chooses foods high in salt. Explain how this pattern could increase the risk of stroke over time.",
+    markPoints: ["A high salt intake can contribute to higher blood pressure.", "Persistently raised blood pressure increases the risk of stroke."],
+    markNotes: [{"accept": ["Salt-related water retention can raise arterial pressure."], "notEnough": ["Salt is bad for the heart. Identify the intermediate change."]}, {"accept": ["Hypertension increases the chance of damage to blood vessels supplying the brain."], "notEnough": ["One salty meal proves a stroke will occur."]}],
+    model: "A high salt intake over time can raise blood pressure. Persistent high blood pressure increases stroke risk.",
+    explain: "Use a qualified causal link. Individual risk varies.",
+    misconception: "One salty meal proves a stroke will occur.",
+    hintCue: "Which long-term change in the circulation links the two?"
+  });
   S("a3-salt-limit", "3.3.3", "core", "produce", "f174/3.3.3.saltwater#needs", "C:M R:M A:M S:M",
     "A person eats 9 g of salt a day. The limit is 6 g. By what percentage is their intake above the limit?",
-    [["50%", ""], ["33%", "Divide the extra 3 g by the limit of 6 g, not by 9 g."], ["150%", "150% is their intake as a percentage of the limit."], ["3%", "3 is the extra in grams, not a percentage."]],
+    [["50%", ""], ["33%", "Divide the extra 3 g by the limit of 6 g, not by 9 g."], ["150%", "This gives the total intake relative to the limit; the question asks for the amount above it."], ["3%", "3 is the extra in grams, not a percentage."]],
     "The extra is 3 g. 3 ÷ 6 × 100% = 50%.", "Divide the extra by the limit.");
   S("a4-staff-info", "4.1.1", "core", "produce", "f174/4.3.1.management#people", "C:M R:M A:M S:M",
     "Which information would a dietitian collect with a food diary?",
@@ -344,7 +649,7 @@
     "Saliva can be collected without a needle, though levels are low and vary.", "Think about collecting the sample.");
   S("a4-nafld-plan", "4.3.1", "core", "produce", "f174/4.3.1.management#treat", "C:M R:M A:M S:M",
     "What is the first step in managing non-alcoholic fatty liver disease?",
-    [["Changes to diet and activity", ""], ["Insulin injections every day", "Insulin is the treatment for type 1 diabetes."], ["A high-energy feeding plan with supplements", "That is used for malnutrition."], ["Removing the liver by surgery", "That is not a treatment for fatty liver."]],
+    [["Changes to diet and activity", ""], ["Insulin injections every day", "Insulin is used to treat diabetes; it is not the general first step for managing fatty liver."], ["A high-energy feeding plan with supplements", "That is used for malnutrition."], ["Removing the liver by surgery", "That is not a treatment for fatty liver."]],
     "Fatty liver disease is managed first by a healthier diet and more activity.", "What causes fat to build up?");
   S("a4-specialist-nurse", "4.3.2", "core", "produce", "f174/4.3.1.management#people", "C:M R:M A:M S:M",
     "What is the role of a diabetes specialist nurse?",

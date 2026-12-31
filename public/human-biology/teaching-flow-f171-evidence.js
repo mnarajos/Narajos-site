@@ -57,6 +57,8 @@
     const key = "f171/5.2";
     const lesson = {
       title: "Choosing a healthcare study design",
+      reviseQuestions: ["f171-research-designs", "f171-hearing-study-design", "p-f171-research-designs-foundation",
+        "p-f171-research-designs-diagnostic", "lp-f171-which-experiment", "lp-f171-not-feasible"],
       goal: "Choose a study design for a health question and explain which conclusions its results support.",
       takeHome: [
         "A cohort study groups people by exposure and compares how often an outcome develops.",
@@ -65,7 +67,7 @@
       ],
       revision: 1,
       explain: [
-        "In a case-control study, researchers select people who already have a condition (cases) and comparable people from the same population who do not (controls). They compare earlier exposures. This is efficient for a rare condition because the cases have already been found. Records may be incomplete, or people may remember past exposures differently.",
+        "In a case-control study, researchers select people who already have a condition (cases) and comparable people from the same population who do not (controls). Choose controls without using exposure as a selection rule. Controls can have been exposed too. Compare the earlier exposures of both groups. This is efficient for a rare condition because the cases have already been found. Records may be incomplete, or people may remember past exposures differently.",
         "In a cohort study, researchers identify a group and compare outcomes according to exposure. For example, they can recruit adults without the condition, record their exposure and see who develops the condition over the same follow-up period. With complete follow-up, the number of new cases divided by the number initially at risk gives a risk for each group. Long follow-up costs time and people may leave the study.",
         "In a randomised controlled trial, chance determines which intervention a participant is offered. Random allocation helps balance other influences between groups. An intervention must be ethically acceptable. Researchers could randomly offer two acceptable forms of support, but could not deliberately assign a harmful exposure."
       ]
@@ -205,7 +207,14 @@
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "compare", heading: "Compare the groups before judging cause", paragraphs: [lesson.explain[0]], dataTable: true, figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "set", id: "compare", heading: "Use the comparison", reteachInput: "compare", qs: compare },
-      { type: "input", key: "health-data-sources", heading: "Where health data comes from", paragraphs: ["Health professionals may gather clinical-trial results and survey responses, enter records on paper or electronically, and use national databases or disease registries. Each source has a purpose and may include different people. Research can help services describe needs, compare outcomes and plan care, provided the data is appropriate for the question.", "People can contribute through apps, screening or dietary records, wearable devices and social-media posts. A wearable may send readings to an app for display and storage. Regular readings can reveal patterns, but a device can be inaccurate or unworn and a post represents only what someone chose to share. Screening flags people who may need further assessment; it does not confirm a diagnosis. Dietary records can omit or misreport intake. Privacy and appropriate permission or another lawful basis matter when identifiable information is handled.", "Paper records can be used without a device but handwriting, storage and searching may be difficult. Electronic records can be shared or searched when appropriately authorised, but access controls, outages and inconsistent entries matter. Climate and air-pollution monitoring provides wider information: comparing environmental changes with health records can help identify patterns for public-health investigation, but cannot by itself prove what caused a person's illness. Social media can influence attitudes to health information without making a claim reliable."] },
+      { type: "input", key: "health-data-sources", heading: "Where health data comes from", paragraphs: [
+        "Health professionals gather clinical records, trial results and survey responses. National databases and disease registries can help services compare outcomes and plan care. Consider who is included and which question the records can answer.",
+        "People contribute data through wearables, apps, screening, food diaries and social media. A watch can send pulse estimates to an app. A reading of 102 beats per minute just after climbing stairs and a clinic reading of 76 at rest could both be accurate. To compare devices, take readings at the same time under the same conditions.",
+        "A watch can show changes between appointments, but loose fit can affect a reading. If the watch was unworn overnight, that interval is unknown. A clinic reading describes the time it was taken.",
+        "Screening can flag a need for further assessment. For a food diary, check which meals or days were recorded. A weekday-only diary may miss a different weekend eating pattern. Social-media posts reflect what people choose to share and can influence attitudes regardless of whether a claim is reliable.",
+        "Paper records work without a device, but handwriting, storage and searching can be difficult. Authorised staff can search and share electronic records; access controls, outages and inconsistent entries affect their use. Identifiable information needs appropriate permission or another lawful basis.",
+        "Climate and air-pollution records can be compared with health records to identify patterns for investigation. A regional association alone cannot establish the cause of one person’s illness."
+      ] },
       { type: "ask", id: "data-source-choice", q: sourceChoice },
       { type: "input", key: "workflow", heading: "The six stages of analytics", paragraphs: [lesson.explain[1]], table: true },
       { type: "set", id: "workflow", heading: "Use the six stages", reteachInput: "workflow", qs: workflow.slice(0, 3) },

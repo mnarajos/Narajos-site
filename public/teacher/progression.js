@@ -608,7 +608,7 @@ QS.push(
 
 function courseOf(y){return y==='hb'?'Human Biology':y<=8?'KS3':y<=11?'GCSE':'A-level Biology';}
 // The chosen topic first, then the rest of the course in year order.
-function sourceOptions(){const rest=LESSONS.filter(l=>courseOf(l.y)===courseOf(courseKey())).map((l,i)=>[l,i]).sort((a,b)=>a[0].y-b[0].y||a[1]-b[1]).map(x=>x[0].k);return [...new Set([S.lesson,...rest])].filter(k=>lessonOf(k)&&QS.some(q=>q.l===k&&modeOK(q)));}
+function sourceOptions(){const rest=LESSONS.filter(l=>courseOf(l.y)===courseOf(courseKey())).map((l,i)=>[l,i]).sort((a,b)=>a[0].y-b[0].y||a[1]-b[1]).map(x=>x[0].k);return [...new Set([S.lesson,...rest])].filter(k=>lessonOf(k)&&inCourse(k)&&QS.some(q=>q.l===k&&modeOK(q)&&inTier(q)));}
 function chosenSourceKeys(){const allowed=sourceOptions();const keys=Array.isArray(S.sources)?S.sources.filter(k=>allowed.includes(k)):[];return keys.length?[...new Set(keys)]:[S.lesson];}
 function relatedSourceKeys(){
  const chosen=chosenSourceKeys(),available=sourceOptions();
@@ -618,8 +618,8 @@ function relatedSourceKeys(){
 function quizSourceKeys(){return [...chosenSourceKeys(),...(S.related?relatedSourceKeys():[])];}
 function sourceBank(key){
  const authored=FQ_SEQUENCES[key];
- const bank=(authored||QS.filter(q=>q.l===key&&modeOK(q))).filter(q=>S.types.includes(q.ty));
- return authored?bank:bank.slice().sort((a,b)=>(a.lv||2)-(b.lv||2)||'RPCA'.indexOf(a.ty)-'RPCA'.indexOf(b.ty));
+ const bank=(authored||QS.filter(q=>q.l===key&&modeOK(q)&&inTier(q))).filter(q=>S.types.includes(q.ty));
+ return authored?bank.filter(inTier):bank.slice().sort((a,b)=>(a.lv||2)-(b.lv||2)||'RPCA'.indexOf(a.ty)-'RPCA'.indexOf(b.ty));
 }
 function filterSources(){
  const query=$('#source-search').value.trim().toLowerCase();

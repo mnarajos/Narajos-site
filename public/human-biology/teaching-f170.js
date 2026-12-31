@@ -379,7 +379,7 @@ window.KeystoneHumanLessons = {
       goal: "Use gradients and the membrane to explain the direction of net transport.",
       activate: ["What is a concentration gradient?", "A difference in concentration between two places. Name the substance before comparing its concentrations."],
       explain: [
-        "Particles move randomly. For an uncharged substance, more particles diffuse down the concentration gradient than move the other way, giving net movement. Some solutes diffuse through membrane proteins.",
+        "Particles move randomly. For an uncharged substance, more particles diffuse down the concentration gradient than move the other way, giving net movement. Small non-polar molecules such as oxygen can diffuse through the lipid bilayer. In facilitated diffusion, a channel or carrier helps a substance move down its gradient without using ATP.",
         "Osmosis is net movement of water through a partially permeable membrane from higher to lower water potential. Active transport uses energy and membrane proteins to move a substance against its gradient; for an ion this is its electrochemical gradient."
       ],
       compare: {
@@ -387,8 +387,9 @@ window.KeystoneHumanLessons = {
         head: ["Particle", "Net movement", "What enables movement"],
         rows: [
           ["Oxygen", "Higher to lower oxygen concentration", "Directly through the lipid bilayer"],
+          ["Glucose entering a red cell", "Higher to lower glucose concentration", "A carrier protein allows glucose to cross"],
           ["Water", "Higher to lower water potential", "Partially permeable membrane, often via water channels"],
-          ["Ion in active uptake", "Against its concentration gradient", "A transporter and an energy source"]
+          ["Ion moved by an ATP-powered pump", "Against its overall gradient", "Energy from ATP drives the pump"]
         ]
       },
       modelTitle: "Decide which way particles move overall",
@@ -398,9 +399,9 @@ window.KeystoneHumanLessons = {
         "Oxygen can pass through the lipid bilayer. Individual oxygen molecules cross in both directions.",
         "More cross in than out. The net movement is into the cell down the oxygen concentration gradient."
       ],
-      guided: choice("An animal cell takes up a mineral ion even though its concentration is already higher inside. Which explanation fits?", 2,
-        [["Ions diffuse into the cell down their concentration gradient.", "The ion is already more concentrated inside, so diffusion would not carry it in."], ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."], ["A membrane transporter uses energy to move the ion against its gradient.", ""]],
-        "The ion is already more concentrated inside the cell, so moving it in needs a transporter that uses energy (active transport).", ["Compare the ion concentrations. Is the ion moving down or against its concentration gradient?", "Which process can move that particle uphill?"],
+      guided: choice("A membrane pump uses ATP while moving a mineral ion into an animal cell. The ion concentration is higher inside. Which explanation fits?", 2,
+        [["Ions diffuse into the cell down their concentration gradient.", "The ion is already more concentrated inside. The stated pump uses ATP to drive uptake."], ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."], ["A membrane transporter uses energy to move the ion against its gradient.", ""]],
+        "ATP powers the pump that moves the ion into the cell. This uptake uses energy (active transport).", ["Compare the ion concentrations. Is the ion moving down or against its concentration gradient?", "Which process can move that particle uphill?"],
         {supportTeaching: "Diffusion, including facilitated diffusion through a protein, moves a substance down its concentration gradient. Active transport uses energy to move a substance against its concentration gradient."}),
       apply: {...written("An animal cell is placed in a solution of lower water potential than its cytoplasm. Explain its change in volume.",
         ["The membrane is partially permeable.", "There is net movement of water out, down its water potential gradient.", "Loss of water reduces cell volume."],
@@ -708,7 +709,7 @@ window.KeystoneHumanLessons = {
       goal: "Use the shape and contents of a blood cell to predict what it can do.",
       activate: ["What is a structural adaptation?", "A feature can help a cell perform a particular job. Explain the step between the feature and the job."],
       explain: [
-        "A mature erythrocyte (red blood cell) is a flexible biconcave disc. Its thin centre shortens the diffusion distance for oxygen. Loss of the nucleus leaves room for haemoglobin, which binds oxygen. Its flexible membrane helps it pass through narrow capillaries.",
+        "A cell is the smallest living unit. Its surface membrane separates its cytoplasm from the surroundings and controls which substances enter or leave. A mature erythrocyte (red blood cell) is a flexible biconcave disc. Its thin centre shortens the diffusion distance for oxygen. Loss of the nucleus leaves room for haemoglobin. The amount of functioning haemoglobin sets the maximum amount of oxygen the cell can bind. Its flexible membrane helps it pass through narrow capillaries.",
         "White blood cells have nuclei. A nuclear outline can help you recognise a cell. To explain its function, look for the equipment it uses to recognise, engulf or release material."
       ],
       teachingDiagram: {src:"/human-biology/red-cell-section.svg",width:220,height:260,compact:true,
@@ -743,7 +744,7 @@ window.KeystoneHumanLessons = {
         ["Particles can still be taken inside.", "Less digestive enzyme reaches the enclosed material.", "Engulfed material may remain visible for longer or be broken down more slowly."],
         "Entry could look normal. Once inside, particles would receive fewer digestive enzymes, so their breakdown could be slower. Counting only how many particles enter could miss the defect.",
         ["Separate the evidence for entry from the evidence for breakdown."]),
-      practice: "1.1.1",
+      practice: false,
       further: [
         ["challenge/f170/p-cell-stem-benefits", "Explore stem cells and differentiation"],
         ["catchup/f170/1.1.1.surfaces", "Compare transporting and protective surfaces"],

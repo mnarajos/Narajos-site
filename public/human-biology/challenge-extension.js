@@ -230,7 +230,7 @@ var additions=[
     "section": "3.2.1",
     "type": "written",
     "level": "apply",
-    "stem": "Why can immunosuppressant medicines help after an organ transplant, yet create a new health risk? Give TWO linked points.",
+    "stem": "Explain why immunosuppressant medicines can help after an organ transplant but also create a new health risk.",
     "markPoints": [
       "Reduced immune activation can lower the risk of immune rejection of donor tissue.",
       "Suppressing immune defence can increase susceptibility to infection (and may have other adverse effects)."
@@ -298,7 +298,7 @@ var additions=[
     "section": "3.2.2",
     "type": "written",
     "level": "apply",
-    "stem": "Give ONE potential benefit and ONE limitation of using a live attenuated vaccine.",
+    "stem": "Outline one potential benefit and one limitation of using a live attenuated vaccine.",
     "markPoints": [
       "A weakened replicating organism can provoke a broad, often strong immune response.",
       "It may be unsuitable in some severely immunocompromised individuals because even a weakened organism can cause disease."
@@ -959,7 +959,7 @@ additions.push(...[
     "unit": "f171",
     "area": 4,
     "section": "4.2.2",
-    "stem": "Two resting systolic readings are 123 and 125 mmHg. A third of 147 mmHg was recorded while the person moved their arm. Explain what should happen next.",
+    "stem": "Two resting systolic readings are 123 and 125 mmHg. A third of 147 mmHg was recorded while the person moved their arm. Describe what should happen next.",
     "model": "Record the original reading and annotate the different measurement conditions. Repeat under the same standardised conditions before judging whether the higher value represents a sustained change.",
     "explain": "Repeat the measurement under comparable conditions and keep its context.",
     "misconception": "A reading made under different conditions cannot by itself establish a trend.",
@@ -1061,7 +1061,7 @@ additions.push(...[
     "unit": "f171",
     "area": 4,
     "section": "4.2.2",
-    "stem": "A trainee says the higher readings after a walk show that a monitor is unreliable. Analyse the evidence and suggest a better check of repeatability.",
+    "stem": "A trainee says the higher readings after a walk show that a monitor is unreliable. Analyse the evidence and outline a better check of repeatability.",
     "model": "Readings within each condition are close together: 122 to 124 mmHg at rest and 146 to 150 mmHg after walking, so the monitor gives repeatable results. The mean rises from about 123 to 148 mmHg, which is the direction expected after exercise, so the data do not support the claim that the monitor is unreliable; the change in condition is the more likely cause.\n\nTo check repeatability properly, take several readings from the same person with the same device, arm, posture and rest time, and compare how far they vary. Accuracy would need a separate comparison with a validated reference device.",
     "explain": "Compare both sets and separate measurement variation from changes in the person.",
     "misconception": "Higher readings under a different condition do not by themselves show an instrument fault.",
@@ -1406,7 +1406,7 @@ additions.push({
 });
 additions.push({
  id:"f170-gamete-contributions",unit:"f170",area:1,section:"1.1.1",catchup:"3.3.1",type:"written",level:"apply",
- stem:"A student argues that either gamete could supply all the materials for the first stages of development because both contribute a set of chromosomes. Use one feature of each gamete to evaluate that argument.",
+ stem:"A student argues that either gamete could supply all the materials for the first stages of development because both contribute a set of chromosomes. Use one feature of each gamete to explain whether that argument is correct.",
  markPoints:["A feature of the sperm is linked to delivery of its haploid nucleus, such as the flagellum providing propulsion or the acrosome helping penetration.", "The oocyte contributes substantial cytoplasm containing organelles and stored molecules used in early development.", "Equal numbers of chromosomes do not imply equal contributions of cytoplasmic material."],
  model:"A sperm transports its chromosomes in a small, mobile cell. The large oocyte supplies chromosomes and most of the cytoplasm, including organelles and stored molecules for early development. A chromosome count misses that functional difference.",
  explain:"Connect the structure of each gamete to a contribution. Accept egg cell or ovum for the female gamete here, and tail or flagellum for the sperm's propulsive structure.",
@@ -1482,7 +1482,7 @@ additions.push({
  misconception:"Cilia move material along a surface; they do not increase surface area for absorption.",hintCue:"Look at the edge of the cell that faces the filtrate."
 },{
  id:"f170-tubule-liver-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"written",level:"core",
- stem:"Reabsorbing glucose uses active transport. Explain why renal tubule cells contain many mitochondria.",
+ stem:"Reabsorbing glucose uses active transport. Outline why renal tubule cells contain many mitochondria.",
  markPoints:["Mitochondria release energy.", "Active transport needs energy, so these cells need many mitochondria."],
  model:"Mitochondria release energy. Active transport of glucose needs energy, so renal tubule cells have many mitochondria.",
  explain:"The number of an organelle in a cell matches the job of the cell. Reabsorbing glucose by active transport needs a lot of energy, and mitochondria release it.",
@@ -1519,7 +1519,7 @@ additions.push({
  misconception:"Each new pellet forms from the supernatant transferred from the preceding spin, not from the pellet left behind.",hintCue:"Which part of the first tube moves to the clean tube?"
 },{
  id:"f170-fractionation-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"written",level:"stretch",
- stem:"A laboratory spins a filtered homogenate (mixture of broken cells). Pellet A is removed. The remaining liquid is spun more strongly, producing pellet B and liquid C. A microscopic count identifies many intact target organelles in B and some in both A and C. Explain how the organelles reached B and evaluate the claim that B is a pure preparation of those organelles.",
+ stem:"A laboratory spins a filtered homogenate (mixture of broken cells). Pellet A is removed. The remaining liquid is spun more strongly, producing pellet B and liquid C. A microscopic count identifies many intact target organelles in B and some in both A and C. Explain how the organelles reached B and explain whether B is a pure preparation of those organelles.",
  markPoints:["Some of the organelles remained suspended in the supernatant after the first spin; that liquid was carried forward.", "During the stronger second spin, some sedimented and collected in pellet B.", "Target organelles identified in A and C show that they are not all in B.", "Finding many in B does not show that other components are absent, so further evidence is needed to establish purity."],
  model:"Some of the organelles remained in the first supernatant and were transferred to the second tube. They sedimented into B in the stronger spin. Intact target organelles were also identified in A and C. Finding many in B does not show that B contains no other material, so its purity needs further evidence.",
  explain:"Separate recovery from purity. The count identifies where the target organelles are found; identifying possible contaminants requires evidence about other components.",
@@ -1622,7 +1622,7 @@ additions.push({
  hintCue:"First find how many scale-bar lengths span the bacterium, then compare the actual dimensions in the same unit."
 },{
  id:"f170-phage-entry-evidence",unit:"f170",area:4,section:"4.1.5",catchup:"4.1.5",type:"written",level:"stretch",
- stem:"Equal numbers of two phage types are mixed with comparable bacterial cultures. Later, less phage genetic material is detected inside cells in the culture given type B. Does this establish that type B attached less well? Suggest an observation that would help distinguish possible explanations.",
+ stem:"Equal numbers of two phage types are mixed with comparable bacterial cultures. Later, less phage genetic material is detected inside cells in the culture given type B. Explain whether this shows that type B attached less well. Describe one observation that would test this.",
  model:"No. The result could reflect less attachment, less delivery after attachment, or a change in the amount of detectable viral material after entry. Compare how many particles of each type bind to bacterial surfaces under comparable conditions. Less binding would support an attachment explanation; similar binding would leave delivery and post-entry changes as possible explanations. Neither observation alone proves a unique cause.",
  explain:"The evidence concerns material detected inside cells at a later time. Attachment, delivery and changes after entry are distinct possibilities, and the result does not measure attachment directly. Other valid observations that distinguish the steps can also be credited.",
  markPoints:["Less genetic material detected inside cells does not by itself establish less attachment to the surface.","Reduced delivery after attachment, or a change in detectable material after entry, could also explain the result.","A count of particles bound to bacterial surfaces under comparable conditions would test attachment more directly. Less binding would support that explanation; similar binding would leave delivery or post-entry changes possible. Neither result establishes a unique cause."],
@@ -1637,7 +1637,7 @@ additions.push({
   "catchup": "1.1.3",
   "type": "written",
   "level": "stretch",
-  "stem": "Before and after a treatment, cells make a secretory protein at the same rate. After treatment, more of that protein is found in the Golgi of these cells and less is released per hour. A student says the ribosomes have stopped working. Suggest a better explanation and explain why the observations do not identify the exact cause.",
+  "stem": "Before and after a treatment, cells make a secretory protein at the same rate. After treatment, more of that protein is found in the Golgi of these cells and less is released per hour. A student says the ribosomes have stopped working. Outline a better explanation, and explain why the observations do not identify the exact cause.",
   "markPoints": [
     "The unchanged production rate does not support the claim that ribosomes stopped making this protein.",
     "A later step in processing or export could be affected; for example, fewer vesicles may leave the Golgi, so protein could accumulate there and less reach the cell surface.",
@@ -1685,7 +1685,7 @@ additions.push({
   "level": "stretch",
   "marks": 6,
   "caseTitle": "What do the readings show?",
-  "stem": "A person with asthma uses an inhaler each morning and records peak flow before breakfast. The timing of the inhaler relative to each reading is unknown. By day 3 they report easier breathing. Analyse the readings and whether the inhaler caused the change. Suggest how to improve the evidence.",
+  "stem": "A person with asthma uses an inhaler each morning and records peak flow before breakfast. The timing of the inhaler relative to each reading is unknown. By day 3 they report easier breathing. Analyse the readings and whether the inhaler caused the change. Outline how to improve the evidence.",
   "evidenceTable": {
     "caption": "Fictional peak-flow record",
     "columns": [
@@ -1784,7 +1784,7 @@ additions.push({
   credit:"Samah Abd-Elrahim Batran and colleagues, figure 5a", licenceName:"CC BY 4.0", adaptation:"Control panel extracted and converted to WebP.",
   source:"https://doi.org/10.21203/rs.3.rs-7919116/v1", licence:"https://creativecommons.org/licenses/by/4.0/"
  },
- stem:"This light micrograph shows a human cheek cell treated with a stain that binds to DNA. Identify the most prominent stained organelle and justify your identification using the image.",
+ stem:"This light micrograph shows a human cheek cell treated with a stain that binds to DNA. Identify the most prominent stained organelle and explain your answer using the image.",
  markPoints:["The organelle is the nucleus.","One relatively large region within the cell stains strongly, showing that DNA is concentrated there. Accept equivalent descriptions."],
  model:"The nucleus is visible as one large dark patch within the paler cell. Strong staining there indicates a concentration of DNA.",
  explain:"Saying that a nucleus contains genetic material gives its biology. Connect that knowledge to the location and staining you can see in this particular cell.",
@@ -1792,7 +1792,7 @@ additions.push({
  hintCue:"Compare the staining inside the cell with the surrounding cell material."
 },{
  id:"f171-hearing-study-design", unit:"f171", area:5, section:"5.2", catchup:"5.2.method", type:"written", level:"apply",
- stem:"All staff working in a car factory initially had normal hearing. Five years of noise measurements and hearing checks are available.\n\nChoose a cohort or case-control design to compare hearing-loss risk in quieter and noisier jobs. Explain how to compare risks and give one limitation.",
+ stem:"All staff working in a car factory initially had normal hearing. Five years of noise measurements and hearing checks are available.\n\nChoose a cohort or case-control design to compare hearing-loss risk in quieter and noisier jobs. Explain how to compare risks and state one limitation.",
  markPoints:["Use a cohort design. Group staff by their earlier noise exposure.","Within each group, divide the number who developed hearing loss by the number at risk at the start (with suitable follow-up). Compare the proportions.","Different use of hearing protection could affect hearing loss as well as the recorded workplace noise. Accept another reasoned limitation."],
  model:"Use the records as a cohort. Group staff by their noise exposure, then use the later checks to calculate the proportion in each group who developed hearing loss. If staff in noisier jobs used hearing protection more often, their measured workplace noise could overstate the difference in noise reaching their ears.",
  explain:"Historical records can support either design. Here the clinic has the whole starting group, so it can estimate risk within each exposure group. Selecting cases and controls by hearing outcome would lose those denominators.",
@@ -2229,6 +2229,67 @@ additions.push({
  misconception:"Management slows further damage to the retina; it does not restore lost cells.",
  correctionHint:"Can the retina repair itself?",
  hintCue:"Ask whether the damage can be reversed."
+});
+additions.push({
+  id: "f171-diary-comparison", unit: "f171", area: 5, section: "5.1.1",
+  source: "f171/a5#health-data-sources", register: "5.1.1-r03", level: "apply", type: "written",
+  tariff: 2, listTitle: "Comparing two drinks diaries", listGroup: "sentences",
+  tariffNote: "One mark for explaining the limitation and one for a fair comparison.",
+  stem: "A patient’s drinks diary records 1.6 L on Monday and 0.9 L on Tuesday. Monday covers the whole day. Tuesday ends at noon. Explain why the totals cannot establish a fall in daily intake and how to compare the days fairly.",
+  markPoints: [
+    "Tuesday’s afternoon and evening intake is unknown, so the smaller recorded total could reflect the shorter recording period.",
+    "Compare complete records over the same period, or compare morning intake on both days and limit the conclusion to mornings."
+  ],
+  markNotes: [
+    {accept: ["Drinks after noon may be missing from Tuesday’s total."], notEnough: ["Tuesday is 0.7 L lower. That compares the records without checking their coverage."]},
+    {accept: ["Obtain Tuesday’s afternoon and evening entries before comparing full days."], notEnough: ["Double Tuesday’s total. There is no evidence that the person drank the same amount after noon."]}
+  ],
+  model: "The Tuesday diary stops at noon, so 0.9 L could omit drinks later that day. Record a complete Tuesday before comparing daily totals.",
+  explain: "If Monday’s morning entries can be separated, the two mornings can be compared straight away. That comparison answers a narrower question.",
+  misconception: "An unrecorded afternoon does not establish zero intake.",
+  hintCue: "What period does each total cover?"
+});
+additions.push({
+  id: "f171-heat-data-sources", unit: "f171", area: 5, section: "5.1.1",
+  source: "f171/a5#health-data-sources", register: "5.1.1-r01", level: "apply", type: "written",
+  tariff: 3, listTitle: "Choosing sources for a heat study", listGroup: "sentences",
+  tariffNote: "One mark for a suitable source for each quantity.",
+  stem: "A health team is studying hot weather. Identify a source for each of three quantities: the pulse a nurse measured at a visit, what the patient drank before the visit, and the outdoor temperature in the district that day.",
+  markPoints: [
+    "The clinical record can give the pulse recorded by the nurse.",
+    "A patient’s drinks diary or account can describe their intake before the visit.",
+    "A dated local weather-station record can give outdoor temperature for the district."
+  ],
+  markNotes: [
+    {accept: ["The nurse’s observation chart."], notEnough: ["A watch reading is a different observation from the nurse’s measurement."]},
+    {accept: ["Ask the patient what they drank, or use their time-stamped food and drink log."], notEnough: ["The clinic’s recommended fluid intake records advice, not what was consumed."]},
+    {accept: ["A local meteorological service’s measured temperature for that date."], notEnough: ["The patient’s thermometer reading describes body temperature unless the record specifies outdoor air."]}
+  ],
+  model: "Use the nurse’s observation chart for the measured pulse, the patient’s earlier drinks log for intake, and a local weather station’s daily record for outdoor temperature.",
+  explain: "Match each source to the quantity, place and time. A patient’s diary can be incomplete, but it records a different kind of evidence from the nurse’s observation.",
+  misconception: "One clinical record need not contain every quantity needed for a population study.",
+  hintCue: "Who observed each quantity?"
+}, {
+  id: "f171-heat-report-finding", unit: "f171", area: 5, section: "5.1.2",
+  source: "f171/a5#workflow", register: "5.1.2-r04", level: "apply", type: "written",
+  tariff: 3, listTitle: "Reporting a clinic finding", listGroup: "sentences",
+  tariffNote: "One mark for each proportion and one for a conclusion limited to the evidence.",
+  evidenceTable: {caption: "Fictional clinic visits during two weeks", columns: ["Week", "Visits", "Visits reporting dizziness"], rows: [["Cooler week", "60", "9"], ["Hotter week", "100", "12"]]},
+  stem: "A clinic manager says dizziness was more common among visits in the hotter week. Compare the proportions and state what the clinic should report.",
+  markPoints: [
+    "In the cooler week, dizziness was reported at 9 of 60 visits (15%).",
+    "In the hotter week, dizziness was reported at 12 of 100 visits (12%).",
+    "The proportion was lower in the hotter week despite the larger count. The comparison describes these clinic visits."
+  ],
+  markNotes: [
+    {accept: ["15 per 100 visits in the cooler week."], notEnough: ["Nine visits. Compare the count with the total for its own week."]},
+    {accept: ["12 per 100 visits in the hotter week."], notEnough: ["Dividing 12 by all 160 visits uses the wrong denominator."]},
+    {accept: ["Among the recorded visits, the proportion fell by three percentage points."], notEnough: ["Heat prevents dizziness. The records cannot establish that cause."]}
+  ],
+  model: "Dizziness was reported at 15% of visits in the cooler week and 12% in the hotter week. The hotter week had more reports, but a smaller proportion of visits involved dizziness.",
+  explain: "The clinic saw more visits in the hotter week. These figures describe the attendees and cannot establish how common dizziness was among all residents.",
+  misconception: "A larger count can represent a smaller share when the number of visits increases.",
+  hintCue: "Which total belongs with each count?"
 });
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});

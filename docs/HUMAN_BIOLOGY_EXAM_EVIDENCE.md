@@ -388,6 +388,8 @@ Thirteen of the lessons above had a full Revise set but no Challenge of their ow
 | `f171/4.2.1.growth` | What two growth records show that one weight does not |
 | `f171/5.2.method` | Which of three research plans is feasible and answers the question |
 
+On 31 December 2026 each of the 13 gained a "write about" list (what to cover, one line for each point, at most four), because Dr Narajos asked for more support in Human Biology Challenges. The antibody and research plan Challenges also give one fact each. Questions, marking points and marks are unchanged.
+
 ### Photographs of tissue in questions (25 December 2026)
 
 Dr Narajos noted that the heart muscle question was very difficult, because students had to recognise fibrous tissue in a stained section. All 46 F170 and F171 questions with a picture were read again. Four asked students to recognise something that most have never seen. The text now says what the picture shows, and the question asks about its meaning: `lp-f170-emphysema-section`, `lp-f170-heart-observe`, `cell-testis-photo-evidence` and `f170-phage-micrograph-evidence`. The heart part of lesson 2.1.3.sections now says which areas are muscle and which are fibrous tissue.
@@ -459,3 +461,18 @@ When feedback shows: a line written beside its question is held back until help 
 After Dr Narajos's review the same day: every one of the 15 lists what to write about (one line for each mark) and gives any fact its lesson does not teach directly; the variations in sex traits Challenge no longer asks about puberty. Tables follow OCR's F170 sample paper: units in the column headings in brackets, none in the cells, ranges written with a dash. The aneurysm Challenge uses published figures: rupture risk of 0.03% a year for 3.0–4.4 cm and 0.28% for 4.5–5.4 cm (NHS AAA Screening Programme, Circulation 2019), 9.4% in one year for 5.5–5.9 cm (Lederle and others, JAMA 2002, people unfit for or refusing repair), about 3 in 100 deaths after open repair and about 85 in 100 deaths after a rupture (NHS England decision aid and NHS screening leaflets).
 
 The hormones before birth Challenge is now 3 marks: students compare progesterone with oestrogen at weeks 30 and 39, and the question gives what each hormone does to the uterus muscle. Oxytocin was removed because the specification (section 3.3.2) does not name it.
+
+## Command words in the written questions (31 December 2026)
+
+OCR's assessment guide says that exam command words all come from the list in Appendix B of the specification. The list for the exams is: Analyse, Annotate, Calculate, Choose, Compare, Complete, Describe, Discuss, Draw, Explain, Give examples, Identify, Label, Outline, State. Every written F170 and F171 question now uses a word from this list. "Suggest", "Evaluate", "Predict", "Justify", "Name" and "Give" on their own are not used, and `check-human-challenges.mjs` fails if one returns.
+
+How a word is chosen, following OCR's definitions and the papers read:
+
+- **State**: a feature or a short fact.
+- **Outline**: a short account, such as two reasons, one advantage and one limitation, or a function.
+- **Identify**: the answer comes from the information given.
+- **Describe**: what happens, or what something is like.
+- **Explain**: reasons or causes, where the marks are for linked points. "Explain whether" replaces "Evaluate" on questions of 1 to 4 marks.
+- **Analyse** and **Discuss**: only the F171 6-mark and 9-mark questions.
+
+Dr Narajos approved a sample of five and asked that the rest follow OCR's guidance. Marks, mark points and question ids are unchanged. The command words practice in Skills no longer teaches "Justify".

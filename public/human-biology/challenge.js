@@ -92,8 +92,12 @@ function pointQueue(point){
  })).sort(function(a,b){return (order[a.level]||2)-(order[b.level]||2);});
  // One variant per question family, so a set does not repeat the same question in new numbers.
  var families={};ids.forEach(function(id){var f=byId[id]&&byId[id].family;if(f)families[f]=1;});
+ // Keep room for a section application even when the core bank alone could fill the set.
+ var application=extra.find(function(q){return q.level==="apply"&&(!q.family||!families[q.family]);});
  extra.forEach(function(q){
-  if(ids.length>=14||(q.family&&families[q.family]))return;
+  var limit=application&&q.level==="core"?13:14;
+  if(ids.length>=limit||(q.family&&families[q.family]))return;
+  if(application&&q.level==="core"&&application.family&&q.family===application.family)return;
   if(q.family)families[q.family]=1;ids.push(q.id);
  });
  ids.push(point.challenge);
@@ -227,7 +231,12 @@ function filter(unit,scope){
  var learning=scopedLearning(scope);
  const lesson=challengeLessonId(scope);
  if(lesson)list=list.filter(q=>q.level==="stretch"&&(q.catchup||q.section)===lesson);
- else if(reviseLessonId(scope))list=list.filter(q=>q.level!=="stretch"&&q.catchup===reviseLessonId(scope));
+ else if(reviseLessonId(scope)){
+  const id=reviseLessonId(scope),teaching=window.KeystoneHumanLessons?.[unit+"/"+id];
+  const extra=teaching?.reviseQuestions||[];
+  list=list.filter(q=>q.level!=="stretch"&&(q.catchup===id||
+   (teaching?.reviseWith&&q.catchup===teaching.reviseWith)||extra.includes(q.id)||extra.includes(q.family)));
+ }
  else if(learning)list=list.filter(q=>q.area===Number(learning[1].slice(1))&&(learning[2]==="challenge"?q.level==="stretch":q.level!=="stretch"));
  else if(/^a[1-5]$/.test(scope))list=list.filter(function(q){return q.area===Number(scope.slice(1));});
  // The Revise set of a main lesson (such as 1.1.3) is its section without the Challenge questions, which open from the Challenge tab.
@@ -668,7 +677,7 @@ function skillRoute(r){
 function isQuickCheck(q){return !!(session&&session.quickCheckIds&&q&&session.quickCheckIds[q.id]);}
 function formChoice(q,answer){
  var selected=answer&&Array.isArray(answer.selected)?answer.selected:[];
- if(!answer.optionOrder){answer.optionOrder=shuffle(q.options.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
+ if(!answer.optionOrder){answer.optionOrder=NarajosOptionOrder.order(q.options,function(){return shuffle(q.options.map(function(_,i){return i;}));});session.answers[q.id]=answer;save();}
  return '<div class="k-options" role="group" aria-label="Answer choices">'+answer.optionOrder.map(function(i,pos){var o=q.options[i];
   var checked=selected.indexOf(i)!==-1;
   return '<label class="k-option'+(checked?" selected":"")+'"><input type="'+(q.type==="multi"?"checkbox":"radio")+'" name="kchoice" value="'+i+'"'+(checked?" checked":"")+'><span class="k-option-letter">'+String.fromCharCode(65+pos)+'</span><span>'+esc(o)+'</span></label>';
@@ -676,7 +685,7 @@ function formChoice(q,answer){
 }
 function bestForm(q,answer){
  answer=answer||{};
- if(!answer.optionOrder){answer.optionOrder=shuffle(q.options.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
+ if(!answer.optionOrder){answer.optionOrder=NarajosOptionOrder.order(q.options,function(){return shuffle(q.options.map(function(_,i){return i;}));});session.answers[q.id]=answer;save();}
  if(!answer.reasonOrder){answer.reasonOrder=shuffle(q.reasons.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
  var staged=!!(q.classification||q.stagedReasons),legends=Array.isArray(q.stepLegends)?q.stepLegends:[];
  var h='<div class="k-justify"><fieldset><legend><span class="k-step-num">1</span> '+esc(legends[0]||(q.classification?'Choose the treatment category':'Choose the scientifically accurate explanation'))+'</legend><div class="k-options">';
@@ -747,7 +756,7 @@ const practiceFigures={
  "practice-antibody":["antibody","A Y-shaped antibody with matching antigen fragments near its two tips."],
  "practice-breath-out":["breath-out","Chest cavity in expiration with a domed diaphragm, smaller lungs, and the ribs moved back down."],
  "practice-ecg":["ecg-trace","An electrocardiogram trace on a grid. A small P wave, a tall narrow QRS spike and a rounded T wave repeat four times at regular intervals."],
- "practice-bar-axis":["bar-truncated-axis","Bar chart of patients seen per week at two clinics. The vertical axis runs from 50 to 60. Clinic A reaches 52 and clinic B reaches 56, and clinic B looks about three times as tall."],
+ "practice-bar-axis":["bar-truncated-axis","Bar chart of patients seen per week at two clinics. The vertical axis is marked from 50 to 60 in steps of 2. Both bars start at 50. Clinic A reaches 52 and Clinic B reaches 56."],
  "practice-hiatus":["hiatus","Schematic side view of the oesophagus passing through the opening in the diaphragm. The junction with the stomach and the top of the stomach lie above the diaphragm, and the main part of the stomach lies below it."],
  "practice-metaphase-i":["metaphase-i","A cell with fine fibres running from a point at each end to the middle. Four X-shaped chromosomes are lined up across the middle in two matching pairs: a longer orange-brown chromosome beside a longer blue one, and a shorter orange-brown chromosome beside a shorter blue one. Each pair sits side by side, one chromosome on each side of the middle line. Fibres from the left end are attached to the centre of each orange-brown chromosome and fibres from the right end to the centre of each blue one."],
  "practice-growth-chart":["growth-chart","A fictional weight-for-age chart from birth to 12 months, with dashed, solid and dotted lines for the 98th, 50th and 2nd percentiles. Six black dots show one baby's weight at check-ups at 0, 2, 4, 6, 9 and 12 months. The dots rise in step with the 50th percentile line and stay close to it."],

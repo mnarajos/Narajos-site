@@ -86,7 +86,7 @@
   "section": "1.1.1",
   "catchup": "1.1.1",
   "type": "written",
-  "level": "stretch",
+  "level": "apply",
   "samAligned": false,
   "stem": "A laboratory needs repeated supplies of one specialised human cell type. It keeps a population of pluripotent stem cells in one set of conditions and changes the signals for a separate group. Explain how this plan can maintain a source while producing specialised cells.",
   "markPoints": [
@@ -116,6 +116,78 @@
   "misconception": "Self-renewal maintains the source; differentiation changes cell features and function. Pluripotency is a capacity, not a guarantee that every desired cell appears without suitable conditions.",
   "hintCue": "Link each biological feature or process to its consequence in this case."
 });
+
+  db.questions.push({
+    id: "f170-stem-repair-evidence", unit: "f170", area: 1, section: "1.1.1", catchup: "1.1.1",
+    type: "written", level: "apply", samAligned: false,
+    stem: "After skin damage, a resting adult stem cell nearby starts dividing. Explain what could trigger this change. Describe one observation that would show a descendant had also differentiated.",
+    markPoints: ["A change in the local tissue environment can signal the resting cell to divide.",
+      "A descendant develops a specialised feature or function, for example producing a protective barrier as a mature skin cell."],
+    markNotes: [
+      {accept: ["Chemical signals from nearby damaged tissue activate the stem cell."], notEnough: ["The skin needs repair. Explain how that need can affect the resting cell."]},
+      {accept: ["A descendant starts making proteins characteristic of mature skin cells.", "A descendant develops a structure characteristic of a specialised skin cell."], notEnough: ["More cells are present. This shows division alone."]}
+    ],
+    model: "Signals from the damaged tissue can activate the nearby stem cell. Finding that a descendant now produces proteins characteristic of mature skin cells would give evidence of differentiation.",
+    explain: "A larger number of cells shows that division occurred. A new specialised feature or function is evidence of a change in cell type.",
+    misconception: "An increase in cell number alone cannot establish that descendants have specialised.",
+    hintCue: "Which change would you look for within an individual descendant?"
+  });
+
+  db.questions.push({
+    id: "f170-adult-tissue-renewal", unit: "f170", area: 1, section: "1.1.1", catchup: "1.1.1",
+    type: "written", level: "core", samAligned: false, tariff: 3, listGroup: "sentences",
+    listTitle: "Replacing worn-out cells", tariffNote: "Credit a valid site and each of the two cell fates.",
+    stem: "Identify one tissue that contains adult stem cells. Explain how its stem cells can keep replacing specialised cells throughout adult life.",
+    markPoints: ["A suitable site is bone marrow, skin or the lining of the intestine.",
+      "Some descendants remain stem cells, maintaining a supply of cells that can divide.",
+      "Other descendants differentiate into specialised cells that replace those lost from the tissue."],
+    markNotes: [
+      {accept: ["The basal layer of the epidermis or the intestinal crypts.", "Accept another valid adult stem-cell site."], notEnough: ["The abdomen. Name a tissue within that region."]},
+      {accept: ["Self-renewal maintains the stem-cell population."], notEnough: ["The cells divide. Explain how the supply of stem cells is maintained."]},
+      {accept: ["In bone marrow, some descendants develop into new blood cells."], notEnough: ["More stem cells are made. Explain where the specialised replacement cells come from."]}
+    ],
+    model: "In the intestinal lining, stem cells divide. Some descendants remain stem cells and can divide again. Others differentiate into cells that replace those shed from the lining.",
+    explain: "Self-renewal maintains the stem-cell supply. Differentiation provides the specialised replacement cells.",
+    misconception: "Every descendant must specialise immediately.",
+    hintCue: "Which two kinds of cell must the tissue keep producing?"
+  });
+
+  db.questions.push({
+    id: "f170-cell-boundary", unit: "f170", area: 1, section: "1.1.1", catchup: "1.1.1",
+    type: "written", level: "core", samAligned: false, tariff: 3, listGroup: "sentences",
+    listTitle: "Cells and their surroundings", tariffNote: "Credit the definition, the structure and its role.",
+    stem: "State what a cell is. Identify the boundary of a human cell and explain how it controls exchange with its surroundings.",
+    markPoints: ["A cell is the smallest living unit.", "The cell surface membrane forms the boundary.",
+      "The membrane is selectively permeable, so substances can cross it at different rates or by different routes."],
+    markNotes: [
+      {accept: ["The basic structural and functional unit of life."], notEnough: ["A group of cells working together. This describes a tissue."]},
+      {accept: ["Plasma membrane or cell membrane."], notEnough: ["Cell wall. Human cells have no cell wall."]},
+      {accept: ["It controls which substances enter and leave the cytoplasm."], notEnough: ["It holds everything in. Some substances must cross it."]}
+    ],
+    model: "A cell is the smallest living unit. Its surface membrane controls which substances enter and leave, so the mixture inside can differ from the fluid outside.",
+    explain: "Identify the boundary first, then link selective movement across it to the difference between the two fluids.",
+    misconception: "A boundary must stop all exchange.",
+    hintCue: "What would happen if every substance could move freely across the boundary?"
+  });
+
+  db.questions.push({
+    id: "f170-passive-routes", unit: "f170", area: 1, section: "1.1.4", catchup: "1.1.4",
+    type: "written", level: "apply", samAligned: false, tariff: 3, listGroup: "sentences",
+    listTitle: "Comparing two routes into a red cell", tariffNote: "Credit the shared driving force and the route for each substance.",
+    stem: "Glucose and oxygen are both more concentrated outside a red cell. Blocking glucose carriers slows glucose entry but leaves oxygen entry unchanged. Explain these results.",
+    markPoints: ["Each substance can move into the cell down its own concentration gradient without an input of ATP.",
+      "Glucose enters by facilitated diffusion through carrier proteins, so blocking the carriers reduces its rate of entry.",
+      "Oxygen passes directly through the lipid bilayer by simple diffusion, so blocking glucose carriers leaves its route open."],
+    markNotes: [
+      {accept: ["Net movement of both substances is from higher to lower concentration."], notEnough: ["Both move into the cell. Explain why net movement is inward."]},
+      {accept: ["Fewer working carriers can move glucose across the membrane."], notEnough: ["Glucose uses active transport because it needs a protein. A carrier can also allow movement down a gradient."]},
+      {accept: ["Oxygen dissolves in the membrane lipids and can cross independently of the carriers."], notEnough: ["Oxygen is smaller. Identify the route that it takes."]}
+    ],
+    model: "Both substances move down their concentration gradients. Glucose uses facilitated diffusion, so fewer working carriers slow its entry. Oxygen diffuses directly through the bilayer and can still enter at the same rate.",
+    explain: "A gradient explains the direction of net movement. The effect of blocking a particular protein gives evidence about the route.",
+    misconception: "Any transport involving a protein must use ATP.",
+    hintCue: "What is shared by the two movements, and what does the blocker affect?"
+  });
 
   // 1.1.1 stem cells and specialised cells
   Q("stem-differentiate", "1.1.1", "core", "Which statement describes differentiation?",
@@ -241,7 +313,7 @@
   "type": "written",
   "level": "apply",
   "samAligned": false,
-  "stem": "A team compares a person's DNA sequence with the human reference genome when investigating a condition. Explain one useful role of the reference and one reason the comparison alone cannot guarantee a successful treatment.",
+  "stem": "A team compares a person's DNA sequence with the human reference genome when investigating a condition. Outline one useful role of the reference and one reason the comparison alone cannot guarantee a successful treatment.",
   "markPoints": [
     "The reference supports locating or comparing DNA sequences and investigating genes associated with a condition.",
     "A reference or sequence association does not demonstrate treatment effectiveness or suitability for a particular person."
@@ -381,7 +453,7 @@
   "type": "written",
   "level": "apply",
   "samAligned": false,
-  "stem": "Human cells that can divide in culture now cover most of their growth surface, and the medium is depleted of nutrients. Suggest two maintenance changes and explain how each could help continued growth.",
+  "stem": "Human cells that can divide in culture now cover most of their growth surface, and the medium is depleted of nutrients. Outline two maintenance changes and explain how each could help continued growth.",
   "markPoints": [
     "Transfer some cells to another suitable vessel or provide additional suitable growth surface, reducing crowding.",
     "Supply suitable fresh medium to replenish nutrients; replacement also helps remove accumulated waste."
@@ -451,7 +523,7 @@
   "type": "written",
   "level": "apply",
   "samAligned": false,
-  "stem": "A general wellbeing clinic and a sports team both record heart-rate responses during a standard activity. Suggest a useful purpose for each setting, and explain why the measurement alone does not determine one plan suitable for everyone.",
+  "stem": "A general wellbeing clinic and a sports team both record heart-rate responses during a standard activity. Outline a useful purpose for each setting, and explain why the measurement alone does not determine one plan suitable for everyone.",
   "markPoints": [
     "The clinic can use the response with other information to help plan suitable activity for wellbeing.",
     "The sports team can monitor training responses and discuss adjustments to training with the athlete and coach.",
