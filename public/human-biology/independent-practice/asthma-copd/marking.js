@@ -115,7 +115,7 @@
           { short: 'So pathogens (or bacteria) stay in the airways and cause infection', small: 'Ignore “germs stick to the lungs” without mucus.' }
         ] },
         { id: '4b', marks: 3, any: 'any three, from both sides', needs: { point: [[0], [1, 2, 3]], otherwiseMax: 2 },
-          ask: '“Evaluate” needs both sides. Say what the numbers do show, then look at the word “causes” and at what was counted.', points: [
+          ask: 'This question needs both sides. Say what the numbers do show, then look at the word “causes” and at what was counted.', points: [
           'Supports: more asthma hospital visits in the town with busy traffic',
           'Does not support: a correlation does not show cause',
           'Does not support: other factors could differ (e.g. smoking, damp homes or age)',

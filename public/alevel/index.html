@@ -427,6 +427,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 .companion-chunk{max-width:42rem}
 .companion-chunk + .companion-chunk{margin-top:1.1rem}
 .companion-chunk p{line-height:1.55;margin:.55rem 0}
+.note-steps{margin:.55rem 0 .8rem;padding-left:1.6rem}.note-steps li{line-height:1.55;margin:.6rem 0;padding-left:.2rem}.note-steps li::marker{font-weight:700}
 .companion-why{margin-top:1rem}
 .companion-why summary{cursor:pointer;min-height:44px;padding:.6rem 0;font-weight:700}
 .companion-why p{margin:.25rem 0;max-width:42rem}
@@ -4648,6 +4649,24 @@ function simLink(topic,concept,group){
  var l=SIM_LINKS[topic+'/'+concept+'/'+group]; if(!l)return '';
  return '<p class="sim-link">'+l.map(function(x){return '<a href="'+SIM_BASE+x[0]+'">Open '+x[1]+' in the simulation →</a>';}).join(' <span aria-hidden="true">·</span> ')+'</p>';
 }
+/* A note group taught as numbered steps instead of plain paragraphs. Key: topic/concept/note group. */
+var NOTE_STEPS={
+ 'a6/resting/1':{title:'How the resting potential is established and maintained',
+  intro:'The inside of the axon becomes negative because positive ions leave it. Two proteins in the axon membrane cause this.',
+  steps:[
+   ['The pump moves ions.','The <b>sodium–potassium pump</b> uses ATP to <b>actively transport</b> 3 Na⁺ out of the axon for every 2 K⁺ in.'],
+   ['This creates two concentration gradients.','There is now a higher concentration of Na⁺ outside the axon and a higher concentration of K⁺ inside.'],
+   ['The membrane is more permeable to K⁺ than to Na⁺.','Many K⁺ channels are always open. The voltage-gated Na⁺ channels are closed.'],
+   ['K⁺ diffuses out.','K⁺ moves down its concentration gradient through the open K⁺ channels. Very little Na⁺ can diffuse in.'],
+   ['The inside becomes negative.','Each K⁺ that leaves takes a positive charge with it, so the inside becomes negative compared with the outside.'],
+   ['The membrane potential settles.','The negative inside attracts K⁺ back. This slows the net movement of K⁺ out, and the membrane potential settles at about <b>−70 mV</b>. This is the <b>resting potential</b>.'],
+   ['The pump maintains the gradients.','The pump keeps working, so the two gradients do not run down.']],
+  end:'<b>In the exam:</b> write “sodium ions” and “potassium ions”, or Na⁺ and K⁺. Do not write only “sodium” or “potassium”.'}
+};
+function noteSteps(key){
+ var s=NOTE_STEPS[key];if(!s)return '';
+ return '<h3>'+s.title+'</h3><p>'+rich(s.intro)+'</p><ol class="note-steps">'+s.steps.map(function(x){return '<li><strong>'+rich(x[0])+'</strong> '+rich(x[1])+'</li>';}).join('')+'</ol><p>'+rich(s.end)+'</p>';
+}
 function catchupChunks(notes,synapse,topic,concept){
  if(topic==='a6'&&concept==='sliding2'){
   var muscleFigure=function(group){return muscleCatchupFigures(topic,concept,group);};
@@ -4699,7 +4718,7 @@ function catchupChunks(notes,synapse,topic,concept){
  }
  var h='';
  for(var i=0;i<notes.length;i+=2){
-  h+='<div class="companion-chunk">'+notes.slice(i,i+2).map(function(k){return '<p>'+rich(k)+'</p>';}).join('')+
+  h+='<div class="companion-chunk">'+(noteSteps(topic+'/'+concept+'/'+i/2)||notes.slice(i,i+2).map(function(k){return '<p>'+rich(k)+'</p>';}).join(''))+
    (window.ALevelLessonAnimations?window.ALevelLessonAnimations.render(topic,concept,i/2):'')+
    (window.ALevelLessonPhotos?window.ALevelLessonPhotos.render(topic,concept,i/2):'')+
    ((window.ALevelCompactCells&&window.ALevelCompactCells.render(topic,concept,i/2))||(window.ALevelCompactLungs&&window.ALevelCompactLungs.render(topic,concept,i/2))||(window.ALevelCatchupFigures?window.ALevelCatchupFigures.render(topic,concept,i/2):''))+
