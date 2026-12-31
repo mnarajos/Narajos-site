@@ -3032,6 +3032,192 @@
       "aqa": "22dd562b3c49cd32d76bd6b8cc2e5abcfb72ce95886a78fd04df14d75e7cf1e1",
       "ocr": "6ea2c538568bce147312874462e1b6f74be2af36a52017531ea156730110d0a1",
       "reason": "The shared OCR Revise bank changed: question feedback was added or clarified (#1885). The AQA science is unchanged."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "b68649713d4173ddbe5a319e796f27fbd96d4f6c84abe8467b89572fe080bd2a",
+      "ocr": "a3159ce5614639bb139b9a95766b71c9bd18906e26b7cde3a0e8d1ad8d527ebf",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "f8169012c1bca0b80bcf7d38ad5fc3c90e839178192ca7f02ef00252101404dc",
+      "ocr": "bc403b619bd518e28bc966d92ad3fb3f988f181a63715964b4f68dad6d0a2c01",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "5ab25283ab5d2069651f21efb95d26201a277ab77ef49196dff004e3024c0d91",
+      "ocr": "862c39fc3cb0b05363eb496a7eaae39383867fce79101ea5ed67866a18a483ca",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "51d8ae6843787b799325ce56423ebfebac2d0d7c2d318539731705f217caa3ce",
+      "ocr": "0e68b80d87e0abbcc31d483ee9904eb08eb84c0857dccbd38311f537e92ff256",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "18a03f25d5abc878061d67fbef6dbff565cd63a75dd68dbb5a486f65626abc9b",
+      "ocr": "7af039e9da8aa1a1c0182bdb1cf19062deebc364c4457f85e4c055f02e6c9a05",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-active",
+      "aqa": "a9a8614b7e4da45e2697ab7e9b2c738d0b156fa912a19b33713fdbd0fcb188b0",
+      "ocr": "9c3146a6665562fef002d0cdfcfe8a91b77247686cd1f02aa9fb7d4771951a35",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "3c84804d67032f60413a09f6b04ac75f88f2aff8d62fc75fd6b5c90cbced5f57",
+      "ocr": "8fb7ba96d2a963eb32598f7cba916ead8fa5e83682a82f19aec992459daf562d",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "69efacf349a848747ed3011bd98c98f034ab4b0b4d226f6dd8136c17974d946c",
+      "ocr": "efab1654469c7622a38668e0435048a16899fe2d70e440147b3c092824d64b93",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "a9b417322830329ee4cb1a5db423ea4757a0097731a6f226b69cda526dcd0f96",
+      "ocr": "9dc41219a906449a20341dbb718a4d8719f1a4e5075d9544b75702da0bac42a1",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "28a1440c058219343ec73240b85639ebe016c896e39387192582f656fa43de0b",
+      "ocr": "0e4cf4ee2e06394056d34d713330d6fb32946517f1189aa31286aa4f72f290db",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "676a74d9c83036538503a5c2acf7cc856d9933f8d9d223f43440c20f272a8ed5",
+      "ocr": "5ebcc8805e865fde85b91b630864c7dc38c8a58ddf6f231dc051918b9107ea7f",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "7809de3449d3d65f145c5c61f246f1339059600954e509d8aa2073f13b9c3374",
+      "ocr": "61fb172c0c98e62e12da23f50f46564d9a60597085ae9c2df827323f4858116e",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "c757e6f60db70a7cbbda466f2f1b482c8addcfe6ae95c9fbd2929b2973a6d348",
+      "ocr": "235dd9d7bdb4b25edfbc7f5016f60a79a18676d2861c2995aeacfffd86a40cac",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "7ee135d379fa2fa5786a92b2783472624aa8799ea9208d97705909cdfde0f2e0",
+      "ocr": "fc1e1b371ab5e32712a708346c9d44de028e51ba56563f760a97c7e029c5baea",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "f44c912f8d23496d81026006af0647cea81b8b1fa0a36c494ab7c3ce929a4781",
+      "ocr": "b77520589487eae2515b98c8bfd1b57c9104d3472ac3471e9ae5d7e1d27032ef",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-mitindex",
+      "aqa": "01bd2c07aa2ddce45afd03adad8328381895bbeba2a2f94aa26c5932b48a5567",
+      "ocr": "09f519b372d548a89f5219d4ff9fcb9fbfbf83acaf7694fa503b173c76ad9208",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "03f01f38826b5508ae824e142d03c7dc72146c6c3574458fd9eab41a5d197d46",
+      "ocr": "2dd678085abab0dece766b49367707d7fd07c0504f442f2dfa535aab655f7639",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "862c260f29251357ced90c03f862930e714623f758b08750397cfdb44e763daa",
+      "ocr": "cb45927c9319af0a56e20dddbbceb24d6a7470c434a288ee5c86d17c89d86692",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "f4f4c3363e4b54e6e692b5bee05ba27b8ed30a914c69ad95cfd1a9a24e529ca5",
+      "ocr": "dd970f38d78535c8ceb1e7df38ecb91d08090679e0d162ebf44ec15154caaf41",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "4602cb4e73d752a5916b3df6ffd96f7ccddf873f7968bda3b6d135794977d215",
+      "ocr": "9b56dff0520ee994305f7d9bc4f70c4843b3a7e16cc16f755a72ffb0be5a5b46",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "c97257199aeb78de78c3767096748a985a18e6673254dcc20868e0ebed4ecbb6",
+      "ocr": "f802d4fabb73e14f6848ca553285967f6685de848788f2689e0cba429bd58ff7",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "7cce59cde827b635d3c9fe9296a083a3905b21b16598c85bc3477f48169adfcc",
+      "ocr": "5a116c5cca0ad793fc784f146cbd5bce9b093f86b93398b474bbdf68d69724c5",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "30a0c62930a40fe585f94c283c7bb721a34fe44db4ed1aad1d59a5c396ca3d25",
+      "ocr": "c68e1ba1e1bb9b7c17e1b0b06fd64ec21c9e39bf1477db5bcbbd96fe31e752c6",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "6e4251e16a357c38a985701a88fd4d2667e046ef27449c96c9fb82337a200d6f",
+      "ocr": "38c41a5807a86524d70b801eb74d35fe9e3e461ce5461acbbda31e460d745821",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "5ca4e9e43028d2e3c3a12d6b6cf2ea2966c0b0849eb59bce4c196e3c784aceec",
+      "ocr": "dbe78ef7d89a15eea3d5bd71e21f857087c10517d426b5261d8a531197532721",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "58220a2a80af355279dd5f9be0b2c1b906c2a6d9261822389357c6942e3139d5",
+      "ocr": "122f7a41952cb1a49814d52bb70bc1715860ec5ed91892eb4f820d3750202edc",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "c6e28febd4cde7059dc9430491481dd861893dc72eb1b60b2365d24ea94ecc38",
+      "ocr": "3398826358e4bde624dd751884a478219cfd4b90fb2e7113f754347afa6cfd4d",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "776fcaeee56d02fadc48bc4147dc737d58f46421238d8d1375a14832e3e14bb4",
+      "ocr": "5dfd8dad6453a953dfe488bf2a4213bf2c74303b58389b40cfa596b2b38e0d7f",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "771fde4066186ed86fe6ea845f7e9365fc4c09ef19c21826d998ba4ddcd7d472",
+      "ocr": "4fa464f268411e6b112a4e6bf45fccb588862eb13d6f947a404597b114d4d556",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "f500978adfdea6eed147a80e9532af23bf4578982fe4a9e4551d39fccece5ea2",
+      "ocr": "aae72d1330250e2969cea24fe88345f7b39bbc8b694041448cc3a8c6e7b5393e",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
+    },
+    {
+      "id": "module2-chromatography",
+      "aqa": "fd887793096d1caf6fe0b995f5e2e0a78e2cfbe925803d1c0c914eca6d479eea",
+      "ocr": "e2bade0a95e24ea8f98ac4954939b792ab582d27f35daaca30cea7cc2df111d1",
+      "reason": "OCR-only Challenge replacement and legacy-link redirect; the AQA source remains unchanged."
     }
   ]
 }

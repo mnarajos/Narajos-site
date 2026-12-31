@@ -2,6 +2,8 @@
 // Built from the generated OCR Revise page, so run build-ocr-cells-revise.mjs first.
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 let s=readFileSync('public/ocr-biology-a/cells/revise/index.html','utf8');
+// The retired-passage redirect belongs only to the Revise route, not the maths copy.
+s=s.replace(/<script data-ocr-challenge-redirect>[\s\S]*?<\/script>/, '');
 const replace=(from,to)=>{const n=s.split(from).length-1;if(n!==1)throw Error(`Expected one match, found ${n}: ${String(from).slice(0,90)}`);s=s.replace(from,()=>to);};
 // Section heading, then [skill id, the lessons that link to it].
 const SECTIONS={
