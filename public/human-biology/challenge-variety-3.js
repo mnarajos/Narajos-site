@@ -488,6 +488,16 @@ var additions=[
  hintCue:"What evidence in each record points to the target of the response?"
 },
 {
+ id:"f171-airway-mediator", unit:"f171", area:3, section:"3.2.1", catchup:"3.2.1", type:"written", level:"apply",
+ register:"3.2.1-r03", tariff:2, listGroup:"sentences", listTitle:"Explaining swelling in the airway", tariffNote:"Credit a named mediator and its linked effect on fluid movement.",
+ stem:"During an allergic asthma attack, fluid collects in the airway lining. Identify one substance released by mast cells and explain how it can cause this swelling.",
+ markPoints:["Mast cells release histamine.", "Nearby small blood vessels become more permeable, so more fluid enters the airway tissue."],
+ markNotes:[{accept:["another named mast-cell mediator that can increase vascular permeability, such as a cysteinyl leukotriene"],notEnough:["chemicals"]},{accept:["fluid leaks from blood vessels into the lining, causing swelling"],notEnough:["airway muscles contract"]}],
+ model:"Mast cells release histamine. It increases the permeability of small blood vessels, so fluid moves from the blood into the airway lining and the lining swells.",
+ explain:"Link the substance you name to fluid movement into the tissue.", misconception:"Muscle contraction also narrows an airway, but it does not explain a build-up of tissue fluid.",
+ hintCue:"Where could fluid in the lining have come from?"
+},
+{
  id:"var3-f171-asthma-immune-order",unit:"f171",area:3,section:"3.2.1",type:"order",level:"apply",
  register:"3.2.1-r03",cras:"Complexity: link an immune response to a change in the airway.",
  stem:"Put these stages of an allergic asthma attack in order.",
