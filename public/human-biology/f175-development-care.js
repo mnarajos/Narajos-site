@@ -45,7 +45,7 @@
       choice(kit, "history-why", "Why does a care plan start with the medical history?", "It shows risks that change care.",
         [["It replaces the need for tests.", "History guides which tests are needed; it does not replace them."], ["It fixes the date of the birth.", "History does not fix when a baby is born."], ["It lists the staff on duty.", "A medical history is about the patient, not the staff."]],
         "Past illness and pregnancies show who may need extra checks.", "What could an earlier condition mean for this pregnancy?", "Revisit the parts of the plan."),
-      { type: "input", key: "people", heading: "Who is involved", paragraphs: [e[1]], photos: () => [image("ultrasound-scan-room",
+      { type: "input", key: "people", heading: "Who is involved", paragraphs: [e[1], "For example, a growth scan can show how the fetus has grown since an earlier measurement. Waiting for results may cause worry, and an extra visit may mean time away from work. Explain the purpose in everyday language, invite questions and check what the patient understood."], photos: () => [image("ultrasound-scan-room",
         "In a dim room, a sonographer in navy scrubs holds an ultrasound probe on the abdomen of a pregnant woman lying back. A monitor shows a grey-blue scan image.",
         "A sonographer carries out an ultrasound scan.")] },
       choice(kit, "who-scan", "Who usually carries out a routine ultrasound scan?", "A sonographer.",
@@ -59,7 +59,7 @@
   build("f175/2.5.regulators", "a2", "How do NICE and integrated care boards affect antenatal care?",
     "Describe the general roles of NICE and integrated care boards in making antenatal care safe and effective.",
     ["The National Institute for Health and Care Excellence (NICE) reviews research and publishes guidance on care that works and is good value. Its antenatal care guideline describes, for example, which appointments and checks should be offered. Staff use the guidance with their own judgement and the patient's choices.",
-     "In England, an integrated care board (ICB) plans and pays for NHS services in its area. It decides how local maternity services are provided to meet the needs of its population, and it monitors their quality. So NICE says what good care looks like, and the ICB arranges services locally. Because areas make their own funding decisions, some services, such as the number of IVF cycles funded, can differ between places."],
+     "In England, an integrated care board (ICB) plans and pays for NHS services in its area. It decides how local maternity services are provided to meet the needs of its population, and it monitors their quality. The Health and Care Act 2022 established the legal framework for ICBs in England. A service can compare its records with a NICE recommendation to find gaps in care. For example, if long journeys prevent people attending, the ICB and maternity providers could plan appointments closer to home. A later review can test whether access improved."],
     ["NICE: national, evidence-based guidance.", "ICB: plans and funds local services.", "Guidance supports safe, effective care; local funding can differ."],
     (kit, e) => [
       { type: "input", key: "nice", heading: "National guidance", paragraphs: [e[0]] },
@@ -72,7 +72,7 @@
         "Integrated care boards arrange services for their population.", "Which body is local?", "Revisit local planning."),
       written("regulators-written", "Explain how national guidance can help make antenatal care safe and effective.",
         ["It is based on research evidence.", "It sets a shared standard, such as which checks to offer and when.", "Services can be compared with it, so gaps can be found and improved."],
-        "The guidance is based on research, so it recommends checks that have been shown to help. It gives every service the same standard for what to offer and when, and local care can be compared with it to find and fix gaps.", "Think about evidence, a standard and checking.")
+        "The guidance is based on research, so it recommends checks that have been shown to help. Services can check whether eligible patients were offered the recommended care. An informed decision to decline an offer is different from a missed offer.", "Think about evidence, a standard and checking.")
     ]);
 
   build("f175/3.4.fertilityplan", "a3", "What goes into a reproductive health plan?",
