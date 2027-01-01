@@ -9,7 +9,8 @@
     "Bohr questions 19 and 23 now give hypothetical model saturations, rather than assuming that any lower-affinity haemoglobin stays almost saturated in the lungs.",
     "The transport of carbon dioxide, including carbonic anhydrase and the chloride shift, requires separately evidenced teaching and questions.",
     "Graphs, challenge activities, figures, independent practice, word help and flashcards are retained but not yet fully reviewed or adapted for OCR.",
-    "Haemoglobin question 10 adds a plausible fourth option; questions 13 and 16 are complete three-way comparisons and are marked as such."
+    "Haemoglobin question 10 adds a plausible fourth option; questions 13 and 16 are complete three-way comparisons and are marked as such.",
+    "Bohr questions add distinct distractors where needed; complete comparison and yes/no sets are explicitly marked. The model saturation comparison asks for the exact difference."
   ],
   "lessons": [
     {
@@ -812,6 +813,7 @@
             "It decreases",
             "It stays the same"
           ],
+          "setOk": true,
           "a": 1,
           "q2": "Which is the best reason?",
           "opts2": [
@@ -856,6 +858,7 @@
             "It is lower",
             "It is the same"
           ],
+          "setOk": true,
           "a": 0,
           "q2": "Which is the best reason?",
           "opts2": [
@@ -954,7 +957,8 @@
           "opts": [
             "It unloads oxygen more readily to its cells",
             "It loads oxygen more readily",
-            "It carries no oxygen"
+            "It carries no oxygen",
+            "It unloads less oxygen at the same oxygen partial pressure"
           ],
           "a": 0,
           "q2": "Which is the best reason?",
@@ -982,6 +986,7 @@
             "Answer B",
             "They would score the same"
           ],
+          "setOk": true,
           "fixed": true,
           "a": 0,
           "q2": "What is the best reason?",
@@ -1108,9 +1113,10 @@
           "tier": "H",
           "q": "In a model, normal haemoglobin is 98% saturated at the oxygen partial pressure in the lungs. A lower-affinity haemoglobin is 96% saturated at the same partial pressure. How do the saturations compare?",
           "opts": [
-            "About the same",
-            "Much lower",
-            "Slightly higher"
+            "Two percentage points lower",
+            "Two percentage points higher",
+            "Four percentage points lower",
+            "Exactly the same"
           ],
           "a": 0,
           "q2": "Which is the best reason?",
@@ -1182,6 +1188,7 @@
             "Gains the mark",
             "Does not gain it"
           ],
+          "setOk": true,
           "a": 0,
           "q2": "Which is the best reason?",
           "opts2": [
@@ -1201,7 +1208,8 @@
           "opts": [
             "Still close to 100%",
             "About 50%",
-            "Close to 0%"
+            "Close to 0%",
+            "About 75%"
           ],
           "a": 0,
           "q2": "Which is the best reason?",
@@ -1221,14 +1229,17 @@
           "q": "Llamas live at high altitude. Their haemoglobin has a higher affinity for oxygen than human haemoglobin. Which explanation fits?",
           "opts": [
             "It loads more oxygen at the low partial pressure of oxygen in their lungs",
-            "Each haemoglobin molecule can carry more oxygen than a human haemoglobin molecule"
+            "Each haemoglobin molecule can carry more oxygen than a human haemoglobin molecule",
+            "Both explanations fit",
+            "Neither explanation fits"
           ],
           "a": 0,
           "q2": "What makes it the right explanation?",
           "opts2": [
             "Affinity changes where the curve sits, not how much oxygen each molecule holds",
             "Higher affinity means each haemoglobin molecule has more haem groups to carry oxygen",
-            "Higher affinity means the curve reaches a higher maximum saturation"
+            "Higher affinity means the curve reaches a higher maximum saturation",
+            "Oxygen-carrying capacity depends only on body size"
           ],
           "a2": 0,
           "why": "A curve to the left loads oxygen at lower partial pressures. Each haemoglobin molecule still carries up to four oxygen molecules.",

@@ -935,6 +935,8 @@ jobs:
           node scripts/check-ocr-haemo-browser.mjs
           node scripts/check-ocr-haemo-revise.mjs
           node scripts/check-ocr-haemo-extra.mjs
+          node scripts/check-ocr-bohr-browser.mjs
+          node scripts/check-ocr-bohr-revise.mjs
 
   ocr-cell-division:
     needs: scope

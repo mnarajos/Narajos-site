@@ -1819,6 +1819,39 @@
         "public/alevel/exam-traps-data.js",
         "public/alevel/lesson-hub.js"
       ]
+    },
+    {
+      "id": "module3-bohr",
+      "aqaConcept": "bohr",
+      "aqaStart": " {id:\"bohr\",pick:19,title:",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-figures.js",
+      "ocr": "public/ocr-biology-a/module3/bohr/",
+      "snapshot": "data/ocr-biology-a/module3/animal-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/bohr/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/bohr/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/haemoglobin-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/bohr/revise/index.html",
+        "public/ocr-biology-a/module3/bohr/revise/questions.js",
+        "public/ocr-biology-a/module3/bohr/learn.js",
+        "public/ocr-biology-a/module3/bohr/vocabulary.js",
+        "public/ocr-biology-a/module3/bohr/trial.js",
+        "public/ocr-biology-a/module3/haemo/lesson.js",
+        "public/ocr-biology-a/module3/fish/practice/index.html",
+        "public/ocr-biology-a/module3/fish/practice/marking.js"
+      ],
+      "sources": [
+        "public/alevel/catchup-exchange-figures.js",
+        "public/alevel/haemoglobin-evidence/learning.js",
+        "public/alevel/haemoglobin-evidence/index.html",
+        "public/alevel/independent-practice/haemoglobin-evidence/index.html",
+        "public/alevel/independent-practice/haemoglobin-evidence/marking.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-hub.js"
+      ]
     }
   ],
   "exceptions": [
