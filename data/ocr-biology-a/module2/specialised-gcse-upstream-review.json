@@ -42,6 +42,10 @@
     "public/assets/gcse-learn-biology-drawings.js": {
       "sha256": "26dbf0ce80814c418320c93c015e7c240635019b01114e423faebe0392f5cd4e",
       "reason": "Changes add a drawing for another topic; the copied muscle cell drawing is unchanged."
+    },
+    "public/gcse/lesson-extras.js": {
+      "sha256": "44f88556a0d0c5922e3866b57791430543aa43a1858c4708a36acc89f51ba5e4",
+      "reason": "Only the addresses of seven links to the physics and eye simulations changed: they now open the simulation in Guided mode (?mode=guided), with a comment saying so. The copied B1 specialised-cell and differentiation lessons use none of these links."
     }
   }
 }

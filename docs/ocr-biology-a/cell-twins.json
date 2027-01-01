@@ -3728,6 +3728,114 @@
       "reason": "OCR A pages only had the take home box rebuilt in its new place at the end of the lesson; AQA already has this change."
     },
     {
+      "id": "module2-monomers",
+      "aqa": "9dc784e9dee47aeab0ef3f22b3b8f93d82a4a7bcc316dd00830a0014b16bfd13",
+      "ocr": "4f78ee135c37315e850d3a2e5c4f0a4dfd3081c774965ea8b53589206f6578c7",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "31a8c1c3e08f3f1ac397064056c8cf296c3f34de299289bcc35164b7e2b77f7f",
+      "ocr": "6d2cb6f4f33f10194398e58287170c87334a369100af8b05d817c8fc8cfc11ad",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "50fd3f05570175cfedffc40060cf2a135b95009b3f4b92da7a1a40db9b1f2be5",
+      "ocr": "e97aa40d1143b9882be67311e5aff52001f25350f6b58981b03bb38c0306ba4f",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "82bad1db9937ddce8d6f64b16e6c97793c8ff514547a53bdde391a9effcb8ccf",
+      "ocr": "72ccf37d6a58b25789e107b5900d6f469442aa5d45f5231dd26d25b1c1379a4b",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "26423d5c5fce1ccade280677669a9de1b7a1cf3e43fb723eabf387fad0ef95f4",
+      "ocr": "b315a22822343c0941741a1f5b6787a626af8025dbeaa8adf2e531592e30dfec",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "d7efd509d822414354135dfcf4a591a4d2b79215e834bb52f17aaacae3585e14",
+      "ocr": "755750209de3844d5eacdbc94e0d4b98a07dab82993725dc40a23bf0e9906ce8",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "c583a5a12eb7f34f57deb81a03467191cf87ddad4742f7dc60a38900cb5a6072",
+      "ocr": "8ea0b830154663546b3359d903223e6297fc2b2a2ed293691874246c03e26e0e",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "2fefaee151ad97a873eb1b2e78a4ca586add6b194d230d7e79a5d1e08a3b1e8e",
+      "ocr": "cf4be9432519231ea2c5e270baeb5219840bbdd737a43b87b7e351c50f795e57",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "2dc9c15f82248fff7f3df130fedc19af2044325eff006514d01a348fa0897cac",
+      "ocr": "f16b9ea228cca6e7bc58996defe0240ef8d29c7a6732bca67efe38ef462d1e9f",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "a72eccb9d609b571b5481a031f7b0f7fbe3aa281450e063c526bfb75644d4104",
+      "ocr": "441768a9587134f3b3785fcb18155bd66e3078e912fdcb3fa366fca61c61ccac",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "624f15280af36aa0fd3521dad621ad3722cfbd7879604bdd531271901bdb244b",
+      "ocr": "59503c8653a9cd4b5a65b194444f9e875bfaf13f34e22f494455869a9ef647df",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "6bbbda7b4725c8fa1a8aea8f246dd0a80a086bde7c378e99042bdd39b386f4f4",
+      "ocr": "8c8dadfed292ad384c363e20d548c987b54a860556451c2e7696c274b8913ef5",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "e76ac24298bf3fd362a21c942218c770d1564c00700a44e7b8a04c88c0a94fd3",
+      "ocr": "21cc7ca2398ff44dadf7d93a18f02170c736e962da851c2d424251666fc82e6c",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "327c43a535740b22763601aefaf3ed27a9b8f404b87fcd81bd8595f3a2fc8750",
+      "ocr": "3749fcf678323beb47767fba4d0f8882d38250c14647289326bc507065411379",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "34c4e518d13e5b8fe341c16d91c3cb5c64862f495d94902f454bedfabc8b44c0",
+      "ocr": "b239d0dd749263a9d2dab3b64dc76b792ae5a7debd153c5a2d3e00baddbb59a2",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "c92455a1dbf81bf672bf7553488751c5d4c65e8ae4e4603f220dc276a45bccf2",
+      "ocr": "4534eaabe0a068730b535b46df5e53e1f7475aca8fee8a187e57301006817246",
+      "reason": "Only the addresses of eight links to simulations changed in catchup-visuals.js: they now open the simulation in Guided mode (?mode=guided). No teaching text, figure or question that this lesson copies changed, and none of the 33 OCR A lesson pages shows any of the eight links (each was opened and checked), so the OCR A copy needs no edit."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "2b18cc973be68cce33eb577dd6848f4416dd6b18643d4fbedeca5a092f095815",
+      "ocr": "dd962e33f75ed70560d023528c205f14b7f756d2038fd39127ddbfebc7e42a05",
+      "reason": "Only the addresses of seven links to the physics and eye simulations changed in lesson-extras.js: they now open the simulation in Guided mode (?mode=guided). The copied B1 lessons use none of these links, so the OCR A copy needs no change."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "dd98da09a80e82a53360ee4df58508ce77fa75cc2fbbd1224c92abe8b1173bd4",
+      "ocr": "63bd67d8e3c737c76f481b1b59a01a395701f452bad2f6f92166bc47be4edff1",
+      "reason": "Only the addresses of seven links to the physics and eye simulations changed in lesson-extras.js: they now open the simulation in Guided mode (?mode=guided). The copied B1 lessons use none of these links, so the OCR A copy needs no change."
+    },
+    {
       "id": "microscopy",
       "aqa": "66a66683658d9783bd840a956baeb307b6f6473a2cc3ffff93ef04d8b58b6028",
       "ocr": "31643077ee75d810cee46acde18327aae61dab56fa8b897159e184c1fa8a845f",
@@ -3747,7 +3855,7 @@
     },
     {
       "id": "module2-mitosis",
-      "aqa": "81a5757f8eb76d77400207d8b432ba3a240e6a6449b0ee6643aeb9cbee881e23",
+      "aqa": "88644e70b93b893a117d1a091f8eb68ff93f5a90b723e30d9eb71cf18bee1026",
       "ocr": "cf4be9432519231ea2c5e270baeb5219840bbdd737a43b87b7e351c50f795e57",
       "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
@@ -3759,37 +3867,37 @@
     },
     {
       "id": "module2-proteins",
-      "aqa": "65fc9ef1d6d4beccbd384e573ef54adecf0859d1b0ea39762bdf0fa184eb0bbe",
+      "aqa": "d67361ad7d28f4a4ebf9fc5056f31845d5b05e97e62c401742e880df1e53f326",
       "ocr": "59503c8653a9cd4b5a65b194444f9e875bfaf13f34e22f494455869a9ef647df",
       "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
       "id": "module2-enzymes",
-      "aqa": "4d350e2e2ff58466ac1fd06a0931073d3fe1abaca5fbb8d7dd0a22599c277538",
+      "aqa": "c55ad78dbb83a2785a50a070dfa817b82402618ca2546099377b80f908e3061e",
       "ocr": "8c8dadfed292ad384c363e20d548c987b54a860556451c2e7696c274b8913ef5",
       "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
       "id": "module2-enzyme-factors",
-      "aqa": "01e2656e6b21e911bab2cba42fa0bc18fc001abb8400f77f56c0a411140110af",
+      "aqa": "56eba28e8bd08a5fc1127c3f85022349c6db17b67c0c38eea5ebdfe52af315a3",
       "ocr": "21cc7ca2398ff44dadf7d93a18f02170c736e962da851c2d424251666fc82e6c",
       "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
       "id": "module2-enzyme-inhibitors",
-      "aqa": "580f1a12559ef0a4f42cd0bdceaf3842150aaba1caddc283c9f542246a14311c",
+      "aqa": "2c8e39c203a5e23768b72ebfb0779d3842fb86ca59d5f3d0c8a2d616841f1ac6",
       "ocr": "3749fcf678323beb47767fba4d0f8882d38250c14647289326bc507065411379",
       "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
       "id": "module2-water",
-      "aqa": "85f2fe952b7b80b74cfc8749d2bc6413af7f6eecbf98a24eeeef2b34e40606d8",
+      "aqa": "655c95a45c8de1ecfd3c60cd4ece82ac5d084861350a490581dbbce4a3a977a3",
       "ocr": "b239d0dd749263a9d2dab3b64dc76b792ae5a7debd153c5a2d3e00baddbb59a2",
       "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
       "id": "module2-replication",
-      "aqa": "7833247e88b3502ff4a60f1f49e30b0e94c3b989354940d8a42949e0823ddd01",
+      "aqa": "29d85102edb653bcb60057fe3014ad181254bdf7ef7dc4dd3d2737e04931c515",
       "ocr": "4534eaabe0a068730b535b46df5e53e1f7475aca8fee8a187e57301006817246",
       "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
@@ -3801,13 +3909,13 @@
     },
     {
       "id": "module2-specialised-cells",
-      "aqa": "f2f114ebd5f6709738eadac1f25876e48982a98324f522804edaaefb95c69f06",
+      "aqa": "c4637948ca8e14097e902c466b3c17f6c207c88a7fdd565ac727e442ef3a4136",
       "ocr": "dd962e33f75ed70560d023528c205f14b7f756d2038fd39127ddbfebc7e42a05",
       "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
       "id": "module2-cell-differentiation",
-      "aqa": "408f759fd961fcfe48d7ae7982d2efbfc2d5706851208e64b2178814b0c80fcb",
+      "aqa": "0e49d743edc20dde19d45f6cb74635c3f06de8bd04341ce9711861110d5b654d",
       "ocr": "63bd67d8e3c737c76f481b1b59a01a395701f452bad2f6f92166bc47be4edff1",
       "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     }
