@@ -1047,8 +1047,8 @@ try{
  // Two modes (/assets/sim-modes.js): Explore is the model, Practice is the questions. There is no Guided mode here yet.
  const simMode=()=>navPage.locator('#sim-modes [aria-pressed="true"]').getAttribute("data-sim-mode");
  await navPage.setViewportSize({width:1280,height:900});
- await navPage.goto(base+"/teaching/simulations/enzyme-inhibition/?board=ocr&mode=guided");
- assert.deepEqual(await navPage.locator("#sim-modes button b").allInnerTexts(),["Explore","Practice"]);
+ await navPage.goto(base+"/teaching/simulations/enzyme-inhibition/?board=ocr&mode=revise");
+ assert.deepEqual(await navPage.locator("#sim-modes button b").allInnerTexts(),["Explore","Guided","Practice"]);
  assert.equal(await simMode(),"explore","A mode the page does not have opens Explore");
  assert(await navPage.locator("#chamber").isVisible());assert(await navPage.locator("#ask-panel").isHidden());
  // Practice: a still figure beside one question; both boards share the set. The earlier address for the questions still opens them.
@@ -1137,7 +1137,7 @@ try{
  // OCR review: questions on the pressure graph for both boards, two question sets that do not interfere, and mutants to test.
  for(const board of ["","&board=ocr"]){
   await navPage.goto(base+"/teaching/simulations/cardiac-cycle/?view=questions"+board);
-  assert.deepEqual(await navPage.locator("#sim-modes button b").allInnerTexts(),["Explore","Practice"]);assert.equal(await simMode(),"practice");
+  assert.deepEqual(await navPage.locator("#sim-modes button b").allInnerTexts(),["Explore","Guided","Practice"]);assert.equal(await simMode(),"practice");
   await navPage.locator("#tasks .opt",{hasText:"atrioventricular valves close"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
   assert(await navPage.locator("#tasks .fb.good").isVisible(),"Point A is where the atrioventricular valves close");
   await navPage.evaluate(()=>localStorage.removeItem("nj-cardiac-pressure-v1"));

@@ -949,17 +949,24 @@ function paintGraphMech(w,h,zoom){
   const key=[graph.width,graph.height,w,h,S.focus,S.level,S.showMarkers,EDV,ESV,CARDIAC_TRACES.map(series=>[!!S[series.show],series.values()])];
   const sig=JSON.stringify(key);
   if(!graphStill||graphStill.sig!==sig){
-    const layout=paintGraphStill(w,h);
-    const c=document.createElement("canvas");c.width=graph.width;c.height=graph.height;
-    c.getContext("2d").drawImage(graph,0,0);
-    graphStill={sig,c,layout};
-  } else { gx.save();gx.setTransform(1,0,0,1,0,0);gx.drawImage(graphStill.c,0,0);gx.restore(); }
+    const keep=part=>{ gx.clearRect(0,0,w,h); const layout=paintGraphStill(w,h,part);
+      const c=document.createElement("canvas");c.width=graph.width;c.height=graph.height;
+      c.getContext("2d").drawImage(graph,0,0); return {c,layout}; };
+    const back=keep("back"),front=keep("front");
+    graphStill={sig,back:back.c,front:front.c,layout:front.layout};
+    gx.clearRect(0,0,w,h);gx.fillStyle="#fff";gx.fillRect(0,0,w,h);
+  }
   const {L,R,T,vBot,pxX,pyP,pyV}=graphStill.layout;
+  const layer=c=>{gx.save();gx.setTransform(1,0,0,1,0,0);gx.drawImage(c,0,0);gx.restore();};
   S.gmap={L:L*zoom,R:R*zoom,w:w*zoom};        // screen units, so click-to-scrub matches the axes
+  // The time line lies behind every line and label, so it never covers a word. Its dots stay on top.
+  layer(graphStill.back);
+  gx.strokeStyle="#111e2b";gx.lineWidth=1.4;gx.beginPath();gx.moveTo(pxX(S.phi),T);gx.lineTo(pxX(S.phi),vBot);gx.stroke();
+  layer(graphStill.front);
   drawGraphCursor(w,L,R,T,vBot,pxX,pyP,pyV);
 }
 const SOUND_BLUE="#0b63c4";
-function paintGraphStill(w,h){
+function paintGraphStill(w,h,part){   // part "back": bands, grid and axes. part "front": lines and labels. The time line is drawn between the two.
   const FONT="system-ui,sans-serif", END="700 12px "+FONT, INK="#111e2b";
   gx.font=END;
   const L=46,R=Math.ceil(Math.max(...CARDIAC_TRACES.flatMap(series=>series.full).map(t=>gx.measureText(t).width)))+14,HEAD=30,T=HEAD+4,Bpv=0.68;   // pressure on the top two thirds
@@ -970,6 +977,7 @@ function paintGraphStill(w,h){
   const pyV=v=>vBot-(v/vMax)*(vBot-vTop);
   const halo=(t,x,y,col)=>{gx.strokeStyle="#fff";gx.lineWidth=3.5;gx.lineJoin="round";gx.strokeText(t,x,y);gx.fillStyle=col;gx.fillText(t,x,y);};
 
+  if(part==="back"){
   // The three phases: a coloured band for each, with its name at the top of the band.
   const bandcol=["#fbf0e2","#fbecef","#eef7f2"], headcol=["#f1d9b5","#f0c6cf","#c7e3d3"];
   CORE.forEach((p,i)=>{
@@ -1001,6 +1009,8 @@ function paintGraphStill(w,h){
   gx.save();gx.translate(11,(vTop+vBot)/2);gx.rotate(-Math.PI/2);gx.textAlign="center";
   gx.fillText("Volume / mL",0,0);gx.restore();
 
+  return {L,R,T,vBot,pxX,pyP,pyV};
+  }
   // the lines, each named at its right-hand end: which chamber or vessel, and for the lower line, the volume of what
   const ends=[];
   for(const series of CARDIAC_TRACES){
@@ -1058,10 +1068,8 @@ function paintGraphStill(w,h){
   return {L,R,T,vBot,pxX,pyP,pyV};
 }
 function drawGraphCursor(w,L,R,T,vBot,pxX,pyP,pyV){
-  // moving time cursor
+  // the dots that ride the time line
   const cx=pxX(S.phi);
-  gx.strokeStyle="#111e2b";gx.lineWidth=1.4;
-  gx.beginPath();gx.moveTo(cx,T);gx.lineTo(cx,vBot);gx.stroke();
   for(const series of CARDIAC_TRACES){
     if(!S[series.show])continue;
     const scale=series.show==="showVol"?pyV:pyP;
