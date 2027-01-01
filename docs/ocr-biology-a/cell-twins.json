@@ -1568,6 +1568,30 @@
   ],
   "exceptions": [
     {
+      "id": "module2-osmosis",
+      "aqa": "bad37ec2a34d1d2ab332595b2b4e22dd746560643da5fa239dcc525c7bc3ee98",
+      "ocr": "1bdb9c562bd15c936c644c226abb484c337cbc5fe21b8a233d7133b01063ae88",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "09d093bd835bcd4ce73978ebd7f5b3cbef2a7194c9dcb4e77cc6d2b30d7ac201",
+      "ocr": "674a62007f2bca775b318afe494b7a800a14c4125d18f4ddc60d79e8eb04acec",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "c829355635985212db5629ac6c367b7fff0141174efadb73a77ef82943ae8691",
+      "ocr": "3c8ae8cc8b6ddb4cc2682abe8b1e6a4d0dc5e5ae2498960547e60996ee50f676",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "bf22a47b8b1193948e48147a7c197c14ea35a63bab3577f133a0b75e166282c0",
+      "ocr": "6c8fe5318a9e5a923c89d8e7ea0bf56bdf70487131fed6e0f3a93ee573c22540",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
       "id": "microscopy",
       "aqa": "3fd917221ba35fafd8b608190b25d00172a77509133977791e1ab08b2ffbf48e",
       "ocr": "4eb316c90208e1e46d6b6f3057cce2c5d5aea5584c637d96ba29c141be997b4a",
@@ -4316,106 +4340,82 @@
       "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
-      "id": "module2-diffusion",
-      "aqa": "56e13f3c33e4794a715d206be182f3e49a3c0a21571f41c27a8cede26d32297b",
-      "ocr": "424c5d4c8762ed096eda16fc253eab7086ac6b9009d594186441d094e454cdc6",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+      "id": "microscopy",
+      "aqa": "2cc79cc25bbe87213c3bacc08ef5a394d54641c8fc765d3c0490fc98a8a7107f",
+      "ocr": "eb39f57b94e0033b2e07cbddaa39563d38bdd0b82b701acaf79819bd50abc882",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
-      "id": "module2-monomers",
-      "aqa": "65a718e41eedef6f73e2d5b0a0e74a150feca97a4dc5d382aff9a34184ddb7de",
-      "ocr": "262935f02030d3a642b177c821454ea25d39eb720fd5cd5a33f848fb2f69b2d7",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+      "id": "module2-membrane",
+      "aqa": "0b13b4f792c904c0c88e8f00415f2c8e10a3bedce658e21f1657e7f716b057a5",
+      "ocr": "e0753df20d563d3977faaeaa5be4e7a3937c675995e7ac402d1fcb9feeb59d0b",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
-      "id": "module2-sugars",
-      "aqa": "de9dbeb1bca8effc3fd383acce702725d254d0af5fa9b5b4afbb521550410286",
-      "ocr": "716cf86cd9fed25d52b9e69159acbfb919598314eb7d328b0ee5ad2bc89e7296",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+      "id": "module2-mitosis",
+      "aqa": "06b7836092de310968d22abfb0b56ca1109e7553ced4dd7aeb4b4adf17929835",
+      "ocr": "4c7c776c8ba2afebb8b381c4fd5a3d2f43d64b109768063cf23f568583556105",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
-      "id": "module2-polysaccharides",
-      "aqa": "38aa6009e20f74b0b9d2239c9f8bb3ba0afc612b98a8a497c42f6396e4ecf386",
-      "ocr": "81b1a1e11af92cdf90ec44cbd40d7feb96d0fe35760b3ea7e69950522f1e95b9",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
-    },
-    {
-      "id": "module2-nucleic",
-      "aqa": "e2494a2779bd3fdcc4eb8ad79ff9afb121018d7db4e093cf82d8b18998d50ba1",
-      "ocr": "608c3abc5c51a443d27f406565ac35ed1cef13a09d1f658085491c1153ee9c47",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
-    },
-    {
-      "id": "module2-atp",
-      "aqa": "cfca527a8759f3e87975acff239f600c3787009284423e05f38b3411c4bdf2b0",
-      "ocr": "3908670aa486b2eba952968550c19a388b181bdc19b9b35503c2da3b13ffc01d",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
-    },
-    {
-      "id": "module2-tests",
-      "aqa": "7616ebdeb9541b472d9fbdaa356f44e36a9b86f4f8a9986cc557197d8bf120c4",
-      "ocr": "2fd0f1303c8034e78912d94944bba678c43fe7320838a572b53d689ce8f6f29c",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
-    },
-    {
-      "id": "module2-meiosis",
-      "aqa": "7906e154ed6a79b5f69a343dcc3c540090d3ea79d677c652fcc8c2214bf79a64",
-      "ocr": "9fe52226be42f93a19d5af39b4f186d3c536cf69ecbf6167411bb93f7103f0c6",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
-    },
-    {
-      "id": "module2-meiosis-variation",
-      "aqa": "f471236cf3353ac96a6335c5de17081c9b25f92055620d99647eb7da01745dc1",
-      "ocr": "0fe209a2e4b337e8ee1fda714b51334d0d296ed389d4100377db7e20f344d04e",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+      "id": "module2-mitindex",
+      "aqa": "1b1c15b36e47d3660ce3a2cf8122b67551041f6c3ffb6475ffce3a33c120fa3b",
+      "ocr": "72ea25d50341d5ef86d4de6e3caca1b8d580a60c15e8643bcabcd8de9232dc7e",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
       "id": "module2-proteins",
-      "aqa": "cb138da9e3dd8d5d79abd4372a92112abd3d03099f2c8c71077dc71fa785eadd",
+      "aqa": "9d536b346c64ed0641d01b2dd68c0e172bd6b6337c3f5bdb73bf8dbf46268ae8",
       "ocr": "1cc696439558ec44933ae602c13d05e785e2f1cbac047d57d70594f7ee64bf49",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
       "id": "module2-enzymes",
-      "aqa": "d495898d969e105766f430e4d8e5b520ae644f7d808eb4963644dc1325fc04cf",
+      "aqa": "01da2b1bf510c2e5ec9ba8f7ddb9ca67a64b3777a739cf39ce7951c82d1e6d0c",
       "ocr": "2d9469c2c563b7380430b6d0f040506eb888e87fa6fc6b798c39a5eecc1daa03",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
       "id": "module2-enzyme-factors",
-      "aqa": "29d9860dc939b9ec41953e2ef22d383f356624fd6c96540e746aa4694388fa40",
+      "aqa": "fa162b046535826e1b64fdf8e947a234c50d75c75ab1a5d56c4b55ad67a792b3",
       "ocr": "5725540f77ec407b6e2fa206e1e771462a551cf542f19c1f70738dbadc5c45b5",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
       "id": "module2-enzyme-inhibitors",
-      "aqa": "acf39a77f4f8571bd71b0abdc8aba247f3cd58ba39b1d6e7e410c51fc667fbf7",
+      "aqa": "701190a1fb025993bc1a7043919d3733da578431cf5b6c366c9219be2b0211bf",
       "ocr": "60617a14a3e97b50de754272d91a3268bf38ca1d8b3d53028e1ae2c4eab3df27",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
       "id": "module2-water",
-      "aqa": "49708d3fc2f5bd6b7720cdcfd3a58005400101e3f7663def9f6495a0a85902fa",
+      "aqa": "4e1c2b0d9434b74db43abcf27b8ad4377293d86749eef9e96953812678512c64",
       "ocr": "ecbdcb409927a9e6c557c72f33ee6dc976a164765ef3e0fa4e2118490eb47a4e",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
       "id": "module2-replication",
-      "aqa": "a0f6b89fd04740aec2c26a2cdf3386eb40e176e09b8f1429b0f7466fd16b798a",
+      "aqa": "0e6d57ea5d345a52913c347916d804a81570d71d99d7951d0b3913d668e63385",
       "ocr": "2c67979092b6e25ca30742c95c326e57990bebe46cc4ea1736f606a6e59d9099",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
-      "id": "module3-ventilation",
-      "aqa": "0a1008ce500e1fc16294247f6ea144dd92c90237714a2a2e75b288f961e5004c",
-      "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+      "id": "module2-stem-cells",
+      "aqa": "5cb6549a9ac5f0e5d5ef5691dd28e110b812e39fe853048864564df777b593b0",
+      "ocr": "d2eff8dbd8341010cadd91a754ed391339cb1614619893800af0a958983262f7",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
-      "id": "module3-spirometry",
-      "aqa": "ec7d7c521fe4d12b572406724b237ba58edd773b0a9e8786cf69895eb2ee33cd",
-      "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0",
-      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+      "id": "module2-specialised-cells",
+      "aqa": "18c1887e3391218f50486e6afb1e50ecb5b7d28d809130d1de8b04223ea7c6e2",
+      "ocr": "456c7bb4dc0b3759c9ed5bc4c84aa86a321010aa1bdcb711aa5da9846bbb7d75",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "5fe488ded525286d50d0c17ca1be56481c1013001d6154c4a16851b606ab0bd3",
+      "ocr": "b5f99fc5f2fa8fcd320cf42d266f7ce6c45f102e5c3853887f5d2306cc36e8a3",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     }
   ]
 }
