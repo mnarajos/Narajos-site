@@ -32,13 +32,13 @@ written("so-haemocytometer", "1.1.2.counting", "core", 2, "outline", "Counting c
  "‘Easier’ and ‘better’ do not earn a mark. Say what is cheaper, slower or seen.", "Which method lets a person look at the cells? Which method counts thousands of cells quickly?");
 written("so-first-pellet", "1.1.2", "core", 2, "outline", "The first pellet",
  "Cells are broken open, and the mixture is spun in a centrifuge at a low speed. Outline why the nuclei are found in the pellet.",
- [["Nuclei are the largest (densest) organelles.", ["nuclei are heavier than the other organelles"], ["nuclei are important"]],
-  ["So they settle at the lowest speed.", ["they sink to the bottom first"], ["they sink"]],
-  ["Smaller organelles, such as mitochondria, stay in the liquid above (the supernatant).", ["the supernatant contains the lighter organelles"], ["the other organelles are removed"]]],
+ [["Nuclei are large compared with many other organelles.", ["nuclei are larger than mitochondria"], ["nuclei are important"]],
+  ["Nuclei settle fast enough to form a pellet during this spin.", ["nuclei sediment more rapidly than many smaller organelles"], ["the tube spins"]],
+  ["Many smaller organelles remain in the liquid above the pellet.", ["most mitochondria remain in the supernatant at this stage"], ["the other organelles are removed"]]],
  "any two of these points.",
- "Nuclei are the largest and densest organelles, so they settle at the lowest speed. Smaller organelles, such as mitochondria, stay in the supernatant.",
- "This method is called differential centrifugation. Each faster spin brings down smaller organelles.",
- "The pellet is the solid at the bottom of the tube. The supernatant is the liquid above it.", "Which organelle is the largest? What happens to large, dense objects when a tube is spun?");
+ "Nuclei are relatively large and settle fast enough to form a pellet during the first spin. Many smaller organelles, including mitochondria, remain in the supernatant.",
+ "Differential centrifugation separates components by how quickly they settle. Size and density both affect this.",
+ "Finding nuclei in the first pellet does not show that they are the densest organelles.", "Compare the size of a nucleus with a mitochondrion. Which settles into the first pellet?");
 
 /* ---------- 1.1.3 Organelle structure and function ---------- */
 written("so-nucleolus-lysosome", "1.1.3", "core", 2, "outline", "Two organelles",
