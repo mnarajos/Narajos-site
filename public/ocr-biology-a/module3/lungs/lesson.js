@@ -49,7 +49,8 @@ window.OcrLungsCopy = {
         "correct": "Trachea, then two bronchi, then narrower bronchioles, then alveoli.",
         "retry": "The bronchi branch from the trachea.",
         "model": "Trachea → bronchus → bronchiole → alveolus.",
-        "next": "lu-cells"
+        "next": "lu-cells",
+        "teaching": "<ul><li>Air travels through a branching system of tubes before it reaches an exchange surface.</li><li>Follow the route from the larger airways towards the smallest branches and air sacs.</li></ul>"
       },
       "lu-cells": {
         "route": "challenge",
@@ -82,7 +83,8 @@ window.OcrLungsCopy = {
         "correct": "It crosses the alveolar epithelium and the capillary endothelium, each one cell thick.",
         "retry": "Alveoli and capillaries each have a wall one cell thick.",
         "model": "Alveolar epithelium and capillary endothelium.",
-        "next": "lu-distance"
+        "next": "lu-distance",
+        "teaching": "<ul><li>An exchange surface separates air from blood in capillaries.</li><li>Consider the boundaries oxygen crosses on its route between them.</li></ul>"
       },
       "lu-distance": {
         "route": "challenge",
@@ -99,7 +101,8 @@ window.OcrLungsCopy = {
         "correct": "0.2 + 0.3 = 0.5 µm.",
         "retry": "Add the thickness of both layers.",
         "model": "0.5 µm.",
-        "next": "lu-area"
+        "next": "lu-area",
+        "teaching": "<ul><li>A total distance through consecutive layers is found by adding their individual thicknesses.</li><li>For example, layers of 0.4 µm and 0.2 µm total 0.6 µm.</li></ul>"
       },
       "lu-area": {
         "route": "challenge",
@@ -111,12 +114,13 @@ window.OcrLungsCopy = {
         "tolerance": 0.05,
         "unitLabel": "m²",
         "hints": [
-          "480,000,000 × 0.15 mm², then ÷ 1,000,000."
+          "Number of alveoli × area of one, then change the unit to m²."
         ],
         "correct": "480,000,000 × 0.15 = 72,000,000 mm² = 72 m².",
         "retry": "Multiply first, then convert mm² to m².",
         "model": "72 m².",
-        "next": "lu-gradient"
+        "next": "lu-gradient",
+        "teaching": "<ul><li>Find the combined area by multiplying the number of structures by the area of each.</li><li>Then use the stated conversion between square millimetres and square metres.</li></ul>"
       },
       "lu-gradient": {
         "route": "challenge",
@@ -129,7 +133,8 @@ window.OcrLungsCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Ventilation brings fresh air with a high oxygen concentration into the alveoli.</li><li>Blood flow carries oxygenated blood away and brings deoxygenated blood, keeping the blood oxygen concentration low.</li></ul>",
         "model": "Breathing (ventilation) keeps replacing alveolar air with fresh air rich in oxygen, while blood flow carries oxygenated blood away and brings in blood low in oxygen, so the gradient stays steep.",
-        "next": "lu-fluid"
+        "next": "lu-fluid",
+        "teaching": "<ul><li>Net diffusion depends on a difference in concentration between two regions.</li><li>Consider how air and blood are renewed at an exchange surface.</li></ul>"
       },
       "lu-fluid": {
         "route": "challenge",
@@ -162,7 +167,8 @@ window.OcrLungsCopy = {
         "correct": "Fluid increases the diffusion distance and reduces the surface area exposed to air, so less oxygen diffuses into the blood.",
         "retry": "Think about distance and area.",
         "model": "Less oxygen enters the blood.",
-        "next": "lu-evaluate"
+        "next": "lu-evaluate",
+        "teaching": "<ul><li>The rate of diffusion depends on the distance molecules travel and the area available for exchange.</li><li>Consider the physical effect of extra material between air and blood.</li></ul>"
       },
       "lu-evaluate": {
         "route": "challenge",
@@ -175,7 +181,8 @@ window.OcrLungsCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Efficiency comes from the very large surface area of millions of alveoli, not the size of the organ itself.</li><li>A short diffusion distance: epithelium and endothelium are each one cell thick.</li><li>A steep gradient maintained by ventilation and blood flow.</li></ul><p>Any three.</p>",
         "model": "The size of the organ is not what matters. The lungs are efficient because millions of alveoli give a huge surface area, the alveolar epithelium and capillary endothelium are each one cell thick, giving a short diffusion distance, and ventilation and blood flow keep the gradient steep.",
-        "next": null
+        "next": null,
+        "teaching": "<ul><li>Evaluate an explanation by considering which properties affect the process, not just the overall size of an organ.</li><li>Diffusion depends on surface area, distance and the concentration gradient.</li></ul>"
       }
     },
     "ids": [

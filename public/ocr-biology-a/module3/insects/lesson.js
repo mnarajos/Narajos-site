@@ -49,7 +49,8 @@ window.OcrInsectsCopy = {
         "correct": "Air enters through spiracles, travels along tracheae into tracheoles, and oxygen diffuses into the cells.",
         "retry": "Spiracles are the openings.",
         "model": "Spiracle → trachea → tracheole → cell.",
-        "next": "in-amoeba"
+        "next": "in-amoeba",
+        "teaching": "<ul><li>Insect gas exchange uses a branching network of air-filled tubes rather than blood to deliver oxygen.</li><li>Follow the structures from the outside of the insect towards its tissues.</li></ul>"
       },
       "in-amoeba": {
         "route": "challenge",
@@ -82,7 +83,8 @@ window.OcrInsectsCopy = {
         "correct": "Its small size gives a large surface area to volume ratio and a short diffusion distance.",
         "retry": "Amoebae respire aerobically.",
         "model": "Large SA:V and short distance.",
-        "next": "in-spiracle"
+        "next": "in-spiracle",
+        "teaching": "<ul><li>Oxygen must cross a surface and then reach respiring parts of a cell.</li><li>Compare the available surface with the volume needing oxygen and consider how far molecules must travel.</li></ul>"
       },
       "in-spiracle": {
         "route": "challenge",
@@ -94,12 +96,13 @@ window.OcrInsectsCopy = {
         "tolerance": 0.5,
         "unitLabel": "%",
         "hints": [
-          "⟦1.8 − 0.6|1.8⟧ × 100."
+          "Find the decrease, then compare it with the starting value."
         ],
         "correct": "⟦1.2|1.8⟧ × 100% = 66.7%, so 67%.",
         "retry": "Divide the decrease by the open value.",
         "model": "67%.",
-        "next": "in-flight"
+        "next": "in-flight",
+        "teaching": "<ul><li>Percentage decrease is the difference divided by the starting value, multiplied by 100.</li><li>For example, a fall from 8 to 6 is two divided by eight, then multiplied by 100, or 25%.</li></ul>"
       },
       "in-flight": {
         "route": "challenge",
@@ -112,7 +115,8 @@ window.OcrInsectsCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Lactate builds up in the flight muscles, which lowers the water potential of the muscle cells.</li><li>Water moves out of the tracheoles into the muscle by osmosis.</li><li>Air (oxygen) moves further into the tracheoles / gas diffuses faster in air than in water, so more oxygen reaches the muscle.</li></ul>",
         "model": "In this model, flight muscles produce lactate, which makes their water potential more negative. Water moves from the tracheoles into the muscles by osmosis, so air fills more of each tracheole and oxygen reaches the muscle cells faster.",
-        "next": "in-trade"
+        "next": "in-trade",
+        "teaching": "<ul><li>Diffusion supplies oxygen to respiring cells.</li><li>The medium through which molecules travel and the distance they travel affect how quickly they reach the cells.</li></ul>"
       },
       "in-trade": {
         "route": "challenge",
@@ -145,7 +149,8 @@ window.OcrInsectsCopy = {
         "correct": "Closed spiracles reduce evaporation but also stop air entering, limiting gas exchange.",
         "retry": "The other features increase gas exchange.",
         "model": "Closing the spiracles.",
-        "next": "in-hairs"
+        "next": "in-hairs",
+        "teaching": "<ul><li>A gas-exchange surface permits molecules to move between an organism and its surroundings.</li><li>A feature that restricts an opening can affect movement in both directions.</li></ul>"
       },
       "in-hairs": {
         "route": "challenge",
@@ -158,7 +163,8 @@ window.OcrInsectsCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Hairs trap moist air next to the spiracles.</li><li>This reduces the water potential gradient / concentration gradient of water vapour, so less water evaporates.</li></ul>",
         "model": "The hairs trap a layer of moist air around the spiracles. This reduces the water potential gradient between the tracheae and the outside air, so less water vapour diffuses out.",
-        "next": "in-evaluate"
+        "next": "in-evaluate",
+        "teaching": "<ul><li>Net diffusion depends on a difference in concentration between two regions.</li><li>Air movement around a surface can affect the concentration of water vapour next to it.</li></ul>"
       },
       "in-evaluate": {
         "route": "challenge",
@@ -171,7 +177,8 @@ window.OcrInsectsCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>For: the bursts are consistent with the spiracles opening about every 5 minutes and releasing CO₂ that has built up in the tracheae.</li><li>Against: the spiracles were not observed, so their opening is inferred, not proved.</li><li>Against: only CO₂ release was measured, not oxygen uptake / a small amount of CO₂ is released between bursts, so some gas exchange continues.</li><li>Against: respiration produces CO₂ all the time; it is stored in the tracheae and released in bursts.</li><li>Against: one resting cockroach / simulated data, so it cannot be generalised.</li></ul><p>Any three, including at least one point against.</p>",
         "model": "The bursts are consistent with the spiracles opening about every 5 minutes and releasing CO₂ that has built up. But the spiracles were not observed, so this is inferred. Only CO₂ release was measured, and a small amount is released between bursts, so gas exchange does not stop completely. The cockroach respires all the time; the CO₂ is stored and released in bursts. Only one resting cockroach was studied.",
-        "next": null
+        "next": null,
+        "teaching": "<ul><li>An experiment measures particular variables; other events may be inferred rather than observed directly.</li><li>Check whether the data support a claim for every case or only for the conditions tested.</li></ul>"
       }
     },
     "ids": [

@@ -49,7 +49,8 @@ window.OcrFishCopy = {
         "correct": "Blood flows in the opposite direction to the water passing over the lamellae.",
         "retry": "Same-direction flow is parallel flow.",
         "model": "Opposite directions.",
-        "next": "fi-read"
+        "next": "fi-read",
+        "teaching": "<ul><li>Gas exchange involves water passing over the gills and blood moving through them.</li><li>Compare the directions of the two flows at the same place.</li></ul>"
       },
       "fi-read": {
         "route": "challenge",
@@ -61,12 +62,13 @@ window.OcrFishCopy = {
         "tolerance": 0,
         "unitLabel": "kPa",
         "hints": [
-          "6.0 − 4.5."
+          "Read both lines halfway along the lamella, then subtract."
         ],
         "correct": "6.0 − 4.5 = 1.5 kPa; the difference is similar along the whole lamella.",
         "retry": "Subtract the blood value from the water value.",
         "model": "1.5 kPa.",
-        "next": "fi-why"
+        "next": "fi-why",
+        "teaching": "<ul><li>Read both values at the same position on the horizontal axis.</li><li>For example, the difference between 70% and 50% is 20 percentage points.</li></ul>"
       },
       "fi-why": {
         "route": "challenge",
@@ -79,7 +81,8 @@ window.OcrFishCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Water has a higher oxygen partial pressure than adjacent blood along the whole lamella.</li><li>So an oxygen diffusion gradient is maintained along the exchange surface.</li><li>In this model, blood leaving the lamella is next to entering water at 10 kPa and reaches 8.5 kPa; equilibrium is not reached.</li></ul>",
         "model": "Along the lamella the water has a higher oxygen partial pressure than the adjacent blood, so oxygen diffuses into the blood. In this model, blood leaving the lamella meets water at 10 kPa and reaches 8.5 kPa.",
-        "next": "fi-parallel"
+        "next": "fi-parallel",
+        "teaching": "<ul><li>Net diffusion depends on a difference in concentration across a surface.</li><li>To explain sustained transfer, compare the two sides at several points along the surface.</li></ul>"
       },
       "fi-parallel": {
         "route": "challenge",
@@ -112,7 +115,8 @@ window.OcrFishCopy = {
         "correct": "When the oxygen partial pressures are equal, there is no net diffusion at that point.",
         "retry": "Compare the partial pressures on the two sides.",
         "model": "There is no net diffusion where the partial pressures are equal.",
-        "next": "fi-area"
+        "next": "fi-area",
+        "teaching": "<ul><li>Net diffusion depends on a difference between the two sides of a surface.</li><li>Think about what happens to net movement as that difference gets smaller.</li></ul>"
       },
       "fi-area": {
         "route": "challenge",
@@ -124,12 +128,13 @@ window.OcrFishCopy = {
         "tolerance": 0,
         "unitLabel": "mm²",
         "hints": [
-          "8 arches × 200 filaments × 2.5 mm²."
+          "First find the total number of filaments. Gill arches are on both sides."
         ],
         "correct": "8 × 200 × 2.5 = 4,000 mm².",
         "retry": "Remember both sides: 8 arches.",
         "model": "4,000 mm².",
-        "next": "fi-active"
+        "next": "fi-active",
+        "teaching": "<ul><li>Find the total number of structures before multiplying by the area of each one.</li><li>For example, three groups of four surfaces with area 2 mm² each have a total area of 24 mm².</li></ul>"
       },
       "fi-active": {
         "route": "challenge",
@@ -142,7 +147,8 @@ window.OcrFishCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>More lamellae give a larger surface area for gas exchange.</li><li>Thinner lamellae give a shorter diffusion distance, so more oxygen diffuses into the blood per second for their high rate of respiration.</li></ul>",
         "model": "More lamellae give a larger surface area, and thinner lamellae a shorter diffusion distance. Together, oxygen diffuses into the blood faster, supplying their high rate of respiration.",
-        "next": "fi-evaluate"
+        "next": "fi-evaluate",
+        "teaching": "<ul><li>Exchange depends on factors including surface area and diffusion distance.</li><li>Link each structural feature to a factor, then consider oxygen demand during respiration.</li></ul>"
       },
       "fi-evaluate": {
         "route": "challenge",
@@ -155,7 +161,8 @@ window.OcrFishCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Air contains oxygen, so “no oxygen in air” is wrong.</li><li>Out of water, the filaments / lamellae stick together, greatly reducing the surface area.</li><li>The lamellae may also dry out, so not enough oxygen diffuses into the blood and the fish dies.</li></ul><p>Any three.</p>",
         "model": "Air contains oxygen, so that part is wrong. The reason fish die is that, without water to support them, the filaments and lamellae stick together and the surface area falls hugely; they also dry out. Too little oxygen diffuses into the blood.",
-        "next": null
+        "next": null,
+        "teaching": "<ul><li>A statement can contain a correct observation and an incorrect explanation.</li><li>Consider both the availability of oxygen and whether the exchange surface can function.</li></ul>"
       }
     },
     "ids": [

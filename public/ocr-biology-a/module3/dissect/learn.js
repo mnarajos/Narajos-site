@@ -114,16 +114,16 @@ window.OcrLearn = {
             "right": true
           },
           {
-            "text": "The fish comes back to life.",
-            "why": "A preserved or dead specimen does not become alive."
+            "text": "The gill arches float to the surface.",
+            "why": "The arches are heavier tissue; the point is what happens to the filaments."
           },
           {
-            "text": "The gills turn into lungs.",
-            "why": "Water does not change gills into lungs."
+            "text": "The lamellae fuse into one sheet.",
+            "why": "Water keeps them apart rather than joining them."
           },
           {
-            "text": "The gill arches dissolve.",
-            "why": "The aim is to observe the structures."
+            "text": "The filaments shrink into the arch.",
+            "why": "Water does not shrink them here; it supports them."
           }
         ]
       },
