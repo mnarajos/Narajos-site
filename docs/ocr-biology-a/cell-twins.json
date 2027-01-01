@@ -1788,6 +1788,37 @@
         "public/alevel/lesson-hub.js",
         "public/teaching/simulations/cardiac-cycle/index.html"
       ]
+    },
+    {
+      "id": "module3-haemo",
+      "aqaConcept": "haemo",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-figures.js",
+      "ocr": "public/ocr-biology-a/module3/haemo/",
+      "snapshot": "data/ocr-biology-a/module3/animal-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/haemo/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/haemo/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/haemoglobin-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/haemo/revise/index.html",
+        "public/ocr-biology-a/module3/haemo/revise/questions.js",
+        "public/ocr-biology-a/module3/haemo/learn.js",
+        "public/ocr-biology-a/module3/haemo/vocabulary.js",
+        "public/ocr-biology-a/module3/haemo/trial.js",
+        "public/ocr-biology-a/module3/fish/practice/index.html",
+        "public/ocr-biology-a/module3/fish/practice/marking.js"
+      ],
+      "sources": [
+        "public/alevel/catchup-exchange-figures.js",
+        "public/alevel/haemoglobin-evidence/learning.js",
+        "public/alevel/haemoglobin-evidence/index.html",
+        "public/alevel/independent-practice/haemoglobin-evidence/index.html",
+        "public/alevel/independent-practice/haemoglobin-evidence/marking.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-hub.js"
+      ]
     }
   ],
   "exceptions": [

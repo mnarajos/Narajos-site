@@ -10,6 +10,8 @@ assert.deepEqual(review.lessons.map(lesson => lesson.revise.length), [18, 24]);
 assert.deepEqual(review.lessons.map(lesson => lesson.challenge.ids.length), [7, 7]);
 assert.deepEqual(review.haemoglobinAdditionalPractice, source.haemoglobinAdditionalPractice);
 const copy = structuredClone(review.lessons);
+copy[0].revise[9].opts.pop();
+for (const i of [12,15]) delete copy[0].revise[i].setOk;
 for (let n = 0; n < copy.length; n++) for (let i = 0; i < copy[n].examTraps.length; i++) {
   if ('from' in originals[n].examTraps[i]) copy[n].examTraps[i].from = originals[n].examTraps[i].from;
 }

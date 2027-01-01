@@ -932,6 +932,9 @@ jobs:
           node scripts/check-ocr-heart-practice.mjs
           node scripts/check-ocr-cardiac-coordination-browser.mjs
           node scripts/check-ocr-cardiac-coordination-revise.mjs
+          node scripts/check-ocr-haemo-browser.mjs
+          node scripts/check-ocr-haemo-revise.mjs
+          node scripts/check-ocr-haemo-extra.mjs
 
   ocr-cell-division:
     needs: scope

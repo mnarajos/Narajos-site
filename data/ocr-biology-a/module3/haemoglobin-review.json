@@ -8,7 +8,8 @@
     "Bohr question 18 states that oxygen-carrying capacity is unchanged, and paper references have been removed.",
     "Bohr questions 19 and 23 now give hypothetical model saturations, rather than assuming that any lower-affinity haemoglobin stays almost saturated in the lungs.",
     "The transport of carbon dioxide, including carbonic anhydrase and the chloride shift, requires separately evidenced teaching and questions.",
-    "Graphs, challenge activities, figures, independent practice, word help and flashcards are retained but not yet fully reviewed or adapted for OCR."
+    "Graphs, challenge activities, figures, independent practice, word help and flashcards are retained but not yet fully reviewed or adapted for OCR.",
+    "Haemoglobin question 10 adds a plausible fourth option; questions 13 and 16 are complete three-way comparisons and are marked as such."
   ],
   "lessons": [
     {
@@ -197,7 +198,8 @@
           "opts": [
             "With difficulty",
             "Very easily",
-            "It cannot bind at all"
+            "It cannot bind at all",
+            "As easily as the last oxygen molecule"
           ],
           "a": 0,
           "q2": "Which is the best reason?",
@@ -251,6 +253,7 @@
             "Answer B",
             "They would score the same"
           ],
+          "setOk": true,
           "fixed": true,
           "a": 1,
           "q2": "What is the best reason?",
@@ -317,6 +320,7 @@
             "It increases",
             "It stays the same"
           ],
+          "setOk": true,
           "a": 0,
           "q2": "Which is the best reason?",
           "opts2": [

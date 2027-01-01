@@ -185,6 +185,9 @@ jobs:
           node scripts/check-ocr-heart-content.mjs
           node scripts/check-ocr-module3-heartrate-review.mjs
           node scripts/check-ocr-cardiac-coordination-content.mjs
+          node scripts/check-ocr-module3-haemoglobin-review.mjs
+          node scripts/check-ocr-module3-haemoglobin-learn-draft.mjs
+          node scripts/check-ocr-haemo-content.mjs
       - name: Compare both lesson twins with the PR base
         env:
           TWIN_BASE: ${{ github.event.pull_request.base.sha }}
