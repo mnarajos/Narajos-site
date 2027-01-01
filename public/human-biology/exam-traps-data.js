@@ -27,7 +27,7 @@ window.HumanExamTraps = {
    "hint": "Choose a structure that no human cell has.",
    "why": "A difference must be true of every human cell. Sperm cells have a flagellum, so a flagellum is not a safe answer.",
    "write": "A bacterial cell has a cell wall. A human cell does not. (Or: plasmids, 70S ribosomes, no nucleus.)",
-   "from": "OCR mark scheme, June 2026, Unit F170: ‘flagellum’ is not accepted as a difference. A cell wall, a plasmid, a loop of DNA and no nucleus are accepted."
+   "from": "OCR mark scheme, June 2026, Unit F170."
   }
  ],
  "f170/1.1.3": [
@@ -44,38 +44,38 @@ window.HumanExamTraps = {
    ],
    "a": 1,
    "fb": [
-    "Energy cannot be created. ‘Create’ is not accepted.",
+    "Respiration transfers energy already present in nutrients. The cell does not create energy.",
     null,
     "Energy cannot be made. It is released from glucose.",
-    "‘Produce’ is not accepted, even when respiration is named."
+    "Respiration releases energy that the cell can transfer to ATP. Producing ATP and producing energy are different claims."
    ],
    "hint": "Energy cannot be made or destroyed. Which verb fits what respiration does?",
-   "why": "Energy is released or transferred. It is never produced, made or created. ‘Provide ATP’ is also accepted.",
-   "write": "Mitochondria release energy in aerobic respiration. (Or: mitochondria provide ATP.)",
-   "from": "OCR mark schemes and examiners’ reports, January and June 2026, Unit F170: mitochondria ‘produce’ or ‘create’ energy is not accepted."
+   "why": "Mitochondria use energy released during aerobic respiration to make ATP. The cell uses ATP for processes such as muscle contraction.",
+   "write": "Mitochondria make ATP using energy released during aerobic respiration.",
+   "from": "OCR mark schemes and examiners’ reports, January and June 2026, Unit F170."
   },
   {
-   "exam": "Describe the role of the nucleolus in the production of proteins.",
+   "exam": "A cell needs more ribosomes in its cytoplasm. Explain how its nucleolus helps supply them.",
    "marks": 2,
    "pupil": "The nucleolus makes proteins for the cell.",
    "ask": "Which answer is correct?",
    "opts": [
-    "The nucleolus makes proteins, and the ribosomes transport them",
-    "The nucleolus stores the DNA that codes for proteins",
-    "The nucleolus makes ribosomes, and the ribosomes make proteins",
-    "The nucleolus packages proteins into vesicles for secretion"
+    "The nucleolus makes proteins and sends them into the cytoplasm",
+    "The nucleolus packages finished proteins into small vesicles",
+    "The nucleolus assembles ribosomal subunits that leave through nuclear pores",
+    "The nucleolus joins the subunits and exports whole working ribosomes"
    ],
    "a": 2,
    "fb": [
-    "The nucleolus does not make proteins itself.",
-    "The DNA is in the nucleus as a whole. The nucleolus has a more specific job.",
+    "Proteins are made on ribosomes. The question asks how the cell supplies more ribosomes.",
+    "The Golgi apparatus packages proteins into vesicles. A vesicle does not supply a new ribosome.",
     null,
-    "This is the job of the Golgi apparatus."
+    "The two subunits pass through nuclear pores separately. They join on messenger RNA when a protein is made."
    ],
-   "hint": "Which organelle is the site of protein synthesis? Where is that organelle made?",
-   "why": "Link two organelles. The nucleolus makes ribosomes. The ribosomes leave the nucleus and make proteins.",
-   "write": "The nucleolus makes ribosomes. Ribosomes are the site of protein synthesis.",
-   "from": "OCR examiners’ report, January 2026, Unit F170: the nucleolus is less well known than the nucleus. The mark was for ribosomes being made there."
+   "hint": "What passes through nuclear pores on its way to the cytoplasm?",
+   "why": "The nucleolus assembles the subunits. In the cytoplasm, the subunits can join on messenger RNA to make a protein.",
+   "write": "Ribosomal subunits are assembled in the nucleolus. They pass through nuclear pores into the cytoplasm.",
+   "from": "OCR examiners’ report, January 2026, Unit F170."
   }
  ],
  "f170/1.1.4.surface": [
@@ -95,12 +95,12 @@ window.HumanExamTraps = {
     "Phospholipid heads face both sides of the membrane.",
     null,
     "Channel proteins pass through the whole membrane.",
-    "Cholesterol sits inside the bilayer, and was ignored in the mark scheme."
+    "Cholesterol sits among phospholipid tails. Its position alone cannot identify which side faces the fluid outside the cell."
    ],
    "hint": "Which part of the membrane is found on one side only?",
    "why": "Glycoproteins and glycolipids have carbohydrate chains. These chains are only on the outer surface of the cell.",
    "write": "The side with the carbohydrate chains of glycoproteins (and glycolipids) is the outside.",
-   "from": "OCR examiners’ report, June 2026, Unit F170: almost half of students used the glycoproteins or glycolipids. Others gave phospholipids, which are on both sides."
+   "from": "OCR examiners’ report, June 2026, Unit F170."
   },
   {
    "exam": "A gland cell releases a hormone by exocytosis. Glucose enters the same cell by facilitated diffusion. Give one difference between these two processes.",
@@ -123,7 +123,7 @@ window.HumanExamTraps = {
    "hint": "Think about energy, and about what carries the substance.",
    "why": "Exocytosis is active: it needs ATP and uses vesicles. Facilitated diffusion is passive and uses a protein in the membrane.",
    "write": "Exocytosis needs ATP and facilitated diffusion does not. (Or: exocytosis uses vesicles, not carrier proteins.)",
-   "from": "OCR mark scheme, June 2026, Unit F170: references to the concentration gradient were ignored."
+   "from": "OCR mark scheme, June 2026, Unit F170."
   }
  ],
  "f170/1.1.5.meiosis": [
@@ -148,7 +148,7 @@ window.HumanExamTraps = {
    "hint": "Which of these is true only for meiosis I?",
    "why": "Evidence must be something that mitosis does not show. Only in meiosis I do homologous chromosomes line up in pairs.",
    "write": "The chromosomes are lined up in homologous pairs. (Or: crossing over is taking place.)",
-   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F170: credit was given for homologous pairs lined up at the equator, or for crossing over."
+   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F170."
   }
  ],
  "f170/2.1.2": [
@@ -173,7 +173,7 @@ window.HumanExamTraps = {
    "hint": "What starts each heartbeat, and keeps the beats regular?",
    "why": "‘Maintains’ is about the electrical control of the heartbeat: the sinoatrial node, the atrioventricular node, the bundle of His and the Purkinje fibres.",
    "write": "The sinoatrial node starts an electrical impulse. The atrioventricular node passes the impulse to the ventricles through the bundle of His and the Purkinje fibres.",
-   "from": "OCR examiners’ report and candidate exemplars, June 2026, Unit F170: some students described events in the cycle, such as valves opening. Others read ‘maintenance’ as diet or exercise."
+   "from": "OCR examiners’ report and candidate exemplars, June 2026, Unit F170."
   }
  ],
  "f170/2.1.2.airways": [
@@ -190,15 +190,15 @@ window.HumanExamTraps = {
    ],
    "a": 1,
    "fb": [
-    "This is true, but the diaphragm does not move the ribs. It was ignored in the mark scheme.",
+    "A flattening diaphragm increases the volume of the chest. To explain the rib movement, identify the muscles pulling on the ribs.",
     null,
     "The lungs do not push the ribs. Air enters because the chest has already got bigger.",
     "The abdominal muscles help a person to breathe out hard. They do not lift the ribs."
    ],
    "hint": "The question is about the rib cage. Which muscles are attached to the ribs?",
    "why": "Answer the question that is asked. The diaphragm changes the volume of the chest, but the intercostal muscles move the ribs.",
-   "write": "The intercostal muscles contract and move the rib cage up and out. (‘The muscles between the ribs’ is also accepted.)",
-   "from": "OCR examiners’ report, mark scheme and candidate exemplars, June 2026, Unit F170: a common misconception was to describe the diaphragm, or the direction the ribs move, and not the intercostal muscles."
+   "write": "The external intercostal muscles contract, pulling the ribs up and out.",
+   "from": "OCR examiners’ report, mark scheme and candidate exemplars, June 2026, Unit F170."
   }
  ],
  "f170/2.1.4": [
@@ -223,7 +223,7 @@ window.HumanExamTraps = {
    "hint": "Whose immune system responds? What does it recognise?",
    "why": "Give the chain in order: different antigens, recognised as foreign, attacked by the immune system of the patient, organ damaged.",
    "write": "The cells of the kidney have different antigens. The immune system of the patient recognises them as foreign and attacks the kidney.",
-   "from": "OCR examiners’ report, January 2026, Unit F170: students who did less well did not give a clear account of what recognises and attacks the organ."
+   "from": "OCR examiners’ report, January 2026, Unit F170."
   }
  ],
  "f170/2.2.3": [
@@ -247,7 +247,7 @@ window.HumanExamTraps = {
    "hint": "Tidal volume is the volume of air in one breath. What kind of unit does a volume need?",
    "why": "Tidal volume is a volume, so it needs a unit of volume such as cm³ or dm³.",
    "write": "cm³ (or ml, dm³ or litres)",
-   "from": "OCR examiners’ report, June 2026, Unit F170: a number of students could not recall a unit, and described events in breathing instead.",
+   "from": "OCR examiners’ report, June 2026, Unit F170.",
    "fixed": true
   },
   {
@@ -297,7 +297,7 @@ window.HumanExamTraps = {
    "hint": "Insulin lowers the blood glucose concentration. When is that needed, and which organ detects it?",
    "why": "Two things must be right: the concentration is high, and the pancreas detects it.",
    "write": "The pancreas (beta cells) detects a high blood glucose concentration.",
-   "from": "OCR examiners’ report, June 2026, Unit F170: some students wrote that low blood glucose is the trigger, or included the nervous system."
+   "from": "OCR examiners’ report, June 2026, Unit F170."
   },
   {
    "exam": "A person eats a large bowl of pasta, and the pancreas releases insulin. Describe what insulin causes the body to do with the glucose in the blood.",
@@ -320,7 +320,7 @@ window.HumanExamTraps = {
    "hint": "Where does the glucose go when it leaves the blood? What is it stored as?",
    "why": "Insulin is a signal. It makes cells take up more glucose, and it makes the liver and muscles store glucose as glycogen.",
    "write": "Cells take up more glucose from the blood. The liver and muscles convert glucose to glycogen and store it.",
-   "from": "OCR candidate exemplars, June 2026, Unit F170: an answer that said insulin turns sugar into glucose gained no mark for this. Storage as glycogen gained a mark."
+   "from": "OCR candidate exemplars, June 2026, Unit F170."
   },
   {
    "exam": "Two hours after a meal, the blood glucose concentration has returned to the set point. State what happens to the release of insulin, and why.",
@@ -368,7 +368,7 @@ window.HumanExamTraps = {
    "hint": "Which part of the nephron does ADH act on? What changes about it?",
    "why": "‘Tells the kidney’ is too vague. Name the collecting duct, and say that it becomes more permeable to water.",
    "write": "ADH makes the walls of the collecting duct more permeable to water. More water is reabsorbed into the blood.",
-   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F170: students struggled to explain the role of ADH. Credit was given for a more permeable collecting duct, and for more water reabsorbed."
+   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F170."
   }
  ],
  "f170/3.3.3": [
@@ -393,12 +393,12 @@ window.HumanExamTraps = {
    "hint": "The question asks how the treatment helps her. What would she notice?",
    "why": "Naming the hormones answers a different question. HRT helps because it reduces the symptoms of the menopause.",
    "write": "HRT reduces symptoms such as hot flushes and night sweats.",
-   "from": "OCR examiners’ report, January 2026, Unit F170: some students wrote about the hormones in HRT, not about how it reduces the impact of the menopause."
+   "from": "OCR examiners’ report, January 2026, Unit F170."
   }
  ],
  "f170/4.1.5": [
   {
-   "exam": "A virus is not a cell. Give one feature of all living cells that a virus does not have.",
+   "exam": "State one structure found in a bacterial cell but absent from a virus particle.",
    "marks": 1,
    "pupil": "A virus does not have a nucleus.",
    "ask": "Which answer gains the mark?",
@@ -410,15 +410,15 @@ window.HumanExamTraps = {
    ],
    "a": 1,
    "fb": [
-    "Bacteria are living cells with no nucleus, so a nucleus is not a feature of all living cells.",
+    "A bacterium also lacks a nucleus.",
     null,
     "A virus does have genetic material: DNA or RNA.",
-    "Bacteria are living cells with no mitochondria, so this is not a feature of all living cells."
+    "A bacterium also lacks mitochondria."
    ],
-   "hint": "The feature must be found in bacterial cells as well as in human cells.",
-   "why": "‘All living cells’ includes bacteria. Bacteria have ribosomes, cytoplasm and a cell surface membrane, but no nucleus.",
-   "write": "Ribosomes. (Or: cytoplasm, or a cell surface membrane.)",
-   "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170: nucleus and mitochondria are not accepted, because not all living cells have them."
+   "hint": "Think about where a bacterium makes its proteins.",
+   "why": "A bacterium has ribosomes in its cytoplasm. A virus particle has neither structure.",
+   "write": "Ribosomes. Cytoplasm is another valid answer.",
+   "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170."
   }
  ],
  "f171/2.1": [
@@ -443,7 +443,7 @@ window.HumanExamTraps = {
    "hint": "What is it that changes: the patient, the antibiotic or the bacteria? Which word describes the change?",
    "why": "Bacteria are resistant, not immune. The resistant bacteria are not killed, so they survive and multiply.",
    "write": "Some bacteria were resistant to the antibiotic. They survived and multiplied, so the antibiotic no longer works.",
-   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F171: ‘immune’ was not accepted. Bacteria become resistant."
+   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F171."
   }
  ],
  "f171/1.2.2.causes": [
@@ -468,7 +468,7 @@ window.HumanExamTraps = {
    "hint": "A single medicine can have side effects. What is different when a patient takes six?",
    "why": "‘Side effects’ alone is too vague. The limitation is that the risk is increased.",
    "write": "There is an increased risk of side effects. (Or: an increased risk of interactions between the medicines.)",
-   "from": "OCR examiners’ report, June 2026, Unit F171: students who wrote only that there may be side effects did not gain the mark. An increased risk was needed."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   }
  ],
  "f171/1.2.1.tissues": [
@@ -493,7 +493,7 @@ window.HumanExamTraps = {
    "hint": "What does the skin make in sunlight? What is that needed for?",
    "why": "Give the chain: less sunlight, less vitamin D, less calcium absorbed, soft and weak bones.",
    "write": "The children get less sunlight, so less vitamin D is made in the skin. Less calcium is absorbed, so the bones are soft and weak.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: some students thought that rickets was a genetic disorder."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   },
   {
    "exam": "The number of children with rickets has risen in one town. Suggest two reasons.",
@@ -516,7 +516,7 @@ window.HumanExamTraps = {
    "hint": "Both reasons are about the diet. What else does the body need in order to have enough vitamin D?",
    "why": "A lack of vitamin D and a lack of calcium in the diet were one marking point. The second reason must be different: less sunlight on the skin.",
    "write": "1. Not enough vitamin D or calcium in the diet. 2. Children play outdoors less, so their skin gets less sunlight.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: some students gave a lack of vitamin D and a lack of calcium as two reasons. These were one marking point."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   },
   {
    "exam": "A doctor finds a melanoma on a patient’s arm. The doctor then examines the lymph nodes near the arm. Suggest why.",
@@ -539,7 +539,7 @@ window.HumanExamTraps = {
    "hint": "How can cancer cells reach other parts of the body?",
    "why": "Cancer cells can spread through the lymphatic system, so the nearest lymph nodes are checked.",
    "write": "The cancer may have spread to the lymph nodes.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: students who missed this mark wrote about damage to the lymph nodes during an operation."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   }
  ],
  "f171/1.2.1.digestive": [
@@ -564,7 +564,7 @@ window.HumanExamTraps = {
    "hint": "Two things need to be more precise: where the damage is, and the term for the response.",
    "why": "Name the place that the immune system attacks. Use ‘inflammation’, not ‘swelling’.",
    "write": "The person’s own immune system attacks the lining of the gut. This causes inflammation.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: students needed to say where the immune system causes damage, and to use ‘inflammation’ in place of ‘swelling’."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   }
  ],
  "f171/3.2.1": [
@@ -589,7 +589,7 @@ window.HumanExamTraps = {
    "hint": "Is the immune system turned off, or turned down?",
    "why": "Reduced, not stopped. The immune system still works, but it attacks the person’s own tissues less.",
    "write": "The drug reduces the activity of the immune system. There is less damage to the person’s own tissues.",
-   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F171: ‘stops’ the immune system was not credited. Its activity is reduced."
+   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F171."
   }
  ],
  "f170/1.1.1.endosymbiosis": [
@@ -606,15 +606,15 @@ window.HumanExamTraps = {
    ],
    "a": 1,
    "fb": [
-    "This is where the ribosomes came from. The question asks what they are for. It was ignored in the mark scheme.",
+    "This explains why ribosomes are present. To explain their function, name what they make and how the mitochondrion uses it.",
     null,
-    "Ribosomes do not release energy. That is the job of the mitochondrion itself.",
+    "Ribosomes join amino acids into proteins. Some of these proteins take part in respiration.",
     "Ribosomes do not store DNA. They make proteins."
    ],
    "hint": "What do ribosomes do in any cell? What would a mitochondrion use the product for?",
    "why": "The question asks what the ribosomes are for. Ribosomes make proteins, and the mitochondrion uses these proteins as enzymes and in its structure.",
    "write": "The ribosomes make proteins. The mitochondrion uses these proteins, for example as enzymes for aerobic respiration.",
-   "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170: many students wrote that ribosomes make proteins, but only those who did well overall said that the mitochondrion uses the proteins. References to the origin of mitochondria were ignored."
+   "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170."
   }
  ],
  "f170/1.2.2": [
@@ -639,7 +639,7 @@ window.HumanExamTraps = {
    "hint": "The question asks about the tissue. What would the technician see?",
    "why": "Give a structural feature of the tissue: its cells (osteocytes), its fibres, or its matrix. Do not give a job that bone does.",
    "write": "Bone has a calcified matrix. (Or: bone contains osteocytes.)",
-   "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170: many students gave functions, such as strength or movement. Functions were not accepted."
+   "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170."
   }
  ],
  "f170/1.2.2.nervousblood": [
@@ -664,7 +664,7 @@ window.HumanExamTraps = {
    "hint": "Which word in the answer does not name a substance?",
    "why": "‘Nutrients’ alone is not accepted. Name the nutrient, for example amino acids or lipids.",
    "write": "Amino acids and hormones.",
-   "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170: unqualified ‘nutrients’ was not accepted."
+   "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170."
   }
  ],
  "f170/2.1.4.artificial": [
@@ -689,7 +689,7 @@ window.HumanExamTraps = {
    "hint": "‘Explain one’ means one disadvantage and then what it means for the patient.",
    "why": "Give one disadvantage, then its impact on the patient. A second disadvantage does not gain the second mark.",
    "write": "The pump could wear out, so the patient may need another operation to replace it.",
-   "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170: some students gave two disadvantages with no impact on the patient. Cost and ethical issues were not accepted."
+   "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170."
   }
  ],
  "f170/2.2.3.othertests": [
@@ -714,7 +714,7 @@ window.HumanExamTraps = {
    "hint": "Which test measures a gas in the air that is breathed out?",
    "why": "A FeNO test measures nitric oxide in the breath. A high level points to inflamed airways.",
    "write": "A FeNO test.",
-   "from": "OCR examiners’ report, June 2026, Unit F170: a number of students chose the sphygmomanometer test."
+   "from": "OCR examiners’ report, June 2026, Unit F170."
   },
   {
    "exam": "A clinic tests the urine of a patient who often feels tired. State one benefit of using a reagent strip for this test.",
@@ -737,7 +737,7 @@ window.HumanExamTraps = {
    "hint": "Which answer could be true only of this test?",
    "why": "‘Quick’, ‘cheap’ and ‘easy’ fit almost any test. Say what this test shows, or how the result helps the patient.",
    "write": "One strip tests for several substances at once, such as glucose and protein, so it can find a problem before there are symptoms.",
-   "from": "OCR mark scheme, June 2026, Unit F170: for the benefits of another test, ‘quick’, ‘cost’ and ‘easy to use’ were not accepted."
+   "from": "OCR mark scheme, June 2026, Unit F170."
   }
  ],
  "f170/3.1.1.sources": [
@@ -762,7 +762,7 @@ window.HumanExamTraps = {
    "hint": "Arteries usually carry blood to an organ. Which type of vessel carries blood away from it?",
    "why": "Hormones leave an organ in the blood. Blood leaves the kidney in the renal vein.",
    "write": "The renal vein.",
-   "from": "OCR examiners’ report, June 2026, Unit F170: some students chose the renal artery, which supplies the kidney."
+   "from": "OCR examiners’ report, June 2026, Unit F170."
   }
  ],
  "f170/3.2.2": [
@@ -787,7 +787,7 @@ window.HumanExamTraps = {
    "hint": "The same word is used for two chambers of the heart.",
    "why": "The ventricles are chambers inside the brain. Cerebrospinal fluid moves between the ventricles and the central canal of the spinal cord.",
    "write": "The ventricles.",
-   "from": "OCR examiners’ report, June 2026, Unit F170: very few students were correct. Some named regions of the brain, such as the cerebellum."
+   "from": "OCR examiners’ report, June 2026, Unit F170."
   }
  ],
  "f170/4.1.2": [
@@ -812,7 +812,7 @@ window.HumanExamTraps = {
    "hint": "Each fungus in the specification is matched with one disease. Which one affects the skin of the foot?",
    "why": "The specification lists Tinea for athlete’s foot, Candida for thrush and Aspergillus for aspergillosis.",
    "write": "Tinea causes athlete’s foot.",
-   "from": "OCR examiners’ report, June 2026, Unit F170: many students gave Aspergillus, which causes aspergillosis."
+   "from": "OCR examiners’ report, June 2026, Unit F170."
   },
   {
    "exam": "A mould grows through a slice of bread as a network of thin threads called hyphae. State the function of the hyphae.",
@@ -860,7 +860,7 @@ window.HumanExamTraps = {
    "hint": "What is the cause of PKD? Do the treatments change that cause?",
    "why": "PKD is caused by a mutation. Treatments such as blood pressure medicines or dialysis manage its effects. They do not remove the cause.",
    "write": "The treatments manage the symptoms of PKD. They do not remove the inherited cause.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: most students struggled to gain this mark. Treatment manages the symptoms of a genetic disease."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   }
  ],
  "f171/1.3.1.bacteria": [
@@ -885,7 +885,7 @@ window.HumanExamTraps = {
    "hint": "What type of pathogen causes pus in a wound? What is the danger if it enters the blood?",
    "why": "Use the clues. Name the type of infection, then say what it could lead to. Sepsis is a life-threatening reaction to an infection.",
    "write": "The child has a bacterial infection in the cut. Bacteria could enter the blood, so the child is at risk of sepsis.",
-   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F171: ‘infection’ alone was too vague. ‘Bacterial infection’ was needed."
+   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F171."
   },
   {
    "exam": "A resident in a care home has an infected leg ulcer. Suggest one precaution that the care staff should take to stop the infection spreading to other residents.",
@@ -908,7 +908,7 @@ window.HumanExamTraps = {
    "hint": "Who could carry the bacteria from this patient to the next? What exactly should they do?",
    "why": "A precaution must be specific: who does it, and to what. ‘Clean’ alone does not gain a mark.",
    "write": "Staff wash their hands before and after touching the ulcer. (Or: change the dressing regularly, using a sterile dressing.)",
-   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F171: ‘keep the hospital clean’ was not accepted. ‘Sterilise the environment’ and ‘dress the wound’ were too vague."
+   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F171."
   }
  ],
  "f171/3.2.2": [
@@ -932,7 +932,7 @@ window.HumanExamTraps = {
    "hint": "The question gives data, and it is about a vaccine. What two things can you bring together?",
    "why": "Combine the data with your own knowledge. Most answers used the data alone, so they could not reach the highest level.",
    "write": "Quote figures from the table. Link the rise in vaccination to the fall in admissions. Explain that the vaccine causes memory cells to form, so fewer people become ill. Finish with a conclusion.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: in the 6-mark data question, students often used the data alone. Very few added their knowledge of how the vaccine works."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   }
  ],
  "f170/1.1.1": [
@@ -957,7 +957,7 @@ window.HumanExamTraps = {
    "hint": "Is this structure found in human cells, or only in cells such as bacteria and plants?",
    "why": "Every cell has a cell surface membrane. Human cells have no cell wall outside it.",
    "write": "The cell surface membrane. (‘Cell membrane’ and ‘plasma membrane’ are also accepted.)",
-   "from": "OCR examiners’ report, June 2026, Unit F170: a number of students named the membrane of a human cell as the cell wall."
+   "from": "OCR examiners’ report, June 2026, Unit F170."
   }
  ],
  "f170/1.1.1.signals": [
@@ -982,7 +982,7 @@ window.HumanExamTraps = {
    "hint": "What does the pigment do with the light that reaches it?",
    "why": "Link the structure to its job. More layers hold more pigment, and more pigment absorbs more of the light.",
    "write": "The many layers hold more light-sensitive pigment, so more of the dim light is absorbed (detected).",
-   "from": "OCR examiners’ report and candidate exemplars, June 2026, Unit F170: only some students said that the pigment traps or responds to light. ‘Relaying information’ was not enough."
+   "from": "OCR examiners’ report and candidate exemplars, June 2026, Unit F170."
   }
  ],
  "f170/1.1.3.evidence": [
@@ -1032,7 +1032,7 @@ window.HumanExamTraps = {
    "hint": "Is facilitated diffusion an active process or a passive process?",
    "why": "Facilitated diffusion is passive. Particles move down their concentration gradient through a protein, so the cell does not supply ATP.",
    "write": "1. It uses a carrier protein (or a channel protein). 2. It does not need ATP, because particles move down their concentration gradient.",
-   "from": "OCR candidate exemplars, June 2026, Unit F170: an answer lost a mark because it said that facilitated diffusion needs ATP."
+   "from": "OCR candidate exemplars, June 2026, Unit F170."
   }
  ],
  "f170/1.1.5": [
@@ -1108,7 +1108,7 @@ window.HumanExamTraps = {
    "hint": "Food moves down the oesophagus even when a person is lying down. What moves it?",
    "why": "Smooth muscle is in the walls of hollow organs. In the gut it contracts in waves, which is called peristalsis. This pushes the food along.",
    "write": "The smooth muscle contracts in waves (peristalsis), which pushes food along the gut.",
-   "from": "OCR examiners’ report, January 2026, Unit F170: few students could give a function of smooth muscle, such as peristalsis in the wall of the gut."
+   "from": "OCR examiners’ report, January 2026, Unit F170."
   }
  ],
  "f170/2.1.3.defects": [
@@ -1158,7 +1158,7 @@ window.HumanExamTraps = {
    "hint": "‘Function’ asks what the system does for the body, not how it does it.",
    "why": "The function is the job that is done. The trachea, the alveoli and the muscles are how the job is done.",
    "write": "The respiratory system takes oxygen into the body and removes carbon dioxide. (Or: it is where gas exchange takes place.)",
-   "from": "OCR candidate exemplars, June 2026, Unit F170: some students described the trachea, the alveoli or ventilation. This says how the system works. It is not the function."
+   "from": "OCR candidate exemplars, June 2026, Unit F170."
   }
  ],
  "f170/2.2.3.tools": [
@@ -1183,7 +1183,7 @@ window.HumanExamTraps = {
    "hint": "How many beats are there in one second? How many seconds are there in one minute?",
    "why": "The time is in seconds, but the answer must be per minute. Find the beats in one second, then multiply by 60.",
    "write": "26 beats in 20 seconds is 1.3 beats per second. 1.3 × 60 = 78 beats per minute",
-   "from": "OCR candidate exemplars, June 2026, Unit F170: in a heart rate calculation, an answer that was not multiplied by 60 gained no marks.",
+   "from": "OCR candidate exemplars, June 2026, Unit F170.",
    "fixed": true
   }
  ],
@@ -1233,7 +1233,7 @@ window.HumanExamTraps = {
    "hint": "This layer thickens in each menstrual cycle, and is lost in menstruation.",
    "why": "Use the position and the glands as evidence. The endometrium is next to the space inside the uterus. The muscle of the wall is outside it.",
    "write": "The endometrium is the layer that lines the uterus.",
-   "from": "OCR examiners’ report, January 2026, Unit F170: few students identified the endometrium in a section of the uterus wall. It is the layer next to the space inside."
+   "from": "OCR examiners’ report, January 2026, Unit F170."
   }
  ],
  "f170/4.1.3": [
@@ -1258,7 +1258,7 @@ window.HumanExamTraps = {
    "hint": "Could another person go straight to the place that you have named?",
    "why": "Name the surface. A door handle, a person’s skin and soil are precise. ‘Surfaces’ is not.",
    "write": "On the handle of a classroom door.",
-   "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170: unqualified ‘surfaces’ was not accepted. Named surfaces, such as handrails or skin, were accepted."
+   "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170."
   }
  ],
  "f170/4.1.4.cultures": [
@@ -1383,7 +1383,7 @@ window.HumanExamTraps = {
    "hint": "‘Discuss’ needs points for and against. What would each point mean for the patient?",
    "why": "Do not repeat the question. Take each fact and say what it leads to. Give both sides, then finish with a short conclusion that answers the question.",
    "write": "Give points for and against, and say what each one means for the patient. Then finish with a conclusion. For example: use home readings between visits, and keep a clinic check to confirm them.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: in the 9-mark question, answers with lower marks often repeated the information given. The points needed to be developed, with a short conclusion that answers the brief."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   }
  ],
  "f171/5.2.method": [
@@ -1408,7 +1408,7 @@ window.HumanExamTraps = {
      "hint": "Out of every 100 respondents, how many would each fraction represent?",
      "why": "Use all respondents at each clinic as the denominator. Keep the conclusion about the people who replied.",
      "write": "At A, 40% of respondents reported difficulty (8 of 20), compared with 20% at B (8 of 40). The proportion was twice as high at A.",
-     "from": "Original clinic example. OCR examiners’ report, June 2026, Unit F171, highlights the need for explicit comparisons supported by data."
+     "from": "OCR examiners’ report, June 2026, Unit F171."
    }
  ],
  "f171/a5": [
@@ -1433,7 +1433,7 @@ window.HumanExamTraps = {
    "hint": "What does the city know, after it has measured the pollution, that it did not know before?",
    "why": "Separate the monitoring from the action. Monitoring gives information. People can then decide what to do.",
    "write": "Much air pollution cannot be seen. Monitoring gives information about it, so that risks to health can be found.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: some students chose actions that could follow monitoring, not the reasons why monitoring is needed."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   },
   {
    "exam": "The process of analytics has six stages. The first two are data collection and interpretation. Name the next stage.",
@@ -1505,7 +1505,7 @@ window.HumanExamTraps = {
    "hint": "Describing the change gains one mark. What could the change mean for the baby?",
    "why": "‘Explain’ needs the meaning as well as the pattern. Say what has changed, then what could be the cause.",
    "write": "The baby has lost weight and is not following the expected pattern. The baby may not be feeding well, or may have an illness.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: students described a baby’s loss of weight, but did not explain what it could mean. No student gained full marks."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   }
  ],
  "f171/4.1": [
@@ -1580,7 +1580,7 @@ window.HumanExamTraps = {
    "hint": "How many nanometres are there in one micrometre?",
    "why": "1 µm is 1000 nm, not 100 nm. The rest of the method is correct.",
    "write": "4 × 1000 = 4000 nm. 4000 / 80 = 50 times wider",
-   "from": "OCR examiners’ report, January 2026, Unit F170: some candidates seemed to use 100 when they changed micrometres into nanometres."
+   "from": "OCR examiners’ report, January 2026, Unit F170."
   }
  ],
  "f170/4.1.1.capsule": [
@@ -1605,7 +1605,7 @@ window.HumanExamTraps = {
    "hint": "Peptidoglycan is the main material of which layer?",
    "why": "The peptidoglycan layer is the cell wall, so the wall is not missing. The capsule is outside the wall.",
    "write": "The capsule (slime layer) is missing.",
-   "from": "OCR examiners’ report, June 2026, Unit F170: relatively few candidates named the capsule. Many wrote the phospholipid bilayers or the cell wall."
+   "from": "OCR examiners’ report, June 2026, Unit F170."
   }
  ],
  "f170/3.3.1.male": [
@@ -1630,7 +1630,7 @@ window.HumanExamTraps = {
    "hint": "Which tube carries sperm away from the epididymis?",
    "why": "A ureter carries urine from a kidney to the bladder. This tube carries sperm. It has two correct names.",
    "write": "Vas deferens (or sperm duct)",
-   "from": "OCR examiners’ report, January 2026, Unit F170: many candidates did not name the vas deferens or the epididymis. Some wrote ‘urethra’ or ‘ureter’."
+   "from": "OCR examiners’ report, January 2026, Unit F170."
   }
  ],
  "f170/3.2.2.cord": [
@@ -1655,7 +1655,7 @@ window.HumanExamTraps = {
    "hint": "Name the space, not the liquid inside it.",
    "why": "The central canal contains cerebrospinal fluid. The label asks for the structure.",
    "write": "Central canal",
-   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F170: very few candidates identified the regions of the cord. ‘Cerebrospinal fluid’ was not allowed for the central canal."
+   "from": "OCR examiners’ report and mark scheme, June 2026, Unit F170."
   }
  ],
  "f171/3.1.antibodies": [
@@ -1680,7 +1680,7 @@ window.HumanExamTraps = {
    "hint": "What does a macrophage do to a pathogen?",
    "why": "‘Attack’ does not say what the antibodies do. Say what they bind to, and what the macrophage can do next.",
    "write": "Antibodies bind to the pathogen, so a macrophage can engulf it by phagocytosis.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: the function of the antibody was not clear in most answers."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   }
  ],
  "f171/4.1.ranges": [
@@ -1705,7 +1705,7 @@ window.HumanExamTraps = {
    "hint": "What can you compare 8.7 with?",
    "why": "A value on its own only describes. Compare it with the normal range or with the other patient.",
    "write": "Patient 1’s blood glucose is 8.7 mmol/L, which is higher than the normal range of 4.0 to 5.9.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: many reasons gained no credit because they described one patient’s results and did not compare them."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   },
   {
    "exam": "A clinic scale shows 64.2 kg on three consecutive weighings. For this check, use one display step (0.1 kg) as the uncertainty of a reading. Explain what the identical readings tell you.",
@@ -1728,7 +1728,7 @@ window.HumanExamTraps = {
    "hint": "Calculate the spread of the readings, then apply the rule given for one reading.",
    "why": "Agreement tells you about repeatability. Even identical readings can all differ from the true mass.",
    "write": "The range is 64.2 − 64.2 = 0 kg. The stated uncertainty of each reading is still ±0.1 kg.",
-   "from": "OCR examiners’ report, June 2026, Unit F171, Q6(b)(i). Candidates confused the spread of several readings with the uncertainty assigned to one reading. The scale example is original."
+   "from": "OCR examiners’ report, June 2026, Unit F171, Q6(b)(i)."
   }
  ],
  "f171/4.2.1.growth": [
@@ -1753,7 +1753,7 @@ window.HumanExamTraps = {
    "hint": "‘Explain’ asks for more than a description. Why could this happen?",
    "why": "The change gains one mark. A possible reason for it gains the other.",
    "write": "Her weight has dropped from the 50th to the 15th percentile. She may have an illness, or she may not be feeding properly.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: most candidates described the fall, but no candidate explained what it could mean."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   }
  ],
  "f171/1.3.1.hospital": [
@@ -1778,7 +1778,7 @@ window.HumanExamTraps = {
    "hint": "Name an object that touches the wound.",
    "why": "‘The environment’ is too vague. An exact answer names what is sterilised.",
    "write": "Staff sterilise the instruments before the operation.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: ‘sterilise the environment’ was too vague. Answers had to name the equipment or the operating theatre."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   }
  ],
  "f171/2.2.nocure": [
@@ -1803,7 +1803,7 @@ window.HumanExamTraps = {
    "hint": "Does her immune system still work?",
    "why": "The medicine reduces the activity of the immune system. It does not stop it.",
    "write": "It reduces the activity of her immune system, so there is less inflammation and less damage.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: answers that said an immunosuppressant stops the immune system gained no credit."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   }
  ],
  "f171/4.1.calculations": [
@@ -1828,7 +1828,7 @@ window.HumanExamTraps = {
    "hint": "What would show the examiner that the student used the correct method?",
    "why": "In a calculation with 2 marks, correct working often earns one mark, even with a wrong final answer.",
    "write": "72 + 75 + 69 = 216. Then 216 divided by 3 = 72. The unit is beats per minute.",
-   "from": "OCR examiners’ report, June 2026, Unit F171: a wrong final answer without any working could not gain a method mark."
+   "from": "OCR examiners’ report, June 2026, Unit F171."
   }
  ]
 };
