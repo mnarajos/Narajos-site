@@ -1004,6 +1004,17 @@
     markNotes: [{accept: ["the current meal times may clash with work or sleep"], notEnough: ["the patient has diabetes"]}, {accept: ["the dietitian can adjust the plan and the nurse can support the agreed changes"], notEnough: ["teamwork is good"]}],
     model: "The shift change may make the original meal times difficult. If the nurse shares this information with the dietitian, they can agree suitable times with the patient and both support the same plan.",
     explain: "Connect the information one professional holds to a decision the team can improve.", misconception: "A new work schedule alone does not show that the patient's nutrient requirements have changed.", hintCue: "What assumption in the existing plan has changed?" });
+  X("manage-intake-spread", "4.3.1", "apply", "transfer", "f174/4.3.1.management#intake-spread", "C:M R:M A:L S:M", {
+    type: "written", stem: "Two groups receiving nutrition support each average 60 g of protein per person per day. Their standard deviations are 4 and 15 g per day. Interpret this difference and explain what a dietitian needs to assess one patient.",
+    markPoints: ["Intakes are more spread out around the mean in the group with a standard deviation of 15 g per day.", "Compare the individual’s intake with their needs before deciding whether their plan requires a change."],
+    markNotes: [
+      {accept: ["Intakes cluster more closely around 60 g per day in the group with the smaller standard deviation."], notEnough: ["The second group eats more on average. Both means are 60 g per day."]},
+      {accept: ["Review the person’s food record and protein requirement."], notEnough: ["Everyone in the second group needs more protein. The group summary cannot establish that."]}
+    ],
+    model: "Intakes vary more between people in the group with the 15 g standard deviation. For one patient, the dietitian needs the person’s own intake and protein requirement to judge adequacy.",
+    explain: "The mean and standard deviation describe a group. They cannot identify which individuals have intakes below their needs.",
+    misconception: "Greater variation does not by itself imply a lower average or a deficiency.", hintCue: "Which statistic describes the centre and which describes the spread?"
+  });
   X("manage-dietitian", "4.3.2", "core", "produce", "f174/4.3.1.management#people", "C:L R:L A:L S:L", {
     type:"short",stem:"Which healthcare professional specialises in assessing nutrient needs and devising a therapeutic diet?",
     accepted:["dietitian","dietician","registered dietitian","registered dietician","clinical dietitian"],model:"Dietitian",

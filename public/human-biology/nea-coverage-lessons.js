@@ -270,6 +270,9 @@
         ["i", "people", "Staff, clinics, support groups and agencies", [
           "Health care staff gather information about lifestyle, family history, symptoms and diet, often using a food diary or a survey. A GP assesses and refers. A dietitian designs the diet plan. A specialist nurse, such as a diabetes nurse, teaches the person to manage their condition and carries out check-ups. Specialist clinics bring these staff together, and they share information so that the plan is consistent.",
           "Support groups, such as weight loss groups, give encouragement from people in the same position, which helps people to keep to a plan. Food agencies and government campaigns give advice on healthy eating, and food banks help people who cannot afford enough food."]],
+        ["i", "intake-spread", "What can a group average tell a dietitian?", [
+          "Suppose a dietitian reviews one daily fibre intake for each person at a clinic. The mean summarises the group. The standard deviation describes the spread of individual intakes around that mean. A few unusually high or low values can affect both figures.",
+          "Two clinics could have the same mean intake but different standard deviations. In the clinic with the larger standard deviation, intakes vary more. To review one patient’s plan, the dietitian still needs that person’s intake and nutritional needs."]],
         ["c", "dietitian", "Which professional designs a diet plan for a person with a nutritional disorder?", "A dietitian.",
           [["A radiologist.", "A radiologist interprets images."], ["A pathologist.", "A pathologist studies samples in the laboratory."], ["A sonographer.", "A sonographer carries out ultrasound scans."]],
           "Dietitians are trained to plan diets for health conditions.", "Whose job title contains the word diet?"],
