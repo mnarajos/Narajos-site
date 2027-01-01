@@ -2,6 +2,16 @@
  Each entry may add up to two further hints after the question's own first hint, and a sentence frame (start-of-sentence prompts, one per mark point or group, that give the structure but not the biology).
  challenge.js shows them one step at a time: Hint, Another hint, then Sentence starters. Keyed by question id. */
 window.KeystoneHumanScaffolds={
+ "sa-f171-baby-review":{"frame": ["The health visitor can listen to … and give advice about …", "For vaccinations, they can …", "They can also check …"], "hints": ["Think about the parent’s two questions first."]},
+ "sa-f171-meal-plan-cost":{"frame": ["First, the dietitian finds out …", "Together they …", "Later, they …"], "hints": ["Listening comes before changing the plan."]},
+ "sa-f171-acid-medicine-hernia":{"frame": ["A smaller, earlier meal means that …", "The medicine reduces …, so …", "Neither measure …"], "hints": ["Think about what is in the stomach when he lies down."]},
+ "sa-f171-noise-controls":{"frame": ["Several workers have changed, so …", "Checking the noise controls can …", "Each worker still needs …, because …"], "hints": ["Think about the workers who have not lost any hearing yet."]},
+ "sa-f171-evening-glucose":{"frame": ["The clinic can compare the readings with …", "It can then …", "Later, it can check …"], "hints": ["Think about meals, activity and medicine."]},
+ "sa-f171-sensor-gap-strip":{"frame": ["The sensor recorded …, so …", "The urine strip tests …", "A negative result cannot show …"], "hints": ["Glucose usually reaches the urine only when the level in the blood is high."]},
+ "sa-f171-diary-and-das28":{"frame": ["The diary shows …", "The DAS28 score measures …", "On its own, the diary cannot …"], "hints": ["One is recorded daily at home. One is worked out at the clinic."]},
+ "sa-f170-culture-fair-test":{"frame": ["The slower growth could be caused by …", "Both cultures should …", "The only difference should be …"], "hints": ["List what is different about the two cultures."]},
+ "sa-f170-heart-rate-two-settings":{"frame": ["The clinic uses heart rate to …", "The sports team uses heart rate to …"], "hints": ["One place aims for health. The other aims to perform better."]},
+ "sa-f170-falling-lung-function":{"frame": ["The physiologist can measure … and compare …", "They share …", "The results alone do not show the cause because …"], "hints": ["Think about how results are compared between visits."]},
  "f171-vaginal-findings":{"frame":["The patient reports …","The clinician observes …","The diagnosis remains uncertain because …"],"hints":["Could another condition produce similar findings?"]},
  "f171-chest-record":{"frame":["The pain is …","The temperature reading shows …","The conclusion assumes …"],"hints":["Could a different illness be consistent with the same record?"]},
  "sa-f171-select-controls":{"frame":["The rule excludes …","This could make tool use appear …","A better way to select controls is …"],"hints":["Consider a worker who used the tools but never developed the disorder."]},
