@@ -69,6 +69,12 @@
      ["They are the two sister chromatids that form when one chromosome replicates", "Sister chromatids are copies made by replication. Homologous chromosomes come from different parents."]],
     "Homologous chromosomes match gene for gene, but the allele of each gene can differ between them.",
     "Compare 'same gene' with 'same allele'.");
+  X("paired-gene-copies", "1.2", "core", "produce", "f172/a1#gene", "C:M R:L A:L S:L", {
+    type: "written", stem: "A child has the same allele on both copies of chromosome 7. Explain how the child could have inherited this pair.",
+    markPoints: ["One copy of chromosome 7 came from each parent.", "Both parents passed on the same version of the gene."],
+    markNotes: [{accept:["One chromosome came from the egg and one from the sperm."],notEnough:["Both chromosomes came from one parent."]},{accept:["Both gametes carried that allele."],notEnough:["Both parents must have identical genotypes."]}],
+    model: "Each parent contributed one chromosome 7. The two chromosomes carry the same allele at this gene, even though the chromosomes came from different parents.",
+    explain: "Parents can pass on the same allele without having identical genotypes.", misconception: "Matching at one gene does not make the two chromosomes identical throughout.", hintCue: "Where did each chromosome come from?" });
   X("a1-meiosis-order", "1.2", "core", "complete", "f172/a1#meiosis", "C:M R:M A:M S:M", {
     type: "order", stem: "Put the events for one homologous pair in meiosis in order.",
     items: ["DNA is replicated, so each chromosome has two sister chromatids", "Homologous chromosomes separate in meiosis I", "Sister chromatids separate in meiosis II", "Four haploid nuclei are formed"],
@@ -282,6 +288,12 @@
     hintCue: "How many genes contribute, and what else matters?" });
 
   // ------------------------------------------------------------ Area 3 testing and counselling
+  X("negative-test-scope", "3.1.2", "apply", "transfer", "f172/a3#worked", "C:M R:L A:M S:M", {
+    type: "written", stem: "A test reliably checks for two named variants in a gene. Neither is detected. Assess the claim that the patient has no disease-causing variant in this gene.",
+    markPoints: ["The result gives evidence against the two variants tested.", "Other disease-causing variants in the same gene were outside the test’s scope and could still be present."],
+    markNotes: [{accept:["Neither named change was found."],notEnough:["The patient has no variants."]},{accept:["The test did not examine every possible change in the gene."],notEnough:["The patient must have a third variant."]}],
+    model: "The result supports the absence of the two named variants. It leaves other variants in the gene untested, so it cannot support the broader claim.",
+    explain: "An untested variant is possible. A negative result does not establish that one is present.", misconception: "A test can work correctly and still answer only a narrow question.", hintCue: "Which variants could this test detect?" });
   X("variant-report", "3.3.1", "apply", "transfer", "f172/a3#tests", "C:M R:L A:M S:M", {
     catchup: "a3", type: "written", stem: "A report confirms a DNA variant in a patient with hearing loss. Its effect is unknown. Explain what the result establishes and why the cause of the hearing loss remains uncertain.",
     markPoints: ["The test detected the variant in the patient.", "There is insufficient evidence that this variant affects hearing."],
@@ -360,6 +372,12 @@
     hintCue: "What does a result predict, and who should control it?" });
 
   // ------------------------------------------------------------ Area 4 therapy and engineering
+  X("harmful-gene-product", "4.1", "apply", "transfer", "f172/a4#methods", "C:M R:L A:M S:M", {
+    type: "written", stem: "A patient makes enough working protein, but an altered copy of the gene also produces a harmful protein. Explain why adding another working copy alone would leave the cause of the symptoms in place.",
+    markPoints: ["A shortage of working protein is not the cause in this case.", "The altered copy could still produce the harmful protein."],
+    markNotes: [{accept:["The patient already produces enough functional protein."],notEnough:["The patient does not need proteins."]},{accept:["An extra working copy does not switch off the altered copy."],notEnough:["All gene therapy would fail."]}],
+    model: "The patient already has enough working protein. Adding a working copy would not by itself stop the altered copy producing the harmful protein.",
+    explain: "Identify whether the problem is too little working protein or the effect of a harmful product.", misconception: "An additional working copy does not automatically replace an existing allele.", hintCue: "Which protein causes the problem described?" });
   X("functional-protein", "4.1", "apply", "transfer", "f172/a4#worked", "C:M R:L A:M S:M", {
     catchup: "a4", type: "written", stem: "A patient lacks a working enzyme. After gene therapy, some treated cells make the working enzyme. Explain how this could improve tissue function even if other cells remain untreated.",
     markPoints: ["Treated cells express the functional gene copy to make the enzyme.", "If enough enzyme is made, the tissue can carry out more of the reaction it needs."],

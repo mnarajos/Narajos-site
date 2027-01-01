@@ -19,6 +19,7 @@
       "A virus can carry a gene into cells, but it must not make the patient ill.",
       "What do viruses do to cells naturally?",
       "Read the section on carrying a gene into cells.")));
+  L["f172/a4.delivery"].reviseQuestions = [...(L["f172/a4.delivery"].reviseQuestions || []), "f172-r-future-consent"];
   L["f172/a4.engineering"] = lesson("Compare genetic engineering with gene therapy, and describe CRISPR.",
     ["Genetic engineering can move a gene into another organism to make a product.", "Gene therapy changes gene activity in the patient’s own cells.", "CRISPR cuts DNA at a chosen place, but it can also cut at the wrong place."],
     take(["input:engineering", "ask:engineer", "input:crispr", "ask:crispr-cut"]).concat(write("engineering-write",

@@ -216,7 +216,8 @@
       "Treating cells outside the body lets them be checked before they go back. In vivo delivery treats cells inside the body.",
       ["Where are the cells when they are treated?"], "Read the paragraph on delivery.")),
     input("germline", "Somatic cells and germline cells", [
-      "Somatic therapy changes treated body cells and is not inherited. A change in an egg or sperm can pass to a child if that gamete takes part in fertilisation. A change made in an embryo can be inherited by a later generation only if it passes on through an egg or sperm."
+      "Somatic therapy changes treated body cells and is not inherited. A change in an egg or sperm can pass to a child if that gamete takes part in fertilisation. A change made in an embryo can be inherited by a later generation only if it passes on through an egg or sperm.",
+      "A descendant might therefore experience benefits or harms from a decision made before they could give consent."
     ]),
     input("engineering", "What is genetic engineering?", [
       "Genetic engineering moves a gene into another organism to make a product. Bacteria given the human insulin gene make human insulin for people with diabetes. This is different from gene therapy, which changes gene activity in the patient's own cells."
