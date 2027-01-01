@@ -242,7 +242,7 @@ s("f171-control-why","5.2.trials","core","Why does a clinical trial need a contr
  "To show what happens without the medicine","Some patients get better with time. The control group shows how many do.","Without a control group, you cannot tell what caused a change.","What does the control group not get?"),
 sort("f171-trial-changes","5.2.trials","core","A trial tests a new medicine. Should each thing be the same or different for the two groups?",["The same in both groups","Different between the groups"],
  [["The number of tablets each day",0],["The way the results are measured",0],["The length of the treatment",0],["The appearance of the tablets",0],["The drug inside the tablets",1]],
- "The same: number of tablets, measurement, length, appearance. Different: the drug inside the tablets.","If only the drug is different, a difference in the results must come from the drug.","The placebo must look the same, so that patients do not know their group.","What is the trial testing?"),
+ "The same: number of tablets, measurement, length, appearance. Different: the drug inside the tablets.","Keeping the other conditions alike makes it easier to assess the effect of the drug. Outcomes can still differ by chance.","The placebo must look the same, so that patients do not know their group.","What is the trial testing?"),
 n("f171-trial-difference","5.2.trials","apply","In a trial, 156 of 240 patients on a new medicine feel better. In the placebo group, 45% feel better. How many percentage points higher is the result for the medicine?",20,"percentage points",
  "Divide 156 by 240 and multiply by 100% to get 65%. Then 65 − 45 = 20.",[[65,"This is the percentage for the medicine. Now compare it with the placebo group."],[111,"This takes 45 from 156. Change 156 of 240 into a percentage first."],[84,"This is the number of patients who did not feel better."],[110,"Take away 45. Do not add it."]],
  "The placebo group shows how many patients feel better without the drug.","What percentage of the patients on the medicine felt better?"),
@@ -251,9 +251,9 @@ s("f171-measure-better","5.2.trials","apply","Researchers test a cream for swoll
  "Measure round the ankle with a tape.","A measurement in millimetres can be repeated and compared.","What patients say is still useful, but it needs a measurement beside it.","Which method gives a number in fixed units?"),
 w("f171-school-trial","5.2.trials","apply","A company tests a new cold medicine on 15 students from one school for three days. Outline two weaknesses of this trial.",
  [["Only 15 students take part, so one unusual result has a large effect.",["the sample is too small to be reliable"],["there are not enough (without the effect)"]],
-  ["They are all from one school, so they do not represent all patients.",["it leaves out other ages"],["they are only students (without the effect)"]],
+  ["All participants attend one school, so the findings may not apply to other groups.",["it leaves out other ages"],["they are only students (without the effect)"]],
   ["Three days is short, so later effects are missed.",["side effects may appear later"],["it is too quick"]],
-  ["There is no control group, so the students may have got better without the medicine.",["colds get better with time"],["there is no control (without a reason)"]]],
+  ["No comparison group is described. Without one, improvement could reflect natural recovery.",["colds get better with time"],["there is no control (without a reason)"]]],
  "Only 15 students take part, so one unusual result has a large effect. They are all from one school, so the results may not apply to older people.","Give the weakness from the plan, and then its effect on the results.","‘It is not reliable’ is not enough. Say why.","How many patients are there? Where are they from? How long is it?",{needPoints:2})
 ]);
 // A drawing with no labels, so that the student has something to look at without being told the answer.
