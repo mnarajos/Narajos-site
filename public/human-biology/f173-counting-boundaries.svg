@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 208" width="240" height="208" role="img" aria-labelledby="title description">
+  <title id="title">Red cells at a counting boundary</title>
+  <desc id="description">One counting square contains four discs fully inside. One disc crosses each of the top, left, bottom and right edges. No disc touches a corner.</desc>
+  <rect width="240" height="208" fill="white"/>
+  <rect x="40" y="24" width="160" height="160" fill="none" stroke="#293c4d" stroke-width="3"/>
+  <g fill="#fac5bd" fill-opacity="0.8" stroke="#872f38" stroke-width="2">
+    <circle cx="69" cy="61" r="10"/><circle cx="136" cy="80" r="10"/>
+    <circle cx="99" cy="131" r="10"/><circle cx="162" cy="152" r="10"/>
+    <circle cx="151" cy="22" r="10"/><circle cx="37" cy="117" r="10"/>
+    <circle cx="204" cy="76" r="10"/><circle cx="79" cy="187" r="10"/>
+  </g>
+</svg>

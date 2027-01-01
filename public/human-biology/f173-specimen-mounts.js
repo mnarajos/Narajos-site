@@ -31,7 +31,7 @@
     ], "A single layer lets you follow both edges of the same cell.", ["Decide which edges the measurement needs."], "Revisit the folded peel.")},
     {type: "input", key: "handling", heading: "Which problem could injure someone?", paragraphs: [
       "An unclear image is an observation error. A cracked slide is a hazard because broken glass can cut skin. Report damaged glass and follow the laboratory's glass-disposal procedure. Handle intact slides by their edges.",
-      "Locate and centre the specimen at low power. When switching to a higher-power objective, watch the clearance as the lens moves into position and use fine focus. Driving the lens into the slide can break the glass and damage the objective."
+      "Locate and centre the specimen in the wider field at low power. A higher-power objective shows a smaller area, so an off-centre specimen may disappear from view. When switching to a higher-power objective, watch the clearance as the lens moves into position and use fine focus. Driving the lens into the slide can break the glass and damage the objective."
     ]},
     {type: "ask", id: "select-mount", heading: "Try it yourself", q: window.KeystoneHumanTeaching.written(
       "One student wants to see the outline of a dry wool fibre. Another wants to see movement in living cells supplied in a suitable liquid. Choose a mount for each and justify it. A third student finds a cracked coverslip. Explain why changing the focus is insufficient.",
