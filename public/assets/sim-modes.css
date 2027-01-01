@@ -1,0 +1,39 @@
+/* The Explore / Guided / Practice switch on a simulation (see sim-modes.js).
+   Each button has two lines: the name of the mode, and what the student does in it. The mode in use has a thick border, a tint and
+   bold words; it is not filled, so the one filled button on the screen stays the next thing to do (site rule U5).
+   The line under the switch says what to do now. Colours come from the page that uses it:
+   --sm-on (border of the mode in use), --sm-soft (its tint), --sm-line (the other borders), --sm-muted (the second line).
+   The other borders are a mid grey made from the text colour, not the page's hairline colour, so each button can be seen as a
+   button (at least 3:1 against the page in light and dark). */
+.sim-modes{--sm-on:var(--acc,var(--accent-deep,var(--accent,#0a6b66)));--sm-soft:var(--acc-soft,color-mix(in srgb,currentColor 9%,transparent));--sm-line:color-mix(in srgb,currentColor 55%,transparent);--sm-muted:var(--muted,var(--dim,inherit));
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;max-width:30rem;margin:.2rem 0 .45rem;padding:0}
+.sim-modes[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:20rem}
+.sim-modes button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;min-width:0;min-height:52px;margin:0;padding:.3rem .25rem;border:2px solid var(--sm-line);border-radius:12px;background:transparent;color:inherit;font:inherit;line-height:1.2;text-align:center;cursor:pointer;box-shadow:none}
+.sim-modes button b{font-size:1rem;font-weight:700}
+.sim-modes button span{display:block;font-size:.8125rem;font-weight:400;color:var(--sm-muted)}
+.sim-modes button[aria-pressed=true]{border-color:var(--sm-on);border-width:3px;padding:calc(.3rem - 1px) calc(.25rem - 1px);background:var(--sm-soft)}
+.sim-modes button[aria-pressed=true] b{font-weight:800}
+.sim-modes button[aria-pressed=true] span{color:inherit}
+.sim-modes button:focus-visible{outline:3px solid var(--focus,#1f4fd1);outline-offset:2px}
+.sim-now{margin:0 0 .7rem;max-width:46rem;line-height:1.45}
+.sim-now[hidden]{display:none}
+@media (max-width:359px){.sim-modes{gap:.3rem}.sim-modes button span{font-size:.75rem}}
+/* In the header of a full-screen simulation the switch is a compact bar, so the model keeps its height. The buttons are as tall as
+   the view buttons beside them and as wide as their words. The line that says what to do sits beside the switch where there is
+   room, and under it where there is not. On a phone the switch takes the full width. */
+header>#sim-modes{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;flex:1 1 22rem;min-width:0}
+header>#sim-modes .sim-modes{flex:0 0 auto;grid-template-columns:repeat(3,auto);max-width:none;margin:0}
+header>#sim-modes .sim-modes[data-n="2"]{grid-template-columns:repeat(2,auto)}
+header>#sim-modes .sim-modes button{min-height:44px;padding:.1rem .8rem}
+header>#sim-modes .sim-modes button[aria-pressed=true]{padding:calc(.1rem - 1px) calc(.8rem - 1px)}
+header>#sim-modes .sim-modes button b{font-size:.9375rem}
+header>#sim-modes .sim-modes button span{font-size:.75rem}
+header>#sim-modes .sim-now{flex:1 1 13rem;min-width:0;max-width:34rem;margin:0;font-size:.875rem;line-height:1.35}
+@media (max-width:600px){
+ header>#sim-modes{flex-basis:100%}
+ header>#sim-modes .sim-modes{flex:1 1 100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+ header>#sim-modes .sim-modes[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:22rem}
+ header>#sim-modes .sim-modes button{padding:.1rem .25rem}
+ header>#sim-modes .sim-modes button[aria-pressed=true]{padding:calc(.1rem - 1px) calc(.25rem - 1px)}
+ header>#sim-modes .sim-now{flex-basis:100%}
+}
