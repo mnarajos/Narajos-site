@@ -11,11 +11,12 @@ import { servePublic } from './browser-test-site.mjs';
 const ROOT = '/teaching/simulations/';
 // [page, the rest of its address, the modes it has]. Two pages have no guided questions yet, so they have two modes.
 const ALL = ['explore', 'guided', 'practice'], TWO = ['explore', 'practice'];
-// Falling and parachutes is the trial of a simulation with no question sets (owner decision, 1 January 2027): Guided is
-// predict, watch, explain, and the questions are in Revise. Its fourth entry is what its Guided button says.
-const NO_QUESTIONS = ['explore', 'guided'];
+// Falling and parachutes is the trial of a simulation with no question sets (owner decision, 1 January 2027): Guided comes first and
+// is what a plain address opens, and the questions are in Revise. Its modes are checked in check-falling-parachutes-simulation.mjs;
+// here only its lesson links are checked, which still open Guided.
+const TRIAL = ['falling-and-parachutes'];
 const PAGES = [
-  ['falling-and-parachutes', '', NO_QUESTIONS, { guided: 'Predict, watch, explain' }], ['acceleration-practical', '', ALL], ['motion-graphs', '', ALL], ['eye', '', ALL],
+  ['acceleration-practical', '', ALL], ['motion-graphs', '', ALL], ['eye', '', ALL],
   ['cell-fractionation', '', ALL], ['cell-fractionation', 'course=hb', ALL],
   ['gene-control', '', ALL], ['lac-operon', '', ALL], ['mitosis-apoptosis', '', ALL],
   ['gene-technologies', '', ALL], ['gene-technologies', 'tab=gel', ALL], ['gene-expression-mutation', '', ALL], ['gene-expression-mutation', 'tab=cancer', ALL],
@@ -35,7 +36,7 @@ try {
   let seen = 0;
   for (const width of [320, 1280]) {
     const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' });
-    for (const [name, rest, modes, subs = {}] of PAGES) {
+    for (const [name, rest, modes] of PAGES) {
       const page = await context.newPage(), where = `${name}${rest ? ' (' + rest + ')' : ''} at ${width} px`;
       page.on('pageerror', e => errors.push(`${where}: ${e.message}`));
       const fits = async what => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${where}, ${what}: no sideways scroll`);
@@ -45,7 +46,7 @@ try {
       await page.goto(site.base + address(name, rest)); await page.locator('#sim-modes button').first().waitFor();
       const group = page.getByRole('group', { name: 'How to use this simulation' });
       assert.equal(await group.count(), 1, where + ': one named group of mode buttons');
-      assert.deepEqual(await group.locator('button').evaluateAll(bs => bs.map(b => [b.dataset.simMode, b.querySelector('b').textContent, b.querySelector('span').textContent])), modes.map(m => [m, NAME[m][0], subs[m] || NAME[m][1]]), where + ': each mode has its name and what the student does in it');
+      assert.deepEqual(await group.locator('button').evaluateAll(bs => bs.map(b => [b.dataset.simMode, b.querySelector('b').textContent, b.querySelector('span').textContent])), modes.map(m => [m, ...NAME[m]]), where + ': each mode has its name and what the student does in it');
       assert.deepEqual(await pressed(page), ['explore'], where + ': a plain address opens Explore');
       assert.equal(await page.evaluate(() => document.body.dataset.simMode), 'explore');
       assert.deepEqual(await asks(page), [], where + ': Explore asks for no answer');
@@ -91,7 +92,7 @@ try {
   }
 
   // ---- the ways in: the list of simulations opens Explore, and a lesson opens Guided where the page has it
-  const guided = new Set(PAGES.filter(p => p[2].includes('guided')).map(p => p[0]));
+  const guided = new Set([...PAGES.filter(p => p[2].includes('guided')).map(p => p[0]), ...TRIAL]);
   const list = readFileSync(new URL('../public/teaching/simulations/index.html', import.meta.url), 'utf8');
   assert.doesNotMatch(list, /[?&]mode=/, 'the list of simulations opens every simulation in Explore');
   let lessonLinks = 0;
