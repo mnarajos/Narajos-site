@@ -36,7 +36,7 @@
       "A slide carrying human cells can pose both a contamination risk and a sharps risk. Follow the laboratory’s procedure for contaminated slides and sharps. Other contaminated disposables go into the designated biological waste stream."
     ]},
     {type: "input", key: "biopsy", heading: "When does the arrangement of cells matter?", photos: coeliac ? [coeliac] : [], paragraphs: [
-      "Histopathology examines tissue. Fixation preserves the sample and a thin section allows light through it. Staining increases contrast and mounting supports and protects the section for examination.",
+      "Histopathology examines tissue. Fixation preserves the sample. A thin section transmits more light than a thick one. Fewer layers of cells overlap, so individual cell outlines are easier to see. Staining increases contrast and mounting supports and protects the section for examination.",
       "In the small intestine, the normal lining has projecting villi. To assess whether they have become blunted, trace the surface of an intact, suitably oriented section. Loose cells cannot show the height of a villus. An oblique cut through a projection can also make it appear short."
     ]},
     {type: "ask", id: "missing-architecture", q: kit.choice("missing-architecture","Interpret","A sample contains well-preserved separate cells from the intestinal lining. Which question still needs an intact section?",1,[

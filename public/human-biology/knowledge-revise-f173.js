@@ -300,6 +300,12 @@
     markNotes: [{accept:["narrow and pointed compared with the round red cells"],notEnough:["it looks different"]},{accept:["a sickled red cell is possible"],notEnough:["the image proves a particular genotype"]}],
     model: "The central cell has a long, curved outline and pointed ends. Most nearby red cells look round. The shape suggests sickling, although the film alone cannot establish its cause.",
     explain: "Compare cells of the same type and separate the visible change from the interpretation.", misconception: "A cell outline does not reveal a person's genotype.", hintCue: "Trace the outlines of the central cell and two neighbours." });
+  X("cytology-thin-section", "2.2.1", "apply", "produce", "f173/2.2.1#biopsy", "C:M R:L A:L S:L", {
+    catchup: "2.2.1", type: "written", stem: "Two stained sections from the same tissue are viewed with light from below. The thicker section looks darker at the same lamp setting. Explain how cutting a thinner section can help you distinguish individual cells.",
+    markPoints: ["Light passes through less tissue, so more reaches the objective lens.", "Fewer layers of cells lie above one another, so their outlines overlap less."],
+    markNotes: [{accept:["the thinner slice transmits more light"],notEnough:["the lamp gets brighter"]},{accept:["there are fewer superimposed cell profiles"],notEnough:["the cells become larger"]}],
+    model: "In a thinner slice, light passes through less stained tissue before reaching the lens. Fewer cell layers overlap, so neighbouring outlines are easier to distinguish.",
+    explain: "Link thickness to both the light reaching the lens and the cells visible along its path.", misconception: "Cutting a thinner section does not change the magnification.", hintCue: "Trace the light from below the slide to the lens above it." });
   X("cytology-section-angle", "2.2.1", "apply", "transfer", "f173/2.2.1#biopsy", "C:M R:M A:M S:M", {
     catchup: "2.2.1", type: "written", stem: "In one intestinal section a villus looks short. The cut might have crossed the villus at an angle. Describe evidence that would strengthen a claim of genuine shortening.",
     markPoints: ["Examine suitably oriented sections showing the full extent from base to tip.", "Short villi across several well-oriented profiles support a change in the tissue."],
