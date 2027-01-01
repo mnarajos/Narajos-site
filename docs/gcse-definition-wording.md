@@ -24,7 +24,7 @@ Status: prepared for the 24 definitions AQA asked in two or more exam years (Jun
 | Mass number | The total number of protons and neutrons in an atom | Type | sum of protons and neutrons; either order | mass of the protons and neutrons | Reword: "What is the mass number?" |
 | Strong acid | An acid that is completely ionised in aqueous solution | Type | fully, completely; ionises, dissociates; in water | partially | No definition card |
 | Weak acid | An acid that is only partially ionised in aqueous solution | Type | partly, partially; ionised, dissociated; in water | completely; "low concentration"† | Only a carboxylic acid card: add a definition |
-| Exothermic reaction | A reaction that transfers energy to the surroundings | Gap: energy, surroundings | releases†, gives out†; heat or thermal energy | "transfers energy" with no surroundings | No definition card |
+| Exothermic reaction | A reaction that transfers energy to the surroundings | Gap: energy, surroundings | releases; heat or thermal energy; gives out† | "transfers energy" with no surroundings | No definition card |
 | Formulation | A mixture that has been designed as a useful product | Gap: mixture, useful, product | | | **Reword: the card omits "useful product", so it would not score** |
 | Finite resource | A resource that will run out | Type | non-renewable; limited; cannot be replaced† | renewable, sustainable | Reword to lead with "will run out" |
 | Hydrocarbon | A compound made of hydrogen and carbon only | Type | molecule | any other element; missing "only" | Keep |
