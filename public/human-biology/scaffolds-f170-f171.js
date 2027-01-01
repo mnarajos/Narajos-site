@@ -36,6 +36,8 @@ window.KeystoneHumanScaffolds={
  "lp-f170-whole-bone":{"frame":["The section shows …","The hard tissue …, while the red marrow …"],"hints":["Which tissues are visible?","What is produced in red marrow?"]},
  "f170-liver-double-supply":{"frame": ["The … artery carries …", "The … vein carries blood from the …, which contains …"], "hints": ["One vessel comes from the aorta and one from the gut."]},
  "f170-liver-canaliculi-block":{"frame": ["Bile cannot reach the …, so …", "Bile builds up in …, so …"], "hints": ["Think about digestion first, then about what happens behind the blockage."]},
+ "lp-f171-breast-screen-recall":{"frame":["Screening can find …","A recall means …"],"hints":["Why invite someone who feels well?","Can different causes produce similar changes on a scan?"]},
+ "lp-f171-cervical-screen-meaning":{"frame":["The result detects …","Looking at the cells can show …"],"hints":["What was measured in the first test?","Why might the cells need looking at separately?"]},
  "lp-f171-ms-ra-hands":{"frame":["Nia may find it difficult because …","In Jo’s hand …"],"hints":["Which structures carry the signals for Nia’s hand movements?","What effect could swollen joints have on bending the fingers?"]},
  "lp-f171-melanoma-spread":{"frame":["Cells from the skin tumour could …","When Sam climbs the stairs …"],"hints":["How could cells reach a distant organ?","How does the demand for oxygen change as muscles work harder?"]},
  "lp-f171-controls-source":{"frame":["I would recruit …","I would select them this way because …"],"hints":["Where were the cases found?","Which information is the study comparing?"]},
