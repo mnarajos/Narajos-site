@@ -306,7 +306,7 @@
           route: "challenge", title: `${escape(set.title)} · part ${escape(part.id)}`,
           intro: "", contextIntro: context + (id === "challenge-casparian-a" ? rootFigure : ""),
           prompt: escape(part.prompt + numericInstruction), kind: isNumber ? "number" : "written",
-          hints: [part.hint], model: escape(model),
+          hints: [part.hint], teaching: window.OcrPlantExtraReteach[key], model: escape(model),
           ...(isNumber ? { answer: part.answer, tolerance: 0.000001, correct: "Correct. " + model, retry: "Recheck the values, units and calculation, then try again." } : { criteria: escape(criteria[key] || "Use the information given and link it to the relevant biology.") }),
           next: j + 1 < set.parts.length ? `challenge-${short}-${set.parts[j + 1].id}` : i + 1 < bank.sets.length ? `challenge-${shortIds[i + 1]}-a` : null
         };
