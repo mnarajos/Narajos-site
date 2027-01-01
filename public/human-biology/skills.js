@@ -21,7 +21,7 @@ var definitions=[
  ["variables","f171",5,"5.2","Practical design","Identify variables, controls, fair comparisons, and useful repeats.","HSW3, HSW4, HSW6"],
  ["evidence","f171",5,"5.2","Evaluate evidence","Distinguish association, causation, sample limitations, and conclusions.","HSW5, HSW6"],
  ["heartrate","f170",2,"2.2.3","Heart rate from a trace","Turn beats and seconds into beats per minute.","M0.1, M2.3; ECG interpretation"],
- ["anomaly","f170",1,"1.1.2","Mean without the anomaly","Spot the anomalous reading, leave it out, then round as asked.","M1.2, M0.2"],
+ ["anomaly","f170",1,"1.1.2","Anomalous readings and the mean","Identify an unusual reading. Use the sample record to decide which values belong in a mean.","M1.2, M0.2"],
  ["commands","f170",1,"1.1","Command words","Match your answer to state, outline, describe, explain, compare and other command words.","Assessment command words"],
  ["reference","f171",4,"4.2","Compare with a normal range","Use values to say how a result compares with the normal range or another patient.","M1.6; HSW5"],
  ["precise","f171",1,"1.1","Say it precisely","Choose the wording that earns the mark, and see why a vague answer does not.","Precise scientific terminology"],
@@ -175,7 +175,7 @@ function generate(id,level,seed){
    q.misconception="Between the 1st and the nth peak there are n − 1 complete beats.";
   }
  }else if(id==="anomaly"){
-  var ctxs=[["Diameter of red blood cells","µm",70,4],["Time for a pulse to return to resting rate","min",4,3],["Thickness of a tissue layer","µm",50,6],["Time for a small cut to stop bleeding","min",5,4],["Mass of a tissue sample","g",25,3]];
+  var ctxs=[["Width of ten red blood cells placed side by side","µm",70,4],["Time for a pulse to return to resting rate","min",4,3],["Thickness of a tissue layer","µm",50,6],["Time for a small cut to stop bleeding","min",5,4],["Mass of a tissue sample","g",25,3]];
   var c=pick(ctxs),count=level<4?6:8,base=c[2]*10,vals=[],i;
   for(i=0;i<count;i++)vals.push(base+int(-c[3],c[3]));
   var spot=int(0,count-1),dir=pick([-1,1]);vals[spot]=base+dir*int(c[3]*4,c[3]*6);
@@ -187,11 +187,11 @@ function generate(id,level,seed){
   if(level===1){
    var opts=[shown[spot]];others.slice().sort(function(x,y){return Math.abs(y-base)-Math.abs(x-base);}).forEach(function(v){var f=(v/10).toFixed(1);if(opts.indexOf(f)<0&&opts.length<4)opts.push(f);});
    while(opts.length<4)opts.push(((base+opts.length*7)/10).toFixed(1));
-   q=choice(table+" Which reading is anomalous?",opts.map(function(o){return o+" "+c[1];}),shown[spot]+" "+c[1]+" is far from all the other readings, which are close together. Leave it out of the mean.","An anomaly is a reading that does not fit the pattern of the others, not simply the biggest or smallest number.");
+   q=choice(table+" Which reading is anomalous?",opts.map(function(o){return o+" "+c[1];}),shown[spot]+" "+c[1]+" is far from all the other readings, which are close together. Check how it was measured before deciding whether to include it in a mean.","An anomaly is a reading that does not fit the pattern of the others, not simply the biggest or smallest number.");
    q.hintCue="Most readings are close together. Which one is far away from the rest?";
   }else{
-   q=number(table+(level===2?" The anomalous reading is "+shown[spot]+" "+c[1]+". Leave it out and calculate the mean to 1 decimal place.":" One reading is anomalous. Leave it out and calculate the mean to 2 decimal places."),mean,c[1],"Leave out "+shown[spot]+" "+c[1]+". Add the other "+others.length+" readings: "+fmt(sum/10)+". Divide by "+others.length+" (not "+count+"): "+"⟦"+fmt(sum/10)+"|"+others.length+"⟧"+" = "+fmt(round(sum/10/others.length))+". Rounded to "+dp+" decimal place"+(dp>1?"s":"")+": "+mean.toFixed(dp)+" "+c[1]+".",[allMean,cut!==mean?cut:round(mean+Math.pow(10,-dp)),round(sum/10/count)]);
-   q.hintCue=level===2?"Remove the anomaly, then divide by the number of readings that are left.":"Find the reading that does not fit, remove it, divide by the number left, then look at the next digit to round.";
+   q=number(table+(level===2?" The sample record shows that "+shown[spot]+" "+c[1]+" came from a different group. Calculate the mean for the intended group to 1 decimal place.":" The sample record confirms that the reading outside the cluster came from a different group. Calculate the mean for the intended group to 2 decimal places."),mean,c[1],"Keep "+shown[spot]+" "+c[1]+" in the record for its own group. Add the other "+others.length+" readings: "+fmt(sum/10)+". Divide by "+others.length+" (not "+count+"): "+"⟦"+fmt(sum/10)+"|"+others.length+"⟧"+" = "+fmt(round(sum/10/others.length))+". Rounded to "+dp+" decimal place"+(dp>1?"s":"")+": "+mean.toFixed(dp)+" "+c[1]+".",[allMean,cut!==mean?cut:round(mean+Math.pow(10,-dp)),round(sum/10/count)]);
+   q.hintCue=level===2?"Which readings belong to the intended group? Divide their sum by their count.":"Use the sample record to identify the values for this group. Count those values before dividing.";
    q.misconception="Divide by the number of readings you kept, and round rather than cut off the digits.";
    q.model=mean.toFixed(dp)+" "+c[1];
   }
