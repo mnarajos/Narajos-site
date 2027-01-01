@@ -4554,6 +4554,66 @@
       "aqa": "f6bd3326667ee019b8a3a2852eb39bee9fa245895e45853d9dc848c3ca035163",
       "ocr": "d2eff8dbd8341010cadd91a754ed391339cb1614619893800af0a958983262f7",
       "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "0b13b4f792c904c0c88e8f00415f2c8e10a3bedce658e21f1657e7f716b057a5",
+      "ocr": "ff0122c9de70535580558e4dff5f56db2496f6ffb562554fafaee1380ec1179f",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "dd2ebaa6b70cfcf75ce8269e8920e970ef7c36a4aacbffc6df56eafc6726fa81",
+      "ocr": "18c806cbc84a8658bcd3405eb45b413b1604cacd380d6f238cb2af6572e1dd1d",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-active",
+      "aqa": "55b4a989f7275118bfdc5c6a2827d940f853503d76f81f599095393ec8131507",
+      "ocr": "04d8b020c20df90b3f1530e3f5319d1cfff3dd7f4677e2938f00f5221863a9cd",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "bad37ec2a34d1d2ab332595b2b4e22dd746560643da5fa239dcc525c7bc3ee98",
+      "ocr": "34d735968f8594597f731bf6cd7cb19f9f743bceafb94807145b27e14c234ec5",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-mitindex",
+      "aqa": "1b1c15b36e47d3660ce3a2cf8122b67551041f6c3ffb6475ffce3a33c120fa3b",
+      "ocr": "137fed93a89fe3093539d38be9d9ead39ca837c08a1881bea794a211e2587168",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "18c1887e3391218f50486e6afb1e50ecb5b7d28d809130d1de8b04223ea7c6e2",
+      "ocr": "42186daf0d4e1f152b146e8e24806b388396855883037527c77b7756d109f656",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "5fe488ded525286d50d0c17ca1be56481c1013001d6154c4a16851b606ab0bd3",
+      "ocr": "2e4cdca2fe4125073931eb12e3a7eaf762b7d372568d5935edaafd29f62eaeb0",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-chromatography",
+      "aqa": "a44991e85c7feb4b341637b453e8db751f77eec6895b8a466a71c2a9d2fc70f4",
+      "ocr": "d52dd915ba3656af8c93cd6f27ba0f18e4a0cc49cef88d8ad1862249de70a5c6",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "349042b314a901b4e48ca6f39895b3dded58719b420141c33b76b6b27138c180",
+      "ocr": "c7a37c61c9b29b84cd1fbf63fa6ccd266b8839dc2b0bd3d880d982c4fa6c6b45",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "d5979bb46f61ffc03e19bce21659d1beec5cdcb115e9e78c80d386c6dedbf304",
+      "ocr": "c7a37c61c9b29b84cd1fbf63fa6ccd266b8839dc2b0bd3d880d982c4fa6c6b45",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
     }
   ]
 }
