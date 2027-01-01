@@ -251,7 +251,20 @@
     "SCI-0880",
     "SCI-1438",
     "SCI-1875",
-    "SCI-1876"
+    "SCI-1876",
+    "SCI-1026",
+    "SCI-1374",
+    "SCI-1375",
+    "SCI-1376",
+    "SCI-1028",
+    "SCI-1031",
+    "SCI-1030",
+    "SCI-1550",
+    "SCI-1344",
+    "SCI-1313",
+    "SCI-0984",
+    "SCI-0928",
+    "SCI-1034"
   ],
   "lessonOnlyReviewed": [
     "SCI-1037",
@@ -1105,6 +1118,84 @@
       "lessonId": "cardiac-cycle",
       "evidence": "OCR H420 specification 3.1.2(e–f)",
       "new": true
+    },
+    {
+      "id": "SCI-1026",
+      "lessonFile": "public/ocr-biology-a/module3/bohr/vocabulary.js",
+      "lessonId": "bohr-effect",
+      "evidence": "OCR H420 specification 3.1.2(j)"
+    },
+    {
+      "id": "SCI-1374",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "myogenic",
+      "evidence": "OCR H420 specification 3.1.2(g)"
+    },
+    {
+      "id": "SCI-1375",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "sinoatrial-node",
+      "evidence": "OCR H420 specification 3.1.2(g)"
+    },
+    {
+      "id": "SCI-1376",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "atrioventricular-node",
+      "evidence": "OCR H420 specification 3.1.2(g)"
+    },
+    {
+      "id": "SCI-1028",
+      "lessonFile": "public/ocr-biology-a/module3/haemo/vocabulary.js",
+      "lessonId": "haemoglobin",
+      "evidence": "OCR H420 specification 3.1.2(i)"
+    },
+    {
+      "id": "SCI-1031",
+      "lessonFile": "public/ocr-biology-a/module3/haemo/vocabulary.js",
+      "lessonId": "partial-pressure",
+      "evidence": "OCR H420 specification 3.1.2(j)"
+    },
+    {
+      "id": "SCI-1030",
+      "lessonFile": "public/ocr-biology-a/module3/haemo/vocabulary.js",
+      "lessonId": "oxygen-dissociation-curve",
+      "evidence": "OCR H420 specification 3.1.2(j)"
+    },
+    {
+      "id": "SCI-1550",
+      "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+      "lessonId": "guard-cell",
+      "evidence": "OCR H420 specification 3.1.3(e)"
+    },
+    {
+      "id": "SCI-1344",
+      "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+      "lessonId": "xerophyte",
+      "evidence": "OCR H420 specification 3.1.3(e)"
+    },
+    {
+      "id": "SCI-1313",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "phloem",
+      "evidence": "OCR H420 specification 3.1.3(b)"
+    },
+    {
+      "id": "SCI-0984",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "xylem",
+      "evidence": "OCR H420 specification 3.1.3(b)"
+    },
+    {
+      "id": "SCI-0928",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "transpiration",
+      "evidence": "OCR H420 specification 3.1.3(c)"
+    },
+    {
+      "id": "SCI-1034",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "transpiration-stream",
+      "evidence": "OCR H420 specification 3.1.3(d)"
     }
   ]
 }
