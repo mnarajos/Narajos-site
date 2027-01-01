@@ -941,6 +941,7 @@ jobs:
           node scripts/check-ocr-carbon-dioxide-transport-browser.mjs
           node scripts/check-ocr-carbon-dioxide-transport-revise.mjs
           node scripts/check-ocr-module3-exam-tips.mjs
+          node scripts/check-ocr-module3-revise-resources.mjs
 
   ocr-cell-division:
     needs: scope
