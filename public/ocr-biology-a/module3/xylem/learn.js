@@ -53,7 +53,7 @@ window.OcrLearn = {
     {
       "title": "Evaporation and tension",
       "text": [
-        "<b>Cohesion-tension</b>: water evaporates from mesophyll cells into the air spaces and diffuses out through the stomata (<b>transpiration</b>). This makes the water potential of the mesophyll cells more negative, so water moves into them from the xylem."
+        "<b>Cohesion-tension</b>: water evaporates from mesophyll cell walls into the air spaces. Water vapour diffuses out through the stomata (<b>transpiration</b>). This makes the water potential of the mesophyll cells more negative, so water moves into them from the xylem."
       ],
       "question": {
         "ask": "What happens when water evaporates from mesophyll cell walls?",

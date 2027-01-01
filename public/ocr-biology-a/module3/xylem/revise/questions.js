@@ -7,7 +7,7 @@ window.OcrExtraConcepts={
     "needs": [],
     "key": [
       "<b>Xylem</b> is the tissue that transports water and mineral ions in solution. Xylem vessels are long, hollow tubes of dead cells with no end walls, strengthened by lignin.",
-      "<b>Cohesion-tension</b>: water evaporates from mesophyll cells into the air spaces and diffuses out through the stomata (<b>transpiration</b>). This makes the water potential of the mesophyll cells more negative, so water moves into them from the xylem.",
+      "<b>Cohesion-tension</b>: water evaporates from mesophyll cell walls into the air spaces. Water vapour diffuses out through the stomata (<b>transpiration</b>). This makes the water potential of the mesophyll cells more negative, so water moves into them from the xylem.",
       "This pulls water up the xylem, creating <b>tension</b>. Water molecules are held together by <b>hydrogen bonds</b> (<b>cohesion</b>), so a continuous column of water is pulled up. Water also sticks to the xylem walls (<b>adhesion</b>).",
       "In a well-watered plant, transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement. Other conditions and changes in stomatal opening can affect the response. A <b>potometer</b> measures water uptake, which estimates transpiration."
     ],
@@ -43,7 +43,7 @@ window.ALevelAddQuestions("a3",{
       "tier": "F",
       "q": "Put these in order to describe the cohesion-tension theory.",
       "items": [
-        "Water evaporates from mesophyll cells and diffuses out of the stomata",
+        "Water evaporates from mesophyll cell walls; water vapour diffuses out through the stomata",
         "The water potential of the mesophyll cells becomes more negative",
         "Water moves from the xylem into the mesophyll cells",
         "This creates tension in the xylem",
@@ -274,7 +274,7 @@ window.ALevelAddQuestions("a3",{
       "six": true,
       "tier": "H",
       "q": "Explain how water moves from the roots to the leaves.",
-      "text": "Water {evaporates|condenses|is pumped} from the mesophyll cells and diffuses out through the stomata.¶This makes the water potential of the mesophyll cells {more negative|less negative|no different}, so water moves in from the {xylem|phloem|epidermis} by osmosis.¶This pulls water up the xylem, creating {tension|pressure|turgor}. Water molecules are held together by {hydrogen|covalent|ionic} bonds, so {cohesion|adhesion|translocation} pulls a continuous column of water up.",
+      "text": "Water {evaporates|condenses|is pumped} from mesophyll cell walls. Water vapour then diffuses out through the stomata.¶This makes the water potential of the mesophyll cells {more negative|less negative|no different}, so water moves in from the {xylem|phloem|epidermis} by osmosis.¶This pulls water up the xylem, creating {tension|pressure|turgor}. Water molecules are held together by {hydrogen|covalent|ionic} bonds, so {cohesion|adhesion|translocation} pulls a continuous column of water up.",
       "why": "Evaporation → more negative water potential → water leaves xylem → tension → cohesion pulls the column."
     },
     {
@@ -284,7 +284,7 @@ window.ALevelAddQuestions("a3",{
       "pairs": [
         [
           "Transpiration",
-          "Evaporation of water from the leaves"
+          "Loss of water vapour from a plant, mainly through leaf stomata"
         ],
         [
           "Cohesion",
@@ -332,7 +332,7 @@ window.ALevelAddQuestions("a3",{
       "tier": "H",
       "q": "Complete the flow diagram of the cohesion-tension theory.",
       "steps": [
-        "Water evaporates from leaf cells and diffuses out through the {stomata} (transpiration)",
+        "Water evaporates from mesophyll cell walls, then water vapour diffuses out through the {stomata} (transpiration)",
         "This lowers the water potential of leaf cells, so water moves in from the xylem by {osmosis}",
         "Water molecules are held together by {hydrogen bonds} (cohesion)",
         "So a continuous column of water is pulled up the xylem under {tension}",

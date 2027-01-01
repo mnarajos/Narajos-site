@@ -8,7 +8,7 @@ window.OcrLeafgasCopy = {
     "key": [
       "In a dicotyledonous leaf, gases diffuse through the <b>stomata</b> and through the <b>air spaces</b> in the spongy mesophyll. Many cells have a surface in contact with the air, giving a large surface area and a short diffusion distance.",
       "Guard cells open and close the stomata, controlling gas exchange and water loss.",
-      "<b>Xerophytes</b> are plants adapted to dry conditions. Their adaptations reduce water loss: a <b>thick waxy cuticle</b>, <b>sunken stomata</b> in pits, <b>hairs</b> on the leaves, <b>rolled leaves</b> and fewer stomata.",
+      "<b>Xerophytes</b> are plants adapted to dry conditions. Features that can reduce water loss include a <b>thick waxy cuticle</b>, <b>sunken stomata</b> in pits, <b>hairs</b> on the leaves, <b>rolled leaves</b> and fewer stomata.",
       "Sunken stomata, hairs and rolled leaves trap moist air next to the stomata. This reduces the water-vapour concentration gradient, so water vapour diffuses out more slowly."
     ],
     "gate": "Opening stomata lets carbon dioxide enter, but can also increase water loss.",
