@@ -10,7 +10,7 @@ try {
     for (const when of ['before', 'after']) for (const [id, kind] of [['genterms', 'choice'], ['micro', 'number']]) {
       const page = await browser.newPage({viewport:{width,height:900}, reducedMotion:'reduce'});
       await page.clock.install();
-      await page.goto(`${base}/alevel/#catchup-${kind === "choice" ? "a7" : "a2"}-${id}`);
+      await page.goto(`${base}/alevel/#${kind === "choice" ? "catchup-a7" : "exam-a2"}${kind === "choice" ? "-" : ""}${id}`);
       const choiceAnswer = kind === 'choice' ? await page.evaluate(() => window.ALevelTeachingFamilies.a7mono.checks[0].answer) : null;
       const wrongChoice = choiceAnswer === 0 ? 1 : 0;
       await page.getByRole('button',{name:'Start step by step'}).press('Enter');
