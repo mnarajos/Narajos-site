@@ -142,6 +142,39 @@ Use concise text, restrained colour and functional icons with dependable meaning
 
 Consistent across courses: route meanings, honest control and progress semantics, support access, navigation, privacy and accessibility. Vocabulary, scientific depth, visible scaffolding, sequence, visual and response type may vary by age, course and activity.
 
+### The three modes of a simulation (owner decision, 31 December 2026)
+
+**Who decided what.** The owner decided that a simulation has three modes, that it opens in Explore from the list of simulations and in Guided from a lesson, and that every button must say what it does and the student must always know what to do. On 1 January 2027 the owner also chose, for Falling and parachutes, "one prediction, the whole run without a stop, then the questions with replay"; rule 1 below is that choice. The other rules for Guided were written by Claude on the owner's instruction to use its own judgement. All of them stay open to correction after the owner's sample review.
+
+**Scope.** The simulations under `/teaching/simulations/` that have questions. The practical simulations and models under `/alevel/`, in Human Biology and in Key Stage 3 keep their present layouts until they are converted; do not treat this as a rollout instruction for them.
+
+**The problem it solves.** Questions were stopping students from using the model: a control waited for an answer, or the questions sat in a long stack or a separate tab beside the model.
+
+- **Explore** is the model alone. Nothing asks for an answer and no control waits for one. All of the model's controls are there.
+- **Guided** is the model with a few short checks. Each check is asked beside the control it needs, so it is read before the model is used.
+- **Practice** is the question sets. A question has its own figure, or the model sits under the questions.
+
+**One switch, the same on every page** (`/assets/sim-modes.js`). Each button has two lines: the name of the mode and what the student does in it ("Try the model", "Short checks", "Question sets"). The mode in use has a thick border, a tint and bold words. It is not filled, so the one filled button on the screen is still the next thing to do. One line under the switch says what to do now, in short sentences that use the exact words on the controls. Changing mode does not reset the model where the page can avoid it.
+
+**Which mode opens.** A plain address opens Explore, and the list of simulations uses plain addresses. A link from a lesson (the "More:" line, a Learn lesson page or a teaching page) adds `?mode=guided`. `?mode=practice` opens the question sets. Choosing a mode puts it in the address, so a teacher can share the mode on screen; the choice is not saved on the device. An earlier address for a page's questions (`?view=questions`) opens Practice.
+
+**Rules for Guided.**
+
+1. **No question stops a run.** Where the model plays a process from start to end (a fall, a journey, a run of the trolley), Guided asks for one prediction, plays the whole run without a stop, and only then asks its questions. Each question sets the picture to the moment it is about, and "Watch again" replays the run and comes back to the same question. Status: the owner's choice for Falling and parachutes (1 January 2027), also held for review as a pilot in pull request 1998. The other converted simulations already asked nothing during a run. Do not treat this as an instruction to convert other pages.
+2. Use the page's existing questions. New guided questions are written or approved by a teacher.
+3. A guided check can be answered from the model on screen. Its wording and its hint may point at the model ("Press Add lactose, then watch…"); a Practice question must stand alone with its own figure.
+4. Where the student works the model by hand (a view of the eye, the lac operon), keep the checks few: normally one or two for each view. Where a page's Core set was written as a walk through the model (gene technologies; gene expression and mutation), that set is its Guided mode.
+5. Put observation and recall before explanation.
+6. Every guided check and every prediction can be skipped, and a skipped check is not marked.
+7. A guided check is not repeated in Practice: it moves, and the Practice sets keep the rest.
+8. After the last guided check the filled button names where it goes: "Next: " and the next view of the model, or "Go to Practice".
+
+**Pages with two modes.** If a page's questions are written for their own still figures and not for the moving model, it has Explore and Practice only, until guided checks are written for it (cardiac cycle and enzyme inhibition on 31 December 2026). A page with no questions has no switch.
+
+**Not a route.** The modes are ways of using one simulation. They are not learning routes and do not replace Learn, Revise and Challenge.
+
+**Checks.** `scripts/check-simulation-modes.mjs` checks the switch on every page that has it: Explore asks nothing, each mode's line, the address, the keyboard and 320 px. Each simulation's own check covers what its modes hold.
+
 ## Representative layouts and states
 
 These are design sketches, not claims of current implementation. The same shell serves all routes. Each state replaces or expands part of the current task; it is not a list of elements that must all be visible at once. Brackets indicate controls. The filled action is the primary action for that state. A task's direct URL preserves course and topic context.
