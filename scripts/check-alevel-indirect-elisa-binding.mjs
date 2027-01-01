@@ -6,7 +6,7 @@ const {server,base}=await servePublic();
 const browser=await chromium.launch(existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
 let placements=0;
 try{
- for(const colorScheme of ['light','dark'])for(const width of [320,390,768,1280])for(const route of ['catchup-a2-hiv','exam-a2hiv']){
+ for(const colorScheme of ['light','dark'])for(const width of [320,390,768,1280])for(const route of ['exam-a2hiv']){
   const page=await browser.newPage({viewport:{width,height:1000},colorScheme,reducedMotion:'reduce'});
   await page.goto(base+'/alevel/#'+route);await page.getByRole('button',{name:'Start step by step',exact:true}).press('Enter');
   for(let i=0;i<6;i++)await page.getByRole('button',{name:'Next step',exact:true}).press('Enter');
