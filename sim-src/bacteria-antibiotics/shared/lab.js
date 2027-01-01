@@ -192,7 +192,7 @@ const I=(k,sz=22)=>`<svg class="inl" viewBox="0 0 24 24" width="${sz}" height="$
 function stepperHTML(){let h=`<div class="stepper" role="group" aria-label="Method steps">`;
  STEPS.forEach((st,i)=>{const done=cr.step>i,cur=cr.step===i&&!cr.anim;
   h+=(i?`<span class="sline${cr.step>=i?" done":""}"></span>`:"")+`<button type="button" class="stp${done?" done":""}${cur?" cur":""}${cr.anim&&cr.anim.k===i?" watch":""}" data-step="${i}" title="${st[1]}" aria-label="${st[1]}${done?" (done)":""}"${cur?"":' tabindex="-1"'}>${I(st[0])}</button>`;});
- h+=`<button type="button" class="spd" id="spd" aria-label="Speed: times ${cr.speed}. Change speed">${I("ff",18)}×${cr.speed}</button><button type="button" class="spd icon" id="cnew" aria-label="Start again with a fresh plate" title="Start again">${I("reset",18)}</button></div>`;
+ h+=`<button type="button" class="spd" id="spd" aria-label="Speed: times ${cr.speed}. Change speed">${I("ff",18)}×${cr.speed}</button><button type="button" class="spd" id="cnew">Reset</button></div>`;
  return h+`<p class="cap1" id="cap1" aria-live="polite">${capText()}</p>`;}
 function capText(){const a=cr.anim;
 //@@ alevel

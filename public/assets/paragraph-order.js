@@ -117,7 +117,7 @@ export function mountParagraph(root, { cards, order, hints, success, guidance },
     entries[0].control.focus();
   });
   const restartPrompt = element("details", "", "paragraph-restart");
-  restartPrompt.append(element("summary", "Restart paragraph"), restart);
+  restartPrompt.append(element("summary", "Start paragraph again"), restart);
   controls.append(check, undo, restartPrompt);
   root.append(instructions, board, controls, status, result, model);
 
