@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const base='data/ocr-biology-a/module3/';
+const source=JSON.parse(readFileSync(base+'plant-transport-source.json','utf8'));
+const review=JSON.parse(readFileSync(base+'plant-transport-review.json','utf8'));
+assert.equal(review.status,'partial-review-not-for-learner-display');
+assert.deepEqual(review.lessons.map(x=>x.id),['xylem','phloem','leafgas']);
+assert.deepEqual(review.lessons.map(x=>x.revise.length),[20,20,16]);
+assert.deepEqual(review.lessons.map(x=>x.challenge.ids.length),[8,7,7]);
+assert.deepEqual(review.plantQuestionBank,source.plantQuestionBank);
+const copy=structuredClone(review.lessons),original=source.lessons;
+for(let i=0;i<copy.length;i++)for(let j=0;j<copy[i].examTraps.length;j++)if('from' in original[i].examTraps[j])copy[i].examTraps[j].from=original[i].examTraps[j].from;
+for(const i of [6,18])copy[0].revise[i].why=original[0].revise[i].why;
+copy[2].concept.key=original[2].concept.key;copy[2].concept.gate=original[2].concept.gate;
+copy[2].revise[10].cards=original[2].revise[10].cards;copy[2].revise[15].marks=original[2].revise[15].marks;
+copy[2].challenge.tasks['le-marram'].criteria=original[2].challenge.tasks['le-marram'].criteria;copy[2].takeHome=original[2].takeHome;
+assert.deepEqual(copy,original,'Copied plant lessons must be retained apart from recorded edits.');
+console.log('Plant review retains 56 Revise questions, 22 Challenge tasks and the complete attached question bank.');
