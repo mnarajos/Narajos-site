@@ -122,6 +122,27 @@ for(const unit of ["f170","f171","f172","f173","f174","f175","f176","f177"]){
   app.discard();
  }
 }
+// An existing area queue can outlive the lesson link that created it.
+{
+ const origin="catchup/f172/a1.expression",route="challenge/f172/a1?from="+origin;
+ const key="narajos-human-challenge-v2-session-topic-f172/a1";
+ const {practiceScope,topicPracticeScope}=companion;
+ try {
+  companion.practiceScope=companion.topicPracticeScope=()=>"a1";
+  app.route(route,html=>{main.innerHTML=html;});
+  const original=JSON.parse(data.get(key));
+  original.index=1;
+  app.pause();
+  data.set(key,JSON.stringify(original));
+  companion.practiceScope=companion.topicPracticeScope=()=>"lesson-a1.expression-revise";
+  app.route(route,html=>{main.innerHTML=html;});
+  assert(main.innerHTML.includes("k-question-view"),"The saved area route should resume after remapping");
+  assert(main.innerHTML.includes('aria-valuenow="1"'),"Resume at the saved position");
+  app.discard();
+  app.route(route,html=>{main.innerHTML=html;});
+  assert(!main.innerHTML.includes("k-question-view"),"An obsolete lesson link cannot start a new area queue");
+ } finally {Object.assign(companion,{practiceScope,topicPracticeScope});app.discard();}
+}
 // Isolate a lesson scope so a random ten-question draw cannot hide a missing exact match.
 {
  const gametes=db.questions.find(q=>q.id==="f170-gamete-contributions");
@@ -189,6 +210,11 @@ for(const section of map){
 for(const section of ["3.1","3.2.1","3.2.2"]){
  assert(db.questions.filter(q=>q.unit==="f171"&&q.section===section).length>=3,"F171 immunology topic needs several question checks: "+section);
 }
+// Full option texts take precedence when one is the prefix of another.
+for(const [id,texts] of [["f172-r-t-repair",["Meiosis I","Meiosis II"]],["f173-r-a2-blood-group-o",["Group A","Group AB"]]]){
+ const q=db.questions.find(q=>q.id===id);assert(q,id+" missing from question bank");
+ for(const text of texts){const i=q.options.indexOf(text);assert(i>=0&&i!==q.correct,id+" missing wrong option "+text);assert(q.safeOptionFeedback.includes(i),id+" did not release exact option "+text);}
+}
 // The page address only opens ids made of these characters.
 for(const q of db.questions)assert.match(q.id,/^[A-Za-z0-9.-]+$/,q.id+": id cannot be opened by direct link");
 for(const q of db.questions){
@@ -203,7 +229,8 @@ for(const q of db.questions){
   assert(q.options.length===choices&&q.reasons.length===choices&&q.correct>=0&&q.correct<q.options.length&&q.reasonCorrect>=0&&q.reasonCorrect<q.reasons.length,"Two-stage reasoning needs a valid answer in both steps: "+q.id);
  }
  for(const start of (db.reviewedFeedback||{})[q.id]||[]){
-  const hits=q.options.flatMap((o,i)=>o.startsWith(start)?[i]:[]);
+  const exact=q.options.flatMap((o,i)=>o===start?[i]:[]);
+  const hits=exact.length?exact:q.options.flatMap((o,i)=>o.startsWith(start)?[i]:[]);
   assert(hits.length===1&&hits[0]!==q.correct&&q.optionFeedback[hits[0]],q.id+' reviewed feedback entry "'+start+'" must match one wrong option that has feedback. If you reworded the option, reread its feedback and update the entry in option-feedback.js.');
  }
  if(q.warmup)assert(q.level==="warmup"&&q.type==="single","Warm-up should be a low-load single-answer question");

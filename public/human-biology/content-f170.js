@@ -1767,7 +1767,7 @@ window.KeystoneHumanData={
               "aliases": [
                 "Endoparasitic"
               ],
-              "explain": "The first is an ectoparasite obtaining resources from a living host; the second is a saprotroph using non-living organic material. Distinguish both the source of nutrients and the relationship with a living host. External digestion occurs in both; it does not make every fungus a parasite."
+              "explain": "An endoparasite lives inside its host. An ectoparasite lives on the host’s surface."
             }
           ],
           "scenario": {

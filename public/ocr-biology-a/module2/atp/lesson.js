@@ -57,6 +57,7 @@ window.OcrAtpCopy = {
         "correct": "ATP = ribose + adenine + three phosphate groups.",
         "retry": "ATP contains ribose, as in RNA.",
         "model": "Ribose, adenine, three phosphates.",
+        "teaching": "<ul><li>A nucleotide contains a pentose sugar, a nitrogenous base and one or more phosphate groups.</li><li>RNA and DNA nucleotides have different sugars. Nucleotides can also differ in the number of phosphate groups they carry.</li></ul>",
         "next": "at-enzyme"
       },
       "at-enzyme": {
@@ -90,6 +91,7 @@ window.OcrAtpCopy = {
         "correct": "ATP hydrolase catalyses hydrolysis of ATP to ADP and Pi.",
         "retry": "ATP synthase makes ATP.",
         "model": "ATP hydrolase.",
+        "teaching": "<ul><li>Hydrolysis uses water to split a molecule; synthesis builds a larger molecule from smaller parts.</li><li>Enzymes catalyse specific reactions. Their names often describe the reaction they catalyse.</li></ul>",
         "next": "at-turnover"
       },
       "at-turnover": {
@@ -107,6 +109,7 @@ window.OcrAtpCopy = {
         "correct": "40 ÷ 0.25 = 160 equivalent pool turnovers per day. This is an average comparison, not a count for each individual molecule.",
         "retry": "Divide the daily amount used by the assumed constant pool size.",
         "model": "160 equivalent pool turnovers per day.",
+        "teaching": "<ul><li>Divide the total amount used by the size of the pool to compare them.</li><li>For example, 12 kg used from a 3 kg pool represents four equivalent pool turnovers.</li></ul>",
         "next": "at-pump"
       },
       "at-pump": {
@@ -120,6 +123,7 @@ window.OcrAtpCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>ATP transfers a phosphate group to the pump during its cycle.</li><li>The coupled changes in the pump drive ion movement against the gradients.</li></ul>",
         "model": "ATP is hydrolysed and a phosphate group is transferred to the pump. This is coupled to changes in the pump’s shape that move sodium and potassium ions against their gradients; phosphate is released later in the cycle.",
+        "teaching": "<ul><li>Moving a substance against its concentration gradient requires an energy source.</li><li>Transport proteins can change shape during their cycle; the change can alter which side of the membrane they face.</li></ul>",
         "next": "at-synth"
       },
       "at-synth": {
@@ -153,6 +157,7 @@ window.OcrAtpCopy = {
         "correct": "ATP synthase catalyses the condensation of ADP and Pi during photosynthesis and respiration.",
         "retry": "Hydrolysis breaks bonds; synthesis joins them.",
         "model": "Condensation of ADP and Pi by ATP synthase.",
+        "teaching": "<ul><li>Cells continually regenerate ATP rather than relying on a large store.</li><li>Enzymes are specific: an enzyme that builds a molecule need not be the one that breaks it down.</li></ul>",
         "next": "at-phos"
       },
       "at-phos": {
@@ -186,6 +191,7 @@ window.OcrAtpCopy = {
         "correct": "Phosphorylation can make glucose more reactive for subsequent reactions.",
         "retry": "Consider how adding phosphate can change glucose for the next reaction.",
         "model": "It can make glucose more reactive for subsequent reactions.",
+        "teaching": "<ul><li>Phosphorylation adds a phosphate group to a molecule.</li><li>For example, phosphorylation can alter the activity of a protein. The effect depends on the molecule involved.</li></ul>",
         "next": "at-evaluate"
       },
       "at-evaluate": {
@@ -199,6 +205,7 @@ window.OcrAtpCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Under the stated assumption the tablet’s ATP is hydrolysed before absorption, so it does not reach the muscles intact.</li><li>Muscle cells resynthesise ATP from ADP and Pi, including through respiration.</li><li>0.4 g is tiny compared with 40 kg of daily turnover; the claim gives no evidence of an instant effect.</li></ul><p>Any three.</p>",
         "model": "Under the stated assumption, ATP in the tablet is hydrolysed before absorption and does not reach the muscles intact. Muscle cells resynthesise ATP from ADP and Pi, including through respiration. The 0.4 g tablet is tiny compared with the illustrative 40 kg daily turnover, and no evidence is given for the instant-effect claim.",
+        "teaching": "<ul><li>Evaluate a claim by asking whether the substance reaches its target and whether an effect has been measured.</li><li>Before comparing quantities, express them in the same units: 2 kg is 2,000 g.</li></ul>",
         "next": null
       }
     },
