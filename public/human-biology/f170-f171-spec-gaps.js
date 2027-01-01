@@ -83,13 +83,13 @@
     ]
   }, kit => [
     {type: "input", key: "map", heading: "Where are the named hormones made?", figures: [GLANDS_FIGURE], paragraphs: [
-      "Five organs make the seven named hormones. Find each organ in the diagram, then read what its hormones do."
+      "Find the pituitary gland on the diagram. It releases ADH into the blood. ADH is made just above it in the hypothalamus."
     ]},
     {type: "input", key: "glands", heading: "What does each hormone do?", paragraphs: [
       "Adrenaline is made by the adrenal glands. It prepares the body for action, for example by raising heart rate. Thyroxine is made by the thyroid gland and controls how fast cells use energy. Calcitonin is also made by the thyroid gland and lowers the calcium concentration in the blood. Erythropoietin (EPO) is made mainly by the kidneys. It makes the bone marrow produce more red blood cells.",
       "Insulin is made by beta cells in the islets of Langerhans in the pancreas and lowers blood glucose. Somatostatin is made by delta cells in the same islets. It reduces the release of other hormones, including insulin and glucagon. ADH (antidiuretic hormone) is made in the hypothalamus and released by the pituitary gland. It makes the kidneys take back more water."
     ]},
-    {type: "ask", id: "kidney-failure", q: kit.choice("kidney-failure", "Apply", "A person with kidney failure becomes anaemic (has too few red blood cells). Which hormone, normally made by the kidneys, is the likely cause?", 1, [
+    {type: "ask", id: "kidney-failure", q: kit.choice("kidney-failure", "Apply", "A person with kidney failure becomes anaemic (has too few red blood cells). Producing too little of which hormone could explain the anaemia?", 1, [
       ["ADH, because it controls how much water the kidneys take back.", "ADH acts on the kidneys but is made in the hypothalamus. It does not control red blood cell production."],
       ["Erythropoietin, because it stimulates red blood cell production.", ""],
       ["Insulin, because it controls the blood glucose concentration.", "Insulin is made in the pancreas and has no direct role in making red blood cells."]

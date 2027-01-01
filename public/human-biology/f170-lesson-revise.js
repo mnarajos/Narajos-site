@@ -181,6 +181,17 @@ order("f170-colonoscopy-order","2.2.3.tools","core","Put the steps of a colonosc
  "The bowel must be empty, or the doctor cannot see the lining.","The camera shows what the lining looks like. The biopsy shows what the cells look like.","What must happen before the camera can show the lining clearly?"),
 
 /* ---------- 3.1.1 Hormones and glands ---------- */
+w("f170-islet-release","3.1.1.sources","apply","Two samples of pancreatic islets receive the same glucose stimulus. One sample is also given somatostatin. Explain how its insulin release is likely to differ from that of the other sample.",
+ [["The sample given somatostatin releases less insulin.",["Insulin secretion is lower than in the other sample."],["Insulin changes."]],
+  ["Somatostatin inhibits insulin secretion by beta cells.",["Somatostatin acts as an inhibitory signal to the cells that release insulin."],["Somatostatin removes insulin from the sample."]]],
+ "The sample given somatostatin releases less insulin. Somatostatin signals the beta cells to reduce insulin secretion.",
+ "Compare the samples, then explain the change in secretion.","Reduced release does not mean that insulin already present has been destroyed.","Which substance differs between the two samples?"),
+w("f170-thyroid-actions","3.1.1.sources","core","Identify the gland that makes both calcitonin and thyroxine. Describe one effect of each hormone.",
+ [["Both are made by the thyroid gland.",["Thyroid."],["The neck."]],
+  ["Calcitonin lowers blood calcium concentration.",["It reduces the calcium ion concentration in the blood."],["It controls calcium."]],
+  ["Thyroxine regulates metabolic rate.",["It increases the rate at which cells use energy."],["It gives cells energy."]]],
+ "The thyroid gland makes both hormones. Calcitonin lowers blood calcium concentration. Thyroxine helps regulate the rate at which cells use energy.",
+ "Give the direction of the calcium change and identify the process thyroxine regulates.","Naming the gland does not explain either hormone’s action.","Which effect concerns a mineral and which concerns energy use?"),
 match("f170-gland-hormone","3.1.1.sources","core","Match each hormone to the place that makes or releases it.",[["Calcitonin","Thyroid gland"],["Adrenaline","Adrenal glands"],["Somatostatin","Pancreas"],["Erythropoietin","Kidneys"],["ADH","Pituitary gland"]],
  "ADH is made in the hypothalamus and released by the pituitary gland.","The adrenal glands sit on top of the kidneys, but they make a different hormone.","The kidneys make the hormone that increases the number of red blood cells. Which one is it?"),
 s("f170-epo-therapy","3.1.1.sources","apply","A patient with kidney failure has too few red blood cells. Her doctor gives her synthetic erythropoietin (EPO). How does this help?","Her bone marrow makes more red blood cells.",
