@@ -137,7 +137,7 @@
               1
             ]
           ],
-          "why": "The pulmonary artery is the only artery with deoxygenated blood; the pulmonary vein is the only vein with oxygenated blood."
+          "why": "The pulmonary artery carries deoxygenated blood to the lungs; the pulmonary vein carries oxygenated blood to the heart."
         },
         {
           "t": "mcq",
@@ -328,7 +328,7 @@
         {
           "t": "short",
           "tier": "H",
-          "q": "Some babies are born with a hole in the septum between the ventricles. Explain why less oxygen reaches the body tissues.",
+          "q": "A baby has a hole in the septum between the ventricles. Some blood flows from the right ventricle to the left ventricle. Explain why this can reduce the oxygen supplied to body tissues.",
           "marks": [
             "Deoxygenated blood from the right side mixes with oxygenated blood from the left side",
             "So the blood pumped into the aorta carries less oxygen"
