@@ -320,6 +320,15 @@
     explain: "45 g is 0.45 of 100 g, so 0.45 × 20 = 9 g of sugars.",
     misconception: "Reading 20 g as the portion value forgets the label is per 100 g.",
     hintCue: "Scale from 100 g to the portion size." });
+  X("a2-wound-repair", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:M S:M", {
+    type: "written", stem: "A person with scurvy has a cut that is healing slowly. Explain how the nutrient deficiency can delay repair.",
+    markPoints: ["Vitamin C is needed to make normal collagen.", "Collagen gives new tissue strength as the edges of the cut join. A shortage of normal collagen slows repair."],
+    markNotes: [{accept: ["Too little vitamin C impairs collagen formation."], notEnough: ["The person needs vitamins."]},
+      {accept: ["Less strong connective tissue forms across the wound."], notEnough: ["The cut heals slowly."]}],
+    model: "In scurvy, too little vitamin C is available to make normal collagen. The new tissue joining the cut needs collagen for strength, so the wound takes longer to heal.",
+    explain: "Link the missing nutrient to the protein it helps the body make, then explain what that protein does at the cut.",
+    misconception: "Naming vitamin C identifies the deficiency. Explaining delayed repair also requires the role of collagen.",
+    hintCue: "Which structural protein helps give healing skin its strength?" });
   X("a2-rickets", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:M S:M", {
     type: "written", stem: "A child with vitamin D deficiency has calcium in their diet but develops rickets. Explain why their growing bones can still soften.",
     markPoints: ["Less calcium is absorbed from the gut when vitamin D is in short supply.", "Less calcium is available to mineralise the growing bones, so they can soften or bend."],
