@@ -208,11 +208,11 @@ calculate("attendance-upper-bound", "5.1.2", "apply", "Interpreting incomplete a
  "A blank establishes neither attendance nor absence.", "Which outcomes are certain, and which might add to the attendance count?");
 written("use-demand-forecast", "5.1.2", "apply", 2, "case", "Using a forecast to plan care",
  "A clinic forecasts 48 appointments next Monday. It has 40 slots and can offer an extra session of ten slots. Explain how prescriptive analytics could use the forecast to guide a decision.",
- [["Recommend opening the extra session.", ["use some of the extra capacity to meet the expected shortfall"], ["predict 48 appointments"]],
+ [["The clinic could open the extra session.", ["use some of the extra capacity to meet the expected shortfall"], ["predict 48 appointments"]],
   ["The forecast exceeds capacity by eight slots, which the extra session could cover.", ["50 slots would be enough if demand matches the forecast"], ["some people might attend"]]],
  "Credit a feasible decision linked to the forecast and capacity.",
  "Open the extra session. Demand is forecast to exceed capacity by eight appointments, and ten extra slots would cover that shortfall.",
- "The forecast estimates demand. A prescription uses that estimate and the available options to recommend an action.",
+ "The forecast estimates demand. Prescriptive analytics uses that estimate and the available options to recommend an action.",
  "Forecast demand is uncertain. Opening extra slots does not guarantee that they will all be used.", "How does the forecast compare with the slots already available?");
 
 /* ---------- Calculate ---------- */
