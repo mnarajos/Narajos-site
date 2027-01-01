@@ -161,7 +161,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M1.2-r01 | Distinguish and calculate mean, median and mode | Calculate/interpret | [f171/4.2.1.averages](https://narajos.com/human-biology/#catchup/f171/4.2.1.averages) | one data set with all three averages | `lp-f171-average-words`, `lp-f171-median-find`, `lp-f171-mode-find`, `lp-f171-average-choose`, `lp-f171-missing-pulse`; `skills:averages` | table of three averages | All three averages, an even number of values, and the effect of one very large value are taught and practised (24 December 2026). Teacher review of breadth still needed. | Practised | Medium | Review |
+| M1.2-r01 | Distinguish and calculate mean, median and mode | Calculate/interpret | [f171/4.2.1.averages](https://narajos.com/human-biology/#catchup/f171/4.2.1.averages) | one data set with all three averages | `lp-f171-average-words`, `lp-f171-median-find`, `lp-f171-mode-find`, `lp-f171-average-choose`, `lp-f171-missing-pulse`, `f171-monitoring-faulty-reading`; `skills:averages` | table of three averages | All three averages, an even number of values, and the effect of one very large value are taught and practised (24 December 2026). Teacher review of breadth still needed. | Practised | Medium | Review |
 
 ## M1.3
 
@@ -313,7 +313,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M4.2-r01 | Calculate circumference, area and related surface quantities | Calculate/interpret | [f170/1.1.2.units](https://narajos.com/human-biology/#catchup/f170/1.1.2.units) | worked volume, surface area and surface area to volume ratio of a round cell; volume and surface area of a block | `sa-f170-sphere-volume`, `sa-f170-surface-ratio`, `lp-f170-cylinder-volume`, `lp-f170-block-volume`, `lp-f170-block-ratio`, `sa-f171-cell-ratio`, `sa-f171-clear-zone-area` | — | The volume and surface area of a sphere, the ratio of the two, and the area of a circle are taught and practised (24 December 2026). The volume of a cylinder is practised with a given formula. Rectangular blocks were added on 25 December 2026. | Practised | Medium | Review |
+| M4.2-r01 | Calculate circumference, area and related surface quantities | Calculate/interpret | [f170/1.1.2.units](https://narajos.com/human-biology/#catchup/f170/1.1.2.units) | worked volume, surface area and surface area to volume ratio of a round cell; volume and surface area of a block | `sa-f170-sphere-volume`, `sa-f170-surface-ratio`, `lp-f170-cylinder-volume`, `lp-f170-block-volume`, `lp-f170-block-ratio`, `sa-f171-cell-ratio`, `sa-f171-clear-zone-area`, `f170-vessel-section-area` | — | The volume and surface area of a sphere, the ratio of the two, and the area of a circle are taught and practised (24 December 2026). The volume of a cylinder is practised with a given formula. Rectangular blocks were added on 25 December 2026. | Practised | Medium | Review |
 
 ## E
 

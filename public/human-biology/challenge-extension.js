@@ -2291,6 +2291,29 @@ additions.push({
   misconception: "A larger count can represent a smaller share when the number of visits increases.",
   hintCue: "Which total belongs with each count?"
 });
+additions.push({
+  id: "f170-vessel-section-area", unit: "f170", area: 1, section: "1.1.2", catchup: "1.1.2.units",
+  type: "number", level: "apply", tariff: 3, listTitle: "The area of a vessel lumen",
+  stem: "A section through a blood vessel shows a circular lumen with a diameter of 0.60 mm. Calculate the area of the lumen to 2 significant figures. Use area = πr² and π = 3.14.",
+  correct: 0.28, tolerance: 0, answerUnit: "mm²", model: "0.28 mm²",
+  working: ["Radius = 0.60 ÷ 2 = 0.30 mm", "Area = 3.14 × 0.30² = 0.2826 mm²", "To 2 significant figures, the area is 0.28 mm²."],
+  explain: "The radius runs from the centre to the edge of the lumen. Halve the diameter before squaring. The answer is an area, so its unit is mm².",
+  numberFeedback: [[1.1, "This uses the full diameter in place of the radius."], [0.2826, "Your area is correct. Round the result to the precision requested."]],
+  safeNumberFeedback: [0, 1], misconception: "Using the diameter as r gives four times the area.", hintCue: "Which distance does r represent?"
+}, {
+  id: "f171-monitoring-faulty-reading", unit: "f171", area: 4, section: "4.1", catchup: "4.1.goodpractice",
+  type: "written", level: "apply", tariff: 3, listTitle: "Reporting a resting pulse",
+  stem: "A nurse records pulse rates of 72 and 75 beats per minute while a patient is resting, and 90 just after the patient stands up. Explain how the nurse should use these readings to report the patient’s mean resting pulse.",
+  markPoints: ["Keep all three readings and label the conditions for each.", "Use only the resting readings in the resting mean because the conditions changed for the third reading.", "Repeat at rest under the original conditions to check the estimate."],
+  markNotes: [
+    {accept: ["Record 90 separately as a reading taken just after standing."], notEnough: ["Erase the highest reading."]},
+    {accept: ["Report 73.5 beats per minute as the mean of the two resting measurements."], notEnough: ["Average all three because more readings always improve a mean."]},
+    {accept: ["Allow the patient to rest again before checking the pulse in the same position."], notEnough: ["Take another reading without specifying the conditions."]}
+  ],
+  model: "Keep the 90 reading and label it as taken after standing. For the resting mean, use 72 and 75 because both were measured at rest. Their mean is 73.5 beats per minute. Check it by repeating the measurement after the patient rests in the original position.",
+  explain: "The patient’s position changed. The higher reading can be a valid measurement under that condition.",
+  misconception: "An unusual value alone does not show that the instrument is faulty.", hintCue: "Which readings answer the nurse’s question?"
+});
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
 })();
