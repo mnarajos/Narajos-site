@@ -1,0 +1,421 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "concept": {
+    "id": "replication",
+    "title": "DNA replication",
+    "spec": "OCR H420 2.1.3(e)",
+    "needs": [
+      "nucleic"
+    ],
+    "key": [
+      "The <b>semi-conservative replication</b> of DNA ensures genetic continuity between generations of cells: each new molecule contains one original strand and one new strand.",
+      "<b>DNA helicase</b> unwinds the double helix and breaks the hydrogen bonds between complementary bases in the polynucleotide strands.",
+      "Free DNA nucleotides are attracted to exposed bases on the template strands, where they pair by complementary base pairing.",
+      "<b>DNA polymerase</b> catalyses the condensation reaction that joins adjacent nucleotides.",
+      "Meselson and Stahl used ¹⁵N (heavy) and ¹⁴N (light) nitrogen to show that replication is semi-conservative.",
+      "DNA replication usually preserves genetic information accurately, but random, spontaneous mutations can occur, including when replication errors are not corrected."
+    ],
+    "gate": "Evaluating Meselson and Stahl’s work is a model for ‘how science works’ questions.",
+    "st": 3,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "prerequisiteOnly": true,
+      "q": "From GCSE: in DNA, which base pairs with A?",
+      "opts": [
+        "T",
+        "C",
+        "G",
+        "A"
+      ],
+      "a": 0,
+      "why": "A pairs with T, and C pairs with G. This is complementary base pairing.",
+      "fb": [
+        null,
+        "C pairs with G in DNA.",
+        "G pairs with C in DNA.",
+        "Two adenine bases do not form a standard complementary base pair."
+      ]
+    },
+    {
+      "t": "order",
+      "tier": "F",
+      "q": "Put the stages of DNA replication in order.",
+      "items": [
+        "DNA helicase breaks hydrogen bonds and unwinds the double helix",
+        "Each original strand acts as a template",
+        "Free DNA nucleotides pair with exposed bases on each template strand",
+        "DNA polymerase joins adjacent nucleotides by condensation reactions"
+      ],
+      "why": "Helicase breaks hydrogen bonds as the strands unwind. Each strand is a template; complementary nucleotides pair with it and DNA polymerase joins adjacent nucleotides."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What is the role of DNA polymerase?",
+      "opts": [
+        "It joins adjacent nucleotides by condensation reactions",
+        "It breaks the hydrogen bonds between complementary bases",
+        "It forms hydrogen bonds between complementary bases",
+        "It unwinds the double helix"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "This is the role of DNA helicase.",
+        "Hydrogen bonds form between bases as they pair; the enzyme joins the backbone.",
+        "This is also the role of DNA helicase."
+      ],
+      "why": "DNA polymerase catalyses the condensation reaction that joins adjacent nucleotides."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In simple words, what does semi-conservative replication mean?",
+      "opts": [
+        "Each new DNA molecule has one old strand and one new strand",
+        "Each new DNA molecule is made of two brand-new strands",
+        "The original molecule stays whole and a new copy is made",
+        "Half of the bases in each strand are new"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Then no original strand would be kept.",
+        "That would be conservative replication.",
+        "Each strand is either wholly old or wholly new."
+      ],
+      "why": "Semi = half. Half of each new molecule is conserved from the original."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Now in exam wording. What is semi-conservative replication?",
+      "opts": [
+        "Each new DNA molecule contains one original polynucleotide strand and one newly synthesised strand",
+        "Both original strands stay together in one daughter molecule",
+        "Each daughter molecule contains old and new sections joined together along the length of both of its strands",
+        "Both original strands are hydrolysed and replaced by new strands"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That is the conservative model.",
+        "That is the dispersive model.",
+        "Original strands act as templates and are kept."
+      ],
+      "why": "Semi-conservative replication ensures genetic continuity between generations of cells."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fixed": true,
+      "q": "Bacteria were grown on heavy ¹⁵N for many generations, then moved to light ¹⁴N for one round of replication. Which tube shows the result?",
+      "opts": [
+        "Tube A",
+        "Tube B",
+        "Tube C",
+        "Tube D"
+      ],
+      "a": 1,
+      "fb": [
+        "Tube A is all heavy DNA: the result before the move to ¹⁴N.",
+        null,
+        "Tube C shows the result after two rounds.",
+        "Tube D is what conservative replication would give."
+      ],
+      "why": "After one round, every molecule has one heavy (old) strand and one light (new) strand, so all the DNA is hybrid.",
+      "fig": "meselson"
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fixed": true,
+      "q": "The same bacteria then replicate once more in ¹⁴N (two rounds in total). Which tube shows the result?",
+      "opts": [
+        "Tube A",
+        "Tube B",
+        "Tube C",
+        "Tube D"
+      ],
+      "a": 2,
+      "fb": [
+        "All-heavy DNA is the starting point.",
+        "One band of hybrid DNA is after one round.",
+        null,
+        "Heavy and light bands would support conservative replication."
+      ],
+      "why": "The hybrid molecules separate. Each heavy strand pairs with a new light strand (hybrid); each light strand pairs with a new light strand (light). So half hybrid, half light.",
+      "fig": "meselson"
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Which tube would support the conservative model after one round of replication in ¹⁴N?",
+      "opts": [
+        "Tube D",
+        "Tube B",
+        "Tube C",
+        "Tube A"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "One heavy molecule and one light one",
+        "Every molecule has one heavy and one light strand",
+        "Half the molecules are hybrid and half are light, as in the second generation",
+        "All the DNA stays heavy"
+      ],
+      "a2": 0,
+      "why": "Conservative replication keeps the original molecule whole. The actual result (tube B) ruled this out.",
+      "fig": "meselson",
+      "fixed": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this about replication.",
+      "text": "DNA polymerase breaks the hydrogen bonds between complementary bases, so that the double helix unwinds.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "polymerase"
+        ]
+      ],
+      "why": "DNA helicase unwinds the double helix and breaks the hydrogen bonds. DNA polymerase joins adjacent nucleotides."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Two students describe the roles of DNA helicase and DNA polymerase in replication. Which answer is more accurate?",
+      "cards": [
+        "DNA helicase unzips the DNA by breaking the bonds between the two strands. DNA polymerase then joins the free nucleotides to the template strand, so two new DNA molecules are made.",
+        "DNA helicase breaks the hydrogen bonds between complementary bases. Free nucleotides pair with exposed bases, and DNA polymerase joins adjacent nucleotides by condensation."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "setOk": true,
+      "fixed": true,
+      "a": 1,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "A has polymerase joining nucleotides to the template strand",
+        "A does not mention DNA helicase",
+        "B says DNA polymerase joins nucleotides directly to the template strand",
+        "B says helicase joins adjacent nucleotides"
+      ],
+      "a2": 0,
+      "why": "Helicase breaks hydrogen bonds; polymerase joins adjacent nucleotides by condensation. Nucleotides pair with the template by hydrogen bonding.",
+      "hint": "Check what helicase breaks, how complementary bases pair, and what DNA polymerase joins."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Explain how Meselson and Stahl’s results support semi-conservative replication.",
+      "marks": [
+        "Bacteria were grown in ¹⁵N, so all their DNA was heavy",
+        "They were transferred to ¹⁴N and DNA was extracted and centrifuged after each generation",
+        "After one generation, all the DNA was hybrid (intermediate density)",
+        "This rules out conservative replication, which predicts one heavy and one light band",
+        "After two generations, half was hybrid and half was light",
+        "This is the pattern predicted by semi-conservative replication"
+      ]
+    },
+    {
+      "t": "pairs",
+      "tier": "H",
+      "q": "Match each term to its role in DNA replication.",
+      "pairs": [
+        [
+          "DNA helicase",
+          "Breaks the hydrogen bonds between the two strands"
+        ],
+        [
+          "DNA polymerase",
+          "Joins adjacent nucleotides, forming phosphodiester bonds"
+        ],
+        [
+          "Template strand",
+          "Strand that free nucleotides pair with"
+        ],
+        [
+          "Semi-conservative",
+          "Each new molecule has one original strand and one new strand"
+        ]
+      ],
+      "decoys": [
+        "Forms hydrogen bonds between complementary bases"
+      ],
+      "why": "Complementary bases form hydrogen bonds on their own. DNA polymerase catalyses condensation reactions that join nucleotides into a strand."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about DNA replication. Tap the word that is wrong.",
+      "text": "DNA polymerase joins adjacent nucleotides in the new strand by forming hydrogen bonds between them.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "hydrogen"
+        ]
+      ],
+      "why": "DNA polymerase forms phosphodiester bonds. Hydrogen bonds form between complementary bases without an enzyme."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "In a simplified model, a drug prevents DNA helicase opening any region of DNA before replication begins. What happens when replication would start?",
+      "opts": [
+        "It stops",
+        "It carries on more slowly",
+        "It carries on as normal"
+      ],
+      "setOk": true,
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "The strands do not separate, so no template bases are exposed",
+        "DNA polymerase can separate the two strands instead of helicase",
+        "Free nucleotides break the hydrogen bonds as they pair with bases",
+        "Only the joining of nucleotides needs an enzyme in replication"
+      ],
+      "a2": 0,
+      "why": "Helicase separates the strands by breaking hydrogen bonds. In this model, template bases are not exposed, so replication cannot start."
+    },
+    {
+      "t": "cloze",
+      "tier": "H",
+      "q": "Complete the sentences about DNA replication.",
+      "text": "DNA helicase breaks the {hydrogen} bonds between the two strands. Free nucleotides pair with the exposed bases. DNA polymerase then joins the nucleotides together with {phosphodiester} bonds.",
+      "extra": [
+        "peptide",
+        "glycosidic"
+      ],
+      "why": "Hydrogen bonds between complementary bases form without an enzyme. DNA polymerase catalyses the condensation reactions that join the nucleotides."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Describe how a molecule of DNA is replicated.",
+      "marks": [
+        "DNA helicase breaks the hydrogen bonds between complementary bases, so the two strands separate",
+        "Each strand acts as a template",
+        "Free DNA nucleotides pair with exposed bases by complementary base pairing",
+        "DNA polymerase joins adjacent nucleotides by condensation reactions, forming phosphodiester bonds",
+        "Each new molecule has one original strand and one new strand (semi-conservative)"
+      ],
+      "why": "Say what each enzyme does to which bond."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which statement describes DNA replication and spontaneous mutations?",
+      "opts": [
+        "Replication is usually accurate, but uncorrected errors can cause random mutations",
+        "Every replication event changes the DNA sequence",
+        "Mutations occur only when an organism needs them",
+        "DNA replication never makes errors"
+      ],
+      "a": 0,
+      "why": "Replication normally copies DNA accurately, but uncorrected errors can lead to random, spontaneous mutations.",
+      "hintPrompt": "Consider the difference between a usually accurate process and one that never makes an error."
+    }
+  ],
+  "photos": {},
+  "questionEvidence": [
+    {
+      "position": 1,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 2,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2023 Q7(b) credits helicase separating strands and DNA polymerase forming phosphodiester bonds in the new strand. The H420/03 June 2023 Q7(b) examiner report warns against confusing the two enzymes or describing the polymerase bond as hydrogen. OCR H420/03 June 2023 Q7(b) credits phosphodiester bond formation by DNA polymerase and separation of DNA strands by helicase; the examiner report warns against confusing the enzymes or omitting the bond."
+    },
+    {
+      "position": 3,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2023 Q7(b) credits helicase separating strands and DNA polymerase forming phosphodiester bonds in the new strand. The H420/03 June 2023 Q7(b) examiner report warns against confusing the two enzymes or describing the polymerase bond as hydrogen. OCR H420/03 June 2023 Q7(b) credits phosphodiester bond formation by DNA polymerase and separation of DNA strands by helicase; the examiner report warns against confusing the enzymes or omitting the bond."
+    },
+    {
+      "position": 4,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 5,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 6,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 7,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 8,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 9,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2023 Q7(b) credits helicase separating strands and DNA polymerase forming phosphodiester bonds in the new strand. The H420/03 June 2023 Q7(b) examiner report warns against confusing the two enzymes or describing the polymerase bond as hydrogen. OCR H420/03 June 2023 Q7(b) credits phosphodiester bond formation by DNA polymerase and separation of DNA strands by helicase; the examiner report warns against confusing the enzymes or omitting the bond."
+    },
+    {
+      "position": 10,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2023 Q7(b) credits helicase separating strands and DNA polymerase forming phosphodiester bonds in the new strand. The H420/03 June 2023 Q7(b) examiner report warns against confusing the two enzymes or describing the polymerase bond as hydrogen. OCR H420/03 June 2023 Q7(b) credits phosphodiester bond formation by DNA polymerase and separation of DNA strands by helicase; the examiner report warns against confusing the enzymes or omitting the bond."
+    },
+    {
+      "position": 11,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 12,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2023 Q7(b) credits helicase separating strands and DNA polymerase forming phosphodiester bonds in the new strand. The H420/03 June 2023 Q7(b) examiner report warns against confusing the two enzymes or describing the polymerase bond as hydrogen. OCR H420/03 June 2023 Q7(b) credits phosphodiester bond formation by DNA polymerase and separation of DNA strands by helicase; the examiner report warns against confusing the enzymes or omitting the bond."
+    },
+    {
+      "position": 13,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2023 Q7(b) credits helicase separating strands and DNA polymerase forming phosphodiester bonds in the new strand. The H420/03 June 2023 Q7(b) examiner report warns against confusing the two enzymes or describing the polymerase bond as hydrogen. OCR H420/03 June 2023 Q7(b) credits phosphodiester bond formation by DNA polymerase and separation of DNA strands by helicase; the examiner report warns against confusing the enzymes or omitting the bond."
+    },
+    {
+      "position": 14,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 15,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2023 Q7(b) credits helicase separating strands and DNA polymerase forming phosphodiester bonds in the new strand. The H420/03 June 2023 Q7(b) examiner report warns against confusing the two enzymes or describing the polymerase bond as hydrogen. OCR H420/03 June 2023 Q7(b) credits phosphodiester bond formation by DNA polymerase and separation of DNA strands by helicase; the examiner report warns against confusing the enzymes or omitting the bond."
+    },
+    {
+      "position": 16,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/03 June 2023 Q7(b) credits helicase separating strands and DNA polymerase forming phosphodiester bonds in the new strand. The H420/03 June 2023 Q7(b) examiner report warns against confusing the two enzymes or describing the polymerase bond as hydrogen. OCR H420/03 June 2023 Q7(b) credits phosphodiester bond formation by DNA polymerase and separation of DNA strands by helicase; the examiner report warns against confusing the enzymes or omitting the bond."
+    },
+    {
+      "position": 17,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    }
+  ]
+}

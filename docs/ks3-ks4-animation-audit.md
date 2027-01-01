@@ -80,9 +80,13 @@ Layout is stacked: the animation sits directly above the still diagram, and no s
 | `axon-resting-potential` (added 31 December 2026) | A-level "Neurones and the resting potential" (Key ideas, after the numbered explanation) | "Maintaining the resting potential" |
 | `membrane-sodium-potassium-pump` (added 30 December 2026) | A-level "Neurones and the resting potential" (Key ideas, second chunk) | "Maintaining the resting potential" |
 | `axon-voltage-gated-channels` (added 30 December 2026) | A-level "Action potentials" (Key ideas, first chunk) | "An action potential over time" |
-| `axon-action-potential-propagation` (added 31 December 2026) | A-level "Speed of conduction and the refractory period" (Key ideas, first chunk) | "Conduction along a myelinated axon" |
+| `axon-action-potential-propagation` (added 31 December 2026) | A-level "Action potentials" (Key ideas, first chunk, after `axon-voltage-gated-channels`) | "An action potential over time" |
 | `axon-conduction-side-by-side` (added 31 December 2026) | A-level "Speed of conduction and the refractory period" (Key ideas, after the numbered explanation) | "Conduction along a myelinated axon" |
 | `axon-myelin-insulation` (added 31 December 2026) | A-level "Speed of conduction and the refractory period" (Key ideas, after the numbered explanation) | "Conduction along a myelinated axon" |
+| `lipid-structures-in-water` (added 31 December 2026) | A-level "Triglycerides and phospholipids" (Key ideas, second chunk) | "Phospholipids in water" |
+| `lipid-digestion-micelle-formation` (added 31 December 2026) | A-level "Digestion" (Key ideas, second chunk) | "Lipid and protein digestion" |
+| `micelle-lipid-absorption` (added 31 December 2026) | A-level "Absorption in the ileum" (Key ideas, first chunk, after `membrane-cotransport-ileum`) | "Sodium–glucose co-transport" and "Micelles deliver lipid products" |
+| `lipid-absorption-lacteal` (added 31 December 2026) | A-level "Absorption in the ileum" (Key ideas, second chunk) | "Lipid absorption into a lacteal" |
 | `synapse-calcium-channels` (added 30 December 2026) | A-level "Synaptic transmission" ("Release acetylcholine") | "Calcium triggers transmitter release" |
 
 The oxygen diffusion diagram in Human Biology 1.1.4 has no animation.
