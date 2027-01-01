@@ -1677,7 +1677,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "warmup",
       "warmup": true,
-      "stem": "Which structure found in all living cells is missing from viruses as a group?",
+      "stem": "Which structure makes proteins in a bacterial cell and is absent from virus particles?",
       "options": [
         "Ribosomes",
         "Protein capsid",
