@@ -34,8 +34,8 @@
    "Blood collection tubes before use. The patient's details are written on the label, so that the result is matched to the right person."),
   thermal: own("thermal-camera-screen-neck", 1280, 931, "The screen of a thermal camera showing a person's chin, neck and upper chest in false colours, with a temperature scale from 18.4 to 33.5 degrees Celsius.",
    "A thermal camera shows the temperature of the skin, not the core. Here the skin of the neck and chest is at different temperatures, and all of it is cooler than 37 °C."),
-  medicine: own("dupilumab-two-pens-in-box", 990, 340, "An open box holding two white injection pens with green caps. Each pen is labelled dupilumab, for subcutaneous use.",
-   "B lymphocytes that become plasma cells make antibodies in your body. Antibodies can also be made in laboratory-grown cells and used as medicines. These two pens contain one, dupilumab, which is injected under the skin."),
+  medicine: own("dupilumab-two-syringes-in-box", 990, 340, "An open box holding two pre-filled syringes in white plastic cases with green caps. Each is labelled dupilumab, for subcutaneous use.",
+   "B lymphocytes that become plasma cells make antibodies in your body. Antibodies can also be made in laboratory-grown cells and used as medicines. These two pre-filled syringes, each with a needle inside its case, contain one, dupilumab, which is injected under the skin."),
  };
  place('f171/a3', 0, photos.medicine);
  place('f170/2.1.4.artificial', 0, photos.ecmo);
