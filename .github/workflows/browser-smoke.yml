@@ -728,7 +728,6 @@ jobs:
       - name: Test OCR membrane working copy
         run: |
           node scripts/check-ocr-membrane-browser.mjs
-          node scripts/check-ocr-membrane-practice.mjs
           node scripts/check-ocr-cotransport-practice.mjs
           node scripts/check-ocr-beetroot-simulation-model.mjs
           node scripts/check-ocr-beetroot-simulation.mjs

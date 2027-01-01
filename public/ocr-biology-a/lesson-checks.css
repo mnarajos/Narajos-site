@@ -37,3 +37,11 @@
 @media (prefers-color-scheme:dark){.ocr-model{background:#2c2540;color:#eee8fa}}
 .ocr-section figure{margin-left:0;margin-right:0}
 .ocr-table table{font-size:.95rem}
+
+.ocr-check-ask{display:block;font-weight:700;margin:0 0 .6rem}
+.ocr-check-number{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;min-width:0}
+.ocr-check-number input{box-sizing:border-box;width:9rem;max-width:100%;min-width:0;font:inherit;padding:.55rem .6rem;border:2px solid currentColor;border-radius:8px;background:transparent;color:inherit}
+.ocr-check>textarea{box-sizing:border-box;width:100%;font:inherit}
+.ocr-more{margin:1.5rem 0}
+.ocr-more>summary{font-weight:700;cursor:pointer;padding:.6rem 0}
+.ocr-more>.ocr-check{margin-top:1rem}

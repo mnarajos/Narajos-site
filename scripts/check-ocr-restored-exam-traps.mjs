@@ -8,7 +8,6 @@ const routes = {
   polysac:'polysaccharides', proteins:'proteins', tests:'tests', diffusion:'diffusion',
   lipids:'lipids', mitindex:'mitindex', 'model-cell-aqa':'model-cell',
 };
-const guided = new Set(['active','membranes','diffusion','mitindex']);
 const {server, base} = await servePublic();
 let browser;
 try {
@@ -19,11 +18,7 @@ try {
     for (const [source,route] of Object.entries(routes)) {
       const errors=[]; const onError=e=>errors.push(e.message); page.on('pageerror',onError);
       await page.goto(`${base}/ocr-biology-a/module2/${route}/`);
-      if (guided.has(route)) {
-        await page.getByRole('button',{name:'Start step by step'}).click();
-        await page.locator('.al-contents summary').click();
-        await page.locator('.al-contents').getByRole('button',{name:'Exam traps'}).click();
-      } else await page.locator('[data-exam-traps]').click();
+      await page.locator('[data-exam-traps]').click();
       const box=page.locator('.exam-traps'); await box.waitFor({state:'visible',timeout:90000});
       const questions=await page.evaluate(()=>window.OcrExamTraps[window.OcrExamTrapKey]);
       assert(questions.length > 0, `${source}: OCR practice is available`);
