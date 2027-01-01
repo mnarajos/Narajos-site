@@ -63,10 +63,10 @@ function create(ctx){
     return [{q:(half?"An isotope of":"An atom of")+" <b>"+v(esc(nm(e)))+"</b> has a mass number of "+v(A)+". How many <b class=\"pg-ask pg-"+k+"\">"+k+"</b> does it have?",show:z,tile:true,opts:four(ans,half?[z,N,A,A+1]:[z,A,N,A+z,z+1,z+2]),a:String(ans),
      clue:k==="protons"?"The number of protons is the atomic number.":k==="electrons"?"In an atom, the number of electrons equals the number of protons.":"Neutrons = mass number − atomic number.",
      ok:k==="neutrons"?A+" − "+z+" = "+N+" neutrons.":"Atomic number "+z+", so "+z+" "+k+"."}];}},
-  {name:"Metal, monatomic, or diatomic?",d:"What kind of element is it?",goal:[1,8,14],table:"dim",pool:METALS.concat(NOBLE,PAIRS),
-   how:"<b>Monatomic</b> elements exist as single atoms. <b>Diatomic</b> elements exist as molecules made of two atoms.",
+  {name:"Metal, diatomic, or monatomic?",d:"What kind of element is it?",goal:[1,10,18],top:27,table:"dim",pool:METALS.concat(NOBLE,PAIRS),
+   how:"<b>Diatomic</b> elements exist as molecules made of two atoms. <b>Monatomic</b> elements exist as single atoms.",
    make:function(z){var e=PTZ[z],k=METALS.indexOf(z)>=0?0:NOBLE.indexOf(z)>=0?1:2;
-    return [{q:"As an element, <b>"+v(esc(nm(e)))+"</b> is…",show:z,tile:true,opts:KINDS,setOk:true,a:KINDS[k],
+    return [{q:"As an element, <b>"+v(esc(nm(e)))+"</b> is…",show:z,tile:true,opts:["Metal","Diatomic","Monatomic"],setOk:true,a:KINDS[k],
      clue:["Metals are on the left and in the middle of the table.","Group 0 elements are monatomic: single atoms.","The diatomic elements are H, N, O, F, Cl, Br, and I."][k],
      ok:e[2]+(k===0?" is a metal.":k===1?" is monatomic: single atoms.":" is diatomic: "+e[1]+"<sub>2</sub>.")}];}}
  ];
