@@ -14,7 +14,7 @@ assert.deepEqual(learn,review.learnDraft,'Learn draft must match the reviewed te
 let topic,questions;const bank={window:{ALevelAddQuestions:(t,q)=>{topic=t;questions=q;}}};vm.runInNewContext(readFileSync(base+'revise/questions.js','utf8'),bank);
 assert.equal(topic,'a6');assert.deepEqual(plain(questions.heartrate),[...review.lesson.revise,...review.ocrAdditions]);
 const abnormal=JSON.parse(readFileSync('data/ocr-biology-a/module3/abnormal-ecg-draft.json','utf8'));
-assert.equal(abnormal.sections.length,4);assert.deepEqual(review.ocrAdditions.slice(-4),abnormal.questions);
+assert.equal(abnormal.sections.length,4);assert.deepEqual(review.ocrAdditions.slice(-4),abnormal.questions);for(const q of abnormal.questions.slice(0,2)){assert.match(q.q,/3 seconds.*60–100 beats per minute/);}
 let entries;const vocabulary={NarajosVocabularyEngine:{create(config){entries=config.entries;return {append(){}}}}};vm.runInNewContext(readFileSync(base+'vocabulary.js','utf8'),{window:vocabulary});
 assert.deepEqual(plain(entries.slice(-4)),abnormal.vocabulary);
 const photos={window:{}};vm.runInNewContext(readFileSync(base+'revise/photos.js','utf8'),photos);
