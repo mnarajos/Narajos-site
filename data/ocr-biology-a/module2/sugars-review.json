@@ -1,0 +1,687 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "course": "OCR Biology A H420",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "scope": "OCR H420 specification v4.1 2.1.2(d,e); OCR H420/01 June 2024 Q16(b).",
+  "concept": {
+    "id": "sugars",
+    "title": "Monosaccharides and disaccharides",
+    "spec": "OCR H420 2.1.2(d,e)",
+    "needs": [
+      "monopoly"
+    ],
+    "key": [
+      "A <b>monosaccharide</b> is a single sugar unit that can contribute to larger carbohydrates. Common examples are glucose, galactose, and fructose.",
+      "Two monosaccharides can join through condensation, creating a <b>glycosidic bond</b> and releasing water.",
+      "<b>Maltose</b> contains two α-glucose units; <b>sucrose</b> contains glucose and fructose; <b>lactose</b> contains glucose and galactose.",
+      "D-glucose can form two cyclic isomers, <b>α-glucose</b> and <b>β-glucose</b>. In the standard orientation, the OH group on carbon 1 is below the ring in α and above it in β.",
+      "A <b>hexose</b> monosaccharide contains six carbon atoms; glucose is a hexose. A <b>pentose</b> monosaccharide contains five carbon atoms; ribose is a pentose (C₅H₁₀O₅) found in RNA and ATP.",
+      "Ribose can be represented as an open chain of five carbon atoms, with the structure shown below. Ribose can also form a ring.",
+      "Hydrolysis uses water to break a glycosidic bond. For example, lactose is hydrolysed into glucose and galactose.",
+      "Glucose is soluble in water, so it can be transported in aqueous solutions such as blood plasma. Cells use glucose as a respiratory substrate to transfer energy for ATP synthesis. Dissolved glucose contributes to the water potential of a solution."
+    ],
+    "gate": "Starch and glycogen contain α-glucose; cellulose contains β-glucose.",
+    "st": 1,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "prerequisiteOnly": true,
+      "q": "From GCSE: which of these is a sugar?",
+      "opts": [
+        "Glucose",
+        "Starch",
+        "Protein",
+        "Fat"
+      ],
+      "a": 0,
+      "why": "Glucose is a simple sugar. At A-level, single sugars like glucose are called monosaccharides.",
+      "hintPrompt": "Recall the food molecule named in the word equation for respiration.",
+      "nomnem": true,
+      "fb": [
+        null,
+        "Starch is a polysaccharide, made from many sugar units.",
+        "Protein is made from amino acids.",
+        "Fat is a lipid."
+      ]
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each disaccharide to the monosaccharides it is made from.",
+      "pairs": [
+        [
+          "Maltose",
+          "Glucose + glucose"
+        ],
+        [
+          "Sucrose",
+          "Glucose + fructose"
+        ],
+        [
+          "Lactose",
+          "Glucose + galactose"
+        ]
+      ],
+      "why": "All three contain glucose. The second monosaccharide is glucose, fructose, or galactose.",
+      "hintPrompt": "Compare the pairs systematically: note what they share, then focus on the unit that changes. Recall each named disaccharide rather than matching only on a common component.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which bond forms when two monosaccharides join in a condensation reaction?",
+      "wordHelp": {
+        "incidental": [
+          "monosaccharide"
+        ],
+        "targets": [
+          "glycosidic-bond"
+        ]
+      },
+      "opts": [
+        "Glycosidic bond",
+        "Peptide bond",
+        "Ester bond",
+        "Phosphodiester bond"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Peptide bonds join amino acids.",
+        "Ester bonds join glycerol to fatty acids.",
+        "Phosphodiester bonds join nucleotides."
+      ],
+      "why": "A glycosidic bond joins the sugar units; it forms by condensation, with water released.",
+      "hintPrompt": "Classify the units being joined. Recall which type of link is associated with that class, rather than assuming every condensation reaction forms the same bond.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Look at the diagram. Which molecule is α-glucose?",
+      "opts": [
+        "Molecule X",
+        "Molecule Y",
+        "Both are α-glucose",
+        "Neither molecule is α-glucose"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "OH on carbon 1 is below the ring",
+        "The OH group on carbon 1 is above the ring",
+        "It has an extra OH group on carbon 1",
+        "α-glucose and β-glucose have the same structure"
+      ],
+      "a2": 0,
+      "why": "In the standard orientation shown, the OH on carbon 1 is below the ring in α-glucose and above it in β-glucose.",
+      "fig": "glucoseAB",
+      "fixed": true,
+      "hintPrompt": "Compare the same numbered carbon in the two ring drawings. Look for a change in the position of an attached group rather than a change in the number of atoms.",
+      "nomnem": true
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about sucrose.",
+      "text": "Sucrose is a/an {disaccharide} formed from glucose and {fructose}. The two monosaccharides are joined by a/an {glycosidic} bond, formed in a/an {condensation} reaction.",
+      "extra": [
+        "peptide",
+        "galactose"
+      ],
+      "why": "Sucrose = glucose + fructose, joined by a glycosidic bond made by condensation.",
+      "hintPrompt": "Separate the sugar's classification, the identity of its building units, the link between them and the joining reaction. Use the job of each gap to select a term.",
+      "nomnem": true
+    },
+    {
+      "t": "build",
+      "tier": "F",
+      "q": "Build the word equation for the formation of maltose.",
+      "tiles": [
+        "glucose",
+        "+",
+        "glucose",
+        "→",
+        "maltose",
+        "+",
+        "water"
+      ],
+      "extra": [
+        "fructose",
+        "galactose"
+      ],
+      "chem": true,
+      "why": "Two α-glucose molecules form maltose and water in a condensation reaction; an α-1,4 glycosidic bond forms.",
+      "hintPrompt": "Place the starting molecules and the product on opposite sides of the arrow. Then decide which side water belongs on when a new bond forms.",
+      "nomnem": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this about lactose.",
+      "text": "Lactose is a disaccharide formed by a condensation reaction between glucose and fructose.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "fructose"
+        ]
+      ],
+      "why": "Lactose is formed from glucose and galactose. Glucose and fructose form sucrose.",
+      "hintPrompt": "Check the two building units for the sugar that is actually named. Do not assume that all disaccharides contain the same pair.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Glucose has the formula C_6H_12O_6. What is the formula of maltose?",
+      "opts": [
+        "C_12H_22O_11",
+        "C_12H_24O_12",
+        "C_12H_20O_10",
+        "C_6H_10O_5"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "This is just two glucose formulae added together – one water has not been removed.",
+        "Two waters have been removed, but only one glycosidic bond forms.",
+        "This corresponds to an internal glucose residue in a polysaccharide chain."
+      ],
+      "why": "2 × C₆H₁₂O₆ = C₁₂H₂₄O₁₂. Condensation removes H₂O, giving C₁₂H₂₂O₁₁.",
+      "hintPrompt": "Combine the atom totals for the two starting molecules. Then account for the small molecule released when the new bond forms.",
+      "nomnem": true
+    },
+    {
+      "t": "build",
+      "tier": "H",
+      "q": "Build the word equation for the hydrolysis of lactose.",
+      "wordHelp": {
+        "targets": [
+          "hydrolysis",
+          "lactose"
+        ]
+      },
+      "tiles": [
+        "lactose",
+        "+",
+        "water",
+        "→",
+        "glucose",
+        "+",
+        "galactose"
+      ],
+      "extra": [
+        "fructose",
+        "maltose"
+      ],
+      "chem": true,
+      "why": "lactose + water → glucose + galactose. Hydrolysis uses a water molecule to break the glycosidic bond.",
+      "hintPrompt": "Start from the larger sugar and work out its smaller products. Decide where water belongs when the link between them is broken.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Glucose and galactose have different structures but both have the formula C_6H_12O_6. What does this show?",
+      "opts": [
+        "They are isomers: same molecular formula, different structure",
+        "They are the same molecule, given different names in different organisms",
+        "They are both polymers of smaller sugars",
+        "They must form the same disaccharides"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "They have different structures, so they are different molecules.",
+        "They are monosaccharides, the monomers of carbohydrates, not polymers.",
+        "Different structures give different disaccharides, such as lactose and maltose."
+      ],
+      "why": "Isomers have the same molecular formula but a different arrangement of atoms. α- and β-glucose are also isomers.",
+      "hintPrompt": "Compare the atom counts first. Could matching counts guarantee that every bond is arranged in the same way?",
+      "nomnem": true
+    },
+    {
+      "t": "pairs",
+      "tier": "H",
+      "q": "Match each term to its meaning.",
+      "pairs": [
+        [
+          "Isomers",
+          "Same molecular formula, different structure"
+        ],
+        [
+          "Hexose",
+          "Monosaccharide with six carbon atoms"
+        ],
+        [
+          "Pentose",
+          "Monosaccharide with five carbon atoms"
+        ],
+        [
+          "Glycosidic bond",
+          "Forms between two monosaccharides in a condensation reaction"
+        ],
+        [
+          "Non-reducing disaccharide such as sucrose",
+          "Gives a negative Benedict’s test before hydrolysis"
+        ]
+      ],
+      "decoys": [
+        "Same structure, different molecular formula"
+      ],
+      "why": "α-glucose and β-glucose are isomers. Sucrose is non-reducing: after hydrolysis and neutralisation, its monosaccharides give a positive Benedict’s test.",
+      "hintPrompt": "Separate terms about atom count, structural arrangement, bond formation and test behaviour. Use the part of each definition that distinguishes it from the others.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Trehalose is a disaccharide found in insects. It is made of two glucose molecules, but it is a non-reducing sugar. A solution of trehalose is heated with Benedict’s reagent. What is seen?",
+      "opts": [
+        "The solution stays blue",
+        "A brick-red precipitate forms",
+        "The solution turns purple",
+        "The solution turns blue-black"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Trehalose must be hydrolysed into reducing sugars before these give a positive test",
+        "Any sugar that contains glucose gives a positive Benedict’s test",
+        "Disaccharides are too large to react with Benedict’s reagent",
+        "Benedict’s reagent only detects fructose and galactose"
+      ],
+      "a2": 0,
+      "why": "Use the information given: trehalose is non-reducing, so Benedict’s stays blue – even though it is made of glucose. Maltose is also two glucoses, yet it is a reducing sugar, so ‘contains glucose’ is not the rule.",
+      "hintPrompt": "Focus on what Benedict's detects, not simply which monomers a sugar contains. Use the stated test property before predicting the observation.",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Describe how two α-glucose molecules are joined to form maltose.",
+      "marks": [
+        "A condensation reaction releases a molecule of water",
+        "An α-1,4 glycosidic bond forms between carbon 1 and carbon 4"
+      ],
+      "why": "Name the condensation reaction and the α-1,4 glycosidic bond. Maltase catalyses the breakdown of maltose."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Ribose is a pentose monosaccharide. How many carbon atoms does a ribose molecule contain?",
+      "opts": [
+        "Five",
+        "Six",
+        "Four",
+        "Three"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Six carbons makes a monosaccharide a hexose; glucose is an example.",
+        "A pentose contains five carbon atoms.",
+        "A pentose contains five carbon atoms."
+      ],
+      "why": "A pentose contains five carbon atoms. Ribose is a pentose; glucose is a six-carbon hexose.",
+      "hintPrompt": "The prefix penta- means five.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "The open-chain formula for ribose is CHO–CH(OH)–CH(OH)–CH(OH)–CH₂OH. What is its molecular formula?",
+      "opts": [
+        "C₅H₁₀O₅",
+        "C₆H₁₂O₆",
+        "C₅H₁₀O₄",
+        "C₁₂H₂₂O₁₁"
+      ],
+      "a": 0,
+      "why": "Counting the atoms in the open-chain structure gives five carbons, ten hydrogens and five oxygens: C₅H₁₀O₅.",
+      "hintPrompt": "Count the atoms of each element, including the H in each OH group."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "How does a property of glucose help its role in an organism?",
+      "opts": [
+        "It is soluble in water, so it can be transported dissolved in blood plasma",
+        "It is insoluble, so it is transported as an insoluble particle in plasma",
+        "It is a protein that carries oxygen",
+        "It cannot be used as a respiratory substrate"
+      ],
+      "a": 0,
+      "why": "Glucose dissolves in water, allowing transport in aqueous solutions. It is also a respiratory substrate.",
+      "hintPrompt": "Consider the medium in which glucose is transported."
+    }
+  ],
+  "photos": {},
+  "challenge": {
+    "teaching": "<p>Monosaccharides include glucose, galactose and fructose. Two monosaccharides join by condensation, forming a glycosidic bond and releasing water. Maltose = glucose + glucose; sucrose = glucose + fructose; lactose = glucose + galactose. In the standard orientation, α-glucose and β-glucose differ in the position of the OH on carbon 1: below the ring in α, above it in β.</p>",
+    "tasks": {
+      "su-lactose": {
+        "route": "challenge",
+        "title": "Milk sugar",
+        "intro": "<p>Lactose is the sugar in milk.</p>",
+        "prompt": "Which two monosaccharides make lactose?",
+        "kind": "choice",
+        "choices": [
+          [
+            "gal",
+            "Glucose and galactose"
+          ],
+          [
+            "fru",
+            "Glucose and fructose"
+          ],
+          [
+            "glu",
+            "Glucose and glucose"
+          ],
+          [
+            "frugal",
+            "Fructose and galactose"
+          ]
+        ],
+        "answer": "gal",
+        "hints": [
+          "Maltose contains two glucose units; sucrose contains glucose and fructose units."
+        ],
+        "correct": "Lactose contains glucose and galactose units.",
+        "retry": "Sucrose contains fructose; maltose contains two glucose.",
+        "model": "Glucose and galactose.",
+        "next": "su-isomer"
+      },
+      "su-isomer": {
+        "route": "challenge",
+        "title": "α or β?",
+        "intro": "<figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:18rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 260 240\" role=\"img\" aria-labelledby=\"su-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"su-fig-t\">Ring structure of a glucose molecule. Carbon 1 is on the right of the ring, next to the oxygen. On carbon 1, the OH group is drawn above the ring and the H below it.</title><path d=\"M99 80L161 80M176 87L199 113M200 128L175 172M161 180L99 180M85 172L60 128M61 113L84 87\" stroke=\"#555\" stroke-width=\"2\" fill=\"none\"/><text x=\"90\" y=\"85\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">C</text><text x=\"170\" y=\"85\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">O</text><text x=\"205\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">C</text><text x=\"170\" y=\"185\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">C</text><text x=\"90\" y=\"185\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">C</text><text x=\"55\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">C</text><path d=\"M205 109V89M205 127V147\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"205\" y=\"85\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">OH</text><text x=\"205\" y=\"163\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">H</text><path d=\"M170 169V157M170 187V207\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"170\" y=\"153\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">H</text><text x=\"170\" y=\"223\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">OH</text><path d=\"M90 169V157M90 187V207\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"90\" y=\"153\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">OH</text><text x=\"90\" y=\"223\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">H</text><path d=\"M55 109V89M55 127V147\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"55\" y=\"85\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">H</text><text x=\"55\" y=\"163\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">OH</text><path d=\"M90 69V50M90 87V104\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"90\" y=\"45\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">CH₂OH</text><text x=\"90\" y=\"118\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">H</text><text x=\"218\" y=\"136\" font-size=\"14\" text-anchor=\"start\" fill=\"#000\">1</text></svg></div></figure><p>The diagram shows one isomer of glucose.</p>",
+        "prompt": "Which isomer is shown?",
+        "kind": "choice",
+        "choices": [
+          [
+            "beta",
+            "β-glucose"
+          ],
+          [
+            "alpha",
+            "α-glucose"
+          ],
+          [
+            "fru",
+            "Fructose"
+          ],
+          [
+            "gal",
+            "Galactose"
+          ]
+        ],
+        "answer": "beta",
+        "hints": [
+          "Look at carbon 1. In this orientation, α-glucose has the OH on carbon 1 below the ring."
+        ],
+        "correct": "In this orientation, the OH on carbon 1 is above the ring, so this is β-glucose.",
+        "retry": "In this orientation, α has the OH below the ring.",
+        "model": "β-glucose.",
+        "next": "su-bond"
+      },
+      "su-bond": {
+        "route": "challenge",
+        "title": "Making sucrose",
+        "intro": "<p>Sucrose contains glucose and fructose units.</p>",
+        "prompt": "Which type of reaction joins the monosaccharides, and which bond forms?",
+        "kind": "choice",
+        "choices": [
+          [
+            "cond",
+            "Condensation; a glycosidic bond"
+          ],
+          [
+            "hyd",
+            "Hydrolysis; a glycosidic bond"
+          ],
+          [
+            "pep",
+            "Condensation; a peptide bond"
+          ],
+          [
+            "est",
+            "Condensation; an ester bond"
+          ]
+        ],
+        "answer": "cond",
+        "hints": [
+          "Two monosaccharides join, releasing water."
+        ],
+        "correct": "Condensation joins the monosaccharides with a glycosidic bond, releasing water.",
+        "retry": "Peptide bonds join amino acids; ester bonds form in lipids.",
+        "model": "Condensation; glycosidic bond.",
+        "next": "su-formula"
+      },
+      "su-formula": {
+        "route": "challenge",
+        "title": "Formula of a disaccharide",
+        "intro": "<p>Glucose and fructose both have the formula C₆H₁₂O₆.</p>",
+        "prompt": "How many hydrogen atoms does one molecule of sucrose contain?",
+        "kind": "number",
+        "answer": 22,
+        "tolerance": 0,
+        "unitLabel": "atoms",
+        "hints": [
+          "Add the two monosaccharides, then remove H₂O."
+        ],
+        "correct": "2 × 12 = 24 hydrogen atoms; condensation releases H₂O, removing 2. Sucrose is C₁₂H₂₂O₁₁.",
+        "retry": "Water (H₂O) is released when the glycosidic bond forms.",
+        "model": "22 (C₁₂H₂₂O₁₁).",
+        "next": "su-lactase"
+      },
+      "su-lactase": {
+        "route": "challenge",
+        "title": "Lactose-free milk",
+        "intro": "<p>Lactose-free milk is made by adding the enzyme lactase, which hydrolyses lactose.</p>",
+        "prompt": "Explain why lactose-free milk tastes sweeter than ordinary milk, even though no sugar is added. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "Which monosaccharides form, and how sweet is glucose compared with lactose?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Lactase hydrolyses lactose into glucose and galactose.</li><li>Glucose tastes sweeter than lactose.</li></ul>",
+        "model": "Lactase hydrolyses each lactose molecule into glucose and galactose. Glucose tastes sweeter than lactose, so the milk can taste sweeter without any sugar being added.",
+        "next": "su-percent"
+      },
+      "su-percent": {
+        "route": "challenge",
+        "title": "How much was hydrolysed?",
+        "intro": "<p>A carton of ordinary milk contains 4.8 g of lactose per 100 cm³. After treatment with lactase, it contains 0.1 g per 100 cm³.</p>",
+        "prompt": "Calculate the percentage of lactose hydrolysed. Give your answer to one decimal place.",
+        "kind": "number",
+        "answer": 97.9,
+        "tolerance": 0.05,
+        "unitLabel": "%",
+        "hints": [
+          "⟦4.8 − 0.1|4.8⟧ × 100."
+        ],
+        "correct": "⟦4.8 − 0.1|4.8⟧ × 100% = 97.9%.",
+        "retry": "Divide the decrease by the starting value.",
+        "model": "97.9%.",
+        "next": "su-evaluate"
+      },
+      "su-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the label",
+        "intro": "<p>A lactose-free milk carton says: “Suitable for people with lactose intolerance. 0.1 g lactose per 100 cm³.” Before treatment, the milk contained 4.8 g lactose per 100 cm³. People with lactose intolerance produce little lactase.</p>",
+        "prompt": "A student says: “This milk contains no lactose, so it is completely safe for everyone with lactose intolerance.” Evaluate this statement. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Is 0.1 g the same as none?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>The milk still contains some lactose (0.1 g per 100 cm³), so “no lactose” is wrong.</li><li>Compared with the starting amount, about 98% has been hydrolysed; the lower lactose content may help some people.</li><li>People differ in how much lactase they make / how much milk they drink, so some may still have symptoms.</li></ul><p>Any three.</p>",
+        "model": "The milk still contains 0.1 g lactose per 100 cm³. Compared with the starting amount, about 98% has been hydrolysed. People differ in how much lactose they tolerate and how much they drink, so the figures cannot guarantee no symptoms for everyone.",
+        "next": null
+      }
+    },
+    "ids": [
+      "su-lactose",
+      "su-isomer",
+      "su-bond",
+      "su-formula",
+      "su-lactase",
+      "su-percent",
+      "su-evaluate"
+    ],
+    "previousTask": {
+      "su-isomer": "su-lactose",
+      "su-bond": "su-isomer",
+      "su-formula": "su-bond",
+      "su-lactase": "su-formula",
+      "su-percent": "su-lactase",
+      "su-evaluate": "su-percent"
+    }
+  },
+  "takeHome": [
+    "Monosaccharides join by condensation to form disaccharides with glycosidic bonds.",
+    "Maltose contains two α-glucose units; sucrose contains glucose and fructose; lactose contains glucose and galactose.",
+    "α- and β-glucose differ in the position of the OH group on carbon 1.",
+    "Hydrolysis uses water to break glycosidic bonds."
+  ],
+  "sourceExamNotes": [],
+  "sourceExamTraps": [],
+  "remaining": [
+    "Wider scientific and owner review of the copied lesson, Challenge and linked material remains open."
+  ],
+  "changes": [
+    "Started from the complete AQA source copy; OCR adaptations and review remain incomplete.",
+    "Specified α-glucose and the α-1,4 bond for maltose in the teaching and original short-answer practice, following OCR H420/01 June 2024 Q16(b).",
+    "Clarified that glucose and galactose differ in structure before asking pupils to identify them as isomers, and that hydrolysed sucrose is neutralised before retesting with Benedict’s reagent.",
+    "Added α-glucose and α-1,4 linkage to feedback on maltose formation, following the OCR June 2024 mark scheme.",
+    "Added an initial OCR pentose/hexose comparison; a checked ribose structure and practice still need adding.",
+    "Added one original practice question on the OCR pentose requirement; its structure still needs teaching and assessment.",
+    "Added plausible fourth choices to two copied multiple-choice stages while retaining all original choices and answers.",
+    "Added an original accessible open-chain D-ribose structure and a molecular-formula question for OCR 2.1.2(d).",
+    "Clarified diagram orientation, polysaccharide residue and non-reducing disaccharide test feedback."
+  ],
+  "questionEvidence": [
+    {
+      "position": 1,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/01 June 2024 Q16(a) identifies glucose as a monomer."
+    },
+    {
+      "position": 2,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "position": 3,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/01 June 2024 Q16(a–b) credits glycosidic bonds in sucrose and the α-1,4 glycosidic link shown."
+    },
+    {
+      "position": 4,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "position": 5,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/01 June 2024 Q16(a) credits sucrose as containing a glycosidic bond."
+    },
+    {
+      "position": 6,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/01 June 2024 Q16(b) credits the α-1,4 glycosidic link shown; H420/03 October 2021 Q5(a) credits condensation in amylose formation."
+    },
+    {
+      "position": 7,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "position": 8,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "position": 9,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "position": 10,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "position": 11,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/03 October 2021 Q4(a) and its examiner report distinguish a reducing-sugar test from a test after acid hydrolysis."
+    },
+    {
+      "position": 12,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/03 October 2021 Q4(a) and its examiner report distinguish a reducing-sugar test from a test after acid hydrolysis."
+    },
+    {
+      "position": 13,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/01 June 2024 Q16(b) credits the α-1,4 glycosidic link shown."
+    },
+    {
+      "position": 14,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "position": 15,
+      "status": "scope-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "position": 16,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Original practice for OCR H420 v4.1 2.1.2(g): relate glucose properties to its functions. OCR H420/01 June 2022 Q17 credits glucose dissolved in blood as an example of water acting as a transport medium."
+    }
+  ],
+  "challengeEvidence": [
+    {
+      "sourceId": "su-lactose",
+      "status": "source-copy-review-in-progress",
+      "evidence": "Original source task retained; scientific review and OCR scope check remain open."
+    },
+    {
+      "sourceId": "su-isomer",
+      "status": "source-copy-review-in-progress",
+      "evidence": "Original source task retained; scientific review and OCR scope check remain open."
+    },
+    {
+      "sourceId": "su-bond",
+      "status": "source-copy-review-in-progress",
+      "evidence": "Original source task retained; scientific review and OCR scope check remain open."
+    },
+    {
+      "sourceId": "su-formula",
+      "status": "source-copy-review-in-progress",
+      "evidence": "Original source task retained; scientific review and OCR scope check remain open."
+    },
+    {
+      "sourceId": "su-lactase",
+      "status": "source-copy-review-in-progress",
+      "evidence": "Original source task retained; scientific review and OCR scope check remain open."
+    },
+    {
+      "sourceId": "su-percent",
+      "status": "source-copy-review-in-progress",
+      "evidence": "Original source task retained; scientific review and OCR scope check remain open."
+    },
+    {
+      "sourceId": "su-evaluate",
+      "status": "source-copy-review-in-progress",
+      "evidence": "Original source task retained; scientific review and OCR scope check remain open."
+    }
+  ]
+}

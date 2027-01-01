@@ -4,11 +4,12 @@
    Step-by-step lessons show it once the learner reaches the questions, or opens it from Contents. */
 (function () {
   "use strict";
-  var gcse = window.GcseExamTraps, human = window.HumanExamTraps, B = human ? "button" : "btn", S = human ? " secondary" : "", data = gcse || human || (window.ALevelExamTraps = window.ALevelExamTraps || {}), state = {}, wanted = null;
+  var gcse = window.GcseExamTraps, human = window.HumanExamTraps, ocr = window.OcrExamTraps, B = human ? "button" : "btn", S = human ? " secondary" : "", data = gcse || human || ocr || (window.ALevelExamTraps = window.ALevelExamTraps || {}), state = {}, wanted = null;
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function key() {
     if (gcse) { var q = new URLSearchParams(location.search), t = q.get("topic"); return Object.prototype.hasOwnProperty.call(data, t) && /^(learn)?$/.test(q.get("route") || "") && q.get("returnToQuestion") !== "1" ? t : null; }
     if (human) { var u = /^#catchup\/(f17\d\/[a-z0-9.]+)$/.exec(location.hash || ""); return u && Object.prototype.hasOwnProperty.call(data, u[1]) ? u[1] : null; }
+    if (ocr) return Object.prototype.hasOwnProperty.call(data, window.OcrExamTrapKey) ? window.OcrExamTrapKey : null;
     var m = /^#catchup-([a-z0-9]+-[a-z0-9]+)/.exec(location.hash || ""); return m && data[m[1]] ? m[1] : null; }
   function shuffled(q) {
     var o = q.opts.map(function (_, i) { return i; });
@@ -44,6 +45,7 @@
   }
   function ready(k) {
     var journey = document.querySelector("main .al-catchup-journey");
+    if (ocr) return wanted === k || !!document.querySelector('main .al-practice');
     return !journey || wanted === k || !!journey.querySelector(".al-practice") || !!journey.querySelector(".al-scroll-finish:not([hidden])");
   }
   function placeGcse() {

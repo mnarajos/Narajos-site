@@ -8,6 +8,13 @@
     ["p2", "Paper 2", "2027-06-14"],
     ["p3", "Paper 3", "2027-06-18"],
   ];
+  // OCR Biology A H420, June 2027 final timetable. The dates match AQA's, but each board's list is kept apart.
+  // https://www.ocr.org.uk/Images/758622-june-2027-final-exam-timetable-as-a-level-core-maths-and-fsmq.pdf
+  const ocrBiologyA = [
+    ["p1", "Paper 1", "2027-06-07"],
+    ["p2", "Paper 2", "2027-06-14"],
+    ["p3", "Paper 3", "2027-06-18"],
+  ];
   // AQA Combined Science: Trilogy 8464, May/June 2027 (v1.3). Both tiers share dates.
   // https://www.aqa.org.uk/files/449f89fe-eb10-43c4-9f7f-d94906b16007/7e84a1d0831354cf3946b90ad0ce80bc06741ef0.pdf
   const gcse = [
@@ -140,7 +147,7 @@
       if (activeDate?.group === this) closeDate();
 
       const { course, paper, subject } = this.dataset;
-      const exams = course === "alevel" ? alevel : course === "gcse" ? gcse
+      const exams = course === "alevel" ? alevel : course === "ocr-biology-a" ? ocrBiologyA : course === "gcse" ? gcse
         : humanSeries.find(series => series.some(([, , date]) => date >= today)) ?? [];
       const next = exams.filter(([id, , date]) => date >= today
         && (!paper || paper === id) && (!subject || id.startsWith(subject)));

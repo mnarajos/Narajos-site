@@ -1,0 +1,62 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "files": {
+    "public/alevel/questions/a4.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/diversity-support/alevel/questions/a4.js",
+      "sha256": "21d136aa9ba113f1db8243dbb8b72c6e11b71a42d0f31d56eb98a9acfec82e3f"
+    },
+    "public/alevel/questions/a8.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/diversity-support/alevel/questions/a8.js",
+      "sha256": "380f8c30208f20f214e9841ff9d199a8950defa3f4712d18f75e7154ca2e38aa"
+    },
+    "public/alevel/lesson-challenges/engine.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/diversity-support/alevel/lesson-challenges/engine.js",
+      "sha256": "e5b09577c058662e9dba767f78ac2e740468dd58b58a286651cd72e67b9eaafc"
+    },
+    "public/alevel/lesson-challenges/topic4.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/diversity-support/alevel/lesson-challenges/topic4.js",
+      "sha256": "9951193ad4e14212feffcc70b25b4fb405529f82a57b78aa8114e69679f340bf"
+    },
+    "public/alevel/lesson-challenges/topic8.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/diversity-support/alevel/lesson-challenges/topic8.js",
+      "sha256": "fdae6777e781658e74dff98c2f4335562bb1627d8a4cded2173314dbef764e09"
+    },
+    "public/alevel/catchup-genetics-figures.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/diversity-support/alevel/catchup-genetics-figures.js",
+      "sha256": "4b4b1bd1122a89bcfd9a5a622af0424cf438b5870cf6035a315e8f91afb4d55e"
+    },
+    "public/alevel/catchup-gene-techniques.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/diversity-support/alevel/catchup-gene-techniques.js",
+      "sha256": "fe65e1ca78a45b0bd5655858a10353e02b9bbf4f2ecbbfffd6bd544c7d0a273b"
+    },
+    "public/alevel/vocabulary-topics-1-4.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/diversity-support/alevel/vocabulary-topics-1-4.js",
+      "sha256": "b8d9d939628451013238c6cc3a2b6dc6cb98a73bcee04c5c4edd24d78af5ee1f"
+    },
+    "public/alevel/vocabulary-topics-5-8.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/diversity-support/alevel/vocabulary-topics-5-8.js",
+      "sha256": "b63896ae5ec6954ffbe9a00fbc9e49a05be38db01e640179d14268804dcfce4b"
+    },
+    "public/alevel/stem-cell-evidence/challenge.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/diversity-support/alevel/stem-cell-evidence/challenge.js",
+      "sha256": "f65104ed1cad2b9bcd0feeb3b305eb3553cd923a19abf3bb64157d49c2b3329c"
+    },
+    "public/alevel/independent-practice/stem-cell-evidence/index.html": {
+      "copy": "data/ocr-biology-a/module2/source-code/diversity-support/alevel/independent-practice/stem-cell-evidence/index.html",
+      "sha256": "9e4360f0455aeef29ee63aa79a0932a3b9861c324ef3ee034e7cd7c99459f81d"
+    },
+    "public/alevel/independent-practice/stem-cell-evidence/marking.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/diversity-support/alevel/independent-practice/stem-cell-evidence/marking.js",
+      "sha256": "6e53161b781bcc630ed635521bd51862ae373ac6ef8d4edd01f1a1d996e2cdca"
+    },
+    "public/assets/independent-practice.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/diversity-support/assets/independent-practice.js",
+      "sha256": "b5461b100a01741e00d2a44337db08d2982c1cb317e6c18855b0a4d31c6f9d6a"
+    },
+    "public/assets/independent-practice.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/diversity-support/assets/independent-practice.css",
+      "sha256": "207e8ea5f6ed8215e607fd9f7ea0194ba07088b4effe6f055be0bdaf051e59a9"
+    }
+  }
+}
