@@ -13,7 +13,7 @@ const copy = structuredClone(review.lessons);
 for (let n = 0; n < copy.length; n++) for (let i = 0; i < copy[n].examTraps.length; i++) {
   if ('from' in originals[n].examTraps[i]) copy[n].examTraps[i].from = originals[n].examTraps[i].from;
 }
-for (const [i, fields] of [[16, ['q', 'why']], [17, ['why']]]) {
+for (const [i, fields] of [[16, ['q', 'why']], [17, ['q', 'why']], [18, ['q', 'opts2', 'why']], [22, ['q', 'opts2', 'why']]]) {
   for (const field of fields) copy[1].revise[i][field] = originals[1].revise[i][field];
 }
 assert.deepEqual(copy, originals, 'The complete copied source must be retained except for recorded edits.');

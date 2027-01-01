@@ -5,8 +5,8 @@
   "reviewNotes": [
     "The two complete AQA lessons and the separately attached extra practice are retained; original snapshots remain unchanged.",
     "Bohr question 17 no longer attributes the pH decrease directly to lactate; it states that pH falls and asks for the effect.",
-    "Bohr question 18 and exam-trap provenance no longer display past-paper references.",
-    "Bohr questions 19 and 23 assume that a lower-affinity curve remains almost saturated at lung oxygen partial pressure. This must be made conditional on a supplied curve or data; a lower affinity alone does not determine how large the change is.",
+    "Bohr question 18 states that oxygen-carrying capacity is unchanged, and paper references have been removed.",
+    "Bohr questions 19 and 23 now give hypothetical model saturations, rather than assuming that any lower-affinity haemoglobin stays almost saturated in the lungs.",
     "The transport of carbon dioxide, including carbonic anhydrase and the chloride shift, requires separately evidenced teaching and questions.",
     "Graphs, challenge activities, figures, independent practice, word help and flashcards are retained but not yet fully reviewed or adapted for OCR."
   ],
@@ -1083,7 +1083,7 @@
           "t": "mcq",
           "alt": "a3-bohr-b1",
           "tier": "H",
-          "q": "A drug lowers haemoglobin’s affinity for oxygen. How does the dissociation curve change?",
+          "q": "A drug lowers haemoglobin’s affinity for oxygen without changing how many oxygen molecules it can carry. How does the dissociation curve change?",
           "opts": [
             "It shifts right, but still reaches about the same maximum saturation",
             "It shifts right, and its maximum saturation becomes much lower",
@@ -1102,7 +1102,7 @@
         {
           "t": "two",
           "tier": "H",
-          "q": "Compare haemoglobin with a lower affinity for oxygen with normal haemoglobin, at the high partial pressure of oxygen in the lungs. How does its percentage saturation compare?",
+          "q": "In a model, normal haemoglobin is 98% saturated at the oxygen partial pressure in the lungs. A lower-affinity haemoglobin is 96% saturated at the same partial pressure. How do the saturations compare?",
           "opts": [
             "About the same",
             "Much lower",
@@ -1111,13 +1111,13 @@
           "a": 0,
           "q2": "Which is the best reason?",
           "opts2": [
-            "Both curves level off near full saturation at high partial pressures",
+            "Both are near full saturation at this oxygen partial pressure",
             "A lower affinity means a much lower maximum saturation, so less oxygen loads",
             "A lower affinity means oxygen binds more readily to the haemoglobin",
             "Lungs have a low partial pressure, so neither loads much oxygen"
           ],
           "a2": 0,
-          "why": "The difference shows at low partial pressures, in respiring tissues, where the lower-affinity haemoglobin unloads more oxygen."
+          "why": "In this model the saturations differ by two percentage points at the oxygen partial pressure in the lungs."
         },
         {
           "t": "sort",
@@ -1193,7 +1193,7 @@
         {
           "t": "two",
           "tier": "H",
-          "q": "A mutation gives a person haemoglobin with a lower affinity for oxygen. What is the saturation of this haemoglobin with oxygen in the lungs, where the partial pressure of oxygen is high?",
+          "q": "A model gives 97% saturation for a lower-affinity haemoglobin at the oxygen partial pressure in the lungs. What is its saturation in this model?",
           "opts": [
             "Still close to 100%",
             "About 50%",
@@ -1202,13 +1202,13 @@
           "a": 0,
           "q2": "Which is the best reason?",
           "opts2": [
-            "The curve is shifted to the right, but it still levels off near 100%",
+            "The model gives 97% saturation at that oxygen partial pressure",
             "A lower affinity means that the haemoglobin can never be fully loaded",
             "A lower affinity means the haemoglobin releases its oxygen in the lungs",
             "The curve is shifted to the left, so less oxygen is loaded"
           ],
           "a2": 0,
-          "why": "A lower affinity shifts the curve right: less saturated at low partial pressures, so more unloading in tissues. A lower affinity does not lower the maximum saturation.",
+          "why": "In this model, 97% is close to full saturation. A change in affinity alone does not tell you the exact saturation at a given oxygen partial pressure.",
           "fixed": true
         },
         {
