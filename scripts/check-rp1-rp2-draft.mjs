@@ -17,7 +17,7 @@ try {
    if(name==='enzyme-rate'){
     await page.locator('#task-c2 input[value="1"]').check();await page.locator('#task-c2 button[data-act=check]').click();
     assert.match(await page.locator('#task-c2').innerText(),/Not quite/);
-    await page.getByRole('button',{name:'Try this one again'}).click();
+    await page.getByRole('button',{name:'Try again'}).click();
     await page.locator('#task-c2 input[value="0"]').check();await page.locator('#task-c2 button[data-act=check]').click();
     assert.match(await page.locator('#task-c2').innerText(),/Correct|Well done|Excellent|Great/);
    }

@@ -13,6 +13,7 @@
 .sline{flex:0 0 1rem;height:2px;background:var(--line)}.sline.done{background:var(--acc)}
 .spd{margin-left:auto;display:inline-flex;align-items:center;gap:.25rem;border:1.6px solid var(--acc);color:var(--acc);border-radius:999px;padding:.4rem .7rem;font:700 .95rem system-ui,sans-serif;background:var(--card);cursor:pointer}
 .spd.icon{margin-left:.3rem;padding:.4rem .5rem}
+@media (max-width:480px){.stepper{flex-wrap:wrap}}
 .cap1{margin:.3rem 0 0;font-size:1.02rem;min-height:1.5em}
 svg.inl{width:20px;height:20px;display:inline!important;max-width:none!important;margin:0!important;vertical-align:-5px}
 .ptabs .chip svg.inl{width:20px!important;height:20px!important;vertical-align:-4px;margin-right:.3rem}

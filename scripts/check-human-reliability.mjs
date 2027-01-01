@@ -98,7 +98,7 @@ export async function checkHumanReliability(browser, base, { touch = false, audi
     page.once("dialog", dialog => dialog.accept());
     await Promise.all([
       page.waitForEvent("load"),
-      page.getByRole("button", { name: "Clear browser data for this course" }).press("Enter")
+      page.getByRole("button", { name: "Delete saved work for this course" }).press("Enter")
     ]);
     assert.equal(await read("session"), null);
     assert.equal(await read("completed"), null);
