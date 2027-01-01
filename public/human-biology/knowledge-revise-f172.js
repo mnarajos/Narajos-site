@@ -282,6 +282,12 @@
     hintCue: "How many genes contribute, and what else matters?" });
 
   // ------------------------------------------------------------ Area 3 testing and counselling
+  X("variant-report", "3.3.1", "apply", "transfer", "f172/a3#tests", "C:M R:L A:M S:M", {
+    catchup: "a3", type: "written", stem: "A report confirms a DNA variant in a patient with hearing loss. Its effect is unknown. Explain what the result establishes and why the cause of the hearing loss remains uncertain.",
+    markPoints: ["The test detected the variant in the patient.", "There is insufficient evidence that this variant affects hearing."],
+    markNotes: [{"accept": ["the patient carries the DNA change"], "notEnough": ["the test failed"]}, {"accept": ["finding both in one patient cannot establish a causal link"], "notEnough": ["the variant is harmless"]}],
+    model: "The DNA change was detected. Its presence alongside hearing loss does not establish that it affects hearing, so the cause remains uncertain.",
+    explain: "Distinguish a laboratory finding from its clinical interpretation.", misconception: "An uncertain effect does not mean a negative test.", hintCue: "Which part of the report is confirmed?" });
   S("a3-scope", "3.1.2", "warmup", "recognise", "f172/a3#worked", "C:L R:L A:M S:L",
     "A test looks only for variant A and does not detect it. What does the result show?",
     [["Variant A was not detected, within the limits of the test", ""],
@@ -354,6 +360,24 @@
     hintCue: "What does a result predict, and who should control it?" });
 
   // ------------------------------------------------------------ Area 4 therapy and engineering
+  X("functional-protein", "4.1", "apply", "transfer", "f172/a4#worked", "C:M R:L A:M S:M", {
+    catchup: "a4", type: "written", stem: "A patient lacks a working enzyme. After gene therapy, some treated cells make the working enzyme. Explain how this could improve tissue function even if other cells remain untreated.",
+    markPoints: ["Treated cells express the functional gene copy to make the enzyme.", "If enough enzyme is made, the tissue can carry out more of the reaction it needs."],
+    markNotes: [{"accept": ["the treated cells use the gene to produce active enzyme"], "notEnough": ["the gene is the enzyme"]}, {"accept": ["restoring some enzyme activity may partly restore tissue function"], "notEnough": ["every cell has been cured"]}],
+    model: "Treated cells use the functional gene copy to make active enzyme. If enough is produced, more of the required reaction can take place and tissue function may improve.",
+    explain: "Connect the working protein to the job the tissue needs it to do.", misconception: "Improved tissue function does not establish that every cell was treated.", hintCue: "What does a working enzyme allow cells to do?" });
+  X("somatic-inheritance", "4.1", "apply", "transfer", "f172/a4#germline", "C:M R:L A:M S:M", {
+    catchup: "a4.delivery", type: "written", stem: "A treatment changes DNA only in a patient’s liver cells. The patient feels better and asks whether this reduces the chance of passing the original allele to a child. Explain your answer.",
+    markPoints: ["The change is confined to somatic cells in the liver.", "Alleles pass to children through gametes, whose DNA was unchanged."],
+    markNotes: [{"accept": ["only body cells were treated"], "notEnough": ["the patient is healthier"]}, {"accept": ["the sperm or eggs still carry the original combination of alleles"], "notEnough": ["children never inherit the condition"]}],
+    model: "The treatment changed liver cells. A child inherits alleles through a sperm and an egg. The treatment did not change either type of gamete, so it did not reduce the chance of passing on the allele.",
+    explain: "Trace inheritance through the cells that contribute genetic material to a child.", misconception: "Relief of symptoms does not itself change inheritance.", hintCue: "Which cells supply a child’s alleles?" });
+  X("insulin-product", "4.2.1", "apply", "transfer", "f172/a4#engineering", "C:M R:L A:M S:M", {
+    catchup: "a4.engineering", type: "written", stem: "A patient receives insulin made by genetically modified bacteria. Explain why the insulin injection is a protein treatment for the patient, although genetic engineering was used to make it.",
+    markPoints: ["The bacteria were genetically changed so they could produce insulin.", "The patient receives the insulin protein. Their cells do not receive a change to their genes from the injection."],
+    markNotes: [{"accept": ["the genetic change was in the producer cells"], "notEnough": ["insulin is genetic"]}, {"accept": ["the dose supplies a hormone without changing the patient’s DNA"], "notEnough": ["the patient receives the insulin gene"]}],
+    model: "The genetic change was made in the bacteria that produced the insulin. The injection supplies the finished hormone to the patient without changing the patient’s genes.",
+    explain: "Identify which organism was genetically changed and what the patient receives.", misconception: "A protein made using genetic engineering is not itself a gene.", hintCue: "What is in the patient’s dose?" });
   S("a4-aim", "4.1", "warmup", "recognise", "f172/a4#methods", "C:L R:M A:M S:L",
     "What is the general aim of gene therapy?",
     [["To alter gene activity in target cells to treat a disorder", ""],
