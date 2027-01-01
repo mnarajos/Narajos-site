@@ -79,7 +79,7 @@ try {
   }
 
   // Only cards with one right answer are typed. Each pair is [a typed card, a card a student could answer in other words].
-  for (const [course, one, open_] of [[courses[1], "b1-001", "p1-006"], [courses[2], "4.1.5-01", "4.2-12"], [courses[3], "f171-3.1-2", "f171-4.2.1-4"]]) {
+  for (const [course, one, open_] of [[courses[1], "b1-001", "p1-006"], [courses[2], "4.1.5-01", "3.1.1-05"], [courses[3], "f171-3.1-2", "f171-1.1-1"]]) {
     const page = await open(); await page.goto(base + course.root);
     const show = async id => {
       await page.evaluate(([key, id]) => localStorage.setItem(key, JSON.stringify({ route: "flashmixed", type: "cards", scope: id.startsWith("f171") ? "f171" : "all", original: [id], queue: [id], initial: 1, completed: 0, complete: 0, first: {}, over: false, phase: "front", mode: "type" })), [course.active, id]);

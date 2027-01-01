@@ -2302,24 +2302,6 @@
     },
     {
       "course": "f170",
-      "id": "1.1.1-09",
-      "q": "A stem cell has remained quiescent for years. What can local signals change when replacement cells are needed?",
-      "a": "They can activate the stem cell to divide, giving rise to cells that self-renew or differentiate.",
-      "entry": "SCI-0869",
-      "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
-      "result": "agrees"
-    },
-    {
-      "course": "f170",
-      "id": "1.1.1-10",
-      "q": "Name two adult tissues containing stem cells and identify a cell type each can replace.",
-      "a": "For example, bone marrow stem cells replace blood cells, and intestinal stem cells replace cells of the intestinal lining.",
-      "entry": "SCI-0869",
-      "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
-      "result": "agrees"
-    },
-    {
-      "course": "f170",
       "id": "1.1.2-01",
       "q": "Microscope best suited for a detailed image of the internal ultrastructure of a cell",
       "a": "Transmission electron microscope",
@@ -2752,16 +2734,6 @@
     },
     {
       "course": "f170",
-      "id": "1.2.2-07",
-      "q": "An epithelial sheet detaches unusually easily from the tissue beneath it. Its cells can still divide. Explain why cell division alone may not restore a stable lining.",
-      "a": "Replacement cells also need support and attachment. A damaged basement membrane or impaired attachment could prevent a stable sheet, so the support or attachment may also need to be restored.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Explains why epithelial repair can require attachment and support, not a term."
-    },
-    {
-      "course": "f170",
       "id": "1.2.2-08",
       "q": "Name one part of the body where simple cuboidal epithelium absorbs or secretes substances.",
       "a": "Kidney tubules",
@@ -2805,12 +2777,12 @@
     {
       "course": "f170",
       "id": "1.2.3-03",
-      "q": "Major limitation of an organoid compared with a whole organ",
-      "a": "It lacks some whole-organ interactions",
+      "q": "An organoid is a small model grown from cells. It lacks some of the interactions found in what?",
+      "a": "Whole organ",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "States a limitation of an organoid rather than naming a concept."
+      "reason": "Recall of one course term in a reworded card."
     },
     {
       "course": "f170",
@@ -2864,15 +2836,6 @@
     },
     {
       "course": "f170",
-      "id": "1.2.3-09",
-      "q": "How can a stem-cell culture supply specialised human cells for research?",
-      "a": "Stem cells can multiply and be encouraged to differentiate into specialised cell types.",
-      "entry": "SCI-0869",
-      "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
-      "result": "agrees"
-    },
-    {
-      "course": "f170",
       "id": "1.2.3-10",
       "q": "Cells in an organoid arrange themselves into structures. What is this ability called?",
       "a": "Self-organisation",
@@ -2880,16 +2843,6 @@
       "definition": null,
       "result": "no-entry",
       "reason": "Reworded card: the dictionary has no entry for this answer yet."
-    },
-    {
-      "course": "f170",
-      "id": "1.2.3-11",
-      "q": "Give one possible advantage of a human cell culture over an animal model, and one limitation when predicting patient outcomes.",
-      "a": "Human cells can provide relevant evidence about human-cell responses and may reduce animal use; a culture omits some whole-body interactions.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Compares a culture's advantage and limitation, not a term."
     },
     {
       "course": "f170",
@@ -2904,21 +2857,12 @@
     {
       "course": "f170",
       "id": "1.2.3-13",
-      "q": "Name two research uses of stem-cell cultures or their specialised descendants.",
-      "a": "Study cell development, model disease mechanisms or test cellular responses to candidate substances: any two.",
-      "entry": "SCI-0869",
-      "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
-      "result": "agrees"
-    },
-    {
-      "course": "f170",
-      "id": "1.2.3-14",
-      "q": "A treated cell culture grows more slowly than an untreated culture. The treated culture was also kept at a different temperature. Explain why the result does not establish that the treatment caused the difference, and suggest an improvement.",
-      "a": "Temperature could also affect growth, so it is an alternative explanation. Keep temperature and other relevant conditions the same and vary the treatment.",
+      "q": "Stem cell cultures can be used to test the effects of possible new what on human cells?",
+      "a": "Medicines",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains a confounding variable and improvement in a culture experiment."
+      "reason": "Recall of one course term in a reworded card."
     },
     {
       "course": "f170",
@@ -2965,16 +2909,6 @@
     },
     {
       "course": "f170",
-      "id": "2.1.1-05",
-      "q": "Give one measurement a physiologist could make for a health or care team and explain how it could be used.",
-      "a": "They could measure lung function or record the heart's electrical activity, then share the result to support assessment or monitor change.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Gives an example measurement and how it supports care, not a term."
-    },
-    {
-      "course": "f170",
       "id": "2.1.1-06",
       "q": "Which professional assesses a person's response to activity to help plan suitable exercise?",
       "a": "Exercise physiologist",
@@ -2992,25 +2926,6 @@
       "definition": null,
       "result": "no-entry",
       "reason": "Reworded card: the dictionary has no entry for this answer yet."
-    },
-    {
-      "course": "f170",
-      "id": "2.1.1-08",
-      "q": "A wellbeing clinic and a sports team both measure heart rate during activity. Suggest a different purpose for each.",
-      "a": "The clinic could use it to help plan suitable activity for wellbeing; the sports team could use it to review training or performance.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Compares uses of heart-rate measurements in two settings, not a term."
-    },
-    {
-      "course": "f170",
-      "id": "2.1.1-09",
-      "q": "A person's lung-function results fall over several visits. What could a physiologist contribute, and why do the results alone not establish the cause?",
-      "a": "The physiologist could compare and share the results with the care team to support monitoring. Different causes may affect lung function, so further information is needed to identify why it fell.",
-      "entry": "SCI-0560",
-      "definition": "Repeatedly measuring health information to assess change or response to treatment.",
-      "result": "agrees"
     },
     {
       "course": "f170",
@@ -3993,12 +3908,12 @@
     {
       "course": "f170",
       "id": "4.1.5-09",
-      "q": "A virus and a bacterium are drawn the same width, but at different scales. What information is needed to compare their actual sizes?",
-      "a": "Use stated actual dimensions or scale information for both drawings; displayed widths alone are insufficient.",
+      "q": "Two drawings of microorganisms are the same width. What must each drawing show before you can compare their actual sizes?",
+      "a": "Scale",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "States the scale information needed to compare diagrams, not a term."
+      "reason": "Recall of one course term in a reworded card."
     },
     {
       "course": "f170",
@@ -4133,16 +4048,6 @@
       "definition": null,
       "result": "no-entry",
       "reason": "Reworded card: the dictionary has no entry for this answer yet."
-    },
-    {
-      "course": "f170",
-      "id": "4.2-12",
-      "q": "Why does a measured increase in one gut bacterial group not by itself show that a product improved health?",
-      "a": "A change in abundance is not a measured health benefit; an appropriate health outcome and comparison are needed.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Explains why a microbial count alone does not establish a health benefit, not a term."
     },
     {
       "course": "f171",
@@ -4282,26 +4187,6 @@
     },
     {
       "course": "f171",
-      "id": "f171-2.3-7",
-      "q": "At a routine baby review, a parent wants to discuss feeding and asks about vaccinations. Explain how the visit can support the family as well as check development.",
-      "a": "The clinician can listen to the parent's concerns, discuss feeding and give information about vaccinations. The visit can also check growth and development and arrange further assessment if needed. Other relevant concerns can be discussed too.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Explains the purposes of a routine baby review rather than naming a term."
-    },
-    {
-      "course": "f171",
-      "id": "f171-2.3-8",
-      "q": "A person wants a meal plan but cannot buy one of its suggested foods. Explain how counselling could help make the plan practical.",
-      "a": "The professional can listen to the person's circumstances and discuss an affordable alternative that fits their needs and preferences. They can agree a realistic plan and review it later. Other suitable practical adaptations are possible.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Explains how counselling can adapt a meal plan, not a term."
-    },
-    {
-      "course": "f171",
       "id": "f171-2.3-9",
       "q": "A person lacks enough of which enzyme if they have lactose intolerance?",
       "a": "Lactase",
@@ -4371,16 +4256,6 @@
     },
     {
       "course": "f171",
-      "id": "f171-4.2.2-7",
-      "q": "A glucose sensor stopped recording overnight. A morning urine glucose strip is negative. Can the clinic conclude glucose stayed stable overnight? Explain.",
-      "a": "The sensor left a gap. The strip tests one urine sample and cannot reconstruct overnight glucose levels. A complete record on a later night could show that night's pattern, but the missed night remains unknown.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Explains the limits of a urine test when sensor data are missing, not a term."
-    },
-    {
-      "course": "f171",
       "id": "f171-4.2.2-8",
       "q": "Which quick home test can show whether protein is present in a urine sample?",
       "a": "Reagent strip",
@@ -4398,16 +4273,6 @@
       "definition": null,
       "result": "no-entry",
       "reason": "Reworded card: the dictionary has no entry for this answer yet."
-    },
-    {
-      "course": "f171",
-      "id": "f171-4.2.2-10",
-      "q": "A clinic assesses Ari's rheumatoid arthritis using DAS28 at appointments. Ari can record morning stiffness daily at home. What can each contribute, and what is a limitation of the diary alone?",
-      "a": "The diary can show day-to-day changes in a reported symptom between visits. DAS28 summarises disease activity using several measures at an assessment. The diary alone does not provide the clinical examination and other information needed for the score. The clinic can consider both when planning follow-up.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Compares a symptom diary with an arthritis score, not a term."
     },
     {
       "course": "f171",
@@ -4449,15 +4314,6 @@
       "definition": null,
       "result": "no-entry",
       "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
-    },
-    {
-      "course": "f171",
-      "id": "f171-1.1-5",
-      "q": "A person with a long-term condition has improved mobility but says they feel isolated. Why is mobility alone insufficient to describe their health?",
-      "a": "Mobility gives evidence about physical function. The person's reported isolation is relevant to social and mental well-being. A broader picture needs the person's experience as well as physical measures.",
-      "entry": "SCI-0424",
-      "definition": "A person's physical, mental and social wellbeing, not simply the absence of disease.",
-      "result": "agrees"
     },
     {
       "course": "f171",
@@ -4520,27 +4376,18 @@
     {
       "course": "f171",
       "id": "f171-2.2-3",
-      "q": "Why can better walking after Parkinson's treatment be a benefit without showing that disease progression slowed?",
-      "a": "Walking measures function. Disease progression is a different outcome.",
+      "q": "Treatment helps a person with Parkinson’s disease to walk better. This does not show that what has slowed down?",
+      "a": "Disease progression",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Distinguishes functional improvement from disease progression, not a term."
+      "reason": "Recall of one course term in a reworded card."
     },
     {
       "course": "f171",
       "id": "f171-2.2-4",
       "q": "Which treatment removes some wastes and excess fluid from the blood when the kidneys have failed?",
       "a": "Dialysis",
-      "entry": "SCI-0250",
-      "definition": "Treatment that removes wastes and excess fluid from blood when kidneys cannot do so adequately.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
-      "id": "f171-2.2-5",
-      "q": "A fictional person with polycystic kidney disease has kidney failure. After dialysis, a blood waste result falls and they report less nausea. They miss a weekly activity because travel and treatment take time. On paper, explain the benefits and limitations of management in this case.",
-      "a": "Dialysis can remove some waste and excess fluid. The lower blood waste result and reduced nausea are encouraging outcomes, but their timing alone does not prove what caused each change. The result concerns the measured substance and times; it does not show that the kidneys have recovered or that the cysts have gone. Less nausea can benefit the person, while travel and treatment can restrict participation. A care team can discuss these trade-offs and review the plan with the person. Other justified priorities may be valid.",
       "entry": "SCI-0250",
       "definition": "Treatment that removes wastes and excess fluid from blood when kidneys cannot do so adequately.",
       "result": "agrees"
@@ -4574,16 +4421,6 @@
       "definition": null,
       "result": "no-entry",
       "reason": "Reworded card: the dictionary has no entry for this answer yet."
-    },
-    {
-      "course": "f171",
-      "id": "f171-2.2-9",
-      "q": "A person with a hiatus hernia has reflux after large late meals. Explain how a meal-timing change and an acid-reducing medicine could address different aspects of the problem, and give one limit of these measures.",
-      "a": "Smaller meals and avoiding food close to bedtime may reduce reflux for some people. An acid-reducing medicine reduces the acidity of stomach contents. Neither measure by itself shows that the anatomical hernia has been corrected, and a clinician can review persistent symptoms. Other suitable, justified measures may be valid.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Compares reflux-management options and their limits, not a term."
     },
     {
       "course": "f171",
@@ -4645,15 +4482,6 @@
     },
     {
       "course": "f171",
-      "id": "f171-3.1-7",
-      "q": "A fictional patient has impaired airway cilia. Why might mucus build up, and how could neutrophils or macrophages help if microbes enter tissue?",
-      "a": "Impaired cilia move mucus less effectively, so trapped material can accumulate. Neutrophils and macrophages can engulf and digest microbes that enter tissue; the cilia problem does not itself prove an infection.",
-      "entry": "SCI-0659",
-      "definition": "The process in which certain white blood cells (phagocytes) engulf and digest particles or pathogens.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
       "id": "f171-3.1-8",
       "q": "Which chemical released by mast cells increases blood flow and blood vessel permeability?",
       "a": "Histamine",
@@ -4661,15 +4489,6 @@
       "definition": null,
       "result": "no-entry",
       "reason": "Reworded card: the dictionary has no entry for this answer yet."
-    },
-    {
-      "course": "f171",
-      "id": "f171-3.1-9",
-      "q": "In a simplified IgG molecule, a change alters both antigen-binding sites but leaves the constant region unchanged. Explain one likely effect on antigen binding and one conclusion that does not follow.",
-      "a": "If the altered sites are no longer complementary to that antigen, binding may be reduced or prevented. This alone does not establish that the unchanged constant region cannot interact with other immune components. The actual effect depends on the change.",
-      "entry": "SCI-1179",
-      "definition": "A protein secreted by plasma cells, which develop from B cells. It binds specifically to an antigen.",
-      "result": "agrees"
     },
     {
       "course": "f171",
@@ -4723,18 +4542,6 @@
     },
     {
       "course": "f171",
-      "id": "f171-4.2.1-1",
-      "q": "How does the purpose of screening differ from diagnostic assessment?",
-      "a": "Screening flags people who may need assessment. Diagnostic assessment investigates whether the condition is present.",
-      "entry": "SCI-0816",
-      "definition": "Testing people without known symptoms to identify those more likely to have a condition.",
-      "result": "agrees",
-      "otherEntries": [
-        "SCI-0249"
-      ]
-    },
-    {
-      "course": "f171",
       "id": "f171-4.2.1-2",
       "q": "To find the proportion of positive screens that were false positives, what group do you divide by?",
       "a": "Everyone who screened positive",
@@ -4754,24 +4561,6 @@
     },
     {
       "course": "f171",
-      "id": "f171-4.2.1-4",
-      "q": "A factory finds declining hearing in workers exposed to loud machinery. Why review noise controls as well as arranging individual follow-up?",
-      "a": "Follow-up assesses each worker’s hearing. Several changes among exposed workers give reason to check whether controls protect the group. The pattern alone cannot establish the cause of each hearing change.",
-      "entry": "SCI-0212",
-      "definition": "An action taken to reduce the risk from a hazard.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
-      "id": "f171-4.2.1-5",
-      "q": "A child’s height is within the usual range today. Why might a clinic still review their growth record?",
-      "a": "Earlier heights show how the child has grown over time. A sustained change from their previous growth pattern can warrant assessment even when the latest height is within the usual range.",
-      "entry": "SCI-0560",
-      "definition": "Repeatedly measuring health information to assess change or response to treatment.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
       "id": "f171-4.2.1-6",
       "q": "An abdominal aortic aneurysm is found by screening. Which measurement of it do later scans follow?",
       "a": "Diameter",
@@ -4779,24 +4568,6 @@
       "definition": null,
       "result": "no-entry",
       "reason": "Reworded card: the dictionary has no entry for this answer yet."
-    },
-    {
-      "course": "f171",
-      "id": "f171-4.2.1-7",
-      "q": "In a fictional ward, a patient's oxygen saturation falls on a checked monitor during an acute illness. Why follow the readings closely?",
-      "a": "Repeated observations can show whether the person's condition changes rapidly and prompt timely assessment. The saturation reading alone does not establish the cause of the fall.",
-      "entry": "SCI-0560",
-      "definition": "Repeatedly measuring health information to assess change or response to treatment.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
-      "id": "f171-4.2.1-8",
-      "q": "A person with diabetes records high evening glucose estimates over several days. How could the diabetes clinic use this pattern?",
-      "a": "The clinic can compare the pattern with meal, activity and treatment information, review the management plan and arrange follow-up. The timing of the readings alone does not establish the cause.",
-      "entry": "SCI-0523",
-      "definition": "A plan of treatments and support to control a condition, its symptoms or complications.",
-      "result": "agrees"
     },
     {
       "course": "f171",
@@ -4820,49 +4591,13 @@
     },
     {
       "course": "f171",
-      "id": "f171-4.2.1-11",
-      "q": "After an operation, a fictional patient with rheumatoid arthritis has repeated blood pressure checks. At later clinic visits, the team compares DAS28 scores and the patient reports difficulty dressing. On paper, explain how the monitoring purposes and limitations differ across the two stages.",
-      "a": "Repeated blood pressure checks during recovery can reveal a rapid change and prompt assessment, but do not alone establish its cause. Later, comparable DAS28 scores help track joint disease activity, while the patient's report adds evidence about daily function. A score alone does not establish how easily the person dresses. Chronic care can continue during the admission; monitoring is adjusted to need.",
-      "entry": "SCI-0560",
-      "definition": "Repeatedly measuring health information to assess change or response to treatment.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
       "id": "f171-5.1.1-1",
-      "q": "Name one health-data source gathered by professionals, one contributed by a patient and one wider environmental source.",
-      "a": "Examples include a clinical record or disease registry; a wearable or food diary; and an air-pollution monitoring station. Other suitable examples are valid.",
-      "entry": "SCI-0231",
-      "definition": "Information collected or recorded, including measurements and observations.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
-      "id": "f171-5.1.1-2",
-      "q": "A wearable sends pulse estimates to an app. It was not worn on two days. What can the record show, and what can it not establish?",
-      "a": "Recorded days can show a pattern in the device's estimates. The missing days remain unknown, and the estimates alone do not establish a diagnosis. Device accuracy, wear and privacy also matter.",
-      "entry": "SCI-0231",
-      "definition": "Information collected or recorded, including measurements and observations.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
-      "id": "f171-5.1.1-3",
-      "q": "A service compares paper records with electronic records. Give one benefit and one limitation of each.",
-      "a": "Paper can work without power but can be difficult to search or read. Electronic records can support authorised searching and sharing, but outages, access controls and inconsistent entries can limit them. Other justified comparisons are valid.",
+      "q": "A food diary is health data contributed by whom?",
+      "a": "Patient",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Compares paper and electronic records rather than asking for a term."
-    },
-    {
-      "course": "f171",
-      "id": "f171-5.1.1-4",
-      "q": "A fictional district records higher pollution and more asthma admissions in the same month. Why compare these sources, and what remains uncertain?",
-      "a": "The comparison can reveal a pattern worth public-health investigation. Other factors may also vary and the association alone cannot show that pollution caused an individual admission. Further comparable data and analysis are needed.",
-      "entry": "SCI-0131",
-      "definition": "A relationship where a change in one factor actually produces a change in another.",
-      "result": "agrees"
+      "reason": "Recall of one course term in a reworded card."
     },
     {
       "course": "f171",
@@ -4906,12 +4641,12 @@
     {
       "course": "f171",
       "id": "f171-5.1.2-1",
-      "q": "Name the six stages of the process of analytics in order, and say what happens at each stage.",
-      "a": "Data collection: raw data are gathered. Interpretation: people work out what the raw data mean. Reporting: the data are set out clearly, for example in a table. Extraction: the data that are needed are taken out. Transformation: the data are cleaned and put into the same format. Analysis: patterns are found.",
+      "q": "In the process of analytics, at which stage are the data cleaned and put into the same format?",
+      "a": "Transformation",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Lists and explains six analytics stages rather than asking for one term."
+      "reason": "Recall of one course term in a reworded card."
     },
     {
       "course": "f171",
@@ -4932,16 +4667,6 @@
       "definition": null,
       "result": "no-entry",
       "reason": "Reworded card: the dictionary has no entry for this answer yet."
-    },
-    {
-      "course": "f171",
-      "id": "f171-5.1.2-4",
-      "q": "A fictional clinic has 40 appointment records: 20 confirmed attended, 10 confirmed did not attend and 10 have missing status. Report a finding and a limitation.",
-      "a": "20 of 40 records, or 50%, are confirmed as attended. Ten records have unknown status, so the actual attendance proportion could be higher; they must not all be counted as non-attendance. This summary does not establish why people attended or missed appointments.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Calculates and qualifies an attendance finding, not a term."
     },
     {
       "course": "f171",
@@ -13293,6 +13018,56 @@
       "definition": null,
       "result": "no-entry",
       "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-5.1.2-6",
+      "q": "In the process of analytics, what is the first stage, in which raw data are gathered?",
+      "a": "Data collection",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Names one stage of the process of analytics."
+    },
+    {
+      "course": "f171",
+      "id": "f171-5.1.2-7",
+      "q": "In the process of analytics, at which stage do people work out what the raw data mean?",
+      "a": "Interpretation",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Names one stage of the process of analytics."
+    },
+    {
+      "course": "f171",
+      "id": "f171-5.1.2-8",
+      "q": "In the process of analytics, at which stage are the data set out clearly, for example in a table?",
+      "a": "Reporting",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Names one stage of the process of analytics."
+    },
+    {
+      "course": "f171",
+      "id": "f171-5.1.2-9",
+      "q": "In the process of analytics, at which stage are the data that are needed taken out?",
+      "a": "Extraction",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Names one stage of the process of analytics."
+    },
+    {
+      "course": "f171",
+      "id": "f171-5.1.2-10",
+      "q": "In the process of analytics, what is the last stage, in which patterns are found?",
+      "a": "Analysis",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Names one stage of the process of analytics."
     }
   ]
 }

@@ -85,6 +85,17 @@ window.KeystoneHumanBiologyFlashRules={
   avoid:[
   ],
   reject:[
+   ["Whole organ", ["a single cell", "cell culture"]],
+   ["Medicines", ["vaccines only", "microscopes"]],
+   ["Scale", ["colour", "stain"]],
+   ["Disease progression", ["symptoms", "walking"]],
+   ["Patient", ["professional", "doctor"]],
+   ["Transformation", ["extraction", "analysis"]],
+   ["Data collection", ["analysis", "reporting"]],
+   ["Interpretation", ["extraction", "collection"]],
+   ["Reporting", ["extraction", "analysis"]],
+   ["Extraction", ["transformation", "reporting"]],
+   ["Analysis", ["collection", "extraction"]],
    ["Haemoglobin",["myoglobin"]],
    ["Bone marrow",["blood plasma"]],
    ["Self-renewal",["differentiation"]],
@@ -340,6 +351,5 @@ window.KeystoneHumanBiologyFlashRules={
  ],
  TYPED:["DNA or RNA","Field of view","Kidney tubules","Bundle of His","Inhibit or kill them","Vitamin K","Speech and language therapist"],
  FLIP:[
-  "It lacks some whole-organ interactions"
  ]
 };
