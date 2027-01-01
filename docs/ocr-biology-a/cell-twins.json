@@ -3930,6 +3930,13 @@
       "aqa": "aeeb2f569c85df51ae74b2aef30fb8b5ece7efde5de837c969e09fe1ef494742",
       "ocr": "7142d6fccaf7fad9e5ca8cdc3bc97afb9ae35b3fe9325411486e8a4f4498cf98",
       "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
-    }
+    },
+    {"id": "microscopy", "aqa": "66a66683658d9783bd840a956baeb307b6f6473a2cc3ffff93ef04d8b58b6028", "ocr": "b54394533c9a5c2f8a21b25b0b65bd28d94c4a43200275fa073adca2744d2556", "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."},
+    {"id": "eukaryotic", "aqa": "f8169012c1bca0b80bcf7d38ad5fc3c90e839178192ca7f02ef00252101404dc", "ocr": "a9db9ae6fabd9ddfef47f129616b129a7165e0ef92c4ff4499d961ac057c4887", "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."},
+    {"id": "prokaryotic", "aqa": "7327ecca87ba02e4f197b7501553d3c69fe481b14711250bb89058070da9f616", "ocr": "87e1f8f86038114982d9b5bedbfa1d580654fd990d57426776a005d0ca9c57f9", "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."},
+    {"id": "module2-specialised-cells", "aqa": "c4637948ca8e14097e902c466b3c17f6c207c88a7fdd565ac727e442ef3a4136", "ocr": "ec7ef91c314aa01827106905a243ae698c4e1fc850f5555faffee51c90a45273", "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."},
+    {"id": "module2-cell-differentiation", "aqa": "0e49d743edc20dde19d45f6cb74635c3f06de8bd04341ce9711861110d5b654d", "ocr": "c88125dc0b79cf8269f6bed9ed605130dc9ac85bf78916765da7cb7b4f248898", "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."},
+    {"id": "module3-ventilation", "aqa": "4a7ea83079ba13bea7de70e4aa6ab9a1bc3c21dd0053493a9ce18895752600c1", "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0", "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."},
+    {"id": "module3-spirometry", "aqa": "6258605d2e5b5fb2245c03128a8fe6eb96b984d0b2b0af9440e9ddd588f325d1", "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0", "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."}
   ]
 }
