@@ -17,6 +17,12 @@ var brain={src:slides+"wellcome-normal-brain-sagittal-mri.webp",width:760,height
 var neck={src:slides+"radiopaedia-normal-cervical-axial-mri.webp",width:512,height:512,alt:"A black and white MRI scan of a neck. In the middle, a pale ring surrounds a grey, rounded disc. Muscles and blood vessels lie around it.",credit:"Case courtesy of Mohd Radhwan Bin Abidin",licenceName:"CC BY-NC-SA 3.0",adaptation:"Converted to WebP",site:"https://radiopaedia.org/",siteName:"Radiopaedia.org",source:"https://radiopaedia.org/cases/normal-mri-cervical-spine-1",licence:"https://radiopaedia.org/licence"};
 kit.add([
 /* ---------- 1.1.1 Why do mitochondria have their own DNA? ---------- */
+w("f170-peer-review","1.1.1.endosymbiosis","core","Outline how peer review helps a journal assess a study before publication.",
+ [["Other scientists with relevant expertise examine the study.",["specialists outside the research team review the work"],["the authors check their own spelling"]],
+  ["They judge whether the methods and results support the conclusions.",["reviewers identify a weakness in the method and ask the authors to address it","reviewers challenge a claim that goes beyond the data"],["publication proves the conclusion is correct"]]],
+ "Other specialists examine the methods and results. They can ask the authors to revise a conclusion if the data give too little support for it.",
+ "Peer reviewers assess the evidence behind a claim. Other researchers can later test that claim with fresh data.",
+ "Publication cannot guarantee that a conclusion will hold up to new evidence.","Who looks at the study, and what do they judge?"),
 sort("f170-endo-evidence","1.1.1.endosymbiosis","core","Does each fact support the idea that mitochondria came from bacteria?",["Supports the idea","Does not show this"],
  [["Mitochondria have a small loop of DNA",0],["Their ribosomes are like the ribosomes of bacteria",0],["New mitochondria form when existing ones divide",0],["Mitochondria contain proteins",1],["Active cells have more mitochondria",1]],
  "Supports the idea: a small loop of DNA, ribosomes like those of bacteria, new mitochondria form when existing ones divide. Does not show this: they contain proteins, active cells have more of them.",

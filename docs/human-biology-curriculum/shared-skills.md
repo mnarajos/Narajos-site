@@ -10,7 +10,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | HSW1-r01 | Develop and test predictions and hypotheses | Knowledge | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
 | HSW1-r02 | Use a model and evaluate its limitations | Analyse/evaluate | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
-| HSW1-r03 | Understand the purpose of peer review | Knowledge | — | — | `f177-stages` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| HSW1-r03 | Understand the purpose of peer review | Explain | [F170 mitochondrial ancestry](https://narajos.com/human-biology/#catchup/f170/1.1.1.endosymbiosis) | A reviewer challenges an ancestry claim supported only by the presence of proteins | `lp-f170-peer-review` (independent written retrieval) | — | The response identifies who reviews a study and what they examine. Peer review and independent replication serve different purposes. | Verified | Medium | Maintain |
 
 ## HSW2
 
