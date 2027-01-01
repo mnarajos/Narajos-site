@@ -199,7 +199,7 @@ window.OcrLearn = {
         "Bradycardia is a slower than normal heart rate. On traces recorded over the same duration, QRS complexes are farther apart."
       ],
       "question": {
-        "ask": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+        "ask": "Each trace shows 3 seconds from an adult at rest. A typical resting rate is 60–100 beats per minute. Which term describes the observed heart rate?",
         "hint": "Compare the observed trace with the reference over the same duration.",
         "why": "Bradycardia describes a slower heart rate.",
         "options": [
@@ -223,7 +223,7 @@ window.OcrLearn = {
       },
       "drawing": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 184\" role=\"img\" aria-labelledby=\"bradycardia-title bradycardia-desc\"><title id=\"bradycardia-title\">Illustrative ECG comparison</title><desc id=\"bradycardia-desc\">In the observed trace the QRS peaks are farther apart than in the reference trace. Both traces cover the same duration; the reference is typical at rest.</desc><rect width=\"360\" height=\"184\" fill=\"white\"/><text x=\"20\" y=\"20\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#193029\">Reference (typical resting trace)</text><path d=\"M 20 65 L 38 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 108 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 178 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 248 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 340 65\" fill=\"none\" stroke=\"#205c4e\" stroke-width=\"2\"/><text x=\"20\" y=\"97\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#193029\">Observed</text><path d=\"M 20 140 L 68 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 218 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 340 140\" fill=\"none\" stroke=\"#205c4e\" stroke-width=\"2\"/><text x=\"180\" y=\"178\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#193029\">Same duration in each trace →</text></svg>",
-        "caption": "Illustrative traces covering the same duration; not clinical recordings."
+        "caption": "Illustrative traces each covering 3 seconds; not clinical recordings."
       }
     },
     {
@@ -232,7 +232,7 @@ window.OcrLearn = {
         "Tachycardia is a faster than normal heart rate. On traces recorded over the same duration, QRS complexes are closer together."
       ],
       "question": {
-        "ask": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+        "ask": "Each trace shows 3 seconds from an adult at rest. A typical resting rate is 60–100 beats per minute. Which term describes the observed heart rate?",
         "hint": "Compare the observed trace with the reference over the same duration.",
         "why": "Tachycardia describes a faster heart rate.",
         "options": [
@@ -256,7 +256,7 @@ window.OcrLearn = {
       },
       "drawing": {
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 184\" role=\"img\" aria-labelledby=\"tachycardia-title tachycardia-desc\"><title id=\"tachycardia-title\">Illustrative ECG comparison</title><desc id=\"tachycardia-desc\">In the observed trace the QRS peaks are closer together than in the reference trace. Both traces cover the same duration; the reference is typical at rest.</desc><rect width=\"360\" height=\"184\" fill=\"white\"/><text x=\"20\" y=\"20\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#193029\">Reference (typical resting trace)</text><path d=\"M 20 65 L 38 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 108 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 178 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 248 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 340 65\" fill=\"none\" stroke=\"#205c4e\" stroke-width=\"2\"/><text x=\"20\" y=\"97\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#193029\">Observed</text><path d=\"M 20 140 L 23 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 73 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 123 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 173 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 223 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 273 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 340 140\" fill=\"none\" stroke=\"#205c4e\" stroke-width=\"2\"/><text x=\"180\" y=\"178\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#193029\">Same duration in each trace →</text></svg>",
-        "caption": "Illustrative traces covering the same duration; not clinical recordings."
+        "caption": "Illustrative traces each covering 3 seconds; not clinical recordings."
       }
     },
     {

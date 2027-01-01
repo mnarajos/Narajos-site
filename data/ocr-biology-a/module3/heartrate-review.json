@@ -677,7 +677,7 @@
     },
     {
       "t": "mcq",
-      "q": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+      "q": "Each trace shows 3 seconds from an adult at rest. A typical resting rate is 60–100 beats per minute. Which term describes the observed heart rate?",
       "fig": "photo:ecg-bradycardia",
       "opts": [
         "Bradycardia",
@@ -696,7 +696,7 @@
     },
     {
       "t": "mcq",
-      "q": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+      "q": "Each trace shows 3 seconds from an adult at rest. A typical resting rate is 60–100 beats per minute. Which term describes the observed heart rate?",
       "fig": "photo:ecg-tachycardia",
       "opts": [
         "Tachycardia",
@@ -945,7 +945,7 @@
           "Bradycardia is a slower than normal heart rate. On traces recorded over the same duration, QRS complexes are farther apart."
         ],
         "question": {
-          "ask": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+          "ask": "Each trace shows 3 seconds from an adult at rest. A typical resting rate is 60–100 beats per minute. Which term describes the observed heart rate?",
           "hint": "Compare the observed trace with the reference over the same duration.",
           "why": "Bradycardia describes a slower heart rate.",
           "options": [
@@ -974,7 +974,7 @@
           "Tachycardia is a faster than normal heart rate. On traces recorded over the same duration, QRS complexes are closer together."
         ],
         "question": {
-          "ask": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+          "ask": "Each trace shows 3 seconds from an adult at rest. A typical resting rate is 60–100 beats per minute. Which term describes the observed heart rate?",
           "hint": "Compare the observed trace with the reference over the same duration.",
           "why": "Tachycardia describes a faster heart rate.",
           "options": [

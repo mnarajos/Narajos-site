@@ -322,7 +322,7 @@ window.ALevelAddQuestions("a6",{
     },
     {
       "t": "mcq",
-      "q": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+      "q": "Each trace shows 3 seconds from an adult at rest. A typical resting rate is 60–100 beats per minute. Which term describes the observed heart rate?",
       "fig": "photo:ecg-bradycardia",
       "opts": [
         "Bradycardia",
@@ -341,7 +341,7 @@ window.ALevelAddQuestions("a6",{
     },
     {
       "t": "mcq",
-      "q": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+      "q": "Each trace shows 3 seconds from an adult at rest. A typical resting rate is 60–100 beats per minute. Which term describes the observed heart rate?",
       "fig": "photo:ecg-tachycardia",
       "opts": [
         "Tachycardia",
