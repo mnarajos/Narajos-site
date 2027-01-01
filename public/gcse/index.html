@@ -532,7 +532,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
       </div>
     </fieldset>
       <div data-overlay-settings></div>
-      <button type="button" class="btn" id="clear-gcse-data" data-clear-course="gcse">Clear browser data for this course</button>
+      <button type="button" class="btn" id="clear-gcse-data" data-clear-course="gcse">Delete saved work for this course</button>
       <p class="small">Settings and flashcard review progress are saved in this browser. Lesson scores are not saved. There is no login and no upload of your answers.</p>
     </div></details>
   </div>
@@ -8823,7 +8823,7 @@ function check(){
  if(!ok&&!L.dk&&q.t!=="two"&&q.t!=="pick"&&!(q.t==="match"&&q.tp)){
   /* Multiple choice: Try again is the one filled action, the choice is kept and each option already tried stays marked. */
   var mcqRetry=q.t==="mcq"&&!L.rvMode;
-  if(!mcqRetry)fb.insertAdjacentHTML("beforeend",'<button type="button" class="btn" id="retry-current">Try this answer again</button>');
+  if(!mcqRetry)fb.insertAdjacentHTML("beforeend",'<button type="button" class="btn" id="retry-current">Try again</button>');
   L.cur.tryAgain=function(){
    enabledBefore.forEach(function(el){if(el.isConnected)el.disabled=false;});
    if(mcqRetry)$$(".opt.wrong .mark",f).forEach(function(el){el.textContent="✗ Not this one";});
