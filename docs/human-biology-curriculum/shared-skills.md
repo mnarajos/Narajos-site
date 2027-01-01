@@ -55,8 +55,8 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HSW6-r01 | Distinguish repeatability, validity and accuracy | Explain/apply | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
-| HSW6-r02 | Identify limitations and improve methods | Analyse/evaluate | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
+| HSW6-r01 | Distinguish repeatability, validity and accuracy | Explain/apply | [F173 errors and anomalies](https://narajos.com/human-biology/#catchup/f173/5.1.errors) | A balance with an offset gives consistent readings away from its reference | `f173-r-errors-accuracy`, `f173-r-errors-reference`, `f173-r-errors-validity` | Reference-bath readings and a two-condition enzyme comparison | Learners recall accuracy, correct an offset and explain why repeating a confounded comparison cannot isolate concentration. These are knowledge checks for coursework. | Verified | Medium | Review other HSW6 contexts |
+| HSW6-r02 | Identify limitations and improve methods | Analyse/evaluate | [F171 clinical trials](https://narajos.com/human-biology/#catchup/f171/5.2.trials); [F173 errors](https://narajos.com/human-biology/#catchup/f173/5.1.errors) | Identify a trial weakness and pair it with a specific improvement | `sa-f171-cream-trial`, `f173-r-errors-validity`, `f173-r-errors-unexplained` | Fictional trial notes, a comparison with two variables changed, and a laboratory record | The trial asks for two matched improvements. The F173 questions require an explanation of the confound or an evidence-based response to an unexplained reading. | Verified | Medium | Review other HSW6 contexts |
 
 ## HSW7
 

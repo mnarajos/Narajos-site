@@ -132,11 +132,11 @@ written("cream-trial", "5.2.trials", "apply", 4, "case", "Weaknesses of a trial"
   ["The sample is small. Use many more patients.", ["one unusual result has a large effect"], ["there are 24 patients"]],
   ["All of the patients are from one hospital. Use patients from several hospitals.", ["the sample may not represent all patients"], ["they are all the same"]],
   ["The trial is short. Continue it for several months.", ["later effects would be missed"], ["one week is a week"]],
-  ["Patients score their own pain, and people describe pain differently. Measure something as well, such as grip strength.", ["use DAS28"], ["the patients may lie"]]],
+  ["Patients know they are using the new cream. Expectations could affect their pain ratings. Use identical-looking trial creams and keep patients unaware of which one they receive.", ["Mask treatment allocation so expectations are less likely to influence reported pain."], ["Pain scores are useless because patients report them. Pain ratings are relevant to the symptom being studied."]]],
  "two for each weakness: one for the weakness and one for the improvement. You need two weaknesses.",
  "There is no control group, so the patients may feel better because they expect to. The company should give half of the patients a placebo cream. The sample is also small, so one unusual result has a large effect. The company should use many more patients, from several hospitals.",
  "Consent is good practice, so it is not a weakness.", "‘Make it more reliable’ is not an improvement. Say what the company should change.", "Think about the groups, the number of patients, where they are from, and the time.",
- { needPoints: 2, caseNotes: ["24 patients from one hospital agree to take part.", "All of them use the new cream for one week.", "They give their pain a score from 0 to 10, before and after."] });
+ { needPoints: 2, caseNotes: ["24 patients from one hospital agree to take part.", "They all know they are using the new cream for one week.", "They give their pain a score from 0 to 10, before and after."] });
 written("lyme-chart", "1.3.1.bacteria", "apply", 3, "case", "Three points from a bar chart", "The bar chart shows the number of cases of Lyme disease in one region in one year.\n\nIdentify three things that the bar chart shows.",
  [["Most cases are in July to September (141).", ["the peak is in July to September"], ["there are 141 cases (without saying when)"]],
   ["The fewest cases are in January to March (12).", ["cases are low in winter"], ["some months are low"]],
