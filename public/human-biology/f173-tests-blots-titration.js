@@ -87,7 +87,8 @@
     kit.finish([
       { type: "input", key: "which", heading: "Which blot for which molecule?", paragraphs: [
         ...lesson.explain,
-        "Choose by the molecule that answers the question. Whether a gene is present is a question about DNA. Whether it is being transcribed is a question about RNA. Whether the protein is made is a question about protein."
+        "Choose by the molecule that answers the question. Whether a gene is present is a question about DNA. A transcript is evidence that the gene has been transcribed. A Western blot can show the protein is present, but a separate measurement is needed to show that it works.",
+        "First check the reference. If a known positive sample gives no band, detection may have failed. Even with a working reference, a target present in very small amounts can fall below the detection limit."
       ], photos: () => [].concat(window.KeystoneCourseworkPhotos?.gel || []) },
       { type: "ask", id: "choose-blot", q: kit.choice("choose-blot", "Choose", "A laboratory wants to know whether muscle cells make a particular protein. Which technique fits best?", 2, [
         ["A Southern blot, because it detects DNA.", "A Southern blot shows the gene is present, not that the protein is made."],

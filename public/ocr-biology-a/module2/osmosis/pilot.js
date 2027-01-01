@@ -203,6 +203,7 @@ window.OcrOsmosisCopy = {
         "correct": "At atmospheric pressure, pure water is at 0 kPa, the highest value in this table. Both sucrose solutions have lower water potentials.",
         "retry": "−1450 is lower than −540: it is further below zero.",
         "model": "Pure water (0 kPa).",
+        "teaching": "<ul><li>Water potential can be expressed as a signed number.</li><li>For example, minus 30 is higher than minus 70: it is closer to zero on a number line.</li></ul>",
         "next": "challenge-blood"
       },
       "challenge-blood": {
@@ -236,6 +237,7 @@ window.OcrOsmosisCopy = {
         "correct": "Water moved by osmosis from the higher water potential outside to the lower water potential inside. Red blood cells lack a cell wall and can burst if enough water enters.",
         "retry": "Osmosis is the movement of water, not solutes, and it is passive.",
         "model": "Water entered by osmosis from higher to lower water potential; with no cell wall, the cells burst.",
+        "teaching": "<ul><li>Cell-surface membranes have different permeability to different substances.</li><li>Animal cells do not have a cellulose cell wall. Compare water potentials before considering what may happen to a cell.</li></ul>",
         "next": "challenge-drip"
       },
       "challenge-drip": {
@@ -269,6 +271,7 @@ window.OcrOsmosisCopy = {
         "correct": "A fluid close to plasma in water potential causes little change in the gradient across the red blood cell membrane. Pure water would lower the solute concentration outside the cells, favouring net water entry.",
         "retry": "Pure water has a higher water potential than blood and would make cells burst.",
         "model": "The fluid is close to plasma in water potential, so it causes much less net movement than pure water would.",
+        "teaching": "<ul><li>At equal water potentials, water molecules can move in both directions across a partially permeable membrane.</li><li>Dynamic equilibrium means there is no net movement even though individual molecules continue to move.</li></ul>",
         "next": "challenge-percent"
       },
       "challenge-percent": {
@@ -287,6 +290,7 @@ window.OcrOsmosisCopy = {
         "correct": "⟦2.30 − 2.50|2.50⟧ × 100% = −8.0%.",
         "retry": "Subtract the initial mass from the final mass first; a loss gives a negative value.",
         "model": "−8.0%.",
+        "teaching": "<ul><li>Percentage change compares the signed change with the initial value.</li><li>For example, an increase from 4 g to 5 g is a change of 1 g, or positive 25% of the initial mass.</li></ul>",
         "next": "challenge-curve"
       },
       "challenge-curve": {
@@ -304,6 +308,7 @@ window.OcrOsmosisCopy = {
         "correct": "0.2 + 0.2 × ⟦5|7⟧ = 0.34 mol dm⁻³.",
         "retry": "The change is +5 at 0.2 and −2 at 0.4. Find the fraction of the gap needed to reach 0.",
         "model": "0.34 mol dm⁻³ (0.2 + 0.2 × 5/7).",
+        "teaching": "<ul><li>On a graph, a zero-change point is where the response crosses the zero line.</li><li>If a straight line falls from 1 at a concentration of 1 to minus 1 at 3, it crosses zero halfway between, at 2.</li></ul>",
         "next": "challenge-explain"
       },
       "challenge-explain": {
@@ -317,6 +322,7 @@ window.OcrOsmosisCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>In pure water, the water potential outside is higher than inside the potato cells, so water enters by osmosis and mass increases.</li><li>In 0.6 mol dm⁻³ sucrose, the water potential outside is lower than inside the cells, so water leaves by osmosis and mass decreases.</li><li>Osmosis is across a partially permeable (cell-surface) membrane.</li></ul>",
         "model": "In pure water the water potential outside is higher than in the potato cells, so water enters by osmosis across the partially permeable membrane and mass increases. In 0.6 mol dm⁻³ sucrose the water potential outside is lower, so water leaves by osmosis and mass decreases.",
+        "teaching": "<ul><li>Adding a non-penetrating solute lowers a solution’s water potential.</li><li>Water molecules can cross a partially permeable membrane in both directions. Compare the conditions on the two sides.</li></ul>",
         "next": "challenge-blot"
       },
       "challenge-blot": {
@@ -350,6 +356,7 @@ window.OcrOsmosisCopy = {
         "correct": "Surface solution would add to the measured mass. Blotting consistently helps reduce that source of measurement error.",
         "retry": "Blotting removes liquid on the outside only.",
         "model": "Remove surface solution so it contributes less to the measured mass; blot consistently across samples.",
+        "teaching": "<ul><li>A balance records the mass of the tissue and anything adhering to it.</li><li>Consistent handling helps make measurements comparable between samples.</li></ul>",
         "next": "challenge-evaluate"
       },
       "challenge-evaluate": {
@@ -363,6 +370,7 @@ window.OcrOsmosisCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>For: 0.34 mol dm⁻³ is the estimated zero-mass-change point. If mass changes mainly reflect water movement, this is consistent with similar initial water potentials.</li><li>Against: assumes a straight line between 0.2 and 0.4; more concentrations in this range would give a better estimate.</li><li>Against: one cylinder per concentration / no repeats, so an anomalous result could not be identified.</li><li>Against: may apply only to this potato / tissue; simulated results.</li></ul><p>Any three, including at least one point for and one against.</p>",
         "model": "Assuming mass change mainly reflects water movement, the zero-change estimate is consistent with the potato tissue and solution having similar initial water potentials. The estimate of 0.34 mol dm⁻³ assumes a straight line between the two tested concentrations. Closely spaced concentrations and replicate cylinders would help assess the uncertainty. These simulated results do not establish exact equality or a value for other potatoes.",
+        "teaching": "<ul><li>An estimate depends on the measurements and assumptions used to obtain it.</li><li>For example, a single weighing cannot reveal how much repeated measurements of the same sample might vary.</li></ul>",
         "next": "challenge-animal-investigation"
       },
       "challenge-animal-investigation": {
@@ -376,6 +384,7 @@ window.OcrOsmosisCopy = {
         ],
         "criteria": "<p>Compare solutions with different known water potentials. Use the same initial cell suspension and equal volumes, time and temperature. Count intact cells in the same volume using a consistent method. Estimate the proportion remaining intact as the sample count divided by the count in a matched control in a solution that keeps the cells intact. Repeat each condition and compare means and variation. Explain how net osmosis can change cell volume and, if enough water enters, cause cells to burst.</p>",
         "model": "Mix equal volumes of the same prepared cell suspension with equal volumes of solutions of different known water potentials. Keep temperature and exposure time the same. Count intact cells in the same volume using a consistent method. Estimate the proportion remaining intact by dividing each sample count by the count in a matched control in a solution that keeps the cells intact. Repeat each condition and compare the means and variation. Water can enter cells in a solution with a higher water potential; if enough enters, cells can burst. The results would show the effect for this preparation and these conditions.",
+        "teaching": "<ul><li>An investigation changes an independent variable and measures a dependent variable.</li><li>Controlled conditions support a fair comparison, while independent repeats show how variable the results are.</li></ul>",
         "next": null
       }
     },

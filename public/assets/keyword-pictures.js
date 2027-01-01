@@ -681,7 +681,7 @@ export const keywordPictures = [
     "SCI-0574@aaq SCI-1164@gcse gcse-negative-feedback"],
   ["negative-feedback-2", "/assets/keyword-pictures/negative-feedback-2.webp", 824, 798, "Two schematic graphs plot deviation from an initial state against time. In negative feedback an initial deviation triggers a response that brings the state back toward its starting level. In positive feedback a change is amplified. These curves are illustrative, not measured data.", 0, 
     "SCI-0574@alevel-biology SCI-1052@alevel-biology negative-feedback positive-feedback"],
-  ["hypha", "/assets/keyword-pictures/hypha.webp", 860, 766, "Branching threads of a fungus spread through a surface. Below, one thread, a hypha, is enlarged to show its wall and cross-walls.", 0, 
+  ["hypha", "/assets/keyword-pictures/hypha.webp", 860, 884, "Branching fungal threads form a network. One thread, a hypha, is enlarged below. Each cross-wall shown has a central opening.", 0,
     "hypha"],
   ["mycorrhizal-root-tips", "/assets/catchup-photos/mycorrhizal-root-tips.webp", 600, 446, "A close-up of short, swollen root tips covered in a pale, felt-like layer of fungus. A few very fine threads spread out from the roots.", ["Mycorrhizal root tips (amanita)", "https://commons.wikimedia.org/wiki/File:Mycorrhizal_root_tips_(amanita).jpg", "Ellen Larsson", "CC BY 2.5", "https://creativecommons.org/licenses/by/2.5/", "WebP"], 
     "mycorrhiza"],

@@ -40,6 +40,14 @@ function w(id,catchup,level,stem,points,model,explain,misconception,hintCue,more
 var square=fig("dihybrid-cross-plain",360,300,"A Punnett square for two parents who are both AaFf. The gametes AF, Af, aF and af are along the top and down the side. Row AF: AAFF, AAFf, AaFF, AaFf. Row Af: AAFf, AAff, AaFf, Aaff. Row aF: AaFF, AaFf, aaFF, aaFf. Row af: AaFf, Aaff, aaFf, aaff.");
 var neurones=fig("neurone-types-numbers",360,340,"Three neurones. Neurone 1 is short, with many branches on both sides of its cell body. Neurone 2 has a cell body with short dendrites at one end and a long axon covered by sections of myelin sheath. Neurone 3 has a long fibre, with its cell body on a short stalk above the middle.");
 var additions=[
+w("f170-fungal-feeding-roles","4.1.2","apply",
+ "One fungus breaks down a fallen, dead branch. Another obtains nutrients from the living roots of a tree and damages them. Compare how the two fungi obtain nutrients.",
+ [["Both digest material outside their cells and absorb the soluble products.",["both release enzymes outside their hyphae and take up the small molecules formed"],["both need food"]],
+  ["The first is a saprotroph using dead material, whereas the second is a parasite drawing nutrients from a living host.",["decomposer on the dead branch and parasite on the living roots","a comparison identifying the dead and living nutrient sources without the terms"],["one lives on wood and one on roots"]]],
+ "Both fungi release digestive enzymes and absorb the soluble products. The first feeds on dead wood as a saprotroph. The second feeds on a living tree as a parasite.",
+ "Compare the source of the nutrients as well as the way the fungi take them up.",
+ "Damage to the roots shows harm to the host. It does not explain how the fungus absorbs nutrients.",
+ "What happens to the food before it enters a hypha?", {tariff:2,listGroup:"sentences",listTitle:"How two fungi feed",tariffNote:"One mark for the shared mechanism and one for comparing nutrient sources."}),
 w("f170-gut-community","4.2","core",
  "A student says the gut microbiota contains only bacteria and all of them cause disease. Explain one correction to each claim.",
  [["Fungi, including yeasts, can also be members of the gut microbiota.", ["yeasts live in the gut too", "another scientifically valid group of gut microorganisms"], ["other things live there"]],
