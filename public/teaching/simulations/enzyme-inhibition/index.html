@@ -294,7 +294,7 @@
   <aside class="panel">
     <div class="btn-row">
       <button class="act primary" id="btn-run"><span id="run-ic">▶</span><span id="run-tx">Start</span></button>
-      <button class="act ghost" id="btn-reset">↻ Restart</button>
+      <button class="act ghost" id="btn-reset">↻ Reset</button>
     </div>
 
     <div class="ctrl">
@@ -369,7 +369,7 @@
       <canvas id="path-canvas" role="img" aria-label="A pathway model. Enzyme 1 changes A to B, enzyme 2 changes B to C, and enzyme 3 changes C to D. D can bind to the allosteric site of enzyme 1. The message beside the model says whether D is bound."></canvas>
     </div>
     <div class="path-side">
-      <div class="btn-row"><button class="act primary" id="path-run">▶ Start</button><button class="act ghost" id="path-reset">↻ Restart</button></div>
+      <div class="btn-row"><button class="act primary" id="path-run">▶ Start</button><button class="act ghost" id="path-reset">↻ Reset</button></div>
       <h2 id="use-label">How quickly does the cell use D?</h2>
       <div class="seg" role="group" aria-labelledby="use-label"><button data-use="slow" aria-pressed="true">Slowly</button><button data-use="medium" aria-pressed="false">Steadily</button><button data-use="fast" aria-pressed="false">Quickly</button></div>
       <h2>Amount of D: <span id="path-d">1</span></h2>
@@ -841,8 +841,8 @@ function coach(){
   const freeS=S.mols.filter(m=>m.kind==="sub").length;
   let ic="💡",msg;
   if(!S.running) msg="Press Start. Watch substrate bind the active site and be converted to product.";
-  else if(workingEnz()===0) msg="All enzymes are denatured. Press Restart.";
-  else if(freeS===0) msg="All substrate has been converted. The enzymes and inhibitors are unchanged — press Restart.";
+  else if(workingEnz()===0) msg="All enzymes are denatured. Press Reset.";
+  else if(freeS===0) msg="All substrate has been converted. The enzymes and inhibitors are unchanged — press Reset.";
   else if(S.nonrev&&S.nonN+S.compN>0&&uninhibited()===0) msg="An inhibitor is permanently bound to every enzyme, so the reaction has stopped. Adding more substrate will not help.";
   else if(S.nonrev&&S.nonN+S.compN>0) msg="Each inhibitor that binds stays bound, so the number of working enzymes falls. Adding more substrate cannot remove an inhibitor.";
   else if(S.nonN>0&&S.compN>0) msg="Both inhibitors present. Raise the substrate concentration: it will overcome the competitive one, but not the non-competitive one.";
