@@ -4,8 +4,8 @@
    sent to Narajos. Opening a file only ever adds: for each card the more recent review is kept. */
 (function(root){
 "use strict";
-var COURSES=["aqa-alevel-biology-7402","gcse-trilogy-8464","ocr-human-biology-f170","ocr-human-biology-keyterms"];
-var TOPICS=["narajos-alevel-flashcard-topics-v1","narajos-gcse-flashcard-topics-v1","narajos-human-biology-flashcard-topics-v1"];
+var COURSES=["aqa-alevel-biology-7402","gcse-trilogy-8464","ocr-human-biology-f170","ocr-human-biology-keyterms","ocr-biology-a-h420"];
+var TOPICS=["narajos-alevel-flashcard-topics-v1","narajos-gcse-flashcard-topics-v1","narajos-human-biology-flashcard-topics-v1","narajos-ocr-biology-a-flashcard-topics-v1"];
 var DICTIONARY="narajos-dictionary-cards-v1",LIMIT=3000000,DAY=86400000,redraw=null;
 var EVIDENCE=["matched","hinted","claimed","self-rated","revealed","again"];
 function plain(x){return !!x&&typeof x==="object"&&!Array.isArray(x);}

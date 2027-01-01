@@ -2,7 +2,7 @@
   "use strict";
   const families = window.ALevelTeachingFamilies;
   const drawing = window.ALevelDrawingBank;
-  const storageKey = "keystone.alevel.exam-skills.v1";
+  const storageKey = () => window.ALevelExamSkillsConfig?.storageKey || "keystone.alevel.exam-skills.v1";
   const paperRoutes = {
     passages: { stimulus: "Passage", back: ["Paper 2", "#paper-p2"], related: [["Passage and topic questions", "#ptopics-p2"], ["Understand the question", "#exam-interpret"]] },
     investigations: { stimulus: "Investigation", back: ["Evidence practice", "/alevel/evidence/"], related: [["Paper 3 Maths Skills", "#pskills-p3"], ["Practical reasoning", "#exam-practical"]] },
@@ -10,7 +10,7 @@
   };
   function read() {
     try {
-      const data = JSON.parse(localStorage.getItem(storageKey));
+      const data = JSON.parse(localStorage.getItem(storageKey()));
       return data && typeof data === "object" && !Array.isArray(data)
         ? data
         : {};
@@ -20,7 +20,7 @@
   }
   function save(value) {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(value));
+      localStorage.setItem(storageKey(), JSON.stringify(value));
       return true;
     } catch {
       return false;
@@ -2819,6 +2819,16 @@
   }
 
   window.ALevelExamSkills = {
+    // Standalone course copies use the same journey without AQA-specific return links.
+    mountCourseLesson(host, family, { revise = false, homeHref = location.pathname } = {}) {
+      host.classList.add("al-exam");
+      journey(host, family, {
+        ...(revise ? { entryTasks: family.tasks.map((_, i) => i) } : {}),
+        context: () => null,
+        topic7Learn: true,
+        topic7Actions: { primaryLabel: "Back to this lesson", primaryHref: homeHref },
+      });
+    },
     families,
     model,
     practise,

@@ -1,0 +1,467 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "concept": {
+    "id": "stemcells",
+    "learnRoutes": true,
+    "title": "Totipotency and stem cells",
+    "spec": "OCR H420 2.1.6(h–m)",
+    "needs": [],
+    "key": [
+      "<b>Totipotent</b> cells can divide and produce any type of cell, including extraembryonic cell types such as those forming the placenta. As cells specialise, they express different sets of genes. DNA is transcribed into RNA and mRNA is translated into polypeptides. The resulting proteins help give specialised cells their structures and functions.",
+      "For example, a developing red blood cell makes haemoglobin as it specialises. Detecting haemoglobin shows that a characteristic protein is present. Evidence that it binds oxygen is a separate check of function.",
+      "Totipotent cells occur only for a limited time in early mammalian embryos.",
+      "<b>Pluripotent</b> cells are found in embryos. <b>Multipotent</b> and <b>unipotent</b> cells are found in mature mammals and can divide to form a limited number of different cell types.",
+      "Some unipotent cells can form cardiomyocytes.",
+      "<b>Induced pluripotent stem cells (iPS cells)</b> can be produced from adult somatic cells using appropriate protein transcription factors.",
+      "Pluripotent stem cells can self-renew and differentiate into any adult cell type; they could be used to treat human disorders.",
+      "To <b>evaluate</b> a stem cell treatment, give benefits and risks, then any ethical issue with its reason. Collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells can be made from a patient’s own body cells, so no embryo is destroyed and rejection may be less likely. Dividing stem cells can divide uncontrollably and form a tumour.",
+      "In bone marrow, a common stem cell population can give rise to different blood cells, including <b>erythrocytes</b> and <b>neutrophils</b>. In plant <b>meristems</b>, a common stem cell can give rise to cells that differentiate to form xylem vessels or phloem sieve tubes.",
+      "Stem cells can be used in research into development and may help repair damaged tissue or treat neurological conditions. Uses depend on evidence of effectiveness and safety.",
+      "Neurological research examples include <b>Parkinson’s disease</b>, in which dopamine-producing nerve cells are lost, and <b>Alzheimer’s disease</b>, which damages nerve cells involved in memory and other functions. Stem cells can help researchers study these conditions and investigate possible treatments; this does not mean a stem-cell cure has been established."
+    ],
+    "gate": "Most nucleated body cells share the same genome; specialisation depends on which genes are expressed.",
+    "st": 1,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: what is special about a stem cell?",
+      "opts": [
+        "It can differentiate into other types of cell",
+        "It can only produce cells of the same type",
+        "It has a larger nucleus than other cells",
+        "It has a different number of chromosomes from other body cells"
+      ],
+      "a": 0,
+      "why": "Stem cells are undifferentiated: they can divide and differentiate into other cell types.",
+      "fb": [
+        null,
+        "Producing only the same cell type describes a more limited range.",
+        "Nucleus size alone does not establish whether a cell can differentiate.",
+        "Chromosome number does not define a stem cell; stem cells and other body cells generally have the same number."
+      ]
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each type of stem cell to what it can become.",
+      "pairs": [
+        [
+          "Totipotent",
+          "Any type of cell, including cells that form the placenta"
+        ],
+        [
+          "Pluripotent",
+          "Any adult cell type, but not extra-embryonic tissue"
+        ],
+        [
+          "Multipotent",
+          "A limited number of related cell types"
+        ],
+        [
+          "Unipotent",
+          "Only one type of cell"
+        ]
+      ],
+      "why": "Toti- = all; pluri- = many; multi- = several; uni- = one."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Why can specialised cells with the same genes have different functions?",
+      "opts": [
+        "Each type of cell expresses only some of its genes",
+        "Each type of cell loses the genes it does not need",
+        "Each type of cell has mutations in different genes",
+        "Each type of cell has a different number of chromosomes"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The genes are still there; they are not expressed.",
+        "Different gene expression normally explains cell specialisation.",
+        "Most nucleated body cells have the same chromosome number; mature red blood cells are an exception because they lack a nucleus."
+      ],
+      "why": "Different genes are expressed: DNA is transcribed into RNA and mRNA is translated into proteins that contribute to cell structures and functions."
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each source by the type of stem cell it gives.",
+      "cats": [
+        "Totipotent",
+        "Pluripotent",
+        "Multipotent or unipotent"
+      ],
+      "items": [
+        [
+          "A zygote",
+          0
+        ],
+        [
+          "Cells from the inner part of an early embryo",
+          1
+        ],
+        [
+          "Bone marrow in an adult",
+          2
+        ],
+        [
+          "Unipotent cells that form cardiomyocytes",
+          2
+        ],
+        [
+          "The first few cells after a zygote divides",
+          0
+        ]
+      ],
+      "why": "In early animal embryos, totipotent cells are present for a short time after fertilisation."
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about iPS cells.",
+      "text": "Induced pluripotent stem cells can be made from adult {somatic} cells. Appropriate protein {transcription factors} can reprogram them. They can {self-renew} and differentiate into many cell types.",
+      "extra": [
+        "sex",
+        "antibodies",
+        "divide only once"
+      ],
+      "why": "iPS cells can self-renew. Using a patient’s own cells can reduce the risk of rejection and avoids destroying an embryo."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which cells could be used to treat a patient whose bone marrow makes too few blood cells?",
+      "opts": [
+        "Multipotent stem cells from a donor’s bone marrow",
+        "Unipotent cells that form cardiomyocytes",
+        "Specialised red blood cells, which can divide",
+        "Gametes, which can form any cell"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "These unipotent cells form cardiomyocytes, not a range of blood cells.",
+        "Mature human red blood cells have no nucleus and cannot divide.",
+        "Gametes are haploid and are not stem cells."
+      ],
+      "why": "Bone marrow transplants use multipotent stem cells that form the different blood cells."
+    },
+    {
+      "t": "sort",
+      "teaching": false,
+      "tier": "H",
+      "q": "Sort each statement about using embryonic stem cells: an argument for, or against?",
+      "cats": [
+        "For",
+        "Against"
+      ],
+      "items": [
+        [
+          "They can self-renew for long periods in suitable conditions",
+          0
+        ],
+        [
+          "The embryo is destroyed",
+          1
+        ],
+        [
+          "They could replace damaged tissue",
+          0
+        ],
+        [
+          "They may form tumours if their division is not controlled",
+          1
+        ],
+        [
+          "They are pluripotent, so they can form many types of cell",
+          0
+        ]
+      ],
+      "why": "Evaluation questions need both sides. iPS cells avoid the destruction of embryos."
+    },
+    {
+      "t": "mcq",
+      "teaching": false,
+      "tier": "H",
+      "q": "A plant scientist takes a small piece of tissue from a carrot root and grows it into a whole carrot plant. What does this show?",
+      "opts": [
+        "Some cells in mature plants are totipotent",
+        "Carrot root cells have more genes than leaf cells",
+        "Specialised plant cells cannot express new genes",
+        "Carrot cells have been made pluripotent by mutation"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Most plant cells have the same genes; different genes can be expressed.",
+        "The cells did express new genes to form leaves and stems.",
+        "No mutation is needed."
+      ],
+      "why": "Some cells from mature plant tissue can give rise to all the cell types needed for a whole plant when grown in suitable tissue-culture conditions."
+    },
+    {
+      "t": "tick",
+      "tier": "F",
+      "q": "Tick every type of stem cell that each statement describes.",
+      "cols": [
+        "Totipotent",
+        "Pluripotent",
+        "Unipotent"
+      ],
+      "rows": [
+        [
+          "Found in early mammalian embryos",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Can develop into a whole organism",
+          [
+            0
+          ]
+        ],
+        [
+          "Can divide",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          "Can form only one type of cell",
+          [
+            2
+          ]
+        ],
+        [
+          "Induced pluripotent stem cells are this type",
+          [
+            1
+          ]
+        ],
+        [
+          "Example: a cell that can form only cardiomyocytes",
+          [
+            2
+          ]
+        ]
+      ],
+      "why": "Totipotent cells can form any cell type, including extra-embryonic tissues. Pluripotent cells can form any adult cell type; unipotent cells form one type."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Mature heart muscle cells rarely divide. Suggest how stem cells could be used to repair damaged heart tissue, and give one risk of this treatment.",
+      "marks": [
+        "Stem cells are undifferentiated and can undergo mitosis",
+        "The selected stem cells can differentiate into heart muscle cells",
+        "Differentiation happens when specific genes are expressed (switched on)",
+        "The new cells could replace the damaged heart muscle cells",
+        "A risk: donor cells may be rejected by the immune system, or uncontrolled division could form a tumour"
+      ],
+      "why": "Using the patient’s own cells, such as iPS cells, reduces the risk of rejection."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Doctors could treat a patient with embryonic stem cells, or with induced pluripotent stem cells (iPS cells) made from the patient’s own skin cells. Give two advantages of using iPS cells, and one risk that both treatments share.",
+      "marks": [
+        "No embryo is destroyed, so this ethical objection is avoided",
+        "The cells are the patient’s own, so rejection is less likely",
+        "Shared risk: the cells may divide uncontrollably and form a tumour"
+      ],
+      "why": "Give the reason with an ethical point: say what the objection is, not only that there is one."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "fig": "photo:neurons-from-embryonic-stem-cells",
+      "q": "The photograph shows nerve cells, stained green, that were grown from human embryonic stem cells. The nuclei are blue. Scientists hope to use cells like these to replace nerve cells that have died.\nWhich is a risk of this treatment?",
+      "opts": [
+        "Some of the cells may divide uncontrollably and form a tumour",
+        "Some of the cells may turn into gametes and form a new embryo",
+        "The new cells may have no DNA, because they are specialised",
+        "The new cells may be totipotent, so they form only nerve cells"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The cells are placed in body tissue. They do not form gametes or an embryo there.",
+        "These specialised nerve cells retain their DNA; only some genes are expressed.",
+        "Totipotent cells can form any type of cell. These cells have specialised as nerve cells."
+      ],
+      "hint": "What can stem cells do many times? What happens if this is not controlled?",
+      "why": "Embryonic stem cells divide many times. If some unspecialised cells are left in the sample, their division may not be controlled, and a tumour may form. The immune system may also attack the cells."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which pair of differentiated cells can arise from stem cells in bone marrow?",
+      "opts": [
+        "Erythrocytes and neutrophils",
+        "Guard cells and root hair cells",
+        "Xylem vessels and sieve tubes",
+        "Sperm cells and palisade cells"
+      ],
+      "a": 0,
+      "why": "Blood stem cells in bone marrow can give rise to erythrocytes and neutrophils.",
+      "hint": "Look for two types of blood cell."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In plants, which tissues can develop from cells in a meristem?",
+      "opts": [
+        "Xylem vessels and phloem sieve tubes",
+        "Erythrocytes and neutrophils",
+        "Muscle and cartilage",
+        "Alveoli and capillaries"
+      ],
+      "a": 0,
+      "why": "Plant meristems provide cells that can differentiate into tissues such as xylem and phloem.",
+      "hint": "Look for the transport tissues of a plant."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which is associated with Parkinson’s disease?",
+      "opts": [
+        "loss of dopamine-producing nerve cells",
+        "loss of red blood cells",
+        "conversion of nerve cells into starch",
+        "replacement of all neurons by bacterial cells"
+      ],
+      "a": 0,
+      "why": "Parkinson’s disease is associated with loss of dopamine-producing nerve cells. Stem-cell research is investigating these conditions; it should not be described as an established cure.",
+      "hintPrompt": "Consider the type of cell involved in the nervous system."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which is associated with Alzheimer’s disease?",
+      "opts": [
+        "damage to nerve cells involved in memory and other functions",
+        "damage only to root hair cells",
+        "conversion of nerve cells into starch",
+        "replacement of all neurons by bacterial cells"
+      ],
+      "a": 0,
+      "why": "Alzheimer’s disease is associated with damage to nerve cells involved in memory and other functions. Stem-cell research is investigating these conditions; it should not be described as an established cure.",
+      "hintPrompt": "Consider the type of cell involved in the nervous system."
+    }
+  ],
+  "photos": {
+    "neurons-from-embryonic-stem-cells": {
+      "src": "/assets/catchup-photos/neurons-from-embryonic-stem-cells.webp",
+      "w": 640,
+      "h": 478,
+      "alt": "Fluorescence micrograph on a black background. Many long, thin green threads branch and cross each other. Small round blue dots, the cell nuclei, are scattered between them.",
+      "credit": [
+        [
+          "Wellcome Collection",
+          "https://wellcomecollection.org/works/wzqvaqqu"
+        ],
+        [
+          "Steven Pollard"
+        ],
+        [
+          "CC BY 4.0",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ],
+        [
+          "resized and converted to WebP"
+        ]
+      ]
+    }
+  },
+  "questionEvidence": [
+    {
+      "position": 1,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/02 June 2025 Q16(b)(i) credits stem cells as undifferentiated and capable of mitosis."
+    },
+    {
+      "position": 2,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/02 June 2025 Q16(b)(i) credits a named stem-cell potency. OCR H420/01 June 2022 Q21(d)(i) credits any adult cell or tissue type and inability to form extra-embryonic tissue; the examiner report notes confusion with multipotency."
+    },
+    {
+      "position": 3,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+    },
+    {
+      "position": 4,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. Feedback specifies the animal-embryo context and does not exclude totipotency in plants."
+    },
+    {
+      "position": 5,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+    },
+    {
+      "position": 6,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+    },
+    {
+      "position": 7,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+    },
+    {
+      "position": 8,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+    },
+    {
+      "position": 9,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/02 June 2025 Q16(b)(i) credits stem-cell potency and capacity for mitosis."
+    },
+    {
+      "position": 10,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis (nuclear division) from cytokinesis. OCR H420/02 June 2025 Q16(b)(i–ii) credits mitosis, differentiation and the potential to treat disease."
+    },
+    {
+      "position": 11,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+    },
+    {
+      "position": 12,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+    },
+    {
+      "position": 13,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+    },
+    {
+      "position": 14,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.1 and 2.1.6, the copied source and the owner’s sperm acrosome wording where relevant; wider review remains open."
+    },
+    {
+      "position": 15,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Illustrative neurological condition for OCR H420 v4.1 2.1.6(m); this named condition is not specified as a required example. OCR H420/02 June 2025 Q16(b)(ii) includes Parkinson’s disease as a research context."
+    },
+    {
+      "position": 16,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Illustrative neurological condition for OCR H420 v4.1 2.1.6(m); this named condition is not specified as a required example. OCR H420/02 June 2025 Q16(b)(ii) includes Alzheimer’s disease as a research context."
+    }
+  ]
+}

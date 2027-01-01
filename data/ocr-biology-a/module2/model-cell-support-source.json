@@ -1,0 +1,58 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "files": {
+    "public/alevel/index.html": {
+      "copy": "data/ocr-biology-a/module2/source-code/model-cell-support/alevel/index.html",
+      "sha256": "206e4e4d38a369adecafe045024f93a890c354edade505d685f73fea981b017d"
+    },
+    "public/alevel/questions/a3.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/model-cell-support/alevel/questions/a3.js",
+      "sha256": "0ccc4da2ae3992ba6ced63ed8d6056be8496145068aab3cbdaecefe37c5169fe"
+    },
+    "public/alevel/lesson-challenges/engine.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/model-cell-support/alevel/lesson-challenges/engine.js",
+      "sha256": "e5b09577c058662e9dba767f78ac2e740468dd58b58a286651cd72e67b9eaafc"
+    },
+    "public/alevel/lesson-challenges/topic3.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/model-cell-support/alevel/lesson-challenges/topic3.js",
+      "sha256": "289feab3ff26dc4661a3efd9f1ea9669e8d6669dab4abc9a681fc3e4c6315dab"
+    },
+    "public/alevel/photo-questions.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/model-cell-support/alevel/photo-questions.js",
+      "sha256": "4b3529bfeac70a183dbf451ce7c8447499fc3fe48c911ce542f26415f6f4a2a0"
+    },
+    "public/alevel/take-home-data-1.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/model-cell-support/alevel/take-home-data-1.js",
+      "sha256": "4f233c5290defe45dfd40b3d2d4237fc3672b95e22ad8782b6b6021617d14019"
+    },
+    "public/alevel/exam-notes-data.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/model-cell-support/alevel/exam-notes-data.js",
+      "sha256": "866ff409769cb814759d69c9ec13a8c4e9c34ec1503595f443f0ce9c0958465d"
+    },
+    "public/alevel/exam-traps-data.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/model-cell-support/alevel/exam-traps-data.js",
+      "sha256": "5a565137d12cd75f458a63458a29054aad5f8ccdd7d3964d6e420954a79a168e"
+    },
+    "public/alevel/teaching-data.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/model-cell-support/alevel/teaching-data.js",
+      "sha256": "e6f97d035ebf917e45ef81dc443edc3c3af776027c5389479082b4097bc8f8f1"
+    },
+    "public/alevel/catchup-exchange-figures.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/model-cell-support/alevel/catchup-exchange-figures.js",
+      "sha256": "7f63546d52e82d58e740696c4efd7e94d6d18a79f8679107f30b993a6dae7fec"
+    },
+    "public/alevel/catchup-risk-surface-figures.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/model-cell-support/alevel/catchup-risk-surface-figures.js",
+      "sha256": "a7159f1c0a9f6986ca8143cfd8f0af16a279e5aef4ba77a85758e01f4f97fcc3"
+    },
+    "public/alevel/catchup-single-cell-exchange.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/model-cell-support/alevel/catchup-single-cell-exchange.js",
+      "sha256": "2efca1d0785922a1fbc10e434416fbcba9118dd29597d985d3908a0ee30807fd"
+    },
+    "public/assets/own-photos/frog-on-hand.webp": {
+      "copy": "data/ocr-biology-a/module2/source-code/model-cell-support/assets/own-photos/frog-on-hand.webp",
+      "sha256": "78bc18da346bc9a70e0fa767b754cb07143ca0e3bf249b04ca99b746b8b5413d"
+    }
+  }
+}
