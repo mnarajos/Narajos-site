@@ -490,7 +490,7 @@
 
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "ventilation", review: [1, 2], heading: "Pulmonary ventilation", paragraphs: [lesson.explain[0], lesson.model[0], lesson.model[1]], figures: () => fig(lesson.explainDiagrams, 0) },
+      { type: "input", key: "ventilation", review: [1, 2], heading: "Pulmonary ventilation", paragraphs: [lesson.explain[0], lesson.model[0], lesson.model[1], "On a breathing trace, read the change from a trough to the next peak to find the volume of one breath. Count complete cycles over a known time. For example, six breaths in 20 seconds is 18 breaths per minute. Multiply this rate by the volume per breath."], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "ask", id: "formula", q: formula },
       { type: "set", id: "calculate", heading: "Calculate and interpret", reteachInput: "ventilation", qs: set1 },
       { type: "input", key: "peak", review: 3, heading: "Peak expiratory flow", paragraphs: [lesson.explain[1], lesson.model[2]], figures: () => fig(lesson.explainDiagrams, 1).concat(fig(lesson.modelDiagrams, 2)) },
