@@ -857,8 +857,8 @@
   X("roles-burden", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
     type: "written",
     stem: "A patient would need time away from work for another fertility investigation. Discuss one potential benefit and one limitation of undergoing the investigation.",
-    markPoints: ["The result may narrow possible causes or inform a later decision.", "Attendance has a practical cost and an investigation may still leave the cause uncertain."],
-    markNotes: [{"accept": ["could help determine whether another test is useful"], "notEnough": ["promising a diagnosis or cure"]}, {"accept": ["time away from work or an associated loss of income"], "notEnough": ["stating it costs money without explaining whose cost"]}],
+    markPoints: ["The result may narrow possible causes or inform a later decision.", "Time away from work is a practical burden. Another valid limitation is that the result may leave the cause uncertain."],
+    markNotes: [{"accept": ["could help determine whether another test is useful"], "notEnough": ["promising a diagnosis or cure"]}, {"accept": ["time away from work or an associated loss of income", "the result may not identify the cause"], "notEnough": ["stating it costs money without explaining whose cost"]}],
     model: "The result may help narrow the cause and avoid an unhelpful next step. The visit takes time away from work, and useful information is possible rather than guaranteed.",
     explain: "Tie the possible benefit to information and the burden to this patient.",
     misconception: "An investigation is not a treatment outcome.",
@@ -877,10 +877,10 @@
 
   X("roles-history", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#parts", "C:M R:M A:M S:M", {
     type: "written",
-    stem: "A patient reports that their menstrual cycles vary in length. Explain why recording this history matters when interpreting a hormone result taken on a fixed calendar day.",
-    markPoints: ["The sample may have been taken at a different stage of the cycle than expected.", "A single reading may therefore be inconclusive about ovulation."],
-    markNotes: [{accept:["ovulation may occur earlier or later than predicted"],notEnough:["the patient has irregular cycles without explaining the effect on timing"]},{accept:["review timing before drawing a conclusion"],notEnough:["assuming the result proves infertility"]}],
-    model: "Cycle length can change when ovulation occurs. A sample on the same numbered day can therefore represent different stages. Its interpretation depends on the timing as well as the measured value.",
+    stem: "A patient’s cycles range from 28 to 40 days. A blood test on day 21 shows low progesterone. Explain why this result alone cannot show that ovulation failed.",
+    markPoints: ["Ovulation can occur later in a longer cycle, so day 21 may be too early to detect the usual rise in progesterone.", "A low value before that rise is compatible with ovulation later in the cycle."],
+    markNotes: [{accept:["ovulation may occur earlier or later than predicted"],notEnough:["the patient has irregular cycles without explaining the effect on timing"]},{accept:["the patient might still ovulate after the sample was taken", "this result cannot distinguish late ovulation from anovulation"],notEnough:["assuming the result proves infertility"]}],
+    model: "Progesterone normally rises after ovulation. In a longer cycle, ovulation can occur later, so the day 21 sample may precede that rise. The low value is consistent with either late ovulation or no ovulation.",
     explain: "Use the history to ask whether the test actually sampled the intended stage.",
     misconception: "A fixed calendar date does not guarantee a fixed biological stage.",
     hintCue: "What determines when the hormone result is informative?"
