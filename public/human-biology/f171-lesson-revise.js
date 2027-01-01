@@ -163,6 +163,16 @@ s("f171-exercise-not-cure","2.2.therapies","apply","After three months of exerci
  [["Exercise has replaced the neurones that she had lost.","Exercise does not replace the lost neurones."],["Her diagnosis was wrong, because this disease never improves.","The movement of a patient can improve with therapy. The diagnosis can still be correct."],["Exercise has no effect, so she walks better only by chance.","Exercise can improve balance and strength in Parkinson’s disease."]],
  "Exercise has improved her balance, but she still has the disease.","Exercise manages the effects of the disease. The cells that release dopamine are still lost.","A patient can feel better and still have the disease.","Which cells are lost in this disease? Can exercise replace them?"),
 
+/* ---------- 2.2 Interpreting a retinal treatment outcome ---------- */
+w("f171-retinal-outcome","2.2","apply","After treatment for wet macular degeneration, 6 patients read more letters on an eye chart, 12 read the same number and 6 read fewer.\n\nCalculate the percentage whose score stayed the same or improved. Explain whether this percentage shows how many regained normal sight.",
+ [["75%: (12 + 6) ÷ 24 × 100.",["three quarters, expressed as 75%"],["25% counts only those who improved"]],
+  ["The scores show change from each patient's starting point.",["the 12 unchanged scores count towards the percentage"],["treatment worked"]],
+  ["Even an improved score could still be below normal.",["no final scores or normal-sight benchmark are given","stable sight may still be impaired"],["they could need glasses"]]],
+ "18 of 24 patients scored the same or better, so the percentage is 75%. The comparison is with their own earlier scores. Someone who read more letters could still have impaired sight.",
+ "Count both groups named in the question. To judge recovery of normal sight, you would also need to know the level of vision each person reached.",
+ "A stable score can be clinically valuable even when the person still has difficulty seeing.",
+ "Which groups belong in the numerator?"),
+
 /* ---------- 3.2.1 Cancer and clinical immunology ---------- */
 s("f171-immunodeficiency-cancer","3.2.1.cancer","core","Why does an immunodeficiency increase the risk of some cancers?","Fewer abnormal cells are found and destroyed.",
  [["Pathogens change into new cancer cells.","Cancer cells are the body’s own cells. They are not pathogens."],["The body makes too many antibodies.","In many immunodeficiencies, the body makes too few antibodies."],["The person’s cells cannot divide.","Cancer cells divide without control."]],
