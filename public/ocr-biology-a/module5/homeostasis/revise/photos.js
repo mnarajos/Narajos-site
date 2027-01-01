@@ -1,0 +1,1 @@
+window.ALEVEL_PHOTO_QUESTIONS={"photos":{"ear-thermometer-screen":{"src":"/assets/own-photos/ear-thermometer-screen.webp","w":740,"h":740,"alt":"A hand holds a white and silver ear thermometer. Its screen shows 37.9 °C.","credit":[["Author’s own photograph","/terms/"]]}},"questions":[]};

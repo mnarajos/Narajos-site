@@ -1,0 +1,307 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "concept": {
+    "id": "pass1",
+    "title": "Read the passage: lactose intolerance",
+    "spec": "OCR H420 2.1.4 application",
+    "needs": [
+      "sugars",
+      "enzymes",
+      "tests"
+    ],
+    "key": [
+      "<b>Read the whole passage once</b> before the questions. Then go back to the lines each question names.",
+      "‘<b>Use information from the passage</b>’ means use what the lines say. ‘<b>…and your own knowledge</b>’ means also add A-level biology that the passage does not give.",
+      "The passage is often about something you have not studied. The questions still test the specification: here, disaccharides, enzymes and the test for reducing sugars."
+    ],
+    "gate": "The passage stays at the top of each question. Use the information given and, where asked, your own knowledge.",
+    "passage": {
+      "title": "Lactose intolerance",
+      "lines": [
+        "Milk contains the disaccharide lactose. In the small intestine, the enzyme",
+        "lactase hydrolyses lactose into glucose and galactose, which are absorbed into the blood.",
+        "In most mammals, less lactase is made after the young stop feeding on milk.",
+        "In some human populations, a mutation keeps lactase production high in adults.",
+        "In people who make little lactase, much of the lactose they drink is not hydrolysed.",
+        "It passes to the large intestine, where bacteria ferment it without oxygen.",
+        "Fermentation releases gases, such as carbon dioxide and hydrogen,",
+        "which cause bloating. The lactose also makes the water potential of the gut contents",
+        "more negative, so water moves into the large intestine by osmosis, causing diarrhoea.",
+        "Lactose-free milk is made by passing milk over lactase that is immobilised on beads.",
+        "The lactase is not released into the milk, and the same beads can be used many times.",
+        "Doctors can test for lactose intolerance by measuring blood glucose after a lactose drink."
+      ]
+    },
+    "st": 5,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: what type of molecule is lactase?",
+      "opts": [
+        "An enzyme",
+        "A sugar",
+        "A lipid",
+        "A hormone"
+      ],
+      "a": 0,
+      "why": "Lactase is an enzyme; -ase is a common enzyme-name ending. Lactose is the sugar it hydrolyses."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Lines 1–2: which bond does lactase hydrolyse?",
+      "opts": [
+        "Glycosidic bond",
+        "Peptide bond",
+        "Ester bond",
+        "Phosphodiester bond"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Peptide bonds join amino acids.",
+        "Ester bonds join glycerol and fatty acids.",
+        "Phosphodiester bonds join nucleotides."
+      ],
+      "why": "Lactose is a disaccharide, so its two monosaccharides are joined by a glycosidic bond."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Lines 3–4: which statement does the passage support?",
+      "opts": [
+        "Most adult mammals make less lactase than their young do",
+        "All adult humans make very little lactase, whatever their population",
+        "The mutation stops lactase being made in adults",
+        "Young mammals do not make any lactase while they feed on milk"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Line 4 says some human populations keep lactase production high.",
+        "Line 4 says the mutation keeps production high, not that it stops it.",
+        "Line 3 says less lactase is made after the young stop feeding on milk, so the young do make it."
+      ],
+      "why": "Line 3 says less lactase is made after the young stop feeding on milk. Read exactly what the lines say – no more."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Line 12: a person’s blood glucose rises very little after a lactose drink. A doctor says this suggests lactose intolerance. Which extra result would make this conclusion more secure?",
+      "hintPrompt": "Separate lactose hydrolysis, sugar absorption and the blood-glucose response.",
+      "hint": "Ask which comparison tests what happens after hydrolysis, and what it leaves unmeasured.",
+      "opts": [
+        "Their blood glucose rises normally after the amount of glucose the lactose could release",
+        "Their blood glucose rises very little after a second lactose drink as well",
+        "Their blood glucose was measured more often in the hour after the drink",
+        "Their blood glucose concentration is normal before the lactose drink"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Repeating the same test does not rule out a problem with absorbing glucose.",
+        "More readings give more detail but do not rule out other explanations.",
+        "A normal starting value does not show that glucose can be absorbed."
+      ],
+      "why": "A normal response to that amount of glucose supports absorption without first hydrolysing lactose. Compared with the small lactose response, this makes reduced lactose hydrolysis more plausible. It does not measure lactase directly, exclude every alternative explanation or establish a diagnosis by itself."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Lines 6–7: what happens to lactose in the large intestine in this example?",
+      "opts": [
+        "Bacteria ferment it, releasing energy and gases",
+        "It is absorbed directly as blood glucose",
+        "Lactase turns it into a protein",
+        "It becomes an enzyme used in respiration"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Lactose that is not hydrolysed in the small intestine passes into the large intestine.",
+        "Lactase hydrolyses lactose into sugars, not protein.",
+        "Lactose is a sugar, not an enzyme."
+      ],
+      "why": "Bacteria ferment the lactose; the passage states that gases are released."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Lines 1–2: lactase hydrolyses lactose, but not sucrose. Why?",
+      "opts": [
+        "Only lactose fits the active site",
+        "Sucrose is not a disaccharide",
+        "Sucrose has no glycosidic bond",
+        "Lactase provides energy only to lactose"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "The active site is complementary to lactose, not to sucrose",
+        "Sucrose is a monosaccharide, so there is no bond to hydrolyse",
+        "Sucrose is joined by a peptide bond, which lactase cannot hydrolyse",
+        "Sucrose denatures lactase, so the enzyme stops working"
+      ],
+      "a2": 0,
+      "why": "Lactase is specific: its active site is complementary to lactose, allowing it to catalyse lactose hydrolysis, unlike sucrose in this example."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A glass holds 250 cm³ of milk. Milk contains 4.8 g of lactose per 100 cm³. Calculate the mass of lactose in the glass.",
+      "a": 12,
+      "unit": "g",
+      "why": "4.8 × ⟦250|100⟧ = 12 g.",
+      "alt": "p1mass"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A carton holds 200 cm³ of milk. Milk contains 4.7 g of lactose per 100 cm³. Calculate the mass of lactose in the carton.",
+      "a": 9.4,
+      "unit": "g",
+      "why": "4.7 × ⟦200|100⟧ = 9.4 g.",
+      "alt": "p1mass"
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Lines 10–11: give one advantage of immobilising the lactase.",
+      "opts": [
+        "The lactase can be reused, and it does not end up in the milk",
+        "The lactase works faster, because it is not attached to anything",
+        "The milk is sterilised as it passes over the beads of lactase",
+        "The lactase changes the lactose into a protein the body can use"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Immobilised lactase is attached to beads.",
+        "The passage says nothing about sterilising, and lactase does not kill microorganisms.",
+        "Lactase hydrolyses lactose into sugars, not proteins."
+      ],
+      "why": "Lines 10–11 give both advantages: the enzyme stays on the beads, so it does not contaminate the milk, and it can be reused."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Lines 10–11: lactose-free milk still gives a brick-red precipitate in Benedict’s test. Explain why.",
+      "opts": [
+        "Its glucose and galactose are both reducing sugars",
+        "Some lactose is left, and lactose is the only reducing sugar",
+        "Lactase is a protein, and proteins turn Benedict’s reagent brick-red",
+        "The beads release reducing sugars into the milk as it flows past"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Glucose and galactose are reducing sugars too.",
+        "Proteins are tested with biuret reagent, not Benedict’s.",
+        "Line 11 says nothing is released from the beads."
+      ],
+      "why": "Lactose is hydrolysed into glucose and galactose, and both are reducing sugars."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Line 12: a person with lactose intolerance drinks a lactose solution. What happens to their blood glucose concentration?",
+      "opts": [
+        "It rises only a little",
+        "It rises a lot",
+        "It falls",
+        "It changes by the same amount as in a person who makes plenty of lactase"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Little lactose is hydrolysed, so little glucose is absorbed",
+        "Lactose itself is absorbed and is measured as glucose",
+        "Bacteria in the large intestine use up the blood glucose",
+        "Lactose is hydrolysed in the large intestine, and the glucose is absorbed there"
+      ],
+      "a2": 0,
+      "why": "With little lactase, little glucose is released and absorbed, so blood glucose rises much less than in a person who makes plenty of lactase."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Use information from lines 5–9 and your own knowledge to explain why a person who makes little lactase gets bloating after drinking milk.",
+      "marks": [
+        "Little lactase, so most lactose is not hydrolysed in the small intestine",
+        "Lactose is a disaccharide, so it is not absorbed",
+        "The lactose reaches the large intestine, where bacteria ferment it",
+        "Gases such as carbon dioxide and hydrogen are released, causing bloating"
+      ]
+    }
+  ],
+  "photos": {},
+  "questionEvidence": [
+    {
+      "position": 1,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 2,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 3,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 4,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 5,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 6,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 7,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 8,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 9,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 10,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 11,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 12,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    }
+  ],
+  "remaining": [
+    "Wider scientific and owner review of the copied lesson and linked material remains open."
+  ]
+}

@@ -55,10 +55,12 @@
   damselfly:{alt:"A blue damselfly on lavender flowers.",note:"Lavender’s scent comes from volatile simple molecules, with only weak intermolecular forces between them."},
   "sea-and-sky":{alt:"A blue sea and sky seen over green bushes.",note:"Land and sea receive the same solar irradiation. Water’s high specific heat capacity helps give the sea a narrower temperature range than land."},
   "kayaker-at-sunset":{alt:"A person paddling a kayak at sunset, with boats and hills behind.",note:"Contracting muscles are sustained by energy transferred during respiration."},
+  "pink-flower":{alt:"A pink flower with dark spots and yellow stamens.",note:"Brightly coloured petals attract insect pollinators, which carry pollen between flowers."},
   "sea-urchins":{alt:"A pile of orange sea urchins with long spines.",note:"Sea urchins’ formidable spines deter hungry predators."}
  };
  function photoKey(){
   var body=document.body,list=body.classList,sci=body.dataset.sci;
+  if(list.contains("ocr-front"))return "pink-flower";
   if(list.contains("course-alevel"))return "turtle";
   if(list.contains("course-human-biology"))return "kayaker-at-sunset";
   if(list.contains("course-ks3"))return "sea-urchins";

@@ -1753,6 +1753,8 @@ export const gcseLearnFigures = {
   "p5-levers": {after: 0, build: leverDiagram},
   "p5-fluidpressure": [
     {after: 2, build: upthrustDiagram},
+    {after: 2, id: "snorkeller-floating-in-life-jacket", title: "Floating in a life jacket",
+      note: "A life jacket takes up a lot of space but weighs very little. It helps the upthrust to equal the person's weight while their head is still above the water."},
     {after: 2, id: "outrigger-boats-floating", title: "Boats floating on the sea",
       note: "Each boat floats because the upthrust from the water equals its weight. When more people get on, the boat sinks a little lower. The upthrust increases until it equals the new weight."}
   ],
@@ -1760,6 +1762,8 @@ export const gcseLearnFigures = {
   "p5-terminalgraphs": {after: 2, build: skydiverStages},
   "p6-reflection": [
     {after: 1, build: reflectionRays},
+    {after: 0, id: "snorkeller-reflected-under-water-surface", title: "Reflection seen from under water",
+      note: "The boundary between water and air is above the swimmer. Some light reflects at this boundary, so you can see a wavy reflection of him."},
     {after: 2, id: "calm-and-rippled-water", title: "Smooth and rough surfaces",
       note: "A: calm water is smooth, so it reflects light evenly and you can see a clear image of the trees. B: rippled water reflects light in many directions, so there is no clear image."}
   ],

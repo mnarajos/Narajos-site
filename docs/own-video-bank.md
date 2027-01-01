@@ -14,7 +14,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 
 - **Picking up an unplaced clip.** "Possible use" notes are suggestions, not instructions. Check `public/assets/lesson-animation.js` and the lesson files first, watch the clip before captioning, apply the places and blur rules, check AQA wording, and update this file with where it was placed. Clips play muted.
 
-## Files (83)
+## Files (85)
 
 | File | Size (px) | Length | What is shown |
 | --- | --- | --- | --- |
@@ -111,3 +111,5 @@ Also placed with the same credit: Slinky drop (GCSE Physics resultant force; KS3
 | `own-waterfall-and-walker.mp4` | 960 x 540 | 11.0 s | a waterfall in Wales dropping over a rock ledge into a pool, with a person (Matt, who agreed; not named on the site) walking on the rocks beside it. Sound removed; trimmed to the part before other visitors appear. A still from it with height labels is PLACED: GCSE Learn p1-kegpe (`waterfall-with-height-labels`). Possible use: energy transfers in falling water, erosion. Added 30 December 2026. |
 | `own-fish-shoal-planted-tank.mp4` | 720 x 1280 | 5.5 s | small orange and yellow fish swimming among plants in a tank. Sound removed; trimmed. Possible use: speed from distance and time, community, abiotic factors of water. Added 30 December 2026. |
 | `own-orange-fish-resting-on-leaf.mp4` | 720 x 1280 | 9.8 s | an orange fish resting on a leaf in a tank, then a close view of its head, eye and gill cover. Sound removed. Possible use: gas exchange in fish, gill cover. Watch it to confirm whether the gill cover can be seen moving before the caption says so. Added 30 December 2026. |
+| `own-mimosa-leaves-folding-when-touched.mp4` | 720 x 1280 | 17.0 s | a finger taps the leaves of a potted Mimosa and the leaflets fold together. PLACED: GCSE Learn b3-plantdefence, 31 December 2026. |
+| `own-mimosa-leaf-held-and-shaken.mp4` | 720 x 1280 | 11.8 s | a hand holds one picked Mimosa leaf over a metal sink and waves it. Possible use: not yet known; ask Dr Narajos what it was meant to show. |
