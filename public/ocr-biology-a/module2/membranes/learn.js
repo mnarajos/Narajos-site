@@ -128,7 +128,49 @@ window.OcrLearn = {
       "why": "ATP is produced by metabolic processes, not by cholesterol."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "Which part of the membrane allows cells to recognise each other?",
+     "hint": "How might an outward-facing part of the membrane carry a recognition signal?",
+     "why": "Glycoproteins act as recognition sites and receptors.",
+     "options": [
+      {
+       "text": "Glycoproteins",
+       "right": true
+      },
+      {
+       "text": "Cholesterol"
+      },
+      {
+       "text": "Phospholipid tails"
+      },
+      {
+       "text": "Phosphate heads"
+      }
+     ]
+    },
+    {
+     "ask": "A hormone binds to a membrane-bound receptor. Which statement describes the receptor’s role?",
+     "hint": "What does a receptor bind, and what does that allow the cell to do?",
+     "why": "A membrane-bound receptor binds a specific signalling molecule, contributing to cell communication.",
+     "options": [
+      {
+       "text": "It binds a specific signalling molecule and helps the cell respond",
+       "right": true
+      },
+      {
+       "text": "It makes every substance pass freely through the membrane"
+      },
+      {
+       "text": "It hydrolyses ATP to transport all hormones into the nucleus"
+      },
+      {
+       "text": "It provides the fatty acid tails of every phospholipid"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Measuring permeability",
@@ -157,7 +199,29 @@ window.OcrLearn = {
       "why": "The colour comes from pigment released by the beetroot."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "In this beetroot investigation, which reading shows the most pigment in the surrounding solution?",
+     "hint": "How does the amount of pigment in solution affect the light absorbed?",
+     "why": "More pigment leaks out, so the solution absorbs more light.",
+     "options": [
+      {
+       "text": "The highest absorbance",
+       "right": true
+      },
+      {
+       "text": "The lowest absorbance"
+      },
+      {
+       "text": "An absorbance of zero"
+      },
+      {
+       "text": "The same absorbance in every sample"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Controlling variables",
@@ -186,7 +250,19 @@ window.OcrLearn = {
       "why": "That would disrupt the membranes rather than remove surface pigment."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "Explain why beetroot membranes can become more permeable when heated from 20 °C to 60 °C.",
+     "hint": "How might temperature affect phospholipid movement and protein structure, and what could that mean for pigment escape?",
+     "points": [
+      "Phospholipids gain kinetic energy and move more, so the bilayer becomes more fluid.",
+      "The bilayer can become disrupted, so pigment can leak out.",
+      "At high temperatures, membrane proteins can denature.",
+      "This can increase membrane permeability, so more pigment leaks out."
+     ]
+    }
+   ]
   },
   {
    "title": "Choosing the colour of light",
@@ -219,78 +295,6 @@ window.OcrLearn = {
      }
     ]
    }
-  }
- ],
- "more": [
-  {
-   "ask": "Which part of the membrane allows cells to recognise each other?",
-   "hint": "How might an outward-facing part of the membrane carry a recognition signal?",
-   "why": "Glycoproteins act as recognition sites and receptors.",
-   "options": [
-    {
-     "text": "Glycoproteins",
-     "right": true
-    },
-    {
-     "text": "Cholesterol"
-    },
-    {
-     "text": "Phospholipid tails"
-    },
-    {
-     "text": "Phosphate heads"
-    }
-   ]
-  },
-  {
-   "ask": "In this beetroot investigation, which reading shows the most pigment in the surrounding solution?",
-   "hint": "How does the amount of pigment in solution affect the light absorbed?",
-   "why": "More pigment leaks out, so the solution absorbs more light.",
-   "options": [
-    {
-     "text": "The highest absorbance",
-     "right": true
-    },
-    {
-     "text": "The lowest absorbance"
-    },
-    {
-     "text": "An absorbance of zero"
-    },
-    {
-     "text": "The same absorbance in every sample"
-    }
-   ]
-  },
-  {
-   "ask": "Explain why beetroot membranes can become more permeable when heated from 20 °C to 60 °C.",
-   "hint": "How might temperature affect phospholipid movement and protein structure, and what could that mean for pigment escape?",
-   "points": [
-    "Phospholipids gain kinetic energy and move more, so the bilayer becomes more fluid.",
-    "The bilayer can become disrupted, so pigment can leak out.",
-    "At high temperatures, membrane proteins can denature.",
-    "This can increase membrane permeability, so more pigment leaks out."
-   ]
-  },
-  {
-   "ask": "A hormone binds to a membrane-bound receptor. Which statement describes the receptor’s role?",
-   "hint": "What does a receptor bind, and what does that allow the cell to do?",
-   "why": "A membrane-bound receptor binds a specific signalling molecule, contributing to cell communication.",
-   "options": [
-    {
-     "text": "It binds a specific signalling molecule and helps the cell respond",
-     "right": true
-    },
-    {
-     "text": "It makes every substance pass freely through the membrane"
-    },
-    {
-     "text": "It hydrolyses ATP to transport all hormones into the nucleus"
-    },
-    {
-     "text": "It provides the fatty acid tails of every phospholipid"
-    }
-   ]
   }
  ]
 };

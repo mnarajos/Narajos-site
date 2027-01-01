@@ -92,7 +92,30 @@ window.ALevelCardLessons = {
        "why": "The Golgi apparatus modifies and packages molecules; it does not make ATP."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "Which organelle is the site of aerobic respiration?",
+      "hint": "Where is ATP made?",
+      "why": "Mitochondria carry out aerobic respiration and make ATP.",
+      "options": [
+       {
+        "text": "Mitochondrion",
+        "right": true
+       },
+       {
+        "text": "Ribosome"
+       },
+       {
+        "text": "Golgi apparatus"
+       },
+       {
+        "text": "Chloroplast",
+        "why": "Chloroplasts are the site of photosynthesis."
+       }
+      ]
+     }
+    ]
    },
    {
     "title": "Ribosomes and ER",
@@ -151,7 +174,40 @@ window.ALevelCardLessons = {
        "why": "The protein is processed in rough ER before it reaches the Golgi."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "A pancreas cell secretes large amounts of enzyme. Which pair of organelles would it have many of?",
+      "hint": "Enzymes are proteins.",
+      "why": "Enzymes are proteins: made on rough ER, packaged by the Golgi.",
+      "options": [
+       {
+        "text": "Rough ER and Golgi apparatus",
+        "right": true
+       },
+       {
+        "text": "Chloroplasts and vacuoles"
+       },
+       {
+        "text": "Smooth ER and lysosomes"
+       },
+       {
+        "text": "Nuclei and cell walls",
+        "why": "A pancreas cell has no cell wall."
+       }
+      ]
+     },
+     {
+      "ask": "Describe how a protein to be secreted is made and leaves the cell.",
+      "hint": "What carries the instructions out of the nucleus, and which structures make, modify and move the protein?",
+      "points": [
+       "mRNA leaves the nucleus through a nuclear pore.",
+       "The protein is made on ribosomes on the rough ER and processed in the rough ER.",
+       "It is moved in a vesicle to the Golgi apparatus, where it is modified and packaged into vesicles.",
+       "The vesicle fuses with the cell-surface membrane, releasing the protein (exocytosis)."
+      ]
+     }
+    ]
    },
    {
     "title": "Cell-surface membrane, cell walls and vacuoles",
@@ -181,7 +237,138 @@ window.ALevelCardLessons = {
        "why": "Starch is a storage polysaccharide, not a wall material."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "Which structure controls which substances enter and leave a eukaryotic cell?",
+      "hint": "Which structure surrounds every eukaryotic cell?",
+      "why": "The cell-surface membrane surrounds the cell and controls what enters and leaves it.",
+      "options": [
+       {
+        "text": "Cell-surface membrane",
+        "right": true
+       },
+       {
+        "text": "Nuclear envelope"
+       },
+       {
+        "text": "Golgi apparatus"
+       },
+       {
+        "text": "Cellulose cell wall",
+        "why": "The cell wall is freely permeable."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Read an electron micrograph",
+    "text": [
+     "Use size, shape and internal membranes to identify each labelled structure."
+    ],
+    "photo": {
+     "src": "/assets/micrographs/pancreas-acinar-tem.webp",
+     "width": 960,
+     "height": 720,
+     "alt": "Grey electron micrograph of a pancreatic cell with four lettered markers. A, in the centre: a very large, mottled round structure of pale and dark patches. B, just right of that structure: many thin, closely packed parallel membranes. C, at the lower left: a small oval structure with fine stripes across it. D, at the right edge: a dark, round, solid body. The scale bar in the bottom left corner is 500 nm.",
+     "caption": "Part of one pancreatic cell.",
+     "credit": "Pancreatic acinar cells, transmission electron micrograph. Louisa Howard, Dartmouth Electron Microscope Facility, public domain. Letters added."
+    },
+    "question": {
+     "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled A?",
+     "hint": "Which structure is the largest in the cell and holds the cell's DNA?",
+     "why": "A is the nucleus. It is the largest structure in the cell and contains the DNA.",
+     "options": [
+      {
+       "text": "Mitochondrion",
+       "why": "Mitochondria are much smaller, with a folded inner membrane."
+      },
+      {
+       "text": "Nucleus",
+       "right": true
+      },
+      {
+       "text": "Vesicle",
+       "why": "A vesicle is a small round sac, far smaller than A."
+      },
+      {
+       "text": "Golgi apparatus",
+       "why": "Golgi is a stack of curved membrane sacs, not one large round structure."
+      }
+     ]
+    },
+    "also": [
+     {
+      "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled B?",
+      "hint": "Look for the many thin parallel membranes that fill much of this cell.",
+      "why": "B is endoplasmic reticulum, a network of flattened membrane sacs. In a cell that secretes enzymes, rough ER makes the proteins.",
+      "options": [
+       {
+        "text": "Lysosomes and vesicles",
+        "why": "These are rounded sacs, not long parallel membranes."
+       },
+       {
+        "text": "Endoplasmic reticulum",
+        "right": true
+       },
+       {
+        "text": "Cell-surface membrane",
+        "why": "That is a single boundary around the outside of the cell."
+       },
+       {
+        "text": "Mitochondrion",
+        "why": "A mitochondrion is a single oval organelle with an envelope around its folds."
+       }
+      ]
+     },
+     {
+      "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled C?",
+      "hint": "Which organelle has an oval outline and a folded inner membrane?",
+      "why": "C is a mitochondrion. Its inner membrane is folded into cristae. It is the site of aerobic respiration, which makes ATP.",
+      "options": [
+       {
+        "text": "Golgi apparatus",
+        "why": "Golgi has no outer envelope enclosing internal folds."
+       },
+       {
+        "text": "Lysosome",
+        "why": "A lysosome has no folded membranes inside."
+       },
+       {
+        "text": "Mitochondrion",
+        "right": true
+       },
+       {
+        "text": "Nucleus",
+        "why": "The nucleus is far larger than C."
+       }
+      ]
+     },
+     {
+      "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled D?",
+      "hint": "Which membrane-bound sac carries enzyme to the cell surface to be secreted?",
+      "why": "D is a vesicle, a membrane-bound sac. In this cell, vesicles like this hold digestive enzymes until they are secreted.",
+      "options": [
+       {
+        "text": "Vesicle",
+        "right": true
+       },
+       {
+        "text": "Ribosome",
+        "why": "Ribosomes are tiny dots with no membrane."
+       },
+       {
+        "text": "Nucleolus",
+        "why": "The nucleolus is inside the nucleus."
+       },
+       {
+        "text": "Mitochondrion",
+        "why": "A mitochondrion has internal folds, and D looks solid."
+       }
+      ]
+     }
+    ]
    },
    {
     "title": "Cells, tissues and organs",
@@ -216,189 +403,6 @@ window.ALevelCardLessons = {
      ]
     },
     "html": "<p class=\"al-related-lesson\">A real electron micrograph of a cell is in the microscopy lesson. <a class=\"al-quiet-link\" href=\"#catchup-a2-micro\">Microscopy evidence</a></p>"
-   }
-  ],
-  "more": [
-   {
-    "ask": "Which organelle is the site of aerobic respiration?",
-    "hint": "Where is ATP made?",
-    "why": "Mitochondria carry out aerobic respiration and make ATP.",
-    "options": [
-     {
-      "text": "Mitochondrion",
-      "right": true
-     },
-     {
-      "text": "Ribosome"
-     },
-     {
-      "text": "Golgi apparatus"
-     },
-     {
-      "text": "Chloroplast",
-      "why": "Chloroplasts are the site of photosynthesis."
-     }
-    ]
-   },
-   {
-    "ask": "Which structure controls which substances enter and leave a eukaryotic cell?",
-    "hint": "Which structure surrounds every eukaryotic cell?",
-    "why": "The cell-surface membrane surrounds the cell and controls what enters and leaves it.",
-    "options": [
-     {
-      "text": "Cell-surface membrane",
-      "right": true
-     },
-     {
-      "text": "Nuclear envelope"
-     },
-     {
-      "text": "Golgi apparatus"
-     },
-     {
-      "text": "Cellulose cell wall",
-      "why": "The cell wall is freely permeable."
-     }
-    ]
-   },
-   {
-    "ask": "A pancreas cell secretes large amounts of enzyme. Which pair of organelles would it have many of?",
-    "hint": "Enzymes are proteins.",
-    "why": "Enzymes are proteins: made on rough ER, packaged by the Golgi.",
-    "options": [
-     {
-      "text": "Rough ER and Golgi apparatus",
-      "right": true
-     },
-     {
-      "text": "Chloroplasts and vacuoles"
-     },
-     {
-      "text": "Smooth ER and lysosomes"
-     },
-     {
-      "text": "Nuclei and cell walls",
-      "why": "A pancreas cell has no cell wall."
-     }
-    ]
-   },
-   {
-    "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled A?",
-    "hint": "Which structure is the largest in the cell and holds the cell's DNA?",
-    "why": "A is the nucleus. It is the largest structure in the cell and contains the DNA.",
-    "photo": {
-     "src": "/assets/micrographs/pancreas-acinar-tem.webp",
-     "width": 960,
-     "height": 720,
-     "alt": "Grey electron micrograph of a pancreatic cell with four lettered markers. A, in the centre: a very large, mottled round structure of pale and dark patches. B, just right of that structure: many thin, closely packed parallel membranes. C, at the lower left: a small oval structure with fine stripes across it. D, at the right edge: a dark, round, solid body. The scale bar in the bottom left corner is 500 nm.",
-     "credit": "Pancreatic acinar cells, transmission electron micrograph. Louisa Howard, Dartmouth Electron Microscope Facility, public domain. Letters added."
-    },
-    "options": [
-     {
-      "text": "Mitochondrion"
-     },
-     {
-      "text": "Nucleus",
-      "right": true
-     },
-     {
-      "text": "Vesicle"
-     },
-     {
-      "text": "Golgi apparatus"
-     }
-    ]
-   },
-   {
-    "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled B?",
-    "hint": "Look for the many thin parallel membranes that fill much of this cell.",
-    "why": "B is endoplasmic reticulum, a network of flattened membrane sacs. In a cell that secretes enzymes, rough ER makes the proteins.",
-    "photo": {
-     "src": "/assets/micrographs/pancreas-acinar-tem.webp",
-     "width": 960,
-     "height": 720,
-     "alt": "Grey electron micrograph of a pancreatic cell with four lettered markers. A, in the centre: a very large, mottled round structure of pale and dark patches. B, just right of that structure: many thin, closely packed parallel membranes. C, at the lower left: a small oval structure with fine stripes across it. D, at the right edge: a dark, round, solid body. The scale bar in the bottom left corner is 500 nm.",
-     "credit": "Pancreatic acinar cells, transmission electron micrograph. Louisa Howard, Dartmouth Electron Microscope Facility, public domain. Letters added."
-    },
-    "options": [
-     {
-      "text": "Lysosomes and vesicles"
-     },
-     {
-      "text": "Endoplasmic reticulum",
-      "right": true
-     },
-     {
-      "text": "Cell-surface membrane"
-     },
-     {
-      "text": "Mitochondrion"
-     }
-    ]
-   },
-   {
-    "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled C?",
-    "hint": "Which organelle has an oval outline and a folded inner membrane?",
-    "why": "C is a mitochondrion. Its inner membrane is folded into cristae. It is the site of aerobic respiration, which makes ATP.",
-    "photo": {
-     "src": "/assets/micrographs/pancreas-acinar-tem.webp",
-     "width": 960,
-     "height": 720,
-     "alt": "Grey electron micrograph of a pancreatic cell with four lettered markers. A, in the centre: a very large, mottled round structure of pale and dark patches. B, just right of that structure: many thin, closely packed parallel membranes. C, at the lower left: a small oval structure with fine stripes across it. D, at the right edge: a dark, round, solid body. The scale bar in the bottom left corner is 500 nm.",
-     "credit": "Pancreatic acinar cells, transmission electron micrograph. Louisa Howard, Dartmouth Electron Microscope Facility, public domain. Letters added."
-    },
-    "options": [
-     {
-      "text": "Golgi apparatus"
-     },
-     {
-      "text": "Lysosome"
-     },
-     {
-      "text": "Mitochondrion",
-      "right": true
-     },
-     {
-      "text": "Nucleus"
-     }
-    ]
-   },
-   {
-    "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled D?",
-    "hint": "Which membrane-bound sac carries enzyme to the cell surface to be secreted?",
-    "why": "D is a vesicle, a membrane-bound sac. In this cell, vesicles like this hold digestive enzymes until they are secreted.",
-    "photo": {
-     "src": "/assets/micrographs/pancreas-acinar-tem.webp",
-     "width": 960,
-     "height": 720,
-     "alt": "Grey electron micrograph of a pancreatic cell with four lettered markers. A, in the centre: a very large, mottled round structure of pale and dark patches. B, just right of that structure: many thin, closely packed parallel membranes. C, at the lower left: a small oval structure with fine stripes across it. D, at the right edge: a dark, round, solid body. The scale bar in the bottom left corner is 500 nm.",
-     "credit": "Pancreatic acinar cells, transmission electron micrograph. Louisa Howard, Dartmouth Electron Microscope Facility, public domain. Letters added."
-    },
-    "options": [
-     {
-      "text": "Vesicle",
-      "right": true
-     },
-     {
-      "text": "Ribosome"
-     },
-     {
-      "text": "Nucleolus"
-     },
-     {
-      "text": "Mitochondrion"
-     }
-    ]
-   },
-   {
-    "ask": "Describe how a protein to be secreted is made and leaves the cell.",
-    "hint": "What carries the instructions out of the nucleus, and which structures make, modify and move the protein?",
-    "points": [
-     "mRNA leaves the nucleus through a nuclear pore.",
-     "The protein is made on ribosomes on the rough ER and processed in the rough ER.",
-     "It is moved in a vesicle to the Golgi apparatus, where it is modified and packaged into vesicles.",
-     "The vesicle fuses with the cell-surface membrane, releasing the protein (exocytosis)."
-    ]
    }
   ]
  },
@@ -465,7 +469,30 @@ window.ALevelCardLessons = {
        "why": "Bacteria have no membrane-bound organelles."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "Which feature is found in prokaryotic cells but not in eukaryotic cells?",
+      "hint": "Which structures are shared by both cell types, and what may differ in their outer layers?",
+      "why": "Only bacteria have murein walls; all cells have ribosomes and a membrane.",
+      "options": [
+       {
+        "text": "A murein cell wall",
+        "right": true
+       },
+       {
+        "text": "Ribosomes"
+       },
+       {
+        "text": "A cell-surface membrane"
+       },
+       {
+        "text": "A cellulose cell wall",
+        "why": "Plant and algal cells, which are eukaryotic, have cellulose walls."
+       }
+      ]
+     }
+    ]
    },
    {
     "title": "DNA in bacteria",
@@ -523,7 +550,20 @@ window.ALevelCardLessons = {
        "why": "Phospholipids form membranes, not walls."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "Give three differences between a bacterial cell and an animal cell.",
+      "hint": "Think about DNA, organelles and the outside of the cell.",
+      "points": [
+       "Bacteria have no nucleus; their DNA is free in the cytoplasm.",
+       "Bacterial DNA is circular and not associated with histones.",
+       "Bacteria have no membrane-bound organelles, such as mitochondria.",
+       "Bacteria have smaller ribosomes.",
+       "Bacteria have a murein cell wall (animal cells have no wall)."
+      ]
+     }
+    ]
    },
    {
     "title": "Viruses",
@@ -552,61 +592,29 @@ window.ALevelCardLessons = {
        "why": "Plasmids are small circles of DNA in bacteria."
       }
      ]
-    }
-   }
-  ],
-  "more": [
-   {
-    "ask": "Which feature is found in prokaryotic cells but not in eukaryotic cells?",
-    "hint": "Which structures are shared by both cell types, and what may differ in their outer layers?",
-    "why": "Only bacteria have murein walls; all cells have ribosomes and a membrane.",
-    "options": [
+    },
+    "also": [
      {
-      "text": "A murein cell wall",
-      "right": true
-     },
-     {
-      "text": "Ribosomes"
-     },
-     {
-      "text": "A cell-surface membrane"
-     },
-     {
-      "text": "A cellulose cell wall",
-      "why": "Plant and algal cells, which are eukaryotic, have cellulose walls."
+      "ask": "Why are viruses described as acellular?",
+      "hint": "Which cellular structures and protein-making machinery are present in a virus particle?",
+      "why": "A virus particle is genetic material in a capsid: not a cell.",
+      "options": [
+       {
+        "text": "They are not made of cells",
+        "right": true
+       },
+       {
+        "text": "They are made of one cell"
+       },
+       {
+        "text": "They have no genetic material"
+       },
+       {
+        "text": "They have no cell wall but do have cytoplasm",
+        "why": "Viruses have no cytoplasm."
+       }
+      ]
      }
-    ]
-   },
-   {
-    "ask": "Why are viruses described as acellular?",
-    "hint": "Which cellular structures and protein-making machinery are present in a virus particle?",
-    "why": "A virus particle is genetic material in a capsid: not a cell.",
-    "options": [
-     {
-      "text": "They are not made of cells",
-      "right": true
-     },
-     {
-      "text": "They are made of one cell"
-     },
-     {
-      "text": "They have no genetic material"
-     },
-     {
-      "text": "They have no cell wall but do have cytoplasm",
-      "why": "Viruses have no cytoplasm."
-     }
-    ]
-   },
-   {
-    "ask": "Give three differences between a bacterial cell and an animal cell.",
-    "hint": "Think about DNA, organelles and the outside of the cell.",
-    "points": [
-     "Bacteria have no nucleus; their DNA is free in the cytoplasm.",
-     "Bacterial DNA is circular and not associated with histones.",
-     "Bacteria have no membrane-bound organelles, such as mitochondria.",
-     "Bacteria have smaller ribosomes.",
-     "Bacteria have a murein cell wall (animal cells have no wall)."
     ]
    }
   ]
@@ -680,7 +688,19 @@ window.ALevelCardLessons = {
       "250": "Multiply by 1000, not 100.",
       "0.0025": "Going to a smaller unit, multiply by 1000."
      }
-    }
+    },
+    "also": [
+     {
+      "ask": "Convert 0.4 µm into nm.",
+      "hint": "nm is the smaller unit, so multiply by 1000.",
+      "why": "0.4 × 1000 = 400 nm.",
+      "number": 400,
+      "unit": "nm",
+      "wrong": {
+       "0.0004": "Going to a smaller unit, multiply by 1000."
+      }
+     }
+    ]
    },
    {
     "title": "Resolution",
@@ -710,7 +730,30 @@ window.ALevelCardLessons = {
        "why": "Electron microscopes use electromagnets, not glass lenses. Resolution depends on wavelength."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "Why can a light microscope not show ribosomes?",
+      "hint": "Compare a ribosome’s size with the smallest detail the instrument can resolve.",
+      "why": "Ribosomes are about 20 nm, far below the light microscope's resolution of about 200 nm.",
+      "options": [
+       {
+        "text": "Ribosomes are smaller than the resolution of a light microscope",
+        "right": true
+       },
+       {
+        "text": "Ribosomes are not stained"
+       },
+       {
+        "text": "Light microscopes cannot magnify above × 10"
+       },
+       {
+        "text": "Ribosomes are only found in dead cells",
+        "why": "Ribosomes are found in living cells."
+       }
+      ]
+     }
+    ]
    },
    {
     "title": "TEM and SEM",
@@ -785,48 +828,17 @@ window.ALevelCardLessons = {
       "0.5": "Convert 25 mm to µm (25 000 µm) before dividing.",
       "0.002": "Magnification = ⟦image|actual⟧, not actual ÷ image."
      }
-    }
-   }
-  ],
-  "more": [
-   {
-    "ask": "Convert 0.4 µm into nm.",
-    "hint": "nm is the smaller unit, so multiply by 1000.",
-    "why": "0.4 × 1000 = 400 nm.",
-    "number": 400,
-    "unit": "nm",
-    "wrong": {
-     "0.0004": "Going to a smaller unit, multiply by 1000."
-    }
-   },
-   {
-    "ask": "A chloroplast is 5 µm long. It is shown at × 4000. How long is the image in mm?",
-    "hint": "image size = actual size × magnification. Then convert µm to mm.",
-    "why": "5 × 4000 = 20 000 µm = 20 mm.",
-    "number": 20,
-    "unit": "mm",
-    "wrong": {
-     "20000": "That is in µm. Divide by 1000 for mm."
-    }
-   },
-   {
-    "ask": "Why can a light microscope not show ribosomes?",
-    "hint": "Compare a ribosome’s size with the smallest detail the instrument can resolve.",
-    "why": "Ribosomes are about 20 nm, far below the light microscope's resolution of about 200 nm.",
-    "options": [
+    },
+    "also": [
      {
-      "text": "Ribosomes are smaller than the resolution of a light microscope",
-      "right": true
-     },
-     {
-      "text": "Ribosomes are not stained"
-     },
-     {
-      "text": "Light microscopes cannot magnify above × 10"
-     },
-     {
-      "text": "Ribosomes are only found in dead cells",
-      "why": "Ribosomes are found in living cells."
+      "ask": "A chloroplast is 5 µm long. It is shown at × 4000. How long is the image in mm?",
+      "hint": "image size = actual size × magnification. Then convert µm to mm.",
+      "why": "5 × 4000 = 20 000 µm = 20 mm.",
+      "number": 20,
+      "unit": "mm",
+      "wrong": {
+       "20000": "That is in µm. Divide by 1000 for mm."
+      }
      }
     ]
    }
@@ -955,7 +967,30 @@ window.ALevelCardLessons = {
        "why": "Respiration releases energy; cholesterol does not."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "Which part of the membrane allows cells to recognise each other?",
+      "hint": "How might an outward-facing part of the membrane carry a recognition signal?",
+      "why": "Glycoproteins act as recognition sites and receptors.",
+      "options": [
+       {
+        "text": "Glycoproteins",
+        "right": true
+       },
+       {
+        "text": "Cholesterol"
+       },
+       {
+        "text": "Phospholipid tails"
+       },
+       {
+        "text": "Channel proteins",
+        "why": "Channel proteins let ions cross the membrane."
+       }
+      ]
+     }
+    ]
    },
    {
     "title": "Measuring permeability (RP4)",
@@ -984,7 +1019,30 @@ window.ALevelCardLessons = {
        "why": "The cell wall does not make pigment, and it is freely permeable."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "In RP4, which reading shows the most damaged membranes?",
+      "hint": "How does the amount of pigment in solution affect the light absorbed?",
+      "why": "More pigment leaks out, so the solution absorbs more light.",
+      "options": [
+       {
+        "text": "The highest absorbance",
+        "right": true
+       },
+       {
+        "text": "The lowest absorbance"
+       },
+       {
+        "text": "An absorbance of zero"
+       },
+       {
+        "text": "The reading that is closest to the control",
+        "why": "The control has undamaged membranes."
+       }
+      ]
+     }
+    ]
    },
    {
     "title": "Controlling variables",
@@ -1013,7 +1071,19 @@ window.ALevelCardLessons = {
        "why": "Rinsing in water does not stop osmosis."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "Explain why increasing temperature increases the permeability of beetroot cell membranes.",
+      "hint": "How might temperature affect phospholipid movement and protein structure, and what could that mean for pigment escape?",
+      "points": [
+       "Phospholipids gain kinetic energy and move more, so the bilayer becomes more fluid.",
+       "Gaps form, so pigment can leak out.",
+       "At high temperatures, membrane proteins denature.",
+       "This leaves holes in the membrane, so more pigment leaks out."
+      ]
+     }
+    ]
    },
    {
     "title": "Choosing the colour of light",
@@ -1046,60 +1116,6 @@ window.ALevelCardLessons = {
       }
      ]
     }
-   }
-  ],
-  "more": [
-   {
-    "ask": "Which part of the membrane allows cells to recognise each other?",
-    "hint": "How might an outward-facing part of the membrane carry a recognition signal?",
-    "why": "Glycoproteins act as recognition sites and receptors.",
-    "options": [
-     {
-      "text": "Glycoproteins",
-      "right": true
-     },
-     {
-      "text": "Cholesterol"
-     },
-     {
-      "text": "Phospholipid tails"
-     },
-     {
-      "text": "Channel proteins",
-      "why": "Channel proteins let ions cross the membrane."
-     }
-    ]
-   },
-   {
-    "ask": "In RP4, which reading shows the most damaged membranes?",
-    "hint": "How does the amount of pigment in solution affect the light absorbed?",
-    "why": "More pigment leaks out, so the solution absorbs more light.",
-    "options": [
-     {
-      "text": "The highest absorbance",
-      "right": true
-     },
-     {
-      "text": "The lowest absorbance"
-     },
-     {
-      "text": "An absorbance of zero"
-     },
-     {
-      "text": "The reading that is closest to the control",
-      "why": "The control has undamaged membranes."
-     }
-    ]
-   },
-   {
-    "ask": "Explain why increasing temperature increases the permeability of beetroot cell membranes.",
-    "hint": "How might temperature affect phospholipid movement and protein structure, and what could that mean for pigment escape?",
-    "points": [
-     "Phospholipids gain kinetic energy and move more, so the bilayer becomes more fluid.",
-     "Gaps form, so pigment can leak out.",
-     "At high temperatures, membrane proteins denature.",
-     "This leaves holes in the membrane, so more pigment leaks out."
-    ]
    }
   ]
  },
@@ -1171,6 +1187,29 @@ window.ALevelCardLessons = {
      "membrane-simple-diffusion",
      "membrane-channel-protein",
      "membrane-glucose-carrier"
+    ],
+    "also": [
+     {
+      "ask": "Which molecule moves into a cell by simple diffusion?",
+      "hint": "How do particle size and polarity or charge affect passage through the membrane’s hydrophobic core?",
+      "why": "CO₂ is small and non-polar.",
+      "options": [
+       {
+        "text": "Carbon dioxide",
+        "right": true
+       },
+       {
+        "text": "Glucose"
+       },
+       {
+        "text": "Potassium ions"
+       },
+       {
+        "text": "Sodium ions, through the phospholipids",
+        "why": "Charged ions need channel proteins."
+       }
+      ]
+     }
     ]
    },
    {
@@ -1230,7 +1269,30 @@ window.ALevelCardLessons = {
        "why": "The gradient does not push the protein into a new shape."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "Which change would increase the rate of facilitated diffusion of glucose?",
+      "hint": "What does glucose need to cross?",
+      "why": "More carriers let more glucose cross at once.",
+      "options": [
+       {
+        "text": "More carrier proteins in the membrane",
+        "right": true
+       },
+       {
+        "text": "Adding ATP"
+       },
+       {
+        "text": "A smaller surface area"
+       },
+       {
+        "text": "A shallower concentration gradient",
+        "why": "A shallower gradient lowers the rate."
+       }
+      ]
+     }
+    ]
    },
    {
     "title": "Passive",
@@ -1259,7 +1321,19 @@ window.ALevelCardLessons = {
        "why": "Active transport needs ATP."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "Compare simple diffusion with facilitated diffusion.",
+      "hint": "Compare the direction of movement and energy needs, then consider how particles cross the membrane.",
+      "points": [
+       "Both are passive and use no ATP.",
+       "Both move molecules down a concentration gradient.",
+       "Simple diffusion is directly through the phospholipid bilayer; facilitated diffusion uses channel or carrier proteins.",
+       "Simple diffusion is for small, non-polar molecules; facilitated diffusion is for ions and larger polar molecules."
+      ]
+     }
+    ]
    },
    {
     "title": "Rate of diffusion",
@@ -1290,60 +1364,6 @@ window.ALevelCardLessons = {
       }
      ]
     }
-   }
-  ],
-  "more": [
-   {
-    "ask": "Which molecule moves into a cell by simple diffusion?",
-    "hint": "How do particle size and polarity or charge affect passage through the membrane’s hydrophobic core?",
-    "why": "CO₂ is small and non-polar.",
-    "options": [
-     {
-      "text": "Carbon dioxide",
-      "right": true
-     },
-     {
-      "text": "Glucose"
-     },
-     {
-      "text": "Potassium ions"
-     },
-     {
-      "text": "Sodium ions, through the phospholipids",
-      "why": "Charged ions need channel proteins."
-     }
-    ]
-   },
-   {
-    "ask": "Which change would increase the rate of facilitated diffusion of glucose?",
-    "hint": "What does glucose need to cross?",
-    "why": "More carriers let more glucose cross at once.",
-    "options": [
-     {
-      "text": "More carrier proteins in the membrane",
-      "right": true
-     },
-     {
-      "text": "Adding ATP"
-     },
-     {
-      "text": "A smaller surface area"
-     },
-     {
-      "text": "A shallower concentration gradient",
-      "why": "A shallower gradient lowers the rate."
-     }
-    ]
-   },
-   {
-    "ask": "Compare simple diffusion with facilitated diffusion.",
-    "hint": "Compare the direction of movement and energy needs, then consider how particles cross the membrane.",
-    "points": [
-     "Both are passive and use no ATP.",
-     "Both move molecules down a concentration gradient.",
-     "Simple diffusion is directly through the phospholipid bilayer; facilitated diffusion uses channel or carrier proteins.",
-     "Simple diffusion is for small, non-polar molecules; facilitated diffusion is for ions and larger polar molecules."
-    ]
    }
   ]
  },
@@ -1410,7 +1430,30 @@ window.ALevelCardLessons = {
        "why": "Both happen across membranes."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "Which process moves an ion from a low to a high concentration?",
+      "hint": "Is movement from low to high concentration with or against the gradient, and what does that imply about energy?",
+      "why": "Only active transport moves substances against a concentration gradient.",
+      "options": [
+       {
+        "text": "Active transport",
+        "right": true
+       },
+       {
+        "text": "Facilitated diffusion"
+       },
+       {
+        "text": "Osmosis"
+       },
+       {
+        "text": "Simple diffusion",
+        "why": "Diffusion goes from high to low concentration."
+       }
+      ]
+     }
+    ]
    },
    {
     "title": "How the carrier works",
@@ -1535,7 +1578,30 @@ window.ALevelCardLessons = {
        "why": "Na⁺ is an ion and cannot cross the phospholipid bilayer. It enters through the co-transporter protein."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "Put the order right. Which happens first in glucose absorption by an ileum cell?",
+      "hint": "The gradient must exist before anything can move down it.",
+      "why": "The pump first makes the Na⁺ gradient; then co-transport; then glucose diffuses into the blood.",
+      "options": [
+       {
+        "text": "Na⁺ is pumped out of the cell into the blood",
+        "right": true
+       },
+       {
+        "text": "Glucose diffuses into the blood"
+       },
+       {
+        "text": "Na⁺ and glucose enter through the co-transporter"
+       },
+       {
+        "text": "Glucose is pumped into the cell using ATP",
+        "why": "Glucose enters with Na⁺ through the co-transporter."
+       }
+      ]
+     }
+    ]
    },
    {
     "title": "Step 3: into the blood",
@@ -1564,7 +1630,19 @@ window.ALevelCardLessons = {
        "why": "Glucose is too large and polar for this."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "Explain how glucose is absorbed from the lumen of the ileum into the blood.",
+      "hint": "Start with the sodium–potassium pump, then the co-transporter, then the blood side.",
+      "points": [
+       "Na⁺ is actively transported out of the epithelial cell into the blood by the sodium–potassium pump, using ATP.",
+       "This keeps the Na⁺ concentration in the cell lower than in the lumen.",
+       "Na⁺ diffuses into the cell down its gradient through a co-transporter, bringing glucose with it against its gradient.",
+       "Glucose moves from the cell into the blood by facilitated diffusion."
+      ]
+     }
+    ]
    },
    {
     "title": "ATP is used indirectly",
@@ -1593,81 +1671,29 @@ window.ALevelCardLessons = {
        "why": "The co-transporter still needs the Na⁺ gradient that the pump makes."
       }
      ]
-    }
-   }
-  ],
-  "more": [
-   {
-    "ask": "Which process moves an ion from a low to a high concentration?",
-    "hint": "Is movement from low to high concentration with or against the gradient, and what does that imply about energy?",
-    "why": "Only active transport moves substances against a concentration gradient.",
-    "options": [
+    },
+    "also": [
      {
-      "text": "Active transport",
-      "right": true
-     },
-     {
-      "text": "Facilitated diffusion"
-     },
-     {
-      "text": "Osmosis"
-     },
-     {
-      "text": "Simple diffusion",
-      "why": "Diffusion goes from high to low concentration."
+      "ask": "Ileum epithelial cells have many mitochondria. Why?",
+      "hint": "What maintains the sodium gradient needed for absorption, and where does its energy come from?",
+      "why": "Respiration in mitochondria makes the ATP used by the sodium–potassium pump.",
+      "options": [
+       {
+        "text": "To release ATP for the sodium–potassium pump",
+        "right": true
+       },
+       {
+        "text": "To make glucose for the blood"
+       },
+       {
+        "text": "To provide energy for facilitated diffusion"
+       },
+       {
+        "text": "To pump glucose directly through the co-transporter",
+        "why": "The co-transporter does not use ATP."
+       }
+      ]
      }
-    ]
-   },
-   {
-    "ask": "Put the order right. Which happens first in glucose absorption by an ileum cell?",
-    "hint": "The gradient must exist before anything can move down it.",
-    "why": "The pump first makes the Na⁺ gradient; then co-transport; then glucose diffuses into the blood.",
-    "options": [
-     {
-      "text": "Na⁺ is pumped out of the cell into the blood",
-      "right": true
-     },
-     {
-      "text": "Glucose diffuses into the blood"
-     },
-     {
-      "text": "Na⁺ and glucose enter through the co-transporter"
-     },
-     {
-      "text": "Glucose is pumped into the cell using ATP",
-      "why": "Glucose enters with Na⁺ through the co-transporter."
-     }
-    ]
-   },
-   {
-    "ask": "Ileum epithelial cells have many mitochondria. Why?",
-    "hint": "What maintains the sodium gradient needed for absorption, and where does its energy come from?",
-    "why": "Respiration in mitochondria makes the ATP used by the sodium–potassium pump.",
-    "options": [
-     {
-      "text": "To release ATP for the sodium–potassium pump",
-      "right": true
-     },
-     {
-      "text": "To make glucose for the blood"
-     },
-     {
-      "text": "To provide energy for facilitated diffusion"
-     },
-     {
-      "text": "To pump glucose directly through the co-transporter",
-      "why": "The co-transporter does not use ATP."
-     }
-    ]
-   },
-   {
-    "ask": "Explain how glucose is absorbed from the lumen of the ileum into the blood.",
-    "hint": "Start with the sodium–potassium pump, then the co-transporter, then the blood side.",
-    "points": [
-     "Na⁺ is actively transported out of the epithelial cell into the blood by the sodium–potassium pump, using ATP.",
-     "This keeps the Na⁺ concentration in the cell lower than in the lumen.",
-     "Na⁺ diffuses into the cell down its gradient through a co-transporter, bringing glucose with it against its gradient.",
-     "Glucose moves from the cell into the blood by facilitated diffusion."
     ]
    }
   ]
@@ -1764,7 +1790,30 @@ window.ALevelCardLessons = {
        "why": "Antibiotics play no part in rejection."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "Which can the immune system recognise as foreign?",
+      "hint": "Whose antigens are they?",
+      "why": "Another person's cells have different antigens.",
+      "options": [
+       {
+        "text": "Cells from another person",
+        "right": true
+       },
+       {
+        "text": "The person's own healthy cells"
+       },
+       {
+        "text": "Water molecules"
+       },
+       {
+        "text": "Glucose from a meal",
+        "why": "Glucose does not trigger an immune response."
+       }
+      ]
+     }
+    ]
    },
    {
     "title": "Antigen variability",
@@ -1824,7 +1873,30 @@ window.ALevelCardLessons = {
        "why": "The nucleus does not fuse with a phagosome."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "Put phagocytosis in order. What happens straight after the pathogen is engulfed?",
+      "hint": "Think about how the engulfed pathogen is broken down inside the phagocyte.",
+      "why": "Engulf → lysosome fuses → enzymes digest → antigens presented.",
+      "options": [
+       {
+        "text": "A lysosome fuses with the phagosome",
+        "right": true
+       },
+       {
+        "text": "The phagocyte recognises the pathogen"
+       },
+       {
+        "text": "The phagocyte presents antigens"
+       },
+       {
+        "text": "The pathogen is released back into the blood",
+        "why": "The pathogen stays in the phagosome and is digested."
+       }
+      ]
+     }
+    ]
    },
    {
     "title": "After phagocytosis",
@@ -1853,61 +1925,19 @@ window.ALevelCardLessons = {
        "why": "Antigens are not antibodies."
       }
      ]
-    }
-   }
-  ],
-  "more": [
-   {
-    "ask": "Put phagocytosis in order. What happens straight after the pathogen is engulfed?",
-    "hint": "Think about how the engulfed pathogen is broken down inside the phagocyte.",
-    "why": "Engulf → lysosome fuses → enzymes digest → antigens presented.",
-    "options": [
+    },
+    "also": [
      {
-      "text": "A lysosome fuses with the phagosome",
-      "right": true
-     },
-     {
-      "text": "The phagocyte recognises the pathogen"
-     },
-     {
-      "text": "The phagocyte presents antigens"
-     },
-     {
-      "text": "The pathogen is released back into the blood",
-      "why": "The pathogen stays in the phagosome and is digested."
+      "ask": "Describe phagocytosis.",
+      "hint": "What happens to the pathogen after it is engulfed, and what can the phagocyte display afterwards?",
+      "points": [
+       "The phagocyte recognises the pathogen's antigens.",
+       "It engulfs the pathogen, forming a phagosome.",
+       "A lysosome fuses with the phagosome.",
+       "Hydrolytic enzymes (lysozymes) break down the pathogen.",
+       "The phagocyte presents the pathogen's antigens on its surface."
+      ]
      }
-    ]
-   },
-   {
-    "ask": "Which can the immune system recognise as foreign?",
-    "hint": "Whose antigens are they?",
-    "why": "Another person's cells have different antigens.",
-    "options": [
-     {
-      "text": "Cells from another person",
-      "right": true
-     },
-     {
-      "text": "The person's own healthy cells"
-     },
-     {
-      "text": "Water molecules"
-     },
-     {
-      "text": "Glucose from a meal",
-      "why": "Glucose does not trigger an immune response."
-     }
-    ]
-   },
-   {
-    "ask": "Describe phagocytosis.",
-    "hint": "What happens to the pathogen after it is engulfed, and what can the phagocyte display afterwards?",
-    "points": [
-     "The phagocyte recognises the pathogen's antigens.",
-     "It engulfs the pathogen, forming a phagosome.",
-     "A lysosome fuses with the phagosome.",
-     "Hydrolytic enzymes (lysozymes) break down the pathogen.",
-     "The phagocyte presents the pathogen's antigens on its surface."
     ]
    }
   ]
@@ -1975,7 +2005,30 @@ window.ALevelCardLessons = {
        "why": "Protease cuts proteins. The enzyme that makes DNA from RNA is reverse transcriptase."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "What is HIV's genetic material?",
+      "hint": "It needs reverse transcriptase.",
+      "why": "HIV has RNA, which reverse transcriptase copies into DNA.",
+      "options": [
+       {
+        "text": "RNA",
+        "right": true
+       },
+       {
+        "text": "DNA"
+       },
+       {
+        "text": "Protein"
+       },
+       {
+        "text": "Lipid",
+        "why": "The lipid envelope surrounds the capsid."
+       }
+      ]
+     }
+    ]
    },
    {
     "title": "How HIV replicates",
@@ -2005,7 +2058,30 @@ window.ALevelCardLessons = {
        "why": "HIV targets helper T cells because they carry CD4 receptors, not because they are the most numerous."
       }
      ]
-    }
+    },
+    "also": [
+     {
+      "ask": "Why can antibiotics not treat HIV?",
+      "hint": "What do antibiotics act on?",
+      "why": "Antibiotics target bacterial structures and processes, which viruses do not have.",
+      "options": [
+       {
+        "text": "HIV is a virus, and antibiotics work on bacteria",
+        "right": true
+       },
+       {
+        "text": "HIV is too small to see"
+       },
+       {
+        "text": "HIV lives outside cells"
+       },
+       {
+        "text": "HIV has a murein wall that antibiotics cannot cross",
+        "why": "Viruses have no murein wall."
+       }
+      ]
+     }
+    ]
    },
    {
     "title": "How HIV causes AIDS",
@@ -2190,60 +2266,18 @@ window.ALevelCardLessons = {
        "why": "The control well has no patient serum, so the patient cannot be the source of the colour."
       }
      ]
-    }
-   }
-  ],
-  "more": [
-   {
-    "ask": "What is HIV's genetic material?",
-    "hint": "It needs reverse transcriptase.",
-    "why": "HIV has RNA, which reverse transcriptase copies into DNA.",
-    "options": [
+    },
+    "also": [
      {
-      "text": "RNA",
-      "right": true
-     },
-     {
-      "text": "DNA"
-     },
-     {
-      "text": "Protein"
-     },
-     {
-      "text": "Lipid",
-      "why": "The lipid envelope surrounds the capsid."
+      "ask": "Explain how an indirect ELISA shows that a person has antibodies against HIV.",
+      "hint": "What remains bound after each wash, and how could the final colour indicate the patient’s antibodies?",
+      "points": [
+       "HIV antigen is fixed to the well, and the patient's serum is added.",
+       "If present, the patient's antibodies bind to the antigen; the well is washed to remove unbound antibodies.",
+       "An enzyme-linked second antibody that binds the patient's antibody is added; unbound second antibody is washed away.",
+       "Substrate is added; a colour change shows the enzyme, and so the patient's antibody, is present."
+      ]
      }
-    ]
-   },
-   {
-    "ask": "Why can antibiotics not treat HIV?",
-    "hint": "What do antibiotics act on?",
-    "why": "Antibiotics target bacterial structures and processes, which viruses do not have.",
-    "options": [
-     {
-      "text": "HIV is a virus, and antibiotics work on bacteria",
-      "right": true
-     },
-     {
-      "text": "HIV is too small to see"
-     },
-     {
-      "text": "HIV lives outside cells"
-     },
-     {
-      "text": "HIV has a murein wall that antibiotics cannot cross",
-      "why": "Viruses have no murein wall."
-     }
-    ]
-   },
-   {
-    "ask": "Explain how an indirect ELISA shows that a person has antibodies against HIV.",
-    "hint": "What remains bound after each wash, and how could the final colour indicate the patient’s antibodies?",
-    "points": [
-     "HIV antigen is fixed to the well, and the patient's serum is added.",
-     "If present, the patient's antibodies bind to the antigen; the well is washed to remove unbound antibodies.",
-     "An enzyme-linked second antibody that binds the patient's antibody is added; unbound second antibody is washed away.",
-     "Substrate is added; a colour change shows the enzyme, and so the patient's antibody, is present."
     ]
    }
   ]
