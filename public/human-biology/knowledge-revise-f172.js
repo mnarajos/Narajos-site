@@ -12,6 +12,10 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f172-r-" + id, unit: "f172", area: Number(section[0]), section, level, support, source, cras,
+    ...(source.startsWith("f172/2.1.2.chisquare#") ? {catchup: "2.1.2.chisquare"} : {}),
+    ...(source.startsWith("f172/2.1.1.incomplete#") ? {catchup: "2.1.1.incomplete"} : {}),
+    ...(source.startsWith("f172/2.2.1.genemutations#") ? {catchup: "2.2.1.genemutations"} : {}),
+    ...(source.startsWith("f172/1.3.2.nationaldata#") ? {catchup: "1.3.2.nationaldata"} : {}),
     ...(source.startsWith("f172/2.2.2.acquired#") ? {catchup: "2.2.2.acquired"} : {}),
     ...(source.startsWith("f172/1.3.1.evolution#") ? {catchup: "1.3.1.evolution"} : {}),
     samAligned: false, knowledgeOnly: true
@@ -52,16 +56,16 @@
   S("a1-allele", "1.2", "warmup", "recognise", "f172/a1#gene", "C:L R:M A:L S:L",
     "What is an allele?",
     [["A version of a gene", ""],
-     ["A whole chromosome", "A chromosome carries many genes. An allele is one version of a single gene."],
-     ["A pair of homologous chromosomes", "Homologous chromosomes carry the same genes. The alleles are the versions on them."],
-     ["A protein made by a gene", "A protein is a gene product. An allele is a version of the DNA sequence."]],
+     ["A whole chromosome", "A chromosome carries many genes and is much larger than a single gene."],
+     ["A pair of homologous chromosomes", "Homologous chromosomes carry many genes; they are not a form of a single gene."],
+     ["A protein made by a gene", "A protein is a gene product made from amino acids; it is not itself a gene."]],
     "Alleles are different versions of the same gene, found at the same position on homologous chromosomes.",
     "Think about R and r on the two chromosomes.");
   S("a1-homologous", "1.2", "core", "recognise", "f172/a1#gene", "C:M R:M A:M S:L",
     "Which statement about a pair of homologous chromosomes is correct?",
     [["They carry the same genes in the same positions, but may carry different alleles", ""],
-     ["They always carry identical alleles at every gene", "They can carry different alleles, such as R on one and r on the other."],
-     ["They carry different genes in different positions along their length", "Homologous chromosomes carry the same genes at corresponding positions."],
+     ["They always carry identical alleles at every gene", "The word ‘always’ is too strong; homologous chromosomes are not necessarily identical."],
+     ["They carry different genes in different positions along their length", "A difference in gene position would mean the chromosomes were not homologous."],
      ["They are the two sister chromatids that form when one chromosome replicates", "Sister chromatids are copies made by replication. Homologous chromosomes come from different parents."]],
     "Homologous chromosomes match gene for gene, but the allele of each gene can differ between them.",
     "Compare 'same gene' with 'same allele'.");
@@ -76,7 +80,7 @@
     "A cell with alleles R and r divides by mitosis. Which alleles does each daughter nucleus receive?",
     [["Both R and r", ""],
      ["Only R or only r", "That describes a gamete from meiosis. In mitosis homologous chromosomes do not separate."],
-     ["Two copies of R and no r", "Each daughter receives one chromatid of each chromosome, so both alleles."],
+     ["Two copies of R and no r", "Losing one of the two named alleles would not preserve this parent cell’s chromosome set."],
      ["Neither, because alleles are lost in mitosis", "Mitosis keeps the full set of chromosomes and alleles."]],
     "In mitosis sister chromatids separate, so each daughter nucleus gets one copy of both homologous chromosomes, and so both alleles.",
     "Do the homologous chromosomes separate from each other in mitosis?");
@@ -92,7 +96,7 @@
     [["TACG", ""],
      ["ATGC", "The complementary strand pairs each base with its partner, so it is not identical."],
      ["UACG", "Uracil is found in RNA, not DNA."],
-     ["GCAT", "A pairs with T and G pairs with C, base by base in order."]],
+     ["GCAT", "This sequence does not pair with each base in the order shown."]],
     "A pairs with T and C pairs with G, so ATGC pairs with TACG.",
     "Pair each base in turn.");
   X("a1-transcription", "1.1", "core", "complete", "f172/a1#dna", "C:L R:H A:M S:L", {
@@ -113,8 +117,8 @@
     "Identical twins have the same alleles but one is noticeably heavier than the other. What does this show?",
     [["Environment can contribute to phenotype as well as genotype", ""],
      ["The twins must have different genotypes", "Identical twins share the same alleles."],
-     ["Body mass is controlled only by one gene", "Many genes and the environment both contribute to body mass."],
-     ["Genotype has no effect on body mass", "The shared genotype still contributes. The difference comes from environment."]],
+     ["Body mass is controlled only by one gene", "Body mass is influenced by more than one gene."],
+     ["Genotype has no effect on body mass", "A shared genetic background can still influence body mass."]],
     "Same genotype with different phenotype points to environmental effects, such as diet and activity.",
     "What is the same, and what differs?");
   X("a1-crossing", "1.3.1", "stretch", "transfer", "f172/a1#variation", "C:H R:M A:H S:H", {
@@ -130,7 +134,7 @@
     "A person's genotype is Rr. What does Rr describe?",
     [["The alleles the person carries for this gene", ""],
      ["The person's observable characteristic", "That is the phenotype."],
-     ["Two different genes found on the same chromosome", "R and r are two alleles of one gene."],
+     ["Two different genes found on the same chromosome", "The two letters refer to the same gene, not two separate genes."],
      ["A person who has two recessive alleles for this gene", "rr would be two recessive alleles. Rr is heterozygous."]],
     "Genotype names the alleles. Rr is heterozygous: one dominant and one recessive allele.",
     "Genotype or phenotype?");
@@ -146,18 +150,72 @@
     explain: "The child is not rr, so the possible outcomes are RR, Rr and Rr. Two of these three are carriers.",
     misconception: "Using 1/2 forgets that rr has already been ruled out.",
     hintCue: "Remove the outcome the phenotype rules out, then count again." });
+  // F172 2.1.1: transfer the single-gene model to new, explicitly defined traits.
+  X("intermediate-name", "2.1.1", "core", "produce", "f172/2.1.1.incomplete#blend", "C:L R:L A:L S:L", {
+    type: "short", stem: "In a single-gene trait, the heterozygote has a phenotype between those of the two homozygotes. Name this inheritance pattern.",
+    accepted: ["incomplete dominance", "partial dominance", "incomplete inheritance", "semi-dominance", "semidominance"], model: "Incomplete dominance",
+    explain: "The two homozygotes and the intermediate heterozygote have distinguishable phenotypes.", misconception: "In codominance, the two effects can be distinguished in the heterozygote.", hintCue: "Which genotype shows the intermediate phenotype?" });
+  X("intermediate-genotype", "2.1.1", "core", "produce", "f172/2.1.1.incomplete#blend", "C:L R:M A:L S:L", {
+    type: "short", stem: "In a flower model, VV gives violet petals and PP gives pale petals. With incomplete dominance, give the genotype of a plant with intermediate-coloured petals.",
+    accepted: ["VP", "PV", "V/P", "P/V", "V P", "P V"], model: "VP (or PV)",
+    explain: "An intermediate plant carries one allele of each kind.", misconception: "Two copies of the same allele give one of the two endpoint phenotypes.", hintCue: "Which two alleles would a heterozygote carry?" });
+  S("intermediate-marker", "2.1.1", "apply", "transfer", "f172/2.1.1.incomplete#blend", "C:M R:M A:M S:M",
+    "In a model, one gene controls pigment amount. The two homozygotes produce 2 and 10 units. The heterozygote produces 7 units. Which interpretation fits?",
+    [["The heterozygote has an intermediate phenotype", ""],
+     ["The higher-pigment allele shows complete dominance", "With complete dominance, the heterozygote would match the higher-pigment homozygote."],
+     ["Both pigment amounts appear separately in the heterozygote", "The result describes one measured amount, not two separately detectable effects."],
+     ["Intermediate inheritance would require exactly 6 units", "An intermediate amount can be closer to one homozygote than the other."]],
+    "Seven lies between 2 and 10. The phenotype can be intermediate without being their arithmetic mean.", "Compare the value with each homozygote.");
+  X("intermediate-backcross", "2.1.1", "apply", "produce", "f172/2.1.1.incomplete#cross", "C:M R:M A:M S:M", {
+    type: "number", stem: "In snapdragons, RR is red, RW pink and WW white. A pink plant is crossed with a white plant. What percentage of the offspring are expected to be pink?",
+    correct: 50, tolerance: 0, answerUnit: "%", model: "50%", explain: "The white plant supplies W. Half the pink plant’s gametes supply R, giving RW. The other half give WW.",
+    misconception: "The 1 : 2 : 1 ratio applies to two heterozygous parents.", hintCue: "List the alleles each parent can supply." });
+  X("intermediate-count", "2.1.1", "apply", "produce", "f172/2.1.1.incomplete#cross", "C:M R:M A:M S:M", {
+    type: "number", stem: "Two heterozygous plants are crossed. The trait shows incomplete dominance. Among 120 offspring, how many would you expect to have either homozygous phenotype in total?",
+    correct: 60, tolerance: 0, answerUnit: "offspring", model: "60 offspring", explain: "Each homozygous genotype has probability ¼. Together they account for ½, so the expected total is 120 × ½ = 60.",
+    misconception: "30 is the expected count for only one of the homozygous phenotypes.", hintCue: "How many of the four Punnett-square boxes contain two identical alleles?" });
+  X("intermediate-parents", "2.1.1", "apply", "transfer", "f172/2.1.1.incomplete#cross", "C:M R:M A:M S:M", {
+    type: "written", stem: "In a flower cross, RR is red, RW pink and WW white. The offspring include both red and white plants. Interpret the offspring colours to determine the parental genotypes.",
+    markPoints: ["An RR offspring must receive R from both parents, and a WW offspring must receive W from both.", "Each parent must therefore carry both alleles, giving RW × RW."],
+    markNotes: [{accept:["each parent supplied R in one offspring and W in another"],notEnough:["there are two colours"]},{accept:["both parents are heterozygous"],notEnough:["one red and one white parent"]}],
+    model: "Both parents supplied R to the red offspring and W to the white offspring. Each parent must be RW.",
+    explain: "Work backwards from each homozygous offspring.", misconception: "RR × WW produces only RW offspring.", hintCue: "Where did both copies of R in the red plant come from?" });
+  X("intermediate-evidence", "2.1.1", "apply", "transfer", "f172/2.1.1.incomplete#blend", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two crosses each give three phenotypes in a 1 : 2 : 1 ratio. Explain what else you need to distinguish incomplete dominance from codominance.",
+    markPoints: ["The ratio can occur in both patterns when heterozygotes are crossed.", "Compare the heterozygote with both homozygotes for an intermediate trait or two distinguishable effects."],
+    markNotes: [{accept:["both crosses can give the same genotype proportions"],notEnough:["collect more counts alone"]},{accept:["check whether both products can be detected separately or the measured trait is intermediate"],notEnough:["look at the parents"]}],
+    model: "The ratio alone fits both patterns. Inspect the heterozygote’s phenotype. An intermediate value supports incomplete dominance. Two separately expressed features support codominance.",
+    explain: "The important evidence is the expression of the trait in the heterozygote.", misconception: "Three phenotype categories do not uniquely identify the inheritance pattern.", hintCue: "What distinguishes the two patterns in a single organism?" });
+  X("intermediate-chance", "2.1.1", "apply", "transfer", "f172/2.1.1.incomplete#cross", "C:M R:M A:M S:M", {
+    type: "written", stem: "Four offspring of pink RW snapdragons are all pink. A student rejects the RW × RW model because no offspring is white. Explain the problem.",
+    markPoints: ["The expected ratio describes probabilities across many offspring.", "Four offspring can all inherit RW by chance."],
+    markNotes: [{accept:["white is possible rather than required in every four"],notEnough:["the ratio is wrong"]},{accept:["a small sample can depart from expectation"],notEnough:["the next plant must be white"]}],
+    model: "RW × RW gives a ½ chance of pink for each offspring. Four pink offspring in succession are possible. One small family need not show the expected proportions.",
+    explain: "The boxes in a Punnett square represent possible outcomes.", misconception: "Offspring do not use up the boxes one at a time.", hintCue: "Does the previous offspring change the next gamete combination?" });
+  X("intermediate-gametes", "2.1.1", "apply", "produce", "f172/2.1.1.incomplete#cross", "C:M R:L A:M S:M", {
+    type: "written", stem: "A pink snapdragon has genotype RW. A student labels all its gametes RW. Explain which labels the gametes should have and why.",
+    markPoints: ["Each gamete carries one allele of the gene.", "Gametes from RW can carry R or W, with either expected half the time."],
+    markNotes: [{accept:["the two alleles separate into gametes"],notEnough:["split the colour"]},{accept:["label one type R and the other W"],notEnough:["all gametes carry the pink allele"]}],
+    model: "RW describes the parent. Its two alleles separate during gamete formation. Label the two possible gamete types R and W.",
+    explain: "An intermediate phenotype does not create a new allele.", misconception: "A gamete carries one copy at this locus.", hintCue: "How many alleles of the gene enter one gamete?" });
+  X("intermediate-square", "2.1.1", "apply", "produce", "f172/2.1.1.incomplete#cross", "C:M R:M A:M S:M", {
+    type: "written", stem: "In a model, TT plants are tall, SS short and TS intermediate. Draw a Punnett square on paper for TS × TT. Describe the expected phenotypes.",
+    markPoints: ["The TS parent contributes T or S and the TT parent contributes only T.", "The offspring are expected to be half TT (tall) and half TS (intermediate)."],
+    markNotes: [{accept:["a correctly labelled two-cell or four-cell square"],notEnough:["TS shown as a gamete"]},{accept:["equal numbers expected in the tall and intermediate groups"],notEnough:["half tall and half short"]}],
+    model: "Put T and S for the heterozygote along one edge. Put T for the tall parent on the other edge. The boxes contain TT and TS in equal proportions. No offspring can be SS.",
+    explain: "Predict the genotypes before assigning the phenotypes.", misconception: "A short offspring would need S from both parents.", hintCue: "Which parent can supply S?" });
   S("a2-codominance", "2.1.1", "core", "recognise", "f172/a2#patterns", "C:M R:H A:M S:L",
     "A person has blood group AB. What does this show about the alleles for A and B?",
     [["They are codominant, so both are expressed", ""],
      ["A is dominant to B", "If A were dominant, the person would be group A."],
      ["B is recessive to A", "Both antigens are present, so neither allele is hidden."],
-     ["The person must have three alleles", "Each person has two alleles of this gene."]],
+     ["The person must have three alleles", "Three alleles would be more than the usual number carried at this gene in a diploid cell."]],
     "With codominance both alleles are expressed in the phenotype, so both A and B antigens are present.",
     "Are both antigens present or only one?");
   S("a2-sexlinked", "2.1.1", "apply", "produce", "f172/a2#patterns", "C:H R:H A:M S:M",
     "Red–green colour blindness is X-linked recessive. Why is it more common in males?",
     [["Males have one X chromosome, so one recessive allele is expressed", ""],
-     ["Males have two X chromosomes", "Males are XY, with a single X."],
+     ["Males have two X chromosomes", "Two X chromosomes are not the usual male sex-chromosome pattern."],
      ["The allele is carried on the Y chromosome", "It is X-linked, so it is on the X chromosome."],
      ["Females cannot inherit the allele", "Females can inherit it and are usually carriers."]],
     "A male has no second X to carry a dominant allele, so a single recessive allele produces the condition.",
@@ -178,6 +236,12 @@
     explain: "An affected parent and child are consistent with dominant inheritance. Testing the carrier-father possibility shows why that observation alone cannot settle the pattern.",
     misconception: "Seeing the trait in successive generations does not rule out recessive inheritance.",
     hintCue: "Try assigning two alleles to each parent under each model." });
+  X("a2-dominant-family-risk", "2.3.1", "apply", "transfer", "f172/a2#pedigree", "C:M R:M A:M S:M", {
+    type: "number", stem: "Two parents with the same fully expressed autosomal dominant condition have an unaffected child. Assume no new mutation. Calculate the percentage chance that their next child will have the condition.",
+    correct: 75, tolerance: 0, answerUnit: "%", model: "75%.",
+    explain: "The unaffected child received a recessive allele from each parent. Both affected parents must therefore be heterozygous. In Aa × Aa, three of the four equally likely outcomes have at least one dominant allele.",
+    misconception: "25% is the chance of an unaffected child. A previous birth does not change the chance for the next child.",
+    hintCue: "Which allele must each parent have passed to the unaffected child?" });
   X("a2-family-exclusion", "2.3.1", "apply", "transfer", "f172/a2#pedigree", "C:M R:M A:M S:M", {
     type: "written", stem: "In another family, two affected parents have an unaffected child. Assume a single autosomal gene, full expression of the condition and no new mutation. Explain which inheritance pattern you can rule out.",
     markPoints: ["Autosomal recessive inheritance can be ruled out.", "If the condition were recessive, both affected parents would have two recessive alleles. Every child would inherit two recessive alleles and be affected."],
@@ -190,15 +254,15 @@
     [["Substitution", ""],
      ["Deletion", "No base is lost. The number of bases is the same."],
      ["Duplication", "No section is repeated."],
-     ["Inversion", "A section is not reversed. One base has changed."]],
+     ["Inversion", "The altered sequence is not simply the original sequence in reverse order."]],
     "One base is replaced by another (G to T), which is a substitution.",
     "Count the bases before and after.");
   S("a2-frameshift", "2.2.1", "apply", "produce", "f172/a2#mutation", "C:H R:H A:H S:M",
     "Gene A has one base inserted near its start. Gene B has one base substituted near its start. Which protein is likely to be more changed, and why?",
     [["Gene A's, because the insertion shifts every later codon", ""],
      ["Gene B's, because a substitution always changes every amino acid", "A substitution changes one codon at most, so few amino acids change."],
-     ["Neither, because single-base changes never affect proteins", "Single-base changes can change a protein, especially an insertion that shifts the frame."],
-     ["Both equally, because each changes one base", "Each changes one base, but only the insertion shifts every later codon."]],
+     ["Neither, because single-base changes never affect proteins", "A single-base change can alter a protein; it is not always harmless."],
+     ["Both equally, because each changes one base", "The number of bases affected alone does not determine how much the protein changes."]],
     "Bases are read in threes. An inserted base shifts every later codon, so many amino acids change. A substitution changes one codon at most.",
     "How are bases read on the way to amino acids?");
   S("a2-chromosome", "2.3.2", "core", "recognise", "f172/a2#mutation", "C:M R:H A:M S:L",
@@ -206,7 +270,7 @@
     [["A change in chromosome number", ""],
      ["A substitution in one gene", "A substitution changes one base, not a whole chromosome."],
      ["An X-linked recessive allele", "Chromosome 21 is an autosome."],
-     ["A change only in chromosome shape", "There is an extra whole chromosome, so the number has changed."]],
+     ["A change only in chromosome shape", "An extra copy is not merely a change to a chromosome’s shape."]],
     "An extra chromosome 21 (trisomy 21) is a change in chromosome number, as in Down syndrome.",
     "Count the copies.");
   X("a2-polygenic", "2.3.3", "stretch", "transfer", "f172/a2#mutation", "C:H R:M A:H S:H", {
@@ -252,15 +316,15 @@
   S("a3-family", "3.3.1", "apply", "produce", "f172/a3#privacy", "C:M R:H A:H S:M",
     "Why can a person's genetic result raise issues for their relatives?",
     [["Relatives may share the same variant", ""],
-     ["Relatives' results are always identical to the person's", "Relatives share some but not all alleles."],
-     ["Results are automatically sent to all relatives", "Results are confidential and shared only with consent."],
-     ["Genetic variants cannot be inherited", "Many variants are inherited, so relatives may carry them."]],
+     ["Relatives' results are always identical to the person's", "Being related does not mean that two people have identical genetic results."],
+     ["Results are automatically sent to all relatives", "Genetic test results are confidential; they are not automatically sent to relatives."],
+     ["Genetic variants cannot be inherited", "Some genetic variants pass from parents to children, so they are not all non-inheritable."]],
     "Because variants are inherited, one person's result can carry information about relatives' risk, which raises consent and privacy questions.",
     "Who else could carry the same allele?");
   S("a3-screen", "3.2.2", "core", "recognise", "f172/a3#timing", "C:M R:H A:M S:L",
     "What is the difference between a prenatal screening test and a diagnostic test?",
     [["Screening estimates risk; a diagnostic test confirms whether a condition is present", ""],
-     ["Screening gives a definite diagnosis", "Screening estimates likelihood. Diagnosis needs a further test."],
+     ["Screening gives a definite diagnosis", "A screening result is not by itself a definite diagnosis."],
      ["Diagnostic tests can only be done after the baby has been born", "Diagnostic tests can be done before birth."],
      ["They are the same test, and the names are used for different groups of people", "They have different purposes and accuracy."]],
     "Screening identifies higher chance. A diagnostic test gives a definite answer, often with more risk or cost.",
@@ -277,8 +341,8 @@
     "In preimplantation testing, what is tested?",
     [["Cells from embryos made by IVF, before one is transferred to the uterus", ""],
      ["The fetus during pregnancy", "That is prenatal testing."],
-     ["The parents' blood, to see which alleles they carry, and nothing else", "The embryos themselves are tested."],
-     ["Sperm cells from the father, tested before they fertilise an oocyte", "Testing is done on early embryos."]],
+     ["The parents' blood, to see which alleles they carry, and nothing else", "Parental blood can show carrier status; it does not test the cells made during IVF."],
+     ["Sperm cells from the father, tested before they fertilise an oocyte", "A sperm cell alone has not yet formed an embryo."]],
     "Embryos are produced by IVF, a few cells are tested, and an embryo without the variant can be chosen for transfer.",
     "When is the embryo tested?");
   X("a3-insurance", "3.3.2", "stretch", "transfer", "f172/a3#privacy", "C:H R:M A:H S:H", {
@@ -293,17 +357,17 @@
   S("a4-aim", "4.1", "warmup", "recognise", "f172/a4#methods", "C:L R:M A:M S:L",
     "What is the general aim of gene therapy?",
     [["To alter gene activity in target cells to treat a disorder", ""],
-     ["To replace every gene in the body", "Therapy targets particular cells and genes."],
+     ["To replace every gene in the body", "Replacing every gene in every cell goes far beyond a treatment aimed at a particular disorder."],
      ["To change a person's blood group", "This is not the aim of gene therapy."],
-     ["To prevent all infections", "Gene therapy treats disorders by changing gene activity."]],
+     ["To prevent all infections", "Gene therapy does not prevent all infections; infection prevention depends on other measures."]],
     "Gene therapy aims to change gene activity in target cells, by adding a copy, changing expression or editing DNA.",
     "What does the therapy change, and where?");
   S("a4-somatic", "4.1", "core", "recognise", "f172/a4#worked", "C:M R:M A:H S:L",
     "Why does somatic gene therapy not usually change what a person passes to their children?",
     [["It treats body cells, not the cells that form gametes", ""],
-     ["It changes every cell in the body", "It reaches treated target cells only."],
-     ["It always uses germline cells", "Germline therapy would target gametes or embryos."],
-     ["Children never inherit genes", "Children inherit alleles through gametes."]],
+     ["It changes every cell in the body", "Only cells exposed to the treatment are directly altered."],
+     ["It always uses germline cells", "Germline refers to reproductive cells or early embryos; this option says the treatment always uses them."],
+     ["Children never inherit genes", "Children inherit genetic information from their parents."]],
     "Somatic treatment affects treated body cells, so the alleles in gametes are not routinely altered.",
     "Which cells pass alleles to children?");
   X("a4-protein", "4.1", "core", "complete", "f172/a4#worked", "C:M R:M A:M S:M", {
@@ -316,7 +380,7 @@
   S("a4-delivery", "4.1", "apply", "produce", "f172/a4#methods", "C:M R:M A:H S:M",
     "A therapy reaches only 5% of target cells. Why might symptoms barely improve?",
     [["Too few cells make enough of the protein to restore function", ""],
-     ["The gene copy must be faulty", "The gene may work. Too few cells received it."],
+     ["The gene copy must be faulty", "A working gene is not guaranteed to relieve symptoms in every situation."],
      ["Therapies work only in 100% of cells", "Partial delivery can help if enough cells respond."],
      ["The patient's genotype has changed in every cell", "Only treated cells are changed."]],
     "Delivery and the proportion of target cells reached affect the outcome.",
@@ -324,7 +388,7 @@
   S("a4-exvivo", "4.1", "apply", "produce", "f172/a4#delivery", "C:M R:H A:H S:M",
     "A clinic must check that cells have taken up a new gene before the patient receives them. Which approach allows this?",
     [["Ex vivo: cells are treated outside the body and checked first", ""],
-     ["In vivo: the gene is delivered to cells inside the body", "Cells treated inside the body cannot be checked before treatment."],
+     ["In vivo: the gene is delivered to cells inside the body", "In vivo means delivery into the patient's body; the check is requested before the patient receives the cells."],
      ["Germline editing of an embryo, so every cell in the person carries the change", "The patient is already born, and germline editing would not let the clinic check the patient's cells first."],
      ["Engineering bacteria to make the protein, which is then injected as a drug", "That makes a product in bacteria and does not change the patient's cells."]],
     "Treating cells outside the body lets the cells be checked before return. In vivo delivery treats cells inside the body.",
@@ -332,8 +396,8 @@
   S("a4-engineering", "4.2.1", "core", "recognise", "f172/a4#engineering", "C:M R:H A:M S:L",
     "Bacteria are given the human insulin gene to make insulin. How does this differ from gene therapy?",
     [["It uses an engineered organism to make a product, not to treat a person's cells", ""],
-     ["It changes the patient's own insulin genes", "The gene is put into bacteria, not the patient."],
-     ["It is the same as gene therapy, because a human gene is moved into cells in both", "Gene therapy alters a person's cells."],
+     ["It changes the patient's own insulin genes", "The insulin gene described enters bacterial cells, not pancreatic cells."],
+     ["It is the same as gene therapy, because a human gene is moved into cells in both", "Moving a human gene into cells does not make every procedure gene therapy."],
      ["It changes human gametes so that the change is passed to children", "Only bacteria are changed."]],
     "Genetic engineering can produce useful products in other organisms. Gene therapy changes gene activity in the patient's own cells.",
     "Whose cells are changed?");
@@ -405,10 +469,58 @@
   S("a1-variants-evolution", "1.3.1", "core", "produce", "f172/1.3.1.evolution#source", "C:M R:M A:M S:M",
     "Why do gene variants and recombination matter for evolution?",
     [["They produce genetic variation that natural selection can act on", ""],
-     ["They make all offspring identical to their parents", "Recombination and variants increase differences between individuals."],
+     ["They make all offspring identical to their parents", "Identical offspring would not account for new combinations of inherited material."],
      ["They change an individual's genes to suit the environment", "Variants arise by chance, not because they are needed."],
      ["They stop harmful alleles from being passed on", "Harmful alleles can still be inherited; selection changes how common they are."]],
     "Variants and recombination create differences between individuals. If some differences affect survival or reproduction, allele frequencies can change over generations.", "What does natural selection need to work on?");
+  X("population-percentage", "1.3.2", "core", "produce", "f172/1.3.2.nationaldata#compare", "C:L R:M A:L S:M", {
+    type:"number",stem:"In a fictional sample of 60 volunteers, 15 have blood group B. Calculate the percentage of volunteers with group B.",
+    correct:25,tolerance:0,answerUnit:"%",model:"25%",explain:"15 ÷ 60 × 100% = 25%. The denominator is everyone in the sample.",misconception:"15 is a count. The percentage also depends on the group total.",hintCue:"How many volunteers could have been counted?" });
+  X("population-gap", "1.3.2", "apply", "transfer", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M", {
+    type:"number",stem:"In fictional data, 18 of 90 local participants and 120 of 800 survey participants have group O blood. By how many percentage points is the local proportion higher?",
+    correct:5,tolerance:0,answerUnit:"percentage points",model:"5 percentage points",explain:"18 ÷ 90 = 20%. The survey proportion is 120 ÷ 800 = 15%. Subtracting gives 5 percentage points.",misconception:"The bigger survey can have a larger count but a smaller proportion.",hintCue:"Convert each count using its own denominator." });
+  X("population-spread", "1.3.2", "apply", "transfer", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M", {
+    type:"written",stem:"Two groups both have a mean height of 168 cm. Heights range from 158 to 178 cm in A and 149 to 187 cm in B. Compare what the mean and range show.",
+    markPoints:["The groups have the same average height.", "B has a wider range (38 cm compared with 20 cm), so its extremes are farther apart."],
+    markNotes:[{accept:["equal means"],notEnough:["everyone has the same height"]},{accept:["B spans 18 cm more"],notEnough:["everyone in B is taller"]}],
+    model:"The averages are the same. B spans 38 cm and A spans 20 cm, so the extreme heights are farther apart in B.",
+    explain:"A mean summarises the centre. The range uses only the two extremes.",misconception:"Equal means do not imply equal variation.",hintCue:"Compare maximum minus minimum in each group." });
+  X("population-sampling", "1.3.2", "apply", "transfer", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M", {
+    type:"written",stem:"An athletics club recruits 200 of its members for a height survey. Explain why recruiting another 200 from the same club may still give a poor estimate for all local teenagers.",
+    markPoints:["Club members may differ systematically from teenagers who do not join.", "Increasing the number of club members still leaves non-members unrepresented."],
+    markNotes:[{accept:["volunteers come from a selected group"],notEnough:["200 is small without addressing selection"]},{accept:["a broader sampling frame is needed"],notEnough:["double the sample"]}],
+    model:"The club represents a selected group of teenagers. A larger club sample may give a more stable club average, but still leaves out teenagers who are not members.",
+    explain:"Sample size and who gets included affect different aspects of a comparison.",misconception:"A large sample can still be unrepresentative.",hintCue:"Who has no chance to take part?" });
+  X("population-method", "1.3.2", "apply", "transfer", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M", {
+    type:"written",stem:"A local group measured height in shoes. The comparison survey measured barefoot. Explain the likely effect on the comparison and describe how to make the measurements comparable.",
+    markPoints:["Shoes can increase the local readings relative to barefoot readings.", "Measure the local group barefoot using the same height protocol as the survey."],
+    markNotes:[{accept:["the local mean may be inflated"],notEnough:["there is human error"]},{accept:["repeat both groups under matched conditions"],notEnough:["subtract an assumed shoe height"]}],
+    model:"Shoe soles add height, which could make the local mean appear higher. Measure the local group barefoot using the survey method before comparing the means.",
+    explain:"A method difference can imitate a difference between populations.",misconception:"Measuring more people in shoes does not remove the method difference.",hintCue:"Which change affects the recorded value without changing the person's height?" });
+  X("population-age-mix", "1.3.2", "apply", "transfer", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M", {
+    type:"written",stem:"Two school surveys find the same mean height within each age band. Older pupils are taller on average. School B includes a larger proportion of older pupils. Explain why B could have a higher overall mean.",
+    markPoints:["Older pupils contribute higher measurements on average.", "Their greater share gives those measurements more weight in B's overall mean."],
+    markNotes:[{accept:["the taller age band has higher values"],notEnough:["B has more pupils overall"]},{accept:["age composition changes the combined mean"],notEnough:["B pupils must be taller at each age"]}],
+    model:"A larger fraction of B's measurements comes from the taller age band. This can raise B's overall mean even when the schools have identical means within each band.",
+    explain:"Compare age-specific data before interpreting an overall difference.",misconception:"An overall difference need not appear within each age band.",hintCue:"Which pupils contribute a larger share of B's readings?" });
+  X("population-cause", "1.3.2", "apply", "transfer", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M", {
+    type:"written",stem:"A survey reports different mean heights for two self-reported ethnic groups. Explain why this comparison alone cannot establish that inherited differences caused the gap.",
+    markPoints:["The means describe the measured groups without separating genetic and environmental influences.", "A relevant difference such as age composition or childhood nutrition could contribute."],
+    markNotes:[{accept:["ethnicity is not a measurement of the genes affecting height"],notEnough:["the groups have different labels"]},{accept:["different recruitment could change who was included"],notEnough:["it must be diet"]}],
+    model:"The labels describe how people identified themselves. The comparison did not isolate inherited influences. For example, differences in childhood nutrition could also affect height.",
+    explain:"A plausible alternative can limit a causal claim without itself being proven.",misconception:"A group average cannot identify the cause of an individual person's height.",hintCue:"What influences on growth did the comparison leave unmeasured?" });
+  X("population-summary", "1.3.2", "core", "produce", "f172/1.3.2.nationaldata#compare", "C:M R:L A:M S:M", {
+    type:"written",stem:"Describe how to summarise ABO blood groups for comparison between two samples of unequal size.",
+    markPoints:["Count people in each blood group separately within each sample.", "Divide by the total for that sample and report proportions or percentages."],
+    markNotes:[{accept:["tabulate frequencies by category"],notEnough:["calculate a mean blood group"]},{accept:["use relative frequencies for each sample"],notEnough:["compare raw counts alone"]}],
+    model:"Count A, B, AB and O in each sample. Express each count as a percentage of its own sample total so that the two distributions can be compared.",
+    explain:"The blood-group labels are categories without a numerical scale.",misconception:"Giving each category a number would not make an average biologically meaningful.",hintCue:"How can you account for different numbers of participants?" });
+  X("population-individual", "1.3.2", "apply", "transfer", "f172/1.3.2.nationaldata#compare", "C:M R:M A:M S:M", {
+    type:"written",stem:"A national survey reports a mean height of 166 cm for an age group. Explain whether a student of that age who is 171 cm tall must have an unusual height.",
+    markPoints:["The student is above the group mean.", "The spread or distribution is needed to judge how common 171 cm is."],
+    markNotes:[{accept:["5 cm above average"],notEnough:["above average therefore unusual"]},{accept:["a percentile or frequency distribution would help"],notEnough:["measure the same student again"]}],
+    model:"The student is 5 cm above the mean. That difference could be common or rare. The mean alone gives no information about how many people have heights around 171 cm.",
+    explain:"An average is not an upper limit.",misconception:"A value can differ from the mean and still be common.",hintCue:"Which information about variation is missing?" });
   X("evo-new-allele", "1.3.1", "core", "produce", "f172/1.3.1.evolution#source", "C:M R:M A:M S:M", {
     type: "short",
     stem: "Which process can create a new allele by changing the DNA sequence?",
@@ -527,24 +639,153 @@
      ["National statistics are always wrong for small groups", "National data are useful, but they may not match the group being studied."],
      ["Height is never affected by environment", "Environment, such as diet, can affect height."],
      ["A larger national sample makes the class result invalid", "A large national sample is a strength; the issue is whether the groups are comparable."]],
-    "Results should be compared with suitable national data, but age, sex, ethnicity and environment can all change the values.", "Is the class like the national group?");
+    "Check which groups contributed to each mean and whether the measurements are comparable. The two means alone do not establish a cause.", "Is the class like the national group?");
 
   // ---- Genetics gaps (2.1.2, 2.2, 2.3.1), added 21 Dec
+  X("cross-gametes", "2.1.2", "apply", "produce", "f172/2.1.2.chisquare#square", "C:M R:M A:M S:M", {
+    type: "number", stem: "How many equally likely gamete types can an Aabb parent produce when the genes are on different autosomes?",
+    correct: 2, tolerance: 0, answerUnit: "gamete types", model: "2 gamete types",
+    explain: "The possible gametes are Ab and ab. Both carry b.", misconception: "Four types require two heterozygous gene pairs.", hintCue: "Which pair of alleles can vary?" });
+  X("cross-double-het", "2.1.2", "apply", "produce", "f172/2.1.2.chisquare#square", "C:M R:M A:M S:M", {
+    type: "number", stem: "Use the square. How many boxes contain offspring heterozygous at both genes?",
+    figure: {src: "/human-biology/dihybrid-cross-plain.svg", width: 360, height: 300, alt: "A Punnett square for two parents who are both AaFf. The gametes AF, Af, aF and af are along the top and down the side. Row AF: AAFF, AAFf, AaFF, AaFf. Row Af: AAFf, AAff, AaFf, Aaff. Row aF: AaFF, AaFf, aaFF, aaFf. Row af: AaFf, Aaff, aaFf, aaff."},
+    correct: 4, tolerance: 0, answerUnit: "boxes", model: "4 boxes",
+    explain: "AaFf appears once in each row. Four of the 16 boxes contain that genotype.", misconception: "A capital letter at each gene is enough for both dominant traits, but it does not establish heterozygosity.", hintCue: "Look for two different alleles at each gene." });
+  X("cross-phenotype", "2.1.2", "apply", "produce", "f172/2.1.2.chisquare#ratios", "C:M R:M A:M S:M", {
+    type: "number", stem: "Both parents are AaFf. The genes assort independently with complete dominance at both. What percentage of offspring should show both recessive traits?",
+    correct: 6.25, tolerance: 0, answerUnit: "%", model: "6.25 %",
+    explain: "At each gene the chance of the recessive pair is one quarter. One quarter × one quarter = one sixteenth, or 6.25%.", misconception: "Adding the probabilities does not give the chance of both outcomes together.", hintCue: "Which genotype shows both recessive traits?" });
+  X("cross-testcross", "2.1.2", "apply", "produce", "f172/2.1.2.chisquare#ratios", "C:M R:M A:M S:M", {
+    type: "number", stem: "For the cross AaFf × aaff, the genes assort independently. Out of 80 offspring, how many would you expect to have genotype Aaff?",
+    correct: 20, tolerance: 0, answerUnit: "offspring", model: "20 offspring",
+    explain: "Only Af from the first parent combines with af to make Aaff. Its probability is one quarter, giving 80 ÷ 4 = 20.", misconception: "The 9:3:3:1 ratio is for a different cross.", hintCue: "Which gamete must the first parent supply?" });
+  X("cross-contribution", "2.1.2", "apply", "produce", "f172/2.1.2.chisquare#test", "C:M R:M A:M S:M", {
+    type: "number", stem: "A phenotype group contains 18 offspring. The expected count is 24. Calculate its contribution to chi-squared.",
+    correct: 1.5, tolerance: 0, answerUnit: "", model: "1.5",
+    explain: "The difference is −6. Square it to get 36 and divide by the expected count: 36 ÷ 24 = 1.5.", misconception: "Dividing by the observed count gives 2. Use the expected count.", hintCue: "Which count belongs in the denominator?" });
+  X("cross-df", "2.1.2", "apply", "produce", "f172/2.1.2.chisquare#test", "C:M R:M A:M S:M", {
+    type: "number", stem: "A test compares counts in four phenotype groups with a ratio specified in advance. How many degrees of freedom are there?",
+    correct: 3, tolerance: 0, answerUnit: "", model: "3",
+    explain: "Four groups minus one gives three degrees of freedom. Once three counts are fixed, the total fixes the fourth.", misconception: "Use the number of groups, not the total number of offspring.", hintCue: "How many group counts can vary before the total fixes the rest?" });
+  X("cross-group", "2.1.2", "apply", "produce", "f172/2.1.2.chisquare#ratios", "C:M R:M A:M S:M", {
+    type: "written", stem: "Explain why offspring with genotypes AAFf and AaFF can show the same two traits. Assume complete dominance at each gene.",
+    markPoints: ["Both genotypes have at least one dominant allele at each gene.", "One dominant allele is sufficient for each dominant phenotype under complete dominance."],
+    markNotes: [{accept: ["both have A and F"], notEnough: ["they have the same genes"]}, {accept: ["heterozygotes and dominant homozygotes show the same trait"], notEnough: ["the dominant allele is stronger"]}],
+    model: "Each genotype contains both A and F. One copy of each is sufficient to show both dominant traits, even though the allele pairs differ.",
+    explain: "Group by expressed trait when counting phenotypes.", misconception: "Sharing a phenotype does not require identical genotypes.", hintCue: "What does one copy of a dominant allele do here?" });
+  X("cross-construct", "2.1.2", "apply", "transfer", "f172/2.1.2.chisquare#ratios", "C:M R:M A:M S:M", {
+    type: "written", stem: "Cross AaFf with aaFF. The genes assort independently, with complete dominance at both. Draw a Punnett square on paper. Calculate the expected genotype and phenotype ratios, labelling the groups in each.",
+    markPoints: ["The AaFf parent makes AF, Af, aF and af. The aaFF parent makes only aF.", "The four equally likely offspring genotypes are AaFF, AaFf, aaFF and aaFf, giving 1:1:1:1.", "All show the dominant F trait. Half show the dominant A trait and half the recessive a trait, giving 1:1."],
+    markNotes: [{accept: ["square with the parents' gametes on either axis"], notEnough: ["four boxes without the gametes"]},
+      {accept: ["the four named genotypes in any order with equal probabilities"], notEnough: ["four genotypes without their proportions"]},
+      {accept: ["both dominant traits versus only the F dominant trait in equal proportions"], notEnough: ["1:1 without stating which traits"]}],
+    model: "Pair aF with AF, Af, aF and af in turn. The boxes contain AaFF, AaFf, aaFF and aaFf in a 1:1:1:1 ratio. All four have F. Two also have A. The ratio of both dominant traits to just the dominant F trait is 1:1.",
+    explain: "Different genotypes can fall in the same phenotype group.", misconception: "A 9:3:3:1 ratio cannot be assumed when the parents have different genotypes.", hintCue: "Start by listing each parent's possible gametes separately." });
+  X("cross-evidence", "2.1.2", "apply", "transfer", "f172/2.1.2.chisquare#test", "C:M R:M A:M S:M", {
+    type: "written", stem: "A cross gives a chi-squared value of 4.6. The critical value at the 5% level is 7.82. A student says the predicted ratio is proven. Evaluate this claim.",
+    markPoints: ["The calculated value is below the critical value, so the difference is not significant at this level.", "The data are consistent with the ratio. Other explanations could also fit."],
+    markNotes: [{accept: ["4.6 is below 7.82, so do not reject the expected ratio"], notEnough: ["the value is small"]}, {accept: ["chance variation could account for the difference"], notEnough: ["the predicted ratio must be correct"]}],
+    model: "4.6 is below 7.82. The counts give insufficient evidence against the ratio at the 5% level. That allows the prediction to stand but does not establish it as the only possible explanation.",
+    explain: "A statistical test measures disagreement with a prediction.", misconception: "Failure to reject a prediction does not establish certainty.", hintCue: "What does a value below the critical value allow you to conclude?" });
+  X("cross-testcross-evidence", "2.1.2", "apply", "transfer", "f172/2.1.2.chisquare#test", "C:M R:M A:M S:M", {
+    type: "written", stem: "AaFf × aaff produces 80 offspring. The four genotype counts are 32, 8, 8 and 32. Explain the counts expected under independent assortment. Interpret the resulting chi-squared value of 28.8 against the 5% critical value of 7.82.",
+    markPoints: ["The AaFf parent produces four equally likely gametes under independent assortment. The aaff parent supplies only af.", "Each combination gives a different genotype, so 20 offspring are expected in each group.", "28.8 exceeds 7.82. The observed counts differ significantly from the predicted ratio at the 5% level."],
+    markNotes: [{accept:["AF, Af, aF and af each have a one-quarter probability and all combine with af."],notEnough:["Both parents produce four gamete types."]},{accept:["One quarter of 80 is 20 per genotype."],notEnough:["45, 15, 15 and 5: this uses the phenotype ratio for a different cross."]},{accept:["Reject the 1:1:1:1 prediction at this level."],notEnough:["The result proves that the genes are linked."]}],
+    model: "The AaFf parent can pass on AF, Af, aF or af with equal probability. Each combines with af from the other parent, giving four genotypes with 20 expected in each. Since 28.8 exceeds 7.82, the counts give evidence against this prediction. The test alone cannot establish the cause of the difference.",
+    explain: "Use the parents’ genotypes to predict the counts before interpreting the test.", misconception: "A significant result shows a discrepancy with the prediction. It cannot identify its cause.", hintCue: "Which gametes could come from each parent?" });
   S("a2-chi-expected", "2.1.2", "core", "produce", "f172/2.1.2.chisquare#expected", "C:M R:M A:M S:M",
     "A 9:3:3:1 cross gives 480 offspring. How many are expected in the group with 1 part?",
-    [["30 offspring", ""], ["90 offspring", "90 is the number for a group with 3 parts."], ["48 offspring", "There are 16 parts, not 10."], ["1 offspring", "1 is the number of parts."]],
+    [["30 offspring", ""], ["90 offspring", "90 is the number for a group with 3 parts."], ["48 offspring", "Ten is not the sum of the parts in the stated ratio."], ["1 offspring", "1 is the number of parts."]],
     "480 \u00f7 16 = 30 for one part.", "How many parts are there altogether?");
   S("a2-chi-conclude", "2.1.2", "core", "produce", "f172/2.1.2.chisquare#test", "C:M R:M A:M S:M",
     "A chi-squared value is 3.1 and the critical value at p = 0.05 is 7.82. What is the conclusion?",
-    [["No significant difference from the ratio", ""], ["The ratio has been proved wrong", "A value below the critical value does not reject the ratio."], ["The difference is highly significant", "3.1 is well below 7.82."], ["The counts were recorded wrongly", "The test says nothing about recording errors."]],
+    [["No significant difference from the ratio", ""], ["The ratio has been proved wrong", "A statistical test does not prove a ratio wrong merely by being calculated."], ["The difference is highly significant", "3.1 is well below 7.82."], ["The counts were recorded wrongly", "The test says nothing about recording errors."]],
     "3.1 is below 7.82, so chance can explain the difference.", "Is the value above or below the critical value?");
+  X("mut-loss", "2.2.1", "core", "produce", "f172/2.2.1.genemutations#types", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Compare the same DNA strand before and after one change. Before: AACTGGA. After: AATGGA. Name the mutation.",
+    accepted: ["deletion", "a deletion", "base deletion"],
+    model: "Deletion",
+    explain: "The C after the first two bases is missing. The rest of the sequence remains in order.",
+    misconception: "A substitution keeps the original length.",
+    hintCue: "Align the ends and count the bases."
+  });
+  X("mut-swap", "2.2.1", "core", "produce", "f172/2.2.1.genemutations#types", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "A DNA segment changes from CCT AAG to CCT ATG. Name the mutation that replaces one base with another.",
+    accepted: ["substitution", "a substitution", "base substitution"],
+    model: "Substitution",
+    explain: "The middle base of the second triplet changes from A to T. The total length stays the same.",
+    misconception: "Repeating a section would increase the length.",
+    hintCue: "Which letter differs?"
+  });
+  X("mut-orientation", "2.2.1", "apply", "transfer", "f172/2.2.1.genemutations#types", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A diagram uses arrows for double-stranded DNA segments. Before: A→ B→ C→ D→. After: A→ C← B← D→. Classify the mutation and describe the evidence.",
+    markPoints: ["This is an inversion.", "B and C remain between A and D, in the opposite order and orientation."],
+    markNotes: [{"accept": ["C and B have switched direction together."], "notEnough": ["Two bases have been exchanged."]}, {"accept": ["The flanking segments remain in place. The central block is reversed."], "notEnough": ["The length stays the same."]}],
+    model: "The B–C section has turned end for end. Both segments remain, so the change is an inversion.",
+    explain: "This is an inversion. B and C remain between A and D, in the opposite order and orientation.",
+    misconception: "No segment has been lost or added.",
+    hintCue: "Check which segments are present as well as their arrows."
+  });
+  X("mut-protein", "2.2.1", "apply", "transfer", "f172/2.2.1.genemutations#effects", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two coding triplets specify the same amino acid. Explain what happens to the amino acid sequence if a substitution changes one of these triplets into the other.",
+    markPoints: ["The DNA sequence changes.", "The amino acid at that position is unchanged, so this substitution leaves the amino acid sequence unchanged."],
+    markNotes: [{"accept": ["One base has been replaced."], "notEnough": ["Nothing changes in DNA."]}, {"accept": ["Both triplets specify the same residue."], "notEnough": ["All substitutions have no effect."]}],
+    model: "One base changes, but the new triplet specifies the original amino acid. The protein therefore has the same amino acid sequence.",
+    explain: "The DNA sequence changes. The amino acid at that position is unchanged, so this substitution leaves the amino acid sequence unchanged.",
+    misconception: "A change in DNA need not change a protein sequence.",
+    hintCue: "Compare what the two triplets specify."
+  });
+  X("mut-stop", "2.2.1", "apply", "transfer", "f172/2.2.1.genemutations#effects", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A substitution changes an amino-acid triplet in the middle of a coding sequence into a stop signal. Explain how this can affect the protein.",
+    markPoints: ["Translation ends earlier.", "The chain lacks the later amino acids, which can affect folding or function."],
+    markNotes: [{"accept": ["The ribosome stops at the changed triplet."], "notEnough": ["A stop amino acid is added."]}, {"accept": ["The shortened protein may lack a functional region."], "notEnough": ["Every amino acid changes."]}],
+    model: "The new stop signal ends translation early. The shorter chain may lack a region needed for its normal function.",
+    explain: "Translation ends earlier. The chain lacks the later amino acids, which can affect folding or function.",
+    misconception: "The mutation need not shift the reading frame.",
+    hintCue: "What normally happens at a stop signal?"
+  });
+  X("mut-whole", "2.2.1", "apply", "transfer", "f172/2.2.1.genemutations#effects", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "One complete triplet is deleted from the middle of a coding sequence. Explain what changes in the amino acid sequence and what happens to the reading frame.",
+    markPoints: ["One amino acid is omitted.", "The remaining bases are still grouped from the same triplet boundaries."],
+    markNotes: [{"accept": ["The amino acid specified by that triplet is missing."], "notEnough": ["A DNA base is an amino acid."]}, {"accept": ["The following triplet boundaries still align."], "notEnough": ["Everything after the deletion changes."]}],
+    model: "Removing a whole triplet omits its amino acid. Downstream triplets keep their original grouping.",
+    explain: "One amino acid is omitted. The remaining bases are still grouped from the same triplet boundaries.",
+    misconception: "Deletion does not always cause a frameshift.",
+    hintCue: "How many bases make one triplet?"
+  });
+  X("mut-repeat", "2.2.1", "apply", "transfer", "f172/2.2.1.genemutations#effects", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two bases are duplicated in the middle of a coding sequence. Explain why the effect can extend beyond the duplicated section.",
+    markPoints: ["The two extra bases shift the downstream triplet boundaries.", "Later triplets can specify different amino acids or a stop signal."],
+    markNotes: [{"accept": ["Adding two bases alters the grouping into threes."], "notEnough": ["Two whole triplets are added."]}, {"accept": ["The altered groups may specify a different sequence."], "notEnough": ["All later amino acids must change."]}],
+    model: "Two extra bases do not form a whole triplet. Regrouping the downstream bases can change several amino acids.",
+    explain: "The two extra bases shift the downstream triplet boundaries. Later triplets can specify different amino acids or a stop signal.",
+    misconception: "The change need not add just two amino acids.",
+    hintCue: "Compare the number of added bases with the size of a triplet."
+  });
+  X("mut-limits", "2.2.1", "apply", "transfer", "f172/2.2.1.genemutations#effects", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A substitution changes one amino acid. Assess the claim that the protein must lose all its function.",
+    markPoints: ["The change could alter folding or a region needed for function.", "The changed amino acid might have little effect, so sequence evidence alone does not establish complete loss."],
+    markNotes: [{"accept": ["The change could disrupt a binding site."], "notEnough": ["All substitutions stop translation."]}, {"accept": ["Activity could be retained and would need testing."], "notEnough": ["The protein must be inactive."]}],
+    model: "A different amino acid can affect folding or a binding site, but some changes leave function largely intact. A measurement of activity would test the claim.",
+    explain: "The change could alter folding or a region needed for function. The changed amino acid might have little effect, so sequence evidence alone does not establish complete loss.",
+    misconception: "A changed amino acid does not establish total loss of function.",
+    hintCue: "Does the sequence tell you the activity of the protein?"
+  });
   S("a2-mutation-type", "2.2.1", "core", "produce", "f172/2.2.1.genemutations#types", "C:M R:M A:M S:M",
     "A DNA sequence AAT CGC becomes AAT CGC CGC. Which mutation is this?",
     [["Duplication", ""], ["Deletion", "Nothing has been lost."], ["Substitution", "No single base has been swapped."], ["Inversion", "No section is reversed."]],
     "The section CGC has been repeated.", "What has happened to CGC?");
   S("a2-mutation-frameshift", "2.2.1", "core", "produce", "f172/2.2.1.genemutations#effects", "C:M R:M A:M S:M",
     "Why can deleting one base change many amino acids?",
-    [["Every later triplet is read differently", ""], ["Every later base is destroyed", "Later bases remain, but they are grouped differently."], ["The cell stops reading the gene forever", "One deletion does not stop all reading."], ["The amino acids become DNA bases", "Amino acids are not turned into bases."]],
+    [["Every later triplet is read differently", ""], ["Every later base is destroyed", "The later bases have not all been destroyed."], ["The cell stops reading the gene forever", "One deletion does not stop all reading."], ["The amino acids become DNA bases", "Amino acids are not turned into bases."]],
     "The triplets after the deletion shift along by one base.", "How are bases grouped?");
   S("a2-acquired-cell", "2.2.2", "core", "produce", "f172/2.2.2.acquired#kinds", "C:M R:M A:M S:M",
     "Which mutation could be passed to a child?",
@@ -556,7 +797,7 @@
     "Type 2 diabetes is affected by many genes and by lifestyle.", "Which one depends partly on lifestyle?");
   S("a2-xlinked-dominant", "2.3.1", "core", "produce", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M",
     "A man with an X-linked dominant condition and an unaffected woman have children. Who is expected to be affected?",
-    [["All daughters and no sons", ""], ["All sons and no daughters", "Sons receive his Y, not his X."], ["Every child of either sex", "Sons do not receive the affected X."], ["No children at all", "Daughters receive the affected X."]],
+    [["All daughters and no sons", ""], ["All sons and no daughters", "The claim puts the father's X-linked allele on the chromosome he passes to sons."], ["Every child of either sex", "A father does not pass the same sex chromosome to every child."], ["No children at all", "A child can inherit a sex-linked allele from a parent who carries it."]],
     "Daughters receive the father's X and sons receive his Y.", "Which chromosome does a son get from his father?");
 
   // ---- Specification coverage questions, added 22 Dec
@@ -677,11 +918,11 @@
     "A gene is a region of DNA that has a functional product.", "What is it made of, and what does it do?");
   C("g-allele-gene", "1.2", "core", G, "A person has R on one chromosome and r on its partner. How many genes and how many alleles does this show?",
     "One gene and two alleles",
-    [["Two genes and one allele", "R and r are two versions, not two genes."], ["Two genes and two alleles", "Both letters are at the same position, so they are one gene."], ["One gene and one allele", "R and r are different versions."]],
+    [["Two genes and one allele", "R and r are versions of the same gene, not two genes."], ["Two genes and two alleles", "The letters are at the same position on the chromosome pair, not at two different gene positions."], ["One gene and one allele", "The two letters are different versions, not one identical version."]],
     "R and r are two versions of one gene.", "Are R and r in the same position?");
   C("g-position", "1.2", "core", G, "Where would you find the other allele of a gene carried on one chromosome?",
     "At the same position on the partner chromosome",
-    [["At any position on any other chromosome", "Genes sit in corresponding positions."], ["At the other end of the same chromosome", "The partner is a separate chromosome."], ["In the mRNA that leaves the nucleus", "mRNA is a copy of a gene, not the second allele."]],
+    [["At any position on any other chromosome", "An allele is not placed arbitrarily in the genome."], ["At the other end of the same chromosome", "Different positions on one chromosome are not the same locus."], ["In the mRNA that leaves the nucleus", "mRNA is a copy of a gene, not the second allele."]],
     "Homologous chromosomes carry the same genes in corresponding positions.", "Think about a homologous pair.");
   X("g-pairs", "1.2", "core", "complete", G, "C:M R:M A:M S:L", {
     type: "short", stem: "Name the two chromosomes of a pair that carry the same genes in the same positions.",
@@ -704,7 +945,7 @@
     "DNA replication copies each chromosome into a pair of sister chromatids.", "Replication makes a copy.");
   C("m-first", "1.2", "core", MEI, "What separates in meiosis I?",
     "Homologous chromosomes",
-    [["Sister chromatids", "Sister chromatids separate in meiosis II."], ["The two strands of each DNA molecule", "DNA strands separate during replication."], ["The bases in each gene", "Whole chromosomes move apart."]],
+    [["Sister chromatids", "Sister chromatids separate in meiosis II."], ["The two strands of each DNA molecule", "DNA strands separate during replication."], ["The bases in each gene", "Individual bases remain within DNA; they are not the units separated at this stage."]],
     "Meiosis I moves homologous chromosomes apart.", "Think about the first division.");
   C("m-second", "1.2", "core", MEI, "What separates in meiosis II?",
     "Sister chromatids",
@@ -712,7 +953,7 @@
     "Meiosis II separates the sister chromatids.", "What is still joined after meiosis I?");
   C("m-cross", "1.3.1", "core", VAR, "What is crossing over?",
     "Homologous chromosomes exchanging sections",
-    [["Sister chromatids moving to opposite ends", "That is separation."], ["Two gametes joining together", "That is fertilisation."], ["One chromosome being copied", "That is replication."]],
+    [["Sister chromatids moving to opposite ends", "This describes chromatids moving apart during cell division."], ["Two gametes joining together", "That is fertilisation."], ["One chromosome being copied", "That is replication."]],
     "In meiosis I homologous chromosomes pair up and can exchange sections.", "It happens while the pair is together.");
   X("m-independent", "1.3.1", "core", "complete", VAR, "C:M R:M A:M S:M", {
     type: "short", stem: "Each homologous pair separates without depending on the other pairs. Name this process.",
@@ -747,7 +988,7 @@
     explain: "Mitosis keeps the full chromosome number.", misconception: "23 is the number after meiosis.", hintCue: "Mitosis does not halve the number." });
   C("t-pairing", "1.2", "core", MIT, "Which happens to homologous chromosomes in mitosis?",
     "They do not pair up and separate from each other",
-    [["They exchange sections and then separate", "That describes meiosis I."], ["One of each pair is destroyed", "Both are kept."], ["They fuse to form one longer chromosome", "They stay separate."]],
+    [["They exchange sections and then separate", "That describes meiosis I."], ["One of each pair is destroyed", "Both are kept."], ["They fuse to form one longer chromosome", "Fusion would join two chromosomes end to end, which is not part of normal mitosis."]],
     "Each daughter nucleus receives both chromosomes of the pair.", "Compare with meiosis I.");
   C("t-repair", "1.2", "apply", MIT, "A cut in the skin heals as new skin cells are made. Which division makes them?",
     "Mitosis",
@@ -783,19 +1024,35 @@
     "RNA uses uracil (U) where DNA has thymine.", "Its letter is U.");
   C("d-translate", "1.1", "core", DNA, "What happens during translation?",
     "A ribosome reads mRNA and joins amino acids",
-    [["A gene is copied into mRNA in the nucleus", "That is transcription."], ["DNA is copied before a cell divides", "That is replication."], ["A ribosome reads DNA and joins bases", "Ribosomes read mRNA and join amino acids."]],
+    [["A gene is copied into mRNA in the nucleus", "That is transcription."], ["DNA is copied before a cell divides", "That is replication."], ["A ribosome reads DNA and joins bases", "Nuclear DNA remains in the nucleus; ribosomes do not join DNA bases to make proteins."]],
     "Translation makes a polypeptide using the mRNA.", "It happens at a ribosome.");
   X("d-triplet", "1.1", "apply", "produce", DNA, "C:M R:M A:L S:M", {
-    type: "number", stem: "A ribosome reads mRNA three bases at a time. How many amino acids are coded by 12 bases?",
+    type: "number", stem: "A translated stretch of mRNA contains 12 bases in complete codons. None is a stop codon. How many amino acids does this stretch specify?",
     correct: 4, tolerance: 0, answerUnit: "", model: "4",
-    explain: "12 bases make four groups of three.", misconception: "One base does not code for one amino acid.", hintCue: "Divide into groups of three." });
+    explain: "12 ÷ 3 = 4 complete codons. Each of these specifies one amino acid.", misconception: "One base does not code for one amino acid.", hintCue: "Divide into groups of three." });
+  X("dna-copy-model", "1.1", "apply", "transfer", "f172/1.1#replication", "C:M R:M A:M S:M", {
+    type: "written", stem: "A model marks the two strands of one DNA molecule with stars. New strands have no stars. Describe where the two stars should appear after one round of replication and explain why.",
+    markPoints: ["Each resulting DNA molecule contains one starred strand.", "The original strands separate and each pairs with a newly made complementary strand."],
+    markNotes: [{accept:["one original strand in each copy"],notEnough:["there will be two stars"]},{accept:["each original acts as a template for a new partner"],notEnough:["the stars are copied"]}],
+    model: "There should be one star in each double-stranded molecule. Each original strand acts as a template for a new unstarred partner.",
+    explain: "Follow the original physical strands as well as the information they carry.", misconception: "Keeping both stars together would put both original strands in one copy.", hintCue: "Which strand acts as a template for each new partner?" });
+  X("dna-products", "1.1", "apply", "transfer", "f172/1.1#expression", "C:M R:M A:M S:M", {
+    type: "written", stem: "A non-dividing cell makes new mRNA for one gene. Explain why finding the mRNA supports transcription and why it cannot establish that a new polypeptide has been made.",
+    markPoints: ["A DNA strand of the gene served as the template for the RNA message.", "The mRNA must also be translated at a ribosome to make a polypeptide."],
+    markNotes: [{accept:["the gene was copied into RNA"],notEnough:["all the DNA replicated"]},{accept:["the message alone does not show that amino acids were joined"],notEnough:["the ribosome copies DNA"]}],
+    model: "The new message provides evidence that the gene was transcribed. It does not show whether a ribosome read the message and joined the amino acids.",
+    explain: "Use the product observed to decide which process it supports.", misconception: "An mRNA molecule is evidence of an available message, not proof of protein production.", hintCue: "Which product would translation make?" });
+  X("dna-stop-count", "1.1", "apply", "produce", "f172/1.1#expression", "C:M R:M A:M S:M", {
+    type: "number", stem: "A ribosome reads 18 bases in complete codons. The last codon is the stop signal. How many amino acids do these codons add to the chain?",
+    correct: 5, tolerance: 0, answerUnit: "amino acids", model: "5 amino acids",
+    explain: "18 ÷ 3 gives six codons. Five specify amino acids and the sixth ends translation.", misconception: "Counting the stop signal as an amino acid gives six instead of five.", hintCue: "What does the final codon contribute?" });
   C("d-telomere", "1.1", "core", TEL, "What is a telomere?",
     "Repeated DNA with proteins at a chromosome end",
-    [["A gene that codes for a digestive enzyme", "Telomeres are protective repeats at the ends."], ["The point where two genes are copied", "A telomere is at the end of a chromosome."], ["A ribosome attached to a chromosome", "Ribosomes are not part of chromosomes."]],
+    [["A gene that codes for a digestive enzyme", "A digestive-enzyme gene codes for a protein; it does not describe a protective chromosome structure."], ["The point where two genes are copied", "Copying genes is a process; this option does not describe the protective structure asked for."], ["A ribosome attached to a chromosome", "Ribosomes are not part of chromosomes."]],
     "Telomeres protect the ends of chromosomes.", "Where on the chromosome is it?");
   C("d-shorten", "1.1", "apply", TEL, "What may a cell do if its telomeres become too short to protect the chromosome ends?",
     "Stop dividing",
-    [["Divide much faster", "Very short telomeres limit division."], ["Grow a new chromosome", "Cells do not make new chromosomes this way."], ["Change A to pair with G", "Base pairing does not change."]],
+    [["Divide much faster", "This option claims faster division, which is not a consequence of losing chromosome-end protection."], ["Grow a new chromosome", "Cells do not make new chromosomes this way."], ["Change A to pair with G", "Base pairing does not change."]],
     "Very short telomeres can stop a cell dividing.", "Think about what the ends protect.");
 
   C("d-template", "1.1", "apply", DNA, "Why can each strand of DNA act as a template when DNA is copied?",
@@ -803,7 +1060,32 @@
     [["Both strands have identical base sequences", "The strands are complementary, not identical."], ["Uracil replaces thymine in both strands", "Uracil is in RNA."], ["The ribosome copies one strand into the other", "Ribosomes make polypeptides."]],
     "Complementary pairing, A with T and C with G, means one strand sets the order of the other.", "Think about which bases pair.");
 
+  X("d-telomere-evidence", "1.1", "apply", "transfer", TEL, "C:M R:M A:M S:M", {
+    type: "written", stem: "A skin sample has shorter average telomeres than a blood sample from another adult. A student concludes that the skin donor is older. Explain why these measurements cannot establish that.",
+    markPoints: ["Telomeres can shorten over successive divisions in many body cells.", "The samples are from different tissues with different division histories, so their averages cannot rank the donors by age."],
+    markNotes: [{accept:["chromosome ends can lose repeats as cells divide"],notEnough:["DNA gets old"]},{accept:["the tissues may have divided different numbers of times"],notEnough:["the skin donor must be younger"]}],
+    model: "Telomeres can shorten as cells divide. Skin and blood cells can have different division histories, even in people of the same age. The two averages cannot tell us which donor is older.",
+    explain: "Separate the cells’ division histories from the ages of the donors.", misconception: "Telomere length does not act as an exact clock for a person’s age.", hintCue: "What else differs between the two samples?" });
+
   // Gene expression
+  X("e-oxygen-response", "1.2", "apply", "transfer", MSG, "C:M R:M A:M S:M", {
+    type: "written", stem: "A person moves to high altitude, where less oxygen is available. Explain how increasing expression of the erythropoietin gene in the kidneys can help the body adjust over time.",
+    markPoints: ["The kidney cells can make more erythropoietin, a hormone that stimulates red blood cell production.", "More red blood cells increase the blood’s capacity to carry oxygen."],
+    markNotes: [{accept:["more hormone signals the bone marrow to make red blood cells"],notEnough:["the kidneys make red blood cells"]},{accept:["more haemoglobin is available to transport oxygen"],notEnough:["the air contains more oxygen"]}],
+    model: "Increased expression lets the kidney cells make more erythropoietin. This hormone stimulates the production of red blood cells. Over time, more red blood cells can carry more oxygen to the tissues.",
+    explain: "Link the change in gene expression to the hormone, the responding cells and the benefit.", misconception: "The response changes the blood’s carrying capacity. It cannot change the oxygen available in the air.", hintCue: "What does the product of this gene stimulate?" });
+  X("e-product-activity", "1.2", "apply", "transfer", EXP, "C:M R:M A:M S:M", {
+    type: "written", stem: "Cooler skin produces more pigment in a rabbit. Its pigment enzyme works faster when cool. Explain why darker fur alone cannot show that the skin cells made more of the enzyme.",
+    markPoints: ["At the cooler temperature the existing enzyme can produce more pigment.", "The colour measures the effect of the enzyme. It does not measure how much enzyme the cells made."],
+    markNotes: [{accept:["existing enzyme can be more active"],notEnough:["temperature changed the gene"]},{accept:["measure the enzyme itself to investigate its amount"],notEnough:["the darker skin has more copies of the gene"]}],
+    model: "The same amount of enzyme can make more pigment when it works faster. Darker fur shows the effect on pigment. It gives no separate measurement of the amount of enzyme made.",
+    explain: "Distinguish how much protein is present from how active that protein is.", misconception: "A changed phenotype alone cannot identify which step changed.", hintCue: "Could the enzyme already present produce the colour change?" });
+  X("e-relative-message", "1.2", "apply", "transfer", MSG, "C:M R:M A:M S:M", {
+    type: "written", stem: "Two samples from one person contain equal numbers of cells. Sample A contains twice as much mRNA for an enzyme as sample B. Explain what this supports and why it cannot establish that every cell in A makes twice as much enzyme.",
+    markPoints: ["The average amount of this message per cell is twice as high in A. Individual cells can differ.", "mRNA is measured. The amount of enzyme also depends on production of the protein, which the measurements do not show."],
+    markNotes: [{accept:["the total divided by the same number of cells gives a higher mean"],notEnough:["every cell in A has twice as much mRNA"]},{accept:["protein levels were not measured"],notEnough:["each cell has twice as many genes"]}],
+    model: "The higher total from the same number of cells means the average mRNA level is twice as high. A few cells could account for much of that message. Measuring mRNA alone does not show how much protein each cell makes.",
+    explain: "Distinguish the group average, the individual cell and the product measured.", misconception: "A higher message level cannot establish a change in gene copy number.", hintCue: "Which molecule was measured, and were the cells measured individually?" });
   C("e-same", "1.2", "warmup", EXP, "What is true of the genes in most of the body cells of one person?",
     "The cells contain the same genes",
     [["Each cell type has its own set of genes", "Cell types switch on different genes."], ["Only nerve cells contain genes", "Body cells with a nucleus contain genes."], ["Cells keep only the genes they use", "Unused genes are kept."]],
@@ -844,7 +1126,7 @@
     "Phenotype is what can be observed.", "Think of what you could see or measure.");
   C("p-carrier", "2.1.1", "core", "f172/a2#genotype", "R is dominant. What does it mean to say a person with Rr is a carrier?",
     "They can pass on r but show the dominant phenotype",
-    [["They show the recessive phenotype themselves", "One R gives the dominant phenotype."], ["They can only pass the R allele to a child", "Half of their gametes carry r."], ["They have two copies of the recessive allele", "That is rr."]],
+    [["They show the recessive phenotype themselves", "One R gives the dominant phenotype."], ["They can only pass the R allele to a child", "A heterozygous person can pass different alleles to different offspring."], ["They have two copies of the recessive allele", "That is rr."]],
     "A carrier has one recessive allele and does not show it.", "Look at both letters.");
   X("p-dominant", "2.1.1", "apply", "produce", "f172/a2#square", "C:M R:M A:L S:M", {
     type: "number", stem: "Two parents are both Rr. What percentage of offspring are expected to show the dominant phenotype?",
@@ -854,7 +1136,7 @@
   // Codominance, sex linkage and pedigrees
   C("c-codom", "2.1.1", "warmup", "f172/a2#patterns", "What happens in a heterozygote when two alleles are codominant?",
     "Both alleles are expressed",
-    [["Neither allele is expressed", "Both show their effect."], ["Only one allele is expressed", "That is dominance."], ["The alleles mix into a new gene", "The alleles stay separate."]],
+    [["Neither allele is expressed", "Codominance does not mean that all effects are absent."], ["Only one allele is expressed", "Complete dominance masks one allele's effect; it is not the meaning of codominance."], ["The alleles mix into a new gene", "The alleles stay separate."]],
     "Codominant alleles are both expressed.", "Think of blood group AB.");
   C("c-xfemale", "2.1.1", "core", "f172/a2#patterns", "A female has one copy of a recessive X-linked allele. What is she usually?",
     "An unaffected carrier",
@@ -866,7 +1148,7 @@
     "A dominant allele shows in everyone who inherits it in this simple model.", "Does it skip a generation?");
   C("c-skip", "2.3.1", "apply", "f172/a2#pedigree", "Two unaffected parents have an affected child. There is no new mutation. What must the parents be, for an autosomal recessive condition?",
     "Both carriers",
-    [["Both affected", "The parents are unaffected."], ["One affected and one unaffected", "Neither parent is affected."], ["Both without the allele", "The child needs one recessive allele from each."]],
+    [["Both affected", "The parents are unaffected."], ["One affected and one unaffected", "Neither parent is affected."], ["Both without the allele", "A child cannot inherit an allele from parents who both lack it when no new mutation occurs."]],
     "Each parent passes one recessive allele to the child.", "Where did the child's two alleles come from?");
 
   // Mutations and chromosome changes
@@ -884,7 +1166,7 @@
     "A karyotype arranges one cell's chromosomes so they can be counted and compared.", "It is a picture of chromosomes.");
   C("u-dividing", "2.3.2", "core", "f172/a2#chromosomes", "Why is a dividing cell used to make a karyotype?",
     "Its chromosomes can be seen separately",
-    [["Its chromosomes have stopped existing", "They are at their most visible."], ["It has no nucleus and no DNA", "It must contain DNA."], ["Its genes have all changed", "Division does not change the genes."]],
+    [["Its chromosomes have stopped existing", "Chromosomes remain present during cell division; they do not disappear."], ["It has no nucleus and no DNA", "It must contain DNA."], ["Its genes have all changed", "Division does not change the genes."]],
     "Chromosomes can be seen separately only in a dividing cell.", "When are chromosomes visible?");
   X("u-trisomy", "2.3.2", "apply", "produce", "f172/a2#chromosomes", "C:M R:M A:M S:M", {
     type: "number", stem: "A gamete with two copies of chromosome 21 joins a gamete with one copy. How many copies of chromosome 21 does the fertilised egg have?",
@@ -903,11 +1185,11 @@
   const GT = "f172/a3#tests", GK = "f172/a3#kinds", GTM = "f172/a3#timing", GC = "f172/a3#consent", GP = "f172/a3#privacy";
   C("t3-gt-variant", "3.1.2", "warmup", GT, "What is a genetic variant?",
     "A difference in the DNA sequence",
-    [["A type of white blood cell", "A variant is a difference in DNA."], ["A test carried out on a urine sample", "A variant is what a test may look for."], ["A medicine used to treat a disorder", "A variant is not a treatment."]],
+    [["A type of white blood cell", "A white blood cell is a cell; the term refers to genetic information."], ["A test carried out on a urine sample", "A variant is what a test may look for."], ["A medicine used to treat a disorder", "A medicine is a treatment, not genetic information."]],
     "A variant is a difference in the DNA sequence.", "Think about DNA.");
   C("t3-gt-wider", "3.1.2", "core", GT, "Which test checks more of the DNA?",
     "A test surveying a large region",
-    [["A test for one selected variant only", "One variant is a single place."], ["A test for one change in one base", "One base is a very small part."], ["Both tests always check the same DNA", "Tests differ in how much they cover."]],
+    [["A test for one selected variant only", "One variant is a single place."], ["A test for one change in one base", "One base is a very small part."], ["Both tests always check the same DNA", "Tests can cover different amounts of DNA."]],
     "A test that surveys a larger region checks more of the DNA.", "One test is targeted.");
   C("t3-gt-effect", "3.1.2", "core", GT, "A test finds a variant. What may still be unknown?",
     "What effect it will have on health",
@@ -919,7 +1201,7 @@
     "The test reports only on what it looked for.", "What was looked for?");
   C("t3-gt-other", "3.1.2", "apply", GT, "A test for variant A is negative. What does it show about variant B, which was not tested?",
     "Nothing, as it was not tested",
-    [["Variant B is also absent from the sample", "It was not looked for."], ["Variant B is certainly present instead", "A negative result for A does not show this."], ["Variant B has turned into variant A", "One variant does not turn into another in a test."]],
+    [["Variant B is also absent from the sample", "A result for variant A cannot establish that B is absent."], ["Variant B is certainly present instead", "A negative result for A does not show this."], ["Variant B has turned into variant A", "One variant does not turn into another in a test."]],
     "A result applies only to what was tested.", "Was B checked?");
   C("t3-gt-new", "3.1.2", "apply", GT, "A test finds a variant whose effect has not been studied. What is the safest conclusion?",
     "Its effect is not yet known",
@@ -943,7 +1225,7 @@
     "A diagnostic test confirms or rules out a condition.", "Diagnosis means finding out.");
   C("t3-gk-ancestry", "3.2.1", "core", GK, "What does an ancestry test estimate?",
     "Where a person's ancestors came from",
-    [["Whether a person has a condition at present", "Ancestry tests are not health tests."], ["How many years a person is likely to live", "A genetic ancestry test does not estimate this."], ["How many chromosomes a future child will have", "It does not look at a future child."]],
+    [["Whether a person has a condition at present", "A current diagnosis needs clinical evidence; an ancestry estimate does not provide it."], ["How many years a person is likely to live", "An ancestry estimate does not predict a person’s lifespan."], ["How many chromosomes a future child will have", "It does not look at a future child."]],
     "Ancestry tests estimate where ancestors came from.", "The word ancestry means family origins.");
   C("t3-gk-low", "3.2.2", "apply", GTM, "A screening result shows a low chance of a condition. What does this mean?",
     "It is unlikely but not ruled out",
@@ -951,7 +1233,7 @@
     "Screening estimates a chance, so a low chance is not certainty.", "Screening gives a chance.");
   C("t3-gk-dna", "3.1.2", "core", GK, "Which type of test looks at the DNA itself?",
     "A molecular test",
-    [["An enzyme activity test", "That measures a gene product."], ["A blood pressure test", "That is not a genetic test."], ["A lung volume test", "That is not a genetic test."]],
+    [["An enzyme activity test", "That measures a gene product."], ["A blood pressure test", "Blood pressure is a measure of force in arteries, not a DNA test."], ["A lung volume test", "Lung volume measures how much air the lungs hold, not DNA."]],
     "Molecular tests look at DNA.", "DNA is a molecule.");
   C("t3-gc-consent", "3.3.1", "warmup", GC, "What is informed consent?",
     "Agreeing to a test after understanding it",
@@ -963,11 +1245,11 @@
     "The person decides what to do.", "Whose test is it?");
   C("t3-gc-private", "3.3.1", "core", GP, "What does confidentiality mean for a genetic result?",
     "It is shared only with consent",
-    [["It is sent to all of the relatives", "Relatives are not told automatically."], ["It is published in a public database", "That would not be confidential."], ["It is given to the person's employer", "An employer has no right to it."]],
+    [["It is sent to all of the relatives", "Relatives are not told automatically."], ["It is published in a public database", "That would not be confidential."], ["It is given to the person's employer", "An employer is not automatically entitled to someone’s genetic result."]],
     "Confidential results are shared only with consent.", "Think about who may see it.");
   C("t3-gc-family", "3.1.1", "core", GC, "How might a counsellor assess the chance of inheriting a condition?",
     "Using family history and a family tree",
-    [["Using the person's blood pressure and pulse rate", "These do not show inheritance."], ["Using the person's height and mass on one day", "These do not show inheritance."], ["Using a test of how much air the lungs can hold", "This does not show inheritance."]],
+    [["Using the person's blood pressure and pulse rate", "Blood pressure and pulse describe current measurements, not family inheritance."], ["Using the person's height and mass on one day", "Height and mass alone do not show the pattern of inheritance."], ["Using a test of how much air the lungs can hold", "Lung volume measures breathing, not family inheritance."]],
     "Family history and family trees help to assess risk.", "Inheritance runs in families.");
   C("t3-gc-before", "3.1.1", "apply", GC, "Why might someone want counselling before a genetic test?",
     "To decide whether to have it",
@@ -983,7 +1265,7 @@
     "Stored genetic data raise concerns about privacy.", "Who might see the data?");
   C("t3-gc-employer", "3.3.2", "apply", GP, "Why might people worry about employers seeing their genetic results?",
     "They could be treated unfairly",
-    [["Their DNA could be changed by it", "Seeing a result does not change DNA."], ["They would then lose some of their genes", "Genes are not lost."], ["Their relatives' alleles would change", "Alleles do not change because a result is seen."]],
+    [["Their DNA could be changed by it", "Seeing a result does not change DNA."], ["They would then lose some of their genes", "Seeing a result does not remove genes."], ["Their relatives' alleles would change", "Alleles do not change because a result is seen."]],
     "This could lead to discrimination.", "Think about job decisions.");
 
   // ------------------------------------------------ Gene therapy, split into three lessons (31 Dec)
@@ -1001,7 +1283,7 @@
     "The changed immune cells recognise diseased cells, such as cancer cells.", "What does the immune system usually do?");
   C("t4-reach", "4.1", "apply", "f172/a4#worked", "A gene enters many target cells, but none of them uses it. What is the likely result?",
     "No new protein is made",
-    [["Much more protein is made", "The gene must be used to make protein."], ["The gene leaves in the gametes", "This is not what the evidence shows."], ["The cells turn into bacteria", "A new gene does not change a human cell into a bacterium."]],
+    [["Much more protein is made", "The gene must be used to make protein."], ["The gene leaves in the gametes", "The scenario gives no evidence that the gene entered cells that make gametes."], ["The cells turn into bacteria", "A new gene does not change a human cell into a bacterium."]],
     "A gene must be expressed before its protein is made.", "What does expression mean?");
   C("t4-target", "4.1", "core", "f172/a4#worked", "What are the target cells in gene therapy?",
     "The cells that the treatment aims to change",
@@ -1009,15 +1291,15 @@
     "The target cells are the ones the treatment aims to change.", "What is a target?");
   C("t4-vector", "4.1", "warmup", "f172/a4#vectors", "What does a vector do in gene therapy?",
     "Carries a gene into cells",
-    [["Cuts DNA into two pieces", "An enzyme does this in CRISPR."], ["Kills all of the target cells", "The target cells are needed."], ["Tests a patient's blood group", "This is not part of gene therapy."]],
+    [["Cuts DNA into two pieces", "An enzyme does this in CRISPR."], ["Kills all of the target cells", "The target cells are needed."], ["Tests a patient's blood group", "Blood grouping identifies blood group; it does not describe the use of a vector."]],
     "A vector carries a gene into cells.", "Think of something that carries.");
   C("t4-virus", "4.1", "core", "f172/a4#vectors", "Why are viruses useful as vectors?",
     "They naturally enter cells",
-    [["They are larger than human cells", "Viruses are much smaller than cells."], ["They can never be recognised", "The immune system can recognise them."], ["They make their own oxygen", "Viruses do not do this."]],
+    [["They are larger than human cells", "Viruses are much smaller than cells."], ["They can never be recognised", "The immune system can recognise them."], ["They make their own oxygen", "Viruses have no metabolism of their own and do not make oxygen."]],
     "Viruses naturally enter cells and deliver genetic material.", "What does a virus do when it infects?");
   C("t4-safe", "4.1", "core", "f172/a4#vectors", "Why is a virus changed before it is used as a vector?",
     "So that it does not cause disease",
-    [["So that it can no longer enter cells", "It must be able to enter cells."], ["So that it grows as large as a cell", "The size is not the reason."], ["So that it no longer carries genes", "It must carry the gene."]],
+    [["So that it can no longer enter cells", "It must be able to enter cells."], ["So that it grows as large as a cell", "Viruses are much smaller than cells; increasing their size is not the purpose."], ["So that it no longer carries genes", "It must carry the gene."]],
     "The virus must carry the gene without making the patient ill.", "What do viruses often cause?");
   C("t4-insitu", "4.1", "core", "f172/a4#delivery", "What happens in in situ gene therapy?",
     "The gene is put into the affected tissue",
@@ -1025,7 +1307,7 @@
     "In situ therapy puts the gene directly into the affected tissue.", "In situ means in its place.");
   C("t4-germ", "4.1", "core", "f172/a4#germline", "Which cells would be changed in germline editing?",
     "Eggs, sperm or embryos",
-    [["Skin, liver or nerve cells", "These are body (somatic) cells."], ["Red blood cells and platelets", "These are not germline cells."], ["Muscle, bone and fat cells", "These are body (somatic) cells."]],
+    [["Skin, liver or nerve cells", "These are body (somatic) cells."], ["Red blood cells and platelets", "Mature red blood cells transport oxygen and platelets help clotting; neither is a germline cell."], ["Muscle, bone and fat cells", "These are body (somatic) cells."]],
     "Germline cells can pass changes on to children.", "Which cells pass on genes?");
   C("t4-somatic", "4.1", "apply", "f172/a4#germline", "A patient's liver cells receive a new gene. What will her children inherit?",
     "None of the new gene copies",
@@ -1033,15 +1315,15 @@
     "Liver cells are somatic, so the change is not inherited.", "Do liver cells make gametes?");
   C("t4-ge", "4.2", "warmup", "f172/a4#engineering", "What is genetic engineering?",
     "Moving a gene into another organism",
-    [["Looking at chromosomes with a microscope", "That is a way to study chromosomes."], ["Breeding two animals without any new genes", "This does not move a chosen gene."], ["Measuring the amount of glucose in blood", "This is a blood test."]],
+    [["Looking at chromosomes with a microscope", "Microscopy can show chromosomes, but looking at them does not change an organism’s genes."], ["Breeding two animals without any new genes", "This does not move a chosen gene."], ["Measuring the amount of glucose in blood", "This is a blood test."]],
     "Genetic engineering can move a gene into another organism to make a product.", "What is moved?");
   C("t4-insulin", "4.2", "core", "f172/a4#engineering", "Why are bacteria given the human insulin gene?",
     "To make human insulin",
-    [["To cure the bacteria", "The bacteria do not have diabetes."], ["To make human cells", "Bacteria do not become human cells."], ["To make antibiotics", "The insulin gene codes for insulin."]],
+    [["To cure the bacteria", "The bacteria do not have diabetes."], ["To make human cells", "Bacteria do not become human cells."], ["To make antibiotics", "Some bacteria produce antibiotics, but that is not the purpose of adding this gene."]],
     "The bacteria use the gene to make human insulin, which is used as a medicine.", "What does the gene code for?");
   C("t4-compare", "4.2", "apply", "f172/a4#engineering", "Which statement describes gene therapy rather than making a product in bacteria?",
     "The patient's own cells are changed",
-    [["The bacteria are grown in a large tank", "This describes making a product."], ["The product is collected and purified", "This describes making a product."], ["The human gene is put into bacteria", "This describes making a product."]],
+    [["The bacteria are grown in a large tank", "A large tank can be used to grow bacteria for production."], ["The product is collected and purified", "Collection and purification are steps in producing a product from bacteria."], ["The human gene is put into bacteria", "Bacteria can be engineered to make a product, such as insulin."]],
     "Gene therapy changes gene activity in the patient's own cells.", "Whose cells change?");
   C("t4-cut", "4.2", "core", "f172/a4#crispr", "In CRISPR, what does the enzyme do?",
     "Cuts DNA at a chosen place",
@@ -1049,11 +1331,11 @@
     "An enzyme cuts the DNA at the chosen sequence.", "A tool for editing must first do this.");
   C("t4-repair", "4.2", "core", "f172/a4#crispr", "After CRISPR cuts the DNA, what can change the gene?",
     "The cell repairing the cut",
-    [["The cell losing its nucleus", "This does not happen in CRISPR."], ["The guide leaving the body", "The change happens at the cut."], ["The virus making new cells", "Viruses do not make cells."]],
+    [["The cell losing its nucleus", "The nucleus contains the cell’s DNA; losing it does not explain how the cut is changed."], ["The guide leaving the body", "The guide directs the editing enzyme; leaving the body does not explain the change."], ["The virus making new cells", "Viruses do not make cells."]],
     "The cell repairs the cut, and this can change the gene.", "What happens to a break in DNA?");
   C("t4-offtarget", "4.2", "core", "f172/a4#crispr", "What is an off-target effect?",
     "A cut at the wrong place in the DNA",
-    [["A cut at the chosen place in the DNA", "This is the intended cut."], ["A treatment that has no effect at all", "The word describes a change somewhere else."], ["A result that has not been written down", "This is not about results."]],
+    [["A cut at the chosen place in the DNA", "This is the intended cut."], ["A treatment that has no effect at all", "The word describes a change somewhere else."], ["A result that has not been written down", "An unrecorded result concerns documentation, not where the edit happens."]],
     "The enzyme can cut DNA at a place that was not chosen.", "Off-target means away from the target.");
   C("t4-consent", "4.2", "apply", "f172/a4#crispr", "Why does editing embryos raise ethical concerns?",
     "Future generations cannot consent",

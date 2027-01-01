@@ -4,7 +4,7 @@ import vm from "node:vm";
 import {chromium} from "playwright";
 import {servePublic} from "./browser-test-site.mjs";
 
-// Every A-level Learn page shows 2-4 Take home messages on a direct load.
+// Every A-level Learn page shows 2-4 Take home messages on a direct load, after the teaching.
 const sandbox={window:{}};
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync("public/alevel/take-home-data-1.js","utf8"),sandbox);
@@ -22,6 +22,10 @@ try{
   const n=await page.locator(".al-take-home li").count();
   assert(n>=2&&n<=4,id+" shows "+n+" take home messages");
   assert.equal(n,data[id].length,id+" shows every message");
+  assert(await page.evaluate(()=>{
+   const box=document.querySelector(".al-take-home");
+   return [...document.querySelectorAll("main .al-catchup-journey, main .companion-key")].every(el=>el.contains(box)||!!(el.compareDocumentPosition(box)&Node.DOCUMENT_POSITION_FOLLOWING));
+  }),id+" shows the messages after the teaching");
  }
  console.log("A-level take home checks passed for "+ids.length+" pages.");
 }finally{await browser.close();server.close();}

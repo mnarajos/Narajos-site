@@ -282,7 +282,7 @@ table.ticks tr.right th,table.ticks tr.right td{border-color:var(--good)}table.t
 .gopts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 /* Picture options (15 November fix): keep all four in view. Smaller on short screens, four across on wide screens,
    and the Check button sits after the options instead of floating over them. */
-.actions.flow{position:static;background:none}.hr-axis-caption,.gcse-graph-caption{display:none}@media(max-width:42rem){.hr-axis-caption,.gcse-graph-caption{display:grid;gap:.2rem;margin:.4rem 0;line-height:1.35}}
+.actions.flow{position:static;background:none}/* Axis names are on the graph itself, so the repeated axis lines are not shown (owner decision, 31 December 2026). */.hr-axis-caption,.gcse-graph-caption{display:none}
 .rate-series-label{font-size:15px}
 @media(max-width:42rem){
  .rate-graph-scale text,.rate-graph-scale ~ .rate-series-label{font-size:19px}
@@ -508,6 +508,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script src="/gcse/skill-steps.js"></script>
 <script src="/gcse/photo-questions.js"></script>
 <script src="/gcse/drawing-questions.js"></script>
+<script src="/gcse/foundation-questions.js"></script>
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
 <script defer src="/assets/coloured-overlay.js"></script>
@@ -5678,7 +5679,7 @@ FIGS.sankey=function(){return svg("0 0 340 190","Sankey diagram for a lamp. 100 
   '<rect class="f-bar" x="10" y="40" width="140" height="100"/><text class="f-in" x="80" y="95" text-anchor="middle">100 J in</text>'+
   '<path class="f-use" style="stroke:var(--ink);stroke-width:1.5" d="M150 40H290V30L320 50L290 70V60H150Z"/><text class="f-txt" x="230" y="22" text-anchor="middle">20 J light (useful)</text>'+
   '<path class="f-waste" d="M150 60H230V160H240L190 185L140 160H150Z"/><text class="f-txt" x="240" y="115">80 J thermal</text><text class="f-sm" style="font-size:15px" x="240" y="132">(wasted)</text>');};
-FIGS.ramp=function(){return svg("0 0 320 175","A ball at the top of a smooth ramp. The top of the ramp is 2.0 metres above the bottom.",
+FIGS.ramp=function(){return svg("-16 0 336 175","A ball at the top of a smooth ramp. The top of the ramp is 2.0 metres above the bottom.",
   '<line class="f-axis" x1="10" x2="310" y1="150" y2="150"/><path class="f-cyto" d="M70 40V150H295Z"/>'+circ(82,33.6,11,"f-ball")+
   '<line class="f-thin" x1="45" y1="42" x2="45" y2="148"/><path class="f-ink" d="M39 50l6-8 6 8M39 140l6 8 6-8"/><text class="f-txt" x="38" y="100" text-anchor="end">2.0 m</text>');};
 function htmlTable(cap,head,rows){return '<div class="question-table-scroll" role="region" tabindex="0" aria-label="Data table"><table><caption>'+cap+'</caption><thead><tr>'+head.map(function(h){return '<th scope="col">'+h+'</th>';}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(function(c){return '<td>'+c+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>';}
@@ -6773,7 +6774,7 @@ FIGS.waterMissing=function(){
    '<details class="photo-credit"><summary>Photo credit</summary><p>'+p.credit.map(function(c){return c[1]?'<a href="'+esc(c[1])+'">'+esc(c[0])+'</a>':esc(c[0]);}).join(" · ")+'</p></details>';};});
  var drawn=window.GCSE_DRAWING_QUESTIONS||{files:{},questions:[]};
  Object.keys(drawn.files).forEach(function(name){FIGS["drawing:"+name]=function(){return '<lesson-drawing name="'+name+'"></lesson-drawing>';};});
- bank.questions.concat(drawn.questions).forEach(function(entry){var at=entry[0].indexOf("-"),id=entry[0].slice(at+1);
+ bank.questions.concat(drawn.questions,window.GCSE_FOUNDATION_QUESTIONS||[]).forEach(function(entry){var at=entry[0].indexOf("-"),id=entry[0].slice(at+1);
   DATA[entry[0].slice(0,at)].concepts.find(function(c){return c.id===id;}).qs.push(entry[1]);});
 })();
 

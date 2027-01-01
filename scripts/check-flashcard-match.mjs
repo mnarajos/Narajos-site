@@ -126,7 +126,7 @@ const names=new Set(["Nodes of Ranvier","Plaster of Paris"]);
 let typedCards=0;
 for(const [file,name,cards] of [
  ["gcse/flashcard-rules.js","KeystoneGcseFlashRules",w=>Object.values(w.KeystoneGcseDecks).flat().map(r=>[r[0],r[1],r[2]||[]])],
- ["human-biology/flashcard-rules.js","KeystoneHumanBiologyFlashRules",w=>[...w.KeystoneHumanData.areas.flatMap(a=>a.sections.flatMap(s=>s.cards.map(c=>[c.q,c.a,c.aliases||[]]))),...w.KeystoneF171Recall.flatMap(([,,rows])=>rows.map(r=>[r[0],r[1],r[2]||[]]))]]]){
+ ["human-biology/flashcard-rules.js","KeystoneHumanBiologyFlashRules",w=>[...w.KeystoneHumanData.areas.flatMap(a=>a.sections.flatMap(s=>s.cards.map(c=>[c.q,c.a,c.aliases||[]]))),...w.KeystoneF171Recall.flatMap(([,,rows])=>rows.filter(Boolean).map(r=>[r[0],r[1],r[2]||[]]))]]]){
  const c={window:{},localStorage:{getItem:()=>null,setItem(){}}};c.window.window=c.window;vm.createContext(c);vm.runInContext(read(file),c);const rules=c.window[name];shape(rules);
  for(const f of file.startsWith("gcse")?["gcse/cards-biology.js","gcse/cards-chemistry.js","gcse/cards-physics.js"]:["human-biology/content-f170.js","human-biology/cards-f171.js"])vm.runInContext(read(f),c);
  vm.runInContext(read("assets/flashcard-match.js"),c);vm.runInContext(read("assets/flashcard-runner.js"),c);

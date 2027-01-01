@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 136" role="img" aria-labelledby="title desc">
+  <title id="title">Three positions along a duplicated chromosome</title>
+  <desc id="desc">Two elongated shapes run side by side. At A they are apart. At B each narrows and their edges touch. At C they are apart again.</desc>
+  <rect width="320" height="136" rx="8" fill="white"/>
+  <g fill="#d5c8df" stroke="#52415f" stroke-width="2.5">
+    <path d="M33 64 Q19 58 30 48 Q39 42 61 49 Q87 58 97 66 Q103 71 117 65 Q155 47 198 45 L279 39 Q294 39 294 50 Q294 59 280 62 L202 68 Q153 73 116 74 Q101 74 96 75 Q72 72 33 64Z"/>
+    <path d="M34 84 Q19 92 32 101 Q41 106 63 98 Q86 89 98 82 Q104 78 120 86 Q162 106 200 106 L277 113 Q292 114 294 104 Q297 94 280 91 L204 84 Q157 78 117 77 Q104 76 96 75 Q68 76 34 84Z"/>
+  </g>
+  <g stroke="#233f48" stroke-width="1.6" stroke-dasharray="3 2">
+    <path d="M46 31V46 M96 31V65 M225 31V43"/>
+  </g>
+  <g fill="#203d46" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">
+    <text x="46" y="25">A</text><text x="96" y="25">B</text><text x="225" y="25">C</text>
+  </g>
+</svg>

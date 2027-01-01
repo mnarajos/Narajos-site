@@ -63,9 +63,9 @@
   window.KeystoneHumanLessons["f172/a4"] = {
     goal: "Trace how a change in gene expression could affect the function of a target tissue.",
     explain: ["Gene therapy aims to alter gene activity in target cells. Some approaches supply a functional copy. Others change expression or edit DNA. Delivery and the proportion of target cells reached affect the outcome."],
-    teachingDiagram: {src:"/human-biology/gene-delivery.svg", width:280, height:300, compact:true,
-      alt:"A functional gene copy is delivered to a simplified target cell with a nucleus, followed by expression producing a functional protein. The diagram notes that some cells may not receive the copy.",
-      caption:"Follow this example from delivery to protein production. Other gene therapies use different approaches; delivery does not ensure expression in every target cell."},
+    teachingDiagram: {src:"/human-biology/f172-viral-vector.svg", width:280, height:440, compact:true,
+      alt:"A modified virus carrying a healthy gene binds to a target cell and releases the gene inside. The gene reaches the nucleus, and a ribosome makes a protein.",
+      caption:"1: a modified virus carries the healthy (functional) gene. 2: it binds to the target cell and releases the gene inside. 3: the gene reaches the nucleus. 4: the cell makes the protein at a ribosome. Not every target cell receives or expresses the gene."},
     model: ["In a fictional disorder, target cells make too little of a functional protein.", "If treated target cells receive and express a functional copy, they may make more of that protein.", "Improvement depends on whether enough relevant cells make sufficient protein. Somatic treatment affects treated cells rather than routinely altering inheritance."],
     guided: choice("The new copy reaches a cell but is not expressed. What is missing?", 0,
       [["Production of the functional gene product.", ""], ["Delivery of the copy.", "The scenario already says delivery succeeded."], ["Inheritance by the next generation.", "The target in this example is a somatic cell."]],

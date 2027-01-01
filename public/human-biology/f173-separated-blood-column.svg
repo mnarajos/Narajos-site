@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="238" viewBox="0 0 320 238" role="img" aria-labelledby="title desc">
+  <title id="title">A separated blood sample on a volume scale</title>
+  <desc id="desc">The bottom layer extends from 0 to 2 millilitres. A thin middle band lies immediately above it. The top layer ends at 5 millilitres.</desc>
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" fill="#aa4c50"/>
+      <path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#783638" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="320" height="238" fill="white"/>
+  <g font-family="Arial, sans-serif" fill="#202b33">
+    <text x="68" y="25" font-size="17">Volume (mL)</text>
+    <rect x="147" y="51" width="56" height="90" fill="#f4df99"/>
+    <rect x="147" y="141" width="56" height="6" fill="#f4f3e9"/>
+    <rect x="147" y="147" width="56" height="64" fill="url(#hatch)"/>
+    <g fill="none" stroke="#39454e" stroke-width="2">
+      <path d="M146 38V212H204V38"/>
+      <path d="M147 51h56m-56 90h56m-56 6h56" stroke-width="1.5"/>
+      <path d="M136 211h10m-10-32h10m-10-32h10m-10-32h10m-10-32h10m-10-32h10"/>
+    </g>
+    <g text-anchor="end" font-size="17">
+      <text x="129" y="217">0</text><text x="129" y="185">1</text>
+      <text x="129" y="153">2</text><text x="129" y="121">3</text>
+      <text x="129" y="89">4</text><text x="129" y="57">5</text>
+    </g>
+  </g>
+</svg>
