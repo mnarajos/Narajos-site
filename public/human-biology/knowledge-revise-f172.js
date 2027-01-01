@@ -937,7 +937,7 @@
     explain: "The parent carrying the allele matters. A mother can pass an X chromosome to a child of either sex.", misconception: "The all-daughters pattern concerns transmission from an affected father.", hintCue: "Trace the maternal X for each child." });
   X("pedigree-carrier", "2.3.1", "core", "produce", "f172/2.3.1.pedigrees#xlinked", "C:L R:M A:L S:L", {
     catchup: "2.3.1.pedigrees", type: "short", stem: "An unaffected person has one usual allele and one recessive condition allele. Identify the genetic term for this person.",
-    accepted: ["carrier", "a carrier", "unaffected carrier", "heterozygous carrier"], model: "Carrier",
+    accepted: ["carrier", "a carrier", "unaffected carrier", "heterozygous carrier", "heterozygote", "a heterozygote", "unaffected heterozygote"], model: "Carrier",
     explain: "For a single-gene recessive condition, a carrier has the condition allele and a usual allele at that locus.", misconception: "An unaffected person can still pass on a recessive allele.", hintCue: "Give the genetic term for the person." });
   X("pedigree-sons", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:L S:M", {
     catchup: "2.3.1.pedigrees", type: "number", stem: "A mother carries an X-linked recessive allele. The father is unaffected. Their first two sons are unaffected. Under the simple XX/XY model, calculate the percentage chance that their next son inherits the condition allele.",
@@ -945,10 +945,10 @@
     explain: "A son receives his X from his mother. One of her two X chromosomes carries the allele, so the chance for each son is 1 ÷ 2 × 100% = 50%.",
     misconception: "The question already specifies a son. There is no need to multiply by the chance of having a son.", hintCue: "Which of the mother’s two X chromosomes could this son inherit?" });
   X("pedigree-daughter", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M", {
-    catchup: "2.3.1.pedigrees", type: "written", stem: "Assume this condition is X-linked recessive, with full expression and no new mutation. Explain why the unaffected daughter in the diagram must carry the condition allele.",
+    catchup: "2.3.1.pedigrees", type: "written", stem: "Assume this condition is X-linked recessive, with full expression and no new mutation. Use the pedigree to work out which two alleles the daughter inherited. Explain how each parent’s phenotype supports your answer.",
     figure: {src:"/human-biology/f172-family-a.svg",width:400,height:204,alt:"An unaffected father and an affected mother have an affected son and an unaffected daughter."},
     markPoints: ["The affected mother has the recessive allele on both X chromosomes and must pass one to her daughter.", "The unaffected father passes his usual X to his daughter, so she has one copy of each allele."],
-    markNotes: [{accept:["Every egg from this mother carries the condition allele."],notEnough:["Her brother is affected."]},{accept:["The daughter is heterozygous because her paternal X carries the usual allele."],notEnough:["An open symbol always means no condition allele."]}],
+    markNotes: [{accept:["Every egg from this mother carries the condition allele."],notEnough:["Her brother is affected."]},{accept:["The daughter is heterozygous because her paternal X carries the usual allele.", "A correctly labelled X-linked genotype showing the usual allele from her unaffected father."],notEnough:["An open symbol always means no condition allele."]}],
     model: "The affected mother passes an X carrying the recessive allele to every child. The daughter also receives the usual X from her unaffected father. She is therefore an unaffected carrier.",
     explain: "Trace one X from each parent to the daughter.", misconception: "An open symbol shows an unaffected phenotype. It does not reveal both alleles.", hintCue: "Which X chromosomes can the affected mother pass on?" });
   X("pedigree-father-son", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M", {
