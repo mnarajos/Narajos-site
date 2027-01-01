@@ -69,6 +69,12 @@
      ["They are the two sister chromatids that form when one chromosome replicates", "Sister chromatids are copies made by replication. Homologous chromosomes come from different parents."]],
     "Homologous chromosomes match gene for gene, but the allele of each gene can differ between them.",
     "Compare 'same gene' with 'same allele'.");
+  X("paired-gene-copies", "1.2", "core", "produce", "f172/a1#gene", "C:M R:L A:L S:L", {
+    type: "written", stem: "A child has the same allele on both copies of chromosome 7. Explain how the child could have inherited this pair.",
+    markPoints: ["One copy of chromosome 7 came from each parent.", "Both parents passed on the same version of the gene."],
+    markNotes: [{accept:["One chromosome came from the egg and one from the sperm."],notEnough:["Both chromosomes came from one parent."]},{accept:["Both gametes carried that allele."],notEnough:["Both parents must have identical genotypes."]}],
+    model: "Each parent contributed one chromosome 7. The two chromosomes carry the same allele at this gene, even though the chromosomes came from different parents.",
+    explain: "Parents can pass on the same allele without having identical genotypes.", misconception: "Matching at one gene does not make the two chromosomes identical throughout.", hintCue: "Where did each chromosome come from?" });
   X("a1-meiosis-order", "1.2", "core", "complete", "f172/a1#meiosis", "C:M R:M A:M S:M", {
     type: "order", stem: "Put the events for one homologous pair in meiosis in order.",
     items: ["DNA is replicated, so each chromosome has two sister chromatids", "Homologous chromosomes separate in meiosis I", "Sister chromatids separate in meiosis II", "Four haploid nuclei are formed"],
@@ -113,13 +119,13 @@
      ["Muscle cells have no DNA in their nucleus", "Muscle cells contain DNA."]],
     "Specialised cells contain the same genes but switch different genes on, so they make different proteins.",
     "Do the cells have different genes, or use them differently?");
-  S("a1-environment", "1.3.1", "apply", "produce", "f172/a1#expression", "C:M R:M A:M S:M",
-    "Identical twins have the same alleles but one is noticeably heavier than the other. What does this show?",
-    [["Environment can contribute to phenotype as well as genotype", ""],
+  S("a1-environment", "1.3.1", "apply", "recognise", "f172/a1#expression", "C:M R:M A:M S:M",
+    "Identical twins differ in body mass. Which explanation is consistent with this observation?",
+    [["Body mass can reflect both inherited alleles and environmental influences", ""],
      ["The twins must have different genotypes", "Identical twins share the same alleles."],
-     ["Body mass is controlled only by one gene", "Body mass is influenced by more than one gene."],
-     ["Genotype has no effect on body mass", "A shared genetic background can still influence body mass."]],
-    "Same genotype with different phenotype points to environmental effects, such as diet and activity.",
+     ["Body mass is controlled only by one gene", "Many genes contribute to body mass. Diet and activity can also affect it."],
+     ["Genotype has no effect on body mass", "A shared genetic background can influence body mass in both twins."]],
+    "Identical twins share almost all their inherited DNA. Differences in diet or activity could contribute to a difference in body mass. The observation alone cannot identify a particular cause.",
     "What is the same, and what differs?");
   X("a1-crossing", "1.3.1", "stretch", "transfer", "f172/a1#variation", "C:H R:M A:H S:H", {
     type: "written", stem: "Two siblings have the same parents but different combinations of alleles. Explain two events in meiosis that produce this variation.",
@@ -282,6 +288,18 @@
     hintCue: "How many genes contribute, and what else matters?" });
 
   // ------------------------------------------------------------ Area 3 testing and counselling
+  X("negative-test-scope", "3.1.2", "apply", "transfer", "f172/a3#worked", "C:M R:L A:M S:M", {
+    type: "written", stem: "A test reliably checks for two named variants in a gene. Neither is detected. Assess the claim that the patient has no disease-causing variant in this gene.",
+    markPoints: ["The result gives evidence against the two variants tested.", "Other disease-causing variants in the same gene were outside the test’s scope and could still be present."],
+    markNotes: [{accept:["Neither named change was found."],notEnough:["The patient has no variants."]},{accept:["The test did not examine every possible change in the gene."],notEnough:["The patient must have a third variant."]}],
+    model: "The result supports the absence of the two named variants. It leaves other variants in the gene untested, so it cannot support the broader claim.",
+    explain: "An untested variant is possible. A negative result does not establish that one is present.", misconception: "A test can work correctly and still answer only a narrow question.", hintCue: "Which variants could this test detect?" });
+  X("variant-report", "3.3.1", "apply", "transfer", "f172/a3#tests", "C:M R:L A:M S:M", {
+    catchup: "a3", type: "written", stem: "A report confirms a DNA variant in a patient with hearing loss. Its effect is unknown. Explain what the result establishes and why the cause of the hearing loss remains uncertain.",
+    markPoints: ["The test detected the variant in the patient.", "There is insufficient evidence that this variant affects hearing."],
+    markNotes: [{"accept": ["the patient carries the DNA change"], "notEnough": ["the test failed"]}, {"accept": ["finding both in one patient cannot establish a causal link"], "notEnough": ["the variant is harmless"]}],
+    model: "The DNA change was detected. Its presence alongside hearing loss does not establish that it affects hearing, so the cause remains uncertain.",
+    explain: "Distinguish a laboratory finding from its clinical interpretation.", misconception: "An uncertain effect does not mean a negative test.", hintCue: "Which part of the report is confirmed?" });
   S("a3-scope", "3.1.2", "warmup", "recognise", "f172/a3#worked", "C:L R:L A:M S:L",
     "A test looks only for variant A and does not detect it. What does the result show?",
     [["Variant A was not detected, within the limits of the test", ""],
@@ -354,6 +372,37 @@
     hintCue: "What does a result predict, and who should control it?" });
 
   // ------------------------------------------------------------ Area 4 therapy and engineering
+  X("harmful-gene-product", "4.1", "apply", "transfer", "f172/a4#methods", "C:M R:L A:M S:M", {
+    type: "written", stem: "A patient makes enough working protein, but an altered copy of the gene also produces a harmful protein. Explain why adding another working copy alone would leave the cause of the symptoms in place.",
+    markPoints: ["A shortage of working protein is not the cause in this case.", "The altered copy could still produce the harmful protein."],
+    markNotes: [{accept:["The patient already produces enough functional protein."],notEnough:["The patient does not need proteins."]},{accept:["An extra working copy does not switch off the altered copy."],notEnough:["All gene therapy would fail."]}],
+    model: "The patient already has enough working protein. Adding a working copy would not by itself stop the altered copy producing the harmful protein.",
+    explain: "Identify whether the problem is too little working protein or the effect of a harmful product.", misconception: "An additional working copy does not automatically replace an existing allele.", hintCue: "Which protein causes the problem described?" });
+  X("functional-protein", "4.1", "apply", "transfer", "f172/a4#worked", "C:M R:L A:M S:M", {
+    catchup: "a4", type: "written", stem: "A patient lacks a working enzyme. After gene therapy, some treated cells make the working enzyme. Explain how this could improve tissue function even if other cells remain untreated.",
+    markPoints: ["Treated cells express the functional gene copy to make the enzyme.", "If enough enzyme is made, the tissue can carry out more of the reaction it needs."],
+    markNotes: [{"accept": ["the treated cells use the gene to produce active enzyme"], "notEnough": ["the gene is the enzyme"]}, {"accept": ["restoring some enzyme activity may partly restore tissue function"], "notEnough": ["every cell has been cured"]}],
+    model: "Treated cells use the functional gene copy to make active enzyme. If enough is produced, more of the required reaction can take place and tissue function may improve.",
+    explain: "Connect the working protein to the job the tissue needs it to do.", misconception: "Improved tissue function does not establish that every cell was treated.", hintCue: "What does a working enzyme allow cells to do?" });
+  X("somatic-inheritance", "4.1", "apply", "transfer", "f172/a4#germline", "C:M R:L A:M S:M", {
+    catchup: "a4.delivery", type: "written", stem: "A treatment changes DNA only in a patient’s liver cells. The patient feels better and asks whether this reduces the chance of passing the original allele to a child. Explain your answer.",
+    markPoints: ["The change is confined to somatic cells in the liver.", "Alleles pass to children through gametes, whose DNA was unchanged."],
+    markNotes: [{"accept": ["only body cells were treated"], "notEnough": ["the patient is healthier"]}, {"accept": ["the sperm or eggs still carry the original combination of alleles"], "notEnough": ["children never inherit the condition"]}],
+    model: "The treatment changed liver cells. A child inherits alleles through a sperm and an egg. The treatment did not change either type of gamete, so it did not reduce the chance of passing on the allele.",
+    explain: "Trace inheritance through the cells that contribute genetic material to a child.", misconception: "Relief of symptoms does not itself change inheritance.", hintCue: "Which cells supply a child’s alleles?" });
+  X("future-consent", "4.2.2", "apply", "produce", "f172/a4#crispr", "C:M R:L A:M S:M", {
+    catchup: "a4.engineering", type: "written", stem: "A family supports a proposed embryo edit to reduce the risk of an inherited disorder. Explain why the family’s agreement does not settle the question of consent for future generations.",
+    markPoints: ["If an unintended change is passed on through a gamete, it could affect a descendant’s health.", "That descendant cannot take part in the present decision or agree to that risk."],
+    markNotes: [{accept:["a future child could inherit an unwanted change"],notEnough:["every descendant will be affected"]},{accept:["the family's decision cannot express the wishes of a future person"],notEnough:["it is unethical"]}],
+    model: "A descendant could inherit an unintended change even though the family hopes to prevent disease. The family can express its own wishes, but the descendant has no opportunity to weigh that risk or agree to it.",
+    explain: "Link the biological possibility of inheritance to the person whose consent is at issue.",
+    misconception: "A possible benefit does not resolve the issue of who can consent.", hintCue: "Who might be affected but cannot take part in this decision?" });
+  X("insulin-product", "4.2.1", "apply", "transfer", "f172/a4#engineering", "C:M R:L A:M S:M", {
+    catchup: "a4.engineering", type: "written", stem: "A patient receives insulin made by genetically modified bacteria. Explain why the insulin injection is a protein treatment for the patient, although genetic engineering was used to make it.",
+    markPoints: ["The bacteria were genetically changed so they could produce insulin.", "The patient receives the insulin protein. Their cells do not receive a change to their genes from the injection."],
+    markNotes: [{"accept": ["the genetic change was in the producer cells"], "notEnough": ["insulin is genetic"]}, {"accept": ["the dose supplies a hormone without changing the patient’s DNA"], "notEnough": ["the patient receives the insulin gene"]}],
+    model: "The genetic change was made in the bacteria that produced the insulin. The injection supplies the finished hormone to the patient without changing the patient’s genes.",
+    explain: "Identify which organism was genetically changed and what the patient receives.", misconception: "A protein made using genetic engineering is not itself a gene.", hintCue: "What is in the patient’s dose?" });
   S("a4-aim", "4.1", "warmup", "recognise", "f172/a4#methods", "C:L R:M A:M S:L",
     "What is the general aim of gene therapy?",
     [["To alter gene activity in target cells to treat a disorder", ""],
@@ -411,9 +460,9 @@
     "Is every edit exactly where it was intended?");
   X("a4-germline", "4.2.2", "stretch", "transfer", "f172/a4#delivery", "C:H R:M A:H S:H", {
     type: "written", stem: "Compare editing an embryo with somatic gene therapy for an inherited disorder. Evaluate one benefit and two concerns of editing the embryo.",
-    markPoints: ["Embryo editing could change every cell, including gametes, so the change could be inherited and prevent the disorder in later generations.", "Unintended edits would also be inherited and could cause harm that is hard to predict.", "Future generations cannot consent, and there are concerns about non-medical uses."],
-    model: "Embryo editing could prevent inheritance, but off-target changes would be passed on and future generations cannot consent.",
-    explain: "The key difference is inheritance: germline changes pass to children, somatic ones do not.",
+    markPoints: ["If the edit corrects the disease-causing variant, it could reduce the risk of the disorder. A later generation could inherit the change through an egg or sperm.", "Unintended changes could also be passed on and could cause harm that is hard to predict.", "Future generations cannot consent, and there are concerns about non-medical uses."],
+    model: "An embryo edit could reduce the risk of disease. Unlike a change confined to somatic cells, an unintended change in the germline could also be inherited. Future generations cannot consent to that risk.",
+    explain: "Changes confined to treated body cells are not inherited. A germline change can be passed on.",
     misconception: "Somatic therapy does not routinely alter inheritance.",
     hintCue: "Which change can be passed to children, and why does that matter?" });
 

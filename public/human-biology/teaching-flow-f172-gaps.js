@@ -216,7 +216,8 @@
       "Treating cells outside the body lets them be checked before they go back. In vivo delivery treats cells inside the body.",
       ["Where are the cells when they are treated?"], "Read the paragraph on delivery.")),
     input("germline", "Somatic cells and germline cells", [
-      "Somatic therapy changes treated body cells and is not inherited. Germline editing would change eggs, sperm or embryos, so changes, including unintended ones, would pass to future generations."
+      "Somatic therapy changes treated body cells and is not inherited. A change in an egg or sperm can pass to a child if that gamete takes part in fertilisation. A change made in an embryo can be inherited by a later generation only if it passes on through an egg or sperm.",
+      "A descendant might therefore experience benefits or harms from a decision made before they could give consent."
     ]),
     input("engineering", "What is genetic engineering?", [
       "Genetic engineering moves a gene into another organism to make a product. Bacteria given the human insulin gene make human insulin for people with diabetes. This is different from gene therapy, which changes gene activity in the patient's own cells."
@@ -230,7 +231,7 @@
       ["Whose cells are changed?"], "Read the paragraph on genetic engineering.")),
     input("crispr", "Editing a gene with CRISPR", [
       "Genome editing changes a chosen DNA sequence. CRISPR is one method. A guide molecule finds the chosen sequence, and an enzyme cuts the DNA there. The cell repairs the cut, and this can change the gene.",
-      "CRISPR may treat some genetic disorders. However, the enzyme can also cut DNA at the wrong place. This is called an off-target effect. Editing embryos raises ethical concerns, because future generations cannot consent."
+      "CRISPR may treat some genetic disorders. However, the enzyme can also cut DNA at the wrong place. This is called an off-target effect. An embryo edit might reduce the risk of an inherited disorder. An unintended change could also be inherited. This raises a consent issue: future children cannot decide whether to accept that risk."
     ]),
     ask("crispr-cut", mc("crispr-cut", "Link", "In CRISPR, what does the guide molecule do?", 2,
       "It finds the chosen DNA sequence.",
