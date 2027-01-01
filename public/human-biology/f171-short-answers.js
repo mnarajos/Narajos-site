@@ -157,6 +157,35 @@ sentences("gap-immune-problems", "3.2.1", "When the immune system goes wrong", "
  [["A reaction to a harmless substance, such as pollen, is an ____.", "allergy"], ["In an ____ disease, the immune system attacks the body’s own cells.", "autoimmune"], ["A person who is born with a weak immune system has ____ immunodeficiency.", "primary"], ["HIV can cause ____ immunodeficiency later in life.", "acquired"]],
  ["infection", "attenuated"], "‘Primary’ means that the person is born with it. ‘Acquired’ means that it starts later, for example because of an infection or malnutrition.",
  "An allergy is a strong reaction to something harmless. Immunodeficiency is a weak defence.", "Which word means ‘against the self’? Which word means ‘gained later’?");
+written("survey-invitations", "5.1.1", "apply", 2, "case", "Choosing whom to invite",
+ "A clinic wants the views of all its registered adult patients. It invites only people collecting prescriptions on Monday. Describe a better way to choose whom to invite and explain why it improves the sample.",
+ [["Choose patients at random from the full list of registered adults.", ["draw random samples within age groups from the full adult register", "invite every registered adult"], ["choose more people on Monday"]],
+  ["Adults who do not collect prescriptions on Monday can now be included.", ["people who rarely visit have a chance to take part"], ["it is fairer"]]],
+ "Credit a suitable selection method and a reason linked to who could be reached.",
+ "Draw names at random from the full adult register. This gives patients who do not collect prescriptions on Monday a chance of being invited.",
+ "Choosing whom to invite is one step. Some invited patients may still decide not to reply.",
+ "A larger sample from the same queue can still miss the same patients.", "Who belongs to the target group but cannot enter Monday’s queue?");
+written("regional-records", "5.1.1", "apply", 2, "case", "Comparing two regional records",
+ "A team has weekly pollen counts for each district and daily allergy consultations for each practice. Describe how to organise the records to compare consultations with pollen levels in the same place and period.",
+ [["Group practices by their district.", ["assign each practice to its corresponding pollen district"], ["combine every practice in the region"]],
+  ["Total the consultations for the same weeks as the pollen counts.", ["match consultation dates to the pollen reporting weeks"], ["put the data in a graph"]]],
+ "Credit matching the geographical area and the time interval.",
+ "Group practices by district. Within each district, total the consultations for each pollen reporting week, then pair that total with the district’s pollen count for that week.",
+ "Each pair of values must describe the same area and dates. A pattern in those pairs can suggest a link to investigate.",
+ "A region-wide consultation total does not show which district recorded the visits.", "What does one pollen record cover?");
+calculate("repeat-visits", "5.1.1", "apply", "Counting people in clinical records",
+ "An audit contains 64 visit records. Eight patients appear twice each. Everyone else appears once. Calculate the number of different patients represented.",
+ 56, "patients", ["Each returning patient contributes one extra visit record.", "64 − 8 = 56 patients."],
+ [[48, "Subtracting both records removes the returning patient entirely. Keep one record per person."], [64, "64 counts visits. Some belong to the same person."]],
+ "Count each patient once, however many visits they made.", "The number of records can exceed the number of people.", "How many extra records does each second visit add?");
+add("medicine-collection", "5.1.1", "single", "core", 1, "case", "What a pharmacy record shows",
+ "A clinic wants to know whether patients are using their preventer inhalers. Which question can it answer using pharmacy collection dates alone?", {
+   options: ["On which days did a patient miss a dose?", "How long was the interval between refills?", "How many doses did a patient inhale correctly?", "How often did a patient have symptoms between refills?"], correct: 1,
+   model: "The interval between refills can be calculated from the collection dates.",
+   optionFeedback: ["A patient may miss doses even after collecting an inhaler.", "", "Collection dates give no observation of technique.", "Symptoms need a separate record."],
+   explain: "Collection is recorded. To investigate use or its effects, ask about doses and symptoms or observe inhaler technique.",
+   misconception: "Access to medicine does not show how it was taken.", hintCue: "Which event did the pharmacy record directly?"
+ });
 add("social-media", "5.1.1", "multi", "apply", 2, "sentences", "Health data from social media", "A health team wants to use social media posts to count how many people have flu. Which TWO statements are limitations of this method?",
  { options: ["People may write ‘flu’ when they have a cold.", "Older people may post less often than younger people.", "The team can collect many posts quickly.", "Posts can show where people are ill.", "A doctor has checked each post."], setOk: true, correct: [0, 1], model: "People may write ‘flu’ when they have a cold, and older people may post less often than younger people.",
    optionFeedback: ["", "", "This is a benefit. The question asks for limitations.", "This is a benefit. It can help the team to plan.", "This is not true. Nobody checks the posts."],

@@ -208,12 +208,12 @@
       { type: "input", key: "compare", heading: "Compare the groups before judging cause", paragraphs: [lesson.explain[0]], dataTable: true, figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "set", id: "compare", heading: "Use the comparison", reteachInput: "compare", qs: compare },
       { type: "input", key: "health-data-sources", heading: "Where health data comes from", paragraphs: [
-        "Health professionals gather clinical records, trial results and survey responses. National databases and disease registries can help services compare outcomes and plan care. Consider who is included and which question the records can answer.",
+        "Health professionals gather clinical records, trial results and survey responses. National databases and disease registries can help services compare outcomes and plan care. A hospital survey of current inpatients misses people already discharged. To study everyone treated last month, draw names at random from that month’s patient list. Some people invited may still choose not to reply.",
         "People contribute data through wearables, apps, screening, food diaries and social media. A watch can send pulse estimates to an app. A reading of 102 beats per minute just after climbing stairs and a clinic reading of 76 at rest could both be accurate. To compare devices, take readings at the same time under the same conditions.",
         "A watch can show changes between appointments, but loose fit can affect a reading. If the watch was unworn overnight, that interval is unknown. A clinic reading describes the time it was taken.",
         "Screening can flag a need for further assessment. For a food diary, check which meals or days were recorded. A weekday-only diary may miss a different weekend eating pattern. Social-media posts reflect what people choose to share and can influence attitudes regardless of whether a claim is reliable.",
         "Paper records work without a device, but handwriting, storage and searching can be difficult. Authorised staff can search and share electronic records; access controls, outages and inconsistent entries affect their use. Identifiable information needs appropriate permission or another lawful basis.",
-        "Climate and air-pollution records can be compared with health records to identify patterns for investigation. A regional association alone cannot establish the cause of one person’s illness."
+        "Climate and air-pollution records can be compared with health records to identify patterns for investigation. Match the areas and dates before comparing the records. A regional association alone cannot establish the cause of one person’s illness."
       ] },
       { type: "ask", id: "data-source-choice", q: sourceChoice },
       { type: "input", key: "workflow", heading: "The six stages of analytics", paragraphs: [lesson.explain[1]], table: true },
