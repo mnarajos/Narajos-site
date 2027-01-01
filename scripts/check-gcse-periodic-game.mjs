@@ -52,25 +52,34 @@ try{
  await page.locator('#pg-quit').click();assert(await page.locator('header.top').isVisible(),'the header returns');await page.locator('.pg-level').first().click();n=await now(page);
  // Each level asks for one kind of action: levels 1 and 2 are taps, the rest are buttons.
  assert.deepEqual(await page.evaluate(()=>window.__pg._levels.map((l,i)=>{const kinds=new Set();l.pool.forEach((z,k)=>[0,1].forEach(j=>l.make(z,k*2+j).forEach(s=>kinds.add(s.z?'tap':'button'))));return [...kinds].join();})),['tap','tap','button','button','button','button']);
+ // Phone squares carry no numbers, so every question about them shows the element's square.
+ assert(await page.evaluate(()=>[2,5].every(i=>window.__pg._levels[i].pool.every((z,k)=>window.__pg._levels[i].make(z,k)[0].tile))),'numbers are shown');
+ await page.locator('#pg-quit').click();await page.locator('.pg-level').nth(2).click();assert(await page.locator('#pg-tile .pt-z').isVisible()&&await page.locator('#pg-tile .pt-ar').isVisible());
+ await page.locator('#pg-quit').click();await page.locator('.pg-level').first().click();n=await now(page);
  // A wrong tap: no point for that element, 3 seconds off, and it comes back after three more.
  const before=(await now(page)).left,missed=n.z;await wrong(page);n=await now(page);
  assert(before-n.left>=3000,'3 seconds come off');assert.match(await page.locator('#pg-msg').innerText(),/^That is .+\(−3 s\)$/);
  await right(page);assert.equal((await now(page)).score,0,'only right first time scores');
  for(let i=0;i<3;i++){assert.notEqual((await now(page)).z,missed);await right(page);}
  n=await now(page);assert.equal(n.z,missed,'the missed element comes back');assert.equal(n.score,3);await right(page);
- for(let i=0;i<6;i++)await right(page);
- assert.match(await page.locator('#pg-prog').innerText(),/^10 right/);
+ for(let i=0;i<9;i++)await right(page);
+ assert.match(await page.locator('#pg-prog').innerText(),/^13 right/);
  await timeUp(page);
- assert.match(await page.locator('.pg-score').innerText(),/^10 right in 67 seconds$/);assert.equal(await page.locator('.pg-big .on').count(),2);
- assert.equal(await page.locator('.pg-miss li').count(),1);assert.match(await page.locator('main').innerText(),/5 more for three stars\./);
+ assert.match(await page.locator('.pg-score').innerText(),/^13 right in 67 seconds$/);assert.equal(await page.locator('.pg-big .on').count(),2);
+ assert.equal(await page.locator('.pg-miss li').count(),1);assert.match(await page.locator('main').innerText(),/10 more for three stars\./);
  assert.match(await page.locator('.pg-end .primary').innerText(),/^Next: Groups and periods$/);
- assert.deepEqual((await saved(page)).best[0],{score:10,stars:2});
+ assert.deepEqual((await saved(page)).best[0],{score:13,stars:2});
  // A lower score keeps the best; a low score makes another go the main button.
- await page.locator('#pg-again').click();assert.match(await page.locator('#pg-prog').innerText(),/Best 10/);await right(page);await timeUp(page);
- assert.match(await page.locator('main').innerText(),/Your best is 10\./);assert.match(await page.locator('.pg-end .primary').innerText(),/^Beat my score$/);assert.deepEqual((await saved(page)).best[0],{score:10,stars:2});
+ await page.locator('#pg-again').click();assert.match(await page.locator('#pg-prog').innerText(),/Best 13/);await right(page);await timeUp(page);
+ assert.match(await page.locator('main').innerText(),/Your best is 13\./);assert.match(await page.locator('.pg-end .primary').innerText(),/^Beat my score$/);assert.deepEqual((await saved(page)).best[0],{score:13,stars:2});assert.equal(await page.locator('.pg-big .on').count(),1,'one right answer earns a star');
  // More questions than the level has elements never run out, and no element follows itself.
- await page.locator('#pg-again').click();let last=null;for(let i=0;i<30;i++){const q=await right(page);assert.notEqual(q.z,last);last=q.z;if((await now(page)).left<8000)await page.evaluate(()=>0);if(!(await now(page)))break;if((await now(page)).left<4000)break;}
- await timeUp(page);assert.equal(await page.locator('h1').innerText(),'You cooked!');assert((await saved(page)).best[0].score>=15);
+ const round=async count=>{let last=null;for(let i=0;i<count;i++){const q=await right(page);assert.notEqual(q.z,last);last=q.z;}await timeUp(page);};
+ // Three stars sit just under the teacher's score; equalling it is not enough for blue.
+ await page.locator('#pg-again').click();await round(26);
+ assert.equal(await page.locator('h1').innerText(),'You cooked!');assert.equal(await page.locator('.pg-big .pg-stars.blue').count(),0);assert.match(await page.locator('main').innerText(),/Dr Narajos got 26\. Get 27 to turn your stars blue\./);
+ await page.locator('.pg-end #pg-again').click();await round(27);
+ assert.equal(await page.locator('h1').innerText(),'You beat Dr Narajos!');assert.equal(await page.locator('.pg-big .pg-stars.blue .on').count(),3);
+ await page.locator('#pg-home').click();assert.match(await page.locator('.pg-level').first().innerText(),/You beat Dr Narajos!/);assert.equal(await page.locator('.pg-level .pg-stars.blue').count(),1);assert.match(await page.locator('.pg-level').nth(1).innerText(),/Dr Narajos: 14/);
  for(let i=1;i<6;i++){await page.locator('.pg-level, .pg-end').first().waitFor();await page.goto(url.replace('#practice-ptread','#practice'));await page.goto(url);await page.locator('.pg-level').nth(i).click();for(let k=0;k<9;k++)await right(page);await timeUp(page);assert.match(await page.locator('.pg-score').innerText(),/^9 right in 67 seconds$/,'level '+(i+1));}
  await page.locator('.pg-end .primary').click();await page.waitForURL(/#practice-ions$/);
  await page.goto(url);assert.match(await page.locator('.pg-level').nth(1).innerText(),/Your best: 9/);

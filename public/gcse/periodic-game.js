@@ -27,41 +27,43 @@ function create(ctx){
  /* ---------- The six levels. A step is either a tap on the table (z) or a choice (opts, a). ---------- */
  var CH=["1+","2+","3+","1−","2−","3−"],MOVE=["loses 1","loses 2","loses 3","gains 1","gains 2","gains 3"];
  var LV=[
-  {name:"Find the element",d:"See a name or symbol. Tap the element.",goal:[5,10,15],pool:FIRST.concat(COMMON),
+  {name:"Find the element",d:"See a name or symbol. Tap the element.",goal:[1,13,23],top:26,pool:FIRST.concat(COMMON),
    make:function(z,i){var e=PTZ[z],byName=i%2===0;return [{z:z,q:"Tap <b>"+(byName?esc(nm(e)):e[1])+"</b>",
     clue:byName?"Its symbol is "+e[1]+".":where(e),ok:e[1]+" is "+nm(e)+"."}];}},
-  {name:"Groups and periods",d:"Read the group and period. Tap the element.",goal:[5,10,15],pool:less(FIRST,[1]).concat([35,53]),
+  {name:"Groups and periods",d:"Read the group and period. Tap the element.",goal:[1,7,12],top:14,pool:less(FIRST,[1]).concat([35,53]),
    make:function(z){var e=PTZ[z],g=ptGroup(e);
-    return [{z:z,q:"Tap the element in <b>Group "+g+"</b>, <b>Period "+e[4]+"</b>",clue:"Groups are columns, with the number at the top. Periods are rows. Hydrogen’s row is Period 1.",ok:"Group "+g+", Period "+e[4]+" is "+nm(e)+"."}];}},
-  {name:"Read the numbers",d:"Answer with the atomic number or the relative atomic mass.",goal:[4,8,12],pool:less(FIRST,[1]).concat(COMMON),
+    return [{z:z,q:"Tap the element in <b>Group "+g+"</b>, <b>Period "+e[4]+"</b>",clue:"Group: the number at the top. Period: count rows down from H.",ok:"Group "+g+", Period "+e[4]+" is "+nm(e)+"."}];}},
+  {name:"Read the numbers",d:"Answer with the atomic number or the relative atomic mass.",goal:[1,8,12],pool:less(FIRST,[1]).concat(COMMON),
    make:function(z,i){var e=PTZ[z],k=i%2,near=PTZ[z+1]||PTZ[z-1];
-    return [{q:"What is the <b>"+(k?"relative atomic mass":"atomic number")+"</b> of <b>"+esc(nm(e))+"</b>?",show:z,opts:four(k?e[3]:z,[k?z:e[3],k?near[3]:z+1,k?near[0]:near[3],z+2,z+3]),a:String(k?e[3]:z),
+    return [{q:"What is the <b>"+(k?"relative atomic mass":"atomic number")+"</b> of <b>"+esc(nm(e))+"</b>?",show:z,tile:true,opts:four(k?e[3]:z,[k?z:e[3],k?near[3]:z+1,k?near[0]:near[3],z+2,z+3]),a:String(k?e[3]:z),
      clue:k?"The relative atomic mass is the number above the symbol. It is the larger one.":"The atomic number is the number below the symbol. It is the smaller one.",ok:e[2]+": relative atomic mass "+e[3]+", atomic number "+z+"."}];}},
-  {name:"Outer electrons",d:"Use the group to find the electrons in the outer shell.",goal:[5,10,15],pool:less(FIRST,[1]).concat([35,53]),
+  {name:"Outer electrons",d:"Use the group to find the electrons in the outer shell.",goal:[1,10,15],pool:less(FIRST,[1]).concat([35,53]),
    make:function(z){var e=PTZ[z],g=ptGroup(e),n=z===2?2:g===0?8:g;
     return [{q:"How many electrons are in the <b>outer shell</b> of "+(/^[aeiou]/.test(nm(e))?"an ":"a ")+"<b>"+esc(nm(e))+"</b> atom?",show:z,opts:["1","2","3","4","5","6","7","8"],setOk:true,a:String(n),
      clue:g===0?"Group 0 atoms have a full outer shell. The first shell holds 2 electrons. The next shells hold 8.":"For Groups 1 to 7, the group number is the number of outer electrons.",
      ok:z===2?"Helium has 2. Its only shell is full.":g===0?e[2]+" is in Group 0: a full outer shell of 8.":e[2]+" is in Group "+g+", so "+g+"."}];}},
-  {name:"Lose or gain?",d:"How many electrons, then the charge on the ion.",goal:[5,10,15],pool:[3,11,19,12,20,13,8,16,9,17,35,53],
+  {name:"Lose or gain?",d:"How many electrons, then the charge on the ion.",goal:[1,10,15],pool:[3,11,19,12,20,13,8,16,9,17,35,53],
    make:function(z){var e=PTZ[z],g=ptGroup(e),lose=g<=3,n=lose?g:8-g,c=n+(lose?"+":"−");
     return [{q:"How many electrons does "+(/^[aeiou]/.test(nm(e))?"an ":"a ")+"<b>"+esc(nm(e))+"</b> atom lose or gain when it forms an ion?",show:z,opts:MOVE,a:(lose?"loses ":"gains ")+n,
       clue:lose?"It is in Group "+g+". Metal atoms lose their outer electrons.":"It is in Group "+g+". Non-metal atoms gain electrons until they have 8 in the outer shell.",ok:e[2]+" "+(lose?"loses ":"gains ")+n+"."},
      {q:"So what is the <b>charge</b> on the ion?",show:z,opts:CH,a:c,clue:"Electrons are negative. Losing them makes the ion positive. Gaining them makes it negative.",ok:"The ion is "+e[1]+"<sup>"+(n===1?"":n)+(lose?"+":"−")+"</sup>."}];}},
-  {name:"Protons, neutrons, and electrons",d:"Use the atomic number and the mass number.",goal:[4,8,12],pool:less(FIRST,[1,2]).concat([26,29,30]),
+  {name:"Protons, neutrons, and electrons",d:"Use the atomic number and the mass number.",goal:[1,8,12],pool:less(FIRST,[1,2]).concat([26,29,30]),
    make:function(z,i){var e=PTZ[z],A=massNo(e),N=A-z,k=["protons","neutrons","electrons"][[1,0,1,2][i%4]],ans=k==="neutrons"?N:z;
-    return [{q:"An atom of <b>"+esc(nm(e))+"</b> has a mass number of "+A+". How many <b>"+k+"</b> does it have?",show:z,opts:four(ans,[z,A,N,A+z,z+1,z+2]),a:String(ans),
+    return [{q:"An atom of <b>"+esc(nm(e))+"</b> has a mass number of "+A+". How many <b>"+k+"</b> does it have?",show:z,tile:true,opts:four(ans,[z,A,N,A+z,z+1,z+2]),a:String(ans),
      clue:k==="protons"?"The number of protons is the atomic number.":k==="electrons"?"In an atom, the number of electrons equals the number of protons.":"Neutrons = mass number − atomic number.",
      ok:k==="neutrons"?A+" − "+z+" = "+N+" neutrons.":"Atomic number "+z+", so "+z+" "+k+"."}];}}
  ];
 
  /* ---------- Level page ---------- */
- function starRow(n){return '<span class="pg-stars" aria-hidden="true">'+[1,2,3].map(function(i){return '<i class="'+(i<=n?"on":"")+'">★</i>';}).join("")+'</span><span class="sr-only">'+n+' of 3 stars. </span>';}
+ var WHO="Dr Narajos";
+ function beat(i,score){return !!LV[i].top&&(score||0)>LV[i].top;}
+ function starRow(n,blue){return '<span class="pg-stars'+(blue?" blue":"")+'" aria-hidden="true">'+[1,2,3].map(function(i){return '<i class="'+(i<=n?"on":"")+'">★</i>';}).join("")+'</span><span class="sr-only">'+n+' of 3 stars'+(blue?", blue: you beat "+WHO:"")+'. </span>';}
  function home(focus){stop();playing(false);G=null;var nx=-1;LV.some(function(l,i){if(!((store.best[i]||{}).stars>=2)){nx=i;return true;}return false;});if(nx<0)nx=0;
   var b=ctx.back();
   ctx.render('<p class="crumb"><a href="'+b.href+'">← '+esc(b.label)+'</a></p><h1>Using the periodic table</h1><p class="lead">The table is laid out like the one in your exam.</p>'+
    '<ol class="pg-levels">'+LV.map(function(l,i){var s=store.best[i]||{stars:0};
-    return '<li><button type="button" class="pg-level'+(i===nx?" next":"")+'" data-lv="'+i+'"><span class="pg-num">'+(i+1)+'</span><span class="pg-lt"><b>'+esc(l.name)+'</b><span>'+esc(l.d)+'</span>'+(s.score?'<span class="pg-best">Your best: '+s.score+'</span>':'')+'</span><span class="pg-ls">'+starRow(s.stars)+'</span></button></li>';}).join("")+'</ol>'+
-   '<p class="pg-how">You have <b>'+ROUND+' seconds</b>. How many can you get right first time?<br>A wrong answer takes '+PENALTY+' seconds off.</p>'+
+    return '<li><button type="button" class="pg-level'+(i===nx?" next":"")+'" data-lv="'+i+'"><span class="pg-num">'+(i+1)+'</span><span class="pg-lt"><b>'+esc(l.name)+'</b><span>'+esc(l.d)+'</span>'+(s.score?'<span class="pg-best">Your best: '+s.score+'</span>':'')+(l.top?'<span class="pg-top-score">'+(beat(i,s.score)?"You beat "+WHO+"!":WHO+": "+l.top)+'</span>':'')+'</span><span class="pg-ls">'+starRow(s.stars,beat(i,s.score))+'</span></button></li>';}).join("")+'</ol>'+
+   '<p class="pg-how">You have <b>'+ROUND+' seconds</b>. How many can you get right first time?<br>A wrong answer takes '+PENALTY+' seconds off.<br>Beat '+WHO+'’s score to turn your stars <b class="pg-blue">blue</b>.</p>'+
    '<label class="pg-clockopt"><input type="checkbox" id="pg-clock"'+(store.clock?" checked":"")+'> Play against the clock</label>',focus);
   Array.prototype.forEach.call(document.querySelectorAll(".pg-level"),function(x){x.addEventListener("click",function(){begin(+x.dataset.lv);});});
   $("#pg-clock").addEventListener("change",function(){store.clock=this.checked;save();});}
@@ -72,7 +74,7 @@ function create(ctx){
   deal();
   document.body.dataset.view="lesson";
   ctx.render('<div class="ltop pg-top"><button type="button" class="pg-quit" id="pg-quit">✕ Finish</button><span class="pg-prog" id="pg-prog"></span><span class="pg-time" id="pg-time"'+(G.clock?"":" hidden")+'>'+ROUND+'</span></div>'+(G.clock?'<div class="pg-bar" aria-hidden="true"><i id="pg-bar"></i></div>':'')+
-   '<h1 class="sr-only">Level '+(i+1)+': '+esc(l.name)+'</h1><p class="pg-q" id="pg-q" aria-live="polite"></p><div id="pg-pad" class="pg-pad"></div><p class="pg-msg" id="pg-msg" role="status"></p>'+
+   '<h1 class="sr-only">Level '+(i+1)+': '+esc(l.name)+'</h1><p class="pg-q" id="pg-q" aria-live="polite"></p><div id="pg-tile" class="pg-tile"></div><div id="pg-pad" class="pg-pad"></div><p class="pg-msg" id="pg-msg" role="status"></p>'+
    '<div class="pg-table" id="pg-table">'+table()+'</div>'+(canFull()?'<button type="button" class="pg-full" id="pg-full">'+(document.fullscreenElement?"Leave full screen":"Full screen")+'</button>':""));
   $("#pg-quit").addEventListener("click",function(){home();});
   $("#pg-table").addEventListener("click",tapTable);
@@ -103,7 +105,7 @@ function create(ctx){
   showScore();
   $("#pg-q").innerHTML=s.q;$("#pg-msg").textContent="";$("#pg-msg").className="pg-msg";
   $("#pg-pad").innerHTML=(s.opts||[]).map(function(o){return '<button type="button" class="pg-o" data-v="'+esc(o)+'">'+esc(o)+'</button>';}).join("");$("#pg-pad").dataset.n=(s.opts||[]).length;
-  mark(null);}
+  $("#pg-tile").innerHTML=s.tile?ptTile(PTZ[s.show],true):"";mark(s.tile?s.show:null,"here");}
  function mark(z,cls){Array.prototype.forEach.call(document.querySelectorAll(".pg-c.good,.pg-c.bad,.pg-c.here"),function(b){b.classList.remove("good","bad","here");});
   if(z)Array.prototype.forEach.call(document.querySelectorAll('.pg-c[data-z="'+z+'"]'),function(b){b.classList.add(cls);});}
  function tapTable(ev){var b=ev.target.closest(".pg-c");if(b)choose(+b.dataset.z,b);}
@@ -123,13 +125,14 @@ function create(ctx){
   if(G.tries>1){if(s.z)m.textContent=t+" "+where(e)+" Tap the outlined one.";mark(target,"here");}}
 
  /* ---------- Result ---------- */
- function end(){var i=G.lv,l=LV[i],n=G.score,timed=G.clock,old=store.best[i]||{},st=timed?l.goal.filter(function(g){return n>=g;}).length:0,best=timed&&n>(old.score||0),missed=G.missed.slice(0,6),more=timed&&st<3?l.goal[st]-n:0;
+ function end(){var i=G.lv,l=LV[i],n=G.score,timed=G.clock,old=store.best[i]||{},st=timed?l.goal.filter(function(g){return n>=g;}).length:0,best=timed&&n>(old.score||0),won=timed&&beat(i,n),missed=G.missed.slice(0,6),more=timed&&st<3?l.goal[st]-n:0;
   stop();if(timed){store.best[i]={score:Math.max(n,old.score||0),stars:Math.max(st,old.stars||0)};save();}
   G=null;playing(false);document.body.dataset.view="page";var nxt=i+1<LV.length,go=timed?st>1:n>=8;
   ctx.render((timed&&(st===3||best&&old.score)&&window.KeystoneFeedback?'<p class="pg-cheer">'+KeystoneFeedback.markup("complete",{animate:true,label:best&&old.score?"New best!":"Level "+(i+1)+" complete"})+'</p>':'')+
-   '<h1>'+(timed?(st===3?"You cooked!":st===2?"Nice work!":"Time’s up!"):"Round finished")+'</h1>'+(timed?'<p class="pg-big">'+starRow(st)+'</p>':'')+
+   '<h1>'+(timed?(won?"You beat "+WHO+"!":st===3?"You cooked!":st===2?"Nice work!":"Time’s up!"):"Round finished")+'</h1>'+(timed?'<p class="pg-big">'+starRow(st,won)+'</p>':'')+
    '<p class="pg-score"><b>'+n+'</b> '+(timed?'right in '+ROUND+' seconds':'right first time')+'</p>'+
    (timed?'<p>'+(old.score&&!best?'Your best is '+old.score+'. ':'')+(more?more+' more for '+["one star","two stars","three stars"][st]+'.':'')+'</p>':'')+
+   (timed&&l.top&&!won?'<p>'+WHO+' got <b>'+l.top+'</b>. Get '+(l.top+1)+' to turn your stars blue.</p>':'')+
    (missed.length?'<h2>Look at these again</h2><ul class="pg-miss">'+missed.map(function(z){var e=PTZ[z],g=ptGroup(e);return '<li>'+ptTile(e,true)+'<span>'+(z===1?"On its own":g===null?"Transition metal":"Group "+g)+'</span></li>';}).join("")+'</ul>':'')+
    '<div class="endbtns pg-end">'+(go?(nxt?'<button type="button" class="btn primary big" id="pg-next">Next: '+esc(LV[i+1].name)+'</button>':'<a class="btn primary big" href="#practice-ions">Next: Formulae of ionic compounds</a>')+'<button type="button" class="btn" id="pg-again">'+(timed?"Beat my score":"Play again")+'</button>':'<button type="button" class="btn primary big" id="pg-again">'+(timed?"Beat my score":"Play again")+'</button>')+'<button type="button" class="btn" id="pg-home">All levels</button></div>');
   var n=$("#pg-next");if(n)n.addEventListener("click",function(){begin(i+1);});
