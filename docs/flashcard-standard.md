@@ -47,6 +47,10 @@ Courses differ only in their course skin (colours, corners, heading font, the co
 8. **Praise on the end screen**, specific and honest: what was done, how many were right first time and how many cards became secure. Use the course's own praise wording. No streaks, timers, lives or leaderboards (decided earlier and still in force).
 9. **More cards for students who are breezing.** After a set of at least 10 cards with at least 90% right first time, offer "Learn N new cards" as the main button. If none are left in that topic, offer the next topic. Never extend a session automatically. Count typed matches as stronger evidence than "I knew it".
 
+## Definitions
+
+Definition practice follows the [definition check standard](definition-check-standard.md) (1 January 2027). Its guided self-marking check is a teacher-agreed exception to "Reverse definitions" below, for high-priority terms whose correct wording varies a lot. It is not built yet, so the rules below still describe the live site.
+
 ## Decided against
 
 - **Reverse definitions** (seeing the term and giving the definition) are removed from every course. A student's own wording cannot be checked, so marking would be self-report only. Existing reverse history stays in the browser unused and does no harm.
