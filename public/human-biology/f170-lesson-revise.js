@@ -181,6 +181,22 @@ order("f170-colonoscopy-order","2.2.3.tools","core","Put the steps of a colonosc
  "The bowel must be empty, or the doctor cannot see the lining.","The camera shows what the lining looks like. The biopsy shows what the cells look like.","What must happen before the camera can show the lining clearly?"),
 
 /* ---------- 3.1.1 Hormones and glands ---------- */
+w("f170-adh-source-release","3.1.1.sources","core","Identify where ADH is made and where it is released into the blood.",
+ [["ADH is made in the hypothalamus.",["Neurones in the hypothalamus produce it."],["The brain, without identifying the region."]],
+  ["ADH is released into the blood from the pituitary gland.",["The posterior pituitary releases it.","It enters the blood from the back of the pituitary."],["The kidneys. These respond to ADH."]]],
+ "ADH is made in the hypothalamus and released into the blood from the pituitary gland.",
+ "The kidneys respond to circulating ADH by increasing water reabsorption.","Naming the pituitary alone identifies only the site of release.","Give a location for each step."),
+w("f170-islet-release","3.1.1.sources","apply","Two samples of pancreatic islets receive the same glucose stimulus. One sample is also given somatostatin. Explain how its insulin release is likely to differ from that of the other sample.",
+ [["The sample given somatostatin releases less insulin.",["Insulin secretion is lower than in the other sample."],["Insulin changes."]],
+  ["Somatostatin inhibits insulin secretion by beta cells.",["Somatostatin acts as an inhibitory signal to the cells that release insulin."],["Somatostatin removes insulin from the sample."]]],
+ "The sample given somatostatin releases less insulin. Somatostatin signals the beta cells to reduce insulin secretion.",
+ "Compare the samples, then explain the change in secretion.","Reduced release does not mean that insulin already present has been destroyed.","Which substance differs between the two samples?"),
+w("f170-thyroid-actions","3.1.1.sources","core","Identify the gland that makes both calcitonin and thyroxine. Describe one effect of each hormone.",
+ [["Both are made by the thyroid gland.",["Thyroid."],["The neck."]],
+  ["Calcitonin lowers blood calcium concentration.",["It reduces the calcium ion concentration in the blood."],["It controls calcium."]],
+  ["Thyroxine regulates metabolic rate.",["It increases the rate at which cells use energy."],["It gives cells energy."]]],
+ "The thyroid gland makes both hormones. Calcitonin lowers blood calcium concentration. Thyroxine helps regulate the rate at which cells use energy.",
+ "Give the direction of the calcium change and identify the process thyroxine regulates.","Naming the gland does not explain either hormone’s action.","Which effect concerns a mineral and which concerns energy use?"),
 match("f170-gland-hormone","3.1.1.sources","core","Match each hormone to the place that makes or releases it.",[["Calcitonin","Thyroid gland"],["Adrenaline","Adrenal glands"],["Somatostatin","Pancreas"],["Erythropoietin","Kidneys"],["ADH","Pituitary gland"]],
  "ADH is made in the hypothalamus and released by the pituitary gland.","The adrenal glands sit on top of the kidneys, but they make a different hormone.","The kidneys make the hormone that increases the number of red blood cells. Which one is it?"),
 s("f170-epo-therapy","3.1.1.sources","apply","A patient with kidney failure has too few red blood cells. Her doctor gives her synthetic erythropoietin (EPO). How does this help?","Her bone marrow makes more red blood cells.",
@@ -222,9 +238,16 @@ w("f170-type2-lifestyle","3.1.2.effects","apply","A man of 52 has type 2 diabete
  "Two of these three changes are enough. Give a reason for each one.","These changes lower the risk. They do not cure the diabetes.","Use the details in the question. What does he do now that he could change?",{needPoints:2}),
 
 /* ---------- 3.1.2 Water balance ---------- */
+w("f170-adh-recovery","3.1.2.water","apply","After a runner drinks water, their plasma concentration falls back to its usual level. Their blood pressure stays the same. Explain how the change in plasma concentration affects ADH release and water reabsorption.",
+ [["The stimulus for ADH release becomes weaker as plasma concentration falls.",["osmoreceptors detect that the plasma is less concentrated than before"],["blood pressure has fallen"]],
+  ["Less ADH is released than when the plasma was concentrated.",["ADH release returns towards its usual level"],["all ADH release stops"]],
+  ["The collecting ducts become less permeable to water, so less water is reabsorbed.",["less water returns from the collecting ducts to the blood because their water permeability falls"],["the kidneys stop filtering"]]],
+ "As the plasma returns to its usual concentration, the stimulus for ADH release weakens. Less ADH is released. The collecting ducts become less permeable to water, so less water returns to the blood.",
+ "Compare recovery with the earlier, more concentrated state. The unchanged blood pressure does not tell you whether plasma concentration has changed.",
+ "ADH release can fall without stopping altogether.","Which change do the osmoreceptors detect?"),
 sort("f170-water-tests","3.1.2.water","core","Sort each statement: is it about blood pressure or about how concentrated the plasma is?",["Blood pressure","Concentration of the plasma"],
- [["It is measured with a cuff on the arm",0],["The unit is mmHg",0],["It can stay normal after a person sweats a lot",0],["It needs a sample of blood",1],["It shows if there is too little water for the solutes",1]],
- "Blood pressure: a cuff on the arm, mmHg, it can stay normal after sweating. Concentration of the plasma: a sample of blood, it shows if there is too little water for the solutes.",
+ [["It is measured with a cuff on the arm",0],["The unit is mmHg",0],["It measures the force per unit area on artery walls",0],["It needs a sample of blood",1],["It shows if there is too little water for the solutes",1]],
+ "Blood pressure: force per unit area on artery walls, measured with a cuff in mmHg. Concentration of the plasma: a sample of blood, it shows if there is too little water for the solutes.",
  "The heart and the blood vessels can keep the pressure normal for some time after a person loses water.","A normal blood pressure does not prove that the body has enough water.","Which test needs a needle?"),
 s("f170-urine-runner","3.1.2.water","core","A runner sweats for two hours and drinks nothing. What will her urine be like?","A small volume of concentrated urine",
  [["A large volume of dilute urine","This happens when a person drinks a lot of water."],["A large volume of concentrated urine","More ADH is released, so less water leaves in the urine."],["A small volume of dilute urine","The kidneys return more water to the blood, so the urine is concentrated."]],
@@ -274,11 +297,11 @@ s("f170-low-testosterone","3.3.1.variation","apply","A young man’s testes rele
 
 /* ---------- 3.3.2 Hormones in pregnancy and at birth ---------- */
 sort("f170-pregnancy-birth","3.3.2.pregnancy","core","Sort each change: does it happen during pregnancy, or near the time of birth?",["During pregnancy","Near the time of birth"],
- [["Progesterone keeps the lining of the uterus in place",0],["FSH and LH are not released, so no new egg develops",0],["Oestrogen rises compared with progesterone",1],["The muscle of the uterus contracts strongly",1]],
- "During pregnancy: progesterone keeps the lining in place, FSH and LH are not released. Near the time of birth: oestrogen rises compared with progesterone, the uterus contracts strongly.",
+ [["Progesterone keeps the lining of the uterus in place",0],["FSH and LH stay low, so another ovulation does not occur",0],["Oestrogen rises compared with progesterone",1],["The muscle of the uterus contracts strongly",1]],
+ "During pregnancy: progesterone keeps the lining in place, FSH and LH stay low. Near the time of birth: oestrogen rises compared with progesterone, the uterus contracts strongly.",
  "During pregnancy, the lining must stay in place. At birth, the muscle must push the baby out.","The uterus should not contract strongly until the time of birth.","Which changes keep the baby in the uterus? Which ones push it out?"),
 s("f170-progesterone-drug","3.3.2.pregnancy","apply","A doctor gives progesterone to a woman in early pregnancy, because her own level is low. What does the progesterone do?","It helps to keep the lining of the uterus in place.",
- [["It makes the muscle of the uterus contract strongly.","This would push the baby out too early. Oxytocin causes strong contractions at birth."],["It makes her ovary release another egg.","High progesterone stops the release of FSH and LH, so no egg is released."],["It turns the lining of the uterus into the placenta.","Progesterone does not do this. It keeps the lining in place."]],
+ [["It makes the muscle of the uterus contract strongly.","This would push the baby out too early. Oxytocin causes strong contractions at birth."],["It makes her ovary release another egg.","High progesterone and oestrogen suppress FSH and LH release, preventing another ovulation."],["It turns the lining of the uterus into the placenta.","Progesterone does not do this. It keeps the lining in place."]],
  "It helps to keep the lining of the uterus in place.","If progesterone falls, the lining breaks down. Then the embryo cannot stay in the uterus.","A fall in progesterone causes a period. In pregnancy, the level must stay high.","What happens to the lining when progesterone falls at the end of a cycle?"),
 
 /* ---------- 3.3.3 Pregnancy in later life ---------- */

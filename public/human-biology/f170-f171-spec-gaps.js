@@ -83,13 +83,13 @@
     ]
   }, kit => [
     {type: "input", key: "map", heading: "Where are the named hormones made?", figures: [GLANDS_FIGURE], paragraphs: [
-      "Five organs make the seven named hormones. Find each organ in the diagram, then read what its hormones do."
+      "Find the pituitary gland on the diagram. It releases ADH into the blood. ADH is made just above it in the hypothalamus."
     ]},
     {type: "input", key: "glands", heading: "What does each hormone do?", paragraphs: [
       "Adrenaline is made by the adrenal glands. It prepares the body for action, for example by raising heart rate. Thyroxine is made by the thyroid gland and controls how fast cells use energy. Calcitonin is also made by the thyroid gland and lowers the calcium concentration in the blood. Erythropoietin (EPO) is made mainly by the kidneys. It makes the bone marrow produce more red blood cells.",
       "Insulin is made by beta cells in the islets of Langerhans in the pancreas and lowers blood glucose. Somatostatin is made by delta cells in the same islets. It reduces the release of other hormones, including insulin and glucagon. ADH (antidiuretic hormone) is made in the hypothalamus and released by the pituitary gland. It makes the kidneys take back more water."
     ]},
-    {type: "ask", id: "kidney-failure", q: kit.choice("kidney-failure", "Apply", "A person with kidney failure becomes anaemic (has too few red blood cells). Which hormone, normally made by the kidneys, is the likely cause?", 1, [
+    {type: "ask", id: "kidney-failure", q: kit.choice("kidney-failure", "Apply", "A person with kidney failure becomes anaemic (has too few red blood cells). Producing too little of which hormone could explain the anaemia?", 1, [
       ["ADH, because it controls how much water the kidneys take back.", "ADH acts on the kidneys but is made in the hypothalamus. It does not control red blood cell production."],
       ["Erythropoietin, because it stimulates red blood cell production.", ""],
       ["Insulin, because it controls the blood glucose concentration.", "Insulin is made in the pancreas and has no direct role in making red blood cells."]
@@ -211,18 +211,18 @@
     goal: "Describe how oestrogen and progesterone support a pregnancy and how hormone changes help to start birth.",
     practice: "3.3.2", revision: 1,
     explain: [
-      "After fertilisation, the embryo implants in the uterine lining. Progesterone, with oestrogen, keeps the lining in place, so it is not shed and there is no period. High levels of both hormones also stop FSH and LH being released, so no new follicle develops and no second egg is released.",
+      "After fertilisation, the embryo implants in the uterine lining. Progesterone, with oestrogen, keeps the lining in place, so it is not shed and there is no period. High levels of both hormones suppress FSH and LH release. A new follicle does not mature for ovulation, and there is no LH surge to trigger the release of another egg.",
       "Near the end of pregnancy the balance of hormones changes. Oestrogen rises compared with progesterone, which makes the muscle of the uterus more able to contract. A hormone from the pituitary gland called oxytocin, which is not one of the five hormones named in the specification, then stimulates strong contractions that push the baby out."
     ],
     takeHome: [
       "In pregnancy, progesterone with oestrogen keeps the uterine lining in place, so there is no period.",
-      "High oestrogen and progesterone stop FSH and LH being released, so no new egg develops.",
+      "High oestrogen and progesterone suppress FSH and LH release, preventing another ovulation.",
       "Near birth, oestrogen rises compared with progesterone, so the uterus muscle contracts more easily."
     ]
   }, kit => [
     {type: "input", key: "pregnancy", heading: "Which hormones keep a pregnancy going?", paragraphs: [
       "Before pregnancy, progesterone from the corpus luteum keeps the uterine lining in place for a short time. If no embryo implants, progesterone falls and the lining is shed in a period.",
-      "If an embryo implants, progesterone and oestrogen stay high. They keep the lining in place, so there is no period. They also stop FSH and LH being released, so no new follicle develops."
+      "If an embryo implants, progesterone and oestrogen stay high. They keep the lining in place, so there is no period. They also suppress FSH and LH release, so a new follicle does not mature for ovulation."
     ]},
     {type: "ask", id: "no-period", q: kit.choice("no-period", "Explain", "Why does a pregnant woman not have a period?", 0, [
       ["Progesterone stays high and keeps the lining in place.", ""],

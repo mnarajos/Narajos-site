@@ -2,6 +2,7 @@
  Each entry may add up to two further hints after the question's own first hint, and a sentence frame (start-of-sentence prompts, one per mark point or group, that give the structure but not the biology).
  challenge.js shows them one step at a time: Hint, Another hint, then Sentence starters. Keyed by question id. */
 window.KeystoneHumanScaffolds={
+ "lp-f170-islet-release":{"frame":["Compared with the other sample, insulin release will be …","Somatostatin acts on …"],"hints":["Think about how signals from one type of islet cell affect another."]},
  "lp-f170-cytokinesis-photo":{"frame":["Inside the central outline I can see …","To count two separate cells I would need evidence that …"],"hints":["Compare the dark material with the boundaries around it."]},
  "lp-f170-mitosis-photo-evidence":{"frame":["The stage is …","In the cell I can see …","This fits the stage because …"],"hints":["Where are the chromosomes relative to the centre of the cell?"]},
  "lp-f170-red-cell-cycle":{"frame":["An early erythroblast can …","During maturation …","This means the mature erythrocyte cannot …"],"hints":["Think about what changes in the cell as it matures."]},
@@ -357,7 +358,7 @@ window.KeystoneHumanScaffolds={
  "lp-f170-sweat-sketch":{"frame": ["… is on the x-axis and … is on the y-axis.", "The line …", "Then the line …"], "hints": ["Time always goes on the same axis.", "What does a steady rate look like?"]},
  "lp-f170-old-man-cold":{"frame": ["Cold hands show only …", "Confusion …", "Hypothermia means …"], "hints": ["Can skin be cold when the core is normal?", "At what core temperature does hypothermia start?"]},
  "lp-f170-variation-answer":{"frame": ["Before birth, hormones …", "The hormone levels, or …, were …", "So …"], "hints": ["What do hormones control before birth?", "What could be different from usual?"]},
- "lp-f170-pregnant-no-egg":{"frame": ["In pregnancy, … and … stay high.", "They stop the release of …", "So …"], "hints": ["Which two hormones keep the lining in place?", "Which hormones make a follicle grow and cause ovulation?"]},
+ "lp-f170-pregnant-no-egg":{"frame": ["In pregnancy, … and … stay high.", "They reduce the release of …", "So …"], "hints": ["Which two hormones keep the lining in place?", "Which hormones make a follicle grow and cause ovulation?"]},
  "lp-f171-aaa-screening":{"frame": ["An aneurysm often has no …, so …", "The scan shows …", "Doctors can …"], "hints": ["How would a man know that he has an aneurysm?", "What is the danger if nobody finds it?"]},
  "lp-f171-hernia-advice":{"frame": ["Ben …, so …", "He may also …, because …"], "hints": ["Think about the day after a bad night.", "Think about meals with other people."]},
  "lp-f171-hiatus-evening":{"frame": ["After a large meal, her stomach …", "The hernia makes the barrier …", "When she lies flat, …"], "hints": ["What is in a full stomach?", "Which way can acid move when she lies flat?"]},
@@ -369,6 +370,7 @@ window.KeystoneHumanScaffolds={
  "lp-f170-sinusoid-exchange":{"frame":["Blood flows …", "This affects oxygen movement because …"],"hints":["Locate the blood and the cells in the section.","Think about how their positions affect the journey of an oxygen molecule."]},
  "lp-f170-dual-supply":{"frame":["The products of digestion are …", "Their usual route is …"],"hints":["Start with the food molecule named in the question.","Trace its absorbed products from the gut before considering the other vessel."]},
  "lp-f170-valve-evidence":{"frame":["The structure is …", "The scan supports this because …"],"hints":["Which chambers are connected along the path in the scan?","Compare the observed flow during contraction with its usual direction."]},
+ "lp-f170-adh-recovery":{"frame":["As the plasma concentration falls …","The change in ADH makes the collecting ducts …","As a result, water …"],"hints":["Compare the new concentration with the earlier concentration.","How does ADH affect collecting-duct permeability?"]},
  "lp-f170-plasma-pressure":{"frame":["The osmotic pressure of the second sample is …","Its osmotic potential is …"],"hints":["Which quantity describes the pressure needed to prevent net water entry?","What effect do dissolved particles have on the solute component of water potential?"]},
  "lp-f170-graft-antigens":{"frame": ["The donor cells have …", "The patient’s immune system …", "It then …"], "hints": ["What is on the surface of every cell?", "What does the immune system do to something foreign?"]},
  "lp-f170-plasma-carry":{"frame": ["Plasma carries …, … and …", "… must be transported to …, because …"], "hints": ["Name exact substances, not groups.", "Where does one of these substances go, and why?"]},

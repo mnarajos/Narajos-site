@@ -901,7 +901,7 @@
   Q("hm-preg-period", "3.3.2", "apply", "Why does a woman who is pregnant not have a period?",
     ["Progesterone stays high, so the lining stays", "Progesterone falls, so the lining stays", "FSH rises, so the lining is not needed", "Oestrogen stops, so no lining builds up"], 0,
     "While progesterone, with oestrogen, stays high, the lining is kept in place, so it is not shed.", "What happens to the lining when progesterone falls?");
-  Q("hm-preg-feedback", "3.3.2", "apply", "In pregnancy, high oestrogen and progesterone stop FSH and LH being released. What does this prevent?",
+  Q("hm-preg-feedback", "3.3.2", "apply", "In pregnancy, high oestrogen and progesterone suppress FSH and LH release. What does this prevent?",
     ["A new egg developing and being released", "The embryo implanting in the uterine lining", "The placenta forming around the embryo", "The corpus luteum forming after ovulation"], 0,
     "FSH helps follicles to develop and LH triggers ovulation. If both are held down, no new egg is released.", "Which hormones start follicle development and ovulation?");
   Q("hm-birth", "3.3.2", "apply", "Which change in hormone levels near the end of pregnancy helps to start labour?",
