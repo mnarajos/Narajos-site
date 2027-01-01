@@ -217,10 +217,10 @@ var additions=[
  stem:"A student has a measured fever and a cough. Can we conclude they have COVID-19? Choose the answer and the reason.",
  options:["No, the findings do not identify the cause","Yes, the cough confirms a respiratory virus","Yes, a measured fever confirms SARS-CoV-2","No, because COVID-19 usually does not cause a fever"],
  correct:0,
- reasons:["Fever and cough occur in other infections too, so a test must detect the virus","A cough can be heard by others, so it shows which virus is present","A measured fever is more accurate than a symptom, so it identifies the cause","COVID-19 causes loss of taste and smell instead of a fever or a cough"],
+ reasons:["Other respiratory infections can also cause both findings","A cough can be heard by others, so it shows which virus is present","A measured fever is more accurate than a symptom, so it identifies the cause","COVID-19 causes loss of taste and smell instead of a fever or a cough"],
  reasonCorrect:0,
- model:"No, the findings do not identify the cause: fever and cough occur in other infections too, so a test must detect the virus.",
- explain:"Fever and cough are common to many respiratory infections. A test that detects the virus, or part of it, is needed for a confident diagnosis.",
+ model:"Fever and cough fit COVID-19, but other respiratory infections can cause both.",
+ explain:"A measured temperature establishes that the student has a fever. It cannot identify the cause. A test for SARS-CoV-2 can provide more specific evidence.",
  misconception:"Measuring a sign accurately does not make it specific to one disease.",
  hintCue:"Could another infection cause exactly the same findings?"
 },
