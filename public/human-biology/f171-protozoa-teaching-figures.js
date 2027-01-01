@@ -9,9 +9,9 @@
  'use strict';
  const lesson=window.KeystoneHumanLessons?.['f171/1.3.1.protozoa'];if(!lesson)return;
  const fig=(name,height,alt,caption)=>({src:'/human-biology/'+name+'.svg',width:280,height,compact:true,assessmentSensitive:true,alt,caption});
- const vector=fig('f171-malaria-vector',325,
-  'A schematic infected female Anopheles mosquito bites skin and can transmit a Plasmodium parasite. The mosquito is the vector; the parasite is the cause. The symbols are not drawn to the same scale.',
-  'Separate the vector from the pathogen. An infected female Anopheles mosquito can transmit Plasmodium through a bite; the symbols are schematic.');
+ const vector=fig('f171-malaria-vector',520,
+  'A flow chart of how malaria is passed on. 1: an infected female Anopheles mosquito, the vector, bites a person; bed nets stop bites. 2: the parasite, Plasmodium, enters the blood. 3: it multiplies in red blood cells and the cells burst. 4: the person has fever and chills, and the loss of red cells causes anaemia. 5: another mosquito bites and takes up the parasite, and the route starts again.',
+  'Follow the parasite round the loop. The mosquito is the vector: it carries Plasmodium from person to person. Plasmodium is the cause of malaria. The stage in the liver is left out.');
  const cells=fig('f171-malaria-blood-cells',300,
   'A conceptual comparison shows more and fewer red blood cells after red-cell loss. Malaria can damage and destroy red cells, contributing to anaemia and reducing oxygen-carrying capacity. Symbols do not represent measured cell counts.',
   'Compare the red-cell symbols. Their loss can reduce the haemoglobin available to carry oxygen; the numbers are illustrative, not blood-test results.');
