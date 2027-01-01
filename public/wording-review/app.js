@@ -44,7 +44,7 @@
   try { for (const [deck, list] of Object.entries(CARDS)) list.forEach((c, i) => card('alevel-biology', 'biology', 'A-level deck ' + deck + ', card ' + (i + 1), c[0], c[1])); } catch (error) { /* deck not loaded */ }
   const gcseSubject = { b: 'biology', c: 'chemistry', p: 'physics' };
   for (const [deck, list] of Object.entries(window.KeystoneGcseDecks || {})) list.forEach((c, i) => card('gcse', gcseSubject[deck.charAt(0)] || '', 'GCSE deck ' + deck + ', card ' + (i + 1), c[0], c[1]));
-  for (const group of window.KeystoneF171Recall || []) (group[2] || []).forEach((c, i) => card('aaq', 'biology', 'Human Biology ' + group[0] + ' ' + group[1] + ', card ' + (i + 1), c[0], c[1]));
+  for (const group of window.KeystoneF171Recall || []) (group[2] || []).forEach((c, i) => c && card('aaq', 'biology', 'Human Biology ' + group[0] + ' ' + group[1] + ', card ' + (i + 1), c[0], c[1]));
 
   // One unit = one meaning of a term in one course, where the dictionary and glossary word it differently.
   // A term with several dictionary meanings in a course (cell: living organisms, or electrochemical) is split by
