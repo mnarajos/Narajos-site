@@ -1,0 +1,387 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.3(g)",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "translation",
+    "title": "Translation",
+    "spec": "3.4.2",
+    "needs": [
+      "rnas"
+    ],
+    "key": [
+      "<b>Translation</b> happens at the <b>ribosomes</b> in the cytoplasm.",
+      "The mRNA attaches to a ribosome. A <b>tRNA</b> with an anticodon complementary to the first codon brings its specific amino acid.",
+      "A second tRNA binds to the next codon. A <b>peptide bond</b> forms between the two amino acids. The ribosome moves along the mRNA, and the first tRNA leaves.",
+      "<b>ATP</b> provides the energy needed for this (for example, attaching amino acids to tRNA and forming peptide bonds).",
+      "Translation continues until a <b>stop codon</b> is reached."
+    ],
+    "gate": "Translation pulls in protein structure (topic 1), ATP (topic 1) and ribosomes (topic 2). It is a high-value linking topic.",
+    "st": 2,
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: what are joined together at a ribosome to make a protein?",
+      "opts": [
+        "Amino acids",
+        "Glucose molecules",
+        "Fatty acids",
+        "DNA bases"
+      ],
+      "a": 0,
+      "why": "Amino acids are joined in the order given by the code."
+    },
+    {
+      "t": "order",
+      "tier": "F",
+      "q": "Put the steps of translation in order.",
+      "items": [
+        "mRNA attaches to a ribosome",
+        "A tRNA with a complementary anticodon brings its amino acid to the first codon",
+        "A second tRNA binds to the next codon",
+        "A peptide bond forms between the two amino acids",
+        "The ribosome moves along to the next codon",
+        "This continues until a stop codon is reached"
+      ],
+      "why": "Attach → tRNA pairs → second tRNA → peptide bond → ribosome moves → stop codon."
+    },
+    {
+      "t": "build",
+      "tier": "F",
+      "q": "Use the codon table. Build the amino acid sequence coded for by the mRNA AUG GGC UAC.",
+      "tiles": [
+        "Methionine",
+        "Glycine",
+        "Tyrosine"
+      ],
+      "extra": [
+        "Proline",
+        "Lysine"
+      ],
+      "chem": false,
+      "why": "AUG = methionine, GGC = glycine, UAC = tyrosine.",
+      "fig": "codonTable"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Look at the codon table. An mRNA reads AUG UUU CCA AAA UAA. How many amino acids are in the polypeptide?",
+      "a": 4,
+      "unit": "amino acids",
+      "why": "AUG, UUU, CCA and AAA each code for an amino acid. UAA is a stop codon.",
+      "fig": "codonTable",
+      "alt": "fx13"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Look at the codon table. An mRNA reads AUG GCU UGG CCC AAG UGA. How many amino acids are in the polypeptide?",
+      "a": 5,
+      "unit": "amino acids",
+      "why": "AUG, GCU, UGG, CCC and AAG each code for an amino acid. UGA is a stop codon.",
+      "fig": "codonTable",
+      "alt": "fx13"
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each molecule to its role in translation.",
+      "pairs": [
+        [
+          "mRNA",
+          "Carries the codons that are read"
+        ],
+        [
+          "Transfer RNA (tRNA)",
+          "Brings a specific amino acid to the ribosome"
+        ],
+        [
+          "Ribosome",
+          "Holds the mRNA and tRNAs and catalyses peptide bonds"
+        ],
+        [
+          "ATP",
+          "Provides the energy needed"
+        ]
+      ],
+      "why": "The spec requires the roles of ATP, tRNA, and ribosomes."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Why does each tRNA bring a specific amino acid to the right codon?",
+      "opts": [
+        "Anticodon–codon pairing",
+        "Its amino acid is complementary to the codon",
+        "The ribosome checks the amino acid"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Anticodon matches one amino acid",
+        "The amino acids pair with the mRNA bases",
+        "tRNAs are made by splicing the mRNA",
+        "The ribosome changes the anticodon to fit whichever codon it is reading"
+      ],
+      "a2": 0,
+      "why": "Complementary base pairing between anticodon and codon ensures the amino acids join in the right order.",
+      "fixed": true
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about translation.",
+      "text": "Translation happens at the {ribosomes}. Each tRNA has a/an {anticodon} that is complementary to a codon. Amino acids are joined by {peptide} bonds in {condensation} reactions.",
+      "extra": [
+        "nucleus",
+        "hydrolysis"
+      ],
+      "why": "Ribosomes, anticodons, peptide bonds, condensation."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this about translation.",
+      "text": "During translation, amino acids are joined together by hydrogen bonds, forming a polypeptide.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "hydrogen"
+        ]
+      ],
+      "why": "Amino acids are joined by peptide bonds. Hydrogen bonds form between codons and anticodons."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Which is the odd one out?",
+      "opts": [
+        "RNA polymerase",
+        "Transfer RNA (tRNA)",
+        "Ribosome",
+        "ATP"
+      ],
+      "a": 0,
+      "q2": "Why is it the odd one out?",
+      "opts2": [
+        "It is the only one used in transcription",
+        "It is the only one made of nucleotides",
+        "It is the only one found in the cytoplasm of the cell",
+        "It is the only one that contains a base"
+      ],
+      "a2": 0,
+      "why": "tRNA, ribosomes and ATP are all needed for translation. RNA polymerase is used in transcription."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A drug stops the ribosome moving along mRNA. What happens to the length of the polypeptides made?",
+      "opts": [
+        "It increases",
+        "It decreases",
+        "It stays the same"
+      ],
+      "a": 1,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "No new codons can be read",
+        "More amino acids are added, because each codon is now read many times over",
+        "The drug makes the code degenerate",
+        "Transcription speeds up to compensate"
+      ],
+      "a2": 0,
+      "why": "If the ribosome cannot move on, no new codons are exposed and no more amino acids are added.",
+      "fixed": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A question asks: “Describe the role of tRNA in translation.” (3 marks) Which answer would score more marks?",
+      "cards": [
+        "Each tRNA carries a specific amino acid to the ribosome. Its codon binds to the anticodon on the mRNA, so the amino acids join together in the right order to make the protein.",
+        "Each tRNA carries a specific amino acid. Its anticodon binds by complementary base pairing to a codon on the mRNA, so amino acids are placed in the correct order."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 1,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "A swaps codon and anticodon",
+        "A does not mention specific amino acids",
+        "B mentions complementary base pairing, which is the only mark",
+        "B is shorter, so it is clearer"
+      ],
+      "a2": 0,
+      "why": "tRNA has the anticodon; mRNA has the codons.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Describe how a polypeptide is formed by translation of mRNA.",
+      "marks": [
+        "mRNA attaches to a ribosome",
+        "tRNA anticodon binds to a complementary codon on mRNA",
+        "Each tRNA carries a specific amino acid",
+        "Two amino acids join by a peptide bond (condensation)",
+        "ATP provides energy",
+        "Ribosome moves along the mRNA to the next codon or continues until a stop codon"
+      ]
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "A mark scheme describes the ribosome moving along the mRNA to the next codon. What is this movement called?",
+      "opts": [
+        "Translocation",
+        "Transcription",
+        "Transformation",
+        "Translation"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Transcription makes mRNA from DNA.",
+        "Transformation is a cell taking up a plasmid.",
+        "Translation is the whole process of making the polypeptide."
+      ],
+      "why": "Ribosomal translocation: the ribosome moves along the mRNA one codon at a time. Do not confuse it with translocation in the phloem."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about translation. Tap the word that is wrong.",
+      "text": "The ribosome moves along the mRNA. ATP provides the energy to form hydrogen bonds between the amino acids.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "hydrogen"
+        ]
+      ],
+      "why": "Amino acids are joined by peptide bonds. Hydrogen bonds form between the codon and the complementary anticodon."
+    },
+    {
+      "t": "flow",
+      "tier": "H",
+      "q": "Complete the flow diagram of protein synthesis in a eukaryotic cell.",
+      "steps": [
+        "RNA polymerase joins {RNA nucleotides} complementary to the template strand of DNA",
+        "Pre-mRNA is {spliced} to remove introns",
+        "mRNA leaves the nucleus through a {nuclear pore}",
+        "A {ribosome} attaches to the mRNA",
+        "tRNA {anticodons} pair with complementary codons on the mRNA",
+        "{Peptide bonds} form between the amino acids, using energy from ATP"
+      ],
+      "extra": [
+        "DNA nucleotides",
+        "replicated",
+        "codons",
+        "Hydrogen bonds"
+      ],
+      "why": "Transcription happens in the nucleus and translation at ribosomes in the cytoplasm. Prokaryotic mRNA is not spliced."
+    }
+  ],
+  "photoQuestions": [],
+  "photos": {},
+  "challenge": null,
+  "examNotes": [],
+  "examTraps": [
+    {
+      "exam": "Describe how a polypeptide is formed by translation.",
+      "marks": 5,
+      "pupil": "mRNA attaches to a ribosome. tRNA anticodons bind to complementary codons on the mRNA. Peptide bonds then join the tRNA molecules to form the polypeptide.",
+      "ask": "Which correction is needed?",
+      "opts": [
+        "The peptide bonds join the codons, not the tRNA molecules",
+        "The tRNA codons bind to anticodons on the mRNA",
+        "The peptide bonds join the amino acids, not the tRNA molecules",
+        "The mRNA attaches to the nucleus, not to a ribosome"
+      ],
+      "a": 2,
+      "fb": [
+        "Codons are part of the mRNA. They are not in the polypeptide.",
+        "Codons are on mRNA, and anticodons are on tRNA.",
+        null,
+        "Translation happens at ribosomes."
+      ],
+      "hint": "What is a polypeptide made of? What does each tRNA carry?",
+      "why": "tRNA carries an amino acid. The amino acids are joined, and the tRNA is then released.",
+      "write": "Peptide bonds form between the amino acids carried by the tRNA molecules, using energy from ATP. The tRNA is then released.",
+      "from": "AQA report, November 2020, Paper 1: students confused tRNA with amino acids, and few mentioned ATP."
+    }
+  ],
+  "takeHome": [
+    "Translation happens at ribosomes in the cytoplasm: mRNA attaches to a ribosome and a tRNA with a complementary anticodon brings its specific amino acid.",
+    "A second tRNA binds the next codon, a peptide bond forms between the two amino acids and the ribosome moves along the mRNA; ATP provides energy.",
+    "Translation continues until a stop codon is reached."
+  ],
+  "vocabulary": [
+    {
+      "id": "translation",
+      "term": "Translation (protein synthesis)",
+      "meaning": "Using an mRNA sequence at ribosomes to assemble a polypeptide.",
+      "topics": [
+        4,
+        8
+      ],
+      "prerequisites": [
+        "transcription",
+        "code",
+        "rnas"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+      ],
+      "catchup": "#catchup-a4-translation",
+      "here": "Amino acids are joined in the order specified by the messenger RNA.",
+      "variants": [
+        "translation",
+        "translated",
+        "translating"
+      ],
+      "match": {
+        "cue": "RNA|ribosome|codon|polypeptide|protein|transcription|amino acid|gene"
+      }
+    },
+    {
+      "id": "anticodon",
+      "term": "Anticodon",
+      "meaning": "Three bases on tRNA that pair with a complementary mRNA codon.",
+      "topics": [
+        4
+      ],
+      "prerequisites": [
+        "transcription",
+        "code",
+        "rnas"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+      ],
+      "catchup": "#catchup-a4-translation",
+      "variants": [
+        "anticodons"
+      ]
+    }
+  ],
+  "sourceManifest": "data/ocr-biology-a/module2/gene-expression-support-source.json"
+}

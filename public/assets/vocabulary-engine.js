@@ -407,7 +407,7 @@
       "gene": ["SCI-1153", "alevel-biology"], "antigen": ["SCI-1155", "alevel-biology"], "genotype": ["SCI-1171", "alevel-biology"],
       "phenotype": ["SCI-1172", "alevel-biology"], "homeostasis": ["SCI-1170", "alevel-biology"]
     };
-    const card = (!policy || policy.completed) ? mappings[entry.id] : undefined;
+    const card = profile.dictionaryCards !== false && (!policy || policy.completed) ? mappings[entry.id] : undefined;
     // A labelled picture could give the answer away, so it waits until the question is answered.
     panel.showDefinition({ ...entry, catchup, dictionaryCard: card, picture: !policy || Boolean(policy.completed) }, { origin, excerpt });
   }

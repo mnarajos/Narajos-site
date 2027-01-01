@@ -367,7 +367,7 @@ try{
  assert.equal(await desktop.title(),"Learning & Teaching in Science | Narajos");
  assert(await desktop.getByRole("heading",{name:"Learning & Teaching in Science",exact:true}).isVisible());
  assert(await desktop.getByRole("heading",{name:"Choose your course",exact:true}).isVisible());
- const courseRoutes=[["KS3 Science","/ks3/"],["Combined Science","/gcse/?course=combined"],["Triple Science","/gcse/?course=triple"],["AQA A-level Biology","/alevel/"],["Cambridge OCR AAQ Human Biology","/human-biology/"]];
+ const courseRoutes=[["KS3 Science","/ks3/"],["Combined Science","/gcse/?course=combined"],["Triple Science","/gcse/?course=triple"],["AQA A-level Biology","/alevel/"],["OCR Biology A","/ocr-biology-a/"],["Cambridge OCR AAQ Human Biology","/human-biology/"]];
  assert.equal(await desktop.locator(".home-courses a").count(),courseRoutes.length);
  for(const [name,route] of courseRoutes){
   const card=desktop.locator(".home-courses").getByRole("link",{name,exact:true});
