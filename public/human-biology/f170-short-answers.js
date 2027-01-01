@@ -228,6 +228,37 @@ calculate("drawing-scale", "1.1.2", "apply", "The magnification of a diagram", "
  [[4, "The units are different. Change 11 cm into mm first."], [2.5, "This divides the actual size by the image size."], [0.04, "Check the conversion: 1 cm = 10 mm, so 11 cm = 110 mm."], [40, "Check the conversion: 1 cm = 10 mm."]],
  "The diagram is smaller than the real kidney, so the magnification is less than 1.", "A magnification can be less than 1 when the drawing is smaller than the real object.", "Put both lengths in mm before you divide.");
 
+/* Scenario flashcards moved into written questions (31 December 2026). */
+written("culture-fair-test", "1.2.3", "apply", 3, "describe", "A test on cultured cells",
+ "A cell culture given a new substance grows more slowly than an untreated one. It was also kept colder. Explain why this does not show that the substance slowed growth, and describe a better test.",
+ [["Temperature also affects the rate of growth, so the lower temperature could have caused the slower growth.", ["there are two differences between the cultures"], ["the test is unfair (with no reason)"]],
+  ["Keep both cultures at the same temperature, with all other conditions the same.", ["control the temperature and the nutrients"], ["repeat it (without controlling temperature)"]],
+  ["The only difference between the cultures should be whether the substance is added.", ["change one variable only"], ["use more substance"]]],
+ "one for the problem and two for the improvement.",
+ "The treated culture was colder, and that alone could slow growth. Both cultures should be kept at the same temperature with the same nutrients. Only the substance should be different.",
+ "A fair comparison changes one thing at a time.",
+ "A difference between two cultures does not show which condition caused it.",
+ "How many things are different between the two cultures?");
+written("heart-rate-two-settings", "2.1.1", "core", 2, "outline", "One measurement, two purposes",
+ "A wellbeing clinic and a sports team both measure heart rate during exercise. Outline a different purpose for each.",
+ [["The clinic uses it to plan safe and suitable activity for a person's health.", ["to support health or recovery"], ["to see the heart rate"]],
+  ["The sports team uses it to check or change training so that performance improves.", ["to monitor fitness for competition"], ["to see the heart rate"]]],
+ "one for each purpose.",
+ "The clinic uses heart rate to plan activity that is safe for the person's health. The sports team uses it to adjust training and improve performance.",
+ "The measurement is the same. The reason for taking it is different.",
+ "Saying that both places ‘check the heart’ does not give two purposes.",
+ "What is each place trying to achieve?");
+written("falling-lung-function", "2.1.1", "apply", 3, "describe", "Falling lung function",
+ "A man’s lung function results fall over several visits. Explain how a clinical physiologist can help the care team, and why the results alone do not show the cause.",
+ [["The physiologist carries out the test in the same way each time and compares the results.", ["reliable repeated measurements show a trend"], ["the physiologist does a test"]],
+  ["The physiologist shares the trend with the care team, to help them decide on more checks or treatment.", ["report the change to the doctor"], ["the physiologist treats the man"]],
+  ["Several different lung conditions can lower lung function, so more information is needed.", ["a fall can have more than one cause"], ["the test is wrong"]]],
+ "one for measuring, one for sharing and one for the limit.",
+ "The physiologist measures his lung function in the same way at each visit and reports the fall to the care team. Several conditions can cause a fall, so his symptoms and other tests are also needed.",
+ "A trend shows that something has changed. It does not show why.",
+ "A fall in the results is not a diagnosis.",
+ "Could two different lung conditions give the same results?");
+
 /* Questions that were already in the bank, in the same style and with one point for each mark, join the list. */
 var existing = {
  "f170-ultrasound-benefit-limit": [2, "outline", "Ultrasound: a benefit and a limitation"],
