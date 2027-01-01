@@ -4,8 +4,8 @@ import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
 // "Using the periodic table" is a game on a table laid out like AQA's sheet. Checks every question the six levels can
-// make, the two-tap table on a phone, wrong taps, the repeat at the end of a round, stars, best time and the clock.
-const KEY='narajos-gcse-periodic-game-v1';
+// make, the two-tap table on a phone, wrong taps, the repeat of missed elements, the 67-second round, stars and best scores.
+const KEY='narajos-gcse-periodic-game-v2';
 const executablePath=process.env.CHROMIUM_PATH&&existsSync(process.env.CHROMIUM_PATH)?process.env.CHROMIUM_PATH:undefined;
 const {server,base}=await servePublic();let browser;
 const url=base+'/gcse/#practice-ptread';
@@ -16,7 +16,7 @@ try{
 
  // Every question at every level, checked against the element data by a separate calculation.
  const all=await page.evaluate(()=>{const g=window.GcsePeriodicGame.create({esc:String,render(){},back(){return {}}}),o=[];
-  g._levels.forEach((l,lv)=>{if(l.pool.length<l.n)throw Error('pool '+lv);l.pool.forEach(z=>{for(let i=0;i<12;i++)l.make(z,i).forEach((s,step)=>o.push({lv,z,step,s,e:PTZ[z]}));});});return o;});
+  g._levels.forEach((l,lv)=>{l.pool.forEach(z=>{for(let i=0;i<12;i++)l.make(z,i).forEach((s,step)=>o.push({lv,z,step,s,e:PTZ[z]}));});});return o;});
  const groupOf=e=>e[5]<=2?e[5]:e[5]===18?0:e[5]>=13?e[5]-10:null;
  const text=s=>s.q.replace(/<[^>]+>/g,'');
  for(const {lv,z,step,s,e} of all){const g=groupOf(e),t=text(s),id=`level ${lv+1}, ${e[2]}: ${t}`;
@@ -35,41 +35,48 @@ try{
  const layout=await page.evaluate(()=>({n:PT.length,og:PTZ[118]&&PTZ[118][1]}));assert.deepEqual(layout,{n:90,og:'Og'});
 
  // A phone: the first tap enlarges, the second chooses.
- const play=async(p,wrongFirst)=>{let guard=0;
-  while(await p.locator('#pg-table').count()&&guard++<60){
-   const now=await p.evaluate(()=>{const g=window.__pg._now();return g&&{z:g.step.z,a:g.step.a,q:g.step.q,at:g.at};});if(!now)break;
-   if(now.z){if(wrongFirst&&!guard.wrong&&guard===1){const other=now.z===11?12:11;await tap(p,other);assert.match(await p.locator('#pg-msg').innerText(),/^That is /);}
-    await tap(p,now.z);}
-   else await p.locator('.pg-o').filter({hasText:new RegExp('^'+now.a.replace(/[+.]/g,'\\$&')+'$')}).click();
-   await p.waitForFunction(q=>{const g=window.__pg._now();return !g||g.at!==q.at||g.step.q!==q.q;},now);
-  }};
  const tap=async(p,z)=>{await p.locator(`#pg-table .pg-c[data-z="${z}"]`).click();const big=p.locator(`#pg-zoom .pg-c[data-z="${z}"]`);if(await big.count())await big.click();};
+ const now=p=>p.evaluate(()=>{const g=window.__pg._now();return g&&{z:g.step.z,a:g.step.a,q:g.step.q,opts:g.step.opts,at:g.at,score:g.score,left:g.end-Date.now()};});
+ const pad=(p,v)=>p.locator('.pg-o').filter({hasText:new RegExp('^'+v.replace(/[+.]/g,'\\$&')+'$')}).click();
+ const right=async p=>{const n=await now(p);if(n.z)await tap(p,n.z);else await pad(p,n.a);await p.waitForFunction(m=>{const g=window.__pg._now();return !g||g.at!==m.at||g.step.q!==m.q;},n);return n;};
+ const wrong=async p=>{const n=await now(p);if(n.z)await tap(p,n.z===11?12:11);else await pad(p,n.opts.find(o=>o!==n.a));return n;};
+ const timeUp=async p=>{await p.clock.fastForward(68000);await p.locator('.pg-score').waitFor();};
+ const saved=p=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);
+ await page.clock.install();await page.reload();await page.locator('.pg-level').first().waitFor();
  assert.equal(await page.locator('.pg-level').count(),6);
- await page.locator('.pg-level').first().click();await page.locator('#pg-table').waitFor();
- assert.equal(await page.locator('#pg-zoom .pg-c').count(),0);
- const first=await page.evaluate(()=>window.__pg._now().step.z);
- await page.locator(`#pg-table .pg-c[data-z="${first}"]`).click();
- const box=await page.locator(`#pg-zoom .pg-c[data-z="${first}"]`).boundingBox();assert(box.width>=44&&box.height>=44,'the larger squares are big enough to tap');
- assert.equal(await page.evaluate(()=>window.__pg._now().at),0,'the first tap only enlarges');
- await play(page,true);
- await page.locator('.pg-score').waitFor();
- assert.match(await page.locator('.pg-score').innerText(),/^9 of 10 right first time/);
- assert.equal(await page.locator('.pg-miss li').count(),1,'the missed element is shown again');
- assert.equal(await page.locator('.pg-big .on').count(),2);
+ await page.locator('.pg-level').first().click();assert.match(await page.locator('#pg-time').innerText(),/^6[67]$/,'67 seconds');
+ let n=await now(page);assert.equal(await page.locator('#pg-zoom .pg-c').count(),0);
+ await page.locator(`#pg-table .pg-c[data-z="${n.z}"]`).click();
+ const box=await page.locator(`#pg-zoom .pg-c[data-z="${n.z}"]`).boundingBox();assert(box.width>=44&&box.height>=44,'the larger squares are big enough to tap');
+ assert.equal((await now(page)).at,0,'the first tap only enlarges');
+ // A wrong tap: no point for that element, 3 seconds off, and it comes back after three more.
+ const before=(await now(page)).left,missed=n.z;await wrong(page);n=await now(page);
+ assert(before-n.left>=3000,'3 seconds come off');assert.match(await page.locator('#pg-msg').innerText(),/^That is .+\(−3 s\)$/);
+ await right(page);assert.equal((await now(page)).score,0,'only right first time scores');
+ for(let i=0;i<3;i++){assert.notEqual((await now(page)).z,missed);await right(page);}
+ n=await now(page);assert.equal(n.z,missed,'the missed element comes back');assert.equal(n.score,3);await right(page);
+ for(let i=0;i<6;i++)await right(page);
+ assert.match(await page.locator('#pg-prog').innerText(),/^10 right/);
+ await timeUp(page);
+ assert.match(await page.locator('.pg-score').innerText(),/^10 right in 67 seconds$/);assert.equal(await page.locator('.pg-big .on').count(),2);
+ assert.equal(await page.locator('.pg-miss li').count(),1);assert.match(await page.locator('main').innerText(),/5 more for three stars\./);
  assert.match(await page.locator('.pg-end .primary').innerText(),/^Next: Groups and periods$/);
- let saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);assert.equal(saved.best[0].stars,2);assert.equal(saved.best[0].time,undefined,'a best time needs all ten right first time');
- await page.locator('#pg-again').click();await play(page,false);await page.locator('.pg-score').waitFor();
- assert.match(await page.locator('h1').innerText(),/^You cooked!$/);assert.equal(await page.locator('.pg-big .on').count(),3);
- saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);assert(saved.best[0].time>0&&saved.best[0].time<67);
- for(let i=1;i<6;i++){await page.locator('.pg-end .primary').click();await play(page,false);await page.locator('.pg-score').waitFor();assert.equal(await page.locator('.pg-big .on').count(),3,'level '+(i+1));}
+ assert.deepEqual((await saved(page)).best[0],{score:10,stars:2});
+ // A lower score keeps the best; a low score makes another go the main button.
+ await page.locator('#pg-again').click();assert.match(await page.locator('#pg-prog').innerText(),/Best 10/);await right(page);await timeUp(page);
+ assert.match(await page.locator('main').innerText(),/Your best is 10\./);assert.match(await page.locator('.pg-end .primary').innerText(),/^Beat my score$/);assert.deepEqual((await saved(page)).best[0],{score:10,stars:2});
+ // More questions than the level has elements never run out, and no element follows itself.
+ await page.locator('#pg-again').click();let last=null;for(let i=0;i<30;i++){const q=await right(page);assert.notEqual(q.z,last);last=q.z;if((await now(page)).left<8000)await page.evaluate(()=>0);if(!(await now(page)))break;if((await now(page)).left<4000)break;}
+ await timeUp(page);assert.equal(await page.locator('h1').innerText(),'You cooked!');assert((await saved(page)).best[0].score>=15);
+ for(let i=1;i<6;i++){await page.locator('.pg-level, .pg-end').first().waitFor();await page.goto(url.replace('#practice-ptread','#practice'));await page.goto(url);await page.locator('.pg-level').nth(i).click();for(let k=0;k<9;k++)await right(page);await timeUp(page);assert.match(await page.locator('.pg-score').innerText(),/^9 right in 67 seconds$/,'level '+(i+1));}
  await page.locator('.pg-end .primary').click();await page.waitForURL(/#practice-ions$/);
- await page.goto(url);assert.equal(await page.locator('.pg-level .on').count(),18);assert.match(await page.locator('.pg-level').first().innerText(),/Best time/);
+ await page.goto(url);assert.match(await page.locator('.pg-level').nth(1).innerText(),/Your best: 9/);
 
- // Without the clock there is no timer and no added seconds.
+ // Without the clock: ten questions, no timer, no seconds lost, and no best score.
  await page.locator('#pg-clock').uncheck();await page.locator('.pg-level').nth(3).click();assert(!(await page.locator('#pg-time').isVisible()));
- const a=await page.evaluate(()=>window.__pg._now().step);await page.locator('.pg-o').filter({hasText:new RegExp('^'+a.opts.find(o=>o!==a.a)+'$')}).click();
- assert.doesNotMatch(await page.locator('#pg-msg').innerText(),/\+3 s/);
- await page.locator('#pg-quit').click();await page.locator('.pg-level').first().waitFor();
+ await wrong(page);assert.doesNotMatch(await page.locator('#pg-msg').innerText(),/−3 s/);await page.clock.fastForward(90000);
+ for(let i=0;i<10;i++)await right(page);await page.locator('.pg-score').waitFor();assert.match(await page.locator('.pg-score').innerText(),/^9 right first time$/);assert.equal((await saved(page)).best[3].score,9);
+ await page.locator('#pg-home').click();
  // Leaving stops the round.
  await page.locator('.pg-level').first().click();await page.evaluate(()=>{location.hash='practice';});await page.getByRole('heading',{level:1,name:/practice/i}).waitFor();assert.equal(await page.evaluate(()=>window.__pg.isActive()),false);
  assert.deepEqual(page.errors,[]);
@@ -80,4 +87,4 @@ try{
   if(width>=768){const z=await p.evaluate(()=>window.__pg._now().step.z);if(z){await p.locator(`#pg-table .pg-c[data-z="${z}"]`).click();assert.match(await p.locator('#pg-msg').innerText(),/^✓/,'one tap is enough on a wide screen');}}
   assert.deepEqual(p.errors,[]);await p.context().close();}
 }finally{await browser?.close();server.close();}
-console.log('GCSE periodic table game: questions, table, taps, stars, times and clock passed.');
+console.log('GCSE periodic table game: questions, table, taps, 67-second rounds, stars and best scores passed.');
