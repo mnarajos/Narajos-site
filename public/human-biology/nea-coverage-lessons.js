@@ -187,7 +187,7 @@
           "A systematic error shifts all the readings in the same direction.", "Are all the readings affected in the same way?"],
         ["i", "uncertainty", "How uncertain is a difference between readings?", [
           "An empty container reads 12.0 g and the filled container reads 32.0 g. The measured mass of the contents is 20.0 g. Each reading can be up to 0.1 g above or below its true value.",
-          "The largest possible difference occurs when the filled mass is highest and the empty mass is lowest. The two 0.1 g bounds add, giving 20.0 ± 0.2 g. As a percentage of the measured mass, the maximum uncertainty is (0.2 ÷ 20.0) × 100 = 1%."]],
+          "The largest possible difference occurs when the filled mass is highest and the empty mass is lowest. The two 0.1 g bounds add, giving 20.0 ± 0.2 g. As a percentage of the measured mass, the maximum uncertainty is (0.2 ÷ 20.0) × 100% = 1%."]],
         ["i", "terms", "Repeatable, accurate and valid", [
           "Results are repeatable when repeats give similar values. A result is accurate when it is close to the true value. A balance that reads 0.2 g too high can give very similar repeats. They agree, but the offset makes them inaccurate.",
           "Validity depends on the question. To compare the absorbency of two dressings, a technician tests a larger piece of one material. It takes up more liquid. The difference could be due to the size of the piece or the material. Use equal-sized pieces and keep the test conditions the same."]],
