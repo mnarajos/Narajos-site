@@ -7,7 +7,8 @@
     "Xylem question 7 distinguishes water uptake from transpiration; question 19 no longer refers to a past paper.",
     "Leaf gas exchange now distinguishes evaporation at mesophyll walls from diffusion of water vapour through stomata; the stomatal trade-off is qualified.",
     "Exam-trap provenance is retained in the source snapshot but not displayed to students.",
-    "OCR-specific pathways, phloem-loading detail, named species, figures, practicals, glossary and independent review remain outstanding."
+    "OCR-specific pathways, phloem-loading detail, named species, figures, practicals, glossary and independent review remain outstanding.",
+    "Phloem teaching and the mass-flow challenge now distinguish the ATP-driven proton pump from H⁺/sucrose co-transport, following OCR H420/01 October 2021 Q20(e). The ringing question asks for a possible explanation rather than identifying the accumulated substance as observed fact."
   ],
   "lessons": [
     {
@@ -705,10 +706,10 @@
         ],
         "key": [
           "<b>Phloem</b> transports organic substances such as sucrose: <b>translocation</b>. It moves them from <b>sources</b> (where they are made or released, such as leaves) to <b>sinks</b> (where they are used or stored, such as roots, fruits, and growing tips).",
-          "<b>Mass flow hypothesis</b>: at the source, sucrose is actively loaded into the sieve tube elements (with the help of companion cells). This makes the water potential more negative, so water enters by osmosis from the xylem, raising the <b>hydrostatic pressure</b>.",
+          "In an <b>apoplast loading pathway</b>, companion-cell proton pumps use ATP to move H⁺ out of the cell. H⁺ then moves back down its concentration gradient through a co-transporter, carrying sucrose into the companion cell. Sucrose moves into the sieve tube through plasmodesmata. Sucrose loading lowers water potential, so water enters from xylem by osmosis and hydrostatic pressure rises.",
           "At the sink, sucrose is removed and used in respiration or stored. Water leaves, so the hydrostatic pressure is lower. The solution flows from high to low pressure.",
           "Evidence: <b>ringing experiments</b> (removing a ring of bark and phloem causes swelling above the ring) and <b>radioactive tracers</b> (¹⁴C from ¹⁴CO₂ appears in the phloem). Ringing and tracers support transport in phloem but do not alone establish the pressure-driven mechanism. Different rates in separate sieve tubes can be consistent with mass flow.",
-          "The solution moves by <b>mass flow</b>, not by diffusion along a pressure gradient. Sucrose is loaded by active transport, which can involve co-transport with H⁺ ions, and is unloaded at the sink by active transport or facilitated diffusion. Phloem carries other organic substances as well as sucrose, such as amino acids."
+          "Sap moves by <b>mass flow</b> down a hydrostatic pressure gradient, not by diffusion. Loading can occur through an active apoplast pathway or a passive symplast pathway. Phloem also carries other organic substances, such as amino acids."
         ],
         "gate": "Mass flow uses active transport, water potential and pressure from topic 2 – all at once.",
         "st": 2,
@@ -1099,13 +1100,13 @@
         {
           "t": "short",
           "tier": "H",
-          "q": "Use the diagram. Explain why the stem swells above the ring where the bark was removed.",
+          "q": "Use the diagram. Suggest how the stem could swell above the ring where the bark was removed.",
           "marks": [
             "The phloem is removed with the bark",
-            "Organic substances such as sucrose moving down from the leaves collect above the ring",
+            "Organic substances such as sucrose moving down from the leaves could collect above the ring",
             "This lowers the water potential of the cells there, so water enters by osmosis and the tissue swells"
           ],
-          "why": "What is removed, what builds up, and what water does.",
+          "why": "The observations support accumulation above the removed phloem; identifying the accumulated substance needs further evidence.",
           "fig": "ringFig"
         }
       ],
@@ -1205,8 +1206,8 @@
             "hints": [
               "Start at the source: sucrose, then water potential, then water, then pressure."
             ],
-            "criteria": "<p>Mark points:</p><ul><li>At the source, sucrose is actively transported into the sieve tubes (by companion cells).</li><li>This lowers the water potential, so water enters the sieve tubes from the xylem by osmosis.</li><li>This increases the hydrostatic pressure at the source.</li><li>At the sink, sucrose is removed (used in respiration or stored), so water leaves and pressure is lower; sap flows from high to low pressure.</li></ul>",
-            "model": "At the source, companion cells actively load sucrose into the sieve tubes. This lowers the water potential, so water enters from the xylem by osmosis, raising the hydrostatic pressure. At the sink, sucrose is removed for respiration or storage, water leaves and the pressure is lower, so sap flows from high to low pressure.",
+            "criteria": "<p>Mark points:</p><ul><li>At the source, proton pumps establish an H⁺ gradient and H⁺/sucrose co-transport loads companion cells; sucrose enters sieve tubes.</li><li>This lowers the water potential, so water enters the sieve tubes from the xylem by osmosis.</li><li>This increases the hydrostatic pressure at the source.</li><li>At the sink, sucrose is removed (used in respiration or stored), so water leaves and pressure is lower; sap flows from high to low pressure.</li></ul>",
+            "model": "At the source, proton pumps establish an H⁺ gradient. H⁺ and sucrose enter companion cells by co-transport, and sucrose enters sieve tubes. This lowers the water potential, so water enters from the xylem by osmosis, raising the hydrostatic pressure. At the sink, sucrose is removed for respiration or storage, water leaves and the pressure is lower, so sap flows from high to low pressure.",
             "next": "challenge-ph-ring"
           },
           "challenge-ph-ring": {
@@ -1281,7 +1282,8 @@
       },
       "takeHome": [
         "Translocation moves organic substances such as sucrose in phloem from sources, such as leaves, to sinks, such as roots, fruits and growing tips.",
-        "At the source, companion cells help actively load sucrose into sieve tubes, lowering water potential; water enters from xylem by osmosis, raising hydrostatic pressure.",
+        "In an apoplast loading pathway, proton pumps use ATP to create an H⁺ gradient; H⁺ and sucrose enter companion cells together by co-transport.",
+        "At the source, sucrose loading lowers phloem water potential; water enters from xylem by osmosis, raising hydrostatic pressure.",
         "At the sink sucrose is removed and water leaves; sap flows from high to low hydrostatic pressure.",
         "Swelling above a ring and ¹⁴C tracers support transport in phloem but do not alone establish a pressure-driven mechanism."
       ],
