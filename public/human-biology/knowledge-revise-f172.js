@@ -345,6 +345,14 @@
      ["Sperm cells from the father, tested before they fertilise an oocyte", "A sperm cell alone has not yet formed an embryo."]],
     "Embryos are produced by IVF, a few cells are tested, and an embryo without the variant can be chosen for transfer.",
     "When is the embryo tested?");
+  X("database-record-check", "3.3.2", "apply", "transfer", "f172/a3#privacy", "C:M R:M A:M S:M", {
+    type: "written", stem: "A database entry and a laboratory report list the same inherited variant. The entry gives a different date of birth from the report. Explain why the counsellor should check the records before discussing risk with the family.",
+    markPoints: ["The DNA result could be correct but linked to another person.", "Checking which person the sample belongs to reduces the risk of giving the family advice based on someone else's result."],
+    markNotes: [{accept:["the mismatch could be a recording error"],notEnough:["the test must be wrong"]},{accept:["verify the sample and patient identifiers before using the result to estimate family risk"],notEnough:["check it (without explaining why)"]}],
+    model: "The differing dates raise a question about whose result was entered. The laboratory might have identified the variant correctly. Checking the sample and patient identifiers helps prevent the family receiving a risk estimate based on another person's DNA.",
+    explain: "Agreement about the variant does not establish who supplied the sample.",
+    misconception: "A mismatch needs investigation. It does not prove that either person carries the variant.",
+    hintCue: "Which part of the records agrees, and which part is uncertain?" });
   X("a3-insurance", "3.3.2", "stretch", "transfer", "f172/a3#privacy", "C:H R:M A:H S:H", {
     type: "written", stem: "An employer asks to see applicants' genetic test results. Evaluate whether this would be justified.",
     markPoints: ["Genetic results are confidential and sharing them needs consent.", "Most variants change risk, not certainty, so a result does not predict future health or ability to work.", "Using results could lead to discrimination against people who are, and may stay, healthy."],
