@@ -544,8 +544,8 @@ var additions=[
  id:"var3-f171-screening-match",unit:"f171",area:4,section:"4.2.1",type:"match",level:"core",
  register:"4.2.1-r05",
  stem:"Match each screening programme to how it targets people.",
- pairs:[["Abdominal aortic aneurysm screening","Offered to older men, who are most at risk"],["Breast screening","Offered to women in the older age groups at higher risk, using mammograms"],["Cervical screening","Offered to women, using a sample of cells from the cervix"]],
- model:"AAA screening → older men; breast screening → older women, mammograms; cervical screening → women, sample of cells.",
+ pairs:[["Abdominal aortic aneurysm screening","Offered to older men, who are most at risk"],["Breast screening","Offered to women in the older age groups at higher risk, using mammograms"],["Cervical screening","Offered to eligible people with a cervix, using a sample to check for high-risk HPV"]],
+ model:"AAA screening → older men; breast screening → older women, mammograms; cervical screening → eligible people with a cervix, check for high-risk HPV.",
  explain:"Programmes target the groups with the highest risk, so more cases are found for each person screened.",
  misconception:"A screening test does not diagnose a disease. A positive result needs follow-up tests.",
  hintCue:"Which programme uses a mammogram?"

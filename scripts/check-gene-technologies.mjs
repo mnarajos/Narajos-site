@@ -15,7 +15,8 @@ const open = async (viewport = { width: 1280, height: 900 }, options = {}) => {
   const page = await browser.newPage({ viewport, ...options });
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.goto(site.base + PAGE);
+  // Guided mode shows the Core tasks; Practice shows Investigate further and Apply (see /assets/sim-modes.js).
+  await page.goto(site.base + PAGE + '?mode=guided');
   return page;
 };
 const NEEDED = ['DNA fragment', 'Primers', 'DNA nucleotides', 'DNA polymerase'];
@@ -127,6 +128,7 @@ try {
     if (n < 10) await next(page);
   }
   // ---- Investigate further ----
+  await page.locator('button[data-sim-mode="practice"]').click();
   await page.locator('#gt-areas').getByRole('button', { name: 'Investigate further' }).click();
   await check(page); assert.match(await feedback(page), /Not quite\. Leave the primers out/);
   await reset(page); await fill(page, NEEDED.filter(n => n !== 'Primers')); await page.locator('#pc-start').click();
@@ -196,7 +198,7 @@ try {
     const pg = await browser.newPage({ viewport, ...options });
     pg.on('pageerror', e => errors.push(e.message));
     pg.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-    await pg.goto(site.base + PAGE + '?tab=gel');
+    await pg.goto(site.base + PAGE + '?tab=gel&mode=guided');
     return pg;
   };
   const lanes = pg => pg.locator('#ge-tablewrap tbody tr').evaluateAll(rows => Object.fromEntries(rows.map(r => [r.children[0].textContent, r.children[1].textContent])));
@@ -213,7 +215,7 @@ try {
   await page.locator('#tabs [data-tab="gel"]').click();
   await page.getByRole('heading', { level: 2, name: 'Gel electrophoresis and genetic fingerprinting' }).waitFor();
   assert.equal(await page.locator('#gt').isHidden(), true);
-  assert.match(page.url(), /\?tab=gel$/);
+  assert.match(page.url(), /[?&]tab=gel$/);
   await page.locator('#tabs [data-tab="pcr"]').click();
   await page.getByRole('heading', { level: 2, name: 'The polymerase chain reaction (PCR)' }).waitFor();
   assert.doesNotMatch(page.url(), /tab=/);
@@ -288,6 +290,7 @@ try {
     assert.equal(await page.evaluate(() => document.activeElement.id), 'ge-fb', 'feedback takes focus');
   }
   // ---- Investigate further ----
+  await page.locator('button[data-sim-mode="practice"]').click();
   await page.locator('#ge-areas').getByRole('button', { name: 'Investigate further' }).click();
   await until(page, '#ge-task', /Task 1 of 4/i);
   await gcheck(page); await until(page, '#ge-fb', /Not quite\. Reset the gel/);
@@ -354,7 +357,7 @@ try {
     const pg = await browser.newPage({ viewport });
     pg.on('pageerror', e => errors.push(e.message));
     pg.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-    await pg.goto(site.base + PAGE + '?tab=rec');
+    await pg.goto(site.base + PAGE + '?tab=rec&mode=guided');
     await pg.getByRole('heading', { level: 2, name: 'Recombinant DNA' }).waitFor();
     return pg;
   };
@@ -454,6 +457,7 @@ try {
     await rcheck(page); await until(page, '#rc-fb', /^Correct\./);
     if (n < 11) await page.locator('#rc-next').click();
   }
+  await page.locator('button[data-sim-mode="practice"]').click();
   await page.locator('#rc-areas').getByRole('button', { name: 'Investigate further' }).click();
   await until(page, '#rc-task', /Task 1 of 4/i);
   await rcheck(page); await until(page, '#rc-fb', /Not quite\. Cut the plasmid at recognition site 2/);
@@ -510,7 +514,7 @@ try {
     const pg = await browser.newPage({ viewport });
     pg.on('pageerror', e => errors.push(e.message));
     pg.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-    await pg.goto(site.base + PAGE + '?tab=probe');
+    await pg.goto(site.base + PAGE + '?tab=probe&mode=guided');
     await pg.getByRole('heading', { level: 2, name: 'DNA probes and genetic screening' }).waitFor();
     return pg;
   };
@@ -591,6 +595,7 @@ try {
     } else { if (n === 5) { await qcheck(page); await until(page, '#pq-fb', /Not quite\. The label is still everywhere/); } await qdo[n](); }
     await qcheck(page); await until(page, '#pq-fb', /^Correct\./);
   }
+  await page.locator('button[data-sim-mode="practice"]').click();
   await page.locator('#pq-areas').getByRole('button', { name: 'Investigate further' }).click();
   await until(page, '#pq-task', /Task 1 of 4/i);
   await screen(page, 'S', { heat: false }); await qres(page, /does not bind/); await qcheck(page); await until(page, '#pq-fb', /^Correct\./);
