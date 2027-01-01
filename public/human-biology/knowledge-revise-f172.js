@@ -113,13 +113,13 @@
      ["Muscle cells have no DNA in their nucleus", "Muscle cells contain DNA."]],
     "Specialised cells contain the same genes but switch different genes on, so they make different proteins.",
     "Do the cells have different genes, or use them differently?");
-  S("a1-environment", "1.3.1", "apply", "produce", "f172/a1#expression", "C:M R:M A:M S:M",
-    "Identical twins have the same alleles but one is noticeably heavier than the other. What does this show?",
-    [["Environment can contribute to phenotype as well as genotype", ""],
+  S("a1-environment", "1.3.1", "apply", "recognise", "f172/a1#expression", "C:M R:M A:M S:M",
+    "Identical twins differ in body mass. Which explanation is consistent with this observation?",
+    [["Body mass can reflect both inherited alleles and environmental influences", ""],
      ["The twins must have different genotypes", "Identical twins share the same alleles."],
      ["Body mass is controlled only by one gene", "Many genes and the environment both contribute to body mass."],
-     ["Genotype has no effect on body mass", "The shared genotype still contributes. The difference comes from environment."]],
-    "Same genotype with different phenotype points to environmental effects, such as diet and activity.",
+     ["Genotype has no effect on body mass", "Similar inherited alleles can influence body mass in both twins. Their difference alone cannot establish its cause."]],
+    "Identical twins share almost all their inherited DNA. Differences in diet or activity could contribute to a difference in body mass. The observation alone cannot identify a particular cause.",
     "What is the same, and what differs?");
   X("a1-crossing", "1.3.1", "stretch", "transfer", "f172/a1#variation", "C:H R:M A:H S:H", {
     type: "written", stem: "Two siblings have the same parents but different combinations of alleles. Explain two events in meiosis that produce this variation.",
