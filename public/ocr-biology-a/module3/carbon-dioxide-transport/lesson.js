@@ -22,6 +22,7 @@ window.OcrCarbonCopy = {
     "tasks": {
       "cd-enzyme": {
         "route": "challenge",
+        "teaching": "<p>A ratio expresses one quantity relative to another. Compare values measured in the same units.</p>",
         "title": "Compare enzyme activity",
         "intro": "<p>In a model investigation, equal samples form 24 units and 6 units of product per minute. The first contains active carbonic anhydrase; the second has no active enzyme. Other conditions are the same.</p>",
         "prompt": "How many times greater is the rate with active enzyme?",
@@ -55,6 +56,7 @@ window.OcrCarbonCopy = {
       },
       "cd-ion": {
         "route": "challenge",
+        "teaching": "<p>Hydrogencarbonate and chloride are negatively charged ions. Membrane proteins can move ions across cell membranes.</p>",
         "title": "Across the membrane",
         "intro": "<p>A red blood cell passes through a respiring tissue. Hydrogencarbonate leaves the cell for the plasma.</p>",
         "prompt": "Which change is part of the chloride shift?",
@@ -88,6 +90,7 @@ window.OcrCarbonCopy = {
       },
       "cd-balance": {
         "route": "challenge",
+        "teaching": "<p>Electrical charge can be positive or negative. Net movement of charge depends on the charges and numbers of ions moved.</p>",
         "title": "Exchange and charge",
         "intro": "<p>Hydrogencarbonate and chloride each carry one negative charge.</p>",
         "prompt": "Explain why exchanging these ions can help maintain electrical balance.",
@@ -101,6 +104,7 @@ window.OcrCarbonCopy = {
       },
       "cd-buffer": {
         "route": "challenge",
+        "teaching": "<p>pH depends on hydrogen ion concentration. A buffer helps reduce changes in pH when acid is added.</p>",
         "title": "Hydrogen ions",
         "intro": "<p>Carbonic acid dissociates inside a red blood cell.</p>",
         "prompt": "Explain what happens to the hydrogen ions and why this is useful.",
@@ -114,6 +118,7 @@ window.OcrCarbonCopy = {
       },
       "cd-lungs": {
         "route": "challenge",
+        "teaching": "<p>Movement across a membrane can reverse when conditions change. A transporter can exchange two different ions.</p>",
         "title": "At the lungs",
         "intro": "<p>Blood reaches capillaries around the alveoli.</p>",
         "prompt": "Which ion movement occurs as the chloride shift reverses?",
@@ -147,6 +152,7 @@ window.OcrCarbonCopy = {
       },
       "cd-globin": {
         "route": "challenge",
+        "teaching": "<p>Haemoglobin contains protein chains and haem groups. Different substances can bind to different parts of a molecule.</p>",
         "title": "Binding to haemoglobin",
         "intro": "<p>Some carbon dioxide combines directly with haemoglobin.</p>",
         "prompt": "Which part does it bind to?",
@@ -180,6 +186,7 @@ window.OcrCarbonCopy = {
       },
       "cd-evaluate": {
         "route": "challenge",
+        "teaching": "<p>A substance can be transported in more than one form. Test a broad claim against the available alternatives.</p>",
         "title": "Evaluate the claim",
         "intro": "<p>A student says: “All carbon dioxide is carried directly attached to haemoglobin.”</p>",
         "prompt": "Evaluate this statement.",
