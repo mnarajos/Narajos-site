@@ -24,7 +24,7 @@ S("ls-f172-a2-challenge","f172",2,"a2","Two parents who do not have cystic fibro
 S("ls-f172-a2-challenge-2","f172",2,"a2","A condition is passed from an affected father to all of his daughters but none of his sons. Which mode of inheritance does this suggest?",
  ["X-linked dominant","Autosomal recessive","Y-linked","Autosomal dominant with full penetrance in sons only"],
  "A father passes his X chromosome to every daughter and his Y to every son. A dominant allele on his X would affect all daughters and no sons.",
- ["An autosomal allele is not restricted to one sex chromosome; this pattern is less specific to it.","Y-linked conditions pass to sons, not daughters.","An autosomal allele is not restricted to one sex chromosome, and this option adds a condition not shown by the pattern."],
+ ["Autosomes are passed to sons and daughters alike, so this would not usually separate them.","Y-linked conditions pass to sons, not daughters.","Autosomes are passed to sons and daughters alike, and nothing here shows that only sons with the allele have the condition."],
  "Think about which chromosome a father gives to sons and daughters.","What does a father pass to every daughter?"),
 S("ls-f172-a3-challenge","f172",3,"a3","A fictional adult learns she carries an allele that increases the risk of a cancer. Which is an ethical issue genetic counselling should help her consider?",
  ["Whether and how to tell relatives who may also carry the allele","Which antibiotic to take to lower her risk of the cancer","How to alter the allele in her cells using a blood transfusion","Whether the allele can be caught from other people by infection"],

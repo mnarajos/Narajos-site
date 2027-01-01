@@ -285,7 +285,7 @@
   S("a3-several", "3.3", "apply", "produce", "f175/a3#causes", "C:H R:M A:H S:M",
     "A couple's semen analysis is normal. Why does the clinic still investigate further?",
     [["Infertility can arise at other steps, such as ovulation or the oviducts", ""],
-     ["A normal semen analysis proves the female has a problem", "It rules out one cause; it does not prove another."],
+     ["A normal semen analysis proves the female has a problem", "A normal result makes one cause less likely; it does not show which cause is present."],
      ["Semen analysis is never reliable", "Semen analysis measures characteristics of sperm; it is a useful investigation."],
      ["The couple must start IVF straight away", "Investigation comes before choosing treatment."]],
     "Each test checks one step. Other steps still need checking.", "How many steps are there?");

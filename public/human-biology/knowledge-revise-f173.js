@@ -597,7 +597,7 @@
   S("a3-strip-protein", "3.1", "core", "produce", "f173/3.1.strips#meaning", "C:M R:M A:M S:M",
     "A urine strip shows protein but no glucose. Which statement is the best reading of this result?",
     [["It flags possible kidney damage that needs follow-up", ""],
-     ["It proves the person has diabetes mellitus", "Glucose, not protein, is the strip marker linked to diabetes."],
+     ["It proves the person has diabetes mellitus", "A protein result on a strip cannot on its own show that a person has diabetes."],
      ["It shows the person has a urinary tract infection", "Leukocytes and nitrite are the strip markers linked to infection."],
      ["It shows the strip was read at the wrong time", "Nothing in the result suggests a timing error."]],
     "Protein in urine can point to kidney damage, but a strip is only a screen, so further tests confirm the cause.", "What can protein in urine point to?");
