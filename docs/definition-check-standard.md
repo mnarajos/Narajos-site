@@ -48,3 +48,12 @@ High priority means the term is essential to the course **or** the exam board ha
 2. Record the mark scheme's accepted, ignored and "do not accept" wording, with the paper and question.
 3. Where the board has never asked, use the specification wording and say so.
 4. Do not invent rejected wording. Do not claim a term has never been asked unless every available paper, tier and qualification was searched.
+
+## Answering and feedback (agreed 1 January 2027, from the teacher trying the sample)
+
+- **Tapped single answers** (multiple choice, spot the mistake) follow the site's Quick tapping rule ([learning and UI standards](learning-and-ui-standards.md), "Check"): a right first tap is marked at once. A wrong first tap is not marked; a "Check your answer" box lets the student change it and press Check. A right answer then reads "Correct, on a second try" and does not count towards the score.
+- **Part right reads "Nearly", not "Not yet"**, and each gap or tile shows which part was right. It does not count as correct.
+- **Follow the mark scheme, not the model wording.** Anything it allows is marked right. Where another wording is better, say so after "Correct" (diffusion: "gases" or "high to low" is right; "particles", "higher" and "lower" are best).
+- **Do not use a wrong option a mark scheme would not reject.** "Using energy" was removed from diffusion: no rejection of it was found.
+- **Keep feedback short.** Students are not told which exam paper, year or mark count a definition came from; that record is for the author. Give the definition (when not correct) and at most one line of advice.
+- **Build the sentence** shows answer lines above a bank of tiles. A chosen tile moves to the lines and leaves a grey space in the bank; tapping it sends it back.
