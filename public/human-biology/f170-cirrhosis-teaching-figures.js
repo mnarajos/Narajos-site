@@ -13,8 +13,8 @@
     'A liver outline is compared with a schematic cirrhotic liver. Dashed bands mark scar tissue around areas of liver tissue.',
     'Compare the illustrative outlines and locate the scar tissue. Cirrhosis can change liver structure and function; these are not scans.');
   const functions = figure('f170-bilirubin-albumin',440,
-    'Bilirubin from red-cell breakdown is processed by the liver for bile. Albumin made by the liver stays in the blood and helps hold water there. This pull on water is called oncotic pressure and it opposes fluid loss from the circulation.',
-    'Follow bilirubin to the liver and bile, then find albumin in blood. The lower arrow shows oncotic pull, the pull of albumin on water, not a guarantee of net fluid flow; other forces also act.');
+    'Old red blood cells are broken down, releasing bilirubin. Bilirubin enters the liver and leaves it in bile. The liver also makes albumin, which enters the blood. In a capillary, water is drawn in from outside, where albumin helps to hold it in the blood.',
+    'Follow bilirubin from the red blood cells into the liver and out in bile. Then follow albumin from the liver into the blood, where it helps to hold water in the capillaries. Other forces also act on this water.');
   const bruise = figure('f170-liver-bruising',390,
     'Scarred liver tissue may produce fewer clotting proteins. Blood can escape for longer from a damaged small vessel, making bruising more likely.',
     'Trace one possible link from liver damage to bruising. Other factors can also contribute to bleeding or bruising.');
