@@ -29,6 +29,7 @@
       "Different tests look at different steps, so one test rarely explains everything.",
       "Think of the different steps that can be affected.",
       "Read the section on history and tests.")));
+  base.reviseQuestions = [...(base.reviseQuestions || []), "f175-r-precon-choose-test"];
   base.goal = "Link a problem with fertility to the step it affects.";
   base.takeHome = ["Fertility can be affected at different steps: making gametes, ovulation, gamete transport, fertilisation or implantation.", "In anovulation no oocyte is released.", "Blocked oviducts can stop the sperm and oocyte from meeting."];
   base.flow = take(["ask:pre", "input:steps", "set:steps", "input:blocked", "set:blocked", "ask:apply"]);

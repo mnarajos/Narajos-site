@@ -57,12 +57,36 @@
 
 
   // ------------------------------------------------------------ Area 1 conception and pregnancy
+  X("a1-follicle-release", "1.1", "apply", "produce", "f175/a1#hormones", "C:M R:L A:L S:M", {
+    catchup: "a1.cycle", type: "written", stem: "A follicle matures, but no oocyte is released. Explain how FSH and LH normally contribute to these two events.",
+    markPoints: ["FSH stimulates the follicle to grow and mature.", "A surge in LH triggers ovulation, releasing the oocyte."],
+    markNotes: [{accept:["FSH stimulates follicular development"],notEnough:["FSH makes an egg"]},{accept:["a sharp rise in LH triggers release from the follicle"],notEnough:["LH is involved"]}],
+    model: "FSH stimulates the follicle to mature. Release of the oocyte is a separate event triggered by a surge in LH.",
+    explain: "Link each hormone to its own event.", misconception: "A mature follicle does not show that ovulation has occurred.", hintCue: "Which event has already happened?" });
+  X("a1-lining-hormones", "1.1", "apply", "produce", "f175/a1#cycle", "C:M R:L A:L S:L", {
+    catchup: "a1.cycle", type: "written", stem: "After menstruation the uterine lining rebuilds. After ovulation it stays thick. Explain how a different ovarian hormone contributes to each change.",
+    markPoints: ["Oestrogen from the growing follicle stimulates the lining to grow again.", "Progesterone from the corpus luteum helps maintain the lining after ovulation."],
+    markNotes: [{accept:["oestrogen stimulates repair or thickening of the endometrium"],notEnough:["oestrogen is released"]},{accept:["progesterone keeps the lining in place after ovulation"],notEnough:["progesterone comes next"]}],
+    model: "The growing follicle releases oestrogen, which stimulates the lining to rebuild. After ovulation, progesterone from the corpus luteum helps keep the lining thick.",
+    explain: "Match each hormone to its effect on the lining.", misconception: "The LH surge triggers ovulation. Progesterone helps maintain the lining afterwards.", hintCue: "Recall what the follicle releases before and after it becomes the corpus luteum." });
+  X("a3-transport-meeting", "3.2", "apply", "produce", "f175/a3#blocked", "C:M R:L A:L S:M", {
+    catchup: "a3", type: "written", stem: "Ovulation takes place, but both oviducts are completely blocked between the uterus and the usual site of fertilisation. Explain why sperm entering the uterus cannot fertilise the oocyte.",
+    markPoints: ["Sperm normally travel from the uterus into an oviduct.", "The blockage prevents them from reaching the oocyte, so the gametes cannot meet."],
+    markNotes: [{accept:["sperm need to pass up the fallopian tube"],notEnough:["the sperm swim"]},{accept:["the obstruction separates the gametes"],notEnough:["the ovary cannot release an egg"]}],
+    model: "Sperm must travel up an oviduct to reach the oocyte. Neither tube offers an open route, so the gametes cannot meet even though an oocyte was released.",
+    explain: "Trace the route from the uterus to the usual site of fertilisation.", misconception: "Tubal obstruction can prevent fertilisation even when the ovary releases an oocyte.", hintCue: "Where do the gametes normally meet?" });
+  X("a4-transfer-evidence", "4.1", "apply", "produce", "f175/a4#transfer", "C:M R:L A:L S:M", {
+    catchup: "a4", type: "written", stem: "An IVF record says that an embryo was transferred into the uterus. Explain what this tells you about fertilisation and what still needs to happen for pregnancy to become established.",
+    markPoints: ["Fertilisation has already occurred outside the body, producing the cell that developed into the embryo.", "The transferred embryo still needs to implant in the uterine lining."],
+    markNotes: [{accept:["the sperm and oocyte have already fused in the laboratory"],notEnough:["the sperm are put in the uterus"]},{accept:["the embryo must attach to and embed in the endometrium"],notEnough:["transfer means the embryo has implanted"]}],
+    model: "An embryo was available because fertilisation had already occurred in the laboratory. Transfer places it in the uterus. Pregnancy depends on the embryo implanting in the uterine lining.",
+    explain: "Distinguish an event the record confirms from the next biological step.", misconception: "Placing an embryo in the uterus does not guarantee implantation.", hintCue: "What is being transferred, and where does it need to attach?" });
   X("a1-cycle-order", "1.1", "core", "complete", "f175/a1#cycle", "C:M R:M A:M S:M", {
     type: "order", stem: "Put these events in one menstrual cycle in order.",
     items: ["FSH stimulates a follicle to grow", "Oestrogen thickens the uterine lining", "An LH surge triggers ovulation", "The corpus luteum releases progesterone"],
-    model: "FSH → oestrogen → LH surge → progesterone",
+    model: "Follicle growth → rebuilding of the uterine lining → ovulation → progesterone release by the corpus luteum",
     explain: "The follicle grows and releases oestrogen before the LH surge; the corpus luteum forms after ovulation.",
-    misconception: "Progesterone comes after ovulation, from the corpus luteum.",
+    misconception: "Hormones can be present at the same time. These events are ordered by their main effects during the cycle.",
     hintCue: "Which structure forms only after ovulation?" });
   S("a1-acrosome", "1.2", "core", "recognise", "f175/a1#fusion", "C:M R:M A:M S:L",
     "What does the acrosome of a sperm release?",
@@ -80,6 +104,17 @@
     "After eight completed weeks from fertilisation the term foetus is used. Organs continue to grow and mature.", "When do the main organs form?");
 
   // ------------------------------------------------------------ Area 2 antenatal care
+  X("scan-length-evidence", "2.3", "apply", "transfer", "f175/a2#screening", "C:M R:M A:L S:M", {
+    catchup: "a2", type: "written", stem: "A student says the dotted line measures the foetus from head to heel and shows how fast it is growing. Assess both claims using the scan.",
+    figure: {src:"/assets/micrographs/hb-ultrasound-12-weeks.webp",width:720,height:434,
+      alt:"Side view of a foetus. A dotted line runs from the outer edge of the rounded head on the left to the lower end of the trunk on the right. A pale limb outline extends above the line on the right.",
+      credit:"Wolfgang Moroder",source:"https://commons.wikimedia.org/wiki/File:CRL_Crown_rump_length_12_weeks_ecografia_Dr._Wolfgang_Moroder.jpg",
+      licenceName:"CC BY-SA 3.0",licence:"https://creativecommons.org/licenses/by-sa/3.0/",adaptation:"Cropped and converted to WebP"},
+    markPoints:["The line ends at the rump, short of the feet. It measures crown–rump length.", "One scan shows size on one date. Growth rate needs a change in size over a known time."],
+    markNotes:[{accept:["the dotted line runs from the head to the bottom of the trunk, excluding the legs"],notEnough:["it is an ultrasound"]},{accept:["compare size at this visit with a measurement at another known date"],notEnough:["the foetus looks normal"]}],
+    model:"The line runs from the top of the head to the rump. It excludes the legs. That length can help date the pregnancy, but a single measurement cannot show how rapidly this foetus has grown. That needs measurements at different times.",
+    explain:"Use the ends of the line to identify the measurement. Use the number of visits to judge what it can show.",
+    misconception:"Size at one visit and change in size between visits answer different questions.",hintCue:"Where does the line end? How many dates does the image show?" });
   S("a2-dating", "2.3", "warmup", "recognise", "f175/a2#screening", "C:L R:M A:L S:L",
     "What is the main purpose of the first ultrasound scan at around 12 weeks?",
     [["To date the pregnancy from the size of the foetus", ""],
@@ -1046,7 +1081,7 @@
   // Routes and meeting
   C("g-sperm-path", "1.2", "warmup", RO, "Which tube carries sperm away from the epididymis?",
     "Vas deferens",
-    [["Oviduct", "The oviduct is in the female reproductive system."], ["Ureter", "A ureter carries urine from a kidney."], ["Fallopian tube", "This is another name for the oviduct."]],
+    [["Oviduct", "The oviduct is in the female reproductive system."], ["Ureter", "A ureter carries urine from a kidney."], ["Urethra", "Semen enters the urethra later in its route."]],
     "Sperm travel from the epididymis along the vas deferens.", "Think about the male route.");
   C("g-exit", "1.2", "core", RO, "Through which tube does semen leave the body?",
     "Urethra",
@@ -1068,6 +1103,12 @@
     "The two gametes cannot meet",
     [["The oocyte has no chromosomes", "The oocyte carries chromosomes."], ["Sperm cannot enter any oviduct", "They are in the right oviduct."], ["The uterus lining has been shed", "The location of the gametes is the important information here; the option does not address where they are."]],
     "Gametes in different oviducts cannot fuse.", "What has to happen before they can fuse?");
+  X("g-sperm-route", "1.2", "apply", "produce", RO, "C:M R:L A:L S:L", {
+    type: "written", stem: "Sperm mature normally, but both sperm ducts are completely blocked. Explain how semen can still leave the body without carrying these sperm.",
+    markPoints: ["The blockages prevent sperm from reaching the urethra from either epididymis.", "Fluid from the accessory glands can still enter the urethra and leave the body."],
+    markNotes: [{accept:["Sperm cannot pass along either vas deferens."],notEnough:["Sperm production stops."]},{accept:["Secretions from the prostate or seminal vesicles can still be ejaculated."],notEnough:["The sperm are trapped in the urethra."]}],
+    model: "Sperm cannot travel along the blocked ducts to the urethra. The glands still release fluid, which can leave through the urethra.",
+    explain: "Trace the sperm and the glandular fluid separately. They reach the urethra by different routes.", misconception: "Semen contains glandular fluid and can be released even when it contains no sperm.", hintCue: "Which part of semen comes from glands?" });
   X("g-written", "1.2", "apply", "produce", ME, "C:M R:M A:M S:M", {
     type: "written", stem: "Both oviducts of a woman are blocked. Explain why fertilisation cannot happen naturally.",
     markPoints: ["Sperm cannot travel along the oviduct to the oocyte.", "The sperm and oocyte cannot meet, so they cannot fuse."],
@@ -1089,7 +1130,7 @@
     "The follicle stays in the ovary and forms the corpus luteum.", "It stays in the ovary.");
   C("h-oestrogen", "1.1", "core", CY, "Which hormone from the growing follicle helps rebuild the uterine lining?",
     "Oestrogen",
-    [["LH", "LH triggers ovulation."], ["FSH", "FSH supports follicle growth."], ["Progesterone from the testes", "Progesterone is a steroid hormone; this option does not identify a hormone from the growing follicle."]],
+    [["LH", "LH triggers ovulation."], ["FSH", "FSH supports follicle growth."], ["Progesterone", "After ovulation, progesterone from the corpus luteum helps maintain the lining. Oestrogen from the growing follicle helps rebuild it earlier in the cycle."]],
     "Oestrogen helps rebuild the lining after menstruation.", "The follicle releases it before ovulation.");
   C("h-day-one", "1.1", "warmup", CY, "What is day 1 of the menstrual cycle?",
     "The first day of bleeding",

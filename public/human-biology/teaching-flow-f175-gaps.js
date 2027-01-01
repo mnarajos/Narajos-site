@@ -10,7 +10,7 @@
   const fig = (file, height, alt, caption) => ({ src: "/human-biology/" + file + ".svg", width: 280, height, compact: true, alt, caption });
   const FIGS = {
     fusion: [fig("f175-fertilisation-steps", 396, "Four steps: the acrosome reaction, fusion of the sperm and oocyte membranes, the cortical reaction that blocks additional sperm, and a zygote usually containing 46 chromosomes.", "The cortical reaction stops a second sperm entering.")],
-    screening: [fig("f175-antenatal-tests", 390, "A timeline of weeks 8 to 24. Dating scan and nuchal test with blood test are screening at 11 to 14 weeks; CVS at 11 to 14 weeks and amniocentesis from 15 weeks are diagnostic.", "Screening gives a chance; diagnostic tests take cells and give a definite answer.")],
+    screening: [fig("f175-antenatal-tests", 390, "A timeline of weeks 8 to 24. Dating scan and nuchal test with blood test are screening at 11 to 14 weeks; CVS at 11 to 14 weeks and amniocentesis from 15 weeks are diagnostic.", "Screening estimates the chance of a condition. Diagnostic tests on the sample can confirm or rule out the condition being tested for.")],
     contraception: [fig("f175-contraception", 392, "Barrier methods stop sperm reaching the oocyte; the combined pill stops ovulation; a copper IUD impairs sperm function; emergency pills delay ovulation; sterilisation blocks the route.", "Each method blocks a different step. Only condoms also reduce STI spread.")],
     causes: [fig("f175-fertility-steps", 330, "Four steps where fertility can fail: sperm production, ovulation, gametes meeting and implantation, each with examples.", "Each box is a separate thing that can go wrong. Fertility tests look for which one applies.")],
     compare: [fig("f175-iui-ivf-icsi", 344, "IUI: sperm placed in the uterus; gametes may meet in an oviduct. IVF: oocytes mixed with sperm in a dish; a suitable embryo may be transferred to the uterus. ICSI: one sperm injected per oocyte.", "The methods differ in where and how sperm and oocyte are brought together.")]
@@ -81,8 +81,9 @@
   // ------------------------------------------------------------ a2 pregnancy and antenatal care
   add("f175/a2", mc => [
     input("screening", "Antenatal screening and diagnosis", [
-      "An early ultrasound scan, around 11 to 14 weeks, dates the pregnancy from the size of the foetus, and later scans check growth and anatomy. The nuchal translucency is a fluid space at the back of the foetal neck; it is combined with a blood test to estimate the chance of some chromosomal conditions. This is screening: it gives a chance, not a diagnosis.",
-      "Diagnostic tests take cells from the pregnancy. Chorionic villus sampling (CVS) takes cells from the placenta, usually at 11 to 14 weeks. Amniocentesis takes amniotic fluid, usually from 15 weeks. They give a definite answer but carry a small risk of miscarriage, so they are offered, not routine."
+      "An early ultrasound scan, around 11 to 14 weeks, estimates how far a pregnancy has progressed. On the dating scan, follow the dotted line from the top of the head to the rump. It leaves out the legs. This is one size measurement. To assess growth over time, compare measurements from different visits.",
+      "The nuchal translucency is a fluid space at the back of the foetal neck; it is combined with a blood test to estimate the chance of some chromosomal conditions. This is screening: it gives a chance, not a diagnosis.",
+      "Diagnostic tests take cells from the pregnancy. Chorionic villus sampling (CVS) takes cells from the placenta, usually at 11 to 14 weeks. Amniocentesis takes amniotic fluid, usually from 15 weeks. The samples can be tested for specific conditions. Both procedures carry a small risk of miscarriage. Patients can choose whether to have them."
     ]),
     ask("x-nuchal", mc("x-nuchal", "Interpret", "A nuchal translucency result shows a higher chance of a chromosomal condition. Which statement is correct?", 3,
       "It is a screening result; a diagnostic test can be offered.",
