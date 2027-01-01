@@ -238,9 +238,16 @@ w("f170-type2-lifestyle","3.1.2.effects","apply","A man of 52 has type 2 diabete
  "Two of these three changes are enough. Give a reason for each one.","These changes lower the risk. They do not cure the diabetes.","Use the details in the question. What does he do now that he could change?",{needPoints:2}),
 
 /* ---------- 3.1.2 Water balance ---------- */
+w("f170-adh-recovery","3.1.2.water","apply","After a runner drinks water, their plasma concentration falls back to its usual level. Their blood pressure stays the same. Explain how the change in plasma concentration affects ADH release and water reabsorption.",
+ [["The stimulus for ADH release becomes weaker as plasma concentration falls.",["osmoreceptors detect that the plasma is less concentrated than before"],["blood pressure has fallen"]],
+  ["Less ADH is released than when the plasma was concentrated.",["ADH release returns towards its usual level"],["all ADH release stops"]],
+  ["The collecting ducts become less permeable to water, so less water is reabsorbed.",["less water returns from the collecting ducts to the blood because their water permeability falls"],["the kidneys stop filtering"]]],
+ "As the plasma returns to its usual concentration, the stimulus for ADH release weakens. Less ADH is released. The collecting ducts become less permeable to water, so less water returns to the blood.",
+ "Compare recovery with the earlier, more concentrated state. The unchanged blood pressure does not tell you whether plasma concentration has changed.",
+ "ADH release can fall without stopping altogether.","Which change do the osmoreceptors detect?"),
 sort("f170-water-tests","3.1.2.water","core","Sort each statement: is it about blood pressure or about how concentrated the plasma is?",["Blood pressure","Concentration of the plasma"],
- [["It is measured with a cuff on the arm",0],["The unit is mmHg",0],["It can stay normal after a person sweats a lot",0],["It needs a sample of blood",1],["It shows if there is too little water for the solutes",1]],
- "Blood pressure: a cuff on the arm, mmHg, it can stay normal after sweating. Concentration of the plasma: a sample of blood, it shows if there is too little water for the solutes.",
+ [["It is measured with a cuff on the arm",0],["The unit is mmHg",0],["It measures the force per unit area on artery walls",0],["It needs a sample of blood",1],["It shows if there is too little water for the solutes",1]],
+ "Blood pressure: force per unit area on artery walls, measured with a cuff in mmHg. Concentration of the plasma: a sample of blood, it shows if there is too little water for the solutes.",
  "The heart and the blood vessels can keep the pressure normal for some time after a person loses water.","A normal blood pressure does not prove that the body has enough water.","Which test needs a needle?"),
 s("f170-urine-runner","3.1.2.water","core","A runner sweats for two hours and drinks nothing. What will her urine be like?","A small volume of concentrated urine",
  [["A large volume of dilute urine","This happens when a person drinks a lot of water."],["A large volume of concentrated urine","More ADH is released, so less water leaves in the urine."],["A small volume of dilute urine","The kidneys return more water to the blood, so the urine is concentrated."]],
