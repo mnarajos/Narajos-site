@@ -280,6 +280,7 @@ svg.inl{width:20px;height:20px;display:inline!important;max-width:none!important
 .sline{flex:0 0 1rem;height:2px;background:var(--line)}.sline.done{background:var(--acc)}
 .spd{margin-left:auto;display:inline-flex;align-items:center;gap:.25rem;border:1.6px solid var(--acc);color:var(--acc);border-radius:999px;padding:.4rem .7rem;font:700 .95rem system-ui,sans-serif;background:var(--card);cursor:pointer}
 .spd.icon{margin-left:.3rem;padding:.4rem .5rem}
+@media (max-width:480px){.stepper{flex-wrap:wrap}}
 .cap1{margin:.3rem 0 0;font-size:1.02rem;min-height:1.5em}
 .ptabs .chip svg.inl{width:20px!important;height:20px!important;vertical-align:-4px;margin-right:.3rem}
 .ptabs .chip.pulse{animation:tabpulse 1.2s ease-in-out infinite;border-color:var(--amb)}
@@ -513,7 +514,7 @@ function stepperHTML(){const b=bath(),sc=SCEN[cr.scen];let h=`<div class="steppe
  STEPS.forEach((st,i)=>{const done=b.step>i||(i===3&&b.step===4),cur=b.step===i&&!b.anim,skip=i===1&&sc.noeq;
   h+=(i?`<span class="sline${b.step>i-1+1?" done":""}"></span>`:"")+`<button type="button" class="stp${done?" done":""}${cur&&i<3?" cur":""}${cur&&i===3?" watch":""}${skip?" skip":""}" data-step="${i}" title="${st[1]}" aria-label="${st[1]}${done?" (done)":""}"${cur&&i<3?"":' tabindex="-1"'}>${I(st[0])}</button>`;});
  h+=`<button type="button" class="spd" id="spd" aria-label="Speed: times ${cr.speed}. Change speed">${I("ff",18)}×${cr.speed}</button>`;
- h+=`<button type="button" class="spd icon" id="cnew" aria-label="Start again" title="Start again">${I("reset",18)}</button></div>`;
+ h+=`<button type="button" class="spd" id="cnew">Reset</button></div>`;
  return h+`<p class="cap1" id="cap1" aria-live="polite">${capText()}</p>`;}
 function capText(){const b=bath(),sc=SCEN[cr.scen];
  if(cr.film){return cr.film.pick==null?"Tap the frame you will count as “X visible”.":`Your cut-off: the X as it looks at ${cr.film.pick} s. Use it for every tube.`;}
@@ -642,7 +643,7 @@ function closeSVG(){const T=CL.T;let s=`<svg id="close" viewBox="0 0 520 380" ro
  const big=CL.ch.reduce((a,c)=>a+(c.cl!=null||c.b.length>=4?c.b.length:0),0),tot=CL.ch.reduce((a,c)=>a+c.b.length,0),S=big/Math.max(1,tot);
  s+=`<g transform="translate(482,282)"><rect x="-26" y="-20" width="52" height="116" rx="8" class="cview"/><clipPath id="cmini"><path d="M-12 -10 V68 a12 12 0 0 0 24 0 V-10 Z"/></clipPath><g clip-path="url(#cmini)"><rect x="-12" y="-10" width="24" height="92" class="water"/><path class="xmark" style="stroke-width:2.6" d="M-6 30 l12 12 M6 30 l-12 12" filter="url(#fmini)"/><rect x="-12" y="0" width="24" height="92" fill="${MILK}" opacity="${opOf(S).toFixed(2)}"/></g><filter id="fmini"><feGaussianBlur stdDeviation="${(blurOf(S)*.5).toFixed(2)}"/></filter><path class="glassl" d="M-12 -10 V68 a12 12 0 0 0 24 0 V-10"/><text class="lab-s" x="0" y="92" text-anchor="middle">tube now</text></g>`;
  return s+`</svg>`;}
-function closeCtl(){return`<div class="cctl"><span class="thermo" aria-hidden="true"><svg class="inl" viewBox="0 0 24 24" width="24" height="24"><path d="M10 4 a2 2 0 0 1 4 0 v10 a4 4 0 1 1 -4 0 z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="17" r="2" fill="var(--bad)"/></svg></span><input type="range" id="ctemp" min="10" max="70" step="1" value="${CL.T}" aria-label="Temperature"><b id="ctv">${CL.T} °C</b><button type="button" class="spd icon" id="cplay" aria-label="${CL.run?"Pause":"Play"}">${CL.run?'<svg class="inl" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5 h3 v14 h-3 z M14 5 h3 v14 h-3 z" fill="currentColor"/></svg>':I("ff",18)}</button><button type="button" class="spd icon" id="creset" aria-label="Start again with fresh molecules" title="Start again">${I("reset",18)}</button></div>`;}
+function closeCtl(){return`<div class="cctl"><span class="thermo" aria-hidden="true"><svg class="inl" viewBox="0 0 24 24" width="24" height="24"><path d="M10 4 a2 2 0 0 1 4 0 v10 a4 4 0 1 1 -4 0 z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="17" r="2" fill="var(--bad)"/></svg></span><input type="range" id="ctemp" min="10" max="70" step="1" value="${CL.T}" aria-label="Temperature"><b id="ctv">${CL.T} °C</b><button type="button" class="spd icon" id="cplay" aria-label="${CL.run?"Pause":"Play"}">${CL.run?'<svg class="inl" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5 h3 v14 h-3 z M14 5 h3 v14 h-3 z" fill="currentColor"/></svg>':I("ff",18)}</button><button type="button" class="spd" id="creset">Reset</button></div>`;}
 let clLast=0;function clDraw(force){const n=performance.now();if(!force&&n-clLast<33)return;clLast=n;const el=$("#closewrap");if(el)el.innerHTML=closeSVG();}
 function clInit(){$("#p-close").innerHTML=`<div class="fig app"><div id="closewrap"></div>${closeCtl()}</div>`;clDraw(true);}
 $("#p-close").addEventListener("input",e=>{if(e.target.id==="ctemp"){CL.T=+e.target.value;$("#ctv").textContent=CL.T+" °C";}});
@@ -752,7 +753,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
-   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div>${afterRow(t)}</div>`;}
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try again</button></div>${afterRow(t)}</div>`;}
   return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;

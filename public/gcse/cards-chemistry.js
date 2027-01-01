@@ -7,7 +7,7 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What is the relative charge of an electron?","−1",["-1","negative 1","minus 1","minus one","negative one"]],
  ["What does the atomic number tell you?","Number of protons in the nucleus"],
  ["What does the mass number tell you?","Total number of protons and neutrons"],
- ["Define isotope","Atoms of the same element with different numbers of neutrons",[]],
+ ["Define isotope","Atoms of the same element with the same number of protons but different numbers of neutrons",[]],
  ["How are electrons arranged in an atom?","In energy levels or shells around the nucleus"],
  ["Why do elements in the same group have similar chemical properties?","They have the same number of outer-shell electrons"],
  ["Which group of the periodic table contains the noble gases?","Group 0",["group 8","group 18","0","18","group zero","group eighteen"]],
@@ -178,7 +178,7 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ],
  c8:[
  ["What is a pure substance in chemistry?","A single element or compound not mixed with another substance",[]],
- ["What is a formulation?","A mixture made with components in carefully measured proportions",[]],
+ ["What is a formulation?","A mixture that has been designed as a useful product",[]],
  ["What is chromatography used for?","Separating dissolved substances in a mixture"],
  ["In paper chromatography, what is the stationary phase?","The paper",["filter paper","chromatography paper"]],
  ["How do you calculate Rf?","Distance travelled by substance ÷ distance travelled by solvent front"],

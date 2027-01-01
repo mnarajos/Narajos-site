@@ -112,7 +112,7 @@ try {
   await bars.getByRole('radio',{name:/At least one cylinder gained mass/}).check();
   await bars.getByRole('button',{name:'Check',exact:true}).press('Enter');
   assert.match(await bars.locator('.fb.bad').innerText(),/does not show the highest or lowest measured value/);
-  await bars.getByRole('button',{name:'Try this one again',exact:true}).press('Enter');
+  await bars.getByRole('button',{name:'Try again',exact:true}).press('Enter');
   await bars.getByRole('radio',{name:/The mean changes sign/}).check();
   await bars.getByRole('button',{name:'Check',exact:true}).press('Enter');
   assert((await bars.locator('.fb.good').innerText()).includes('+0.7% at 0.2 and −0.9% at 0.3'));
