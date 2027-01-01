@@ -58,7 +58,6 @@ main :focus-visible{outline:3px solid #dc772c;outline-offset:2px}
 <main id="main">
 
 <header class="bo-top">
-  <p class="spec">Ecology · Key Stage 3 · AQA GCSE Biology 4.7.1 · AQA A-level Biology 3.7.4</p>
   <h1>Barn owls of Hugglescote</h1>
   <p class="lead" id="lead">Level 1: what decides how many barn owls the land can support?</p>
   <p id="save-warning" class="note" role="status" hidden>Progress could not be saved on this device. Your work may be lost when you leave or refresh.</p>
@@ -122,35 +121,71 @@ details summary{cursor:pointer;color:var(--accent);font-weight:700}
 .scene svg{border-radius:10px}
 .scene{position:relative}
 .scene svg.wx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.wx .fall{animation:bo-fall 1.1s linear infinite}
-@keyframes bo-fall{to{transform:translateY(24px)}}
-/* movement in the scene: grass, voles, stars, clouds and a hunting owl. It stops for reduced motion and for the Pause movement button. */
-.scene .sway{transform-box:fill-box;transform-origin:50% 100%;animation:bo-sway 5.2s ease-in-out infinite alternate}
-.scene .scurry{animation:bo-scurry 3.4s ease-in-out infinite alternate}
-.scene .tw{animation:bo-tw 3.2s ease-in-out infinite alternate}
-.scene .drift{animation:bo-drift 34s ease-in-out infinite alternate}
-.scene .fly{animation:bo-hunt 17s ease-in-out infinite}
-.scene .flap{transform-box:fill-box;transform-origin:50% 50%;animation:bo-flap .85s ease-in-out infinite alternate}
-.scene .d1{animation-delay:-.7s}.scene .d2{animation-delay:-1.5s}.scene .d3{animation-delay:-2.3s}.scene .d4{animation-delay:-3.1s}
-@keyframes bo-sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.7deg)}}
-@keyframes bo-scurry{0%,35%{transform:translateX(0)}65%,100%{transform:translateX(8px)}}
-@keyframes bo-tw{from{opacity:.25}to{opacity:1}}
-@keyframes bo-drift{from{transform:translateX(-8px)}to{transform:translateX(14px)}}
-@keyframes bo-flap{from{transform:scaleY(1)}to{transform:scaleY(.74)}}
-@keyframes bo-hunt{0%{transform:translate(-50px,118px)}28%{transform:translate(140px,130px)}44%{transform:translate(214px,124px)}50%{transform:translate(226px,188px)}56%{transform:translate(236px,150px)}100%{transform:translate(420px,92px)}}
-.still .scene *{animation-play-state:paused!important}
-.points{margin:10px 0 4px;font-size:1.05rem}
-.seg button[aria-disabled="true"]{opacity:.55}
 .who{margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:.95rem}
-.res{margin:6px 0;padding-left:20px}.aw-h{font-size:1rem;margin:12px 0 4px}
-.awards{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.awards li{padding:8px 10px;border:1px solid var(--line);border-radius:.55rem}
-.awards li.got{border-color:var(--good);background:color-mix(in srgb,var(--good) 10%,var(--surface))}
-.motionrow{margin:6px 0 0}.motionrow .btn{min-height:44px;font-size:.9rem}
-@media (prefers-reduced-motion:reduce){.motionrow{display:none}.scene .sway,.scene .scurry,.scene .tw,.scene .drift,.scene .flap{animation:none}.scene .fly{display:none}}
+/* Play: one card. The goal and the verdict, the picture, the choices next to the picture, then the record of the ten years. Run is always in view. */
+.sym{width:1.25em;height:1.25em;vertical-align:-.25em;flex:none}.sym.wide{width:1.875em}
+.ptop,.pside,.pbottom{display:flex;flex-direction:column;gap:10px;min-width:0}.pbottom:empty{display:none}
+#pstage{scroll-margin-top:8px}#pscene{scroll-margin-top:52px}
+.pgrid{display:flex;flex-direction:column;gap:14px}
+@media (min-width:760px){.pgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"top side" "bottom side";gap:14px 20px;align-items:start}.ptop{grid-area:top}.pside{grid-area:side}.pbottom{grid-area:bottom}
+  body.play-wide main{max-width:980px}body.play-wide .levels{max-width:420px}body.play-wide main>details,body.play-wide main>.note{max-width:660px}}
+.goalrow,.vline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.slots{display:inline-flex;gap:2px;align-items:center}.slots svg{width:28px;height:28px}
+.verdict{border:2px solid var(--line);border-radius:.55rem;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.verdict.yes{border-color:var(--good)}.verdict.no{border-color:var(--warn)}
+.vline{font-size:1.1rem}.verdict.yes .vline>.sym{color:var(--good)}.verdict.no .vline>.sym{color:var(--warn)}
+.pcap{font-weight:700}
+.events{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.875rem}.events span{display:inline-flex;align-items:center;gap:4px}.events:empty,#pchart:empty{display:none}
+.events .sym{width:1.5em;height:1.5em}.events .sym.wide{width:2.25em}.events .gain .sym{color:var(--good)}.events .loss .sym{color:var(--warn)}
+/* Nothing on this page is blurred (owner, 31 December 2026). The graph is drawn in step with the years and holds numbers the student needs,
+   so it stays sharp, and on a narrow screen it moves up under the picture while the years run: the choices are not part of that moment. */
+.stepping .pside,.playing .pside{order:1}
+.stepping .pcap{min-height:3.3rem}.stepping .events{min-height:6.2rem;align-content:flex-start} /* room for the longest year: two lines of words and every kind of event (four rows on a phone). Each stepped year keeps its place, so the graph below does not jump */
+@media (min-width:600px) and (max-width:759px),(min-width:840px){.stepping .events{min-height:4.6rem}} /* three rows are enough where the picture is wide; just above 760px it shares the width with the choices */
+@media (max-width:389px){.stepping .events{min-height:7.8rem}}
+@media (max-width:359px){.stepping .pcap{min-height:5rem}.stepping .events{min-height:9.2rem}}
+.ph3{font-size:1rem}
+.ybadge{position:absolute;left:8px;top:8px;margin:0;padding:1px 10px;border-radius:999px;background:#17232A;color:#fff;font-weight:700}
+.verdict .held,.verdict .awrow,.verdict .row,.verdict .tiles{margin-top:6px}
+/* the graph of the ten years: an owl face for each pair with the number under it, a line for the goal, one to three voles for the vole year, a symbol for a wet or hard winter */
+.ytab{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.875rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.ytab th,.ytab td{border:0;padding:3px 0;vertical-align:bottom;text-align:center}
+.ytab thead{display:table-footer-group}.ytab th{background:none;font-weight:400}.ytab th[scope="row"]{width:3.6rem;text-align:left;font-weight:700;position:relative}.ytab .now{background-color:var(--soft)}
+.ytab .prow th,.ytab .prow td{padding:0}
+.ytab .prow th{vertical-align:bottom;line-height:22px}.ytab .gl{position:absolute;left:0;bottom:67.5px;font-weight:700;color:var(--good);white-space:nowrap;line-height:1.2}
+/* Both lines are borders, one piece for each column: a border is the same thickness in every column on every screen, which a line painted as a background was not. */
+.ytab .stk{position:relative;z-index:0;display:flex;flex-direction:column-reverse;align-items:center;gap:1px;height:calc(var(--pm) * 17px + 5px);box-sizing:border-box;border-bottom:2px solid var(--ink)} /* the base line */
+.ytab .stk::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:51px;border-top:2px solid var(--good)} /* the goal line, three faces above the base line and behind a fourth */
+.ytab .stk svg{width:18px;height:16px;flex:none}.ytab .prow b{display:block;height:22px;line-height:22px}
+.ytab .vst{display:flex;flex-direction:column-reverse;align-items:center;gap:1px;color:var(--muted)}.ytab .vm{width:16px;height:9px;display:block}
+.ytab .vrow td{height:38px;padding:5px 0 3px;vertical-align:bottom}.ytab .vrow th{vertical-align:bottom}.ytab .wrow td{height:24px;vertical-align:middle}.ytab .wrow th{vertical-align:middle}.ytab .sym{width:15px;height:15px;vertical-align:middle}
+.ytab .yrow th.now{font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.875rem;color:var(--muted)}.key span{display:inline-flex;align-items:center;gap:4px}.key svg{width:16px;height:16px;flex:none}
+.held{display:flex;gap:8px;align-items:flex-start}
+.awrow{display:flex;flex-wrap:wrap;gap:6px}
+.awchip{min-height:44px;padding:0 12px;border:1px dashed var(--line);border-radius:999px;background:var(--surface);color:inherit;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.awchip.got{border:2px solid var(--good)}.awchip[aria-expanded="true"]{background:var(--soft)}.awchip .pill{margin-left:0}
+.awinfo:empty{display:none}.awinfo{display:flex;flex-direction:column;gap:6px}
+.fold summary{padding:10px 0}.fold[open]{display:flex;flex-direction:column;gap:6px}
+.album ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.album li{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px dashed var(--line);border-radius:.55rem}.album li.got{border:1px solid var(--good)}
+.points{font-size:1.05rem}.pips{letter-spacing:2px}
+.pmsg{color:var(--warn);font-weight:700}.pmsg:empty{display:none}
+.pc{display:flex;flex-direction:column;gap:4px}.pc .lab{display:flex;align-items:center;gap:6px;margin:0}
+.pc .seg{flex-wrap:nowrap}.pc .seg button{flex:1;min-width:0;min-height:48px;padding:4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15}
+.pc .seg .pips{font-size:.875rem;letter-spacing:1px}
+.seg button[aria-disabled="true"]{color:var(--muted);border-style:dashed}
+html.has-runbar{scroll-padding-bottom:84px} /* so that the bar never covers the control that has focus */
+.runbar{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;margin-bottom:-8px;background:var(--surface);border-top:1px solid var(--line)}.runbar .btn{flex:1 1 auto;padding:0 10px;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+@media (max-width:359px){.verdict{padding:8px 6px}.tiles{gap:3px}} /* keeps each tile at least 44px wide on the narrowest phones */
+.tiles button{min-height:44px;padding:0;border:1px solid var(--line);border-radius:.55rem;background:var(--surface);color:inherit;display:flex;align-items:center;justify-content:center;gap:2px;font-weight:700;cursor:pointer}
+.tiles button.met{border-color:var(--good)}.tiles button.none{border-style:dashed;border-color:var(--warn)}
+.tiles button[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:1px}.tiles svg{width:22px;height:22px;flex:none}
+@media (prefers-reduced-motion:no-preference){.tiles.fresh button{animation:bo-pop .22s ease-out both;animation-delay:calc(var(--i) * 70ms)}}
+@keyframes bo-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 #mapbox svg{border-radius:.55rem;margin:8px 0}
 .help{padding:10px 12px;border-radius:.55rem;border:1px dashed var(--line)}
-.levels button{text-align:left}
+.levels{flex-wrap:nowrap}.levels button{flex:1;min-width:0;padding:0 6px}
 .runs{margin:0;padding-left:20px;font-variant-numeric:tabular-nums}
 </style>
 <section class="card" id="result" aria-labelledby="result-h" hidden>
@@ -182,12 +217,20 @@ details summary{cursor:pointer;color:var(--accent);font-weight:700}
     <li>The map shows real places in roughly their real positions. The fields, woods and strips of rough grass are drawn to illustrate the idea. The fast road is made up.</li>
     <li>One food supply stands for all the small mammals that barn owls eat: field voles, shrews and mice.</li>
     <li>In Level 1 every run uses the same ten years of voles and weather, and you see the average of 300 runs. This leaves out chance.</li>
-    <li>Play: the points are a game device, not real costs, and the awards are for fun. Each attempt shows the same 20 possible futures, so a better result comes from a better choice, not from luck.</li>
-    <li>The scene is an illustration. The grass, voles, stars and hunting owl move to make it feel alive; the movement carries no data. “Pause movement” stops it.</li>
+    <li>Play: the points are a game device, not real costs, and the awards are for fun. An award counts only when the round's goal is met. Rounds 1 and 2 show one typical ten years: of 100 runs with different luck, the one nearest the middle. Round 3 shows 20 runs. The runs are the same on every attempt, so a better result comes from a better choice, not from luck. Pairs are counted at the end of each year.</li>
+    <li>The scene is an illustration and is not to scale: the owl, the voles and the nest boxes are drawn large so that they can be seen. Nothing in it moves by itself. It changes when you make a choice, and year by year when you run the ten years.</li>
     <li>In Level 2, step 1, each run plays as a short time-lapse. The pictures show the model's numbers for each year: more or fewer voles, the nest sites in use, and wet or hard winters. They are not a film of real events.</li>
     <li>Level 2 switches chance on. Each run has its own years of many and few voles, its own winters and its own luck in which owls live or die. The runs come in the same order for everyone, so that the questions match what you see. About one young owl a year arrives from outside the map. That number is an estimate.</li>
     <li>Survival and breeding are based on figures from the British Trust for Ornithology, the Barn Owl Trust and the Mammal Society. Some values are estimates: how much food owls find away from rough grass, how the danger falls with distance from a road, and how much screening helps.</li>
     <li>Barn owls are protected by law. It is an offence to disturb them at the nest.</li>
+  </ul>
+</details>
+<details class="limits"><summary>For teachers</summary>
+  <p>Ecology: Key Stage 3; AQA GCSE Biology 4.7.1; AQA A-level Biology 3.7.4.</p>
+  <ul>
+    <li>Play has no questions. It lets students meet the ideas by trying: food, places to nest, a road, and luck.</li>
+    <li>Level 1 teaches and tests what limits a population: carrying capacity, limiting factors, interdependence, biotic and abiotic factors, and human impact.</li>
+    <li>Level 2 teaches and tests chance: repeats, mean and range, probability, and why small or cut-off populations are at risk.</li>
   </ul>
 </details>
 <div class="again" id="again"><button type="button" class="btn ghost" id="restart">Start this level again</button></div>
@@ -224,7 +267,7 @@ function roadRisk(site, sc){ if(!sc.road) return 0; return ROAD_RISK[Math.floor(
 function runOnce(sc, seed){
   const rng = rngFrom(seed), adults = new Map();
   sc.sites.forEach(s => adults.set(s, 0)); BARNS.forEach(s => adults.set(s, 2));
-  const out = {pairs:[], chicks:[], road:[], young:[], occ:new Map(sc.sites.map(s => [s, 0]))};
+  const out = {pairs:[], chicks:[], road:[], young:[], died:[], left:[], arrived:[], noPlace:[], owls:[], occ:new Map(sc.sites.map(s => [s, 0]))};
   for (let y = 0; y < 10; y++) {
     const env = sc.env || ENV, voles = env[y].v, wf = WINTER[env[y].w];
     const food = (s, n, u) => { const w = n / 2; let share = 0;
@@ -241,15 +284,15 @@ function runOnce(sc, seed){
         let k = 0; for (let i = 0; i < 6; i++) if (rng() < mean / 6) k++; fledged.set(s, k); } }
     let chicks = 0; for (const k of fledged.values()) chicks += k;
     // winter: survival depends on food and weather; the road kills mostly young owls
-    let rd = 0, ry = 0;
+    let rd = 0, ry = 0, wd = 0, yd = 0, gone = 0, np = 0; // killed on the road (all, and young); adults and young that died over winter; young that moved away; owls that found no place
     for (const [s, n] of adults) { if (!n) continue; const f = Math.min(F.get(s), 1.5);
       const sv = clamp(0.48 + 0.27 * f, 0, 0.85) * wf, rr = 0.3 * roadRisk(s, sc); let alive = 0;
-      for (let i = 0; i < n; i++) { if (rng() < rr) rd++; else if (rng() < sv) alive++; } adults.set(s, alive); }
+      for (let i = 0; i < n; i++) { if (rng() < rr) rd++; else if (rng() < sv) alive++; else wd++; } adults.set(s, alive); }
     let floaters = 0;
     for (const [s, k] of fledged) { const f = Math.min(F.get(s), 1.5);
       const sv = clamp(0.20 + 0.22 * f, 0, 0.55) * wf, rr = roadRisk(s, sc);
-      for (let i = 0; i < k; i++) { if (rng() < rr) { rd++; ry++; } else if (rng() < sv) { if (rng() < 0.5) floaters++; } } }
-    floaters += poisson(rng, sc.imm === undefined ? 0.8 : sc.imm);                               // GUESS: arrivals from neighbouring parishes
+      for (let i = 0; i < k; i++) { if (rng() < rr) { rd++; ry++; } else if (rng() < sv) { if (rng() < 0.5) floaters++; else gone++; } else yd++; } }
+    const arr = poisson(rng, sc.imm === undefined ? 0.8 : sc.imm); floaters += arr;                               // GUESS: arrivals from neighbouring parishes
     // two widowed owls pair up
     const singles = [...adults].filter(e => e[1] === 1).map(e => e[0]).sort((a, b) => (F.get(a) || 0) - (F.get(b) || 0));
     while (singles.length >= 2) { const lose = singles.shift(), keep = singles.pop(); adults.set(keep, 2); adults.set(lose, 0); }
@@ -258,9 +301,9 @@ function runOnce(sc, seed){
       for (const [s, n] of adults) { if (n >= 2) continue; const u2 = Float64Array.from(u);
         for (const c of RANGE[s]) u2[c] += 0.5; let f = food(s, n + 1, u2); if (n === 1) f += 0.2;
         if (f > bestF) { best = s; bestF = f; } }
-      if (best >= 0) adults.set(best, adults.get(best) + 1); }
-    let pairs = 0; for (const [s, n] of adults) if (n === 2) { pairs++; if (y >= 6) out.occ.set(s, out.occ.get(s) + 1); }
-    out.pairs.push(pairs); out.chicks.push(chicks); out.road.push(rd); out.young.push(ry);
+      if (best >= 0) adults.set(best, adults.get(best) + 1); else np++; }
+    let pairs = 0, owls = 0; for (const [s, n] of adults) { owls += n; if (n === 2) { pairs++; if (y >= 6) out.occ.set(s, out.occ.get(s) + 1); } }
+    out.pairs.push(pairs); out.chicks.push(chicks); out.road.push(rd); out.young.push(ry); out.died.push(wd + yd); out.left.push(gone); out.arrived.push(arr); out.noPlace.push(np); out.owls.push(owls);
   }
   return out;
 }
@@ -289,7 +332,7 @@ function diagnose(o, base){ // what would help most? try more food, more nest si
 function chanceEnv(seed){ const r = rngFrom(seed * 7919 + 17), start = Math.floor(r() * 4), cyc = [1.0, 3.2, 1.0, 0.32];
   return Array.from({length:10}, (_, y) => { const u = r(); return {v: cyc[(start + y) % 4], w: u < 0.74 ? "ordinary" : u < 0.92 ? "wet" : "hard"}; }); }
 function chanceRun(o, seed){ const sc = scenario(o); sc.env = chanceEnv(seed); sc.imm = o.imm === false ? 0 : 0.8;
-  const out = runOnce(sc, seed), p = out.pairs; return {pairs:p, chicks:out.chicks, avg:(p[6] + p[7] + p[8] + p[9]) / 4, last:p[9], road:out.road.reduce((x, y) => x + y, 0)}; }
+  const out = runOnce(sc, seed), p = out.pairs; return {pairs:p, chicks:out.chicks, avg:(p[6] + p[7] + p[8] + p[9]) / 4, last:p[9], road:out.road.reduce((x, y) => x + y, 0), roadYear:out.road, died:out.died, left:out.left, arrived:out.arrived, noPlace:out.noPlace, owls:out.owls, seed}; }
 function chanceSet(o, base, n = 20){ const runs = []; for (let i = 0; i < n; i++) runs.push(chanceRun(o, base + i));
   const a = runs.map((r) => r.avg);
   return {runs, avgs:a, n, mean:a.reduce((x, y) => x + y, 0) / n, min:Math.min(...a), max:Math.max(...a), met:a.filter((v) => v >= 3).length, lost:runs.filter((r) => r.last === 0).length, road:runs.reduce((x, r) => x + r.road, 0) / n}; }
@@ -369,9 +412,9 @@ function sceneSVG(o, pairs, voleYear){
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Side view of the farmland at dusk: ${o.grass} hectares of rough grass, ${2 + o.boxes} nest sites, ${pairs} in use by barn owls${o.road ? ", and a fast road" + (o.screened ? " screened by tall hedges" : "") : ""}">${SCENE_DEFS}`;
   s += `<rect width="${W}" height="${H}" fill="url(#gSky)"/>`;
   const sr = rngFrom(31); // stars and a thin moon in the darker part of the sky, away from the glow
-  for (let i = 0; i < 16; i++) s += `<circle class="tw d${i % 5}" cx="${(6 + sr() * 200).toFixed(0)}" cy="${(5 + sr() * 52).toFixed(0)}" r="${(0.5 + sr() * 0.6).toFixed(1)}" fill="#FFF8E4"/>`;
+  for (let i = 0; i < 16; i++) s += `<circle cx="${(6 + sr() * 200).toFixed(0)}" cy="${(5 + sr() * 52).toFixed(0)}" r="${(0.5 + sr() * 0.6).toFixed(1)}" fill="#FFF8E4"/>`;
   s += `<circle cx="56" cy="30" r="8.5" fill="#FDF4D8" opacity="0.92" mask="url(#mMoon)"/>`;
-  s += `<circle cx="285" cy="112" r="95" fill="url(#gSun)"/><g class="drift"><ellipse cx="120" cy="74" rx="62" ry="4.5" fill="#F8C9A4" opacity="0.38"/><ellipse cx="238" cy="62" rx="48" ry="3.5" fill="#F3B9A0" opacity="0.32"/><ellipse cx="318" cy="84" rx="54" ry="4" fill="#FFE2B4" opacity="0.4"/></g>`;
+  s += `<circle cx="285" cy="112" r="95" fill="url(#gSun)"/><g><ellipse cx="120" cy="74" rx="62" ry="4.5" fill="#F8C9A4" opacity="0.38"/><ellipse cx="238" cy="62" rx="48" ry="3.5" fill="#F3B9A0" opacity="0.32"/><ellipse cx="318" cy="84" rx="54" ry="4" fill="#FFE2B4" opacity="0.4"/></g>`;
   s += `<path d="M0,104 C30,96 50,102 80,98 C110,90 135,102 170,97 C205,91 225,101 262,98 C300,92 330,100 360,96 L360,122 L0,122 Z" fill="#3D4F55" opacity="0.8"/>`;
   for (const [x, w, h] of [[10,9,10],[24,7,8],[62,10,12],[74,7,9],[120,8,10],[188,10,12],[203,7,8],[244,9,11],[300,8,9],[346,10,12]]) s += `<ellipse cx="${x}" cy="${112 - h * 0.5}" rx="${w}" ry="${h}" fill="#2B3C3B"/>`; // hedgerow trees on the skyline
   s += `<rect y="114" width="${W}" height="${H - 114}" fill="url(#gField)"/><rect y="102" width="${W}" height="34" fill="url(#gMist)"/>`;
@@ -403,17 +446,15 @@ function sceneSVG(o, pairs, voleYear){
   }
   // the perched owl in front, when the land holds any
   s += `<rect x="20" y="150" width="17" height="80" rx="3" fill="url(#gPost)"/><ellipse cx="28.5" cy="151" rx="8.5" ry="2.8" fill="#A58566"/>`;
-  if (pairs > 0 && !o.road) s += `<g class="fly"><g class="flap">${owlFlying(0, 0, 0.5)}</g></g>`; // an owl quartering the rough grass, and dropping onto a vole
   if (pairs > 0) s += owlBig(28.5, 113, 0.4);
   // rough grass in front: more hectares, more tussocks and more voles
   const n = {25: 3, 50: 6, 100: 11, 150: 16}[o.grass] || 3, vol = Math.round(({25: 1, 50: 2, 100: 4, 150: 6}[o.grass] || 1) * (voleYear === undefined ? 1 : voleYear));
   const xs = []; for (let i = 0; i < n; i++) xs.push(64 + (i + 0.5) * (286 / n) + (r() * 10 - 5));
   s += `<path d="M48,214 Q70,${200 - n} 120,${198 - n * 0.4} T230,${197 - n * 0.4} T360,${196 - n * 0.4} L360,224 L48,224 Z" fill="url(#gLitter)" opacity="${(0.35 + n * 0.04).toFixed(2)}"/>`;
   const greens = ["#6E9648", "#5C8640", "#86A85A", "#4C7638", "#9DB868"], straw = ["#D3BC78", "#BFA65E", "#E0CB8C"];
-  for (let i = 0; i < vol; i++) { const vx = 86 + (i + 0.5) * (250 / vol) + (r() * 16 - 8); s += `<g class="scurry d${i % 5}">${voleArt(vx, 207, 0.3, i % 2 === 1)}</g>`; }
-  let sw = 0;
+  for (let i = 0; i < vol; i++) { const vx = 86 + (i + 0.5) * (250 / vol) + (r() * 16 - 8); s += voleArt(vx, 207, 0.3, i % 2 === 1); }
   for (const x of xs) { const b = 212 + r() * 4;
-    s += `<g class="sway d${sw++ % 5}">` + tussock(r, x, b, 9, 22, 44, 13, straw, 1.4, 2.4, 0.95) + tussock(r, x, b, 16, 30, 62, 12, greens, 1.4, 2.6);
+    s += `<g>` + tussock(r, x, b, 9, 22, 44, 13, straw, 1.4, 2.4, 0.95) + tussock(r, x, b, 16, 30, 62, 12, greens, 1.4, 2.6);
     for (let k = 0; k < 2; k++) { const x0 = x + r() * 10 - 5, h = 58 + r() * 16, lean = r() * 16 - 8;
       s += `<path d="M${x0.toFixed(1)},${b.toFixed(1)} Q${(x0 + lean * 0.2).toFixed(1)},${(b - h * 0.6).toFixed(1)} ${(x0 + lean).toFixed(1)},${(b - h).toFixed(1)}" stroke="#B9A868" stroke-width="0.9" fill="none"/>`;
       for (let j = 0; j < 4; j++) s += `<ellipse cx="${(x0 + lean + (j % 2 ? 1.6 : -1.6)).toFixed(1)}" cy="${(b - h + j * 3).toFixed(1)}" rx="1.6" ry="0.9" fill="#D9C88A"/>`; }
@@ -775,29 +816,124 @@ const STEPS2 = [
 ];
 /* ============================== Play: be the warden ==============================
    The owner decided on 30 December 2026 that this simulation is the one place on the site with awards.
-   Each round: spend points, watch one possible future, then see how the land did in 20 possible futures. */
+   Rounds 1 and 2 show one typical ten years: the middle of 100 runs of luck. Round 3 shows 20 runs, one tile each.
+   An award counts only when the round's goal is met. Nothing moves unless the ten years are playing. */
 const COST = {grass:{25:0, 50:1, 100:2, 150:4}, boxes:{0:0, 4:1, 6:2}, screened:{false:0, true:2}, link:{false:0, true:2}, place:{far:0, near:0}};
 const AWARDS = {
-  meadow:{name:"Vole meadow", how:"100 hectares or more of rough grass", why:"Rough grass is where field voles live, and voles are the owls' food.", test:(set, c) => c.grass >= 100,
+  full:{name:"Full house", how:"reach the goal", why:"The land has enough food and enough places to nest.", test:() => true},
+  thrifty:{name:"Thrifty warden", how:"reach the goal with points left over", why:"You spent only on what the owls were short of.", test:(R) => R.left > 0},
+  meadow:{name:"Vole meadow", how:"reach the goal with 150 hectares of rough grass", why:"More rough grass means more voles, and more chicks in the years when voles are many.", test:(R) => R.c.grass === 150,
     who:["Charles Elton", "1900 to 1991, English ecologist", "He studied why the numbers of voles and other small mammals rise and crash. In 1932 he set up the Bureau of Animal Population at Oxford, and in 1942 he published the book Voles, Mice and Lemmings."]},
-  full:{name:"Full house", how:"three pairs or more in at least 15 of 20 futures", why:"The land now has enough food and enough places to nest.", test:(set) => set.met >= 15},
-  safe:{name:"Safe hands", how:"no more than 1 of 20 futures ends with no pairs", why:"A larger population is rarely wiped out by bad luck.", test:(set) => set.lost <= 1,
+  crossing:{name:"Safe crossing", how:"reach the goal with 3 or fewer owls killed on the road", why:"Tall hedges make owls fly up and over the traffic. Nest boxes far from the road keep young owls away from it.", test:(R) => R.typ.road <= 3},
+  safe:{name:"Safe hands", how:"reach the goal with no more than 1 of 20 runs ending with no pairs", why:"A larger, linked population is rarely wiped out by bad luck.", test:(R) => R.set.lost <= 1,
     who:["Georgina Mace", "1953 to 2020, British conservation scientist", "She studied what makes small populations likely to die out. She then led the work that gave the Red List of Threatened Species its rules for judging how close a species is to extinction."]},
-  thrifty:{name:"Thrifty warden", how:"earn Full house with points left over", why:"You spent only on what the owls were short of.", test:(set, c, left) => set.met >= 15 && left > 0},
-  crossing:{name:"Safe crossing", how:"fewer than 5 owls killed on the road in ten years", why:"Tall hedges make owls fly up and over the traffic.", test:(set) => set.road < 5},
-  neighbour:{name:"Good neighbour", how:"link the land, and no more than 1 of 20 futures ends with no pairs", why:"Owls arriving from linked land replace those lost by chance.", test:(set, c) => c.link && set.lost <= 1}
+  neighbour:{name:"Good neighbour", how:"reach the goal with the land linked", why:"Owls arriving from linked land replace those lost by chance.", test:(R) => R.c.link}
 };
 const STEPS0 = [
- {key:"p1", play:true, budget:4, controls:["grass","boxes"], awards:["meadow","full","safe","thrifty"], title:"Round 1: a home for owls",
-  brief:"Two pairs of barn owls nest in old barns near Hugglescote. Barn owls eat field voles, and field voles live in rough grass. Spend your points, then run ten years."},
- {key:"p2", play:true, road:true, budget:5, controls:["grass","boxes","place","screened"], awards:["meadow","full","safe","crossing"], title:"Round 2: the fast road",
-  brief:"A fast road now crosses the land. Lorries kill owls that fly low across it. Tall hedges along the road make owls fly up and over. Different choices win different awards."},
- {key:"p3", play:true, cut:true, budget:6, controls:["grass","boxes","link"], awards:["meadow","full","safe","thrifty","neighbour"], title:"Round 3: cut off",
-  brief:"New houses surround the land, so young owls no longer arrive from outside. A strip of rough grass and hedges could link the land to its neighbours."}
+ {key:"p1", play:true, budget:4, controls:["grass","boxes"], awards:["full","thrifty"], title:"Round 1: a home for owls",
+  brief:"Barn owls eat field voles. A field vole is like a mouse with a short tail, and it lives in rough grass."},
+ {key:"p2", play:true, road:true, budget:5, controls:["grass","boxes","place","screened"], awards:["full","crossing","meadow"], title:"Round 2: the fast road",
+  brief:"Lorries kill owls that fly low across this fast road. Tall hedges make owls fly up and over."},
+ {key:"p3", play:true, cut:true, luck:true, budget:6, controls:["grass","boxes","link"], awards:["full","thrifty","meadow","safe","neighbour"], title:"Round 3: cut off",
+  brief:"New houses cut the land off, so no owls arrive from outside. A strip of rough grass and hedges could link it again. Luck matters more now, so this round runs the ten years 20 times."}
 ];
+/* Symbols. Each one is shown with its word beside it, and is hidden from screen readers, which get the word. */
+const BIRD = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(1.06)"><path d="M0.4 6.4 L3.6 6.2 C4.6 3 6.6 0.9 9.6 0.4 C8.9 2.6 8.9 4.2 9.3 5.4 C9.9 4.3 11 3.7 12.1 3.9 C13.4 4.1 14.1 5.2 13.9 6.4 L15.2 7 L13.8 7.5 C13.2 8.9 11.6 9.8 9.4 9.9 C7 10 5 9.3 3.8 8.2 L1.2 9.2 Z" fill="currentColor"/></g>`; // a bird in flight, seen from the side
+const PATCH = (x) => `<path d="M${x} 18.2h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M${x + 2} 17.6c0-2.6-.6-4-1.4-5.2M${x + 5} 17.6c0-3.2 .1-4.8 .5-6.6M${x + 8} 17.6c0-2.6 .7-4 1.5-5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`; // a patch of ground with grass
+const SYM = {
+  grass:`<path d="M5 19C5 12 3 8 2 5M10 19C10 10 10 6 11 2M15 19C15 12 17 9 18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+  box:`<rect x="5" y="3" width="10" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="7.5" r="2" fill="currentColor"/><path d="M10 12V19" stroke="currentColor" stroke-width="2"/>`,
+  hedge:`<path d="M2 17C1 12 4 10 6 11C6 7 11 6 12 10C15 8 19 11 18 17Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`,
+  link:`<path d="M3 10H17M6 6L2.5 10L6 14M14 6L17.5 10L14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  lorry:`<rect x="1.5" y="6" width="10.5" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9H16L18.5 12V14H12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="5.5" cy="15.5" r="1.8" fill="currentColor"/><circle cx="15" cy="15.5" r="1.8" fill="currentColor"/>`,
+  snow:`<path d="M10 2V18M3.1 6L16.9 14M16.9 6L3.1 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+  rain:`<path d="M10 2.5C13 7 15.5 9.5 15.5 12.5A5.5 5.5 0 0 1 4.5 12.5C4.5 9.5 7 7 10 2.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`,
+  // What happens to owls is drawn as a picture of the thing, in the same line style as the rest (owner, 31 December 2026).
+  // chick: a chick's head, seen from the side, in a broken eggshell
+  chick:`<path fill-rule="evenodd" d="M9.2 2.1a4.1 4.1 0 1 0 0 8.2a4.1 4.1 0 1 0 0-8.2ZM10.5 4.3a1.05 1.05 0 1 0 0 2.1a1.05 1.05 0 1 0 0-2.1Z" fill="currentColor"/><path d="M13 4.9L16.6 6.4L13 7.9Z" fill="currentColor" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/><path d="M2.8 12.7L5.2 10.1L7.6 13.1L10 10.4L12.4 13.1L14.8 10.1L17.2 12.7C17.2 16.7 14.3 19.1 10 19.1C5.7 19.1 2.8 16.7 2.8 12.7Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>`,
+  // arrive: a bird coming down to a patch of grass (30 wide)
+  arrive:BIRD(0.6, 1.6, 14) + PATCH(19.4),
+  // lost: an owl's face with crosses for eyes
+  lost:`<circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 7.4L8.8 10.2M8.8 7.4L6 10.2M11.2 7.4L14 10.2M14 7.4L11.2 10.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12.6L10 14.2L11 12.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>`,
+  // leave: a bird going up and away from a patch of grass (30 wide)
+  leave:PATCH(0.6) + BIRD(13, 5.6, -16),
+  // noplace: a nest box struck through
+  noplace:`<rect x="5" y="3" width="10" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="7.5" r="1.8" fill="currentColor"/><path d="M10 12V19" stroke="currentColor" stroke-width="2"/><path d="M2.5 16.5L17.5 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
+  yes:`<path d="M4 10.5L8.5 15L16 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  no:`<path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>`
+};
+const WIDE = {arrive:30, leave:30}; // these two pictures hold a bird and the ground, so they are one and a half times as wide
+const sym = (k) => `<svg class="sym${WIDE[k] ? " wide" : ""}" viewBox="0 0 ${WIDE[k] || 20} 20" aria-hidden="true">${SYM[k]}</svg>`;
+const pairMark = (x, y, r) => owlFace(x, y, r) + `<ellipse cx="${x}" cy="${y}" rx="${(r * 1.1).toFixed(1)}" ry="${r}" fill="none" stroke="var(--owl)" stroke-width="1"/>`; // one owl face stands for one pair
+const emptyMark = (x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="${(r * 1.1).toFixed(1)}" ry="${r}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+const owlSlot = (on) => `<svg viewBox="0 0 28 28" aria-hidden="true">${on ? pairMark(14, 14, 11) : emptyMark(14, 14, 10.5)}</svg>`;
+const pairWord = (n) => `${n} ${n === 1 ? "pair" : "pairs"}`;
+function slotsHTML(pairs){ let s = ""; for (let i = 0; i < Math.max(3, Math.min(pairs, 8)); i++) s += owlSlot(i < pairs);
+  return `<span class="slots" role="img" aria-label="${pairWord(pairs)}. The goal is 3 pairs or more.">${s}</span>`; }
+const PLAB = {
+  grass:{ic:"grass", lab:"Rough grass, in hectares", note:"Rough grass is long grass that is not mown or grazed. 1 hectare is a square 100 m by 100 m.", opt:[[25,"25"],[50,"50"],[100,"100"],[150,"150"]], say:(v) => `${v} hectares of rough grass`},
+  boxes:{ic:"box", lab:"Nest boxes", opt:[[0,"None"],[4,"4"],[6,"6"]], say:(v) => v ? `${v} nest boxes` : "No nest boxes"},
+  place:{ic:"box", lab:"Where the nest boxes go", opt:[["far","Far from the road"],["near","Beside the road"]], say:(v) => v === "far" ? "Nest boxes far from the road" : "Nest boxes beside the road"},
+  screened:{ic:"hedge", lab:"Tall hedges along the road", opt:[[false,"None"],[true,"Both sides"]], say:(v) => v ? "Tall hedges on both sides of the road" : "No tall hedges"},
+  link:{ic:"link", lab:"Link to neighbouring land", opt:[[false,"None"],[true,"Linked"]], say:(v) => v ? "Land linked to its neighbours" : "No link"}
+};
+const HELD = {food:["grass","too little food. More rough grass means more voles."], "nest sites":["box","too few places to nest."], "the road":["lorry","the road. It kills owls that fly low across it."], link:["link","no owls arriving. The land is cut off."]};
 const playChoice = (st) => S.play[st.key] || (S.play[st.key] = {grass:25, boxes:0, place:"far", screened:false, link:false});
-const playO = (st) => { const c = playChoice(st); return {grass:c.grass, boxes:c.boxes, place:c.place, road:!!st.road, screened:!!st.road && c.screened, imm:st.cut ? c.link : true}; };
+const playOf = (st, c) => ({grass:c.grass, boxes:c.boxes, place:c.place, road:!!st.road, screened:!!st.road && c.screened, imm:st.cut ? c.link : true});
+const playO = (st) => playOf(st, playChoice(st));
 const spent = (st, c) => st.controls.reduce((t, k) => t + COST[k][c[k]], 0);
+const lowMed = (a) => [...a].sort((x, y) => x - y)[Math.ceil(a.length / 2) - 1];
+function typicalOf(runs){ // the run nearest the middle of the set: by pairs after 10 years, then owls killed on the road, then the last four years
+  const mL = lowMed(runs.map((r) => r.last)), mR = lowMed(runs.map((r) => r.road)), mA = lowMed(runs.map((r) => r.avg));
+  return [...runs].sort((a, b) => Math.abs(a.last - mL) - Math.abs(b.last - mL) || Math.abs(a.road - mR) - Math.abs(b.road - mR) || Math.abs(a.avg - mA) - Math.abs(b.avg - mA) || a.seed - b.seed)[0]; }
+const playMemo = new Map();
+function playEval(st, c){ // the result of one set of choices: the same for every student and on every attempt
+  const key = st.key + JSON.stringify([c.grass, c.boxes, st.road ? c.place : 0, st.road ? c.screened : 0, st.cut ? c.link : 0]);
+  let R = playMemo.get(key);
+  if (!R) { const o = playOf(st, c), set = chanceSet(o, 400, st.luck ? 20 : 100), typ = typicalOf(set.runs), wins = set.runs.filter((r) => r.last >= 3).length;
+    R = {o, c:Object.assign({}, c), set, typ, wins, left:st.budget - spent(st, c), met:st.luck ? wins >= 15 : typ.last >= 3,
+      order:set.runs.map((_, i) => i).sort((a, b) => set.runs[b].last - set.runs[a].last || a - b)}; // tiles run from most pairs to fewest
+    R.won = R.met ? st.awards.filter((id) => AWARDS[id].test(R)) : []; playMemo.set(key, R); }
+  return R; }
+function playResult(st){ const R = playEval(st, playChoice(st)), t = st.luck ? S.tile[st.key] : undefined;
+  const pos = t !== undefined && R.order[t] !== undefined ? t : R.order.indexOf(R.set.runs.indexOf(R.typ));
+  return Object.assign(Object.create(R), {pos, run:st.luck ? R.set.runs[R.order[pos]] : R.typ}); }
+function heldBack(st, R){ // what would help most? worked out once for each set of choices, and shown only after a second miss
+  const base = playEval(st, R.c); if (base.held !== undefined) return base.held;
+  if (!st.luck) return base.held = diagnose(R.o, simulate(scenario(R.o), 150));
+  const gain = (ch) => chanceSet(Object.assign({}, R.o, ch), 400).runs.filter((r) => r.last >= 3).length - R.wins;
+  const g = [["food", gain({grass:Math.min(150, R.o.grass * 2)})], ["nest sites", gain({boxes:6})]]; if (!R.c.link) g.push(["link", gain({imm:true})]);
+  g.sort((a, b) => b[1] - a[1]); return base.held = g[0][1] >= 3 ? g[0][0] : null; }
+const sumOf = (a) => a.reduce((x, y) => x + y, 0);
+/* What happened to the owls: gains first, then losses. Start + chicks + arrived - died - road - moved away - no place = owls at the end. */
+const EV = [["chick", "chicks", (n) => n === 1 ? "chick" : "chicks", true], ["arrive", "arrived", () => "arrived", true], ["lost", "died", () => "died over winter", false],
+  ["lorry", "road", () => "killed on the road", false], ["leave", "left", () => "moved away", false], ["noplace", "noPlace", () => "found no nest site with enough food", false]]; // no free nest site, or a free one with too little food near it
+const eventsHTML = (e) => EV.map(([k, f, w, gain]) => e[f] ? `<span class="${gain ? "gain" : "loss"}">${sym(k)}${gain ? "+" : "−"}${e[f]} ${w(e[f])}</span>` : "").join("");
+const eventsText = (e) => EV.filter(([, f]) => e[f]).map(([, f, w]) => `${e[f]} ${w(e[f])}`).join(", ") || "No owls gained or lost this year";
+const yearEvents = (run, y) => ({chicks:run.chicks[y], arrived:run.arrived[y], died:run.died[y], road:run.roadYear[y], left:run.left[y], noPlace:run.noPlace[y]});
+const totalEvents = (run) => ({chicks:sumOf(run.chicks), arrived:sumOf(run.arrived), died:sumOf(run.died), road:run.road, left:sumOf(run.left), noPlace:sumOf(run.noPlace)});
+const voleWords = (v) => v > 2 ? "many voles" : v < 0.5 ? "few voles" : "an average number of voles";
+function yearLine(run, env, y, phase){ const e = env[y];
+  return `Year ${y + 1}: ${voleWords(e.v)}` + (phase ? `${e.w === "ordinary" ? "" : `, then a ${e.w} winter`}. ${pairWord(run.pairs[y])}.` : "."); }
+const VOLE = `<svg class="vm" viewBox="0 0 16 9" aria-hidden="true"><ellipse cx="6.6" cy="5.4" rx="5.8" ry="3.4" fill="currentColor"/><circle cx="12.6" cy="4.1" r="2.5" fill="currentColor"/><circle cx="10.4" cy="1.9" r="1.2" fill="currentColor"/></svg>`;
+/* The graph of the ten years. One column for each year. now: the year on show (0 to 9).
+   Each pair is one owl face, stacked up from a base line, with the number of pairs written under the stack. The goal is a line with its number
+   written on it: a stack that touches the line has met the goal. Under the pairs, the voles of each year are drawn as one, two or three voles
+   (few, average, many), and there is a row for the winter only in a run that has a hard or a wet one. Nothing here needs a key, and nothing is blurred.
+   The row of years comes first, as column headers for a screen reader, and is drawn at the foot like the axis of a chart. */
+function yearTable(run, now, phase){ const env = chanceEnv(run.seed), full = phase ? now : now - 1, pm = clamp(Math.max(...run.pairs), 4, 8), ys = [...Array(10).keys()];
+  const td = (y, inner) => `<td${y === now ? ` class="now"` : ""}>${inner}</td>`, winters = ys.some((y) => env[y].w !== "ordinary"); // the row is there from the first year, so the graph keeps its shape as the years go by
+  return `<table class="ytab" style="--pm:${pm}" aria-label="Pairs of owls after each year. The line marks the goal: 3 pairs.">
+    <thead><tr class="yrow"><th scope="row">Year</th>${ys.map((y) => `<th scope="col"${y === now ? ` class="now"` : ""}>${y + 1}</th>`).join("")}</tr></thead><tbody>
+    <tr class="prow"><th scope="row"><span class="gl">Goal: 3</span>Pairs</th>${ys.map((y) => { const p = run.pairs[y];
+      return td(y, y > full ? `<span class="stk"></span><b></b>` : `<span class="stk">${`<svg viewBox="0 0 18 16" aria-hidden="true">${pairMark(9, 8, 7)}</svg>`.repeat(p)}</span><b>${p}</b>`); }).join("")}</tr>
+    <tr class="vrow"><th scope="row">Voles</th>${ys.map((y) => { const lv = env[y].v > 2 ? 3 : env[y].v < 0.5 ? 1 : 2; return td(y, y > now ? "" : `<span class="vst">${VOLE.repeat(lv)}</span><span class="sr-only">${["few", "average", "many"][lv - 1]}</span>`); }).join("")}</tr>` +
+    (winters ? `<tr class="wrow"><th scope="row">Winter</th>${ys.map((y) => td(y, y > full || env[y].w === "ordinary" ? "" : sym(env[y].w === "hard" ? "snow" : "rain") + `<span class="sr-only">${env[y].w}</span>`)).join("")}</tr>` : "") + `</tbody></table>`; }
+function keyHTML(run, upto){ const w = chanceEnv(run.seed).slice(0, upto + 1).map((e) => e.w); // words only for what the graph cannot say by itself
+  const k = (w.includes("hard") ? `<span>${sym("snow")}hard winter: snow hides the voles</span>` : "") + (w.includes("wet") ? `<span>${sym("rain")}wet winter: owls cannot hunt well in rain</span>` : "");
+  return k ? `<p class="key">${k}</p>` : ""; }
+window.__play = {steps:STEPS0, cost:COST, sym, runs:(i, c) => playEval(STEPS0[i], c).set.runs, // for scripts/check-barn-owls.mjs
+  eval:(i, c) => { const R = playEval(STEPS0[i], c); return {met:R.met, wins:R.wins, noneLeft:R.set.lost, left:R.left, won:R.won, typ:R.typ, runs:R.set.runs.length}; }};
 const LEVELS = [
  {name:"Level 1", short:"What limits a population", lead:"Level 1: what decides how many barn owls the land can support?", steps:null,
   end:`<strong>You have reached the end of Level 1.</strong> Level 2 switches chance on: the same land no longer gives the same result every time.`, next:1},
@@ -809,7 +945,7 @@ const LEVEL_ORDER = [2, 0, 1]; // Play is shown first and is where a new visitor
 LEVELS[0].steps = STEPS1;
 let STEPS = STEPS1;
 const LABELS = {
-  grass:{lab:"Rough grass on the map", help:"1 hectare is a square 100 m by 100 m.", choices:[[25,"25 hectares"],[50,"50 hectares"],[100,"100 hectares"],[150,"150 hectares"]]},
+  grass:{lab:"Rough grass", help:"1 hectare is a square 100 m by 100 m.", choices:[[25,"25 hectares"],[50,"50 hectares"],[100,"100 hectares"],[150,"150 hectares"]]},
   boxes:{lab:"Nest boxes", choices:[[0,"None"],[4,"4"],[6,"6"]]},
   place:{lab:"Where the nest boxes are", choices:[["far","2 km or more from the road"],["near","Beside the road"]]},
   road:{lab:"The fast road", choices:[[false,"Not built"],[true,"Open"]]},
@@ -817,7 +953,7 @@ const LABELS = {
   link:{lab:"Link to neighbouring land: a strip of rough grass and hedges", choices:[[false,"None"],[true,"Linked"]]}
 };
 const STORE = "narajos-barn-owls-v1";
-const FRESH = () => ({level:2, at:[0, 0, 0], play:{}, tries:{}, pran:{}, awards:{}, step:0, grass:25, boxes:0, place:"far", road:false, screened:false, pred:{}, ran:{}, runs:{}, qa:{}, prev:null});
+const FRESH = () => ({ver:2, level:2, at:[0, 0, 0], play:{}, tries:{}, pran:{}, miss:{}, tile:{}, awards:{}, step:0, grass:25, boxes:0, place:"far", road:false, screened:false, pred:{}, ran:{}, runs:{}, qa:{}, prev:null});
 let S = FRESH();
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(S)); $("save-warning").hidden = true; } catch (e) { $("save-warning").hidden = false; } }
 function say(t){ $("say").textContent = ""; setTimeout(() => { $("say").textContent = t; }, 30); }
@@ -835,11 +971,11 @@ function settingsFor(st){
   return o;
 }
 const qDone = (q) => { const a = S.qa[q.id]; return !!(a && (a.right || a.shown)); };
-const stepDone = (st) => st.play ? !!S.pran[st.key] : st.qs && st.qs.every(qDone);
+const stepDone = (st) => st.play ? !!S.tries[st.key] : st.qs && st.qs.every(qDone);
 
 function renderSteps(){
-  $("levels").innerHTML = LEVEL_ORDER.map((i) => [LEVELS[i], i]).map(([L, i]) => `<button type="button" data-level="${i}" aria-pressed="${i === S.level}">${L.name}: ${L.short}</button>`).join("");
-  $("lead").textContent = LEVELS[S.level].lead;
+  $("levels").innerHTML = LEVEL_ORDER.map((i) => [LEVELS[i], i]).map(([L, i]) => `<button type="button" data-level="${i}" aria-pressed="${i === S.level}" aria-label="${L.name}: ${L.short}">${L.name}</button>`).join("");
+  $("lead").textContent = LEVELS[S.level].lead; document.body.classList.toggle("play-wide", S.level === 2); document.documentElement.classList.toggle("has-runbar", S.level === 2);
   $("steps").innerHTML = STEPS.map((st, i) => `<button type="button" data-step="${i}" class="${stepDone(st) ? "done" : ""}" ${i === S.step ? 'aria-current="step"' : ""}>${st.free ? "Explore" : st.quiz ? "Apply" : i + 1}</button>`).join("");
 }
 function orderFor(id, n){ // a fixed shuffle for each question, so the correct answer is not always in the same place
@@ -852,47 +988,90 @@ const ot = (x, c) => typeof x[0] === "function" ? x[0](c) : x[0];
 function radios(name, q, opts, chosen, order){
   return `<fieldset><legend>${esc(q)}</legend>${(order || opts.map((_, i) => i)).map((i) => `<label class="bo-opt"><input type="radio" id="${name}-${i}" name="${name}" value="${i}" ${chosen === i ? "checked" : ""}><span>${esc(opts[i])}</span></label>`).join("")}</fieldset>`;
 }
-function renderPlay(st){
-  const c = playChoice(st), o = playO(st), left = st.budget - spent(st, c);
-  let h = `<h2 id="task-h" tabindex="-1">${st.title}</h2><p>${st.brief}</p><p class="goal"><strong>Goal:</strong> three pairs or more.</p>`;
-  h += `<div class="scene">${sceneSVG(o, 2)}</div>${motionBtn()}`;
-  h += `<p class="points" id="points"><strong>Points left: ${left}</strong> of ${st.budget}</p><div class="controls">`;
-  for (const k of st.controls) { const L = LABELS[k];
-    h += `<div class="ctl"><span class="lab" id="pl-${k}">${L.lab}</span><div class="seg" role="group" aria-labelledby="pl-${k}">` + L.choices.map(([v, t]) => { const cost = COST[k][v], extra = cost - COST[k][c[k]];
-      return `<button type="button" data-pset="${k}" data-val="${v}" aria-pressed="${c[k] === v}"${extra > left ? ` aria-disabled="true"` : ""}>${t}${k === "place" ? "" : ` · ${cost} ${cost === 1 ? "point" : "points"}`}</button>`; }).join("") + `</div></div>`; }
-  h += `</div><div class="row"><button type="button" class="btn" id="run">Run 10 years</button></div>`;
-  $("task").innerHTML = h;
+let film = null, freshAwards = new Set(), freshTiles = false;
+const reducedMotion = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+const scrollMode = () => reducedMotion() ? "auto" : "smooth";
+function barHTML(){ const st = STEPS[S.step];
+  if (film) { const next = `<button type="button" class="btn${film.paused ? "" : " ghost"}" id="fnext">${film.paused && film.y >= 9 ? "See the result" : "Next year"}</button>`, play = `<button type="button" class="btn ghost" id="fpause"${film.paused ? ` aria-label="Play the rest of the ten years"` : ""}>${film.paused ? "Play" : "Pause"}</button>`;
+    return (film.paused ? next + play : play + next) + `<button type="button" class="btn ghost" id="fskip" aria-label="Skip to the end of the ten years">Skip</button>`; }
+  return `<button type="button" class="btn${S.pran[st.key] && playResult(st).met ? " ghost" : ""}" id="run">${st.luck ? "Run 20 times" : "Run 10 years"}</button>`; }
+function goalHTML(st, R){ // the goal. Once the round has been run: the verdict, what held the owls back, the awards and the way on, in the same place
+  const goal = st.luck ? "3 pairs or more after 10 years, in at least 15 of 20 runs" : "3 pairs or more after 10 years";
+  if (!R) return `<p class="goalrow"><strong>Goal:</strong><span>${goal}</span>${st.luck || film ? "" : slotsHTML(2)}</p>`;
+  const held = !R.met && (S.miss[st.key] || 0) >= 2 ? heldBack(st, R) : null;
+  let h = `<div class="verdict ${R.met ? "yes" : "no"}" id="verdict" tabindex="-1"><p class="vline">${sym(R.met ? "yes" : "no")}<strong>${R.met ? "Goal met" : "Not yet"}</strong><span>${st.luck ? `3 pairs or more in ${R.wins} of 20 runs (${pct(R.wins, 20)}%)` : `${pairWord(R.run.last)} after 10 years`}</span>${st.luck ? "" : slotsHTML(R.run.last)}</p><p class="note">Goal: ${goal}.${st.luck ? ` No pairs were left in ${R.set.lost} of 20 runs.` : ""}</p>`;
+  if (!st.luck) h += `<details class="fold sure"><summary>How sure is this?</summary><p class="note">This is one typical ten years. Luck changes the result. These choices ended with 3 pairs or more in ${R.wins} of 100 runs (${pct(R.wins, 100)}%).</p></details>`; // round 3 shows its 20 runs instead
+  if (held) h += `<p class="held">${sym(HELD[held][0])}<span><strong>Held back by</strong> ${HELD[held][1]}</span></p>`;
+  if (st.luck) h += tilesHTML(st, R); // the 20 runs are the result of this round, so they sit with the verdict
+  if (R.met) h += `<div class="awrow" role="group" aria-label="Awards in this round">` + st.awards.map((id) => { const A = AWARDS[id], got = R.won.includes(id);
+      return `<button type="button" class="awchip${got ? " got" : ""}" data-aw="${id}" aria-expanded="false"><span aria-hidden="true">${got ? "★" : "☆"}</span>${A.name}${got && freshAwards.has(id) ? `<span class="pill yes">New</span>` : ""}<span class="sr-only">${got ? ", earned" : ", not earned yet"}</span></button>`; }).join("") +
+    `</div><div class="awinfo" id="awinfo" role="status"></div><div class="row">` + (S.step < STEPS.length - 1 ? `<button type="button" class="btn" data-step="${S.step + 1}">Next round</button>` : `<button type="button" class="btn" data-level="0">Level 1: find out why it works</button>`) + `</div>`;
+  return h + `</div>`; }
+function tilesHTML(st, R){
+  return `<div class="tiles${freshTiles ? " fresh" : ""}" role="toolbar" aria-label="The 20 runs, from most pairs to fewest. Use the arrow keys to move between runs.">` + R.order.map((ri, i) => { const n = R.set.runs[ri].last;
+    return `<button type="button" class="${n >= 3 ? "met" : n ? "" : "none"}" style="--i:${i}" data-tile="${i}" tabindex="${i === R.pos ? 0 : -1}" aria-pressed="${i === R.pos}" aria-label="Run ${i + 1}: ${pairWord(n)} after 10 years${n >= 3 ? ", 3 or more" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true">${n >= 3 ? pairMark(12, 12, 9.5) : n ? emptyMark(12, 12, 9) : `<g transform="translate(2 2)">${SYM.no}</g>`}</svg><span>${n}</span></button>`; }).join("") +
+    `</div><p class="note">Each tile is one run, with its own luck. Its number is the pairs after 10 years. Press a tile to see that run.</p>`; }
+function bottomHTML(st, R, playing){ // the record of the ten years: the graph, a replay, and the full count of owls
+  const head = `<h3 class="ph3">${st.luck ? `Run ${R.pos + 1} of 20: pairs of owls, year by year` : "Pairs of owls, year by year"}</h3>`;
+  if (playing) return head + `<div id="pchart"></div>`;
+  return head + `<div id="pchart">${yearTable(R.run, 9, 1) + keyHTML(R.run, 9)}</div><div class="row"><button type="button" class="btn ghost" id="fwatch">${reducedMotion() ? "Step through the ten years" : st.luck ? "Watch this run" : "Watch again"}</button></div>` +
+    `<details class="fold" id="pcount"><summary>What happened to the owls</summary><p class="events">${eventsHTML(totalEvents(R.run))}</p><p class="note">${st.luck ? `In run ${R.pos + 1} the` : "The"} land started with 4 owls and ended with ${R.run.owls[9]}. Most young barn owls leave the place where they hatched in their first autumn. In this model, half of the young that survive settle outside this land.</p></details>`; }
+function albumHTML(){ // every award in one place: what it was for and who it celebrates, or how to earn it and in which round
+  const ids = Object.keys(AWARDS), mine = ids.filter((id) => S.awards[id]);
+  return `<details class="fold album" id="album"><summary>My awards: ${mine.length} of ${ids.length}</summary><ul>` + ids.map((id) => { const A = AWARDS[id], got = !!S.awards[id], rounds = STEPS0.map((st, i) => st.awards.includes(id) ? i + 1 : 0).filter(Boolean);
+    return `<li class="${got ? "got" : ""}"><span aria-hidden="true">${got ? "★" : "☆"}</span><div><strong>${A.name}</strong><span class="sr-only">${got ? ", earned" : ", not earned yet"}</span><br>${got ? A.why : `${rounds.length > 1 ? "Rounds" : "Round"} ${rounds.join(rounds.length > 2 ? ", " : " and ").replace(/, (\d)$/, " and $1")}: ${A.how}.`}${got && A.who ? `<p class="who">This award celebrates <strong>${A.who[0]}</strong> (${A.who[1]}). ${A.who[2]}</p>` : ""}</div></li>`; }).join("") + `</ul></details>`; }
+function renderPlay(st){ // one card: the goal or the verdict, the picture, the choices close to the picture, then the record of the ten years
+  filmStop();
+  const c = playChoice(st), o = playO(st), left = st.budget - spent(st, c), R = S.pran[st.key] ? playResult(st) : null;
+  let h = `<h2 id="task-h" tabindex="-1">${st.title}</h2><p>${st.brief}</p><div class="pgrid" id="pgrid"><div class="ptop" id="pstage"><div id="pgoalbox">${goalHTML(st, R)}</div>`;
+  h += `<div class="scene" id="pscene">${sceneSVG(o, R ? Math.min(R.run.last, 2 + o.boxes) : 2)}</div>`;
+  h += `<p class="pcap" id="pcap">${R ? (st.luck ? `Run ${R.pos + 1} of 20: the land after 10 years.` : "The land after a typical 10 years.") : `Now: a pair of owls in each barn${o.boxes ? `, and ${o.boxes} empty nest boxes` : ""}.`}</p><p class="events" id="pev"></p></div><div class="pside" id="pside">`;
+  h += `<p class="points" id="points"><strong>Points left:</strong> <span class="pips" aria-hidden="true">${"●".repeat(left)}${"○".repeat(st.budget - left)}</span> ${left} of ${st.budget}</p><p class="pmsg" id="pmsg" role="status"></p>`;
+  for (const k of st.controls) { const L = PLAB[k];
+    h += `<div class="pc"><span class="lab" id="pl-${k}">${sym(L.ic)}${L.lab}</span><div class="seg" role="group" aria-labelledby="pl-${k}">` + L.opt.map(([v, t]) => { const cost = COST[k][v], extra = cost - COST[k][c[k]];
+      return `<button type="button" data-pset="${k}" data-val="${v}" aria-pressed="${c[k] === v}"${extra > left ? ` aria-disabled="true"` : ""} aria-label="${L.say(v)}, ${cost ? `costs ${cost} ${cost === 1 ? "point" : "points"}` : "free"}"><span>${t}</span><span class="pips" aria-hidden="true">${cost ? "●".repeat(cost) : "free"}</span></button>`; }).join("") + `</div>${L.note ? `<span class="note">${L.note}</span>` : ""}</div>`; }
+  h += albumHTML() + `</div><div class="pbottom" id="pbottom">${R ? bottomHTML(st, R) : ""}</div></div><div class="runbar" id="runbar"></div>`;
+  $("task").innerHTML = h; $("runbar").innerHTML = barHTML(); freshTiles = false;
 }
+/* The ten years, one year at a time, with one picture for each year: the land as that year ends.
+   The first ten years of a round wait for the student: each year, with its line and its gains and losses, stays until Next year is pressed,
+   so nothing has to be read while it moves. After that the years play, one a second. They can always be played, paused, stepped and skipped.
+   The picture has the year and the pairs written on it, and the graph below gains one column for each year. The graph is never blurred: it is
+   "a graph drawn in step with the action", which docs/visual-learning-guidance.md allows when reading the graph is part of the idea, and it holds
+   numbers the student needs. So the action in the picture is kept simple: only the owl faces, the voles and the winter change.
+   Nothing plays by itself for anyone who asks for reduced motion. */
+function filmStop(){ if (film) { clearTimeout(film.t); film = null; } }
+function filmDraw(){ // the land as the year ends: the pairs that are left, the voles of that year, and the winter if it was a hard or a wet one
+  const f = film, y = f.y, e = f.env[y], bad = e.w !== "ordinary", pairs = f.run.pairs[y];
+  $("pscene").innerHTML = sceneSVG(f.o, Math.min(pairs, 2 + f.o.boxes), bad ? 0 : e.v > 2 ? 2.25 : e.v < 0.5 ? 0.25 : 1) + (bad ? weatherSVG(e.w) : "") + `<p class="ybadge" id="pbadge">Year ${y + 1}: ${pairWord(pairs)}</p>`;
+  $("pchart").innerHTML = yearTable(f.run, y, 1) + keyHTML(f.run, y);
+  $("pcap").textContent = f.paused ? yearLine(f.run, f.env, y, 1) : "An owl face marks a nest site used by a pair.";
+  $("pev").innerHTML = f.paused ? eventsHTML(yearEvents(f.run, y)) || `<span>No owls gained or lost this year.</span>` : "";
+  $("pgrid").classList.toggle("playing", !f.paused); $("pgrid").classList.toggle("stepping", !!f.paused); }
+const YEAR_MS = 1000; // each year is held for a second when the years play
+function filmHold(){ const f = film; f.t = setTimeout(() => { if (film === f) filmStep(); }, YEAR_MS); }
+function filmStep(){ const f = film; if (!f) return; clearTimeout(f.t); f.y++;
+  if (f.y > 9) { filmStop(); return f.done(); }
+  filmDraw(); if (!f.paused) filmHold(); }
+function filmStart(R, done, paused){ filmStop(); const st = STEPS[S.step];
+  film = {o:R.o, run:R.run, env:chanceEnv(R.run.seed), y:-1, paused:!!paused, done};
+  if (!st.luck) $("pgoalbox").innerHTML = goalHTML(st, null);
+  $("pbottom").innerHTML = bottomHTML(st, R, true); $("pmsg").textContent = ""; filmStep(); $("runbar").innerHTML = barHTML();
+  const fb = $(paused ? "fnext" : "fpause"); if (fb) fb.focus({preventScroll:true});
+  say(paused ? `${$("pcap").textContent} ${eventsText(yearEvents(R.run, 0))}. Press Next year to go on.` : "The ten years are playing. Pause, Next year and Skip are at the bottom of the round.");
+  $("pscene").scrollIntoView({block:"start", behavior:scrollMode()}); }
 function runPlay(quiet){
-  if (playing) return;
-  const st = STEPS[S.step], c = playChoice(st), o = playO(st), fresh = quiet !== true && quiet !== "shown";
-  if (fresh) S.tries[st.key] = (S.tries[st.key] || 0) + 1;
-  S.pran[st.key] = true; cur = {o, R:null};
-  if (fresh && !matchMedia("(prefers-reduced-motion:reduce)").matches) { save(); return playRun(o, 400, "One possible future: ten years on your land", () => runPlay("shown")); }
-  const set = chanceSet(o, 400), left = st.budget - spent(st, c), had = Object.assign({}, S.awards);
-  const won = st.awards.filter((id) => AWARDS[id].test(set, c, left)); if (quiet !== true) won.forEach((id) => { S.awards[id] = true; });
-  for (const id of ["scene", "scenecap"]) $(id).hidden = false; $("mapbox").hidden = true; $("worked").hidden = true;
-  const used = Math.min(set.runs[0].last, 2 + o.boxes);
-  $("scene").innerHTML = sceneSVG(o, used); $("scenecap").textContent = `Year 10 of the first future: ${used} of ${2 + o.boxes} nest sites in use.`;
-  $("result-h").textContent = `Attempt ${S.tries[st.key] || 1}: your land in 20 possible futures`;
-  $("headline").innerHTML = `Three pairs or more in <strong>${set.met} of 20</strong> futures (${pct(set.met, 20)}%)`;
-  let h = `<ul class="res"><li>Ended with no pairs: <strong>${set.lost} of 20</strong> futures (${pct(set.lost, 20)}%)</li>` + (st.road ? `<li>Owls killed on the road in ten years: <strong>about ${Math.round(set.road)}</strong></li>` : "") + `<li>Mean: <strong>${f1(set.mean)}</strong> pairs</li></ul>`;
-  h += `<h3 class="aw-h">Awards this round: ${won.length} of ${st.awards.length}</h3><ul class="awards">` + st.awards.map((id) => { const A = AWARDS[id], got = won.includes(id);
-    return `<li class="${got ? "got" : ""}"><span aria-hidden="true">${got ? "★" : "☆"}</span> <strong>${A.name}</strong>${got ? (had[id] ? "" : ` <span class="pill yes">New</span>`) + `<br>${A.why}` + (A.who ? `<p class="who">This award celebrates <strong>${A.who[0]}</strong> (${A.who[1]}). ${A.who[2]}</p>` : "") : `<br>To earn it: ${A.how}.`}</li>`; }).join("") + `</ul>`;
-  const all = Object.keys(AWARDS), mine = all.filter((id) => S.awards[id]);
-  h += `<p class="note">Your collection: ${mine.length} of ${all.length} awards${mine.length ? " (" + mine.map((id) => AWARDS[id].name).join(", ") + ")" : ""}. Change your spending and run again to try for others.</p>`;
-  h += `<div class="row">` + (S.step < STEPS.length - 1 ? `<button type="button" class="btn" data-step="${S.step + 1}">Next round</button>` : `<button type="button" class="btn" data-level="0">Level 1: find out why it works</button>`) + `</div>`;
-  $("compare").innerHTML = h;
-  $("chart").innerHTML = dotPlot([Object.assign({lab:"Each dot is one possible future"}, set)]);
-  $("chartlegend").innerHTML = `<span>● one future</span><span>▲ mean</span><span>dashed line: the goal, 3 pairs</span>`;
-  $("result").hidden = false; renderSteps(); renderAfter();
-  if (quiet === true) return;
-  save(); say(`Results ready. Three pairs or more in ${set.met} of 20 futures. Awards this round: ${won.length ? won.map((id) => AWARDS[id].name).join(", ") : "none yet"}.`);
-  $("result-h").focus({preventScroll:true});
-  $("result").scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+  const st = STEPS[S.step]; if (quiet === true || film) return; // a saved result is drawn by renderPlay
+  delete S.tile[st.key]; const R = playResult(st), had = Object.assign({}, S.awards);
+  S.tries[st.key] = (S.tries[st.key] || 0) + 1; S.pran[st.key] = true; if (!R.met) S.miss[st.key] = (S.miss[st.key] || 0) + 1;
+  freshAwards = new Set(R.won.filter((id) => !had[id])); R.won.forEach((id) => { S.awards[id] = true; });
+  save(); renderSteps();
+  const finish = () => { freshTiles = !!st.luck; renderPlay(st); const v = $("verdict"); if (v) v.focus({preventScroll:true}); $("pstage").scrollIntoView({block:"start", behavior:scrollMode()});
+    say(`${R.met ? "Goal met" : "Not yet"}. ${st.luck ? `3 pairs or more in ${R.wins} of 20 runs` : `${pairWord(R.typ.last)} after 10 years`}. Awards this round: ${R.won.length ? R.won.map((id) => AWARDS[id].name).join(", ") : "none yet"}.`); };
+  const first = S.tries[st.key] === 1; // the first ten years of a round are stepped, a year for each press; later ones play
+  if (st.luck || (!first && reducedMotion())) return finish();
+  filmStart(R, finish, first);
 }
-/* The scene moves gently. Anyone can stop it; it is already still for reduced motion. */
-const motionBtn = () => `<div class="row motionrow"><button type="button" class="btn ghost" id="motion" aria-pressed="${!!S.still}">${S.still ? "Play movement" : "Pause movement"}</button></div>`;
 function renderTask(){
   if (STEPS[S.step].play) return renderPlay(STEPS[S.step]);
   const st = STEPS[S.step], o = settingsFor(st);
@@ -904,12 +1083,12 @@ function renderTask(){
   h += words;
   if (st.predict) h += radios("pred", "Predict: " + st.predict.q + ` Then press “${st.runLabel || "Run 10 years"}” to check.`, st.predict.opts, S.pred[st.key]);
   if (st.chance) {
-    if (st.chance === "single" || st.scene) h += `<div class="scene">${sceneSVG(L2, 2)}</div>${motionBtn()}<p class="note">Before each run: a pair of owls in each barn, and 6 empty nest boxes.</p>`;
+    if (st.chance === "single" || st.scene) h += `<div class="scene">${sceneSVG(L2, 2)}</div><p class="note">Before each run: a pair of owls in each barn, and 6 empty nest boxes.</p>`;
     h += `<div class="controls"><div class="fixed">${st.chance === "single" ? "Set-up for every run: 100 hectares, 6 boxes, plus the two old barns." : "Each set is 20 runs of ten years. " + (st.sets.length > 1 ? "Sets: " + st.sets.map((t) => esc(t[1])).join("; ") + "." : "Set-up: 100 hectares, 6 boxes, plus the two old barns.")}</div></div>`;
     h += `<div class="row"><button type="button" class="btn" id="run">${st.runLabel}</button></div><div id="hintout"></div>`;
     $("task").innerHTML = h; return;
   }
-  h += `<div class="scene">${sceneSVG(o, 2)}</div>${motionBtn()}<p class="note">Before: a pair of owls in each barn${o.boxes ? `, and ${o.boxes} empty nest boxes` : ""}.${o.road ? (o.screened ? " The road is screened by tall hedges." : " The road is open.") : ""}</p>`;
+  h += `<div class="scene">${sceneSVG(o, 2)}</div><p class="note">Before: a pair of owls in each barn${o.boxes ? `, and ${o.boxes} empty nest boxes` : ""}.${o.road ? (o.screened ? " The road is screened by tall hedges." : " The road is open.") : ""}</p>`;
   let ctl = "";
   for (const c of st.controls) {
     if ((c === "place" || c === "screened") && !o.road) continue;
@@ -1057,12 +1236,12 @@ function weatherSVG(w){
   const r = rngFrom(w === "hard" ? 5 : 9); let s = `<svg class="wx" viewBox="0 0 360 224" aria-hidden="true"><defs><linearGradient id="gSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D8EA"/></linearGradient></defs>`;
   if (w === "hard") { // blue cold light, drifts of snow over the grass, snow on the far hills, and falling flakes of different sizes
     s += `<rect width="360" height="224" fill="#B7CCE6" opacity="0.26"/><path d="M0,114 C70,108 150,116 230,110 C290,106 330,112 360,109 L360,124 L0,124 Z" fill="#F2F6FB" opacity="0.6"/>`;
-    s += `<path d="M0,176 C40,166 90,172 140,168 C200,163 250,174 300,167 C330,163 348,168 360,166 L360,224 L0,224 Z" fill="url(#gSnow)" opacity="0.9"/><path d="M0,198 C60,188 110,196 170,191 C230,186 290,197 360,189 L360,224 L0,224 Z" fill="#FFFFFF" opacity="0.92"/><g class="fall">`;
+    s += `<path d="M0,176 C40,166 90,172 140,168 C200,163 250,174 300,167 C330,163 348,168 360,166 L360,224 L0,224 Z" fill="url(#gSnow)" opacity="0.9"/><path d="M0,198 C60,188 110,196 170,191 C230,186 290,197 360,189 L360,224 L0,224 Z" fill="#FFFFFF" opacity="0.92"/><g>`;
     for (let i = 0; i < 70; i++) s += `<circle cx="${(r() * 360).toFixed(0)}" cy="${(r() * 230 - 24).toFixed(0)}" r="${(0.7 + r() * 1.9).toFixed(1)}" fill="#fff" opacity="${(0.55 + r() * 0.4).toFixed(2)}"/>`; }
   else { // a dark wet evening: heavy sky, slanting rain, and puddles catching the last light
     s += `<rect width="360" height="224" fill="#141D28" opacity="0.36"/><rect width="360" height="70" fill="#0E151D" opacity="0.25"/>`;
     for (const [x, y, w2] of [[70, 208, 26], [190, 214, 34], [296, 206, 22]]) s += `<ellipse cx="${x}" cy="${y}" rx="${w2}" ry="3.2" fill="#8FA9C4" opacity="0.5"/><ellipse cx="${x - 4}" cy="${y - 0.6}" rx="${w2 * 0.45}" ry="1" fill="#E6EEF6" opacity="0.6"/>`;
-    s += `<g class="fall">`;
+    s += `<g>`;
     for (let i = 0; i < 90; i++) { const x = r() * 390, y = r() * 230 - 24, len = 10 + r() * 8; s += `<line x1="${x.toFixed(0)}" y1="${y.toFixed(0)}" x2="${(x - len * 0.32).toFixed(0)}" y2="${(y + len).toFixed(0)}" stroke="#D5E6F2" stroke-width="${(0.7 + r() * 0.6).toFixed(1)}" opacity="${(0.35 + r() * 0.4).toFixed(2)}"/>`; } }
   return s + `</g></svg>`;
 }
@@ -1157,7 +1336,7 @@ function hint(){
 }
 
 /* ============================== events ============================== */
-function go(i){ stopPlay(); S.step = clamp(i, 0, STEPS.length - 1); S.at[S.level] = S.step; if (STEPS[S.step].key === "road") S.road = true;
+function go(i){ stopPlay(); filmStop(); freshAwards = new Set(); S.step = clamp(i, 0, STEPS.length - 1); S.at[S.level] = S.step; if (STEPS[S.step].key === "road") S.road = true;
   cur = null; S.justDone = null; $("result").hidden = true; renderSteps(); renderTask(); renderAfter(); save();
   $("task").scrollIntoView({block:"start"}); const h = $("task-h"); if (h) h.focus({preventScroll:true}); }
 function currentQ(){ const st = STEPS[S.step]; return st.qs ? st.qs.find((q) => !qDone(q)) : null; }
@@ -1168,15 +1347,30 @@ document.addEventListener("click", (e) => {
     const on = document.querySelector(`#levels button[data-level="${S.level}"]`); if (b.closest("#levels") && on) on.focus({preventScroll:true}); return; }
   if (b.dataset.set) { let v = b.dataset.val; v = v === "true" ? true : v === "false" ? false : isNaN(+v) ? v : +v; S[b.dataset.set] = v; renderTask(); save();
     const again = document.querySelector(`button[data-set="${b.dataset.set}"][data-val="${b.dataset.val}"]`); if (again) again.focus({preventScroll:true}); return; }
-  if (b.id === "restart") { $("again").innerHTML = `<span>This clears your answers for this level on this device.</span><button type="button" class="btn" id="restart-yes">Clear and start again</button><button type="button" class="btn ghost" id="restart-no">Cancel</button>`; $("restart-yes").focus(); return; }
-  if (b.id === "restart-no" || b.id === "restart-yes") { if (b.id === "restart-yes") { for (const st of STEPS) { delete S.pred[st.key]; delete S.ran[st.key]; delete S.runs[st.key]; delete S.play[st.key]; delete S.tries[st.key]; delete S.pran[st.key]; (st.qs || []).forEach((q) => delete S.qa[q.id]); }
-      if (S.level === 0) Object.assign(S, {grass:25, boxes:0, place:"far", road:false, screened:false, prev:null}); save(); go(0); }
+  if (b.id === "restart") { $("again").innerHTML = `<span>${S.level === 2 ? "This clears your choices, results and awards in Play on this device." : "This clears your answers for this level on this device."}</span><button type="button" class="btn" id="restart-yes">Clear and start again</button><button type="button" class="btn ghost" id="restart-no">Cancel</button>`; $("restart-yes").focus(); return; }
+  if (b.id === "restart-no" || b.id === "restart-yes") { if (b.id === "restart-yes") { for (const st of STEPS) { delete S.pred[st.key]; delete S.ran[st.key]; delete S.runs[st.key]; delete S.play[st.key]; delete S.tries[st.key]; delete S.pran[st.key]; delete S.miss[st.key]; delete S.tile[st.key]; (st.qs || []).forEach((q) => delete S.qa[q.id]); }
+      if (S.level === 0) Object.assign(S, {grass:25, boxes:0, place:"far", road:false, screened:false, prev:null}); if (S.level === 2) S.awards = {}; save(); go(0); }
     $("again").innerHTML = `<button type="button" class="btn ghost" id="restart">Start this level again</button>`; return; }
   if (b.dataset.pset) { const st = STEPS[S.step], c = playChoice(st), k = b.dataset.pset, raw = b.dataset.val, v = raw === "true" ? true : raw === "false" ? false : isNaN(+raw) ? raw : +raw;
-    if (b.getAttribute("aria-disabled") === "true") { say("Not enough points for that. Spend less on something else first."); return; }
-    c[k] = v; save(); renderPlay(st); const again = document.querySelector(`[data-pset="${k}"][data-val="${raw}"]`); if (again) again.focus({preventScroll:true});
+    if (b.getAttribute("aria-disabled") === "true") { $("pmsg").textContent = "Not enough points for that. Spend less on something else first."; return; }
+    const top = b.getBoundingClientRect().top; c[k] = v; delete S.pran[st.key]; delete S.tile[st.key]; save(); renderPlay(st);
+    const again = document.querySelector(`[data-pset="${k}"][data-val="${raw}"]`); // the result above has gone, so keep the pressed button where it was on the screen
+    if (again) { again.focus({preventScroll:true}); window.scrollBy(0, again.getBoundingClientRect().top - top); }
     say(`Points left: ${st.budget - spent(st, c)} of ${st.budget}.`); return; }
-  if (b.id === "motion") { S.still = !S.still; document.body.classList.toggle("still", S.still); b.setAttribute("aria-pressed", S.still); b.textContent = S.still ? "Play movement" : "Pause movement"; save(); return; }
+  if (b.dataset.tile !== undefined) { const st = STEPS[S.step]; S.tile[st.key] = +b.dataset.tile; save(); renderPlay(st);
+    const t = document.querySelector(`[data-tile="${b.dataset.tile}"]`); if (t) t.focus({preventScroll:true}); say(`Run ${+b.dataset.tile + 1} of 20: ${pairWord(playResult(st).run.last)} after 10 years.`); return; }
+  if (b.dataset.aw) { const A = AWARDS[b.dataset.aw], open = b.getAttribute("aria-expanded") === "true", got = b.classList.contains("got");
+    document.querySelectorAll(".awchip").forEach((x) => x.setAttribute("aria-expanded", "false"));
+    if (open) { $("awinfo").innerHTML = ""; return; }
+    b.setAttribute("aria-expanded", "true");
+    $("awinfo").innerHTML = `<p><strong>${A.name}.</strong> ${got ? A.why : `To earn it: ${A.how}.`}</p>` + (got && A.who ? `<p class="who">This award celebrates <strong>${A.who[0]}</strong> (${A.who[1]}). ${A.who[2]}</p>` : ""); return; }
+  if (b.id === "fwatch") { const st = STEPS[S.step]; return filmStart(playResult(st), () => { renderPlay(st); const w = $("fwatch"); if (w) w.focus({preventScroll:true}); }, reducedMotion()); }
+  if (b.id === "fskip") { const f = film; filmStop(); if (f) f.done(); return; }
+  if (b.id === "fnext") { if (!film) return; clearTimeout(film.t); film.paused = true; filmStep();
+    if (film) { $("runbar").innerHTML = barHTML(); $("fnext").focus({preventScroll:true}); say(`${$("pcap").textContent} ${eventsText(yearEvents(film.run, film.y))}.`); } return; }
+  if (b.id === "fpause") { if (!film) return; clearTimeout(film.t); film.paused = !film.paused;
+    if (film.paused) { filmDraw(); say(`Paused. ${$("pcap").textContent} ${eventsText(yearEvents(film.run, film.y))}.`); } else { filmDraw(); filmHold(); } // Play holds the year on screen for its second, then goes on
+    if (film) { $("runbar").innerHTML = barHTML(); $("fpause").focus({preventScroll:true}); } return; }
   if (b.id === "skip") { const d = playing && playing.done; stopPlay(); if (d) d(); return; }
   if (b.id === "run") return runNow();
   if (b.id === "hint") return hint();
@@ -1191,17 +1385,21 @@ document.addEventListener("click", (e) => {
   const fb = $("fb"); if (fb && (b.id === "check" || b.id === "show")) fb.focus({preventScroll:true});
   else { const same = $(b.id); if (same) same.focus({preventScroll:true}); }
 });
+document.addEventListener("keydown", (e) => { // the 20 tiles are one stop for the Tab key; the arrow keys move between them
+  const t = e.target.closest ? e.target.closest(".tiles button") : null; if (!t) return;
+  const all = [...t.parentElement.children], i = all.indexOf(t), to = {ArrowRight:i + 1, ArrowLeft:i - 1, ArrowDown:i + 5, ArrowUp:i - 5, Home:0, End:all.length - 1}[e.key];
+  if (to === undefined || !all[to]) return; e.preventDefault(); all.forEach((b) => { b.tabIndex = -1; }); all[to].tabIndex = 0; all[to].focus(); });
 document.addEventListener("change", (e) => { const t = e.target, st = STEPS[S.step];
   if (t.name === "pred") { S.pred[st.key] = +t.value; save(); }
   if (t.name === "q") { const q = currentQ(); if (q) { const a = S.qa[q.id] = S.qa[q.id] || {}; a.pick = +t.value; a.checked = false; } } });
 function start(){
   try { const saved = JSON.parse(localStorage.getItem(STORE) || "null");
     if (saved && typeof saved.step === "number") { const lv = [0, 1, 2].includes(saved.level) ? saved.level : 0;
-      if (saved.step < LEVELS[lv].steps.length) { S = Object.assign(FRESH(), saved, {level:lv, justDone:null, fresh:null}); STEPS = LEVELS[lv].steps; } } } catch (e) { $("save-warning").hidden = false; }
+      if (saved.step < LEVELS[lv].steps.length) { S = Object.assign(FRESH(), saved, {level:lv, justDone:null, fresh:null}); STEPS = LEVELS[lv].steps;
+        if (saved.ver !== 2) { S.ver = 2; S.pran = {}; S.awards = {}; delete S.still; } } } } catch (e) { $("save-warning").hidden = false; }
   STEPS = LEVELS[S.level].steps;
-  document.body.classList.toggle("still", !!S.still);
   renderSteps(); renderTask();
-  const st = STEPS[S.step]; if (st.play ? S.pran[st.key] : !st.quiz && !st.free && S.ran[st.key]) runNow(true); else renderAfter();
+  const st = STEPS[S.step]; if (!st.play && !st.quiz && !st.free && S.ran[st.key]) runNow(true); else renderAfter();
 }
 start();
 </script>

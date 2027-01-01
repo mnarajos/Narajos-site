@@ -111,7 +111,9 @@ export const gcseLearnPhotos = {
   ],
   "b3-mabuses": [
     {after: 0, id: "lateral-flow-test-control-line-only", title: "A test strip with antibodies",
-      note: "Pregnancy tests use a strip like this, with monoclonal antibodies on it. This is a different rapid test: only the control line (C) shows."}
+      note: "Pregnancy tests use a strip like this, with monoclonal antibodies on it. This is a different rapid test: only the control line (C) shows."},
+    {after: 1, id: "dupilumab-injection-pen", title: "A monoclonal antibody as a medicine",
+      note: "This pen injects dupilumab, a monoclonal antibody. It binds to a receptor on some cells and blocks signals that cause inflammation. It treats conditions such as severe eczema and asthma. It is a protein, so it is injected, not swallowed, and kept in a fridge so that it does not denature. Names ending in mab often show a monoclonal antibody."}
   ],
   "b3-plantdetect": [
     {after: 0, id: "leaf-miner-tracks", title: "Damage on a leaf",
@@ -121,7 +123,12 @@ export const gcseLearnPhotos = {
   ],
   "b3-plantdefence": [
     {after: 1, id: "gorse-spines-close", title: "Gorse spines",
-      note: "This gorse shoot is covered in sharp spines, which help to stop animals eating it."}
+      note: "This gorse shoot is covered in sharp spines, which help to stop animals eating it."},
+    {after: 1, id: "mimosa-stem-hairs-magnified", title: "Hairs on a stem",
+      note: "Fine hairs cover this Mimosa stem, seen magnified. Hairs can deter animals from feeding on a plant."},
+    {after: 1, animation: "own-mimosa-leaves-folding-when-touched"},
+    {after: 1, id: "mimosa-leaflet-bases-magnified", title: "Where the leaf folds",
+      note: "Mimosa leaflets, seen magnified. When a leaf is touched, water moves out of cells in the pale swellings at the base of each leaflet, so the leaflets fold."}
   ],
   "b7-foodsecurity": [
     {after: 0, id: "barley-ears-in-field", title: "A barley field",
@@ -491,6 +498,8 @@ export const gcseLearnPhotos = {
   "b3-devel": [
     {after: 0, id: "white-foxglove-flowers", title: "A foxglove",
     note: "Digitalis was first extracted from foxgloves. The whole plant is poisonous, so the dose of the drug has to be exactly right."},
+    {after: 1, id: "dupilumab-medicine-box", title: "What a new medicine can cost",
+      note: "Developing and testing a new drug takes years and costs a great deal. Antibody medicines are also expensive to make, because they are produced by living cells. In 2026 the list price of this box of two pens was about £1,265."},
     {after: 4, build: placeboCapsules}
   ],
   "b2-lungs2": [

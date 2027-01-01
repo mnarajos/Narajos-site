@@ -11,6 +11,16 @@ if (!bank || !Array.isArray(bank.questions) || !window.KeystoneShortAnswerKit) r
 var made = window.KeystoneShortAnswerKit("f171"), add = made.add, written = made.written, sentences = made.sentences, calculate = made.calculate, hb = "/human-biology/";
 
 /* ---------- State, identify and outline ---------- */
+written("select-controls", "5.2", "apply", 3, "case", "Choosing controls for a study",
+ "One factory investigates vibrating tools and a hand disorder. Cases are workers with the disorder. Controls are workers without it who never used the tools. Explain how selecting these controls could distort the comparison. Describe a better way to select controls.",
+ [["The rule excludes tool users from the control group.", ["workers without the disorder who used tools cannot be recruited"], ["the groups are different"]],
+  ["Tool use can therefore appear more strongly linked to the disorder than it really is.", ["any past tool use among cases would stand out against no use among controls by design"], ["the results are biased (without explaining the effect)"]],
+  ["Select factory workers without the disorder regardless of past tool use.", ["sample at random from workers at the same factory without the disorder, then check their tool-use histories"], ["select all controls from a factory that uses no vibrating tools"]]],
+ "one for the exclusion, one for its effect and one for a suitable comparison group.",
+ "The rule excludes tool users who stayed free of the disorder. That can exaggerate the apparent link between tool use and illness. Sample workers without the disorder from the same factory, whether or not they used the tools.",
+ "Controls should represent the population that supplied the cases. Their earlier exposure is something to measure after selection.",
+ "A control in a case-control study can have the exposure being investigated.",
+ "Which workers have no chance of entering the control group under this rule?");
 written("terms", "1.1", "core", 2, "outline", "Two medical terms", "State what is meant by a medical sign and by a medical syndrome.",
  [["Sign: something about a disease that another person can see or measure.", ["a finding from an examination or a test, such as a rash or a high temperature"], ["something that the patient feels"]],
   ["Syndrome: a group of signs and symptoms that occur together.", ["a set of signs and symptoms"], ["a disease", "several diseases"]]],
@@ -20,8 +30,8 @@ written("hypertension-harm", "1.2.1.aorta", "apply", 2, "outline", "The effects 
  [["The walls of the arteries become thicker and harder.", ["the artery walls are damaged", "atherosclerosis"], ["it damages the body"]],
   ["A weak part of an artery wall can widen and form an aneurysm.", ["an aneurysm may burst"], ["the artery gets bigger"]],
   ["The heart has to work harder, so it can become larger.", ["the heart muscle thickens", "the heart may fail"], ["the heart beats"]],
-  ["A blood vessel can block or burst, which can cause a heart attack or a stroke.", ["heart attack", "stroke"], ["it is dangerous"]]],
- "any two of these effects.", "The walls of the arteries become thicker and harder. The heart also has to work harder to pump blood, so it can become larger.",
+  ["Damage to a coronary artery can contribute to a blockage and heart attack. A blockage or bleed in the brain can cause a stroke.", ["heart attack", "stroke"], ["it is dangerous"]]],
+ "any two of these effects.", "Artery walls can become thicker and less elastic. The left ventricle also has to pump against greater pressure, so its muscular wall may thicken.",
  "The question asks about the heart and the blood vessels, so kidney damage earns nothing here.", "Causes of hypertension, such as too much salt, do not answer this question. It asks for the effects.", "What does high pressure do to the walls of an artery? What does it do to the heart?");
 written("toxoplasmosis-risk", "1.3.1.protozoa", "apply", 3, "outline", "Reducing the risk of toxoplasmosis", "Priya is pregnant. She has a cat, and she grows vegetables in her garden. Outline three ways for her to reduce her risk of toxoplasmosis.",
  [["Ask another person to empty the cat litter tray, or wear gloves to do it.", ["avoid contact with cat faeces"], ["avoid cats"]],
@@ -37,7 +47,7 @@ add("pathogen-errors", "1.3.1.fungi", "multi", "core", 2, "outline", "Two errors
    misconception: "TB spreads through the air, as many viruses do, but it is caused by a bacterium.", hintCue: "What does the V in HIV stand for? Which medicines treat TB?" });
 
 /* ---------- Describe and explain ---------- */
-written("crohns-medicine", "2.2.nocure", "apply", 3, "describe", "Crohn’s disease: a benefit and a risk", "A patient with Crohn’s disease starts to take an immunosuppressant. Explain how it can reduce her symptoms, and give one risk.",
+written("crohns-medicine", "2.2.nocure", "apply", 3, "describe", "Crohn’s disease: a benefit and a risk", "A patient with Crohn’s disease starts to take an immunosuppressant. Explain how it can reduce her symptoms, and state one risk.",
  [["It reduces the activity of her immune system.", ["the immune system attacks the gut less"], ["it stops the immune system", "it kills immune cells"]],
   ["There is less inflammation in her gut, so she has less pain or diarrhoea.", ["remission is more likely"], ["less swelling (without saying where)", "it reduces pain"]],
   ["Risk: she is more likely to get infections.", ["her defence against pathogens is weaker"], ["side effects"]]],
@@ -107,7 +117,7 @@ written("glucose-choice", "4.2.2.choosing", "apply", 3, "case", "Choosing a gluc
  "I would choose option 2. The sensor takes readings while Hana sleeps, so it can find a low glucose level at night. It also sends a warning to her phone, so she can eat or drink something before the level gets dangerous.",
  "An examiner can accept either option if the reasons support it. The best reasons use a fact from the question: her glucose falls at night.", "‘It is better’ or ‘it is easier’ is not a reason. Say what it does for Hana.", "What is Hana’s problem? Which option can help while she is asleep?",
  { needPoints: 3, mustInclude: [0], caseNotes: ["Option 1: she pricks her finger and tests her blood four times each day.", "Option 2: a sensor on her arm takes a reading every five minutes.", "The sensor sends a warning to her phone if the level is low."] });
-written("pin-infection", "1.3.1.hospital", "apply", 4, "case", "An infection in hospital", "Ben has a broken leg, held in place by metal pins through his skin. After a week in hospital, the skin around one pin is red and there is pus.\n\nExplain how to find the cause. Then describe two precautions.",
+written("pin-infection", "1.3.1.hospital", "apply", 4, "case", "An infection in hospital", "Ben has a broken leg, held in place by metal pins through his skin. After a week in hospital, the skin around one pin is red and there is pus.\n\nDescribe how to find the cause. Then outline two precautions.",
  [["Take a swab of the pus and test it for bacteria.", ["test for MRSA", "take a blood sample and test it for bacteria"], ["do a test"]],
   ["The result shows which bacteria are there, or which antibiotic will kill them.", ["so he gets the correct antibiotic"], ["to see what is wrong"]],
   ["Staff wash their hands before and after they touch the pins.", ["they wear sterile gloves"], ["staff are clean"]],
@@ -117,7 +127,7 @@ written("pin-infection", "1.3.1.hospital", "apply", 4, "case", "An infection in 
  "Staff should take a swab of the pus and test it for bacteria. The result shows which antibiotic will kill the bacteria. To prevent this, staff should wash their hands before and after they touch the pins. They should also change the sterile dressings regularly.",
  "Give exact precautions. Name an object and an action, and say when it is done.", "‘Keep the ward clean’ is too vague to earn a mark.", "The first part needs a test and a reason. For the second part, think about hands, dressings and instruments.",
  { needPoints: 4, mustInclude: [0, 1] });
-written("cream-trial", "5.2.trials", "apply", 4, "case", "Weaknesses of a trial", "The notes describe a trial of a new cream for painful joints.\n\nIdentify two weaknesses of this trial. Suggest an improvement for each one.",
+written("cream-trial", "5.2.trials", "apply", 4, "case", "Weaknesses of a trial", "The notes describe a trial of a new cream for painful joints.\n\nIdentify two weaknesses of this trial. Outline an improvement for each one.",
  [["There is no control group. Give half of the patients a placebo cream.", ["the patients may feel better because they expect to"], ["it is not fair"]],
   ["The sample is small. Use many more patients.", ["one unusual result has a large effect"], ["there are 24 patients"]],
   ["All of the patients are from one hospital. Use patients from several hospitals.", ["the sample may not represent all patients"], ["they are all the same"]],
@@ -324,4 +334,76 @@ var olderShares = {
  if (q.markPoints) q.tariffNote = e ? e[1] : "one for each point.";
  if (e && e[2]) q.needPoints = e[2];
 });
+
+/* Scenario flashcards moved into written questions (31 December 2026). */
+written("baby-review", "2.3", "apply", 3, "case", "A routine baby review",
+ "At a baby’s routine review, a parent asks about feeding and vaccinations. Outline three ways that the visit can help this family.",
+ [["The health visitor can listen to the parent's concerns and give advice about feeding.", ["support with feeding"], ["the visit is helpful"]],
+  ["The health visitor can give information about vaccinations so that the parent can make a decision.", ["answer questions about vaccines"], ["the baby is vaccinated (without information for the parent)"]],
+  ["The health visitor can check the baby's growth and development and arrange more help if needed.", ["measure weight and length and refer if there is a concern"], ["a check-up (without saying what is checked)"]]],
+ "one for each way of helping.",
+ "The health visitor can listen to the parent's worries and give advice about feeding. They can explain what each vaccination protects against. They can also check the baby's growth and development, and refer the family if there is a concern.",
+ "A review supports the parent as well as checking the baby.",
+ "A routine review is not only a list of measurements.",
+ "What did the parent come to ask about?");
+written("meal-plan-cost", "2.3", "apply", 3, "case", "A meal plan that costs too much",
+ "A man cannot afford a main food in his dietitian’s meal plan. Explain how counselling could help him to follow the plan.",
+ [["The professional listens to find out what he can afford and what he likes to eat.", ["ask about his circumstances and preferences"], ["tell him to try harder"]],
+  ["Together they choose a cheaper food that gives similar nutrients.", ["agree an affordable alternative that meets the same need"], ["remove the food without replacing it"]],
+  ["They agree a realistic plan and review it later.", ["set a goal he can manage and arrange a follow-up"], ["give him a leaflet"]]],
+ "one for finding the problem, one for the change and one for the follow-up.",
+ "The dietitian listens to find out what he can afford and likes. They agree a cheaper food with similar nutrients. They set a realistic plan and meet again to see how it is going.",
+ "Counselling is a two-way talk. It makes the advice fit the person's life.",
+ "Advice that a person cannot follow does not help, however correct it is.",
+ "What does the dietitian need to find out first?");
+written("acid-medicine-hernia", "2.2", "apply", 3, "case", "Two measures for a hiatus hernia",
+ "A man with a hiatus hernia has heartburn after large late meals. He is advised to eat smaller, earlier meals and to take an acid-reducing medicine. Explain how each helps, and state one limit.",
+ [["A smaller, earlier meal means that the stomach is less full when he lies down, so less of its contents move into the oesophagus.", ["less reflux when he goes to bed"], ["food is healthier"]],
+  ["The medicine reduces the acid in the stomach, so the contents that do move up irritate the oesophagus less.", ["less acidic contents cause less heartburn"], ["it stops the pain (without mentioning acid)"]],
+  ["Neither measure moves the stomach back or repairs the hernia.", ["the hernia is still there"], ["it may not work (without saying why)"]]],
+ "one for each measure and one for the limit.",
+ "Eating a smaller meal earlier leaves less in the stomach at bedtime, so reflux is less likely. The medicine lowers the acid, so reflux irritates the oesophagus less. The hernia itself is not repaired.",
+ "One measure changes how much moves up. The other changes what moves up.",
+ "Feeling better does not show that the hernia has gone.",
+ "Which measure changes the amount of reflux, and which changes the acid?");
+written("noise-controls", "4.2.1", "apply", 3, "case", "Hearing loss in a factory",
+ "Tests show worse hearing in several workers near loud machines. The factory arranges follow-up for each one. Explain why it should also check its noise controls.",
+ [["Several workers in the same noisy area have changed, so the cause may be something that they share at work.", ["a pattern in a group suggests a shared exposure"], ["noise is bad"]],
+  ["Checking the controls, such as machine covers and ear protection, can protect workers who are still exposed.", ["prevent more hearing loss in others"], ["treat the workers who have hearing loss"]],
+  ["Follow-up of each worker is still needed, because the pattern does not prove the cause of each person's change.", ["each worker may have a different cause"], ["the tests may be wrong (with no reason)"]]],
+ "one for the pattern, one for protection and one for the limit of the pattern.",
+ "Several workers in the same noisy area have worse hearing, which suggests a shared cause. Checking covers and ear protection can stop more damage. Each worker still needs follow-up, because other things can also affect hearing.",
+ "Screening a group can point to a problem in the workplace as well as in one person.",
+ "A follow-up helps one worker. It does not make the workplace safer.",
+ "What do these workers have in common?");
+written("evening-glucose", "4.2.1", "apply", 3, "case", "High readings in the evening",
+ "A woman with diabetes records high blood glucose estimates in the evening on several days. Explain how her diabetes clinic could use this pattern.",
+ [["The clinic compares the readings with her meals, activity and medicine at those times.", ["look at what happened before the high readings"], ["look at the readings"]],
+  ["The clinic can change her management plan if the information supports a change.", ["review the dose, the timing or the diet with her"], ["give more medicine (with no review)"]],
+  ["The clinic arranges a follow-up to see whether the evening readings improve.", ["keep recording and check again"], ["the diabetes is cured"]]],
+ "one for finding out why, one for acting and one for checking.",
+ "The clinic compares the high readings with what she ate, how active she was and when she took her medicine. It reviews her plan with her. It then checks later readings to see whether the change helped.",
+ "A repeated pattern is a reason to look for a cause. The timing alone does not show the cause.",
+ "A high reading does not by itself show that the medicine has failed.",
+ "What else was happening in the evening?");
+written("sensor-gap-strip", "4.2.2", "stretch", 3, "case", "A gap in the glucose record",
+ "A glucose sensor stopped recording overnight. A morning urine strip shows no glucose. A trainee says, ‘His blood glucose stayed steady.’ Explain why this conclusion is not justified.",
+ [["The sensor made no record, so the blood glucose levels during that night are unknown.", ["there are no readings for the night"], ["the sensor is unreliable"]],
+  ["The urine strip tests one sample, so it cannot show how blood glucose changed over time.", ["one test gives no pattern"], ["strips are inaccurate (with no reason)"]],
+  ["Glucose usually appears in urine only when blood glucose is high, so a negative strip cannot rule out a low level.", ["a negative strip does not show a low blood glucose"], ["negative means normal"]]],
+ "one for the gap, one for the single sample and one for what a negative result cannot show.",
+ "The sensor recorded nothing that night, so the levels are unknown. The strip tests one sample and cannot show changes over time. A negative result also cannot show that his blood glucose did not fall too low.",
+ "Missing data stays missing. A different test taken later cannot fill it in.",
+ "No glucose in urine does not mean that blood glucose stayed normal.",
+ "What can one sample, taken in the morning, tell you about the night?");
+written("diary-and-das28", "4.2.2", "apply", 3, "case", "A diary and a disease score",
+ "A clinic scores Ari’s rheumatoid arthritis with DAS28 at appointments. Ari records his morning stiffness daily. Explain what each method shows, and state one limit of the diary alone.",
+ [["The diary shows how his stiffness changes from day to day between appointments.", ["it records symptoms at home"], ["it is useful"]],
+  ["The DAS28 score measures disease activity at the appointment, using several findings.", ["it combines joint examination, a blood result and the patient's rating"], ["it is more accurate"]],
+  ["The diary records one reported symptom, with no examination of the joints, so it cannot give the disease activity score.", ["stiffness alone does not show how active the disease is"], ["he might forget (without linking to what it cannot show)"]]],
+ "one for each method and one for the limit.",
+ "The diary shows daily changes in stiffness between visits. DAS28 measures disease activity at a visit using several findings. The diary alone records one symptom and cannot show swelling or blood results.",
+ "The two methods answer different questions, so the clinic can use them together.",
+ "A symptom diary is evidence, but it is not a disease activity score.",
+ "Which method can be used every day, and which includes an examination?");
 })();

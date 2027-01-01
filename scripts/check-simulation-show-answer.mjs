@@ -41,7 +41,9 @@ try {
       await page.locator('button:visible').filter({ hasText: new RegExp(`^\\s*${step.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`) }).first().click();
     };
     for (const area of ['core', 'more', 'apply']) {
-      await id('areas').locator(`[data-area="${area}"]`).click();
+      // Core is the Guided mode; Investigate further and Apply are the two sets in Practice (see /assets/sim-modes.js).
+      await page.locator(`button[data-sim-mode="${area === 'core' ? 'guided' : 'practice'}"]`).click();
+      if (area !== 'core') await id('areas').locator(`[data-area="${area}"]`).click();
       const total = Number((await id('task').locator('.stepnum').textContent()).match(/of (\d+)/)[1]);
       for (let n = 1; n <= total; n++) {
         const where = `${path} ${area} task ${n}`;

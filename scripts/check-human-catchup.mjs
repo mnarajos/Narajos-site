@@ -134,11 +134,11 @@ export async function checkHumanCatchup(browser, base) {
       }
       await expand(stage("guided"));
       if (key === "f171/1.2.1.aorta") {
-        await stage("guided").getByRole("radio").nth(1 - lesson.guided.answer).check();
+        await stage("guided").locator(`input[type="radio"][value="${1 - lesson.guided.answer}"]`).check();
         await stage("guided").getByRole("button", {name: "Check", exact: true}).click();
         await stage("guided").getByText(/pressure reading does not show vessel shape/).waitFor();
       }
-      await stage("guided").getByRole("radio").nth(lesson.guided.answer).check();
+      await stage("guided").locator(`input[type="radio"][value="${lesson.guided.answer}"]`).check();
       await stage("guided").getByRole("button", { name: "Check", exact: true }).click();
       assert(await feedback(stage("guided"), key === "f171/1.2.1.aorta" ? "corrected" : "correct").isVisible(), key);
       await expand(stage("independent"));
@@ -148,7 +148,7 @@ export async function checkHumanCatchup(browser, base) {
         assert(await image.evaluate(async el => { await el.decode(); return el.naturalWidth > 0; }));
       }
       if (lesson.apply.options) {
-        await stage("independent").getByRole("radio").nth(lesson.apply.answer).check();
+        await stage("independent").locator(`input[type="radio"][value="${lesson.apply.answer}"]`).check();
         await stage("independent").getByRole("button", { name: "Check", exact: true }).click();
         assert(await feedback(stage("independent"), "correct").isVisible(), key);
       } else {
@@ -727,8 +727,8 @@ export async function checkHumanCatchup(browser, base) {
       ["f170/3.2.1/1", ["action-potential-ions.svg", "myelinated-axon.svg"]], ["f170/3.2.1/2", ["f170-autonomic-cns-pns.svg"]],
       ["f172/a1/1", ["meiosis.svg"]], ["f172/a2/1", ["punnett-cross.svg"]],
       ["f172/a2/2", ["punnett-cross.svg"]], ["f172/a3/1", ["genetic-test.svg", "f172-variant-significance.svg"]],
-      ["f172/a3/2", ["f172-genetic-consent.svg"]], ["f172/a4/1", ["f172-gene-therapy-methods.svg"]],
-      ["f172/a4/2", ["gene-delivery.svg", "f172-editing-risk.svg"]],
+      ["f172/a3/2", ["f172-genetic-consent.svg"]], ["f172/a4/1", ["f172-crispr.svg"]],
+      ["f172/a4/2", ["f172-viral-vector.svg", "f172-editing-risk.svg"]],
       ["f173/a3/2", ["benedicts-controls.svg", "f173-control-comparison.svg"]],
       ["f173/a2/1", ["hb-blood-cells-sem.webp", "hb-pancreas-tem.webp"]],
       ["f174/a2/0", ["iron-blood-oxygen.svg"]], ["f174/a2/1", ["water-balance.svg"]], ["f174/a2/2", ["body-composition.svg"]],
@@ -846,7 +846,7 @@ export async function checkHumanCatchup(browser, base) {
       ["f172/a1.mitosis", [], ["f172-mitosis-alleles.svg"]],
       ["f172/a2", ["f172-genotype-phenotype.svg"], ["punnett-cross.svg", "punnett-cross.svg", "f172-conditional-carrier.svg"]],
       ["f172/a3", ["f172-variant-significance.svg", "f172-genetic-consent.svg"], ["genetic-test.svg", "genetic-test.svg"]],
-      ["f172/a4", ["f172-gene-therapy-methods.svg"], ["f172-gene-expression-comparison.svg", "f172-gene-expression-comparison.svg", "f172-gene-expression-comparison.svg"]],
+      ["f172/a4", ["f172-crispr.svg"], ["f172-gene-expression-comparison.svg", "f172-gene-expression-comparison.svg", "f172-gene-expression-comparison.svg"]],
       ["f173/a2", ["hb-skeletal-striated.webp"], ["hb-blood-cells-sem.webp", "f170-magnification-resolution.svg", "human-erythrocytes.jpg"]],
       ["f173/a3", ["benedicts-controls.svg", "f173-chromatography-partition.svg"], ["chromatography.svg", "chromatography.svg", "chromatography.svg"]],
       ["f174/a1", [], ["meals-energy-iron.svg", "f174-iron-haemoglobin-oxygen.svg"]],
@@ -933,7 +933,7 @@ export async function checkHumanCatchup(browser, base) {
     for (const [route, files] of [
       ["f172/a3", ["f172-variant-significance.svg"]],
       ["f172/a3.counselling", ["f172-genetic-consent.svg"]],
-      ["f172/a4", ["f172-gene-therapy-methods.svg", "f172-somatic-target.svg"]],
+      ["f172/a4", ["f172-crispr.svg", "f172-somatic-target.svg"]],
       ["f173/a3", ["benedicts-controls.svg", "f173-chromatography-partition.svg"]]
     ]) {
       await page.evaluate(key => localStorage.removeItem(key), localPractice);

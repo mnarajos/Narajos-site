@@ -15,11 +15,11 @@ var written = window.KeystoneShortAnswerKit("f170").written;
 /* ---------- 1.1.2 Observing cells and organelles ---------- */
 written("so-tem-sem", "1.1.2", "core", 2, "outline", "TEM and SEM",
  "Outline two differences between a transmission electron microscope (TEM) and a scanning electron microscope (SEM).",
- [["In a TEM, electrons pass through a thin section. In an SEM, electrons bounce off the surface.", ["a TEM needs a very thin specimen, but an SEM does not"], ["they use electrons"]],
+ [["In TEM, electrons pass through a thin section. In SEM, a beam scans the surface and the detector collects electrons from it.", ["a TEM needs a very thin specimen, but an SEM does not"], ["they use electrons"]],
   ["A TEM image is flat (2D) and shows the inside of a cell. An SEM image looks 3D and shows the surface.", ["TEM shows organelles inside the cell, but SEM shows the outside"], ["the images look different"]],
-  ["A TEM has a higher resolution than an SEM.", ["a TEM shows smaller detail", "a TEM can magnify more"], ["a TEM is better"]]],
+  ["TEM typically resolves finer detail than SEM.", ["a TEM can distinguish two points closer together"], ["a TEM can magnify more", "a TEM is better"]]],
  "any two of these differences.",
- "In a TEM, electrons pass through a thin section, and the image shows the inside of the cell. In an SEM, electrons bounce off the surface, and the image looks 3D.",
+ "In TEM, electrons pass through a thin section to show internal detail. In SEM, a beam scans the surface. Electrons detected from the surface produce an image that shows its shape.",
  "A difference needs both sides. Say something about the TEM and something about the SEM.",
  "Both are electron microscopes, so ‘it uses electrons’ is not a difference.", "Where do the electrons go in each microscope? What does each image show?");
 written("so-haemocytometer", "1.1.2.counting", "core", 2, "outline", "Counting cells in two ways",
@@ -104,7 +104,7 @@ written("so-septal-defects", "2.1.3.defects", "core", 2, "outline", "Holes in th
  "The septum is the wall that separates the left side of the heart from the right side.",
  "The opening is between two chambers. ‘In the atrium’ does not say which wall.", "What does ‘septal’ refer to? Which chambers does each name include?");
 written("so-dexa", "2.1.3", "core", 2, "outline", "A DEXA scan",
- "State what a DEXA scan measures, and name the condition that it is used to monitor.",
+ "State what a DEXA scan measures and the condition that it is used to monitor.",
  [["It measures bone density.", ["bone mineral density", "how much mineral is in the bone"], ["it looks at bones", "bone strength"]],
   ["It is used to monitor osteoporosis.", ["osteoporosis"], ["broken bones", "arthritis"]]],
  "one for what is measured and one for the condition.",
@@ -123,7 +123,7 @@ written("so-cirrhosis-effects", "2.1.3.cirrhosis", "core", 2, "outline", "Effect
 
 /* ---------- 2.2.1 The system ---------- */
 written("so-system-example", "2.2.1", "core", 3, "outline", "An organ system",
- "State what is meant by an organ system. Name one organ system and two of its organs.",
+ "State what is meant by an organ system. State the name of one organ system and two of its organs.",
  [["A group of organs that work together to carry out a function.", ["organs working together for one job"], ["a group of organs", "a group of tissues"]],
   ["A correct system, for example the digestive system.", ["respiratory system", "circulatory system", "excretory system", "nervous system"], ["the body"]],
   ["Two organs from that system, for example the stomach and the small intestine.", ["the lungs and the trachea", "the heart and the arteries", "the kidneys and the bladder"], ["one organ only", "an organ from a different system"]]],
@@ -235,7 +235,7 @@ written("so-saprophyte-feeding", "4.1.2", "core", 3, "outline", "How a saprophyt
  "This is extracellular digestion: the food is digested before it is taken in.",
  "A parasitic fungus feeds on a living host. A saprophytic fungus feeds on dead material.", "Where does the digestion happen: inside the fungus or outside it? What must happen before the food can be absorbed?");
 written("so-fungal-diseases", "4.1.2", "core", 2, "outline", "Fungal diseases",
- "Name two diseases caused by fungi in humans. For each one, state the part of the body that it affects.",
+ "State two diseases caused by fungi in humans. For each one, state the part of the body that it affects.",
  [["Athlete’s foot affects the skin of the feet.", ["athlete’s foot: between the toes"], ["athlete’s foot (without the part of the body)"]],
   ["Vaginal candidiasis (thrush) affects the vagina.", ["thrush: the vagina"], ["thrush (without the part of the body)"]],
   ["Aspergillosis affects the lungs.", ["aspergillosis: the airways"], ["aspergillosis (without the part of the body)"]]],
@@ -277,7 +277,7 @@ written = window.KeystoneShortAnswerKit("f171").written;
 
 /* ---------- 1.2.2 Causes of physiological disorders ---------- */
 written("so-polypharmacy", "1.2.2.causes", "core", 3, "outline", "Polypharmacy",
- "State what is meant by polypharmacy. Give one benefit and one risk.",
+ "State what is meant by polypharmacy. State one benefit and one risk.",
  [["Polypharmacy: taking several medicines at the same time.", ["a person is prescribed many medicines together"], ["taking medicine", "taking too much of one medicine"]],
   ["Benefit: several conditions are treated at the same time.", ["each condition gets its own treatment"], ["it helps the patient"]],
   ["Risk: the medicines can interact, or cause more side effects.", ["adverse drug reactions are more likely", "it is easier to take the wrong dose"], ["it is dangerous"]]],
@@ -431,7 +431,7 @@ written("so-percentile", "4.2.1.growth", "core", 2, "outline", "Reading a growth
 
 /* ---------- 4.2.2 Methods of monitoring ---------- */
 written("so-monitoring-meaning", "4.2.2.choosing", "core", 2, "outline", "What monitoring is for",
- "State what is meant by monitoring. Give one benefit of regular monitoring for a person who has a long-term condition.",
+ "State what is meant by monitoring. State one benefit of regular monitoring for a person who has a long-term condition.",
  [["Monitoring: repeating a measurement over time to see if a condition changes.", ["checking the same thing again at intervals"], ["measuring something", "a test"]],
   ["Benefit: a change is found early, so the treatment can be adjusted.", ["complications can be prevented", "the person can see whether the treatment is working"], ["it keeps them healthy", "it helps the doctor"]]],
  "one for the meaning and one for a benefit.",

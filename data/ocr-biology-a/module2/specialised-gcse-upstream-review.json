@@ -1,0 +1,51 @@
+{
+  "sourceRevision": "3f2605e93bd8a1d90a0d78512025325b229fb958",
+  "reviewedMain": "8589f1e2403feb78125317aedcc3acff2d1a29eb",
+  "scope": "Exact reviewed upstream changes; copied source snapshots remain pinned and unchanged.",
+  "files": {
+    "public/gcse/index.html": {
+      "sha256": "8927569c3179ec0935be27bff792d4b110d6d417730fe26b1e04fa656bf8f214",
+      "reason": "Changes add chemistry questions and homepage sharing; the copied B1 specialised-cell and differentiation concepts are unchanged. Main to 31 December: further question, photo and feedback changes; the specialised-cell and differentiation concepts are byte-identical to the last review. Checked again at 63a1a80e: both concepts are byte-identical. Checked again at 8589f1e2: one line changes how graph axis names show on phones; the copied concepts are byte-identical."
+    },
+    "public/gcse/photo-questions.js": {
+      "sha256": "647acf255b591a897b11a87754ad355c70be985fef016bdac6946c281590c33e",
+      "reason": "The B1 root-hair feedback now specifies aerobic respiration. The OCR working copy already uses the broader accurate statement that respiration releases energy from organic molecules; an unrelated thermometer photo also changed. Checked again on 31 December: later changes do not alter the copied specialised-cell or differentiation teaching. Checked on 1 January 2027: the added dupilumab monoclonal antibody material (B3) does not alter the copied specialised-cell or differentiation teaching."
+    },
+    "public/assets/gcse-learn-text-b1.js": {
+      "sha256": "2ec9cb6e5991bd1f447ea12366cb8a6335b992a6cf927b06dbbcf856f4a5dcb7",
+      "reason": "B1 wording now says cells in xylem and phloem tubes. The OCR lesson already distinguishes xylem vessel elements and phloem sieve-tube elements. Checked again on 31 December: later changes do not alter the copied specialised-cell or differentiation teaching."
+    },
+    "public/assets/gcse-learn-questions-b1.js": {
+      "sha256": "386dd7678502b5479647a38f88610bfefab885dab22d3cf48bc52d9b6d260022",
+      "reason": "B1 xylem/phloem feedback now names cells in tubes. The OCR working questions already name xylem vessel elements and phloem sieve-tube elements."
+    },
+    "public/assets/gcse-learn-photos.js": {
+      "sha256": "7c3241fcd98f82ee7c0bc121e567632d54cd5cce9edb779247dbf1b8bcfa306f",
+      "reason": "Upstream changes add photos for plant responses, cloning, pests, decomposition, food chains and biodiversity; the copied B1 specialised-cell and differentiation photo references are unchanged. Checked again on 31 December: later changes do not alter the copied specialised-cell or differentiation teaching. Mimosa photographs were then added to plant defences only (#1972). Checked on 1 January 2027: the added dupilumab monoclonal antibody material (B3) does not alter the copied specialised-cell or differentiation teaching."
+    },
+    "public/assets/gcse-learn-figures.js": {
+      "sha256": "b7ed2fb1f3e8f1f71d8b3d3d417b609bb8f57f88ea29fece2be8e2c29138a31e",
+      "reason": "Changes add and alter ionic-lattice chemistry figures; the copied B1 specialised-cell and differentiation figures are unchanged. Checked again on 31 December: later changes do not alter the copied specialised-cell or differentiation teaching. Snorkelling pictures for physics were then added (#1972); the copied concepts are unchanged."
+    },
+    "public/gcse/lesson-videos.js": {
+      "sha256": "f5fe8c08b3cd7e02be55e32d8df06018644676dad9b557cac0d762772b7c92f1",
+      "reason": "Video list changes do not alter the copied specialised-cell or differentiation teaching."
+    },
+    "public/assets/gcse-learn-chemistry-drawings.js": {
+      "sha256": "8d236b0e0a6f984b90aa6806cb9e95844f0c3f91843f28ba519307365c311f85",
+      "reason": "Chemistry drawings only."
+    },
+    "public/assets/gcse-learn-physics-drawings.js": {
+      "sha256": "bf2fb4cc2bcde61a50c15b5cb1649969f4993c899917cc90e07a74584fba5bdb",
+      "reason": "Physics drawings only."
+    },
+    "public/assets/gcse-learn-biology-drawings.js": {
+      "sha256": "26dbf0ce80814c418320c93c015e7c240635019b01114e423faebe0392f5cd4e",
+      "reason": "Changes add a drawing for another topic; the copied muscle cell drawing is unchanged."
+    },
+    "public/gcse/lesson-extras.js": {
+      "sha256": "44f88556a0d0c5922e3866b57791430543aa43a1858c4708a36acc89f51ba5e4",
+      "reason": "Only the addresses of seven links to the physics and eye simulations changed: they now open the simulation in Guided mode (?mode=guided), with a comment saying so. The copied B1 specialised-cell and differentiation lessons use none of these links."
+    }
+  }
+}

@@ -337,7 +337,7 @@ const focusedLessons={
  "f172/a4.engineering":{area:"a4",section:"a4",title:"Genetic engineering and CRISPR",practice:"a4",lines:["Compare genetic engineering with gene therapy."]},
  "f172/a2.patterns":{area:"a2",section:"a2",title:"Codominance, sex linkage and pedigrees",practice:"a2",lines:["Predict X-linked outcomes and read a family tree."]},
  "f172/a2.mutations":{area:"a2",section:"a2",title:"Mutations and chromosome changes",practice:"a2",lines:["Describe mutations and read a karyotype."]},
- "f172/1.1":{area:"a1",section:"1.1",title:"How can a cell use the same DNA in different ways?",practice:"a1",lines:["Compare replication, transcription and translation by following their products."]},
+ "f172/1.1":{area:"a1",section:"1.1",title:"How can a cell use the same DNA in different ways?",practice:"1.1",lines:["Compare replication, transcription and translation by following their products."]},
  "f172/1.3.1":{area:"a1",section:"1.3.1",title:"How can inheritance help map a human gene?",practice:"a1",lines:["Use the proportion of changed combinations to compare genetic markers."]},
  "f172/2.3.3":{area:"a2",section:"2.3.3",title:"Why can a condition run in families without a simple inheritance pattern?",practice:"a2",lines:["Explain genetic predisposition using family and group evidence."]},
  "f173/2.2.1":{area:"a2",section:"2.2.1",title:"What can a cell sample or a tissue section show?",practice:"a2",lines:["Compare cell features with the arrangement of a tissue."]},
@@ -350,10 +350,10 @@ const focusedLessons={
  "f175/a1.fertilisation":{area:"a1",section:"a1",title:"Fertilisation and early development",practice:"a1",lines:["Follow the zygote to implantation."]},
 "f175/a3.investigations":{area:"a3",section:"a3",title:"Causes and tests for infertility",practice:"a3",lines:["Link common causes to the tests used."]},
  "f175/a4.compare":{area:"a4",section:"a4",title:"Comparing IUI, IVF and ICSI",practice:"a4",lines:["Compare the methods and how clinics are regulated."]},
- "f175/1.4":{area:"a1",section:"1.4",title:"How do contraceptive methods differ?",practice:"a1",lines:["Trace the routes of the gametes to compare where contraceptive methods act."]},
+ "f175/1.4":{area:"a1",section:"1.4",title:"How do contraceptive methods differ?",practice:"lesson-1.4-revise",lines:["Trace the routes of the gametes to compare where contraceptive methods act."]},
  "f175/2.4":{area:"a2",section:"2.4",title:"Interpreting signs of pre-eclampsia",practice:"a2",lines:["Explain why the team assesses both the pregnant patient and the baby."]},
- "f175/4.2":{area:"a4",section:"4.2",title:"What does a fertility treatment success rate measure?",practice:"a4",lines:["Compare like outcomes for the group that answers the question."]},
- "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"5.2",lines:["How researchers select groups determines which comparison they can make."]},
+ "f175/4.2":{area:"a4",section:"4.2",title:"What does a fertility treatment success rate measure?",practice:"4.2",lines:["Compare like outcomes for the group that answers the question."]},
+ "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"lesson-5.2-revise",lines:["How researchers select groups determines which comparison they can make."]},
  "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
   "A Coulter counter registers electrical pulses when particles pass through an aperture, allowing rapid counting and size estimation. Clumps and similarly sized debris can distort the result."
@@ -425,7 +425,7 @@ const focusedLessons={
  "f172/1.3.1.evolution":{area:"a1",section:"1.3.1",title:"How do gene variants and recombination feed evolution?",practice:"a1",lines:["Explain how new alleles and new combinations give variation for natural selection."]},
  "f172/1.3.2.nationaldata":{area:"a1",section:"1.3.2",title:"When can a class's measurements be compared with national figures?",practice:"a1",lines:["Say what limits a comparison between a group and national statistics."]},
  "f173/3.1.strips":{area:"a3",section:"3.1",title:"What do reagent test strips tell us, and how far can we trust them?",practice:"a3",lines:["Say what a strip measures, how it is read, its limits and what a result can point to."]},
- "f173/3.2.1.cations":{area:"a3",section:"3.2.1",title:"How do we test for metal ions (cations)?",practice:"a3",lines:["Choose and read hydroxide, ammonium and flame tests."]},
+ "f173/3.2.1.cations":{area:"a3",section:"3.2.1",title:"How can we identify positive ions (cations)?",practice:"a3",lines:["Choose and read hydroxide, ammonium and flame tests."]},
  "f173/3.2.1.anions":{area:"a3",section:"3.2.1",title:"How do we test for anions?",practice:"a3",lines:["Choose and read the tests for carbonate, halide, sulfate and nitrate ions."]},
  "f173/3.5.2.colorimetry":{area:"a3",section:"3.5.2",title:"How does a colorimeter find a concentration?",practice:"a3",lines:["Explain blanks, wavelength, serial dilution and calibration curves."]},
  "f173/3.2.2.instruments":{area:"a3",section:"3.2.2",title:"How can instruments identify and measure ions?",practice:"a3",lines:["Compare AAS, AES and ICP-MS."]},
@@ -520,6 +520,7 @@ function practiceScope(unit,id){
  return point&&window.KeystoneHumanProgressions?.get(point)?point:null;
 }
 function topicPracticeScope(unit,id){
+ if(lessonFor(unit,id)?.reviseWith)return "lesson-"+id+"-revise";
  // Lessons marked practice:false use their own authored Revise set when one exists (catchup = lesson id, non-stretch).
  // These lessons' earlier mapped scopes did not open a Revise set, so they use their own lesson set.
  const ownRevise={"f171/1.3.1.bacteria":1,"f171/1.3.1.protozoa":1,"f171/1.3.1.worms":1};
@@ -560,7 +561,7 @@ function practiceLabel(unit,id,topic){
  return (unit==="f171"&&labels[id])||"Practise "+topic.replace(/\S+/g,function(w){return /[A-Z].*[A-Z]/.test(w)?w:w.toLowerCase();});
 }
 // Lessons that open a simulation. Bacteria and antibiotics: F170 4.1.3 and 4.1.4 (sampling, aseptic technique, bacterial growth) and F171 2.1 (treating disease). F173 2.1 calibration opens the cheek cell page; F173 a3 opens the A-level chromatography (Rf) page. Cell fractionation: F170 1.1.2 and F173 3.4 (centrifugation).
-var BACTERIA_SIM="/human-biology/bacteria-antibiotics/",FRACTION_SIM="/teaching/simulations/cell-fractionation/?course=hb";
+var BACTERIA_SIM="/human-biology/bacteria-antibiotics/",FRACTION_SIM="/teaching/simulations/cell-fractionation/?course=hb&mode=guided";   /* a lesson link opens the simulation in Guided (see /assets/sim-modes.js) */
 var simulationLessons={"f170/4.1.3":BACTERIA_SIM,"f170/4.1.4":BACTERIA_SIM,"f171/a2":BACTERIA_SIM,"f170/1.1.2":FRACTION_SIM,"f173/3.4.centrifugation":FRACTION_SIM,"f173/2.1.calibration":"/human-biology/cheek-cells/","f173/a3":"/alevel/chromatography/"};
 function simulationLink(unit,id){
  if(!simulationLessons[unit+"/"+id])return "";
@@ -583,6 +584,11 @@ function relatedLinks(unit,id,origin,practice,label,back){
  const primary=activities+(exactLessonPractice?(resume||practiceLink):resume+build+(!resume&&!build?practiceLink:""));
  let further=exactLessonPractice?build+(resume?practiceLink:""):(build||resume?practiceLink:"");
  if(transplantTopic)further+='<a href="#challenge/f170/p-phys-treatment-types">Classify surgery, transplantation and artificial support</a>';
+ const focused=unit==="f170"&&window.KeystoneHumanProgressions?.tissueRoutes?.[id];
+ if(focused?.sectionRevise){
+  const activity="revise/f170/"+id+"?from="+origin;
+  if(!sameQuestionSet(activity,back))further+='<a href="#'+esc(activity)+'">'+esc(focused.title)+'</a>';
+ }
  const other=lessonFor(unit,id)?.further || [];
  for(const [route,title] of other){
   const href=route.startsWith("challenge/")?route+"?from="+origin:route;
@@ -944,7 +950,7 @@ const recapFigureMap = {
  "f170/4.1.2/2": [nutritionRecap("f170-fungal-disease-examples", "Selected examples show aspergillosis affecting lungs, Candida-associated thrush affecting the mouth, and tinea pedis affecting foot skin, often caused by dermatophytes such as Trichophyton.", "Use these as examples of sites, not diagnostic signs or the only sites affected. Tinea names an infection, not a fungal genus.", 465)],
  "f171/1.2.1.renal/1": [["f171/1.2.1.renal", "explainDiagrams", 1]],
  "f171/1.2.1.renal/2": [["f171/1.2.1.renal", "explainDiagrams", 2]],
- "f170/4.1.2/0": [nutritionRecap("f170-fungal-hyphae", "A branching network of hyphae extends through a substrate. An enlarged hypha has a chitin-containing wall and cross-walls called septa, which occur in some fungi.", "Follow one hypha into the branching mycelium. The enlarged wall and septa are simplified; septal pores and scale are omitted.", 390)],
+ "f170/4.1.2/0": [nutritionRecap("f170-fungal-hyphae", "A branching network of hyphae extends through a substrate. An enlarged section of a hypha shows two cross-walls (septa). Each has a central pore.", "Follow one hypha into the branching mycelium. The enlarged section shows one type of hypha. Each septum shown has a pore connecting the compartments on either side.", 390)],
  "f170/4.1.2/1": [nutritionRecap("f170-fungal-digestion", "A hypha releases enzymes outside the cell; large food molecules are broken into smaller soluble products, which are absorbed. Saprotrophs use non-living material, while parasites obtain resources from living hosts.", "Follow enzyme release, extracellular breakdown and absorption. The two nutritional sources are examples; the model is not to scale.", 425)],
  "f171/1.2.1.hodgkin/1": [["f171/1.2.1.hodgkin", "explainDiagrams", 1]],
  "f171/1.2.1.pkd/1": [["f171/1.2.1.pkd", "modelDiagrams", 1]],
@@ -1145,7 +1151,9 @@ function lessonRevision(unit,id,origin,scope){
  if(tissue){
   // Both Learn return links keep the original step of an unfinished set.
   const base="revise/f170/"+id,back=questionReturn(origin);
-  return {href:back?.split("?")[0]===base?back:base+"?from="+origin,title:tissue.title};
+  if(back?.split("?")[0]===base)return {href:back,title:tissue.title};
+  if(tissue.sectionRevise)return {href:"challenge/f170/"+id+"?from="+origin};
+  return {href:base+"?from="+origin,title:tissue.title};
  }
  if(window.KeystoneHumanChallenge?.canReviseLesson(unit,id,scope))return {href:"challenge/"+unit+"/"+scope+"?from="+origin};
  return {};

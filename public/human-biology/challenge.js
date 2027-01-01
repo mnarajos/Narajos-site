@@ -87,13 +87,21 @@ function pointQueue(point){
  var fixed=[point.foundation,point.diagnostic,point.challenge],ids=[point.foundation,point.diagnostic];
  ids.push(core[0].id);
  var order={warmup:0,core:1,apply:2,stretch:3};
- var extra=shuffle(window.KeystoneHumanChallenges.questions.filter(function(q){
-  return q.unit===point.unit&&q.section===point.section&&!q.point&&q.family!==point.anchor&&ids.indexOf(q.id)<0&&fixed.indexOf(q.id)<0&&q.level!=="warmup"&&!q.retired;
+ // Some specification sections span several systems. Keep these focused lessons on their named objective.
+ var candidates=point.relatedQuestions
+  ? rotatePool(point.relatedQuestions.map(function(id){return byId[id];}).filter(function(q){return q&&!q.retired;}))
+  : window.KeystoneHumanChallenges.questions;
+ var extra=shuffle(candidates.filter(function(q){
+  return q.unit===point.unit&&(point.relatedQuestions||q.section===point.section)&&!q.point&&q.family!==point.anchor&&ids.indexOf(q.id)<0&&fixed.indexOf(q.id)<0&&q.level!=="warmup"&&!q.retired;
  })).sort(function(a,b){return (order[a.level]||2)-(order[b.level]||2);});
  // One variant per question family, so a set does not repeat the same question in new numbers.
  var families={};ids.forEach(function(id){var f=byId[id]&&byId[id].family;if(f)families[f]=1;});
+ // Keep room for a section application even when the core bank alone could fill the set.
+ var application=extra.find(function(q){return q.level==="apply"&&(!q.family||!families[q.family]);});
  extra.forEach(function(q){
-  if(ids.length>=14||(q.family&&families[q.family]))return;
+  var limit=application&&q.level==="core"?13:14;
+  if(ids.length>=limit||(q.family&&families[q.family]))return;
+  if(application&&q.level==="core"&&application.family&&q.family===application.family)return;
   if(q.family)families[q.family]=1;ids.push(q.id);
  });
  ids.push(point.challenge);
@@ -227,11 +235,16 @@ function filter(unit,scope){
  var learning=scopedLearning(scope);
  const lesson=challengeLessonId(scope);
  if(lesson)list=list.filter(q=>q.level==="stretch"&&(q.catchup||q.section)===lesson);
- else if(reviseLessonId(scope))list=list.filter(q=>q.level!=="stretch"&&q.catchup===reviseLessonId(scope));
+ else if(reviseLessonId(scope)){
+  const id=reviseLessonId(scope),teaching=window.KeystoneHumanLessons?.[unit+"/"+id];
+  const extra=teaching?.reviseQuestions||[];
+  list=list.filter(q=>q.level!=="stretch"&&(q.catchup===id||
+   (teaching?.reviseWith&&q.catchup===teaching.reviseWith)||extra.includes(q.id)||extra.includes(q.family)));
+ }
  else if(learning)list=list.filter(q=>q.area===Number(learning[1].slice(1))&&(learning[2]==="challenge"?q.level==="stretch":q.level!=="stretch"));
  else if(/^a[1-5]$/.test(scope))list=list.filter(function(q){return q.area===Number(scope.slice(1));});
  // The Revise set of a main lesson (such as 1.1.3) is its section without the Challenge questions, which open from the Challenge tab.
- else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return (q.section===scope||q.catchup?.startsWith(scope+"."))&&q.level!=="stretch";});
+ else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return (q.section===scope||(unit==="f170"&&q.catchup===scope)||q.catchup?.startsWith(scope+"."))&&q.level!=="stretch";});
  else if(scope==="methods")list=list.filter(function(q){return q.methodOrder;});
  else if(scope==="focus-system-hierarchy")list=list.filter(function(q){return q.id==="p-phys-tissue-order-diagnostic";});
  else if(scope==="focus-ventilation")list=list.filter(function(q){return q.family==="phys-ventilation";});
@@ -512,7 +525,10 @@ function makeSession(unit,scope,route,origin){
  if(shortAnswerPages[unit]&&scope==="short-answers")return showShortAnswers(unit);
  var point=ladders&&ladders.get(scope);
  if(point&&point.unit!==unit)return intro(unit);
- var selected=filter(unit,scope);if(scope!=="focus-ventilation")selected=rotatePool(selected);if(!selected.length){show('<div class="k-wrap"><p class="crumb"><a href="#challenge/'+unit+'">← Exam unit</a></p><div class="paper panel"><h1>No questions here yet</h1><p>Try a mixed set or choose another area.</p><a class="button primary" href="#challenge/'+unit+'/all">Start mixed questions</a></div></div>');return;}
+ var selected=filter(unit,scope);
+ const lessonQuestions=unit==="f170"&&origin?.split("/").slice(0,3).join("/")==="catchup/f170/"+scope&&ladders?.tissueRoutes?.[scope]?.reviseQuestions;
+ if(lessonQuestions)selected=selected.filter(q=>lessonQuestions.includes(q.id)||lessonQuestions.includes(q.family));
+ if(scope!=="focus-ventilation")selected=rotatePool(selected);if(!selected.length){show('<div class="k-wrap"><p class="crumb"><a href="#challenge/'+unit+'">← Exam unit</a></p><div class="paper panel"><h1>No questions here yet</h1><p>Try a mixed set or choose another area.</p><a class="button primary" href="#challenge/'+unit+'/all">Start mixed questions</a></div></div>');return;}
  var learning=scopedLearning(scope);
  var size=scope==="all"?8:scope==="sam"?10:scope==="stretch"||learning?.[2]==="challenge"?6:scope==="unit-revise"||learning?.[2]==="revise"?15:reviseLessonId(scope)?20:challengeLessonId(scope)?8:10;
  // Mixed sessions deliberately span question formats; the sample-informed mode
@@ -668,7 +684,7 @@ function skillRoute(r){
 function isQuickCheck(q){return !!(session&&session.quickCheckIds&&q&&session.quickCheckIds[q.id]);}
 function formChoice(q,answer){
  var selected=answer&&Array.isArray(answer.selected)?answer.selected:[];
- if(!answer.optionOrder){answer.optionOrder=shuffle(q.options.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
+ if(!answer.optionOrder){answer.optionOrder=NarajosOptionOrder.order(q.options,function(){return shuffle(q.options.map(function(_,i){return i;}));});session.answers[q.id]=answer;save();}
  return '<div class="k-options" role="group" aria-label="Answer choices">'+answer.optionOrder.map(function(i,pos){var o=q.options[i];
   var checked=selected.indexOf(i)!==-1;
   return '<label class="k-option'+(checked?" selected":"")+'"><input type="'+(q.type==="multi"?"checkbox":"radio")+'" name="kchoice" value="'+i+'"'+(checked?" checked":"")+'><span class="k-option-letter">'+String.fromCharCode(65+pos)+'</span><span>'+esc(o)+'</span></label>';
@@ -676,7 +692,7 @@ function formChoice(q,answer){
 }
 function bestForm(q,answer){
  answer=answer||{};
- if(!answer.optionOrder){answer.optionOrder=shuffle(q.options.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
+ if(!answer.optionOrder){answer.optionOrder=NarajosOptionOrder.order(q.options,function(){return shuffle(q.options.map(function(_,i){return i;}));});session.answers[q.id]=answer;save();}
  if(!answer.reasonOrder){answer.reasonOrder=shuffle(q.reasons.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
  var staged=!!(q.classification||q.stagedReasons),legends=Array.isArray(q.stepLegends)?q.stepLegends:[];
  var h='<div class="k-justify"><fieldset><legend><span class="k-step-num">1</span> '+esc(legends[0]||(q.classification?'Choose the treatment category':'Choose the scientifically accurate explanation'))+'</legend><div class="k-options">';
@@ -747,7 +763,7 @@ const practiceFigures={
  "practice-antibody":["antibody","A Y-shaped antibody with matching antigen fragments near its two tips."],
  "practice-breath-out":["breath-out","Chest cavity in expiration with a domed diaphragm, smaller lungs, and the ribs moved back down."],
  "practice-ecg":["ecg-trace","An electrocardiogram trace on a grid. A small P wave, a tall narrow QRS spike and a rounded T wave repeat four times at regular intervals."],
- "practice-bar-axis":["bar-truncated-axis","Bar chart of patients seen per week at two clinics. The vertical axis runs from 50 to 60. Clinic A reaches 52 and clinic B reaches 56, and clinic B looks about three times as tall."],
+ "practice-bar-axis":["bar-truncated-axis","Bar chart of patients seen per week at two clinics. The vertical axis is marked from 50 to 60 in steps of 2. Both bars start at 50. Clinic A reaches 52 and Clinic B reaches 56."],
  "practice-hiatus":["hiatus","Schematic side view of the oesophagus passing through the opening in the diaphragm. The junction with the stomach and the top of the stomach lie above the diaphragm, and the main part of the stomach lies below it."],
  "practice-metaphase-i":["metaphase-i","A cell with fine fibres running from a point at each end to the middle. Four X-shaped chromosomes are lined up across the middle in two matching pairs: a longer orange-brown chromosome beside a longer blue one, and a shorter orange-brown chromosome beside a shorter blue one. Each pair sits side by side, one chromosome on each side of the middle line. Fibres from the left end are attached to the centre of each orange-brown chromosome and fibres from the right end to the centre of each blue one."],
  "practice-growth-chart":["growth-chart","A fictional weight-for-age chart from birth to 12 months, with dashed, solid and dotted lines for the 98th, 50th and 2nd percentiles. Six black dots show one baby's weight at check-ups at 0, 2, 4, 6, 9 and 12 months. The dots rise in step with the 50th percentile line and stay close to it."],
@@ -1381,7 +1397,15 @@ function route(r,renderer){
   var relatedScope=(byId[scope]?.unit===unit||ladders?.get(scope)?.unit===unit)&&(window.KeystoneHumanLessons?.[unit+"/"+source[2]]?.further||[]).some(function(item){return item[0]==="challenge/"+unit+"/"+scope;});
   var buildScope=window.KeystoneHumanCatchup?.practiceScope(unit,source[2])===scope;
   var reproductionTransfer=unit==="f175"&&source[2]==="a1"&&scope==="f175-transport";
-  if(source[1]!==unit||(!lessonScope&&!relatedScope&&!buildScope&&!reproductionTransfer)||!filter(unit,scope).length)return intro(unit);
+  if(source[1]!==unit||!filter(unit,scope).length)return intro(unit);
+  if(!lessonScope&&!relatedScope&&!buildScope&&!reproductionTransfer){
+   // A lesson can gain its own Revise set while an earlier area session is still in progress.
+   var previous=/^a[1-5]$/.test(scope)&&restore(topicKey(unit,scope));
+   if(!previous||!previous.topicContext||previous.unit!==unit||previous.scope!==scope||previous.route!==r||previous.returnTo!==origin)return intro(unit);
+   session=previous;
+   if(pausedSession===previous)pausedSession=null;
+   return drawQuestion();
+  }
  }
  var learning=scopedLearning(scope);
  if(learning&&(!studyArea(unit,learning[1])||!filter(unit,scope).length)){

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Browser check for the barn owl model (/teaching/simulations/barn-owls/), Level 1 (what limits a population) and Level 2 (chance)
-// It walks all five steps and the Apply questions, tries a wrong answer, Hint, Reteach and Show answer,
+// Browser check for the barn owl model (/teaching/simulations/barn-owls/): Play (three warden rounds), Level 1 (what limits a population) and Level 2 (chance).
+// Play: it plays the rounds, checks the verdict, the awards, the graph of the ten years, the film controls and the rules over every set of choices.
+// Levels 1 and 2: it walks the steps and the Apply questions, tries a wrong answer, Hint, Reteach and Show answer,
 // checks that the model's results point the way the teaching says, that work is restored after a reload,
 // that every term in a step's word list has a meaning, and that the page fits and passes axe at 320 and 1280 px.
 // See docs/barn-owl-simulation.md.
@@ -192,61 +193,264 @@ try {
     await p.close();
   }
 
-  {
-    const p = await open();
-    assert.equal(await p.locator('#motion').isVisible(), false, 'no pause button is needed when nothing moves');
-    assert.equal(await p.locator('#task .scene .sway').first().evaluate(e => getComputedStyle(e).animationName), 'none');
-    assert.equal(await p.locator('#task .scene .fly').evaluate(e => getComputedStyle(e).display), 'none');
-    await p.close();
-  }
-  // 7. Play: a new visitor starts here. Little reading, no prediction and no questions.
+  // 7. Play: a new visitor starts here. Little reading, no prediction and no questions. (This part runs with reduced motion: nothing plays by itself.)
   {
     const p = await open(undefined, { stay: true });
+    const got = () => p.locator('.awchip.got').evaluateAll(all => all.map(x => x.dataset.aw));
     assert.match(await text(p, '#lead'), /Can you fill the land/);
     assert.match(await text(p, '#task-h'), /Round 1/);
     assert.equal(await p.locator('#task input[type="radio"]').count(), 0, 'the first round asks for no prediction');
-    assert((await p.locator('#task p').first().innerText()).split(/\s+/).length < 45, 'the first round has only a few lines to read');
-    assert.match(await text(p, '#points'), /Points left: 4 of 4/);
+    assert((await p.locator('#task p').first().innerText()).split(/\s+/).length <= 25, 'the first round opens with two short sentences');
+    assert.equal(await p.locator('#result').isVisible(), false, 'Play keeps everything in the round card');
+    assert.equal(await p.locator('#after').isVisible(), false, 'no questions in Play');
+    const runBox = await p.locator('#run').boundingBox();
+    assert(runBox.y + runBox.height <= 844, 'Run is on the first screen of a phone');
+    assert.doesNotMatch(await text(p, 'header.bo-top'), /AQA|Key Stage/, 'the specification codes are not at the top');
+    assert.match(await p.locator('details.limits').nth(1).evaluate(d => d.textContent), /For teachers.*AQA GCSE Biology 4\.7\.1/s);
+    assert.equal(await p.locator('#levels button[data-level="2"]').innerText(), 'Play');
+    assert.equal(await p.locator('#levels button[data-level="0"]').getAttribute('aria-label'), 'Level 1: What limits a population');
+    assert.match(await text(p, '#points'), /Points left:.*4 of 4/s);
+    const gap = () => p.evaluate(() => Math.round(document.querySelector('#pside').getBoundingClientRect().top - document.querySelector('#pscene').getBoundingClientRect().bottom));
+    assert(await gap() < 60, 'the choices start just under the picture, so a choice is seen to change it');
+    // nothing chosen. The first ten years of a round wait for the student: each year stays until Next year is pressed
+    await run(p);
+    assert.equal(await p.locator('#verdict').count(), 0, 'the first ten years of a round do not jump to the result');
+    assert.match(await text(p, '#pcap'), /^Year 1: .*1 pair\.$/);
+    assert.match(await text(p, '#pbadge'), /^Year 1: 1 pair$/);
+    assert.match(await text(p, '#pev'), /\+2 chicks.*−3 died over winter/s, 'a stepped year shows what happened in it');
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'fnext', 'focus moves to Next year');
+    assert.deepEqual(await p.locator('#runbar button').allInnerTexts(), ['Next year', 'Play', 'Skip'], 'Next year comes first while the years wait');
+    assert.equal(await p.locator('#fnext').evaluate(b => b.classList.contains('ghost')), false, 'Next year is the main button while the years wait');
+    assert.equal(await p.locator('#fpause').getAttribute('aria-label'), 'Play the rest of the ten years');
+    assert.deepEqual(await p.locator('#pgrid').evaluate(g => [g.classList.contains('stepping'), g.classList.contains('playing')]), [true, false]);
+    // the graph of the ten years is never blurred or faded (owner, 31 December 2026). On a phone it sits under the picture while the years run
+    const sharp = () => p.locator('#pbottom').evaluate(e => { const s = getComputedStyle(e); return [s.filter, s.opacity]; });
+    const under = sel => p.evaluate(q => Math.round(document.querySelector(q).getBoundingClientRect().top - document.querySelector('#pscene').getBoundingClientRect().bottom), sel);
+    const shape = () => p.locator('.ytab').evaluate(t => Math.round(t.getBoundingClientRect().height));
+    assert.deepEqual(await sharp(), ['none', '1'], 'the graph is sharp while the years wait');
+    assert.equal(await text(p, '#pbottom h3'), 'Pairs of owls, year by year');
+    assert(await under('#pbottom') < await under('#pside'), 'while the years run the graph is under the picture, above the choices');
+    const held = await under('#pbottom'), tall = await shape(); // the space between holds the year's line and its gains and losses
+    for (let i = 0; i < 9; i++) { await p.locator('#fnext').click();
+      assert.equal(await under('#pbottom'), held, 'the graph does not jump from year to year');
+      assert.equal(await shape(), tall, 'the graph keeps its shape from year to year'); }
+    assert.match(await text(p, '#pcap'), /^Year 10: .*1 pair\.$/);
+    assert.equal(await p.locator('#fnext').innerText(), 'See the result');
+    await p.locator('#fnext').click();
+    assert(await gap() < await under('#pbottom'), 'after the ten years the choices are under the picture again');
+    // a clear verdict, no awards, and no reason given yet
+    assert.match(await text(p, '#verdict'), /Not yet\s*1 pair after 10 years/);
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'verdict', 'focus moves to the verdict');
+    assert.match(await p.locator('#verdict details.sure').evaluate(d => d.textContent), /How sure is this\?.*one typical ten years.*3 pairs or more in 0 of 100 runs \(0%\)/s, 'rounds 1 and 2 say how often the choices reach the goal, as a count and a percentage');
+    assert((await p.locator('#verdict details.sure summary').boundingBox()).height >= 44);
+    assert.deepEqual(await got(), [], 'no award without the goal');
+    await p.locator('#album summary').click();
+    assert.match(await text(p, '#album'), /Full house.*Rounds 1, 2 and 3: reach the goal\..*Thrifty warden.*Rounds 1 and 3: reach the goal with points left over\..*Vole meadow.*Rounds 2 and 3: .*Safe crossing.*Round 2: reach the goal with 3 or fewer owls killed on the road\./s);
+    assert.equal(await p.locator('.held').count(), 0, 'what held the owls back waits for a second miss');
+    assert(await p.evaluate(() => document.querySelector('#pside').getBoundingClientRect().top - document.querySelector('#verdict').getBoundingClientRect().top) < 520, 'after a miss the choices are on the same screen as the verdict and the picture');
+    assert(await gap() < 60);
+    assert.match(await text(p, '#album summary'), /My awards: 0 of 6/);
     // all the points on rough grass: plenty of food, nowhere extra to nest
     await p.locator('[data-pset="grass"][data-val="150"]').click();
-    assert.match(await text(p, '#points'), /Points left: 0 of 4/);
+    assert.equal(await p.locator('#verdict').count(), 0, 'changing a choice clears the old result');
+    assert.match(await text(p, '#points'), /0 of 4/);
     assert.equal(await p.locator('[data-pset="boxes"][data-val="6"]').getAttribute('aria-disabled'), 'true');
     await p.locator('[data-pset="boxes"][data-val="6"]').click({ force: true });
     assert.equal(await p.locator('[data-pset="boxes"][data-val="0"]').getAttribute('aria-pressed'), 'true', 'a choice that costs too much is refused');
-    await run(p);
-    assert.match(await text(p, '#result-h'), /Attempt 1/);
-    assert.match(await text(p, '#headline'), /0 of 20 futures/);
-    assert.match(await text(p, '#compare'), /Awards this round: 2 of 4.*Vole meadow.*New.*This award celebrates Charles Elton \(1900 to 1991, English ecologist\)/s);
-    assert.equal(await p.locator('#after').isVisible(), false, 'no questions in Play');
+    assert.equal(await p.locator('#pmsg').isVisible(), true, 'the refusal is shown to everyone');
+    assert.match(await text(p, '#pmsg'), /Not enough points/);
+    await run(p); // a later run in the same round: with reduced motion its result appears at once
+    assert.match(await text(p, '#verdict'), /Not yet\s*2 pairs after 10 years/);
+    assert.match(await text(p, '.held'), /Held back by too few places to nest/);
+    assert.deepEqual(await got(), []);
+    await p.locator('#pcount summary').click();
+    assert.match(await text(p, '#pcount'), /\+83 chicks.*\+13 arrived.*−62 died over winter.*−15 moved away.*−19 found no nest site with enough food.*started with 4 owls and ended with 4\. Most young barn owls leave/s);
+    assert.equal(await p.locator('.awchip').count(), 0, 'after a miss the result shows no awards; My awards says how to earn them');
     // rough grass and nest boxes together, with a point to spare
     await p.locator('[data-pset="grass"][data-val="100"]').click(); await p.locator('[data-pset="boxes"][data-val="4"]').click();
     await run(p);
-    assert.match(await text(p, '#result-h'), /Attempt 2/);
-    assert.match(await text(p, '#headline'), /16 of 20 futures \(80%\)/);
-    assert.match(await text(p, '#compare'), /Awards this round: 4 of 4.*Georgina Mace \(1953 to 2020.*Your collection: 4 of 6/s);
-    assert.equal(await p.locator('#chart circle').count(), 20);
+    assert.match(await text(p, '#verdict'), /Goal met\s*4 pairs after 10 years/);
+    assert.deepEqual(await got(), ['full', 'thrifty']);
+    assert.equal(await p.locator('.awchip .pill').count(), 2, 'both awards are new');
+    assert.equal(await p.locator('.ytab .prow td').nth(9).locator('svg').count(), 4, 'the graph stacks one owl face for each pair');
+    // the graph reads without a key: the goal is written on its line, each stack has its number under it, and the voles are drawn as voles
+    assert.equal(await text(p, '.ytab .gl'), 'Goal: 3', 'the goal is written on its line');
+    const cols = await p.locator('.ytab .prow td').evaluateAll(tds => tds.map(td => { const b = td.querySelector('b'), k = td.querySelector('.stk').getBoundingClientRect();
+      return [td.querySelectorAll('.stk svg').length, +b.textContent, Math.round(b.getBoundingClientRect().top - k.bottom), b.getBoundingClientRect().height]; }));
+    assert.equal(cols.length, 10);
+    assert(cols.every(([faces, n]) => faces === n), 'the number under each stack counts its owl faces');
+    assert(cols.every(([, , below, h]) => below >= 0 && h >= 14), 'each number is written under its stack, clear of the goal line');
+    // the two lines are borders, one piece in each column, so they are the same thickness in every column
+    const line = await p.locator('.ytab .prow td').nth(9).evaluate(td => { const stk = td.querySelector('.stk'), f = [...stk.querySelectorAll('svg')].map(x => x.getBoundingClientRect());
+      const before = getComputedStyle(stk, '::before'), floor = stk.getBoundingClientRect().bottom - parseFloat(getComputedStyle(stk).borderBottomWidth), goal = floor - parseFloat(before.bottom);
+      return { gap: f[2].top - goal, fourth: f[3].bottom - goal }; }); // the faces are stacked from the base line, so f[2] is the third pair and f[3] the fourth; goal is the lower edge of the goal line
+    assert(line.gap >= 0 && line.gap <= 2 && Math.abs(line.fourth) <= 1, 'the goal line runs along the top of the third pair: a stack that reaches it has met the goal');
+    const pieces = await p.locator('.ytab .prow td .stk').evaluateAll(all => all.map(k => { const b = getComputedStyle(k, '::before'); return [getComputedStyle(k).borderBottomWidth, getComputedStyle(k).borderBottomStyle, b.borderTopWidth, b.borderTopStyle, b.bottom].join(' '); }));
+    assert.deepEqual([pieces.length, [...new Set(pieces)]], [10, ['2px solid 2px solid 51px']], 'every column carries the same piece of the base line and of the goal line');
+    const voles = await p.locator('.ytab .vrow td').evaluateAll(tds => tds.map(td => [td.querySelectorAll('.vm').length, td.querySelector('.sr-only').textContent]));
+    assert(voles.every(([n, w]) => ['few', 'average', 'many'][n - 1] === w), 'each vole year is drawn as one, two or three voles, with its word for a screen reader');
+    assert.equal(await p.locator('.ytab .vb').count(), 0, 'no bars to decode');
+    assert.doesNotMatch(await text(p, '#pchart'), /1 pair|few or many/, 'the graph needs no key for pairs or voles');
+    // what happens to owls: six pictures, each different, each with its words beside it
+    const pics = await p.evaluate(() => ['chick', 'arrive', 'lost', 'lorry', 'leave', 'noplace'].map(k => window.__play.sym(k)));
+    assert.equal(new Set(pics).size, 6, 'each thing that happens to an owl has its own picture');
+    assert(pics[1].includes('sym wide') && pics[4].includes('sym wide') && !pics[0].includes('wide'), 'arriving and moving away are each a bird and a patch of ground, so they are wider');
+    assert.match(await p.locator('.ytab').getAttribute('aria-label'), /goal: 3 pairs/);
+    assert.equal(await p.locator('.ytab thead th[scope="col"]').count(), 10, 'the years are column headers');
+    assert(await p.locator('.ytab .yrow').evaluate(r => r.getBoundingClientRect().top > document.querySelector('.ytab .wrow').getBoundingClientRect().top), 'the row of years is drawn at the foot of the table');
+    assert(await p.locator('.ytab .prow th').evaluate(h => h.getBoundingClientRect().width) > 50, 'the first column is wide enough for its labels');
+    assert.equal(await p.locator('.ytab .wrow .sym').count() > 0, true, 'wet and hard winters are marked');
+    // with reduced motion the ten years do not play; they can be stepped through
+    assert.equal(await p.locator('#fwatch').innerText(), 'Step through the ten years');
+    await p.locator('#fwatch').click();
+    assert.match(await text(p, '#pcap'), /^Year 1: /);
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'fnext');
+    await p.locator('#fnext').click();
+    assert.match(await text(p, '#pcap'), /^Year 2: /);
+    assert.match(await text(p, '#pev'), /chick/);
+    for (let i = 0; i < 8; i++) await p.locator('#fnext').click();
+    assert.match(await text(p, '#pcap'), /^Year 10: .*4 pairs\.$/);
+    assert.equal(await p.locator('#fnext').innerText(), 'See the result');
+    await p.locator('#fnext').click();
+    assert.match(await text(p, '#verdict'), /Goal met/);
     await p.reload();
-    assert.match(await text(p, '#headline'), /16 of 20 futures/);
+    assert.match(await text(p, '#verdict'), /Goal met\s*4 pairs after 10 years/, 'a result is restored after a reload');
+    assert.equal(await p.locator('.awchip .pill').count(), 0, 'an award is new only once');
+    // round 2: the road
     await p.getByRole('button', { name: 'Next round' }).click();
     assert.match(await text(p, '#task-h'), /Round 2/);
     await p.locator('[data-pset="grass"][data-val="100"]').click(); await p.locator('[data-pset="boxes"][data-val="4"]').click(); await p.locator('[data-pset="screened"][data-val="true"]').click();
     await run(p);
-    assert.match(await text(p, '#compare'), /Owls killed on the road in ten years: about 2.*Safe crossing/s);
+    assert.match(await text(p, '#pcap'), /^Year 1: /, 'the first ten years of round 2 wait as well');
+    await p.locator('#fskip').click();
+    assert.match(await text(p, '#verdict'), /Goal met\s*4 pairs after 10 years/);
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'verdict', 'Skip moves focus to the verdict');
+    assert.match(await p.locator('#verdict details.sure').evaluate(d => d.textContent), /3 pairs or more in \d+ of 100 runs \(\d+%\)/);
+    assert.deepEqual(await got(), ['full', 'crossing']);
+    await p.locator('.awchip[data-aw="meadow"]').click();
+    assert.match(await text(p, '#awinfo'), /To earn it: reach the goal with 150 hectares of rough grass/, 'an award not yet earned says how to earn it');
+    await p.locator('.awchip[data-aw="crossing"]').click();
+    assert.match(await text(p, '#awinfo'), /Tall hedges make owls fly up and over the traffic/);
+    await p.locator('#pcount summary').click();
+    assert.match(await text(p, '#pcount'), /−2 killed on the road/);
+    // round 3: cut off, and run 20 times
     await p.locator('#steps button[data-step="2"]').click();
     await p.locator('[data-pset="grass"][data-val="100"]').click(); await p.locator('[data-pset="boxes"][data-val="4"]').click(); await p.locator('[data-pset="link"][data-val="true"]').click();
+    await run(p); // round 3 shows 20 runs at once, so nothing is stepped
+    assert.match(await text(p, '#verdict'), /Goal met\s*3 pairs or more in 17 of 20 runs \(85%\).*No pairs were left in 1 of 20 runs/s);
+    assert.equal(await p.locator('#verdict details.sure').count(), 0, 'round 3 shows its 20 runs instead of the fold');
+    assert.equal(await p.locator('.tiles button').count(), 20);
+    assert.equal(await p.locator('.tiles button.met').count(), 17);
+    assert.equal(await p.locator('.tiles button.none').count(), 1);
+    assert.deepEqual(await got(), ['full', 'thrifty', 'safe', 'neighbour']);
+    await p.locator('.awchip[data-aw="safe"]').click();
+    assert.match(await text(p, '#awinfo'), /This award celebrates Georgina Mace \(1953 to 2020, British conservation scientist\)/);
+    assert.match(await text(p, '#album summary'), /My awards: 5 of 6/);
+    await p.locator('[data-tile="19"]').click();
+    assert.match(await text(p, '#pcap'), /Run 20 of 20/);
+    assert.equal(await p.locator('[data-tile="19"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await p.locator('.ytab .prow td').nth(9).locator('svg').count(), 0, 'the chosen run ended with no pairs');
+    await p.reload();
+    assert.equal(await p.locator('[data-tile="19"]').getAttribute('aria-pressed'), 'true', 'the chosen run is restored');
+    // the other way to win round 3 earns the last award
+    await p.locator('[data-pset="link"][data-val="false"]').click(); await p.locator('[data-pset="grass"][data-val="150"]').click(); await p.locator('[data-pset="boxes"][data-val="6"]').click();
     await run(p);
-    assert.match(await text(p, '#compare'), /Good neighbour.*Your collection: 6 of 6/s);
-    await p.getByRole('button', { name: /Level 1: find out why/ }).click();
+    assert.match(await text(p, '#verdict'), /Goal met\s*3 pairs or more in 16 of 20 runs/);
+    assert.deepEqual(await got(), ['full', 'meadow']);
+    await p.locator('.awchip[data-aw="meadow"]').click();
+    assert.match(await text(p, '#awinfo'), /This award celebrates Charles Elton \(1900 to 1991, English ecologist\)/);
+    assert.match(await text(p, '#album summary'), /My awards: 6 of 6/);
+    await p.locator('#album summary').click();
+    assert.match(await text(p, '#album'), /Vole meadow.*Charles Elton.*Safe crossing.*Safe hands.*Georgina Mace.*Good neighbour/s, 'the album keeps every award and its person');
+    assert.equal(await p.getByRole('button', { name: /Level 1: find out why it works/ }).count(), 1, 'the last round leads on to Level 1');
+    // keyboard: the bar that holds Run never covers the control that has focus
+    await p.evaluate(() => { scrollTo(0, 0); document.querySelector('#steps button').focus(); });
+    for (let i = 0; i < 40; i++) { await p.keyboard.press('Tab');
+      const hit = await p.evaluate(() => { const a = document.activeElement, bar = document.querySelector('#runbar'); if (!a || !bar || !a.closest('#task') || bar.contains(a)) return null;
+        const r = a.getBoundingClientRect(), b = bar.getBoundingClientRect(); return r.bottom > b.top + 1 && r.top < b.bottom ? (a.id || a.textContent.trim().slice(0, 30)) : null; });
+      assert.equal(hit, null, 'a focused control is hidden behind the Run bar');
+      if (await p.evaluate(() => document.activeElement.id === 'run')) break; }
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'run', 'Run is reached by Tab after the choices');
+    // the 20 tiles are one stop for the Tab key, and the arrow keys move between them
+    assert.equal(await p.locator('.tiles button[tabindex="0"]').count(), 1);
+    await p.locator('.tiles button[tabindex="0"]').focus();
+    const from = +(await p.evaluate(() => document.activeElement.dataset.tile));
+    await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowDown');
+    assert.equal(+(await p.evaluate(() => document.activeElement.dataset.tile)), from + 6);
+    await p.keyboard.press('Home'); await p.keyboard.press('Enter');
+    assert.equal(await p.locator('[data-tile="0"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await p.evaluate(() => document.activeElement.dataset.tile), '0', 'focus stays on the chosen tile');
+    assert.match(await text(p, '#pcap'), /Run 1 of 20/);
+    // starting Play again clears its choices, results and awards, after a second press
+    await p.locator('#restart').click();
+    assert.match(await text(p, '#again'), /clears your choices, results and awards in Play/);
+    await p.locator('#restart-yes').click();
+    assert.match(await text(p, '#task-h'), /Round 1/);
+    assert.match(await text(p, '#album summary'), /My awards: 0 of 6/);
+    assert.equal(await p.locator('#verdict').count(), 0);
+    assert.equal(await p.locator('[data-pset="grass"][data-val="25"]').getAttribute('aria-pressed'), 'true');
+    await p.getByRole('button', { name: 'Level 1: What limits a population' }).click();
     assert.match(await text(p, '#task'), /Step 1 of 5/);
     await p.close();
+    // layout, label size and automated accessibility checks, with a result on show
     for (const width of [320, 1280]) for (const colorScheme of ['light', 'dark']) {
       const q = await open({ width, height: 900 }, { colorScheme, stay: true });
-      await q.locator('[data-pset="grass"][data-val="100"]').click(); await run(q);
+      await q.locator('[data-pset="grass"][data-val="100"]').click(); await q.locator('[data-pset="boxes"][data-val="4"]').click(); await run(q);
+      assert.equal(await overflow(q), 0, `Play: no sideways scrolling at ${width}px in the first stepped year`);
+      await scan(q, `Play, first stepped year, ${width}px ${colorScheme}`);
+      await q.locator('#fskip').click();
+      await q.locator('.awchip').first().click(); await q.locator('#fwatch').click(); await q.locator('#fnext').click();
+      assert.equal(await overflow(q), 0, `Play: no sideways scrolling at ${width}px while stepping`);
+      await scan(q, `Play, stepping, ${width}px ${colorScheme}`);
+      await q.locator('#fskip').click();
       await q.locator('details').evaluateAll(all => all.forEach(d => { d.open = true; }));
       assert.equal(await overflow(q), 0, `Play: no sideways scrolling at ${width}px`);
+      const small = await q.evaluate(() => { const out = new Set(), w = document.createTreeWalker(document.querySelector('#task'), NodeFilter.SHOW_TEXT);
+        while (w.nextNode()) { const e = w.currentNode.parentElement; if (!w.currentNode.nodeValue.trim() || e.closest('.sr-only')) continue; const f = parseFloat(getComputedStyle(e).fontSize); if (f < 14) out.add(e.className + ' ' + f); }
+        return [...out]; });
+      assert.deepEqual(small, [], `Play: every label is at least 14px at ${width}px`);
       await scan(q, `Play ${width}px ${colorScheme}`);
+      await q.locator('#steps button[data-step="2"]').click();
+      await q.locator('[data-pset="link"][data-val="true"]').click(); await run(q); await q.locator('[data-tile="3"]').click();
+      assert.equal(await overflow(q), 0, `Play round 3: no sideways scrolling at ${width}px`);
+      const tile = await q.locator('.tiles button').first().boundingBox();
+      assert(tile.width >= 44 && tile.height >= 44, `Play round 3: tiles are at least 44px at ${width}px, got ${tile.width} by ${tile.height}`);
+      await scan(q, `Play round 3 ${width}px ${colorScheme}`);
       await q.close();
     }
+  }
+
+  // 8. Play's rules, checked over every set of choices a student can afford.
+  {
+    const p = await open(undefined, { stay: true });
+    const all = await p.evaluate(() => { const P = window.__play, out = [], base = { grass: 25, boxes: 0, place: 'far', screened: false, link: false };
+      P.steps.forEach((st, i) => { const lists = st.controls.map(k => Object.keys(P.cost[k]).map(v => v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v));
+        const walk = (j, c) => { if (j < st.controls.length) { for (const v of lists[j]) walk(j + 1, Object.assign({}, c, { [st.controls[j]]: v })); return; }
+          const cost = st.controls.reduce((t, k) => t + P.cost[k][c[k]], 0); if (cost > st.budget) return;
+          const R = P.eval(i, Object.assign({}, base, c)); out.push({ round: i + 1, c, cost, met: R.met, won: R.won, last: R.typ.last, road: R.typ.road, wins: R.wins, noneLeft: R.noneLeft, runs: R.runs }); };
+        walk(0, {}); });
+      return out; });
+    const round = r => all.filter(x => x.round === r);
+    assert.deepEqual([1, 2, 3].map(r => round(r).length), [10, 38, 22], 'sets of choices within the points');
+    assert(all.every(x => x.met || x.won.length === 0), 'an award needs the goal');
+    assert(all.every(x => !x.met || x.won.includes('full')), 'reaching the goal earns Full house');
+    assert(round(1).concat(round(2)).every(x => x.runs === 100 && x.met === (x.last >= 3)), 'rounds 1 and 2 judge the typical ten years of 100 runs');
+    assert(round(3).every(x => x.runs === 20 && x.met === (x.wins >= 15)), 'round 3 judges 20 runs');
+    for (const [r, ids] of [[1, ['full', 'thrifty']], [2, ['full', 'crossing', 'meadow']], [3, ['full', 'thrifty', 'meadow', 'safe', 'neighbour']]]) for (const id of ids) assert(round(r).some(x => x.won.includes(id)), `round ${r}: ${id} can be earned`);
+    const r1 = (g, b) => round(1).find(x => x.c.grass === g && x.c.boxes === b);
+    assert(!r1(25, 0).met && !r1(25, 4).met && !r1(25, 6).met, 'nest boxes without food do not reach the goal');
+    assert(!r1(50, 0).met && !r1(100, 0).met && !r1(150, 0).met, 'rough grass without nest boxes does not reach the goal');
+    assert(r1(100, 4).met && r1(100, 6).met, 'rough grass and nest boxes together reach the goal');
+    assert(round(2).filter(x => x.won.includes('crossing')).every(x => x.c.screened && x.c.place === 'far'), 'Safe crossing needs tall hedges and boxes far from the road');
+    assert(round(2).every(x => !(x.won.includes('crossing') && x.won.includes('meadow'))), 'round 2 has two different ways to win');
+    assert(round(3).filter(x => x.c.link).every(x => x.noneLeft <= round(3).find(y => !y.c.link && y.c.grass === x.c.grass && y.c.boxes === x.c.boxes).noneLeft), 'linked land never loses its owls more often');
+    const wrong = await p.evaluate(() => { let wrong = 0; const P = window.__play, base = { grass: 25, boxes: 0, place: 'far', screened: false, link: false };
+      for (const [i, c] of [[0, { grass: 100, boxes: 4 }], [0, { grass: 25, boxes: 0 }], [1, { grass: 150, boxes: 4, place: 'near' }], [1, { grass: 100, boxes: 4, screened: true }], [2, { grass: 100, boxes: 4, link: true }], [2, { grass: 25, boxes: 6 }]])
+        for (const r of P.runs(i, Object.assign({}, base, c))) { let owls = 4;
+          for (let y = 0; y < 10; y++) { owls += r.chicks[y] + r.arrived[y] - r.died[y] - r.roadYear[y] - r.left[y] - r.noPlace[y]; if (owls !== r.owls[y] || r.owls[y] < 2 * r.pairs[y]) wrong++; } }
+      return wrong; });
+    assert.equal(wrong, 0, 'in every year: owls before + chicks + arrived - died - killed on the road - moved away - found no nest site with enough food = owls after');
+    await p.close();
   }
 
   // 5. Level 2: chance. Fixed seeds, so every number below is the same on every visit.
@@ -342,15 +546,92 @@ try {
     await p.locator('button[data-step="0"]').click();
     await p.reload();
     assert.equal(await p.locator('#compare .runs li').count(), 2, 'a run left part-way still counts and shows its result');
-    // the scene moves, and Pause movement stops it and is remembered
-    assert.notEqual(await p.locator('#task .scene .fly').evaluate(e => getComputedStyle(e).animationName), 'none');
-    assert.equal(await p.locator('#task .scene .sway').first().evaluate(e => getComputedStyle(e).animationPlayState), 'running');
-    await p.locator('#motion').click();
-    assert.equal(await p.locator('#motion').innerText(), 'Play movement');
-    assert.equal(await p.locator('#task .scene .sway').first().evaluate(e => getComputedStyle(e).animationPlayState), 'paused');
-    await p.reload();
-    assert.equal(await p.locator('#motion').getAttribute('aria-pressed'), 'true');
-    assert.equal(await p.locator('#task .scene .fly').evaluate(e => getComputedStyle(e).animationPlayState), 'paused');
+    assert.equal(await p.locator('#motion').count(), 0, 'no Pause movement button, because nothing moves by itself');
+    assert.equal(await p.locator('.scene .sway, .scene .fly, .scene .scurry, .scene .tw, .scene .drift').count(), 0);
+    assert.equal(await p.locator('#task .scene *').evaluateAll(all => all.filter(e => getComputedStyle(e).animationName !== 'none').length), 0, 'nothing in the scene moves while the page waits');
+    assert.deepEqual(errors, []);
+    await p.close();
+  }
+
+  // 9. Play with motion. The first ten years of a round wait for the student. Later ones play in the round's own picture, one year a second,
+  // and can be paused, stepped and skipped. Nothing else moves.
+  {
+    const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const errors = []; p.on('pageerror', e => errors.push(e.message));
+    await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    await p.goto(site.base + PAGE);
+    const moving = () => p.locator('#task .scene *').evaluateAll(all => all.filter(e => getComputedStyle(e).animationName !== 'none').length);
+    const year = async () => +(await p.locator('#pcap').innerText()).match(/^Year (\d+)/)[1];
+    assert.equal(await moving(), 0, 'nothing moves while the page waits');
+    assert.equal(await p.locator('#motion').count(), 0);
+    await p.locator('#run').click();
+    assert.equal(await p.locator('#fnext').isVisible(), true, 'the film controls take the place of Run');
+    assert.equal(await p.locator('#run').count(), 0);
+    assert.equal(await p.locator('#verdict').count(), 0, 'the verdict waits until the years are over');
+    assert.equal(await year(), 1);
+    await p.waitForTimeout(1500);
+    assert.equal(await year(), 1, 'the first ten years of a round wait for Next year, with motion too');
+    assert.match(await p.locator('#pev').innerText(), /chick|died|moved|arrived|nest site|No owls gained or lost/, 'a waiting year shows what happened in it');
+    assert.equal(await p.locator('#pgrid').evaluate(g => g.classList.contains('playing')), false);
+    await p.locator('#fnext').click();
+    assert.equal(await year(), 2, 'Next year steps one year');
+    // Play: the rest of the years play, one a second, with the year and the pairs written on the picture and the graph gaining a column under it
+    await p.locator('#fpause').click();
+    assert.equal(await p.locator('#fpause').innerText(), 'Pause');
+    assert.deepEqual(await p.locator('#runbar button').allInnerTexts(), ['Pause', 'Next year', 'Skip']);
+    assert.match(await p.locator('#pbadge').innerText(), /^Year 2: \d+ pairs?$/, 'Play holds the year on show before it goes on');
+    const t1 = Date.now();
+    await p.waitForFunction(() => /^Year 4/.test((document.querySelector('#pbadge') || {}).textContent || ''));
+    assert(Date.now() - t1 > 1700, 'each year is held for about a second');
+    assert.match(await p.locator('#pbadge').innerText(), /^Year \d+: \d+ pairs?$/, 'the year and its pairs are written on the picture');
+    assert.equal(await p.locator('#pcap').innerText(), 'An owl face marks a nest site used by a pair.', 'the caption does not change while the years play');
+    assert.equal(await p.locator('#pev').innerText(), '', 'nothing has to be read while the years play');
+    assert.equal(await p.locator('#pgrid').evaluate(g => g.classList.contains('playing')), true);
+    assert.deepEqual(await p.locator('#pbottom').evaluate(e => { const s = getComputedStyle(e); return [s.filter, s.opacity]; }), ['none', '1'], 'the graph is not blurred or faded while the years play');
+    assert(await p.evaluate(() => +document.querySelector('#pbadge').textContent.match(/^Year (\d+)/)[1] === document.querySelectorAll('.ytab .prow td b:not(:empty)').length), 'the graph gains one column for each year played');
+    assert.equal(await p.locator('.ytab .prow td .stk').count(), 10, 'the years still to come keep their piece of the base line and the goal line');
+    assert.equal(await p.locator('#pslots, .goalrow .slots').count(), 0, 'the goal row does not change while the years play');
+    const bar = await p.locator('#runbar').boundingBox();
+    assert(bar.y + bar.height <= 845, 'the film controls stay in view');
+    await p.locator('#fpause').click();
+    assert.equal(await p.locator('#fpause').innerText(), 'Play');
+    assert.equal(await p.locator('#pbottom').evaluate(e => getComputedStyle(e).filter), 'none', 'a paused graph is sharp');
+    const at = await year(), cap = await p.locator('#pcap').innerText();
+    assert.match(cap, /pairs?\.$/, 'a paused year is shown whole, with its pairs');
+    await p.waitForTimeout(1300);
+    assert.equal(await p.locator('#pcap').innerText(), cap, 'paused means paused');
+    assert.match(await p.locator('#pev').innerText(), /chick|died|moved|arrived|nest site|No owls gained or lost/, 'a paused year shows what happened in it');
+    await p.locator('#fnext').click();
+    assert.equal(await year(), at + 1, 'Next year steps one year');
+    assert.equal(await p.locator('.ytab .yrow th.now').innerText(), String(at + 1));
+    await p.locator('#fpause').click();
+    await p.waitForSelector('#verdict', { timeout: 20000 });
+    assert.match(await p.locator('#verdict').innerText(), /Not yet/);
+    assert.equal(await p.locator('#run').isVisible(), true);
+    // a later run in the same round plays by itself: ten years, one a second. Then Skip
+    await p.locator('[data-pset="grass"][data-val="100"]').click(); await p.locator('[data-pset="boxes"][data-val="4"]').click();
+    const t0 = Date.now(); await p.locator('#run').click();
+    assert.equal(await p.locator('#fpause').innerText(), 'Pause', 'a later run in the same round plays');
+    await p.waitForSelector('#verdict', { timeout: 20000 });
+    assert(Date.now() - t0 > 9000 && Date.now() - t0 < 14000, 'the ten years play in about ten seconds');
+    assert.equal(await moving(), 0, 'nothing moves once the years have played');
+    await p.locator('#fwatch').click(); await p.locator('#fskip').click();
+    assert.match(await p.locator('#verdict').innerText(), /Goal met/);
+    // leaving the round stops the film
+    await p.locator('#fwatch').click(); await p.locator('#steps button[data-step="1"]').click();
+    await p.waitForTimeout(1300);
+    assert.match(await p.locator('#task-h').innerText(), /Round 2/);
+    assert.equal(await p.locator('#fpause').count(), 0);
+    assert.match(await p.locator('#pcap').innerText(), /^Now: /);
+    // round 3: the 20 runs appear at once, and one run can be watched
+    await p.locator('#steps button[data-step="2"]').click();
+    await p.locator('#run').click();
+    assert.equal(await p.locator('.tiles button').count(), 20);
+    await p.locator('[data-tile="0"]').click(); await p.locator('#fwatch').click();
+    await p.waitForFunction(() => /^Year 2/.test((document.querySelector('#pbadge') || {}).textContent || ''));
+    assert.equal(await p.locator('.tiles button').count(), 20, 'the 20 runs stay on show while one plays');
+    await p.locator('#fskip').click();
+    assert.match(await p.locator('#pcap').innerText(), /Run 1 of 20/);
     assert.deepEqual(errors, []);
     await p.close();
   }
@@ -365,8 +646,22 @@ try {
     await p.close();
   }
 
+  // 10. A visit saved before this version keeps its choices and its Level 1 and Level 2 work, but its Play results and awards were judged by other rules and are cleared.
+  {
+    const p = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    await p.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1');
+      localStorage.setItem('narajos-barn-owls-v1', JSON.stringify({ level: 2, at: [0, 0, 0], step: 0, play: { p1: { grass: 150, boxes: 0, place: 'far', screened: false, link: false } }, tries: { p1: 1 }, pran: { p1: true }, awards: { meadow: true, safe: true }, still: true, grass: 25, boxes: 0, place: 'far', road: false, screened: false, pred: {}, ran: {}, runs: {}, qa: { t1: { right: true } } })); } });
+    await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    await p.goto(site.base + PAGE);
+    assert.equal(await p.locator('#verdict').count(), 0, 'an old result is not shown as if it had been judged by the new rules');
+    assert.equal(await p.locator('[data-pset="grass"][data-val="150"]').getAttribute('aria-pressed'), 'true', 'the old choices are kept');
+    const saved = await p.evaluate(() => { document.querySelector('[data-pset="boxes"][data-val="0"]').click(); return JSON.parse(localStorage.getItem('narajos-barn-owls-v1')); });
+    assert.deepEqual([saved.ver, saved.awards, saved.pran, saved.still, saved.qa.t1.right], [2, {}, {}, undefined, true]);
+    await p.close();
+  }
+
   assert.deepEqual(errors, [], 'no page or console errors');
-  console.log('Barn owl model: Play (three rounds, points, awards), Level 1 (model direction, five steps, Apply, help timing, restore, restart, keyboard), Level 2 (chance, sets of runs, shuffled options, own progress), 320/1280 px light and dark, axe and save warning all passed.');
+  console.log('Barn owl model: Play (three rounds, the first ten years of a round stepped, verdicts, awards only with the goal, the graph of the ten years, film controls, rules over every set of choices, an older saved visit), Level 1 (model direction, five steps, Apply, help timing, restore, restart, keyboard), Level 2 (chance, sets of runs, shuffled options, own progress), 320/1280 px light and dark, axe and save warning all passed.');
 } finally {
   await browser.close();
   await new Promise(resolve => site.server.close(resolve));

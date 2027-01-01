@@ -10,10 +10,10 @@
     const lesson = {
       title: "What does the liver do with the amino groups of amino acids?",
       goal: "Distinguish transamination from deamination and explain why the liver makes urea.",
-      revision: 1, practice: "a3",
+      revision: 1, practice: false,
       explain: [
-        "The body cannot store spare amino acids as protein. In the liver, an amino acid can be changed in two ways. In transamination, the amino group is passed to another molecule, making a different amino acid, so the liver can supply the amino acids the body needs. In deamination, the amino group is removed from the amino acid.",
-        "Deamination releases ammonia, which is toxic. The liver quickly converts ammonia into urea. Urea is carried in the blood to the kidneys and lost in urine. The remaining carbon part of the amino acid can be used in respiration or converted to carbohydrate or fat. The detail of each reaction is not needed."
+        "Amino acids can be used to build proteins. The body has no dedicated store of surplus amino acids. In transamination, the amino group is passed to another molecule, making a different amino acid, so the nitrogen can be reused. This helps the body make some amino acids. Essential amino acids must come from food. In deamination, the amino group is removed from the amino acid.",
+        "Deamination releases ammonia, which is toxic. The liver quickly converts ammonia into urea. Urea is carried in the blood to the kidneys and lost in urine. The remaining carbon part of the amino acid can be used in respiration or converted to carbohydrate or fat."
       ],
       takeHome: [
         "Transamination moves an amino group to another molecule and makes a different amino acid.",
@@ -26,7 +26,7 @@
     kit.finish([
       { type: "input", key: "two", heading: "Moving it or removing it", paragraphs: [
         ...lesson.explain,
-        "A useful check is to ask whether the amino group stays in the body's amino acids or leaves. If it moves on to make another amino acid, that is transamination. If it is removed and ends up as urea, that is deamination."
+        "Follow the nitrogen. If it appears in a different amino acid, it has been reused. If it appears in urea, it is on its way out of the body. The carbon left behind can have a different fate."
       ] },
       { type: "ask", id: "which", q: kit.choice("which", "Interpret", "After a high-protein meal, blood urea rises. Which process in the liver mainly explains this?", 1, [
         ["Transamination, which makes new proteins from urea.", "Transamination does not make urea, and urea is not used to build protein."],
@@ -61,7 +61,12 @@
     const kit = FK.begin(key);
     kit.finish([
       { type: "input", key: "source", heading: "Where variation comes from, and what happens next", paragraphs: [
-        ...lesson.explain,
+        lesson.explain[0]
+      ] },
+      { type: "input", key: "frequency", heading: "What changes across generations?", paragraphs: [
+        lesson.explain[1],
+        "Allele frequency is the fraction of gene copies carrying an allele. For example, 12 copies among 80 is 15%. In the next generation, 30 among 200 is still 15%. The number of copies rose, but their share stayed the same.",
+        "A trend alone cannot identify its cause. Evidence for selection includes individuals with a heritable difference leaving more surviving offspring in that environment.",
         "An example in humans is the allele that causes sickle cell disease when two copies are present. People with one copy are less likely to be severely ill with malaria, so in regions where malaria is common the allele has stayed more frequent."
       ] },
       { type: "ask", id: "who-evolves", q: kit.choice("who-evolves", "Interpret", "A new allele arises by mutation in one person. When does it contribute to evolution?", 2, [
@@ -71,9 +76,9 @@
       , ["Never, because one allele is too small a change.", "A single allele can spread through a population over generations."]], "Evolution is a change in allele frequency across generations. A new allele only contributes if it is inherited and becomes more or less common.", ["Is evolution a change in a person, or in a population?"], "Revisit the paragraph on evolution.") },
       { type: "ask", id: "population", heading: "Try it yourself", q: T.written(
         "Explain why a population can evolve but one person cannot.",
-        ["An individual keeps the same alleles through life.", "Evolution is a change in allele frequency in a population over generations.", "People with some alleles may survive or reproduce more, so the allele becomes more common in the next generation."],
-        "A person keeps the alleles they were born with. A population evolves when allele frequencies change over generations, for example if people with an allele leave more offspring.",
-        ["Does one person's allele set change? What changes between generations?"]) }
+        ["A change in one person alone does not show a population trend.", "Evolution is a change in allele frequency in a population over generations.", "People with some alleles may survive or reproduce more, so the allele becomes more common in the next generation."],
+        "Even a DNA change in one body cell does not show a change across generations. A population evolves when allele frequencies change over generations, for example if people with an allele leave more offspring.",
+        ["What would you need to compare across generations?"]) }
     ]);
   })();
 
@@ -84,13 +89,13 @@
       goal: "Plan a variation investigation in a defined group and say what limits a comparison with national statistics.",
       revision: 1, practice: "a1",
       explain: [
-        "A variation investigation measures one feature in a defined group, such as a year group. Every person is measured in the same way, so the results can be compared. A continuous feature such as height is summarised with a mean and spread. A discrete feature such as blood group is summarised as counts or percentages.",
-        "National statistics give a reference for comparison. The comparison is limited if the group differs from the national group in age, sex, ethnicity or environment, such as diet, because each of these can change the values."
+        "A variation investigation measures one feature in a defined group, such as a year group. Every person is measured in the same way, so the results can be compared. A continuous feature such as height is summarised with a mean and spread. Categories such as blood groups are summarised as counts or percentages.",
+        "A national survey gives a reference. Check who was measured, how people were selected and whether the same method was used. Differences in age, sex or childhood nutrition may matter when comparing height."
       ],
       takeHome: [
         "Define the group, measure everyone in the same way, and summarise with a mean and spread or with percentages.",
         "National statistics are a reference, not a perfect match.",
-        "Age, sex, ethnicity and environment can all change a feature such as height."
+        "A difference between group averages does not establish its cause."
       ]
     };
     L[key] = lesson;
@@ -104,9 +109,15 @@
         ["The groups may differ in age, sex or ethnicity.", ""],
         ["National data cannot be used to compare small groups.", "National data can be used, but the groups must be compared with care."],
         ["Height is not affected by diet or any other environment.", "Environment such as diet can affect height."]
-      , ["The class measured height in centimetres, not metres.", "Units can be converted, so they do not limit the comparison."]], "A comparison is only as fair as the match between the groups. Age, sex, ethnicity and environment can each change the values.", ["How alike are the two groups?"], "Revisit the paragraph on limits of comparison.") },
+      , ["The class measured height in centimetres, not metres.", "Units can be converted, so they do not limit the comparison."]], "A comparison is only as fair as the match between the groups. Check who is represented and which differences could affect the measurement.", ["How alike are the two groups?"], "Revisit the paragraph on limits of comparison.") },
+      { type: "input", key: "group-percentages", heading: "How do unequal sample sizes affect the comparison?", paragraphs: [
+        "For example, suppose 12 of 40 volunteers and 80 of 400 survey participants have blood group A. Divide each count by its own group total: 30% of volunteers and 20% of survey participants. These are invented figures. The difference is ten percentage points."
+      ] },
+      { type: "input", key: "group-differences", heading: "What can a group difference establish?", paragraphs: [
+        "If a survey groups people by self-reported ethnicity, a difference between group means describes the samples. Those labels alone cannot distinguish inherited influences from differences in living conditions or sampling."
+      ] },
       { type: "ask", id: "fairer", heading: "Try it yourself", q: T.written(
-        "A Year 13 class wants a fairer comparison of its mean height with national figures. Suggest two changes to the plan.",
+        "A Year 13 class wants a fairer comparison of its mean height with national figures. Describe two changes that would improve the comparison.",
         ["Use national data for the same age and sex.", "Measure every student in the same way, for example with the same equipment and shoes off.", "Ethnicity and environment can still differ, so the comparison keeps some limits."],
         "Use national data for the same age and sex, and measure everyone in the same way. Differences in ethnicity and environment can still limit the comparison.",
         ["Which national group is most like the class? How can the measuring be made consistent?"]) }

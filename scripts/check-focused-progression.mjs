@@ -163,6 +163,34 @@ try{
  assert.equal(await tip.textContent(),'Show answers');assert.equal(await ph.locator('#showans').getAttribute('aria-pressed'),'false');
  const box=await tip.boundingBox();assert(box.x>=0&&box.x+box.width<=390);
  await ph.tap('#showans');await ph.waitForFunction(()=>document.querySelector('#showans').getAttribute('aria-pressed')==='true');
+ // On a phone, an equation written in words stays on the screen, and the board is headed with the activity.
+ await ph.goto(base+'/teacher/');await ph.getByRole('button',{name:'Year 11',exact:true}).click();
+ await ph.getByRole('button',{name:'Step by step',exact:true}).click();await ph.selectOption('#lesson','fs-calc');
+ await ph.evaluate(()=>{sugg=sugg.filter(q=>q.q.startsWith('Efficiency'));render();});await ph.click('#start');
+ assert.match(await ph.locator('#where').textContent(),/^Step by step · Question 1 of 1$/);
+ assert(await ph.evaluate(()=>[...document.querySelectorAll('#sbody .frac')].every(e=>e.getBoundingClientRect().right<=innerWidth)));
+ // The equation has its own line, with no full stop after it, and the words follow underneath.
+ assert(await ph.evaluate(()=>{const e=document.querySelector('#sbody .bigq .eqline');return !!e&&!e.textContent.trim().endsWith('.')&&getComputedStyle(e).display==='block'&&document.querySelector('#sbody .bigq').textContent.includes('A motor');}));
+ // Foundation (Years 9 to 11) leaves out every Higher question and Higher-only topic, and travels with a copied link.
+ await ph.goto(base+'/teacher/?y=11&t=fs-moles&a=quiz&st=1');assert(await ph.evaluate(()=>S.step&&sugg.some(q=>q.t==='HT')));
+ await ph.tap('#tierpick [data-v=F]');
+ assert(await ph.evaluate(()=>sugg.length>0&&sugg.every(q=>q.t!=='HT')&&![...document.querySelectorAll('#lesson option')].some(o=>o.value==='fc18')));
+ assert.deepEqual(await ph.evaluate(()=>[9,10,11].flatMap(y=>{S.year=y;S.step=false;return topicKeys().flatMap(k=>['donow','quiz'].flatMap(mode=>{S.lesson=k;S.mode=mode;S.seq=mode==='quiz'?'build':'ind';S.count=20;const l=generate();
+  return [...l,...l.map(similar),...l.map(followUp),extQ].filter(q=>q&&q.t==='HT').map(q=>q.id).concat(l.length?[]:['empty '+k]);}));})),[]);
+ await ph.goto(base+'/teacher/?y=11&t=fc10&a=donow&tier=f');
+ assert(await ph.evaluate(()=>S.tier==='F'&&sugg.every(q=>q.t!=='HT')&&settingsLink(false).includes('tier=f')));
+ await ph.tap('#tierpick [data-v=H]');await ph.getByRole('button',{name:'Year 12',exact:true}).click();assert(await ph.locator('#tierpick').isHidden());
+ // Triple adds its own Biology, Chemistry and Physics topics. Combined never lists or uses them; Foundation still leaves out Higher questions; the choice travels with a link.
+ await ph.goto(base+'/teacher/?y=11&t=fc10&a=donow');
+ assert.deepEqual(await ph.evaluate(()=>[9,10,11].flatMap(y=>{S.year=y;return [...topicKeys(),...sourceOptions()].filter(k=>lessonOf(k).triple).concat(topicKeys().flatMap(k=>['donow','quiz'].flatMap(mode=>{S.lesson=k;S.mode=mode;S.count=20;return generate().filter(q=>lessonOf(q.l).triple).map(q=>q.id);})));})),[]);
+ await ph.goto(base+'/teacher/?y=11&t=fc10&a=donow');await ph.tap('#sciencepick [data-v=T]');
+ assert.equal(await ph.evaluate(()=>[...document.querySelectorAll('#lesson option')].filter(o=>lessonOf(o.value).triple).length),76);
+ assert.deepEqual(await ph.evaluate(()=>['H','F'].flatMap(t=>[9,10,11].flatMap(y=>{S.tier=t;S.year=y;return topicKeys().filter(k=>lessonOf(k).triple).flatMap(k=>['donow','quiz'].flatMap(mode=>{S.lesson=k;S.mode=mode;S.sources=null;S.seq=mode==='quiz'?'build':'ind';S.count=5;const l=generate();
+  return [...l,...l.map(similar),...l.map(followUp),extQ].filter(q=>q&&(t==='F'&&q.t==='HT'||lessonOf(q.l).sci!==lessonOf(k).sci)).map(q=>q.id).concat(l.length<5?['short '+k]:[]);}));}))),[]);
+ await ph.goto(base+'/teacher/?y=11&t=tb-kidfail&a=quiz&sci=triple');
+ assert(await ph.evaluate(()=>S.triple&&S.lesson==='tb-kidfail'&&settingsLink(false).includes('sci=triple')&&!!document.querySelector('.chip.triple')&&document.documentElement.scrollWidth<=innerWidth));
+ await ph.reload();assert(await ph.evaluate(()=>S.triple&&S.lesson==='tb-kidfail'));
+ await ph.tap('#sciencepick [data-v=C]');assert(await ph.evaluate(()=>!lessonOf(S.lesson).triple&&sugg.length>0&&sugg.every(q=>!lessonOf(q.l).triple)));
  await phone.close();
  await page.hover('#copyms');assert.equal(await page.locator('#tip').textContent(),'Copy mark scheme');
  const shared=await browser.newContext({viewport:{width:1280,height:800}}),desk=await shared.newPage();desk.on('pageerror',e=>errors.push(e.message));

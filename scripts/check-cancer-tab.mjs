@@ -10,7 +10,9 @@ const PAGE = '/teaching/simulations/gene-expression-mutation/';
 const site = await servePublic({ directory: 'public' });
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
 const errors = [];
-const open = async (viewport = { width: 1280, height: 900 }, query = '?tab=cancer') => {
+// The page has three modes (/assets/sim-modes.js). Guided shows the Core tasks, Practice shows Investigate further and Apply,
+// and Explore (the mode a plain address opens) shows the model with no tasks.
+const open = async (viewport = { width: 1280, height: 900 }, query = '?tab=cancer&mode=guided') => {
   const page = await browser.newPage({ viewport });
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
@@ -38,7 +40,8 @@ try {
   // nothing is changed to start with, and nothing harmful is chosen in advance
   assert.match(await page.locator('#can > .mu-note').innerText(), /Every normal cell has tumour suppressor genes and proto-oncogenes.*In a cancer cell these genes have changed/s);
   await state(/Cell division: controlled/);
-  assert.deepEqual(await page.locator('#can [aria-pressed="true"]').evaluateAll(bs => bs.map(b => b.textContent)), ['Normal', 'Normal', 'Normal', 'Core']);
+  assert.deepEqual(await page.locator('#can [aria-pressed="true"]').evaluateAll(bs => bs.map(b => b.textContent)), ['Normal', 'Normal', 'Normal']);
+  assert.equal(await page.locator('#ca-areas button').count(), 0, 'Guided has one set of tasks, so there are no set buttons to choose from');
   assert.equal(await page.locator('#ca-cells i').count(), 4);
   assert.deepEqual(await facts('tsg'), ['normal', 'normal', 'transcribed', 'made, and it works']);
   assert.deepEqual(await facts('onc'), ['normal', 'normal', 'transcribed only when needed', 'made only when needed']);
@@ -113,6 +116,9 @@ try {
   }
   assert.ok(places.size >= 3, 'the correct option is shown in different places from task to task');
   // ---- Investigate further ----
+  await page.locator('button[data-sim-mode="practice"]').click();
+  assert.deepEqual(await page.locator('#ca-areas button').allInnerTexts(), ['Investigate further', 'Apply'], 'Practice offers the two longer sets');
+  assert.match(page.url(), /tab=cancer&mode=practice$/, 'the address keeps the tab and the mode');
   await page.locator('#ca-areas').getByRole('button', { name: 'Investigate further' }).click();
   await until(page, '#ca-task', /Task 1 of 6/i);
   await reset(); await check(); await until(page, '#ca-fb', /Not quite\. Change the methylation of one gene/);
@@ -139,6 +145,19 @@ try {
   assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0, 'nothing saved on the device');
   const [m, s] = await page.evaluate(() => { window.scrollTo(0, 0); return ['ca-model', 'ca-side'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return { l: r.left, r: r.right }; }); });
   assert.ok(s.l >= m.r, 'tasks sit beside the model at 1280 px');
+  await page.close();
+
+  // ---- Explore: the model with no tasks ----
+  page = await open({ width: 1280, height: 900 }, '?tab=cancer');
+  await page.getByRole('heading', { level: 2, name: 'Cancer' }).waitFor();
+  assert.equal(await page.locator('button[data-sim-mode="explore"]').getAttribute('aria-pressed'), 'true', 'a plain address opens in Explore');
+  assert.match(await page.locator('#sim-now').innerText(), /^Explore: Use the models\. Nothing asks for an answer\.$/);
+  assert.equal(await page.locator('#ca-side').isHidden() && await page.locator('#ca-now').isHidden(), true, 'no task is shown in Explore');
+  await page.locator('#can [data-g="tsg"][data-me="more"]').click(); await until(page, '#ca-state', /not controlled/);
+  await page.locator('button[data-sim-mode="guided"]').click();
+  await until(page, '#ca-task', /Task 1 of 9/i);
+  assert.equal(await page.locator('#ca-side').isVisible(), true, 'Guided brings the Core tasks back');
+  await until(page, '#ca-state', /not controlled/); // changing mode does not reset the model
   await page.close();
 
   // ---- keyboard, and moving between tabs ----

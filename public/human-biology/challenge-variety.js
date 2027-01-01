@@ -27,12 +27,12 @@ var additions=[
 {
  id:"var-f171-health-aspects-sort",unit:"f171",area:1,section:"1.1",type:"sort",level:"core",
  register:"1.1-r02",
- stem:"The WHO describes health as physical, mental and social wellbeing. Sort each statement about a patient.",
+ stem:"Which aspect of health does each statement describe most directly?",
  groups:["Physical","Mental","Social"],
  rows:[["Gets out of breath climbing stairs",0],["Feels anxious most days",1],["Has stopped meeting friends",2],["Has a broken wrist",0],["Has lost interest in hobbies and feels low",1],["Can no longer take part in team activities at college",2]],
  model:"Physical: breathlessness, broken wrist. Mental: anxiety, low mood. Social: not meeting friends, not taking part in team activities.",
- explain:"Physical health is about how the body works. Mental health is about thoughts and feelings. Social health is about relationships and taking part in everyday life.",
- misconception:"Social health is not the same as being popular. It is about being able to take part in relationships and activities.",
+ explain:"Physical health is about how the body works. Mental health is about thoughts and feelings. Social health concerns relationships and participation. A broken wrist can affect all three aspects: the injury is physical, missing team practice affects participation, and the person may feel frustrated.",
+ misconception:"Missing a group activity tells us about participation. Ask how the person feels before drawing a conclusion about their mood.",
  hintCue:"Is the statement about the body, about feelings, or about other people and activities?"
 },
 {
@@ -115,7 +115,7 @@ var additions=[
 {
  id:"var-f171-copd-impact",unit:"f171",area:1,section:"1.2.1",type:"written",level:"stretch",
  register:"1.2.1-r06, 1.2.1-r20",cras:"Complexity and Resources: link the disease to three levels of effect without a list being given.",
- stem:"Explain how COPD can affect the person, their family and wider society. Give one effect for each.",
+ stem:"Outline one effect of COPD on the person, one effect on their family and one effect on wider society.",
  markPoints:["Person: breathlessness limits activity, work or independence.","Family: relatives may become carers or lose income.","Society: costs to the NHS, such as treatment and hospital admissions, or lost working days."],
  model:"The person becomes breathless, so daily activities and work become difficult. Family members may need to care for them and may lose income. Society pays for NHS treatment and hospital admissions and loses working days.",
  explain:"Effects spread outwards from the individual. A strong answer links each effect back to the breathlessness caused by damaged airways and alveoli.",
@@ -150,10 +150,10 @@ var additions=[
  id:"var-f171-route-sort",unit:"f171",area:1,section:"1.3.1",type:"sort",level:"apply",
  register:"1.3.1-r07",cras:"Complexity: three routes to tell apart, with the same pathogen in two groups.",
  stem:"Sort each example by how the infection is passed on.",
- groups:["Vector","Blood","Mother to baby (perinatal)"],
+ groups:["Vector","Blood","Mother to baby"],
  rows:[["Malaria passed on by a mosquito bite",0],["Lyme disease passed on by a tick bite",0],["HIV passed on by sharing needles",1],["Infection after a transfusion of unscreened donated blood",1],["HIV passed from mother to baby during birth",2],["Toxoplasma crossing the placenta during pregnancy",2]],
  model:"Vector: mosquito, tick. Blood: shared needles, unscreened transfusion. Mother to baby: HIV at birth, Toxoplasma across the placenta.",
- explain:"A vector is another organism that carries the pathogen. Blood routes move infected blood directly into another person. Perinatal routes pass from mother to baby before, during or soon after birth.",
+ explain:"A vector is another organism that carries the pathogen. Blood routes move infected blood directly into another person. The two mother-to-baby examples differ in timing. One occurs during pregnancy and the other during birth. Perinatal refers to the period around birth.",
  misconception:"The same pathogen can have more than one route: HIV appears in two groups.",
  hintCue:"Is another animal involved? Is blood moved between people? Is it passed from mother to baby?"
 },
@@ -207,7 +207,7 @@ var additions=[
  groups:["By eye or on a scan (macroscopic)","With a microscope (microscopic)"],
  rows:[["Plasmodium inside red blood cells on a blood film",1],["A bull's-eye rash on the skin",0],["A liver cyst on an ultrasound scan",0],["Candida cells in a swab sample",1],["White patches inside the mouth",0],["Fluke eggs in a faeces sample",1]],
  model:"Macroscopic: rash, liver cyst on a scan, white patches in the mouth. Microscopic: Plasmodium in blood, Candida cells in a swab, fluke eggs in faeces.",
- explain:"Microscopic findings usually identify the organism itself, so they are stronger evidence of the cause than a visible sign.",
+ explain:"Microscopic describes the scale of the observation. A report can describe what was visible without establishing the cause of the person’s symptoms.",
  misconception:"A scan shows large structures inside the body; it does not need a microscope, so a cyst on a scan is macroscopic.",
  hintCue:"Is the finding big enough to see without magnification?"
 },
@@ -227,7 +227,7 @@ var additions=[
 {
  id:"var-f171-fasciolosis-evidence",unit:"f171",area:1,section:"1.3.2",type:"written",level:"apply",
  register:"1.3.2-r10",cras:"Resources: select the sign from mixed information and judge its limits.",
- stem:"A patient ate wild watercress. They have pain under the right ribs and nausea. A doctor feels an enlarged, tender liver. Which finding is a sign, and why can it not confirm fasciolosis on its own?",
+ stem:"A patient ate wild watercress. They have pain under the right ribs and nausea. A doctor feels an enlarged, tender liver. Identify the finding that is a sign, and explain why it cannot confirm fasciolosis on its own.",
  markPoints:["The enlarged liver is the sign, because the doctor found it by examination (pain and nausea are symptoms).","An enlarged liver has other possible causes, so it is not specific to fasciolosis.","Eating watercress shows possible exposure but does not prove infection.","Diagnosis needs appropriate investigations, such as examination of faeces for eggs or blood tests interpreted with the history and examination."],
  model:"The enlarged liver is a sign because the doctor found it by examination; pain and nausea are symptoms. Many conditions enlarge the liver, and eating watercress only shows possible exposure. Further investigations may include examination of faeces for eggs or blood tests, interpreted alongside the history and examination. Blood tests can provide indirect evidence of infection.",
  explain:"Signs and exposure history guide further investigation. Finding characteristic eggs is direct evidence; appropriate blood tests can provide indirect evidence. A diagnosis does not always require finding the organism itself.",
@@ -235,27 +235,38 @@ var additions=[
  hintCue:"Which finding did the doctor detect, rather than the patient describe?"
 },
 {
- id:"var-f171-hydatid-scan",unit:"f171",area:1,section:"1.3.2",type:"written",level:"stretch",
- register:"1.3.2-r11",cras:"Abstractness and Complexity: interpret a scan for a patient with no symptoms and link it to exposure.",
- stem:"An ultrasound scan shows a fluid-filled cyst in the liver of a sheep farmer who feels well. Explain how this supports hydatid disease, and what limits the conclusion.",
- markPoints:["The cyst is a sign seen on a scan and matches the cysts formed by tapeworm larvae.","Working with sheep and farm dogs increases exposure to tapeworm eggs.","Feeling well does not rule it out, because cysts grow slowly and may cause no symptoms for years.","Other types of cyst look similar, so a blood test or further imaging is needed to confirm."],
- model:"The scan shows a cyst, which fits hydatid disease, and farm work with sheep and dogs increases exposure to tapeworm eggs. Feeling well does not rule it out because cysts grow slowly. Other cysts look similar, so further tests such as a blood test are needed.",
- explain:"Strong answers weigh the evidence for the disease against what the evidence cannot show.",
- misconception:"No symptoms does not mean no disease.",
- hintCue:"Give one point for the conclusion, then one point against it."
+ id:"var-f171-hydatid-scan",unit:"f171",area:1,section:"1.3.2",type:"written",level:"apply",
+ register:"1.3.2-r11",tariff:4,listGroup:"sentences",listTitle:"Interpreting a liver scan",tariffNote:"One mark for each relevant point.",
+ stem:"A sheep farmer feels well. An ultrasound scan shows a fluid-filled liver cyst. Explain why hydatid disease is possible and why neither the scan nor the person’s occupation confirms it.",
+ markPoints:["A liver cyst is an observable sign compatible with hydatid disease.","The job title alone does not establish this person’s exposure history.","A cyst may be present for years without symptoms.","Other conditions can also cause liver cysts."],
+ model:"A liver cyst can occur in hydatid disease, and the person may feel well while it grows. Other causes can produce a similar scan finding. Knowing the patient works on a farm does not tell us their individual exposure history.",
+ explain:"Interpret the scan, the absence of symptoms and the occupational history separately before combining them.",
+ misconception:"A job title is background information. It cannot establish the cause of a lesion.",
+ hintCue:"What did the scan actually show?"
+},
+{
+ id:"f171-toxo-evidence",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.protozoa",type:"written",level:"apply",
+ register:"1.3.2-r09",tariff:3,listGroup:"sentences",listTitle:"Separating signs from reported symptoms",tariffNote:"One mark for each classification and one for qualifying the conclusion.",
+ stem:"A clinician notes enlarged lymph nodes. The patient describes tiredness. Explain how the clinician should classify these findings and why they are insufficient to confirm toxoplasmosis.",
+ markPoints:["Enlarged lymph nodes are a sign observed on examination.","Tiredness is a symptom experienced and reported by the patient.","Both findings can occur in other conditions, so they do not establish the cause."],
+ markNotes:[{accept:["The clinician can detect the enlarged nodes on examination."],notEnough:["Both findings are signs because they appear in the notes."]},{accept:["Only the patient can report how tired they feel."],notEnough:["The clinician wrote it down, so it is a sign."]},{accept:["Another illness could produce the same pair of findings."],notEnough:["It cannot be toxoplasmosis. The evidence leaves that possibility open."]}],
+ model:"The enlarged nodes are a sign the clinician observed. Tiredness is a symptom the patient reported. Both can occur in toxoplasmosis and in other illnesses, so this combination cannot confirm the diagnosis.",
+ explain:"Classifying a finding explains how the evidence was obtained. Diagnosis also depends on how well it distinguishes between possible causes.",
+ misconception:"A finding that fits a condition may fit several others.",
+ hintCue:"Who could observe each finding?"
 },
 
 /* ---------- F171 5.3 Confidentiality and data sharing ---------- */
 {
  id:"var-f171-data-type-sort",unit:"f171",area:5,section:"5.3",type:"sort",level:"core",
  register:"5.3-r03",
- stem:"Sort each item from a patient record.",
- groups:["Identifies the person (personal data)","About the person's health (health data)"],
+ stem:"Each detail comes from a named patient’s record. Sort the details by what they reveal.",
+ groups:["Personal detail only","Personal detail about health"],
  rows:[["Home address",0],["Date of birth",0],["Email address",0],["Blood test result",1],["List of current medicines",1],["Diagnosis of asthma",1]],
- model:"Personal data: address, date of birth, email. Health data: blood test result, medicines, diagnosis.",
+ model:"The address, date of birth and email are personal details. The test result, medicines and diagnosis also give information about the patient’s health.",
  explain:"All of these are personal data when linked to a named person. Health data is a special category of personal data, so it needs extra protection.",
  misconception:"Health data is not separate from personal data; it is a more sensitive type of it.",
- hintCue:"Does the item tell you who the person is, or about their health?"
+ hintCue:"What can you learn about the patient’s health from this detail alone?"
 },
 {
  id:"var-f171-sharing-rules-match",unit:"f171",area:5,section:"5.3",type:"match",level:"core",
@@ -282,11 +293,11 @@ var additions=[
  id:"var-f171-employer-request",unit:"f171",area:5,section:"5.3",type:"written",level:"apply",
  register:"5.3-r01, 5.3-r04",cras:"Abstractness: apply confidentiality rules to an everyday request.",
  stem:"A patient's employer phones the GP surgery to ask why the patient has been off work. Explain how the receptionist should respond, and why.",
- markPoints:["The receptionist should not give any health information to the employer.","Staff have a duty of confidentiality, and data protection law protects health data.","Information can be shared only with the patient's consent, for example the patient chooses to give a fit note.","The employer's request is not a legal requirement and does not involve a risk of serious harm."],
- model:"The receptionist should not share any information, not even whether the person is a patient. Health data is protected by the duty of confidentiality and data protection law. It can be shared with the patient's consent. An employer's request is not a legal duty or a risk of serious harm.",
- explain:"Without consent, sharing is only justified in narrow situations such as a legal duty or preventing serious harm.",
+ markPoints:["The receptionist should not give any health information to the employer.","Staff have a duty of confidentiality, and data protection law protects health data.","No authority to disclose is apparent from this call. The patient could choose to give the employer a fit note.","The employer's request is not a legal requirement and does not involve a risk of serious harm."],
+ model:"The receptionist should keep the diagnosis private and avoid confirming whether the person attends the surgery. Staff owe patients a duty of confidentiality. The call gives no authority to disclose and describes no risk of serious harm. The patient could choose to give the employer a fit note.",
+ explain:"An employer can ask about absence without being entitled to a diagnosis. A legal requirement to disclose particular information would change what staff should do.",
  misconception:"Being the patient's employer does not give a right to see health information.",
- hintCue:"Who must agree before health information can be shared?"
+ hintCue:"What authority does this employer’s phone call establish?"
 },
 
 /* ---------- F170 1.1 Cells ---------- */
@@ -367,7 +378,7 @@ var additions=[
 {
  id:"var-f170-atp-secretion",unit:"f170",area:1,section:"1.1.3",type:"written",level:"stretch",
  cras:"Complexity and Strategy: predict a new outcome by linking ATP supply to several organelles.",
- stem:"A drug stops mitochondria from releasing ATP. Predict and explain the effect on insulin secretion by a pancreatic cell.",
+ stem:"A drug stops mitochondria from releasing ATP. Explain the effect on insulin secretion by a pancreatic cell.",
  markPoints:["Less ATP is available in the cell.","Protein synthesis, vesicle transport and exocytosis all need ATP.","So less insulin is made and secreted."],
  model:"Less ATP is released, so there is less energy for making insulin on ribosomes, moving it through the ER and Golgi in vesicles and releasing it by exocytosis. Less insulin is secreted.",
  explain:"Secretion depends on organelles working together, and several steps need ATP from aerobic respiration in mitochondria.",
@@ -411,7 +422,7 @@ var additions=[
 {
  id:"var-f170-microbiota-mechanism",unit:"f170",area:4,section:"4.2",type:"written",level:"stretch",
  cras:"Complexity and Strategy: two plausible explanations for one result, then choose evidence to separate them.",
- stem:"In a lab dish, Salmonella grows less when a resident gut bacterium is also present. Give two possible explanations. Then describe one extra test to help decide between them.",
+ stem:"In a lab dish, Salmonella grows less when a resident gut bacterium is also present. Outline two possible explanations. Then describe one extra test to help decide between them.",
  markPoints:["The resident bacterium uses up nutrients that Salmonella needs (competition).","The resident bacterium releases a substance that inhibits Salmonella.","Test: remove resident bacteria from their growth liquid, replenish nutrients and compare Salmonella growth with a fresh-medium control, using matched pH, temperature and starting Salmonella numbers.","Reduced growth in the treated liquid supports a retained inhibitory substance; normal growth is consistent with nutrient competition but does not rule out an inhibitor lost during preparation."],
  model:"Either the resident bacterium uses up the nutrients Salmonella needs, or it releases a substance that inhibits Salmonella. Remove the resident bacteria from their growth liquid and replenish nutrients. Compare Salmonella growth in this liquid with growth in fresh medium, matching pH, temperature and starting Salmonella numbers. Reduced growth supports a retained inhibitory substance. Normal growth is consistent with nutrient competition but does not rule out an inhibitor removed or inactivated during preparation.",
  explain:"The comparison tests for an inhibitory effect remaining after nutrient replacement. Matched conditions reduce alternative explanations; preparation can remove or alter an inhibitor, so neither outcome establishes a unique cause.",

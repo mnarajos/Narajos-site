@@ -9,6 +9,8 @@ if (!bank) return;
 
 // (1) Existing questions that had no lesson of their own, tied to the lesson that teaches them.
 var LINKS = {
+ "rx-stem-differentiate":"1.1.1", "rx-stem-adult-limits":"1.1.1", "rx-stem-rbc":"1.1.1",
+ "cell-stem-benefits":"1.1.1", "cell-stem-benefits-v2":"1.1.1", "cell-stem-benefits-v3":"1.1.1",
  "rx-gen-monohybrid":"1.1.5.inheritance", "rx-gen-dihybrid":"1.1.5.inheritance",
  "rx-org-blood-tissue":"1.2.2.nervousblood", "var3-f170-tissue-feature-sort":"1.2.2.nervousblood",
  "rx-hs-artery":"2.1.2.vessels", "var2-f170-vessel-sort":"2.1.2.vessels",
@@ -63,15 +65,24 @@ C("f170-cardiac-muscle-organisation", "f170", 1, "1.2.2", "1.1.1.muscle", "apply
  "The signal to contract spreads quickly", "Branched, joined cells form a network. The signal to contract passes through the joins, so the chamber wall contracts as one.",
  "Cardiac muscle cells do not each need their own nerve to make them contract.", "What must the cells of a heart chamber do at the same time?");
 C("f171-personal-health-data", "f171", 5, "5.3", "5.3", "core",
- "Which item is health data, which needs extra protection, and not only personal data?",
+ "Which item of personal data also reveals something about the person’s health?",
  "A record of a person's diagnosis",
  [["A person's name and home address", "Name and address identify a person but say nothing about their health."], ["A person's email address", "An email address is personal data, not health data."], ["A person's date of birth", "Date of birth is personal data, not health data."]],
  "A diagnosis is information about a person's health, so it is health data.", "Personal data identify a person. Health data are personal data about a person's physical or mental health, and they need extra protection.",
  "All health data about a person are personal data, but not all personal data are health data.", "Which item tells you about the person's health?");
 
+W("f171-coded-test-results", "f171", 5, "5.3", "5.3", "apply",
+ "A clinic stores blood test results under patient numbers. It keeps a separate list linking each number to a name. Explain why these results still count as personal health data.",
+ [["The clinic can link the result to a particular person using the number and list.", ["The person is identifiable even though their name is in another file."], ["The number is unique (without explaining how it links to a person)."]],
+  ["The result gives information about that person’s health.", ["The result records a measurement of the patient’s physical condition."], ["The information is private (without saying what it reveals)."]]],
+ "The clinic can use its list to find whose result it is. The result gives information about that person’s health, so it is personal health data.",
+ "Consider both what the clinic can link to a person and what the linked information reveals.",
+ "Replacing a name with a number does not make a record anonymous if the clinic can still link it to the patient.",
+ "What can the clinic find out by using the two records together?");
+
 /* ---------- F170 1.1.5 inheritance ---------- */
 W("f170-inherit-carrier-cross", "f170", 1, "1.1.5", "1.1.5.inheritance", "apply",
- "Cystic fibrosis is caused by a recessive allele, f. A man with genotype Ff and a woman with genotype ff have a child. Use a Punnett square to find the chance that the child has cystic fibrosis.",
+ "Cystic fibrosis is caused by a recessive allele, f. A man with genotype Ff and a woman with genotype ff have a child. Use a Punnett square to calculate the chance that the child has cystic fibrosis.",
  [["Gametes: the man makes F and f; the woman makes only f.", ["father's gametes F and f, mother's gametes f and f", "a correct Punnett square"], ["Ff × ff written out with no gametes"]],
   ["Offspring: half Ff and half ff.", ["2 Ff and 2 ff", "Ff, Ff, ff, ff"], ["some have it and some do not"]],
   ["The chance is 1 in 2 (50%), because ff children have cystic fibrosis.", ["1 in 2", "50%", "0.5"], ["1 in 4", "half are carriers (with no chance given)"]]],
@@ -79,7 +90,7 @@ W("f170-inherit-carrier-cross", "f170", 1, "1.1.5", "1.1.5.inheritance", "apply"
  "A recessive condition shows only in ff. Work out each parent's gametes first, then combine them.",
  "The 1 in 4 chance applies only when both parents are carriers (Ff × Ff).", "What gametes can each parent make?");
 W("f170-inherit-mrt-evaluate", "f170", 1, "1.1.5", "1.1.5.inheritance", "stretch",
- "A woman has faulty mitochondrial DNA (mtDNA).\n\nIn mitochondrial replacement therapy, the parents' nuclear DNA is placed in a donor egg with healthy mitochondria.\n\nExplain why her children would otherwise inherit the fault, and evaluate one advantage and one concern of the therapy.",
+ "A woman has faulty mitochondrial DNA (mtDNA).\n\nIn mitochondrial replacement therapy, the parents' nuclear DNA is placed in a donor egg with healthy mitochondria.\n\nExplain why her children would otherwise inherit the fault, and outline one advantage and one concern of the therapy.",
  [["All her children would inherit the fault, because an embryo's mitochondria come from the egg.", ["mitochondria are inherited from the mother", "mtDNA is passed on in the egg, not the sperm"], ["it is genetic", "it runs in the family"]],
   ["Advantage: the child has healthy mitochondria but is still genetically related to both parents through nuclear DNA.", ["the child does not get the mitochondrial disease", "nuclear DNA still comes from both parents"], ["it is better for the baby"]],
   ["Concern: the child has DNA from three people, or long-term effects are not fully known, or the change is passed on by daughters.", ["three biological parents", "long-term safety is uncertain", "the donor's mtDNA is passed to later generations"], ["it is unnatural (with no reason)"]]],
@@ -96,7 +107,7 @@ W("f170-neurone-roles-explain", "f170", 1, "1.2.2", "1.2.2.nervousblood", "apply
  "A sensory neurone carries impulses from a receptor to the central nervous system. A relay neurone links neurones inside the central nervous system. A motor neurone carries impulses from the central nervous system to an effector, a muscle or a gland.",
  "Give the start and the end of each neurone's pathway.", "Impulses, not messages or signals in general, are what neurones carry.", "Where does each neurone carry impulses from and to?");
 W("f170-plasma-transport-case", "f170", 1, "1.2.2", "1.2.2.nervousblood", "stretch",
- "Blood is spun in a centrifuge. A pale yellow liquid collects above the cells.\n\nThe liquid contains glucose, urea, sodium ions and antibodies, but no haemoglobin.\n\nName the liquid, and explain what the results show about its function and where haemoglobin is found.",
+ "Blood is spun in a centrifuge. A pale yellow liquid collects above the cells.\n\nThe liquid contains glucose, urea, sodium ions and antibodies, but no haemoglobin.\n\nIdentify the liquid, and explain what the results show about its function and where haemoglobin is found.",
  [["The liquid is plasma.", ["plasma"], ["serum", "water"]],
   ["Plasma transports dissolved molecules and ions, such as glucose, urea and sodium ions (and proteins such as antibodies).", ["it carries dissolved substances around the body", "transports nutrients, wastes and ions"], ["it carries things"]],
   ["Haemoglobin is inside red blood cells, which settled below the plasma.", ["haemoglobin is in the red cells, not dissolved in plasma"], ["haemoglobin is in the blood"]]],
@@ -123,13 +134,13 @@ W("f170-capillary-damage-case", "f170", 2, "2.1.2", "2.1.2.vessels", "stretch",
 
 /* ---------- F170 2.1.2 liver ---------- */
 W("f170-liver-double-supply", "f170", 2, "2.1.2", "2.1.2.liver", "apply",
- "The liver has a double blood supply. Name the two vessels that bring blood to the liver and state what each carries.",
+ "The liver has a double blood supply. State the names of the two vessels that bring blood to the liver, and state what each carries.",
  [["The hepatic artery carries oxygenated blood (from the aorta).", ["hepatic artery brings oxygen", "oxygenated blood from the heart"], ["an artery brings blood"]],
   ["The hepatic portal vein carries blood from the gut, rich in absorbed products of digestion.", ["hepatic portal vein brings glucose and amino acids from the gut", "blood from the small intestine with absorbed nutrients"], ["a vein brings food", "the hepatic vein"]]],
  "The hepatic artery brings oxygenated blood from the aorta. The hepatic portal vein brings blood from the gut that is rich in absorbed products of digestion, such as glucose and amino acids.",
  "One supply brings oxygen and the other brings what the gut has absorbed.", "The hepatic vein carries blood away from the liver; it is not a supply.", "Which vessel comes from the gut?");
 W("f170-liver-canaliculi-block", "f170", 2, "2.1.2", "2.1.2.liver", "stretch",
- "Hepatocytes release bile into canaliculi, which drain into the bile ducts. Bile helps to digest fats.\n\nIn one patient a gallstone blocks the main bile duct.\n\nPredict and explain two effects on the patient.",
+ "Hepatocytes release bile into canaliculi, which drain into the bile ducts. Bile helps to digest fats.\n\nIn one patient a gallstone blocks the main bile duct.\n\nExplain two effects on the patient.",
  [["Bile cannot reach the small intestine.", ["no bile enters the gut", "bile is blocked from leaving the liver"], ["bile stops being made"]],
   ["Fats are digested less well (so fat passes out in the faeces).", ["less fat digestion", "fat is not broken down or absorbed as well"], ["digestion stops"]],
   ["Bile builds up in the liver and passes into the blood (which can turn the skin yellow).", ["bile backs up into the liver or blood", "jaundice"], ["the liver fills up"]]],
@@ -141,8 +152,8 @@ W("f170-stomach-features-explain", "f170", 2, "2.1.2", "2.1.2.gut", "apply",
  "Describe the function of the sphincters and of the gastric pits in the stomach.",
  [["The top sphincter stops stomach contents moving back into the oesophagus.", ["prevents acid reflux", "keeps food and acid in the stomach"], ["it closes the stomach"]],
   ["The bottom sphincter controls the release of food into the small intestine.", ["lets food through a little at a time"], ["it opens for food (with no destination)"]],
-  ["Gastric pits release acid, a protein-digesting enzyme and mucus.", ["cells in the pits secrete hydrochloric acid and enzyme", "mucus protects the lining"], ["they digest food"]]],
- "The top sphincter stops the acid contents moving back into the oesophagus and the bottom sphincter lets food into the small intestine a little at a time. Cells in the gastric pits release hydrochloric acid, a protein-digesting enzyme and mucus.",
+  ["Gastric pits open into glands whose secretions contribute to digestion and protection.", ["acid and enzyme secretions enter the stomach through the pits", "mucus protects the lining"], ["they digest food"]]],
+ "The top sphincter stops the acid contents moving back into the oesophagus and the bottom sphincter lets food into the small intestine a little at a time. Glands opening into the pits supply acid and the precursor of pepsin. Pepsin digests protein in acidic conditions. Mucus protects the lining.",
  "A sphincter is a ring of muscle that opens and closes a tube.", "Most absorption does not happen in the stomach.", "What does each ring of muscle control?");
 W("f170-ileum-removed-case", "f170", 2, "2.1.2", "2.1.2.gut", "stretch",
  "A surgeon removes a large part of a patient's ileum because of disease. The stomach, duodenum and colon are not changed.\n\nExplain why the patient may lose body mass and have watery faeces.",
@@ -169,10 +180,10 @@ W("f170-kidney-protein-evidence", "f170", 2, "2.1.2", "2.1.2.kidney", "stretch",
 
 /* ---------- F170 2.1.2 airways ---------- */
 C("f170-expiration-volume", "f170", 2, "2.1.2", "2.1.2.airways", "apply",
- "During expiration at rest, what happens to the volume and the pressure in the chest?",
+ "As quiet expiration begins, how do lung volume and air pressure in the alveoli change?",
  "Volume decreases and pressure increases",
  [["Volume increases and pressure decreases", "That happens during inspiration."], ["Volume and pressure both increase", "Volume and pressure change in opposite directions."], ["Volume and pressure both decrease", "A smaller volume gives a higher pressure."]],
- "The muscles relax, so the volume of the chest decreases and the pressure inside rises above the pressure outside.", "When the diaphragm and intercostal muscles relax, the chest gets smaller. The pressure inside rises, so air moves out.",
+ "As the breathing muscles relax, the lungs recoil. Air pressure in the alveoli rises above atmospheric pressure.", "The decrease in lung volume raises alveolar air pressure, causing air to flow out.",
  "Air moves from higher pressure to lower pressure.", "What happens to the pressure of a gas when its volume gets smaller?");
 W("f170-inspiration-sequence", "f170", 2, "2.1.2", "2.1.2.airways", "apply",
  "Describe how air is moved into the lungs during inspiration.",
@@ -180,9 +191,9 @@ W("f170-inspiration-sequence", "f170", 2, "2.1.2", "2.1.2.airways", "apply",
   ["The volume of the chest increases, so the pressure inside decreases.", ["volume up, pressure down"], ["the chest gets bigger (with no pressure)"]],
   ["Air moves in because the pressure outside is higher than the pressure in the lungs.", ["air moves down the pressure gradient", "from higher to lower pressure"], ["air is sucked in"]]],
  "The diaphragm contracts and flattens, and the intercostal muscles contract and move the rib cage up and out. The volume of the chest increases, so the pressure inside falls below the pressure outside, and air moves in.",
- "Give the muscles, then volume, then pressure, then air movement.", "The lungs have no muscle of their own; they follow the chest wall.", "Which muscles contract, and what happens to the volume?");
+ "Give the muscles, then volume, then pressure, then air movement.", "The diaphragm and external intercostal muscles expand the chest. The lungs expand with it.", "Which muscles contract, and what happens to the volume?");
 W("f170-diaphragm-paralysis-case", "f170", 2, "2.1.2", "2.1.2.airways", "stretch",
- "An injury stops impulses reaching one half of the diaphragm, so that half cannot contract. The intercostal muscles still work.\n\nExplain the effect on breathing in, and suggest why the person becomes breathless during exercise but not at rest.",
+ "An injury stops impulses reaching one half of the diaphragm, so that half cannot contract. The intercostal muscles still work.\n\nExplain the effect on breathing in, and explain why the person becomes breathless during exercise but not at rest.",
  [["The chest volume increases less during inspiration, so the pressure falls less.", ["smaller increase in volume", "smaller pressure difference"], ["they cannot breathe"]],
   ["Less air enters with each breath.", ["smaller breaths", "lower tidal volume"], ["breathing is harder (with no reason)"]],
   ["At rest this is enough, but in exercise the muscles need more oxygen than the smaller breaths can supply.", ["oxygen demand rises in exercise and cannot be met", "cannot increase ventilation enough"], ["exercise is tiring"]]],
@@ -198,7 +209,7 @@ W("f170-bone-repair-supply", "f170", 2, "2.1.2", "2.1.2.bonemuscle", "apply",
  "Blood brings calcium to harden the new bone, and glucose and oxygen so that the repairing cells can release energy by respiration. With a poor blood supply the cells receive less of these, so new bone is built more slowly.",
  "Name what the blood brings and what each is used for.", "Blood does not carry bone to the break; it carries the materials and energy source.", "What do the repairing cells need from the blood?");
 W("f170-bed-rest-muscle-bone", "f170", 2, "2.1.3", "2.1.2.bonemuscle", "stretch",
- "An older person stays in bed for six weeks after an operation. Afterwards they find it hard to stand, and a DEXA scan shows that their bone density has fallen.\n\nExplain both findings and suggest why the risk of a fracture has increased.",
+ "An older person stays in bed for six weeks after an operation. Afterwards they find it hard to stand, and a DEXA scan shows that their bone density has fallen.\n\nExplain both findings and explain why the risk of a fracture has increased.",
  [["The unused muscles have deteriorated: their fibres are smaller, so they make less force.", ["muscle wasting from lack of use", "smaller muscle fibres so less force"], ["they are weak"]],
   ["Bone that is not loaded loses mineral (calcium), so its density falls.", ["bone loses calcium when it is not used", "less mineral in the bone"], ["the bones get thin"]],
   ["Weaker bones break more easily, and weaker muscles and poorer balance make a fall more likely.", ["less dense bone breaks more easily", "more likely to fall"], ["they are old"]]],
@@ -207,19 +218,19 @@ W("f170-bed-rest-muscle-bone", "f170", 2, "2.1.3", "2.1.2.bonemuscle", "stretch"
 
 /* ---------- F170 2.1.4 artificial organs ---------- */
 W("f170-artificial-vs-transplant", "f170", 2, "2.1.4", "2.1.4.artificial", "apply",
- "Give one advantage and one disadvantage of an artificial organ or device compared with a transplant.",
+ "Outline one advantage and one disadvantage of an artificial organ or device compared with a transplant.",
  [["Advantage: no wait for a donor, or no rejection so no immunosuppressant drugs.", ["no donor needed", "not rejected by the immune system"], ["it is easier"]],
   ["Disadvantage: it does only part of the organ's job, needs power or hospital visits, can wear out, or can cause clots or infection.", ["dialysis does not make hormones", "needs a power supply", "risk of blood clots"], ["it is not natural"]]],
  "An artificial device is available without waiting for a donor and is not rejected, so immunosuppressant drugs are not needed. However, it usually does only part of the organ's job and may need a power supply or regular hospital visits.",
  "Compare the two on rejection and on how much of the organ's work is done.", "An artificial device is not rejected in the way donor tissue is, but it can still cause clots or infection.", "What is the main problem with a donor organ?");
 W("f170-dialysis-or-transplant-case", "f170", 2, "2.1.4", "2.1.4.artificial", "stretch",
- "A 30-year-old with kidney failure has dialysis three times a week. A relative offers to donate a kidney.\n\nA person can live with one healthy kidney. A transplanted kidney can be rejected.\n\nEvaluate whether a transplant would be better for this patient than dialysis.",
+ "A 30-year-old with kidney failure has dialysis three times a week. A relative offers to donate a kidney.\n\nA person can live with one healthy kidney. A transplanted kidney can be rejected.\n\nExplain whether a transplant would be better for this patient than dialysis.",
  [["For: a transplant restores full kidney function (including hormone production) with no dialysis sessions, so quality of life improves.", ["no more dialysis sessions", "does all the jobs of a kidney"], ["it is better"]],
   ["For: a living relative is likely to be a closer match, and there is no wait for a donor.", ["closer tissue match from a relative", "no waiting list"], ["the relative wants to"]],
   ["Against: the kidney may be rejected, so immunosuppressant drugs are needed, which raise the risk of infection; surgery carries risk for both people.", ["risk of rejection", "immunosuppressants increase infection risk", "risk to the donor"], ["it might not work"]],
   ["A judgement that follows from the points made.", ["on balance a transplant is better because...", "a reasoned conclusion either way"], ["a bare yes or no"]]],
  "A transplant would restore full kidney function, including hormone production, and end the three sessions a week, and a relative is likely to be a closer match. However, the kidney could be rejected, the drugs that reduce rejection raise the risk of infection, and surgery carries a risk for both people. On balance a transplant is likely to be better for a young patient, because the gain in health and daily life lasts for years.",
- "Evaluate means give points on both sides and then a judgement.", "Dialysis filters the blood but does not replace every job of the kidney.", "What does each option do, and what does each risk?");
+ "Give points on both sides, then say which option is better and why.", "Dialysis filters the blood but does not replace every job of the kidney.", "What does each option do, and what does each risk?");
 
 /* ---------- F170 2.2.2 blood and lymph ---------- */
 W("f170-circulation-transports", "f170", 2, "2.2.2", "2.2.2.transport", "apply",
@@ -238,14 +249,14 @@ W("f170-lymph-node-removal-case", "f170", 2, "2.2.2", "2.2.2.transport", "stretc
 
 /* ---------- F170 2.2.3 blood pressure and ECG ---------- */
 W("f170-bp-reading-explain", "f170", 2, "2.2.3", "2.2.3.heartchecks", "apply",
- "A blood pressure reading is 150/95 mmHg. Explain what the two numbers show and why the reading should be repeated.",
+ "A blood pressure reading is 150/95 mmHg. State what the two numbers show, and explain why the reading should be repeated.",
  [["150 is the systolic pressure, when the ventricles contract.", ["systolic, during contraction"], ["the top number"]],
   ["95 is the diastolic pressure, when the heart relaxes between beats.", ["diastolic, between beats"], ["the bottom number"]],
   ["One reading can be raised by stress, exercise or caffeine, so repeats at rest show whether it stays high.", ["a single reading may not be typical", "repeat to check it is consistently high"], ["to be sure"]]],
  "150 is the systolic pressure, when the ventricles contract, and 95 is the diastolic pressure, when the heart relaxes. A single reading can be raised by stress, exercise or caffeine, so it is repeated at rest to see whether the pressure stays high.",
  "Name each number, say when it is measured, then give a reason for repeating.", "A high single reading is not a diagnosis of hypertension.", "What is the heart doing at each number?");
 W("f170-ecg-limits-case", "f170", 2, "2.2.3", "2.2.3.heartchecks", "stretch",
- "A patient sometimes feels their heart racing. A ten-minute clinic ECG is normal.\n\nThe doctor asks them to wear an ECG recorder for 48 hours.\n\nExplain why the clinic ECG may have missed the problem, and give one thing an ECG cannot show.",
+ "A patient sometimes feels their heart racing. A ten-minute clinic ECG is normal.\n\nThe doctor asks them to wear an ECG recorder for 48 hours.\n\nExplain why the clinic ECG may have missed the problem, and state one thing an ECG cannot show.",
  [["The racing comes and goes, so it may not have happened during the ten minutes.", ["the problem is intermittent", "a short recording can miss it"], ["the machine was wrong"]],
   ["A 48-hour recording is more likely to capture an episode during normal activity.", ["longer recording increases the chance of recording it"], ["it is a better machine"]],
   ["An ECG shows electrical activity only: it does not show blood flow or the structure of the valves.", ["does not show how well the heart pumps", "does not show valve structure"], ["it does not show everything"]]],
@@ -254,7 +265,7 @@ W("f170-ecg-limits-case", "f170", 2, "2.2.3", "2.2.3.heartchecks", "stretch",
 
 /* ---------- F170 2.2.3 ultrasound, urinalysis, spirometry, FeNO ---------- */
 W("f170-ultrasound-benefit-limit", "f170", 2, "2.2.3", "2.2.3.othertests", "apply",
- "Give one benefit and one limitation of ultrasound as a tool for diagnosis.",
+ "Outline one benefit and one limitation of ultrasound as a tool for diagnosis.",
  [["Benefit: no ionising radiation, so it is safe to repeat (for example in pregnancy), or it shows organs moving in real time.", ["safe for a fetus", "no radiation", "real-time images"], ["it is safe (with no reason)"]],
   ["Limitation: less detail than some scans, or sound does not pass well through bone or gas.", ["cannot see through bone", "lungs are hard to image", "less detailed image"], ["it is not always right"]]],
  "Ultrasound uses no ionising radiation, so it is safe to repeat, for example during pregnancy. However, sound does not pass well through bone or gas, so the lungs and the adult brain are hard to see.",
@@ -269,7 +280,7 @@ W("f170-tests-choose-case", "f170", 2, "2.2.3", "2.2.3.othertests", "stretch",
 
 /* ---------- F170 3.2.1 nervous divisions ---------- */
 W("f170-nervous-hormonal-compare", "f170", 3, "3.2.1", "3.2.1.divisions", "apply",
- "Give three differences between nervous control and hormonal control.",
+ "Outline three differences between nervous control and hormonal control.",
  [["Type of signal: electrical impulse; chemical (hormone).", ["electrical versus chemical"], ["different signals"]],
   ["Route: along neurones; in the blood.", ["neurones versus blood"], ["different routes"]],
   ["Speed or duration: nervous is fast and short-lived; hormonal is slower and longer-lasting.", ["fast versus slow", "short versus long-lasting"], ["one is quicker (not saying which)"]]],
@@ -313,7 +324,7 @@ W("f170-agar-broth-compare", "f170", 4, "4.1.4", "4.1.4.cultures", "apply",
  "On an agar plate, each cell grows into a separate colony that can be seen and counted. In a nutrient broth, growth makes the liquid cloudy, which shows that growth has happened but not how many kinds of bacteria are present.",
  "One is a solid surface and the other is a liquid.", "A cloudy broth includes dead cells as well as living ones.", "What do you see on a solid, and what in a liquid?");
 W("f170-contaminated-plate-case", "f170", 4, "4.1.4", "4.1.4.cultures", "stretch",
- "A student streaks one type of bacterium on an agar plate. After incubation there are many similar cream colonies and two large, fluffy, different colonies.\n\nSuggest what has happened, how it could have been prevented, and why the health and safety record is useful here.",
+ "A student streaks one type of bacterium on an agar plate. After incubation there are many similar cream colonies and two large, fluffy, different colonies.\n\nExplain what has happened, how it could have been prevented, and why the health and safety record is useful here.",
  [["The plate has been contaminated by other microbes (for example fungal spores from the air).", ["contamination", "microbes from the air or the student got in"], ["the bacteria changed"]],
   ["Prevention: aseptic technique, such as flaming the loop, opening the lid as little as possible and working near a flame.", ["flame the loop", "keep the lid mostly closed", "work near a flame"], ["be more careful"]],
   ["The record lists the hazards, risks and control measures used, so it helps to trace which step failed (and shows the work was planned safely).", ["helps to find what went wrong", "shows which control measures were used"], ["it is required"]]],
@@ -328,13 +339,13 @@ W("f171-causes-multiple", "f171", 1, "1.2.2", "1.2.2.causes", "apply",
  "Hypertension is more likely with obesity, a diet high in salt, too little exercise and inherited traits. These factors act together, so no single one explains why a particular person develops it.",
  "Name at least two factors, then say how they relate.", "A risk factor raises the chance of a disorder; it does not make it certain.", "Which factors raise the risk of high blood pressure?");
 W("f171-polypharmacy-review-case", "f171", 1, "1.2.2", "1.2.2.causes", "stretch",
- "An 82-year-old takes nine medicines for heart disease, diabetes, arthritis and poor sleep. She has started to feel dizzy and has fallen twice.\n\nExplain how polypharmacy could be linked to her falls, and evaluate whether she should stop taking some of her medicines.",
+ "An 82-year-old takes nine medicines for heart disease, diabetes, arthritis and poor sleep. She has started to feel dizzy and has fallen twice.\n\nExplain how polypharmacy could be linked to her falls, and explain whether she should stop taking some of her medicines.",
  [["Several medicines can interact, or their side effects can add together, causing an adverse drug reaction such as dizziness.", ["drug interactions", "side effects add up"], ["too many tablets"]],
   ["For keeping them: each medicine treats a condition, and stopping could make that condition worse.", ["her conditions still need treatment", "benefit of each medicine"], ["she needs them"]],
   ["For reducing them: a medication review can stop or change medicines that are no longer needed or cause harm, which lowers the risk of falls.", ["a review by a doctor or pharmacist", "stop medicines where harm outweighs benefit"], ["stop them all"]],
   ["A judgement: changes should be made through a review, not by stopping medicines herself.", ["reasoned conclusion", "decide medicine by medicine"], ["a bare yes or no"]]],
  "Nine medicines can interact, or their side effects can add together, and dizziness that leads to falls is a possible adverse drug reaction. Each medicine treats a real condition, so stopping one could make that condition worse. A medication review can find medicines that are no longer needed or that cause more harm than benefit. She should not stop them herself, but a review is likely to reduce the number safely.",
- "Evaluate means weigh the benefit of each medicine against the harm of taking many.", "Polypharmacy is not always wrong; several conditions may each need treatment.", "What can happen when many medicines are taken together?");
+ "Weigh the benefit of each medicine against the harm of taking many.", "Polypharmacy is not always wrong; several conditions may each need treatment.", "What can happen when many medicines are taken together?");
 
 /* ---------- F171 2.1 transplants ---------- */
 C("f171-cell-therapy-example", "f171", 2, "2.1", "2.1.transplants", "core",
@@ -367,7 +378,7 @@ W("f171-prevention-aims", "f171", 2, "2.3", "2.3.promotion", "apply",
  "Preventive care aims to promote wellbeing and to prevent disease, disability and early death. Finding a chronic disease early means that treatment can begin before much damage has been done.",
  "List the aims, then link early detection to earlier treatment.", "Screening finds disease early; it does not prevent it from starting.", "What can start sooner when disease is found early?");
 W("f171-campaign-evaluate-case", "f171", 2, "2.3", "2.3.promotion", "stretch",
- "A council runs a six-month health education campaign about smoking, with posters and school talks.\n\nBefore the campaign 18% of adults in the town smoked. Afterwards the figure is 17%.\n\nEvaluate whether the campaign worked, and suggest one way to make it more effective.",
+ "A council runs a six-month health education campaign about smoking, with posters and school talks.\n\nBefore the campaign 18% of adults in the town smoked. Afterwards the figure is 17%.\n\nExplain whether the campaign worked, and outline one way to make it more effective.",
  [["For: the percentage who smoke fell, and the campaign reached many people at low cost.", ["smoking fell from 18% to 17%", "it reached a large number of people"], ["it worked"]],
   ["Against: the fall is small and could have other causes, such as a tax rise or a national trend, so the campaign may not be the reason.", ["small change", "other factors could explain it", "no comparison town"], ["it did not work"]],
   ["Education only works if people act on it; knowing the risk does not always change behaviour.", ["people must act on the message", "knowledge does not always change behaviour"], ["people ignore it"]],
@@ -377,14 +388,14 @@ W("f171-campaign-evaluate-case", "f171", 2, "2.3", "2.3.promotion", "stretch",
 
 /* ---------- F171 3.2.2 vaccine classes ---------- */
 W("f171-booster-explain", "f171", 3, "3.2.2", "3.2.2.classes", "apply",
- "Explain the difference between priming and boosting in vaccination.",
+ "Describe the difference between priming and boosting in vaccination.",
  [["Priming: the first dose causes an immune response in which memory cells are made.", ["first dose produces memory cells"], ["the first injection"]],
   ["Boosting: a later dose activates the memory cells.", ["later dose activates memory cells"], ["a second injection"]],
   ["So more antibodies are made, more quickly, and immunity lasts longer.", ["faster and larger antibody response", "longer-lasting protection"], ["it works better"]]],
  "The first dose primes the immune system: memory cells are made. A booster is a later dose that activates these memory cells, so more antibodies are made more quickly and immunity lasts longer.",
  "Link each dose to memory cells.", "A booster does not supply antibodies; it makes the body produce its own.", "Which cells remain after the first dose?");
 W("f171-vaccine-choice-case", "f171", 3, "3.2.2", "3.2.2.classes", "stretch",
- "A patient is having chemotherapy, which weakens the immune system. Two vaccines against the same disease are available: a live attenuated vaccine and a subunit vaccine.\n\nExplain which vaccine is more suitable, and give one disadvantage of your choice.",
+ "A patient is having chemotherapy, which weakens the immune system. Two vaccines against the same disease are available: a live attenuated vaccine and a subunit vaccine.\n\nExplain which vaccine is more suitable, and state one disadvantage of your choice.",
  [["The subunit vaccine is more suitable.", ["subunit"], ["the safer one (not named)"]],
   ["A live attenuated vaccine contains a weakened pathogen that can still reproduce, and a weak immune system may not control it, so it could cause the disease.", ["live vaccine could cause disease in someone with a weak immune system"], ["live vaccines are dangerous"]],
   ["A subunit vaccine contains only chosen antigens, so it cannot cause the disease.", ["only antigens, no whole pathogen"], ["it is weaker"]],
@@ -400,7 +411,7 @@ W("f171-practitioner-roles", "f171", 4, "4.1", "4.1.practitioners", "apply",
  "A pathologist studies samples such as blood or a biopsy in the laboratory to find the cause of disease. A radiologist interprets images such as X-rays, mammograms and scans.",
  "One works with samples and the other with images.", "A radiologist is a doctor who interprets images; a radiographer usually takes them.", "Who works with samples, and who with images?");
 W("f171-diagnosis-team-case", "f171", 4, "4.1", "4.1.practitioners", "stretch",
- "A patient's mole has changed shape and colour. Her GP refers her to a dermatologist, who removes the mole and sends it to a pathologist.\n\nExplain the role of each of the three practitioners, and how the GP's interpersonal skills could affect the diagnosis.",
+ "A patient's mole has changed shape and colour. Her GP refers her to a dermatologist, who removes the mole and sends it to a pathologist.\n\nOutline the role of each of the three practitioners, and how the GP's interpersonal skills could affect the diagnosis.",
  [["GP: takes the history, examines the mole and refers the patient to a specialist.", ["first contact and referral", "takes the history and examines"], ["sees the patient"]],
   ["Dermatologist: a doctor who specialises in the skin; examines the mole and takes the sample (biopsy).", ["skin specialist who takes the biopsy"], ["looks at it"]],
   ["Pathologist: examines the sample under a microscope to see whether cancer cells are present.", ["studies the biopsy for cancer cells"], ["tests it"]],
@@ -410,14 +421,14 @@ W("f171-diagnosis-team-case", "f171", 4, "4.1", "4.1.practitioners", "stretch",
 
 /* ---------- F171 2.2 MS and rheumatoid arthritis ---------- */
 W("f171-remission-explain", "f171", 2, "2.2", "2.2.autoimmune", "apply",
- "Explain the difference between remission and cure, using multiple sclerosis as an example.",
+ "Describe the difference between remission and cure, using multiple sclerosis as an example.",
  [["Remission: symptoms ease or disappear for a time, but the disease is still present and symptoms can return.", ["symptoms go but may come back", "the disease is still there"], ["feeling better"]],
   ["Cure: the cause is removed and the disease does not return.", ["the disease is gone for good"], ["getting better"]],
   ["MS cannot be cured at present, but it can go into remission.", ["MS has remissions and relapses", "no cure for MS"], ["MS is serious"]]],
  "In remission the symptoms ease or disappear for a time, but the disease is still present and the symptoms can return. A cure removes the cause, so the disease does not come back. Multiple sclerosis cannot be cured at present, but it can go into remission.",
  "Ask whether the cause has been removed.", "Remission is not a cure, even if it lasts a long time.", "Can the symptoms come back?");
 W("f171-ra-management-case", "f171", 2, "2.2", "2.2.autoimmune", "stretch",
- "A patient with rheumatoid arthritis starts a medicine that lowers immune activity, and has physiotherapy.\n\nAfter six months her DAS28 score, a measure of disease activity, has fallen from 5.6 to 3.0. She has had two chest infections.\n\nExplain these results and evaluate her treatment.",
+ "A patient with rheumatoid arthritis starts a medicine that lowers immune activity, and has physiotherapy.\n\nAfter six months her DAS28 score, a measure of disease activity, has fallen from 5.6 to 3.0. She has had two chest infections.\n\nExplain these results and whether treatment helped.",
  [["The medicine reduces the immune attack on the joints, so there is less inflammation, and the DAS28 score falls.", ["less immune attack so lower disease activity", "the fall in DAS28 shows it is working"], ["the medicine works"]],
   ["Physiotherapy keeps the joints moving and the muscles strong, which improves function.", ["physiotherapy maintains movement"], ["exercise is good"]],
   ["Lower immune activity also weakens the defence against pathogens, which explains the chest infections.", ["immunosuppression increases the risk of infection"], ["she was unlucky"]],

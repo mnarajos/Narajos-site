@@ -12,6 +12,27 @@ var bank=window.KeystoneHumanChallenges;
 if(!bank||!Array.isArray(bank.questions))return;
 var additions=[
 
+/* F171 fungal disease: what a clinical record can establish. */
+{
+ id:"f171-vaginal-findings",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.fungi",type:"written",level:"apply",
+ register:"1.3.2-r06",tariff:3,listGroup:"sentences",listTitle:"Interpreting a clinic record",tariffNote:"Credit each classification with its reason and a justified limit.",
+ stem:"A patient describes vaginal itching. A clinician sees a thick white discharge and records possible candidiasis. Explain which finding is a symptom, which is a sign and why the diagnosis is still uncertain.",
+ markPoints:["Itching is a symptom because the patient experiences and reports it.","The discharge is a sign here because the clinician observes it.","These findings are consistent with candidiasis but can have other causes."],
+ markNotes:[{accept:["The itching is felt by the patient."],notEnough:["Itching is severe. Severity does not make it a symptom."]},{accept:["The clinician can see the discharge during examination."],notEnough:["It is a sign because it is white. Say how it was recorded."]},{accept:["Other conditions could produce similar findings."],notEnough:["Two findings confirm thrush. Both could have another explanation."]}],
+ model:"The patient feels the itching, so it is a symptom. The clinician observes the discharge, so it is a sign. Both fit candidiasis, but neither is specific to it.",
+ explain:"Read who reported or observed each finding. The same discharge could instead appear in the history as a patient-reported symptom.",
+ misconception:"A characteristic finding alone confirms its cause.",hintCue:"Who supplied each piece of evidence?"
+},
+{
+ id:"f171-chest-record",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.fungi",type:"written",level:"apply",
+ register:"1.3.2-r07",tariff:3,listGroup:"sentences",listTitle:"Judging a conclusion about chest symptoms",tariffNote:"Credit the interpretation of each finding and the reason the conclusion is too strong.",
+ stem:"A patient reports chest pain. A nurse measures a temperature of 38.4 °C. A student says these findings establish histoplasmosis. Explain what each finding shows and whether the conclusion follows.",
+ markPoints:["Chest pain is a symptom reported by the patient.","The measured raised temperature is an observable sign.","Both can occur in histoplasmosis and in other illnesses, so they cannot establish the cause."],
+ markNotes:[{accept:["The patient can describe the pain they feel."],notEnough:["Chest pain is always visible to the nurse. Visible distress does not measure the pain."]},{accept:["The thermometer provides objective evidence of fever."],notEnough:["The patient feels hot. The case gives an actual measurement."]},{accept:["Another chest infection could also cause pain and fever."],notEnough:["The student must be wrong about the illness. The evidence leaves the cause open."]}],
+ model:"Chest pain is a symptom the patient experiences. The measured fever is a sign. Both are compatible with histoplasmosis, but other illnesses can also cause chest pain and fever, so the student's conclusion is too certain.",
+ explain:"An objective measurement can confirm a fever without establishing which illness caused it.",
+ misconception:"Measuring one finding objectively makes the diagnosis certain.",hintCue:"What does the thermometer actually establish?"
+},
 /* ---------- F170 1.2 Tissues ---------- */
 {
  id:"var3-f170-levels-sort",unit:"f170",area:1,section:"1.2.1",type:"sort",level:"core",
@@ -102,7 +123,7 @@ var additions=[
 {
  id:"var3-f170-tissue-culture-evaluate",unit:"f170",area:1,section:"1.2.3",type:"written",level:"stretch",
  register:"1.2.3-r01, r04",cras:"Strategy: weigh a benefit against a limit without a structure being given.",
- stem:"Give one benefit and one limitation of testing a new drug on cultured human cells instead of on a whole animal.",
+ stem:"Outline one benefit and one limitation of testing a new drug on cultured human cells instead of on a whole animal.",
  markPoints:["Benefit: it is faster or cheaper, uses human cells, or uses fewer animals.","Limitation: cultured cells lack a blood supply and other organs, so they cannot show effects on the whole body."],
  model:"Benefit: it is quicker and uses human cells without using animals. Limitation: cultured cells have no blood supply or other organs, so they cannot show effects on the whole body.",
  explain:"Models are simpler than the real body, which makes them easier to use and less able to predict whole-body effects.",
@@ -134,14 +155,14 @@ var additions=[
  hintCue:"Which feature belongs to only one system?"
 },
 {
- id:"var3-f170-skin-blood-flow",unit:"f170",area:2,section:"2.2.2",type:"written",level:"apply",
- register:"2.2.2-r02",cras:"Abstractness: apply circulation to temperature control.",
- stem:"Explain how the circulatory system helps the body lose heat when it is too hot.",
- markPoints:["Blood vessels near the skin surface widen.","More blood flows near the skin surface.","More heat is transferred to the surroundings."],
- model:"Blood vessels near the skin widen, so more blood flows near the surface and more heat is transferred to the surroundings.",
- explain:"The circulatory system carries heat around the body, so changing the flow of blood to the skin changes how much heat is lost.",
- misconception:"Blood vessels do not move closer to the surface; they widen so more blood flows through them.",
- hintCue:"Think about how much blood flows through the skin when you are hot."
+ id:"var3-f170-skin-blood-flow",unit:"f170",area:2,section:"2.2.2",catchup:"3.1.2.temperature",type:"written",level:"apply",
+ register:"2.2.2-r02",cras:"Apply the link between circulation and heat transfer in a recovery period.",
+ stem:"Sam rests in a cool room after exercise. For a time, his skin gets warmer while his core temperature falls. Explain how a change in blood flow could account for both observations.",
+ markPoints:["Arterioles supplying the skin widen.","More warm blood flows to the skin, warming it.","Heat transfers from the skin to the cooler surroundings."],
+ model:"The arterioles supplying Sam’s skin widen. More warm blood reaches his skin from the core, so the skin warms. Heat passes from his skin to the cooler air, helping his core temperature fall.",
+ explain:"Follow the heat from the core to the skin in the blood, then from the skin to the surroundings.",
+ misconception:"The vessels stay in place. Widening the arterioles increases blood flow through the skin.",
+ hintCue:"How could more heat from Sam’s core reach the skin?"
 },
 {
  id:"var3-f170-gut-order",unit:"f170",area:2,section:"2.2.2",type:"order",level:"core",
@@ -187,7 +208,7 @@ var additions=[
 {
  id:"var3-f170-ultrasound-evaluate",unit:"f170",area:2,section:"2.2.3",type:"written",level:"stretch",
  register:"2.2.3-r04",cras:"Strategy: weigh a use against a limit for a test.",
- stem:"Give one use and one limitation of ultrasound as a medical test.",
+ stem:"Outline one use and one limitation of ultrasound as a medical test.",
  markPoints:["Use: it can show soft tissue, such as an unborn baby or the liver, without using ionising radiation.","Limitation: images are poor through bone or gas, or the quality depends on the skill of the operator."],
  model:"Use: it shows soft tissues such as an unborn baby without ionising radiation. Limitation: bone and gas block the image, so some organs cannot be seen well.",
  explain:"Sound waves reflect from boundaries between tissues. Bone and gas reflect most of the waves, so the images behind them are poor.",
@@ -259,9 +280,9 @@ var additions=[
  hintCue:"Which part controls breathing without you thinking about it?"
 },
 {
- id:"var3-f170-csf-written",unit:"f170",area:3,section:"3.2.2",type:"written",level:"apply",
+ id:"var3-f170-csf-written",unit:"f170",area:3,section:"3.2.2",catchup:"3.2.2.cord",type:"written",level:"apply",
  register:"3.2.2-r04, r05",cras:"Complexity: link a structure's role to a reason for testing.",
- stem:"Give one function of cerebrospinal fluid and one reason a doctor might take a sample of it.",
+ stem:"Outline one function of cerebrospinal fluid and one reason a doctor might take a sample of it.",
  markPoints:["Function: it cushions the brain and spinal cord, or supplies nutrients and removes waste.","Reason: to test for infection such as meningitis, or for bleeding around the brain."],
  model:"Cerebrospinal fluid cushions the brain and spinal cord. A sample may be taken to test for infection such as meningitis.",
  explain:"The fluid surrounds the brain and spinal cord, so changes in it can show problems in the central nervous system.",
@@ -312,6 +333,37 @@ var additions=[
  hintCue:"Which treatment changes a gene, and which gives whole organs?"
 },
 {
+ id:"f171-monitoring-timescales",unit:"f171",area:4,section:"4.2.1",catchup:"4.2.1",type:"written",level:"apply",
+ register:"4.2.1-r01",tariff:3,listGroup:"sentences",listTitle:"Monitoring blood pressure over different timescales",tariffNote:"One mark for the purpose in each patient and one for linking the timing to the decision.",
+ stem:"After sudden blood loss, a ward team takes repeated blood pressure readings close together. For a patient with stable hypertension, a clinic reviews home readings across several weeks. Explain why the same measurement is used on different timescales.",
+ markPoints:["After blood loss, successive readings can reveal a rapid fall in blood pressure or a response to treatment.","For stable hypertension, readings across days or weeks show whether raised pressure persists or management is reducing it.","The ward needs to recognise a change promptly; the clinic needs a pattern that an isolated reading cannot establish."],
+ markNotes:[{accept:["The ward checks whether pressure is continuing to fall after the bleed."],notEnough:["Blood pressure tells the team exactly how much blood was lost. It does not measure blood volume directly."]},{accept:["A series of comparable home readings helps the clinic judge longer-term control."],notEnough:["People with high blood pressure always need less monitoring. The stated patient is stable."]},{accept:["Waiting weeks could miss rapid deterioration, while a single day need not represent the usual pressure."],notEnough:["One condition is acute and one is chronic. Explain why that changes the evidence needed."]}],
+ model:"After blood loss, pressure can fall quickly. Closely spaced readings help the ward recognise deterioration or improvement in time to reassess the patient. In stable hypertension, home readings across weeks show whether high pressure persists and how well it is controlled.",
+ explain:"Match the interval to how quickly the condition could change and what the team needs to decide. A person with a long-term condition may also have an acute episode.",
+ misconception:"The name of a condition alone does not determine a fixed monitoring interval.",hintCue:"What could be missed if the ward waited weeks?"
+},
+{
+ id:"f171-course-duration-outcome",unit:"f171",area:2,section:"2.1",catchup:"2.1",type:"written",level:"apply",
+ register:"2.1-r11",tariff:3,listGroup:"sentences",listTitle:"Comparing treatment courses",tariffNote:"One mark each for interpreting the outcome, explaining the difference between the groups and limiting the conclusion.",
+ evidenceTable:{caption:"Fictional clinic records one year after treatment",columns:["Planned course","Patients free of detectable disease"],rows:[["8 weeks","60%"],["12 weeks","75%"]]},
+ stem:"The clinic usually offered the longer course to patients with earlier-stage disease. A patient says, “Twelve weeks will cure me.” Use the records to explain what the patient can reasonably conclude.",
+ markPoints:["A higher proportion had no detectable disease at one year in the longer-course group (75% compared with 60%).","Disease stage could affect the outcome, so the difference cannot be attributed to course length alone.","The group result at one year cannot guarantee a lasting cure for this individual."],
+ markNotes:[{accept:["The longer-course group was 15 percentage points higher at that follow-up."],notEnough:["Twelve weeks cured 75%. The outcome measured was disease detectable at one year."]},{accept:["Earlier disease may respond better regardless of course length."],notEnough:["The groups differed. Identify the difference that matters."]},{accept:["A patient could have disease recur after the recorded follow-up."],notEnough:["The patient has exactly a 75% chance of permanent cure."]}],
+ model:"At one year, 75% of the longer-course group had no detectable disease, compared with 60% of the shorter-course group. Earlier disease may respond better, so course length alone cannot explain the difference. Neither percentage guarantees this patient a lasting cure.",
+ explain:"Compare the same outcome at the same time, then check who received each treatment.",
+ misconception:"A treatment course is a schedule. Completing it does not establish the outcome.",hintCue:"Who usually received each course?"
+},
+{
+ id:"f171-treatment-goal-review",unit:"f171",area:2,section:"2.1",catchup:"2.1",type:"written",level:"apply",
+ register:"2.2-r08",tariff:3,listGroup:"sentences",listTitle:"Judging whether a management goal was met",tariffNote:"One mark each for the intended benefit, the evidence of harm and the resulting judgement.",
+ stem:"A tumour pressing on the stomach makes eating difficult. Chemotherapy aims to help the patient eat. The tumour shrinks, but nausea means the patient still manages only a few mouthfuls. Explain whether treatment has met its aim.",
+ markPoints:["Shrinkage may reduce the pressure on the stomach.","Nausea is still limiting food intake despite the scan improvement.","The intended improvement in eating has yet to be demonstrated."],
+ markNotes:[{accept:["The smaller tumour could relieve some of the compression."],notEnough:["Chemotherapy worked. State what changed."]},{accept:["The patient still cannot eat a meal because they feel sick."],notEnough:["There are side effects. Use the case evidence."]},{accept:["The scan shows a response, but the daily-life goal is still unmet."],notEnough:["The cancer must be cured because the tumour is smaller."]}],
+ model:"The smaller tumour may put less pressure on the stomach. However, nausea still prevents the patient from eating enough. The scan shows a treatment response, but the intended improvement in eating has yet to occur.",
+ explain:"Judge the result against the aim agreed with the patient. Here the relevant outcome is how well they can eat.",
+ misconception:"A change in tumour size and a change in symptoms are different outcomes.",hintCue:"Which outcome did the patient want to improve?"
+},
+{
  id:"var3-f171-cure-rate",unit:"f171",area:2,section:"2.1",type:"number",level:"apply",
  register:"2.1-r11",cras:"Strategy: choose the method to turn counts into a percentage.",
  stem:"In a fictional trial, 45 of 60 patients were free of the disease after treatment. Calculate the percentage of patients who were free of the disease.",
@@ -323,14 +375,14 @@ var additions=[
  hintCue:"Divide the part by the whole, then multiply by 100."
 },
 {
- id:"var3-f171-koch-limit",unit:"f171",area:2,section:"2.1",type:"written",level:"stretch",
- register:"2.1-r04",cras:"Abstractness and Strategy: judge what evidence can and cannot show about a cause.",
- stem:"A bacterium is found in a patient with a disease. Explain why this alone does not prove the bacterium causes the disease.",
- markPoints:["The bacterium might be harmless or present in healthy people too.","To show it causes the disease it should be found in every case and grown in pure culture.","It should then cause the disease when given to a healthy host and be recovered from that host."],
- model:"The bacterium might be harmless or also be found in healthy people. To show it causes the disease, it must be found in every case, grown in pure culture, cause the disease in a healthy host and be recovered again.",
- explain:"Finding an organism is correlation. Koch's postulates set out steps that show it causes the disease, but they have limits, for example some pathogens cannot be grown in culture.",
- misconception:"Finding a microbe in a patient does not prove it is the cause of the illness.",
- hintCue:"Could the same bacterium be present in people who are not ill?"
+ id:"var3-f171-koch-limit",unit:"f171",area:2,section:"2.1",type:"written",level:"apply",
+ register:"2.1-r04",tariff:3,listGroup:"sentences",listTitle:"Interpreting a finding in healthy people",tariffNote:"One mark for each part of the interpretation.",
+ stem:"A historical report describes the same bacterium in people with a disease and in healthy volunteers. Explain how the healthy volunteers’ results limit what can be concluded about the cause.",
+ markPoints:["Healthy volunteers can carry the bacterium without showing the disease.","Its presence alone therefore cannot distinguish illness from healthy carriage.","It could still contribute to illness in some people; the report alone leaves that question open."],
+ model:"Some healthy people carried the bacterium. Its presence in a patient therefore cannot by itself establish that it caused their illness. The finding also leaves open a role in people who do become ill.",
+ explain:"Healthy carriage limits a strict reading of Koch’s postulates. This observation alone neither confirms nor rules out a causal role.",
+ misconception:"Finding the bacterium in someone healthy does not show that it can never contribute to illness.",
+ hintCue:"What differs between the two groups despite the shared finding?"
 },
 
 /* ---------- F171 2.2 Management ---------- */
@@ -370,31 +422,31 @@ var additions=[
  id:"var3-f171-prevention-match",unit:"f171",area:2,section:"2.3",type:"match",level:"core",
  register:"2.3-r02, r03, r05, r06",
  stem:"Match each preventive measure to what it does.",
- pairs:[["Screening","Looks for disease early in people with no symptoms"],["Vaccination","Prepares the immune system before an infection"],["Health education","Gives information to help people make healthy choices"],["Check-ups and well-child visits","Monitor health, growth and development"]],
- model:"Screening → finds disease early in people without symptoms; vaccination → prepares the immune system; health education → informs choices; check-ups → monitor health and development.",
+ pairs:[["Screening","Identifies people without symptoms who may need further tests"],["Vaccination","Prepares the immune system before an infection"],["Health education","Gives information to help people make healthy choices"],["Check-ups and well-child visits","Monitor health, growth and development"]],
+ model:"Screening → identifies people who may need diagnostic tests; vaccination → prepares the immune system; health education → informs choices; check-ups → monitor health and development.",
  explain:"Prevention aims to stop disease starting, find it early or reduce its effects.",
- misconception:"Screening does not prevent a disease starting. It finds it earlier, so treatment can start sooner.",
- hintCue:"Which measure is used before any infection happens?"
+ misconception:"A positive screen can prompt further tests. Those tests investigate whether the condition is present.",
+ hintCue:"Which measure prepares the immune system? Which one identifies who may need another test?"
 },
 {
  id:"var3-f171-allergy-intolerance-sort",unit:"f171",area:2,section:"2.3",type:"sort",level:"apply",
  register:"2.3-r01",cras:"Complexity: separate two conditions that can look alike.",
  stem:"Sort each statement: food allergy or food intolerance?",
  groups:["Food allergy","Food intolerance"],
- rows:[["Involves the immune system",0],["Can cause anaphylaxis",0],["Can be tested with a skin prick test or a blood test",0],["Does not involve the immune system",1],["Symptoms usually affect digestion, such as bloating",1],["Often found by removing a food and then reintroducing it",1]],
- model:"Allergy: immune system, anaphylaxis, skin prick or blood test. Intolerance: no immune system, digestive symptoms, remove then reintroduce a food.",
+ rows:[["Involves the immune system",0],["Can cause anaphylaxis",0],["A skin prick test can support assessment of a suspected immediate reaction",0],["Does not involve the immune system",1],["Can result from too little lactase to digest lactose",1],["Undigested lactose can cause bloating",1]],
+ model:"A food allergy involves the immune system and can cause anaphylaxis. A skin prick test can support assessment of an immediate allergy. Lactose intolerance can cause bloating when lactose is poorly digested.",
  explain:"Allergy and intolerance have different mechanisms, so they are tested in different ways.",
  misconception:"An intolerance can be unpleasant, but it does not cause anaphylaxis.",
  hintCue:"Which condition involves the immune system?"
 },
 {
- id:"var3-f171-screening-vaccination",unit:"f171",area:2,section:"2.3",type:"written",level:"stretch",
+ id:"var3-f171-screening-vaccination",unit:"f171",area:2,section:"2.3",type:"written",level:"apply",
  register:"2.3-r07",cras:"Strategy: compare two measures using one similarity and one difference.",
- stem:"Give one similarity and one difference between screening and vaccination as preventive measures.",
- markPoints:["Similarity: both are used before a person has symptoms, or both reduce harm from disease.","Difference: vaccination prevents an infection, but screening finds a disease early so treatment can start sooner."],
- model:"Both are used before a person has symptoms. Vaccination prevents an infection, whereas screening finds a disease early so treatment can start sooner.",
+ stem:"Outline one similarity and one difference between screening and vaccination as preventive measures.",
+ markPoints:["Both aim to reduce harm from disease.","Vaccination prepares the immune system to respond to an infection. Screening identifies people who may need diagnostic tests."],
+ model:"Both aim to reduce harm from disease. Vaccination prepares the immune system and can reduce the risk of serious illness. Screening identifies people without symptoms who may need further tests.",
  explain:"Comparison needs both a point they share and a point where they differ.",
- misconception:"Screening does not stop the disease starting.",
+ misconception:"A positive screen needs follow-up. A vaccinated person can still become ill.",
  hintCue:"Think about when each is used, and what each one does."
 },
 
@@ -411,17 +463,39 @@ var additions=[
  hintCue:"Is the immune system too weak, too strong against something harmless, or attacking the body?"
 },
 {
- id:"var3-f171-dysfunction-evidence-best",unit:"f171",area:3,section:"3.2.1",type:"best",level:"stretch",
- register:"3.2.1-r07",cras:"Resources and Strategy: choose the category from limited evidence.",
- stem:"A patient has frequent severe infections, a normal allergy test and no joint or tissue damage. Which category fits best, and why?",
+ id:"var3-f171-dysfunction-evidence-best",unit:"f171",area:3,section:"3.2.1",catchup:"3.2.1",type:"best",level:"apply",
+ stepLegends:["Choose the condition to investigate","Choose the reason"],
+ register:"3.2.1-r07",cras:"Interpret a pattern in a clinical history and select the reason it supports further investigation.",
+ stem:"A patient has repeatedly needed hospital treatment for unusually severe infections. A skin-prick test for grass pollen was negative. Which immune condition does the infection history give most reason to investigate, and why?",
  options:["Immunodeficiency","Allergy","Autoimmune disease","A healthy immune response"],
  correct:0,
- reasons:["Frequent severe infections suggest that the immune response is too weak","An allergy is a response to a harmless substance, and the allergy test is normal","Autoimmune disease always causes infections, which are the main sign","A healthy immune response normally causes severe infections"],
+ reasons:["The repeated severe infections suggest the body may have difficulty clearing pathogens.","The pollen test shows the patient has a weak response to pathogens.","Repeated illness suggests the immune system is attacking the patient’s own tissues.","Needing treatment shows that the immune response is working normally."],
  reasonCorrect:0,
- model:"Immunodeficiency, because frequent severe infections suggest the immune response is too weak.",
- explain:"The evidence points to a weak response: infections are common and severe, with no sign of allergy or attack on the body's own tissue.",
- misconception:"A normal test result is evidence too: it helps to rule out a category.",
- hintCue:"Which type of problem would make infections more common?"
+ model:"Immunodeficiency. Repeated unusually severe infections can be a sign of reduced immune defence.",
+ explain:"The pattern warrants investigation. It cannot establish a diagnosis on its own. The skin-prick test concerns one allergen and does not measure the ability to clear an infection.",
+ misconception:"A negative test for grass pollen cannot exclude every allergy. An autoimmune condition involves a response against the body’s own tissues.",
+ hintCue:"Which observation tells you about the response to infections?"
+},
+{
+ id:"f171-immune-target-comparison",unit:"f171",area:3,section:"3.2.1",catchup:"3.2.1",type:"written",level:"apply",
+ register:"3.2.1-r07",tariff:3,listGroup:"sentences",listTitle:"Comparing the evidence for two immune responses",tariffNote:"Credit each target linked to its case and the limitation of swelling alone.",
+ stem:"Maya’s nose swells after exposure to grass pollen. Dan’s joints are swollen, and tests show an immune response against his joint tissue. Compare the likely immune responses. Explain why swelling alone cannot distinguish them.",
+ markPoints:["Maya’s pattern suggests an allergy to a usually harmless external substance, grass pollen.","Dan’s immune response targets his own joint tissue, supporting autoimmunity.","Inflammation can cause swelling in either case, so swelling does not identify the target."],
+ markNotes:[{accept:["Maya may react to pollen as an allergen"],notEnough:["Maya has swelling"]},{accept:["Dan’s own tissue is the target of the immune response"],notEnough:["Dan has an allergy to his joints"]},{accept:["the trigger or target helps distinguish the responses because both can cause inflammation"],notEnough:["one affects the nose and one affects a joint"]}],
+ model:"Maya’s reaction after pollen exposure suggests an allergy to an external substance. Dan’s response targets his own joint tissue, which supports autoimmunity. Both responses can cause inflammation and swelling, so the swelling itself cannot tell us what the immune system targeted.",
+ explain:"Link each interpretation to the evidence about the target. The same outward sign can have different causes.",
+ misconception:"Swelling at different body sites does not by itself establish which immune response occurred.",
+ hintCue:"What evidence in each record points to the target of the response?"
+},
+{
+ id:"f171-airway-mediator", unit:"f171", area:3, section:"3.2.1", catchup:"3.2.1", type:"written", level:"apply",
+ register:"3.2.1-r03", tariff:2, listGroup:"sentences", listTitle:"Explaining swelling in the airway", tariffNote:"Credit a named mediator and its linked effect on fluid movement.",
+ stem:"During an allergic asthma attack, fluid collects in the airway lining. Identify one substance released by mast cells and explain how it can cause this swelling.",
+ markPoints:["Mast cells release histamine.", "Nearby small blood vessels become more permeable, so more fluid enters the airway tissue."],
+ markNotes:[{accept:["another named mast-cell mediator that can increase vascular permeability, such as a cysteinyl leukotriene"],notEnough:["chemicals"]},{accept:["fluid leaks from blood vessels into the lining, causing swelling"],notEnough:["airway muscles contract"]}],
+ model:"Mast cells release histamine. It increases the permeability of small blood vessels, so fluid moves from the blood into the airway lining and the lining swells.",
+ explain:"Link the substance you name to fluid movement into the tissue.", misconception:"Muscle contraction also narrows an airway, but it does not explain a build-up of tissue fluid.",
+ hintCue:"Where could fluid in the lining have come from?"
 },
 {
  id:"var3-f171-asthma-immune-order",unit:"f171",area:3,section:"3.2.1",type:"order",level:"apply",
@@ -447,12 +521,12 @@ var additions=[
 {
  id:"var3-f171-booster-written",unit:"f171",area:3,section:"3.2.2",type:"written",level:"apply",
  register:"3.2.2-r06",cras:"Complexity: link a second dose to the memory response.",
- stem:"Some vaccines need a booster dose. Explain why a booster improves protection.",
- markPoints:["The first dose produces memory cells.","A booster dose makes the memory cells respond quickly.","More antibodies and more memory cells are made, so protection is stronger or lasts longer."],
- model:"The first dose produces memory cells. A booster makes them respond quickly, so more antibodies and more memory cells are made, which gives stronger and longer protection.",
- explain:"The second exposure acts like a secondary response, which is quicker and larger than the first.",
- misconception:"A booster does not restart the process; it builds on memory cells that are already there.",
- hintCue:"What does the immune system keep after the first dose?"
+ stem:"A person receives a booster after their first vaccine dose. Explain how a booster can improve protection.",
+ markPoints:["After the first dose, some lymphocytes that recognise the antigen remain as memory cells.","When they encounter the antigen again, the matching memory cells respond more quickly.","More antibody-producing cells can form quickly, raising the level of specific antibodies and improving protection."],
+ model:"The first dose leaves memory cells that recognise the antigen. On exposure again, matching memory B cells divide and can form antibody-producing cells. Specific antibody levels can rise more quickly, improving protection.",
+ explain:"Link the first dose to what remains in the body, then explain what can change after a second exposure.",
+ misconception:"A stronger response can reduce the risk of illness. It does not guarantee lifelong protection.",
+ hintCue:"What remains after the first response, and how does it affect the next response?"
 },
 
 /* ---------- F171 4.2 Monitoring ---------- */
@@ -470,8 +544,8 @@ var additions=[
  id:"var3-f171-screening-match",unit:"f171",area:4,section:"4.2.1",type:"match",level:"core",
  register:"4.2.1-r05",
  stem:"Match each screening programme to how it targets people.",
- pairs:[["Abdominal aortic aneurysm screening","Offered to older men, who are most at risk"],["Breast screening","Offered to women in the older age groups at higher risk, using mammograms"],["Cervical screening","Offered to women, using a sample of cells from the cervix"]],
- model:"AAA screening → older men; breast screening → older women, mammograms; cervical screening → women, sample of cells.",
+ pairs:[["Abdominal aortic aneurysm screening","Offered to older men, who are most at risk"],["Breast screening","Offered to women in the older age groups at higher risk, using mammograms"],["Cervical screening","Offered to eligible people with a cervix, using a sample to check for high-risk HPV"]],
+ model:"AAA screening → older men; breast screening → older women, mammograms; cervical screening → eligible people with a cervix, check for high-risk HPV.",
  explain:"Programmes target the groups with the highest risk, so more cases are found for each person screened.",
  misconception:"A screening test does not diagnose a disease. A positive result needs follow-up tests.",
  hintCue:"Which programme uses a mammogram?"

@@ -6,10 +6,46 @@
 "use strict";
 var db=window.KeystoneHumanChallenges;if(!db)return;
 var notes={
+"f171-hearing-study-design":[
+ [["Form a cohort from the staff records. Group workers by their earlier noise exposure, then trace their hearing outcomes."],["Use a cohort because the factory kept records."]],
+ [["For each noise group, divide new cases by the number initially at risk in that group. Compare the two risks as fractions, percentages, a difference or a ratio."],["Compare the numbers who lost hearing. The two groups may have different sizes."]],
+ [["Ear protection may reduce the noise reaching workers in louder jobs.","If workers with hearing problems left before their final check, the records could underestimate risk in their group."],["The records may be biased. Explain how that would affect this comparison."]]],
 "f170-phage-entry-evidence":[
  [["later detection inside cells is not a direct measurement of attachment","less intracellular material does not prove fewer particles bound"],["type B attached less well (without qualification)"]],
  [["less delivery even if attachment was similar","detectable material could change after entry"],["something else happened (without identifying a possible step)"]],
  [["compare bound particles under comparable conditions: fewer supports reduced attachment; similar counts leave later steps possible","another sound observation distinguishing attachment from a later step, with an appropriately qualified interpretation"],["do another test (without specifying an observation)","a binding count proves a unique cause"]]],
+/* Coursework underpinning knowledge: written self-review. */
+"f172-r-t-written":[
+ [["The R and r homologues are not sorted to opposite poles as a pair."],["The chromosomes stay together. Specify which chromosomes you mean."]],
+ [["The sister chromatids separate. Each daughter receives a copy of the chromosome carrying R and a copy of the one carrying r."],["DNA is copied. Explain how the copies are distributed."]]],
+"f175-r-g-written":[
+ [["The blockage prevents sperm from reaching the egg in the oviduct."],["Ovulation stops. The blockage concerns the route the gametes take."]],
+ [["The gametes remain apart, so their membranes cannot fuse."],["Pregnancy cannot happen. Explain the effect on fertilisation."]]],
+"f175-r-z-written":[
+ [["The sperm contributes one set of 23 chromosomes and the egg contributes another set of 23."],["The zygote is diploid. Explain where its two sets came from."]],
+ [["The cortical reaction changes the zona pellucida and helps prevent another sperm from entering.","Granules release their contents and change the egg’s outer coat, blocking further sperm."],["Sperm stop entering. What change prevents entry?"]]],
+"f172-r-a2-family-models":[
+ [["Either autosomal pattern could explain this family."],["It runs in the family."]],
+ [["For a dominant condition, a heterozygous mother can pass on either allele. The unaffected father has two recessive alleles."],["The mother has the dominant allele. Which allele could she give the unaffected child?"]],
+ [["For a recessive condition, the mother passes a recessive allele to both children. A carrier father can pass either allele."],["The father is unaffected. What must he pass on to the affected child?"]]],
+"f172-r-a2-family-exclusion":[
+ [["An autosomal recessive condition is excluded under the stated assumptions."],["It is unlikely. Identify the pattern."]],
+ [["Two affected recessive parents can each pass on only the recessive allele, so all their children would be affected.","aa × aa gives only aa offspring, where aa means affected."],["Both parents are affected. Explain what alleles their child would receive."]]],
+"f173-r-a3-overlapping-standards":[
+ [["The two reference spots have the same Rf in this solvent.","Both references stopped at the same height from the baseline."],["There is one spot in the sample. Compare the reference lanes too."]],
+ [["One dye alone would give one spot, and the two dyes together could also give one spot because they overlap."],["The sample contains both dyes. The result also fits a single dye."]]],
+"f175-r-booking-pressure":[
+ [["Use readings from separate visits taken under similar conditions."],["Take another reading. Say when and under what conditions."]],
+ [["A higher value at a later visit would support a rise since booking."],["The booking value is high compared with a usual value. That comparison says nothing about change over time."]]],
+"f175-r-booking-urine":[
+ [["Several causes can give protein in urine, so this finding alone cannot identify the cause."],["There is protein in the urine. Explain what is still uncertain."]],
+ [["A repeat sample could show whether the finding persists.","The team could interpret the urine result alongside the blood pressure reading."],["Do more checks. Give an example of a useful check."]]],
+"f175-r-booking-family":[
+ [["The father could pass an allele associated with the condition to the baby."],["The disorder runs in families. Explain how the father’s history matters here."]],
+ [["The history can guide a discussion of risk or testing. It cannot tell the team which alleles the baby inherited."],["The baby will have the disorder. Family history alone cannot establish this."]]],
+"f175-r-booking-privacy":[
+ [["Time alone can make it easier to discuss a worry the patient would hesitate to raise in front of a partner."],["It is confidential. Explain how privacy can help this patient speak."]],
+ [["If the patient describes feeling unsafe, the midwife can discuss safe support options.","If the patient discloses anxiety, the midwife can discuss mental health support."],["The team can help. Link an offer of support to the concern raised."]]],
 /* ---------- Six- and nine-mark questions ---------- */
 "health-care-records":[
  [["staff in different services can see results quickly","less delay getting results or histories"],["it is better","it is more modern"]],
@@ -20,6 +56,63 @@ var notes={
  [["patients without digital access or skills may be left out"],[]],
  [["only staff who need records can open them","backup copies","a log of who has viewed each record"],["make it secure"]],
  [["recommends adopting with stated conditions and gives reasons","recommends waiting until risks can be managed and gives reasons"],["it depends"]]],
+/* F170 short written responses. */
+"f170-cheek-organelle-evidence":[
+ [["The prominent region is the cell nucleus."], ["DNA names the material that took up the stain. Name the structure."]],
+ [["One large patch inside the cell took up much more DNA-binding stain than the surrounding cytoplasm."], ["It contains DNA. Describe the stained region you can see."]]],
+"xp-f170-1-1-1":[
+ [["Ribosomes attached to the rough ER join amino acids to make the protein."], ["The rough ER has ribosomes. What do they do?"]],
+ [["The Golgi processes the protein and encloses it in vesicles for secretion."], ["The protein travels to the Golgi. Explain what happens there."]]],
+"xp-f170-1-1-4":[
+ [["Active transport."], ["Transport across a membrane. Give the specific process."]],
+ [["Ions enter from a lower concentration outside to a higher concentration inside."], ["Ions move into the cell. Compare the concentrations."]],
+ [["A membrane pump uses energy from ATP to carry the ions across."], ["ATP is present. Identify what uses its energy to move the ions."]]],
+"xp-f170-1-1-5":[
+ [["Each parent has one copy of the recessive allele and one of the other allele."], ["They both have the allele. Show both genotypes."]],
+ [["Aa × Aa gives AA, Aa, Aa and aa. Only aa is affected, so the probability is one quarter."], ["Half the offspring are carriers. The question asks about affected offspring."]]],
+"xp-f170-1-2-1":[
+ [["An organ contains several tissue types."], ["There are lots of cells. A single tissue can also contain many cells."]],
+ [["For example, muscle churns the stomach contents while glandular tissue releases digestive secretions."], ["It contains muscle. Give another tissue and say how their roles contribute."]]],
+"xp-f170-1-2-2":[
+ [["The flat cells form a thin barrier, so gases travel only a short distance."], ["It is thin. Explain what this changes about the diffusion path."]],
+ [["Oxygen can diffuse rapidly into the blood and carbon dioxide can diffuse out."], ["Gas exchange happens. Explain the advantage of the short path."]]],
+"xp-f170-2-1-1":[
+ [["A reading just after exercise could be higher than a resting one. Two other distinct valid reasons can also earn both points."], ["Running and cycling are two examples of the same factor."]],
+ [["The person was anxious at one measurement and relaxed at the other. A difference in posture or temperature is also valid."], ["The heart beat faster. That describes the result."]]],
+"xp-f170-2-1-2":[
+ [["Blood in the hepatic artery supplies oxygen for aerobic respiration in liver cells."], ["The artery brings blood. Identify what the cells use."]],
+ [["Portal blood carries substances absorbed from the intestine, such as glucose that the liver can store as glycogen."], ["The portal vein carries deoxygenated blood. Explain what the liver receives from the gut."]]],
+"xp-f170-2-1-4":[
+ [["Matching reduces the differences, but some antigens on the donor cells may still differ."], ["The organ is from somebody else. Identify what may differ on its cells."]],
+ [["The recipient’s immune cells recognise the donor antigens as foreign and can damage the transplanted tissue."], ["The organ is rejected. Explain who responds and what they recognise."]]],
+"xp-f170-2-2-1":[
+ [["Digestion breaks large molecules into absorbable products such as glucose or amino acids."], ["Food is broken into pieces. Describe a change that allows absorption."]],
+ [["After absorption, the blood delivers these molecules to cells elsewhere in the body."], ["Blood circulates. Identify what it carries and where."]]],
+"xp-f170-3-1-1":[
+ [["ADH increases the permeability of the collecting duct walls to water."], ["The kidney needs water. Identify the change in the ducts."]],
+ [["More water passes from the ducts back into the blood, leaving a smaller volume of urine."], ["Water moves. Give its direction and the effect on urine volume."]]],
+"xp-f170-3-1-2":[
+ [["The kidney filters more glucose than the tubules can take back, so some remains in the fluid."], ["Blood glucose is high. Explain how glucose remains in the tubule."]],
+ [["Water stays with the glucose in the tubule, so more water leaves in urine."], ["More glucose leaves. Link this to water loss."]],
+ [["The extra water loss dehydrates the person and stimulates thirst."], ["They drink a lot. Explain why they feel thirsty."]]],
+"xp-f170-3-3-1":[
+ [["The follicle contains a developing egg cell surrounded by supporting cells."], ["It is round. Describe the cells making up the structure."]],
+ [["Egg cells develop in ovarian follicles. The uterine lining lacks follicles."], ["The uterus is a different organ. Identify the relevant difference."]]],
+"xp-f170-3-3-2":[
+ [["With less FSH, fewer ovarian follicles mature, so an egg may not be ready for ovulation."], ["FSH releases the egg. Distinguish follicle development from the LH surge."]],
+ [["In the testes, reduced FSH can impair sperm production and lower the chance of fertilisation."], ["Hormones change. State the effect on sperm."]]],
+"xp-f170-3-3-3":[
+ [["The urethra passes through the prostate as it leaves the bladder."], ["The prostate is near the bladder. Explain its position relative to the urine passage."]],
+ [["Enlargement narrows the urethra, so the urine stream may slow or become obstructed."], ["Less urine is made. The question concerns urine leaving the bladder."]]],
+"xp-f170-4-1-1":[
+ [["Preparing specimens for microscopy can produce membrane folds that resemble mesosomes."], ["They were seen in an electron micrograph. Explain how preparation could affect the appearance."]],
+ [["A preparation artefact does not establish a structure in a living bacterium or show that respiration occurs there."], ["They look like organelles. Appearance alone does not establish function."]]],
+"xp-f170-4-1-2":[
+ [["Enzymes released outside the fungus break large organic molecules into smaller molecules."], ["The fungus digests food. State where digestion happens."]],
+ [["Small soluble products can pass into the fungal cells."], ["The fungus absorbs food. Explain which products it can take up."]]],
+"xp-f170-4-1-3":[
+ [["The two swabs may have sampled different areas, so their counts may represent different amounts of surface."], ["They got different counts. Give a possible sampling limitation."]],
+ [["A swab may collect only some of the organisms present, so its count is an estimate. One valid limitation is sufficient."], ["Human error. Identify the limitation."]]],
 "health-parkinsons-therapy":[
  [["levodopa or another dopamine-replacing drug reduces tremor, stiffness or slowness"],["medicine helps"]],
  [["people respond differently, so the benefit is not certain"],["it works for everyone"]],
@@ -316,7 +409,7 @@ var notes={
 "f171-malaria-anaemia-v2":[[["fewer red cells, so less haemoglobin"],["blood is damaged"]],
  [["less oxygen carried to tissues"],["tired"]]],
 "f171-wearable-records-v3":[[["frequent readings show trends between clinic visits"],["it is convenient"]],
- [["accuracy, fit, missing data or irregular use limit what it shows"],["it might be wrong (no reason)"]]],
+ [["The three gaps leave pulse unknown on those nights. A clear explanation of fit or sensor accuracy is also acceptable."],["The pulse was normal on the blank nights. No reading was recorded."]]],
 "f171-chronic-asthma-monitor-v3":[[["results can be compared over time"],["to check them"]],
  [["shows whether control or treatment response is changing"],["to see if they are better"]]],
 "phys-peakflow-technique-v2":[[["full breath in lets a maximal breath out"],["breathe in"]],
@@ -447,8 +540,8 @@ var notes={
  [["cultured cells have no blood supply or other organs", "the drug's effect on the whole body cannot be seen"],["it might not work", "it is not real life"]]],
 "var3-f170-skin-blood-flow":[
  [["blood vessels in the skin widen (vasodilation)", "the skin arterioles dilate"],["the blood vessels change (with no mention of the skin or of widening)"]],
- [["more blood flows through the skin", "more blood is close to the surface"],["blood moves faster (with no mention of the skin)"]],
- [["more heat is lost to the surroundings", "more heat is radiated from the skin"],["the person feels cooler"]]],
+ [["increased blood flow carries more heat from the core to the skin", "warm blood reaching the skin raises its temperature"],["blood moves faster (with no mention of the skin)"]],
+ [["heat transfer to the cooler air helps lower core temperature", "heat leaves the body through the skin"],["the person feels cooler"]]],
 "var3-f170-ultrasound-evaluate":[
  [["shows soft tissue such as an unborn baby or the liver", "uses sound, not ionising radiation"],["it takes pictures of the inside of the body"]],
  [["images are poor through bone or gas", "image quality depends on the operator's skill"],["it is not accurate", "it is not good"]]],
@@ -465,20 +558,20 @@ var notes={
  [["hair follicle cells divide rapidly", "cells lining the gut also divide quickly"],["healthy cells are damaged too"]],
  [["damage to hair follicle cells causes hair loss", "damage to gut lining cells causes nausea"],["side effects happen"]]],
 "var3-f171-koch-limit":[
- [["the bacterium might be harmless", "it may also be present in healthy people"],["it might not be the cause"]],
- [["it must be found in every case of the disease", "it must be grown in pure culture"],["it must be tested more"]],
- [["it must cause the same disease in a healthy host", "it must be recovered from that host"],["it must be tested on someone"]]],
+ [["Healthy carriage is possible."], ["All carriers must be ill."]],
+ [["The same observation in both groups is insufficient evidence of the cause."], ["Finding it in one patient proves the cause."]],
+ [["It may still matter in some patients."], ["It must be harmless to everyone."]]],
 "var3-f171-dialysis-management":[
  [["removes waste such as urea and extra water from the blood", "does part of the kidneys' work"],["it helps the kidneys"]],
  [["dialysis replaces part of kidney function without repairing the kidneys", "it does not repair the damaged kidneys"],["dialysis is not a cure"]],
  [["it must be repeated while kidney function remains inadequate", "waste builds up again between sessions while the kidneys cannot remove enough"],["it takes a long time", "every patient needs dialysis for life"]]],
 "var3-f171-screening-vaccination":[
  [["both are used before symptoms appear", "both aim to reduce harm from disease"],["both help people"]],
- [["vaccination prevents an infection", "screening finds disease early so treatment can start sooner"],["they work in different ways"]]],
+ [["vaccination can lower the risk of illness, whereas screening checks for signs of a possible condition", "one prepares immune defences, the other identifies who may need diagnostic tests"],["they work in different ways"]]],
 "var3-f171-booster-written":[
  [["the first dose makes memory cells", "the immune system has already met the antigen"],["the first dose gives some protection"]],
  [["memory cells recognise the antigen again and respond quickly", "a stronger and faster second response"],["the body is reminded"]],
- [["more antibodies are made", "more memory cells are made", "protection is stronger or lasts longer"],["it boosts the immune system"]]],
+ [["matching cells produce more specific antibodies", "antibody levels rise sooner, which can reduce the risk of illness"],["it boosts the immune system"]]],
 "var3-f171-trend-decision":[
  [["the readings fall at each visit, so the treatment may be working", "the trend is downward"],["the pressure changed"]],
  [["the doctor compares the latest reading with the target", "checks whether it is in the healthy range"],["the doctor checks the reading"]],
@@ -504,14 +597,14 @@ var notes={
  [["eating wild watercress shows possible exposure only", "it does not prove infection"],["the watercress caused it"]],
  [["eggs in a faeces sample would confirm it", "a blood test for the infection would help confirm it"],["do more tests"]]],
 "var-f171-hydatid-scan":[
- [["a fluid-filled cyst seen on a scan is a sign that matches cysts formed by tapeworm larvae"],["the scan shows disease"]],
- [["working with sheep and farm dogs increases exposure to tapeworm eggs", "the farmer's work is a possible source"],["he works with animals"]],
- [["cysts grow slowly and may cause no symptoms for years", "feeling well does not rule it out"],["he feels fine so it is not serious"]],
- [["other cysts look similar", "a blood test or further imaging is needed to confirm"],["more tests are needed (with no reason)"]]],
+ [["The scan finding is consistent with a hydatid cyst."], ["The scan proves the diagnosis."]],
+ [["The occupation gives no individual history of contact."], ["All sheep farmers work with dogs."]],
+ [["A person can have a cyst without feeling unwell."], ["Feeling well excludes disease."]],
+ [["Other causes could give the same appearance."], ["Do more tests, without saying why."]]],
 "var-f171-employer-request":[
  [["the receptionist should not give out any health information to the employer"],["say no (with no reason)"]],
  [["staff have a duty of confidentiality", "data protection law covers health data"],["it is against the rules"]],
- [["information can be shared only with the patient's consent", "the patient could give the employer a fit note themselves"],["only if it is important"]],
+ [["the employer’s call gives no authority to disclose", "the patient could give the employer a fit note themselves"],["only if it is important"]],
  [["the employer's request is not a legal requirement", "there is no risk of serious harm that would justify sharing"],["employers have no rights"]]],
 "var-f170-atp-secretion":[
  [["less ATP is available in the cell", "the cell has less energy"],["the cell cannot work"]],
@@ -538,7 +631,7 @@ var doNotCredit={
  "var3-f170-ultrasound-evaluate":{"0":["ultrasound uses X-rays or ionising radiation (it uses sound waves)"],"1":["ultrasound shows bone more clearly than an X-ray (it is poor through bone)"]},
  "var3-f170-feno-limit":{"0":["FeNO measures how much air the lungs can blow out (that is peak flow or spirometry)", "FeNO measures nitrogen in the breath (it measures nitric oxide)"]},
  "var3-f171-dialysis-management":{"1":["dialysis repairs the kidneys", "dialysis makes the kidneys work again"]},
- "var3-f171-screening-vaccination":{"1":["screening prevents the disease from happening (it finds disease early)", "vaccination finds the disease early (it prevents infection)"]},
+ "var3-f171-screening-vaccination":{"1":["a positive screening result proves the person has the disease", "vaccination guarantees the person cannot become ill"]},
  "var3-f171-booster-written":{"0":["the first dose contains antibodies (it triggers the person to make memory cells)"],"2":["the booster gives the person antibodies directly (the person makes their own)"]},
  "var3-f171-trend-decision":{"0":["the readings prove the treatment is working (three readings suggest, they do not prove)"],"2":["stop the treatment now because the pressure has fallen"]},
  "health-screening":{"0":["a positive screening result is a diagnosis (it needs follow-up tests)", "screening tests are always accurate"]},

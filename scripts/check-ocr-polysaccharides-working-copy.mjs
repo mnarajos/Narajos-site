@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const source=JSON.parse(readFileSync('data/ocr-biology-a/module2/polysac-source.json','utf8'));
+const draft=JSON.parse(readFileSync('data/ocr-biology-a/module2/polysac-review.json','utf8'));
+assert.equal(draft.status,'working-copy-not-for-learner-display');
+assert.equal(draft.sourceCommit,source.sourceCommit);
+assert.deepEqual(draft.questions.slice(0,source.revise.length).map(q=>q.t),source.revise.map(q=>q.t));
+assert.deepEqual(draft.questions.slice(source.revise.length),source.photoQuestions);
+assert.deepEqual(draft.photos,source.photos);
+assert.equal(source.challenge,null);assert.equal(draft.challenge.ids.length,4);for(const id of draft.challenge.ids)assert(draft.challenge.tasks[id].teaching?.includes("<li>"),`${id} needs task-specific teaching`);
+assert.equal(draft.questionEvidence.length,draft.questions.length);
+
+assert.ok(draft.remaining.length);
+const context={window:{}};
+vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/polysaccharides/lesson.js','utf8'),context);
+const rendered=JSON.parse(JSON.stringify(context.window.OcrPolysaccharidesCopy));
+for(const key of ['concept','takeHome','challenge'])assert.deepEqual(rendered[key],draft[key]);
+assert.equal(readFileSync('public/alevel/catchup-cellulose-structure.js','utf8'),readFileSync('data/ocr-biology-a/module2/source-code/catchup-cellulose-structure.js','utf8'));
+const html=readFileSync('public/ocr-biology-a/module2/polysaccharides/index.html','utf8');
+assert(html.includes('noindex, nofollow')&&html.includes('Revise'));
+console.log('Polysaccharides working copy retains all 17 source questions and one photo question; its four Challenge tasks are original; scientific review is in progress.');

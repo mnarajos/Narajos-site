@@ -112,3 +112,31 @@ The owner chose to add the two examined Human Biology units, F170 and F171, so t
 - **Not built:** Step by step sets and number generators for Human Biology (not asked for; the owner finds step by step overloading for these pupils).
 
 **Target label, top four areas and A-level wording check (30 December 2026).** A question from earlier knowledge now shows a target icon and "100%" instead of "Prerequisite", because the tool cannot know what a teacher's lesson needs; the set-up option reads "Add questions from earlier topics". The essay practice asks students for their top four areas, those they can say most about (AQA: at least four topics; extra ones add no marks). The new A-level questions were reread against AQA's specification and published mark schemes and reports: denaturation, photoionisation, proton diffusion, sodium ions, counter-current flow and calcium ions with tropomyosin (troponin is not required) were reworded. This was a check of wording by topic, not a line-by-line match of every question to a mark scheme.
+
+## Step by step on a phone (31 December 2026)
+
+Walking the Year 11 sets at 390 px found two faults, both fixed: an equation written in words (density, efficiency, percentage change) ran off the right of the board, and the board was headed "MWB quiz" during Step by step. `check-focused-progression.mjs` covers both.
+
+On the board, a question that opens with an equation shows it on its own line with no full stop, then a gap, then the words (owner, 31 December).
+
+## Higher or Foundation (31 December 2026)
+
+Years 9 to 11 have a Higher / Foundation switch beside the year. Higher is the default. Foundation leaves out every question, calculation and challenge labelled HT in Do Now, MWB quiz, Step by step, follow-ups, saved sets and copied links; topics with only Higher questions (free body diagrams, momentum) are not listed; reteach cards drop their Higher sentences.
+
+The HT labels follow AQA Combined Science: Trilogy (8464), version 1.3. A new question on Higher-only content must carry `t:"HT"`, or be added to the list in `index.html` beside the other corrections.
+
+A copied Step by step link now opens as Step by step (`st=1`), and a Foundation link carries `tier=f`.
+
+## Combined or Triple (31 December 2026)
+
+Years 9 to 11 have Combined / Triple buttons beside Year; Combined is the default. Triple adds 76 topics, listed after the Combined topics: 25 Biology, 25 Chemistry and 26 Physics (`triple-biology.js`, `triple-chemistry.js`, `triple-physics.js`, added through `triple-bank.js`). A topic is listed from the year its unit is usually taught, and every topic is listed in Year 11.
+
+- Content and tiers were checked against AQA GCSE Biology (8461), Chemistry (8462) and Physics (8463). For quantitative chemistry, titrations, energy changes, the particle model, atomic structure (Physics), electricity and space physics, only AQA's Higher tier markers or extracts were seen, not every full page; the rest of those topics follows the live GCSE Triple lessons.
+- "Watch for" notes use AQA's reports on the examination where a report covers the point (Biology 2018 to 2023, Chemistry and Physics June 2023); the rest are teacher-facing anticipations, not exam evidence.
+- `triple-harder.js` adds 37 calculations that need a unit change, a step from mass to weight, or both, before the main equation (asked for by Dr Narajos, 31 December).
+- Titration indicators: the specification says only "a suitable indicator", but Paper 1H June 2023 asked pupils to name one with its colour change. The question therefore accepts any one of phenolphthalein, methyl orange or litmus.
+- Each Triple question carries the Triple tag. Combined never lists a Triple topic or draws a question from one.
+- A Do Now for a Triple topic uses earlier topics in the same science and the Triple topics before it in the same unit, so it does not assume that other Triple units have been taught.
+- The choice is kept on reload, in saved sets, and in copied links (`sci=triple`).
+- Limit: the Combined homeostasis, inheritance and variation, and magnetism topics are not in this tool, so those Triple units build on the nearest earlier topics only.
+- `scripts/check-focused-progression.mjs` checks every Triple topic in both activities and both tiers.

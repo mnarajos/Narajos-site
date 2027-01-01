@@ -56,8 +56,8 @@
           "Blood is a tissue: red cells, white cells and platelets carried in plasma."],
       s: [
         ["i", "connective", "Bone and cartilage: special connective tissues", [
-          "Connective tissue holds the body together. All connective tissue has cells, and the cells sit in a material called the matrix. The matrix contains fibres, such as collagen and elastin.",
-          "Bone and cartilage have these same three parts, so they are connective tissues. They are special types because each has its own cells and its own kind of matrix. The table compares them.",
+          "The material around the cells in connective tissue is called the matrix. In bone and cartilage, the matrix contains fibres such as collagen.",
+          "Both tissues have cells in a matrix. Their cells and the properties of their matrices differ.",
           "In an exam, name the cells, the matrix or the fibres. A function, such as ‘bone is strong’, does not say why the tissue is special."],
           null, { caption: "Bone and cartilage compared", head: ["Feature", "Bone", "Cartilage"], rows: [
             ["Cells", "Osteocytes", "Chondrocytes"],
@@ -65,9 +65,9 @@
             ["Fibres", "Collagen", "Collagen, and elastin in some types"]] }],
         ["c", "bone-special", "Which statement explains why bone is a type of connective tissue?", "It has cells in a matrix that contains fibres.",
           [["It is strong and it supports the body.", "These are functions. The question is about what the tissue is made of."], ["It contracts to pull on tendons.", "Muscle contracts. Bone does not."], ["It has a sheet of cells on a basement membrane.", "This describes epithelial tissue."]],
-          "All connective tissue has cells, a matrix and fibres. Bone has osteocytes in a matrix with collagen fibres, hardened by calcium.", "Look for the three parts that every connective tissue has."],
+          "Bone contains osteocytes in a matrix. Collagen fibres give the matrix tensile strength and calcium salts make it hard.", "What surrounds the osteocytes?"],
         ["i", "nervous", "Nervous tissue", [
-          "A cell is the smallest unit that can carry out the processes of life. A tissue is a group of similar cells that work together. Nervous tissue is made of neurones (nerve cells), which carry electrical impulses, and supporting cells that protect and insulate them.",
+          "A cell is the smallest unit that can carry out the processes of life. A tissue contains cells that work together to carry out a function. Nervous tissue is made of neurones (nerve cells), which carry electrical impulses, and supporting cells that protect and insulate them.",
           "A sensory neurone carries impulses from a receptor towards the central nervous system (the brain and spinal cord). A relay neurone lies inside the central nervous system and links neurones together. A motor neurone carries impulses from the central nervous system to an effector, which is a muscle or a gland."],
           [F(hb + "reflex-pathway.svg", 300, 330, "A withdrawal reflex arc. A flame is the stimulus below a fingertip, where a receptor sits at the end of a sensory neurone. The sensory neurone runs to the spinal cord, where it meets a relay neurone at a synapse. The relay neurone meets a motor neurone at a second synapse, and the motor neurone runs out to a muscle, the effector. Each neurone and its name share a colour.", "Sensory, relay and motor neurones in a withdrawal reflex.")]],
         ["c", "motor", "Which neurone carries impulses from the spinal cord to a muscle?", "A motor neurone.",
@@ -84,7 +84,7 @@
           [["It has many short dendrites.", "Dendrites receive impulses from other neurones. They are short."], ["It has a receptor at one end.", "Receptors pass impulses to sensory neurones."], ["Its whole length is in the CNS.", "That describes a relay neurone."]],
           "The axon of a motor neurone is long, so it can reach a muscle that is far from the spinal cord.", "How far is it from the spinal cord to the foot?"],
         ["i", "blood", "Blood as a tissue", [
-          "Blood is a special form of tissue. In most tissues the cells stay in place. In blood they are carried in a watery liquid, the plasma. Red blood cells carry oxygen. White blood cells defend the body against infection. Platelets help blood to clot.",
+          "Blood is a connective tissue with a liquid matrix called plasma. Red blood cells carry most of the oxygen. White blood cells defend against infection. Platelets are cell fragments that help blood clot.",
           "Plasma is mostly water. It carries dissolved molecules and ions, such as glucose, amino acids, urea, hormones, antibodies and mineral ions."]],
         ["c", "plasma", "Which part of blood carries dissolved glucose, hormones and ions?", "The plasma.",
           [["The platelets.", "Platelets help blood to clot."], ["The red blood cells.", "Red blood cells carry oxygen."], ["The white blood cells.", "White blood cells defend against infection."]],
@@ -128,44 +128,45 @@
       s: [
         ["i", "supply", "Two blood supplies", [
           "The liver has a double blood supply. The hepatic artery brings oxygenated blood from the aorta. The hepatic portal vein brings blood from the gut, rich in absorbed products of digestion such as glucose and amino acids. Blood leaves the liver in the hepatic vein.",
-          "The liver needs both supplies. Its cells are very active, so they need a lot of oxygen for aerobic respiration. Blood in the hepatic portal vein has already given up some of its oxygen to the gut, so it cannot supply enough by itself. But it brings the substances that the liver has to store or change."]],
+          "The liver needs both supplies. Its cells are very active, so they need a lot of oxygen for aerobic respiration. Portal blood still supplies oxygen after passing through the gut. It also brings newly absorbed substances to the liver for storage or processing."]],
         ["c", "portal", "Which vessel carries absorbed glucose from the gut to the liver?", "The hepatic portal vein.",
           [["The hepatic artery alone.", "The hepatic artery brings oxygenated blood from the aorta."], ["The hepatic vein.", "The hepatic vein carries blood away from the liver."], ["The bile duct.", "The bile duct carries bile, not blood."]],
           "Blood from the gut reaches the liver first, in the hepatic portal vein.", "Which vessel links the gut to the liver?"],
         ["i", "cells", "Hepatocytes, sinusoids and canaliculi", [
-          "Inside the liver, blood from both supplies flows through wide channels called sinusoids (sinuses). Rows of liver cells, the hepatocytes, line the sinusoids. Hepatocytes take up, store and change substances from the blood. For example, they store glucose as glycogen and break down toxins such as alcohol. They also change ammonia, which is very toxic, into urea, which is less toxic. The blood carries the urea to the kidneys, which excrete it.",
-          "Hepatocytes also make bile. They release it into tiny channels called canaliculi, which drain into the bile ducts. Blood and bile flow in separate channels, in opposite directions."],
-          [F(bank + "liver-sinusoid-canaliculus.svg", 364, 226, "Two rows of liver cells, hepatocytes. Between them blood flows one way along a wide sinusoid. Below, bile flows the opposite way in a narrow canaliculus.", "Blood in a sinusoid and bile in a canaliculus flow in opposite directions.")]],
+          "Inside the liver, blood from both supplies flows through wide channels called sinusoids (sinuses). Plates of liver cells, called hepatocytes, lie beside the sinusoids. Hepatocytes take up, store and change substances from the blood. For example, they store glucose as glycogen and break down toxins such as alcohol. They also change ammonia, which is very toxic, into urea, which is less toxic. The blood carries the urea to the kidneys, which excrete it.",
+          "Hepatocytes also make bile. They release it into tiny channels between adjacent hepatocytes. These channels, called canaliculi, drain into the bile ducts. Blood and bile flow in separate channels, in opposite directions."],
+          [F(bank + "liver-sinusoid-canaliculus.svg", 364, 226, "Blood flows right along a wide sinusoid beside hepatocytes. Bile flows left along a narrow canaliculus between adjacent hepatocytes.", "Blood in a sinusoid and bile in a canaliculus flow in opposite directions.")]],
         ["c", "bile", "Into which channels do hepatocytes release bile?", "The canaliculi.",
           [["The sinusoids.", "Sinusoids carry blood."], ["The hepatic artery.", "The hepatic artery brings blood to the liver."], ["The portal vein.", "The portal vein brings blood from the gut."]],
           "Bile drains through canaliculi to the bile ducts.", "Which channel does not carry blood?"],
         ["w", "double-supply", "Explain why the liver has a double blood supply.",
           ["The hepatic artery brings oxygen, which hepatocytes need for aerobic respiration.", "The hepatic portal vein brings absorbed substances, such as glucose, straight from the gut.", "So hepatocytes can store or change these substances before the blood reaches the rest of the body."],
-          "The hepatic artery brings blood with plenty of oxygen, which the active hepatocytes need for aerobic respiration. The hepatic portal vein brings absorbed substances such as glucose from the gut. Hepatocytes can store them, or break down toxins, before the blood reaches the rest of the body.", "Name the two vessels. What does each one bring that the other does not?"]
+          "The hepatic artery brings blood with plenty of oxygen, which the active hepatocytes need for aerobic respiration. The hepatic portal vein brings absorbed substances such as glucose from the gut. Hepatocytes can store them, or break down toxins, before the blood reaches the rest of the body.", "Name the two vessels. Where does each vessel come from? How does its blood support the liver?"]
       ] },
     { k: "f170/2.1.2.gut", p: false, t: "What happens in each part of the gut?",
       g: "Give the order of the parts of the gastrointestinal system and link the structure of the stomach and intestines to their functions.",
-      h: ["Order: buccal cavity, oesophagus, stomach, small intestine, large intestine.", "Stomach: cardiac sphincter at the top, pyloric sphincter at the bottom; gastric pits release acid, enzymes and mucus.", "The ileum absorbs digested food. The colon reabsorbs water and forms faeces."],
+      h: ["Order: buccal cavity, oesophagus, stomach, small intestine, large intestine.", "Stomach: cardiac sphincter at the top, pyloric sphincter at the bottom; secretions reach the stomach through gastric pits.", "The ileum absorbs digested food. The colon reabsorbs water and forms faeces."],
       s: [
         ["i", "route", "From the buccal cavity to the stomach", [
           "Food moves through the gastrointestinal system in this order: buccal cavity (mouth), oesophagus, stomach, small intestine, large intestine. In the buccal cavity, teeth break food up and saliva starts to digest starch. Smooth muscle in the wall of the oesophagus contracts in waves, called peristalsis, and pushes food to the stomach."]],
         ["i", "stomach", "The stomach", [
           "The stomach has a ring of muscle, called a sphincter, at each end, so it can be closed while food is digested. The cardiac sphincter, at the top, stops the acid contents moving back into the oesophagus. The pyloric sphincter, at the bottom, lets food through to the small intestine a little at a time.",
-          "The stomach lining has gastric pits. Cells in the pits release hydrochloric acid, which kills many microbes, a protein-digesting enzyme, and mucus, which protects the lining. A little absorption happens in the stomach, for example of alcohol, but most happens in the small intestine."]],
+          "Gastric pits are openings in the stomach lining. Glands opening into them release hydrochloric acid and an inactive enzyme that becomes pepsin in acidic conditions. Pepsin digests protein. Mucus helps protect the lining from acid and enzymes. A little absorption happens in the stomach, for example of alcohol, but most happens in the small intestine."]],
         ["c", "sphincter", "What is the function of the pyloric sphincter, at the bottom of the stomach?", "It controls food entering the small intestine.",
-          [["It makes the acid that kills microbes.", "Cells in the gastric pits release the acid."], ["It absorbs most of the digested food.", "Most absorption happens in the small intestine."], ["It stops acid moving back into the oesophagus.", "That is the function of the cardiac sphincter, at the top of the stomach."]],
+          [["It makes the acid that kills microbes.", "Glands opening into the gastric pits secrete acid."], ["It absorbs most of the digested food.", "Most nutrient absorption happens in the small intestine."], ["It stops acid moving back into the oesophagus.", "That is the function of the cardiac sphincter, at the top of the stomach."]],
           "The pyloric sphincter releases food to the small intestine a little at a time.", "Where does food go after the stomach?"],
         ["i", "small", "The small intestine", [
-          "The small intestine has the duodenum first and then the ileum. In the duodenum, enzymes from the pancreas and bile from the liver mix with the food, and most digestion happens. In the ileum the lining is folded into villi, which give a large surface area, and most absorption of digested food into the blood happens."]],
-        ["c", "ileum", "In which part does most absorption of digested food happen?", "The ileum.",
+          "Food enters the duodenum, where it mixes with pancreatic enzymes and bile. It then passes through the jejunum to the ileum. Villi give the small intestine a large surface area for absorption. Glucose and amino acids enter blood capillaries in the villi."]],
+        ["c", "ileum", "Which of these regions has villi that absorb digested nutrients?", "The ileum.",
           [["The stomach.", "Little is absorbed in the stomach."], ["The colon.", "The colon mainly reabsorbs water."], ["The oesophagus.", "The oesophagus only moves food to the stomach."]],
           "The ileum has villi, which give a large surface area for absorption.", "Which part has villi?"],
         ["i", "large", "The large intestine", [
-          "The large intestine is made of the caecum, appendix, colon, rectum and anus. The colon reabsorbs water, so the remaining material becomes more solid faeces. Bacteria living in the colon are part of the gut biome. They break down some fibre, make some vitamins and make it harder for disease-causing bacteria to grow.",
+          "Material from the small intestine enters the caecum, then the colon. The appendix is a narrow pouch attached to the caecum. The colon reabsorbs water, so the remaining material becomes more solid faeces.",
+          "Bacteria living in the colon are part of the gut biome. They break down some fibre, make some vitamins and make it harder for disease-causing bacteria to grow.",
           "Faeces are stored in the rectum and leave the body through the anus. This is called egestion. It is not excretion. Excretion is the removal of waste that the body’s cells have made, such as urea and carbon dioxide. Most of the material in faeces was never inside the body’s cells."],
           [F(hb + "f170-colon-water.svg", 280, 256, "A schematic section of colon lining shows net water movement from the intestinal contents across the lining, through tissue fluid and into a blood capillary.", "Water is reabsorbed across the colon lining into the blood.")]],
         ["c", "colon", "What is the main function of the colon?", "Reabsorbing water to form faeces.",
-          [["Digesting protein with acid.", "That happens in the stomach."], ["Absorbing most digested food.", "That happens in the ileum."], ["Making bile to digest fats.", "The liver makes bile."]],
+          [["Starting protein digestion with pepsin.", "Pepsin acts in the acidic stomach."], ["Absorbing most digested nutrients.", "Most nutrient absorption takes place in the small intestine."], ["Making bile to digest fats.", "The liver makes bile."]],
           "The colon reabsorbs water, so faeces become more solid.", "What changes about the contents as they pass along the colon?"],
         ["c", "excretion", "Which of these is an example of excretion?", "Urea leaves the body in urine.",
           [["Faeces leave the body at the anus.", "This is egestion. Most of the material in faeces was never inside the body’s cells."], ["Water is reabsorbed in the colon.", "This water returns to the blood. It does not leave the body."], ["Glucose is absorbed in the ileum.", "This glucose enters the blood. It is a nutrient, not a waste product."]],
@@ -176,10 +177,10 @@
       ] },
     { k: "f170/2.1.2.kidney", p: false, t: "How does a kidney make urine?",
       g: "Name the parts of the kidney, explain ultrafiltration, reabsorption and the action of ADH, and explain the effects of kidney failure.",
-      h: ["Cortex filters blood; medulla (renal pyramids) reabsorbs much water; calyces and renal pelvis collect urine.", "Ultrafiltration forces small molecules out of the blood; useful ones are reabsorbed.", "The renal artery brings blood in; the renal vein takes blood, and hormones made in the kidney, out."],
+      h: ["Blood is filtered in the cortex. Tubules return water to the blood in both the cortex and the medulla.", "Ultrafiltration forces small molecules out of the blood; useful ones are reabsorbed.", "The renal artery brings blood in; the renal vein takes blood, and hormones made in the kidney, out."],
       s: [
         ["i", "layers", "The layers of the kidney", [
-          "A tough outer capsule surrounds the kidney. Under it is the cortex, where blood is filtered. Inside the cortex is the medulla, where much of the water is reabsorbed. The medulla is made of cone-shaped renal pyramids.", "Urine drains from the tip of each pyramid into a cup-shaped calyx. The calyces join to form the renal pelvis. From there, urine passes down the ureter to the bladder. The renal artery brings blood to the kidney. The renal vein takes blood away, with any hormones that the kidney has made."],
+          "A tough outer capsule surrounds the kidney. Under it is the cortex, where blood is filtered. Deeper inside is the medulla, made of cone-shaped renal pyramids. Tubules in both regions return water to the blood.", "Urine drains from the tip of each pyramid into a cup-shaped calyx. The calyces join to form the renal pelvis. From there, urine passes down the ureter to the bladder. The renal artery brings blood to the kidney. The renal vein takes blood away, with any hormones that the kidney has made."],
           [F(bank + "kidney-section-regions.svg", 572, 410, "A kidney cut lengthways. A thin capsule surrounds the outer cortex. Inside it, five cone-shaped renal pyramids make up the medulla, with their tips pointing inwards. Each tip fits into a cup-shaped calyx. The calyces join to form the renal pelvis, which leads to the ureter. The renal artery and the renal vein enter on the same side as the ureter leaves. Arrows show blood flowing in through the artery and out through the vein. Their branches inside the kidney are not shown.", "A kidney cut lengthways. The medulla is made of the renal pyramids. The arrows show the direction of blood flow.")]],
         ["c", "urine-route", "Which is the correct route for urine leaving the kidney?", "Renal pyramid, calyx, renal pelvis, ureter.",
           [["Calyx, renal pyramid, ureter, renal pelvis.", "Urine drains from the renal pyramids into the calyces, not the other way round."], ["Renal pelvis, calyx, renal pyramid, ureter.", "The calyces drain into the renal pelvis, so the calyx comes first."], ["Renal pyramid, ureter, calyx, renal pelvis.", "The ureter comes last. It carries urine to the bladder."]],
@@ -223,8 +224,8 @@
           [["Its concentration is higher in the blood.", "Oxygen would then diffuse out of the blood."], ["The alveolus contracts and pushes it out.", "Alveoli do not contract. Oxygen moves by diffusion."], ["The red blood cells pull it through the wall.", "Red blood cells carry oxygen after it has diffused into the blood."]],
           "Oxygen diffuses from a higher concentration to a lower concentration, so it moves from the alveolus into the blood.", "In which direction do substances diffuse?"],
         ["i", "breathing", "Inspiration and expiration", [
-          "Inspiration is breathing in. The diaphragm contracts and flattens. The intercostal muscles between the ribs contract and move the rib cage up and out. The volume of the chest increases, so the pressure inside falls below the pressure outside, and air moves in.",
-          "Expiration is breathing out. At rest, these muscles relax. The volume of the chest decreases, the pressure inside rises, and air moves out."]],
+          "Inspiration is breathing in. The diaphragm contracts and flattens. The external intercostal muscles lift the ribs up and out. As the chest and lungs expand, air pressure in the alveoli falls below atmospheric pressure and air flows in.",
+          "Expiration is breathing out. At rest, these muscles relax. The lungs recoil and their volume decreases. Air pressure in the alveoli rises above atmospheric pressure, so air flows out through the airways."]],
         ["c", "diaphragm", "What happens to the diaphragm during inspiration?", "It contracts and flattens.",
           [["It relaxes and domes upwards.", "That happens during expiration."], ["It contracts and domes upwards.", "A contracting diaphragm flattens."], ["It relaxes and flattens.", "The diaphragm flattens because it contracts."]],
           "A contracting diaphragm flattens, which increases the volume of the chest.", "Does contracting raise or lower the diaphragm?"],
@@ -240,18 +241,18 @@
       ] },
     { k: "f170/2.1.2.bonemuscle", p: false, t: "How do muscle and bone work as organs?",
       g: "Describe muscle and bone as organs, explain how bone repairs, and explain the effects of muscle deterioration.",
-      h: ["A muscle is an organ; tendons attach it to bone.", "Bone repair: fibrocytes and osteocytes move into the break; the blood brings calcium ions and glucose.", "Deteriorating muscle makes less force."],
+      h: ["A muscle is an organ; tendons attach it to bone.", "Repair cells enter the break. Osteoblasts form bone matrix. Blood supplies calcium ions and glucose.", "Deteriorating muscle makes less force."],
       s: [
         ["i", "organs", "Muscle and bone as organs", [
           "A muscle is an organ. It contains muscle tissue, connective tissue that wraps the fibres, nerves, and blood vessels lined with epithelial tissue. Tendons, made of tough connective tissue, attach muscle to bone. Ligaments join one bone to another. When the muscle contracts it pulls on the bone, which gives movement and helps balance.",
-          "A bone is an organ too, and bone tissue is living. Cells called osteoblasts build a hard, calcified matrix, which contains collagen fibres and calcium salts. When the matrix surrounds an osteoblast, the cell becomes an osteocyte, which helps to maintain the bone. Bones support the body, store calcium and make blood cells in the bone marrow."],
+          "A bone is an organ too, and bone tissue is living. Cells called osteoblasts build a hard, calcified matrix, which contains collagen fibres and calcium salts. When the matrix surrounds an osteoblast, the cell becomes an osteocyte, which helps to maintain the bone. A whole bone also contains blood vessels and marrow. Its mineralised tissue supports the body and stores calcium. Red marrow makes blood cells."],
           [F(hb + "bone-functions.svg", 280, 350, "A schematic long bone is attached to muscle by a tendon. A cutaway shows red marrow inside the bone. A note says that calcium moves between bone and blood and that red marrow makes blood cells.", "A tendon attaches muscle to bone. Bone stores calcium and its marrow makes blood cells.")]],
         ["i", "repair", "How a broken bone repairs", [
-          "When a bone breaks, a blood clot forms at the break. Two types of cell then migrate (move) into the gap: fibrocytes and osteocytes. The fibrocytes lay down collagen fibres that bridge the break. The bone cells, which start as osteoblasts and become osteocytes, build new bone on this framework.",
+          "When a bone breaks, a blood clot forms at the break. Repair cells move into the damaged area. Fibre-forming cells produce collagen that helps bridge the break. Osteoblasts lay down new bone matrix. Some become surrounded by this matrix and mature into osteocytes, which maintain it.",
           "The new bone needs calcium ions to form its hard matrix. The cells also need a lot of energy, so they need glucose and oxygen for aerobic respiration. The blood brings all of these, so a healing bone needs a good blood supply."]],
-        ["c", "fibrocytes", "What do fibrocytes do when a broken bone repairs?", "They lay down fibres across the break.",
+        ["c", "fibrocytes", "How do fibre-forming cells help repair a broken bone?", "They lay down fibres across the break.",
           [["They carry calcium ions to the break.", "The blood brings the calcium ions."], ["They contract to pull the bone together.", "Muscle cells contract. Fibrocytes do not."], ["They carry oxygen to the bone cells.", "Red blood cells carry oxygen."]],
-          "Fibrocytes move into the gap and lay down fibres. Bone cells then build new bone on the fibres.", "What does ‘fibro-’ in the name suggest?"],
+          "Fibrocytes are relatively inactive connective-tissue cells. During repair, active fibroblasts produce collagen. Osteoblasts form new bone matrix.", "What forms the early framework at the break?"],
         ["c", "supply", "Why does a healing bone need a good blood supply?", "It brings calcium and glucose.",
           [["It brings red blood cells to harden the bone.", "Calcium hardens the bone. Red blood cells carry oxygen."], ["It carries impulses to the bone.", "Nerves, not blood, carry impulses."], ["It makes the bone matrix softer.", "Repair makes new bone harder as calcium is added."]],
           "The repairing cells need calcium to harden bone and glucose for energy.", "What do the repairing cells need?"],

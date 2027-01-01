@@ -1,12 +1,19 @@
 # Cambridge OCR AAQ Human Biology: exam evidence and resource decisions
 
-Reviewed 21 November 2026 for H049/H149. This distinguishes published assessment design, sample-paper evidence and our teaching inferences.
+Initial public-source review on 21 November 2026 for H049/H149. Centre-supplied materials were added in December. The access inventory was rechecked on 1 January 2027.
 
 ## Sources and limits
 
 The primary evidence reviewed is the [specification v8, October 2026](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf), the [F170 sample QP and MS v3](https://www.ocr.org.uk/Images/697850-fundamentals-of-human-biology.pdf), the [F171 sample QP and MS v2](https://www.ocr.org.uk/Images/697856-health-and-disease.pdf), the [annotated F170 assessment guide](https://www.ocr.org.uk/Images/722892-fundamentals-of-human-biology-annotated-.pdf), the [annotated F171 guide](https://www.ocr.org.uk/Images/722893-health-and-disease-annotated-.pdf) and the [general assessment guide](https://www.ocr.org.uk/Images/711477-understanding-the-assessment-examined-and-moderated.pdf).
 
-The public qualification assessment page currently provides sample materials. No publicly accessible F170/F171 examiner report was located in this review. OCR directs centres to [Teach Cambridge for recent papers and mark schemes](https://support.ocr.org.uk/hc/en-gb/articles/33534183222546-Where-can-I-find-past-exam-papers-for-the-examined-units) and [recent examiner reports](https://support.ocr.org.uk/hc/en-gb/articles/16999740884370-Where-can-I-access-the-most-recent-past-papers-mark-schemes-and-examiner-reports). Those secure materials were not inspected. This is not a claim that reports do not exist. Neither a common-error frequency table nor predictions of frequently examined topics can be justified from the reviewed samples.
+The November review used public sample materials. The centre subsequently supplied materials from **three unit sittings across two examination series** for internal calibration. The coordinator reopened the attachments and verified readable PDF text for the following material.
+
+| Unit | Live question papers, mark schemes and examiners’ reports | Other assessment evidence available |
+| --- | --- | --- |
+| F170 | January and June 2026, all three document types for each sitting | Sample paper and scheme, annotated sample guide, practice paper and scheme, candidate style answers and June 2026 candidate exemplars |
+| F171 | June 2026, all three document types, including the original and corrected versions of the paper | Sample paper and scheme, annotated sample guide, practice paper and scheme and candidate style answers |
+
+The shared guide to examined and moderated assessment is also readable. Across these categories there are 20 distinct supplied PDFs. The two versions of the F171 paper are one sitting. Use the post-exam correction when calibrating interpretation of the time axis on page 14. The register uses these materials to judge reasoning, response precision and the reading of visual evidence. Topic frequency cannot be estimated reliably from these sittings. The per-lesson examples and calibration decisions are recorded below.
 
 ## What the exams demand
 
@@ -76,7 +83,8 @@ Fifty F170 and F171 Learn lessons end with an "Exam traps" panel (60 questions; 
 - **Points added from the exemplars and the candidate style answers (23 December).** F170: record the highest peak flow reading, not the mean; multiply a pulse count up to one minute; insulin leads to storage as glycogen, and negative feedback reduces its release; facilitated diffusion does not need ATP; smooth and rough endoplasmic reticulum; telophase, not anaphase; fibrocytes (OCR's term) in bone repair; a ventricular septal defect affects the lungs as well as the heart; the function of a system, not how it works; the effect of myelin damage on the impulse; hyphae digest and absorb; stationary phase, not exponential phase. F171: a sign can be observed or measured; antigen-binding site, not active site; repeat blood pressure readings; exercise must suit the condition; give the reason for a referral.
 - **Where OCR's documents disagree.** Data analytics (F171 5.1.2): the specification lists collection, interpretation, reporting, extraction, transformation, analysis. The sample paper asks for this order, and OCR's commentary on a full-mark answer says that reporting comes before extraction. The commentary on the next answer says that data can be interpreted and reported only after analysis. The sample mark scheme accepts only the specification's order. **Owner decision, 23 December 2026: follow the mark scheme order.** The lesson, the Revise card, the key terms and three Challenge questions were changed that day, and one exam trap was added. OCR does not say what happens at each stage, although the specification asks for it, so the one-line meanings on the site are our own and need a teacher's check: collection gathers raw data; interpretation works out what the raw data mean; reporting sets the data out clearly; extraction takes out the data that are needed; transformation cleans them and puts them into one format; analysis finds patterns. Exocytosis: the June F170 report says that concentration gradients do outline the differences between exocytosis and facilitated diffusion; the mark scheme says to ignore them. The report sentence appears to be missing the word "not", so the question follows the mark scheme. The January F170 mark scheme credits rejection by the immune system as a disadvantage of an artificial organ; the lesson teaches that devices avoid rejection, so no question is built on that point.
 - **Not used, on purpose.** The January F170 report and mark scheme treat LH as inhibiting oestrogen, and credit mitosis in bacterial binary fission. The site does not teach either (see `docs/human-biology-exam-precision-batch.md`), so no question is built on them. The January F170 list of substances not accepted in blood depends on that question's stem, so only "unqualified nutrients" is used.
-- **Uncertainty.** OCR defines the uncertainty of a reading as the smallest measurement the instrument can make (F171 June 2026; the range is not accepted). This differs from the AQA GCSE reports, where the uncertainty of repeat readings is half the range. F172 to F175 have no examiners' reports.
+- **Comparing groups.** The June 2026 F171 report’s general comments identify explicit, data-supported comparisons as a feature of stronger responses. In 5.2.method, an original two-clinic example uses equal counts and different group sizes. Students compare the proportions and limit their inference to respondents. This is guided Learn practice for 5.2-r01.
+- **Uncertainty.** The F171 June 2026 report, Q6(b)(i), uses one display increment for the reading in that item. The range of the repeats was a common incorrect response. In the 4.1.ranges Learn panel, an original scale example separates observed spread from the one-step uncertainty stipulated for the exercise. Instrument resolution alone does not establish uncertainty in general. F172 to F175 have no examiners’ reports.
 - **Points examined in 2026 that had no Learn lesson, now taught** (23 December 2026, `public/human-biology/f170-f171-examined-points.js`, seven lessons, each with an exam trap; contexts and numbers are our own):
   - `f170/1.1.2.units`: micrometres to nanometres (January 8c, 3 marks; some candidates used x100).
   - `f170/3.3.1.male`: vas deferens and epididymis in a side view (January 5a, 2 marks; "sperm duct" is accepted; urethra and ureter were common errors).
@@ -388,6 +396,8 @@ Thirteen of the lessons above had a full Revise set but no Challenge of their ow
 | `f171/4.2.1.growth` | What two growth records show that one weight does not |
 | `f171/5.2.method` | Which of three research plans is feasible and answers the question |
 
+On 31 December 2026 each of the 13 gained a "write about" list (what to cover, one line for each point, at most four), because Dr Narajos asked for more support in Human Biology Challenges. The antibody and research plan Challenges also give one fact each. Questions, marking points and marks are unchanged.
+
 ### Photographs of tissue in questions (25 December 2026)
 
 Dr Narajos noted that the heart muscle question was very difficult, because students had to recognise fibrous tissue in a stained section. All 46 F170 and F171 questions with a picture were read again. Four asked students to recognise something that most have never seen. The text now says what the picture shows, and the question asks about its meaning: `lp-f170-emphysema-section`, `lp-f170-heart-observe`, `cell-testis-photo-evidence` and `f170-phage-micrograph-evidence`. The heart part of lesson 2.1.3.sections now says which areas are muscle and which are fibrous tissue.
@@ -459,3 +469,18 @@ When feedback shows: a line written beside its question is held back until help 
 After Dr Narajos's review the same day: every one of the 15 lists what to write about (one line for each mark) and gives any fact its lesson does not teach directly; the variations in sex traits Challenge no longer asks about puberty. Tables follow OCR's F170 sample paper: units in the column headings in brackets, none in the cells, ranges written with a dash. The aneurysm Challenge uses published figures: rupture risk of 0.03% a year for 3.0–4.4 cm and 0.28% for 4.5–5.4 cm (NHS AAA Screening Programme, Circulation 2019), 9.4% in one year for 5.5–5.9 cm (Lederle and others, JAMA 2002, people unfit for or refusing repair), about 3 in 100 deaths after open repair and about 85 in 100 deaths after a rupture (NHS England decision aid and NHS screening leaflets).
 
 The hormones before birth Challenge is now 3 marks: students compare progesterone with oestrogen at weeks 30 and 39, and the question gives what each hormone does to the uterus muscle. Oxytocin was removed because the specification (section 3.3.2) does not name it.
+
+## Command words in the written questions (31 December 2026)
+
+OCR's assessment guide says that exam command words all come from the list in Appendix B of the specification. The list for the exams is: Analyse, Annotate, Calculate, Choose, Compare, Complete, Describe, Discuss, Draw, Explain, Give examples, Identify, Label, Outline, State. Every written F170 and F171 question now uses a word from this list. "Suggest", "Evaluate", "Predict", "Justify", "Name" and "Give" on their own are not used, and `check-human-challenges.mjs` fails if one returns.
+
+How a word is chosen, following OCR's definitions and the papers read:
+
+- **State**: a feature or a short fact.
+- **Outline**: a short account, such as two reasons, one advantage and one limitation, or a function.
+- **Identify**: the answer comes from the information given.
+- **Describe**: what happens, or what something is like.
+- **Explain**: reasons or causes, where the marks are for linked points. "Explain whether" replaces "Evaluate" on questions of 1 to 4 marks.
+- **Analyse** and **Discuss**: only the F171 6-mark and 9-mark questions.
+
+Dr Narajos approved a sample of five and asked that the rest follow OCR's guidance. Marks, mark points and question ids are unchanged. The command words practice in Skills no longer teaches "Justify".

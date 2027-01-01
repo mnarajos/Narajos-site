@@ -42,6 +42,7 @@ In an animation there is a second kind: two things moving at once in different p
 - Write a value on the thing it measures. Do not add a meter or key elsewhere.
 - **Blur what is not in use** (owner's method, 30 and 31 December 2026). Every part stays on screen, so students see the whole system, but only one part is sharp. Finish with everything sharp.
 - Never blur the compartment names, a value the student needs, or the thing that is about to act.
+- Do not blur a part while it is changing (owner decision, 31 December 2026). A graph that is being drawn, or a count that is going up, is in use, even when the action is somewhere else.
 - Do not solve it by hiding a part, by sliding the view, or by showing separate scenes, if the parts work together.
 - A graph drawn in step with the action is justified when reading the graph is part of the idea. Then keep the action simple.
 
@@ -95,7 +96,7 @@ Watch it once at phone size, without the caption or pausing. Then ask:
 - What wrong idea could a student leave with?
 - If a mark scheme covers this, is each point visible?
 
-## Worked example: five designs for the resting potential
+## Worked example: six designs for the resting potential
 
 | Design | What was wrong |
 | --- | --- |
@@ -103,7 +104,8 @@ Watch it once at phone size, without the caption or pausing. Then ask:
 | Pump and K⁺ channel with a meter below | The student had to watch the ions and the meter at once |
 | K⁺ channel only, value written beneath it | Easy to follow, but it lost the pump, which the mark scheme credits |
 | K⁺ channel, then the view slides to the pump | The two parts of one system were never seen working together |
-| Both on screen, one blurred at a time, value beneath the channel, channel always open | Current version (31 December 2026) |
+| Both on screen, one blurred at a time, channel first | The order hid the cause: the pump makes the gradients that K⁺ then moves down |
+| Pump, then channel, then both; one blurred at a time, value beneath the channel, channel always open | Approved 31 December 2026 (`axon-resting-potential`), with the steps written as a numbered list before it |
 
 ## How far to trust this
 

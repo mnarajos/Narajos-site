@@ -1,0 +1,649 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "course": "OCR Biology A H420",
+  "sourceCommit": "82212994d70af6dc5670a586a6bbc0592d5ba896",
+  "source": "data/ocr-biology-a/module5/homeo-source.json",
+  "scope": "OCR H420 5.1.1(c)",
+  "concept": {
+    "id": "homeo",
+    "title": "Principles of homeostasis",
+    "spec": "OCR H420 5.1.1(c)",
+    "needs": [],
+    "key": [
+      "<b>Homeostasis</b> in mammals involves physiological control systems that maintain the internal environment within restricted limits.",
+      "It is important to keep core temperature and blood pH stable, because they affect enzymes. Blood glucose must be stable to supply respiration and to keep a stable water potential.",
+      "<b>Negative feedback</b> brings a changed condition back towards its set point. Separate mechanisms for changes in each direction can improve control.",
+      "<b>Positive feedback</b> amplifies a change. During an action potential, sodium entering depolarises the membrane, opening more voltage-gated sodium channels and allowing more sodium in.",
+      "A <b>receptor</b> detects a change; an <b>effector</b>, such as a muscle or gland, produces a response."
+    ],
+    "gate": "Negative feedback restores; positive feedback amplifies. Homeostasis uses negative feedback.",
+    "st": 1,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "prerequisiteOnly": true,
+      "q": "From GCSE: normal human body temperature is about…",
+      "opts": [
+        "37 °C",
+        "27 °C",
+        "47 °C",
+        "100 °C"
+      ],
+      "a": 0,
+      "why": "Typical human core temperature is about 37 °C. Homeostasis keeps internal conditions within restricted limits."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In simple words, what is homeostasis?",
+      "opts": [
+        "Keeping conditions inside the body steady",
+        "Changing body conditions to match the outside",
+        "Making the body temperature as high as possible",
+        "Removing all waste from the body"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Homeostasis resists outside changes.",
+        "Too high a temperature would denature enzymes.",
+        "That is excretion."
+      ],
+      "why": "Homeostasis keeps the internal environment within narrow limits."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Now in exam wording. What is negative feedback?",
+      "opts": [
+        "A change triggers a response that moves the system back towards its set point",
+        "A change triggers a response that makes the change even bigger than it was before",
+        "A response that happens without a stimulus",
+        "A response controlled only by nerves"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That is positive feedback.",
+        "Feedback always starts with a change.",
+        "Hormones are also used."
+      ],
+      "why": "Negative feedback reduces a change, moving the condition towards its set point."
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each example: negative or positive feedback?",
+      "cats": [
+        "Negative feedback",
+        "Positive feedback"
+      ],
+      "items": [
+        [
+          "Insulin lowers high blood glucose",
+          0
+        ],
+        [
+          "Less ADH is released when blood water potential becomes less negative",
+          0
+        ],
+        [
+          "Glucagon raises low blood glucose",
+          0
+        ],
+        [
+          "Na⁺ entry opens more sodium channels during an action potential",
+          1
+        ]
+      ],
+      "why": "Most homeostatic control is negative feedback."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Why is it important to keep blood pH constant?",
+      "opts": [
+        "Enzymes need a narrow pH range",
+        "pH affects the colour of the blood",
+        "Low pH increases body temperature",
+        "Blood pH has no effect on reactions"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "pH changes alter active sites",
+        "pH changes how fast the heart pumps",
+        "Acids react with glucose",
+        "pH affects how much water we drink"
+      ],
+      "a2": 0,
+      "why": "Ionic and hydrogen bonds in the tertiary structure are affected by pH.",
+      "fixed": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Why is it an advantage to have separate mechanisms to correct a rise and a fall?",
+      "opts": [
+        "It gives more control",
+        "It uses less energy overall",
+        "It is faster to switch off",
+        "It removes the need for receptors"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Each direction is actively corrected",
+        "Only one hormone is needed",
+        "The body does not need receptors",
+        "It removes the need for negative feedback"
+      ],
+      "a2": 0,
+      "why": "For example, insulin lowers glucose and glucagon raises it.",
+      "fixed": true
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about homeostasis.",
+      "text": "Homeostasis keeps the internal environment within {restricted} limits. Most control uses {negative} feedback. Blood glucose must be kept stable to keep a stable water {potential}. Temperature and pH affect {enzymes}.",
+      "extra": [
+        "positive",
+        "unlimited"
+      ],
+      "why": "Restricted limits; negative feedback; water potential; enzymes."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this about homeostasis.",
+      "text": "Positive feedback moves a changed condition back towards its set point.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "Positive"
+        ]
+      ],
+      "why": "Negative feedback reduces a change and moves the condition towards its set point."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Which explanation better describes why blood glucose concentration is controlled?",
+      "cards": [
+        "Too low means insufficient glucose for respiration. Too high can make blood water potential more negative, so water can leave cells by osmosis.",
+        "Too low means the cells cannot respire enough to release energy. Too high means extra glucose is respired, which wastes energy that the body needs."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "Both are equally complete"
+      ],
+      "setOk": true,
+      "fixed": true,
+      "a": 0,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "B gives no valid reason why a high concentration is harmful",
+        "B does not mention respiration",
+        "A mentions osmosis, and any mention of osmosis earns both marks",
+        "B is longer, so it explains more"
+      ],
+      "a2": 0,
+      "why": "Very high glucose can lower blood water potential and cause water to leave cells. The second point in B does not explain that effect.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Blood pH falls slightly. The body responds and pH returns to normal. Why is this negative feedback?",
+      "opts": [
+        "The response reverses the change, back towards the set point",
+        "The response makes the change bigger, away from the set point",
+        "The change was a fall, which is a negative change",
+        "The response involves hormones, not nerve impulses"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That is positive feedback.",
+        "‘Negative’ is about reversing a change in either direction.",
+        "Negative feedback can use nerves or hormones."
+      ],
+      "why": "Negative feedback reduces a change in either direction, moving the condition towards its set point."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Explain why having separate negative feedback mechanisms for a rise and a fall gives a greater degree of control.",
+      "marks": [
+        "A departure in either direction can be actively corrected",
+        "The relevant response can act rather than relying only on the previous response stopping"
+      ],
+      "why": "Separate mechanisms can respond actively to changes in either direction."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fig": "photo:ear-thermometer-screen",
+      "q": "A person has just finished a run. The photograph shows their body temperature. Their normal temperature is 37.0 °C.\nHow does negative feedback act now?",
+      "opts": [
+        "It starts responses that move the temperature back towards 37.0 °C",
+        "It starts responses that move the temperature further from 37.0 °C",
+        "It stops all responses until the temperature falls below 37.0 °C",
+        "It changes the normal temperature from 37.0 °C to 37.9 °C"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "This describes positive feedback. It increases the change from the normal level.",
+        "The rise is detected, and responses such as sweating start.",
+        "In this example the normal value is stated as 37.0 °C; the response reduces the deviation from it."
+      ],
+      "hint": "Does negative feedback increase a change or reverse it?",
+      "why": "The temperature shown is above the stated normal value. Negative feedback starts responses that reduce the deviation."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What is the difference between a receptor and an effector in homeostasis?",
+      "opts": [
+        "A receptor detects a change; an effector produces a response",
+        "A receptor produces every response; an effector detects changes",
+        "Both terms mean the same thing",
+        "An effector always produces antibodies"
+      ],
+      "a": 0,
+      "why": "A receptor detects a change, while an effector such as a muscle or gland produces a response.",
+      "hintPrompt": "Which detects, and which acts?"
+    }
+  ],
+  "photos": {
+    "ear-thermometer-screen": {
+      "src": "/assets/own-photos/ear-thermometer-screen.webp",
+      "w": 740,
+      "h": 740,
+      "alt": "A hand holds a white and silver ear thermometer. Its screen shows 37.9 °C.",
+      "credit": [
+        [
+          "Author’s own photograph",
+          "/terms/"
+        ]
+      ]
+    }
+  },
+  "challenge": {
+    "teaching": "<p>Homeostasis involves control systems that keep the internal environment within restricted limits. Core temperature and blood pH must be stable because they affect enzymes; blood glucose must be stable to supply respiration and keep a stable water potential. Negative feedback reduces a change and moves a condition towards its set point; separate mechanisms for changes in each direction give more control. Positive feedback amplifies a change. During an action potential, sodium entry depolarises the membrane, opening more sodium channels and allowing more sodium in.</p>",
+    "tasks": {
+      "ho-neg": {
+        "route": "challenge",
+        "title": "Negative feedback",
+        "intro": "<p>Body temperature rises during exercise; sweating increases and temperature falls back.</p>",
+        "prompt": "What type of control is this?",
+        "kind": "choice",
+        "choices": [
+          [
+            "neg",
+            "Negative feedback"
+          ],
+          [
+            "pos",
+            "Positive feedback"
+          ],
+          [
+            "reflex",
+            "A simple reflex only"
+          ],
+          [
+            "none",
+            "No control"
+          ]
+        ],
+        "answer": "neg",
+        "hints": [
+          "The change is reversed."
+        ],
+        "correct": "The response reverses the change, moving temperature towards its original level: negative feedback.",
+        "retry": "Positive feedback makes the change bigger.",
+        "model": "Negative feedback.",
+        "next": "ho-pos"
+      },
+      "ho-pos": {
+        "route": "challenge",
+        "title": "Positive feedback",
+        "intro": "<p>During an action potential, Na⁺ entering the axon causes more sodium channels to open.</p>",
+        "prompt": "Why is this positive feedback?",
+        "kind": "choice",
+        "choices": [
+          [
+            "amp",
+            "The change (depolarisation) causes more of the same change"
+          ],
+          [
+            "restore",
+            "It restores the resting potential"
+          ],
+          [
+            "neg",
+            "It reduces the original change"
+          ],
+          [
+            "k",
+            "It opens potassium channels"
+          ]
+        ],
+        "answer": "amp",
+        "hints": [
+          "Does the response increase or reduce the change?"
+        ],
+        "correct": "Depolarisation opens more sodium channels, causing more depolarisation: the change is amplified.",
+        "retry": "Positive feedback amplifies.",
+        "model": "The change amplifies itself.",
+        "next": "ho-enzyme"
+      },
+      "ho-enzyme": {
+        "route": "challenge",
+        "title": "Why temperature matters",
+        "intro": "<p>An enzyme’s activity was measured at different temperatures (simulated).</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Enzyme activity and temperature\"><table><caption>Relative activity / %</caption><thead><tr><th scope=\"col\">Temperature / °C</th><th scope=\"col\">Activity</th></tr></thead><tbody><tr><th scope=\"row\">33</th><td>70</td></tr><tr><th scope=\"row\">37</th><td>100</td></tr><tr><th scope=\"row\">41</th><td>85</td></tr><tr><th scope=\"row\">45</th><td>30</td></tr></tbody></table></div>",
+        "prompt": "By how many percentage points does activity fall between 37 °C and 41 °C?",
+        "kind": "number",
+        "answer": 15,
+        "tolerance": 0,
+        "unitLabel": "percentage points",
+        "hints": [
+          "100 − 85."
+        ],
+        "correct": "100 − 85 = 15 percentage points.",
+        "retry": "Subtract the 41 °C value from the 37 °C value.",
+        "model": "15.",
+        "next": "ho-explain"
+      },
+      "ho-explain": {
+        "route": "challenge",
+        "title": "Explain the fall",
+        "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Enzyme activity and temperature\"><table><caption>Relative activity / %</caption><thead><tr><th scope=\"col\">Temperature / °C</th><th scope=\"col\">Activity</th></tr></thead><tbody><tr><th scope=\"row\">33</th><td>70</td></tr><tr><th scope=\"row\">37</th><td>100</td></tr><tr><th scope=\"row\">41</th><td>85</td></tr><tr><th scope=\"row\">45</th><td>30</td></tr></tbody></table></div>",
+        "prompt": "Use the data to suggest why keeping a person’s core temperature within a narrow range can matter. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "Use the table and what happens to enzymes."
+        ],
+        "criteria": "<p>Possible points:</p><ul><li>In this simulated example the measured enzyme has lower activity at 33 °C and 41 °C than at 37 °C.</li><li>Temperature changes can alter enzyme activity and affect metabolic reactions; sufficiently high temperatures can denature enzymes.</li></ul>",
+        "model": "In this example the measured enzyme is less active at 33 °C and 41 °C than at 37 °C. Temperature changes can affect enzyme-controlled reactions, and sufficiently high temperatures can denature enzymes. The table alone does not establish the cause of the fall or the optimum of every enzyme.",
+        "next": "ho-glucose"
+      },
+      "ho-glucose": {
+        "route": "challenge",
+        "title": "Why stable glucose?",
+        "intro": "<p>Blood glucose concentration is kept within narrow limits.</p>",
+        "prompt": "Give two reasons why. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "Respiration and water potential."
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Glucose is needed for respiration, so too little means cells cannot make enough ATP.</li><li>Glucose affects the water potential of the blood; too much would cause water to leave cells by osmosis.</li></ul>",
+        "model": "Cells need a steady supply of glucose for respiration. Glucose also affects the water potential of the blood: too high a concentration would draw water out of cells by osmosis.",
+        "next": "ho-separate"
+      },
+      "ho-separate": {
+        "route": "challenge",
+        "title": "Separate mechanisms",
+        "intro": "<p>The body has one mechanism to raise blood glucose and a different one to lower it.</p>",
+        "prompt": "What is the advantage of separate mechanisms?",
+        "kind": "choice",
+        "choices": [
+          [
+            "control",
+            "A greater degree of control, in both directions"
+          ],
+          [
+            "cheap",
+            "It uses less energy"
+          ],
+          [
+            "pos",
+            "It allows positive feedback"
+          ],
+          [
+            "none",
+            "There is no advantage"
+          ]
+        ],
+        "answer": "control",
+        "hints": [
+          "See the key points on negative feedback."
+        ],
+        "correct": "Having separate mechanisms for increases and decreases gives a greater degree of control.",
+        "retry": "Think about control in each direction.",
+        "model": "More control.",
+        "next": "ho-evaluate"
+      },
+      "ho-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the claim",
+        "intro": "<p>A student says: “Positive feedback is always harmful, because it moves the body away from normal.”</p>",
+        "prompt": "Evaluate this statement. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Use the action potential example."
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>For: positive feedback does amplify changes away from the starting level, which could be harmful if uncontrolled.</li><li>Against: in an action potential, positive feedback opens more sodium channels, producing a rapid, full depolarisation, which is useful.</li><li>It is followed by mechanisms that end it (sodium channels close / potassium channels open), so it is not always harmful.</li></ul>",
+        "model": "Positive feedback does amplify change, which could be harmful if it continued. But during an action potential it quickly opens more sodium channels, giving a rapid, full depolarisation, which is essential; it is then stopped as sodium channels close. So it is not always harmful.",
+        "next": null
+      }
+    },
+    "ids": [
+      "ho-neg",
+      "ho-pos",
+      "ho-enzyme",
+      "ho-explain",
+      "ho-glucose",
+      "ho-separate",
+      "ho-evaluate"
+    ],
+    "previousTask": {
+      "ho-pos": "ho-neg",
+      "ho-enzyme": "ho-pos",
+      "ho-explain": "ho-enzyme",
+      "ho-glucose": "ho-explain",
+      "ho-separate": "ho-glucose",
+      "ho-evaluate": "ho-separate"
+    }
+  },
+  "takeHome": [
+    "Homeostasis keeps internal conditions within restricted limits using control systems.",
+    "Receptors detect changes; effectors produce responses.",
+    "Negative feedback moves a changed condition back towards its set point.",
+    "Positive feedback amplifies a change, for example as sodium channels open during an action potential."
+  ],
+  "sourceExamNotes": [],
+  "sourceExamTraps": [],
+  "vocabulary": [
+    {
+      "topics": [
+        6
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/6-Responding-to-Changes-in-the-Environment/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/33-3-homeostasis"
+      ],
+      "catchup": "#catchup-a6-homeo",
+      "id": "homeostasis",
+      "term": "Homeostasis",
+      "meaning": "Keeping the internal environment within restricted limits, using physiological control systems."
+    },
+    {
+      "topics": [
+        6
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/6-Responding-to-Changes-in-the-Environment/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/33-3-homeostasis"
+      ],
+      "catchup": "#catchup-a6-homeo",
+      "id": "negative-feedback",
+      "term": "Negative feedback",
+      "meaning": "A control process in which a change triggers responses that reduce that change.",
+      "here": "This brings the measured condition back towards its usual range."
+    },
+    {
+      "topics": [
+        6
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/6-Responding-to-Changes-in-the-Environment/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/33-3-homeostasis"
+      ],
+      "catchup": "#catchup-a6-homeo",
+      "id": "positive-feedback",
+      "term": "Positive feedback",
+      "meaning": "A process where a change causes responses that amplify the original change.",
+      "example": "During birth, contractions trigger a hormone release that increases contractions."
+    },
+    {
+      "topics": [
+        6
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/6-Responding-to-Changes-in-the-Environment/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/33-3-homeostasis"
+      ],
+      "catchup": "#catchup-a6-homeo",
+      "id": "set-point",
+      "term": "Set point",
+      "variants": [
+        "set-point",
+        "set points"
+      ],
+      "meaning": "A value a control system tends to return a measurement towards."
+    }
+  ],
+  "questionEvidence": [
+    {
+      "position": 1,
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice checked against OCR H420 5.1.1(c); not an OCR mark scheme."
+    },
+    {
+      "position": 2,
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice checked against OCR H420 5.1.1(c); not an OCR mark scheme."
+    },
+    {
+      "position": 3,
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice checked against OCR H420 5.1.1(c); not an OCR mark scheme."
+    },
+    {
+      "position": 4,
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice checked against OCR H420 5.1.1(c); not an OCR mark scheme."
+    },
+    {
+      "position": 5,
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice checked against OCR H420 5.1.1(c); not an OCR mark scheme."
+    },
+    {
+      "position": 6,
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice checked against OCR H420 5.1.1(c); not an OCR mark scheme."
+    },
+    {
+      "position": 7,
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice checked against OCR H420 5.1.1(c); not an OCR mark scheme."
+    },
+    {
+      "position": 8,
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice checked against OCR H420 5.1.1(c); not an OCR mark scheme."
+    },
+    {
+      "position": 9,
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice checked against OCR H420 5.1.1(c); not an OCR mark scheme."
+    },
+    {
+      "position": 10,
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice checked against OCR H420 5.1.1(c); not an OCR mark scheme."
+    },
+    {
+      "position": 11,
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice checked against OCR H420 5.1.1(c); not an OCR mark scheme."
+    },
+    {
+      "position": 12,
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Copied original practice checked against OCR H420 5.1.1(c); not an OCR mark scheme."
+    },
+    {
+      "position": 13,
+      "status": "original-ocr-practice",
+      "evidence": "OCR H420 v4.1 5.1.1(c)."
+    }
+  ],
+  "remaining": [
+    "Review copied figures, vocabulary and exam support against OCR evidence.",
+    "Build and test Learn, Revise and Challenge routes, attribution and separate OCR progress."
+  ],
+  "challengeEvidence": [
+    {
+      "id": "ho-neg",
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original copied practice reviewed against OCR H420 5.1.1(c); numbers are illustrative where stated."
+    },
+    {
+      "id": "ho-pos",
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original copied practice reviewed against OCR H420 5.1.1(c); numbers are illustrative where stated."
+    },
+    {
+      "id": "ho-enzyme",
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original copied practice reviewed against OCR H420 5.1.1(c); numbers are illustrative where stated."
+    },
+    {
+      "id": "ho-explain",
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original copied practice reviewed against OCR H420 5.1.1(c); numbers are illustrative where stated."
+    },
+    {
+      "id": "ho-glucose",
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original copied practice reviewed against OCR H420 5.1.1(c); numbers are illustrative where stated."
+    },
+    {
+      "id": "ho-separate",
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original copied practice reviewed against OCR H420 5.1.1(c); numbers are illustrative where stated."
+    },
+    {
+      "id": "ho-evaluate",
+      "status": "initial-scientific-and-ocr-scope-review",
+      "evidence": "Original copied practice reviewed against OCR H420 5.1.1(c); numbers are illustrative where stated."
+    }
+  ]
+}

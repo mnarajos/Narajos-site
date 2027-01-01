@@ -626,7 +626,7 @@ window.ALevelTeachingFamilies = {
     figureFamily: "hiv",
     keyFigure: 0,
     stepFigures: [null, 0, 1, null, null, null, 2, 2, null],
-    stepPhotos: {4: "lateral-flow"},
+    stepPhotos: {4: ["lateral-flow", "dupilumab-pen"]},
     stepHeadings: [
       "",
       "The structure of HIV",
@@ -2123,7 +2123,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "choice", "prompt": "80 animals are marked. In the second sample, ¼ are marked. Roughly how big is the population?", "options": [["320", ""], ["80", "That is just the marked number."], ["20", "That is ¼ of 80."]], "answer": 0, "why": "If 80 is ¼ of the population, the population is 80 × 4 = 320.", "hints": ["80 is what fraction of the population?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which assumption does the method need?", "options": [["Marks do not affect survival and are not lost", ""], ["The population changes a lot between samples", "It must stay about the same."], ["Marked animals stay in one place", "They must mix back into the population."], ["Every animal in the population has been marked", "Only a sample is marked. The method does not need every animal marked."]], "answer": 0, "why": "Marks must not change survival or fall off, and there must be no big births, deaths or migration.", "hints": ["What could make the marked fraction wrong?"]},
       {"label": "Try this question", "kind": "number", "prompt": "80 animals are marked and released. Later, 60 are caught, of which 12 are marked. Estimate the population size.", "answer": 400, "why": "80 × ⟦60|12⟧ = 400.", "hints": ["Use ⟦marked × caught|recaptured marked⟧."], "numberFeedback": {"16": "That divides 80 by 5 the wrong way round. Use 80 × ⟦60|12⟧.", "9": "Use 80 × ⟦60|12⟧."}, "worked": ["Marked first time: 80.", "Second sample: 60 caught, 12 marked.", "Population = 80 × ⟦60|12⟧.", "= ⟦4800|12⟧ = 400."]},
-      {"label": "Quick check", "kind": "number", "prompt": "50 snails are marked. Later, 40 are caught and 8 are marked. Estimate the population.", "answer": 250, "why": "50 × ⟦40|8⟧ = 250.", "hints": ["⟦marked × caught|recaptured marked⟧."], "numberFeedback": {"10": "Multiply first: 50 × 40, then ÷ 8."}},
+      {"label": "Quick check", "kind": "number", "prompt": "50 snails are marked. Later, 40 are caught and 8 are marked. Estimate the population.", "answer": 250, "why": "50 × ⟦40|8⟧ = 250.", "hints": ["⟦marked × caught|recaptured marked⟧."], "numberFeedback": {"10": "Multiply first: 50 × 40, then divide by 8."}},
     ],
     tasks:[
       {kind:"number", guided:true, prompt:"A second sample contains 12 marked animals among 60 caught. What proportion of the sample is marked? Give your answer as a decimal.", answer:0.2, unit: "decimal", hints:["Divide the number marked by the total caught in the second sample."], why:"⟦12|60⟧ = 0.2."},

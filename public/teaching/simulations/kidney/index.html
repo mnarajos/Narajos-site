@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Narajos">
 <meta property="og:title" content="The kidney and ADH — A-level Biology">
-<meta property="og:description" content="Follow fluid through a nephron one step at a time, zoom in to its membranes, and see how ADH controls water balance.">
+<meta property="og:description" content="Follow fluid through a nephron one step at a time, look closely at its membranes, and see how ADH controls water balance.">
 <meta property="og:url" content="https://narajos.com/teaching/simulations/kidney/">
 <meta property="og:image" content="https://narajos.com/assets/social/narajos-v1.png">
 <meta property="og:image:width" content="1200">
@@ -19,10 +19,10 @@
 <meta property="og:image:alt" content="Narajos logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The kidney and ADH — A-level Biology">
-<meta name="twitter:description" content="Follow fluid through a nephron one step at a time, zoom in to its membranes, and see how ADH controls water balance.">
+<meta name="twitter:description" content="Follow fluid through a nephron one step at a time, look closely at its membranes, and see how ADH controls water balance.">
 <meta name="twitter:image" content="https://narajos.com/assets/social/narajos-v1.png">
 <meta name="twitter:image:alt" content="Narajos logo">
-<meta name="description" content="Follow fluid through a nephron one step at a time, zoom in to its membranes, and see how ADH controls water balance.">
+<meta name="description" content="Follow fluid through a nephron one step at a time, look closely at its membranes, and see how ADH controls water balance.">
 <style>
   :root{--bg:#e9edf2;--card:#ffffff;--ink:#101f2e;--muted:#526575;--line:#d2dbe4;--accent:#2f7fd6;--accent-deep:#1d5b9e;--radius:14px}
   *{box-sizing:border-box}
@@ -77,7 +77,11 @@
   .pick button[aria-pressed="true"]{background:var(--accent-deep);color:#fff}.pick button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
   .key{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;font-weight:600}.key li{display:flex;align-items:center;gap:6px}.key i{width:13px;height:13px;border-radius:50%;border:1px solid #526575}
   button.act:disabled{opacity:.45;cursor:default}
-  #ask-panel{--acc:var(--accent-deep);--acc-soft:#eaf3fc;--tc:var(--accent)}
+  #ask-panel,.guide{--acc:var(--accent-deep);--acc-soft:#eaf3fc;--tc:var(--accent)}
+  /* The three modes (sim-modes.js). The switch sits in the header. In Practice the views of the model are not offered.
+     .guide is the place under a model's buttons that holds the guided question. */
+  body[data-sim-mode="practice"] header .tabs{display:none}
+  .guide:empty{display:none}.guide .task{margin:.2rem 0 .4rem}
   .read-fig{border-radius:10px}
   @media(min-width:1001px){ .mod{grid-template:"view msg" auto "view step" auto "view side" 1fr / minmax(0,1.6fr) minmax(0,1fr)} .say{grid-area:msg} .step{grid-area:step} #adh-panel{grid-template:"view msg" auto "view side" 1fr / minmax(0,1.6fr) minmax(0,1fr)} .view{grid-area:view} .side{grid-area:side} #ask-fig{height:min(420px,calc(100vh - 230px))} }
   @media(max-width:1000px){ main{flex-direction:column;overflow-y:auto} #ask-fig{height:210px} #stage,#ring{max-width:none} }
@@ -85,6 +89,7 @@
   @media(max-width:430px){ .sim-utility-nav{flex-wrap:wrap} .sim-utility-nav .board-group{order:3;margin:0 0 6px} .board-group>span:first-child{position:static;width:auto;height:auto;clip-path:none} }
   @media(max-width:360px){ .say{min-height:140px} }
 </style>
+<link rel="stylesheet" href="/assets/sim-modes.css">
 <link rel="stylesheet" href="/assets/sim-question-panel.css"><link rel="stylesheet" href="/assets/sim-help.css">
 <link rel="stylesheet" href="/assets/simulation-shell.css">
 <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
@@ -101,10 +106,10 @@
     <h1 class="t">The kidney and ADH</h1>
     <div class="s">Filtering blood and controlling water · <span id="spec">AQA 3.6.4.3</span></div>
   </div>
+  <div id="sim-modes"></div>
   <div class="tabs" role="group" aria-label="Choose a view">
     <button class="tab" data-view="neph" aria-pressed="true">The nephron</button>
     <button class="tab" data-view="adh" aria-pressed="false">Water balance</button>
-    <button class="tab" data-view="ask" aria-pressed="false">Questions</button>
   </div>
 </header>
 
@@ -143,12 +148,13 @@
   </section>
   <section id="ask-panel" class="read" hidden aria-labelledby="ask-title">
     <div class="read-trace"><h2 id="ask-title"></h2><svg id="ask-fig" class="read-fig" xmlns="http://www.w3.org/2000/svg" role="img"></svg></div>
-    <div class="read-q"><p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p><section aria-label="Questions" id="tasks"></section></div>
+    <div class="read-q"><div id="qbox"><p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p><section aria-label="Questions" id="tasks"></section></div></div>
   </section>
   <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 </main>
 <footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
+<script src="/assets/sim-modes.js"></script>
 <script src="/assets/sim-help.js"></script><script src="/assets/sim-questions.js"></script>
 <script>
 "use strict";
@@ -238,7 +244,7 @@ function bodyArt(){const c=W/2;return `<rect width="${W}" height="${H}" fill="#f
   <g fill="none"><path d="M${c+8} 96V300" stroke="#8f2f2f" stroke-width="14"/><path d="M${c+8} 96V300" stroke="#d9706a" stroke-width="10"/><path d="M${c-10} 96V300" stroke="#34608f" stroke-width="16"/><path d="M${c-10} 96V300" stroke="#7fa8d4" stroke-width="12"/>
   <path d="M${c-14} 214H${c-48}M${c+48} 214H${c-6}" stroke="#34608f" stroke-width="10"/><path d="M${c-14} 214H${c-48}M${c+48} 214H${c-6}" stroke="#7fa8d4" stroke-width="7"/><path d="M${c+8} 198H${c+48}M${c+8} 198H${c-48}" stroke="#8f2f2f" stroke-width="8"/><path d="M${c+8} 198H${c+48}M${c+8} 198H${c-48}" stroke="#d9706a" stroke-width="5"/>
   <path d="M${c-52} 226C${c-34} 262 ${c-40} 330 ${c-20} 372M${c+52} 226C${c+34} 262 ${c+40} 330 ${c+20} 372" stroke="#a08431" stroke-width="8"/><path d="M${c-52} 226C${c-34} 262 ${c-40} 330 ${c-20} 372M${c+52} 226C${c+34} 262 ${c+40} 330 ${c+20} 372" stroke="#f6e8b8" stroke-width="5"/></g>
-  <g class="part" data-go="kidney" role="button" tabindex="0" aria-label="Zoom in to a kidney">${dashed(c-98,158,70,96)}${bean(c-60,206,1)}${bean(c+60,206,-1)}</g><path d="M${c} 410V452" stroke="#a08431" stroke-width="11"/><path d="M${c} 410V454" stroke="#f6e8b8" stroke-width="8"/><path d="M${c-36} 372C${c-20} 362 ${c+20} 362 ${c+36} 372C${c+42} 400 ${c+18} 422 ${c} 422S${c-42} 400 ${c-36} 372Z" fill="#f6e8b8" stroke="#a08431" stroke-width="3"/>
+  <g class="part" data-go="kidney" role="button" tabindex="0" aria-label="Go to one kidney">${dashed(c-98,158,70,96)}${bean(c-60,206,1)}${bean(c+60,206,-1)}</g><path d="M${c} 410V452" stroke="#a08431" stroke-width="11"/><path d="M${c} 410V454" stroke="#f6e8b8" stroke-width="8"/><path d="M${c-36} 372C${c-20} 362 ${c+20} 362 ${c+36} 372C${c+42} 400 ${c+18} 422 ${c} 422S${c-42} 400 ${c-36} 372Z" fill="#f6e8b8" stroke="#a08431" stroke-width="3"/>
   <g pointer-events="none">${T(6+ox()*.6,150,"kidney",{a:"start"})+lead(58+ox()*.6,152,c-78,176)}${T(6+ox()*.6,300,"ureter",{a:"start"})+lead(54+ox()*.6,297,c-42,290)}${T(6+ox()*.6,392,"bladder",{a:"start"})+lead(64+ox()*.6,390,c-34,392)}${T(W-6-ox()*.6,456,"urethra",{a:"end"})+lead(W-64-ox()*.6,452,c+5,444)}${T(W-6-ox()*.6,140,"renal\nartery",{a:"end"})+lead(W-54-ox()*.6,156,c+34,196)}${T(W-6-ox()*.6,268,"renal\nvein",{a:"end"})+lead(W-48-ox()*.6,264,c+32,218)}</g>`;}
 /* A kidney cut open. Each pyramid of the medulla ends in a blunt tip that sits in a cup, a minor calyx. Minor calyces join to form
    major calyces, and these join the renal pelvis, a funnel that narrows into the ureter. */
@@ -258,7 +264,7 @@ const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="#111"/>`,to=(a,b,x,y)=
 function kidneyArt(lv,end){const k=W>500?.98:.86,dx=W>500?40:-105,dy=W>500?36:58,X=x=>x*k+dx,Y=y=>y*k+dy,lx=W>500?10:6,wide=W>500;
   const L=(t,y,x1,y1,w)=>wide?T(lx,y,t,{a:"start"})+to(lx+w,y-4,X(x1),Y(y1)):"";
   return `<rect width="${W}" height="${H}" fill="#fbfaf6"/><g transform="translate(${dx} ${dy}) scale(${k})">${lv?kidneyInside(lv):kidneyOutside()}
-  ${lv<2?`<g class="part" data-go="next" role="button" tabindex="0" aria-label="${lv?"Look closer at the cut kidney":"Cut the kidney open"}">${dashed(126,28,256,354)}</g>`:`<g class="part" data-go="neph" role="button" tabindex="0" aria-label="Zoom in to one nephron, in the cortex and the medulla">${dashed(144,132,88,62)}</g>`}</g>
+  ${lv<2?`<g class="part" data-go="next" role="button" tabindex="0" aria-label="${lv?"Look closer at the cut kidney":"Cut the kidney open"}">${dashed(126,28,256,354)}</g>`:`<g class="part" data-go="neph" role="button" tabindex="0" aria-label="Go to one nephron, in the cortex and the medulla">${dashed(144,132,88,62)}</g>`}</g>
   <g pointer-events="none">${lv===0?(wide?L("renal capsule",150,146,150,104):T(20,40,"renal capsule",{a:"start"})+to(70,46,X(200),Y(70)))
    :(wide?(lv===1?L("renal capsule",60,200,68,104):"")+L("cortex",lv===1?130:96,lv===1?160:174,lv===1?150:112,54)+L("medulla",330,222,298,66):T(20,40,"cortex",{a:"start"})+to(46,46,X(180),Y(108))+T(20,440,"medulla",{a:"start"})+to(60,424,X(224),Y(300))+(lv===1?T(120,22,"renal capsule",{a:"start"})+to(150,28,X(226),Y(52)):""))}
   ${T(W-8,Y(116),"renal artery",{a:"end"})}${T(W-8,Y(296),"renal vein",{a:"end"})}${T(X(404),Y(410),"ureter",{a:"start"})}${end?arrow(X(388),Y(300),X(388),Y(354),"#5d450c",4)+T(X(404),Y(346),"urine",{a:"start",w:700,c:"#5d450c"}):""}
@@ -531,7 +537,7 @@ function frame(now){const dt=Math.min(50,now-last);last=now;acc+=dt;let n=0;whil
   else if(view==="adh"&&A.run&&n){for(let i=0;i<n;i++)adhStep();adhPaint();}
   requestAnimationFrame(frame);}
 function layout(){const w=matchMedia("(max-width:600px)").matches?400:640;if(w!==W||!shown){W=w;fresh=true;for(const i of ["stage","ring"])$(i).style.aspectRatio=W+"/"+H;shown="";render();if(view==="adh")adhStart();}if(view==="ask")drawAsk();}
-function setView(v){view=v;document.body.dataset.view=v;$("neph-panel").hidden=v!=="neph";$("adh-panel").hidden=v!=="adh";$("ask-panel").hidden=v!=="ask";document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));setPlay(false);if(v==="ask")drawAsk();else if(v==="adh")adhStart();}
+function setView(v){view=v;document.body.dataset.view=v;$("neph-panel").hidden=v!=="neph";$("adh-panel").hidden=v!=="adh";$("ask-panel").hidden=v!=="ask";document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));setPlay(false);if(v==="ask")drawAsk();else if(v==="adh")adhStart();else if(!shown){fresh=true;render();}}
 /* ---------- questions ----------
    Both boards ask for: the parts and what happens in them, why protein stays in the blood, how the loop lowers the water
    potential of the medulla, and the ADH response. Reported errors dealt with here: water moving INTO the duct, "osmosis" left
@@ -618,7 +624,14 @@ document.querySelectorAll(".board-seg a").forEach(a=>{if(a.dataset.board===(OCR?
 if(OCR){$("spec").textContent="OCR A 5.1.2(c), (d)";document.title="The kidney and ADH — OCR A-level Biology A";}
 window.addEventListener("resize",layout);layout();
 ASK=simQuestions({tasks:TASKS,teach:{k1:T1,k2:T2,k3:T2,k4:T3,k5:T4,k6:T5,k7:T5,f1:["Percentage reabsorbed",["Find the volume that is reabsorbed. Suppose 100 cm³ is filtered and 5 cm³ is urine: 95 cm³.","Divide by the volume filtered: 95 ÷ 100.","Multiply by 100%: 95%."],"Use the same steps with the numbers in the question."],f2:T4,f3:T4,f4:T4,a1:T2,a2:T5,a3:T5,a4:T5,a5:T4},key:"nj-kidney-v1",numLabel:"Percentage reabsorbed",changed:()=>{if(view==="ask")drawAsk();}});
-{const p=new URLSearchParams(location.search),v=p.get("view"),k=p.get("part");if(k&&SC[k]&&k!=="neph")open(k);if(v==="questions")setView("ask");else if(v==="adh")setView("adh");}
+/* The modes (see sim-modes.js). Explore: the two views of the model. Practice: the questions, each with its own figure.
+   There are no guided checks yet: the questions need their own figures, and new guided questions are written by a teacher. */
+const NOW={explore:"Press Next to follow the fluid. Press a dashed box to look closer. Nothing asks for an answer.",practice:"Answer the questions. Each question has its own figure."};
+let lastView="neph";
+function way(m){if(m==="practice"){if(view!=="ask")lastView=view;setView("ask");}else if(view==="ask")setView(lastView);}
+const MODE=simModes({modes:["explore","practice"],now:NOW,change:way});
+/* earlier addresses: ?view=questions opened the questions, which are now Practice */
+{const p=new URLSearchParams(location.search),v=p.get("view"),k=p.get("part");if(k&&SC[k]&&k!=="neph")open(k);if(v==="questions")MODE.set("practice");else if(v==="adh"&&MODE.mode!=="practice")setView("adh");}
 requestAnimationFrame(frame);
 </script>
 </body>
