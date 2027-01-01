@@ -20,11 +20,11 @@
   "Today: how to test which material is the best thermal insulator.",
   {key:"The best insulator gives the smallest temperature drop in the same time.",vis:steps("Same volume of hot water in each beaker","Wrap each beaker in a different material; add a lid","Record the start temperature","Record the temperature after the same time","Compare the temperature drops"),say:"Ask what we change, what we measure and what we keep the same.",slip:"Pupils compare final temperatures when the start temperatures were different."},[
   ["R","short",1,"F","What does a thermal insulator do?","It reduces the rate of energy transfer by heating","“It keeps the cold out.”"],
-  ["R","short",1,"F","In an investigation comparing insulators, what is the independent variable?","The type of material","The temperature."],
+  ["R","short",1,"F","In an investigation comparing different materials as insulators, what is the independent variable?","The type of material","The temperature."],
   ["R","short",2,"F","Name three control variables when comparing insulators.","Any three: volume of water; start temperature; time; size of beaker; thickness of material; same lid"],
   ["C","short",2,"F","Why is a lid put on each beaker?","To reduce energy transfer from the top; so the material makes the difference"],
   ["C","short",2,"F","How does the thickness of an insulator affect the rate of energy transfer?","Thicker material gives a lower rate of energy transfer"],
-  ["A","calc",2,"F","In the same time, water cools from 80 °C to 66 °C in wool, and from 78 °C to 65 °C in foam. Which is the better insulator?","Foam: it drops 13 °C, wool drops 14 °C","Wool – comparing the final temperatures, not the drops.","80 − 66 = 14 °C. 78 − 65 = 13 °C."],
+  ["A","calc",2,"F","In the same time, water starting at 80 °C cools to 66 °C in wool and to 67 °C in foam. Which is the better insulator?","Foam: it drops 13 °C, wool drops 14 °C","Wool – thinking a lower final temperature is better.","80 − 66 = 14 °C. 80 − 67 = 13 °C."],
   ["A","short",3,"F","How does a temperature probe and data logger improve this practical?","It takes many readings automatically; it removes the error in reading a thermometer"]
  ]);
 
@@ -78,7 +78,7 @@
   ["C","short",3,"F","How does a chain reaction happen?","Fission releases neutrons; other nuclei absorb them; these nuclei split and release more neutrons"],
   ["C","short",2,"F","What is the difference between the chain reactions in a nuclear reactor and in a nuclear weapon?","Reactor: controlled; weapon: uncontrolled"],
   ["C","tf",2,"F","True or false: in fusion, all the mass of the two nuclei stays as mass. Correct it if false.","False – some of the mass may be converted into the energy of radiation"],
-  ["A","short",3,"F","Control rods absorb neutrons. What happens to the energy released if they are lowered into a reactor?","It decreases; there are fewer neutrons to cause fission"]
+  ["A","short",3,"F","Control rods absorb neutrons. What happens to the rate of energy release if they are lowered into a reactor?","It decreases; fewer neutrons cause further fissions each second"]
  ]);
 
  // ---------- Forces ----------
@@ -100,7 +100,7 @@
   ["R","short",1,"F","Two gears are meshed. One turns clockwise. Which way does the other turn?","Anticlockwise","Clockwise."],
   ["C","short",3,"F","How does a lever help you to lift a heavy load?","The effort acts further from the pivot than the load; so a smaller force gives the same moment","Increasing the distance without mentioning force – a common exam error."],
   ["C","short",2,"F","A small gear drives a large gear. What happens to the speed and the moment?","The large gear turns more slowly; its moment is larger"],
-  ["C","tf",2,"F","True or false: a lever gives you extra energy. Correct it if false.","False – it gives a bigger force, but the load moves a smaller distance"],
+  ["C","tf",2,"F","True or false: a lever gives you extra energy. Correct it if false.","False – it can give a bigger force, but the effort then moves a greater distance than the load"],
   ["A","calc",3,"F","A 50 N effort acts 0.60 m from the pivot of a lever. The load is 0.10 m from the pivot. What load can it balance?","300 N","8.3 N – turning the ratio upside down.","50 × 0.60 = 30 N m. 30 ÷ 0.10 = 300 N."],
   ["A","calc",3,"F","A gear with 10 teeth drives a gear with 30 teeth. The small gear turns 6 times. How many times does the large gear turn?","2","18 – multiplying by 3.","6 × 10 = 60 teeth pass. 60 ÷ 30 = 2 turns."]
  ]);
@@ -114,7 +114,7 @@
   ["A","calc",3,"F","A cube has sides of 0.20 m and weighs 80 N. Calculate its pressure on the floor.","2000 Pa","333 Pa – using all six faces, a common exam error.","Area of one face = 0.20 × 0.20 = 0.040 m². 80 ÷ 0.040 = 2000 Pa."],
   ["A","calc",3,"HT","Calculate the pressure due to 5.0 m of water. (density = 1000 kg/m³, g = 9.8 N/kg)","49 000 Pa","5000 Pa – leaving out g.","p = hρg = 5.0 × 1000 × 9.8 = 49 000 Pa."],
   ["C","short",3,"HT","What causes upthrust on an object in water?","The pressure is greater on the bottom than on the top; so there is a resultant force upwards"],
-  ["C","short",2,"HT","When does an object float?","When the upthrust equals its weight","“When it is light.”"]
+  ["C","short",2,"HT","How does the upthrust compare with the weight of an object floating at rest?","The upthrust equals its weight","“The upthrust is bigger.”"]
  ]);
  add("tp-atmos","forces","Atmospheric pressure",["tp-fluid","pm4"],
   "Today: why air pressure is lower at the top of a mountain.",
@@ -142,10 +142,10 @@
   "Today: how speed changes thinking, braking and stopping distances.",
   {key:"Stopping distance = thinking distance + braking distance",vis:steps("Speed × 2","Thinking distance × 2","Braking distance × 4","Add the two for the stopping distance"),say:"Do the two distances separately, then add.",slip:"Pupils double the whole stopping distance."},[
   ["R","short",1,"F","Which two distances add to give the stopping distance?","Thinking distance; braking distance"],
-  ["C","short",2,"F","Speed doubles. What happens to the thinking distance?","It doubles"],
+  ["C","short",2,"F","Speed doubles and reaction time stays the same. What happens to the thinking distance?","It doubles"],
   ["C","short",3,"F","Speed doubles. What happens to the braking distance, if the braking force stays the same?","It becomes four times bigger","It doubles.","Kinetic energy depends on speed squared."],
   ["C","calc",2,"F","At 30 mph, the thinking distance is 9 m and the braking distance is 14 m. Calculate the stopping distance.","23 m","","9 + 14 = 23 m."],
-  ["A","calc",3,"F","At 15 m/s, the thinking distance is 10 m and the braking distance is 16 m. Estimate the stopping distance at 30 m/s.","84 m","52 m – doubling both distances.","Thinking: 10 × 2 = 20 m. Braking: 16 × 4 = 64 m. 20 + 64 = 84 m."],
+  ["A","calc",3,"F","At 15 m/s, the thinking distance is 10 m and the braking distance is 16 m. Estimate the stopping distance at 30 m/s, with the same reaction time and braking force.","84 m","52 m – doubling both distances.","Thinking: 10 × 2 = 20 m. Braking: 16 × 4 = 64 m. 20 + 64 = 84 m."],
   ["C","error",2,"F","Find the error: “Braking distance is directly proportional to speed.”","It increases, but not in direct proportion – it increases faster than speed","“Directly proportional” – seen in the exam for a curved graph."],
   ["A","short",3,"F","On a graph of stopping distance against speed, a lorry’s line is above a car’s. What does this show?","The lorry has a longer stopping distance at the same speed"]
  ]);
@@ -171,17 +171,17 @@
   ["C","calc",2,"F","A ray hits a mirror at 40° to the surface. What is the angle of reflection?","50°","40° – measuring from the surface.","90 − 40 = 50°. Both angles are measured from the normal."],
   ["C","short",2,"F","In the practical, why use a narrow ray of light?","So the angles can be measured more accurately","“Human error.”"],
   ["C","short",2,"F","A wave is absorbed by a material. What happens to its energy?","It is transferred to the material"],
-  ["A","short",3,"F","You can see your reflection in calm water but not in rough water. Why?","Calm water is smooth, so light reflects in one direction; rough water scatters light in many directions"]
+  ["A","short",3,"F","You can see your reflection in calm water but not in rough water. Why?","Calm water is smooth, so parallel rays reflect in one direction; rough water scatters them in different directions"]
  ]);
  add("tp-sound","waves","Sound and hearing",["wv1","wv2"],
   "Today: how sound makes solids vibrate, and why hearing has limits.",
   {key:"Sound waves make the eardrum vibrate. This only works from 20 Hz to 20 kHz.",vis:steps("Sound wave in air","The eardrum vibrates","Other parts of the ear vibrate","We sense sound: 20 Hz to 20 kHz"),say:"Trace the vibration: air, eardrum, inner parts.",slip:"Pupils say the limit is about loudness. It is about frequency."},[
   ["R","short",1,"HT","What is the range of normal human hearing?","20 Hz to 20 kHz","20 Hz to 20 Hz, or missing the k."],
   ["R","short",1,"HT","Which part of the ear do sound waves cause to vibrate first?","The eardrum"],
-  ["R","short",2,"HT","What type of wave is a sound wave in air?","Longitudinal","Transverse."],
+  ["R","short",2,"F","What type of wave is a sound wave in air?","Longitudinal","Transverse."],
   ["C","short",3,"HT","Why can humans not hear a sound of 30 kHz?","Parts of the ear only vibrate over a limited range of frequencies; 30 kHz is above that range","“It is too quiet.”"],
   ["C","short",2,"HT","Why can sound not travel through space?","There are no particles to vibrate"],
-  ["A","calc",3,"HT","Sound with a frequency of 500 Hz travels at 1500 m/s in water. Calculate its wavelength.","3.0 m","750 000 – multiplying.","1500 ÷ 500 = 3.0 m."],
+  ["A","calc",3,"F","Sound with a frequency of 500 Hz travels at 1500 m/s in water. Calculate its wavelength.","3.0 m","750 000 – multiplying.","1500 ÷ 500 = 3.0 m."],
   ["A","short",3,"HT","Sound passes from air into water and speeds up. What happens to its frequency and its wavelength?","The frequency stays the same; the wavelength increases","Saying that the frequency changes."]
  ]);
  add("tp-detect","waves","Waves for detection",["tp-sound","wv3"],
@@ -198,7 +198,7 @@
  add("tp-lenses","waves","Lenses",["tp-reflect","wv7"],
   "Today: how convex and concave lenses form images.",
   {key:"Magnification = image height ÷ object height",vis:steps("Convex: brings parallel rays to the principal focus","Convex image: real or virtual","Concave: spreads rays out","Concave image: always virtual"),say:"Real images can be shown on a screen. Virtual images cannot.",slip:"Pupils write “focus point” instead of “principal focus”."},[
-  ["R","short",1,"F","Where does a convex lens bring parallel rays of light together?","At the principal focus","“Focus point” – seen in the exam."],
+  ["R","short",1,"F","Where does a convex lens bring rays parallel to its principal axis together?","At the principal focus","“Focus point” – seen in the exam."],
   ["R","short",1,"F","What is the focal length of a lens?","The distance from the lens to the principal focus"],
   ["R","short",2,"F","What type of image does a concave lens always make?","Virtual","Real."],
   ["R","short",2,"F","How does a lens form an image?","By refracting light","By reflecting light."],
@@ -227,7 +227,7 @@
   ["C","short",2,"F","Why is a perfect black body the best possible emitter?","A good absorber is also a good emitter; it is the best absorber"],
   ["C","short",3,"F","An object gets hotter. How does the radiation it emits change?","Its intensity increases; more short-wavelength radiation is emitted"],
   ["A","short",3,"F","A camera shows a person as brighter than the wall behind them. What type of radiation does it detect, and why is the person brighter?","Infrared; the person is hotter, so emits more each second"],
-  ["C","short",2,"HT","An object stays at a constant temperature. What does this tell you about the radiation it absorbs and emits?","It absorbs and emits radiation at the same rate","“It has stopped emitting.”"],
+  ["C","short",2,"HT","An object only gains and loses energy by radiation, and stays at a constant temperature. What does this tell you about the radiation it absorbs and emits?","It absorbs and emits radiation at the same rate","“It has stopped emitting.”"],
   ["A","short",3,"HT","More greenhouse gases are added to the atmosphere. Why does the Earth’s temperature rise?","Less radiation escapes to space; the Earth absorbs radiation faster than it is emitted to space"]
  ]);
 
@@ -257,7 +257,7 @@
  add("tp-generator","magnet","The generator effect",["tp-devices","tp-speaker"],
   "Today: how movement and a magnet can make a current.",
   {key:"A potential difference is induced when a conductor moves in a magnetic field, or the field changes.",vis:steps("Move a magnet into a coil","A potential difference is induced","Complete circuit: a current flows","Move it faster: bigger p.d.","Reverse it: p.d. reverses"),say:"No change, no potential difference.",slip:"Pupils mix up a generator with a motor."},[
-  ["R","short",1,"HT","What is induced when a wire moves through a magnetic field?","A potential difference","A current – only if the circuit is complete."],
+  ["R","short",1,"HT","What is induced when a wire moves across a magnetic field, cutting the field lines?","A potential difference","A current – only if the circuit is complete."],
   ["R","short",1,"HT","What type of current does an alternator generate, and what type does a dynamo generate?","Alternator: a.c.; dynamo: d.c.","The two swapped."],
   ["R","short",2,"HT","Give three ways to increase the induced potential difference in a coil.","Move the magnet faster; use a stronger magnet; add more turns to the coil"],
   ["C","short",2,"HT","A magnet is held still inside a coil. What is the induced potential difference, and why?","Zero; the magnetic field through the coil is not changing"],
@@ -275,7 +275,7 @@
   ["C","short",3,"HT","Why does a transformer not work with d.c.?","The magnetic field in the core does not change; so no potential difference is induced in the secondary coil"],
   ["C","calc",2,"HT","A transformer has 1000 primary turns and 50 secondary turns. The primary p.d. is 230 V. Calculate the secondary p.d.","11.5 V","4600 V – turning the ratio upside down.","50 ÷ 1000 × 230 = 11.5 V."],
   ["A","calc",3,"HT","A 100% efficient transformer has Vp = 230 V, Ip = 0.50 A and Vs = 11.5 V. Calculate the current in the secondary coil.","10 A","0.025 A – using the same ratio as for p.d.","230 × 0.50 = 115 W. 115 ÷ 11.5 = 10 A."],
-  ["A","short",3,"HT","Why is electricity sent through the National Grid at a high potential difference?","The current is lower for the same power; so less energy is wasted by heating the cables"]
+  ["A","short",3,"F","Why is electricity sent through the National Grid at a high potential difference?","The current is lower for the same power; so less energy is wasted by heating the cables"]
  ]);
 
  // ---------- Space physics ----------
@@ -287,7 +287,7 @@
   ["R","short",2,"F","What is a nebula?","A cloud of dust and gas"],
   ["R","short",2,"F","Name four types of object in the solar system.","Any four: the Sun; planets; dwarf planets; moons","Galaxies."],
   ["C","short",2,"F","How did the Sun form from a nebula?","Gravity pulled the dust and gas together; fusion reactions started"],
-  ["C","short",3,"F","Why is the Sun stable?","Gravity acts inwards; fusion energy acts outwards; the two are balanced"],
+  ["C","short",3,"F","Why is the Sun stable?","Gravity pulls inwards and is balanced by an outward force due to pressure from the hot gas"],
   ["C","who",2,"F","Who is right? Mia: “The solar system is bigger than a galaxy.” Noa: “The solar system is a small part of a galaxy.”","Noa – the Milky Way contains billions of stars"]
  ]);
  add("tp-stars","space","The life cycle of a star",["tp-solar"],
@@ -310,7 +310,7 @@
   ["C","short",2,"F","Give one similarity and one difference between the Moon and the Hubble Space Telescope.","Similarity: both orbit the Earth; difference: the Moon is natural, the telescope is artificial"],
   ["A","short",3,"F","What orbits a star, and what orbits a planet?","Planets orbit a star; moons orbit a planet"],
   ["C","short",3,"HT","A satellite moves in a circle at constant speed. Why does its velocity change?","Its direction changes; velocity has a direction","“Its speed changes.”"],
-  ["C","short",3,"HT","A satellite in a stable orbit speeds up. What must happen to the radius of its orbit for it to stay stable?","The radius must decrease","It must increase.","A faster satellite needs a stronger gravitational force, so it must be closer."],
+  ["C","short",3,"HT","Two satellites are in stable circular orbits around Earth. Which is faster: the one in the smaller orbit or the larger one?","The one in the smaller orbit","The one in the larger orbit.","Closer to Earth, gravity is stronger, so a faster speed is needed for a circular orbit."],
   ["R","short",2,"HT","In which direction does a satellite in a circular orbit accelerate?","Towards the centre of the orbit (towards the Earth)","Often left out in the exam."]
  ]);
  add("tp-redshift","space","Red-shift and the Big Bang",["wv2","tp-solar"],
