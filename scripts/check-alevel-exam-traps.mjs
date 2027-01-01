@@ -18,6 +18,9 @@ for (const [key, traps] of Object.entries(data)) {
   }
 }
 const { server, base } = await servePublic();
+const cardWindow = {};
+new Function('window', readFileSync(new URL('../public/alevel/lesson-cards-data.js', import.meta.url), 'utf8'))(cardWindow);
+const cardKeys = new Set(Object.keys(cardWindow.ALevelCardLessons));
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? { executablePath: '/usr/bin/chromium' } : {});
 try {
   // Four pages at a time: the list covers more than a hundred lessons at two widths.
@@ -30,20 +33,17 @@ try {
     await page.route(/^https:\/\/fonts\./, route => route.abort());
     // Exam-trap tests exercise our lesson UI, not the independently hosted video player.
     await page.route(/^https:\/\/www\.youtube-nocookie\.com\/embed\//, route => route.fulfill({status: 200, contentType: 'text/html', body: '<!doctype html><title>Video placeholder</title>'}));
-    await page.goto(`${base}/alevel/#catchup-${key}`, {waitUntil:"domcontentloaded",timeout:60000});
+    // Question-card lessons warn in yellow boxes on Learn; their practice questions are on the lesson's question page.
+    const route = cardKeys.has(key) ? 'lesson' : 'catchup';
+    await page.goto(`${base}/alevel/#${route}-${key}`, {waitUntil:"domcontentloaded",timeout:60000});
     const box = page.locator('.exam-traps'), skip = page.getByRole('button', { name: 'Go straight to questions', exact: true });
     await box.waitFor({ state: 'attached' }); 
     // The panel shows at once, or waits behind the lesson's own controls: wait for whichever this lesson has.
-    await page.waitForFunction(() => !document.querySelector('.exam-traps')?.hidden || document.querySelector('.al-contents') || document.querySelector('[data-card-traps]') ||
+    await page.waitForFunction(() => !document.querySelector('.exam-traps')?.hidden || document.querySelector('.al-contents') ||
       [...document.querySelectorAll('button')].some(b => /^(Go straight to questions|Skip the worked example)$/.test(b.textContent)));
     const example = page.getByRole('button', { name: 'Skip the worked example', exact: true });
     const contents = page.locator('.al-contents').getByRole('button', { name: 'Exam traps', exact: true, includeHidden: true });
-    // Question-card lessons keep the panel behind their own Exam traps button.
-    const cardButton = page.locator('[data-card-traps]');
-    if (await cardButton.count()) {
-      assert.equal(await box.isVisible(), false, `${key}: waits until it is asked for`);
-      await cardButton.click();
-    } else if (await skip.count() || (await box.isHidden() && await contents.count())) {
+    if (await skip.count() || (await box.isHidden() && await contents.count())) {
       assert.equal(await box.isVisible(), false, `${key}: waits until the teaching is done`);
       await page.locator('.al-contents > summary').first().click();
       await page.locator('.al-contents').getByRole('button', { name: 'Exam traps', exact: true }).click();

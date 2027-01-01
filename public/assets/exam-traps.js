@@ -10,7 +10,10 @@
     if (gcse) { var q = new URLSearchParams(location.search), t = q.get("topic"); return Object.prototype.hasOwnProperty.call(data, t) && /^(learn)?$/.test(q.get("route") || "") && q.get("returnToQuestion") !== "1" ? t : null; }
     if (human) { var u = /^#catchup\/(f17\d\/[a-z0-9.]+)$/.exec(location.hash || ""); return u && Object.prototype.hasOwnProperty.call(data, u[1]) ? u[1] : null; }
     if (ocr) return Object.prototype.hasOwnProperty.call(data, window.OcrExamTrapKey) ? window.OcrExamTrapKey : null;
-    var m = /^#catchup-([a-z0-9]+-[a-z0-9]+)/.exec(location.hash || ""); return m && data[m[1]] ? m[1] : null; }
+    /* Question-card lessons keep exam warnings in yellow boxes on Learn, so their practice questions sit on the lesson's question page. */
+    var m = /^#(catchup|lesson)-([a-z0-9]+-[a-z0-9]+)/.exec(location.hash || ""); if (!m || !data[m[2]]) return null;
+    var cards = !!(window.ALevelCardLessons && window.ALevelCardLessons[m[2]]);
+    return cards === (m[1] === "lesson") ? m[2] : null; }
   function shuffled(q) {
     var o = q.opts.map(function (_, i) { return i; });
     if (!q.fixed) for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = o[i]; o[i] = o[j]; o[j] = t; }

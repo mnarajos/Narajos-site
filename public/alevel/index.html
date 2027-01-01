@@ -4924,14 +4924,12 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  /* These lessons are one page of short sections with question cards, in place of the step screens. */
  if(window.ALevelCardLessons&&window.ALevelCardLessons[t+'-'+c.id]){
   var cardKey=t+'-'+c.id,cardNotes=document.createElement('div');
-  var traps=window.ALevelExamTrapPanel&&window.ALevelExamTrapPanel.available();
   cardNotes.innerHTML=catchupChunks(notes,false,t,c.id)+(window.KeystoneCatchupVisuals?window.KeystoneCatchupVisuals.render(t,c.id):'');
   var practice=window.ALevelCardLessons[cardKey].practice;
-  render(h+'<div class="'+(practice?'':'al-catchup-journey ')+'al-card-lesson"></div>'+(practice?'<details class="al-key-notes al-card-practice"'+(suspendedA1Lesson||window._cardPracticeOpen===cardKey?' open':'')+'><summary>'+esc(practice)+'</summary><div class="al-catchup-journey"></div></details>':'')+takeHomeBox(t,c.id)+'<p class="al-card-after">'+(traps?'<button type="button" class="btn" data-card-traps>Exam traps</button> ':'')+'<a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">More topic questions</a></p>',focus);
+  render(h+'<div class="'+(practice?'':'al-catchup-journey ')+'al-card-lesson"></div>'+(practice?'<details class="al-key-notes al-card-practice"'+(suspendedA1Lesson||window._cardPracticeOpen===cardKey?' open':'')+'><summary>'+esc(practice)+'</summary><div class="al-catchup-journey"></div></details>':'')+takeHomeBox(t,c.id)+'<p class="al-card-after">'+'<a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">More topic questions</a></p>',focus);
   window.ALevelLessonChecks.page(main.querySelector('.al-card-lesson'),cardKey,cardNotes);
   if(practice)main.querySelector('.al-card-practice').addEventListener('toggle',function(){if(this.isConnected)window._cardPracticeOpen=this.open?cardKey:'';});
   if(practice)exam.catchup(main.querySelector('.al-card-practice .al-catchup-journey'),t,c.id,{notes:null,extra:document.createElement('div'),topic7Actions:null});
-  if(traps)main.querySelector('[data-card-traps]').addEventListener('click',function(){window.ALevelExamTrapPanel.open();});
   return;
  }
  if(exam&&exam.hasCatchup(t,c.id)){
