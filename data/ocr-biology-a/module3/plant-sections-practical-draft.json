@@ -1,0 +1,34 @@
+{
+  "status": "draft-not-for-learner-display",
+  "specification": "OCR Biology A H420 3.1.3(b): distribution of xylem and phloem in roots, stems and leaves of herbaceous dicots; examination and drawing of stained sections; transverse and longitudinal stem dissection and examination",
+  "sourceNotes": [
+    "The complete overlapping AQA dissection lesson, questions and photo are preserved in exchange-batch-source.json, lesson dissect. Its generic safety and biological drawing guidance informs this draft; fish-specific material remains in the copied gas-exchange lesson.",
+    "OCR H420 specification 3.1.3(b) sets the plant tissue distribution and practical work. No specific tissue-position mark point was found in the 16 OCR mark schemes checked; request independent review before publication.",
+    "OpenStax Biology 2e section 30.2 describes the ring of bundles in a dicot stem, with xylem towards the inside and phloem towards the outside: https://openstax.org/books/biology-2e/pages/30-2-stems",
+    "OpenStax Biology 2e section 30.3 describes root vascular tissue and root cross sections: https://openstax.org/books/biology-2e/pages/30-3-roots",
+    "OpenStax Biology 2e section 30.4 describes leaf vascular bundles: https://openstax.org/books/biology-2e/pages/30-4-leaves"
+  ],
+  "learnDraft": [
+    {
+      "title": "Sections through a stem",
+      "text": ["A transverse section is cut across the stem. A longitudinal section is cut along its length.", "Follow your teacher’s safety instructions when dissecting and examining a stem. This page prepares you for practical work; it does not replace it."],
+      "question": {"ask":"Which cut produces a transverse section of a stem?","hint":"Consider the direction of the stem’s length.","why":"A transverse cut goes across the stem.","options":[{"text":"A cut across the stem","right":true},{"text":"A cut along the stem","why":"A cut along its length produces a longitudinal section."},{"text":"A cut around a leaf edge only","why":"This does not section the stem."},{"text":"No cut at all","why":"A section is a slice through the specimen."}]}
+    },
+    {
+      "title":"Vascular tissue in a stem",
+      "text":["In a typical herbaceous dicot stem cross section, vascular bundles form a ring. Xylem is towards the inside of each bundle and phloem is towards the outside."],
+      "question":{"ask":"Where is the xylem in a typical herbaceous dicot stem vascular bundle?","hint":"Compare its position with the centre of the stem.","why":"Xylem lies towards the inside of the bundle.","options":[{"text":"Towards the centre of the stem","right":true},{"text":"Towards the outside of the bundle","why":"Phloem lies towards the outside of a typical bundle."},{"text":"Only in the epidermis","why":"The epidermis is the outer covering, not the vascular bundle."},{"text":"Only in the pith","why":"The vascular bundles are arranged around the pith."}]}
+    },
+    {
+      "title":"Roots and leaves",
+      "text":["In a typical herbaceous dicot root cross section, xylem forms a central star with phloem between its arms. In a leaf, xylem and phloem occur in vascular bundles in the veins."],
+      "question":{"ask":"Where is the phloem in the cross section of a typical herbaceous dicot root?","hint":"Think about the arms of the central xylem.","why":"Phloem lies between the arms of the central xylem.","options":[{"text":"Between the arms of the central xylem","right":true},{"text":"Only in the root hairs","why":"Root hairs are extensions of epidermal cells."},{"text":"Outside the root epidermis","why":"The vascular tissue is inside the root."},{"text":"Only in the cuticle","why":"A cuticle is an outer protective layer, not vascular tissue."}]}
+    },
+    {
+      "title":"Examine and draw",
+      "text":["Examine stained sections under a microscope and identify the tissues you can see. Stains help make different tissues distinguishable; colours depend on the stain used.","Draw the observed tissues using clear single lines and no shading. Add straight, ruled label lines and an appropriate scale or magnification."],
+      "question":{"ask":"What should a biological drawing show?","hint":"Think about the specimen being examined.","why":"Draw what you actually observe, with clear lines and labels.","options":[{"text":"The visible structures in the specimen","right":true},{"text":"Details added from memory that are not visible","why":"A drawing records the specimen observed."},{"text":"Only a coloured background","why":"A background alone does not record tissue boundaries."},{"text":"Shading instead of tissue outlines","why":"Clear outlines show the visible boundaries."}]}
+    }
+  ],
+  "reviewNotes":["Independent review needed for the tissue diagrams and wording, especially root and leaf arrangements. Confirm specimen identity before using owner photographs.","The retained original AQA practical copy includes animal-specific questions; do not present those as plant-specific practice. Add plant questions and figures when the draft is integrated."]
+}
