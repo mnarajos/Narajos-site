@@ -433,7 +433,7 @@ function words(){
 const STEPS=[["solution","Solution"],["homog","Homogenise"],["filter","Filter"],["spin","Spin"]];
 const B=(act,label,o={})=>`<button type="button" class="btn${o.go?" primary":""}${o.wide?" wide":""}" data-act="${act}"${o.v!=null?` data-v="${o.v}"`:""}${o.on!=null?` aria-pressed="${o.on}"`:""}${o.off?" disabled":""}${o.name?` aria-label="${o.name}"`:""}>${label}</button>`;
 function controls(){
- const again=`<div class="set">${B("again","↺ Start again")}</div>`;
+ const again=`<div class="set">${B("again","Start again")}</div>`;
  if(S.anim)return`<div class="row">${B("pause",S.anim.pause?"Play":"Pause")}${B("skip","Skip to the end")}</div>`;
  if(S.look){const c=tally(S.look.parts);if(!S.look.parts.length)return`<p>There are no organelles in this sample. Dissolved molecules are too small to see here.</p>${B("back","Back to the tube",{go:1,wide:1})}`;const low=S.sol.buf==="no";
   return`<table class="count"><thead><tr><th scope="col">Number in the sample</th><th scope="col">Intact</th><th scope="col">Damaged</th></tr></thead><tbody>${["N","C","M","L","R","E","Y","F"].filter(t=>c[t]).map(t=>`<tr><th scope="row">${KIND[t].many}</th>${"FEY".includes(t)?"<td colspan=2>"+c[t].ok+" in total</td>":`<td>${c[t].ok}</td><td>${c[t].bad}</td>`}</tr>`).join("")}</tbody></table><p><b>Enzyme activity in the organelles:</b> ${low?"low. Many of the enzymes are denatured.":"normal."}</p>${window.fracCheck&&fracCheck()?`<p>${B("checkit","Check this sample",{go:1,wide:1})}</p>`+B("back","Back to the tube",{wide:1}):B("back","Back to the tube",{go:1,wide:1})}`;}

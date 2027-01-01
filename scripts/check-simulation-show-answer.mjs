@@ -7,7 +7,7 @@ import { servePublic } from './browser-test-site.mjs';
 const site = await servePublic({ directory: 'public' });
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
 const GX = '/teaching/simulations/gene-expression-mutation/', GT = '/teaching/simulations/gene-technologies/';
-const RESTART = '↺ Start again', PCR = ['Heat to 95 °C', 'Reduce to 55 °C', 'Increase to 72 °C'], JOIN = ['Recognition site 1', 'Add ligase'], GROW = ['Add bacteria', 'Add the antibiotic'];
+const RESTART = 'Start again', PCR = ['Heat to 95 °C', 'Reduce to 55 °C', 'Increase to 72 °C'], JOIN = ['Recognition site 1', 'Add ligase'], GROW = ['Add bacteria', 'Add the antibiotic'];
 // What the shown answer tells the student to press, in task order. "Triplet" entries are bases on the DNA row.
 const PRESS = {
   mu: { core: { 1: ['Substitution', '=A', 'Triplet 3, base 3'], 2: ['Substitution', '=A', 'Triplet 7, base 2'], 4: ['Deletion', '#1', 'Triplet 7, base 1'], 6: ['Deletion', '#3', 'Triplet 7, base 1'], 8: ['Substitution', '=T', 'Triplet 16, base 2'] },
@@ -15,7 +15,7 @@ const PRESS = {
   ca: { core: { 1: [RESTART, 'tsg:more'], 4: [RESTART, 'onc:fewer'], 7: [RESTART, 'High oestrogen concentration'] }, more: { 1: [RESTART, 'tsg:fewer'], 5: [RESTART, 'High oestrogen concentration', 'Block the oestrogen receptor'] } },
   gt: { core: { 1: ['DNA fragment', 'Primers', 'DNA nucleotides', 'DNA polymerase', 'Start PCR'], 3: [PCR[0]], 5: [PCR[1]], 7: [PCR[2]] },
     more: { 1: [RESTART, 'DNA fragment', 'DNA nucleotides', 'DNA polymerase', 'Start PCR', ...PCR], 2: [RESTART, 'DNA fragment', 'Primers', 'DNA polymerase', 'Start PCR', ...PCR] } },
-  ge: { core: { 1: ['Negative electrode', 'Switch on the current'] }, more: { 1: ['↺ Reset the gel', 'Positive electrode', 'Switch on the current'] } },
+  ge: { core: { 1: ['Negative electrode', 'Switch on the current'] }, more: { 1: ['Reset the gel', 'Positive electrode', 'Switch on the current'] } },
   rc: { core: { 1: ['Reverse transcriptase'], 5: ['Recognition site 1'], 7: ['Add ligase'], 9: GROW },
     more: { 1: [RESTART, 'Reverse transcriptase', 'Recognition site 2', 'Add ligase'], 2: [RESTART, 'Restriction endonuclease', 'Promoter', ...JOIN, ...GROW], 3: [RESTART, 'Reverse transcriptase', ...JOIN, ...GROW] } },
   pq: { core: { 1: ['GGACACCTC', 'Add a label'], 3: ['Heat the DNA', 'Add the probe'], 5: ['Wash'] }, more: { 1: [RESTART, 'GGACACCTC', 'Add the probe'], 2: [RESTART, 'GGACTCCTC', 'Add a label', 'Heat the DNA', 'Add the probe', 'Wash'] } }

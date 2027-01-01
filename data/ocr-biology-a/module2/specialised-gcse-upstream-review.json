@@ -4,8 +4,8 @@
   "scope": "Exact reviewed upstream changes; copied source snapshots remain pinned and unchanged.",
   "files": {
     "public/gcse/index.html": {
-      "sha256": "8927569c3179ec0935be27bff792d4b110d6d417730fe26b1e04fa656bf8f214",
-      "reason": "Changes add chemistry questions and homepage sharing; the copied B1 specialised-cell and differentiation concepts are unchanged. Main to 31 December: further question, photo and feedback changes; the specialised-cell and differentiation concepts are byte-identical to the last review. Checked again at 63a1a80e: both concepts are byte-identical. Checked again at 8589f1e2: one line changes how graph axis names show on phones; the copied concepts are byte-identical."
+      "sha256": "ca645be09661ac958c2328cd3bffb470de8d2bac57c3131c8364a6f8c9f4d21c",
+      "reason": "Changes add chemistry questions and homepage sharing; the copied B1 specialised-cell and differentiation concepts are unchanged. Main to 31 December: further question, photo and feedback changes; the specialised-cell and differentiation concepts are byte-identical to the last review. Checked again at 63a1a80e: both concepts are byte-identical. Checked again at 8589f1e2: one line changes how graph axis names show on phones; the copied concepts are byte-identical. Checked on 1 January 2027: only button words changed (Try again; Delete saved work); the copied specialised-cell and differentiation concepts are unchanged."
     },
     "public/gcse/photo-questions.js": {
       "sha256": "647acf255b591a897b11a87754ad355c70be985fef016bdac6946c281590c33e",
