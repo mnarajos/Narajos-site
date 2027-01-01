@@ -235,7 +235,8 @@
       "definition": "The energy needed to start a reaction; enzymes lower the activation energy of the reactions they catalyse.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Enzyme sense. The chemistry entry describes activation energy in terms of collisions between particles.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -251,7 +252,8 @@
       "courses": [
         "ks3",
         "gcse",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -577,7 +579,8 @@
       "definition": "A molecule binds at one site on a protein and changes how another site works.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -648,7 +651,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -915,7 +919,8 @@
       "definition": "Three bases on tRNA that pair with a complementary mRNA codon.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -1127,7 +1132,8 @@
       "definition": "A molecule used for transferring small amounts of energy to cellular processes.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -1370,7 +1376,8 @@
       "definition": "A blue reagent that is heated with a sample to test for reducing sugars; a green to brick-red precipitate forms if they are present.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -1532,7 +1539,8 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "In food-chain questions, biomass at a trophic level may refer only to living organisms; follow how the question defines it. Biomass can be measured as the dry mass of tissue or the mass of carbon in a given area.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -1575,7 +1583,8 @@
       "definition": "The reagent that changes from blue to purple when protein is present.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://cdn.sanity.io/files/p28bar15/green/f2bbaa7a4762255f12bfed911dd37e7be957b89a.pdf",
@@ -2009,7 +2018,8 @@
       "definition": "A membrane protein that changes shape to move particular substances across a membrane.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -2067,7 +2077,8 @@
       "courses": [
         "gcse",
         "alevel-chemistry",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -2185,7 +2196,8 @@
       "courses": [
         "ks3",
         "gcse",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "DNA copying is called DNA replication.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -2201,7 +2213,8 @@
       "courses": [
         "ks3",
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -2276,7 +2289,8 @@
       "definition": "A carbohydrate made of long, straight chains of β-glucose. Bundles of these chains strengthen plant cell walls.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -2749,7 +2763,8 @@
       "definition": "A sequence of three bases on mRNA that specifies an amino acid or stop signal.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -2966,7 +2981,8 @@
       "definition": "A molecule that competes with the substrate for an enzyme's active site.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -2980,7 +2996,8 @@
       "definition": "The specific pairing of bases between two polynucleotide strands: adenine with thymine (uracil in RNA) and cytosine with guanine.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -3086,7 +3103,8 @@
         "ks3",
         "gcse",
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "Can exist across a membrane or anywhere in a material; a membrane is not part of the definition. Spatial change is more precise than a simple two-point difference.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -3145,7 +3163,8 @@
       "definition": "A reaction that joins molecules by forming a bond and releases a small molecule. In this course that small molecule is water.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -3865,7 +3884,8 @@
       "definition": "A change in a protein’s three-dimensional structure that disrupts its function, for example when heat or extreme pH disrupts bonds maintaining its shape. It can be reversible or irreversible.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Not printed in the specification, but used in AQA mark schemes.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -3924,7 +3944,8 @@
       "definition": "The pentose sugar in a DNA nucleotide.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -4119,7 +4140,8 @@
         "ks3",
         "gcse",
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "Random movement continues at equilibrium even when there is no net transport.",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -4168,7 +4190,8 @@
       "definition": "Two amino acids joined by a peptide bond, which forms in a condensation reaction.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -4210,7 +4233,8 @@
       "definition": "A sugar formed by the condensation of two monosaccharides.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -4414,7 +4438,8 @@
       "definition": "A strong covalent bond between sulfur atoms in two cysteine side chains that helps stabilise a protein's shape.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74011-W-MS-NOV20.PDF",
@@ -4457,7 +4482,8 @@
       "definition": "An enzyme that builds a new DNA strand by joining nucleotides in the order set by an existing strand.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -5284,7 +5310,8 @@
       "courses": [
         "gcse",
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -5304,7 +5331,8 @@
       "definition": "The structure formed when a substrate binds to the active site of an enzyme.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -5655,7 +5683,8 @@
       "definition": "A base sequence in a gene that codes for a sequence of amino acids.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Exons are represented in mature RNA after splicing. Some exon sequences are untranslated.",
       "source": "https://cdn.sanity.io/files/p28bar15/green/111ff6b5f53d4c963a7b6d29756773cb42de48cb.pdf",
@@ -5761,7 +5790,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "It is passive and does not require energy from ATP.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -5983,7 +6013,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -6294,7 +6325,8 @@
       "courses": [
         "ks3",
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -6607,7 +6639,8 @@
       "definition": "A highly branched storage polysaccharide made of α-glucose in animals, especially in liver and muscle.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -6621,7 +6654,8 @@
       "definition": "The bond formed by a condensation reaction between two monosaccharides.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -7270,7 +7304,8 @@
       "definition": "A reaction in which a molecule of water is used to break a chemical bond.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -7537,7 +7572,8 @@
       "definition": "A model of enzyme action in which the active site changes shape slightly as the substrate binds, so that it fits the substrate more closely.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -7825,7 +7861,8 @@
       "definition": "A non-coding base sequence within a gene. Introns separate the exons.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "It is copied into pre-mRNA, then removed by splicing.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -7842,7 +7879,8 @@
         "ks3",
         "gcse",
         "alevel-chemistry",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -7943,7 +7981,8 @@
       "definition": "Molecules with the same molecular formula but different structures, such as α-glucose and β-glucose.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -8115,7 +8154,8 @@
       "definition": "A disaccharide made of glucose and galactose.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -8143,7 +8183,8 @@
       "definition": "The energy needed to change a liquid into a gas without changing its temperature; water's is large, so evaporation cools a surface.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "The general entry for latent heat is GCSE.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -8579,7 +8620,8 @@
         "ks3",
         "gcse",
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -8637,7 +8679,8 @@
       "definition": "A disaccharide made of two α-glucose molecules.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -8949,7 +8992,8 @@
       "definition": "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
@@ -9113,7 +9157,8 @@
       "subject": "Chemistry",
       "courses": [
         "gcse",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -9291,7 +9336,8 @@
       "definition": "A single sugar unit, such as glucose.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -9499,7 +9545,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -9631,7 +9678,8 @@
         "ks3",
         "gcse",
         "alevel-chemistry",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -9815,7 +9863,8 @@
       "definition": "An inhibitor that binds away from an enzyme's active site and reduces activity.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -9959,7 +10008,8 @@
       "definition": "A molecule made of a pentose sugar, a nitrogen-containing base and a phosphate group; the building block of DNA and RNA.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -10244,7 +10294,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -10290,7 +10341,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -10673,7 +10725,8 @@
       "definition": "A bond that forms between two amino acids in a condensation reaction.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Peptide bonds are covalent.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
@@ -11023,7 +11076,8 @@
       "definition": "A covalent bond that forms between the phosphate group of one nucleotide and the pentose of another in a condensation reaction.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://cdn.sanity.io/files/p28bar15/green/715e63d87124b700414b56eac30cd85e343fe3f5.pdf",
@@ -11037,7 +11091,8 @@
       "definition": "A lipid with a phosphate-containing head that interacts with water and tails that mix poorly with water.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "The tails are fatty acid chains; phospholipids are important components of cell membranes.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -11051,7 +11106,8 @@
       "definition": "Two layers of phospholipids with water-facing heads and inward-facing tails.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -11065,7 +11121,8 @@
       "definition": "The addition of a phosphate group to a molecule, which often makes it more reactive.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -11284,7 +11341,8 @@
       "definition": "The separation of a plant cell membrane from its wall after water is lost.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -11445,7 +11503,8 @@
       "definition": "A chain of many amino acids joined by peptide bonds. One or more of these chains make up a protein.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
@@ -11459,7 +11518,8 @@
       "definition": "A large carbohydrate made of many monosaccharide units joined together.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -11517,7 +11577,8 @@
       "definition": "A process where a change causes responses that amplify the original change.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -11803,7 +11864,8 @@
       "definition": "The sequence of amino acids in a polypeptide joined together by peptide bonds.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://cdn.sanity.io/files/p28bar15/green/c25479b08798b134ac73f228398b9cde49d50555.pdf",
@@ -12185,7 +12247,8 @@
       "definition": "The arrangement of two or more polypeptide subunits in a protein.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -13297,7 +13360,8 @@
       "subject": "Chemistry",
       "courses": [
         "gcse",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -13359,7 +13423,8 @@
       "definition": "A nucleic acid made from nucleotides containing ribose, usually with a single polynucleotide strand.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "AQA A-level Biology uses RNA in gene expression and protein synthesis.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -13546,7 +13611,8 @@
       "definition": "Describes a fatty acid with no carbon–carbon double bonds in its hydrocarbon chain.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Different from saturated organic compounds and saturated solutions: here it describes a fatty acid.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -13690,7 +13756,8 @@
       "definition": "Local folding of a polypeptide, such as alpha helices and beta sheets, stabilised by hydrogen bonds.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -13774,7 +13841,8 @@
       "definition": "DNA copying in which each daughter DNA molecule contains one parental and one newly made strand.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -14088,7 +14156,8 @@
       "subject": "Chemistry",
       "courses": [
         "gcse",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/chemistry-subject-content",
@@ -14206,7 +14275,8 @@
         "ks3",
         "gcse",
         "alevel-physics",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "The substance does not change state.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/physics-subject-content",
@@ -14435,7 +14505,8 @@
       "definition": "A storage polysaccharide in plants, made of many α-glucose units.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -14780,7 +14851,8 @@
         "ks3",
         "gcse",
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -14822,7 +14894,8 @@
       "definition": "A disaccharide made of glucose and fructose.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -14880,7 +14953,8 @@
       "courses": [
         "ks3",
         "gcse",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "The outside surface of an object relative to the space the object takes up, usually expressed as a ratio like n:1 or simply a number n. It is calculated by taking the surface area and dividing it by its volume using the same length units. A larger surface area to volume ratio usually makes exchange easier.",
       "source": "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification/biology-subject-content",
@@ -15138,7 +15212,8 @@
       "definition": "The overall three-dimensional folding of a single polypeptide chain.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -15281,7 +15356,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
@@ -15317,7 +15393,8 @@
         "ks3",
         "gcse",
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://lfatq.org.uk/curriculum-copy/",
@@ -15359,7 +15436,8 @@
       "definition": "Making an RNA copy from the base sequence of a DNA strand.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -15464,7 +15542,8 @@
       "definition": "Using an mRNA sequence at ribosomes to assemble a polypeptide.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -15610,7 +15689,8 @@
       "definition": "A lipid formed by the condensation of one glycerol molecule and three fatty acid molecules.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -15653,7 +15733,8 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/subject-content/ecology",
@@ -15845,7 +15926,8 @@
       "definition": "Describes a fatty acid with one or more carbon–carbon double bonds in its hydrocarbon chain.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Different sense from the general chemistry entry: here it describes a fatty acid.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -15873,7 +15955,8 @@
       "definition": "The base in RNA that pairs with adenine in place of thymine.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content",
@@ -16121,7 +16204,8 @@
       "subject": "Biology",
       "courses": [
         "ks3",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
@@ -16254,7 +16338,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "Useful for a more general account of osmosis; AQA Trilogy chiefly uses dilute versus concentrated solutions.",
       "source": "https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/qualification-at-a-glance/",
@@ -16626,7 +16711,8 @@
       "definition": "Each base belongs to just one codon when a sequence is read in a given reading frame.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://cdn.sanity.io/files/p28bar15/green/c25479b08798b134ac73f228398b9cde49d50555.pdf",
@@ -16640,7 +16726,8 @@
       "definition": "More than one codon can specify the same amino acid.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://cdn.sanity.io/files/p28bar15/green/c25479b08798b134ac73f228398b9cde49d50555.pdf",
@@ -16756,7 +16843,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Past-Papers/AQA/Paper-1/MS/June%202018%20MS.pdf",
@@ -17056,7 +17144,8 @@
       "definition": "A molecule, often a protein on a cell surface, that is recognised by the immune system and can trigger a specific immune response.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -17084,7 +17173,8 @@
       "definition": "Two nuclear divisions that usually produce four genetically different haploid daughter cells from one diploid parent cell.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
@@ -17114,7 +17204,8 @@
       "definition": "A molecule made from a large number of monomers joined together.",
       "subject": "Chemistry",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
@@ -17142,7 +17233,8 @@
       "definition": "Keeping the internal environment within restricted limits, using physiological control systems.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments",
@@ -17214,7 +17306,8 @@
       "definition": "A small unit that can join to other units to form a larger molecule.",
       "subject": "Chemistry",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
@@ -17228,7 +17321,8 @@
       "definition": "A cell with its main store of DNA enclosed inside a nucleus.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -17321,7 +17415,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -17351,7 +17446,8 @@
       "definition": "The molecule that stores genetic information in the order of its bases.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
@@ -17379,7 +17475,8 @@
       "definition": "How close two points can be while still appearing as separate points in an image.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -17436,7 +17533,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -17451,7 +17549,8 @@
       "subject": "Biology",
       "courses": [
         "gcse",
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Chlorophyll absorbs light for photosynthesis.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -17467,7 +17566,8 @@
       "definition": "A cell without a membrane-enclosed nucleus.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Its DNA is found in the cytoplasm, not a nucleus.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -18537,7 +18637,8 @@
       "definition": "All the chemical reactions occurring in a cell or organism.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
@@ -18551,7 +18652,8 @@
       "definition": "A substance dissolved in a liquid.",
       "subject": "Chemistry",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
@@ -18565,7 +18667,8 @@
       "definition": "A substance that dissolves another substance. Water is the main solvent in cells.",
       "subject": "Chemistry",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
@@ -18579,7 +18682,8 @@
       "definition": "Division of a nucleus into two nuclei, each with the same set of chromosomes as the original nucleus.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Duplicated chromosomes are separated into two genetically identical sets.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -18649,7 +18753,8 @@
       "definition": "A way to separate a mixture by letting it travel with a liquid or gas over a material that stays still.",
       "subject": "Chemistry",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Different substances move at different rates through the stationary phase.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
@@ -18663,7 +18768,8 @@
       "definition": "The material that stays in place during chromatography. It interacts differently with each substance in the sample.",
       "subject": "Chemistry",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
@@ -18888,7 +18994,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -18905,7 +19012,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -18923,7 +19031,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -18940,7 +19049,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -18954,7 +19064,8 @@
       "definition": "Having no cells as part of its structure.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -18982,7 +19093,8 @@
       "definition": "The fraction of cells counted that are in mitosis.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -19161,7 +19273,8 @@
       "definition": "Attraction between particles of the same substance.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Hydrogen bonds make water molecules stick to one another.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
@@ -19191,7 +19304,8 @@
       "definition": "Removing introns from an RNA copy and joining the remaining sections together.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
@@ -19223,7 +19337,8 @@
       "definition": "Having one complete set of chromosomes.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
@@ -19237,7 +19352,8 @@
       "definition": "The members of each chromosome pair separate independently of the other pairs in meiosis.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
@@ -19767,7 +19883,8 @@
       "definition": "Able to give rise to all cell types needed for a whole organism, including supporting tissues such as the placenta in mammals.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
@@ -19781,7 +19898,8 @@
       "definition": "A specialised cell that has been changed so it can again give rise to many types of body cell.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
@@ -19975,7 +20093,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -20081,7 +20200,8 @@
       "definition": "An enzyme that separates the two strands of DNA so each strand can be copied.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
@@ -20095,7 +20215,8 @@
       "definition": "An enzyme that joins RNA nucleotides using a DNA strand as the template.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
@@ -20109,7 +20230,8 @@
       "definition": "An enzyme that joins ADP and inorganic phosphate to make ATP.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
@@ -20123,7 +20245,8 @@
       "definition": "An enzyme that breaks bonds in bacterial cell walls.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -20151,7 +20274,8 @@
       "definition": "A network of membranes without attached ribosomes. One of its jobs is making lipids.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -20364,7 +20488,8 @@
       "definition": "Able to give rise to all the main cell types of the body.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
@@ -20379,7 +20504,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -20396,7 +20522,8 @@
       "subject": "Biology",
       "courses": [
         "alevel-biology",
-        "aaq"
+        "aaq",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -20410,7 +20537,8 @@
       "definition": "Movement of one substance down its gradient that carries another substance against its gradient.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
@@ -20921,7 +21049,8 @@
       "definition": "A cell surrounds and takes in a particle, such as a bacterium, inside a membrane sac.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "Digestive enzymes can then break down the particle.",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -21870,7 +21999,10 @@
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
-      "aliases": [],
+      "aliases": [
+        "Saprophytic",
+        "saprophytic nutrition"
+      ],
       "links": []
     },
     {
@@ -22160,7 +22292,8 @@
       "definition": "A cell that takes in particles such as bacteria and can break them down.",
       "subject": "Biology",
       "courses": [
-        "alevel-biology"
+        "alevel-biology",
+        "ocr-biology-a-h420"
       ],
       "note": "",
       "source": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
@@ -25731,6 +25864,972 @@
       ],
       "note": "",
       "source": "https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1778",
+      "term": "active transport",
+      "sense": "OCR A-level Biology",
+      "definition": "Movement of substances against their concentration gradient, using carrier proteins and energy from the hydrolysis of ATP.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1779",
+      "term": "ester bond",
+      "sense": "OCR A-level Biology",
+      "definition": "A bond formed between an acid group and an alcohol group, releasing water.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "In lipids, an ester bond can join a fatty acid to glycerol.",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1780",
+      "term": "amylopectin",
+      "sense": "OCR A-level Biology",
+      "definition": "The part of starch made of branched chains of α-glucose.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1781",
+      "term": "amylose",
+      "sense": "OCR A-level Biology",
+      "definition": "The part of starch made mostly of long, unbranched chains of α-glucose.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1782",
+      "term": "antiparallel",
+      "sense": "OCR A-level Biology",
+      "definition": "Side by side and running in opposite directions.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1783",
+      "term": "centromere",
+      "sense": "OCR A-level Biology",
+      "definition": "The region of a chromosome where sister chromatids stay joined before they separate.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1784",
+      "term": "cytokinesis",
+      "sense": "OCR A-level Biology",
+      "definition": "Division of the cell’s contents to form separate daughter cells after nuclear division.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1785",
+      "term": "hydrophilic",
+      "sense": "OCR A-level Biology",
+      "definition": "Able to interact readily with water.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1786",
+      "term": "hydrophobic",
+      "sense": "OCR A-level Biology",
+      "definition": "Having little tendency to interact with or mix with water.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1787",
+      "term": "interphase",
+      "sense": "OCR A-level Biology",
+      "definition": "The part of the cell cycle before mitosis. The cell grows and copies its DNA during this time.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1788",
+      "term": "pentose",
+      "sense": "OCR A-level Biology",
+      "definition": "A sugar with five carbon atoms.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1789",
+      "term": "stage micrometer",
+      "sense": "OCR A-level Biology",
+      "definition": "A slide marked with a scale of known length, used to calibrate a microscope’s eyepiece scale.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1790",
+      "term": "chromatogram",
+      "sense": "OCR A-level Biology",
+      "definition": "The pattern of spots or bands produced when chromatography separates a mixture.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1791",
+      "term": "co-transporter",
+      "sense": "OCR A-level Biology",
+      "definition": "A membrane protein that links the movement of two substances across the membrane.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1792",
+      "term": "fatty acid",
+      "sense": "OCR A-level Biology",
+      "definition": "A molecule with a chain of carbon atoms and an acidic group at one end. It can form part of a fat or phospholipid.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1793",
+      "term": "hexose",
+      "sense": "OCR A-level Biology",
+      "definition": "A sugar with six carbon atoms.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1794",
+      "term": "inorganic phosphate",
+      "sense": "OCR A-level Biology",
+      "definition": "Phosphate present as a free ion. ATP hydrolysis can release it.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1795",
+      "term": "lipid",
+      "sense": "OCR A-level Biology",
+      "definition": "A member of a group of molecules, including fats and phospholipids, which have parts that mix poorly with water.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1796",
+      "term": "microfibril",
+      "sense": "OCR A-level Biology",
+      "definition": "A tiny bundle of parallel cellulose chains held together by many hydrogen bonds.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1797",
+      "term": "micrograph",
+      "sense": "OCR A-level Biology",
+      "definition": "A picture made using a microscope.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1798",
+      "term": "origin line",
+      "sense": "OCR A-level Biology",
+      "definition": "The line where samples are first placed for chromatography.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1799",
+      "term": "permeability",
+      "sense": "OCR A-level Biology",
+      "definition": "How easily a substance can pass through a barrier.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1800",
+      "term": "precipitate",
+      "sense": "OCR A-level Biology",
+      "definition": "A solid that forms in a solution during a reaction.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1801",
+      "term": "reagent",
+      "sense": "OCR A-level Biology",
+      "definition": "A substance added to make a chemical reaction happen or to test for another substance.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1802",
+      "term": "scale bar",
+      "sense": "OCR A-level Biology",
+      "definition": "A line on an image that shows how long that distance is in the real object.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1803",
+      "term": "sister chromatid",
+      "sense": "OCR A-level Biology",
+      "definition": "One of the two copies of a chromosome after it is copied. The copies are joined at a centromere until they separate.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1804",
+      "term": "β-pleated sheet",
+      "sense": "OCR A-level Biology",
+      "definition": "A folded arrangement of parts of a protein chain, held in place by hydrogen bonds.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1805",
+      "term": "diploid",
+      "sense": "OCR A-level Biology",
+      "definition": "Having two complete sets of chromosomes.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1806",
+      "term": "emulsion",
+      "sense": "OCR A-level Biology",
+      "definition": "A mixture containing tiny droplets of one liquid spread through another liquid.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1807",
+      "term": "exchange surface",
+      "sense": "OCR A-level Biology",
+      "definition": "A boundary across which substances move between an organism and its surroundings, or between different parts of the organism.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1808",
+      "term": "eyepiece graticule",
+      "sense": "OCR A-level Biology",
+      "definition": "A scale you can see through a microscope eyepiece. Its divisions need to be calibrated for the lens in use.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1809",
+      "term": "flagellum",
+      "sense": "OCR A-level Biology",
+      "definition": "A long structure extending from a cell’s surface that can move the cell.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1810",
+      "term": "meristem",
+      "sense": "OCR A-level Biology",
+      "definition": "Plant tissue containing cells that divide to allow growth.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1811",
+      "term": "multipotent",
+      "sense": "OCR A-level Biology",
+      "definition": "Able to produce several related types of specialised cell.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1812",
+      "term": "nucleolus",
+      "sense": "OCR A-level Biology",
+      "definition": "A region inside the nucleus where ribosomal RNA is made and ribosome parts start to come together.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1813",
+      "term": "partially permeable",
+      "sense": "OCR A-level Biology",
+      "definition": "A boundary that lets some substances pass through more easily than others.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "A cell membrane is partially permeable because it allows some substances, such as water, to pass through easily.",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1814",
+      "term": "r group (amino acid)",
+      "sense": "OCR A-level Biology",
+      "definition": "The part of an amino acid that varies between different amino acids.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1815",
+      "term": "stem cell",
+      "sense": "OCR A-level Biology",
+      "definition": "A cell that can make more cells like itself and produce cells that develop into specialised types.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1816",
+      "term": "vesicle",
+      "sense": "OCR A-level Biology",
+      "definition": "A small membrane-bound organelle that carries substances around the cell.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1817",
+      "term": "turgid",
+      "sense": "OCR A-level Biology",
+      "definition": "Firm because water inside a cell pushes out against its wall.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1818",
+      "term": "turgor pressure",
+      "sense": "OCR A-level Biology",
+      "definition": "Pressure exerted when the water-filled contents of a cell push against its wall.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1819",
+      "term": "artefact",
+      "sense": "OCR A-level Biology",
+      "definition": "A feature created by how a sample was prepared or observed, rather than by the original sample itself.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1820",
+      "term": "betalain",
+      "sense": "OCR A-level Biology",
+      "definition": "A pigment that gives some plants their red, violet or yellow colours.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1821",
+      "term": "binary fission",
+      "sense": "OCR A-level Biology",
+      "definition": "Division of one cell into two after its DNA is copied.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1822",
+      "term": "chitin",
+      "sense": "OCR A-level Biology",
+      "definition": "A tough carbohydrate that strengthens structures such as fungal cell walls and insect outer skeletons.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1823",
+      "term": "competitive inhibition",
+      "sense": "OCR A-level Biology",
+      "definition": "An inhibitor reduces enzyme activity by competing with the substrate for the same active site.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1824",
+      "term": "nitrogenous base",
+      "sense": "OCR A-level Biology",
+      "definition": "The part of a nucleotide that can pair with a matching base on another DNA or RNA strand.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1825",
+      "term": "non-competitive inhibition",
+      "sense": "OCR A-level Biology",
+      "definition": "An inhibitor reduces enzyme activity by binding away from the active site. In this model, adding more substrate cannot overcome the effect.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1826",
+      "term": "non-reducing sugar",
+      "sense": "OCR A-level Biology",
+      "definition": "A sugar that gives a negative Benedict’s test under the usual test conditions.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1827",
+      "term": "spindle fibre",
+      "sense": "OCR A-level Biology",
+      "definition": "Part of the temporary network of protein tubes that helps move chromosomes during cell division.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1828",
+      "term": "template strand",
+      "sense": "OCR A-level Biology",
+      "definition": "An existing DNA or RNA strand whose base order determines the order of bases in a new complementary strand.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1829",
+      "term": "tonoplast",
+      "sense": "OCR A-level Biology",
+      "definition": "The membrane that surrounds a plant cell’s vacuole.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1830",
+      "term": "triplet (DNA)",
+      "sense": "OCR A-level Biology",
+      "definition": "Three DNA bases that specify an amino acid or a signal via the genetic code.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1831",
+      "term": "unipotent",
+      "sense": "OCR A-level Biology",
+      "definition": "Able to produce one type of specialised cell.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1832",
+      "term": "reducing sugar",
+      "sense": "OCR A-level Biology",
+      "definition": "A sugar that gives electrons to another substance in a reaction.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1833",
+      "term": "ribosome",
+      "sense": "OCR A-level Biology",
+      "definition": "A small structure that uses the instructions in messenger RNA to join amino acids into a polypeptide.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1834",
+      "term": "crossing over",
+      "sense": "OCR A-level Biology",
+      "definition": "Exchange of corresponding sections of DNA between non-sister chromatids of homologous chromosomes during meiosis.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/643553-mark-scheme-biological-diversity.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1835",
+      "term": "covalent bond",
+      "sense": "OCR A-level Biology",
+      "definition": "A strong bond formed when atoms share one or more pairs of electrons.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1836",
+      "term": "phagosome",
+      "sense": "OCR A-level Biology",
+      "definition": "A membrane sac that forms around a particle after a cell takes it in.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1837",
+      "term": "opsonin",
+      "sense": "OCR A-level Biology",
+      "definition": "A molecule that coats a pathogen and helps a phagocyte recognise and engulf it.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1838",
+      "term": "cytokine",
+      "sense": "OCR A-level Biology",
+      "definition": "A signalling molecule released by a cell; some cytokines attract or activate phagocytes.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1839",
+      "term": "set point",
+      "sense": "OCR A-level Biology",
+      "definition": "A value a control system tends to return a measurement towards.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1840",
+      "term": "calorimetry",
+      "sense": "OCR A-level Biology",
+      "definition": "Measuring energy transferred as heat.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1841",
+      "term": "photoautotroph",
+      "sense": "OCR A-level Biology",
+      "definition": "An organism that uses light energy to make organic molecules from carbon dioxide.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1842",
+      "term": "intercostal muscle",
+      "sense": "OCR A-level Biology",
+      "definition": "A muscle between two ribs that helps move the ribcage during breathing.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1843",
+      "term": "vital capacity",
+      "sense": "OCR A-level Biology",
+      "definition": "The maximum volume of air breathed out after a maximal inspiration.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1844",
+      "term": "spirometer",
+      "sense": "OCR A-level Biology",
+      "definition": "An instrument that records changes in the volume of air breathed in or out.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1845",
+      "term": "breathing rate",
+      "sense": "OCR A-level Biology",
+      "definition": "The number of breaths taken per minute.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "aliases": [],
+      "links": []
+    },
+    {
+      "id": "SCI-1846",
+      "term": "ventilation rate",
+      "sense": "OCR A-level Biology",
+      "definition": "The volume of air breathed per minute.",
+      "subject": "Biology",
+      "courses": [
+        "ocr-biology-a-h420"
+      ],
+      "note": "Tidal volume × breathing rate. Also called pulmonary ventilation rate.",
+      "source": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
       "aliases": [],
       "links": []
     }

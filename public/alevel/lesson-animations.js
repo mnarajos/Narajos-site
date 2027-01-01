@@ -13,7 +13,14 @@
   "a2/active/key": ["membrane-cotransport-ileum"],
   // "step2": above the still figure in the lesson step "How the carrier works" (steps count from 0).
   "a2/active/step2": ["membrane-active-transport"],
-  "a3/absorption/0": ["membrane-cotransport-ileum"],
+  // Above "Sodium–glucose co-transport" and "Micelles deliver lipid products": co-transport, then micelles.
+  "a3/absorption/0": ["membrane-cotransport-ileum", "micelle-lipid-absorption"],
+  // Above "Lipid absorption into a lacteal".
+  "a3/absorption/1": ["lipid-absorption-lacteal"],
+  // Above "Lipid and protein digestion".
+  "a3/digestion/1": ["lipid-digestion-micelle-formation"],
+  // Above "Phospholipids in water".
+  "a1/lipids/1": ["lipid-structures-in-water"],
   // In "Review key knowledge" (collapsed) above "Net water movement across a membrane".
   // The visible Learn steps carry the U-tube animation (exam-skills.js, osmosis-theory-pilot.js).
   "a2/osmosis/1": ["osmosis-red-blood-cells-ks5", "osmosis-plant-cells-ks5"],
@@ -21,10 +28,10 @@
   "a2/osmchain/1": ["osmosis-plant-cells-ks5"],
   // After the numbered explanation, above "Maintaining the resting potential": the overview first, then the pump in detail.
   "a6/resting/1": ["axon-resting-potential", "membrane-sodium-potassium-pump"],
-  // Above "An action potential over time".
-  "a6/actionpot/0": ["axon-voltage-gated-channels"],
-  // Above "Conduction along a myelinated axon": the non-myelinated axon first, for comparison.
-  "a6/speed/0": ["axon-action-potential-propagation"],
+  // Above "An action potential over time": one place on the membrane, then positive feedback and the action potential moving along.
+  "a6/actionpot/0": ["axon-voltage-gated-channels", "axon-action-potential-propagation"],
+  // After the numbered explanation, above "Conduction along a myelinated axon": both axons side by side, then why.
+  "a6/speed/0": ["axon-conduction-side-by-side", "axon-myelin-insulation"],
   // Above "Calcium triggers transmitter release" (the synapse lesson has named note groups; see index.html).
   "a6/synapse/0": ["synapse-calcium-channels"],
   // Above "Induced fit at the active site".

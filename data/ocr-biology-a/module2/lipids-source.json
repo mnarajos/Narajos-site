@@ -1,0 +1,927 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.2(h–j)",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "lipids",
+    "title": "Triglycerides and phospholipids",
+    "spec": "3.1.3",
+    "needs": [
+      "monopoly"
+    ],
+    "key": [
+      "A triglyceride contains one <b>glycerol</b> molecule linked to three <b>fatty acids</b>. Each linkage is an <b>ester bond</b>, formed when glycerol and a fatty acid undergo condensation.",
+      "The R-group of a fatty acid may be <b>saturated</b> (no C=C double bonds) or <b>unsaturated</b> (one or more C=C double bonds).",
+      "In a typical <b>phospholipid</b>, a phosphate-containing group occupies one of the positions that holds a fatty acid in a triglyceride.",
+      "Triglycerides have many C–H bonds; their overall oxidation transfers energy for ATP synthesis. They are insoluble. Phospholipids have a hydrophilic phosphate head and hydrophobic fatty acid tails, so they form a bilayer in membranes."
+    ],
+    "gate": "Phospholipid structure explains the cell-surface membrane in topic 2 and transport across it.",
+    "st": 1,
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: lipids (fats and oils) are made from fatty acids and which other molecule?",
+      "opts": [
+        "Glycerol",
+        "Glucose",
+        "Amino acids",
+        "Starch"
+      ],
+      "a": 0,
+      "why": "A triglyceride is made from glycerol and three fatty acids. Fats and oils contain triglycerides.",
+      "hintPrompt": "Picture a fat molecule: set aside its long fatty acid chains and recall the small backbone they attach to.",
+      "nomnem": true
+    },
+    {
+      "t": "tap",
+      "tier": "F",
+      "mode": "label",
+      "fig": "triglyc",
+      "q": "Label this triglyceride.",
+      "pts": [
+        [
+          42,
+          210
+        ],
+        [
+          188,
+          208
+        ],
+        [
+          300,
+          14
+        ]
+      ],
+      "labels": [
+        "glycerol",
+        "ester bond",
+        "fatty acid"
+      ],
+      "why": "Glycerol is the three-carbon backbone. Each fatty acid is joined to glycerol by an ester bond, formed in a condensation reaction.",
+      "extra": [
+        "peptide bond"
+      ],
+      "hintPrompt": "Trace each pointer to its endpoint. Compare the lengths, connections and atom symbols of the parts before choosing a label.",
+      "nomnem": true
+    },
+    {
+      "t": "tap",
+      "tier": "F",
+      "mode": "spot",
+      "fig": "triglycS",
+      "q": "Tap the unsaturated fatty acid.",
+      "pts": [
+        [
+          300,
+          50
+        ],
+        [
+          300,
+          110
+        ],
+        [
+          300,
+          170
+        ]
+      ],
+      "names": [
+        "Top fatty acid chain",
+        "Middle fatty acid chain",
+        "Bottom fatty acid chain"
+      ],
+      "a": 1,
+      "why": "The middle chain has a C=C double bond, so it is unsaturated. The other two have only single bonds, so they are saturated.",
+      "tip": "Tap one of the circles on the diagram.",
+      "need": "Tap a circle on the diagram first.",
+      "hint": "Look for a double line between two carbons in a chain.",
+      "hintPrompt": "Compare the bonds drawn along each chain, rather than its position on the page.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fixed": true,
+      "q": "How many ester bonds are there in one triglyceride molecule?",
+      "opts": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "a": 2,
+      "fb": [
+        "Each of the three fatty acids forms its own ester bond.",
+        "Count the fatty acids: there are three.",
+        null,
+        "There are three fatty acids, so three ester bonds."
+      ],
+      "why": "One glycerol + three fatty acids → three ester bonds and three water molecules.",
+      "hintPrompt": "Sketch glycerol with each fatty acid attached separately. Count the links between glycerol and the fatty acids, rather than the bonds within a chain.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What is a phospholipid?",
+      "opts": [
+        "A triglyceride in which one fatty acid is substituted by a phosphate-containing group",
+        "A triglyceride in which the glycerol molecule is replaced by three phosphate-containing groups",
+        "A fatty acid joined to a phosphate group by a peptide bond",
+        "A polymer of glycerol molecules joined by phosphate groups"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Glycerol is still present; only one fatty acid is replaced.",
+        "Peptide bonds join amino acids.",
+        "Phospholipids are not polymers."
+      ],
+      "why": "Spec wording: in phospholipids, one of the fatty acids of a triglyceride is substituted by a phosphate-containing group.",
+      "hintPrompt": "Compare the parts attached to glycerol in the two lipid types. Check which part changes and which parts remain.",
+      "nomnem": true
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each feature: triglyceride or phospholipid?",
+      "cats": [
+        "Triglyceride",
+        "Phospholipid"
+      ],
+      "items": [
+        [
+          "Three fatty acids joined to glycerol",
+          0
+        ],
+        [
+          "A hydrophilic phosphate head",
+          1
+        ],
+        [
+          "Forms a bilayer in membranes",
+          1
+        ],
+        [
+          "Main role is energy storage",
+          0
+        ],
+        [
+          "One end is attracted to water, the other repels it",
+          1
+        ],
+        [
+          "An energy store with three fatty acid chains rich in C–H bonds",
+          0
+        ]
+      ],
+      "why": "Triglycerides are energy stores. Overall oxidation of their fatty acids transfers energy; breaking a C–H bond alone requires energy. Phospholipids form membranes because their heads are hydrophilic and tails hydrophobic.",
+      "hintPrompt": "For each feature, connect molecular structure to interaction with water or to an energy-storage role.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Why are triglycerides a good energy store?",
+      "opts": [
+        "Their C–H-rich fatty acids transfer energy when oxidised",
+        "They are polymers that are quickly hydrolysed",
+        "They are soluble, so they move easily to where they are needed",
+        "They contain phosphate groups that release energy"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Triglycerides are not polymers.",
+        "They are insoluble, which is why they do not affect water potential.",
+        "Triglycerides contain no phosphate."
+      ],
+      "why": "Fatty acid chains have a high ratio of C–H bonds to carbon atoms. Overall oxidation transfers energy; breaking a C–H bond alone requires energy. Triglycerides are insoluble, so they do not affect water potential.",
+      "hintPrompt": "Relate the composition of fatty acid chains to the reactions of respiration. Explain an overall chemical change rather than assuming that breaking a bond alone releases energy.",
+      "nomnem": true
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about triglycerides.",
+      "text": "A triglyceride is formed by the {condensation} of one molecule of glycerol and three molecules of {fatty} acid. Each reaction forms a/an {ester} bond. A fatty acid with one or more C=C double bonds is {unsaturated}.",
+      "extra": [
+        "hydrolysis",
+        "saturated",
+        "peptide"
+      ],
+      "why": "Spec wording: condensation of glycerol and three fatty acids; ester bonds; saturated or unsaturated R-groups.",
+      "hintPrompt": "Separate the reaction name, the building molecule, the linkage and the type of fatty acid. Use each gap's role in the sentence to choose the term.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "A question asks: “Explain why phospholipids form a bilayer in water.” (2 marks) Which answer would score more marks?",
+      "cards": [
+        "The phosphate heads are hydrophilic, so they face the water. The fatty acid tails are hydrophobic, so they point inwards, away from water.",
+        "Each phospholipid has a head that is attracted to water and tails that are repelled by water, so the tails turn inwards and the heads face out."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 2,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "Both have heads attracted to water and tails repelled",
+        "Neither mentions glycerol, so both lose a mark",
+        "Neither uses the word ‘bilayer’, so both lose a mark",
+        "Both are the same length, so they score the same"
+      ],
+      "a2": 0,
+      "why": "Hydrophilic = attracted to water; hydrophobic = repelled by water. Different words, same two marks.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Which molecule is the odd one out?",
+      "opts": [
+        "fatty acid",
+        "glucose",
+        "amino acid",
+        "nucleotide"
+      ],
+      "a": 0,
+      "q2": "Why is it the odd one out?",
+      "opts2": [
+        "It is the only one that is not a monomer of a biological polymer",
+        "It is the only one that contains carbon atoms",
+        "It is the only one that can take part in condensation reactions in cells",
+        "It is the only one found inside living cells"
+      ],
+      "a2": 0,
+      "why": "Glucose, amino acids and nucleotides are monomers of polysaccharides, polypeptides and polynucleotides. Fatty acids join glycerol, but triglycerides are not polymers.",
+      "hintPrompt": "Ask which of these small molecules can form a long chain of repeating units. Compare what each joins to in a larger biological molecule.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Unsaturated fatty acid tails are kinked. What effect do more unsaturated tails have on a membrane?",
+      "opts": [
+        "The tails cannot pack closely, so the membrane is more fluid",
+        "The tails pack more closely, so the membrane is less fluid",
+        "The heads become hydrophobic, so the bilayer breaks up",
+        "The membrane becomes freely permeable to proteins"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Kinks stop the tails packing closely.",
+        "The phosphate heads stay hydrophilic.",
+        "Proteins still cannot cross the bilayer freely."
+      ],
+      "why": "Kinks at C=C double bonds push the tails apart, so the membrane is more fluid. This links to topic 2.",
+      "hintPrompt": "Picture bent and straight tails side by side. Compare how closely they can pack and how easily neighbouring molecules could move past one another.",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "F",
+      "q": "Describe how a triglyceride is formed.",
+      "marks": [
+        "One glycerol and three fatty acids",
+        "join by condensation reactions",
+        "forming three ester bonds",
+        "and releasing three water molecules"
+      ],
+      "hintPrompt": "Plan the reactants, how they join, the links formed and what happens to water. Connect those points in a description of the reaction.",
+      "nomnem": true,
+      "noAnswerHints": true
+    },
+    {
+      "t": "pairs",
+      "tier": "F",
+      "q": "Match each term to its meaning.",
+      "pairs": [
+        [
+          "Hydrophobic",
+          "Repels water"
+        ],
+        [
+          "Hydrophilic",
+          "Attracted to water"
+        ],
+        [
+          "Saturated",
+          "No carbon–carbon double bonds in the hydrocarbon chain"
+        ],
+        [
+          "Unsaturated",
+          "At least one carbon–carbon double bond in the hydrocarbon chain"
+        ],
+        [
+          "Ester bond",
+          "Forms between glycerol and a fatty acid"
+        ]
+      ],
+      "decoys": [
+        "Forms between two fatty acids"
+      ],
+      "why": "Phospholipid heads are hydrophilic and tails are hydrophobic. An ester bond forms by condensation between glycerol and a fatty acid.",
+      "hintPrompt": "Group the terms by what they describe: interaction with water, bonding in a hydrocarbon chain, or a linkage between molecules.",
+      "nomnem": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about triglycerides. Tap the word that is wrong.",
+      "text": "Triglycerides are good energy stores. Their fatty acid chains typically have a low ratio of C–H bonds to carbon atoms compared with glucose.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "low"
+        ]
+      ],
+      "why": "Fatty acid chains have a high ratio of C–H bonds to carbon atoms. Their overall oxidation transfers energy; breaking a C–H bond alone requires energy.",
+      "hintPrompt": "Check the comparison between fatty acid chains and glucose. Relate their composition to their role as respiratory fuels.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Some bacteria live in hot springs at 80 °C. Their membranes contain more saturated fatty acids than those of other bacteria. Suggest why.",
+      "opts": [
+        "Straight saturated tails pack closely, keeping the membrane less fluid when hot",
+        "Saturated tails store more energy, so the bacteria can respire faster when hot",
+        "Saturated tails are hydrophilic, so they bind water and cool the membrane down",
+        "Saturated tails form more ester bonds, so the membrane is held together"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The question is about membrane structure, not energy storage.",
+        "Fatty acid tails are hydrophobic, whether saturated or not.",
+        "Each fatty acid forms one ester bond, whether it is saturated or unsaturated."
+      ],
+      "why": "Saturated tails have no kinks, so they pack tightly. This stops the membrane becoming too fluid at high temperature.",
+      "hintPrompt": "First consider what heating does to molecular movement. Then compare how straight and kinked tails pack, and how that could affect membrane behaviour in the heat.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Which two groups react to form an ester bond in a triglyceride?",
+      "opts": [
+        "An OH group of glycerol and the COOH group of a fatty acid",
+        "The COOH group of glycerol and an OH group of a fatty acid",
+        "An OH group of glycerol and the R-group of a fatty acid",
+        "The OH groups on two neighbouring glycerol molecules, joined together"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Glycerol has OH groups; the COOH group belongs to the fatty acid.",
+        "The R-group is the hydrocarbon chain; it does not react.",
+        "Glycerol molecules are not joined to each other in a triglyceride."
+      ],
+      "why": "Condensation between an OH group of glycerol and the COOH group of a fatty acid forms an ester bond and releases water.",
+      "hintPrompt": "Start with the structures of glycerol and a fatty acid. Which groups at their joining ends could lose the atoms of a water molecule?",
+      "nomnem": true
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each statement: does it describe a saturated or an unsaturated fatty acid?",
+      "cats": [
+        "Saturated",
+        "Unsaturated"
+      ],
+      "items": [
+        [
+          "Has no C=C double bonds in its hydrocarbon tail",
+          0
+        ],
+        [
+          "Has at least one C=C double bond in its hydrocarbon tail",
+          1
+        ],
+        [
+          "The hydrocarbon tail is straight",
+          0
+        ],
+        [
+          "The hydrocarbon tail is kinked where the double bond is",
+          1
+        ],
+        [
+          "The tail carbons are bonded to as many hydrogen atoms as possible",
+          0
+        ],
+        [
+          "Packs less closely together, so membranes containing it are more fluid",
+          1
+        ]
+      ],
+      "why": "A saturated fatty acid has no double bonds, so its tail is straight and the molecules pack closely. A double bond in an unsaturated fatty acid kinks the tail, so the molecules pack less closely.",
+      "hintPrompt": "Separate statements about chemical bonds, chain shape and packing. Use the bond structure to reason about the shape and its effect on neighbouring molecules.",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Explain why phospholipids form a bilayer in a cell-surface membrane.",
+      "marks": [
+        "The phosphate heads are hydrophilic, so they face the water on each side of the membrane",
+        "The fatty acid tails are hydrophobic, so they face each other, away from water"
+      ],
+      "why": "Check you have hydrophilic and hydrophobic the right way round."
+    }
+  ],
+  "photoQuestions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fig": "photo:food-tests-four-positive-results",
+      "q": "The photograph shows four food tests. For the tube on the right, a student dissolved a food sample in ethanol, added water and shook the tube. The mixture turned cloudy white.\nWhat does the cloudy white mixture contain?",
+      "opts": [
+        "Tiny droplets of lipid spread through the water",
+        "Small crystals of glucose that did not dissolve",
+        "A precipitate of protein that has been denatured",
+        "Bubbles of a gas made when ethanol reacts with water"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Benedict’s test detects reducing sugars, such as glucose. Glucose is soluble in water.",
+        "The biuret test detects protein. A purple colour shows that protein is present.",
+        "Ethanol mixes with water. No gas is made."
+      ],
+      "hint": "Which type of molecule dissolves in ethanol but does not dissolve in water?",
+      "why": "This is the emulsion test for lipids. Lipids dissolve in ethanol but not in water. When water is added, the lipid forms an emulsion of tiny droplets, which looks cloudy white."
+    }
+  ],
+  "photos": {
+    "food-tests-four-positive-results": {
+      "src": "/assets/contributed-photos/food-tests-four-positive-results.webp",
+      "w": 960,
+      "h": 720,
+      "alt": "Four test tubes in a wooden rack against a dark background. From left to right the liquids are blue-black, yellow-brown, purple and cloudy white.",
+      "credit": [
+        [
+          "Mr R Meade, with permission"
+        ]
+      ]
+    }
+  },
+  "challenge": {
+    "teaching": "<p>A triglyceride is one glycerol joined to three fatty acids by ester bonds, formed by condensation. A saturated fatty acid has no C=C double bonds; an unsaturated one has at least one. In a phospholipid, a phosphate-containing group replaces one fatty acid. Its hydrophilic phosphate head and hydrophobic fatty acid tails make phospholipids form a bilayer. Triglycerides have many C–H bonds, store energy and are insoluble.</p>",
+    "tasks": {
+      "li-ester": {
+        "route": "challenge",
+        "title": "Name the bond",
+        "intro": "<figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:17rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 240 232\" role=\"img\" aria-labelledby=\"li-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"li-fig-t\">Structure of a triglyceride. A glycerol backbone of three carbons runs down the left. Each carbon is joined through an oxygen atom to a carbon with a double-bonded oxygen, which carries a fatty acid chain R. X labels the bond between the middle oxygen and the carbon of the fatty acid.</title><path d=\"M58 60H74M90 60H104M120 60H136M152 60H168\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"82\" y=\"65\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">C</text><text x=\"112\" y=\"65\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">O</text><text x=\"144\" y=\"65\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">C</text><text x=\"178\" y=\"65\" font-size=\"14\" text-anchor=\"start\" fill=\"#000\">R</text><path d=\"M141 50V30M147 50V30\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"144\" y=\"26\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">O</text><path d=\"M58 60H74\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"50\" y=\"65\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">H</text><path d=\"M58 120H74M90 120H104M120 120H136M152 120H168\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"82\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">C</text><text x=\"112\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">O</text><text x=\"144\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">C</text><text x=\"178\" y=\"125\" font-size=\"14\" text-anchor=\"start\" fill=\"#000\">R</text><path d=\"M141 110V90M147 110V90\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"144\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">O</text><path d=\"M58 120H74\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"50\" y=\"125\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">H</text><path d=\"M58 180H74M90 180H104M120 180H136M152 180H168\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"82\" y=\"185\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">C</text><text x=\"112\" y=\"185\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">O</text><text x=\"144\" y=\"185\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">C</text><text x=\"178\" y=\"185\" font-size=\"14\" text-anchor=\"start\" fill=\"#000\">R</text><path d=\"M141 170V150M147 170V150\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"144\" y=\"146\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">O</text><path d=\"M58 180H74\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"50\" y=\"185\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">H</text><path d=\"M82 68V112M82 128V172M82 188V206M82 52V34\" stroke=\"#555\" stroke-width=\"2\"/><text x=\"82\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">H</text><text x=\"82\" y=\"222\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">H</text><path d=\"M127 124L112 141\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"108\" y=\"155\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">X</text></svg></div><figcaption>R is the hydrocarbon chain of each fatty acid.</figcaption></figure><p>Olive oil is mostly triglycerides. The diagram shows a triglyceride.</p>",
+        "prompt": "What type of bond joins each fatty acid to glycerol, as at X?",
+        "kind": "choice",
+        "choices": [
+          [
+            "ester",
+            "Ester bond"
+          ],
+          [
+            "glyc",
+            "Glycosidic bond"
+          ],
+          [
+            "pep",
+            "Peptide bond"
+          ],
+          [
+            "hyd",
+            "Hydrogen bond"
+          ]
+        ],
+        "answer": "ester",
+        "hints": [
+          "It forms between an acid and an alcohol (glycerol)."
+        ],
+        "correct": "An ester bond forms by condensation between glycerol and each fatty acid.",
+        "retry": "Glycosidic bonds join sugars.",
+        "model": "Ester bond.",
+        "next": "li-water"
+      },
+      "li-water": {
+        "route": "challenge",
+        "title": "Water released",
+        "intro": "<p>One triglyceride molecule is made from glycerol and three fatty acids.</p>",
+        "prompt": "How many water molecules are released?",
+        "kind": "number",
+        "answer": 3,
+        "tolerance": 0,
+        "unitLabel": "molecules",
+        "hints": [
+          "One per ester bond."
+        ],
+        "correct": "Three ester bonds form, each by condensation, so three water molecules are released.",
+        "retry": "Count the ester bonds.",
+        "model": "3.",
+        "next": "li-unsat"
+      },
+      "li-unsat": {
+        "route": "challenge",
+        "title": "Saturated or unsaturated?",
+        "intro": "<p>Oleic acid, the main fatty acid in olive oil, has one C=C double bond in its R-group. Stearic acid, found in beef fat, has none.</p>",
+        "prompt": "Which statement is correct?",
+        "kind": "choice",
+        "choices": [
+          [
+            "ole",
+            "Oleic acid is unsaturated; stearic acid is saturated"
+          ],
+          [
+            "ste",
+            "Stearic acid is unsaturated; oleic acid is saturated"
+          ],
+          [
+            "both",
+            "Both are saturated"
+          ],
+          [
+            "neither",
+            "Both are unsaturated"
+          ]
+        ],
+        "answer": "ole",
+        "hints": [
+          "Unsaturated means at least one C=C double bond."
+        ],
+        "correct": "A C=C double bond makes oleic acid unsaturated; stearic acid has none, so it is saturated.",
+        "retry": "Saturated fatty acids have only single C–C bonds.",
+        "model": "Oleic unsaturated; stearic saturated.",
+        "next": "li-membrane"
+      },
+      "li-membrane": {
+        "route": "challenge",
+        "title": "Phospholipids in water",
+        "intro": "<p>Phospholipids are added to water and shaken. They form tiny hollow spheres with a double layer of phospholipids.</p>",
+        "prompt": "Explain why phospholipids form a bilayer in water. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Which part of the molecule is attracted to water?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>The phosphate head is hydrophilic / attracted to water.</li><li>The fatty acid tails are hydrophobic / repelled by water.</li><li>So the heads face the water on both sides and the tails point inwards, away from water.</li></ul>",
+        "model": "Each phospholipid has a hydrophilic phosphate head and two hydrophobic fatty acid tails. In water, the heads face the water on each side while the tails point inwards, away from the water, forming a bilayer.",
+        "next": "li-energy"
+      },
+      "li-energy": {
+        "route": "challenge",
+        "title": "Energy store",
+        "intro": "<p>Oxidising 1 g of triglyceride releases about 39 kJ; oxidising 1 g of carbohydrate releases about 17 kJ. A migrating bird stores 30 g of triglyceride.</p>",
+        "prompt": "How many more grams of carbohydrate would be needed to store the same energy? Give your answer to the nearest gram.",
+        "kind": "number",
+        "answer": 39,
+        "tolerance": 0.5,
+        "unitLabel": "g",
+        "hints": [
+          "Energy = 30 × 39. Mass of carbohydrate = energy ÷ 17. Then subtract 30."
+        ],
+        "correct": "30 × 39 = 1,170 kJ; ⟦1,170|17⟧ = 68.8 g of carbohydrate; 68.8 − 30 = 38.8, so about 39 g more.",
+        "retry": "Find the energy first, then the mass of carbohydrate, then the difference.",
+        "model": "About 39 g more.",
+        "next": "li-why"
+      },
+      "li-why": {
+        "route": "challenge",
+        "title": "Why store lipid?",
+        "intro": "<p>Triglycerides contain many C–H bonds and are insoluble in water.</p>",
+        "prompt": "Explain why triglycerides are a good energy store for a migrating bird. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "Use both properties in the stem."
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Many C–H bonds, so oxidation releases a lot of energy per gram / less mass to carry.</li><li>Insoluble, so they do not affect water potential / osmosis in cells.</li></ul>",
+        "model": "Triglycerides have many C–H bonds, so oxidising them releases more energy per gram than carbohydrate, meaning less mass to carry. They are insoluble, so they do not affect the water potential of cells.",
+        "next": "li-evaluate"
+      },
+      "li-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the advert",
+        "intro": "<p>A spread is advertised as healthier because it is “high in unsaturated fats”.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Fatty acids in two spreads\"><table><caption>Fatty acids / g per 100 g</caption><thead><tr><th scope=\"col\">Spread</th><th scope=\"col\">Saturated</th><th scope=\"col\">Unsaturated</th></tr></thead><tbody><tr><th scope=\"row\">Butter</th><td>52</td><td>28</td></tr><tr><th scope=\"row\">Olive spread</th><td>14</td><td>45</td></tr></tbody></table></div>",
+        "prompt": "A student says: “The table proves the olive spread is healthier.” Evaluate this claim. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "What does the table show, and what does it not show?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Olive spread has less saturated (14 vs 52 g) and more unsaturated fat (45 vs 28 g).</li><li>The table shows composition only; it does not measure health effects.</li><li>Other factors (total energy, amount eaten, other nutrients) are not shown; “proves” is too strong.</li></ul><p>Any three.</p>",
+        "model": "The olive spread has much less saturated fat (14 compared with 52 g per 100 g) and more unsaturated fat. But the table only shows composition, not any health outcome, and does not show total energy or how much is eaten. It does not prove the spread is healthier.",
+        "next": null
+      }
+    },
+    "ids": [
+      "li-ester",
+      "li-water",
+      "li-unsat",
+      "li-membrane",
+      "li-energy",
+      "li-why",
+      "li-evaluate"
+    ],
+    "previousTask": {
+      "li-water": "li-ester",
+      "li-unsat": "li-water",
+      "li-membrane": "li-unsat",
+      "li-energy": "li-membrane",
+      "li-why": "li-energy",
+      "li-evaluate": "li-why"
+    }
+  },
+  "examNotes": [],
+  "examTraps": [
+    {
+      "exam": "Compare and contrast the structure of triglycerides and phospholipids.",
+      "marks": 5,
+      "ask": "Which sentence gains a mark?",
+      "opts": [
+        "A triglyceride has three fatty acids joined to glycerol",
+        "A phospholipid has a phosphate group, which is hydrophilic",
+        "Both contain ester bonds between glycerol and fatty acids",
+        "Triglycerides store energy, and phospholipids form membranes"
+      ],
+      "a": 2,
+      "fb": [
+        "This is true, but it describes only one molecule.",
+        "This is true, but it describes only one molecule.",
+        null,
+        "This compares their functions. The question asks about structure."
+      ],
+      "hint": "The command words are ‘compare and contrast’. Does the sentence say something about both molecules?",
+      "why": "Each mark needs a clear comparison. Examiners do not make the comparison for you.",
+      "write": "Both contain ester bonds between glycerol and fatty acids. Triglycerides have three fatty acids, whereas phospholipids have two fatty acids and a phosphate group.",
+      "from": "AQA report, June 2018, Paper 1: many students described each molecule separately."
+    }
+  ],
+  "takeHome": [
+    "A triglyceride is one glycerol joined to three fatty acids by ester bonds, formed by condensation; fatty acids can be saturated (no C=C) or unsaturated (one or more C=C).",
+    "In a phospholipid, a phosphate-containing group takes the place of one fatty acid, giving a hydrophilic head and hydrophobic tails that form a bilayer in membranes.",
+    "Triglycerides have many C–H bonds, so their oxidation transfers energy for ATP synthesis; they are insoluble, so they do not affect water potential."
+  ],
+  "vocabulary": [
+    {
+      "id": "lipid",
+      "term": "Lipid",
+      "meaning": "A member of a group of molecules, including fats and phospholipids, which have parts that mix poorly with water.",
+      "topics": [
+        1,
+        2,
+        3
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-3-lipids",
+        "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+      ],
+      "catchup": "#catchup-a1-lipids",
+      "variants": [
+        "lipids"
+      ]
+    },
+    {
+      "id": "triglyceride",
+      "term": "Triglyceride",
+      "meaning": "A lipid formed by the condensation of one glycerol molecule and three fatty acid molecules.",
+      "topics": [
+        1,
+        3,
+        5
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-3-lipids",
+        "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+      ],
+      "catchup": "#catchup-a1-lipids",
+      "variants": [
+        "triglycerides"
+      ]
+    },
+    {
+      "id": "fatty-acid",
+      "term": "Fatty acid",
+      "meaning": "A molecule with a chain of carbon atoms and an acidic group at one end. It can form part of a fat or phospholipid.",
+      "topics": [
+        1,
+        3,
+        5
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-3-lipids",
+        "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+      ],
+      "catchup": "#catchup-a1-lipids",
+      "variants": [
+        "fatty acids"
+      ]
+    },
+    {
+      "id": "ester-bond",
+      "term": "Ester bond",
+      "meaning": "A bond formed between an acid group and an alcohol group, releasing water.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-3-lipids",
+        "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+      ],
+      "catchup": "#catchup-a1-lipids",
+      "variants": [
+        "ester bonds",
+        "ester linkage",
+        "ester linkages"
+      ],
+      "here": "An ester bond joins each of the three fatty acids to glycerol in a triglyceride."
+    },
+    {
+      "id": "saturated-fatty-acid",
+      "term": "Saturated fatty acid",
+      "meaning": "A fatty acid with no carbon–carbon double bonds in its chain.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-3-lipids",
+        "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+      ],
+      "catchup": "#catchup-a1-lipids",
+      "variants": [
+        "saturated fatty acids",
+        "saturated"
+      ],
+      "match": {
+        "cue": "fatty acid|glycerol|lipid|triglyceride|carbon[–-]carbon|double bond|C=C"
+      }
+    },
+    {
+      "id": "unsaturated-fatty-acid",
+      "term": "Unsaturated fatty acid",
+      "meaning": "A fatty acid with at least one carbon–carbon double bond in its chain.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-3-lipids",
+        "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+      ],
+      "catchup": "#catchup-a1-lipids",
+      "variants": [
+        "unsaturated fatty acids",
+        "unsaturated"
+      ],
+      "match": {
+        "cue": "fatty acid|glycerol|lipid|triglyceride|carbon[–-]carbon|double bond|C=C"
+      }
+    },
+    {
+      "id": "phospholipid",
+      "term": "Phospholipid",
+      "meaning": "A lipid with a phosphate-containing head that interacts with water and tails that mix poorly with water.",
+      "topics": [
+        1,
+        2
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-3-lipids",
+        "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+      ],
+      "catchup": "#catchup-a1-lipids",
+      "variants": [
+        "phospholipids"
+      ],
+      "here": "In a membrane, the heads face water on each side and the fatty acid tails point inwards."
+    },
+    {
+      "id": "hydrophilic",
+      "term": "Hydrophilic",
+      "meaning": "Able to interact readily with water.",
+      "topics": [
+        1,
+        2
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-3-lipids",
+        "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+      ],
+      "catchup": "#catchup-a1-lipids",
+      "here": "The membrane’s phospholipid heads face the watery surroundings."
+    },
+    {
+      "id": "hydrophobic",
+      "term": "Hydrophobic",
+      "meaning": "Having little tendency to interact with or mix with water.",
+      "topics": [
+        1,
+        2,
+        3
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-3-lipids",
+        "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+      ],
+      "catchup": "#catchup-a1-lipids",
+      "here": "The fatty acid tails of membrane phospholipids point away from the water."
+    }
+  ],
+  "inlineFigureNames": [
+    "triglyc",
+    "triglycS"
+  ],
+  "generatorNames": [],
+  "sourceFileHashes": {
+    "public/alevel/index.html": "206e4e4d38a369adecafe045024f93a890c354edade505d685f73fea981b017d",
+    "public/alevel/questions/a1.js": "19d7876a226f77c40af7508f08d982bb615a129f31d60d5b0a4d92218f4172f8",
+    "public/alevel/lesson-challenges/engine.js": "e5b09577c058662e9dba767f78ac2e740468dd58b58a286651cd72e67b9eaafc",
+    "public/alevel/lesson-challenges/topic1.js": "b4c2e954129116b4eb906cbd7f5141246df2ca3d89a1fbf914c2c293a81afaa3",
+    "public/alevel/photo-questions.js": "4b3529bfeac70a183dbf451ce7c8447499fc3fe48c911ce542f26415f6f4a2a0",
+    "public/alevel/lesson-photos.js": "69815e3c3300c71ad4aa90c2a3c33d9500ee0addc5aa05f1e54f292aaffb52cf",
+    "public/alevel/take-home-data-1.js": "4f233c5290defe45dfd40b3d2d4237fc3672b95e22ad8782b6b6021617d14019",
+    "public/alevel/exam-notes-data.js": "866ff409769cb814759d69c9ec13a8c4e9c34ec1503595f443f0ce9c0958465d",
+    "public/alevel/exam-traps-data.js": "5a565137d12cd75f458a63458a29054aad5f8ccdd7d3964d6e420954a79a168e",
+    "public/alevel/vocabulary-topics-1-4.js": "b8d9d939628451013238c6cc3a2b6dc6cb98a73bcee04c5c4edd24d78af5ee1f",
+    "public/alevel/exam-skills.js": "4fdde53dca57cf40ea5904d4c41640b64ce6852e2c9f6256861779e85c1c38c9",
+    "public/alevel/catchup-figures.js": "435227df7796e4d4578cb04e4a1f166293f3812236d0538f9de7d2d22838cf66",
+    "public/alevel/catchup-molecules-figures.js": "67ae7c87aaa96ab191850b481aebf2dd3957bc75899cca848776438803efb0f7",
+    "public/alevel/catchup-biomolecule-extra-figures.js": "3be40f322e20a3f2cc532e94dd34744beef429d922bfef4b3b77802798b19dbe",
+    "public/alevel/catchup-nucleic-comparison.js": "927e6ae0a055bc462f50cd8dd038a72e02b3c671785ffd39cc8b7e9902902461",
+    "public/alevel/catchup-lipid-storage.js": "e30ae37df4d991c51e55156b554cef2d18d2fd5491bf477d41e2a0f66e53b985",
+    "public/alevel/catchup-glucose-standards.js": "2175b0ed8f20173c3675e05f58d52affd87b86baf6ccd58e52fb4db70f4a7e44",
+    "public/assets/catchup-visuals.js": "8ca566ee08471966d21ba72e4d54bf74b9980f2a2e1905828e0567a90bf8b0b5",
+    "public/alevel/lesson-animations.js": "0d9d10a057729c7b5623c4e2b1597644c36d99a1f9ddf789a72a492a8d16ffc4",
+    "public/assets/lesson-animation.js": "3920ae296c64e9f18540c3d4be9749bc07052e98627bcdc3895f89e6051fa8c7",
+    "public/assets/contributed-photos/food-tests-four-positive-results.webp": "8160f0654b9d0dd0680a75e052e15dffa5add52a6a548a65ad033c102c6ce343"
+  }
+}

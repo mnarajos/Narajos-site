@@ -5,11 +5,11 @@
   const lesson = {
     title: "Interpreting signs of pre-eclampsia",
     goal: "Connect blood pressure, kidney and placental findings and explain why a pregnancy may need closer monitoring.",
-    practice: "a2",
+    practice: false,
     revision: 1,
     explain: [
       "A blood pressure reading measures the pressure exerted by blood on artery walls. A urine test asks a different question. Healthy kidney filters normally retain most large proteins in the blood. When the filters are affected, more protein can pass into urine.",
-      "In pre-eclampsia, new high blood pressure arises after 20 weeks of pregnancy alongside evidence that organs or the placenta are affected. Protein in the urine can provide evidence of kidney involvement. Some patients have other signs of organ or placental dysfunction without detectable protein in the urine."
+      "In pre-eclampsia, new high blood pressure arises after 20 weeks of pregnancy alongside evidence that organs or the placenta are affected. Protein in the urine can provide evidence of kidney involvement. Some patients have other signs of organ or placental dysfunction without detectable protein in the urine. Earlier blood pressure records help distinguish a new rise from hypertension present before pregnancy."
     ],
     takeHome: [
       "Pre-eclampsia is new high blood pressure after 20 weeks of pregnancy, with signs that organs or the placenta are affected.",
@@ -36,6 +36,9 @@
       ["To see whether the baby’s growth pattern has changed.",""],
       ["To establish which disorder caused high blood pressure.","Growth measurements alone cannot establish the cause of maternal hypertension."]
     ],"Serial measurements provide evidence of a change in growth. Maternal findings and other investigations help the team interpret it.",["What information does the earlier measurement add?"],"Revisit the 30-week example.")},
+    {type: "input", key: "support", heading: "Why might extra checks matter to a patient who feels well?", paragraphs: [
+      "Changes in blood pressure, urine or fetal growth may be detectable before a patient notices symptoms. Explain which change each visit will check. Ask about practical barriers: arranging scans and blood tests on the same day, when appropriate, can reduce travel and time away from work."
+    ]},
     {type: "ask", id: "maternal-and-fetal", heading: "Try it yourself", q: apply}
   ]);
 })();

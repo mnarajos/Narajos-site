@@ -1,0 +1,70 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "files": {
+    "public/alevel/gene-expression.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/gene-expression.css",
+      "sha256": "1a39ad4553616cb5502e1ba465587836b8f17d1dd0a56c7604f201735c831124"
+    },
+    "public/alevel/gene-expression-learn/activity.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/gene-expression-learn/activity.js",
+      "sha256": "e13ad3beb3ec1b31f23da06390951aeddf77315914312e89b4fb1a95c9da72ba"
+    },
+    "public/alevel/gene-expression-challenge/activity.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/gene-expression-challenge/activity.js",
+      "sha256": "bb82fc4577600a89da0abb2f4538881fada78f6c5462cdf250d7167163a1639f"
+    },
+    "public/alevel/gene-expression-challenge/lessons.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/gene-expression-challenge/lessons.js",
+      "sha256": "997bb891cb9b7fef3ededd691c8544ec5bda77153e2cbfc04658e82e3bda03b6"
+    },
+    "public/alevel/gene-expression-pilot.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/gene-expression-pilot.js",
+      "sha256": "bd2b9be3ded560110cdf1488648eb5974fbbcebd16de463e9800aab6c1fd9e55"
+    },
+    "public/alevel/independent-practice/gene-expression-evidence/index.html": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/independent-practice/gene-expression-evidence/index.html",
+      "sha256": "7ec828c41bdd652f36eedfa00e964e1ef2f65bb946adc6431e6434bb2b669d7b"
+    },
+    "public/alevel/independent-practice/gene-expression-evidence/marking.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/independent-practice/gene-expression-evidence/marking.js",
+      "sha256": "a3a47e628b0be33aa601c4664a3d97eed77fc71e9eb113a10e224af4ce437a16"
+    },
+    "public/alevel/catchup-figures.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/catchup-figures.js",
+      "sha256": "435227df7796e4d4578cb04e4a1f166293f3812236d0538f9de7d2d22838cf66"
+    },
+    "public/alevel/lesson-animations.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/lesson-animations.js",
+      "sha256": "0d9d10a057729c7b5623c4e2b1597644c36d99a1f9ddf789a72a492a8d16ffc4"
+    },
+    "public/assets/lesson-animation.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/assets/lesson-animation.js",
+      "sha256": "3920ae296c64e9f18540c3d4be9749bc07052e98627bcdc3895f89e6051fa8c7"
+    },
+    "public/alevel/catchup-genetics-figures.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/catchup-genetics-figures.js",
+      "sha256": "4b4b1bd1122a89bcfd9a5a622af0424cf438b5870cf6035a315e8f91afb4d55e"
+    },
+    "public/alevel/catchup-foundation-gene-figures.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/catchup-foundation-gene-figures.js",
+      "sha256": "dc4429b90be52f0546a84a0d70aea2f6bc24faeacd12aa2de64497a56ac14b7c"
+    },
+    "public/assets/independent-practice.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/assets/independent-practice.js",
+      "sha256": "b5461b100a01741e00d2a44337db08d2982c1cb317e6c18855b0a4d31c6f9d6a"
+    },
+    "public/assets/independent-practice.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/assets/independent-practice.css",
+      "sha256": "207e8ea5f6ed8215e607fd9f7ea0194ba07088b4effe6f055be0bdaf051e59a9"
+    },
+    "public/assets/learning-feedback.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/assets/learning-feedback.js",
+      "sha256": "fb65644fb4cb92701ca77f8fc552ba3217ecbe6452de25e53e21f33ccda610a7"
+    },
+    "public/assets/learning-feedback.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/gene-expression-support/assets/learning-feedback.css",
+      "sha256": "5a6030e7ae52256376ed91020859f4a39780c1bc123b08b60cd31e8c2d6d8013"
+    }
+  }
+}

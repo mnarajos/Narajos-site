@@ -486,7 +486,7 @@ var fb={
  "f172-consent":[["Automatic testing with", "Testing a person without their agreement takes away their right to choose."],["Sharing results with a", "Genetic results are sensitive and can also affect relatives, so they must not be shared freely."]],
  "f173-controls":[["Use different temperat", "Temperature affects the result, so changing it makes the tests unfair to compare."],["Change three variables", "If several variables change at once, you cannot tell which one caused a difference."]],
  "f174-malnutrition":[["Guaranteed increased b", "Bone needs nutrients such as calcium and vitamin D, so a poor intake does not build bone density."],["Permanent prevention o", "A poor intake weakens the immune response. It does not prevent infection."]],
- "f175-placenta":[["Maternal erythrocytes ", "Maternal and foetal blood do not normally mix, so red blood cells do not cross in large numbers."],["Bacterial cells as a n", "Bacteria are not nutrients, and the placenta acts as a barrier to most of them."]],
+ "f175-placenta":[["Carbon dioxide", "Fetal cells produce carbon dioxide during respiration. Its net movement is towards maternal blood."],["Urea", "Urea produced by the fetus passes into maternal blood for removal."]],
  "f175-infertility-factors":[["Normal sperm movement", "Normal movement helps sperm reach the egg, so it does not reduce fertility."],["Regular ovulation", "Regular ovulation releases an egg each cycle, so it does not reduce fertility."]],
  "f176-analgesics":[["Increasing every nocic", "More signals from nociceptors would increase pain, not reduce it."],["Destroying all sensory", "This would remove all sensation and cause permanent damage. Pain relief does not work this way."]],
  "f177-blinding":[["Allowing researchers t", "Researchers might pick patients who are likely to do well, which adds selection bias."],["Only recording positiv", "Leaving out negative outcomes makes the treatment look better than it is."]],
@@ -511,6 +511,9 @@ db.questions.concat((window.KeystoneHumanKnowledge&&window.KeystoneHumanKnowledg
    the chosen option is wrong without giving the answer, so it can be shown before Help. Each entry is a complete wrong option or a unique start of one. Complete options are matched first.
    Unlisted lines in F170–F177 wait for Help because they may give the answer away. */
 var reviewed={
+ "f172-r-intermediate-marker":["Both pigment amounts","The higher-pigment allele"],
+ "f173-r-findings-observation":["The sample is contaminated","Two different species","Both patches contain"],
+ "f173-r-findings-role":["Every result in the batch","A result recorded twice"],
  "f175-r-g-sperm-path":["Oviduct","Ureter","Fallopian tube"],
  "f175-r-g-exit":["Oviduct","Ureter","Vas deferens"],
  "f175-r-g-secretions":["The endometrium","The oviducts","The fimbriae"],
@@ -713,7 +716,7 @@ var reviewed={
  "f173-r-a1-potassium":["Glucose","White cell count","Platelet count"],
  "f173-r-a1-refpop":["The range must i","One person gives"],
  "f173-r-a1-within":["The person has d","Reference ranges","The laboratory m"],
- "f173-r-a1-confound":["The groups are t","Haemoglobin cann","Men and women ha"],
+ "f173-r-a1-confound":["Using means removes","A larger sample with","Using the same laboratory"],
  "f173-r-a2-confocal":["It uses a beam o","It shows the sur","It needs no ligh"],
  "f173-r-a2-cytology":["A blood film","A microbiology c","A tissue biopsy "],
  "f173-r-a2-fbc":["High blood gluco","Fever, because w","Easy bruising, b"],
@@ -1238,7 +1241,7 @@ var reviewed={
  "lp-f171-herd-table":["The memory c","More vaccina"],
  "lp-f171-toxoid-why":["The person’s","Every kind o"],
  "ep-f171-range-justify":["Dev’s result is 7","Dev’s blood ","Dev’s result is a"],
- "ep-f171-uncertainty-thermometer":["± 0.3 °C","± 36.9 °C","± 1 °C"],
+ "ep-f171-uncertainty-thermometer":["± 0.1 °C","± 36.9 °C","± 0.4 °C"],
  "f171-bmi-interpretation-transfer":["27.5 kg/m²; the n","1.4 kg/m²; t"],
  "f171-consultation-room":["A busy corri","A room where the doo","A room where the doc"],
  "f171-expiratory-evidence-transfer":["B had a high","B had more o"],

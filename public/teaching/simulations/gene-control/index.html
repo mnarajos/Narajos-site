@@ -65,7 +65,11 @@
   .pick button[aria-pressed="true"]{background:var(--accent-deep);color:#fff}.pick button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
   .key{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;font-weight:600}.key li{display:flex;align-items:center;gap:6px}.key i{width:13px;height:13px;border-radius:50%;border:1px solid #526575}
   button.act:disabled{opacity:.45;cursor:default}
-  #ask-panel{--acc:var(--accent-deep);--acc-soft:#eaf3fc;--tc:var(--accent)}
+  #ask-panel,.guide{--acc:var(--accent-deep);--acc-soft:#eaf3fc;--tc:var(--accent)}
+  /* The three modes (sim-modes.js). The switch sits in the header. In Practice the views of the model are not offered.
+     .guide is the place under a model's buttons that holds the guided question. */
+  body[data-sim-mode="practice"] header .tabs{display:none}
+  .guide:empty{display:none}.guide .task{margin:.2rem 0 .4rem}
   .read-fig{border-radius:10px}
   @media(min-width:1001px){ .mod{grid-template:"view msg" auto "view side" 1fr / minmax(0,1.6fr) minmax(0,1fr)} .say{grid-area:msg} .view{grid-area:view} .side{grid-area:side}
     #ask-canvas{height:290px} }
@@ -73,6 +77,7 @@
   @media(max-width:600px){ #amp-canvas{aspect-ratio:400/450} .say{font-size:13.5px;min-height:98px} [data-view="cell"] .say{min-height:118px} }
   @media(max-width:360px){ .say{min-height:118px} [data-view="cell"] .say{min-height:138px} }
 </style>
+<link rel="stylesheet" href="/assets/sim-modes.css">
 <link rel="stylesheet" href="/assets/sim-question-panel.css"><link rel="stylesheet" href="/assets/sim-help.css">
 <link rel="stylesheet" href="/assets/simulation-shell.css">
 <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
@@ -89,10 +94,10 @@
     <h1 class="t">Gene control after transcription</h1>
     <div class="s">Editing mRNA and activating proteins · OCR A 6.1.1(b)</div>
   </div>
+  <div id="sim-modes"></div>
   <div class="tabs" role="group" aria-label="Choose a view">
     <button class="tab" data-view="rna" aria-pressed="true">Editing mRNA</button>
     <button class="tab" data-view="camp" aria-pressed="false">Cyclic AMP</button>
-    <button class="tab" data-view="ask" aria-pressed="false">Questions</button>
   </div>
 </header>
 
@@ -108,8 +113,9 @@
       <div class="chain" id="rna-chain" role="img" aria-label="No protein yet"></div>
     </div>
     <div class="side"><div>
-      <div class="btn-row"><button class="act primary" id="rna-go">Translate this mRNA</button><button class="act ghost" id="rna-reset">↻ Restart</button></div>
+      <div class="btn-row"><button class="act primary" id="rna-go">Translate this mRNA</button><button class="act ghost" id="rna-reset">↻ Reset</button></div>
       <dl class="reads"><div><dt>Introns left in the mRNA</dt><dd id="rna-n"></dd></div><div><dt>Introns in the DNA</dt><dd>2</dd></div></dl>
+      <div class="guide" data-guide="rna"></div>
       <details class="notes"><summary>Key words</summary>
         <p><b>Exon:</b> a sequence that codes for part of the protein. <b>Intron:</b> a sequence between exons that does not code for the protein.</p>
         <p><b>Primary mRNA:</b> the first mRNA made from a gene. It has introns and exons. It is also called pre-mRNA.</p>
@@ -125,10 +131,11 @@
     <p class="say" id="amp-msg"></p>
     <div class="view"><canvas id="amp-canvas" role="img" aria-label="Part of a cell. A receptor and an enzyme are in the cell surface membrane. ATP, cyclic AMP, and proteins move about inside. The message beside the model describes what is happening."></canvas></div>
     <div class="side"><div>
-      <div class="btn-row"><button class="act primary" id="amp-run">▶ Start</button><button class="act ghost" id="amp-reset">↻ Restart</button></div>
+      <div class="btn-row"><button class="act primary" id="amp-run">▶ Start</button><button class="act ghost" id="amp-reset">↻ Reset</button></div>
       <button class="act add" id="amp-add">＋ Add hormone</button>
       <fieldset class="pick"><legend>Receptor</legend><button data-block="0" aria-pressed="true">Free</button><button data-block="1" aria-pressed="false">Blocked by a drug</button></fieldset>
       <dl class="reads"><div><dt>Enzyme that makes cyclic AMP</dt><dd id="amp-e"></dd></div><div><dt>Cyclic AMP molecules</dt><dd id="amp-c"></dd></div><div><dt>Active proteins</dt><dd id="amp-p"></dd></div></dl>
+      <div class="guide" data-guide="camp"></div>
       <details class="notes"><summary>Key words</summary>
         <p><b>Cyclic AMP (cAMP):</b> a small molecule made from ATP. It carries a message inside the cell, so it is called a second messenger. The hormone is the first messenger.</p>
         <p><b>Adenylyl cyclase:</b> the enzyme that makes cyclic AMP from ATP.</p>
@@ -140,12 +147,13 @@
   </section>
   <section id="ask-panel" class="read" hidden aria-labelledby="ask-title">
     <div class="read-trace"><h2 id="ask-title">Three levels of control</h2><canvas id="ask-canvas" class="read-fig" role="img"></canvas></div>
-    <div class="read-q"><p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p><section aria-label="Questions" id="tasks"></section></div>
+    <div class="read-q"><div id="qbox"><p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p><section aria-label="Questions" id="tasks"></section></div></div>
   </section>
   <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 </main>
 <footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
+<script src="/assets/sim-modes.js"></script>
 <script src="/assets/sim-help.js"></script><script src="/assets/sim-questions.js"></script>
 <script>
 "use strict";
@@ -250,11 +258,20 @@ function setRun(on){S.run=on;$("amp-run").textContent=on?"⏸ Pause":"▶ Start"
 function layout(){const n=matchMedia("(max-width:600px)").matches?LAY.tall:LAY.wide;if(S.lay!==n){S.lay=n;$("amp-canvas").style.aspectRatio=n.W+"/"+n.H;setRun(false);reset();}if(view==="camp"){draw();ui(true);}else if(view==="ask")drawAsk();}
 let last=0;function frame(now){if(S.run&&view==="camp"&&now-last>14){last=now;step();draw();if(S.t%6===0)ui();}requestAnimationFrame(frame);}
 function setView(v){view=v;document.body.dataset.view=v;$("rna-panel").hidden=v!=="rna";$("amp-panel").hidden=v!=="camp";$("ask-panel").hidden=v!=="ask";
-  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));setRun(false);if(v==="ask")drawAsk();else if(v==="camp"){draw();ui(true);}else drawRna();}
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));setRun(false);if(v==="ask")drawAsk();else if(v==="camp"){draw();ui(true);}else drawRna();placeQ();}
 /* ---------- questions ----------
    OCR has asked which statements describe post-transcriptional control, how primary mRNA becomes mature mRNA, and what
    stops cyclic AMP being made. Errors to deal with: introns removed "from DNA", and cyclic AMP described as an enzyme. */
 let ASK=null;
+/* The three modes (see sim-modes.js). Explore: the two views of the model. Guided: the same, with a question for the view on
+   screen under its buttons. Practice: the questions, each with its own figure. */
+const VIEWS={rna:"Editing mRNA",camp:"Cyclic AMP"},NOW={explore:"Use the model. Nothing asks for an answer.",
+  guided:"Use the model. Then answer the question under its buttons. You can skip a question.",
+  practice:"Answer the questions. Each question has its own figure."};
+let WAY="explore",shown="rna";          /* shown: the view of the model that Explore and Guided go back to */
+function placeQ(){if(!ASK)return;const box=$("qbox"),slot=WAY==="guided"&&document.querySelector(`.guide[data-guide="${view}"]`);
+  if(slot){slot.appendChild(box);ASK.guide(view);}else{document.querySelector("#ask-panel .read-q").appendChild(box);ASK.guide(null);}}
+function way(m){WAY=m;if(m==="practice"){if(view!=="ask")shown=view;setView("ask");}else setView(view==="ask"?shown:view);}
 const SNAP={W:400,H:210,mem:70},snap=W=>{const z=W/400,p=mover(300*z,150,{morph:1}),a=mover(300*z,137,{k:"camp"});p.on=a;return{bound:{},horm:[{x:120*z,y:46}],pro:[mover(90*z,155,{morph:0}),p],small:[mover(180*z,128,{k:"atp"}),mover(212*z,178,{k:"atp"}),a,mover(243*z,140,{k:"camp"})],labels:false};};
 const FIG={
   levels:{t:"Three levels of control",say:"A flow diagram. DNA, then transcription, then primary mRNA, then mature mRNA, then translation, then an inactive protein, then an active protein. Control before mRNA is made is transcriptional. Control between primary and mature mRNA is post-transcriptional. Control between inactive and active protein is post-translational.",
@@ -276,16 +293,16 @@ const TASKS=[
     text:["A repressor stops RNA polymerase from binding to the promoter. This is {0} control.","Introns are removed from primary mRNA. This is {1} control.","Cyclic AMP activates a protein. This is {2} control."],
     gaps:[{o:LV,a:"transcriptional"},{o:LV,a:"post-transcriptional"},{o:LV,a:"post-translational"}],hint:"“Post” means after. Has the mRNA been made yet? Has the protein been made yet?",
     why:"Find what is being controlled. If it is the making of mRNA, the level is transcriptional. If it is the mRNA itself, it is post-transcriptional. If it is the protein, it is post-translational."},
-  {id:"c2",area:"core",type:"mcq",fig:"rna",short:"Introns are removed from primary mRNA, not from DNA",q:"Which molecule are introns removed from?",
+  {id:"c2",area:"core",g:"rna",gn:1,type:"mcq",fig:"rna",short:"Introns are removed from primary mRNA, not from DNA",q:"Which molecule are introns removed from?",
     opts:[{t:"Primary mRNA",ok:true},{t:"DNA",fb:"Compare the DNA with the primary mRNA. The DNA keeps its introns, so the cell can use the gene again."},{t:"Mature mRNA",fb:"Look for introns in the mature mRNA. Have they already gone?"},{t:"The protein",fb:"Introns are base sequences. A protein is made of amino acids."}],
-    hint:"Which strip changes from one row to the next?",why:"The DNA does not change. The introns are copied into primary mRNA and are then removed from it."},
+    hint:"Which strip changes when you choose an intron?",why:"The DNA does not change. The introns are copied into primary mRNA and are then removed from it."},
   {id:"c3",area:"core",type:"mcq",fig:"rna",short:"The exons join to make mature mRNA",q:"The introns have been removed. What happens to the exons?",
     opts:[{t:"They are joined together to make mature mRNA",ok:true},{t:"They are broken down to release nucleotides",fb:"The exons code for the protein, so the cell needs them."},{t:"They are translated separately at three ribosomes",fb:"Look at the last strip. Are the exons separate?"},{t:"They are joined to the DNA to make a new gene",fb:"The exons here are RNA. The DNA in the nucleus does not change."}],
     hint:"Look at the last strip.",why:"The exons are joined in the same order. Mature mRNA then leaves the nucleus and is translated at a ribosome."},
-  {id:"c4",area:"core",type:"mcq",fig:"camp",short:"Cyclic AMP binds to a protein and changes its shape, which activates it",q:"How does cyclic AMP activate a protein?",
-    opts:[{t:"It binds to the protein, which changes shape",ok:true},{t:"It is an enzyme that joins amino acids together",fb:"Cyclic AMP is a small molecule made from ATP. It is not an enzyme."},{t:"It binds to DNA, so more of the protein is made",fb:"In the figure, the protein is already in the cell. What is attached to the active one?"},{t:"It binds to the receptor outside the cell surface",fb:"That is what the hormone does. Find the cyclic AMP in the figure."}],
-    hint:"Compare the two proteins in the figure.",why:"Cyclic AMP changes the shape (tertiary structure) of the protein. The protein is then active. It had already been made, so this is post-translational control."},
-  {id:"c5",area:"core",type:"mcq",fig:"camp",short:"Adenylyl cyclase makes cyclic AMP from ATP",q:"What is cyclic AMP made from, and which enzyme makes it?",
+  {id:"c4",area:"core",g:"camp",gn:2,type:"mcq",fig:"camp",short:"Cyclic AMP binds to a protein and changes its shape, which activates it",q:"How does cyclic AMP activate a protein?",
+    opts:[{t:"It binds to the protein, which changes shape",ok:true},{t:"It is an enzyme that joins amino acids together",fb:"Cyclic AMP is a small molecule made from ATP. It is not an enzyme."},{t:"It binds to DNA, so more of the protein is made",fb:"In the model, the protein is already in the cell. What is attached to an active one?"},{t:"It binds to the receptor outside the cell surface",fb:"That is what the hormone does. Find the cyclic AMP in the model."}],
+    hint:"Compare an active protein with an inactive one in the model.",why:"Cyclic AMP changes the shape (tertiary structure) of the protein. The protein is then active. It had already been made, so this is post-translational control."},
+  {id:"c5",area:"core",g:"camp",gn:1,type:"mcq",fig:"camp",short:"Adenylyl cyclase makes cyclic AMP from ATP",q:"What is cyclic AMP made from, and which enzyme makes it?",
     opts:[{t:"ATP, by adenylyl cyclase",ok:true},{t:"ATP, by RNA polymerase",fb:"You are right about ATP. RNA polymerase makes RNA."},{t:"mRNA, by adenylyl cyclase",fb:"You are right about the enzyme. Look at the small molecules in the cell."},{t:"The hormone, by its receptor",fb:"The hormone does not change into anything here. It stays outside the cell."}],
     hint:"The name gives a clue: AMP has part of the same name as another molecule you know.",why:"When the hormone binds to its receptor, adenylyl cyclase is activated. It catalyses the conversion of ATP to cyclic AMP."},
   {id:"f1",area:"further",type:"num",fig:"rna",ans:900,unit:"bases",short:"Mature mRNA = primary mRNA − introns",q:"A primary mRNA is 1500 bases long. It has two introns, of 240 bases and 360 bases. How long is the mature mRNA?",
@@ -302,7 +319,7 @@ const TASKS=[
   {id:"a2",area:"apply",type:"mcq",fig:"camp",short:"If adenylyl cyclase is always active, cyclic AMP keeps the proteins active",q:"The toxin made by cholera bacteria keeps adenylyl cyclase active in cells of the intestine, even with no hormone. What would you expect in these cells?",
     opts:[{t:"More cyclic AMP, so more proteins are active",ok:true},{t:"More cyclic AMP, so fewer proteins are active",fb:"You are right about cyclic AMP. What does it do to a protein?"},{t:"Less cyclic AMP, so fewer proteins are active",fb:"What does adenylyl cyclase make? What happens if it never stops?"},{t:"Less cyclic AMP, so more proteins are active",fb:"What does adenylyl cyclase make? What does that molecule do to proteins?"}],
     hint:"What does adenylyl cyclase make?",why:"The enzyme keeps changing ATP to cyclic AMP. This keeps proteins active. In cholera, one result is that the cells lose a lot of ions and water, which causes diarrhoea."},
-  {id:"a3",area:"apply",type:"mcq",fig:"rna",short:"An intron left in the mRNA changes the protein",q:"A mutation stops one intron from being removed. What is the most likely result?",
+  {id:"a3",area:"apply",g:"rna",gn:2,type:"mcq",fig:"rna",short:"An intron left in the mRNA changes the protein",q:"A mutation stops one intron from being removed. What is the most likely result?",
     opts:[{t:"The mRNA is longer, and the protein has the wrong amino acid sequence",ok:true},{t:"The mRNA is shorter, and the protein has the wrong amino acid sequence",fb:"You are right about the protein. Does an extra intron make the mRNA longer or shorter?"},{t:"The mRNA is longer, but the protein has the correct amino acid sequence",fb:"You are right about the mRNA. What does a ribosome do when it reaches the intron?"},{t:"The mRNA and the protein are not made, because the gene is not transcribed",fb:"Introns are removed after transcription, so the primary mRNA is still made."}],
     hint:"In “Editing mRNA”, translate the mRNA with one intron still in it.",why:"The ribosome translates the bases of the intron as if they were part of an exon. The amino acid sequence is wrong, so the protein may not work."},
   {id:"a4",area:"apply",type:"written",fig:"levels",short:"Describing control after transcription and after translation",q:"Describe how gene expression can be controlled after transcription, and after translation. (5&nbsp;marks)",
@@ -320,8 +337,12 @@ document.querySelectorAll("[data-block]").forEach(b=>b.addEventListener("click",
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
 window.addEventListener("resize",layout);
 layout();drawRna();
-ASK=simQuestions({tasks:TASKS,teach:{c1:T1,c2:T2,c3:T2,c4:T3,c5:T3,f1:["Removing introns: lengths",["Add the lengths of the introns. Suppose they are 100 and 150 bases: 250 bases.","Subtract from the primary mRNA. Suppose it is 1000 bases: 1000 − 250.","The mature mRNA is 750 bases."],"Use the same steps with the numbers in the question."],f2:T3,f3:T2,a1:T2,a2:T3,a3:T2,a4:T1},key:"nj-gene-control-v1",changed:drawAsk});
-{const v=new URLSearchParams(location.search).get("view");if(v==="questions")setView("ask");else if(v==="camp")setView("camp");}
+ASK=simQuestions({tasks:TASKS,teach:{c1:T1,c2:T2,c3:T2,c4:T3,c5:T3,f1:["Removing introns: lengths",["Add the lengths of the introns. Suppose they are 100 and 150 bases: 250 bases.","Subtract from the primary mRNA. Suppose it is 1000 bases: 1000 − 250.","The mature mRNA is 750 bases."],"Use the same steps with the numbers in the question."],f2:T3,f3:T2,a1:T2,a2:T3,a3:T2,a4:T1},key:"nj-gene-control-v1",changed:drawAsk,
+  after:()=>{const k=Object.keys(VIEWS),next=k[k.indexOf(view)+1],top=()=>document.querySelector("header").scrollIntoView({block:"start"});
+    return next?["Next: "+VIEWS[next],()=>{setView(next);top();}]:["Go to Practice",()=>{MODE.set("practice");top();}];}});
+const MODE=simModes({now:NOW,change:way});
+/* earlier addresses: ?view=questions opened the questions, which are now Practice */
+{const v=new URLSearchParams(location.search).get("view");if(v==="questions")MODE.set("practice");else if(v==="camp"&&MODE.mode!=="practice")setView("camp");}
 requestAnimationFrame(frame);
 </script>
 </body>

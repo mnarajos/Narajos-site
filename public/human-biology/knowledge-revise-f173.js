@@ -13,8 +13,16 @@
   // General skills from topic areas 4 and 5 (terms, data types, errors) sit with area 1. Writing the assessed investigation and report stays excluded.
   const base = (id, section, level, support, source, cras) => ({
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
+    ...(["a1-refpop", "a1-within", "a1-confound"].includes(id) ? {catchup: "1.3"} : {}),
+    ...(section === "2.4" ? {catchup: "2.4.microbiology"} : {}),
+    ...(source.startsWith("f173/4.3.recording#") ? {catchup: "4.3.recording"} : {}),
     ...(source.startsWith("f173/4.2.skills#") ? {catchup: "4.2.skills"} : {}),
     ...(source.startsWith("f173/5.1.errors#") ? {catchup: "5.1.errors"} : {}),
+    ...(source.startsWith("f173/3.5.1.titration#") ? {catchup: "3.5.1.titration"} : {}),
+    ...(source.startsWith("f173/2.5.immunoassays#") ? {catchup: "2.5.immunoassays"} : {}),
+    ...(source.startsWith("f173/3.3.2.gcms#") ? {catchup: "3.3.2.gcms"} : {}),
+    ...(source.startsWith("f173/2.3.haematology#") ? {catchup: "2.3.haematology"} : {}),
+    ...(source.startsWith("f173/3.2.2.instruments#") ? {catchup: "3.2.2.instruments"} : {}),
     ...(source.startsWith("f173/3.2.1.cations#") ? {catchup: "3.2.1.cations"} : {}),
     ...(source.startsWith("f173/3.2.1.anions#") ? {catchup: "3.2.1.anions"} : {}),
     samAligned: false, knowledgeOnly: true
@@ -22,7 +30,6 @@
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
   const LONGER = {
       "a1-chem": "Histopathology, which looks at stained sections of tissue",
-      "a1-confound": "Haemoglobin cannot be measured accurately in women's blood samples",
       "a2-confocal": "It uses a beam of electrons to see inside thin sections of tissue",
       "a2-elisa": "The patient is negative, because no colour appeared in their sample",
       "a2-asepsis": "To make the plates clean enough to reuse for the next patient's sample",
@@ -88,6 +95,44 @@
      ["White cell count", "Bursting red cells does not increase the number of white cells."],
      ["Platelet count", "Red-cell damage does not add platelets."]],
     "Red cells contain a lot of potassium. When they burst, it enters the plasma and raises the measured level.", "What do red cells contain a lot of?");
+  // F173 1.3: fictional measurements and limits for independent interpretation.
+  X("reference-limit", "1.3", "apply", "produce", "f173/1.3#groups", "C:M R:M A:L S:M", {
+    catchup: "1.3", type: "number", stem: "A fictional marker has reference intervals of 12–28 units/L at ages 18–30 and 18–38 at ages 60–75. A 68-year-old has 41 units/L. By how much does this exceed the relevant upper limit?",
+    correct: 3, tolerance: 0, answerUnit: "units/L", model: "3 units/L", explain: "At age 68, use the 60–75 interval. Its upper limit is 38 units/L, so the difference is 41 − 38 = 3 units/L.",
+    misconception: "Using the younger group's upper limit gives 13 units/L.", hintCue: "Match the age before choosing a limit." });
+  X("reference-outside", "1.3", "apply", "produce", "f173/1.3#variation", "C:M R:M A:L S:M", {
+    catchup: "1.3", type: "number", stem: "An interval covers the middle 95% of healthy reference results. In another 240 healthy people from the same population, about how many results would you expect outside either limit in total?",
+    correct: 12, tolerance: 0, answerUnit: "results", model: "About 12 results", explain: "About 5% fall outside the interval. 240 × 0.05 = 12 across both tails together.",
+    misconception: "Six would be the expected number in just one tail of this central interval.", hintCue: "What proportion lies outside the middle 95%?" });
+  X("reference-between", "1.3", "core", "produce", "f173/1.3#variation", "C:L R:L A:L S:L", {
+    catchup: "1.3", type: "short", stem: "Ten volunteers each provide one morning sample. Name the type of biological variation between their results.",
+    accepted: ["inter-individual variation", "interindividual variation", "inter individual variation", "inter-individual", "interindividual", "between-person variation", "between person variation", "between-individual variation", "between individuals", "variation between individuals", "variation between people", "inter-individual variability", "between-person variability"],
+    model: "Inter-individual (between-person) variation", explain: "Each result comes from a different volunteer. Repeated results from one volunteer could instead show within-person variation.",
+    misconception: "A common collection time does not make the samples come from one person.", hintCue: "How many individuals contributed results?" });
+  X("reference-timing", "1.3", "apply", "transfer", "f173/1.3#variation", "C:M R:M A:M S:M", {
+    catchup: "1.3", type: "written", stem: "A hormone usually falls during the day. A person's afternoon reading after starting treatment is lower than their morning reading before treatment. Explain how to make a fairer comparison.",
+    markPoints: ["Time of day could account for some or all of the decrease.", "Compare measurements taken at the same time of day before and during treatment."],
+    markNotes: [{accept:["a daily rhythm could produce the fall"],notEnough:["there was a change"]},{accept:["compare morning readings at both visits"],notEnough:["use the same person"]}],
+    model: "A fall is expected from morning to afternoon even without treatment. Compare readings collected at matching times at the two stages. That reduces this source of variation.",
+    explain: "Pairing the person controls differences between people. Matching the time addresses variation within that person.", misconception: "A lower second result alone cannot isolate a treatment effect.", hintCue: "What changed alongside treatment?" });
+  X("reference-trend", "1.3", "apply", "transfer", "f173/1.3#groups", "C:M R:M A:M S:M", {
+    catchup: "1.3", type: "written", stem: "A person's marker rises from 18 to 29 units/L under comparable conditions. Both results lie within the fictional reference interval of 15–32 units/L. Interpret the change in relation to the reference interval.",
+    markPoints: ["Both values fall within the population interval.", "The person's measured value increased, but two results cannot establish why."],
+    markNotes: [{accept:["neither reading crosses a reference limit"],notEnough:["there is no change"]},{accept:["an increase of 11 units/L with uncertain cause"],notEnough:["the person definitely has a disorder"]}],
+    model: "The measured value rose by 11 units/L. Both readings are typical of the reference population. Previous or repeat results could help judge whether this change is unusual for this person.",
+    explain: "A population comparison and a comparison with a person's previous result answer different questions.", misconception: "Two values inside the interval can still differ substantially.", hintCue: "Compare the two readings with each other as well as with the limits." });
+  X("reference-missing", "1.3", "apply", "transfer", "f173/1.3#groups", "C:M R:M A:M S:M", {
+    catchup: "1.3", type: "written", stem: "A laboratory gives separate intervals for children under 10 and adults over 20. Explain what extra reference information you need to interpret a 15-year-old's result.",
+    markPoints: ["Neither supplied interval includes age 15.", "An appropriate interval for adolescents measured using the same method is needed."],
+    markNotes: [{accept:["the adolescent is outside both reference groups"],notEnough:["choose the nearer age group"]},{accept:["reference data for a group covering age 15 under comparable conditions"],notEnough:["average the two upper limits"]}],
+    model: "Ask for an interval validated for an age group that includes 15-year-olds using this measurement method. The two supplied intervals do not establish typical values during adolescence.",
+    explain: "Averaging two age groups assumes a pattern that the data do not show.", misconception: "An age between the two groups need not have limits halfway between theirs.", hintCue: "Does either group actually include this patient?" });
+  X("reference-repeat", "1.3", "apply", "transfer", "f173/1.3#variation", "C:M R:M A:M S:M", {
+    catchup: "1.3", type: "written", stem: "A lab measures the same stored sample five times. A student uses the spread to describe day-to-day variation in the patient. Explain the problem and describe a suitable comparison.",
+    markPoints: ["Repeat measurements of one sample cannot show biological changes between days.", "Collect separate samples from the same person on different days under comparable conditions."],
+    markNotes: [{accept:["repeat readings assess measurement variation"],notEnough:["five is too few"]},{accept:["compare fresh samples from the same individual at matched times"],notEnough:["test the stored sample again"]}],
+    model: "The stored sample represents one collection. Its repeated readings can show measurement variation. To investigate day-to-day change, compare fresh samples collected from that person under matched conditions on different days.",
+    explain: "Separate collection occasions are needed to observe variation within a person over time.", misconception: "Repeating a reading is different from repeating a collection.", hintCue: "How many collection occasions are represented?" });
   S("a1-refpop", "1.3", "core", "recognise", "f173/a1#reference", "C:M R:M A:M S:L",
     "Why is a reference range calculated from many healthy people rather than one?",
     [["Values vary between healthy people", ""],
@@ -103,12 +148,18 @@
      ["Reference ranges are only for children", "Ranges exist for all ages."]],
     "Results vary within one person over time as well as between people, so small changes are expected.", "Is one person's value fixed?");
   S("a1-confound", "1.3", "apply", "produce", "f173/a1#reference", "C:H R:H A:H S:M",
-    "A study compares haemoglobin in two groups. One group is mostly men and the other mostly women. Why is the comparison unreliable?",
-    [["Sex affects typical haemoglobin, so it could explain the difference", ""],
-     ["Haemoglobin cannot be measured in women", "It can be measured in everyone."],
-     ["Men and women have identical haemoglobin values, so no difference is possible", "Haemoglobin values vary between individuals; identical values in both groups cannot be assumed."],
-     ["The groups are too large to compare with a simple average", "Group size alone does not establish whether the comparison is fair."]],
-    "Sex shifts typical haemoglobin, so a difference between the groups may be due to sex and not the factor studied.", "What else differs between the groups?");
+    "A study compares haemoglobin in two diet groups. The groups also differ in their proportions of men and women. Why is a difference in mean haemoglobin hard to interpret?",
+    [["The sex distribution could contribute to the difference attributed to diet", ""],
+     ["Using means removes any effect of the different sex distributions", "A mean still reflects the mix of people contributing to it."],
+     ["A larger sample with the same imbalance would isolate the effect of diet", "A larger sample can retain the same systematic difference between groups."],
+     ["Using the same laboratory method would account for the sex imbalance", "Matching methods helps control measurement differences. It does not match the populations."]],
+    "Sex can affect typical haemoglobin levels. The two means alone cannot separate its contribution from any contribution made by diet.", "Which factors differ between the groups?");
+  X("reference-stress", "1.3", "apply", "transfer", "f173/1.3#variation", "C:M R:M A:M S:M", {
+    catchup: "1.3", type: "written", stem: "Stress and eating can both raise a particular marker. A volunteer is calm before eating and stressed when the higher reading is taken after eating. Explain whether these readings establish an effect of food.",
+    markPoints: ["The change could reflect eating, stress or both.", "Compare before- and after-food readings at comparable stress levels to investigate the food effect."],
+    markNotes: [{accept:["the two influences cannot be separated here"],notEnough:["food raised it"]},{accept:["repeat the comparison with stress held similar"],notEnough:["collect more readings under the same confounded conditions"]}],
+    model: "The rise is consistent with a food effect, but stress changed too. Comparing before- and after-food readings when stress is similar would make the food effect easier to interpret.",
+    explain: "Measurements from the same person can still be affected by two changing conditions.", misconception: "Following the same person does not automatically control their environment.", hintCue: "Which conditions would need to stay comparable?" });
   X("a1-written", "1.2", "stretch", "transfer", "f173/a1#samples", "C:H R:M A:H S:H", {
     type: "written", stem: "A urine sample for a microbiology culture is left at room temperature overnight before testing. Explain why the result may be misleading and what should be done.",
     markPoints: ["Bacteria in the sample multiply at room temperature, so the count rises.", "A high count could suggest an infection that the patient does not have.", "A new sample should be collected and tested promptly or kept cold."],
@@ -139,14 +190,14 @@
     explain: "Fixing preserves the tissue, thin sections let light through, and stains add contrast.",
     misconception: "Staining before sectioning would not let stain reach every cell evenly.",
     hintCue: "What must happen before the tissue can be cut cleanly?" });
-  S("a2-fbc", "2.3", "apply", "produce", "f173/a2#preparing", "C:M R:H A:M S:M",
+  S("a2-fbc", "2.3", "apply", "produce", "f173/2.3.haematology#counts", "C:M R:H A:M S:M",
     "A full blood count shows haemoglobin below the reference range. Which symptom would this most likely help explain?",
     [["Tiredness, because less oxygen is carried", ""],
      ["Fever, because white cells are high", "The result concerns haemoglobin, not white cells."],
      ["Easy bruising, because platelets are high", "Bruising may be linked to abnormal platelet function or low platelet numbers; this result reports haemoglobin instead."],
      ["High blood glucose", "Glucose is measured separately by clinical chemistry."]],
     "Haemoglobin carries oxygen, so a low level reduces oxygen delivery and can cause tiredness.", "What does haemoglobin do?");
-  S("a2-elisa", "2.5", "apply", "produce", "f173/a2#preparing", "C:H R:H A:H S:M",
+  S("a2-elisa", "2.5", "apply", "produce", "f173/2.5.immunoassays#results", "C:H R:H A:H S:M",
     "An antibody test gives no colour for a patient sample and no colour for the positive control. What should be concluded?",
     [["The test run is invalid and must be repeated", ""],
      ["The patient is negative", "Without a working positive control, a negative result cannot be trusted."],
@@ -202,13 +253,13 @@
     explain: "Compare the references with each other as well as with the sample. A solvent that separates these two references could help distinguish them.",
     misconception: "Counting visible spots can underestimate the number of substances present.",
     hintCue: "Where would each dye appear if both were in the sample?" });
-  S("a3-ms", "3.3.2", "apply", "produce", "f173/a3#separation", "C:H R:H A:H S:M",
+  S("a3-ms", "3.3.2", "apply", "produce", "f173/3.3.2.gcms#identify", "C:H R:H A:H S:M",
     "Why is gas chromatography often followed by mass spectrometry when testing a blood sample for a drug?",
     [["The mass spectrometer helps identify each separated substance", ""],
-     ["The mass spectrometer separates the mixture first", "A mass spectrometer measures mass-to-charge data; it does not carry out the gas chromatography step."],
-     ["Mass spectrometry counts blood cells", "It measures masses of molecules, not cells."],
+     ["The mass spectrometer separates the mixture first", "Chromatography separates; the mass spectrometer identifies."],
+     ["Mass spectrometry counts blood cells", "It detects ions by mass-to-charge ratio."],
      ["Gas chromatography cannot separate mixtures", "Separation is what gas chromatography does."]],
-    "Chromatography separates the substances; mass spectrometry then identifies each one by its mass.", "Which method separates and which identifies?");
+    "The column separates components. A mass spectrum can then be compared with reference spectra to support identification.", "Which method separates and which identifies?");
   X("a3-written", "3.4", "stretch", "transfer", "f173/a3#separation", "C:H R:M A:H S:H", {
     type: "written", stem: "A forensic scientist compares DNA from a crime scene with DNA from a suspect using gel electrophoresis. Explain how the fragments are separated and why a matching pattern does not on its own prove guilt.",
     markPoints: ["An electric field moves the DNA fragments through the gel.", "Smaller fragments move further, so fragments separate by size into bands.", "A match shows the DNA could have come from the suspect, but other evidence is needed to show how it got there."],
@@ -259,6 +310,105 @@
     explain: "Moles of alkali = ⟦20.0|1000⟧ × 0.100 = 0.00200. Moles of acid are the same, so concentration = ⟦0.00200|0.0250⟧ = 0.0800 mol/dm³.",
     misconception: "Using 25.0 cm³ for the alkali and 20.0 cm³ for the acid gives 0.125.",
     hintCue: "Find moles of alkali first, then divide by the acid volume in dm³." });
+
+  X("titre-delivered", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#method", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "The burette reads 3.65 cm³ before a titration and 21.90 cm³ at the endpoint. Calculate the titre in cm³.",
+    correct: 18.25,
+    tolerance: 0.0001,
+    answerUnit: "cm³",
+    model: "18.25 cm³",
+    explain: "Subtract the starting reading from the final reading: 21.90 − 3.65 = 18.25 cm³.",
+    misconception: "The final reading alone is the titre only if the burette started at zero.",
+    hintCue: "Which volume was delivered between the two readings?"
+  });
+  X("titre-concordant", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#method", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "A rough titre is 20.80 cm³. The accurate runs give 20.25, 20.35 and 20.65 cm³. Use runs within 0.10 cm³ of each other. Calculate their mean titre in cm³.",
+    correct: 20.3,
+    tolerance: 0.0001,
+    answerUnit: "cm³",
+    model: "20.30 cm³",
+    explain: "20.25 and 20.35 differ by 0.10. Their mean is (20.25 + 20.35) ÷ 2 = 20.30 cm³.",
+    misconception: "The rough run locates the endpoint. The 20.65 reading lies outside the stated range.",
+    hintCue: "Which two accurate runs meet the agreement criterion?"
+  });
+  X("titre-ratio", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#calc", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "A 10.0 cm³ acid sample reacts with 12.0 cm³ of 0.200 mol/dm³ alkali. Two moles of alkali react with each mole of acid. Calculate the acid concentration in mol/dm³.",
+    correct: 0.12,
+    tolerance: 0.0001,
+    answerUnit: "mol/dm³",
+    model: "0.120 mol/dm³",
+    explain: "The alkali supplies 0.0120 × 0.200 = 0.00240 mol. The acid contains half as many moles. Dividing 0.00120 mol by 0.0100 dm³ gives 0.120 mol/dm³.",
+    misconception: "Applying a 1:1 ratio doubles the calculated acid concentration.",
+    hintCue: "How many moles of acid react with the measured alkali?"
+  });
+  X("titre-overshoot", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#calc", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A student adds excess standard alkali to an acid sample and uses this titre to calculate the acid concentration. Explain how this affects the calculated concentration.",
+    markPoints: ["The recorded alkali volume exceeds the volume needed to react with the acid.", "The calculation assigns too many moles to the fixed acid sample, so its estimated concentration is too high."],
+    markNotes: [
+      {accept: ["More alkali was delivered than was needed for neutralisation."], notEnough: ["The titre is wrong. Say which way the volume changes."]},
+      {accept: ["The calculation counts extra alkali as if it reacted, so it overestimates the amount of acid in the same sample volume."], notEnough: ["The acid becomes more concentrated. Its calculated concentration changes, not the original sample."]}
+    ],
+    model: "The excess volume makes the calculation overestimate the alkali that reacted. This overestimates the acid moles in the pipetted volume and gives too high a concentration.",
+    explain: "Trace the effect from volume through moles to concentration.",
+    misconception: "The acid concentration in the original sample has not changed.",
+    hintCue: "Does all the delivered alkali react with acid?"
+  });
+  X("titre-colour", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#endpoint", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A red sample masks the indicator colour. Justify using a calibrated pH meter to locate the endpoint.",
+    markPoints: ["The sample colour obscures the indicator change.", "A meter measures pH independently of colour; the rapid change in pH identifies the endpoint region."],
+    markNotes: [
+      {accept: ["The background colour hides the indicator transition."], notEnough: ["The sample is red. Connect this to the difficulty in judging the endpoint."]},
+      {accept: ["The meter can detect a sharp change in pH even when no colour change can be seen."], notEnough: ["A meter is more accurate. Explain which signal it measures."]}
+    ],
+    model: "The red sample makes the indicator change difficult to judge. Meter readings reveal the steep change in pH even when the colour is obscured.",
+    explain: "Connect the sample property to the measurement the instrument makes.",
+    misconception: "A pH of 7 is not a universal endpoint.",
+    hintCue: "Which measured change remains detectable?"
+  });
+  X("titre-curve", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#endpoint", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "The pH readings after adding 14, 15, 16 and 17 cm³ of alkali are 4.3, 4.8, 9.1 and 9.5 respectively. Interpret the readings to locate the endpoint interval. Explain how to narrow it on a repeat.",
+    markPoints: ["The steepest rise occurs between 15 and 16 cm³.", "Take pH readings after smaller additions in that interval."],
+    markNotes: [
+      {accept: ["The largest pH change is from 4.8 to 9.1, between 15 and 16 cm³."], notEnough: ["Exactly 15.5 cm³. The readings only locate an interval."]},
+      {accept: ["Test more closely spaced volumes between 15 and 16 cm³ and record the pH at each."], notEnough: ["Repeat at the same four volumes. That leaves the interval just as wide."]}
+    ],
+    model: "The pH rises by 4.3 between 15 and 16 cm³. On a repeat, add smaller volumes and record pH more frequently within that range.",
+    explain: "The readings bracket the steep rise. They do not give an exact endpoint volume.",
+    misconception: "A higher final pH does not make 17 cm³ the endpoint.",
+    hintCue: "Compare changes between adjacent readings."
+  });
+  X("titre-thermal", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#endpoint", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "During a neutralisation, the temperature rises as titrant is added and then falls. Explain how the temperature pattern can help locate the endpoint in an opaque sample.",
+    markPoints: ["The peak or change from rising to falling temperature indicates the endpoint region in these data.", "A temperature reading does not depend on seeing an indicator change."],
+    markNotes: [
+      {accept: ["Use the titrant volume where the temperature trend turns from rising to falling."], notEnough: ["Give the peak temperature alone. The endpoint is located by the volume at that change."]},
+      {accept: ["A temperature probe can track the reaction even when the mixture hides a colour change."], notEnough: ["The mixture gets clearer. A change in clarity is unnecessary."]}
+    ],
+    model: "Locate the volume near the temperature peak, where the rising trend changes. A thermometer can follow this change in an opaque mixture.",
+    explain: "Compare the direction of change with the volume added.",
+    misconception: "A single high temperature without its associated volume or neighbouring readings cannot establish an endpoint.",
+    hintCue: "Where does the trend change?"
+  });
+  X("titre-auto", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#endpoint", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A laboratory will titrate many similar samples. Compare using an autotitrator with judging each indicator endpoint by eye.",
+    markPoints: ["The autotitrator dispenses titrant and detects the endpoint using an instrument, reducing differences between observers.", "It requires calibration or has a higher equipment cost; visual titration uses simpler equipment."],
+    markNotes: [
+      {accept: ["An instrument applies the same endpoint rule across samples; different people may judge an indicator colour differently."], notEnough: ["It is always right. Its result still depends on setup and calibration."]},
+      {accept: ["A visual setup costs less, or the automated equipment needs calibration. Either comparison is relevant."], notEnough: ["It is better. Give a specific trade-off."]}
+    ],
+    model: "An autotitrator can apply the same endpoint criterion throughout the batch. It costs more and needs calibration. With a visual indicator, staff judge the colour change themselves.",
+    explain: "A useful comparison links the method to a consequence for repeated measurements.",
+    misconception: "Consistent results can still be biased if the instrument is poorly calibrated.",
+    hintCue: "Who or what decides when the endpoint has been reached?"
+  });
 
   // ---- Ions, strips and colorimetry (specification 3.1, 3.2.1, 3.5.2); taught in the four lessons added 21 Dec
   S("a3-cation-ammonium", "3.2.1", "core", "produce", "f173/3.2.1.cations#gas", "C:M R:M A:M S:M",
@@ -473,6 +623,86 @@
     "Each step doubles the total volume, so the concentration is halved: 80 to 40 to 20 mmol/dm\u00b3.", "How much does each step halve it?");
 
   // ---- Instruments, separation and biosensors (3.2.2, 3.4, 3.5.3), added 21 Dec
+  X("inst-lamp", "3.2.2", "core", "produce", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "An element-specific lamp shines through a cloud of sample atoms. Which technique measures the light lost from the beam?",
+    accepted: ["AAS", "atomic absorption", "atomic absorption spectroscopy", "atomic absorption spectrometry"],
+    model: "Atomic absorption spectroscopy (AAS).",
+    explain: "The atoms absorb light at a characteristic wavelength. The detector measures the reduction in transmitted light.",
+    misconception: "Atomic emission uses light given out by excited atoms.",
+    hintCue: "What happens to light from the lamp?"
+  });
+  X("inst-ratio", "3.2.2", "core", "produce", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Which ion property determines separation in the mass spectrometer of an ICP-MS instrument?",
+    accepted: ["mass-to-charge ratio", "mass to charge ratio", "mass/charge ratio", "mass-to-charge", "mass to charge", "m/z", "ratio of mass to charge"],
+    model: "Mass-to-charge ratio (m/z).",
+    explain: "Mass and charge together determine the separation. For ions with the same charge, different masses give different m/z values.",
+    misconception: "A wavelength belongs to the optical methods.",
+    hintCue: "Two properties of the ion enter the ratio."
+  });
+  X("inst-calibration", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#choosing", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "On a straight calibration line, 2 mg/L gives 18 signal units and 6 mg/L gives 42 units. An unknown gives 24 units. Calculate its concentration in mg/L.",
+    correct: 3,
+    tolerance: 0.001,
+    answerUnit: "mg/L",
+    model: "3 mg/L.",
+    explain: "The 24-unit rise between standards corresponds to 4 mg/L, so 6 signal units correspond to 1 mg/L. The unknown is 6 units above the lower standard: 2 + 1 = 3 mg/L.",
+    misconception: "Dividing the unknown signal by a standard signal assumes the line passes through zero.",
+    hintCue: "How far above the lower standard is the unknown?"
+  });
+  X("inst-optics", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Compare the source of the measured light in atomic absorption and atomic emission spectroscopy.",
+    markPoints: ["In AAS an external lamp supplies light; atoms absorb part of that beam.", "In AES excited atoms or ions in the sample give out the light being measured."],
+    markNotes: [{"accept": ["reduction of transmitted light from a lamp"], "notEnough": ["saying only both use light"]}, {"accept": ["light emitted as excited particles lose energy"], "notEnough": ["describing absorption as light given off"]}],
+    model: "AAS measures how much of the lamp beam is absorbed. AES detects light given out by excited particles in the sample.",
+    explain: "Follow the light from its source to the detector in each instrument.",
+    misconception: "A flame does not make both instruments emission instruments.",
+    hintCue: "Where did the measured light originate?"
+  });
+  X("inst-two-readings", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two samples give an emission line at the same wavelength. Sample B gives the stronger signal under identical calibrated conditions. Interpret the wavelength and the signal strength separately.",
+    markPoints: ["The matching characteristic wavelength supports the same element in both samples.", "Within the calibrated range, the stronger signal supports a higher concentration in B."],
+    markNotes: [{"accept": ["same element contributes that line"], "notEnough": ["assuming all elements in both samples are identical"]}, {"accept": ["greater concentration of that element in B"], "notEnough": ["saying that brighter means a heavier element"]}],
+    model: "The wavelength identifies the emitting element. With the same conditions and a valid calibration, the stronger line indicates more of that element per unit volume.",
+    explain: "Distinguish identity from amount.",
+    misconception: "One matching line does not show that the mixtures have identical composition.",
+    hintCue: "Which feature is used for identity?"
+  });
+  X("inst-blank", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#choosing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A reagent blank gives a lead signal similar to the signal from a blood sample. Explain why the sample reading alone is weak evidence of lead in the blood.",
+    markPoints: ["The blank contains no blood but gives a lead signal, suggesting background or contamination.", "The result does not show a clear contribution from the blood above that background."],
+    markNotes: [{"accept": ["lead may come from reagents or equipment"], "notEnough": ["assuming the blank contains a known lead standard"]}, {"accept": ["check the contamination or background and repeat with a suitable blank"], "notEnough": ["reporting the full sample signal as blood lead"]}],
+    model: "A similar signal appears without blood. Check the reagents and equipment and establish the background before attributing the signal to the patient sample.",
+    explain: "A sensitive instrument can detect contamination as well as an element from the sample.",
+    misconception: "Sensitivity does not establish where an element came from.",
+    hintCue: "What was missing from the blank?"
+  });
+  X("inst-element-only", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#choosing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "ICP-MS detects iron in a prepared solution made from tissue. Assess the claim that the result by itself identifies iron(III) in the original tissue.",
+    markPoints: ["The measurement supports the presence of iron as an element.", "The sample preparation and plasma measurement do not preserve evidence of the original oxidation state in this test."],
+    markNotes: [{"accept": ["iron was detected"], "notEnough": ["claiming that the tissue contained iron metal"]}, {"accept": ["separate chemical evidence would be needed to distinguish iron(II) from iron(III)"], "notEnough": ["treating a detected ion charge as its original state"]}],
+    model: "The result identifies elemental iron in the sample. The plasma produces ions for measurement. That does not establish which form of iron was present in the tissue.",
+    explain: "Keep the original chemical form separate from the ions measured inside the instrument.",
+    misconception: "Elemental analysis alone does not identify an original compound.",
+    hintCue: "At what stage were the measured ions produced?"
+  });
+  X("inst-choose", "3.2.2", "apply", "transfer", "f173/3.2.2.instruments#choosing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A laboratory needs results for five trace elements from one sample. Its AAS setup measures one element at a time. Justify using ICP-MS and describe one limitation.",
+    markPoints: ["ICP-MS can measure multiple elements at low concentrations in one run.", "It needs expensive equipment, trained staff or careful contamination control."],
+    markNotes: [{"accept": ["sensitivity and multi-element analysis match this sample"], "notEnough": ["saying it is the best machine without a reason"]}, {"accept": ["a specific cost or quality-control limitation"], "notEnough": ["claiming all alternatives cannot detect metals"]}],
+    model: "ICP-MS meets the need for several low-level measurements in one run. Contamination control is especially important because tiny amounts from reagents or equipment may also be detected.",
+    explain: "Tie the choice to both the number of elements and their concentration.",
+    misconception: "High sensitivity does not remove the need for calibration.",
+    hintCue: "Which two requirements must the technique meet?"
+  });
+
   S("a3-aas", "3.2.2", "core", "produce", "f173/3.2.2.instruments#principles", "C:M R:M A:M S:M",
     "In atomic emission spectroscopy, what identifies the element?",
     [["The wavelengths of light it gives out", ""], ["The mass of the pellet it forms", "A pellet belongs to centrifugation."], ["The time it takes to leave a column", "That is retention time, used in chromatography."], ["The colour of a reagent pad", "Reagent pads belong to test strips."]],
@@ -507,18 +737,200 @@
     "100% minus 80% is 20%.", "What is left after the transmitted light?");
 
   // ---- Specification coverage questions, added 22 Dec
+  X("haem-range", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "A laboratory reports haemoglobin of 109 g/L. The applicable reference range is 120–160 g/L. Calculate how far the result falls below the lower limit, in g/L.",
+    correct: 11,
+    tolerance: 0.001,
+    answerUnit: "g/L",
+    model: "11 g/L.",
+    explain: "Use the lower limit: 120 − 109 = 11 g/L.",
+    misconception: "Subtracting from 160 uses the upper limit rather than the boundary crossed.",
+    hintCue: "Which end of the range is nearest to the result?"
+  });
+  X("haem-film", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Compare the central cell with the surrounding round cells in this blood film. Use one visible feature to support identifying the central cell as a white blood cell.",
+    figure: {"src": "/assets/micrographs/hb-wbc-neutrophil.webp", "width": 300, "height": 300, "alt": "The central cell contains a dark structure with connected lobes. Surrounding round cells have pale centres.", "credit": "Echinaceapallida", "source": "https://commons.wikimedia.org/wiki/File:Blood-neutrophil1.jpg", "licence": "https://creativecommons.org/licenses/by-sa/4.0/", "adaptation": "Cropped to one cell, resized and converted to WebP; no colour or brightness change."},
+    markPoints: ["The central cell contains a dark, lobed structure consistent with a stained nucleus.", "The surrounding mature red cells show no such nucleus, supporting the distinction."],
+    markNotes: [{"accept": ["several connected dark lobes within the central cell"], "notEnough": ["saying only that it is purple"]}, {"accept": ["the round red cells have pale centres without a dark nucleus"], "notEnough": ["claiming the pale centres are nuclei"]}],
+    model: "The central cell has a dark, lobed nucleus. The surrounding round cells lack a visible nucleus. That contrast supports a white blood cell among mature red cells.",
+    explain: "Connect the location and shape of the stained structure to the identification.",
+    misconception: "The colour of the surrounding background is not a cell feature.",
+    hintCue: "Compare what is visible inside each cell."
+  });
+  X("haem-method", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A doctor asks whether the platelet count is low and whether red cells are unusually shaped. Justify using both a full blood count and a stained blood film.",
+    markPoints: ["The full blood count gives a platelet count per volume for comparison with a reference range.", "The film shows individual red-cell shapes, which a count alone cannot establish."],
+    markNotes: [{"accept": ["quantitative platelet result"], "notEnough": ["stating only that blood is tested"]}, {"accept": ["microscopic examination reveals morphology"], "notEnough": ["assuming a low count identifies the cells’ shape"]}],
+    model: "Use the count to compare platelets with the laboratory range. Examine the film to see individual red cells and assess their shape.",
+    explain: "Choose the measurement that answers each question.",
+    misconception: "The number of cells in one pictured field is not a platelet count per litre.",
+    hintCue: "Which question needs numbers and which needs an image?"
+  });
+  X("haem-iron", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A patient has low haemoglobin and low ferritin. Explain what each finding contributes to an assessment of iron deficiency anaemia.",
+    markPoints: ["Low haemoglobin relative to the applicable range supports anaemia.", "Low ferritin supports depleted iron stores and helps explain the anaemia."],
+    markNotes: [{"accept": ["reduced haemoglobin concentration"], "notEnough": ["assuming haemoglobin measures iron stores directly"]}, {"accept": ["supports iron deficiency as a cause"], "notEnough": ["claiming low ferritin establishes the reason the iron was lost"]}],
+    model: "Haemoglobin indicates whether anaemia is present. Ferritin adds evidence about iron stores. Together the results support iron deficiency anaemia, though they do not explain why stores are low.",
+    explain: "Separate evidence about the condition from evidence about its cause.",
+    misconception: "Low haemoglobin alone does not identify iron deficiency.",
+    hintCue: "Which result describes iron stores?"
+  });
+  X("haem-group", "2.3", "core", "produce", "f173/2.3.haematology#typing", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Red cells clump with both anti-A and anti-B reagents. What is their ABO group?",
+    accepted: ["AB", "group AB", "blood group AB", "type AB"],
+    model: "Group AB.",
+    explain: "Each reagent clumps cells carrying its matching antigen, so both A and B antigens are present.",
+    misconception: "Group O cells lack both antigens and would not clump with either reagent.",
+    hintCue: "Which two antigens were detected?"
+  });
+  X("haem-compatibility", "2.3", "apply", "transfer", "f173/2.3.haematology#typing", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A group B patient has anti-A antibodies. Explain why transfusing group A red cells could harm this patient.",
+    markPoints: ["Anti-A in the recipient can bind to A antigens on the donor red cells.", "This can cause clumping and destruction of the transfused red cells."],
+    markNotes: [{"accept": ["recipient antibodies recognise donor A antigens"], "notEnough": ["reversing the source of the antibody and antigen"]}, {"accept": ["agglutination or haemolysis can cause a transfusion reaction"], "notEnough": ["saying only that the groups differ"]}],
+    model: "The recipient’s anti-A can bind to A antigens on the donated cells. They may clump and be destroyed, causing a transfusion reaction.",
+    explain: "Track which blood supplies the antibodies and which supplies their target.",
+    misconception: "ABO group alone does not cover every clinical compatibility check.",
+    hintCue: "Where are the A antigens in this scenario?"
+  });
+  X("haem-high-count", "2.3", "apply", "transfer", "f173/2.3.haematology#counts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A white cell count is above the laboratory reference range. Assess the conclusion that the patient definitely has an infection.",
+    markPoints: ["The count is compatible with infection but is not specific to it.", "Additional findings such as symptoms, examination or further investigations are needed to assess the cause."],
+    markNotes: [{"accept": ["other causes can increase white cell count"], "notEnough": ["treating above-range as a diagnosis"]}, {"accept": ["a blood film or other appropriate evidence can inform further assessment"], "notEnough": ["repeating the diagnostic claim without further evidence"]}],
+    model: "An infection could raise the count. The result measures the number of cells, not what made it rise. Other findings are needed to interpret it.",
+    explain: "State the observation before interpreting possible causes.",
+    misconception: "One result outside a range cannot identify a unique disease.",
+    hintCue: "What did the laboratory actually measure?"
+  });
+
   S("a2-iron-test", "2.3", "core", "produce", "f173/2.3.haematology#counts", "C:M R:M A:M S:M",
     "A patient has anaemia. Why is the iron level in the blood measured?",
-    [["To see if lack of iron is the cause", ""], ["To find the patient's ABO blood group", "Blood typing finds the blood group."], ["To count the white blood cells", "A blood count does that."], ["To check for a bacterial infection", "Iron levels alone do not confirm a bacterial infection."]],
-    "Anaemia has several causes. A low iron level points to iron deficiency.", "What might the anaemia be caused by?");
+    [["To investigate whether iron deficiency could be contributing", ""], ["To find the patient's ABO blood group", "Blood typing finds the blood group."], ["To count the white blood cells", "A blood count does that."], ["To check for a bacterial infection", "Iron level does not show infection."]],
+    "Anaemia has several causes. Iron studies help assess whether iron deficiency is contributing; serum iron alone does not establish the cause.", "What might the anaemia be caused by?");
   S("a2-blood-group-o", "2.3", "core", "produce", "f173/2.3.haematology#typing", "C:M R:M A:M S:M",
     "A blood sample does not clump with anti-A or with anti-B. What is the blood group?",
     [["Group O", ""], ["Group A", "Group A cells clump with anti-A."], ["Group B", "Group B cells clump with anti-B."], ["Group AB", "Group AB cells clump with both."]],
     "No clumping means that neither antigen A nor antigen B is present.", "Which group has neither antigen?");
+  X("findings-label", "2.4", "apply", "transfer", "f173/2.4.microbiology#reports", "C:M R:M A:L S:M", {
+    type: "written", stem: "The specimen label says P14. Its report says P41. Explain why the finding cannot yet be assigned to P14.",
+    markPoints: ["The identifiers refer to different records.", "The link between the specimen and the result must be verified before attributing the result to a person."],
+    markNotes: [{accept: ["The codes differ."], notEnough: ["Something is wrong. State the mismatch."]}, {accept: ["The finding could belong to another specimen."], notEnough: ["It must be a typing error. That assumes the cause."]}],
+    model: "The codes differ. Until the laboratory verifies which specimen the report describes, the result cannot be attributed to P14.",
+    explain: "A result can be technically correct and still be attached to the wrong record.", misconception: "Similar-looking codes do not establish identity.", hintCue: "What link is missing?" });
+  X("findings-scope", "2.4", "apply", "transfer", "f173/2.4.microbiology#reports", "C:M R:M A:M S:M", {
+    type: "written", stem: "A report says “target not detected in this sample”. Explain why “the sample contains no microorganisms” goes beyond the evidence.",
+    markPoints: ["The report concerns one target.", "Other microorganisms could be present without being reported by this test."],
+    markNotes: [{accept: ["Only the stated target was tested for."], notEnough: ["The test could be wrong. Consider its scope."]}, {accept: ["The test gives no result for other organisms."], notEnough: ["The sample must contain others. Their presence is unknown."]}],
+    model: "The result concerns the named target. It gives no evidence about whether other microorganisms were present.",
+    explain: "Keep a negative conclusion within the scope of the test and specimen.", misconception: "A negative result for one target does not establish sterility.", hintCue: "What was the test designed to detect?" });
+  X("findings-cause", "2.4", "apply", "transfer", "f173/2.4.microbiology#reports", "C:M R:M A:M S:M", {
+    type: "written", stem: "A skin sample contains an organism also found on healthy skin. Explain why this finding alone cannot establish the cause of a rash.",
+    markPoints: ["The result establishes presence in the sample.", "Presence on healthy skin provides another explanation for the finding, independent of the rash."],
+    markNotes: [{accept: ["The organism was detected."], notEnough: ["The patient has an infection. This assumes causation."]}, {accept: ["It may have been present before the rash as part of the usual skin microbiota."], notEnough: ["It can never cause illness. The evidence does not show that either."]}],
+    model: "The organism was present, but it also occurs on healthy skin. It could have been there independently of the rash.",
+    explain: "Laboratory findings are interpreted alongside clinical evidence.", misconception: "Finding an organism does not by itself show that it caused the symptoms.", hintCue: "What could explain the same finding on healthy skin?" });
+  X("findings-coverage", "2.4", "apply", "produce", "f173/2.4.microbiology#reports", "C:M R:M A:L S:M", {
+    type: "number", stem: "A batch contains 25 reports. Two are pending and three are invalid. Of the completed, valid reports, five are positive. Calculate the percentage positive among the completed, valid reports.",
+    correct: 25, tolerance: 0.001, answerUnit: "%", model: "25%.", explain: "25 − 2 − 3 = 20 valid reports. 5 ÷ 20 × 100% = 25%.", misconception: "Including pending or invalid reports treats an unknown outcome as negative.", hintCue: "Which reports have an interpretable outcome?" });
+  S("findings-observation", "2.4", "core", "complete", "f173/2.4.microbiology#reports", "C:M R:M A:L S:M",
+    "A laboratory photograph shows two pale circular patches. Which entry records only what is visible?",
+    [["Two pale, roughly circular patches are visible", ""], ["Two different species are present", "Patch count does not establish species count."], ["Both patches contain the same species", "Similar appearance alone does not establish identity."], ["The sample is contaminated", "The picture alone does not explain how the patches arose."]],
+    "Record the number, shape and appearance separately from any interpretation.", "What can a reader check directly in the photograph?");
+  X("findings-invalid", "2.4", "core", "produce", "f173/2.4.microbiology#reports", "C:L R:M A:L S:L", {
+    type: "short", stem: "A laboratory reports that a test failed its quality check. Which status applies to its result: positive, negative or invalid?",
+    accepted: ["invalid", "invalid result", "invalid test", "inconclusive", "uninterpretable"], model: "Invalid.", explain: "A failed quality check prevents interpretation in either direction.", misconception: "A negative result requires a valid test.", hintCue: "Can the result be interpreted?" });
+  X("findings-disposal", "2.4", "apply", "produce", "f173/2.4.microbiology#safe", "C:M R:M A:L S:M", {
+    type: "written", stem: "A used laboratory container looks clean. Explain why appearance alone cannot establish that it is safe for ordinary waste.",
+    markPoints: ["Microorganisms can be present without being visible.", "Discarding contaminated material could expose people who handle the waste."],
+    markNotes: [{accept: ["The absence of visible residue does not establish sterility."], notEnough: ["It looks dirty. The question says it looks clean."]}, {accept: ["People handling waste could come into contact with microorganisms."], notEnough: ["It is unsafe. Explain who could be exposed."]}],
+    model: "Microorganisms can remain on a surface that looks clean. Ordinary disposal could expose waste handlers, so the laboratory's waste rules still apply.",
+    explain: "The disposal decision depends on the material’s use and hazard.", misconception: "Visual inspection cannot establish sterility.", hintCue: "What could be present but invisible?" });
+  S("findings-role", "2.4", "core", "complete", "f173/2.4.microbiology#safe", "C:M R:M A:L S:L",
+    "A sample is contaminated during handling. Which consequence concerns the validity of the report?",
+    [["The reported finding may come from outside the original sample", ""], ["The original sample must have contained the reported organism", "Contamination introduces another possible source."], ["Every result in the batch must be negative", "One contamination event does not establish other outcomes."], ["A result recorded twice becomes valid", "Copying the same result does not resolve its origin."]],
+    "Asepsis helps preserve the link between the specimen and the reported finding.", "Which answer concerns where the finding came from?");
   S("a2-lawn-plate", "2.4", "core", "produce", "f173/2.4.microbiology#plates", "C:M R:M A:M S:M",
     "Which plate is most suitable for testing antibiotic discs?",
     [["A lawn plate, with even growth", ""], ["A streak plate, with single colonies", "Single colonies do not show clear zones around discs."], ["An uninoculated sterile plate", "There would be no bacteria to test."], ["A plate left open to the air", "That would be contaminated."]],
     "Even growth over the surface lets clear zones around the discs be compared.", "Which plate has bacteria all over the surface?");
+  X("assay-target", "2.5", "core", "produce", "f173/2.5.immunoassays#principle", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Which hormone is the target of a urine pregnancy immunoassay?",
+    accepted: ["hCG", "human chorionic gonadotrophin", "human chorionic gonadotropin"],
+    model: "Human chorionic gonadotrophin (hCG).",
+    explain: "The antibody recognises hCG. The label makes binding detectable.",
+    misconception: "The antibody in the strip is the reagent; hCG is the target in the sample.",
+    hintCue: "Give the hormone name or its abbreviation."
+  });
+  X("assay-binding", "2.5", "apply", "transfer", "f173/2.5.immunoassays#principle", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "An assay uses an antibody carrying a coloured label. Explain the separate roles of the binding site and the label.",
+    markPoints: ["The antibody binding site preferentially recognises the target.", "The label provides a detectable signal when it accumulates at the readout."],
+    markNotes: [{"accept": ["complementary shape or chemistry enables binding"], "notEnough": ["saying the dye selects the hormone"]}, {"accept": ["allows binding to be seen or measured"], "notEnough": ["describing the label as the target"]}],
+    model: "The binding site determines which molecules the antibody recognises. The label makes the captured material detectable.",
+    explain: "Trace recognition and readout separately.",
+    misconception: "A darker label does not by itself make recognition more specific.",
+    hintCue: "Which part recognises the target?"
+  });
+  X("assay-cross", "2.5", "apply", "transfer", "f173/2.5.immunoassays#principle", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "An assay gives a signal in a sample containing a molecule similar to its target. A separate measurement finds no target. Explain a possible reason for the signal.",
+    markPoints: ["The similar molecule may bind to the assay antibody.", "This can generate a signal that is interpreted as target present: a false positive."],
+    markNotes: [{"accept": ["cross-reaction because the molecules share a feature recognised by the antibody"], "notEnough": ["saying that all antibodies bind all proteins"]}, {"accept": ["the signal can come from another molecule"], "notEnough": ["assuming the separate result is certainly wrong"]}],
+    model: "The similar molecule may fit the antibody binding site and generate a signal. This would give a positive result even though the target is absent.",
+    explain: "Use cross-reactivity as a possible explanation, rather than proof of what happened.",
+    misconception: "High specificity does not guarantee perfect specificity.",
+    hintCue: "What besides the intended target could have bound?"
+  });
+  X("assay-strips", "2.5", "apply", "transfer", "f173/2.5.immunoassays#results", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Both strips show a line at T. Use the diagram to interpret each strip. For this assay, a positive result requires a line at both C and T.",
+    figure: {src: "/human-biology/f173-assay-lines.svg", width: 340, height: 148, alt: "Strip L has vertical lines at C and T. Strip M has a vertical line at T only."},
+    markPoints: ["Strip L has both lines, supporting target detected.", "Strip M has no C line, so its result is invalid even though T is visible."],
+    markNotes: [{"accept": ["L is a valid positive"], "notEnough": ["reporting a concentration from the line"]}, {"accept": ["M must be repeated with a fresh test"], "notEnough": ["calling M negative or positive from T alone"]}],
+    model: "L has the control and test lines required for a positive reading. M lacks the control line; its test line cannot be interpreted.",
+    explain: "Check the control before reading the test line.",
+    misconception: "A test line cannot validate its own strip.",
+    hintCue: "Which strip meets the stated rule?"
+  });
+  X("assay-calibration", "2.5", "apply", "transfer", "f173/2.5.immunoassays#results", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "A hormone assay gives signals of 12 and 28 units for standards of 4 and 12 ng/mL respectively. A sample gives 18 units. Calculate its concentration in ng/mL on the straight line between the standards.",
+    correct: 7,
+    tolerance: 0.001,
+    answerUnit: "ng/mL",
+    model: "7 ng/mL.",
+    explain: "A change of 16 signal units corresponds to 8 ng/mL. The sample is 6 signal units above the lower standard, so add 3 ng/mL to 4 ng/mL.",
+    misconception: "The detector signal of 18 units is not itself a concentration of 18 ng/mL.",
+    hintCue: "Find the change in concentration for each additional signal unit."
+  });
+  X("assay-monitor", "2.5", "apply", "transfer", "f173/2.5.immunoassays#results", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A clinic wants to know whether a hormone concentration fell between two visits. Both qualitative tests are positive. Justify the type of measurement needed.",
+    markPoints: ["A positive qualitative test indicates detection at each visit but gives no concentration.", "Use comparable quantitative measurements with a calibration to compare the two concentrations."],
+    markNotes: [{"accept": ["both could remain above the detection threshold despite a fall"], "notEnough": ["assuming two positive tests mean equal concentrations"]}, {"accept": ["report a numerical value with units at each visit"], "notEnough": ["repeating the same positive/negative reading"]}],
+    model: "Both visits could yield positive results even if the concentration fell. The clinic needs calibrated concentration measurements on comparable samples from the two visits.",
+    explain: "Choose the output that answers the clinical question.",
+    misconception: "Counting the number of positive tests does not measure the size of a change.",
+    hintCue: "What information is missing from a positive result?"
+  });
+  X("assay-marker", "2.5", "apply", "transfer", "f173/2.5.immunoassays#principle", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "An immunoassay measures PSA in blood. A result is above the laboratory reference range. Assess the claim that this establishes prostate cancer.",
+    markPoints: ["The assay measures a protein concentration rather than directly identifying cancer.", "An elevated value can have other causes and needs interpretation alongside further clinical evidence."],
+    markNotes: [{"accept": ["PSA is the measured target"], "notEnough": ["saying the assay detected cancer cells"]}, {"accept": ["the result can support further assessment"], "notEnough": ["stating an elevated result proves a diagnosis"]}],
+    model: "The assay detects PSA and the result is above the range. The measurement alone cannot distinguish cancer from other causes of a raised PSA.",
+    explain: "Separate specificity for a molecule from specificity for a disease.",
+    misconception: "An antibody can recognise its intended target even when the proposed diagnosis is incorrect.",
+    hintCue: "What exactly does the antibody recognise?"
+  });
+
   S("a2-qual-quant", "2.5", "core", "produce", "f173/2.5.immunoassays#results", "C:M R:M A:M S:M",
     "Which statement describes a qualitative result?",
     [["It shows whether a substance is present", ""], ["It gives a concentration with a unit", "That is a quantitative result."], ["It is always more accurate", "Qualitative results are not always more accurate."], ["It needs no control to be valid", "Controls are still needed."]],
@@ -531,6 +943,78 @@
     "A urine strip is positive for leukocytes. What is the most reasonable conclusion?",
     [["Infection is possible; confirm it", ""], ["A urinary infection is now certain", "A strip is a screening test, not a diagnosis."], ["The person certainly has diabetes mellitus", "Glucose, not leukocytes, is linked to diabetes."], ["The strip must be out of date", "Nothing suggests that the strip is faulty."]],
     "A strip result is a screen. A laboratory test confirms it.", "Is a strip a screening test or a diagnosis?");
+  X("gcms-retention", "3.3.2", "core", "produce", "f173/3.3.2.gcms#separate", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "What term means the time between injecting a sample and detecting a particular chromatographic peak?",
+    accepted: ["retention time", "the retention time"],
+    model: "Retention time.",
+    explain: "Read along the time axis to the peak. Peak area measures a different property.",
+    misconception: "The time of the final peak is not the retention time for every component.",
+    hintCue: "Give the name of the interval for one component."
+  });
+  X("gcms-phase", "3.3.2", "apply", "transfer", "f173/3.3.2.gcms#separate", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A dissolved compound decomposes before it can be vaporised. Compare GC and LC for separating it intact.",
+    markPoints: ["GC requires the compound to enter the gas phase without breaking down.", "LC carries the dissolved compound through the column with a liquid and is therefore the better fit here."],
+    markNotes: [{"accept": ["decomposition would change what is analysed by GC"], "notEnough": ["saying GC cannot analyse any liquid sample"]}, {"accept": ["a liquid mobile phase avoids the need to vaporise the compound"], "notEnough": ["saying only that LC is more accurate"]}],
+    model: "GC would risk measuring breakdown products. LC can separate the dissolved compound without first turning it into a gas.",
+    explain: "Select the method from the sample property that matters.",
+    misconception: "The original sample being liquid does not by itself rule out GC.",
+    hintCue: "What must happen before a compound can travel in a carrier gas?"
+  });
+  X("gcms-coelute", "3.3.2", "apply", "transfer", "f173/3.3.2.gcms#identify", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two reference compounds have the same retention time but different mass spectra. An unknown has that retention time. Explain what additional comparison would help distinguish the references.",
+    markPoints: ["Compare the unknown spectrum with both reference spectra.", "Use the pattern of m/z peaks and relative intensities because retention time alone fits both."],
+    markNotes: [{"accept": ["compare the whole ion pattern with both candidates"], "notEnough": ["matching only one ion common to both"]}, {"accept": ["matching characteristic peaks can favour one candidate"], "notEnough": ["assuming the shared retention time settles identity"]}],
+    model: "Compare the positions and relative intensities of the unknown’s spectral peaks with both references. Their shared retention time cannot distinguish them.",
+    explain: "Seek evidence that differs between the two candidates.",
+    misconception: "Repeating the same retention-time comparison does not resolve the ambiguity.",
+    hintCue: "Which measurement differs between the references?"
+  });
+  X("gcms-trace", "3.3.2", "apply", "transfer", "f173/3.3.2.gcms#identify", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "The trace shows a sample run. Reference P peaks at 2 minutes and reference Q at 4 minutes under the same conditions. The spectrum at the later sample peak differs from Q. Assess the identification of that peak as Q.",
+    figure: {src: "/human-biology/f173-gcms-sample-trace.svg", width: 340, height: 182, alt: "Detector signal against time in minutes. A small peak is centred at 2 minutes and a taller peak at 4 minutes."},
+    markPoints: ["Its retention time agrees with Q.", "The spectrum disagrees, so the two observations do not jointly support a confident identification."],
+    markNotes: [{"accept": ["the later peak is at about four minutes"], "notEnough": ["identifying Q from peak height"]}, {"accept": ["check other reference spectra or for overlapping components"], "notEnough": ["ignoring the conflicting spectrum"]}],
+    model: "The later peak lies at 4 minutes, which fits Q. The mismatch in the mass spectrum weakens that identification; another compound might leave the column at the same time.",
+    explain: "Use the trace and the spectral evidence together.",
+    misconception: "A retention-time match alone does not prove identity.",
+    hintCue: "Which piece of evidence supports Q and which weakens it?"
+  });
+  X("gcms-overlap", "3.3.2", "apply", "transfer", "f173/3.3.2.gcms#identify", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A broad chromatographic peak contains ions characteristic of two different references. Explain how incomplete separation could produce this result.",
+    markPoints: ["Two components can leave the column at similar times.", "Their ions can contribute to the spectrum measured over the same interval."],
+    markNotes: [{"accept": ["two substances reach the detector together"], "notEnough": ["assuming a broad peak always means two compounds"]}, {"accept": ["both ion patterns may be represented"], "notEnough": ["assuming every detected ion must come from a single compound"]}],
+    model: "If two substances emerge together, their detector signals can overlap. The recorded spectrum may include contributions from both.",
+    explain: "A peak is a measured signal; it need not represent a pure substance.",
+    misconception: "A second set of ions is a reason to investigate overlap, not proof by itself.",
+    hintCue: "What would the detector receive if two components emerged together?"
+  });
+  X("gcms-area", "3.3.2", "apply", "transfer", "f173/3.3.2.gcms#identify", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "For the same compound, 2 mg/L gives a peak area of 50 units and 6 mg/L gives 150 units. A sample gives 125 units. Calculate its concentration in mg/L using the straight calibration line.",
+    correct: 5,
+    tolerance: 0.001,
+    answerUnit: "mg/L",
+    model: "5 mg/L.",
+    explain: "The increase of 100 area units corresponds to 4 mg/L. The sample is 75 units above the lower standard, so add 3 mg/L to 2 mg/L.",
+    misconception: "Retention time identifies where a peak appears; use area here to estimate concentration.",
+    hintCue: "How far is 125 between the two standard areas?"
+  });
+  X("gcms-quantity", "3.3.2", "apply", "transfer", "f173/3.3.2.gcms#identify", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Compounds U and V give equal peak areas. The detector gives twice as much area for each milligram of U as for each milligram of V. Interpret the equal areas.",
+    markPoints: ["The detector responds more strongly to U per milligram.", "Equal areas therefore require less U than V: half as much U under the stated response."],
+    markNotes: [{"accept": ["the same mass would produce a larger U signal"], "notEnough": ["assuming equal response for both"]}, {"accept": ["V is present at twice the mass of U"], "notEnough": ["equating peak area with mass without calibration"]}],
+    model: "Half as much U gives the same signal as V. Peak areas for different compounds need their own response information before amounts can be compared.",
+    explain: "Distinguish response per milligram from total detector response.",
+    misconception: "Equal areas need not represent equal masses.",
+    hintCue: "Which compound needs less mass to give the same signal?"
+  });
+
   S("a3-gc-suitable", "3.3.2", "core", "produce", "f173/3.3.2.gcms#separate", "C:M R:M A:M S:M",
     "Which sample is most suitable for gas chromatography?",
     [["Alcohol in blood, which forms a gas", ""], ["A large protein that is damaged by heating", "GC needs the sample to become a gas without breaking down."], ["Whole red blood cells", "Cells cannot be turned into a gas."], ["A solid piece of bone", "Bone cannot be turned into a gas for GC."]],
@@ -538,7 +1022,7 @@
   S("a3-lcms-order", "3.3.2", "core", "produce", "f173/3.3.2.gcms#identify", "C:M R:M A:M S:M",
     "In LC-MS, what happens first?",
     [["Chromatography separates the mixture", ""], ["The mass spectrometer sorts ions", "That happens after separation."], ["A stain is added to the column", "No stain is used."], ["The sample is spun in a centrifuge", "Centrifugation is a different technique."]],
-    "The mixture is separated first, then each substance is identified by mass.", "Which part comes first in the name?");
+    "The column separates components first. The mass spectrum then supplies evidence about identity.", "Which part comes first in the name?");
 
   // ---- General investigation skills (4.2, 4.3, 5.1), with examples unrelated to the assessed task; added 22 Dec
   S("a1-null-hypothesis", "4.2.1", "core", "produce", "f173/4.2.skills#hypothesis", "C:M R:M A:M S:M",
@@ -561,6 +1045,197 @@
     "A bottle carries a hazard symbol showing a flame. What does it mean?",
     [["The contents are flammable", ""], ["The contents are corrosive", "Corrosive is shown by liquid damaging a hand and a surface."], ["The contents are a biohazard", "A biohazard has its own symbol."], ["The contents must be heated", "A symbol is a warning, not an instruction."]],
     "A flame symbol warns that the substance catches fire easily.", "What does a flame suggest?");
+  X("record-groups", "4.3", "apply", "produce", "f173/4.3.recording#types", "C:M R:M A:L S:M", {
+    "type": "short",
+    "stem": "Blood groups A, B, AB and O are entered as codes 1 to 4. Are the underlying data qualitative or quantitative?",
+    "accepted": [
+      "qualitative",
+      "qualitative data",
+      "categorical",
+      "categorical data",
+      "nominal",
+      "nominal data"
+    ],
+    "model": "Qualitative.",
+    "explain": "The codes label categories. A larger code does not mean a greater amount.",
+    "misconception": "Numbers used as labels do not turn blood group into a measurement.",
+    "hintCue": "What does the code represent?"
+  });
+  X("record-count", "4.3", "apply", "produce", "f173/4.3.recording#types", "C:M R:M A:L S:M", {
+    "type": "short",
+    "stem": "A monitor counts complete heartbeats over ten seconds. Which type of quantitative data is this count?",
+    "accepted": [
+      "discrete",
+      "discrete data",
+      "discrete quantitative",
+      "discrete quantitative data"
+    ],
+    "model": "Discrete.",
+    "explain": "The count increases in whole beats.",
+    "misconception": "Time is measured continuously, but the recorded outcome here is a count.",
+    "hintCue": "Could the count include half a complete beat?"
+  });
+  X("record-heading", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "written",
+    "stem": "A results column headed “Size” contains pupil diameters measured in millimetres. Describe a heading that identifies the measurement and its unit.",
+    "markPoints": [
+      "The quantity is pupil diameter.",
+      "The unit is millimetres (mm)."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Diameter of pupil"
+        ],
+        "notEnough": [
+          "Size could refer to area or diameter."
+        ]
+      },
+      {
+        "accept": [
+          "mm or millimetres"
+        ],
+        "notEnough": [
+          "A number alone gives no unit."
+        ]
+      }
+    ],
+    "model": "Pupil diameter / mm.",
+    "explain": "Pupil diameter (mm) is equally clear. All values in that column use the same unit.",
+    "misconception": "The unit alone does not identify what was measured.",
+    "hintCue": "What length was actually measured?"
+  });
+  X("record-spread", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "written",
+    "stem": "Two sets of reaction times both average 250 ms. Set A contains 249, 250 and 251 ms. Set B contains 210, 250 and 290 ms. Compare what the individual readings show.",
+    "markPoints": [
+      "Set A has much less spread than set B.",
+      "The readings span 2 ms in A and 80 ms in B."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Set A is more consistent."
+        ],
+        "notEnough": [
+          "The means are equal. This misses the comparison of repeats."
+        ]
+      },
+      {
+        "accept": [
+          "The ranges are 2 ms and 80 ms."
+        ],
+        "notEnough": [
+          "Set B has a bigger value. Consider the spread of the whole set."
+        ]
+      }
+    ],
+    "model": "Set A spans only 2 ms, while set B spans 80 ms. The equal means hide the greater variation in B.",
+    "explain": "Keeping each repeat lets another reader assess the spread.",
+    "misconception": "The more consistent set is not necessarily closer to the true value.",
+    "hintCue": "Compare the highest and lowest time in each set."
+  });
+  X("record-trace", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "written",
+    "stem": "A flask cools for 20 minutes. The question is whether its temperature briefly rises between the start and end. Justify a recording method.",
+    "markPoints": [
+      "Record temperature at short, regular intervals using a suitable thermometer or temperature logger.",
+      "Frequent readings can reveal a rise between the endpoints."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Use a temperature probe connected to a logger."
+        ],
+        "notEnough": [
+          "Use a computer. Say what it records."
+        ]
+      },
+      {
+        "accept": [
+          "Choose intervals shorter than the rise you want to detect."
+        ],
+        "notEnough": [
+          "It is faster. Explain why frequent readings matter."
+        ]
+      }
+    ],
+    "model": "Use a temperature logger and set an interval short enough to capture the expected rise. Start and end readings alone could miss it.",
+    "explain": "A timed series preserves changes between the endpoints.",
+    "misconception": "A single average does not show when a rise happened.",
+    "hintCue": "Which part of the temperature history must be visible?"
+  });
+  X("record-image", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "written",
+    "stem": "Two cells have the same recorded width. A reader wants to compare the shapes of their nuclei. Justify one additional way of recording the observation.",
+    "markPoints": [
+      "Keep an image or accurate labelled drawing of each cell.",
+      "Each nuclear outline remains visible for comparison."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Photomicrographs at a stated scale."
+        ],
+        "notEnough": [
+          "A larger table does not record the outline."
+        ]
+      },
+      {
+        "accept": [
+          "The reader can compare round and elongated profiles."
+        ],
+        "notEnough": [
+          "More detail. Specify the feature."
+        ]
+      }
+    ],
+    "model": "Keep a labelled photomicrograph of each cell. It preserves the outline of each nucleus so the reader can compare their shapes.",
+    "explain": "Width reduces a complex shape to one measurement.",
+    "misconception": "Equal widths do not imply identical shapes.",
+    "hintCue": "What record would let the reader see an outline?"
+  });
+  X("record-missing", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "written",
+    "stem": "A pulse sensor disconnected during the third reading. The table records 0 beats per minute. Explain how to correct the record.",
+    "markPoints": [
+      "Mark the result as missing and record the disconnection.",
+      "Zero would indicate a measured value and would distort a mean if included."
+    ],
+    "markNotes": [
+      {
+        "accept": [
+          "Enter “no reading” and note the sensor fault."
+        ],
+        "notEnough": [
+          "Leave it blank without a reason."
+        ]
+      },
+      {
+        "accept": [
+          "Exclude the missing observation when calculating a mean."
+        ],
+        "notEnough": [
+          "Call it zero because no signal arrived."
+        ]
+      }
+    ],
+    "model": "Record “no reading — sensor disconnected”. A value of zero would imply a measurement and would lower the calculated mean.",
+    "explain": "Record the reason alongside the missing observation so the decision can be checked.",
+    "misconception": "A missing reading is different from a measured zero.",
+    "hintCue": "Did the instrument make a measurement?"
+  });
+  X("record-mean", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    "type": "number",
+    "stem": "Three valid volumes are 4.2, 4.4 and 4.3 mL. A fourth entry is marked “no reading”. Calculate the mean of the recorded volumes in mL.",
+    "correct": 4.3,
+    "tolerance": 0.001,
+    "answerUnit": "mL",
+    "model": "4.3 mL.",
+    "explain": "The recorded volumes total 12.9 mL. Divide by three valid readings to obtain 4.3 mL.",
+    "misconception": "Dividing by four would treat an absent measurement as zero.",
+    "hintCue": "How many measurements actually contributed to the total?"
+  });
   X("skills-outcome", "4.2.2", "core", "produce", "f173/4.2.skills#method", "C:L R:M A:L S:L", {
     type: "short", stem: "A student changes the thickness of a glove and measures the time taken to fasten six buttons. Which type of variable is the time taken?",
     accepted: ["dependent", "dependent variable", "response variable", "outcome variable"], model: "Dependent variable.",

@@ -275,8 +275,6 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
       else { if (state.feedback) feedback.dataset.verdict = "incorrect"; else delete feedback.dataset.verdict; feedback.textContent = state.feedback || ""; }
     }
     const actions = el("div", "", "school-journey-actions");
-    const retry = button("Try again", () => { state.correct = false; state.feedback = ""; persist(); render(); content.querySelector('input[name="answer"]:checked, .ks3-typed-task input, .ks3-typed-task button')?.focus(); });
-    retry.hidden = !state.feedback && !state.correct; actions.append(retry);
     if (task > 1) actions.append(button("Back", () => navigate("revise", task - 1)));
     const next = button(task === steps.length ? "Return to KS3 topics" : "Continue", () => { if (task === steps.length) location.href = "/ks3/"; else navigate("revise", task + 1); }, "school-primary"); next.hidden = !(state.correct || state.helpViewed); actions.append(next);
     form.append(choices, controls, hints, hintStatus, answer, feedback, actions); panel.append(form); content.append(panel);
@@ -296,7 +294,7 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
       else if (q.kind === "number") state.feedback = "Not quite. " + (q.near?.find(([value]) => value === readNumber(state.selected))?.[1] || "Check your working and try again.");
       else if (q.kind === "order") { const right = state.order.findIndex((item, place) => item !== place); state.feedback = "Not quite. " + (right ? "The first " + (right === 1 ? "step is" : right + " steps are") + " right. " : "Look again at which one comes first. ") + "Tap a step in your list to take it out."; }
       else { const option = q.options.find(o => o.label === state.selected); state.feedback = "Not quite. " + (option?.feedback || "Look again and try again."); }
-      retry.hidden = false; persist(); drawFeedback(state.correct); support.setVocabulary(); if (state.correct) next.focus();
+      persist(); drawFeedback(state.correct); support.setVocabulary(); if (state.correct) next.focus();
     });
     if (focus) heading.focus();
   }

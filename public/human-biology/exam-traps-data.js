@@ -55,27 +55,27 @@ window.HumanExamTraps = {
    "from": "OCR mark schemes and examiners’ reports, January and June 2026, Unit F170: mitochondria ‘produce’ or ‘create’ energy is not accepted."
   },
   {
-   "exam": "Describe the role of the nucleolus in the production of proteins.",
+   "exam": "A cell needs more ribosomes in its cytoplasm. Explain how its nucleolus helps supply them.",
    "marks": 2,
    "pupil": "The nucleolus makes proteins for the cell.",
    "ask": "Which answer is correct?",
    "opts": [
-    "The nucleolus makes proteins, and the ribosomes transport them",
-    "The nucleolus stores the DNA that codes for proteins",
-    "The nucleolus makes ribosomes, and the ribosomes make proteins",
-    "The nucleolus packages proteins into vesicles for secretion"
+    "The nucleolus makes proteins and sends them into the cytoplasm",
+    "The nucleolus packages finished proteins into small vesicles",
+    "The nucleolus assembles ribosomal subunits that leave through nuclear pores",
+    "The nucleolus joins the subunits and exports whole working ribosomes"
    ],
    "a": 2,
    "fb": [
-    "The nucleolus does not make proteins itself.",
-    "The DNA is in the nucleus as a whole. The nucleolus has a more specific job.",
+    "Proteins are made on ribosomes. The question asks how the cell supplies more ribosomes.",
+    "The Golgi apparatus packages proteins into vesicles. A vesicle does not supply a new ribosome.",
     null,
-    "This is the job of the Golgi apparatus."
+    "The two subunits pass through nuclear pores separately. They join on messenger RNA when a protein is made."
    ],
-   "hint": "Which organelle is the site of protein synthesis? Where is that organelle made?",
-   "why": "Link two organelles. The nucleolus makes ribosomes. The ribosomes leave the nucleus and make proteins.",
-   "write": "The nucleolus makes ribosomes. Ribosomes are the site of protein synthesis.",
-   "from": "OCR examiners’ report, January 2026, Unit F170: the nucleolus is less well known than the nucleus. The mark was for ribosomes being made there."
+   "hint": "What passes through nuclear pores on its way to the cytoplasm?",
+   "why": "The nucleolus assembles the subunits. In the cytoplasm, the subunits can join on messenger RNA to make a protein.",
+   "write": "Ribosomal subunits are assembled in the nucleolus. They pass through nuclear pores into the cytoplasm.",
+   "from": "OCR examiners’ report, January 2026, Unit F170. Distinguish the role of the nucleolus from the role of the nucleus as a whole."
   }
  ],
  "f170/1.1.4.surface": [
@@ -398,7 +398,7 @@ window.HumanExamTraps = {
  ],
  "f170/4.1.5": [
   {
-   "exam": "A virus is not a cell. Give one feature of all living cells that a virus does not have.",
+   "exam": "State one structure found in a bacterial cell but absent from a virus particle.",
    "marks": 1,
    "pupil": "A virus does not have a nucleus.",
    "ask": "Which answer gains the mark?",
@@ -410,14 +410,14 @@ window.HumanExamTraps = {
    ],
    "a": 1,
    "fb": [
-    "Bacteria are living cells with no nucleus, so a nucleus is not a feature of all living cells.",
+    "A bacterium also lacks a nucleus.",
     null,
     "A virus does have genetic material: DNA or RNA.",
-    "Bacteria are living cells with no mitochondria, so this is not a feature of all living cells."
+    "A bacterium also lacks mitochondria."
    ],
-   "hint": "The feature must be found in bacterial cells as well as in human cells.",
-   "why": "‘All living cells’ includes bacteria. Bacteria have ribosomes, cytoplasm and a cell surface membrane, but no nucleus.",
-   "write": "Ribosomes. (Or: cytoplasm, or a cell surface membrane.)",
+   "hint": "Think about where a bacterium makes its proteins.",
+   "why": "A bacterium has ribosomes in its cytoplasm. A virus particle has neither structure.",
+   "write": "Ribosomes. Cytoplasm is another valid answer.",
    "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170: nucleus and mitochondria are not accepted, because not all living cells have them."
   }
  ],
@@ -1386,6 +1386,31 @@ window.HumanExamTraps = {
    "from": "OCR examiners’ report, June 2026, Unit F171: in the 9-mark question, answers with lower marks often repeated the information given. The points needed to be developed, with a short conclusion that answers the brief."
   }
  ],
+ "f171/5.2.method": [
+   {
+     "exam": "Two clinics ask patients whether their exercise leaflet is hard to follow. At clinic A, 8 of 20 respondents say yes. At clinic B, 8 of 40 say yes. Compare the responses.",
+     "marks": 2,
+     "pupil": "Eight people at each clinic found the leaflet hard to follow.",
+     "ask": "Which answer uses both groups to make a fair comparison?",
+     "opts": [
+       "The same number said yes, so the leaflets were equally easy to follow.",
+       "Difficulty was more common among respondents at A (40%) than at B (20%).",
+       "Clinic B received twice as many replies, so twice as many people there had difficulty.",
+       "The leaflet at clinic A caused twice as many patients to struggle."
+     ],
+     "a": 1,
+     "fb": [
+       "Eight is a count. It represents a different share of each group.",
+       null,
+       "The number who reported difficulty was eight in each group. The total number of replies differed.",
+       "The responses describe two groups. They do not establish why their experiences differed."
+     ],
+     "hint": "Out of every 100 respondents, how many would each fraction represent?",
+     "why": "Use all respondents at each clinic as the denominator. Keep the conclusion about the people who replied.",
+     "write": "At A, 40% of respondents reported difficulty (8 of 20), compared with 20% at B (8 of 40). The proportion was twice as high at A.",
+     "from": "Original clinic example. OCR examiners’ report, June 2026, Unit F171, highlights the need for explicit comparisons supported by data."
+   }
+ ],
  "f171/a5": [
   {
    "exam": "A city measures the air pollution in its streets every hour. Explain why this monitoring is important for public health.",
@@ -1681,6 +1706,29 @@ window.HumanExamTraps = {
    "why": "A value on its own only describes. Compare it with the normal range or with the other patient.",
    "write": "Patient 1’s blood glucose is 8.7 mmol/L, which is higher than the normal range of 4.0 to 5.9.",
    "from": "OCR examiners’ report, June 2026, Unit F171: many reasons gained no credit because they described one patient’s results and did not compare them."
+  },
+  {
+   "exam": "A clinic scale shows 64.2 kg on three consecutive weighings. For this check, use one display step (0.1 kg) as the uncertainty of a reading. Explain what the identical readings tell you.",
+   "marks": 2,
+   "pupil": "The scale is exact because all three readings agree.",
+   "ask": "Which statement uses both pieces of evidence?",
+   "opts": [
+    "The repeats vary by 0.1 kg and their mean has zero uncertainty.",
+    "The range is zero and each reading has an uncertainty of ±0.1 kg.",
+    "The uncertainty is zero and the scale can detect any change in mass.",
+    "The range is 0.2 kg because a reading can lie above or below 64.2 kg."
+   ],
+   "a": 1,
+   "fb": [
+    "The display gave the same value each time, so the observed readings did not vary.",
+    null,
+    "A change smaller than a display step can leave the displayed mass unchanged.",
+    "This combines two uncertainty bounds. The observed range uses only the largest and smallest recorded values."
+   ],
+   "hint": "Calculate the spread of the readings, then apply the rule given for one reading.",
+   "why": "Agreement tells you about repeatability. Even identical readings can all differ from the true mass.",
+   "write": "The range is 64.2 − 64.2 = 0 kg. The stated uncertainty of each reading is still ±0.1 kg.",
+   "from": "OCR examiners’ report, June 2026, Unit F171, Q6(b)(i). Candidates confused the spread of several readings with the uncertainty assigned to one reading. The scale example is original."
   }
  ],
  "f171/4.2.1.growth": [
