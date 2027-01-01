@@ -52,7 +52,7 @@
 
 
   X("rate-asleep", "3.1.2", "core", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
-    catchup: "3.1.2", type: "written", stem: "Explain why an adult uses energy even while asleep. Give one example.",
+    catchup: "3.1.2", type: "written", stem: "Explain why an adult uses energy during sleep, using one body process as an example.",
     markPoints: ["An essential process continues during sleep, for example the heartbeat.", "Energy is needed to keep that process going, for example to contract cardiac muscle."],
     markNotes: [
       {accept: ["The heart still beats.", "Breathing continues."], notEnough: ["The person is alive. Name a process."]},
