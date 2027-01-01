@@ -37,6 +37,8 @@ The table combines the complete live route inventory with targeted production re
 
 **F171 release verification.** The protozoa and worms lessons each opened 11 questions and selected `f171-toxo-evidence` and `var-f171-hydatid-scan` respectively. The causation lesson selected `var3-f171-koch-limit` in ten. Each queue restored in order after reload. This confirms selectable practice for rows 1.3.2-r09, 1.3.2-r11 and 2.1-r04.
 
+**Flashcard evidence after #1989.** Eight F170 and 22 F171 statement rows had obsolete card references or described an earlier response format. The unit ledgers now distinguish factual cards, written responses and Challenge. All ten new written questions opened directly on production. Eight also appeared in sampled ordinary lesson sessions. The occupational noise question opened directly but did not appear in the sampled sessions. The overnight sensor-gap question is tagged Stretch and does not count as ordinary Revise evidence. These are changes in evidence for existing objectives.
+
 **1 January production checks.** Following Revise from Learn and reloading preserved the ordered question IDs for F172 two-trait inheritance (12), F173 GC–MS and immunoassays (10 each), F174 metabolic rate, nutritional support and salt/water balance (10 each), F175 treatment choices (12), and F171 oxygen transport (11) and tissue disorders (13). Each opened a lesson-specific queue. These checks update the earlier whole-area snapshot. Independently assessed objectives are tracked in the unit ledgers.
 
 <details>
