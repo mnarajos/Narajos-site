@@ -751,6 +751,44 @@
       "answer": "carbaminohaemoglobin",
       "kind": "lesson",
       "evidence": "OCR H420 specification 3.1.2(i)"
+    },
+    {
+      "topic": "cardiac-coordination",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "bradycardia",
+      "answer": "bradycardia",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(h)"
+    },
+    {
+      "topic": "cardiac-coordination",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "tachycardia",
+      "answer": "tachycardia",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(h)"
+    },
+    {
+      "topic": "cardiac-coordination",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "ectopic",
+      "answer": "ectopic heartbeat",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(h)",
+      "acceptedAlternatives": [
+        "ectopic beat"
+      ]
+    },
+    {
+      "topic": "cardiac-coordination",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "atrial-fibrillation",
+      "answer": "atrial fibrillation",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(h)",
+      "acceptedAlternatives": [
+        "fibrillation"
+      ]
     }
   ]
 }

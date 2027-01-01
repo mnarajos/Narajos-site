@@ -28,4 +28,22 @@ try{
     assert.deepEqual(errors,[]);await context.close();
     console.log(`${label}: chosen topic and correct answer passed at ${width}px.`);
   }
+  {
+    const page=await browser.newPage({viewport:{width:390,height:844}});
+    await page.route('**/ocr-biology-a/flashcards/cards.js',async route=>{const response=await route.fetch(),body=await response.text();await route.fulfill({response,body:body+"\nwindow.OcrFlashcards.cards['cardiac-coordination']=window.OcrFlashcards.cards['cardiac-coordination'].filter(card=>card[1]==='atrial fibrillation');"});});
+    await page.goto(base+'/ocr-biology-a/flashcards/');await page.getByText('Module 3: Exchange and transport',{exact:true}).click();
+    await page.getByLabel('Cardiac coordination',{exact:true}).check();await page.getByRole('link',{name:'Learn new cards',exact:true}).click();
+    await page.locator('#kr-input').fill('fibrillation');await page.getByRole('button',{name:'Check',exact:true}).click();
+    assert.match(await page.locator('.kr-result').innerText(),/correct|right/i);console.log('OCR-credited fibrillation answer accepted.');await page.close();
+  }
+  {
+    const page=await browser.newPage({viewport:{width:390,height:844}});
+    await page.route('**/ocr-biology-a/flashcards/cards.js',async route=>{const response=await route.fetch(),body=await response.text();await route.fulfill({response,body:body+"\nwindow.OcrFlashcards.cards['cardiac-coordination']=window.OcrFlashcards.cards['cardiac-coordination'].filter(card=>card[1]==='bradycardia');"});});
+    await page.goto(base+'/ocr-biology-a/flashcards/');await page.getByText('Module 3: Exchange and transport',{exact:true}).click();
+    await page.getByLabel('Cardiac coordination',{exact:true}).check();await page.getByRole('link',{name:'Learn new cards',exact:true}).click();
+    await page.locator('#kr-input').fill('brachycardia');await page.getByRole('button',{name:'Check',exact:true}).click();
+    assert.match(await page.locator('.kr-result').innerText(),/OCR does not credit.*brachycardia/i);
+    assert.equal(await page.getByRole('button',{name:/my answer was right too/i}).count(),0);
+    console.log('OCR-rejected brachycardia is not accepted.');await page.close();
+  }
 } finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}

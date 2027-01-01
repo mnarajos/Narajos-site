@@ -115,4 +115,64 @@
       "cue": "\\b(?:heart|ventricles?|Purkyne|Purkinje)\\b"
     }
   }
+,
+  {
+    "id": "bradycardia",
+    "term": "Bradycardia",
+    "meaning": "A slower than normal heart rate.",
+    "topics": [
+      3
+    ],
+    "status": "core",
+    "support": "selective",
+    "sources": [
+      "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf"
+    ],
+    "catchup": "/ocr-biology-a/module3/cardiac-coordination/"
+  },
+  {
+    "id": "tachycardia",
+    "term": "Tachycardia",
+    "meaning": "A faster than normal heart rate.",
+    "topics": [
+      3
+    ],
+    "status": "core",
+    "support": "selective",
+    "sources": [
+      "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
+    ],
+    "catchup": "/ocr-biology-a/module3/cardiac-coordination/"
+  },
+  {
+    "id": "ectopic",
+    "term": "Ectopic heartbeat",
+    "meaning": "A heartbeat that starts outside the sinoatrial node.",
+    "topics": [
+      3
+    ],
+    "status": "core",
+    "support": "selective",
+    "sources": [
+      "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf"
+    ],
+    "catchup": "/ocr-biology-a/module3/cardiac-coordination/"
+  },
+  {
+    "id": "atrial-fibrillation",
+    "term": "Atrial fibrillation",
+    "meaning": "Rapid, uncoordinated electrical activity in the atria.",
+    "topics": [
+      3
+    ],
+    "status": "core",
+    "support": "selective",
+    "sources": [
+      "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf"
+    ],
+    "catchup": "/ocr-biology-a/module3/cardiac-coordination/"
+  }
 ];const vocabulary=window.NarajosVocabularyEngine.create({entries,preferenceKey:"narajos.ocr-a.biology.cells.vocabulary.v1",dictionaryCards:false,catchupHref:href=>href});window.NarajosVocabulary={append:vocabulary.append};window.ALevelVocabulary=vocabulary;})();

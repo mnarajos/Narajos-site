@@ -1,0 +1,269 @@
+{
+  "status": "draft-not-for-learner-display",
+  "specification": "OCR H420 3.1.2(h)",
+  "evidence": [
+    "OCR H420/01 June 2025 Q20(e): https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf",
+    "OCR H420/01 June 2025 examiner report Q20(e): https://www.ocr.org.uk/Images/752106-examiners-report-biological-processes.pdf"
+  ],
+  "notes": [
+    "Traces are schematic comparisons, not clinical recordings or diagnostic tools.",
+    "An absent distinct P wave can support atrial fibrillation in the referenced OCR question; a clinical diagnosis requires the full context."
+  ],
+  "sections": [
+    {
+      "title": "A slower rate",
+      "text": [
+        "Bradycardia is a slower than normal heart rate. On traces recorded over the same duration, QRS complexes are farther apart."
+      ],
+      "question": {
+        "ask": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+        "hint": "Compare the observed trace with the reference over the same duration.",
+        "why": "Bradycardia describes a slower heart rate.",
+        "options": [
+          {
+            "text": "Bradycardia",
+            "right": true
+          },
+          {
+            "text": "Tachycardia",
+            "why": "Tachycardia describes a faster heart rate."
+          },
+          {
+            "text": "Ectopic heartbeat",
+            "why": "An ectopic heartbeat is an extra or early beat arising outside the sinoatrial node."
+          },
+          {
+            "text": "Atrial fibrillation",
+            "why": "Atrial fibrillation involves uncoordinated atrial activity."
+          }
+        ]
+      }
+    },
+    {
+      "title": "A faster rate",
+      "text": [
+        "Tachycardia is a faster than normal heart rate. On traces recorded over the same duration, QRS complexes are closer together."
+      ],
+      "question": {
+        "ask": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+        "hint": "Compare the observed trace with the reference over the same duration.",
+        "why": "Tachycardia describes a faster heart rate.",
+        "options": [
+          {
+            "text": "Tachycardia",
+            "right": true
+          },
+          {
+            "text": "Bradycardia",
+            "why": "Bradycardia describes a slower heart rate."
+          },
+          {
+            "text": "Ectopic heartbeat",
+            "why": "An ectopic heartbeat is an extra or early beat arising outside the sinoatrial node."
+          },
+          {
+            "text": "Atrial fibrillation",
+            "why": "Atrial fibrillation involves uncoordinated atrial activity."
+          }
+        ]
+      }
+    },
+    {
+      "title": "An early beat",
+      "text": [
+        "An ectopic heartbeat starts outside the sinoatrial node and may appear earlier than expected in a regular pattern."
+      ],
+      "question": {
+        "ask": "Which term could describe the unexpected beat in the observed trace?",
+        "hint": "Compare the observed trace with the reference over the same duration.",
+        "why": "An ectopic heartbeat can occur earlier than expected.",
+        "options": [
+          {
+            "text": "Ectopic heartbeat",
+            "right": true
+          },
+          {
+            "text": "Bradycardia",
+            "why": "Bradycardia describes a slower heart rate."
+          },
+          {
+            "text": "Tachycardia",
+            "why": "Tachycardia describes a faster heart rate."
+          },
+          {
+            "text": "Atrial fibrillation",
+            "why": "Atrial fibrillation involves uncoordinated atrial activity."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Atrial fibrillation",
+      "text": [
+        "Fibrillation is rapid, uncoordinated electrical activity. In atrial fibrillation, distinct P waves may be absent and the QRS intervals can be irregular."
+      ],
+      "question": {
+        "ask": "Which condition could the observed trace suggest?",
+        "hint": "Compare the observed trace with the reference over the same duration.",
+        "why": "Absent distinct P waves with irregular QRS intervals can suggest atrial fibrillation.",
+        "options": [
+          {
+            "text": "Atrial fibrillation",
+            "right": true
+          },
+          {
+            "text": "Bradycardia",
+            "why": "Bradycardia describes a slower heart rate."
+          },
+          {
+            "text": "Tachycardia",
+            "why": "Tachycardia describes a faster heart rate."
+          },
+          {
+            "text": "One ectopic heartbeat",
+            "why": "A single ectopic beat can interrupt an otherwise regular pattern."
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "t": "mcq",
+      "q": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+      "fig": "photo:ecg-bradycardia",
+      "opts": [
+        "Bradycardia",
+        "Tachycardia",
+        "Ectopic heartbeat",
+        "Atrial fibrillation"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Tachycardia describes a faster heart rate.",
+        "An ectopic heartbeat is an extra or early beat arising outside the sinoatrial node.",
+        "Atrial fibrillation involves uncoordinated atrial activity."
+      ],
+      "why": "Bradycardia describes a slower heart rate."
+    },
+    {
+      "t": "mcq",
+      "q": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+      "fig": "photo:ecg-tachycardia",
+      "opts": [
+        "Tachycardia",
+        "Bradycardia",
+        "Ectopic heartbeat",
+        "Atrial fibrillation"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Bradycardia describes a slower heart rate.",
+        "An ectopic heartbeat is an extra or early beat arising outside the sinoatrial node.",
+        "Atrial fibrillation involves uncoordinated atrial activity."
+      ],
+      "why": "Tachycardia describes a faster heart rate."
+    },
+    {
+      "t": "mcq",
+      "q": "Which term could describe the unexpected beat in the observed trace?",
+      "fig": "photo:ecg-ectopic",
+      "opts": [
+        "Ectopic heartbeat",
+        "Bradycardia",
+        "Tachycardia",
+        "Atrial fibrillation"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Bradycardia describes a slower heart rate.",
+        "Tachycardia describes a faster heart rate.",
+        "Atrial fibrillation involves uncoordinated atrial activity."
+      ],
+      "why": "An ectopic heartbeat can occur earlier than expected."
+    },
+    {
+      "t": "mcq",
+      "q": "Which condition could the observed trace suggest?",
+      "fig": "photo:ecg-atrial-fibrillation",
+      "opts": [
+        "Atrial fibrillation",
+        "Bradycardia",
+        "Tachycardia",
+        "One ectopic heartbeat"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Bradycardia describes a slower heart rate.",
+        "Tachycardia describes a faster heart rate.",
+        "A single ectopic beat can interrupt an otherwise regular pattern."
+      ],
+      "why": "Absent distinct P waves with irregular QRS intervals can suggest atrial fibrillation."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "bradycardia",
+      "term": "Bradycardia",
+      "meaning": "A slower than normal heart rate.",
+      "topics": [
+        3
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf"
+      ],
+      "catchup": "/ocr-biology-a/module3/cardiac-coordination/"
+    },
+    {
+      "id": "tachycardia",
+      "term": "Tachycardia",
+      "meaning": "A faster than normal heart rate.",
+      "topics": [
+        3
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
+      ],
+      "catchup": "/ocr-biology-a/module3/cardiac-coordination/"
+    },
+    {
+      "id": "ectopic",
+      "term": "Ectopic heartbeat",
+      "meaning": "A heartbeat that starts outside the sinoatrial node.",
+      "topics": [
+        3
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf"
+      ],
+      "catchup": "/ocr-biology-a/module3/cardiac-coordination/"
+    },
+    {
+      "id": "atrial-fibrillation",
+      "term": "Atrial fibrillation",
+      "meaning": "Rapid, uncoordinated electrical activity in the atria.",
+      "topics": [
+        3
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf"
+      ],
+      "catchup": "/ocr-biology-a/module3/cardiac-coordination/"
+    }
+  ]
+}
