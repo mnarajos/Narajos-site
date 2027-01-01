@@ -42,8 +42,5 @@
 .al-card-check-number{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;min-width:0}
 .al-card-check-number input{box-sizing:border-box;width:9rem;max-width:100%;min-width:0;font:inherit;padding:.55rem .6rem;border:2px solid currentColor;border-radius:8px;background:transparent;color:inherit}
 .al-card-check>textarea{box-sizing:border-box;width:100%;font:inherit}
-.al-card-more{margin:1.5rem 0}
-.al-card-more>summary{font-weight:700;cursor:pointer;padding:.6rem 0}
-.al-card-more>.al-card-check{margin-top:1rem}
 .al-card-worked{margin:.75rem 0 0}
 .al-card-worked summary{cursor:pointer;font-weight:600}

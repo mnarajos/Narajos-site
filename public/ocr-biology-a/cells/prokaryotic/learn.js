@@ -67,7 +67,50 @@ window.OcrLearn = {
       "why": "Bacteria have no membrane-bound organelles."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "Which feature is found in prokaryotic cells but not in eukaryotic cells?",
+     "hint": "Which structures are shared by both cell types, and what may differ in their outer layers?",
+     "why": "Bacterial cell walls can contain murein; ribosomes and cell membranes occur in both groups.",
+     "options": [
+      {
+       "text": "A murein cell wall",
+       "right": true
+      },
+      {
+       "text": "Ribosomes"
+      },
+      {
+       "text": "A cell-surface membrane"
+      },
+      {
+       "text": "A nucleus",
+       "why": "Eukaryotic cells have a nucleus and prokaryotic cells do not."
+      }
+     ]
+    },
+    {
+     "ask": "Which feature is present in both a bacterium and an animal cell?",
+     "hint": "Both cells need machinery for protein synthesis.",
+     "why": "Both have ribosomes.",
+     "options": [
+      {
+       "text": "Ribosomes",
+       "right": true
+      },
+      {
+       "text": "A membrane-bound nucleus"
+      },
+      {
+       "text": "Mitochondria"
+      },
+      {
+       "text": "Golgi apparatus"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "DNA in bacteria",
@@ -96,7 +139,16 @@ window.OcrLearn = {
       "why": "A bacterium has no nucleolus, and its DNA is not wound round histones like eukaryotic DNA."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "Give two structural differences between a typical bacterial cell and an animal cell.",
+     "hint": "Compare where the DNA is found, membrane-bound organelles, or the cell boundary.",
+     "points": [
+      "Give two paired differences, such as nucleus absent versus present; mitochondria absent versus present; or a peptidoglycan wall versus no cell wall."
+     ]
+    }
+   ]
   },
   {
    "title": "Outside the cell",
@@ -125,7 +177,40 @@ window.OcrLearn = {
       "why": "Keratin is an animal protein, not a wall material."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "Give three differences between a bacterial cell and an animal cell.",
+     "hint": "Think about DNA, organelles and the outside of the cell.",
+     "points": [
+      "Bacteria have no nucleus; their DNA is free in the cytoplasm.",
+      "Typical bacterial DNA is circular and is not wound around histones like eukaryotic nuclear DNA.",
+      "Bacteria have no membrane-bound organelles, such as mitochondria.",
+      "Bacteria have smaller ribosomes.",
+      "Most bacteria have a murein cell wall (animal cells have no wall)."
+     ]
+    },
+    {
+     "ask": "A cell has DNA free in its cytoplasm and a cell wall containing peptidoglycan. Which identification best fits this evidence?",
+     "hint": "Use the DNA location and wall composition together.",
+     "why": "A bacterial cell: its DNA is not in a nucleus and its wall contains peptidoglycan.",
+     "options": [
+      {
+       "text": "A bacterial cell",
+       "right": true
+      },
+      {
+       "text": "An animal cell"
+      },
+      {
+       "text": "A fungal cell"
+      },
+      {
+       "text": "A plant cell"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Viruses",
@@ -154,108 +239,29 @@ window.OcrLearn = {
       "why": "A virus has no flagellum."
      }
     ]
-   }
-  }
- ],
- "more": [
-  {
-   "ask": "Which feature is found in prokaryotic cells but not in eukaryotic cells?",
-   "hint": "Which structures are shared by both cell types, and what may differ in their outer layers?",
-   "why": "Bacterial cell walls can contain murein; ribosomes and cell membranes occur in both groups.",
-   "options": [
+   },
+   "also": [
     {
-     "text": "A murein cell wall",
-     "right": true
-    },
-    {
-     "text": "Ribosomes"
-    },
-    {
-     "text": "A cell-surface membrane"
-    },
-    {
-     "text": "A nucleus",
-     "why": "Eukaryotic cells have a nucleus and prokaryotic cells do not."
+     "ask": "Why are viruses described as acellular?",
+     "hint": "Which cellular structures and protein-making machinery are present in a virus particle?",
+     "why": "A virus particle is genetic material in a capsid: not a cell.",
+     "options": [
+      {
+       "text": "They are not made of cells",
+       "right": true
+      },
+      {
+       "text": "They are made of one cell"
+      },
+      {
+       "text": "They have no genetic material"
+      },
+      {
+       "text": "They are cells without a nucleus",
+       "why": "A cell without a nucleus is still a cell, such as a bacterium."
+      }
+     ]
     }
-   ]
-  },
-  {
-   "ask": "Why are viruses described as acellular?",
-   "hint": "Which cellular structures and protein-making machinery are present in a virus particle?",
-   "why": "A virus particle is genetic material in a capsid: not a cell.",
-   "options": [
-    {
-     "text": "They are not made of cells",
-     "right": true
-    },
-    {
-     "text": "They are made of one cell"
-    },
-    {
-     "text": "They have no genetic material"
-    },
-    {
-     "text": "They are cells without a nucleus",
-     "why": "A cell without a nucleus is still a cell, such as a bacterium."
-    }
-   ]
-  },
-  {
-   "ask": "Give three differences between a bacterial cell and an animal cell.",
-   "hint": "Think about DNA, organelles and the outside of the cell.",
-   "points": [
-    "Bacteria have no nucleus; their DNA is free in the cytoplasm.",
-    "Typical bacterial DNA is circular and is not wound around histones like eukaryotic nuclear DNA.",
-    "Bacteria have no membrane-bound organelles, such as mitochondria.",
-    "Bacteria have smaller ribosomes.",
-    "Most bacteria have a murein cell wall (animal cells have no wall)."
-   ]
-  },
-  {
-   "ask": "Which feature is present in both a bacterium and an animal cell?",
-   "hint": "Both cells need machinery for protein synthesis.",
-   "why": "Both have ribosomes.",
-   "options": [
-    {
-     "text": "Ribosomes",
-     "right": true
-    },
-    {
-     "text": "A membrane-bound nucleus"
-    },
-    {
-     "text": "Mitochondria"
-    },
-    {
-     "text": "Golgi apparatus"
-    }
-   ]
-  },
-  {
-   "ask": "Which identification best fits all this evidence?",
-   "hint": "Use the DNA location and wall composition together.",
-   "why": "A bacterial cell: its DNA is not in a nucleus and its wall contains peptidoglycan.",
-   "options": [
-    {
-     "text": "A bacterial cell",
-     "right": true
-    },
-    {
-     "text": "An animal cell"
-    },
-    {
-     "text": "A fungal cell"
-    },
-    {
-     "text": "A plant cell"
-    }
-   ]
-  },
-  {
-   "ask": "Give two structural differences between a typical bacterial cell and an animal cell.",
-   "hint": "Compare where the DNA is found, membrane-bound organelles, or the cell boundary.",
-   "points": [
-    "Give two paired differences, such as nucleus absent versus present; mitochondria absent versus present; or a peptidoglycan wall versus no cell wall."
    ]
   }
  ]

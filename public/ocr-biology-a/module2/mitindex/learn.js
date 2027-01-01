@@ -98,7 +98,40 @@ window.OcrLearn = {
       "why": "The microscope lenses control magnification."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "What is the purpose of the hydrochloric acid in a root-tip squash?",
+     "hint": "Think about the material between neighbouring root-tip cells.",
+     "why": "Acid breaks down the material holding cells together.",
+     "options": [
+      {
+       "text": "To separate the cells",
+       "right": true
+      },
+      {
+       "text": "To stain the chromosomes"
+      },
+      {
+       "text": "To stop the cells dividing"
+      },
+      {
+       "text": "To increase microscope magnification"
+      }
+     ]
+    },
+    {
+     "ask": "Describe how to prepare a root-tip squash to observe mitosis.",
+     "hint": "How are the cells separated, made visible and spread for viewing?",
+     "points": [
+      "Cut the tip of a root (the meristem).",
+      "Put it in hydrochloric acid to separate the cells, then rinse.",
+      "Stain it (for example with toluidine blue) to make chromosomes visible.",
+      "Squash it under a coverslip, pressing straight down, to make a single layer of cells.",
+      "Observe with an optical microscope at high power."
+     ]
+    }
+   ]
   },
   {
    "title": "Mitotic index",
@@ -115,7 +148,29 @@ window.OcrLearn = {
      "6.67": "That is ⟦80|12⟧. Divide the other way.",
      "0.17": "Divide by the total (80), not by the cells not in mitosis."
     }
-   }
+   },
+   "also": [
+    {
+     "ask": "40 out of 250 cells are in mitosis. What is the mitotic index?",
+     "hint": "Cells in mitosis ÷ total.",
+     "why": "⟦40|250⟧ = 0.16.",
+     "options": [
+      {
+       "text": "0.16",
+       "right": true
+      },
+      {
+       "text": "0.625"
+      },
+      {
+       "text": "6.25"
+      },
+      {
+       "text": "0.064"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Using the index",
@@ -178,59 +233,6 @@ window.OcrLearn = {
      "0.12": "That is the index. Multiply by 24."
     }
    }
-  }
- ],
- "more": [
-  {
-   "ask": "What is the purpose of the hydrochloric acid in a root-tip squash?",
-   "hint": "Think about the material between neighbouring root-tip cells.",
-   "why": "Acid breaks down the material holding cells together.",
-   "options": [
-    {
-     "text": "To separate the cells",
-     "right": true
-    },
-    {
-     "text": "To stain the chromosomes"
-    },
-    {
-     "text": "To stop the cells dividing"
-    },
-    {
-     "text": "To increase microscope magnification"
-    }
-   ]
-  },
-  {
-   "ask": "40 out of 250 cells are in mitosis. What is the mitotic index?",
-   "hint": "Cells in mitosis ÷ total.",
-   "why": "⟦40|250⟧ = 0.16.",
-   "options": [
-    {
-     "text": "0.16",
-     "right": true
-    },
-    {
-     "text": "0.625"
-    },
-    {
-     "text": "6.25"
-    },
-    {
-     "text": "0.064"
-    }
-   ]
-  },
-  {
-   "ask": "Describe how to prepare a root-tip squash to observe mitosis.",
-   "hint": "How are the cells separated, made visible and spread for viewing?",
-   "points": [
-    "Cut the tip of a root (the meristem).",
-    "Put it in hydrochloric acid to separate the cells, then rinse.",
-    "Stain it (for example with toluidine blue) to make chromosomes visible.",
-    "Squash it under a coverslip, pressing straight down, to make a single layer of cells.",
-    "Observe with an optical microscope at high power."
-   ]
   }
  ]
 };

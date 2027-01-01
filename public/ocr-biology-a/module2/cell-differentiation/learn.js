@@ -103,7 +103,32 @@ window.OcrLearn = {
       "why": "In adult humans, cell division is important for repair and replacement of cells."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "A mature muscle cell in an adult does not normally become a nerve cell. Which statement explains this best?",
+     "hint": "A differentiated animal cell usually cannot simply change into another type. Adult stem cells and plant meristem cells can produce new specialised cells.",
+     "why": "Most differentiated animal cells do not simply change into another specialised cell type. Adult stem cells can produce certain specialised cells.",
+     "options": [
+      {
+       "text": "Most differentiated animal cells do not become another cell type",
+       "right": true
+      },
+      {
+       "text": "Muscle cells have no nucleus to give them instructions",
+       "why": "Muscle cells are specialised and still have nuclei."
+      },
+      {
+       "text": "Only plant cells are able to differentiate at any time",
+       "why": "Animal stem cells can produce specialised cells throughout life; plant meristem cells can too."
+      },
+      {
+       "text": "Nerve cells can only be made from existing muscle cells",
+       "why": "Nerve cells and muscle cells both differentiate from other cells. One does not turn into the other."
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Why it matters",
@@ -191,31 +216,6 @@ window.OcrLearn = {
      }
     ]
    }
-  }
- ],
- "more": [
-  {
-   "ask": "A mature muscle cell in an adult does not normally become a nerve cell. Which statement explains this best?",
-   "hint": "A differentiated animal cell usually cannot simply change into another type. Adult stem cells and plant meristem cells can produce new specialised cells.",
-   "why": "Most differentiated animal cells do not simply change into another specialised cell type. Adult stem cells can produce certain specialised cells.",
-   "options": [
-    {
-     "text": "Most differentiated animal cells do not become another cell type",
-     "right": true
-    },
-    {
-     "text": "Muscle cells have no nucleus to give them instructions",
-     "why": "Muscle cells are specialised and still have nuclei."
-    },
-    {
-     "text": "Only plant cells are able to differentiate at any time",
-     "why": "Animal stem cells can produce specialised cells throughout life; plant meristem cells can too."
-    },
-    {
-     "text": "Nerve cells can only be made from existing muscle cells",
-     "why": "Nerve cells and muscle cells both differentiate from other cells. One does not turn into the other."
-    }
-   ]
   }
  ]
 };
