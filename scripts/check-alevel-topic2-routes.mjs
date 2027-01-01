@@ -66,6 +66,7 @@ try {
     await p.locator('main h1').filter({hasText:/eukaryotic/i}).waitFor();
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Learn reflows');
     await p.getByRole('link',{name:'Revise',exact:true}).press('Enter');
+    await p.locator('#qf').waitFor();
     const answer=p.getByText('Chitin',{exact:true}).locator('..').locator('input');
     await answer.focus(); await p.keyboard.press('Space');
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
