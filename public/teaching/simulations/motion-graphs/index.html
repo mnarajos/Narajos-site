@@ -86,6 +86,7 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.4rem 0 .6rem}.enter{display:flex;align-items:center;gap:.5rem;margin:.4rem 0 .6rem;flex-wrap:wrap}.enter input{font:inherit;width:6rem;min-height:44px;padding:.4rem .6rem;border:2px solid var(--muted);border-radius:10px;background:var(--card);color:var(--ink)}
 #verdict{display:flex;gap:.5rem;margin:.3rem 0;font-weight:700;font-size:.92rem}#verdict[hidden]{display:none}#verdict span{flex:1;text-align:center;border:2px solid;border-radius:10px;padding:.3rem}#verdict .good{border-color:#1b6b3a;background:#e4f3e8}#verdict .bad{border-color:#a3231f;background:#fbe9e7}#work .task{margin:.3rem 0 .4rem;padding-top:.5rem;padding-bottom:.6rem}#work .task h2{margin:0;font-size:1rem}#work .task .n{margin:0}#work .fb{padding-top:.35rem;padding-bottom:.35rem;margin:.3rem 0}#work .fb p{margin:.1rem 0}#work .done-list{list-style:none;padding:0;font-size:.875rem}#work .done-list div{white-space:nowrap}#work .done-list li{margin-bottom:.45rem}#work .task{padding-left:.75rem;padding-right:.75rem}
 #modes [aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
+@media(max-width:359px){#modes button{font-size:.75rem;padding:.3rem .05rem}}   /* five names fit side by side on a 320 px screen */
 .pic{margin:0 0 .6rem;background:#fff;color:#1f2937;border:1px solid var(--line);border-radius:14px;padding:.4rem;box-shadow:var(--shadow);min-width:0;max-width:46rem}
 .pic svg{display:block;max-width:100%;height:auto}#scene{width:100%}
 figcaption{font-size:.9rem;color:#4f5057;padding:.1rem .3rem .2rem}
@@ -98,7 +99,9 @@ figcaption{font-size:.9rem;color:#4f5057;padding:.1rem .3rem .2rem}
 .drive{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:0 0 .5rem;max-width:30rem}.drive .btn{padding:.6rem .3rem}
 .row{display:flex;flex-wrap:wrap;gap:.5rem}.row .btn{flex:1 1 6rem}
 #ctl{margin-bottom:.8rem}#ctl .row{max-width:30rem}
-.areas{margin:0 0 .6rem}.areas .btn{flex:1 1 7rem;padding:.45rem .6rem}
+.areas{margin:0 0 .6rem}
+/* drives a guided journey without predicting: quiet, so it does not read as one of the answers */
+.skip{display:block;min-height:44px;margin:.2rem 0 0 auto;padding:.4rem .2rem;border:0;background:none;color:var(--muted);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.15em;cursor:pointer}.areas .btn{flex:1 1 7rem;padding:.45rem .6rem}
 .shapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin:0 0 .7rem}
 .shape{background:#fff;border:2px solid var(--line);border-radius:10px;padding:.2rem;cursor:pointer;min-height:52px}.shape svg{display:block;width:100%}
 .shape[aria-pressed=true]{border-color:var(--acc);border-width:4px;padding:0;background:#e1f0ee}
@@ -120,10 +123,12 @@ figcaption{font-size:.9rem;color:#4f5057;padding:.1rem .3rem .2rem}
 .frac-eq{display:block;margin:.45em 0}.frac-nb{white-space:nowrap}.frac-nb.frac-wide{white-space:normal}
 @media(min-width:860px){.graphs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:none}.graphs .pic{max-width:none}}
 </style>
+<link rel="stylesheet" href="/assets/sim-modes.css">
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
 <script defer src="/assets/coloured-overlay.js"></script>
-<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-help.js"></script>
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script>
+<script src="/assets/sim-modes.js"></script><script src="/assets/sim-help.js"></script>
 </head>
 <body data-tc="p5"><a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -135,9 +140,9 @@ figcaption{font-size:.9rem;color:#4f5057;padding:.1rem .3rem .2rem}
 <main id="main" class="wrap" tabindex="-1">
   <nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/gcse/#subtopic-p5-dtgraph">← Motion graph lessons</a> · <a href="/teaching/simulations/">All simulations</a></nav>
   <h1>Motion graphs</h1>
-  <p class="lead">Drive the car, then read, describe and calculate from motion graphs, one step at a time.</p>
+  <div id="sim-modes"></div>
   <h2 class="sr-only">The model</h2>
-  <div class="pick" id="modes" role="group" aria-label="What to do"></div>
+  <div class="pick" id="modes" role="group" aria-label="Sets of questions" hidden></div>
   <div id="predict"></div>
   <figure class="pic" id="scenefig"><svg id="scene" viewBox="0 0 360 120" role="img" aria-label="A car on a flat, straight road. The car stays in the middle of the picture while the road and distance posts move past it."></svg></figure>
   <p class="readout" id="readout"></p>
@@ -150,9 +155,9 @@ figcaption{font-size:.9rem;color:#4f5057;padding:.1rem .3rem .2rem}
   </div>
   <div id="result"></div>
   <div id="work"></div>
-  <details class="more" id="ask"><summary>Exam traps: questions</summary>
+  <div id="ask" hidden>
   <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
-  <section aria-label="Questions" id="tasks"></section></details>
+  <section aria-label="Exam trap questions" id="tasks"></section></div>
   <p class="spec" style="margin-top:1.4rem">A model: a flat, straight road, with a constant acceleration or deceleration each time.</p>
 </main>
 <div id="live" class="sr-only" role="status" aria-live="polite"></div>
@@ -195,7 +200,14 @@ function scene(dist,a,v){
 
 /* ---------- motion ---------- */
 const VMAX=20,TMAX=20,ACC={up:2,hold:0,brake:-4};
-const S={mode:"drive",act:"hold",t:0,v:0,d:0,run:false,d_:[[0,0]],v_:[[0,0]],stop:TMAX,sec:0,tool:"gradient",task:0,pd:null,pv:null,done:false};
+/* way: explore, guided or practice (see sim-modes.js). Explore is the free drive. Guided is the four journeys: predict both graphs,
+   then drive. Practice is the sets of questions. mode: "drive", or the set of questions on screen. task: the journey (4 is the free drive). */
+const S={way:"explore",mode:"drive",act:"hold",t:0,v:0,d:0,run:false,d_:[[0,0]],v_:[[0,0]],stop:TMAX,sec:0,tool:"gradient",task:4,pd:null,pv:null,done:false};
+const was={guided:0,practice:"read"};   /* the journey and the set each mode was last on */
+const SETS=[["read","Read"],["describe","Describe"],["calc","Calculate"],["higher","Higher"],["traps","Traps"]];
+const NOW={explore:"Press Speed up, Hold speed or Brake. Watch both graphs as the car moves.",
+ guided:"Choose a journey. Predict the shape of each graph. Then press Drive it. You can skip the predictions.",
+ practice:"Choose a set of questions. Answer the questions in order."};
 let raf=0,last=0;
 function step(dt){
  if(!S.run)return;
@@ -232,18 +244,22 @@ const free=()=>S.task===PT.length;
 const shapeName=(k,key)=>SHAPES[k].find(x=>x[0]===key)[1];
 const shape=(k,key,label,path)=>`<button type="button" class="shape" data-shape="${k}" data-key="${key}" aria-label="${k==="d"?"Distance":"Velocity"}: ${label}"><svg viewBox="0 0 60 48" aria-hidden="true"><path class="axis" d="M6 4V42H56" fill="none"/><path class="line ${k}" d="${path}"/></svg></button>`;
 function predict(){const el=$("predict");$("result").innerHTML="";$("verdict").hidden=true;if(S.mode!=="drive"){el.innerHTML="";return;}
- const top=`<div class="row areas" role="group" aria-label="Journey">${[...PT.map(p=>p.name),"Free drive"].map((n,i)=>`<button type="button" class="btn" data-task="${i}" aria-pressed="${i===S.task}">${n}</button>`).join("")}</div>`;
- if(free()){el.innerHTML=top;return;}
+ if(free()){el.innerHTML="";return;}
+ const top=`<div class="row areas" role="group" aria-label="Journey">${PT.map((p,i)=>`<button type="button" class="btn" data-task="${i}" aria-pressed="${i===S.task}">${p.name}</button>`).join("")}</div>`;
  const t=PT[S.task];
- if(S.done){const right=S.pv===t.vv&&S.pd===t.d;
-  $("result").innerHTML=`<div class="task"><div class="fb ${right?"good":"bad"}" id="pfb" tabindex="-1"><h3>${right?"Both predictions correct":"Compare your predictions"}</h3><p>Velocity–time: ${S.pv===t.vv?"✓":"✗ it is "+shapeName("v",t.vv)}.<br>Distance–time: ${S.pd===t.d?"✓":"✗ it is "+shapeName("d",t.d)}.</p><p>${t.why}</p></div><div class="row"><button type="button" class="btn" data-go="1">Drive it again</button></div></div>`;
+ if(S.done){const right=S.pv===t.vv&&S.pd===t.d,skipped=S.pv==="skip";
+  /* the filled button is the next thing to do: the next journey, or Practice after the last one */
+  const next=S.task<PT.length-1?`<button type="button" class="btn primary" data-task="${S.task+1}">Next journey: ${PT[S.task+1].name}</button>`:`<button type="button" class="btn primary" data-way="practice">Go to Practice</button>`;
+  const fb=skipped?`<div class="fb idk" id="pfb" tabindex="-1"><h3>What the graphs show</h3><p>Velocity–time: ${shapeName("v",t.vv)}.<br>Distance–time: ${shapeName("d",t.d)}.</p><p>${t.why}</p></div>`
+   :`<div class="fb ${right?"good":"bad"}" id="pfb" tabindex="-1"><h3>${right?"Both predictions correct":"Compare your predictions"}</h3><p>Velocity–time: ${S.pv===t.vv?"✓":"✗ it is "+shapeName("v",t.vv)}.<br>Distance–time: ${S.pd===t.d?"✓":"✗ it is "+shapeName("d",t.d)}.</p><p>${t.why}</p></div>`;
+  $("result").innerHTML=`<div class="task">${fb}<div class="row"><button type="button" class="btn" data-go="1">Drive it again</button>${next}</div></div>`;
   const mark=(ok,l)=>`<span class="${ok?"good":"bad"}">${ok?"✓":"✗"} ${l}</span>`;
-  $("verdict").innerHTML=mark(S.pv===t.vv,"Velocity–time")+mark(S.pd===t.d,"Distance–time");$("verdict").hidden=false;
+  $("verdict").innerHTML=skipped?"":mark(S.pv===t.vv,"Velocity–time")+mark(S.pd===t.d,"Distance–time");$("verdict").hidden=skipped;
   el.innerHTML=top;return;}
  let body;
  if(S.run)body=`<p>Watch both graphs.</p>`;
  else{const k=!S.pv?"v":!S.pd?"d":"";
-  body=k?`<p class="q">Which shape will the ${k==="v"?"velocity":"distance"}–time graph be?</p><div class="shapes">${SHAPES[k].map(x=>shape(k,x[0],x[1],x[2])).join("")}</div>`
+  body=k?`<p class="q">Predict: which shape will the ${k==="v"?"velocity":"distance"}–time graph be?</p><div class="shapes">${SHAPES[k].map(x=>shape(k,x[0],x[1],x[2])).join("")}</div><button type="button" class="skip" data-skip="1">Skip the predictions</button>`
    :`<p>Velocity–time: ${shapeName("v",S.pv)}.<br>Distance–time: ${shapeName("d",S.pd)}.</p><div class="row"><button type="button" class="btn" data-change="1">Change</button><button type="button" class="btn primary" data-go="1">Drive it</button></div>`;}
  el.innerHTML=top+`<div class="task"><p>${t.ask}</p>${body}</div>`;}
 function drivePrediction(){const t=PT[S.task];reset(t.v,t.d0);S.act=t.act;S.stop=6;S.done=false;start();predict();drawLive();$("scenefig").scrollIntoView({block:"start"});}
@@ -320,14 +336,14 @@ function drawWork(){const el=$("gw");if(!el)return;const w=at(),it=item(),g=it.g
 function work(){const el=$("work"),list=STAGES[S.mode];if(!list){el.innerHTML="";return;}
  const w=at(),it=item(),st=it.steps[w.step],g=it.graph;
  const lines=it.steps.slice(0,w.step).map(s=>`<li>${s.line}</li>`).join("");
- let h=`<p class="n">${INTRO[S.mode]} · ${w.item+1} of ${list.length}</p><h2 id="wh" tabindex="-1">${it.title}</h2>`;
+ let h=`<p class="n">${INTRO[S.mode]} · graph ${w.item+1} of ${list.length}</p><h2 id="wh" tabindex="-1">${it.title}</h2>`;
  let q="";
  if(st){q=`<p class="q">${st.ask}</p>`;
   if(st.opts)q+=`<div class="choices">${st.opts.map((o,i)=>`<button type="button" class="btn" data-pick="${i}">${o[0]}</button>`).join("")}</div>`;
   else q+=`<div class="enter"><label class="sr-only" for="wn">Your answer${st.unit?" in "+st.unit:""}</label><input id="wn" type="text" inputmode="decimal" autocomplete="off">${st.unit?`<span>${st.unit}</span>`:""}<button type="button" class="btn primary" data-check="1">Check</button></div>`;}
  const fb=w.fb?`<div class="fb ${w.fb.ok?"good":"bad"}" id="wfb" tabindex="-1"><p><b>${w.fb.ok?"Correct.":"Not yet."}</b> ${w.fb.text||""}</p></div>`:"";
  const show=st&&w.misses>1?`<button type="button" class="btn" data-reveal="1">Show this step</button>`:"";
- const nav=`<div class="row">${w.item?`<button type="button" class="btn" data-item="-1">Previous</button>`:""}${!st?`<button type="button" class="btn" data-redo="1">Try again</button>`:""}${w.item<list.length-1?`<button type="button" class="btn${st?"":" primary"}" data-item="1">${st?"Skip":"Next graph"}</button>`:!st&&S.mode!=="higher"?`<button type="button" class="btn primary" data-next="1">Next stage</button>`:""}</div>`;
+ const nav=`<div class="row">${w.item?`<button type="button" class="btn" data-item="-1">Previous</button>`:""}${!st?`<button type="button" class="btn" data-redo="1">Try again</button>`:""}${w.item<list.length-1?`<button type="button" class="btn${st?"":" primary"}" data-item="1">${st?"Skip":"Next graph"}</button>`:!st?`<button type="button" class="btn primary" data-next="1">Next set: ${SETS[SETS.findIndex(x=>x[0]===S.mode)+1][1]}</button>`:""}</div>`;
  el.innerHTML=`<div class="task">${h}</div><figure class="pic"><figcaption>${g.kind==="d"?"Distance from the start against time.":"Velocity against time."}</figcaption><svg id="gw" role="img"></svg></figure><div class="task">${lines?`<ul class="done-list">${lines}</ul>`:""}${fb}${q}${show}${nav}</div>`;
  drawWork();if(window.narajosFractions)window.narajosFractions(el);}
 function answer(ok,text){const w=at();if(ok){w.fb={ok:true};w.step++;w.misses=0;}else{w.fb={ok:false,text};w.misses++;}
@@ -337,19 +353,26 @@ function checkStep(){const st=item().steps[at().step],raw=$("wn").value.trim().r
 
 /* ---------- controls ---------- */
 function controls(){
- $("modes").innerHTML=[["drive","Drive"],["read","Read"],["describe","Describe"],["calc","Calculate"],["higher","Higher"]].map(([k,l],i)=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}"><span aria-hidden="true">${i+1}</span>${l}</button>`).join("");
+ const tabs=$("modes");tabs.hidden=S.way!=="practice";
+ tabs.innerHTML=tabs.hidden?"":SETS.map(([k,l],i)=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}"><span aria-hidden="true">${i+1}</span>${l}</button>`).join("");
  const c=$("ctl");if(S.mode!=="drive"||!free()){c.innerHTML="";return;}
  const over=S.t>=TMAX-1e-9;
  c.innerHTML=`<div class="drive" role="group" aria-label="Drive the car">${[["up","Speed up"],["hold","Hold speed"],["brake","Brake"]].map(([k,l])=>`<button type="button" class="btn" data-act="${k}" aria-pressed="${S.run&&S.act===k}"${over?" disabled":""}>${l}</button>`).join("")}</div><div class="row"><button type="button" class="btn" data-run="pause"${(S.run||S.t)&&!over?"":" disabled"}>${S.run||!S.t?"Pause":"Carry on"}</button><button type="button" class="btn" data-run="again">Start again</button></div>`;}
 function mode(m){halt();S.mode=m;const d=m==="drive";$("scenefig").hidden=!d;$("readout").hidden=!d;$("graphs").hidden=!d;
- const t=d&&!free()?PT[S.task]:null;S.stop=t?6:TMAX;reset(t?t.v:0,t?t.d0:0);S.act="hold";S.pd=S.pv=null;controls();predict();if(STAGES[m])at().fb=null;work();if(d)drawLive();}
+ if(d)was.guided=free()?was.guided:S.task;else was.practice=m;
+ const t=d&&!free()?PT[S.task]:null;S.stop=t?6:TMAX;reset(t?t.v:0,t?t.d0:0);S.act="hold";S.pd=S.pv=null;controls();predict();if(STAGES[m])at().fb=null;work();if(d)drawLive();
+ $("ask").hidden=m!=="traps";if(m==="traps")show();}
+/* the three modes: Explore is the free drive, Guided goes back to its journey, and Practice to its set of questions */
+function way(next,start){S.way=next;if(next==="practice")mode(was.practice);else{S.task=next==="explore"?PT.length:was.guided;mode("drive");}if(!start&&next==="practice")keep("#wh, #qh");}
 /* puts the stage at the top of the screen, then moves down only as far as needed to show the answer buttons */
 function fit(top){const from=$(top||"work");from.scrollIntoView({block:"start",behavior:"auto"});
  const need=document.querySelector("#work .enter, #work .choices, #work .row");if(need){const over=need.getBoundingClientRect().bottom-innerHeight+8;if(over>0)scrollBy({top:over,behavior:"auto"});}}
 const keep=q=>{const n=document.querySelector(q);if(n)n.focus({preventScroll:true});};
 document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest("#tasks"))return;const d=b.dataset;
  if(d.mode){mode(d.mode);keep(`[data-mode="${d.mode}"]`);if(STAGES[d.mode])fit("modes");}
- else if(d.task){S.task=+d.task;mode("drive");keep(`[data-task="${d.task}"]`);if(free())$("scenefig").scrollIntoView({block:"start"});}
+ else if(d.way){MODE.set(d.way);$("sim-modes").scrollIntoView({block:"start"});}
+ else if(d.task){S.task=+d.task;mode("drive");keep(`.areas [data-task="${d.task}"]`);$("predict").scrollIntoView({block:"start"});}
+ else if(d.skip){S.pv=S.pd="skip";drivePrediction();}
  else if(d.shape){S[d.shape==="d"?"pd":"pv"]=d.key;predict();keep("#predict .shape, #predict [data-go]");}
  else if(d.change){S.pv=S.pd=null;predict();keep("#predict .shape");}
  else if(d.go){drivePrediction();}
@@ -361,10 +384,10 @@ document.querySelector("main").addEventListener("click",e=>{const b=e.target.clo
  else if(d.reveal){const w=at();w.step++;w.misses=0;w.fb=null;work();keep("#wn, #work .choices button, #work [data-item='1'], #wh");fit();}
  else if(d.item){const w=at();w.item+=+d.item;w.step=0;w.misses=0;w.fb=null;work();keep("#wh");fit();}
  else if(d.redo){const w=at();w.step=0;w.misses=0;w.fb=null;work();keep("#wh");fit();}
- else if(d.next){const n=["read","describe","calc","higher"];mode(n[n.indexOf(S.mode)+1]);keep(`[data-mode="${S.mode}"]`);fit("modes");}});
+ else if(d.next){mode(SETS[SETS.findIndex(x=>x[0]===S.mode)+1][0]);keep(`[data-mode="${S.mode}"]`);fit("modes");}});
 $("work").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="wn"){e.preventDefault();checkStep();}});
-let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.mode==="drive")drawLive();else drawWork();if($("ask").open)show();},120);});
-window.__motion={S,step,halt,J,jd,PT,STAGES};
+let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.mode==="drive")drawLive();else drawWork();if(!$("ask").hidden)show();},120);});
+window.__motion={S,step,halt,J,jd,PT,STAGES,SETS};
 
 /* ---------- exam trap questions ---------- */
 const KEY="narajos-sim-motion-graphs-v1";
@@ -429,15 +452,17 @@ try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&typeof d==="obje
 if(!AREAS.some(a=>a[0]===P.area))P.area="core";P.ans={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){$("save-warning").hidden=false;}}
 const HELP=simHelp({st:()=>P,save,say,run:()=>null,teach:TEACH});
-const inArea=a=>TASKS.filter(t=>t.area===a),cur=()=>inArea(P.area)[P.at[P.area]||0];
+/* The exam trap questions are one list in Practice (31 December 2026): reading the graph, then calculating, then the Higher tier
+   questions, which say so. They used to be three sets with the same names as three of the Practice sets. The place in the list is
+   saved as P.at.all; answers are saved by question, so earlier answers are kept. */
+const LIST=AREAS.flatMap(([k])=>TASKS.filter(t=>t.area===k)),cur=()=>LIST[P.at.all||0];
 function order(t){if(!P.ord[t.id]){const a=t.opts.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}P.ord[t.id]=a;}return P.ord[t.id];}
 let msg=null;
 const go=(act,label,cls="")=>`<button type="button" class="btn${cls}" data-act="${act}">${label}</button>`;
 function card(){
- const list=inArea(P.area),n=P.at[P.area]||0,t=list[n];
- const top=`<div class="row areas" role="group" aria-label="Sets of questions">${AREAS.map(([k,l])=>`<button type="button" class="btn" data-area="${k}" aria-pressed="${k===P.area}">${l}</button>`).join("")}</div>`;
- if(!t){const c=list.filter(x=>P.res[x.id]).length;return top+`<div class="task"><h2 tabindex="-1" id="qh">Answers checked: ${c} of ${list.length}</h2><ul class="done-list">${list.filter(x=>P.res[x.id]).map(x=>`<li>${x.short}</li>`).join("")}</ul><div class="row">${go("first","Back to the first question")}${(i=>i<AREAS.length-1?`<button type="button" class="btn primary" data-area="${AREAS[i+1][0]}">Go to ${AREAS[i+1][1]}</button>`:"")(AREAS.findIndex(a=>a[0]===P.area))}</div></div>`;}
- const done=!!P.res[t.id],wr=P.wr[t.id+":0"]||[];let h=`<p class="n">Question ${n+1} of ${list.length}</p>`;
+ const list=LIST,n=P.at.all||0,t=list[n],top="";
+ if(!t){const c=list.filter(x=>P.res[x.id]).length;return top+`<div class="task"><p class="n">Exam traps</p><h2 tabindex="-1" id="qh">Answers checked: ${c} of ${list.length}</h2><ul class="done-list">${list.filter(x=>P.res[x.id]).map(x=>`<li>${x.short}</li>`).join("")}</ul><div class="row">${go("first","Back to the first question")}</div></div>`;}
+ const done=!!P.res[t.id],wr=P.wr[t.id+":0"]||[];let h=`<p class="n">Exam traps · Question ${n+1} of ${list.length}${t.area==="higher"?" · Higher tier":""}</p>`;
  const data=`<div class="q-fig"><svg id="qfig" role="img"></svg></div>`;
  if(t.type==="mcq")h+=`<fieldset class="q"><legend tabindex="-1" id="qh">${t.q}</legend>${data}${order(t).map(i=>{const o=t.opts[i],w=wr.includes(i),r=done&&o.ok;return`<label class="opt${r?" right":w?" wrong":done?" out":""}"><input type="radio" name="o" value="${i}"${P.sel[t.id]===i?" checked":""}${done?" disabled":""}><span class="otext">${o.t}</span>${r?'<span class="mark">✓ Correct</span>':w?'<span class="mark">✗ Not this one</span>':""}</label>`;}).join("")}</fieldset>`;
  else h+=`<h2 tabindex="-1" id="qh">${t.q}</h2>${data}`;
@@ -462,10 +487,9 @@ function check(){const t=cur();if(!t||P.res[t.id])return;msg=null;
  else if(t.type==="num"){const raw=$("num").value.trim().replace(/%$/,"").trim().replace(",","."),v=Number(raw);P.txt[t.id]=$("num").value;if(raw===""||!isFinite(v)){msg="Enter a number.";}else if(Math.abs((t.either?Math.abs(v):v)-t.ans)<.05)P.res[t.id]=1;else{msg=t.near(v);P.tried[t.id]=1;}}
  else{const i=P.sel[t.id];if(i==null){msg="Choose an answer first.";}else if(t.opts[i].ok)P.res[t.id]=1;else{msg=t.opts[i].fb;const k=t.id+":0";P.wr[k]=[...new Set([...(P.wr[k]||[]),i])];}}
  save();show("fb");}
-const move=n=>{P.at[P.area]=n;msg=null;P.ans={};save();show("qh");};
+const move=n=>{P.at.all=n;msg=null;P.ans={};save();show("qh");};
 $("tasks").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
- if(b.dataset.area){P.area=b.dataset.area;if(!cur())P.at[P.area]=0;move(P.at[P.area]||0);return;}
- const a=b.dataset.act,t=cur(),n=P.at[P.area]||0;if(t&&HELP.press(a,t))return;
+ const a=b.dataset.act,t=cur(),n=P.at.all||0;if(t&&HELP.press(a,t))return;
  if(a==="check")check();else if(a==="next")move(n+1);else if(a==="prev")move(n-1);else if(a==="first")move(0);
  else if(a==="redo"){for(const k of["res","tried","sel","ord","hint"])delete P[k][t.id];delete P.wr[t.id+":0"];if(t.type==="num")delete P.txt[t.id];HELP.reset(t);move(n);}});
 $("tasks").addEventListener("change",e=>{const t=cur();if(e.target.name==="o"){P.sel[t.id]=+e.target.value;save();}
@@ -474,8 +498,7 @@ $("tasks").addEventListener("input",e=>{if(e.target.id==="wr"||e.target.id==="nu
 $("tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="num"){e.preventDefault();check();}});
 Object.assign(window.__motion,{TASKS,TEACH,get saved(){return P;}});
 
-$("ask").addEventListener("toggle",()=>{if($("ask").open)show();});
-mode("drive");
+const MODE=simModes({now:NOW,change:way});
 })();
 </script>
 </body>
