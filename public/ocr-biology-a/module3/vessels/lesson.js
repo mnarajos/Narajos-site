@@ -17,7 +17,7 @@ window.OcrVesselsCopy = {
     "qs": []
   },
   "challenge": {
-    "teaching": "<p>Arteries have thick walls with muscle and elastic tissue, a narrow lumen and smooth endothelium; elastic tissue stretches and recoils, maintaining pressure. Arterioles contract or relax to control blood flow. Veins have thin walls, a wide lumen and valves; pressure is low. Capillaries have an endothelium one cell thick and are numerous. Tissue fluid forms when hydrostatic pressure at the arteriole end forces water and small solutes out; plasma proteins stay in the blood. In the simplified model, water re-enters at the venule end by osmosis. The lymphatic system returns excess tissue fluid to the blood.</p>",
+    "teaching": "<p>Arteries have thick walls with muscle and elastic tissue, a narrow lumen and smooth endothelium; elastic tissue stretches and recoils, maintaining pressure. Arterioles contract or relax to control blood flow. Veins have thin walls, a wide lumen and valves; pressure is low. Capillaries have an endothelium one cell thick and are numerous. Tissue fluid forms when hydrostatic pressure at the arteriole end forces water and small solutes out; most large plasma proteins stay in the blood. In the simplified model, water re-enters at the venule end by osmosis. The lymphatic system returns excess tissue fluid to the blood.</p>",
     "tasks": {
       "ve2-vein": {
         "route": "challenge",
