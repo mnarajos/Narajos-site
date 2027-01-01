@@ -709,7 +709,7 @@
       "course": "gcse",
       "id": "c1-006",
       "q": "Define isotope",
-      "a": "Atoms of the same element with different numbers of neutrons",
+      "a": "Atoms of the same element with the same number of protons but different numbers of neutrons",
       "entry": "SCI-0481",
       "definition": "Atoms of the same element with the same number of protons but different numbers of neutrons.",
       "result": "agrees"
@@ -1314,7 +1314,7 @@
       "course": "gcse",
       "id": "c8-002",
       "q": "What is a formulation?",
-      "a": "A mixture made with components in carefully measured proportions",
+      "a": "A mixture that has been designed as a useful product",
       "entry": "SCI-0367",
       "definition": "A useful mixture designed with specific components in measured proportions.",
       "result": "agrees"
