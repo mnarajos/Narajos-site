@@ -1,4 +1,4 @@
-/* OCR F175 §4.2. All figures and the eligibility example are fictional. */
+/* OCR F175 §4.2. Outcome figures and patient examples are fictional. The dated funding example uses North East London’s April 2023 policy. */
 (function () {
   "use strict";
   const key = "f175/4.2";
@@ -36,6 +36,11 @@
       ["The number of transfers and the year of publication.","A transfer count still leaves out cycles that did not reach transfer."],
       ["Live-birth cycles and all starts for comparable follow-up.",""]
     ],"Match both the outcome and the denominator, and allow comparable time for outcomes to be recorded.",["What event goes on top and what group goes underneath?"],"Revisit the two rates calculated from the table.")},
+    {type:"input",key:"funding-policy",heading:"How do you apply a local funding rule?",paragraphs:[
+      "Start with the policy for the area and date in the case. Find the rule for the patient’s age, then check their treatment history. A limit on funded cycles tells you about access to treatment.",
+      "In North East London’s April 2023 policy, someone under 40 who met the other criteria could have up to three full IVF cycles. Previous fresh IVF cycles counted, including privately funded ones. A fictional 37-year-old who had already had one private fresh cycle could therefore have up to two funded cycles under that rule.",
+      "The same policy used a different rule at ages 40–42. One full cycle could be funded if the person met the other criteria and had never had IVF. For a case today, check the policy currently in force in the patient’s area."
+    ]},
     {type:"input",key:"hfea-rates",heading:"Which HFEA figures answer the same question?",paragraphs:[
       "In the HFEA’s Choose a fertility clinic guide, two measures are births per egg collection and births per embryo transferred. Read the unit carefully. If two embryos are placed in the uterus in one transfer procedure, that is two embryos but one procedure. The worked example above counted procedures.",
       "For a fair comparison, select the same outcome, denominator, age group and reporting period. Look at how many cases contributed and the reliability range alongside the estimate. A small number of extra births can move a small clinic’s percentage considerably. Differences in the people treated can also affect the figures.",

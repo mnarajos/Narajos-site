@@ -376,6 +376,14 @@
     model: "Both records satisfy this service’s stated access rule. The eligibility decision gives no numerical estimate of how the patient will respond to treatment.", explain: "The decision concerns access and gives no individual probability of a live birth.",
     misconception: "These criteria apply only to the fictional service in this question.", hintCue: "What outcome does the rule determine?" });
 
+  X("outcome-previous-ivf", "4.2", "apply", "transfer", "f175/4.2#funding-policy", "C:M R:M A:M S:M", {
+    type: "written", stem: "A 41-year-old previously paid for IVF. North East London’s 2023 rule allowed one funded cycle at ages 40–42 only for people with no previous IVF. Explain the funding decision and what it tells you about this patient’s chance of a live birth.",
+    markPoints: ["The previous private treatment counts, so the patient does not meet this funding rule.", "The funding rule gives no estimate of this patient’s chance of a live birth."],
+    markNotes: [{accept:["previous IVF excludes funding under the stated rule even though the patient paid for it"],notEnough:["too old (41 is within the age band)"]},{accept:["eligibility describes access; it cannot predict an individual outcome"],notEnough:["IVF would fail"]}],
+    model: "At 41 the patient is within the stated age band. The previous private IVF means the treatment-history criterion is not met. That decision concerns payment and gives no individual probability of a live birth.",
+    explain: "Apply both the age and treatment-history criteria before drawing a conclusion about funding.",
+    misconception: "Paying privately still counts as having had IVF.", hintCue: "Which condition in the rule does the patient meet, and which is unmet?" });
+
   X("a4-rate", "4.2", "apply", "produce", "f175/a4#compare", "C:M R:M A:M S:M", {
     type: "number", stem: "A clinic starts 200 cycles. 160 reach embryo transfer and 48 lead to a birth. What is the birth rate per cycle started, as a percentage?",
     correct: 24, tolerance: 0, answerUnit: "%", model: "24%",
