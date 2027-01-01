@@ -4284,6 +4284,108 @@
       "aqa": "1789505fc7d0c50dc25dc1eba9582cf85b06c4b67c31bf25836603c738fd3c2a",
       "ocr": "0ca39d20c755b5f014a8a19f5f2bdbbb27a314e647c8acbe8fbc72198dbc05f5",
       "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "3e44a7d821e6f5ca7f8fab782f27838738c3a816b157416769d33398411b6ad7",
+      "ocr": "bd9de09737dea8aff7f5743e601d7a8d9af7390bddabaccc1f245fab9014ab16",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "2b611ca925e72a7d229d2600d2f9137bf74ffb7638a296cb1e8f38e6c3484b1a",
+      "ocr": "19776506885ea4ee79bdc99b7f860446b6392a317c27788fe62904ed43b3e8da",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "8e05134b3e4a9d9c45cfcbb4e3c871e6c171997cc4db9920b8dd7ce5270218bb",
+      "ocr": "557ddcb972d7b80ce22adb760b7a0280f6172e3c61e51802c100aa1c1c63862c",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "1e0284e7db917e8cd493880606dc806cb86300b87770234743054d5488ee1108",
+      "ocr": "25f84c2c1fc1a5a5b1cbd0a50c15ef30cecd62fcde4b975b27ef99baa06cd6b9",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "706beadc8451b398865c20fd5443ba2ea41b505a32518896d3d52f4a52666c1a",
+      "ocr": "cc6f2615f9b106aff20581c4e61d7d9c53f99834943bc82fa256568e31a158e1",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "25ec83f99ead4c02856cc8315b144b74f10624ff65200c3f8f62e8b93dff1ccc",
+      "ocr": "235eb29f7d8567a685c5e05ce0645e3c5ef29c809414c35eab597294d5cf7b78",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "69cec6043a6775bf90dd818bd3dbc975adad5ed12519f92d9739ae53d55c0e9c",
+      "ocr": "4b2c8104a73c82187ee0f7d6d2ddff4488c3dc05feb42b50aad32b5c379f072e",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "9214bbe71184fd76fae70477f942550b861b88066d1effb33353fbc4d5b5a306",
+      "ocr": "ce1b093a7cce2e6b603e82f7b7c8e11555eff253244f4ffb2770c37dc99a68c0",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "d2ea4c98359927572fb7405188a8fe47ac609b74a436ceee69b89eb91ef3d21b",
+      "ocr": "c8fd61990db2313a9b3c79a02c891736316c5b7dfe5a483bca86889029d6b00e",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "fedaf8b481ec053babc11a122db9d9f6a7396ad88ae0f17fe8339f61946253f9",
+      "ocr": "59503c8653a9cd4b5a65b194444f9e875bfaf13f34e22f494455869a9ef647df",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "352813a1f70079825824188911fcc711290b5707f1ae8c72e5d1182975da25a9",
+      "ocr": "2b00328066ed0646b3bd2d69a89a739a8691b84f5ef8501932c123df3ba533c6",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "867cf409bffa661ffb48e0e7497f1ba3149a6be466696d84b7a50120c6c4eed2",
+      "ocr": "3aa3341f92d6fa6928dadba764658d1b06dde32a891fb8da2d450af6baab627b",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "bcca42b0f2af93c0771c8c2d78204998292648175e7ce2a53a289aed2a7adaa9",
+      "ocr": "188d6d4605fd9195c31dea0c0e76eec16f172a424d8f53aa4918c648f2bd7a62",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "fee923c71a10e2d27bb826c8b407d85f07186df04a9e45fb736891993ea763f3",
+      "ocr": "dbc6bdd53ded6f31220a6ee0ff789a4b25dd8482aa6b70fd0f69daca8d733807",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "c2310888cd4d74575b571750921d84f28a949054890d80fc20ee03b254be86e2",
+      "ocr": "0ca39d20c755b5f014a8a19f5f2bdbbb27a314e647c8acbe8fbc72198dbc05f5",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "37d20e9e93ff829e7ff863cc77d3dead5b64e159573555f6ac826a0d8930f58e",
+      "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "582ec5bffa8ef37d051bd097978cd44b8d6300c503afed3c7941bd972546f169",
+      "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
     }
   ]
 }
