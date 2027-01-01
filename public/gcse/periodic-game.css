@@ -1,0 +1,30 @@
+/* Using the periodic table: the game. The table always fits the screen width. */
+.pg-levels{list-style:none;margin:.8rem 0;padding:0;display:grid;gap:.55rem}
+.pg-level{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.8rem;width:100%;min-height:60px;padding:.55rem .8rem;border:1px solid var(--line);border-radius:.55rem;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pg-level.next{border:2px solid var(--acc);background:var(--acc-soft)}
+.pg-num{font-size:1.5rem;font-weight:800;color:var(--acc);min-width:1.2em;text-align:center}
+.pg-lt{display:grid}.pg-lt b{font-size:1.05rem}.pg-lt span{color:var(--muted);font-size:.95rem}
+.pg-stars{white-space:nowrap;font-size:1.15rem;letter-spacing:.05em}.pg-stars i{font-style:normal;color:var(--line)}.pg-stars i.on{color:#c77700}
+@media (prefers-color-scheme:dark){.pg-stars i.on{color:#ffc14d}}
+.pg-how{color:var(--muted);line-height:1.7}.pg-clockopt{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;font-weight:600}.pg-clockopt input{width:1.35rem;height:1.35rem;accent-color:var(--acc)}
+.pg-top{justify-content:space-between;gap:.8rem}.pg-quit{min-height:44px;padding:0;border:0;background:none;color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+.pg-prog{font-weight:700;color:var(--muted)}.pg-time{min-width:4em;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.pg-q{margin:.3rem 0 .5rem;font-size:1.3rem;line-height:1.3;min-height:1.3em}.pg-q b{color:var(--acc)}
+.pg-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}.pg-pad:empty{display:none}.pg-pad[data-n="6"]{grid-template-columns:repeat(3,1fr)}
+.pg-o{min-height:48px;padding:.3rem;border:1.5px solid var(--acc);border-radius:.55rem;background:var(--card);color:var(--ink);font:inherit;font-size:1.1rem;font-weight:700;cursor:pointer}
+.pg-o.good{background:var(--good-soft);border-color:var(--good)}.pg-o.bad{background:var(--bad-soft);border-color:var(--bad);text-decoration:line-through;opacity:1;color:var(--ink)}
+.pg-msg{min-height:3em;margin:.4rem 0;line-height:1.5;font-weight:600}.pg-msg.good{color:var(--good)}.pg-msg.bad{color:var(--bad)}
+.pg-table{position:relative;display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;touch-action:manipulation;cursor:pointer}
+.pg-gh{text-align:center;font-weight:800;font-size:.8rem;color:var(--ink)}
+.pg-c{min-width:0;height:25px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);font:inherit;line-height:1.05;cursor:pointer;overflow:hidden}
+.pg-c .pg-s{font-size:11px;font-weight:700}.pg-c .pg-ar,.pg-c .pg-z,.pg-c .pg-n{display:none}
+.pg-c.good{background:var(--good-soft);border-color:var(--good);box-shadow:0 0 0 2px var(--good)}.pg-c.bad{background:var(--bad-soft);border-color:var(--bad)}.pg-c.here{box-shadow:0 0 0 3px var(--acc);border-color:var(--acc)}
+.pg-win{z-index:2;margin:-2px;border:2.5px solid var(--acc);border-radius:5px;pointer-events:none}
+.pg-zoom{margin:.7rem 0;min-height:200px}.pg-tip{color:var(--muted);text-align:center;margin:1rem 0}
+.pg-zgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.pg-c.big{height:66px;border-radius:6px}.pg-c.big .pg-s{font-size:1.25rem;font-weight:800}.pg-c.big .pg-ar,.pg-c.big .pg-z{display:block;font-size:.8rem}.pg-c.big .pg-n{display:block;max-width:100%;font-size:.66rem}
+@media (min-width:700px){.pg-c{height:52px;border-radius:5px}.pg-c .pg-s{font-size:1rem;font-weight:800}.pg-c .pg-ar,.pg-c .pg-z{display:block;font-size:.72rem}.pg-zoom{min-height:0}.pg-pad[data-n="8"]{grid-template-columns:repeat(8,1fr)}.pg-gh{font-size:1rem}}
+.pg-big .pg-stars{font-size:3rem}.pg-big{margin:.2rem 0}.pg-big .on{display:inline-block}.pg-score{font-size:1.15rem}
+@media (prefers-reduced-motion:no-preference){.pg-big .on{animation:pg-pop .45s both}.pg-big .on:nth-child(2){animation-delay:.18s}.pg-big .on:nth-child(3){animation-delay:.36s}@keyframes pg-pop{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.25)}100%{transform:none}}}
+.pg-miss{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.8rem}.pg-miss li{display:grid;justify-items:center;gap:.25rem;font-size:.95rem}
+@media (max-width:360px){.pg-table{gap:1px}.pg-c .pg-s{font-size:10px;letter-spacing:-.03em}.pg-c.big .pg-s{letter-spacing:0}}
