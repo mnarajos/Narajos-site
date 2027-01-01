@@ -8,7 +8,8 @@
     practice: false, revision: 1,
     explain: [
       "A marker is an identifiable DNA sequence at a known position. Its variants can act as signposts when a family passes chromosomes from one generation to the next.",
-      "Suppose one copy of a chromosome carries gene allele A with marker variant M, and the other copy carries a with m. In meiosis, matching chromosomes pair. Crossing over exchanges corresponding lengths of DNA between two non-sister chromatids. If an exchange falls between the gene and marker, a gamete can carry A with m or a with M. These are new combinations of existing variants."
+      "Suppose one copy of a chromosome carries gene allele A with marker variant M, and the other copy carries a with m. Before meiosis, each chromosome is copied. The two homologous chromosomes then pair.",
+      "In one crossover, a chromatid from each homologue exchanges a corresponding section with the other. If the exchange falls between the gene and marker, the two participating chromatids carry A with m and a with M. The other two keep A with M and a with m. A gamete receives one of these combinations."
     ],
     takeHome: [
       "Markers help researchers track which stretches of chromosome are inherited together.",

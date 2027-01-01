@@ -296,10 +296,10 @@
     correct: 12, tolerance: 0, answerUnit: "inheritances", model: "12 inheritances",
     explain: "0.08 × 150 = 12 expected changes. The actual count may differ.", misconception: "Eight percent means eight per hundred, not eight in every group.", hintCue: "Scale the proportion to the new group size." });
   X("mapping-pair", "1.3.1", "apply", "produce", "f172/1.3.1#markers", "C:M R:M A:M S:M", {
-    catchup: "1.3.1", type: "written", stem: "A parent’s two chromosomes carry T with R and t with r. A gamete contains T with r. Explain how this combination can form without a mutation.",
+    catchup: "1.3.1", type: "written", stem: "One chromosome of a homologous pair carries T with R. The other carries t with r. A gamete contains T with r. Explain how this combination can form without a mutation.",
     markPoints: ["Crossing over can occur between the gene and marker on non-sister chromatids of homologous chromosomes.", "Exchange between the positions brings existing T and r variants onto the same chromatid."],
     markNotes: [{accept: ["exchange between gene and marker"], notEnough: ["chromosomes simply duplicate"]}, {accept: ["a new combination of existing variants"], notEnough: ["a new allele must form"]}],
-    model: "An exchange between the positions can give a chromatid T with r. Both variants were already present, so neither needs to change into another allele.", explain: "Exchange between the positions brings existing T and r variants onto the same chromatid.", misconception: "Crossing over elsewhere on the chromosome need not separate these two positions.",
+    model: "During meiosis, two non-sister chromatids can cross over between the gene and marker. This places T and r on the same chromatid. A gamete can inherit that combination without either allele changing.", explain: "Exchange between the positions brings existing T and r variants onto the same chromatid.", misconception: "Crossing over elsewhere on the chromosome need not separate these two positions.",
     hintCue: "Where must an exchange occur to separate the original pair?" });
   X("mapping-compare", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
     catchup: "1.3.1", type: "written", stem: "Marker U separated from a gene allele in 4 of 20 inheritances. Marker V stayed with the allele in 91 of 100. Justify which marker appears closer to the gene.",
@@ -313,7 +313,7 @@
     catchup: "1.3.1", type: "written", stem: "A marker is usually inherited with a condition. Explain how the marker could help locate the gene even if it has no effect on health.",
     markPoints: ["The marker has a known position and can be inherited alongside a nearby gene.", "Frequent co-inheritance points to a region but does not demonstrate that the marker alters biological function."],
     markNotes: [{accept: ["its position identifies a chromosome region"], notEnough: ["it cures the condition"]}, {accept: ["the nearby gene could cause the trait"], notEnough: ["the marker must be harmful"]}],
-    model: "The marker can act as a signpost. It can travel with a nearby variant that affects health without itself causing the condition.", explain: "Frequent co-inheritance points to a region but does not demonstrate that the marker alters biological function.", misconception: "Co-inheritance is evidence about position, not proof of a causal effect.",
+    model: "The marker’s position is known. If the marker and the condition are usually inherited together, the gene involved may lie nearby. This helps locate the gene even if the marker itself has no effect on health.", explain: "Frequent co-inheritance points to a region but does not demonstrate that the marker alters biological function.", misconception: "Co-inheritance is evidence about position, not proof of a causal effect.",
     hintCue: "Which fact about the marker is already known?" });
   X("mapping-distance", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
     catchup: "1.3.1", type: "written", stem: "A marker changed combination in 5% of the records. A student reports that it lies five DNA bases from the gene. Explain the error.",
