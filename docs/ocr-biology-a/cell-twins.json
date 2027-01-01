@@ -3918,6 +3918,174 @@
       "aqa": "0e49d743edc20dde19d45f6cb74635c3f06de8bd04341ce9711861110d5b654d",
       "ocr": "63bd67d8e3c737c76f481b1b59a01a395701f452bad2f6f92166bc47be4edff1",
       "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "66a66683658d9783bd840a956baeb307b6f6473a2cc3ffff93ef04d8b58b6028",
+      "ocr": "6bcf82dd918263abe76996d7d28a1e3dccfc85451dbddc7183208d0ec345fad5",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "f8169012c1bca0b80bcf7d38ad5fc3c90e839178192ca7f02ef00252101404dc",
+      "ocr": "595ab4fb2d1370a122dbbfc8d8409d9814962e86e63b030fe8ae61b02a57d6dc",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "7327ecca87ba02e4f197b7501553d3c69fe481b14711250bb89058070da9f616",
+      "ocr": "88f60fd18171da3315e6eee30229c95f5ddb0bb14434fd6ae0fea9525d9ea094",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "d8fbf8b57a71b19f0a35706ce5bc31c0d04acee5f0c6e6f26f461a3658982434",
+      "ocr": "a1b4ff9b228adc7e126c13a6ba798e0a5546d2dc16b66ad223d6edec24abf5db",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "72e227c771cec79ab997eb7fc9bf54bdc13c9c30da738adeabce5fcd55db88c0",
+      "ocr": "bd9de09737dea8aff7f5743e601d7a8d9af7390bddabaccc1f245fab9014ab16",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "b4cdd4ffc7c090682147796c4d3a6bbe5b7062771f81621981853412860a8058",
+      "ocr": "d63223024ca9692a9675ab129353cd8ad76468496c12594a1780e38714717014",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "9dc784e9dee47aeab0ef3f22b3b8f93d82a4a7bcc316dd00830a0014b16bfd13",
+      "ocr": "19776506885ea4ee79bdc99b7f860446b6392a317c27788fe62904ed43b3e8da",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "31a8c1c3e08f3f1ac397064056c8cf296c3f34de299289bcc35164b7e2b77f7f",
+      "ocr": "557ddcb972d7b80ce22adb760b7a0280f6172e3c61e51802c100aa1c1c63862c",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "50fd3f05570175cfedffc40060cf2a135b95009b3f4b92da7a1a40db9b1f2be5",
+      "ocr": "2da0b0671de8d98c32fcc17be9b2010291721482e3bc9c6a758ba664a02a09df",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "3c9bc66d67e95a8d0e11ef615e7a19a52017e8b781e1dc1ff9e1bf8a334510c8",
+      "ocr": "e6601e8b4964d27184ebc29972bd568f06aa0ff1318b3d9bbb840d5802dcb16c",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "26423d5c5fce1ccade280677669a9de1b7a1cf3e43fb723eabf387fad0ef95f4",
+      "ocr": "cc6f2615f9b106aff20581c4e61d7d9c53f99834943bc82fa256568e31a158e1",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "d7efd509d822414354135dfcf4a591a4d2b79215e834bb52f17aaacae3585e14",
+      "ocr": "235eb29f7d8567a685c5e05ce0645e3c5ef29c809414c35eab597294d5cf7b78",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "c583a5a12eb7f34f57deb81a03467191cf87ddad4742f7dc60a38900cb5a6072",
+      "ocr": "4b2c8104a73c82187ee0f7d6d2ddff4488c3dc05feb42b50aad32b5c379f072e",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "88644e70b93b893a117d1a091f8eb68ff93f5a90b723e30d9eb71cf18bee1026",
+      "ocr": "4548b735e9133bdc6b062b1fd248739105910eece2eaf8273ec57ed44d5db4d3",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-mitindex",
+      "aqa": "61f179b780ac5b2883c14aad00327e7e31942a4ff1669a2e8e907e55bc3be53a",
+      "ocr": "8e3b92ca6594884f0b941cc4b95cdc0cef60f59060631124be8d2a5a423efa2b",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "2dc9c15f82248fff7f3df130fedc19af2044325eff006514d01a348fa0897cac",
+      "ocr": "ce1b093a7cce2e6b603e82f7b7c8e11555eff253244f4ffb2770c37dc99a68c0",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "a72eccb9d609b571b5481a031f7b0f7fbe3aa281450e063c526bfb75644d4104",
+      "ocr": "c8fd61990db2313a9b3c79a02c891736316c5b7dfe5a483bca86889029d6b00e",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "c55ad78dbb83a2785a50a070dfa817b82402618ca2546099377b80f908e3061e",
+      "ocr": "6a27d8e0719a23a03095ad231e65496a9416a5ea6fbfa44b890e14157706ec01",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "56eba28e8bd08a5fc1127c3f85022349c6db17b67c0c38eea5ebdfe52af315a3",
+      "ocr": "ec113e1fd1bc907e625387d3fe5e65051e0c61370fcda2f25ebed692ae6201f2",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "2c8e39c203a5e23768b72ebfb0779d3842fb86ca59d5f3d0c8a2d616841f1ac6",
+      "ocr": "fbf239daa7f686811d1771efea499268854ffc3137294788ecf39c4e415a8552",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "655c95a45c8de1ecfd3c60cd4ece82ac5d084861350a490581dbbce4a3a977a3",
+      "ocr": "a55aca97f22805bd46a74c4d1b9fb51261d5f7907f3e0cb7d75dfabf7f83b925",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "29d85102edb653bcb60057fe3014ad181254bdf7ef7dc4dd3d2737e04931c515",
+      "ocr": "2b4dca107820c74b55a225695cce53f98bcc999c610749b8680b1dba0e794870",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "0bb28bc466eaee0d58ed07efa509029b5ea6da7ba6ca32d1e84f0299dec7698e",
+      "ocr": "e28ebff470c09169198370910ba8423dd4cccd24b26a5a962fad3936460cc83e",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "9356c3e689d48da4d903fc56066c990fd1232b49a5d1a953daca3f630c930011",
+      "ocr": "60899333b8c40ea82c36f416348942185c48e753694c0a2ed3637feb3e5fbb09",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "e1633b48338fcad70bc95ea26c6aeb2dcf78310ef8b25ea381be963273b6bf0d",
+      "ocr": "15b46d710e61b8653643205a137bc74a26bec676b2c6e773382c63dca053b745",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "bb7046ab4b56b7b7036acb90130c778f78b8c974ab5afbbf1feaeea6cfd8876a",
+      "ocr": "fbeff76ca3e09c71111b04c12d6f5e9335fe719a7003af768340195df5fa5750",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "c4637948ca8e14097e902c466b3c17f6c207c88a7fdd565ac727e442ef3a4136",
+      "ocr": "4c2a854b0b153b1b08ad45c11f461e52a66cbd69b4faeec7894d732c1a72b668",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "0e49d743edc20dde19d45f6cb74635c3f06de8bd04341ce9711861110d5b654d",
+      "ocr": "198ff558fae5693d3c35677b5edeb695abba173184dd6d8c65328b8df18130f7",
+      "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
     }
   ]
 }
