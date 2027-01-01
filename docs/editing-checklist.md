@@ -25,7 +25,7 @@ sections before editing. Record decisions and evidence, not just “standards re
   affected. Verify relevant incorrect and correct responses and alternatives.
 - **Layout/navigation/shared controls:** DOC-01, UI-01, NAV-01, QA-01; add VIS-01 for altered
   figures and SCI-01/ASM-01 when the representation or assessed demand changes.
-- **Diagram/photo/graph:** DOC-01, SCI-01, VIS-01, QA-01; ASM-01 for assessment use, EXT for
+- **Diagram/photo/graph:** DOC-01, SCI-01, VIS-01, QA-01; ASM-01 for assessment use, EXT-01 for
   external sourcing, UI-01/NAV-01 for affected interaction or return behaviour.
 - **External video/simulation:** DOC-01, SCI-01, EXT-01, QA-01; LRN-01/UI-01/NAV-01 as affected.
 - **Documentation only:** DOC-01 and QA-01, plus the policy areas being changed. State
@@ -48,24 +48,89 @@ small correction into an unrelated full-course audit to fill every row.
 
 ## PR evidence format
 
-Use the repository PR template even when creating a PR through an API or CLI.
-Include these three sections with substantive content outside HTML comments:
+Use the repository template even through an API/CLI. Four sections are always
+required: **Scope**, **Standards applied**, **Verification**, and **Exceptions
+and limits**. Declarations must be outside HTML comments and fenced examples.
+
+Scope names affected courses/routes and the change types below (comma-separated).
+The gate requires these minimum IDs; add other IDs where the actual change needs
+those checks. Classification is an author claim, not semantic analysis of the code.
+
+| Change type | Minimum extra IDs beyond DOC-01 and QA-01 |
+| --- | --- |
+| documentation, tooling | No automatic extra ID; apply the policy areas actually affected. |
+| content | SCI-01, LRN-01 |
+| assessment | SCI-01, ASM-01 |
+| visual (scientific diagram/photo/graph) | SCI-01, VIS-01 |
+| layout (styling/spacing) | UI-01 |
+| navigation | NAV-01 |
+| shared-controls | UI-01, NAV-01 |
+| external-resource | SCI-01, EXT-01 |
+
+Do not declare documentation/tooling only if `public/` or `sim-src/` files change. Small
+copy corrections can identify their bounded purpose and unchanged scientific
+scope; they do not require a new lesson or full-course audit.
+
+Verification names the **full current PR head** in `Head reviewed:`. This is the
+commit whose diff has been reviewed, not a claim every test was repeated there.
+`Current checks:`, `Earlier checks:` and `Not run:` distinguish actual results.
+For earlier checks give the commit and why they remain applicable. A pure docs
+commit does not automatically justify rerunning an unrelated browser suite.
+Refresh the reviewed head/evidence record after a push; CI checks the event head.
 
 ```markdown
+## Scope
+Change types: navigation
+Courses: GCSE Combined Science — Biology
+Routes: /gcse/?tier=foundation#topic-b1 and its Cell structures Learn return
+
 ## Standards applied
-DOC-01 — Reviewed current main and relevant guidance; no conflicting active edit.
-NAV-01 — Retained the selected Foundation tier on the Learn return URL.
+DOC-01 — Reviewed current main and overlapping PRs; no conflicting edit.
+NAV-01 — Preserved the explicit Foundation tier in the Learn return.
 
 ## Verification
-QA-01 — Focused tier-return check passed at 320/1280 px, including question filtering.
-No physical-phone test; the change does not alter scientific question content.
+QA-01 — Reviewed the diff and the resulting learner journey.
+Head reviewed: <replace with the full current 40-character PR head SHA>
+Current checks: Focused tier-return check passed at 320/1280 px, including filtering.
+Earlier checks: None; no older result is claimed for this change.
+Not run: Physical-phone and screen-reader testing; viewport emulation only.
+
+## Preservation
+Journeys: Foundation topic → Learn → topic; direct shared URL also exercised.
+State: Draft/feedback return and saved tier verified by the focused check.
 
 ## Exceptions and limits
-None for the tier mapping. Wider course accessibility is not claimed by this check.
+Wider course accessibility is not claimed by this check.
 ```
 
-Replace the example with the facts of the change. The automated **Guidance contract**
-check verifies entry points and this evidence structure; it cannot prove reading,
+**Content/assessment:** add `Learning objective:` and `Reuse and gap:` to Scope.
+Add **Completion claims**, with `Navigation:`, `Learning content:`,
+`Scientific review:` and `Journey verification:`. State what is authored,
+reviewed, actually exercised, unchanged, partial or not done. Name the bounded
+objective rather than claiming the whole course is finished. A working route or
+holding page cannot count as completed learning content; an author review must
+not be described as an independent subject review.
+
+**Navigation/shared controls:** add **Preservation**, with `Journeys:` and `State:`.
+Describe the relevant direct links and return/context, response/feedback and
+progress evidence or specific limits. Existing regression checks are still needed;
+the metadata gate does not perform the journey itself.
+
+**Safeguards:** changes to root agent instructions, canonical standards, `.github/`
+files or `scripts/check-*.mjs` require **Safeguard changes**, with `Impact:`,
+`Reason:` and `Authorisation:`. Impact is `unchanged`, `clarification`, `stronger`,
+`weaker` or `mixed`. State assertion/policy/coverage changes and the authorised
+reason. An observed test failure needs diagnosis, not deletion of its assertion
+just to get green CI. Adding a test can state unchanged policy and added coverage;
+ordinary authorised maintenance does not acquire an extra approval loop.
+
+The workflow reads both current and previous filenames, including renames, as
+JSON data. It uses read-only repository/PR permissions, not privileged PR code
+execution. The gate flags safeguard edits for review; it is not tamper-proof
+protection against someone authorised to rewrite the workflow itself.
+
+The automated **Guidance contract** verifies entry points, actual PR head,
+changed-file classification and this evidence structure. It cannot prove reading,
 truthfulness, scientific quality or educational effectiveness. Existing tests and
-review remain necessary. The check blocks merging only where repository rules
-make it required; do not claim that protection is configured without verifying it.
+review remain necessary. Main's active ruleset was verified on 16 December 2026
+to require this check and PR-based merging; recheck settings if enforcement changes.
