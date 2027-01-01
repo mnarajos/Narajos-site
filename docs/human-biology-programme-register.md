@@ -37,7 +37,7 @@ The table combines the complete live route inventory with targeted production re
 
 **F171 release #2004, research methods.** After the successful production build for `9d3dcf8fd`, the [research methods lesson](https://narajos.com/human-biology/#catchup/f171/5.2.method) opened 12 Revise questions. Students explain why an assigned rehabilitation programme can be both clinical and experimental (`lp-f171-rehab-design`), then compare eczema proportions across groups of different sizes and identify the epidemiological purpose (`lp-f171-survey-pattern`). Both items appeared in the lesson session at 320 and 1280 pixels. The ordered queue and written drafts survived reload, and both models opened by keyboard. This adds two independent applications to existing row 5.2-r03.
 
-**Question-bank integration inventory.** Compared the loaded F170–F175 bank on main `9d3dcf8fd` with the 27 open coordinator PRs and their combined build. Every released question ID and every new branch ID is present. All 276 added or edited stems agree with their source branches. Counts include variants and all bank levels. Lesson-session sizes and distinct learning objectives are recorded separately.
+**Question-bank integration inventory.** Compared the loaded F170–F175 bank on main `9d3dcf8fd` (2,612 IDs) with 28 open coordinator PRs (2,879 IDs in the combined build). The combined build retains every released question ID and adds 267. All 278 added or edited stems and all other changed question fields agree with their source branches. In F175, #2013 adds one written question on ovarian hormone effects to existing objective 1.1-r03. The cycle lesson opened 12 Revise questions in combined-build tests at 320 and 1280 pixels. Counts include variants and all bank levels. Lesson-session sizes and distinct learning objectives are recorded separately.
 
 | Unit | Main IDs | Combined IDs | Additional written | Short answer | Numerical | Ordering |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -46,7 +46,7 @@ The table combines the complete live route inventory with targeted production re
 | F172 | 230 | 271 | 29 | 5 | 7 | 0 |
 | F173 | 171 | 297 | 84 | 19 | 21 | 2 |
 | F174 | 138 | 199 | 46 | 3 | 12 | 0 |
-| F175 | 207 | 227 | 18 | 2 | 0 | 0 |
+| F175 | 207 | 228 | 19 | 2 | 0 | 0 |
 
 **Coursework route comparison, 1 January.** Checked the visible Revise links in all 88 coursework lessons on production and on the combined branches against main `6b0220cd8`. The 23 numbered lessons listed above still lead to whole-area practice on production. Two F174 overview lessons also change destination: `a3` opens a 12-question absorption and metabolism set with #1897, and `a4` opens a 10-question nutrition assessment and monitoring set with #1902. These two overview links are additional to the numbered-lesson count. The other 63 destinations match.
 
