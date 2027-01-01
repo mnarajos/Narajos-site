@@ -760,10 +760,11 @@ window.KeystoneHumanLessons = {
       explain: ["Find the lumen, the space beside the lining. Short microvilli give the cell more membrane for transport. Longer motile cilia beat to move material along the surface. A single thin layer gives a short diffusion distance."],
       compare: {caption: "Match the structure to the movement", head: ["Cell and site", "How the feature helps"], rows: [
         ["Proximal renal tubule", "Microvilli increase the membrane area facing the filtrate. Many mitochondria release energy for active transport, so glucose is reabsorbed into the blood."],
-        ["Hepatocyte", "Ribosomes on rough ER make plasma proteins for secretion. Smooth ER contains enzymes that help process lipids and some drugs. Glycogen granules store a supply of glucose units."],
+        ["Hepatocyte", "Ribosomes on rough ER make plasma proteins for secretion. Smooth ER helps make membrane lipids and contains enzymes that modify some drugs. After a carbohydrate-rich meal, glucose can be stored as glycogen granules in the cytoplasm."],
         ["Trachea and oviduct", "Tracheal cilia move mucus and trapped particles towards the throat. Cilia in the oviduct help move the oocyte towards the uterus, alongside muscular contractions."],
         ["Alveolus", "A thin, flattened squamous cell forms part of a very short path between air and blood for oxygen and carbon dioxide."],
-        ["Surface and upper gastric pits", "Surface mucous cells release mucus from vesicles at their exposed end. The mucus retains bicarbonate and protects the lining from acid and digestive enzymes."]
+        ["Surface and upper gastric pits", "Surface mucous cells release mucus from vesicles at their exposed end. The mucus retains bicarbonate and protects the lining from acid and digestive enzymes."],
+        ["Sperm cell", "The flagellum (tail) beats to propel the whole sperm cell through fluid. An airway cell stays in the lining while its cilia move mucus past it."]
       ]},
       modelTitle: "Explain reabsorption in a renal tubule cell",
       model: ["Start at the filtrate. Microvilli give the cell a large surface area, so more glucose can be reabsorbed.",
