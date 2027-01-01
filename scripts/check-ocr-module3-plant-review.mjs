@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
 const base='data/ocr-biology-a/module3/';
 const source=JSON.parse(readFileSync(base+'plant-transport-source.json','utf8'));
 const review=JSON.parse(readFileSync(base+'plant-transport-review.json','utf8'));
@@ -37,4 +38,24 @@ copy[2].challenge.tasks['le-compare'].correct=original[2].challenge.tasks['le-co
 copy[2].revise[10].cards=original[2].revise[10].cards;copy[2].revise[15].marks=original[2].revise[15].marks;
 copy[2].challenge.tasks['le-marram'].criteria=original[2].challenge.tasks['le-marram'].criteria;copy[2].takeHome=original[2].takeHome;
 assert.deepEqual(copy,original,'Copied plant lessons must be retained apart from recorded edits.');
-console.log('Plant review retains 56 Revise questions, 22 Challenge tasks and the complete attached question bank.');
+// These are proposals for review, not approved or published dictionary rows.
+const candidates=JSON.parse(readFileSync(base+'dictionary-new-meanings-draft.json','utf8'));
+assert.equal(candidates.status,'unapproved-draft-proposed-ids');
+const approvals=JSON.parse(readFileSync('data/science-dictionary/approved.json','utf8'));
+// This guard covers published IDs; also check every unapproved workbook row and open branch before allocation.
+const published=new Set(JSON.parse(readFileSync('public/dictionary/data.json','utf8')).entries.map(entry=>entry.id));
+const seen=new Set();
+for(const item of candidates.entries){
+  assert.match(item.proposedEntryId,/^SCI-\d+$/);
+  assert(!seen.has(item.proposedEntryId),`${item.term}: repeated proposed ID`);
+  assert(!published.has(item.proposedEntryId) && !(item.proposedEntryId in approvals),`${item.term}: proposed ID is published or approved`);
+  assert(item.sources.length && item.sources.every(source=>typeof source==='string' && source.trim()),`${item.term}: evidence required`);
+  let words;const window={NarajosVocabularyEngine:{create({entries}){words=entries;return {append(){}};}}};
+  vm.runInNewContext(readFileSync(item.lessonFile,'utf8'),{window});
+  const matches=words.filter(word=>word.id===item.lessonId);
+  assert.equal(matches.length,1,`${item.term}: unique glossary entry`);
+  assert.equal(matches[0].term.toLowerCase(),item.term.toLowerCase(),`${item.term}: glossary term`);
+  assert.equal(matches[0].meaning,item.definition,`${item.term}: glossary meaning`);
+  seen.add(item.proposedEntryId);
+}
+console.log(`Plant review retains 56 Revise questions, 22 Challenge tasks and the attached bank; ${seen.size} unapproved dictionary proposals match their glossaries.`);
