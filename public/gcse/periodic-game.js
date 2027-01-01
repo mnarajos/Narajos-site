@@ -1,7 +1,7 @@
 /* Using the periodic table: a game for the GCSE skill "ptread" (#practice-ptread).
    Pupils find and read elements on a table laid out like AQA's exam sheet: hydrogen on its own in the middle,
    group numbers along the top, no period numbers, relative atomic mass above the symbol and atomic number below.
-   The whole table always fits the screen, and one tap chooses an element. A level opens on a preview of its question
+   The whole table always fits the screen, and one tap chooses an element. A round opens on a preview of its question
    screen with the element blurred, so pupils see which buttons they will need; Start gives a 3, 2, 1, Go, and the clock
    begins at Go. Where a question shows the element's square large, the table is
    put away (or faded, if the group has to be read from it), so that it does not look like something to tap.
@@ -11,7 +11,7 @@
    Mixed practice still uses the skill's typed and multiple-choice questions (LEVELS.ptread). */
 (function(){
 "use strict";
-var KEY="narajos-gcse-periodic-game-v2",ROUND=67,PENALTY=3,BACK=3,UNTIMED=10,FIRST=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],COMMON=[26,29,30,35,47,53,82];
+var KEY="narajos-gcse-periodic-game-v3",ROUND=67,PENALTY=3,BACK=3,UNTIMED=10,FIRST=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],COMMON=[26,29,30,35,47,53,82];
 function create(ctx){
  var esc=ctx.esc,counting=false,G=null,tick=null,wait=null,store=load();
  function load(){try{var s=JSON.parse(localStorage.getItem(KEY));return s&&s.best?s:{best:{},clock:true};}catch(e){return {best:{},clock:true};}}
@@ -31,22 +31,23 @@ function create(ctx){
  function an(w){return /^[aeiou]/.test(w)?"an ":"a ";}
  var IONS={3:"lithium",8:"oxide",9:"fluoride",11:"sodium",12:"magnesium",13:"aluminium",16:"sulfide",17:"chloride",19:"potassium",20:"calcium",35:"bromide",53:"iodide"};
 
- /* ---------- The seven levels. A step is either a tap on the table (z) or a choice (opts, a). table: "hide" or "dim".
-    Levels 3 and 6 start with three questions of each kind in turn, then mix them. ---------- */
+ /* ---------- The seven rounds, in teaching order with the easier ones early. A step is either a tap on the table (z) or a choice (opts, a). table: "hide" or "dim".
+    Read the numbers and Protons start with three questions of each kind in turn, then mix them. ---------- */
  var METALS=[3,4,11,12,13,19,20,26,29,30,47,82],NOBLE=[2,10,18,36],PAIRS=[1,7,8,9,17,35,53],KINDS=["Metal","Monatomic","Diatomic"];
  var CH=["1+","2+","3+","1−","2−","3−"],MOVE=["loses 1","loses 2","loses 3","gains 1","gains 2","gains 3"];
  var LV=[
   {name:"Find the element",d:"See a name or symbol. Tap the element.",goal:[1,10,18],top:26,pool:FIRST.concat(COMMON),
    make:function(z,i){var e=PTZ[z],byName=i%2===0;return [{z:z,q:"Tap <b>"+v(byName?esc(nm(e)):e[1])+"</b>",
     clue:byName?"Its symbol is "+e[1]+".":where(e),ok:e[1]+" is "+nm(e)+"."}];}},
+  {name:"Metal, diatomic, or monatomic?",d:"What kind of element is it?",goal:[1,10,18],top:27,table:"dim",pool:METALS.concat(NOBLE,PAIRS),
+   how:"<b>Diatomic</b> elements exist as molecules made of two atoms. <b>Monatomic</b> elements exist as single atoms.",
+   make:function(z){var e=PTZ[z],k=METALS.indexOf(z)>=0?0:NOBLE.indexOf(z)>=0?1:2;
+    return [{q:"As an element, <b>"+v(esc(nm(e)))+"</b> is…",show:z,tile:true,opts:["Metal","Diatomic","Monatomic"],setOk:true,a:KINDS[k],
+     clue:["Metals are on the left and in the middle of the table.","Group 0 elements are monatomic: single atoms.","The diatomic elements are H, N, O, F, Cl, Br, and I."][k],
+     ok:e[2]+(k===0?" is a metal.":k===1?" is monatomic: single atoms.":" is diatomic: "+e[1]+"<sub>2</sub>.")}];}},
   {name:"Groups and periods",d:"Read the group and period. Tap the element.",goal:[1,5,10],top:14,pool:less(FIRST,[1]).concat([35,53]),
    make:function(z){var e=PTZ[z],g=ptGroup(e);
     return [{z:z,q:"Tap the element in <b>Group "+v(g)+"</b>, <b>Period "+v(e[4])+"</b>",clue:"Group: the number at the top. Period: count rows down from H.",ok:"Group "+g+", Period "+e[4]+" is "+nm(e)+"."}];}},
-  {name:"Read the numbers",d:"Answer with the atomic number or the relative atomic mass.",goal:[1,5,8],top:12,table:"hide",pool:less(FIRST,[1]).concat(COMMON),
-   how:"Read the element’s square. Three atomic number questions come first, then three relative atomic mass, then a mix.",
-   make:function(z,i){var e=PTZ[z],k=i<3?0:i<6?1:[1,0,0,1,0,1,1,0][(i-6)%8],near=PTZ[z+1]||PTZ[z-1];
-    return [{q:"What is the <b class=\"pg-ask "+(k?"pg-mass":"pg-protons")+"\">"+(k?"relative atomic mass":"atomic number")+"</b> of <b>"+v(esc(nm(e)))+"</b>?",show:z,tile:true,opts:four(k?e[3]:z,[k?z:e[3],k?near[3]:z+1,k?near[0]:near[3],z+2,z+3]),a:String(k?e[3]:z),
-     clue:k?"The relative atomic mass is the number above the symbol. It is the larger one.":"The atomic number is the number below the symbol. It is the smaller one.",ok:e[2]+": relative atomic mass "+e[3]+", atomic number "+z+"."}];}},
   {name:"Outer electrons",d:"Use the group to find the electrons in the outer shell.",goal:[1,8,14],top:20,table:"dim",pool:less(FIRST,[1]).concat([35,53]),
    make:function(z){var e=PTZ[z],g=ptGroup(e),n=z===2?2:g===0?8:g;
     return [{q:"How many electrons are in the <b>outer shell</b> of "+an(nm(e))+"<b>"+v(esc(nm(e)))+"</b> atom?",show:z,opts:["1","2","3","4","5","6","7","8"],setOk:true,a:String(n),
@@ -57,18 +58,17 @@ function create(ctx){
     return [{q:"How many electrons does "+an(nm(e))+"<b>"+v(esc(nm(e)))+"</b> atom lose or gain when it forms "+theIon+"?",show:z,opts:MOVE,a:(lose?"loses ":"gains ")+n,
       clue:lose?"It is in Group "+g+". Metal atoms lose their outer electrons.":"It is in Group "+g+". Non-metal atoms gain electrons until they have 8 in the outer shell.",ok:e[2]+" "+(lose?"loses ":"gains ")+n+"."},
      {q:"So what is the <b>charge</b> on "+theIon+"?",show:z,opts:CH,a:c,clue:"Electrons are negative. Losing them makes the ion positive. Gaining them makes it negative.",ok:"The ion is "+e[1]+"<sup>"+(n===1?"":n)+(lose?"+":"−")+"</sup>."}];}},
+  {name:"Read the numbers",d:"Answer with the atomic number or the relative atomic mass.",goal:[1,5,8],top:12,table:"hide",pool:less(FIRST,[1]).concat(COMMON),
+   how:"Read the element’s square. Three atomic number questions come first, then three relative atomic mass, then a mix.",
+   make:function(z,i){var e=PTZ[z],k=i<3?0:i<6?1:[1,0,0,1,0,1,1,0][(i-6)%8],near=PTZ[z+1]||PTZ[z-1];
+    return [{q:"What is the <b class=\"pg-ask "+(k?"pg-mass":"pg-protons")+"\">"+(k?"relative atomic mass":"atomic number")+"</b> of <b>"+v(esc(nm(e)))+"</b>?",show:z,tile:true,opts:four(k?e[3]:z,[k?z:e[3],k?near[3]:z+1,k?near[0]:near[3],z+2,z+3]),a:String(k?e[3]:z),
+     clue:k?"The relative atomic mass is the number above the symbol. It is the larger one.":"The atomic number is the number below the symbol. It is the smaller one.",ok:e[2]+": relative atomic mass "+e[3]+", atomic number "+z+"."}];}},
   {name:"Protons, neutrons, and electrons",d:"Use the atomic number and the mass number.",goal:[1,5,9],table:"hide",pool:less(FIRST,[1,2]).concat([26,29,30]),
    how:"Use the element’s square and the mass number. Three questions each on protons, neutrons, and electrons come first, then a mix.",
    make:function(z,i){var e=PTZ[z],A=massNo(e),N=A-z,k=["protons","neutrons","electrons"][i<9?Math.floor(i/3):[1,0,2,1,2,0][(i-9)%6]],ans=k==="neutrons"?N:z,half=e[3].indexOf(".5")>0;/* chlorine 35.5, copper 63.5: one isotope */
     return [{q:(half?"An isotope of":"An atom of")+" <b>"+v(esc(nm(e)))+"</b> has a mass number of "+v(A)+". How many <b class=\"pg-ask pg-"+k+"\">"+k+"</b> does it have?",show:z,tile:true,opts:four(ans,half?[z,N,A,A+1]:[z,A,N,A+z,z+1,z+2]),a:String(ans),
      clue:k==="protons"?"The number of protons is the atomic number.":k==="electrons"?"In an atom, the number of electrons equals the number of protons.":"Neutrons = mass number − atomic number.",
-     ok:k==="neutrons"?A+" − "+z+" = "+N+" neutrons.":"Atomic number "+z+", so "+z+" "+k+"."}];}},
-  {name:"Metal, diatomic, or monatomic?",d:"What kind of element is it?",goal:[1,10,18],top:27,table:"dim",pool:METALS.concat(NOBLE,PAIRS),
-   how:"<b>Diatomic</b> elements exist as molecules made of two atoms. <b>Monatomic</b> elements exist as single atoms.",
-   make:function(z){var e=PTZ[z],k=METALS.indexOf(z)>=0?0:NOBLE.indexOf(z)>=0?1:2;
-    return [{q:"As an element, <b>"+v(esc(nm(e)))+"</b> is…",show:z,tile:true,opts:["Metal","Diatomic","Monatomic"],setOk:true,a:KINDS[k],
-     clue:["Metals are on the left and in the middle of the table.","Group 0 elements are monatomic: single atoms.","The diatomic elements are H, N, O, F, Cl, Br, and I."][k],
-     ok:e[2]+(k===0?" is a metal.":k===1?" is monatomic: single atoms.":" is diatomic: "+e[1]+"<sub>2</sub>.")}];}}
+     ok:k==="neutrons"?A+" − "+z+" = "+N+" neutrons.":"Atomic number "+z+", so "+z+" "+k+"."}];}}
  ];
 
  /* ---------- Level page ---------- */
@@ -87,8 +87,8 @@ function create(ctx){
 
  /* ---------- The question screen. Before Go it is a preview: same layout, element blurred, nothing to press. ---------- */
  function screen(i,clocked,live,quit){var l=LV[i],id=function(x){return live?' id="'+x+'"':'';};
-  return '<div class="ltop pg-top"><button type="button" class="pg-quit" id="'+(live?"pg-quit":"pg-back")+'">'+quit+'</button><span class="pg-prog"'+id("pg-prog")+'>'+(live?'':'Level '+(i+1))+'</span><span class="pg-time"'+id("pg-time")+(clocked?"":" hidden")+'>'+ROUND+'</span></div>'+(clocked?'<div class="pg-bar" aria-hidden="true"><i'+id("pg-bar")+'></i></div>':'')+
-   '<h1 class="sr-only">Level '+(i+1)+': '+esc(l.name)+'</h1><p class="pg-q"'+id("pg-q")+(live?' aria-live="polite"':' aria-hidden="true"')+'></p><div class="pg-tile"'+id("pg-tile")+'></div><div class="pg-pad"'+id("pg-pad")+'></div>'+
+  return '<div class="ltop pg-top"><button type="button" class="pg-quit" id="'+(live?"pg-quit":"pg-back")+'">'+quit+'</button><span class="pg-prog"'+id("pg-prog")+'>'+(live?'':'Round '+(i+1))+'</span><span class="pg-time"'+id("pg-time")+(clocked?"":" hidden")+'>'+ROUND+'</span></div>'+(clocked?'<div class="pg-bar" aria-hidden="true"><i'+id("pg-bar")+'></i></div>':'')+
+   '<h1 class="sr-only">Round '+(i+1)+': '+esc(l.name)+'</h1><p class="pg-q"'+id("pg-q")+(live?' aria-live="polite"':' aria-hidden="true"')+'></p><div class="pg-tile"'+id("pg-tile")+'></div><div class="pg-pad"'+id("pg-pad")+'></div>'+
    '<div class="pg-stage'+(live?'':' pg-pre')+'"><p class="pg-msg"'+id("pg-msg")+' role="status"></p><div class="pg-table'+(l.table?" pg-"+l.table:"")+'"'+id("pg-table")+'>'+table()+'</div>'+(live?'':'<div class="pg-card" id="pg-card"></div>')+'</div>';}
  function buttons(opts){return (opts||[]).map(function(o){return '<button type="button" class="pg-o" data-v="'+esc(o)+'">'+esc(o)+'</button>';}).join("");}
  function preview(i){var l=LV[i],step=l.make(l.pool[0],0)[0];
@@ -98,7 +98,7 @@ function create(ctx){
   /* Number choices would give the element away, so they are blurred too. Fixed sets of answers are shown. */
   Array.prototype.forEach.call(pad.children,function(x){x.disabled=true;if(step.tile&&!step.setOk)x.innerHTML='<span class="pg-blur" aria-hidden="true">'+x.innerHTML+'</span>';});}
  function intro(i){var l=LV[i];stop();G=null;document.body.dataset.view="lesson";
-  ctx.render(screen(i,store.clock,false,"← All levels"));preview(i);playing(true);
+  ctx.render(screen(i,store.clock,false,"← All rounds"));preview(i);playing(true);
   $("#pg-card").innerHTML='<p class="pg-which">'+esc(l.name)+'</p><p>'+(l.how||esc(l.d))+'</p><p class="pg-how">'+(store.clock?'You have <b>'+ROUND+' seconds</b>. The clock starts on Go.':'No clock: '+UNTIMED+' questions.')+'</p><button type="button" class="btn primary big" id="pg-start">Start</button>';
   $("#pg-back").addEventListener("click",function(){home();});$("#pg-start").addEventListener("click",function(){countdown(i);});}
  function countdown(i){if(!store.clock)return begin(i);
@@ -164,13 +164,13 @@ function create(ctx){
  function end(){var i=G.lv,l=LV[i],n=G.score,timed=G.clock,old=store.best[i]||{},st=timed?l.goal.filter(function(g){return n>=g;}).length:0,best=timed&&n>(old.score||0),won=timed&&beat(i,n),missed=G.missed.slice(0,6),more=timed&&st<3?l.goal[st]-n:0;
   stop();if(timed){store.best[i]={score:Math.max(n,old.score||0),stars:Math.max(st,old.stars||0)};save();}
   G=null;playing(false);document.body.dataset.view="page";var nxt=i+1<LV.length,go=timed?st>1:n>=8;
-  ctx.render((timed&&(st===3||best&&old.score)&&window.KeystoneFeedback?'<p class="pg-cheer">'+KeystoneFeedback.markup("complete",{animate:true,label:best&&old.score?"New best!":"Level "+(i+1)+" complete"})+'</p>':'')+
+  ctx.render((timed&&(st===3||best&&old.score)&&window.KeystoneFeedback?'<p class="pg-cheer">'+KeystoneFeedback.markup("complete",{animate:true,label:best&&old.score?"New best!":"Round "+(i+1)+" complete"})+'</p>':'')+
    '<h1>'+(timed?(won?"You beat "+WHO+"!":st===3?"You cooked!":st===2?"Nice work!":"Time’s up!"):"Round finished")+'</h1>'+(timed?'<p class="pg-big">'+starRow(st,won)+'</p>':'')+
    '<p class="pg-score"><b>'+n+'</b> '+(timed?'right in '+ROUND+' seconds':'right first time')+'</p>'+
    (timed?'<p>'+(old.score&&!best?'Your best is '+old.score+'. ':'')+(more?more+' more for '+["one star","two stars","three stars"][st]+'.':'')+'</p>':'')+
    (timed&&l.top&&!won?'<p>'+WHO+'’s top score: <b>'+l.top+'</b>. Get '+(l.top+1)+' to turn your stars blue.</p>':'')+
    (missed.length?'<h2>Look at these again</h2><ul class="pg-miss">'+missed.map(function(z){var e=PTZ[z],g=ptGroup(e);return '<li>'+ptTile(e,true)+'<span>'+(z===1?"On its own":g===null?"Transition metal":"Group "+g)+'</span></li>';}).join("")+'</ul>':'')+
-   '<div class="endbtns pg-end">'+(go?(nxt?'<button type="button" class="btn primary big" id="pg-next">Next: '+esc(LV[i+1].name)+'</button>':'<a class="btn primary big" href="#practice-ions">Next: Formulae of ionic compounds</a>')+'<button type="button" class="btn" id="pg-again">'+(timed?"Beat my score":"Play again")+'</button>':'<button type="button" class="btn primary big" id="pg-again">'+(timed?"Beat my score":"Play again")+'</button>')+'<button type="button" class="btn" id="pg-home">All levels</button></div>');
+   '<div class="endbtns pg-end">'+(go?(nxt?'<button type="button" class="btn primary big" id="pg-next">Next: '+esc(LV[i+1].name)+'</button>':'<a class="btn primary big" href="#practice-ions">Next: Formulae of ionic compounds</a>')+'<button type="button" class="btn" id="pg-again">'+(timed?"Beat my score":"Play again")+'</button>':'<button type="button" class="btn primary big" id="pg-again">'+(timed?"Beat my score":"Play again")+'</button>')+'<button type="button" class="btn" id="pg-home">All rounds</button></div>');
   var n=$("#pg-next");if(n)n.addEventListener("click",function(){intro(i+1);});
   $("#pg-again").addEventListener("click",function(){countdown(i);});$("#pg-home").addEventListener("click",function(){home();});}
  return {start:home,leave:function(){stop();playing(false);G=null;},isActive:function(){return !!G||counting;},_levels:LV,_now:function(){return G&&{step:cur(),at:G.at,score:G.score,end:G.end};}};
