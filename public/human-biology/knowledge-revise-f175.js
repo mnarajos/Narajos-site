@@ -98,6 +98,17 @@
     "After eight completed weeks from fertilisation the term foetus is used. Organs continue to grow and mature.", "When do the main organs form?");
 
   // ------------------------------------------------------------ Area 2 antenatal care
+  X("scan-length-evidence", "2.3", "apply", "transfer", "f175/a2#screening", "C:M R:M A:L S:M", {
+    catchup: "a2", type: "written", stem: "A student says the dotted line measures the foetus from head to heel and shows how fast it is growing. Assess both claims using the scan.",
+    figure: {src:"/assets/micrographs/hb-ultrasound-12-weeks.webp",width:720,height:434,
+      alt:"Side view of a foetus. A dotted line runs from the outer edge of the rounded head on the left to the lower end of the trunk on the right. A pale limb outline extends above the line on the right.",
+      credit:"Wolfgang Moroder",source:"https://commons.wikimedia.org/wiki/File:CRL_Crown_rump_length_12_weeks_ecografia_Dr._Wolfgang_Moroder.jpg",
+      licenceName:"CC BY-SA 3.0",licence:"https://creativecommons.org/licenses/by-sa/3.0/",adaptation:"Cropped and converted to WebP"},
+    markPoints:["The line ends at the rump, short of the feet. It measures crown–rump length.", "One scan shows size on one date. Growth rate needs a change in size over a known time."],
+    markNotes:[{accept:["the dotted line runs from the head to the bottom of the trunk, excluding the legs"],notEnough:["it is an ultrasound"]},{accept:["compare size at this visit with a measurement at another known date"],notEnough:["the foetus looks normal"]}],
+    model:"The line runs from the top of the head to the rump. It excludes the legs. That length can help date the pregnancy, but a single measurement cannot show how rapidly this foetus has grown. That needs measurements at different times.",
+    explain:"Use the ends of the line to identify the measurement. Use the number of visits to judge what it can show.",
+    misconception:"Size at one visit and change in size between visits answer different questions.",hintCue:"Where does the line end? How many dates does the image show?" });
   S("a2-dating", "2.3", "warmup", "recognise", "f175/a2#screening", "C:L R:M A:L S:L",
     "What is the main purpose of the first ultrasound scan at around 12 weeks?",
     [["To date the pregnancy from the size of the foetus", ""],
