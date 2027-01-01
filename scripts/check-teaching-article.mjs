@@ -6,7 +6,8 @@ const reviewDir=process.env.TEACHING_REVIEW_DIR ?? "/tmp/narajos-teaching-integr
 
 const slugs=["performance","challenge-support","responsive-teaching","success-motivation"];
 const principalSlugs=["integrated-learning"];
-const route="/teaching-for-lasting-learning/";
+const entry="/teaching-for-lasting-learning/";
+const route=entry+"full/";
 const figureSources={
  performance:["soderstrom"],
  "challenge-support":["wood","kalyuga"],
@@ -26,8 +27,13 @@ export async function checkTeachingArticle(browser,base,{screenshots=true,audit=
   const context=await browser.newContext({viewport:{width,height:900},hasTouch:width<=390});
   const page=await context.newPage();
   await page.goto(base+"/about/");
-  assert.equal(await page.getByRole("link",{name:"Teaching and learning",exact:true}).getAttribute("href"),route);
+  assert.equal(await page.getByRole("link",{name:"Teaching and learning",exact:true}).getAttribute("href"),entry);
   await page.getByRole("link",{name:"Teaching and learning",exact:true}).click();
+  await page.waitForURL(base+entry);
+  assert.equal(await page.locator("main details.faq").count(),6);
+  assert.equal(await page.locator("main details.faq[open]").count(),0,"Questions should start closed");
+  assert((await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=2,`Questions page overflows at ${width}px`);
+  await page.getByRole("link",{name:"Read the full article, with the evidence",exact:true}).click();
   await page.waitForURL(base+route);
   assert.equal(await page.title(),"Teaching for lasting learning | Narajos");
   assert.equal(await page.locator("main h1").textContent(),"Teaching for lasting learning");
