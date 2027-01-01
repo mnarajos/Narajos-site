@@ -74,7 +74,7 @@
       ["Develop a suitable range of relevant areas at A-level depth.", "four developed areas beat six"]
     ],
     "a2-prok": [
-      ["Viruses are acellular and non-living. All have genetic material, a capsid and attachment proteins. They are not cells and do not divide.", "Prokaryotic cells are smaller"]
+      ["Viruses are acellular and non-living. All have genetic material, a capsid and attachment proteins. They are not cells and do not divide.", "Prokaryotic cells are smaller|Viruses are not cells and are non-living"]
     ],
     "a2-mitosis": [
       ["DNA replicates in interphase, which is part of the cell cycle but not part of mitosis. Mitosis separates sister chromatids, not homologous chromosomes.", "sister chromatids joined"]
