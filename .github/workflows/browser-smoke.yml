@@ -900,6 +900,18 @@ jobs:
           node scripts/check-ocr-stem-cells-evidence.mjs
           node scripts/check-ocr-stem-cells-practice.mjs
 
+      - name: Test OCR exchange-surface lessons
+        run: |
+          node scripts/check-ocr-lungs-browser.mjs
+          node scripts/check-ocr-lungs-revise.mjs
+          node scripts/check-ocr-fish-browser.mjs
+          node scripts/check-ocr-fish-revise.mjs
+          node scripts/check-ocr-fish-practice.mjs
+          node scripts/check-ocr-insects-browser.mjs
+          node scripts/check-ocr-insects-revise.mjs
+          node scripts/check-ocr-dissect-browser.mjs
+          node scripts/check-ocr-dissect-revise.mjs
+
   ocr-cell-division:
     needs: scope
     if: needs.scope.outputs.browser_required == 'true'

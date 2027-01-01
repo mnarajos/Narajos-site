@@ -36,7 +36,11 @@ window.OcrLessonLinks = {
   "/ocr-biology-a/module2/specialised-cells/": [["video","/ocr-biology-a/module2/specialised-cells/","Video in this lesson"],["challenge","/ocr-biology-a/module2/specialised-cells/#challenge","Challenge"]],
   "/ocr-biology-a/module2/cell-differentiation/": [["video","/ocr-biology-a/module2/cell-differentiation/","Video in this lesson"],["challenge","/ocr-biology-a/module2/cell-differentiation/#challenge","Challenge"]],
   "/ocr-biology-a/module2/stem-cells/": [["practice","/ocr-biology-a/module2/stem-cells/practice/","Independent practice"],["challenge","/ocr-biology-a/module2/stem-cells/#challenge","Challenge"]],
+  "/ocr-biology-a/module3/lungs/": [["challenge","/ocr-biology-a/module3/lungs/#challenge","Challenge"]],
   "/ocr-biology-a/module3/ventilation/": [["practice","/ocr-biology-a/module3/ventilation/practice/","Independent practice"],["challenge","/ocr-biology-a/module3/ventilation/#challenge","Challenge"]],
+  "/ocr-biology-a/module3/fish/": [["practice","/ocr-biology-a/module3/fish/practice/","Independent practice"],["challenge","/ocr-biology-a/module3/fish/#challenge","Challenge"]],
+  "/ocr-biology-a/module3/insects/": [["challenge","/ocr-biology-a/module3/insects/#challenge","Challenge"]],
+  "/ocr-biology-a/module3/dissect/": [["challenge","/ocr-biology-a/module3/dissect/#challenge","Challenge"]],
   "/ocr-biology-a/module4/phagocytosis/": [["video","/ocr-biology-a/module4/phagocytosis/","Video in this lesson"],["challenge","/ocr-biology-a/module4/phagocytosis/#challenge","Challenge"]],
   "/ocr-biology-a/module5/homeostasis/": [["challenge","/ocr-biology-a/module5/homeostasis/#challenge","Challenge"]],
   "/ocr-biology-a/module6/biomass/": [["challenge","/ocr-biology-a/module6/biomass/#challenge","Challenge"]]
