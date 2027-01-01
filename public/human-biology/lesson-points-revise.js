@@ -40,6 +40,27 @@ function w(id,catchup,level,stem,points,model,explain,misconception,hintCue,more
 var square=fig("dihybrid-cross-plain",360,300,"A Punnett square for two parents who are both AaFf. The gametes AF, Af, aF and af are along the top and down the side. Row AF: AAFF, AAFf, AaFF, AaFf. Row Af: AAFf, AAff, AaFf, Aaff. Row aF: AaFF, AaFf, aaFF, aaFf. Row af: AaFf, Aaff, aaFf, aaff.");
 var neurones=fig("neurone-types-numbers",360,340,"Three neurones. Neurone 1 is short, with many branches on both sides of its cell body. Neurone 2 has a cell body with short dendrites at one end and a long axon covered by sections of myelin sheath. Neurone 3 has a long fibre, with its cell body on a short stalk above the middle.");
 var additions=[
+w("f170-gut-community","4.2","core",
+ "A student says the gut microbiota contains only bacteria and all of them cause disease. Explain one correction to each claim.",
+ [["Fungi, including yeasts, can also be members of the gut microbiota.", ["yeasts live in the gut too", "another scientifically valid group of gut microorganisms"], ["other things live there"]],
+  ["Some resident bacteria are harmless or beneficial.", ["some bacteria help break down dietary fibre", "some help produce vitamins", "some compete with pathogens"], ["bacteria are always helpful"]]],
+ "The gut community can include fungi as well as bacteria. Some resident bacteria help break down dietary fibre, so the presence of bacteria does not by itself indicate disease.",
+ "Address both the membership of the community and the effects of its members.",
+ "Yeasts are fungi. A microorganism can live in a healthy gut without causing disease.", "What two separate claims has the student made?",
+ {tariff:2,listGroup:"sentences",listTitle:"Members of the gut microbiota",tariffNote:"One correction for each claim."}),
+n("f170-nucleus-calibrated-width","1.1.2","apply",
+ "The diagram shows measurements from an image. Use the two edges of the nucleus and the scale bar to calculate the actual width of the nucleus in µm.",
+ 7.5,"µm","The nucleus spans 94 − 34 = 60 pixels. That is 60 ÷ 40 = 1.5 scale bars. Its width is 1.5 × 5 = 7.5 µm.",
+ [[60,"That is the width in pixels. Use the scale bar to convert it to µm."],[1.5,"That is the number of scale bars across the nucleus. Use the length each bar represents."],[11.75,"Use the distance between the two edges. The right-edge position is measured from the image origin."]],
+ "A coordinate locates an edge. The difference between edge coordinates gives a width.","How far apart are the two edges on the image?",
+ {figure:fig("f170-nucleus-scale-reading",300,210,"Horizontal image positions in pixels: left edge of the nucleus 34, right edge 94. The scale bar labelled 5 µm spans 40 image pixels.")}),
+w("f170-microscope-slide-support","1.1.2","apply",
+ "Identify the flat platform and the lens directly above its opening in the photograph. Describe the role of each when viewing a slide. Photo by Mr R Meade, with permission.",
+ [["Stage",["specimen stage"],["base"]],["Supports the slide",["holds the slide in position over the opening"],["supports the microscope"]],["Objective lens",["objective"],["eyepiece"]],["Forms a magnified image of the specimen",["magnifies the specimen"],["makes it clearer"]]],
+ "The stage supports the slide over the opening. The objective lens above the slide forms a magnified image of the specimen.",
+ "Light passes through the opening towards the objective. The eyepiece is at the upper end of the viewing tube.",
+ "The base supports the whole instrument. The stage supports the slide.","Follow the path from the opening towards the viewing tube.",
+ {figure:{src:"/assets/contributed-photos/light-microscope-on-bench.webp",width:675,height:900,alt:"Side view of a microscope. A flat black platform has a central opening. Several short metal barrels hang above it, with one aligned over the opening. A long sloping tube extends towards the top."}}),
 /* ---------- F170 1.1.5: reading a dihybrid Punnett square ---------- */
 n("f170-dihybrid-count","1.1.5.inheritance","apply","Both parents are AaFf. Allele a causes albinism and allele f causes cystic fibrosis. Both are recessive. How many of the 16 boxes show a child with albinism but not cystic fibrosis?",3,"boxes",
  "The boxes aaFF, aaFf and aaFf have two a alleles and at least one F.",[[4,"This counts every box with aa. Check which of these children also have cystic fibrosis."],[1,"The box aaff shows a child with both conditions."],[9,"Nine boxes show a child with neither condition."],[6,"This counts the children with cystic fibrosis only as well."]],
