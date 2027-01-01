@@ -201,7 +201,7 @@
   {
     "id": "proton-pump",
     "term": "proton pump",
-    "meaning": "A membrane protein that uses energy from ATP to move H⁺ across a membrane.",
+    "meaning": "A membrane protein that uses energy to move H⁺ against an electrochemical gradient. In phloem loading, the energy comes from ATP.",
     "variants": [],
     "topics": [
       3

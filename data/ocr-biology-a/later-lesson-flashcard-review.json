@@ -927,7 +927,9 @@
       "lessonId": "proton-pump",
       "answer": "proton pump",
       "kind": "lesson",
-      "evidence": "OCR H420 specification 3.1.3(f)"
+      "evidence": "OCR H420 specification 3.1.3(f)",
+      "retainedClue": "A membrane protein that uses energy from ATP to move H⁺ across a membrane.",
+      "differenceReason": "The card recalls an ATP-powered phloem pump; the glossary also covers pumps powered in other ways."
     },
     {
       "topic": "cardiac-coordination",
