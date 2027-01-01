@@ -640,7 +640,7 @@
         "tolerance": 0.5,
         "unitLabel": "g",
         "hints": [
-          "Energy = 30 × 39. Mass of carbohydrate = energy ÷ 17. Then subtract 30."
+          "Start with the total energy in the triglyceride store. What mass of carbohydrate would release the same?"
         ],
         "correct": "30 × 39 = 1,170 kJ; Mass of carbohydrate needed: ⟦1,170|17⟧ = 68.8 g. Extra mass: 68.8 − 30 = 38.8 g. That is about 39 g more.",
         "retry": "Find the energy first, then the mass of carbohydrate, then the difference.",
