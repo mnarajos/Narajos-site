@@ -16,7 +16,7 @@ try{
   if(area==='explore')await page.locator(`[data-sec="${c.si}"]`).click();
   const task=page.locator('#task-'+c.id);assert.equal(await task.count(),1,`${c.id} variant ${c.vi}`);
   await task.locator(`input[value="${c.wrong}"]`).check();await task.locator('[data-act="check"]').click();assert.match(await task.innerText(),/Not quite/,c.id);
-  await task.getByRole('button',{name:'Try this one again'}).click();await task.locator(`input[value="${c.correct}"]`).check();await task.locator('[data-act="check"]').click();assert.match(await task.innerText(),/Correct/,c.id);
+  await task.getByRole('button',{name:'Try again'}).click();await task.locator(`input[value="${c.correct}"]`).check();await task.locator('[data-act="check"]').click();assert.match(await task.innerText(),/Correct/,c.id);
  }
  for(const id of ['c16','a7']){
   const area=await page.evaluate(id=>{const z=window.__rp2,s=z.SECTIONS.find(s=>s.tasks.some(t=>t.id===id)),st=z.ST;st.adv={};for(const t of s.tasks){if(t.id===id)break;st.adv[t.id]=true;}st.res={};st.wr={};st.pick={};st.hint={};return s.area;},id);

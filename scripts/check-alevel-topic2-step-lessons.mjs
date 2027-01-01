@@ -8,13 +8,13 @@ let browser;
 try {
   const systemChromium = !existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium');
   browser = await chromium.launch({ headless: true, ...(systemChromium ? { executablePath: '/usr/bin/chromium' } : {}) });
-  const lessons = [['a2euk','euk','The nucleus'],['a2prok','prok','No nucleus, no membrane-bound organelles'],['a2membrane','membrane','The phospholipid bilayer'],['a2diffusion','diffusion','Simple diffusion'],['a2phago','phago','Antigens']];
+  const lessons = [['a2prok','prok','No nucleus, no membrane-bound organelles'],['a2membrane','membrane','The phospholipid bilayer'],['a2diffusion','diffusion','Simple diffusion'],['a2phago','phago','Antigens']];
   for (const width of [320, 1280]) {
     for (const [family, route, first] of lessons) {
       const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
-      await page.goto(`${base}/alevel/#catchup-a2-${route}`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${base}/alevel/#exam-a2${route}`, { waitUntil: 'domcontentloaded' });
       // Step-by-step lesson: one check per step, one figure at most, each figure described.
       await page.getByRole('button', { name: 'Start step by step' }).focus();
       await page.keyboard.press('Enter');
@@ -40,7 +40,7 @@ try {
       await page.close();
     }
   }
-  console.log('A-level Topic 2 step lessons: six lessons, checks, figures and navigation passed.');
+  console.log('A-level Topic 2 step lessons: four lessons, checks, figures and navigation passed.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

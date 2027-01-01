@@ -58,7 +58,7 @@ try {
       const s = await run(page, 6.2); assert.ok(near(s.d, dist) && near(s.v, speed), `journey ${i}: ${JSON.stringify(s)}`);
       assert.match(await page.locator('#pfb').innerText(), /Both predictions correct/); await fits(page, 'drive ' + width);
       // the one filled button after a journey names where it goes
-      assert.deepEqual(await page.locator('#result button').allInnerTexts(), ['Drive it again', i < 3 ? 'Next journey: ' + names[i + 1] : 'Go to Practice']);
+      assert.deepEqual(await page.locator('#result button').allInnerTexts(), ['', i < 3 ? 'Next journey: ' + names[i + 1] : 'Go to Practice']);
     }
     // A journey can be driven without predicting: the graphs are explained, and nothing is marked.
     await page.click('.areas [data-task="1"]'); await page.click('#predict [data-skip]'); await run(page, 6.2);

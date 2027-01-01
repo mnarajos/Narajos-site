@@ -55,6 +55,21 @@ Procedural and operational text stays accessible on every course, however hard t
 - Revise asks questions that differ from the questions in Learn: first retrieval, then application in a new context. Each lesson has at least three Revise questions.
 - Do not test a term or idea in a question, hint or diagram exercise unless the lesson teaches it. Practice that uses later ideas goes in an optional "Going further" section.
 
+### "Do it again" controls
+
+Owner decision, 1 January 2027. One word or symbol for each job, on every course.
+
+| Job | Control |
+| --- | --- |
+| Answer the same question again | **Try again** |
+| Redo a whole set of questions or an activity | **Start again** |
+| Play an animation, recording or run again | The replay icon (circular arrow) alone, with the accessible name "Replay". Keep words where they say which part, for example **Replay from FSH** |
+| Put a model or its settings back to the beginning | **Reset**, placed next to what it resets. Add the object only where two resets could be confused (**Reset settings**) |
+| Remove marks or selections | **Clear** |
+| Delete work saved on the device | **Delete saved work**, with a confirm step |
+
+Do not add a question mark to these controls. Do not use "Restart". Do not put the circular arrow on any control except replay.
+
 ## 4. Hints, clues and feedback
 
 - Every hint or clue is written for its question. It points to the evidence or the first reasoning step, without giving the answer. Generic fallbacks such as "Look for the option that fits the change in the question" are not acceptable for published questions.

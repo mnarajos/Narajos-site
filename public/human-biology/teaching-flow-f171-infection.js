@@ -345,7 +345,13 @@
 
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "vector", heading: "The parasite and its vector", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
+      { type: "input", key: "vector", heading: "The parasite and its vector", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0).concat([{
+        // A real vector beside the flow chart. iNaturalist observation 63867365 (Anopheles annulipes), also used in GCSE; see docs/catchup-visual-asset-sources.md.
+        src: "/assets/catchup-photos/anopheles-mosquito-feeding.webp", width: 960, height: 715, assessmentSensitive: true,
+        alt: "A mosquito with long striped legs and spotted wings stands on skin. Its body is swollen and red with blood.",
+        caption: "A female Anopheles mosquito feeding on blood. Mosquitoes of this kind can be the vector of malaria.",
+        credit: "bunyip", licenceName: "CC BY-NC 4.0", adaptation: "Cropped, resized and converted to WebP", site: "https://www.inaturalist.org/", siteName: "iNaturalist",
+        source: "https://www.inaturalist.org/observations/63867365", licence: "https://creativecommons.org/licenses/by-nc/4.0/" }]) },
       { type: "ask", id: "vector", q: vector },
       { type: "input", key: "compare", heading: "Two protozoan infections", table: true, afterTable: () => flat(lesson.comparisonFigures, [0, 1]), photos: () => flat(lesson.comparisonPhotos, [0, 1]) },
       { type: "set", id: "compare", heading: "Link route, findings and prevention", reteachInput: "compare", qs: set1 },

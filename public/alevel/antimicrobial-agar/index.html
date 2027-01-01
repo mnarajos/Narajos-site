@@ -276,6 +276,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 .sline{flex:0 0 1rem;height:2px;background:var(--line)}.sline.done{background:var(--acc)}
 .spd{margin-left:auto;display:inline-flex;align-items:center;gap:.25rem;border:1.6px solid var(--acc);color:var(--acc);border-radius:999px;padding:.4rem .7rem;font:700 .95rem system-ui,sans-serif;background:var(--card);cursor:pointer}
 .spd.icon{margin-left:.3rem;padding:.4rem .5rem}
+@media (max-width:480px){.stepper{flex-wrap:wrap}}
 .cap1{margin:.3rem 0 0;font-size:1.02rem;min-height:1.5em}
 svg.inl{width:20px;height:20px;display:inline!important;max-width:none!important;margin:0!important;vertical-align:-5px}
 .ptabs .chip svg.inl{width:20px!important;height:20px!important;vertical-align:-4px;margin-right:.3rem}
@@ -560,7 +561,7 @@ const I=(k,sz=22)=>`<svg class="inl" viewBox="0 0 24 24" width="${sz}" height="$
 function stepperHTML(){let h=`<div class="stepper" role="group" aria-label="Method steps">`;
  STEPS.forEach((st,i)=>{const done=cr.step>i,cur=cr.step===i&&!cr.anim;
   h+=(i?`<span class="sline${cr.step>=i?" done":""}"></span>`:"")+`<button type="button" class="stp${done?" done":""}${cur?" cur":""}${cr.anim&&cr.anim.k===i?" watch":""}" data-step="${i}" title="${st[1]}" aria-label="${st[1]}${done?" (done)":""}"${cur?"":' tabindex="-1"'}>${I(st[0])}</button>`;});
- h+=`<button type="button" class="spd" id="spd" aria-label="Speed: times ${cr.speed}. Change speed">${I("ff",18)}×${cr.speed}</button><button type="button" class="spd icon" id="cnew" aria-label="Start again with a fresh plate" title="Start again">${I("reset",18)}</button></div>`;
+ h+=`<button type="button" class="spd" id="spd" aria-label="Speed: times ${cr.speed}. Change speed">${I("ff",18)}×${cr.speed}</button><button type="button" class="spd" id="cnew">Reset</button></div>`;
  return h+`<p class="cap1" id="cap1" aria-live="polite">${capText()}</p>`;}
 function capText(){const a=cr.anim;
  if(a)return["Disinfecting the work sheet, then lighting the Bunsen: air hole open for a roaring blue flame.","Lid off the bottle, neck through the flame, then 2 to 3 drops with a sterile pipette, the Petri dish lid lifted only at an angle. Pipette straight into disinfectant.","Spreading the drops evenly with a sterile spreader, lid lifted only at an angle. Spreader into disinfectant; the lawn rests for 5 to 10 minutes.","Forceps from 70% ethanol; the ring is placed on the agar and pressed flat. Forceps back into the ethanol.","Two pieces of tape hold the lid on: not sealed all round. Name, date and bacterium written on the base.","Plate upside down, into the incubator at 25 °C for 48 hours."][a.k];
@@ -635,7 +636,7 @@ function plView(){const pl=cr.plate;if(!pl)return`<div class="fig app"><p class=
   h+=`<div class="row mrow"><button type="button" class="btn small icon" id="rturn" title="Turn the ruler 90°" aria-label="Turn the ruler 90 degrees">${I("turn",20)}</button></div>`;}
  else{h+=`<div id="plwrap"><svg id="psvg" viewBox="0 0 560 520" role="img" aria-label="${esc(plAria(pl,t))}">${pv.view==="exam"&&ready?plateExam(pl):platePhoto(pl,t)}</svg></div>`;
   h+=`<p class="cap1">${ready?(pv.view==="exam"?"The same plate drawn as exam papers do: bacterial lawn grey, clear zones white.":"Your plate after 48 hours at 25 °C, lid on. Plates are never opened after incubation."):"Incubating at 25 °C…"}</p>`;
-  if(ready)h+=`<div class="row"><button type="button" class="btn small icon" id="replay" title="Watch the incubation again" aria-label="Watch the incubation again">${I("reset",20)}</button></div>`;}
+  if(ready)h+=`<div class="row"><button type="button" class="btn small icon" id="replay" title="Replay incubation" aria-label="Replay incubation">${I("reset",20)}</button></div>`;}
  if(pv.mode!=="measure"||!ready)h+=`<div class="key">${AB.map(([L,n])=>`<span><b>${L}</b>${n}</span>`).join("")}</div>`;h+=`</div>`;
  return h;}
 function plAria(pl,t){if(t<48)return`Agar plate incubating, ${Math.floor(t)} hours.`;return"Agar plate after 48 hours: a cream lawn of E. coli with a ring of eight antibiotic discs. "+pl.z.map(z=>z.d1?`${z.L}: clear zone about ${Math.round(meanD(z))} mm across`:`${z.L}: no clear zone`).join("; ")+".";}
@@ -1081,7 +1082,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
-   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div><div class="rt-row">${teachBtn(t)}${ansBtn(t)}</div>${teachBox(t)}${ansBox(t)}</div>`;}
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try again</button></div><div class="rt-row">${teachBtn(t)}${ansBtn(t)}</div>${teachBox(t)}${ansBox(t)}</div>`;}
   return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>`+helpRow(t)+"</div>";}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${NarajosOptionOrder.order(t.opts.map(o=>o.t),()=>shuffled(t.opts.length,hash(t.id))).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;

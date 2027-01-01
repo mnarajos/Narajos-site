@@ -4104,6 +4104,216 @@
       "aqa": "a973232daadac6c2466c3e42d42a51f8fb322c5c0f4bf95cabd2225dfad69ec6",
       "ocr": "47412b7af9c20e7d6531ac1b6075f8b8608914a64e4d1141d00b72d91930efac",
       "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "c4637948ca8e14097e902c466b3c17f6c207c88a7fdd565ac727e442ef3a4136",
+      "ocr": "0733a3168f0c4f57550a77a4b8fc2470364f7c0b145e45bb0e436933c320822d",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "0e49d743edc20dde19d45f6cb74635c3f06de8bd04341ce9711861110d5b654d",
+      "ocr": "a698b815907279211a1812e4e44e00795832c3f24b602ed1303d359e7c2d351c",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "e26d9bb9b992741038ecbdc0fa2fa6fa4265ed5b943ffbd35e02179191e5d9e0",
+      "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
+      "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "e358c9fb24ae445fb85b2d9e6b39af4f8457b67fdcdf33bb7a1e9aa03d70f497",
+      "ocr": "eb39f57b94e0033b2e07cbddaa39563d38bdd0b82b701acaf79819bd50abc882",
+      "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "c9dace16076cbb400926c8c31cf7eebf27ebeaaf5631cedbcf086a3fcd8886a1",
+      "ocr": "98732c431a52432049d9cb8208d38f971510635ef5b9bbb809b23d7d0fc924d6",
+      "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "d64ff7d7b07ba26b7e9733df4989bcf3e3376c52fb5c7ddc2bd738a80f046837",
+      "ocr": "61238ac28fbc9e36570f6e7943ce14ffa6f9985001720901780ad342c53ac00f",
+      "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "c4637948ca8e14097e902c466b3c17f6c207c88a7fdd565ac727e442ef3a4136",
+      "ocr": "456c7bb4dc0b3759c9ed5bc4c84aa86a321010aa1bdcb711aa5da9846bbb7d75",
+      "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "0e49d743edc20dde19d45f6cb74635c3f06de8bd04341ce9711861110d5b654d",
+      "ocr": "b5f99fc5f2fa8fcd320cf42d266f7ce6c45f102e5c3853887f5d2306cc36e8a3",
+      "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "e26d9bb9b992741038ecbdc0fa2fa6fa4265ed5b943ffbd35e02179191e5d9e0",
+      "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0",
+      "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
+      "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0",
+      "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "40198a657198570c12b05cbcaf86d49e2cff062ad91856bdcc72601acd83dc50",
+      "ocr": "98732c431a52432049d9cb8208d38f971510635ef5b9bbb809b23d7d0fc924d6",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "d657a37a2fdf28638befedada48200855e127122c3d37e3e996801062f3f103a",
+      "ocr": "61238ac28fbc9e36570f6e7943ce14ffa6f9985001720901780ad342c53ac00f",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "b7c3ce3ba6553f79fca125fbe7c3c4077c2d96c09a24398f9a1270bef67b29be",
+      "ocr": "e0753df20d563d3977faaeaa5be4e7a3937c675995e7ac402d1fcb9feeb59d0b",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "dd2ebaa6b70cfcf75ce8269e8920e970ef7c36a4aacbffc6df56eafc6726fa81",
+      "ocr": "424c5d4c8762ed096eda16fc253eab7086ac6b9009d594186441d094e454cdc6",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-active",
+      "aqa": "55b4a989f7275118bfdc5c6a2827d940f853503d76f81f599095393ec8131507",
+      "ocr": "c3f81979fa118fe3969ba3afca6bb9f0df746ee10ca215b515d8087cf67c672f",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "1be3349c4446384cd046d8fd8276b7839c7acf47ba19c8f7706fbaa068c5a553",
+      "ocr": "262935f02030d3a642b177c821454ea25d39eb720fd5cd5a33f848fb2f69b2d7",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "90a1f046170f77ad6fbd610003f56bac7d990c7403b6de25f9b03fed3698ad99",
+      "ocr": "716cf86cd9fed25d52b9e69159acbfb919598314eb7d328b0ee5ad2bc89e7296",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "b4612c9575fcee72c53e186e94a2db36d8fd708ebaf2fe3f7a9a2f5f6abf28ab",
+      "ocr": "81b1a1e11af92cdf90ec44cbd40d7feb96d0fe35760b3ea7e69950522f1e95b9",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "14b8392e62e73d9da09bc2701c210bb01e546710802177026e50bde3cf1f5b31",
+      "ocr": "1cf2d90c844d03789bc291f0e729e123017119827bc48112e5a64b6bfd3e1511",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "dd6dc36d93dde0a29e7a3a1ae9b68d29e509ee2d68e0c7c9531417ec0cb62efa",
+      "ocr": "608c3abc5c51a443d27f406565ac35ed1cef13a09d1f658085491c1153ee9c47",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "21f112be07e28c17cdbbe93ce7baeadb959497768aef40b04c2b1f5ad5c6a518",
+      "ocr": "3908670aa486b2eba952968550c19a388b181bdc19b9b35503c2da3b13ffc01d",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "3a8f0d5fbd32337987dc80b0f4868fb2ca6853d1c52585ea0aed1a63b13e17ff",
+      "ocr": "2fd0f1303c8034e78912d94944bba678c43fe7320838a572b53d689ce8f6f29c",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "b024347486e30b82693e5347c26fd4dbaa6c5f7285f3cac455a266e8be1280a7",
+      "ocr": "4c7c776c8ba2afebb8b381c4fd5a3d2f43d64b109768063cf23f568583556105",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "be4f6f773f4275853c3de4817f6d589628de33d19e2a2f4c7ce1dac5956e6daf",
+      "ocr": "9fe52226be42f93a19d5af39b4f186d3c536cf69ecbf6167411bb93f7103f0c6",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "b89192f94904066b9b21e1853ddd805cea6d287b92ca8ad3a445519a18448ee9",
+      "ocr": "0fe209a2e4b337e8ee1fda714b51334d0d296ed389d4100377db7e20f344d04e",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "0ee37a88fb06bb793e34e40271fdd3395260182e060be18f80abba7f20b4a741",
+      "ocr": "1cc696439558ec44933ae602c13d05e785e2f1cbac047d57d70594f7ee64bf49",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "7c48fba46299574d6dff305ccc0808cc92ed8d27f810688829e4bd44368b39f0",
+      "ocr": "2d9469c2c563b7380430b6d0f040506eb888e87fa6fc6b798c39a5eecc1daa03",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "e141d6e15059ea00aa5598f99389279dfa0f9117f900725738a955de19c33a61",
+      "ocr": "5725540f77ec407b6e2fa206e1e771462a551cf542f19c1f70738dbadc5c45b5",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "9f4012ab02fb5618f45c4c73d0ca187eaea175fd018d7bae1511ba6e75cebf88",
+      "ocr": "60617a14a3e97b50de754272d91a3268bf38ca1d8b3d53028e1ae2c4eab3df27",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "e83bc78387d18fcac713089e3cadd36ac4c286b3e232c63369226875b0521aca",
+      "ocr": "ecbdcb409927a9e6c557c72f33ee6dc976a164765ef3e0fa4e2118490eb47a4e",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "fee8229e0ff8b5646a22ba71014d2668f596102df53f0ca69ffc74b8abb57669",
+      "ocr": "2c67979092b6e25ca30742c95c326e57990bebe46cc4ea1736f606a6e59d9099",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-chromatography",
+      "aqa": "a44991e85c7feb4b341637b453e8db751f77eec6895b8a466a71c2a9d2fc70f4",
+      "ocr": "84ba7ea0f36b1eed95658b9d0c2af9d14b33cf7ce1ffd855f3d3d4bace7ac915",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "349042b314a901b4e48ca6f39895b3dded58719b420141c33b76b6b27138c180",
+      "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "d5979bb46f61ffc03e19bce21659d1beec5cdcb115e9e78c80d386c6dedbf304",
+      "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     }
   ]
 }

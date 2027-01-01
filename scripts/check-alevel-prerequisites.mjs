@@ -41,6 +41,7 @@ try {
   await answer.focus();await page.keyboard.press('Space');
   await page.getByRole('link',{name:'Learn',exact:true}).press('Enter');
   await page.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
+  await page.locator('#qf').waitFor();
   assert(await answer.isChecked(),'teaching return restores the optional answer');
   await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
   assert.match(await page.locator('#fb').innerText(),/correct/i);

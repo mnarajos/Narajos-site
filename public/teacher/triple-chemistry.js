@@ -93,7 +93,7 @@
   {key:"A titration finds the exact volumes of acid and alkali that react.",vis:steps("Pipette: 25.0 cm³ of alkali into a conical flask","Add a few drops of indicator; stand on a white tile","Add acid from a burette, swirling","Add drop by drop near the end point","Stop when the colour changes; read the burette","Repeat until results are concordant"),say:"Ask what each piece of apparatus is for: pipette, burette, white tile.",slip:"Pupils reverse the colour change, or write “clear” instead of “colourless”."},[
   ["R","short",1,"F","Which piece of apparatus measures exactly 25.0 cm³ of alkali?","A pipette","A measuring cylinder."],
   ["R","short",1,"F","Which piece of apparatus adds the acid and measures its volume?","A burette","A pipette."],
-  ["R","short",2,"F","Name a suitable indicator for a titration. What is its colour change when acid is added to alkali?","Any one: phenolphthalein, pink to colourless; methyl orange, yellow to red; litmus, blue to red","The colours in reverse, “clear” instead of “colourless”, or universal indicator.","Pupils need to recall one indicator, not all three."],
+  ["R","short",2,"F","Name a suitable indicator for a titration. What is its colour change when acid is added to alkali?","Any one: phenolphthalein, pink to colourless; methyl orange, yellow to red, orange or pink; litmus, blue to red","The colours in reverse, “clear” instead of “colourless”, or universal indicator.","Pupils need to recall one indicator, not all three."],
   ["C","short",2,"F","Why is the flask placed on a white tile?","To see the colour change clearly"],
   ["C","short",2,"F","Why is the acid added drop by drop near the end point?","So the exact volume is found; adding too much would go past the end point"],
   ["C","short",2,"F","Why is universal indicator not used in a titration?","It changes colour gradually; there is no single, sharp colour change"],
@@ -251,7 +251,7 @@
   ["R","short",2,"F","What two things can flame emission spectroscopy tell you about metal ions?","Which ions are present; their concentration"],
   ["C","short",2,"F","What does “sensitive” mean for an instrumental method?","It works with very small amounts of a substance"],
   ["C","short",2,"F","How do you use a line spectrum to identify a metal ion?","Compare it with reference spectra; all the lines of that ion must match","Matching only one line."],
-  ["A","short",3,"F","A sample contains two metal ions. Why is flame emission spectroscopy better than a flame test?","Each ion has its own lines, so both can be seen; in a flame test one colour can mask the other"],
+  ["A","short",3,"F","Give one advantage of flame emission spectroscopy over a flame test.","It is more accurate, more sensitive or faster; or it can measure the concentration of the ions","“It can identify more than one ion” alone – not enough in the exam."],
   ["A","short",3,"F","A river sample may contain a tiny amount of a metal ion. Why use an instrument?","It is sensitive; so it can detect very small amounts"]
  ]);
 
