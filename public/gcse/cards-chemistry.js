@@ -95,7 +95,8 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["How should solution be added from the burette close to the end point?","Drop by drop",["dropwise","one drop at a time","slowly dropwise"],"F","triple"],
  ["What word describes repeat titres that are close together?","Concordant",["concordant results","concordant titres"],"F","triple"],
  ["Name an indicator suitable for a strong acid–strong alkali titration.","Phenolphthalein",["methyl orange","litmus"],"F","triple"],
- ["Which general pH indicator is unsuitable for identifying a precise titration end point?","Universal indicator",["universal"],"F","triple"]
+ ["Which general pH indicator is unsuitable for identifying a precise titration end point?","Universal indicator",["universal"],"F","triple"],
+ ["What is a strong acid?","An acid that is completely ionised in aqueous solution",[],"H"]
  ],
  c5:[
  ["What happens to the surroundings in an exothermic reaction?","They gain energy and become warmer"],
@@ -118,7 +119,8 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What type of cell is supplied continuously with fuel and oxygen?","Fuel cell",["a fuel cell"],"F","triple"],
  ["What happens to the fuel in a fuel cell?","It is oxidised",["oxidised","oxidized","it is oxidized"],"F","triple"],
  ["Give one reason hydrogen fuel cells may be preferred to batteries.","They can operate while fuel and oxygen are supplied",[],"F","triple"],
- ["Give one challenge of using hydrogen fuel cells.","Producing, storing or transporting hydrogen",[],"F","triple"]
+ ["Give one challenge of using hydrogen fuel cells.","Producing, storing or transporting hydrogen",[],"F","triple"],
+ ["What is an exothermic reaction?","A reaction that transfers energy to the surroundings. ‘Transfers energy’ on its own does not score"]
  ],
  c6:[
  ["Define rate of reaction","Change in amount of reactant used or product formed per unit time",[]],
