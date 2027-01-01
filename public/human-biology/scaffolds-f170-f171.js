@@ -2,6 +2,7 @@
  Each entry may add up to two further hints after the question's own first hint, and a sentence frame (start-of-sentence prompts, one per mark point or group, that give the structure but not the biology).
  challenge.js shows them one step at a time: Hint, Another hint, then Sentence starters. Keyed by question id. */
 window.KeystoneHumanScaffolds={
+ "lp-f171-flow-pressure-compare":{"frame":["In …, the small arteries …","To carry the extra blood each minute, …"],"hints":["Think about the pressure needed to move blood through a vessel that widens less."]},
  "lp-f170-cytokinesis-photo":{"frame":["Inside the central outline I can see …","To count two separate cells I would need evidence that …"],"hints":["Compare the dark material with the boundaries around it."]},
  "lp-f170-mitosis-photo-evidence":{"frame":["The stage is …","In the cell I can see …","This fits the stage because …"],"hints":["Where are the chromosomes relative to the centre of the cell?"]},
  "lp-f170-red-cell-cycle":{"frame":["An early erythroblast can …","During maturation …","This means the mature erythrocyte cannot …"],"hints":["Think about what changes in the cell as it matures."]},
