@@ -85,13 +85,13 @@ window.OcrVesselsCopy = {
       "ve2-protein": {
         "route": "challenge",
         "title": "Plasma proteins",
-        "intro": "<p>Tissue fluid contains glucose, ions and water, but almost no plasma proteins.</p>",
+        "intro": "<p>Tissue fluid contains water and small solutes, but much less large plasma protein than blood.</p>",
         "prompt": "Why?",
         "kind": "choice",
         "choices": [
           [
             "large",
-            "Plasma proteins are too large to be forced out through the capillary walls"
+            "Most large plasma proteins are too large to pass through the capillary walls"
           ],
           [
             "used",
@@ -110,9 +110,9 @@ window.OcrVesselsCopy = {
         "hints": [
           "Which substances are forced out?"
         ],
-        "correct": "Only water and small solutes are forced out; plasma proteins are too large and stay in the blood.",
+        "correct": "Water and small solutes can leave the capillary; most large plasma proteins are too large.",
         "retry": "Think about molecule size.",
-        "model": "Proteins are too large to leave.",
+        "model": "Most large plasma proteins are too large to leave.",
         "next": "ve2-oedema"
       },
       "ve2-oedema": {
