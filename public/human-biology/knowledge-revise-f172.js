@@ -54,14 +54,14 @@
     K.questions.push(Object.assign(base(id, section, level, support, source, cras), rest));
 
   // ------------------------------------------------------------ Area 1 fundamentals
-  S("a1-allele", "1.2", "warmup", "recognise", "f172/a1#gene", "C:L R:M A:L S:L",
-    "What is an allele?",
-    [["A version of a gene", ""],
-     ["A whole chromosome", "A chromosome carries many genes. An allele is one version of a single gene."],
-     ["A pair of homologous chromosomes", "Homologous chromosomes carry the same genes. The alleles are the versions on them."],
-     ["A protein made by a gene", "A protein is a gene product. An allele is a version of the DNA sequence."]],
-    "Alleles are different versions of the same gene, found at the same position on homologous chromosomes.",
-    "Think about R and r on the two chromosomes.");
+  S("a1-allele", "1.2", "core", "recognise", "f172/a1#gene", "C:M R:M A:M S:L",
+    "Which observation shows that a person carries two different alleles of a gene?",
+    [["The two copies of the gene differ at one DNA base.", ""],
+     ["The two copies of the gene came from different parents.", "Both parents can pass on the same allele. Parentage alone does not show a sequence difference."],
+     ["One cell makes more of the gene’s protein than another.", "Cells can make different amounts of a protein even when they carry the same alleles."],
+     ["A chromosome has two copies of the gene after DNA replication.", "Replication usually copies the same sequence. Counting copies does not tell you whether their sequences differ."]],
+    "A difference in the DNA sequence of the same gene distinguishes one allele from another.",
+    "Which observation compares the DNA sequences themselves?");
   S("a1-homologous", "1.2", "core", "recognise", "f172/a1#gene", "C:M R:M A:M S:L",
     "Which statement about a pair of homologous chromosomes is correct?",
     [["They carry the same genes in the same positions, but may carry different alleles", ""],
