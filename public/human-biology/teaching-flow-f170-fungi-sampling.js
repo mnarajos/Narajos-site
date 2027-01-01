@@ -10,7 +10,7 @@
   if (!kit || !T || !window.KeystoneHumanLessons) return;
   const FIGS = {
     "f170/4.1.2/0": [
-      {"src": "/human-biology/f170-fungal-hyphae.svg", "width": 280, "height": 390, "compact": true, "alt": "A branching network of hyphae extends through a substrate. An enlarged hypha has a chitin-containing wall and cross-walls called septa, which occur in some fungi.", "caption": "Follow one hypha into the branching mycelium. The enlarged wall and septa are simplified; septal pores and scale are omitted."},
+      {"src": "/human-biology/f170-fungal-hyphae.svg", "width": 280, "height": 390, "compact": true, "alt": "A branching network of hyphae extends through a substrate. An enlarged section of a hypha shows two cross-walls (septa). Each has a central pore.", "caption": "Follow one hypha into the branching mycelium. The enlarged section shows one type of hypha. Each septum shown has a pore connecting the compartments on either side."},
     ],
     "f170/4.1.2/1": [
       {"src": "/human-biology/f170-fungal-digestion.svg", "width": 280, "height": 425, "compact": true, "alt": "A hypha releases enzymes outside the cell; large food molecules are broken into smaller soluble products, which are absorbed. Saprotrophs use non-living material, while parasites obtain resources from living hosts.", "caption": "Follow enzyme release, extracellular breakdown and absorption. The two nutritional sources are examples; the model is not to scale."},
