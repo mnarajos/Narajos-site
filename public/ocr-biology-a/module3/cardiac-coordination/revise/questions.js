@@ -188,7 +188,7 @@ window.ALevelAddQuestions("a6",{
         "B is longer, so it gives the examiner more to credit"
       ],
       "a2": 0,
-      "why": "The non-conducting tissue delays the ventricles so that they contract after the atria have emptied.",
+      "why": "Non-conducting tissue stops the wave passing straight to the ventricles. The AVN delays the wave before it reaches them.",
       "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
     },
     {
