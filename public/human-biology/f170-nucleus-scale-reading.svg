@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-labelledby="title desc">
+  <title id="title">Horizontal measurements on an image</title>
+  <desc id="desc">Schematic outline of a nucleus. The left and right edges are at horizontal image positions 34 and 94 pixels. The five-micrometre scale bar spans 40 image pixels.</desc>
+  <rect width="300" height="210" rx="8" fill="#fff"/>
+  <g font-family="system-ui,sans-serif" fill="#223d46" text-anchor="middle">
+    <text x="150" y="22" font-size="16" font-weight="600">Nucleus outline</text>
+    <ellipse cx="150" cy="67" rx="72" ry="32" fill="#e4e0ee" stroke="#58486a" stroke-width="2"/>
+    <path d="M78 67h144" stroke="#58486a" stroke-dasharray="4 4"/>
+    <path d="M78 67v38 M222 67v38" fill="none" stroke="#536970" stroke-dasharray="3 3"/>
+    <text x="78" y="122" font-size="16">34 px</text>
+    <text x="222" y="122" font-size="16">94 px</text>
+    <text x="150" y="143" font-size="14">Horizontal edge positions</text>
+    <path d="M35 175h96 M35 170v10 M131 170v10" fill="none" stroke="#223d46" stroke-width="3"/>
+    <text x="83" y="200" font-size="16">5 µm</text>
+    <text x="147" y="180" text-anchor="start" font-size="15">Bar spans 40 px</text>
+  </g>
+</svg>

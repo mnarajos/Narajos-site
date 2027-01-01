@@ -289,14 +289,17 @@ main[tabindex="-1"]:focus{outline:none}
 }
 /* The situation is read first, so its text is as large as the question beneath it
    (20 December 2026 owner request: the eye must land on it, not skip past it). The
-   question stays bold; the situation is medium weight with a solid bar on its edge. */
+   question stays bold. 31 December 2026 owner choice: a plain page-coloured box with a thick
+   accent outline and semi-bold text, because the tinted box matched the tag above it. */
 .k-reading-prompt .k-reading-context {
   font-size: clamp(1.19rem, 3vw, 1.52rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.5;
   color: var(--ink);
+  background: var(--paper);
   padding: .8rem 1rem;
-  border-inline-start: 5px solid var(--k-teal);
+  border: 3px solid var(--k-teal);
+  border-inline-start-width: 8px;
   border-start-start-radius: .3rem;
   border-end-start-radius: .3rem;
 }

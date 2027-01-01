@@ -241,6 +241,8 @@ jobs:
         run: node scripts/check-acceleration-practical-simulation.mjs
       - name: Check falling and parachutes simulation
         run: node scripts/check-falling-parachutes-simulation.mjs
+      - name: Check the Explore, Guided and Practice modes of the simulations
+        run: node scripts/check-simulation-modes.mjs
       - name: Check Reteach on the Topic 8 simulations
         run: node scripts/check-simulation-reteach.mjs
       - name: Check Show answer on the simulations
@@ -897,6 +899,18 @@ jobs:
           node scripts/check-ocr-gene-expression-practice.mjs
           node scripts/check-ocr-stem-cells-evidence.mjs
           node scripts/check-ocr-stem-cells-practice.mjs
+
+      - name: Test OCR exchange-surface lessons
+        run: |
+          node scripts/check-ocr-lungs-browser.mjs
+          node scripts/check-ocr-lungs-revise.mjs
+          node scripts/check-ocr-fish-browser.mjs
+          node scripts/check-ocr-fish-revise.mjs
+          node scripts/check-ocr-fish-practice.mjs
+          node scripts/check-ocr-insects-browser.mjs
+          node scripts/check-ocr-insects-revise.mjs
+          node scripts/check-ocr-dissect-browser.mjs
+          node scripts/check-ocr-dissect-revise.mjs
 
   ocr-cell-division:
     needs: scope
