@@ -33,7 +33,6 @@
       "a3-deamination": "They are stored as extra protein in the liver for later use",
       "a3-leptin": "Leptin causes hunger, so high leptin explains why they are hungry",
       "a4-biosensor": "It turns glucose into insulin so the meter can measure it",
-      "a4-cgm": "Finger-prick tests always read too low compared with blood",
       "a4-mri": "MRI uses more X-rays than CT to give sharper images"
   };
   // Single choice: options are [text, feedback]; the correct option has empty feedback.
@@ -657,13 +656,13 @@
      ["It works on any sugar equally", "Glucose oxidase does not react equally with every sugar."],
      ["It stores glucose for later", "It is used to measure glucose, not store it."]],
     "The enzyme's specificity means the electrical signal depends on glucose concentration.", "What makes the reading specific?");
-  S("a4-cgm", "4.2.3", "apply", "produce", "f174/a4#monitoring", "C:H R:M A:H S:M",
-    "A continuous monitor reads normal while a finger-prick test, taken just after exercise, reads low. Which explanation fits?",
-    [["The monitor reads tissue fluid, which lags behind blood glucose", ""],
-     ["Finger-prick tests always read too low", "The difference is explained by timing, not a fixed error."],
-     ["The monitor measures insulin, not glucose", "A continuous monitor measures glucose, not insulin."],
-     ["Exercise raises blood glucose", "Exercise can change blood glucose; a rise would not explain the low finger-prick reading described."]],
-    "Glucose in tissue fluid follows blood glucose after a delay, so rapid changes show first in blood.", "Where does each device measure?");
+  S("a4-cgm", "4.2.3", "apply", "recognise", "f174/a4#monitoring", "C:M R:M A:L S:L",
+    "After exercise, finger-prick readings fall from 6.0 to 4.5 mmol/L. At the second reading a continuous glucose monitor shows 5.2 mmol/L. Which explanation fits this pattern?",
+    [["Glucose in tissue fluid may still be catching up with the fall in blood glucose", ""],
+     ["The difference shows a fixed calibration error", "A fixed offset would need evidence from repeated paired readings under stable conditions."],
+     ["The monitor records the average glucose concentration since exercise began", "It estimates glucose in tissue fluid at intervals. It does not average all readings since exercise began."],
+     ["Glucose in tissue fluid fell before glucose in the blood", "An earlier fall in tissue fluid would tend to give a lower monitor reading during the fall."]],
+    "Glucose moves between blood and tissue fluid. During a fall, the tissue-fluid reading can remain higher for a time. One pair of readings cannot establish the cause of the difference.", "Which fluid does each device sample?");
   X("a4-lining-evidence", "4.1.2", "apply", "produce", "f174/a4#imaging", "C:M R:L A:L S:M", {
     catchup: "a4", type: "written", stem: "A clinician needs to see the surface of the stomach lining and collect cells from a changed area. Compare what endoscopy and an ultrasound scan alone can provide.",
     markPoints: ["Endoscopy gives a direct view of the lining so the clinician can select an area for a biopsy.", "Ultrasound uses sound waves to form an image. The scan alone does not collect a sample for examining the cells."],
