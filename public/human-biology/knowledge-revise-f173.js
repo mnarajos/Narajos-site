@@ -733,8 +733,8 @@
     "The best wavelength is the one the solution absorbs most. A red solution absorbs blue-green light.", "Which colour does a red solution absorb?");
   X("a3-calibration-read", "3.5.2", "apply", "produce", "f173/3.5.2.colorimetry#curve", "C:M R:M A:M S:M", {
     type: "number", stem: "Standards of 10 and 30 mg/dm\u00b3 give absorbances of 0.20 and 0.60, on a straight line through zero. An unknown reads 0.50. Give its concentration in mg/dm\u00b3.",
-    correct: 25, tolerance: 0.5, answerUnit: "", model: "25",
-    explain: "Absorbance rises by 0.20 for every 10 mg/dm\u00b3, so 0.50 is 25 mg/dm\u00b3. Read across to the line, then down.",
+    correct: 25, tolerance: 0, answerUnit: "mg/dm³", model: "25 mg/dm³",
+    explain: "Absorbance rises by 0.20 for every 10 mg/dm\u00b3, so 0.50 is 25 mg/dm\u00b3. The unknown is halfway between the two standards.",
     misconception: "Reading the absorbance as the concentration gives 0.5.",
     hintCue: "How many mg/dm\u00b3 does each 0.10 of absorbance represent?" });
   S("a3-serial-dilution", "3.5.2", "apply", "produce", "f173/3.5.2.colorimetry#curve", "C:M R:M A:H S:M",

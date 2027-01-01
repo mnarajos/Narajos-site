@@ -22,7 +22,7 @@
   register("frequency", [[1,"Hz|hertz"],[1000,"kHz"],[1e6,"MHz"],[1e14,"× 10¹⁴ Hz"]]);
   register("speed", [[1,"m/s|m s⁻¹"],[0.001,"mm/s|mm s⁻¹"]]);
   register("acceleration", [[1,"m/s²|m s⁻²"]]);
-  register("mass concentration", [[1,"g/dm³|g dm⁻³|g/L|g L⁻¹|mg/mL|mg mL⁻¹"],[1000,"g/cm³|g cm⁻³|g/mL"],[0.001,"mg/L|mg dm⁻³"]]);
+  register("mass concentration", [[1,"g/dm³|g dm⁻³|g/L|g L⁻¹|mg/mL|mg mL⁻¹"],[1000,"g/cm³|g cm⁻³|g/mL"],[0.001,"mg/L|mg/dm³|mg dm⁻³"]]);
   register("amount concentration", [[1,"mol/dm³|mol dm⁻³|mol/L|mol L⁻¹"],[0.001,"mmol/dm³|mmol dm⁻³|mmol/L|mmol L⁻¹"]]);
   register("volume rate", [[1,"L/min|L min⁻¹|dm³/min|dm³ min⁻¹"],[0.001,"mL/min|cm³/min|cm³ min⁻¹"],[0.06,"cm³/s|cm³ s⁻¹|mL/s"],[1e-6,"mm³/min|mm³ min⁻¹"]]);
   register("reciprocal time", [[1,"s⁻¹|/s|1/s|per second"],[1/60,"min⁻¹|/min"],[1/3600,"h⁻¹|/h"]]);
