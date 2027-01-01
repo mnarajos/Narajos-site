@@ -173,6 +173,13 @@ jobs:
         run: node scripts/check-ocr-euk-revise-review.mjs
       - name: Check the prokaryotic Revise review
         run: node scripts/check-ocr-prok-revise-review.mjs
+      - name: Check Module 3 exchange lesson content
+        run: |
+          node scripts/ocr-module3-exchange-batch-source-copy.mjs --verify
+          node scripts/check-ocr-lungs-content.mjs
+          node scripts/check-ocr-fish-content.mjs
+          node scripts/check-ocr-insects-content.mjs
+          node scripts/check-ocr-dissect-content.mjs
       - name: Compare both lesson twins with the PR base
         env:
           TWIN_BASE: ${{ github.event.pull_request.base.sha }}
