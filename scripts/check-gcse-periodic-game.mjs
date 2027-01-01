@@ -35,7 +35,7 @@ try{
  const layout=await page.evaluate(()=>({n:PT.length,og:PTZ[118]&&PTZ[118][1]}));assert.deepEqual(layout,{n:90,og:'Og'});
 
  // A phone: the first tap enlarges, the second chooses.
- const tap=async(p,z)=>{await p.locator(`#pg-table .pg-c[data-z="${z}"]`).click();const big=p.locator(`#pg-zoom .pg-c[data-z="${z}"]`);if(await big.count())await big.click();};
+ const tap=async(p,z)=>{await p.locator(`#pg-table .pg-c[data-z="${z}"]`).click();};
  const now=p=>p.evaluate(()=>{const g=window.__pg._now();return g&&{z:g.step.z,a:g.step.a,q:g.step.q,opts:g.step.opts,at:g.at,score:g.score,left:g.end-Date.now()};});
  const pad=(p,v)=>p.locator('.pg-o').filter({hasText:new RegExp('^'+v.replace(/[+.]/g,'\\$&')+'$')}).click();
  const right=async p=>{const n=await now(p);if(n.z)await tap(p,n.z);else await pad(p,n.a);await p.waitForFunction(m=>{const g=window.__pg._now();return !g||g.at!==m.at||g.step.q!==m.q;},n);return n;};
@@ -45,10 +45,13 @@ try{
  await page.clock.install();await page.reload();await page.locator('.pg-level').first().waitFor();
  assert.equal(await page.locator('.pg-level').count(),6);
  await page.locator('.pg-level').first().click();assert.match(await page.locator('#pg-time').innerText(),/^6[67]$/,'67 seconds');
- let n=await now(page);assert.equal(await page.locator('#pg-zoom .pg-c').count(),0);
- await page.locator(`#pg-table .pg-c[data-z="${n.z}"]`).click();
- const box=await page.locator(`#pg-zoom .pg-c[data-z="${n.z}"]`).boundingBox();assert(box.width>=44&&box.height>=44,'the larger squares are big enough to tap');
- assert.equal((await now(page)).at,0,'the first tap only enlarges');
+ let n=await now(page);
+ assert(!(await page.locator('header.top').isVisible())&&!(await page.locator('footer').isVisible()),'the round fills the screen');
+ await page.locator(`#pg-table .pg-c[data-z="${n.z}"]`).click();assert.match(await page.locator('#pg-msg').innerText(),/^✓/,'one tap answers on a phone');
+ await page.waitForTimeout(50);await page.clock.fastForward(600);await page.waitForFunction(()=>window.__pg._now().at===1);
+ await page.locator('#pg-quit').click();assert(await page.locator('header.top').isVisible(),'the header returns');await page.locator('.pg-level').first().click();n=await now(page);
+ // Each level asks for one kind of action: levels 1 and 2 are taps, the rest are buttons.
+ assert.deepEqual(await page.evaluate(()=>window.__pg._levels.map((l,i)=>{const kinds=new Set();l.pool.forEach((z,k)=>[0,1].forEach(j=>l.make(z,k*2+j).forEach(s=>kinds.add(s.z?'tap':'button'))));return [...kinds].join();})),['tap','tap','button','button','button','button']);
  // A wrong tap: no point for that element, 3 seconds off, and it comes back after three more.
  const before=(await now(page)).left,missed=n.z;await wrong(page);n=await now(page);
  assert(before-n.left>=3000,'3 seconds come off');assert.match(await page.locator('#pg-msg').innerText(),/^That is .+\(−3 s\)$/);
@@ -84,7 +87,7 @@ try{
  for(const width of [320,390,768,1280]){const p=await open(width);await p.locator('.pg-level').nth(1).click();
   const m=await p.evaluate(()=>{const t=document.querySelector('#pg-table').getBoundingClientRect(),h=document.querySelector('.pg-c[data-z="1"]').getBoundingClientRect(),fe=document.querySelector('.pg-c[data-z="26"]').getBoundingClientRect(),c=document.querySelector('#pg-table .pg-c');return {over:document.documentElement.scrollWidth-innerWidth,right:t.right-innerWidth,h:Math.abs(h.left-fe.left),clip:[...document.querySelectorAll('#pg-table .pg-s')].filter(s=>s.scrollWidth>s.parentElement.clientWidth+2).length,w:c.getBoundingClientRect().width}});
   assert(m.over<=0&&m.right<=0,`the table fits at ${width}px`);assert(m.h<1,'hydrogen sits in the middle');assert.equal(m.clip,0,`symbols fit at ${width}px`);
-  if(width>=768){const z=await p.evaluate(()=>window.__pg._now().step.z);if(z){await p.locator(`#pg-table .pg-c[data-z="${z}"]`).click();assert.match(await p.locator('#pg-msg').innerText(),/^✓/,'one tap is enough on a wide screen');}}
+  {const z=await p.evaluate(()=>window.__pg._now().step.z);if(z){await p.locator(`#pg-table .pg-c[data-z="${z}"]`).click();assert.match(await p.locator('#pg-msg').innerText(),/^✓/,'one tap is enough');}}
   assert.deepEqual(p.errors,[]);await p.context().close();}
 }finally{await browser?.close();server.close();}
 console.log('GCSE periodic table game: questions, table, taps, 67-second rounds, stars and best scores passed.');

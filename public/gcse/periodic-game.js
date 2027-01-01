@@ -30,13 +30,11 @@ function create(ctx){
   {name:"Find the element",d:"See a name or symbol. Tap the element.",goal:[5,10,15],pool:FIRST.concat(COMMON),
    make:function(z,i){var e=PTZ[z],byName=i%2===0;return [{z:z,q:"Tap <b>"+(byName?esc(nm(e)):e[1])+"</b>",
     clue:byName?"Its symbol is "+e[1]+".":where(e),ok:e[1]+" is "+nm(e)+"."}];}},
-  {name:"Groups and periods",d:"Groups are columns. Periods are rows.",goal:[5,10,15],pool:less(FIRST,[1]).concat([35,53]),
-   make:function(z,i){var e=PTZ[z],g=ptGroup(e);
-    if(i%2===0)return [{z:z,q:"Tap the element in <b>Group "+g+"</b>, <b>Period "+e[4]+"</b>",clue:"The group number is at the top of the column. Count the periods down from hydrogen’s row, which is Period 1.",ok:"Group "+g+", Period "+e[4]+" is "+nm(e)+"."}];
-    return [{q:"Which group is <b>"+esc(nm(e))+"</b> in?",show:z,opts:["1","2","3","4","5","6","7","0"],setOk:true,a:String(g),clue:"Find "+e[1]+", then read the number at the top of its column.",ok:e[2]+" is in Group "+g+"."}];}},
-  {name:"Read the numbers",d:"Atomic number and relative atomic mass.",goal:[4,8,12],pool:less(FIRST,[1]).concat(COMMON),
-   make:function(z,i){var e=PTZ[z],k=i%3,near=PTZ[z+1]||PTZ[z-1];
-    if(k===2)return [{z:z,q:"Tap the element with <b>atomic number "+z+"</b>",clue:"The atomic number is the number below the symbol. It goes up by 1 from one element to the next.",ok:"Atomic number "+z+" is "+nm(e)+"."}];
+  {name:"Groups and periods",d:"Read the group and period. Tap the element.",goal:[5,10,15],pool:less(FIRST,[1]).concat([35,53]),
+   make:function(z){var e=PTZ[z],g=ptGroup(e);
+    return [{z:z,q:"Tap the element in <b>Group "+g+"</b>, <b>Period "+e[4]+"</b>",clue:"Groups are columns, with the number at the top. Periods are rows. Hydrogen’s row is Period 1.",ok:"Group "+g+", Period "+e[4]+" is "+nm(e)+"."}];}},
+  {name:"Read the numbers",d:"Answer with the atomic number or the relative atomic mass.",goal:[4,8,12],pool:less(FIRST,[1]).concat(COMMON),
+   make:function(z,i){var e=PTZ[z],k=i%2,near=PTZ[z+1]||PTZ[z-1];
     return [{q:"What is the <b>"+(k?"relative atomic mass":"atomic number")+"</b> of <b>"+esc(nm(e))+"</b>?",show:z,opts:four(k?e[3]:z,[k?z:e[3],k?near[3]:z+1,k?near[0]:near[3],z+2,z+3]),a:String(k?e[3]:z),
      clue:k?"The relative atomic mass is the number above the symbol. It is the larger one.":"The atomic number is the number below the symbol. It is the smaller one.",ok:e[2]+": relative atomic mass "+e[3]+", atomic number "+z+"."}];}},
   {name:"Outer electrons",d:"Use the group to find the electrons in the outer shell.",goal:[5,10,15],pool:less(FIRST,[1]).concat([35,53]),
@@ -58,7 +56,7 @@ function create(ctx){
 
  /* ---------- Level page ---------- */
  function starRow(n){return '<span class="pg-stars" aria-hidden="true">'+[1,2,3].map(function(i){return '<i class="'+(i<=n?"on":"")+'">★</i>';}).join("")+'</span><span class="sr-only">'+n+' of 3 stars. </span>';}
- function home(focus){stop();G=null;var nx=-1;LV.some(function(l,i){if(!((store.best[i]||{}).stars>=2)){nx=i;return true;}return false;});if(nx<0)nx=0;
+ function home(focus){stop();playing(false);G=null;var nx=-1;LV.some(function(l,i){if(!((store.best[i]||{}).stars>=2)){nx=i;return true;}return false;});if(nx<0)nx=0;
   var b=ctx.back();
   ctx.render('<p class="crumb"><a href="'+b.href+'">← '+esc(b.label)+'</a></p><h1>Using the periodic table</h1><p class="lead">The table is laid out like the one in your exam.</p>'+
    '<ol class="pg-levels">'+LV.map(function(l,i){var s=store.best[i]||{stars:0};
@@ -75,10 +73,11 @@ function create(ctx){
   document.body.dataset.view="lesson";
   ctx.render('<div class="ltop pg-top"><button type="button" class="pg-quit" id="pg-quit">✕ Finish</button><span class="pg-prog" id="pg-prog"></span><span class="pg-time" id="pg-time"'+(G.clock?"":" hidden")+'>'+ROUND+'</span></div>'+(G.clock?'<div class="pg-bar" aria-hidden="true"><i id="pg-bar"></i></div>':'')+
    '<h1 class="sr-only">Level '+(i+1)+': '+esc(l.name)+'</h1><p class="pg-q" id="pg-q" aria-live="polite"></p><div id="pg-pad" class="pg-pad"></div><p class="pg-msg" id="pg-msg" role="status"></p>'+
-   '<div class="pg-table" id="pg-table">'+table()+'</div><div class="pg-zoom" id="pg-zoom"></div>');
+   '<div class="pg-table" id="pg-table">'+table()+'</div>'+(canFull()?'<button type="button" class="pg-full" id="pg-full">'+(document.fullscreenElement?"Leave full screen":"Full screen")+'</button>':""));
   $("#pg-quit").addEventListener("click",function(){home();});
   $("#pg-table").addEventListener("click",tapTable);
-  $("#pg-zoom").addEventListener("click",function(e){var b=e.target.closest("button[data-z]");if(b)choose(+b.dataset.z,b);});
+  if(canFull())$("#pg-full").addEventListener("click",function(){var x=this,d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).then(function(){x.textContent=d.fullscreenElement?"Leave full screen":"Full screen";}).catch(function(){});});
+  playing(true);
   $("#pg-pad").addEventListener("click",function(e){var b=e.target.closest("button");if(b&&!b.disabled)answer(b.dataset.v,b);});
   if(G.clock){clock();tick=setInterval(clock,100);}
   ask();}
@@ -91,32 +90,23 @@ function create(ctx){
  function showScore(pop){var p=$("#pg-prog");p.innerHTML='<b>'+G.score+'</b> right'+(G.clock&&G.best?' <span>'+(G.score>G.best?"New best!":"Best "+G.best)+'</span>':'')+(G.clock?'':' <span>Question '+(G.at+1)+' of '+UNTIMED+'</span>');
   p.classList.remove("pop");if(pop){void p.offsetWidth;p.classList.add("pop");}}
  function stop(){if(tick)clearInterval(tick);if(wait)clearTimeout(wait);tick=wait=null;}
+ function playing(on){document.body.classList.toggle("pg-playing",on);if(on)window.scrollTo(0,0);}
+ /* iPhone Safari has no full screen for web pages, so the button only shows where the browser supports it. */
+ function canFull(){return !!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);}
  function table(){var h="",c,p,heads={1:1,2:2,13:3,14:4,15:5,16:6,17:7,18:0};
   for(c=1;c<=18;c++)if(heads[c]!==undefined)h+='<span class="pg-gh" style="grid-column:'+c+';grid-row:1">'+heads[c]+'</span>';
   PT.forEach(function(e){h+='<button type="button" class="pg-c" data-z="'+e[0]+'" style="grid-column:'+col(e)+';grid-row:'+(e[4]+1)+'" aria-label="'+e[2]+'"><span class="pg-ar">'+e[3]+'</span><span class="pg-s">'+e[1]+'</span><span class="pg-z">'+e[0]+'</span></button>';});
   return h;}
  function item(){return G.queue[G.at];}
  function cur(){return item().steps[G.step];}
- function small(){var c=$(".pg-c");return c&&c.getBoundingClientRect().width<34;}
  function ask(){var s=cur();G.lock=false;G.tries=0;
   showScore();
   $("#pg-q").innerHTML=s.q;$("#pg-msg").textContent="";$("#pg-msg").className="pg-msg";
   $("#pg-pad").innerHTML=(s.opts||[]).map(function(o){return '<button type="button" class="pg-o" data-v="'+esc(o)+'">'+esc(o)+'</button>';}).join("");$("#pg-pad").dataset.n=(s.opts||[]).length;
-  if(!G.step)zoomTo(null);mark(null);}
+  mark(null);}
  function mark(z,cls){Array.prototype.forEach.call(document.querySelectorAll(".pg-c.good,.pg-c.bad,.pg-c.here"),function(b){b.classList.remove("good","bad","here");});
   if(z)Array.prototype.forEach.call(document.querySelectorAll('.pg-c[data-z="'+z+'"]'),function(b){b.classList.add(cls);});}
- /* The larger view: five columns by three rows of the table, centred on the tap. */
- function zoomTo(p,c){var box=$("#pg-zoom"),t=$("#pg-table"),w=t.querySelector(".pg-win");if(w)w.remove();
-  if(!p||!small()){box.innerHTML=p||!small()?"":'<p class="pg-tip">Tap part of the table to see it larger.</p>';G.zoom=null;return;}
-  p=Math.min(6,Math.max(2,p));c=Math.min(16,Math.max(3,c));G.zoom=[p,c];var h="",i,j,e;
-  for(i=p-1;i<=p+1;i++)for(j=c-2;j<=c+2;j++){e=at(i,j);h+=e?'<button type="button" class="pg-c big" data-z="'+e[0]+'"><span class="pg-ar">'+e[3]+'</span><span class="pg-s">'+e[1]+'</span><span class="pg-n">'+e[2].toLowerCase()+'</span><span class="pg-z">'+e[0]+'</span></button>':'<span class="pg-gap"></span>';}
-  box.innerHTML='<div class="pg-zgrid">'+h+'</div>';
-  w=document.createElement("span");w.className="pg-win";w.style.gridColumn=(c-2)+" / span 5";w.style.gridRow=p+" / span 3";t.appendChild(w);}
- function tapTable(ev){var b=ev.target.closest(".pg-c");
-  if(!small()){if(b)choose(+b.dataset.z,b);return;}
-  var p,c;if(b){var e=PTZ[+b.dataset.z];p=e[4];c=col(e);}
-  else{var r=this.getBoundingClientRect(),row=this.querySelector(".pg-c").getBoundingClientRect();c=Math.ceil((ev.clientX-r.left)/r.width*18);p=Math.ceil((ev.clientY-row.top)/(row.height+2));}
-  if(p>=1)zoomTo(Math.min(7,p),Math.max(1,Math.min(18,c)));}
+ function tapTable(ev){var b=ev.target.closest(".pg-c");if(b)choose(+b.dataset.z,b);}
  function choose(z){var s=cur();if(!s.z||G.lock)return;if(z===s.z)right();else wrong("That is "+PTZ[z][1]+", "+nm(PTZ[z])+".",z);}
  function answer(v,b){var s=cur();if(!s.opts||G.lock)return;if(v===s.a){b.classList.add("good");right();}else{b.disabled=true;b.classList.add("bad");wrong("Not quite.");}}
  function right(){var s=cur(),it=item(),first=!G.tries;G.lock=true;mark(s.z||s.show,"good");
@@ -130,12 +120,12 @@ function create(ctx){
   var m=$("#pg-msg"),target=s.z||s.show,e=PTZ[target];m.className="pg-msg bad";
   if(z)mark(z,"bad");
   m.textContent=t+" "+s.clue+(G.clock?" (−"+PENALTY+" s)":"");
-  if(G.tries>1){if(s.z)m.textContent=t+" "+where(e)+" Tap the outlined one.";zoomTo(e[4],col(e));mark(target,"here");}}
+  if(G.tries>1){if(s.z)m.textContent=t+" "+where(e)+" Tap the outlined one.";mark(target,"here");}}
 
  /* ---------- Result ---------- */
  function end(){var i=G.lv,l=LV[i],n=G.score,timed=G.clock,old=store.best[i]||{},st=timed?l.goal.filter(function(g){return n>=g;}).length:0,best=timed&&n>(old.score||0),missed=G.missed.slice(0,6),more=timed&&st<3?l.goal[st]-n:0;
   stop();if(timed){store.best[i]={score:Math.max(n,old.score||0),stars:Math.max(st,old.stars||0)};save();}
-  G=null;document.body.dataset.view="page";var nxt=i+1<LV.length,go=timed?st>1:n>=8;
+  G=null;playing(false);document.body.dataset.view="page";var nxt=i+1<LV.length,go=timed?st>1:n>=8;
   ctx.render((timed&&(st===3||best&&old.score)&&window.KeystoneFeedback?'<p class="pg-cheer">'+KeystoneFeedback.markup("complete",{animate:true,label:best&&old.score?"New best!":"Level "+(i+1)+" complete"})+'</p>':'')+
    '<h1>'+(timed?(st===3?"You cooked!":st===2?"Nice work!":"Time’s up!"):"Round finished")+'</h1>'+(timed?'<p class="pg-big">'+starRow(st)+'</p>':'')+
    '<p class="pg-score"><b>'+n+'</b> '+(timed?'right in '+ROUND+' seconds':'right first time')+'</p>'+
@@ -144,7 +134,7 @@ function create(ctx){
    '<div class="endbtns pg-end">'+(go?(nxt?'<button type="button" class="btn primary big" id="pg-next">Next: '+esc(LV[i+1].name)+'</button>':'<a class="btn primary big" href="#practice-ions">Next: Formulae of ionic compounds</a>')+'<button type="button" class="btn" id="pg-again">'+(timed?"Beat my score":"Play again")+'</button>':'<button type="button" class="btn primary big" id="pg-again">'+(timed?"Beat my score":"Play again")+'</button>')+'<button type="button" class="btn" id="pg-home">All levels</button></div>');
   var n=$("#pg-next");if(n)n.addEventListener("click",function(){begin(i+1);});
   $("#pg-again").addEventListener("click",function(){begin(i);});$("#pg-home").addEventListener("click",function(){home();});}
- return {start:home,leave:function(){stop();G=null;},isActive:function(){return !!G;},_levels:LV,_now:function(){return G&&{step:cur(),at:G.at,score:G.score,end:G.end};}};
+ return {start:home,leave:function(){stop();playing(false);G=null;},isActive:function(){return !!G;},_levels:LV,_now:function(){return G&&{step:cur(),at:G.at,score:G.score,end:G.end};}};
 }
 window.GcsePeriodicGame={create:create};
 })();
