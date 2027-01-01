@@ -571,7 +571,7 @@ var notes={
 "var3-f171-booster-written":[
  [["the first dose makes memory cells", "the immune system has already met the antigen"],["the first dose gives some protection"]],
  [["memory cells recognise the antigen again and respond quickly", "a stronger and faster second response"],["the body is reminded"]],
- [["more antibodies are made", "more memory cells are made", "protection is stronger or lasts longer"],["it boosts the immune system"]]],
+ [["matching cells produce more specific antibodies", "antibody levels rise sooner, which can reduce the risk of illness"],["it boosts the immune system"]]],
 "var3-f171-trend-decision":[
  [["the readings fall at each visit, so the treatment may be working", "the trend is downward"],["the pressure changed"]],
  [["the doctor compares the latest reading with the target", "checks whether it is in the healthy range"],["the doctor checks the reading"]],

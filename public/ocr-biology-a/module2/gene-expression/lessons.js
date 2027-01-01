@@ -30,6 +30,7 @@
   const sets = {
     code: {
       'code-read': {
+        teaching: "<ul><li>A key maps each DNA triplet in this exercise to an amino acid.</li><li>For example, the supplied key gives alanine for GCT. Keep the triplets in their original order.</li></ul>",
         route: 'challenge', title: 'Read the key',
         intro: `<p>Use the key to read part of a gene. For this simplified example, read the coding DNA strand 5′ to 3′ in triplets from the left.</p>${dnaKey}<p class="sequence">DNA: ATG TTT AAG</p>`,
         prompt: 'Which amino acid sequence does this DNA code for?', kind: 'choice',
@@ -39,6 +40,7 @@
         model: 'Met–Phe–Lys.', next: 'code-insulin'
       },
       'code-insulin': {
+        teaching: "<ul><li>A coding triplet contains three bases.</li><li>For example, eight amino acids require eight coding triplets, or 24 bases in the coding strand, under the stated assumptions.</li></ul>",
         route: 'challenge', title: 'How many bases?',
         intro: '<p>Mature human insulin has two polypeptide chains containing 51 amino acids in total. For this calculation, count only the coding triplets for those 51 amino acids, not other parts of the precursor or stop codons.</p>',
         prompt: 'How many bases are in the coding strand for these 51 amino acids?', kind: 'number', answer: 153, tolerance: 0,
@@ -47,6 +49,7 @@
         model: '153 (51 × 3).', next: 'code-score'
       },
       'code-score': {
+        teaching: "<ul><li>When comparing two descriptions, check the direction of the relationship in each.</li><li>Several inputs mapping to one output is different from one input mapping to several outputs.</li></ul>",
         route: 'challenge', title: 'Which answer scores more?',
         intro: `${dnaKey}<p>Two students explained what “degenerate” means.</p><p><strong>Answer 1:</strong> “One triplet codes for more than one amino acid.”</p><p><strong>Answer 2:</strong> “More than one triplet codes for the same amino acid, for example GCT and GCC both code for alanine.”</p>`,
         prompt: 'Which is the best judgement?', kind: 'choice',
@@ -56,6 +59,7 @@
         model: 'Answer 2: more than one triplet codes for the same amino acid.', next: 'code-overlap'
       },
       'code-overlap': {
+        teaching: "<ul><li>A reading frame groups a sequence into consecutive triplets.</li><li>Compare whether a base is reused in another triplet or belongs to only one group.</li></ul>",
         route: 'challenge', title: 'Read in triplets',
         intro: '<p class="sequence">DNA: ATG TTT AAG</p><p>These nine bases code for three amino acids. If the code were read from every base in turn (ATG, TGT, GTT, and so on), the same bases would give seven triplets.</p>',
         prompt: 'Which property of the genetic code means the nine bases give only three triplets?', kind: 'choice',
@@ -65,6 +69,7 @@
         model: 'Non-overlapping: each base is read in only one triplet.', next: 'code-universal'
       },
       'code-universal': {
+        teaching: "<ul><li>The genetic code relates base triplets to amino acids.</li><li>Compare how the same triplet is interpreted in the two organisms before drawing a conclusion about their proteins.</li></ul>",
         route: 'challenge', title: 'Human insulin from bacteria',
         intro: '<p>Scientists put a copy of the human insulin gene, containing no introns, into bacteria. The bacteria make a polypeptide with the same amino acid sequence as human insulin.</p>',
         prompt: 'Explain why the bacteria make the same amino acid sequence as human cells. (2 marks)', kind: 'written',
@@ -73,6 +78,7 @@
         model: 'The genetic code is universal, so each triplet codes for the same amino acid in bacteria as in human cells.', next: 'code-exons'
       },
       'code-exons': {
+        teaching: "<ul><li>A coding triplet consists of three bases on one strand.</li><li>For example, 24 coding bases form eight triplets when all are read and none is a stop.</li></ul>",
         route: 'challenge', title: 'Count the coding bases',
         intro: '<p>In a simplified eukaryotic gene, 450 base pairs of exon sequence code for amino acids. Assume all 450 are translated and ignore other sequences and stop codons.</p>',
         prompt: 'How many amino acids does this gene code for? Ignore any triplet that does not code for an amino acid.', kind: 'number', answer: 150, tolerance: 0,
@@ -81,6 +87,7 @@
         model: '150 (⟦450|3⟧).', next: 'code-evaluate'
       },
       'code-evaluate': {
+        teaching: "<ul><li>A claim using “always” can be tested with a counterexample.</li><li>Use comparable quantities from the table, and distinguish total length from the part used in the calculation.</li></ul>",
         route: 'challenge', title: 'Evaluate the claim',
         intro: `${genesTable}<p>Assume all the protein-coding sequence shown is translated, with no other coding bases. A student says: “A longer gene always codes for a longer polypeptide.”</p>`,
         prompt: 'Use the data to evaluate this claim. (3 marks)', kind: 'written',
@@ -91,6 +98,7 @@
     },
     transcription: {
       'tr-mrna': {
+        teaching: "<ul><li>RNA is built complementary and antiparallel to the DNA template; it uses uracil instead of thymine.</li><li>For example, template DNA 3′–AAC–5′ pairs with RNA 5′–UUG–3′.</li></ul>",
         route: 'challenge', title: 'Transcribe the template',
         intro: '<p class="sequence">DNA template strand: 3′–TAC GGA TTC–5′</p>',
         prompt: 'Which mRNA sequence, written 5′ to 3′, is transcribed from this template strand?', kind: 'choice',
@@ -100,6 +108,7 @@
         model: 'AUG CCU AAG.', next: 'tr-enzyme'
       },
       'tr-enzyme': {
+        teaching: "<ul><li>Enzymes catalyse particular reactions. DNA and RNA are assembled by enzymes with different substrates.</li><li>Distinguish bonds along a nucleotide chain from interactions between paired bases.</li></ul>",
         route: 'challenge', title: 'Joining the nucleotides',
         intro: '<p>During transcription, RNA nucleotides line up along the template strand.</p>',
         prompt: 'Which enzyme joins the RNA nucleotides, and which bond does it form?', kind: 'choice',
@@ -109,6 +118,7 @@
         model: 'RNA polymerase; phosphodiester bonds.', next: 'tr-percent'
       },
       'tr-percent': {
+        teaching: "<ul><li>Under the stated assumptions, each base in the template is matched by one nucleotide in the RNA.</li><li>Find the matching template base, then use its percentage from the table.</li></ul>",
         route: 'challenge', title: 'Predict the bases',
         intro: table('Bases in one DNA template strand / %', ['Base', 'Percentage'], [['Adenine', '22'], ['Thymine', '30'], ['Cytosine', '28'], ['Guanine', '20']]),
         prompt: 'Assuming the entire strand shown is transcribed and no bases are removed or added during processing, what percentage of bases in the mRNA are uracil?', unitLabel: '%', kind: 'number', answer: 22, tolerance: 0,
@@ -117,6 +127,7 @@
         model: '22%: uracil pairs with adenine.', next: 'tr-splice'
       },
       'tr-splice': {
+        teaching: "<ul><li>In eukaryotes, a primary RNA transcript can be processed before it leaves the nucleus.</li><li>Compare the lengths by tracking which parts remain in the processed transcript.</li></ul>",
         route: 'challenge', title: 'Pre-mRNA and mRNA',
         intro: '<p>In a simplified eukaryotic example, the pre-mRNA transcribed from one gene is 6000 nucleotides long. After introns are removed, 1500 nucleotides remain; ignore other RNA-processing changes.</p>',
         prompt: 'Explain the difference. (2 marks)', kind: 'written',
@@ -125,6 +136,7 @@
         model: 'The pre-mRNA is spliced: introns are removed and exons joined, so the mRNA is shorter.', next: 'tr-bacteria'
       },
       'tr-bacteria': {
+        teaching: "<ul><li>Gene expression involves both making RNA and using RNA to make a polypeptide.</li><li>Different organisms do not necessarily process a primary RNA transcript in the same way.</li></ul>",
         route: 'challenge', title: 'A gene in bacteria',
         intro: '<p>Scientists put a human gene, including its introns, into a bacterial strain without eukaryotic pre-mRNA splicing. The gene is transcribed, but the bacteria do not make the intended human protein.</p>',
         prompt: 'Which is the most likely explanation?', kind: 'choice',
@@ -134,6 +146,7 @@
         model: 'This strain does not remove the introns, so they remain in the RNA.', next: 'tr-uracil'
       },
       'tr-uracil': {
+        teaching: "<ul><li>A labelled nucleotide can be incorporated into a nucleic acid during synthesis.</li><li>To choose a label, compare the standard bases found in the molecules being studied.</li></ul>",
         route: 'challenge', title: 'Choosing a label',
         intro: '<p>α-Amanitin is a toxin from the death cap mushroom. Researchers supplied isolated nuclei with labelled uracil-containing RNA nucleotides and measured how much label was incorporated into RNA.</p>',
         prompt: 'Why did they use labelled uracil rather than labelled thymine?', kind: 'choice',
@@ -143,6 +156,7 @@
         model: 'Uracil is a standard RNA base, so it can label newly made RNA.', next: 'tr-calc'
       },
       'tr-calc': {
+        teaching: "<ul><li>Percentage decrease compares the size of the fall with the original value.</li><li>For example, a fall from 50 to 40 is a decrease of 10 out of 50, or 20%.</li></ul>",
         route: 'challenge', title: 'Calculate the effect',
         intro: amanitinTable,
         prompt: 'Calculate the percentage decrease in labelled RNA with α-amanitin.', unitLabel: '%', kind: 'number', answer: 88, tolerance: 0,
@@ -151,6 +165,7 @@
         model: '88%.', next: 'tr-evaluate'
       },
       'tr-evaluate': {
+        teaching: "<ul><li>A change in a measurement may be consistent with a proposed mechanism without establishing it uniquely.</li><li>Consider possible alternative explanations and how much evidence a single simulated comparison provides.</li></ul>",
         route: 'challenge', title: 'Evaluate the conclusion',
         intro: `${amanitinTable}<p>A student concludes: “α-Amanitin inhibits RNA polymerase.”</p>`,
         prompt: 'Evaluate this conclusion. (3 marks)', kind: 'written',
@@ -161,6 +176,7 @@
     },
     translation: {
       'tl-anticodon': {
+        teaching: "<ul><li>Codons and anticodons interact by complementary base pairing.</li><li>For example, an RNA codon GCU pairs with the RNA bases CGA.</li></ul>",
         route: 'challenge', title: 'Match the anticodon',
         intro: '<p class="sequence">mRNA codon: AUG</p>',
         prompt: 'Which anticodon does the tRNA that binds to this codon have?', kind: 'choice',
@@ -170,6 +186,7 @@
         model: 'UAC.', next: 'tl-read'
       },
       'tl-read': {
+        teaching: "<ul><li>A codon is a sequence of three mRNA bases read in order.</li><li>Use the supplied key for each codon; a stop codon signals termination rather than adding an amino acid.</li></ul>",
         route: 'challenge', title: 'Read the mRNA',
         intro: `${mrnaKey}<p class="sequence">mRNA: AUG CCU GCU AAG UUU UAA</p>`,
         prompt: 'Which polypeptide is made?', kind: 'choice',
@@ -179,6 +196,7 @@
         model: 'Met–Pro–Ala–Lys–Phe.', next: 'tl-bonds'
       },
       'tl-bonds': {
+        teaching: "<ul><li>In an unbranched chain, each link joins neighbouring units.</li><li>For example, four amino acids joined in one chain have three links.</li></ul>",
         route: 'challenge', title: 'Count the bonds',
         intro: '<p>A ribosome translates one mRNA to make a polypeptide of 120 amino acids.</p>',
         prompt: 'How many peptide bonds are formed?', kind: 'number', answer: 119, tolerance: 0,
@@ -187,6 +205,7 @@
         model: '119.', next: 'tl-atp'
       },
       'tl-atp': {
+        teaching: "<ul><li>ATP hydrolysis can be coupled to energy-requiring processes in a cell.</li><li>Distinguish a role in preparing components for translation from a claim that ATP is a structural part of the polypeptide.</li></ul>",
         route: 'challenge', title: 'The role of ATP',
         intro: '<p>In a simplified experiment, ATP becomes depleted in a cell and translation stops.</p>',
         prompt: 'Which statement explains why translation needs ATP?', kind: 'choice',
@@ -196,6 +215,7 @@
         model: 'ATP provides energy, for example to attach amino acids to tRNA.', next: 'tl-explain'
       },
       'tl-explain': {
+        teaching: "<ul><li>Transfer RNA carries a specific amino acid and has an anticodon that pairs with an mRNA codon.</li><li>Track the first and second codons in order using the supplied key, then consider how amino acids become linked.</li></ul>",
         route: 'challenge', title: 'Explain the first step',
         intro: `${mrnaKey}<p class="sequence">mRNA: AUG CCU …</p>`,
         prompt: 'Describe how a ribosome joins the first two amino acids of this polypeptide. (4 marks)', kind: 'written',
@@ -204,6 +224,7 @@
         model: 'A tRNA with the anticodon UAC, complementary to AUG, binds and brings methionine. A second tRNA with anticodon GGA, complementary to CCU, brings proline. A peptide bond forms between methionine and proline by condensation. ATP is used to attach amino acids to their tRNAs. The ribosome moves along the mRNA and the first tRNA leaves.', next: 'tl-stop'
       },
       'tl-stop': {
+        teaching: "<ul><li>Read codons in the stated reading frame, one triplet at a time.</li><li>A stop codon ends translation and does not specify an amino acid. Later triplets are not translated in that same polypeptide.</li></ul>",
         route: 'challenge', title: 'An early stop',
         intro: `${mrnaKey}<p class="sequence">mRNA: AUG GAA GCU UAG CCU AAG UUU UAA</p>`,
         prompt: 'How many amino acids are in the polypeptide made from this mRNA?', kind: 'number', answer: 3, tolerance: 0,
@@ -212,6 +233,7 @@
         model: '3 (Met–Glu–Ala, then stop).', next: 'tl-calc'
       },
       'tl-calc': {
+        teaching: "<ul><li>Percentage decrease compares the drop with the original value.</li><li>For example, a fall from 100 to 60 represents a 40% decrease.</li></ul>",
         route: 'challenge', title: 'An antibiotic',
         intro: `<p>Tetracycline is an antibiotic. It prevents tRNA from binding to bacterial ribosomes.</p>${tetracyclineTable}`,
         prompt: 'By what percentage did tetracycline reduce protein synthesis in bacterial cells?', unitLabel: '%', kind: 'number', answer: 90, tolerance: 0,
@@ -220,6 +242,7 @@
         model: '90%.', next: 'tl-evaluate'
       },
       'tl-evaluate': {
+        teaching: "<ul><li>A statement that an effect is impossible is stronger than a statement that it was not seen in one measurement.</li><li>Compare the evidence for each cell type and consider the limits of a single simulated condition.</li></ul>",
         route: 'challenge', title: 'Evaluate the claim',
         intro: `${tetracyclineTable}<p>A student concludes: “Tetracycline cannot affect protein synthesis in humans.”</p>`,
         prompt: 'Use the data and your knowledge of cells to evaluate this conclusion. (3 marks)', kind: 'written',
