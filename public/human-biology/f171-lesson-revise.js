@@ -117,6 +117,13 @@ s("f171-hiatus-silent","1.2.1.hiatus","apply","A scan shows that a man has a hia
  "A hiatus hernia does not always cause symptoms.","The scan shows where the stomach is. Only the patient can report heartburn.","A change in structure does not always cause a symptom.","Does every patient with this hernia have reflux?"),
 
 /* ---------- 1.2.1 Hodgkin lymphoma ---------- */
+w("f171-hodgkin-swallowing","1.2.1.hodgkin","apply","Before treatment for Hodgkin lymphoma, a scan showed enlarged lymph nodes pressing on Sam’s oesophagus. Sam now swallows food more easily. Explain one change that could account for this improvement and why easier swallowing alone cannot show that the lymphoma has gone.",
+ [["The nodes may have become smaller, reducing pressure on the oesophagus.",["the enlarged nodes may compress the food pipe less"],["the patient feels better"]],
+  ["Food can pass more easily through the less narrowed oesophagus.",["there is more space for food to pass"],["the patient is eating better"]],
+  ["Some lymphoma could remain even if the nodes press less on the oesophagus.",["a change in swallowing does not show whether abnormal cells remain"],["treatment always cures lymphoma"]]],
+ "The nodes may have shrunk enough to press less on the oesophagus, leaving more room for food to pass. Lymphoma cells could still be present even though swallowing is easier.",
+ "Use the earlier scan to explain the symptom change. Easier swallowing tells you how the oesophagus is functioning, but cannot establish whether lymphoma cells remain.",
+ "Relief of pressure can improve swallowing before all disease has cleared.","What could change around the oesophagus while some lymphoma remains?"),
 s("f171-hodgkin-tissue","1.2.1.hodgkin","core","In which tissue does Hodgkin lymphoma begin?","Lymphatic tissue",
  [["Nervous tissue","Hodgkin lymphoma does not begin in neurones."],["Muscle tissue","Hodgkin lymphoma does not begin in muscles."],["Lung tissue","Enlarged nodes in the chest can press on the airways, but the cancer does not begin in the lung."]],
  "Lymphatic tissue","The cancer cells collect in lymph nodes, so the nodes become larger.","The name gives a clue: ‘lymphoma’ is a cancer of the lymphatic system.","Look at the first part of the word ‘lymphoma’."),
@@ -138,6 +145,15 @@ s("f171-hiv-aids","1.3.1.viruses","core","What is the difference between HIV and
 s("f171-undetectable","1.3.1.viruses","apply","A woman with HIV takes her medicine every day, and tests can no longer detect the virus in her blood. What does this mean for her partner?","She does not pass on HIV to him through sex.",
  [["He cannot catch HIV, because she is now cured.","The virus is still in some of her cells, so she must continue to take the medicine."],["He could still catch HIV if they share a cup.","HIV does not spread in saliva."],["He is now immune to HIV and needs no protection.","Her medicine does not change his immune system."]],
  "She does not pass on HIV to him through sex.","The medicine keeps the amount of virus very low. If she stops, it can rise again.","‘Undetectable’ does not mean ‘cured’.","What does the medicine do to the amount of virus in the blood?"),
+
+w("f171-early-findings","1.3.1.viruses","apply","A patient reports a sore throat. A nurse measures a temperature of 38.4 °C. The patient asks whether this means they have HIV.\n\nIdentify the sign and the symptom. Explain what these findings can tell the nurse about possible early HIV infection.",
+ [["The measured raised temperature is a sign.",["fever is observed with a thermometer"],["the patient says they feel hot"]],
+  ["The reported sore throat is a symptom.",["the throat pain is experienced by the patient"],["the nurse observed inflammation"]],
+  ["Both can occur in early HIV infection, but other illnesses can cause them too. An HIV test is needed to establish HIV status.",["the findings are compatible with HIV but cannot identify it because they are non-specific"],["the findings prove HIV","these findings rule out HIV"]]],
+ "The raised temperature is a sign because it was measured. The sore throat is a symptom because the patient describes how it feels. Either finding can occur in early HIV infection or in other illnesses. They cannot establish HIV status.",
+ "Use the way each finding was recorded to classify it. Then explain whether either finding identifies a particular infection.",
+ "A measured sign can be real and still have several possible causes.",
+ "Which finding could the nurse record without asking how the patient feels?"),
 
 /* ---------- 1.3.1 Thrush and histoplasmosis ---------- */
 s("f171-barn-dust","1.3.1.fungi","apply","A man sweeps old bird droppings out of a barn. Two weeks later he has a cough and a fever. Tests show histoplasmosis. How did he get it?","He breathed in spores from the dust.",

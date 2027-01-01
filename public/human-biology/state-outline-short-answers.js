@@ -394,12 +394,12 @@ written("so-antibody-actions", "3.1.antibodies", "core", 3, "outline", "What ant
 written("so-immunodeficiency", "3.2.1", "core", 3, "outline", "Immunodeficiency",
  "State what is meant by immunodeficiency. State the difference between primary and acquired immunodeficiency.",
  [["Immunodeficiency: part of the immune system is missing or works less well.", ["the body’s defence against infection is weakened"], ["a weak person", "an infection"]],
-  ["Primary: it is caused by an inherited fault.", ["a faulty gene affects the immune system"], ["it comes first", "it is the main type"]],
-  ["Acquired: it develops later in life, for example after infection with HIV.", ["it can be caused by medicines that suppress the immune system", "it can be caused by chemotherapy"], ["it is caught", "it comes second"]]],
+  ["Primary immunodeficiency arises from a problem in how the immune system develops or functions, often due to a genetic change.", ["an inherited change impairs immune function", "a new genetic change affects how immune cells develop"], ["it comes first", "it is the main type"]],
+  ["Acquired immunodeficiency results from another condition or a treatment, for example HIV infection or chemotherapy.", ["it can be caused by medicines that suppress the immune system", "it can be caused by chemotherapy"], ["it is caught", "it comes second"]]],
  "one for the meaning and one for each type.",
- "Immunodeficiency means that part of the immune system is missing or works less well. Primary immunodeficiency is caused by an inherited fault. Acquired immunodeficiency develops later in life, for example after infection with HIV.",
+ "Immunodeficiency means that part of the immune system is missing or works less well. In primary immunodeficiency, the problem originates in the immune system itself, often because of a genetic change. In acquired immunodeficiency, another factor, such as HIV infection or chemotherapy, weakens immune function.",
  "A person with an immunodeficiency gets more infections, and they can be more serious.",
- "‘Primary’ does not mean first or most important here. It means that the cause is in the immune system itself.", "Which type is a person born with the cause of? Which type can a virus cause?");
+ "Age at diagnosis alone cannot distinguish the two. A primary immunodeficiency can first be recognised in adulthood.", "Which type is a person born with the cause of? Which type can a virus cause?");
 written("so-immune-targets", "3.2.1", "core", 3, "outline", "What the immune system attacks",
  "State what the immune system responds to in an allergy, in an autoimmune disease and in transplant rejection.",
  [["Allergy: a substance that is usually harmless, such as pollen.", ["an allergen", "a harmless antigen"], ["a pathogen", "food (without saying that it is harmless)"]],
