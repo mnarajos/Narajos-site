@@ -1656,6 +1656,18 @@
       {accept: ["Early and late errors can offset one another, so a single mistimed reading has less influence on the mean."], notEnough: ["The average must be correct. A consistent delay could still affect it."]}
     ],
     model: "Early and late timings can partly offset one another. Averaging several reduces the influence of a single reaction time.", explain: "The improvement depends on variation in both directions. A consistent delay can still bias the mean.", misconception: "More readings cannot guarantee the true value.", hintCue: "How might an early and a late timing affect their average?" });
+  X("errors-spread", "5.1.2", "apply", "transfer", "f173/5.1.errors#spread", "C:M R:M A:L S:M", {
+    type: "written", stem: "A student says the two sets are equally spread out because they have the same range. Assess this claim using the readings and standard deviations.",
+    evidenceTable: {caption: "Repeated mass measurements", columns: ["Set", "Readings / mg", "Standard deviation / mg"], rows: [["A", "8, 10, 10, 10, 12", "1.4"], ["B", "8, 8, 10, 12, 12", "2.0"]]},
+    markPoints: ["Both ranges are 4 mg because both sets extend from 8 to 12 mg.", "B has more readings away from the mean of 10 mg. Its larger standard deviation shows greater spread around the mean."],
+    markNotes: [
+      {accept: ["Both ranges are 12 − 8 = 4 mg."], notEnough: ["Both have five readings. This gives the sample size."]},
+      {accept: ["Three readings in A are at the mean, compared with only one in B. The standard deviations are 1.4 and 2.0 mg respectively."], notEnough: ["B is less accurate. Accuracy requires comparison with a reference value."]}
+    ],
+    model: "Both ranges are 4 mg. The range uses only the endpoints. Four of B’s five readings are 2 mg from the mean, compared with two of A’s. B’s larger standard deviation reflects that difference.",
+    explain: "Readings between the endpoints can change the standard deviation even when the range stays the same.",
+    misconception: "Equal ranges can conceal a difference in how closely the readings cluster.", hintCue: "Look at where the readings fall between the smallest and largest values."
+  });
   X("errors-validity", "5.3", "apply", "transfer", "f173/5.1.errors#terms", "C:M R:M A:M S:M", {
     type: "written", stem: "A student compares two enzyme concentrations. Only the more concentrated sample is warmed. Each sample gives consistent repeat timings. Explain why these results cannot isolate the effect of concentration.",
     markPoints: ["Temperature varies with concentration and can affect enzyme activity.", "Consistent repeats do not distinguish which change caused the difference. Use the same temperature for both concentrations."],

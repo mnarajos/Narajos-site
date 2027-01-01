@@ -178,6 +178,9 @@
         ["c", "anomaly", "Three titres are 12.4, 12.5 and 15.9 cm³. What should be done with 15.9?", "Treat it as anomalous and repeat.",
           [["Include it in the mean as usual.", "Check the unexpected reading before deciding how to use it."], ["Change it to 12.5 in the table.", "Results are never changed; the reading stays recorded."], ["Discard all three readings.", "The other two readings agree closely with each other."]],
           "Keep 15.9 in the table. Check the method and repeat the titration before deciding which readings to use.", "Which reading does not fit?"],
+        ["i", "spread", "How far apart are repeat readings?", [
+          "The range is the highest reading minus the lowest. For times of 9, 10, 10 and 11 seconds, the range is 11 − 9 = 2 seconds. A further reading of 20 seconds raises the range to 11 seconds.",
+          "Standard deviation summarises how far readings are spread around their mean. It uses every reading and has the same unit as the measurements. A large departure from the mean can increase it. Check the measurement record before deciding how to handle an unusual reading."]],
         ["c", "systematic", "A colorimeter was not zeroed, so every reading is 0.05 too high. What type of error is this?", "A systematic error.",
           [["A measurement error that averages out.", "Every reading is shifted the same way, so it does not average out."], ["An anomalous result in one reading.", "All the readings are affected, not only one."], ["No error, as the readings agree.", "The readings are all too high, so they are not accurate."]],
           "A systematic error shifts all the readings in the same direction.", "Are all the readings affected in the same way?"],
@@ -267,6 +270,9 @@
         ["i", "people", "Staff, clinics, support groups and agencies", [
           "Health care staff gather information about lifestyle, family history, symptoms and diet, often using a food diary or a survey. A GP assesses and refers. A dietitian designs the diet plan. A specialist nurse, such as a diabetes nurse, teaches the person to manage their condition and carries out check-ups. Specialist clinics bring these staff together, and they share information so that the plan is consistent.",
           "Support groups, such as weight loss groups, give encouragement from people in the same position, which helps people to keep to a plan. Food agencies and government campaigns give advice on healthy eating, and food banks help people who cannot afford enough food."]],
+        ["i", "intake-spread", "What can a group average tell a dietitian?", [
+          "Suppose a dietitian reviews one daily fibre intake for each person at a clinic. The mean summarises the group. The standard deviation describes the spread of individual intakes around that mean. A few unusually high or low values can affect both figures.",
+          "Two clinics could have the same mean intake but different standard deviations. In the clinic with the larger standard deviation, intakes vary more. To review one patient’s plan, the dietitian still needs that person’s intake and nutritional needs."]],
         ["c", "dietitian", "Which professional designs a diet plan for a person with a nutritional disorder?", "A dietitian.",
           [["A radiologist.", "A radiologist interprets images."], ["A pathologist.", "A pathologist studies samples in the laboratory."], ["A sonographer.", "A sonographer carries out ultrasound scans."]],
           "Dietitians are trained to plan diets for health conditions.", "Whose job title contains the word diet?"],
