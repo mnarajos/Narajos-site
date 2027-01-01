@@ -32,6 +32,8 @@
   "a6/actionpot/0": ["axon-voltage-gated-channels", "axon-action-potential-propagation"],
   // After the numbered explanation, above "Conduction along a myelinated axon": both axons side by side, then why.
   "a6/speed/0": ["axon-conduction-side-by-side", "axon-myelin-insulation"],
+  // Above "The refractory region and impulse direction": one direction, then the maximum frequency.
+  "a6/speed/1": ["axon-refractory-period"],
   // Above "Calcium triggers transmitter release" (the synapse lesson has named note groups; see index.html).
   "a6/synapse/0": ["synapse-calcium-channels"],
   // Above "Induced fit at the active site".
