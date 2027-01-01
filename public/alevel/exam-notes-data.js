@@ -6,6 +6,9 @@
 (function () {
   "use strict";
   window.ALevelExamNotes = {
+    "a2-vaccines": [
+      ["To choose between active and passive immunity, compare them: say which acts faster or lasts longer. Saying only that active immunity ‘takes time’ compares nothing.", "In passive immunity, antibodies are given"]
+    ],
     "a2-fract": [
       ["The cells have been broken open on purpose, so write that the organelles, not the cells, do not burst or shrivel.", "It is isotonic \\(the same water potential"]
     ],
@@ -104,10 +107,10 @@
       ["Facilitated diffusion is passive. The sodium–potassium pump uses ATP directly; sodium–glucose co-transport depends indirectly on ATP through the sodium gradient. Channel proteins and carrier proteins are different: active transport always uses carrier proteins.", "Active transport moves"]
     ],
     "a2-humoral": [
-      ["Antibodies bind to antigens. They do not kill, engulf, or digest.", "A B cell with complementary"]
+      ["Antibodies bind to antigens. They do not kill, engulf, or digest.", "agglutination"]
     ],
     "a2-osmosis": [
-      ["Water moves by osmosis, down a water potential gradient. Do not write ‘water concentration’, and do not say that tissue fluid or ions move by osmosis.", "Water moves by osmosis from a higher"]
+      ["Water moves by osmosis, down a water potential gradient. Do not write ‘water concentration’, and do not say that tissue fluid or ions move by osmosis.", "Osmosis is the net movement of water"]
     ],
     "a3-absorption": [
       ["Bile salts emulsify; lipase hydrolyses. Villi are folds of the wall; microvilli are folds of one cell’s membrane.", "micelles"]

@@ -4128,6 +4128,144 @@
       "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
       "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
       "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "73591ffbfdfc1d4d8522e31fc0bc161af03fd14c922c63c8d7090e98c6b2c619",
+      "ocr": "621dacd32f5689ac053725b2f4cdf0af8298bf206b0ec9a6edc9db63b1f8749d",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "652709a219091f246377e8dc04cd5c03afc377e8566ea02ab82957e3ed6f288e",
+      "ocr": "76aad1ddd30f185c901b1542c09a80520627a0d7edd1e06df8ec27c52dfcba82",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "b73d3b274a9b3f574a3942256644114f0ecf87a9a3c7b7c13cd6a0dca6eb1271",
+      "ocr": "dbbbe7381177d3eb42e3dbddb03ea1551010238fa474df43a755c1c5a101bdde",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "c8be315880d1498eec6cba2b09f81c93f33c458053a89053b4a1b36dc9a099bd",
+      "ocr": "1712562c41b8a15a1ad2a43a2aeb59c0c2f535bb2ee1f9fb5fbc8ae205829cc6",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "76b2d05a5f3a485cc8050c17bdedba13b1c52c049b5c79612b211763549360d9",
+      "ocr": "a94b69e0de4317103d1f3a4a47179fbb572b842922ddea72cb776291c0e7efb3",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "21e1e1c9341f4a8534b57202314ed19e1bcd322232fd62d2e56c7f0d3f9c1ac8",
+      "ocr": "b2c516971ddf8e05f8ac322880672b58c317779fcc3f22d0476e9c617f548665",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "6de7c4996225fe95c3bf71c755dd970d226cf1e77e3719041dc1f163ab3a7f3b",
+      "ocr": "bf63b1c285b28781c3d0aeb9559ef8a833c9369b81ec26e46548fa23a1faa227",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "6e5cd88400e3acb359467797d64a0b40ad03a9f6851494a20624827ab3a7f9ee",
+      "ocr": "86882a02a77442e1639f77ede27b52292f31932b431fb9a498bd47a05ecfe344",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "20c538d97da0ab4e29349afebd6f4a571c6582fcbeb60840ef6be01280fed64b",
+      "ocr": "1b6bd7a1adc17b53e3dfb93c4a88b208ea201c2c6da17004176dec035593f3a3",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "8e5fb52adbc7c754159636470f9fdf8644be984ed22b6de70ca6b8626ae8e8af",
+      "ocr": "03633137a1c4e92d69128e119333984296f980847179c66438002e2b0fee2219",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "ed29ce61c8eee32d59f548276f3a7c62fb736fd575b4d3a66bdf69c5682747de",
+      "ocr": "f91153f754e75ea86ebcb648f80afa72119b90d0092ea6f7162087bef6d0374e",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "a3e836ae7d34b477038502b088961619a3ef000be3db0f04d7beeab615bc373e",
+      "ocr": "aff69ad6cce9a7fb47320e9137f296427e2307cca5fdc51048b8cf66786bb37e",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "a02ec2d816388e9f7380431380b4d3986dd60b976b6f0db4543efd0ff1ef6a9d",
+      "ocr": "89e1244bd844d4934ca9949c67b3fe6bd0c5039e9614e43d5448e1c267cf74b5",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "c753706ebf70396f5060fb4c5013b6435779cac3d8652950046bddbc39c63a5e",
+      "ocr": "b9c202e98b37c6ebf8a4c9f5072afb5fc1eb55165691ce3c2c91bff25a12ec7b",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "ee9e4f4ca2c0ee8e2c53b4b052c54d8e7e3cec6695a7020b5d4d4a20b644de1c",
+      "ocr": "77d84408f37883def132a57371fe366f7a41105c1389002ae1a22c87ba24c1cc",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "1c7cc9ee09a43609d1e68c24544451ac96f4791f4be7fce0fa197574bd03a573",
+      "ocr": "81d2e8414a5fb7caa7f094be31cc028db41648c2e4e7aafd7a1f401ab63f1dd5",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "745f542488b088be815da2443149047b1f97fdecdd6897d9d269613f831f7c73",
+      "ocr": "052740e612329853a907f633e783d72df8c839f20e53be92c61d819dd1a233b9",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "fa6f84bd8ce839594f8ec1ed0024c645645e2abf69cb1607fd0cc13dc3413daa",
+      "ocr": "ded787870cbbd88e50013c64935edddc73e3f6ffb4ff7ec5cf1839ef417ac354",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "a6443c7bb7cfbf14b38b511d3a4acc8ebaaa14af29bba97c9b244151625cec81",
+      "ocr": "0f07b9329d3cc9ea571d6e891716cb3844937e30d5591984b2c0034d4d51c242",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "b70185af5fdd0640ade74b1e36d6e91898fed7efe3811ee40d111a16e0765b3c",
+      "ocr": "ea8c2db749c9f8c4e2164654c5d16e7a0855b9c886b7c4a66b74f99844b3fca7",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "083d6524d56462f36d43b54b3a37b16e602e8bd689cadbdcc988104c99a74bad",
+      "ocr": "bfb262bb0ea6fd56e361c60c95a1c31378ddfe543eb279a61fecdb2120c32689",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "34742dd38d12592fb93aad28674ca7ec418728e951976e95cf3497a0d7ce4405",
+      "ocr": "91200cf9b8b9f54b148fb010c9351b1307fa9bb8412b2133025ba5e7a55028bc",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "b30672f3c84e89f4dcd1a2a71486d53e062e6c777fac0cf55d83936b2e849990",
+      "ocr": "452ba9f86d7a76cc5d2b23179dd16c0ebd3e7ace743a4241fb08938c95eb7c95",
+      "reason": "Six more AQA Topic 2 Learn pages use question cards and gain exam boxes; the OCR A copies are separate course work, so no OCR change is needed here."
     }
   ]
 }

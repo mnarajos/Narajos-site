@@ -2406,5 +2406,1206 @@ window.ALevelCardLessons = {
     }
    }
   ]
+ },
+ "a2-mitosis": {
+  "big": {
+   "ask": "Under a microscope you see a cell in which two groups of chromatids are moving to opposite poles. What happened before this stage, and what happens next?",
+   "model": "Before mitosis, DNA replicated during interphase, so each chromosome had two identical sister chromatids. In prophase the chromosomes condensed, the nuclear envelope broke down and a spindle formed. In metaphase the chromosomes lined up at the equator. The cell shown is in anaphase: the centromeres have divided and spindle fibres pull the chromatids to opposite poles. Next, in telophase, nuclear envelopes reform, and then cytokinesis divides the cytoplasm to make two genetically identical cells."
+  },
+  "sections": [
+   {
+    "title": "Before you start",
+    "text": [
+     "Start with what you already know about DNA in cells."
+    ],
+    "question": {
+     "ask": "Where is most of the DNA in a plant or animal cell?",
+     "hint": "Which organelle holds the chromosomes?",
+     "why": "Most of the DNA is in the chromosomes inside the nucleus.",
+     "options": [
+      {
+       "text": "In the nucleus",
+       "right": true
+      },
+      {
+       "text": "On the ribosomes",
+       "why": "Ribosomes make proteins. They do not store DNA."
+      },
+      {
+       "text": "Loose in the cytoplasm",
+       "why": "DNA lies free in the cytoplasm of prokaryotic cells."
+      },
+      {
+       "text": "In the Golgi apparatus",
+       "why": "The Golgi apparatus modifies and packages molecules."
+      }
+     ]
+    }
+   },
+   {
+    "title": "The cell cycle and interphase",
+    "text": [
+     "Cells that can still divide follow the cell cycle: interphase, then mitosis, then cytokinesis. DNA replicates during interphase. Each chromosome then has two identical sister chromatids joined at a centromere."
+    ],
+    "figure": "A chromosome before and after DNA replication",
+    "question": {
+     "ask": "What does one chromosome consist of after its DNA has replicated?",
+     "hint": "What is the same about the two copies, and what joins them?",
+     "why": "Replication makes two identical copies, which stay joined until anaphase.",
+     "options": [
+      {
+       "text": "Two identical chromatids joined at a centromere",
+       "right": true
+      },
+      {
+       "text": "Two chromatids, one from each parent, joined at a centromere",
+       "why": "That mixes up sister chromatids with homologous chromosomes. Sister chromatids are identical copies."
+      },
+      {
+       "text": "One chromatid that is twice as long as it was before",
+       "why": "Replication makes a second copy. It does not make one copy longer."
+      },
+      {
+       "text": "Two separate chromosomes that lie at opposite poles",
+       "why": "The copies stay joined until anaphase."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Prophase and metaphase",
+    "text": [
+     "In prophase, chromosomes condense, the nuclear envelope breaks down and a spindle forms. In metaphase, the chromosomes line up at the equator, attached to spindle fibres by their centromeres."
+    ],
+    "figure": "Chromosome movement in mitosis",
+    "question": {
+     "ask": "Which describes metaphase?",
+     "hint": "Think of the middle of the cell.",
+     "why": "In metaphase the chromosomes line up at the equator.",
+     "options": [
+      {
+       "text": "Chromosomes line up at the equator of the spindle",
+       "right": true
+      },
+      {
+       "text": "Chromosomes condense and the nuclear envelope breaks down",
+       "why": "That is prophase."
+      },
+      {
+       "text": "Chromatids move to opposite poles of the cell",
+       "why": "That is anaphase."
+      },
+      {
+       "text": "Homologous chromosomes pair up at the equator",
+       "why": "Homologous chromosomes pair in meiosis, not in mitosis."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Anaphase and telophase",
+    "text": [
+     "In anaphase, the centromeres divide and spindle fibres pull the sister chromatids to opposite poles. In telophase, a nuclear envelope reforms around each group."
+    ],
+    "question": {
+     "ask": "What happens to the centromeres in anaphase?",
+     "hint": "What must happen before the two chromatids can move apart?",
+     "why": "The centromeres divide, so the sister chromatids can be pulled apart.",
+     "options": [
+      {
+       "text": "They divide, so sister chromatids can separate",
+       "right": true
+      },
+      {
+       "text": "They replicate, so each chromatid is copied again",
+       "why": "DNA replicates in interphase, not in anaphase."
+      },
+      {
+       "text": "They stay whole, so homologous chromosomes separate",
+       "why": "Homologous chromosomes separate in meiosis I."
+      },
+      {
+       "text": "They break down, so the spindle fibres can form",
+       "why": "The spindle forms in prophase."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Cytokinesis and the daughter cells",
+    "text": [
+     "Cytokinesis usually follows and divides the cytoplasm. Mitosis normally makes two genetically identical cells with the same number of chromosomes as the parent cell. It is used for growth, tissue repair and asexual reproduction."
+    ],
+    "question": {
+     "ask": "A cell with 8 chromosomes divides by mitosis. How many chromosomes does each new cell have?",
+     "hint": "Is the chromosome number halved in mitosis?",
+     "why": "Each chromatid becomes a chromosome in a new cell, so each cell has 8.",
+     "options": [
+      {
+       "text": "8",
+       "right": true
+      },
+      {
+       "text": "4",
+       "why": "Halving the number happens in meiosis."
+      },
+      {
+       "text": "16",
+       "why": "16 chromatids are shared between two cells, 8 to each."
+      },
+      {
+       "text": "32",
+       "why": "Replication happens once, and the copies are then shared out."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Tumours and cancer treatment",
+    "text": [
+     "Mitosis is a controlled process. Uncontrolled cell division can lead to tumours and cancers. Many cancer treatments work by controlling the rate of cell division."
+    ],
+    "figure": "Localised and invasive growth",
+    "question": {
+     "ask": "A drug stops the spindle from forming. Why can it slow the growth of a tumour?",
+     "hint": "Which stages need spindle fibres?",
+     "why": "Without a spindle, chromatids cannot be separated, so cells do not complete mitosis.",
+     "options": [
+      {
+       "text": "Chromatids cannot be separated, so cells cannot complete mitosis",
+       "right": true
+      },
+      {
+       "text": "DNA cannot be replicated, so cells cannot enter interphase",
+       "why": "The spindle is not used to replicate DNA."
+      },
+      {
+       "text": "Cytoplasm cannot be made, so the tumour cells shrink and burst",
+       "why": "The spindle moves chromosomes. It does not make cytoplasm."
+      },
+      {
+       "text": "Only tumour cells have a spindle, so healthy cells are not harmed",
+       "why": "Healthy dividing cells have a spindle too, which is why treatment has side effects."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Binary fission",
+    "text": [
+     "Prokaryotic cells divide by binary fission, not mitosis. The circular DNA and the plasmids replicate, then the cytoplasm divides. Each daughter cell has one copy of the circular DNA and a variable number of plasmids."
+    ],
+    "figure": "Binary fission in a bacterium",
+    "question": {
+     "ask": "Which is true of the two cells made by binary fission?",
+     "hint": "What happens to the circular DNA, and what can differ?",
+     "why": "Each cell gets one copy of the circular DNA, but the number of plasmids can differ.",
+     "options": [
+      {
+       "text": "Each has one copy of the circular DNA",
+       "right": true
+      },
+      {
+       "text": "Each has exactly the same number of plasmids",
+       "why": "The number of plasmids can differ between the two cells."
+      },
+      {
+       "text": "Each has half of the circular DNA",
+       "why": "The DNA replicates first, so each cell gets a whole copy."
+      },
+      {
+       "text": "Each has a nucleus made by mitosis",
+       "why": "Prokaryotic cells have no nucleus."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Viruses",
+    "text": [
+     "Viruses are not cells, so they do not divide. A virus injects its nucleic acid into a host cell, and the infected host cell then replicates the virus particles."
+    ],
+    "figure": "Viruses are assembled in host cells",
+    "question": {
+     "ask": "How are new virus particles made?",
+     "hint": "Which cell does the work?",
+     "why": "The host cell replicates the virus particles using the viral nucleic acid.",
+     "options": [
+      {
+       "text": "A host cell makes them using the viral nucleic acid",
+       "right": true
+      },
+      {
+       "text": "Each virus divides in two by binary fission",
+       "why": "Binary fission happens in prokaryotic cells."
+      },
+      {
+       "text": "Each virus divides by mitosis inside a host cell",
+       "why": "Viruses are not cells, so they cannot divide by mitosis."
+      },
+      {
+       "text": "The virus makes them with its own ribosomes",
+       "why": "Viruses have no ribosomes. They use the ribosomes of the host cell."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "a2-osmosis": {
+  "big": {
+   "ask": "A student leaves pieces of potato in sucrose solutions. Some gain mass and some lose mass. Why, and how could the results give the water potential of the potato?",
+   "model": "Water moves by osmosis from a higher to a lower water potential across partially permeable membranes. In a solution with a higher water potential than the potato, water moves in and mass increases. In a solution with a lower water potential, water moves out and mass decreases. Plot percentage change in mass against the water potential of each solution and draw a line of best fit. Where the line crosses 0% change, the solution has the same water potential as the potato."
+  },
+  "sections": [
+   {
+    "title": "Before you start",
+    "text": [
+     "Start with what you already know about diffusion."
+    ],
+    "question": {
+     "ask": "In diffusion, which way is the net movement of particles?",
+     "hint": "Think of a drop of ink spreading.",
+     "why": "Net movement is down the concentration gradient, from high to low.",
+     "options": [
+      {
+       "text": "From high to low concentration",
+       "right": true
+      },
+      {
+       "text": "From low to high concentration",
+       "why": "That needs energy: active transport."
+      },
+      {
+       "text": "There is no net movement",
+       "why": "There is net movement while a concentration gradient exists."
+      },
+      {
+       "text": "Particles do not move once they have spread out",
+       "why": "Particles keep moving. There is no net movement when the concentration is even."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Water potential",
+    "text": [
+     "Water potential (ψ) measures how likely water is to move out of a solution. Pure water has the highest water potential: 0 kPa. Adding solutes lowers it, so solutions have negative values."
+    ],
+    "ref": "osmosis/0",
+    "question": {
+     "ask": "Which has the highest water potential?",
+     "hint": "Which has no solute?",
+     "why": "Pure water is 0 kPa, the highest possible.",
+     "options": [
+      {
+       "text": "A strong sugar solution",
+       "why": "More solute means a lower (more negative) water potential."
+      },
+      {
+       "text": "Pure water",
+       "right": true
+      },
+      {
+       "text": "A weak sugar solution",
+       "why": "Any solute makes the water potential lower than pure water."
+      },
+      {
+       "text": "A salt solution at −100 kPa",
+       "why": "−100 kPa is still below zero, so it is lower than pure water."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Comparing negative numbers",
+    "text": [
+     "With negative numbers, the one closer to zero is higher. So −200 kPa is higher than −600 kPa."
+    ],
+    "question": {
+     "ask": "Which water potential is higher?",
+     "hint": "Which is closer to zero?",
+     "why": "−350 kPa is closer to zero, so it is higher.",
+     "options": [
+      {
+       "text": "−900 kPa",
+       "why": "−900 is further from zero, so it is lower."
+      },
+      {
+       "text": "−350 kPa",
+       "right": true
+      },
+      {
+       "text": "They are equal",
+       "why": "They are different values."
+      },
+      {
+       "text": "They have the same value below zero",
+       "why": "The values differ, so one water potential is higher than the other."
+      }
+     ]
+    }
+   },
+   {
+    "title": "The direction of osmosis",
+    "text": [
+     "Osmosis is the net movement of water from a higher to a lower water potential, across a partially permeable membrane. Water molecules still cross both ways; the net flow is one way."
+    ],
+    "ref": "osmosis/1",
+    "animations": [
+     "osmosis-utube-ks5"
+    ],
+    "question": {
+     "ask": "A cell is at −700 kPa. The solution around it is at −300 kPa. Which way is the net movement of water?",
+     "hint": "Which is closer to zero?",
+     "why": "−300 is higher than −700, so water moves from the solution into the cell.",
+     "options": [
+      {
+       "text": "Into the cell",
+       "right": true
+      },
+      {
+       "text": "Out of the cell",
+       "why": "Water moves to the lower (more negative) water potential: the cell, at −700 kPa."
+      },
+      {
+       "text": "No net movement",
+       "why": "The two water potentials are different, so there is net movement."
+      },
+      {
+       "text": "Into and out of the cell in equal amounts",
+       "why": "Water crosses both ways, but more moves into the cell, so there is net movement."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Effects on cells",
+    "text": [
+     "In a solution with a higher water potential, an animal cell takes in water and may burst. In a lower one, it loses water and shrinks. Plant cells do not burst: the cell wall stops them."
+    ],
+    "question": {
+     "ask": "Red blood cells are put in pure water. What happens?",
+     "hint": "Pure water is 0 kPa. What is the cytoplasm?",
+     "why": "Water enters by osmosis. With no cell wall, the cells swell and burst.",
+     "options": [
+      {
+       "text": "They burst",
+       "right": true
+      },
+      {
+       "text": "They shrink",
+       "why": "Pure water has a higher water potential than the cytoplasm, so water moves in."
+      },
+      {
+       "text": "Nothing changes",
+       "why": "There is a water-potential gradient, so water moves."
+      },
+      {
+       "text": "Their cell walls stop them bursting",
+       "why": "Red blood cells are animal cells, so they have no cell wall."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Finding a tissue's water potential (RP3)",
+    "text": [
+     "Put equal-sized pieces of tissue in a range of solutions. Record the percentage change in mass. Plot it against the water potential of each solution, and draw a line of best fit."
+    ],
+    "html": "<figure class=\"al-science-plot\"><svg role=\"img\" aria-label=\"Plant-tissue calibration. The best-fit line crosses zero percentage change in mass at minus 400 kPa.\" viewBox=\"0 0 360 245\"><g fill=\"none\" stroke=\"currentColor\"><path d=\"M40 15V190H330\"></path><polyline stroke-width=\"2.5\" points=\"55,164 115,130 175,96 235,62 295,28\"></polyline><path stroke-dasharray=\"4 4\" d=\"M40 96H320M175 96V190\"></path></g><text x=\"43\" y=\"208\">−800</text><text x=\"156\" y=\"208\">−400</text><text x=\"290\" y=\"208\">0</text><text x=\"16\" y=\"100\">0</text><text x=\"8\" y=\"168\">−10</text><text x=\"12\" y=\"31\">10</text><text x=\"65\" y=\"235\">Solution water potential / kPa</text><text x=\"42\" y=\"16\">Change in mass / %</text></svg><figcaption>Read across from zero change, then down to the water potential axis.</figcaption></figure>",
+    "question": {
+     "ask": "Why record the percentage change in mass, not the change in grams?",
+     "hint": "Do all pieces start at exactly the same mass?",
+     "why": "Percentage change lets you compare pieces that started with different masses.",
+     "options": [
+      {
+       "text": "The pieces may start with different masses",
+       "right": true
+      },
+      {
+       "text": "Percentages are more accurate than grams",
+       "why": "The reason is fair comparison between pieces with different starting masses."
+      },
+      {
+       "text": "The balance only reads percentages",
+       "why": "A balance reads mass; you calculate the percentage."
+      },
+      {
+       "text": "Percentages cancel out any errors in weighing",
+       "why": "Percentages do not remove weighing errors. They let you compare pieces with different starting masses."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Put it together",
+    "text": [
+     "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working."
+    ],
+    "html": "<figure class=\"al-science-plot\"><svg role=\"img\" aria-label=\"Plant-tissue calibration. The best-fit line crosses zero percentage change in mass at minus 400 kPa.\" viewBox=\"0 0 360 245\"><g fill=\"none\" stroke=\"currentColor\"><path d=\"M40 15V190H330\"></path><polyline stroke-width=\"2.5\" points=\"55,164 115,130 175,96 235,62 295,28\"></polyline><path stroke-dasharray=\"4 4\" d=\"M40 96H320M175 96V190\"></path></g><text x=\"43\" y=\"208\">−800</text><text x=\"156\" y=\"208\">−400</text><text x=\"290\" y=\"208\">0</text><text x=\"16\" y=\"100\">0</text><text x=\"8\" y=\"168\">−10</text><text x=\"12\" y=\"31\">10</text><text x=\"65\" y=\"235\">Solution water potential / kPa</text><text x=\"42\" y=\"16\">Change in mass / %</text></svg><figcaption>Read across from zero change, then down to the water potential axis.</figcaption></figure>",
+    "question": {
+     "ask": "Read the graph. At what water potential does the tissue have no change in mass? Include the sign.",
+     "number": -400,
+     "unit": "kPa",
+     "hint": "Start at 0% on the change-in-mass axis.",
+     "why": "The line crosses 0% at −400 kPa, so the tissue's water potential is about −400 kPa.",
+     "wrong": {
+      "400": "Water potentials here are negative: −400 kPa."
+     },
+     "worked": [
+      "Find 0% on the change-in-mass axis: no net gain or loss of water.",
+      "Move across to the line of best fit.",
+      "Move down to the water-potential axis and read the value: −400 kPa.",
+      "At this point the solution and the tissue have the same water potential, so the tissue is about −400 kPa."
+     ]
+    }
+   },
+   {
+    "title": "Try another",
+    "text": [
+     "Use the same idea without the graph."
+    ],
+    "question": {
+     "ask": "Potato pieces gain mass in a −200 kPa solution. What does this tell you about the potato's water potential?",
+     "hint": "Water moves to the lower water potential.",
+     "why": "Water moved into the potato, so the potato has the lower water potential.",
+     "options": [
+      {
+       "text": "It is lower (more negative) than −200 kPa",
+       "right": true
+      },
+      {
+       "text": "It is higher than −200 kPa",
+       "why": "If it were higher, water would leave the potato and it would lose mass."
+      },
+      {
+       "text": "It is exactly −200 kPa",
+       "why": "Then there would be no change in mass."
+      },
+      {
+       "text": "It is zero, the same as pure water",
+       "why": "Only pure water is 0 kPa. The potato cells contain solutes."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "a2-osmchain": {
+  "big": {
+   "ask": "A piece of onion epidermis is put in a strong salt solution. Explain, in full, what happens to the cells.",
+   "model": "The salt solution has a lower (more negative) water potential than the cells. So water moves out of the cells by osmosis, down the water potential gradient, across the partially permeable cell-surface membrane. The vacuole and cytoplasm shrink and the cell-surface membrane pulls away from the cell wall, so the cells are plasmolysed."
+  },
+  "sections": [
+   {
+    "title": "Before you start",
+    "text": [
+     "Start with what you already know about osmosis."
+    ],
+    "question": {
+     "ask": "Which has the higher water potential?",
+     "hint": "Which value is closer to zero?",
+     "why": "−200 kPa is closer to zero, so it is higher.",
+     "options": [
+      {
+       "text": "A solution at −200 kPa",
+       "right": true
+      },
+      {
+       "text": "A solution at −600 kPa",
+       "why": "−600 kPa is further below zero, so it is lower."
+      },
+      {
+       "text": "They are the same",
+       "why": "The two values differ."
+      },
+      {
+       "text": "The one with more solute",
+       "why": "More solute makes the water potential lower."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Say what moves",
+    "text": [
+     "Name water as the substance that moves by osmosis. If the question is about tissue fluid or seawater, describe the movement of water from that solution."
+    ],
+    "question": {
+     "ask": "A cell is put in seawater and shrinks. Which sentence names what moves correctly?",
+     "hint": "Osmosis is the movement of one substance only.",
+     "why": "Only water moves by osmosis.",
+     "options": [
+      {
+       "text": "Water moves out of the cell into the seawater",
+       "right": true
+      },
+      {
+       "text": "Seawater moves into the cell by osmosis",
+       "why": "Do not say that a solution moves by osmosis. Name water."
+      },
+      {
+       "text": "Salt moves out of the cell by osmosis",
+       "why": "Osmosis is the movement of water only."
+      },
+      {
+       "text": "The cell moves water potential into the seawater",
+       "why": "Water potential is a measure. It does not move."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Use water potential",
+    "text": [
+     "Describe osmosis with water potential: net water movement is from a higher to a lower water potential, across a partially permeable membrane. Do not write ‘water concentration’."
+    ],
+    "figure": "Net water movement across a membrane",
+    "question": {
+     "ask": "Which phrase should replace ‘from a high water concentration to a low one’?",
+     "hint": "Use the A-level term for the gradient.",
+     "why": "Water moves down a water potential gradient.",
+     "options": [
+      {
+       "text": "From a higher to a lower water potential",
+       "right": true
+      },
+      {
+       "text": "From a lower to a higher water potential",
+       "why": "This is the wrong way round."
+      },
+      {
+       "text": "From a high solute concentration to a low one",
+       "why": "This is the wrong way round for water, and does not use water potential."
+      },
+      {
+       "text": "From a higher to a lower water pressure",
+       "why": "Osmosis is described with water potential."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Give the whole chain",
+    "text": [
+     "A full answer needs the whole chain: cause (what changes the water potential), comparison (which side is more negative), movement (water moves by osmosis, from where to where) and consequence (what happens to the cell or organism)."
+    ],
+    "question": {
+     "ask": "“Sugar is added outside a cell, so water leaves by osmosis and the cell shrinks.” Which link is missing?",
+     "hint": "Look for the step that compares the two sides.",
+     "why": "The answer must say that the outside now has a lower water potential than the cell.",
+     "options": [
+      {
+       "text": "The outside now has a lower water potential than the cell",
+       "right": true
+      },
+      {
+       "text": "The sugar molecules then move into the cell by osmosis",
+       "why": "Osmosis is the movement of water only."
+      },
+      {
+       "text": "The cell uses ATP to move the water out across its membrane",
+       "why": "Osmosis is passive. It uses no ATP."
+      },
+      {
+       "text": "The water moves out of the cell through its cell wall",
+       "why": "Animal cells have no cell wall, and this does not compare the water potentials."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Plant cells",
+    "text": [
+     "In a solution with a lower water potential, a plant cell loses water and becomes flaccid, then plasmolysed as the membrane pulls away from the cell wall. In a solution with a higher water potential it gains water and becomes turgid. The cell wall stops it bursting."
+    ],
+    "figure": "Follow the osmosis chain",
+    "question": {
+     "ask": "A plant cell is left in pure water. What happens to it?",
+     "hint": "Which way does water move, and what stops the cell from bursting?",
+     "why": "Water moves in by osmosis and the cell becomes turgid.",
+     "options": [
+      {
+       "text": "It becomes turgid, and the cell wall stops it bursting",
+       "right": true
+      },
+      {
+       "text": "It becomes plasmolysed as water leaves the vacuole",
+       "why": "Pure water has the highest water potential, so water moves in."
+      },
+      {
+       "text": "It swells until it bursts, like a red blood cell",
+       "why": "The cell wall stops a plant cell from bursting."
+      },
+      {
+       "text": "It stays flaccid because the cell wall keeps water out",
+       "why": "The cell wall lets water through."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Equal water potentials",
+    "text": [
+     "When the water potentials are equal, there is no net movement of water. Water molecules still cross in both directions."
+    ],
+    "figure": "Equal water potentials",
+    "question": {
+     "ask": "A cell and the solution around it are both at −450 kPa. What happens to the water?",
+     "hint": "Do the molecules stop moving?",
+     "why": "There is no net movement, but molecules still cross both ways.",
+     "options": [
+      {
+       "text": "Water crosses both ways, with no net movement",
+       "right": true
+      },
+      {
+       "text": "No water molecules cross the membrane at all",
+       "why": "Molecules keep crossing in both directions."
+      },
+      {
+       "text": "Water moves into the cell until it is turgid",
+       "why": "There is no water potential gradient."
+      },
+      {
+       "text": "Water moves out because the cell contains solutes",
+       "why": "The two water potentials are equal."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Not everything is osmosis",
+    "text": [
+     "Fluid is forced out of capillaries by hydrostatic pressure, not by osmosis."
+    ],
+    "figure": "Tissue fluid and lymph",
+    "question": {
+     "ask": "What forces fluid out of a capillary at the arteriole end?",
+     "hint": "This is filtration.",
+     "why": "High hydrostatic pressure forces fluid out.",
+     "options": [
+      {
+       "text": "Hydrostatic pressure of the blood",
+       "right": true
+      },
+      {
+       "text": "Osmosis down a water potential gradient",
+       "why": "The first outward flow is filtration, not osmosis."
+      },
+      {
+       "text": "Active transport of water by cells",
+       "why": "Water is not actively transported."
+      },
+      {
+       "text": "Diffusion of plasma proteins outwards",
+       "why": "Most plasma proteins stay in the blood."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "a2-cellmed": {
+  "big": {
+   "ask": "A virus gets into the body. How do T lymphocytes make sure that the right response is made, and what does it do?",
+   "model": "A phagocyte engulfs the virus and presents its antigens on its cell-surface membrane. A helper T cell with a complementary receptor binds to the antigen and is activated. It divides by mitosis to form a clone. The helper T cells stimulate phagocytes to engulf more pathogens, stimulate B cells to divide and become plasma cells that secrete antibodies, and activate cytotoxic T cells, which kill infected body cells using perforin."
+  },
+  "sections": [
+   {
+    "title": "Before you start",
+    "text": [
+     "Start with what you already know about antigens."
+    ],
+    "question": {
+     "ask": "What is an antigen?",
+     "hint": "Antigens are found on the surface of cells and pathogens.",
+     "why": "Antigens are molecules, often proteins on cell surfaces, that cause an immune response.",
+     "options": [
+      {
+       "text": "A molecule, often a protein, that triggers an immune response",
+       "right": true
+      },
+      {
+       "text": "A protein made by B cells to destroy pathogens",
+       "why": "That describes an antibody."
+      },
+      {
+       "text": "A white blood cell that engulfs pathogens",
+       "why": "That describes a phagocyte."
+      },
+      {
+       "text": "A receptor on a T cell that binds to one shape of molecule",
+       "why": "The receptor is on the T cell. The antigen is the molecule that it binds to."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Antigen presentation",
+    "text": [
+     "After a phagocyte engulfs a pathogen, it puts the pathogen's antigens on its own cell-surface membrane. It is now an antigen-presenting cell."
+    ],
+    "ref": "tcell/0",
+    "question": {
+     "ask": "What does an antigen-presenting cell display?",
+     "hint": "What did it take from the pathogen?",
+     "why": "It displays antigens from the pathogen it engulfed.",
+     "options": [
+      {
+       "text": "Antibodies",
+       "why": "Antibodies are made by plasma cells."
+      },
+      {
+       "text": "The pathogen's antigens",
+       "right": true
+      },
+      {
+       "text": "Its own receptor for T cells",
+       "why": "It displays antigens; T cells have the receptors."
+      },
+      {
+       "text": "Perforin, which makes holes in the membranes of cells",
+       "why": "Cytotoxic T cells release perforin."
+      }
+     ]
+    }
+   },
+   {
+    "title": "A matching helper T cell",
+    "text": [
+     "Each T cell has receptors of one shape. Only the helper T cell with a receptor complementary to the presented antigen binds to it and is activated."
+    ],
+    "ref": "tcell/1",
+    "question": {
+     "ask": "Why is only one type of helper T cell activated?",
+     "hint": "Think about shape.",
+     "why": "Binding needs a receptor that is complementary to that antigen.",
+     "options": [
+      {
+       "text": "Only its receptor is complementary to the antigen",
+       "right": true
+      },
+      {
+       "text": "It is the only T cell in the blood",
+       "why": "There are millions of T cells with different receptors."
+      },
+      {
+       "text": "It has engulfed the pathogen",
+       "why": "Phagocytes engulf pathogens; T cells do not."
+      },
+      {
+       "text": "Its receptors change shape to fit every antigen",
+       "why": "Each helper T cell has one receptor shape. Only the cell with a complementary receptor is activated."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Clonal expansion",
+    "text": [
+     "The activated helper T cell divides by mitosis to make a clone of identical helper T cells, all with the same receptor."
+    ],
+    "ref": "tcell/2",
+    "question": {
+     "ask": "By which process does the activated T cell divide?",
+     "hint": "The new cells are identical.",
+     "why": "Mitosis makes genetically identical cells, so the clone shares the receptor.",
+     "options": [
+      {
+       "text": "Meiosis",
+       "why": "Meiosis makes gametes. A clone needs identical cells."
+      },
+      {
+       "text": "Mitosis",
+       "right": true
+      },
+      {
+       "text": "Binary fission",
+       "why": "Binary fission is how bacteria divide."
+      },
+      {
+       "text": "Differentiation into a plasma cell",
+       "why": "B cells form plasma cells. A clone of T cells forms by cell division."
+      }
+     ]
+    }
+   },
+   {
+    "title": "What the clone does",
+    "text": [
+     "The cloned helper T cells stimulate phagocytes to engulf more pathogens, and stimulate B cells (which divide and differentiate into plasma cells that secrete antibodies). They also activate cytotoxic T cells, which kill infected body cells using perforin."
+    ],
+    "ref": "tcell/3",
+    "question": {
+     "ask": "Which cells kill body cells infected with a virus?",
+     "hint": "Compare direct action on infected cells with stimulating other cells or secreting antibodies.",
+     "why": "Cytotoxic T cells kill infected cells by making holes in them with perforin.",
+     "options": [
+      {
+       "text": "Helper T cells",
+       "why": "Helper T cells stimulate other cells; they do not kill infected cells."
+      },
+      {
+       "text": "Plasma cells",
+       "why": "Plasma cells secrete antibodies."
+      },
+      {
+       "text": "Cytotoxic T cells",
+       "right": true
+      },
+      {
+       "text": "Memory B cells",
+       "why": "Memory B cells give a faster response later. They do not kill infected cells."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "a2-humoral": {
+  "big": {
+   "ask": "A person catches the same infection a second time and does not become ill. Explain why.",
+   "model": "The first time, a B cell with antibodies complementary to the antigen was selected and, stimulated by helper T cells, divided by mitosis. Some of the new cells became plasma cells, which secreted antibodies, and some became memory cells. The second time, the memory cells divide quickly into plasma cells, so more antibody is made much faster. The antibodies bind to the antigens and clump the pathogens together, and phagocytes engulf them before symptoms develop."
+  },
+  "sections": [
+   {
+    "title": "Before you start",
+    "text": [
+     "Start with what you already know about helper T cells."
+    ],
+    "question": {
+     "ask": "Which cells stimulate a selected B cell to divide?",
+     "hint": "Think back to the cellular response.",
+     "why": "Activated helper T cells stimulate the selected B cell.",
+     "options": [
+      {
+       "text": "Helper T cells",
+       "right": true
+      },
+      {
+       "text": "Red blood cells",
+       "why": "Red blood cells are not part of the immune response."
+      },
+      {
+       "text": "Cytotoxic T cells",
+       "why": "Cytotoxic T cells kill infected cells."
+      },
+      {
+       "text": "Plasma cells",
+       "why": "Plasma cells secrete antibodies. They do not stimulate B cells."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Clonal selection",
+    "text": [
+     "Each B cell has antibodies of one shape on its surface. The B cell with antibodies complementary to the antigen binds it. Stimulated by a helper T cell, it is selected."
+    ],
+    "ref": "bcell/0",
+    "question": {
+     "ask": "Why is only one B cell selected?",
+     "hint": "Which antibody shape fits?",
+     "why": "The B cell with complementary antibodies binds the antigen and is selected.",
+     "options": [
+      {
+       "text": "Only its antibodies are complementary to the antigen",
+       "right": true
+      },
+      {
+       "text": "It is the largest B cell",
+       "why": "Size does not matter; shape does."
+      },
+      {
+       "text": "It has engulfed the pathogen",
+       "why": "B cells are selected by binding, not by engulfing."
+      },
+      {
+       "text": "It is the first B cell to meet the antigen",
+       "why": "Selection depends on a complementary receptor, not on which cell arrives first."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Plasma cells and memory cells",
+    "text": [
+     "The selected B cell divides by mitosis. Some of the new cells become plasma cells, which secrete large amounts of one antibody. Others become memory cells."
+    ],
+    "ref": "bcell/1",
+    "question": {
+     "ask": "Which cells secrete antibodies?",
+     "hint": "Compare the roles of the cell types produced after the B cell divides.",
+     "why": "Plasma cells secrete antibodies, all of the same shape.",
+     "options": [
+      {
+       "text": "Memory cells",
+       "why": "Memory cells stay in the body for a later infection."
+      },
+      {
+       "text": "Plasma cells",
+       "right": true
+      },
+      {
+       "text": "Helper T cells",
+       "why": "Helper T cells stimulate B cells; they do not make antibodies."
+      },
+      {
+       "text": "Phagocytes",
+       "why": "Phagocytes engulf pathogens and present antigens. They do not secrete antibodies."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Antibody structure",
+    "text": [
+     "An antibody is a protein made of four polypeptide chains. The variable region forms two antigen-binding sites and differs between antibodies. The constant region is the same."
+    ],
+    "ref": "bcell/2",
+    "question": {
+     "ask": "Which part of an antibody differs between antibodies?",
+     "hint": "Which part forms the binding sites?",
+     "why": "The variable region has a different shape in each antibody, so it binds a different antigen.",
+     "options": [
+      {
+       "text": "The constant region",
+       "why": "The constant region is the same in different antibodies."
+      },
+      {
+       "text": "The variable region",
+       "right": true
+      },
+      {
+       "text": "The number of polypeptide chains",
+       "why": "All antibodies have four polypeptide chains."
+      },
+      {
+       "text": "The part that every antibody shares",
+       "why": "The shared part is the constant region."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Agglutination",
+    "text": [
+     "Each antibody has two binding sites, so it can bind two pathogens. This clumps pathogens together, which is called agglutination. Phagocytes then engulf the clumps."
+    ],
+    "ref": "bcell/3",
+    "question": {
+     "ask": "How does agglutination help destroy pathogens?",
+     "hint": "Who engulfs pathogens?",
+     "why": "Clumped pathogens are engulfed more easily by phagocytes.",
+     "options": [
+      {
+       "text": "Clumps are easier for phagocytes to engulf",
+       "right": true
+      },
+      {
+       "text": "It makes the pathogens divide faster",
+       "why": "Agglutination stops spread; it does not speed division."
+      },
+      {
+       "text": "Antibodies digest the pathogens",
+       "why": "Antibodies bind; phagocytes digest."
+      },
+      {
+       "text": "It neutralises the toxins the pathogens make",
+       "why": "Neutralising toxins is a different action of antibodies and is not what agglutination does."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Primary and secondary responses",
+    "text": [
+     "The first time an antigen is met, the response is slow: the primary response. Memory cells stay in the body. Next time, they divide quickly, so the secondary response is faster and larger."
+    ],
+    "ref": "bcell/4",
+    "question": {
+     "ask": "Why is the secondary response faster?",
+     "hint": "Which cells were left after the first infection?",
+     "why": "Memory cells recognise the antigen and quickly make plasma cells.",
+     "options": [
+      {
+       "text": "Memory cells divide quickly into plasma cells",
+       "right": true
+      },
+      {
+       "text": "Plasma cells from the first infection stay in the blood for life",
+       "why": "Plasma cells are short-lived. Memory cells are what remain after the first infection."
+      },
+      {
+       "text": "The pathogen is weaker the second time",
+       "why": "The pathogen has not changed; the immune system has."
+      },
+      {
+       "text": "The second infection produces no new antigens",
+       "why": "The antigen is the same the second time. The difference is the memory cells."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "a2-vaccines": {
+  "big": {
+   "ask": "A child is vaccinated against measles, and most children in the town are too. How does this protect the child, and also a baby who is too young to be vaccinated?",
+   "model": "The vaccine contains antigens. These stimulate a primary immune response, and memory cells are made. If the measles virus enters later, memory cells divide quickly into plasma cells, which release many antibodies, so the child is unlikely to become ill. Because most people are immune, the virus is less likely to be passed on, so the baby is less likely to meet an infected person. This is herd immunity."
+  },
+  "sections": [
+   {
+    "title": "Before you start",
+    "text": [
+     "Start with what you already know about the response of B cells."
+    ],
+    "question": {
+     "ask": "Which cells give a faster response when the same antigen is met again?",
+     "hint": "Which cells stay in the body after the first infection?",
+     "why": "Memory cells stay in the body and divide quickly into plasma cells.",
+     "options": [
+      {
+       "text": "Memory cells",
+       "right": true
+      },
+      {
+       "text": "Plasma cells",
+       "why": "Plasma cells are short-lived."
+      },
+      {
+       "text": "Phagocytes",
+       "why": "Phagocytes engulf any pathogen. They do not give a faster specific response."
+      },
+      {
+       "text": "Red blood cells",
+       "why": "Red blood cells are not part of the immune response."
+      }
+     ]
+    }
+   },
+   {
+    "title": "How a vaccine works",
+    "text": [
+     "A vaccine contains antigens, for example from dead or weakened pathogens. It stimulates a primary response and the formation of memory cells. If the pathogen enters later, memory cells produce a faster response."
+    ],
+    "figure": "Vaccine and immune memory",
+    "question": {
+     "ask": "Why does a vaccinated person respond faster to the real pathogen?",
+     "hint": "What was made after the vaccination and is still there?",
+     "why": "Memory cells with complementary receptors divide quickly into plasma cells.",
+     "options": [
+      {
+       "text": "Memory cells divide quickly into plasma cells",
+       "right": true
+      },
+      {
+       "text": "Antibodies from the vaccine last for life",
+       "why": "A vaccine contains antigens, and antibodies are broken down over time."
+      },
+      {
+       "text": "The vaccine kills the pathogen when it enters",
+       "why": "The person’s own immune response destroys the pathogen."
+      },
+      {
+       "text": "Plasma cells from the vaccine wait in the blood",
+       "why": "Plasma cells are short-lived. Memory cells remain."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Herd immunity",
+    "text": [
+     "When a large proportion of a population is immune, the pathogen is passed on less often. This indirectly protects people who are not immune. Some spread can still happen."
+    ],
+    "figure": "How population immunity can reduce spread",
+    "question": {
+     "ask": "Why does herd immunity protect a person who has not been vaccinated?",
+     "hint": "Think about who that person could catch the disease from.",
+     "why": "Fewer people are infected, so the person is less likely to meet the pathogen.",
+     "options": [
+      {
+       "text": "They are less likely to meet an infected person",
+       "right": true
+      },
+      {
+       "text": "Antibodies pass to them from vaccinated people",
+       "why": "Antibodies do not spread between people in this way."
+      },
+      {
+       "text": "Memory cells pass to them from vaccinated people",
+       "why": "Memory cells stay in the body that made them."
+      },
+      {
+       "text": "The pathogen becomes weaker in an immune population",
+       "why": "The pathogen has not changed. It is passed on less often."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Active and passive immunity",
+    "text": [
+     "In active immunity, the person makes their own antibodies, after infection or vaccination. Memory cells are made, so protection can last a long time.",
+     "In passive immunity, antibodies are given, across the placenta, in breast milk or by injection. Protection is immediate but short-lived, because no memory cells are made and the antibodies are broken down."
+    ],
+    "figure": "Active and passive immunity",
+    "question": {
+     "ask": "A person bitten by a dog that may have rabies is injected with antibodies. Why is this faster than a vaccine alone?",
+     "hint": "Compare what has to happen in the body in each case.",
+     "why": "The antibodies are given directly, so there is no wait for the person’s own cells to make them.",
+     "options": [
+      {
+       "text": "The antibodies can act at once, but a vaccine takes time",
+       "right": true
+      },
+      {
+       "text": "The antibodies form memory cells faster than a vaccine",
+       "why": "Giving antibodies does not form memory cells."
+      },
+      {
+       "text": "The antibodies stay in the blood longer than those from a vaccine",
+       "why": "Given antibodies are broken down, so protection is short-lived."
+      },
+      {
+       "text": "The antibodies stimulate the person’s B cells to divide at once",
+       "why": "Given antibodies act directly. They are not there to stimulate B cells."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Ethical issues",
+    "text": [
+     "Give each ethical issue with its reason. Testing vaccines on animals may make the animals suffer. A few people have side effects, so each person takes a small risk that also protects others. Compulsory vaccination would remove a person’s choice, but high coverage gives herd immunity."
+    ],
+    "question": {
+     "ask": "Which is an ethical argument against making vaccination compulsory, with its reason?",
+     "hint": "Which option says what would be lost, and for whom?",
+     "why": "It takes away a person’s choice about a treatment that carries some risk to them.",
+     "options": [
+      {
+       "text": "It removes a person’s choice about taking a risk",
+       "right": true
+      },
+      {
+       "text": "It would cost a government a large amount of money",
+       "why": "Cost is a financial issue, not an ethical one."
+      },
+      {
+       "text": "Many people think that it is the wrong thing to do",
+       "why": "This gives an opinion without its reason."
+      },
+      {
+       "text": "It would stop the pathogen from being passed on",
+       "why": "This is a benefit, not an argument against."
+      }
+     ]
+    }
+   }
+  ]
  }
 };

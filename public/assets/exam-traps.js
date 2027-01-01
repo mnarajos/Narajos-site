@@ -34,7 +34,7 @@
     if (q.pupil) h += '<blockquote class="et-pupil"><p><strong>A student’s answer:</strong> ' + esc(q.pupil) + "</p></blockquote>";
     h += '<fieldset class="et-opts"' + (r.done ? " disabled" : "") + "><legend>" + esc(q.ask) + "</legend>" + r.order.map(function (i) {
       return '<label class="' + (r.done && i === q.a ? "et-right" : "") + '"><input type="radio" name="et" value="' + i + '"' + (r.pick === i ? " checked" : "") + "><span>" + esc(q.opts[i]) + "</span></label>"; }).join("") + "</fieldset>";
-    if (!r.done) h += '<div class="et-row"><button type="button" class="' + B + ' primary btn-primary" data-et="check">' + (own ? "Check exam trap" : "Check") + '</button><button type="button" class="' + B + S + '" data-et="hint">' + (own ? "Exam trap hint" : "Hint") + '</button>' +
+    if (!r.done) h += '<div class="et-row"><button type="button" class="' + B + (own ? "" : " primary btn-primary") + '" data-et="check">' + (own ? "Check exam trap" : "Check") + '</button><button type="button" class="' + B + S + '" data-et="hint">' + (own ? "Exam trap hint" : "Hint") + '</button>' +
       (r.wrong > 1 ? '<button type="button" class="' + B + S + '" data-et="show">' + (own ? "Show exam trap answer" : "Show answer") + '</button>' : "") + "</div>";
     if (r.hint && !r.done) h += '<p class="et-hint"><strong>Hint:</strong> ' + esc(q.hint) + "</p>";
     h += '<div class="et-fb" role="status" tabindex="-1">';
