@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const source=JSON.parse(readFileSync('data/ocr-biology-a/module2/nucleic-source.json','utf8'));
+const draft=JSON.parse(readFileSync('data/ocr-biology-a/module2/nucleic-review.json','utf8'));
+assert.equal(draft.status,'working-copy-not-for-learner-display');
+assert.equal(draft.sourceCommit,source.sourceCommit);
+assert.deepEqual(draft.questions.slice(0,source.revise.length).map(q=>q.t),source.revise.map(q=>q.t));
+assert.deepEqual(draft.questions.slice(source.revise.length,source.revise.length+source.photoQuestions.length),source.photoQuestions);
+assert.deepEqual(draft.photos,source.photos);
+const comparable=structuredClone(draft.challenge);comparable.teaching=source.challenge.teaching;comparable.tasks['nu-evaluate'].intro=source.challenge.tasks['nu-evaluate'].intro;assert.deepEqual(comparable,source.challenge);
+assert.equal(draft.questionEvidence.length,draft.questions.length);
+
+assert.ok(draft.remaining.length);
+const context={window:{}};
+vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/nucleic/lesson.js','utf8'),context);
+const rendered=JSON.parse(JSON.stringify(context.window.OcrNucleicCopy));
+for(const key of ['concept','takeHome','challenge'])assert.deepEqual(rendered[key],draft[key]);
+const html=readFileSync('public/ocr-biology-a/module2/nucleic/index.html','utf8');
+assert(html.includes('noindex, nofollow')&&html.includes('Revise'));
+console.log('Nucleic working copy retains all 19 source questions, one photo question and seven Challenge tasks; scientific review is in progress.');

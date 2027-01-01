@@ -1,0 +1,415 @@
+// Looping lesson animations: a silent MP4 shown as a still image until the
+// learner taps or clicks it, then looping until they tap or click it again.
+// The picture is one real button, so the keyboard and screen readers can use
+// it too. Each has a short caption and a text equivalent. The video file is
+// not fetched until the first tap. The still image stays if the video cannot
+// load.
+(() => {
+  const base = "/assets/animations/";
+
+  // width and height match the video, so the page does not jump as it loads.
+  const animations = {
+    // Clips filmed by the author (files in the own-photos video bank). They carry the credit "Author's own video".
+    "own-seedlings-turning-timelapse": {
+      own: true, file: "/assets/own-photos/video-bank/own-seedlings-turning-timelapse.mp4", poster: "/assets/own-photos/video-bank/own-seedlings-turning-timelapse-poster.webp",
+      width: 720, height: 1280,
+      title: "Seedlings turning in a time-lapse",
+      caption: "A time-lapse of a pot of seedlings. The shoots change direction as they grow, which is a growth response to a directional stimulus.",
+      description: "A pot of young seedlings with thin green stems and small leaves, filmed from the side against a white wall. In the sped-up video the shoots lean in one direction and then straighten, and the leaves lift, over about eleven seconds."
+    },
+    "own-tardigrade-under-microscope": {
+      own: true, file: "/assets/own-photos/video-bank/own-tardigrade-under-microscope.mp4", poster: "/assets/own-photos/video-bank/own-tardigrade-under-microscope-poster.webp",
+      width: 720, height: 960,
+      title: "A tardigrade under a light microscope",
+      caption: "A living tardigrade, or water bear, seen through a light microscope. This tiny animal has short, stubby legs with claws. A light microscope can be used to watch living things move. The dark pointed line is not part of the animal.",
+      description: "A see-through animal with a rounded, plump body and short legs moves across a bright circle of light. Part of its body is yellow-green. It bends and turns over about eleven seconds, and goes in and out of focus."
+    },
+    "own-thermal-imaging-camera": {
+      own: true, file: "/assets/own-photos/video-bank/own-thermal-imaging-camera.mp4", poster: "/assets/own-photos/video-bank/own-thermal-imaging-camera-poster.webp",
+      width: 720, height: 1280,
+      title: "A thermal imaging camera at work",
+      caption: "A thermal imaging camera shows surface temperature in colour. The face and hands are warmer than the cooler surroundings, because a mammal keeps its core temperature above that of the air.",
+      description: "A screen showing a thermal image of two people. Their faces and hands show as red, orange and yellow, and the background is blue. They wave, and the warm colours move with them."
+    },
+    "own-locust-on-glass-underside": {
+      own: true, file: "/assets/own-photos/video-bank/own-locust-on-glass-underside.mp4", poster: "/assets/own-photos/video-bank/own-locust-on-glass-underside-poster.webp",
+      width: 720, height: 1280,
+      title: "A locust on glass, seen from below",
+      caption: "A locust seen from below as it clings to glass. Its abdomen can be seen moving, which helps to move air through its tracheae.",
+      description: "A yellow-green locust clings upright to a pane of glass, filmed from the underside. Its legs shift and its body moves slightly as it breathes."
+    },
+    "own-fallow-deer-rut-new-forest": {
+      own: true, file: "/assets/own-photos/video-bank/own-fallow-deer-rut-new-forest.mp4", poster: "/assets/own-photos/video-bank/own-fallow-deer-rut-new-forest-poster.webp",
+      width: 960, height: 540,
+      title: "Fallow deer in the autumn rut",
+      caption: "Fallow deer in autumn, their breeding season. A stag with broad antlers stands among other deer. Behaviour before mating helps animals find a mate of their own species.",
+      description: "A meadow in autumn. A fallow deer stag with broad, flat antlers stands among several other deer, some of them grazing, filmed over about fifteen seconds."
+    },
+    "own-drone-hovering-and-descending": {
+      own: true, file: "/assets/own-photos/video-bank/own-drone-hovering-and-descending.mp4", poster: "/assets/own-photos/video-bank/own-drone-hovering-and-descending-poster.webp",
+      width: 720, height: 1280,
+      title: "A drone hovering and descending",
+      caption: "A drone hovers above a person, then comes down towards their raised hands. While it hovers, its weight and the upward force from its propellers are equal. To start descending, the upward force has to become smaller for a while.",
+      description: "A small drone hovers in an evening sky above a field. A person seen from behind stands below with both arms raised. The drone stays at one height and then comes down towards the raised hands."
+    },
+    "own-bumblebee-on-blossom": {
+      own: true, file: "/assets/own-photos/video-bank/own-bumblebee-on-blossom.mp4", poster: "/assets/own-photos/video-bank/own-bumblebee-on-blossom-poster.webp",
+      width: 720, height: 1280,
+      title: "A bumblebee on blossom",
+      caption: "A bumblebee moves over clusters of white blossom. Insects that visit flowers can carry pollen from one flower to another, which is pollination.",
+      description: "A large dark bumblebee crawls and hovers around clusters of small white flowers on a branch against a cloudy sky."
+    },
+    "own-combustion-wood-stove": {
+      own: true, file: "/assets/own-photos/video-bank/own-combustion-wood-stove.mp4", poster: "/assets/own-photos/video-bank/own-combustion-wood-stove-poster.webp",
+      width: 720, height: 1280,
+      title: "Logs burning in a stove",
+      caption: "Logs burning in a wood stove. Burning is combustion, which transfers energy to the surroundings as heat and light.",
+      description: "Orange and yellow flames rise and flicker above a stack of burning logs, with glowing ash below them."
+    },
+    "own-cartesian-diver-bottle": {
+      own: true, file: "/assets/own-photos/video-bank/own-cartesian-diver-bottle.mp4", poster: "/assets/own-photos/video-bank/own-cartesian-diver-bottle-poster.webp",
+      width: 720, height: 1280,
+      title: "A sauce sachet that sinks when a bottle is squeezed",
+      caption: "A hand squeezes a bottle of water. The sauce sachet with a bubble of air in it sinks, then rises again when the hand lets go.",
+      description: "A full plastic bottle of water with a small sauce sachet floating near the top. When a hand squeezes the bottle the sachet sinks to the bottom. When the hand lets go the sachet rises again."
+    },
+    "own-marmore-falls-rainbow-valley": {
+      own: true, file: "/assets/own-photos/video-bank/own-marmore-falls-rainbow-valley.mp4", poster: "/assets/own-photos/video-bank/own-marmore-falls-rainbow-valley-poster.webp",
+      width: 960, height: 540,
+      title: "A rainbow in the spray of a waterfall",
+      caption: "A rainbow in the spray at the foot of a waterfall. Sunlight is refracted and reflected inside tiny water droplets, and the colours spread out.",
+      description: "A wide view of a tall waterfall falling down a wooded hillside above a valley. In the mist beside the waterfall a faint arc shows the colours of a rainbow, from red on the outside to violet on the inside."
+    },
+    "own-slinky-drop": {
+      own: true, file: "/assets/own-photos/video-bank/own-slinky-drop.mp4", poster: "/assets/own-photos/video-bank/own-slinky-drop-poster.webp",
+      width: 720, height: 1280,
+      title: "A Slinky let go from a balcony",
+      caption: "A Slinky hangs from a balcony and is let go. At first the bottom stays almost where it is while the top part collapses towards it. The forces on the bottom are balanced: its weight acts down and the pull of the stretched coils above it acts up.",
+      description: "A tall metal spring hangs down a brick wall from a balcony where a man stands. When he lets go, the top of the spring collapses downwards, and the bottom end stays almost where it was for the first few seconds."
+    },
+    "own-car-slowing-with-speed-shown": {
+      own: true, file: "/assets/own-photos/video-bank/own-car-slowing-with-speed-shown.mp4", poster: "/assets/own-photos/video-bank/own-car-slowing-with-speed-shown-poster.webp",
+      width: 960, height: 540,
+      title: "A car slowing down",
+      caption: "The view from a car. The speed in the corner falls from about 50 mph to 30 mph (about 22 m/s to 13 m/s), so the car is decelerating.",
+      description: "A car drives along a country road between trees and hedges. The speed shown in the corner stays near 50 miles per hour, then falls to 44, 33 and 30 miles per hour. A white car passes in the other direction."
+    },
+    "own-snowy-road-at-dusk": {
+      own: true, file: "/assets/own-photos/video-bank/own-snowy-road-at-dusk.mp4", poster: "/assets/own-photos/video-bank/own-snowy-road-at-dusk-poster.webp",
+      width: 720, height: 1280,
+      title: "Snow falling on a road at dusk",
+      caption: "Snow falls at dusk on a road that bends away. Snow has settled on the pavement and on a parked car, while the road surface is dark and wet.",
+      description: "A residential road curves away at dusk. Snow is falling. It has settled on the pavement, the grass and the roof of a parked car, and the road surface is dark and wet."
+    },
+    "own-paper-recycling-bin": {
+      own: true, file: "/assets/own-photos/video-bank/own-paper-recycling-bin.mp4", poster: "/assets/own-photos/video-bank/own-paper-recycling-bin-poster.webp",
+      width: 720, height: 1280,
+      title: "A paper recycling bin",
+      caption: "A grey bin with a blue lid and a label that says recycle paper here. Sheets of paper have been put into it.",
+      description: "A grey bin with a blue lid stands beside a desk. A label on the front says recycle paper here, and sheets of paper stick out of the slot in the lid."
+    },
+    "own-zip-wire-ride": {
+      own: true, file: "/assets/own-photos/video-bank/own-zip-wire-ride.mp4", poster: "/assets/own-photos/video-bank/own-zip-wire-ride-poster.webp",
+      width: 720, height: 1280,
+      title: "A person riding a zip wire",
+      caption: "A person sets off from a high platform on a zip wire. They speed up as they lose height, then slow down near the end of the wire.",
+      description: "In a forest, a person in a harness leaves a tree platform and slides down a steel cable. They move faster as they go down and are close to the ground, slowing, as they reach the end of the cable."
+    },
+    "own-rope-lift-and-swing-by-net": {
+      own: true, file: "/assets/own-photos/video-bank/own-rope-lift-and-swing-by-net.mp4", poster: "/assets/own-photos/video-bank/own-rope-lift-and-swing-by-net-poster.webp",
+      width: 720, height: 1280,
+      title: "A person swinging on a rope into a net",
+      caption: "A person swings on a rope into a net. They slow down as they swing upwards, because energy is transferred from their kinetic store to their gravitational potential store. The net also helps to stop them.",
+      description: "In a forest, a person holds on to a long rope and swings away from the camera, upwards into a large rope net with a yellow flag. The net bulges as they reach it. They swing back down towards the camera and then forwards and upwards again, a little less high each time."
+    },
+    "own-fireworks-display": {
+      own: true, sound: true, file: "/assets/own-photos/video-bank/own-fireworks-display.mp4", poster: "/assets/own-photos/video-bank/own-fireworks-display-poster.webp",
+      width: 720, height: 1280,
+      title: "Fireworks going off close by",
+      caption: "Fireworks give out light and sound. The video starts silent; press the speaker button to hear the bangs.",
+      description: "Fireworks burst in the dark above a garden table, with bright sparks, red and white flashes and smoke. The bangs can be heard if the sound is turned on."
+    },
+    "own-uv-torch-fluorescence-in-tub": {
+      own: true, file: "/assets/own-photos/video-bank/own-uv-torch-fluorescence-in-tub.mp4", poster: "/assets/own-photos/video-bank/own-uv-torch-fluorescence-in-tub-poster.webp",
+      width: 720, height: 1280,
+      title: "A small animal glowing under an ultraviolet torch",
+      caption: "A UV torch is shone into a clear tub. A small animal that looks like a scorpion glows blue-green, although the torch light itself is invisible. Some materials absorb ultraviolet and give out visible light. This is fluorescence.",
+      description: "A child's hand holds a black torch above a clear plastic tub held by an adult. The tub is lit purple. A small pale animal and some objects in it glow blue-green while the torch is shone on them."
+    },
+    "own-crowd-shadows-stage-lights": {
+      own: true, file: "/assets/own-photos/video-bank/own-crowd-shadows-stage-lights.mp4", poster: "/assets/own-photos/video-bank/own-crowd-shadows-stage-lights-poster.webp",
+      width: 960, height: 540,
+      title: "Shadows of a crowd from several lights",
+      caption: "Many people stand in front of bright lights. Each person blocks the light, so each makes a dark shadow behind them. Light travels in straight lines, so the shadows are the same shape as the people.",
+      description: "A dim, misty hall seen from above and behind. A large crowd stands on a floor lit by bright lamps. Long dark shadows of the people stretch across the floor in several directions, overlapping each other."
+    },
+    "own-fish-tank-surface-reflection": {
+      own: true, file: "/assets/own-photos/video-bank/own-fish-tank-surface-reflection.mp4", poster: "/assets/own-photos/video-bank/own-fish-tank-surface-reflection-poster.webp",
+      width: 720, height: 1280,
+      title: "The underside of the water surface in a fish tank",
+      caption: "Seen from the side through the glass, the underside of the water surface in a fish tank acts like a mirror and shows an upside-down reflection of the room. Light travelling in water reflects back from the surface at a shallow angle. This is total internal reflection.",
+      description: "A tall fish tank with green plants, a mossy rock and small orange fish. Near the top of the picture, the underside of the water shows a reflection of the laboratory above it, upside down."
+    },
+    "diffusion-gas": {
+      width: 800, height: 450,
+      title: "Diffusion of a gas",
+      caption: "Gas particles move randomly. Overall, more move from the higher concentration to the lower concentration, until the gas is evenly spread.",
+      description: "A box of gas particles. At the start, most particles are on the left, where the concentration is higher. The particles move randomly, and more of them move to the right than to the left. A label shows the net movement from left to right. At the end the particles are evenly spread and the label says equilibrium reached."
+    },
+    "diffusion-solute": {
+      width: 800, height: 450,
+      title: "Diffusion of a dissolved substance",
+      caption: "Dissolved particles move randomly among the water molecules. Overall, more move from the higher concentration to the lower concentration, until they are evenly spread.",
+      description: "A tank of water molecules with dissolved particles. At the start, most dissolved particles are on the left, where the concentration is higher. They move randomly, and more move to the right than to the left. At the end the dissolved particles are evenly spread and the label says equilibrium reached."
+    },
+    "diffusion-oxygen-cell": {
+      width: 800, height: 450,
+      title: "Oxygen diffusing out of a plant cell",
+      caption: "In the light, chloroplasts release oxygen faster than mitochondria use it. Oxygen diffuses out of the cell, from a higher to a lower concentration.",
+      description: "A labelled plant cell with a cell wall, cell membrane, chloroplasts and mitochondria. Oxygen particles are made by the chloroplasts, so the concentration inside the cell is higher than outside. Oxygen particles move out through the cell membrane and the cell wall. Arrows show the net movement out of the cell."
+    },
+    "gas-exchange-alveolus": {
+      width: 720, height: 648,
+      title: "Gas exchange in an alveolus",
+      caption: "Breathing keeps oxygen high and carbon dioxide low in the alveolus. So oxygen diffuses into the blood and carbon dioxide diffuses out. Nitrogen is not shown.",
+      description: "An alveolus at the end of a bronchiole, touching a capillary. Air containing oxygen flows in and air containing carbon dioxide flows out as the person breathes. Oxygen moves from the alveolus into the blood and is taken up by red blood cells. Carbon dioxide moves from the blood into the alveolus."
+    },
+    "osmosis-utube": {
+      width: 800, height: 450,
+      title: "Osmosis across a partially permeable membrane",
+      caption: "Water moves both ways through the partially permeable membrane, but more moves from the higher to the lower water concentration. Solute particles cannot pass through.",
+      description: "A U-tube with a partially permeable membrane across the bottom. A dilute solution is on the left and a more concentrated solution is on the right. Water molecules cross the membrane in both directions, with more moving from left to right. The liquid level falls on the left and rises on the right until equilibrium is reached."
+    },
+    "osmosis-red-blood-cells": {
+      width: 800, height: 450,
+      title: "Red blood cells in three solutions",
+      caption: "Water moves across the cell membrane by osmosis. A red blood cell shrinks in a lower water concentration and bursts in a higher one, because animal cells have no cell wall.",
+      description: "Three beakers each contain a red blood cell. In the left beaker the water concentration outside is lower, so water leaves and the cell shrinks and becomes spiky. In the middle beaker the concentrations are equal and nothing changes. In the right beaker the water concentration outside is higher, so water enters and the cell swells and bursts."
+    },
+    "osmosis-plant-cells": {
+      width: 800, height: 450,
+      title: "Plant cells in three solutions",
+      caption: "In a lower water concentration, a plant cell loses water and the membrane pulls away from the cell wall. In a higher one, it gains water and becomes firm. The cell wall stops it bursting.",
+      description: "Three beakers each contain a plant cell with a cell wall. In the left beaker the water concentration outside is lower, so water leaves, the cell goes soft and the membrane pulls away from the wall. In the middle beaker the concentrations are equal and nothing changes. In the right beaker the water concentration outside is higher, so water enters and the cell becomes firm. The cell wall stops it bursting."
+    },
+    "current-metal-wire": {
+      width: 800, height: 450,
+      title: "Electrons in a metal wire",
+      caption: "A metal has delocalised electrons that move randomly between positive ions. With a potential difference, more electrons move towards the positive end. This flow of charge is an electric current.",
+      description: "A close-up of a metal wire showing positive metal ions in a regular pattern with delocalised electrons moving randomly between them. First there is no potential difference, so there is no net flow. Then a potential difference is applied, and more electrons move towards the positive end, which is a net flow of charge. Then the potential difference is reversed and the net flow reverses."
+    },
+    "ionic-solid": {
+      width: 800, height: 450,
+      title: "Solid salt between two electrodes",
+      caption: "The ions in a solid are held in a regular lattice. They vibrate about fixed positions and cannot move through the solid, so there is no flow of charge.",
+      description: "A solid ionic compound between a negative electrode on the left and a positive electrode on the right. Positive and negative ions alternate in a regular lattice. Every ion vibrates a little about its own position and none moves across the crystal. A label says there is no current."
+    },
+    "ionic-molten": {
+      width: 800, height: 450,
+      title: "Molten salt between two electrodes",
+      caption: "In the liquid the ions are free to move. Positive ions move towards the negative electrode and negative ions towards the positive electrode. The moving ions carry the charge.",
+      description: "A molten ionic compound between a negative electrode on the left and a positive electrode on the right. Positive and negative ions are spread through the liquid and jostle as they move. Overall, the positive ions move left towards the negative electrode and the negative ions move right towards the positive electrode. A label says this net flow of ions is a current."
+    },
+    "ice-melting": {
+      width: 800, height: 450,
+      title: "Ice melting",
+      caption: "In ice, molecules vibrate in fixed positions and attractions hold each one to its neighbours. On melting, some attractions are overcome and molecules move past one another. The bonds inside each molecule stay.",
+      description: "Ten water molecules, each an oxygen atom joined by two bonds to two hydrogen atoms. In ice they sit in a regular pattern of hexagons, joined to their neighbours by dashed lines that show attractions between molecules, and they vibrate in place. Energy is transferred in, the molecules vibrate more, and then the pattern breaks up. In the liquid the molecules move past one another and only a few dashed lines remain. Each molecule is still H2O. Cooling reverses the change and the molecules settle back into the pattern."
+    },
+    "circuit-single": {
+      width: 800, height: 450,
+      title: "A simple circuit with a switch",
+      caption: "When the switch is closed, charge flows round the whole circuit at once. Energy from the cell's store is transferred to the lamp. When it is open, no current flows.",
+      description: "A circuit with a cell, a lamp and a switch, and a small circuit diagram of the same circuit. With the switch closed, charges move round the whole loop at the same time and the lamp lights. The bar showing the cell's energy store goes down. With the switch open, the charges stop, the lamp is off and the bar stays the same."
+    },
+    "circuit-series": {
+      width: 800, height: 500,
+      title: "One lamp compared with two lamps in series",
+      caption: "Two lamps in series make the current smaller than with one lamp. The same current flows through both, so they are dimmer and the cell's energy store empties more slowly.",
+      description: "Two circuits side by side with identical cells. The left circuit has one lamp. The right circuit has two lamps in series. With the switches closed, the charges in the right circuit move more slowly and both lamps are dimmer. The cell's energy store bar goes down more slowly on the right. With the switches open, no current flows in either circuit."
+    },
+    "circuit-parallel": {
+      width: 800, height: 612,
+      title: "One lamp compared with two lamps in parallel",
+      caption: "Each lamp in parallel has its own branch and is as bright as a single lamp. The cell supplies a larger current, so its energy store empties faster.",
+      description: "Two circuits side by side with identical cells. The left circuit has one lamp. The right circuit has two lamps in parallel, each on its own branch. With the switches closed, both lamps on the right are as bright as the single lamp, and the main wire carries a larger current. The cell's energy store bar goes down faster on the right. With the switches open, no current flows in either circuit."
+    },
+    "enzyme-binding": {
+      width: 960, height: 540,
+      title: "How a substrate binds to an enzyme",
+      caption: "Lock and key: the active site already has the shape of the substrate. Induced fit: the active site changes shape slightly as the substrate binds. In both models the substrate becomes products, the products leave, and the enzyme can act again.",
+      description: "Two blue enzyme molecules side by side. The left one is labelled Lock and key and the right one Induced fit. An orange substrate molecule approaches the active site of each. In the lock and key enzyme the active site has the same shape as the substrate. In the induced fit enzyme the active site is a different, rounder shape that changes as the substrate binds. The substrate sits in the active site and is converted into two green product molecules. The products move away from each enzyme, and each active site is empty and ready for another substrate."
+    },
+    // GCSE and Year 9 to 11 catch-up: lock and key only (induced fit is A-level).
+    "enzyme-lock-and-key": {
+      width: 464, height: 540,
+      title: "How a substrate fits an enzyme",
+      caption: "Lock and key: the active site already has the shape of the substrate. The substrate fits into the active site and becomes products. The products leave, and the enzyme can act again.",
+      description: "A blue enzyme molecule labelled Lock and key. An orange substrate molecule approaches the active site. The active site has the same shape as the substrate. The substrate sits in the active site and is converted into two green product molecules. The products move away from the enzyme, and the active site is empty and ready for another substrate."
+    },
+    "greenhouse-steps": {
+      width: 800, height: 500,
+      title: "The greenhouse effect in steps",
+      caption: "Sunlight warms the surface. The surface gives off infrared radiation. Greenhouse gases absorb some of it and re-emit it in all directions, so the atmosphere and the surface warm up.",
+      description: "The Sun above an atmosphere containing greenhouse gas molecules and other gas molecules, above the Earth's surface. Step by step: sunlight passes through the atmosphere, the surface absorbs it and warms, the warm surface gives off infrared radiation, greenhouse gas molecules absorb some of the infrared, and they re-emit it in all directions. Some returns to the surface. The atmosphere and the surface warm up."
+    },
+    "greenhouse-compare": {
+      width: 800, height: 500,
+      title: "Earth with and without greenhouse gases",
+      caption: "With greenhouse gases, more of the infrared from the surface is absorbed and re-emitted. So the temperature rises further than without them.",
+      description: "Two side-by-side models share one Sun. The left has greenhouse gases in the air. The right has only other gases. Sunlight reaches the surface in both and the surface gives off infrared. On the left, greenhouse gases absorb and re-emit much of the infrared, so the thermometer keeps rising. On the right, most infrared escapes, so the thermometer rises a little and then stops."
+    },
+    "membrane-simple-diffusion": {
+      width: 800, height: 480,
+      title: "Simple diffusion through a phospholipid bilayer",
+      caption: "Oxygen is small and non-polar, and fatty acids are lipid-soluble, so both pass between the phospholipids from the higher to the lower concentration. Sodium ions and glucose cannot pass through the hydrophobic tails.",
+      description: "A phospholipid bilayer separates the extracellular side on the left, where the concentration is higher, from the intracellular side on the right, where it is lower. Oxygen molecules and fatty acids move randomly and pass between the phospholipids, with more crossing from left to right than from right to left. Sodium ions and glucose molecules move randomly but turn away from the membrane and never cross. A label shows the net movement of oxygen and fatty acid. At the end they are evenly spread on both sides and the label says equilibrium reached. The sodium ions and glucose are still all on the left."
+    },
+    "membrane-channel-protein": {
+      width: 800, height: 470,
+      title: "Sodium ions through channel proteins",
+      caption: "Each Na\u207a channel protein has a water-filled pore. Only sodium ions fit through it, one at a time, from the higher to the lower concentration. Glucose cannot enter. No ATP is needed.",
+      description: "A phospholipid bilayer contains two sodium ion channel proteins, each with a narrow water-filled pore. The extracellular side on the left has a higher concentration of sodium ions than the intracellular side on the right. Sodium ions move randomly. When one reaches a free channel it passes through the pore, and only one ion is in a pore at a time. More ions cross from left to right than from right to left. Glucose molecules never enter a channel. A label shows the net movement of sodium ions. At the end the sodium ions are evenly spread and the label says equilibrium reached. The glucose is still all on the left."
+    },
+    "osmosis-utube-ks5": {
+      width: 800, height: 450,
+      title: "Osmosis across a partially permeable membrane",
+      caption: "Water molecules move both ways through the partially permeable membrane, but more move from the higher water potential to the lower water potential. Solute particles are too big to pass through.",
+      description: "A U-tube with a partially permeable membrane across the bottom. A dilute solution with a higher water potential is on the left and a more concentrated solution with a lower water potential is on the right. Water molecules cross the membrane in both directions, with more moving from left to right. The liquid level falls on the left and rises on the right until equilibrium is reached."
+    },
+    "osmosis-red-blood-cells-ks5": {
+      width: 800, height: 450,
+      title: "Red blood cells in three solutions",
+      caption: "Water moves across the cell membrane by osmosis. With a lower water potential outside, a red blood cell shrinks and becomes crenated. With a higher water potential outside, it lyses, because animal cells have no cell wall.",
+      description: "Three beakers each contain a red blood cell. In the left beaker the water potential outside is lower, so water leaves by osmosis and the cell shrinks and becomes crenated. In the middle beaker the water potentials are equal and nothing changes. In the right beaker the water potential outside is higher, so water enters, the cell swells and it lyses."
+    },
+    "osmosis-plant-cells-ks5": {
+      width: 800, height: 450,
+      title: "Plant cells in three solutions",
+      caption: "With a lower water potential outside, a plant cell loses water, becomes flaccid and then plasmolysed as the membrane pulls away from the cell wall. With a higher water potential outside it gains water and becomes turgid. The cell wall stops it bursting.",
+      description: "Three beakers each contain a plant cell with a cell wall. In the left beaker the water potential outside is lower, so water leaves, the cell becomes flaccid and then plasmolysed as the membrane pulls away from the wall. In the middle beaker the water potentials are equal and nothing changes. In the right beaker the water potential outside is higher, so water enters and the cell becomes turgid. The cell wall stops it bursting."
+    }
+  };
+
+  let counter = 0;
+
+  const make = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  };
+
+  customElements.define("lesson-animation", class extends HTMLElement {
+    connectedCallback() {
+      if (this.firstElementChild) return;
+      const name = this.getAttribute("resource");
+      const info = animations[name];
+      if (info && info.own && info.height > info.width) this.setAttribute("data-portrait", "");
+      if (!info) return;
+      const id = "lesson-animation-" + (++counter);
+      const file = info.file || base + name + ".mp4";
+
+      const figure = make("figure", "lesson-animation");
+
+      // The whole picture is one button: tap or click to play, again to pause.
+      // Nothing else is needed, and pinch zoom on a phone is not intercepted.
+      const picture = make("button", "lesson-animation-picture");
+      picture.type = "button";
+      picture.setAttribute("aria-describedby", id + "-description");
+      picture.style.aspectRatio = info.width + " / " + info.height;
+
+      // The video is decoration. The button's name and description carry the text.
+      const video = make("video");
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = "none";
+      video.width = info.width;
+      video.height = info.height;
+      video.poster = info.poster || base + name + "-poster.png";
+      video.setAttribute("aria-hidden", "true");
+      video.disablePictureInPicture = true;
+      video.disableRemotePlayback = true;
+
+      // A play mark on the still image, so it is clear that it can be started.
+      const badge = make("span", "lesson-animation-badge");
+      badge.setAttribute("aria-hidden", "true");
+      picture.append(video, badge);
+
+      const description = make("span", "", info.description);
+      description.id = id + "-description";
+      description.hidden = true;
+      const caption = make("figcaption", "", info.caption);
+      if (info.own) {
+        const credit = make("small", "own-work-credit-line");
+        const link = make("a", "own-work-credit", "Author\u2019s own video");
+        link.href = "/terms/";
+        credit.append(" ", link);
+        caption.append(credit);
+      }
+      // A clip with info.sound has an audio track. It starts muted. A speaker button sits on the
+      // corner of the picture, as on an ordinary video player, and switches the sound on or off.
+      if (info.sound) {
+        const stage = make("div", "lesson-animation-stage");
+        const sound = make("button", "lesson-animation-sound");
+        sound.type = "button";
+        const speaker = (on) => '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/>' +
+          (on ? '<path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+              : '<path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') + '</svg>';
+        const showSound = () => {
+          sound.innerHTML = speaker(!video.muted);
+          sound.setAttribute("aria-label", video.muted ? "Sound on" : "Sound off");
+          sound.setAttribute("aria-pressed", String(!video.muted));
+        };
+        sound.addEventListener("click", () => {
+          video.muted = !video.muted;
+          showSound();
+        });
+        showSound();
+        stage.append(picture, sound);
+        figure.append(stage, description, caption);
+      } else {
+        figure.append(picture, description, caption);
+      }
+      this.append(figure);
+
+      let failed = false;
+
+      const show = () => {
+        const playing = !video.paused;
+        picture.setAttribute("aria-label", (playing ? "Pause animation: " : "Play animation: ") + info.title);
+        figure.classList.toggle("is-playing", playing);
+      };
+      // The file is fetched only when the learner first asks to see it move.
+      const start = () => {
+        if (failed) return;
+        if (!video.getAttribute("src")) {
+          video.preload = "metadata";
+          video.src = file;
+        }
+        const promise = video.play();
+        if (promise) promise.catch(show);
+      };
+
+      picture.addEventListener("click", () => {
+        if (video.paused) start();
+        else video.pause();
+        show();
+      });
+      video.addEventListener("play", show);
+      video.addEventListener("pause", show);
+      video.addEventListener("error", () => {
+        failed = true;
+        figure.classList.add("is-still");
+        picture.disabled = true;
+        picture.setAttribute("aria-label", info.title + " (animation unavailable)");
+      });
+      show();
+    }
+
+    disconnectedCallback() {
+      this.querySelector("video")?.pause();
+    }
+  });
+})();

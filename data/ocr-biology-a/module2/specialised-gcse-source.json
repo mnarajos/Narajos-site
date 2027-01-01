@@ -1,0 +1,98 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "sourceCommit": "3f2605e93bd8a1d90a0d78512025325b229fb958",
+  "files": {
+    "public/gcse/index.html": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/gcse/index.html",
+      "sha256": "dc86807bc8f3aab0930d8f0b69d0b7d2ba99431d71fd0496285cc5ba2d4cee64"
+    },
+    "public/gcse/photo-questions.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/gcse/photo-questions.js",
+      "sha256": "651f9579b64ca4bc9d8fb2489839ed80c33fcef23a8fe0a3b4090b46fd428294"
+    },
+    "public/gcse/lesson-extras.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/gcse/lesson-extras.js",
+      "sha256": "e32f350962cb64924e9ec329aca4f2ebb3042ba2ca2f684bec8a17e308756aaf"
+    },
+    "public/gcse/lesson-videos.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/gcse/lesson-videos.js",
+      "sha256": "2fe7963cbc33bfada26644587a2cdbc81e25b50e26df9a2bc860349702c5a8cc"
+    },
+    "public/gcse/learning-directory.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/gcse/learning-directory.js",
+      "sha256": "b4f0ec75b17e8c9c4450e445504cf93cf4094c60713eeb096697ccf82f55dc13"
+    },
+    "public/gcse/skill-steps.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/gcse/skill-steps.js",
+      "sha256": "57628fda690560c7feebf0b24c489a5d896e2b5cf4f0ed942dd370fe9c69b6f5"
+    },
+    "public/science-catch-up/lesson/index.html": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/science-catch-up/lesson/index.html",
+      "sha256": "0a82e1fb6df7db5f2deb9e8c1ee74725095225c2a6bf02f47602b66c4d33f684"
+    },
+    "public/assets/gcse-learn-text-b1.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-text-b1.js",
+      "sha256": "10a7a1321711221ed9005461df7e390d0d3d114824cdc4a95e2efad474c872b3"
+    },
+    "public/assets/gcse-learn-questions-b1.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-questions-b1.js",
+      "sha256": "c034d969e0d55df89118c3e1e008d1254fad7ffb966cb3bcb3f42444c78531f3"
+    },
+    "public/assets/gcse-learn-photos.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-photos.js",
+      "sha256": "cfa36ad68143683c05aba67d8cd72623a93728fdaca7320d5b6b5d5c7462c07a"
+    },
+    "public/assets/gcse-learn-figures.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-figures.js",
+      "sha256": "e972746df2700fd3e01f9b67d0eb7ace98b3183d5d125e108a3f7b1cda4790ef"
+    },
+    "public/assets/catchup-models.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/catchup-models.js",
+      "sha256": "e8244923cc6f4c358fb054c4ebdbd0492f41e4187271f5e654a1873d6c45006a"
+    },
+    "public/assets/leaf-section.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/leaf-section.js",
+      "sha256": "82e9420d71acc39f4b6837d64e413e7cace4a5ca1230ea601cd1ecb3e44dbb8c"
+    },
+    "public/assets/gcse-learn-chemistry-drawings.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-chemistry-drawings.js",
+      "sha256": "14dcf222d44c3975fca4a69069ab01997a23f5d2b80f410950fece52804850f0"
+    },
+    "public/assets/gcse-learn-physics-drawings.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-physics-drawings.js",
+      "sha256": "b66f9981a0f4c65d29daa7c3c7119e6fef653e368305ca4a812fc4a9933b369f"
+    },
+    "public/assets/gcse-learn-physics-triple-drawings.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-physics-triple-drawings.js",
+      "sha256": "ff3705147e51c5e2342dfdaabbd5d15769550fbe8df1481064f5869f53b82a24"
+    },
+    "public/assets/gcse-learn-biology-drawings.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-biology-drawings.js",
+      "sha256": "8091a5791266ea4291620a84064d2779bf48fa803b4b931736ac58c255f4997b"
+    },
+    "public/assets/gcse-learn-videos.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/gcse-learn-videos.js",
+      "sha256": "bfc9855880c703292f029e82f40cd6bf57a013579c44666f1ef849e97b39281e"
+    },
+    "public/assets/vocabulary-school-data.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/vocabulary-school-data.js",
+      "sha256": "ef2c4d334713b536c89b13be7a01c0a3a1229a5ecda1ddee812c6842d31db593"
+    },
+    "public/assets/vocabulary-courses.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/vocabulary-courses.js",
+      "sha256": "0eea6e9e595722db86ca32b088c0be35bf05351aab6fd0f11e0f8e9ef0871991"
+    },
+    "public/assets/catchup-photos/nerve-cell-lucifer-yellow.webp": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/catchup-photos/nerve-cell-lucifer-yellow.webp",
+      "sha256": "31a49fbed5007efe205cf7fc0981ff9a2795570c2a29fc07b676fe18512b2ec3"
+    },
+    "public/assets/catchup-photos/root-hairs-on-seedling.webp": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/catchup-photos/root-hairs-on-seedling.webp",
+      "sha256": "c1b253d7c407fc331d97a71cc283efdf94d03c92c9d6730c4978eec997969b92"
+    },
+    "public/assets/own-photos/xylem-cells-thick-red-walls.webp": {
+      "copy": "data/ocr-biology-a/module2/source-code/specialised-gcse/assets/own-photos/xylem-cells-thick-red-walls.webp",
+      "sha256": "791a7da2aab74aae7c1115243fb84b791de88ed82b92f118f880f916091a157d"
+    }
+  }
+}

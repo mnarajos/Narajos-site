@@ -9,7 +9,7 @@ function C(stem,options,explain){return {type:"single",stem:stem,options:options
 function W(stem,markPoints,explain){return {type:"written",stem:stem,markPoints:markPoints,model:markPoints.join(" "),explain:explain};}
 function N(stem,correct,answerUnit,explain){return {type:"number",stem:stem,correct:correct,answerUnit:answerUnit,tolerance:1e-6,model:correct+" "+answerUnit,explain:explain};}
 function O(stem,items,explain){return {type:"order",stem:stem,items:items,model:items.join(" → "),explain:explain};}
-function T(anchor,statement,cue,foundation,diagnostic,challenge){
+function T(anchor,statement,cue,foundation,diagnostic,challenge,relatedQuestions){
  var a=byId[anchor];if(!a||!a.family)throw new Error("Progression needs a rotating core family: "+anchor);
  var id="p-"+anchor,stages=["foundation","diagnostic","challenge"],levels=["warmup","core","stretch"],newIds=[];
  [foundation,diagnostic,challenge].forEach(function(q,i){
@@ -20,7 +20,7 @@ function T(anchor,statement,cue,foundation,diagnostic,challenge){
   db.questions.push(q);byId[q.id]=q;newIds.push(q.id);
  });
  var core=db.questions.filter(function(q){return q.family===anchor;}).map(function(q){return q.id;});
- points.push({id:id,unit:a.unit,area:a.area,section:a.section,statement:statement,anchor:anchor,foundation:newIds[0],diagnostic:newIds[1],core:core,challenge:newIds[2]});
+ points.push({id:id,unit:a.unit,area:a.area,section:a.section,statement:statement,anchor:anchor,relatedQuestions:relatedQuestions,foundation:newIds[0],diagnostic:newIds[1],core:core,challenge:newIds[2]});
 }
 T("cell-stem-benefits","Relate adult stem cells to replacement of specialised cells","Which feature of the starting cells would determine what specialised cells they can produce?",
  C("What can a stem cell do that most specialised human cells cannot?",["Divide to make cells that can specialise","Carry out all the jobs of an organ at once","Use genes that other body cells do not have","Make antibodies against any pathogen"],"Stem cells can self-renew and differentiate; a specialised cell has a more restricted role."),
@@ -88,7 +88,9 @@ T("phys-tissue-order","Explain an organ system as organs contributing to a share
 T("phys-homeostasis-cross","Explain cooperation of respiratory and circulatory systems during exercise","What must happen before oxygen enters the blood, and what must happen after it enters?",
  C("Where does oxygen enter the blood from inhaled air?",["Across alveolar surfaces in the lungs","Inside the left ventricle","Across the skin of a contracting muscle","Inside red-cell nuclei"],"Alveoli provide the gas-exchange surface. Blood then transports oxygen to tissues."),
  C("Why would faster breathing alone be insufficient if blood stopped circulating?",["Oxygen entering lung blood would not be transported effectively to tissues","Breathing directly delivers air into every muscle cell, so circulation adds nothing","Oxygen cannot cross alveolar walls during exercise, so breathing would not help","Circulation is needed only for digestion, so stopping it would not affect muscles"],"Ventilation and gas exchange must be coupled to circulation to supply distant tissues."),
- W("During exercise, both breathing rate and heart rate rise. Explain how these changes work together to support active muscles.",["Increased ventilation helps replenish alveolar oxygen and remove carbon dioxide.","Increased cardiac output transports more oxygen to the muscles.","Blood also carries carbon dioxide away, supporting increased aerobic respiration."],"A complete explanation connects the two systems to exchange, transport, and cellular demand."));
+ W("During exercise, both breathing rate and heart rate rise. Explain how these changes work together to support active muscles.",["Increased ventilation helps replenish alveolar oxygen and remove carbon dioxide.","Increased cardiac output transports more oxygen to the muscles.","Blood also carries carbon dioxide away, supporting increased aerobic respiration."],"A complete explanation connects the two systems to exchange, transport, and cellular demand."),
+ ["rx-hs-pulmonary","lp-f170-alveoli-features","lp-f170-alveolus-difference","lp-f170-thin-alveolus",
+  "lp-f170-exercise-flow","rx-ex-stroke","rx-ex-calc","phys-ventilation","phys-ventilation-v2","phys-ventilation-v3"]);
 T("phys-peakflow-technique","Explain valid technique and recording of peak expiratory flow","Which part of the breathing manoeuvre or procedure is being compared?",
  C("What does a peak-flow meter measure?",["The greatest rate of airflow during a forceful expiration","The total volume of oxygen dissolved in blood plasma","The volume of blood pumped by the left ventricle per beat","The number of alveoli that are open in the lungs"],"Flow is a rate of air movement, not oxygen concentration or lung anatomy."),
  C("Why should a learner not deliberately blow gently for one of three peak-flow attempts?",["It would not measure their best valid expiratory effort","A gentle blow always gives a higher valid result","Gentle breathing always shows how healthy the airways are","The lowest effort must always be recorded"],"A valid procedure requires a forceful effort. Record the highest technically acceptable reading, not a deliberately poor effort."),
@@ -363,14 +365,17 @@ var tissueRoutes={
  "2.1.2":{scope:"p-phys-heart-septum",title:"The cardiac septum"},
  "2.1.3":{scope:"p-phys-bone-dexa",title:"DEXA and osteoporosis"},
  "2.1.4":{scope:"p-phys-transplant",title:"Donor organ rejection"},
- "2.2.1":{scope:"focus-system-hierarchy",title:"Cells, tissues, organs and systems"},
+ "2.2.1":{sectionRevise:true,scope:"focus-system-hierarchy",title:"Cells, tissues, organs and systems"},
  "2.2.2":{scope:"p-phys-homeostasis-cross",title:"Oxygen delivery to working muscle"},
- "2.2.3":{scope:"focus-ventilation",title:"Calculating pulmonary ventilation"},
+ "2.2.3":{sectionRevise:true,scope:"focus-ventilation",title:"Calculating pulmonary ventilation",
+  reviseQuestions:["lp-f170-breathing-trace-ventilation","phys-ventilation","phys-peakflow-technique","phys-peakflow-record","xp-f170-ventilation-units",
+   "lp-f170-tidal-volume","lp-f170-spirometer-low","rx-pf-meaning","rx-pf-asthma","rx-pf-best",
+   "rx-pf-ventilation","p-phys-peakflow-technique-diagnostic"]},
  "3.1.1":{scope:"p-endo-insulin-loop",title:"Insulin and blood glucose"},
- "3.1.2":{scope:"focus-glucose-tolerance",title:"Interpreting glucose-tolerance data"},
+ "3.1.2":{sectionRevise:true,scope:"focus-glucose-tolerance",title:"Interpreting glucose-tolerance data"},
  "3.2.1":{scope:"p-endo-reflex-arc",title:"Sensory and motor reflex pathways"},
  "3.2.2":{scope:"p-endo-brain",title:"Brain regions and their functions"},
- "3.3.1":{scope:"cell-testis-photo-evidence",title:"Recognising testicular tissue"},
+ "3.3.1":{sectionRevise:true,scope:"cell-testis-photo-evidence",title:"Recognising testicular tissue"},
  "3.3.2":{scope:"p-endo-repro-hormones",title:"Reproductive hormones and ovulation"},
  "3.3.3":{scope:"p-endo-menopause",title:"Ovarian ageing and menopause"}
 };
