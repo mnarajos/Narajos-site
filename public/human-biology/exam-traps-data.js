@@ -55,26 +55,26 @@ window.HumanExamTraps = {
    "from": "OCR mark schemes and examiners’ reports, January and June 2026, Unit F170."
   },
   {
-   "exam": "Describe the role of the nucleolus in the production of proteins.",
+   "exam": "A cell needs more ribosomes in its cytoplasm. Explain how its nucleolus helps supply them.",
    "marks": 2,
    "pupil": "The nucleolus makes proteins for the cell.",
    "ask": "Which answer is correct?",
    "opts": [
-    "The nucleolus makes proteins, and the ribosomes transport them",
-    "The nucleolus stores the DNA that codes for proteins",
-    "The nucleolus makes ribosomes, and the ribosomes make proteins",
-    "The nucleolus packages proteins into vesicles for secretion"
+    "The nucleolus makes proteins and sends them into the cytoplasm",
+    "The nucleolus packages finished proteins into small vesicles",
+    "The nucleolus assembles ribosomal subunits that leave through nuclear pores",
+    "The nucleolus joins the subunits and exports whole working ribosomes"
    ],
    "a": 2,
    "fb": [
-    "The nucleolus does not make proteins itself.",
-    "The DNA is in the nucleus as a whole. The nucleolus has a more specific job.",
+    "Proteins are made on ribosomes. The question asks how the cell supplies more ribosomes.",
+    "The Golgi apparatus packages proteins into vesicles. A vesicle does not supply a new ribosome.",
     null,
-    "This is the job of the Golgi apparatus."
+    "The two subunits pass through nuclear pores separately. They join on messenger RNA when a protein is made."
    ],
-   "hint": "Which organelle is the site of protein synthesis? Where is that organelle made?",
-   "why": "Link two organelles. The nucleolus makes ribosomes. The ribosomes leave the nucleus and make proteins.",
-   "write": "The nucleolus makes ribosomes. Ribosomes are the site of protein synthesis.",
+   "hint": "What passes through nuclear pores on its way to the cytoplasm?",
+   "why": "The nucleolus assembles the subunits. In the cytoplasm, the subunits can join on messenger RNA to make a protein.",
+   "write": "Ribosomal subunits are assembled in the nucleolus. They pass through nuclear pores into the cytoplasm.",
    "from": "OCR examiners’ report, January 2026, Unit F170."
   }
  ],
@@ -398,7 +398,7 @@ window.HumanExamTraps = {
  ],
  "f170/4.1.5": [
   {
-   "exam": "A virus is not a cell. Give one feature of all living cells that a virus does not have.",
+   "exam": "State one structure found in a bacterial cell but absent from a virus particle.",
    "marks": 1,
    "pupil": "A virus does not have a nucleus.",
    "ask": "Which answer gains the mark?",
@@ -410,14 +410,14 @@ window.HumanExamTraps = {
    ],
    "a": 1,
    "fb": [
-    "Bacteria are living cells with no nucleus, so a nucleus is not a feature of all living cells.",
+    "A bacterium also lacks a nucleus.",
     null,
     "A virus does have genetic material: DNA or RNA.",
-    "Bacteria are living cells with no mitochondria, so this is not a feature of all living cells."
+    "A bacterium also lacks mitochondria."
    ],
-   "hint": "The feature must be found in bacterial cells as well as in human cells.",
-   "why": "‘All living cells’ includes bacteria. Bacteria have ribosomes, cytoplasm and a cell surface membrane, but no nucleus.",
-   "write": "Ribosomes. (Or: cytoplasm, or a cell surface membrane.)",
+   "hint": "Think about where a bacterium makes its proteins.",
+   "why": "A bacterium has ribosomes in its cytoplasm. A virus particle has neither structure.",
+   "write": "Ribosomes. Cytoplasm is another valid answer.",
    "from": "OCR examiners’ report and mark scheme, January 2026, Unit F170."
   }
  ],
