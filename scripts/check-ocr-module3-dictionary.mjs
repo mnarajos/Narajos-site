@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
-const ids=['SCI-1026','SCI-1374','SCI-1375','SCI-1376','SCI-1028','SCI-1031','SCI-1030','SCI-1550','SCI-1344','SCI-1313','SCI-0984','SCI-0928','SCI-1034'];
+const ids=['SCI-1026','SCI-1374','SCI-1375','SCI-1376','SCI-1028','SCI-1031','SCI-1030','SCI-1550','SCI-1344','SCI-1313','SCI-0984','SCI-0928','SCI-1034','SCI-0926','SCI-1033','SCI-1032','SCI-1027'];
 const entries=JSON.parse(readFileSync('public/dictionary/data.json','utf8')).entries;
 const {server,base}=await servePublic();let browser;
 try{
@@ -21,6 +21,6 @@ try{
   await bohr.getByRole('button',{name:'Add flashcard',exact:true}).click();
   await page.reload();await page.getByRole('button',{name:'My flashcards'}).click();await page.getByRole('heading',{name:'Bohr effect',exact:true}).waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.deepEqual(errors,[]);
-  console.log(`13 OCR meanings searchable and a saved card retained at ${width}px.`);await page.close();
+  console.log(`17 OCR meanings searchable and a saved card retained at ${width}px.`);await page.close();
  }
 } finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}

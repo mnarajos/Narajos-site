@@ -264,7 +264,11 @@
     "SCI-1313",
     "SCI-0984",
     "SCI-0928",
-    "SCI-1034"
+    "SCI-1034",
+    "SCI-0926",
+    "SCI-1033",
+    "SCI-1032",
+    "SCI-1027"
   ],
   "lessonOnlyReviewed": [
     "SCI-1037",
@@ -1196,6 +1200,34 @@
       "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
       "lessonId": "transpiration-stream",
       "evidence": "OCR H420 specification 3.1.3(d)"
+    },
+    {
+      "id": "SCI-0926",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "translocation",
+      "evidence": "OCR H420 specification 3.1.3(f)",
+      "termComparison": "parenthetical-context"
+    },
+    {
+      "id": "SCI-1033",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "phloem-source",
+      "evidence": "OCR H420 specification 3.1.3(f)",
+      "termComparison": "parenthetical-context"
+    },
+    {
+      "id": "SCI-1032",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "phloem-sink",
+      "evidence": "OCR H420 specification 3.1.3(f)",
+      "termComparison": "parenthetical-context"
+    },
+    {
+      "id": "SCI-1027",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "cohesion-tension-theory",
+      "evidence": "OCR H420 specification 3.1.3(d)",
+      "termComparison": "dash-normalized"
     }
   ]
 }
