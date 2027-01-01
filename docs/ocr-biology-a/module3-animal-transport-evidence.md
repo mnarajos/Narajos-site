@@ -16,6 +16,8 @@ The first circulation draft retains the AQA 14-question bank, photo and seven Ch
 
 ## Vessel and tissue-fluid preparation
 
+OCR H420 3.1.2(c) specifies the distribution of tissues in vessel walls. The vein Learn card explicitly identifies its endothelial lining and thinner smooth-muscle and elastic-tissue layers compared with an artery; the comparison is general, not a measurement for every vessel.
+
 The vessel draft retains the AQA 26-question bank, seven Challenge tasks and the original vessel and tissue-fluid drawings. It adds three OCR questions on hydrostatic pressure, oncotic pressure and lymphocytes in tissue fluid. The copied reabsorption material remains explicitly framed as a simplified model; the additional feedback explains that many tissues show little sustained venular reabsorption. Its AQA-only beyond-spec link has been removed from the OCR route. SCI-1863–1870 are new OCR-only meanings; six existing meanings and the original AQA tissue-fluid flashcard clue are reused. New definitions, the model wording and the retained Challenge require independent review. Course links remain with Claude.
 
 ## Additional AQA overlap: cardiac coordination
