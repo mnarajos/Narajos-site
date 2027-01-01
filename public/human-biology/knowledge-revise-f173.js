@@ -13,6 +13,9 @@
   // General skills from topic areas 4 and 5 (terms, data types, errors) sit with area 1. Writing the assessed investigation and report stays excluded.
   const base = (id, section, level, support, source, cras) => ({
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
+    ...(source.startsWith("f173/3.5.2.colorimetry#") ? {catchup: "3.5.2.colorimetry"} : {}),
+    ...(source.startsWith("f173/3.5.3.biosensors#") ? {catchup: "3.5.3.biosensors"} : {}),
+    ...(id === "a3-strip" || source.startsWith("f173/3.1.strips#") ? {catchup: "3.1.strips"} : {}),
     ...(id === "a3-centrifuge" ? {catchup: "3.4.centrifugation"} : {}),
     ...(id === "a3-hplc" ? {catchup: "3.4.hplc"} : {}),
     ...(id === "a3-flow" ? {catchup: "3.4.flowcytometry"} : {}),
@@ -174,6 +177,54 @@
     hintCue: "What do bacteria do at room temperature over a night?" });
 
   // ------------------------------------------------------------ Area 2 cells and microscopy
+  // Independent practice for the graticule lesson (F173 §2.1).
+  X("graticule-intervals", "2.1", "warmup", "produce", "f173/2.1.calibration#worked", "C:M R:M A:L S:M", {
+    catchup: "2.1.calibration", type: "number", stem: "A cell extends from eyepiece mark 6 to mark 21. How many eyepiece units span the cell?",
+    correct: 15, tolerance: 0, answerUnit: "eyepiece units", model: "15 eyepiece units",
+    explain: "21 − 6 = 15 intervals. Counting both labelled ends as divisions adds one extra unit.", misconception: "Counting both end marks gives 16 marks across 15 intervals.", hintCue: "What distance separates the two readings?" });
+  X("graticule-stage-span", "2.1", "apply", "produce", "f173/2.1.calibration#worked", "C:M R:M A:L S:M", {
+    catchup: "2.1.calibration", type: "number", stem: "Each stage micrometer division is 0.01 mm. Find the distance in µm from stage mark 2 to mark 9.",
+    correct: 70, tolerance: 0, answerUnit: "µm", model: "70 µm",
+    explain: "Seven divisions span 0.07 mm. Multiplying by 1000 gives 70 µm.", misconception: "A division of 0.01 mm is 10 µm, not 0.01 µm.", hintCue: "Convert the distance after finding the number of intervals." });
+  X("graticule-factor", "2.1", "apply", "produce", "f173/2.1.calibration#worked", "C:M R:M A:L S:M", {
+    catchup: "2.1.calibration", type: "number", stem: "Use the aligned scales to find the length of one eyepiece unit in µm.",
+    figure: {src: "/human-biology/f173-graticule-scales.svg", width: 320, height: 178,
+      alt: "Two horizontal scales. Eyepiece marks 10, 15 and 20 align with stage marks 2, 4 and 6 respectively. Each stage division represents 10 µm."},
+    correct: 4, tolerance: 0, answerUnit: "µm", model: "4 µm",
+    explain: "Eyepiece marks 10 to 20 span stage marks 2 to 6. Four stage divisions cover 40 µm, so one eyepiece unit represents 40 ÷ 10 = 4 µm.", misconception: "Dividing the eyepiece span by the stage length gives units per µm, the reciprocal of the required factor.", hintCue: "Which scale gives the known length?" });
+  X("graticule-width", "2.1", "apply", "produce", "f173/2.1.calibration#worked", "C:M R:M A:L S:M", {
+    catchup: "2.1.calibration", type: "number", stem: "At this objective, 1 eyepiece unit represents 1.5 µm. A nucleus extends from eyepiece mark 14 to mark 22. Find its width in µm.",
+    correct: 12, tolerance: 0, answerUnit: "µm", model: "12 µm",
+    explain: "The nucleus spans 8 units. Multiplying by 1.5 gives 12 µm.", misconception: "The final eyepiece reading includes the distance before the nucleus starts.", hintCue: "Use the difference between the edge readings." });
+  X("graticule-check-scale", "2.1", "apply", "produce", "f173/2.1.calibration#worked", "C:M R:M A:L S:M", {
+    catchup: "2.1.calibration", type: "number", stem: "A reference line is 90 µm long. A student uses a calibration of 3 µm per eyepiece unit. If the calibration is correct, how many eyepiece units should the line span?",
+    correct: 30, tolerance: 0, answerUnit: "eyepiece units", model: "30 eyepiece units",
+    explain: "90 ÷ 3 = 30 units. Multiplication converts in the opposite direction.", misconception: "The question asks for an eyepiece count, so divide the known length by the length per unit.", hintCue: "How many lengths of 3 µm fit into the reference line?" });
+  X("graticule-edge-bound", "2.1", "apply", "produce", "f173/2.1.calibration#reading-range", "C:M R:M A:L S:M", {
+    catchup: "2.1.calibration", type: "number", stem: "A cell spans 20 eyepiece units. Each of its two edge readings could be out by 0.5 unit. Treat the calibration of 2 µm per unit as exact. What is the largest possible width in µm?",
+    correct: 42, tolerance: 0, answerUnit: "µm", model: "42 µm",
+    explain: "The span is largest when the two edges move apart. (20 + 0.5 + 0.5) × 2 = 42 µm.", misconception: "Allowing for just one edge understates the possible width.", hintCue: "Which way would each edge move to give the widest span?" });
+  X("graticule-reference", "2.1", "core", "produce", "f173/2.1.calibration#scales", "C:M R:M A:M S:M", {
+    catchup: "2.1.calibration", type: "written", stem: "Describe the scale that provides a known length for microscope calibration and explain why it is needed.",
+    markPoints: ["The stage micrometer has divisions of known physical length.", "Matching a span on it to the eyepiece divisions gives those divisions a length at the chosen objective."],
+    model: "The stage micrometer has divisions of known physical length. Matching a span on it to the eyepiece divisions gives those divisions a length at the chosen objective.", explain: "The eyepiece divisions alone give a count. Their physical length depends on the objective.",
+    misconception: "The spacing of marks seen in the eyepiece does not specify their length on the specimen.", hintCue: "Which scale goes on the microscope stage?" });
+  X("graticule-alignment", "2.1", "apply", "produce", "f173/2.1.calibration#scales", "C:M R:M A:M S:M", {
+    catchup: "2.1.calibration", type: "written", stem: "The zero marks on the stage and eyepiece scales do not line up. Two other pairs of marks coincide. Explain how to use them for calibration.",
+    markPoints: ["Use the two coincident pairs as the start and end of the same span.", "Divide the known stage length between them by the number of eyepiece intervals in that span."],
+    model: "Use the two coincident pairs as the start and end of the same span. Divide the known stage length between them by the number of eyepiece intervals in that span.", explain: "Zero marks need not coincide. Both scales must describe the same span.",
+    misconception: "A single coincident pair gives a position, not a length.", hintCue: "What do two coincident pairs let you compare?" });
+  X("graticule-objective", "2.1", "apply", "produce", "f173/2.1.calibration#scales", "C:M R:M A:M S:M", {
+    catchup: "2.1.calibration", type: "written", stem: "A student changes to a higher-power objective. The same cell takes up more eyepiece units. Explain how reusing the old factor would affect the calculated width.",
+    markPoints: ["The calculated width will be too large.", "At higher power each eyepiece unit spans a shorter specimen distance. The old factor assigns too many micrometres to every unit."],
+    model: "The calculated width will be too large. At higher power each eyepiece unit spans a shorter specimen distance. The old factor assigns too many micrometres to every unit.", explain: "The physical width of the cell stays the same when its image is enlarged.",
+    misconception: "Keeping the same eyepiece does not preserve its calibration after the objective changes.", hintCue: "Does each unit cover more or less of the specimen now?" });
+  X("graticule-bias", "2.1", "apply", "produce", "f173/2.1.calibration#reading-range", "C:M R:M A:M S:M", {
+    catchup: "2.1.calibration", type: "written", stem: "Repeat measurements of a reference line agree closely, but their mean is twice its known length. Explain why taking more repeats may leave the discrepancy and describe one calibration check.",
+    markPoints: ["Close repeats can share the same incorrect conversion factor. Averaging preserves that bias.", "Check the factor against a stage micrometer at the objective used, or check the stage units and the interval counts used to calculate it."],
+    model: "Close repeats can share the same incorrect conversion factor. Averaging preserves that bias. Check the factor against a stage micrometer at the objective used, or check the stage units and the interval counts used to calculate it.", explain: "Agreement between repeats describes repeatability. It does not establish that the length scale is correct.",
+    misconception: "More readings cannot correct a factor that doubles every converted length.", hintCue: "Which part of the calculation is shared by every repeat?" });
+
   S("a2-confocal", "2.1", "core", "recognise", "f173/a2#fluorescence", "C:M R:M A:M S:L",
     "What is the main advantage of a confocal microscope?",
     [["It gives sharp images from one thin plane that can be stacked into 3D", ""],
@@ -234,11 +285,11 @@
     hintCue: "Biuret detects the peptide bonds in protein." });
   S("a3-strip", "3.1", "apply", "produce", "f173/a3#tests", "C:M R:M A:M S:M",
     "A urine reagent strip shows glucose. Why is a laboratory blood test still done?",
-    [["A strip is a quick screen, and a laboratory method confirms it", ""],
+    [["To assess blood glucose control after a positive urine screen", ""],
      ["Strips can never detect glucose", "A urine reagent strip can detect glucose; the result is not automatically wrong."],
      ["Urine glucose proves diabetes on its own, so no other test is needed", "Urine glucose alone is insufficient to establish a diagnosis."],
      ["The strip changes colour at random, so it cannot be relied on at all", "Strips react to the analyte, but they are less precise."]],
-    "Strips give fast results but are less precise, so a positive is confirmed with a laboratory measurement.", "How precise is a strip?");
+    "The strip detected glucose in urine. An appropriate blood test provides different evidence about blood glucose control.", "How precise is a strip?");
   X("a3-rf", "3.4", "apply", "produce", "f173/a3#worked", "C:M R:M A:M S:M", {
     type: "number", stem: "A spot moves 3.6 cm from the baseline and the solvent front moves 9.0 cm. Calculate the Rf value.",
     correct: 0.4, tolerance: 0.005, answerUnit: "", model: "0.40",
@@ -648,6 +699,47 @@
      ["Nitrate ions, which give ammonia", "Nitrate is tested with sodium hydroxide and aluminium foil."],
      ["Hydroxide ions, which make it alkaline", "Hydroxide is shown by a high pH, not a barium precipitate."]],
     "Barium sulfate is insoluble and white. The acid first removes carbonate, which would also give a white precipitate.", "Which ion does barium test for?");
+  X("strip-key", "3.1", "apply", "transfer", "f173/3.1.strips#use", "C:M R:M A:M S:M", {
+    type:"written",stem:"Use the teaching key to report both sample readings. Explain why the ketone reading cannot give an exact concentration.",
+    figure:{src:"/human-biology/f173-strip-key.svg",width:340,height:240,alt:"Key: pH amber 5, olive 7, teal 9. Ketones cream negative, rose trace, plum positive. Sample: pH olive; ketones rose."},
+    markPoints:["The pH is approximately 7.", "The ketone category is trace.", "The ketone scale reports categories with no exact concentration."],
+    markNotes:[{accept:["pH 7"],notEnough:["olive without interpreting the key"]},{accept:["trace ketones"],notEnough:["rose without interpreting the key"]},{accept:["semi-quantitative or categorical result"],notEnough:["trace equals a particular concentration without a numerical scale"]}],
+    model:"The olive pH pad matches 7. The rose ketone pad matches trace. The ketone key gives categories, so it cannot supply an exact concentration.",
+    explain:"Read each pad against the row for its analyte.",misconception:"The pH numbers do not apply to the ketone row.",hintCue:"Which row belongs to each sample pad?" });
+  X("strip-time-error", "3.1", "apply", "transfer", "f173/3.1.strips#use", "C:M R:M A:M S:M", {
+    type:"written",stem:"A pad should be read at 60 seconds. It is first compared with the chart at three minutes. Explain why a close match to a chart colour does not make this reading reliable.",
+    markPoints:["The pad colour may have continued changing.", "The key was designed for the specified time, so the late match may represent the wrong category."],
+    markNotes:[{accept:["the reaction can continue"],notEnough:["the colour looks clear"]},{accept:["repeat with a fresh strip at the correct time"],notEnough:["subtract a fixed amount from the reading"]}],
+    model:"The colour can continue developing after 60 seconds. A strong match at three minutes may therefore give a different category from the intended reading.",
+    explain:"The reading time is part of the measurement.",misconception:"An easy colour match is not evidence of correct timing.",hintCue:"When do the reference colours apply?" });
+  X("strip-ph", "3.1", "core", "produce", "f173/3.1.strips#meaning", "C:L R:L A:L S:L", {
+    type:"short",stem:"A pH pad reads 5. Is this sample acidic, neutral or alkaline?",
+    accepted:["acidic","acid","an acid","acidic urine"],model:"Acidic",
+    explain:"A pH below 7 is acidic.",misconception:"A pH value does not identify which acid is present.",hintCue:"Compare 5 with neutral pH 7." });
+  X("strip-ketone-context", "3.1", "apply", "transfer", "f173/3.1.strips#meaning", "C:M R:M A:M S:M", {
+    type:"written",stem:"A urine strip detects ketones after a period of fasting. Explain why this result alone cannot establish that the person has diabetes.",
+    markPoints:["Fasting can increase ketone production when fat supplies more energy.", "The strip detects ketones without identifying why they were produced."],
+    markNotes:[{accept:["ketones may be made during fat breakdown"],notEnough:["the person missed a meal without linking it to ketones"]},{accept:["fasting and poorly controlled diabetes can both produce ketones"],notEnough:["the strip rules out diabetes"]}],
+    model:"During fasting the body may use more fat for energy and produce ketones. The pad detects their presence; it cannot distinguish fasting from diabetes as their cause.",
+    explain:"A result can have more than one biological explanation.",misconception:"A positive result for a metabolite is not itself a diagnosis.",hintCue:"Which other condition in the question could affect fuel use?" });
+  X("strip-control-missing", "3.1", "apply", "transfer", "f173/3.1.strips#other", "C:M R:M A:M S:M", {
+    type:"written",stem:"A cassette requires a control line. A line appears at the test mark only. Explain how this result should be reported.",
+    markPoints:["The result is invalid because the required control line is absent.", "The test mark cannot be interpreted as a valid positive or negative result."],
+    markNotes:[{accept:["report an invalid test"],notEnough:["report positive"]},{accept:["repeat using a new cassette according to its instructions"],notEnough:["the missing control means the target is absent"]}],
+    model:"Report the test as invalid. Without the required control there is insufficient evidence that the test ran correctly. A new cassette is needed before reporting the target result.",
+    explain:"The test and control marks answer different questions.",misconception:"A visible test line cannot replace a missing procedural control.",hintCue:"Which mark must appear for any valid reading?" });
+  X("strip-target", "3.1", "core", "produce", "f173/3.1.strips#other", "C:M R:L A:M S:M", {
+    type:"written",stem:"Compare what is detected by a pregnancy strip and by a strip designed to detect antibodies in a sample.",
+    markPoints:["The pregnancy strip detects the hormone hCG.", "The antibody test detects the target antibody in the sample."],
+    markNotes:[{accept:["human chorionic gonadotrophin"],notEnough:["the strip detects pregnancy without naming the analyte"]},{accept:["antibodies made by the person"],notEnough:["both detect a hormone"]}],
+    model:"The pregnancy strip detects hCG. The antibody strip detects a particular antibody in the sample. Antibodies used as reagents on a pregnancy strip do not make antibodies its target.",
+    explain:"Distinguish the detection reagent from the molecule being tested for.",misconception:"Not all strip tests detect the same type of molecule.",hintCue:"What is present in the person's sample?" });
+  X("strip-low-level", "3.1", "apply", "transfer", "f173/3.1.strips#other", "C:M R:M A:M S:M", {
+    type:"written",stem:"A valid screening strip reads negative. A more sensitive laboratory method detects a small amount of the target in the same sample. Explain how both findings can be consistent.",
+    markPoints:["The amount may be below the strip's detection threshold.", "The laboratory method can detect a lower amount and therefore register the target."],
+    markNotes:[{accept:["too little to generate the strip signal"],notEnough:["the strip must be broken"]},{accept:["the methods have different detection limits"],notEnough:["the laboratory created the substance"]}],
+    model:"There may be too little target to give a detectable strip response, but enough for the more sensitive method. A valid negative screen does not establish zero concentration.",
+    explain:"A detection limit affects the meaning of a negative result.",misconception:"Two methods can respond differently to the same low concentration.",hintCue:"Which method can detect a smaller amount?" });
   S("a3-strip-protein", "3.1", "core", "produce", "f173/3.1.strips#meaning", "C:M R:M A:M S:M",
     "A urine strip shows protein but no glucose. Which statement is the best reading of this result?",
     [["It flags possible kidney damage that needs follow-up", ""],
@@ -655,6 +747,37 @@
      ["It shows the person has a urinary tract infection", "Leukocytes and nitrite are the strip markers linked to infection."],
      ["It shows the strip was read at the wrong time", "Nothing in the result suggests a timing error."]],
     "Protein in urine can point to kidney damage, but a strip is only a screen, so further tests confirm the cause.", "What can protein in urine point to?");
+  X("colour-blank", "3.5.2", "core", "produce", "f173/3.5.2.colorimetry#how", "C:M R:L A:M S:M", {
+    type: "written", stem: "A reagent has a pale colour before the substance being measured is added. Describe a suitable blank and explain why water alone is unsuitable.",
+    markPoints: ["Use the solvent and reagent in the same proportions, leaving out the substance being measured.", "This accounts for light absorbed by the reagent. Water alone would leave that absorbance in the sample reading."],
+    markNotes: [{"accept": ["reagent blank without analyte"], "notEnough": ["water only"]}, {"accept": ["corrects for background absorption"], "notEnough": ["sets the machine without explaining what is corrected"]}],
+    model: "Use the same solvent and reagent as in the sample, without the substance being measured. The reagent itself absorbs light, so zeroing with water alone would leave its contribution in the reading.",
+    explain: "The blank should match the background in the sample.", misconception: "A blank can contain a coloured reagent.", hintCue: "What absorbs light before the test substance is added?" });
+  X("colour-smudge", "3.5.2", "apply", "transfer", "f173/3.5.2.colorimetry#cuvette", "C:M R:M A:M S:M", {
+    type: "written", stem: "A fingerprint on the clear side of a cuvette blocks some of the light. Explain how this affects the apparent absorbance of the sample.",
+    markPoints: ["Less light reaches the detector.", "The instrument records a higher absorbance although the sample concentration is unchanged."],
+    markNotes: [{"accept": ["transmission falls"], "notEnough": ["the solution gets darker"]}, {"accept": ["reading rises although the amount of dye stays the same"], "notEnough": ["the fingerprint increases dye concentration"]}],
+    model: "Less light reaches the detector, so the apparent absorbance rises. The fingerprint has changed the light reaching the detector without changing the sample.",
+    explain: "Wiping the clear faces helps the reading reflect the solution.", misconception: "Less transmitted light means higher apparent absorbance.", hintCue: "What does the detector receive?" });
+  X("colour-beyond-standards", "3.5.2", "apply", "transfer", "f173/3.5.2.colorimetry#curve", "C:M R:M A:M S:M", {
+    type: "written", stem: "The highest standard has absorbance 0.65. An unknown reads 0.91. Explain how to obtain a concentration supported by the calibration data.",
+    markPoints: ["Dilute the unknown by a known factor and measure again until the reading lies within the standard range.", "Read the diluted concentration from the curve and multiply by the total dilution factor."],
+    markNotes: [{"accept": ["make a measured dilution that reads between the standards"], "notEnough": ["add an unknown volume of water"]}, {"accept": ["scale the result back to the original concentration"], "notEnough": ["report the diluted result as the original"]}],
+    model: "Dilute the sample by a known factor and measure it again. Once the reading is within the calibrated range, read off the concentration and multiply by the dilution factor.",
+    explain: "The standards give no evidence that the curve continues in the same way above 0.65.", misconception: "Extending the line assumes its shape beyond the measured standards.", hintCue: "How could you bring the unknown into the measured range?" });
+  X("colour-original", "3.5.2", "apply", "transfer", "f173/3.5.2.colorimetry#curve", "C:M R:M A:M S:M", {
+    type: "number", stem: "A 2 mL sample is diluted to a total volume of 10 mL. The calibration curve gives 7 mg/L for the diluted sample. Calculate the original concentration in mg/L.",
+    correct: 35, tolerance: 0, answerUnit: "mg/L", model: "35 mg/L", explain: "The total volume is five times the sample volume. The original concentration was 5 × 7 = 35 mg/L.",
+    misconception: "Use the total volume of 10 mL to find the factor.", hintCue: "How many times does the original volume fit into the final volume?" });
+  X("colour-filter", "3.5.2", "core", "produce", "f173/3.5.2.colorimetry#how", "C:L R:M A:L S:L", {
+    type: "number", stem: "Absorbance is 0.18 at 450 nm, 0.62 at 520 nm and 0.09 at 630 nm. Which wavelength gives the strongest absorption?",
+    correct: 520, tolerance: 0, answerUnit: "nm", model: "520 nm", explain: "The largest absorbance is 0.62. It was measured at 520 nm.", misconception: "The largest wavelength need not give the largest absorbance.", hintCue: "Compare the absorbances first." });
+  X("colour-cloudy", "3.5.2", "apply", "transfer", "f173/3.5.2.colorimetry#cuvette", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two samples contain the same dye. One is clear and the other contains suspended particles. Explain why a higher absorbance reading for the cloudy sample cannot establish that it contains more dye.",
+    markPoints: ["Particles can scatter light away from the detector.", "The reading can therefore rise even if the dye concentration is unchanged."],
+    markNotes: [{"accept": ["scattering reduces transmitted light"], "notEnough": ["the solution is cloudy without saying how that matters"]}, {"accept": ["the higher reading may reflect particles rather than extra dye"], "notEnough": ["the higher reading proves there is more dye"]}],
+    model: "Particles can scatter light away from the detector. The instrument then records less transmitted light, which can mimic the effect of a higher dye concentration.",
+    explain: "A comparison with clear standards assumes the loss of light is due to the dye.", misconception: "A colorimeter cannot tell why less light reached its detector.", hintCue: "What else in the cloudy sample can affect the light?" });
   S("a3-colorimeter-wavelength", "3.5.2", "apply", "produce", "f173/3.5.2.colorimetry#how", "C:M R:M A:H S:M",
     "A red solution is measured in a colorimeter. Which light should be chosen?",
     [["Blue-green, which the solution absorbs most", ""],
@@ -663,9 +786,9 @@
      ["No light, because the blank sets the reading", "Light must pass through the sample to measure absorbance."]],
     "The best wavelength is the one the solution absorbs most. A red solution absorbs blue-green light.", "Which colour does a red solution absorb?");
   X("a3-calibration-read", "3.5.2", "apply", "produce", "f173/3.5.2.colorimetry#curve", "C:M R:M A:M S:M", {
-    type: "number", stem: "Standards of 10 and 20 mg/dm\u00b3 give absorbances of 0.20 and 0.40, on a straight line through zero. An unknown reads 0.50. Give its concentration in mg/dm\u00b3.",
-    correct: 25, tolerance: 0.5, answerUnit: "", model: "25",
-    explain: "Absorbance rises by 0.20 for every 10 mg/dm\u00b3, so 0.50 is 25 mg/dm\u00b3. Read across to the line, then down.",
+    type: "number", stem: "Standards of 10 and 30 mg/dm\u00b3 give absorbances of 0.20 and 0.60, on a straight line through zero. An unknown reads 0.50. Give its concentration in mg/dm\u00b3.",
+    correct: 25, tolerance: 0, answerUnit: "mg/dm³", model: "25 mg/dm³",
+    explain: "Absorbance rises by 0.20 for every 10 mg/dm\u00b3, so 0.50 is 25 mg/dm\u00b3. The unknown is halfway between the two standards.",
     misconception: "Reading the absorbance as the concentration gives 0.5.",
     hintCue: "How many mg/dm\u00b3 does each 0.10 of absorbance represent?" });
   S("a3-serial-dilution", "3.5.2", "apply", "produce", "f173/3.5.2.colorimetry#curve", "C:M R:M A:H S:M",
@@ -1073,6 +1196,53 @@
     "Which way does DNA move during electrophoresis, and why?",
     [["To the positive end, as DNA is negative", ""], ["To the negative end, as DNA is positive", "DNA carries a negative charge."], ["Upwards, as DNA is very light", "The voltage, not weight, moves it."], ["Nowhere, as DNA has no charge", "DNA is charged, so it moves."]],
     "Opposite charges attract.", "What is the charge on DNA?");
+  X("sensor-hormone", "3.5.3", "core", "produce", "f173/3.5.3.biosensors#choose", "C:L R:L A:L S:L", {
+    type: "short", stem: "Which hormone does a home pregnancy test detect?",
+    accepted: ["hCG", "human chorionic gonadotrophin", "human chorionic gonadotropin"], model: "Human chorionic gonadotrophin (hCG)",
+    explain: "Antibodies in the test bind hCG.", misconception: "The test detects a hormone rather than an embryo.", hintCue: "Which hormone is abbreviated to three letters?" });
+  X("sensor-binding", "3.5.3", "core", "produce", "f173/3.5.3.biosensors#choose", "C:L R:L A:L S:L", {
+    type: "short", stem: "Which type of protein binds the target hormone on a pregnancy test strip?",
+    accepted: ["antibody", "antibodies", "monoclonal antibody", "monoclonal antibodies", "immunoglobulin"], model: "Antibody",
+    explain: "An antibody has a binding site for the target. Glucose test strips typically use an enzyme instead.", misconception: "The hormone is the target rather than the recognition protein.", hintCue: "Which protein binds an antigen?" });
+  X("sensor-sequence", "3.5.3", "core", "complete", "f173/3.5.3.biosensors#parts", "C:M R:M A:M S:L", {
+    type: "order", stem: "Order the events in an enzyme-based glucose meter.",
+    items: ["Blood reaches the strip", "Glucose reacts at the enzyme layer", "The meter measures an electrical signal", "The display shows a glucose concentration"],
+    model: "Sample reaches strip → enzyme reaction → electrical measurement → displayed concentration.",
+    explain: "The meter uses its calibration to relate the measured signal to the amount of glucose.", misconception: "The display reports a measurement made earlier in the chain.", hintCue: "Which event needs the sample to have reached the enzyme?" });
+  X("sensor-range", "3.5.3", "apply", "transfer", "f173/3.5.3.biosensors#parts", "C:M R:M A:M S:M", {
+    type: "number", stem: "In its calibrated range, a sensor gives 8 µA at 4 mmol/L and 16 µA at 8 mmol/L. The relationship is linear. Calculate the concentration for 12 µA.",
+    correct: 6, tolerance: 0, answerUnit: "mmol/L", model: "6 mmol/L",
+    explain: "12 µA is halfway between 8 and 16 µA. The concentration is halfway between 4 and 8 mmol/L, which is 6 mmol/L.", misconception: "Current and concentration have different units.", hintCue: "Where does 12 lie between the two known signals?" });
+  X("sensor-threshold", "3.5.3", "apply", "transfer", "f173/3.5.3.biosensors#choose", "C:M R:M A:M S:M", {
+    type: "written", stem: "A valid strip test gives a negative result. Explain how the target molecule could still be present.",
+    markPoints: ["The test needs a minimum signal to give a positive result.", "A low target concentration can produce a signal below that threshold."],
+    markNotes: [{accept:["a detection limit"],notEnough:["the strip passed its check"]},{accept:["there may be too little target to detect"],notEnough:["there is definitely no target"]}],
+    model: "The target could be present at a concentration too low to generate a positive signal. The strip reports that it did not detect the target in this sample.",
+    explain: "A valid test can still have a detection limit.", misconception: "A negative result does not establish zero concentration.", hintCue: "How strong must a signal be to register?" });
+  X("sensor-control", "3.5.3", "apply", "transfer", "f173/3.5.3.biosensors#choose", "C:M R:M A:M S:M", {
+    type: "written", stem: "A control should read 4.8–5.2 mmol/L. A meter reads 6.4 mmol/L twice. Explain why agreement between the readings is insufficient for using this meter with these strips.",
+    markPoints: ["The readings agree with each other but both exceed the known range.", "The system may give consistently biased results and needs checking before sample results are trusted."],
+    markNotes: [{accept:["repeatable but outside the expected range"],notEnough:["the two results agree"]},{accept:["repeat the control with properly stored strips and investigate if it still fails"],notEnough:["average the two values"]}],
+    model: "Both readings are high for this control. Their agreement shows repeatability, but the check against a known value failed. Check the meter and strips before relying on a sample reading.",
+    explain: "Repeat measurements and a known control answer different questions.", misconception: "A repeatable error can affect both readings.", hintCue: "Compare 6.4 with the expected range." });
+  X("sensor-select", "3.5.3", "apply", "transfer", "f173/3.5.3.biosensors#choose", "C:M R:M A:M S:M", {
+    type: "written", stem: "A laboratory needs to track small changes in glucose concentration. Compare a positive-or-negative glucose strip with a calibrated glucose meter for this purpose.",
+    markPoints: ["A threshold strip can stay positive while the concentration changes.", "A numerical meter reading allows comparison over time within its range and precision."],
+    markNotes: [{accept:["a strip only shows which side of its threshold the sample lies"],notEnough:["both detect glucose"]},{accept:["compare numerical results if changes are large enough for the meter to resolve"],notEnough:["any meter detects every change"]}],
+    model: "The strip may give the same positive result at several concentrations. The meter gives numerical values, so it can show a change large enough to measure within its calibrated range.",
+    explain: "Match the output to the question being asked.", misconception: "Detecting a substance and measuring how much is present are different tasks.", hintCue: "Could two concentrations produce the same strip result?" });
+  X("sensor-specificity", "3.5.3", "apply", "transfer", "f173/3.5.3.biosensors#parts", "C:M R:M A:M S:M", {
+    type: "written", stem: "A student wants to measure a different sugar with a glucose strip by changing the display units. Explain why this change would be insufficient.",
+    markPoints: ["The enzyme on the strip recognises glucose.", "Changing the units cannot make the enzyme recognise the other sugar or generate a signal specific to it."],
+    markNotes: [{accept:["the active site is specific to glucose"],notEnough:["the screen is small"]},{accept:["a suitable recognition element for the other sugar is needed"],notEnough:["change the units again"]}],
+    model: "The enzyme determines which sugar produces the reaction. Changing display units changes how a value is reported, but leaves that recognition step unchanged.",
+    explain: "Choose the recognition element to match the target.", misconception: "The screen does not select the molecule.", hintCue: "Which part first interacts with the sugar?" });
+  X("sensor-storage", "3.5.3", "apply", "transfer", "f173/3.5.3.biosensors#choose", "C:M R:M A:M S:M", {
+    type: "written", stem: "An opened pack of glucose strips was left in a damp room. Explain why the effect on the reading cannot be corrected by simply adding a fixed amount.",
+    markPoints: ["Damp may impair the strips and alter the response to glucose.", "The size and direction of the error are unknown, so a fixed correction is unsupported."],
+    markNotes: [{accept:["the strips may no longer give their calibrated response"],notEnough:["the room was damp"]},{accept:["use correctly stored strips and check with a known control"],notEnough:["always add one unit"]}],
+    model: "Damp can damage the strips. The storage history gives no measurement of the resulting error. Use correctly stored strips and check the system with a known control.",
+    explain: "A storage problem identifies a possible source of error, not its magnitude.", misconception: "Damage need not cause the same shift in every reading.", hintCue: "What evidence gives the size of the error?" });
   S("a3-biosensor", "3.5.3", "core", "produce", "f173/3.5.3.biosensors#parts", "C:M R:M A:M S:M",
     "What does the transducer in a biosensor do?",
     [["Turns the change into a signal", ""], ["Recognises the target molecule", "The enzyme or antibody does the recognising."], ["Stores the sample until later", "It does not store samples."], ["Destroys any other molecules", "It does not remove other molecules."]],
@@ -1288,7 +1458,7 @@
   S("a3-strip-limit-other", "3.1", "core", "produce", "f173/3.1.strips#other", "C:M R:M A:M S:M",
     "A urine strip is positive for leukocytes. What is the most reasonable conclusion?",
     [["Infection is possible; confirm it", ""], ["A urinary infection is now certain", "A strip is a screening test, not a diagnosis."], ["The person certainly has diabetes mellitus", "Glucose, not leukocytes, is linked to diabetes."], ["The strip must be out of date", "Nothing suggests that the strip is faulty."]],
-    "A strip result is a screen. A laboratory test confirms it.", "Is a strip a screening test or a diagnosis?");
+    "Leukocytes can occur with inflammation or infection. Symptoms and other findings help establish the cause.", "Is a strip a screening test or a diagnosis?");
   X("gcms-retention", "3.3.2", "core", "produce", "f173/3.3.2.gcms#separate", "C:M R:M A:M S:M", {
     type: "short",
     stem: "What term means the time between injecting a sample and detecting a particular chromatographic peak?",
@@ -1635,10 +1805,22 @@
     type: "number", stem: "Three valid mass readings are 6.2, 6.4 and 6.3 g. Calculate the mean mass in grams.",
     correct: 6.3, tolerance: 0.001, answerUnit: "g", model: "6.3 g.",
     explain: "Mean = ⟦6.2 + 6.4 + 6.3|3⟧ = 6.3 g.", misconception: "Divide by the number of readings after adding them.", hintCue: "How many masses contribute to the total?" });
+  X("errors-volume-bound", "5.1.1", "apply", "transfer", "f173/5.1.errors#uncertainty", "C:M R:M A:M S:M", {
+    type: "number", stem: "A burette reads 3.20 mL before delivery and 23.20 mL afterwards. Each reading has a maximum uncertainty of 0.05 mL. Calculate the maximum percentage uncertainty in the volume delivered from these readings.",
+    correct: 0.5, tolerance: 0, answerUnit: "%", model: "0.5%.",
+    explain: "The delivered volume is 23.20 − 3.20 = 20.00 mL. The two readings could err in opposite directions, giving a maximum uncertainty of 0.10 mL. Percentage uncertainty = (0.10 ÷ 20.00) × 100% = 0.5%.",
+    misconception: "An answer of 0.25% counts the uncertainty of only one reading.", hintCue: "Which two readings determine the delivered volume?" });
   X("errors-reference", "5.1.2", "apply", "produce", "f173/5.1.errors#errors", "C:M R:M A:L S:M", {
     type: "number", stem: "A thermometer reads 22.4 °C in a reference bath at 22.0 °C. It has the same offset in a sample and displays 25.1 °C. Calculate the corrected sample temperature.",
     correct: 24.7, tolerance: 0.001, answerUnit: "°C", model: "24.7 °C.",
     explain: "The thermometer reads 0.4 °C high. Subtract 0.4 from 25.1 to obtain 24.7 °C.", misconception: "Adding the offset would increase the original error.", hintCue: "Decide which reading is higher in the reference bath." });
+  X("errors-dye-plot", "5.1.2", "apply", "transfer", "f173/5.1.errors#pattern", "C:M R:M A:M S:M", {
+    type: "number", stem: "A technician plots absorbance against dye concentration. At which concentration does the reading depart from the trend of the other standards?",
+    figure: {src: "/human-biology/f173-dye-standards.svg", width: 360, height: 236,
+      alt: "Dye concentration (mg/L) and absorbance: 1, 0.10; 2, 0.20; 3, 0.30; 4, 0.15; 5, 0.50."},
+    correct: 4, tolerance: 0, answerUnit: "mg/L", model: "4 mg/L.",
+    explain: "The other four points rise by 0.10 absorbance per 1 mg/L. At 4 mg/L the absorbance is 0.15, well below the expected 0.40. Keep the result and investigate the difference.",
+    misconception: "The highest absorbance fits the trend. An extreme value can still follow the pattern.", hintCue: "Compare each point with the line suggested by the others. Which axis gives concentration?" });
   X("errors-unexplained", "5.1.2", "apply", "transfer", "f173/5.1.errors#errors", "C:M R:M A:M S:M", {
     type: "written", stem: "One of five readings is unexpectedly low. The notebook records no problem. Describe the checks the technician should make before deciding whether to exclude it.",
     markPoints: ["Keep the original result and check the record, equipment or procedure for a possible cause.", "Repeat under comparable conditions if possible. Any exclusion needs a reason beyond the result looking unusual."],

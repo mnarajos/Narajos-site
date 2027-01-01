@@ -7,6 +7,18 @@
   const K = window.KeystoneHumanKnowledge;
   if (!K) return;
   const notes = {
+    "f173-r-graticule-reference": [
+      [["the stage micrometer has a known scale spacing"], ["the slide has lines"]],
+      [["compare equal spans to find the length per eyepiece division"], ["to magnify it"]]],
+    "f173-r-graticule-alignment": [
+      [["compare the interval between the same two alignments on both scales"], ["line them up"]],
+      [["divide the known distance by the eyepiece interval count"], ["divide the readings"]]],
+    "f173-r-graticule-objective": [
+      [["the old factor overestimates the width"], ["the cell changes size"]],
+      [["each eyepiece interval now represents a shorter actual distance"], ["higher power (without relating it to the scale)"]]],
+    "f173-r-graticule-bias": [
+      [["all repeats inherit the same scale error"], ["the repeats agree"]],
+      [["measure a known stage span at this objective", "check the scale units or the intervals used"], ["just take the mean again"]]],
     "f174-enzymes": [
       [["enzymes break large molecules such as starch or protein into small ones", "hydrolysis makes glucose or amino acids"], ["enzymes break food down"]],
       [["small soluble molecules can cross the gut lining into the blood"], ["they get absorbed"]]],

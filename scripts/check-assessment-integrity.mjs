@@ -12,13 +12,14 @@ const samples=[
   ["−1.5 m s⁻²","m/s²",-1.5],["-25%","%",-25],["−2,5","%",-2.5],["×400","times",400],
   ["3,000","cells",3000],["3 000","cells",3000],["1,250,000","cells",1250000],["0,125","g",0.125],
   ["2 kJ","kJ",2],
+  ["25 mg/L","mg/dm³",25],["25 mg dm⁻³","mg/dm³",25],
   ["2 mol dm⁻³","mol/dm³",2],
   ["90 bpm","beats/min",90],
   ["2:1",": 1",2],["5","× 10¹⁴ Hz",5],["−5e-2","kPa",-0.05]
 ];
 for(const [raw,unit,expected] of samples)assert(Math.abs(parse(raw,unit).value-expected)<1e-9,raw+" in "+unit);
 for(const [raw,unit] of [["0.05 kg","mm"],["5 nonsense","kPa"],["2 g/dm³","mol/dm³"],["6 L","L/min"],["2 mmol","mol/dm³"],["±25","%"],["25 cm²","cm³"],["25 bananas","%"],["1/0","%"],["1,2,3","cells"],["2e999","m"],["0x10","g"]])assert(!Number.isFinite(parse(raw,unit).value),raw+" in "+unit);
-for(const [raw,unit] of [["1 mm","µm"],["5 × 10¹⁴ Hz","× 10¹⁴ Hz"],["100 µm","mm"],["2 kJ","J"],["1.5 kg","g"],["6000 cm³/min","L min⁻¹"]]) {
+for(const [raw,unit] of [["25 g/L","mg/dm³"],["1 mm","µm"],["5 × 10¹⁴ Hz","× 10¹⁴ Hz"],["100 µm","mm"],["2 kJ","J"],["1.5 kg","g"],["6000 cm³/min","L min⁻¹"]]) {
   const result=parse(raw,unit);assert(result.incompatibleUnit && !Number.isFinite(result.value) && /convert|unit/i.test(result.message),raw+" in "+unit);
 }
 assert.equal(parse("×400", "", "Calculate the magnification.").value,400);

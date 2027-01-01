@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="236" viewBox="0 0 360 236" role="img" aria-labelledby="title description">
+  <title id="title">Absorbance of five dye standards</title>
+  <desc id="description">Concentrations in milligrams per litre and their absorbances: 1, 0.10; 2, 0.20; 3, 0.30; 4, 0.15; 5, 0.50.</desc>
+  <rect width="360" height="236" fill="white"/>
+  <g font-family="sans-serif" font-size="15" fill="#203444">
+    <text x="12" y="20">Absorbance</text>
+    <path d="M52 36H340 M52 66H340 M52 96H340 M52 126H340 M52 156H340" stroke="#ccd4da" fill="none"/>
+    <path d="M52 30V186H340" stroke="#384956" stroke-width="2" fill="none"/>
+    <g text-anchor="end">
+      <text x="45" y="41">0.5</text><text x="45" y="71">0.4</text><text x="45" y="101">0.3</text>
+      <text x="45" y="131">0.2</text><text x="45" y="161">0.1</text><text x="45" y="191">0</text>
+    </g>
+    <path d="M52 186v5 M106 186v5 M160 186v5 M214 186v5 M268 186v5 M322 186v5" stroke="#384956" fill="none"/>
+    <g text-anchor="middle">
+      <text x="52" y="208">0</text><text x="106" y="208">1</text><text x="160" y="208">2</text>
+      <text x="214" y="208">3</text><text x="268" y="208">4</text><text x="322" y="208">5</text>
+      <text x="190" y="230">Dye concentration (mg/L)</text>
+    </g>
+  </g>
+  <g fill="#12516b">
+    <circle cx="106" cy="156" r="5"/><circle cx="160" cy="126" r="5"/><circle cx="214" cy="96" r="5"/>
+    <circle cx="268" cy="141" r="5"/><circle cx="322" cy="36" r="5"/>
+  </g>
+</svg>

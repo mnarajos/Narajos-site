@@ -175,17 +175,25 @@
         ["i", "errors", "Anomalies and two kinds of error", [
           "Raw data are processed so that patterns can be seen, for example by calculating a mean or plotting a graph. An anomalous result is one that does not fit the pattern of the others. Keep the original reading, check the method and repeat if possible. For example, if liquid spilled during one measurement, record the spill and explain why that value is unsuitable for the mean.",
           "Random error makes readings scatter unpredictably. The mean of independent repeats can reduce its effect. A systematic error shifts every reading in the same direction, for example a balance that was not set to zero. Taking more repeats cannot correct that offset. Check against a reference and correct the cause before measuring again."]],
+        ["i", "pattern", "Which reading needs checking?", [
+          "In this table the middle reading breaks the steady rise. At 4 minutes the temperature is 19 °C, then it rises to 28 °C at 6 minutes. On a graph the same reading would sit below the pattern of nearby points.",
+          "Keep the reading. Check the time and temperature against the original record before deciding whether to repeat the measurement."], null,
+          { caption: "Temperature of water during steady heating", head: ["Time (min)", "Temperature (°C)"], rows: [["0", "22"], ["2", "24"], ["4", "19"], ["6", "28"], ["8", "30"]] }],
         ["c", "anomaly", "Three titres are 12.4, 12.5 and 15.9 cm³. What should be done with 15.9?", "Treat it as anomalous and repeat.",
           [["Include it in the mean as usual.", "Check the unexpected reading before deciding how to use it."], ["Change it to 12.5 in the table.", "Results are never changed; the reading stays recorded."], ["Discard all three readings.", "The other two readings agree closely with each other."]],
           "Keep 15.9 in the table. Check the method and repeat the titration before deciding which readings to use.", "Which reading does not fit?"],
         ["c", "systematic", "A colorimeter was not zeroed, so every reading is 0.05 too high. What type of error is this?", "A systematic error.",
           [["A measurement error that averages out.", "Every reading is shifted the same way, so it does not average out."], ["An anomalous result in one reading.", "All the readings are affected, not only one."], ["No error, as the readings agree.", "The readings are all too high, so they are not accurate."]],
           "A systematic error shifts all the readings in the same direction.", "Are all the readings affected in the same way?"],
+        ["i", "uncertainty", "How uncertain is a difference between readings?", [
+          "An empty container reads 12.0 g and the filled container reads 32.0 g. The measured mass of the contents is 20.0 g. Each reading can be up to 0.1 g above or below its true value.",
+          "The largest possible difference occurs when the filled mass is highest and the empty mass is lowest. The two 0.1 g bounds add, giving 20.0 ± 0.2 g. As a percentage of the measured mass, the maximum uncertainty is (0.2 ÷ 20.0) × 100% = 1%."]],
         ["i", "terms", "Repeatable, accurate and valid", [
-          "Results are repeatable when repeats give similar values. A result is accurate when it is close to the true value. A method is valid when it measures what it is meant to measure, with the other variables controlled. Results can be repeatable without being accurate: a balance that reads 0.2 g too high gives repeats that agree but are all wrong."]],
+          "Results are repeatable when repeats give similar values. A result is accurate when it is close to the true value. A balance that reads 0.2 g too high can give very similar repeats. They agree, but the offset makes them inaccurate.",
+          "Validity depends on the question. To compare the absorbency of two dressings, a technician tests a larger piece of one material. It takes up more liquid. The difference could be due to the size of the piece or the material. Use equal-sized pieces and keep the test conditions the same."]],
         ["w", "systematic-written", "Explain why taking more repeats does not remove a systematic error.",
-          ["A systematic error shifts every reading in the same direction by a similar amount.", "So every repeat is affected in the same way, and so is the mean.", "Calibrating or zeroing the equipment removes it."],
-          "A systematic error shifts every reading in the same direction, so each repeat, and the mean, is wrong by the same amount. Calibrating or zeroing the equipment removes the error.", "What happens to every reading?"]
+          ["A systematic error shifts every reading in the same direction by a similar amount.", "So every repeat is affected in the same way, and so is the mean.", "Identify the cause. For a zero offset, zero the instrument and check it against a reference."],
+          "If a balance reads 0.2 g high each time, its mean also reads 0.2 g high. Repeating the weighing leaves the offset in place. Zero the balance and check it with a known mass.", "What happens to every reading?"]
       ] },
     { k: "f174/3.2.2.liverjobs", p: "a3", t: "What does the liver do with fats, stores and toxins?",
       g: "Describe the liver's roles in fat metabolism, storage of nutrients and detoxification.",

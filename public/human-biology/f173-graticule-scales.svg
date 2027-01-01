@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="178" viewBox="0 0 320 178" role="img" aria-labelledby="title desc">
+  <title id="title">Eyepiece and stage micrometer scales</title>
+  <desc id="desc">Two horizontal scales. Eyepiece marks 10, 15 and 20 align with stage marks 2, 4 and 6 respectively. Each stage division represents 10 µm.</desc>
+  <rect width="320" height="178" fill="white"/>
+  <g fill="none" stroke="#203846" stroke-width="2">
+    <path d="M20 76h280 M20 76v11 M40 76v11 M60 76v17 M80 76v11 M100 76v11 M120 76v11 M140 76v11 M160 76v17 M180 76v11 M200 76v11 M220 76v11 M240 76v11 M260 76v17 M280 76v11 M300 76v11"/>
+    <path d="M10 110h300 M10 110V98 M60 110V98 M110 110V98 M160 110V98 M210 110V98 M260 110V98 M310 110V98"/>
+  </g>
+  <g fill="#203846" font-family="sans-serif" font-size="18" text-anchor="middle">
+    <text x="160" y="29" font-weight="bold">Eyepiece units</text>
+    <text x="60" y="68">10</text><text x="160" y="68">15</text><text x="260" y="68">20</text>
+    <text x="10" y="132">1</text><text x="60" y="132">2</text><text x="110" y="132">3</text><text x="160" y="132">4</text><text x="210" y="132">5</text><text x="260" y="132">6</text><text x="310" y="132">7</text>
+    <text x="160" y="164" font-weight="bold">Stage divisions (10 µm each)</text>
+  </g>
+</svg>
