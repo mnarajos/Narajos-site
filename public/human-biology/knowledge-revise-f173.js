@@ -1451,6 +1451,17 @@
     "misconception": "The unit alone does not identify what was measured.",
     "hintCue": "What length was actually measured?"
   });
+  X("record-mass-precision", "4.3", "apply", "transfer", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
+    type: "written", stem: "A balance displays 6500 mg to the nearest 10 mg. Calculate the entry for a table headed Mass / g. Explain how many decimal places to record.",
+    markPoints: ["Enter 6.50 in the grams column.", "A step of 10 mg is 0.01 g, so record two decimal places."],
+    markNotes: [
+      {accept: ["6.50 g"], notEnough: ["6.5 gives the correct mass but omits the final recorded place."]},
+      {accept: ["The balance distinguishes hundredths of a gram."], notEnough: ["All masses need two decimal places. Use the resolution given here."]}
+    ],
+    model: "Enter 6.50. Dividing 6500 by 1000 converts the mass to grams. The balance step is 10 ÷ 1000 = 0.01 g, so keep the zero in the hundredths place.",
+    explain: "6.5 g and 6.50 g have the same numerical value. In this table the final zero communicates the instrument’s resolution.",
+    misconception: "Adding another zero would imply a finer measurement step than the balance displays.", hintCue: "Convert both the mass and the smallest displayed step to grams."
+  });
   X("record-spread", "4.3", "apply", "produce", "f173/4.3.recording#tables", "C:M R:M A:L S:M", {
     "type": "written",
     "stem": "Two sets of reaction times both average 250 ms. Set A contains 249, 250 and 251 ms. Set B contains 210, 250 and 290 ms. Compare what the individual readings show.",

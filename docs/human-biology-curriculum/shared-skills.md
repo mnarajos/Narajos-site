@@ -46,7 +46,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HSW5-r01 | Use appropriate units and precision in data | Explain/apply | [F173 recording data](https://narajos.com/human-biology/#catchup/f173/4.3.recording) | A table heading identifies the quantity and unit; the instrument determines recording precision | `f173-r-record-heading` (written), `f173-r-a1-table-precision` (selection) | Pupil diameter in millimetres and repeated burette readings | Writing a usable heading is independent production. Selecting suitably recorded values checks recognition of precision. Independent recording to a stated resolution remains to be verified. | Practised | Medium | Check independent precision |
+| HSW5-r01 | Use appropriate units and precision in data | Explain/apply | [F173 recording data](https://narajos.com/human-biology/#catchup/f173/4.3.recording) | A table heading identifies the quantity and unit; the instrument determines recording precision | `f173-r-record-heading` (written), `f173-r-a1-table-precision` (selection), `f173-r-record-mass-precision` (written) | Pupil diameter in millimetres and repeated burette readings | Learners supply a heading, then convert both a balance reading and its display step to report a value at the supported precision. | Verified | Medium | Maintain |
 | HSW5-r02 | Analyse results and make justified inferences | Analyse/evaluate | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
 
 ## HSW6
