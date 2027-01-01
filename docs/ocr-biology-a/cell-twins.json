@@ -4407,6 +4407,42 @@
       "aqa": "a973232daadac6c2466c3e42d42a51f8fb322c5c0f4bf95cabd2225dfad69ec6",
       "ocr": "47412b7af9c20e7d6531ac1b6075f8b8608914a64e4d1141d00b72d91930efac",
       "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "c4637948ca8e14097e902c466b3c17f6c207c88a7fdd565ac727e442ef3a4136",
+      "ocr": "0733a3168f0c4f57550a77a4b8fc2470364f7c0b145e45bb0e436933c320822d",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "0e49d743edc20dde19d45f6cb74635c3f06de8bd04341ce9711861110d5b654d",
+      "ocr": "a698b815907279211a1812e4e44e00795832c3f24b602ed1303d359e7c2d351c",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "e26d9bb9b992741038ecbdc0fa2fa6fa4265ed5b943ffbd35e02179191e5d9e0",
+      "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
+      "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "e26d9bb9b992741038ecbdc0fa2fa6fa4265ed5b943ffbd35e02179191e5d9e0",
+      "ocr": "470872364799e02f2eb621c2127f6c2ef1cf91a8d0e689d66ce352f9b6c5c291",
+      "reason": "AQA changed a fractionation take-home message in a shared source file; its ventilation material is unchanged. OCR ventilation adds question-specific Reteach, reviewed separately under issue 1974."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
+      "ocr": "470872364799e02f2eb621c2127f6c2ef1cf91a8d0e689d66ce352f9b6c5c291",
+      "reason": "AQA changed a fractionation take-home message in a shared source file; its spirometry material is unchanged. OCR spirometry adds question-specific Reteach, reviewed separately under issue 1974."
     }
   ]
 }

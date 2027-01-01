@@ -12,20 +12,16 @@ try {
     const equation=home.locator('li').first();assert.equal(await equation.locator('br').count(),2,'each magnification equation has its own line');
     const equationText=await equation.innerText();assert.match(equationText,/magnification\s*=/i);assert.match(equationText,/actual size\s*=/i);assert.match(equationText,/image size\s*=/i);assert.doesNotMatch(equationText,/A\s*=\s*I/);
     assert.match(await home.locator('li').nth(1).innerText(),/same unit/i);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-    await page.getByRole('button',{name:'Start step by step'}).click({timeout:45000});
-    const step=page.locator('.al-step').first();
-    assert.equal(await step.isVisible(),false,'empty introduction is not rendered');
-    const check=page.locator('.al-step-check-host');
+    const check=page.locator('.al-card-check').first();
     assert.match(await check.innerText(),/Type the number\. The unit is given\./);
-    await check.locator('input[name=number]').fill('1 mm');
+    await check.locator('input').fill('1 mm');
     await check.getByRole('button',{name:'Check',exact:true}).click();
     assert.match(await check.locator('[role=status]').innerText(),/unit given is µm/i);
-    await check.locator('input[name=number]').fill('1000');
+    await check.locator('input').fill('1000');
     await check.getByRole('button',{name:'Check',exact:true}).click();
-    assert.match(await check.locator('[role=status]').innerText(),/well done|correct/i);
-    await page.getByRole('button',{name:'Next step'}).click();
+    assert(await check.locator('.al-card-check-feedback.is-right').isVisible());
     assert.doesNotMatch(await page.locator('main').innerText(),/magnification triangle|cover.*triangle/i);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-    await page.close();console.log(`Microscopy units and empty step passed at ${width}px.`);
+    await page.close();console.log(`Microscopy units passed at ${width}px.`);
   }
 } finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}
