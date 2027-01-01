@@ -131,6 +131,7 @@
   };
 
   window.KeystoneHumanLessons["f174/a3"] = {
+    practice: false,
     revision: 1,
     goal: "Follow a carbohydrate from digestion to absorption and metabolic use.",
     activate: ["What does an enzyme change?", "It increases the rate of a reaction. Digestive enzymes break larger molecules into smaller products."],

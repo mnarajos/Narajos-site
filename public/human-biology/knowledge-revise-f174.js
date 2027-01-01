@@ -13,6 +13,8 @@
   const base = (id, section, level, support, source, cras) => ({
     ...(id === "a3-salt-limit" ? {catchup: "3.3.3.saltwater"} : {}),
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
+    ...(["a2-drv", "a2-label-calc"].includes(id) ? {catchup: "2.1.2"} : {}),
+    ...(source.startsWith("f174/a3#") ? {catchup: "a3"} : {}),
     ...(id === "a2-pku" ? {catchup: "2.2.3"} : {}),
     ...(["a4-sort", "a4-obesity"].includes(id) || source.startsWith("f174/4.3.1.management#") ? {catchup: "4.3.1.management"} : {}),
     ...(["a3-glycogen", "a3-bile"].includes(id) || source.startsWith("f174/3.2.2.liverjobs#") ? {catchup: "3.2.2.liverjobs"} : {}),
@@ -50,7 +52,7 @@
 
 
   X("rate-asleep", "3.1.2", "core", "produce", "f174/3.1.2", "C:M R:M A:M S:M", {
-    catchup: "3.1.2", type: "written", stem: "Explain why an adult uses energy even while asleep. Give one example.",
+    catchup: "3.1.2", type: "written", stem: "Explain why an adult uses energy during sleep, using one body process as an example.",
     markPoints: ["An essential process continues during sleep, for example the heartbeat.", "Energy is needed to keep that process going, for example to contract cardiac muscle."],
     markNotes: [
       {accept: ["The heart still beats.", "Breathing continues."], notEnough: ["The person is alive. Name a process."]},
@@ -247,6 +249,103 @@
   });
 
   // ------------------------------------------------------------ Area 1 nutrients and health
+  // OCR F174 §§1.1–1.2: changes in the portion eaten during preparation and storage.
+  X("processing-drippings", "1.1", "apply", "produce", "f174/1.2.processing#where", "C:M R:M A:L S:M", {
+    catchup: "1.2.processing", type: "number", stem: "Before grilling, a portion of meat contains 12 g of fat. The discarded drippings contain 5 g of fat. How many grams of fat remain if no other fat is lost?",
+    correct: 7, tolerance: 0, answerUnit: "g", model: "7 g",
+    explain: "12 − 5 = 7 g. Only the fat left in the portion is eaten.", misconception: "Cooking does not necessarily remove all the fat.", hintCue: "Which fat leaves the portion?" });
+  X("processing-water", "1.1", "apply", "produce", "f174/1.2.processing#portion", "C:M R:M A:L S:M", {
+    catchup: "1.2.processing", type: "number", stem: "Dry noodles contain 9 g of protein. After cooking they weigh 180 g. No protein was lost. How many grams of protein are there per 100 g of cooked noodles?",
+    correct: 5, tolerance: 0, answerUnit: "g", model: "5 g",
+    explain: "9 ÷ 180 × 100 = 5 g per 100 g. The whole cooked portion still contains 9 g.", misconception: "Using the dry mass would give the concentration before cooking.", hintCue: "Which mass does the question ask you to use?" });
+  X("processing-thaw", "1.1", "apply", "produce", "f174/1.2.processing#storage", "C:M R:M A:L S:M", {
+    catchup: "1.2.processing", type: "number", stem: "Frozen berries contain 14 g of sugars. On thawing, 30 g of juice drains away. It contains 10 g of sugars per 100 g. How many grams of sugars remain in the berries?",
+    correct: 11, tolerance: 0, answerUnit: "g", model: "11 g",
+    explain: "The juice carries away 30 ÷ 100 × 10 = 3 g of sugars. The berries retain 14 − 3 = 11 g.", misconception: "The entire 30 g of juice is not sugar.", hintCue: "Find the sugar in the discarded juice first." });
+  X("processing-sodium", "1.2", "apply", "produce", "f174/1.2.processing#storage", "C:M R:M A:L S:M", {
+    catchup: "1.2.processing", type: "number", stem: "A drained serving of canned beans contains 90 mg of sodium. The packing liquid served with it contains another 35 mg. How much sodium does eating both provide, in mg?",
+    correct: 125, tolerance: 0, answerUnit: "mg", model: "125 mg",
+    explain: "90 + 35 = 125 mg. Both values describe the amounts actually eaten.", misconception: "Using only the drained serving misses the sodium in the liquid.", hintCue: "Which parts of the serving are eaten?" });
+  X("processing-peel", "1.1", "apply", "produce", "f174/1.2.processing#where", "C:M R:M A:M S:M", {
+    catchup: "1.2.processing", type: "written", stem: "An apple's mass falls after peeling. Explain why the change in mass alone is insufficient to calculate the grams of fibre removed.",
+    markPoints: ["Peel contains fibre along with water and other substances.", "The mass of peel and its fibre content are needed to find the fibre lost."],
+    markNotes: [{accept: ["discarded peel is a mixture"], notEnough: ["peel weighs less"]},
+      {accept: ["fibre per gram of peel"], notEnough: ["the apple is smaller"]}],
+    model: "The lost mass includes the entire peel. Only part of it is fibre, so the fibre content of the removed peel must also be known.", explain: "Grams of peel and grams of fibre measure different quantities.",
+    misconception: "Weighing the peel alone gives its total mass, including water.", hintCue: "What else was in the material that was removed?" });
+  X("processing-mineral", "1.2", "apply", "produce", "f174/1.2.processing#where", "C:M R:M A:M S:M", {
+    catchup: "1.2.processing", type: "written", stem: "After potatoes are boiled and drained, less potassium remains in them. Explain where the missing potassium could be found and why.",
+    markPoints: ["Some potassium can move out of the potatoes into the cooking water.", "Discarding that water removes dissolved potassium from the serving."],
+    markNotes: [{accept: ["potassium dissolves in the water"], notEnough: ["it disappears"]},
+      {accept: ["potassium leaves in the drained liquid"], notEnough: ["heat destroys potassium"]}],
+    model: "Potassium can pass into the water. Draining the potatoes discards that potassium even though cooking heat does not destroy the mineral.", explain: "Identify the destination as well as the change in the serving.",
+    misconception: "Heat does not destroy potassium during cooking.", hintCue: "What was discarded after boiling?" });
+  X("processing-can-heat", "1.2", "apply", "produce", "f174/1.2.processing#storage", "C:M R:M A:M S:M", {
+    catchup: "1.2.processing", type: "written", stem: "Fruit is heated during canning. A cook says that serving the fruit with all its packing liquid provides all the original vitamin C. Assess the cook’s claim.",
+    markPoints: ["Some vitamin C can be destroyed by heat.", "Eating the liquid recovers dissolved vitamin C that survives, but cannot restore what was destroyed."],
+    markNotes: [{accept: ["heat can degrade the vitamin"], notEnough: ["the fruit changes"]},
+      {accept: ["lost vitamin cannot be recovered merely by drinking the liquid"], notEnough: ["all the vitamin is in the liquid"]}],
+    model: "Heating can break down vitamin C. Keeping all the liquid retains vitamin C that moved into it only if the vitamin survived heating.", explain: "Transfer and destruction affect retention differently.",
+    misconception: "Retaining the liquid cannot reverse heat damage.", hintCue: "Consider what heat can do to vitamin C." });
+  X("processing-frozen", "1.2", "apply", "produce", "f174/1.2.processing#storage", "C:M R:M A:M S:M", {
+    catchup: "1.2.processing", type: "written", stem: "Two equal portions of the same frozen fruit thaw. One is served with the released juice and the other without it. Explain a possible difference in the vitamin intake.",
+    markPoints: ["Some water-soluble vitamin can move into the juice.", "Eating the juice can provide vitamin that would be lost on draining."],
+    markNotes: [{accept: ["vitamin can be dissolved in the juice"], notEnough: ["the fruit becomes soft"]},
+      {accept: ["discarded juice takes some vitamin with it"], notEnough: ["all vitamins are lost on freezing"]}],
+    model: "If a water-soluble vitamin enters the juice, the serving that includes it retains more of that vitamin. The amounts cannot be calculated from the description alone.", explain: "Freezing alone does not remove all the vitamins.",
+    misconception: "Freezing does not remove all vitamins.", hintCue: "Which nutrient-containing part is served in just one portion?" });
+  X("processing-canned-protein", "1.1", "core", "produce", "f174/1.2.processing#storage", "C:L R:M A:L S:M", {
+    catchup: "1.2.processing", type: "number", stem: "Canned lentils supply 6 g protein per 100 g drained. How many grams of protein are in 150 g of drained lentils?",
+    correct: 9, tolerance: 0, answerUnit: "g", model: "9 g",
+    explain: "150 g is 1.5 times the reference mass, so it supplies 1.5 × 6 = 9 g.", misconception: "Use the drained mass because the label refers to drained lentils.", hintCue: "How many 100 g portions will be eaten?" });
+  X("processing-leaf", "1.2", "apply", "produce", "f174/1.2.processing#where", "C:M R:M A:M S:M", {
+    catchup: "1.2.processing", type: "number", stem: "Before trimming, a portion of vegetables contains 18 mg of vitamin C. The discarded outer leaves contain 4 mg. What percentage of the original vitamin C remains? Round to the nearest whole percent.",
+    correct: 78, tolerance: 0, answerUnit: "%", model: "78%",
+    explain: "14 mg remains. Divide by the original 18 mg and multiply by 100 to get 77.8%, or 78%.", misconception: "4 ÷ 18 × 100 gives the percentage discarded.", hintCue: "Which amount remains, and what was the starting amount?" });
+
+  X("label-mass", "2.1.2", "apply", "produce", "f174/2.1.2#portion", "C:M R:M A:L S:M", {
+    catchup: "2.1.2", type: "number", stem: "A 150 g can of fruit contains 12 g of sugars in total. What percentage of the contents by mass is sugar?",
+    correct: 8, tolerance: 0, answerUnit: "%", model: "8%",
+    explain: "12 ÷ 150 × 100% = 8%. The whole can is the reference mass.", misconception: "12 g per can is not 12 g per 100 g.", hintCue: "Which mass is the whole?" });
+  X("label-daily", "2.1.2", "apply", "produce", "f174/2.1.2#portion", "C:M R:M A:L S:M", {
+    catchup: "2.1.2", type: "number", stem: "A roll supplies 0.72 g of salt. What percentage of a 6 g daily reference intake for salt does the roll supply?",
+    correct: 12, tolerance: 0, answerUnit: "%", model: "12%",
+    explain: "0.72 ÷ 6 × 100% = 12%. The denominator is the daily reference.", misconception: "The mass of the roll would be needed for percentage by mass, a different comparison.", hintCue: "What does 100% represent here?" });
+  X("label-change", "2.1.1", "apply", "produce", "f174/2.1.2#reference", "C:M R:M A:L S:M", {
+    catchup: "2.1.2", type: "number", stem: "In a fictional reference table, group A needs 8 mg of a mineral per day and group B needs 10 mg. By what percentage is the value for group A lower than that for group B?",
+    correct: 20, tolerance: 0, answerUnit: "%", model: "20%",
+    explain: "The difference is 2 mg. Divide by the starting value for group B: 2 ÷ 10 × 100% = 20%.", misconception: "Dividing by 8 mg gives the increase in the opposite direction.", hintCue: "Which group provides the starting value?" });
+  X("label-safe", "2.1.1", "apply", "produce", "f174/2.1.2#reference", "C:M R:M A:M S:M", {
+    catchup: "2.1.2", type: "written", stem: "Compare a safe intake for a mineral with a recommended maximum.",
+    markPoints: ["A safe intake is an amount judged sufficient for almost everyone in a group with little risk of harm.", "A maximum gives an upper limit. Reaching that limit is not a dietary target."],
+    markNotes: [{accept: ["adequate for almost everyone"], notEnough: ["highest possible dose"]}, {accept: ["limit intake to this amount or less"], notEnough: ["everyone needs the maximum"]}],
+    model: "A safe intake guides adequacy where evidence is limited. A maximum indicates how much to stay at or below.", explain: "A maximum gives an upper limit. Reaching that limit is not a dietary target.",
+    misconception: "An upper limit cannot establish how much someone needs.", hintCue: "What question does each value answer?" });
+  X("label-lactation", "2.1.1", "apply", "produce", "f174/2.1.2#reference", "C:M R:M A:M S:M", {
+    catchup: "2.1.2", type: "written", stem: "Two adults have similar activity levels. One is producing breast milk. Explain why their energy requirements might differ.",
+    markPoints: ["Producing milk uses energy and transfers nutrients to the milk.", "An adult producing milk may therefore need more dietary energy even at a similar activity level."],
+    markNotes: [{accept: ["making milk costs energy"], notEnough: ["the baby is hungry"]}, {accept: ["additional energy may be needed during lactation"], notEnough: ["everyone needs the same increase"]}],
+    model: "Milk production uses energy and exports nutrients, so equal physical activity need not mean equal energy requirements.", explain: "An adult producing milk may therefore need more dietary energy even at a similar activity level.",
+    misconception: "A population reference cannot specify an exact extra amount for an individual.", hintCue: "Think about energy use beyond physical activity." });
+  X("label-traffic", "2.1.2", "apply", "produce", "f174/2.1.2#portion", "C:M R:M A:M S:M", {
+    catchup: "2.1.2", type: "written", stem: "A label rates salt as high and sugars as low. Explain how to use the relevant rating and label information to find the salt in a portion.",
+    markPoints: ["Use the salt rating. Each rating describes a particular nutrient.", "Use the salt quantity and the mass actually eaten to find the intake."],
+    markNotes: [{accept: ["use the salt category"], notEnough: ["the food is unhealthy"]}, {accept: ["salt per portion and how many portions are eaten"], notEnough: ["look only at the colour"]}],
+    model: "The high salt rating is relevant. Read the grams of salt per 100 g and scale by the portion, or use grams per portion if the portions match.", explain: "Use the salt quantity and the mass actually eaten to find the intake.",
+    misconception: "A high rating does not give a precise mass per serving.", hintCue: "Which quantity would let you turn a rating into grams?" });
+  X("label-equal-mass", "2.1.2", "apply", "produce", "f174/2.1.2#portion", "C:M R:M A:M S:M", {
+    catchup: "2.1.2", type: "written", stem: "One pot of soup contains 1.0 g of salt and another contains 0.8 g. Explain why the pot masses are needed to compare salt concentration.",
+    markPoints: ["Salt per pot depends on portion size as well as concentration.", "Compare salt in equal masses, for example grams per 100 g."],
+    markNotes: [{accept: ["the portions may differ"], notEnough: ["the larger salt number must mean saltier soup"]}, {accept: ["divide each salt mass by its pot mass"], notEnough: ["compare the two salt masses directly"]}],
+    model: "A larger pot could contain more salt even at a lower concentration. Convert both values to grams per 100 g before comparing.", explain: "Compare salt in equal masses, for example grams per 100 g.",
+    misconception: "The pot with the smaller total does not necessarily have the lower concentration.", hintCue: "Would doubling a portion change the recipe?" });
+  X("label-menstrual", "2.1.1", "apply", "produce", "f174/2.1.2#reference", "C:M R:M A:M S:M", {
+    catchup: "2.1.2", type: "written", stem: "Explain why regular menstrual blood loss can affect dietary iron requirements.",
+    markPoints: ["Blood lost contains haemoglobin, which contains iron.", "Dietary iron helps replace the iron lost so more haemoglobin can be made."],
+    markNotes: [{accept: ["iron is lost in red blood cells"], notEnough: ["blood contains vitamins"]}, {accept: ["replacement supports new haemoglobin formation"], notEnough: ["iron supplies energy"]}],
+    model: "Iron leaves the body in the haemoglobin of lost red cells. Replacing it supports continued haemoglobin production.", explain: "Dietary iron helps replace the iron lost so more haemoglobin can be made.",
+    misconception: "A difference in a group reference does not diagnose iron deficiency.", hintCue: "Which iron-containing molecule is lost with the blood?" });
+
   S("a1-protein", "1.1", "warmup", "recognise", "f174/a1#macro", "C:L R:M A:L S:L",
     "What are proteins made of?",
     [["Chains of amino acids", ""],
@@ -261,6 +360,30 @@
     explain: "Each vitamin or mineral is needed for particular functions.",
     misconception: "Vitamin D and calcium are linked but different: vitamin D helps absorb calcium.",
     hintCue: "Which one is a hormone ingredient?" });
+  X("a1-micronutrient-sources", "1.2", "core", "produce", "f174/a1#micro", "C:M R:M A:L S:L", {
+    type: "written", stem: "Describe one food source and one role in the body for each of vitamin C and iron.",
+    markPoints: ["Peppers and oranges are sources of vitamin C, which is needed for collagen production.", "Lentils and red meat are sources of iron, which is needed for haemoglobin production."],
+    markNotes: [{accept:["broccoli provides vitamin C needed for wound healing"],notEnough:["fruit is healthy"]},{accept:["beans provide iron needed for oxygen transport in haemoglobin"],notEnough:["iron gives the body energy"]}],
+    model: "Peppers provide vitamin C, which helps the body make collagen. Lentils provide iron, which is needed to make haemoglobin in red blood cells.",
+    explain: "Give a source and a function for each nutrient. Other suitable foods and functions are valid.", misconception: "Iron is part of haemoglobin. It does not supply energy.", hintCue: "Think of a food and a body protein linked to each nutrient." });
+  X("a1-vitamin-supply", "1.2", "apply", "transfer", "f174/a1#micro", "C:M R:M A:L S:M", {
+    type: "written", catchup: "a1",
+    stem: "A student eats foods containing vitamin D and spends time outdoors. Explain why sunlight can contribute to their vitamin D supply but cannot meet their need for vitamin C.",
+    markPoints: ["Skin exposed to sunlight can produce vitamin D, adding to the dietary supply.", "The body cannot produce vitamin C, so the student must obtain it from their diet."],
+    markNotes: [
+      {accept: ["UVB in sunlight allows vitamin D to be made in skin."], notEnough: ["Sunlight contains vitamin D. Explain what the skin does."]},
+      {accept: ["Foods such as peppers can supply the vitamin C the body cannot make."], notEnough: ["Vitamin C helps make collagen. Explain why it must be eaten."]}
+    ],
+    model: "Sunlight enables the skin to make vitamin D. The body cannot make vitamin C, so it needs a dietary source such as peppers.",
+    explain: "Trace where each vitamin comes from. Naming its function alone does not explain its source.",
+    misconception: "Sunlight supplies both vitamins directly.", hintCue: "Which vitamin can the skin make?"
+  });
+  X("a1-fortification", "1.2", "apply", "transfer", "f174/a1#fortification", "C:M R:M A:M S:M", {
+    type: "written", stem: "A producer adds calcium to an oat drink. Explain how this could benefit someone who replaces dairy milk with the drink and why the amount they drink matters.",
+    markPoints: ["Added calcium can help replace a dietary source of calcium needed for bones or teeth.", "The amount of calcium obtained depends on the volume consumed as well as the calcium content."],
+    markNotes: [{accept:["calcium from the drink can support bone maintenance"],notEnough:["it is healthier"]},{accept:["a small serving supplies less calcium than a large serving of the same drink"],notEnough:["all oat drinks contain the same calcium as milk"]}],
+    model: "Adding calcium gives the person another source of a mineral needed to maintain bones. A small serving supplies less calcium than a large serving of the same drink, so the label alone cannot establish their daily intake.",
+    explain: "Connect the added nutrient to its role, then consider the quantity consumed.", misconception: "Adding one nutrient does not establish that two foods have identical nutritional value.", hintCue: "What changes in the drink, and what determines the amount the person receives?" });
   S("a1-vitmin", "1.2", "core", "recognise", "f174/a1#micro", "C:M R:M A:M S:L",
     "What is the difference between a vitamin and a mineral?",
     [["Vitamins are organic compounds; minerals are inorganic elements", ""],
@@ -288,6 +411,31 @@
      ["Heat from the stomach", "Enzymes work at body temperature. Heat does not break the bonds here."],
      ["Light energy", "Light is not involved in digestion."]],
     "Hydrolysis breaks bonds by adding water, splitting polymers into their units.", "Hydro- means water.");
+  X("protein-digestion-evidence", "1.3.1", "apply", "transfer", "f174/a3#digestion", "C:M R:M A:L S:M", {
+    type: "written", stem: "In a model intestine, little amino acid crosses the lining when protein is added. Free amino acids cross readily. Explain how reduced protein digestion could account for both observations.",
+    markPoints: ["Reduced enzyme activity means less protein is hydrolysed to amino acids, so fewer amino acids are available to cross the lining.", "Free amino acids are already small enough to be absorbed and do not require protein digestion."],
+    markNotes: [{accept:["less amino acid is released from the protein"],notEnough:["the intestine is damaged"]},{accept:["adding the products bypasses digestion and shows that uptake can occur"],notEnough:["the amino acids need to be digested first"]}],
+    model: "If protein digestion is slow, fewer amino acids are released for absorption. Adding free amino acids bypasses that step. Their movement across the lining shows that it can absorb the products when they are available.",
+    explain: "Compare what the lining receives in the two conditions. Only one requires the protein to be broken down first.",
+    misconception: "A low amount crossing the lining can reflect a shortage of available products, even when the lining can absorb them.", hintCue: "Which substance needs to be digested first?" });
+  X("villus-surface", "1.3.2", "apply", "transfer", "f174/a3#villi", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two equal lengths of small intestine receive the same glucose solution. One has much shorter villi. Explain why this section may absorb less glucose in a minute even when its digestive enzymes work normally.",
+    markPoints: ["Shorter villi provide less exposed surface if other features are comparable.", "Less surface is available for glucose to cross into the blood in the same time. Glucose is already a product of digestion."],
+    markNotes: [{accept:["less area of absorptive epithelium"],notEnough:["there is less intestine"]},{accept:["less area for uptake of the available glucose"],notEnough:["glucose must first be broken down"]}],
+    model: "Shorter villi give the same length of intestine less surface area for uptake. Less glucose can cross into the blood per minute. The glucose is already available to absorb, so the difference can arise even with normal digestion.",
+    explain: "Connect the changed structure to the amount transferred per unit time.", misconception: "Making glucose available in the gut and moving it across the lining are separate steps.", hintCue: "What changes when the projections become shorter?" });
+  X("villus-vessels", "1.3.2", "apply", "produce", "f174/a3#villi", "C:M R:M A:M S:M", {
+    type: "written", stem: "A villus has blood capillaries and a lacteal. Compare the routes taken by absorbed amino acids and most absorbed dietary fat before they reach the general circulation.",
+    markPoints: ["Amino acids cross the lining into blood capillaries and travel in blood towards the liver.", "Most absorbed dietary fat enters the lacteal and travels in lymph before reaching the blood."],
+    markNotes: [{accept:["amino acids enter blood in the villus"],notEnough:["amino acids move straight into the liver from the gut lumen"]},{accept:["dietary lipid goes into a lymph vessel first"],notEnough:["fat never reaches the blood"]}],
+    model: "Amino acids enter blood capillaries in the villus and travel towards the liver. Most absorbed dietary fat takes the lymph route first, entering the lacteal. The lymph later drains into the blood.",
+    explain: "Name the first vessel and the fluid that carries each nutrient away.", misconception: "Reaching the bloodstream eventually does not mean that both substances first entered a blood capillary.", hintCue: "Which vessel in a villus carries lymph?" });
+  X("villus-tissue-use", "1.3.2", "apply", "transfer", "f174/a3#villi", "C:M R:M A:M S:M", {
+    type: "written", stem: "A labelled amino acid from a meal is found in blood leaving the intestine. Later the label is found in a newly made skin protein. Explain what each observation shows about the amino acid.",
+    markPoints: ["Finding it in blood leaving the intestine shows absorption across the lining.", "Finding it in a newly made protein shows cells have incorporated the absorbed amino acid, which is assimilation."],
+    markNotes: [{accept:["it passed from the gut into blood"],notEnough:["it was digested because it is in blood"]},{accept:["the skin cells used it to build protein"],notEnough:["it was transported to the skin"]}],
+    model: "The amino acid crossed the intestinal lining and entered the blood, showing absorption. Incorporation into skin protein shows assimilation. Transport in blood alone would not show that a cell had used it.",
+    explain: "Use the location of the first finding and the new molecule in the second.", misconception: "Finding a nutrient in a tissue’s blood supply cannot by itself show how the tissue used it.", hintCue: "Which finding shows that the amino acid became part of another molecule?" });
   S("a1-villi", "1.3.2", "apply", "produce", "f174/a3#villi", "C:M R:M A:M S:M",
     "Which feature of villi most directly increases the rate of absorption?",
     [["A large surface area from villi and microvilli", ""],
@@ -389,6 +537,22 @@
     explain: "An allergy is an immune response; lactose intolerance is a shortage of an enzyme.",
     misconception: "Both cause symptoms after eating, but only an allergy involves the immune system.",
     hintCue: "Which one involves an enzyme shortage?" });
+  X("a2-coeliac-iron", "2.2.2", "apply", "transfer", "f174/a2#handling", "C:M R:M A:M S:M", {
+    type: "written", stem: "A person with coeliac disease eats enough iron but has low iron stores. Use a visible feature of their small-intestine lining to explain how this could happen.",
+    figure: {src: "/assets/micrographs/hb-coeliac-biopsy.webp", width: 720, height: 638,
+      alt: "Stained section of the small intestine. The surface has broad, low projections with shallow spaces between them.",
+      source: "https://commons.wikimedia.org/wiki/File:Coeliac_path.jpg", credit: "Samir, English Wikipedia",
+      licence: "https://creativecommons.org/licenses/by-sa/3.0/", licenceName: "CC BY-SA 3.0", adaptation: "Resized and converted to WebP"},
+    markPoints: ["The villi appear short and blunt compared with the usual tall projections.", "This reduces the surface available to absorb iron, so less of the iron eaten may enter the blood."],
+    markNotes: [{accept: ["broad, flattened folds"], notEnough: ["the tissue looks unhealthy"]}, {accept: ["with less absorptive surface, iron uptake may be too low to maintain stores"], notEnough: ["the intestine cannot digest iron"]}],
+    model: "The villi look short and blunt. This leaves less surface for iron absorption. Even with enough iron in the diet, too little may enter the blood to maintain iron stores.",
+    explain: "Iron intake describes what is eaten. Absorption determines how much enters the body.", misconception: "The image shows the shape of the lining. It cannot measure iron uptake or establish the only cause of low iron stores.", hintCue: "Trace the surface of the lining. How does its shape affect its function?" });
+  X("a2-lactose-response", "2.2.2", "apply", "transfer", "f174/a2#handling", "C:M R:M A:M S:M", {
+    type: "written", stem: "A person with low lactase activity has less bloating after drinking milk in which the lactose has already been broken down. Explain why. Explain also why undigested lactose can cause diarrhoea.",
+    markPoints: ["Less undigested lactose reaches bacteria in the large intestine. They produce less gas by fermentation, so bloating can decrease.", "Undigested lactose keeps more water in the intestine by osmosis, so stools can become watery."],
+    markNotes: [{accept:["less lactose is available for gut bacteria to ferment into gas"],notEnough:["the milk has less protein"]},{accept:["water is drawn into the gut contents by osmosis"],notEnough:["gas turns into water"]}],
+    model: "When lactose is broken down before the person drinks the milk, less reaches the large intestine for bacteria to ferment. Less gas can mean less bloating. When lactose remains undigested, it holds water in the gut by osmosis and can cause watery stools.",
+    explain: "Link gas production to bloating and water retention to diarrhoea.", misconception: "Lactase acts on milk sugar. It does not remove milk proteins.", hintCue: "What happens to lactose that reaches the large intestine, and how does dissolved lactose affect water movement?" });
   S("a2-anaphylaxis", "2.2.2", "apply", "produce", "f174/a2#handling", "C:M R:H A:M S:M",
     "A person with a peanut allergy has swelling of the throat after eating. What is the immediate treatment?",
     [["An injection of adrenaline", ""],
@@ -505,6 +669,13 @@
      ["Water reabsorption increases", "A different hormone, ADH, controls water reabsorption."],
      ["Fat stores release leptin before a meal", "Fat tissue does release leptin, but ghrelin does not cause this."]],
     "Ghrelin from the stomach increases hunger; levels fall after eating.", "Which hormone signals hunger?");
+  X("ghrelin-observation", "3.3.1", "apply", "transfer", "f174/a3#liver", "C:M R:M A:L S:M", {
+    type: "written", stem: "Before lunch, Jo has a higher blood ghrelin concentration and reports stronger hunger than after lunch. Explain how this fits ghrelin’s role and why the two readings cannot establish that ghrelin alone caused the change.",
+    markPoints: ["Ghrelin helps stimulate hunger, so the higher concentration coincides with the stronger hunger Jo reported.", "Eating changed other factors too. The two observations cannot isolate the effect of ghrelin."],
+    markNotes: [{accept:["lower ghrelin after lunch means a weaker hunger signal, consistent with the report"],notEnough:["ghrelin breaks down food"]},{accept:["stomach fullness could also affect hunger after eating","two measurements show an association without separating the effects of the meal"],notEnough:["the readings prove ghrelin has no effect"]}],
+    model: "Ghrelin helps stimulate hunger, which fits Jo’s higher level and stronger hunger before lunch. Eating also changes how full the stomach is. The two readings cannot separate the effect of ghrelin from the other effects of the meal.",
+    explain: "Use the direction of the change, then consider what else changed between readings.",
+    misconception: "A hormone concentration measures the signal present. It does not directly measure the strength of the response.", hintCue: "What happened between the two observations?" });
   S("a3-leptin", "3.3.1", "apply", "produce", "f174/a3#liver", "C:H R:H A:H S:M",
     "A study finds high leptin in some people with obesity, yet they still feel hungry. What is a cautious conclusion?",
     [["Their response to leptin may be reduced; more evidence is needed", ""],
