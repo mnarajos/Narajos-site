@@ -3,6 +3,7 @@ window.OcrCellChallenge = {
   "teaching": "<p>Simple diffusion is the net movement of particles from a higher to a lower concentration without transport proteins. Small, non-polar molecules such as O₂ and CO₂ can cross this way. Facilitated diffusion uses channel proteins or carrier proteins. Both are passive and do not directly require ATP. Rates depend on conditions including surface area and concentration difference; carrier-mediated rates can be limited by carrier number.</p>",
   "tasks": {
     "di-oxygen": {
+      "teaching": "<ul><li>The phospholipid bilayer has a hydrophobic interior.</li><li>Molecule size, polarity and charge affect how readily a substance crosses it.</li></ul>",
       "route": "challenge",
       "title": "Which route?",
       "intro": "<p>Oxygen moves from the blood into a muscle cell. Glucose also enters the cell.</p>",
@@ -36,6 +37,7 @@ window.OcrCellChallenge = {
       "next": "di-passive"
     },
     "di-passive": {
+      "teaching": "<ul><li>ATP can supply energy for processes in a cell.</li><li>Compare the direction of particle movement with the concentration gradient and use the stated assumptions about the membrane.</li></ul>",
       "route": "challenge",
       "title": "Passive or active?",
       "intro": "<p>A cell is treated with a respiratory inhibitor, reducing ATP production. Glucose still enters by facilitated diffusion. Assume that the concentration gradient and membrane remain unchanged.</p>",
@@ -69,6 +71,7 @@ window.OcrCellChallenge = {
       "next": "di-read"
     },
     "di-read": {
+      "teaching": "<ul><li>A change is found by subtracting the starting value from the later value.</li><li>For example, a rise from 15 to 23 is an increase of eight units.</li></ul>",
       "route": "challenge",
       "title": "Read the table",
       "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Glucose uptake by red blood cells\"><table><caption>Rate of glucose uptake (simulated)</caption><thead><tr><th scope=\"col\">External glucose / mmol dm⁻³</th><th scope=\"col\">Rate / arbitrary units</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>10</td></tr><tr><th scope=\"row\">2</th><td>20</td></tr><tr><th scope=\"row\">5</th><td>40</td></tr><tr><th scope=\"row\">10</th><td>48</td></tr><tr><th scope=\"row\">20</th><td>50</td></tr></tbody></table></div>",
@@ -86,6 +89,7 @@ window.OcrCellChallenge = {
       "next": "di-level"
     },
     "di-level": {
+      "teaching": "<ul><li>A membrane has a finite number of transport proteins available.</li><li>Carrier proteins bind particular substances and change shape during transport.</li></ul>",
       "route": "challenge",
       "title": "Why does it level off?",
       "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Glucose uptake by red blood cells\"><table><caption>Rate of glucose uptake (simulated)</caption><thead><tr><th scope=\"col\">External glucose / mmol dm⁻³</th><th scope=\"col\">Rate / arbitrary units</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>10</td></tr><tr><th scope=\"row\">2</th><td>20</td></tr><tr><th scope=\"row\">5</th><td>40</td></tr><tr><th scope=\"row\">10</th><td>48</td></tr><tr><th scope=\"row\">20</th><td>50</td></tr></tbody></table></div>",
@@ -99,6 +103,7 @@ window.OcrCellChallenge = {
       "next": "di-cf"
     },
     "di-cf": {
+      "teaching": "<ul><li>A phospholipid has a hydrophilic head and hydrophobic fatty-acid tails.</li><li>In a bilayer, the tails form the interior. Consider how a charged particle interacts with that region.</li></ul>",
       "route": "challenge",
       "title": "A faulty channel",
       "intro": "<p>In cystic fibrosis, a faulty CFTR channel reduces chloride transport across cells lining the lungs.</p>",
@@ -132,6 +137,7 @@ window.OcrCellChallenge = {
       "next": "di-sa"
     },
     "di-sa": {
+      "teaching": "<ul><li>Diffusion rate is the amount moving per unit time.</li><li>Compare how the shape of an object changes its available exchange surface relative to its volume.</li></ul>",
       "route": "challenge",
       "title": "Surface area",
       "intro": "<p>Red blood cells are biconcave discs. A disc-shaped cell has a larger surface area than a sphere of the same volume.</p>",
@@ -145,6 +151,7 @@ window.OcrCellChallenge = {
       "next": "di-evaluate"
     },
     "di-evaluate": {
+      "teaching": "<ul><li>In a proportional relationship, multiplying one variable by a factor multiplies the other by the same factor.</li><li>For example, 2 to 4 and 5 to 10 both double. Compare ratios across the whole data range.</li></ul>",
       "route": "challenge",
       "title": "Evaluate the claim",
       "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Glucose uptake by red blood cells\"><table><caption>Rate of glucose uptake (simulated)</caption><thead><tr><th scope=\"col\">External glucose / mmol dm⁻³</th><th scope=\"col\">Rate / arbitrary units</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>10</td></tr><tr><th scope=\"row\">2</th><td>20</td></tr><tr><th scope=\"row\">5</th><td>40</td></tr><tr><th scope=\"row\">10</th><td>48</td></tr><tr><th scope=\"row\">20</th><td>50</td></tr></tbody></table></div><p>Each value is a single reading from one sample of blood.</p>",
@@ -158,6 +165,7 @@ window.OcrCellChallenge = {
       "next": "sa-time"
     },
     "sa-time": {
+      "teaching": "<ul><li>A multiplicative comparison asks how many times one value is another.</li><li>For example, the sequence 3, 6, 12 doubles at each step.</li></ul>",
       "route": "challenge",
       "title": "Agar cubes in acid",
       "intro": "<p>Agar cubes containing an indicator were placed in acid. The time for the colour to change all the way through was recorded (simulated).</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Time for colour change in agar cubes\"><table><caption>Time for the whole cube to change colour</caption><thead><tr><th scope=\"col\">Side / cm</th><th scope=\"col\">Time / s</th></tr></thead><tbody><tr><th scope=\"row\">0.5</th><td>35</td></tr><tr><th scope=\"row\">1</th><td>140</td></tr><tr><th scope=\"row\">2</th><td>560</td></tr></tbody></table></div>",
@@ -191,6 +199,7 @@ window.OcrCellChallenge = {
       "next": "sa-evaluate"
     },
     "sa-evaluate": {
+      "teaching": "<ul><li>A model represents selected features of a more complex system; it is not the system itself.</li><li>For example, a map can show distance well while leaving out traffic. Consider both the useful comparison and the omitted features.</li></ul>",
       "route": "challenge",
       "title": "Evaluate the model",
       "intro": "<p>A student uses agar cubes to model how diffusion into animals changes with size.</p>",
