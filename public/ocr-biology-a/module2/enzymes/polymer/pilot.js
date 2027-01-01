@@ -119,6 +119,7 @@
       model: 'Raffinose contains galactose, glucose and fructose; starch contains only α-glucose.', next: null
     },
     'poly-challenge-monomer': {
+      teaching: "<ul><li>A polymer contains repeating smaller units.</li><li>Use the diagram key to identify what each shape represents, then examine the chain.</li></ul>",
       route: 'challenge', title: 'Read the diagram',
       intro: `<p>Chicory roots store carbohydrate as <b>inulin</b>. Agave plants store a similar carbohydrate, an <b>agavin</b>.</p>${figInulin}`,
       prompt: 'Which monosaccharide makes up most of an inulin molecule?', kind: 'choice',
@@ -128,6 +129,7 @@
       model: 'Fructose.', next: 'poly-challenge-reaction'
     },
     'poly-challenge-reaction': {
+      teaching: "<ul><li>Some reactions join smaller molecules; others split larger ones.</li><li>Water can be a reactant or a product. Different biological molecules have different linkages.</li></ul>",
       route: 'challenge', title: 'How the chain is made',
       intro: `${figInulin}<p>Inulin contains glucose and fructose units.</p>`,
       prompt: 'Which describes the reaction that joins two fructose units in inulin?', kind: 'choice',
@@ -137,6 +139,7 @@
       model: 'A condensation reaction that forms a glycosidic bond and releases water.', next: 'poly-challenge-water'
     },
     'poly-challenge-water': {
+      teaching: "<ul><li>Hydrolysis uses water to break a covalent link.</li><li>For example, three units in one unbranched chain are joined by two links.</li></ul>",
       route: 'challenge', title: 'Count the bonds',
       intro: `${figInulin}<p>One inulin molecule contains 30 monosaccharide units: 1 glucose and 29 fructose.</p>`,
       prompt: 'How many molecules of water are needed to hydrolyse this inulin molecule completely into monosaccharides?', kind: 'number', answer: 29, tolerance: 0,
@@ -145,6 +148,7 @@
       model: '29. Thirty units in one molecule are joined by 29 glycosidic bonds; hydrolysis of each bond uses one molecule of water.', next: 'poly-challenge-compare'
     },
     'poly-challenge-compare': {
+      teaching: "<ul><li>Polysaccharides can differ in both the monosaccharides they contain and the arrangement of their chains.</li><li>Use the diagram key and inspect whether the chains branch.</li></ul>",
       route: 'challenge', title: 'Compare inulin with starch',
       intro: `${figInulin}`,
       prompt: 'Give two differences between the structure of inulin and the structure of starch. (2 marks)', kind: 'written',
@@ -153,6 +157,7 @@
       model: 'Inulin is made mostly of fructose, but starch is made of α-glucose. The inulin shown is unbranched, whereas starch contains both unbranched amylose and branched amylopectin.', next: 'poly-challenge-store'
     },
     'poly-challenge-store': {
+      teaching: "<ul><li>Water potential depends on the concentration of dissolved solute particles.</li><li>When comparing equal masses, consider how the size of each molecule affects the number of molecules present.</li></ul>",
       route: 'challenge', title: 'Why store a polymer?',
       intro: `${figInulin}<p>Chicory roots store fructose as inulin, not as free fructose.</p>`,
       prompt: 'Suggest one advantage to the chicory root of storing inulin rather than the same mass of fructose. Explain your answer. (2 marks)', kind: 'written',
@@ -161,6 +166,7 @@
       model: 'Inulin is a polymer, so the same mass is stored in far fewer molecules than as fructose. So it has much less effect on the water potential of the root cells and less water enters them by osmosis.', next: 'poly-challenge-branch'
     },
     'poly-challenge-branch': {
+      teaching: "<ul><li>Enzymes act where their substrates can bind to them.</li><li>Use the condition given about where the enzyme acts to compare the accessible sites in the diagrams.</li></ul>",
       route: 'challenge', title: 'Which releases fructose faster?',
       intro: `${figInulin}<p>An enzyme removes fructose units one at a time from the ends of chains. Equal masses of inulin and agavin are used. Assume equal numbers of comparable-length molecules, with their ends equally accessible to the enzyme.</p>`,
       prompt: 'Which would release fructose more rapidly, and why?', kind: 'choice',
@@ -170,6 +176,7 @@
       model: 'Agavin, because it is branched, so it has more chain ends where fructose can be removed.', next: 'poly-challenge-rate'
     },
     'poly-challenge-rate': {
+      teaching: "<ul><li>A control can estimate change occurring without the treatment. Rate compares change with time.</li><li>For example, subtracting 2 from 18 gives 16; over four minutes the mean rate is four units per minute.</li></ul>",
       route: 'challenge', title: 'Calculate a rate',
       intro: `<p>The enzyme was added to equal masses of inulin and agavin, at the same pH and temperature. A tube without the enzyme was set up for each carbohydrate. The table shows the fructose present after 10 minutes. These are simulated results.</p>${fructanTable}`,
       prompt: 'Subtract the no-enzyme result, then calculate the mean rate of fructose release from agavin.', unitLabel: 'µmol min⁻¹', kind: 'number', answer: 3, tolerance: 0.05,
@@ -178,6 +185,7 @@
       model: '3.0 µmol min⁻¹: ⟦31 − 1|10⟧. For inulin, ⟦13 − 1|10⟧ = 1.2 µmol min⁻¹.', next: 'poly-challenge-evaluate'
     },
     'poly-challenge-evaluate': {
+      teaching: "<ul><li>Results can be consistent with a proposed explanation without ruling out alternatives.</li><li>Consider what else differs between samples and whether the measurements show their variation.</li></ul>",
       route: 'challenge', title: 'Evaluate the conclusion',
       intro: `${fructanTable}<p>A student concludes: “Agavin releases fructose faster than inulin only because agavin is branched.”</p>`,
       prompt: 'Evaluate this conclusion. (3 marks)', kind: 'written',
@@ -224,6 +232,7 @@
       model: 'The tertiary structure of lactase gives its active site a specific shape. Lactose is complementary to the active site, so enzyme–substrate complexes form and lactose is hydrolysed. Sucrose is not complementary to the active site, so no enzyme–substrate complexes form.', next: null
     },
     'enz-challenge-read': {
+      teaching: "<ul><li>A positive Benedict’s test indicates that a reducing sugar was detected under the test conditions.</li><li>Compare the treated result with its control and identify the substrate used.</li></ul>",
       route: 'challenge', title: 'Read the results',
       intro: specificitySetup,
       prompt: 'Which enzyme could be amylase?', kind: 'choice',
@@ -233,6 +242,7 @@
       model: 'Enzyme A: it is the only enzyme that gave a positive reducing-sugar test with starch.', next: 'enz-challenge-control'
     },
     'enz-challenge-control': {
+      teaching: "<ul><li>A control provides a comparison for interpreting a treatment.</li><li>Consider what the untreated sample shows before attributing a change to an enzyme.</li></ul>",
       route: 'challenge', title: 'Why the controls matter',
       intro: specificitySetup,
       prompt: 'The sucrose tube without enzyme stayed blue. What does this result show?', kind: 'choice',
@@ -242,6 +252,7 @@
       model: 'Sucrose is a non-reducing sugar, so the brick-red result with enzyme C shows it was hydrolysed into reducing sugars.', next: 'enz-challenge-score'
     },
     'enz-challenge-score': {
+      teaching: "<ul><li>A complete biological explanation links a structural feature to an interaction and an outcome.</li><li>Compare what each proposed explanation includes and what it leaves unstated.</li></ul>",
       route: 'challenge', title: 'Compare the explanations',
       intro: `${specificityTable}<p>For this comparison, assume enzyme A cannot bind cellulose. Two students explain why it does not hydrolyse cellulose.</p><p><strong>Answer 1:</strong> “Enzyme A is not complementary to cellulose.”</p><p><strong>Answer 2:</strong> “The tertiary structure of enzyme A gives its active site a specific shape. Cellulose is not complementary to the active site, so no enzyme–substrate complexes form.”</p>`,
       prompt: 'Which is the best judgement?', kind: 'choice',
@@ -251,6 +262,7 @@
       model: 'Answer 2 is more complete: it names the active site, links its shape to the enzyme’s tertiary structure and says no enzyme–substrate complexes form.', next: 'enz-challenge-explain'
     },
     'enz-challenge-explain': {
+      teaching: "<ul><li>Enzyme–substrate interactions depend on complementary features, and proteins have a specific three-dimensional structure.</li><li>A negative test result reports what was not detected under those conditions; it does not prove a process is impossible.</li></ul>",
       route: 'challenge', title: 'Explain the specificity',
       intro: `${specificityTable}<p>Starch is made of α-glucose. Cellulose is made of β-glucose, with alternate units inverted.</p>`,
       prompt: 'Suggest why enzyme B gave a positive test with cellulose but not starch. (3 marks)', kind: 'written',
@@ -259,6 +271,7 @@
       model: 'The tertiary structure of enzyme B gives its active site a specific shape. Cellulose is complementary to the active site, so enzyme–substrate complexes form and it is hydrolysed to reducing sugars, giving a brick-red result. Starch has a different arrangement of α-glucose units, so it may not bind effectively. A blue result shows that no reducing sugar was detected, not that binding or hydrolysis is impossible.', next: 'enz-challenge-fit'
     },
     'enz-challenge-fit': {
+      teaching: "<ul><li>Activation energy is the minimum energy needed for a reaction to occur.</li><li>Compare how each model describes the fit between the enzyme and substrate.</li></ul>",
       route: 'challenge', title: 'How the enzyme speeds the reaction',
       intro: '<p>Enzyme B is a cellulase. It speeds up the hydrolysis of glycosidic bonds in cellulose.</p>',
       prompt: 'Which statement uses the induced-fit model to explain how B lowers the activation energy?', kind: 'choice',
@@ -268,6 +281,7 @@
       model: 'The active site changes shape slightly as cellulose binds, which can put strain on glycosidic bonds and help lower the activation energy.', next: 'enz-challenge-related'
     },
     'enz-challenge-related': {
+      teaching: "<ul><li>Molecules with related structural features may interact with the same protein.</li><li>A difference in rate alone does not establish which molecular step caused it.</li></ul>",
       route: 'challenge', title: 'One enzyme, two substrates',
       intro: `<p>Invertase, from yeast, hydrolyses the glycosidic bond that joins a fructose unit at the end of a molecule to the next unit. It hydrolyses sucrose rapidly and inulin, a fructose polymer from chicory, slowly.</p>${figInvertase}`,
       prompt: 'Suggest why invertase can hydrolyse inulin, but more slowly than sucrose.', kind: 'choice',
@@ -277,6 +291,7 @@
       model: 'The end of inulin is similar to part of sucrose, so it may bind to the active site, but differences may reduce binding or the reaction rate.', next: 'enz-challenge-gut'
     },
     'enz-challenge-gut': {
+      teaching: "<ul><li>Different organisms have different sets of enzymes.</li><li>Digested molecules can be used in metabolism; link any available substrate to the organisms that can use it.</li></ul>",
       route: 'challenge', title: 'Apply it to digestion',
       intro: `<p>Humans do not make an enzyme that hydrolyses the glycosidic bonds between fructose units in inulin, and inulin is not absorbed intact in the small intestine. Some bacteria in the large intestine make such an enzyme.</p>${figInvertase}`,
       prompt: 'Suggest how eating inulin could increase the number of these bacteria in the large intestine. (3 marks)', kind: 'written',
@@ -285,6 +300,7 @@
       model: 'Inulin is not hydrolysed by human digestive enzymes or absorbed intact in the small intestine, so it reaches the large intestine. The bacteria’s enzyme forms enzyme–substrate complexes with inulin and hydrolyses it to fructose. The bacteria use fructose in respiration or fermentation, releasing energy for growth and cell division, so their number may increase.', next: 'enz-challenge-evaluate'
     },
     'enz-challenge-evaluate': {
+      teaching: "<ul><li>A chemical test reports what was detected under its stated conditions.</li><li>Controls provide a comparison, and repeated measurements help assess variation.</li></ul>",
       route: 'challenge', title: 'Evaluate the claim',
       intro: `${specificitySetup}<p>The student concludes: “Enzyme A cannot hydrolyse cellulose at all.”</p>`,
       prompt: 'Evaluate this conclusion. (3 marks)', kind: 'written',
