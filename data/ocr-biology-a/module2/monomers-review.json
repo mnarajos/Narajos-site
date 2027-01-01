@@ -460,6 +460,7 @@
         "correct": "Starch is made of monosaccharides (glucose), proteins of amino acids and DNA of nucleotides.",
         "retry": "Match each polymer to the type of molecule it is.",
         "model": "Monosaccharides, amino acids, nucleotides.",
+        "teaching": "<ul><li>A polymer is a large molecule made from repeating smaller units called monomers.</li><li>Different biological polymers are built from different kinds of monomer. Match each polymer to the type of molecule it contains.</li></ul>",
         "next": "mp-reaction"
       },
       "mp-reaction": {
@@ -493,6 +494,7 @@
         "correct": "Water is used to break covalent bonds between monomers: hydrolysis.",
         "retry": "In condensation, water is released.",
         "model": "Hydrolysis.",
+        "teaching": "<ul><li>Some reactions build larger molecules; others split them into smaller molecules.</li><li>Water can be a reactant in a reaction or a product of it. Decide which role it has here.</li></ul>",
         "next": "mp-water"
       },
       "mp-water": {
@@ -510,6 +512,7 @@
         "correct": "51 monomers in a chain are joined by 50 bonds, and each condensation releases one water molecule: 50.",
         "retry": "Draw 4 monomers in a line: how many bonds join them?",
         "model": "50 water molecules.",
+        "teaching": "<ul><li>In one unbranched chain, the links connect neighbouring units.</li><li>For example, four units make three links. A condensation reaction releases water when a link forms.</li></ul>",
         "next": "mp-hydrolyse"
       },
       "mp-hydrolyse": {
@@ -527,6 +530,7 @@
         "correct": "3,000 monomers in a chain have 2,999 bonds; hydrolysing each uses one water molecule.",
         "retry": "Count the bonds between the monomers, not the monomers.",
         "model": "2,999 water molecules.",
+        "teaching": "<ul><li>Breaking a chain into separate units means breaking each link between adjacent units.</li><li>For example, three units in one chain have two links. Hydrolysis uses water when a link is broken.</li></ul>",
         "next": "mp-explain"
       },
       "mp-explain": {
@@ -540,6 +544,7 @@
         ],
         "criteria": "<p>Mark points:</p><ul><li>Condensation joins two molecules with a (new) covalent bond and releases water.</li><li>Hydrolysis breaks a covalent bond and uses / adds water.</li></ul>",
         "model": "Condensation joins two molecules by forming a covalent bond, releasing a water molecule. Hydrolysis is the reverse: water is used to break a covalent bond, splitting the molecule.",
+        "teaching": "<ul><li>A covalent bond connects atoms by a shared pair of electrons.</li><li>In chemical reactions, water may be a reactant or a product. Track where the atoms go as molecules join or separate.</li></ul>",
         "next": "mp-mass"
       },
       "mp-mass": {
@@ -557,6 +562,7 @@
         "correct": "10 × 180 = 1,800. Nine water molecules are released: 9 × 18 = 162. 1,800 − 162 = 1,638.",
         "retry": "Subtract the mass of one water molecule for each bond formed.",
         "model": "1,638.",
+        "teaching": "<ul><li>Find the combined mass of the starting units, then account for material released during joining.</li><li>For example, three units of relative mass 50 joined with two water molecules lost have relative mass 150 − 36 = 114.</li></ul>",
         "next": "mp-evaluate"
       },
       "mp-evaluate": {
@@ -570,6 +576,7 @@
         ],
         "criteria": "<p>Mark points:</p><ul><li>For: maltodextrin is a polymer, not a free sugar, as sold.</li><li>Against: hydrolysis breaks the glycosidic / covalent bonds, releasing glucose.</li><li>So glucose (a sugar) is absorbed after digestion; the claim is misleading.</li></ul><p>Any three.</p>",
         "model": "As sold, maltodextrin is a polymer rather than free sugar. But enzymes in the gut hydrolyse the bonds between its glucose monomers, releasing glucose, which is absorbed. So it does add sugar to the body; the claim is misleading.",
+        "teaching": "<ul><li>Digestion can change molecules after food is eaten. Enzymes catalyse reactions without being used up.</li><li>Evaluation distinguishes what is in the food as sold from what may be absorbed later.</li></ul>",
         "next": null
       }
     },
