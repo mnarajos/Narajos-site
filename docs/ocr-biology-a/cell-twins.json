@@ -4734,6 +4734,144 @@
       "aqa": "ec7d7c521fe4d12b572406724b237ba58edd773b0a9e8786cf69895eb2ee33cd",
       "ocr": "c7a37c61c9b29b84cd1fbf63fa6ccd266b8839dc2b0bd3d880d982c4fa6c6b45",
       "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "70287a647c5f8f1c1301341da9117e9969e5f2f03d05d17ade37e92f9a07694a",
+      "ocr": "a2fd043dcf5b075beb6bb6af5503a93110d43830f7de2fc777c7f52e1e6650a6",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "f827b8676d577bb6f592c593aab938ad01079211b513fca876c10940730245d8",
+      "ocr": "9fb08091777818e9e7501a39780ea87a7d205f2a19958b8f504f2fdb46954fae",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "157558bb607a799750eeef6cd94493862e78ac408a8b4a9f96fb61383c75e871",
+      "ocr": "6189352e8b364944584f8a1a5f6cf207c92380c3756433fd917ed28d22147995",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "f2b76c8185097e0002a1cec8ca56a39cdfd1c8cc5d68d02b964e19bdc148e9a0",
+      "ocr": "4073df3837c3dd799a3b85a8608d9f8ba69427222039a4ed9b55effcbe2e72e4",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "63d2443c080510d5d3fafba2210d56c0be62b40f1de0a04ff1d1f37c00611c62",
+      "ocr": "04d18ec7d0f284c1c756cd80e1a2161f64da9b8c2e635512562ece87fa9a1d0f",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "81d87d1b6276dcdedafe5859f80d0c241492a6e33d0199d4685152787c11297b",
+      "ocr": "788bb70d92f0f0002a6b1306f58656cfd1635e5919290305edad5273568f2a78",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "eb1840555313b5b758ae08267703773605d4fcd8f839ea8d2d301b9c9667d0bc",
+      "ocr": "f028937f28075b7052eb0a7e7388293d5034bae12a71cf8d76fba64371905c82",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "41b5abfcc4ced1f018b96676e73653f86106fd205a40e70b3e3d1d5c3e35a71c",
+      "ocr": "1b406255418642dd1fb6c799ba615e500244532dd2914f6144cfef1aef691eed",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "ed803ff1929d7119175501cca3a5c2df6006c8eee437c40a49c2e0a388424ab8",
+      "ocr": "e944c426e0271a02fbace5157f47d17c391cd8a49015da6caf54691f47ec65ad",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "dba4fda1c9514e186946abb5706e918530e6df5d17063fc9f14e30507c132b9f",
+      "ocr": "32c6746112c8943a6d6d4abb759eb74133856352185719730479eeb13b10fd2b",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "c20d97c0b94f93ee604ccd658047440e347ffa18be35b948cc2bec800769d0ce",
+      "ocr": "b64d7b87ed2359aa1754fb4118b7e25da9fa4a62ff0897545249e11fa4eb8894",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "88644ddb53b03145c3156ac61dab25f244c4a8cb1a3c114fcd9d9e08d50cccf0",
+      "ocr": "67272395692db77b1c7475ddc106d0efbef933560f7273c215382c7b9abc86a2",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "651c138d12fb0de5b1c9918dced893a9ff7669280dfa9b5996b49acc5d67124f",
+      "ocr": "bcb60e25c18f9975f6daa72b015148b574dc1bf5bf20e453d8177c7e6bfed382",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "1a0d6e42cdf01c87eb4d1449d6fe1d5fd2c75e9af86e86b32d7805bc345573d8",
+      "ocr": "60d57818d7699ea435e5d9a68a1951a4f90aad763713baa3718fb1fbedaea5e0",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "79773d7ca816cb298455a55d49047e37f4e666800d77fb95cc097bf13776f3a8",
+      "ocr": "7f5570baad1bfc7a219efa77db0a1a7e0d438a7334d5ec28ddd739ad3cc3405f",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "8544f1f327eccae8b7753884ed8870ad098640be9d89a1ae8253f38b8d603b02",
+      "ocr": "01e5c5cea7e2467f824c278210639b8752811bbf141f490c342ed600fa8edddf",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "169f16cb82dd5afd1075b2f4b4e216badec6dae6b0d739f2d29903f862274883",
+      "ocr": "ed5375761ad3bfa37beac05b3ce140891e7c9bffa92c435a1bd02abc8597383d",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "1d0e0276b0ccee854e6ba02e68ffc5126f5f3a3d16de3787e51bc7bd0dae83d9",
+      "ocr": "3e757f5f39e29abba90e2561bb5486c2427d51ec2d3aa5c9d34f3e3524d8be3c",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "630ca4fdfbde5e23c06440f9bfd228f6e224fa299d8d2e93c26bca5043cc7b30",
+      "ocr": "0c98c308f24d27820421594d97263f86010f8c0efea5acce6e8763ab68b4d44a",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "08881a9ad076b1e11f04fd2e9c4e664a48c82ab1091caa931a136b4e856f955d",
+      "ocr": "83b9767bd2174cebbe6ec245d6a2b185845964c292ba489832d08ceac83c2cf7",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "2965a5e920107f838e09dd601de56c2b9ba0ec82f30e7690f5d86936fe49e55b",
+      "ocr": "aed16be9a6c714edbdb04fb8aef28d2d339f9ab2bbb732ca80c3f24f7b8c6c8d",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "8a9b2b9c8b704a2732c27fc2b65fd574e9bf4ed3a4a8221740d4e51fa30da27a",
+      "ocr": "b1399a7c04a1c3a575150e16665bc17a7af9f7e7e59e80dacb38deb2245097af",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "f6bd3326667ee019b8a3a2852eb39bee9fa245895e45853d9dc848c3ca035163",
+      "ocr": "c07eb4e4dd8ff825ec5a2dc155b8a6669138fd7a7e5e653fcd0ba1147e2955eb",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
     }
   ]
 }
