@@ -388,7 +388,7 @@
 
     finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "methods", heading: "IVF and ICSI", paragraphs: [lesson.explain[0]] },
+      { type: "input", key: "methods", heading: "IVF and ICSI", paragraphs: [lesson.explain[0], "In either method, if fertilisation produces a zygote, it can divide by mitosis to form an early embryo."] },
       { type: "set", id: "methods", heading: "Separate IVF from ICSI", reteachInput: "methods", qs: methods },
       { type: "input", key: "transfer", heading: "What transfer does and does not do", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0]) },
       { type: "set", id: "transfer", heading: "Check the lesson", reteachInput: "transfer", qs: transfer },

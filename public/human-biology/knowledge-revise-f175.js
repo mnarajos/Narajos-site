@@ -1103,6 +1103,12 @@
     "The two gametes cannot meet",
     [["The oocyte has no chromosomes", "The oocyte carries chromosomes."], ["Sperm cannot enter any oviduct", "They are in the right oviduct."], ["The uterus lining has been shed", "This does not stop gametes meeting."]],
     "Gametes in different oviducts cannot fuse.", "What has to happen before they can fuse?");
+  X("g-sperm-route", "1.2", "apply", "produce", RO, "C:M R:L A:L S:L", {
+    type: "written", stem: "Sperm mature normally, but both sperm ducts are completely blocked. Explain how semen can still leave the body without carrying these sperm.",
+    markPoints: ["The blockages prevent sperm from reaching the urethra from either epididymis.", "Fluid from the accessory glands can still enter the urethra and leave the body."],
+    markNotes: [{accept:["Sperm cannot pass along either vas deferens."],notEnough:["Sperm production stops."]},{accept:["Secretions from the prostate or seminal vesicles can still be ejaculated."],notEnough:["The sperm are trapped in the urethra."]}],
+    model: "Sperm cannot travel along the blocked ducts to the urethra. The glands still release fluid, which can leave through the urethra.",
+    explain: "Trace the sperm and the glandular fluid separately. They reach the urethra by different routes.", misconception: "Semen contains glandular fluid and can be released even when it contains no sperm.", hintCue: "Which part of semen comes from glands?" });
   X("g-written", "1.2", "apply", "produce", ME, "C:M R:M A:M S:M", {
     type: "written", stem: "Both oviducts of a woman are blocked. Explain why fertilisation cannot happen naturally.",
     markPoints: ["Sperm cannot travel along the oviduct to the oocyte.", "The sperm and oocyte cannot meet, so they cannot fuse."],

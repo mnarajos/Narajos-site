@@ -26,6 +26,7 @@
       "Both take place outside the body, but the sperm reaches the oocyte in a different way.",
       "Where does fertilisation happen? How does the sperm get in?",
       "Read the section that compares the three methods.")));
+  base.reviseQuestions = [...(base.reviseQuestions || []), "f175-r-development-methods"];
   base.goal = "Describe IVF and ICSI, and explain what embryo transfer does.";
   base.takeHome = ["In IVF, fertilisation happens outside the body.", "ICSI is a form of IVF in which one sperm is injected into an oocyte.", "An embryo placed in the uterus must still implant, and it may not."];
   base.flow = take(["ask:pre", "input:methods", "set:methods", "input:transfer", "set:transfer", "ask:apply"]);
