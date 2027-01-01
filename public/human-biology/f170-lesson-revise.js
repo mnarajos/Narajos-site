@@ -181,6 +181,11 @@ order("f170-colonoscopy-order","2.2.3.tools","core","Put the steps of a colonosc
  "The bowel must be empty, or the doctor cannot see the lining.","The camera shows what the lining looks like. The biopsy shows what the cells look like.","What must happen before the camera can show the lining clearly?"),
 
 /* ---------- 3.1.1 Hormones and glands ---------- */
+w("f170-adh-source-release","3.1.1.sources","core","Identify where ADH is made and where it is released into the blood.",
+ [["ADH is made in the hypothalamus.",["Neurones in the hypothalamus produce it."],["The brain, without identifying the region."]],
+  ["ADH is released into the blood from the pituitary gland.",["The posterior pituitary releases it.","It enters the blood from the back of the pituitary."],["The kidneys. These respond to ADH."]]],
+ "ADH is made in the hypothalamus and released into the blood from the pituitary gland.",
+ "The kidneys respond to circulating ADH by increasing water reabsorption.","Naming the pituitary alone identifies only the site of release.","Give a location for each step."),
 w("f170-islet-release","3.1.1.sources","apply","Two samples of pancreatic islets receive the same glucose stimulus. One sample is also given somatostatin. Explain how its insulin release is likely to differ from that of the other sample.",
  [["The sample given somatostatin releases less insulin.",["Insulin secretion is lower than in the other sample."],["Insulin changes."]],
   ["Somatostatin inhibits insulin secretion by beta cells.",["Somatostatin acts as an inhibitory signal to the cells that release insulin."],["Somatostatin removes insulin from the sample."]]],
