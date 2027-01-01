@@ -3,6 +3,7 @@ window.OcrCellChallenge = {
   "teaching": "<p>The nucleus holds chromosomes (protein-bound, linear DNA) and nucleoli inside a nuclear envelope with pores. Mitochondria carry out the later stages of aerobic respiration; chloroplasts of photosynthesis. Ribosomes make proteins; rough ER has ribosomes and processes proteins; smooth ER makes and processes lipids. The Golgi apparatus modifies and packages proteins and lipids into vesicles. Lysosomes contain digestive enzymes. Plant cells have cellulose-containing cell walls and a vacuole; fungal cell walls contain chitin. Cells form tissues, tissues form organs and organs form systems.</p>",
   "tasks": {
     "eu-fungus": {
+      "teaching": "<ul><li>Classification uses combinations of cell features.</li><li>Cell-wall composition differs between groups, and not every cell with a wall has the same organelles.</li></ul>",
       "route": "challenge",
       "title": "Which organism?",
       "intro": "<p>A cell has a nucleus, mitochondria and a cell wall made of chitin, but no chloroplasts.</p>",
@@ -36,6 +37,7 @@ window.OcrCellChallenge = {
       "next": "eu-pancreas"
     },
     "eu-pancreas": {
+      "teaching": "<ul><li>Different organelles contribute to protein production and transport within a cell.</li><li>Link the cell’s stated activity to the processes and structures it is likely to need.</li></ul>",
       "route": "challenge",
       "title": "A secretory cell",
       "intro": "<figure class=\"osm-figure lesson-challenge-figure lesson-challenge-photo\" style=\"margin:1rem 0;width:100%;max-width:30rem\"><img src=\"/assets/micrographs/hb-pancreas-tem.webp\" width=\"640\" height=\"480\" alt=\"Transmission electron micrograph of part of a pancreatic cell. A large nucleus fills the centre. Around it, many parallel stacks of membranes run through the cytoplasm. Scale bar 500 nm.\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:6px\"><figcaption style=\"font-size:.8rem\">Louisa Howard, Dartmouth Electron Microscope Facility. Public domain.</figcaption></figure><p>Cells in the pancreas secrete large amounts of digestive enzymes, which are proteins. The electron micrograph shows part of one of these cells.</p>",
@@ -69,6 +71,7 @@ window.OcrCellChallenge = {
       "next": "eu-order"
     },
     "eu-order": {
+      "teaching": "<ul><li>A secreted protein is produced inside the cell and then transported to the cell surface.</li><li>Track the protein through its processing and transport steps, not the route of the DNA.</li></ul>",
       "route": "challenge",
       "title": "Follow the protein",
       "intro": "<p>A protein is made for secretion from a cell.</p>",
@@ -102,6 +105,7 @@ window.OcrCellChallenge = {
       "next": "eu-mito"
     },
     "eu-mito": {
+      "teaching": "<ul><li>To compare two counts as a multiplicative ratio, divide one count by the other.</li><li>For example, 60 compared with 5 is 12 times as many.</li></ul>",
       "route": "challenge",
       "title": "Count the mitochondria",
       "intro": "<p>A student counted mitochondria in electron micrographs of three cell types (simulated means).</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Mitochondria in three cell types\"><table><caption>Mean mitochondria per cell</caption><thead><tr><th scope=\"col\">Cell type</th><th scope=\"col\">Mitochondria</th></tr></thead><tbody><tr><th scope=\"row\">Heart muscle</th><td>5,000</td></tr><tr><th scope=\"row\">Liver</th><td>2,000</td></tr><tr><th scope=\"row\">Fat storage</th><td>200</td></tr></tbody></table></div>",
@@ -119,6 +123,7 @@ window.OcrCellChallenge = {
       "next": "eu-explain"
     },
     "eu-explain": {
+      "teaching": "<ul><li>Aerobic respiration transfers energy to ATP, which supports cellular processes.</li><li>Compare the types of work done by the two cells before linking their structures to demand.</li></ul>",
       "route": "challenge",
       "title": "Explain the difference",
       "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Mitochondria in three cell types\"><table><caption>Mean mitochondria per cell</caption><thead><tr><th scope=\"col\">Cell type</th><th scope=\"col\">Mitochondria</th></tr></thead><tbody><tr><th scope=\"row\">Heart muscle</th><td>5,000</td></tr><tr><th scope=\"row\">Liver</th><td>2,000</td></tr><tr><th scope=\"row\">Fat storage</th><td>200</td></tr></tbody></table></div>",
@@ -132,6 +137,7 @@ window.OcrCellChallenge = {
       "next": "eu-lysosome"
     },
     "eu-lysosome": {
+      "teaching": "<ul><li>Enzymes catalyse reactions involving particular substrates.</li><li>When a breakdown reaction cannot proceed normally, consider what happens to its substrate over time.</li></ul>",
       "route": "challenge",
       "title": "A lysosome disease",
       "intro": "<p>In Tay–Sachs disease, one enzyme in lysosomes does not work. A lipid that it normally breaks down builds up inside nerve cells.</p>",
@@ -145,6 +151,7 @@ window.OcrCellChallenge = {
       "next": "eu-evaluate"
     },
     "eu-evaluate": {
+      "teaching": "<ul><li>Resolution describes how closely spaced details can be distinguished.</li><li>Visibility can also depend on contrast and sample preparation; distinguish an observation from an inference.</li></ul>",
       "route": "challenge",
       "title": "Evaluate the claim",
       "intro": "<p>A student looks at a light micrograph of onion epidermis cells. She sees a cell wall, cytoplasm and a nucleus, but no mitochondria or ribosomes. She concludes: “Onion epidermis cells do not have mitochondria or ribosomes.”</p>",
