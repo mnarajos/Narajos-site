@@ -31,6 +31,17 @@ Priority reflects the examined units first, together with specific high-value tr
 
 [Targeted F170/F171 improvements and verification](human-biology-curriculum/targeted-improvements.md).
 
+## Examined-unit Revise session sizes
+
+With main at `bbe0d8fd4`, a fresh Chromium session followed **Revise this lesson** from each of the 46 numbered specification sections on production. Every queue contained distinct question IDs.
+
+| Unit | Sections checked | Released session sizes | Coordinator follow-up |
+| --- | ---: | --- | --- |
+| F170 | 28 | Fourteen sections had 10, one had 12, one had 14 and twelve had 15. | Prioritise rows needing independent application when choosing new items. All section counts met the 10–20 target. |
+| F171 | 18 | Fourteen had 10 and two had 11. Health data (5.1.1) had 6 and analytics (5.1.2) had 7. | [PR #2060](https://github.com/mnarajos/Narajos-site/pull/2060) produced 10 in each on mobile and desktop locally. Repeat the two production checks after release. |
+
+These counts describe one selection per numbered section. Focused lessons have their own routes. The unit ledgers track distinct learning objectives and the evidence for independent transfer separately.
+
 ## Earlier overview of examined units
 
 Each row identifies a selected teaching idea within an OCR heading. The diagnostic IDs locate the existing misconception checks. The gaps column records audit targets and does not imply that all listed material is absent.
