@@ -84,14 +84,14 @@
   S("a1-delay", "1.2", "apply", "produce", "f173/a1#samples", "C:M R:M A:M S:M",
     "Two glucose samples come from the same patient at the same time. One is tested at once and one after a long delay without fluoride. Which result is expected?",
     [["The delayed sample shows lower glucose", ""],
-     ["The delayed sample shows higher glucose", "Cells in the tube use glucose, so it falls rather than rises."],
+     ["The delayed sample shows higher glucose", "Cells in the sample continue to use glucose after collection."],
      ["Both give exactly the same result", "Glucose is used by the cells during the delay."],
      ["The delayed sample shows no glucose at all", "Glucose falls with time but does not usually reach zero."]],
     "Without fluoride, cells keep respiring and use glucose, so the delayed sample reads lower.", "What do the cells in the tube keep doing?");
   S("a1-potassium", "1.2", "apply", "produce", "f173/a1#samples", "C:H R:M A:M S:M",
     "A blood sample was shaken hard and many red cells burst. Which result is most likely to be falsely high?",
     [["Potassium", ""],
-     ["Glucose", "Burst red cells do not add glucose; glucose tends to fall with delay."],
+     ["Glucose", "Glucose is not the result normally raised by red-cell haemolysis; cell metabolism can lower its measured level."],
      ["White cell count", "Bursting red cells does not increase the number of white cells."],
      ["Platelet count", "Red-cell damage does not add platelets."]],
     "Red cells contain a lot of potassium. When they burst, it enters the plasma and raises the measured level.", "What do red cells contain a lot of?");
@@ -136,7 +136,7 @@
   S("a1-refpop", "1.3", "core", "recognise", "f173/a1#reference", "C:M R:M A:M S:L",
     "Why is a reference range calculated from many healthy people rather than one?",
     [["Values vary between healthy people", ""],
-     ["One person gives a more accurate range", "A single person cannot show the spread of healthy values."],
+     ["One person gives a more accurate range", "One measurement cannot establish a reliable population range."],
      ["Healthy people all have the same value", "Values differ between healthy people, which is why a range is needed."],
      ["The range must include people with the disease", "A reference range describes healthy people."]],
     "Healthy people differ, so many are measured to find the spread of typical values.", "Do healthy people all have the same value?");
@@ -194,7 +194,7 @@
     "A full blood count shows haemoglobin below the reference range. Which symptom would this most likely help explain?",
     [["Tiredness, because less oxygen is carried", ""],
      ["Fever, because white cells are high", "The result concerns haemoglobin, not white cells."],
-     ["Easy bruising, because platelets are high", "High platelets do not cause bruising, and the result is about haemoglobin."],
+     ["Easy bruising, because platelets are high", "Bruising may be linked to abnormal platelet function or low platelet numbers; this result reports haemoglobin instead."],
      ["High blood glucose", "Glucose is measured separately by clinical chemistry."]],
     "Haemoglobin carries oxygen, so a low level reduces oxygen delivery and can cause tiredness.", "What does haemoglobin do?");
   S("a2-elisa", "2.5", "apply", "produce", "f173/2.5.immunoassays#results", "C:H R:H A:H S:M",
@@ -208,7 +208,7 @@
     "Why are used culture plates sterilised before disposal?",
     [["To kill microorganisms so they cannot infect people or spread", ""],
      ["To make the plates reusable for the next patient", "Plates are disposed of, not reused."],
-     ["To improve the growth of colonies", "Sterilising kills microorganisms."],
+     ["To improve the growth of colonies", "A used plate is going to be disposed of; preparing colonies for further growth is not the aim."],
      ["To remove the patient's name", "Labels are not the reason for sterilising."]],
     "Cultures may contain large numbers of pathogens, so they are sterilised to protect staff and others.", "What could be on the plates?");
 
@@ -230,8 +230,8 @@
   S("a3-strip", "3.1", "apply", "produce", "f173/a3#tests", "C:M R:M A:M S:M",
     "A urine reagent strip shows glucose. Why is a laboratory blood test still done?",
     [["A strip is a quick screen, and a laboratory method confirms it", ""],
-     ["Strips can never detect glucose", "Strips can detect glucose. They are a screen."],
-     ["Urine glucose proves diabetes on its own, so no other test is needed", "A screen result needs confirming before diagnosis."],
+     ["Strips can never detect glucose", "A urine reagent strip can detect glucose; the result is not automatically wrong."],
+     ["Urine glucose proves diabetes on its own, so no other test is needed", "Urine glucose alone is insufficient to establish a diagnosis."],
      ["The strip changes colour at random, so it cannot be relied on at all", "Strips react to the analyte, but they are less precise."]],
     "Strips give fast results but are less precise, so a positive is confirmed with a laboratory measurement.", "How precise is a strip?");
   X("a3-rf", "3.4", "apply", "produce", "f173/a3#worked", "C:M R:M A:M S:M", {
@@ -272,9 +272,9 @@
   S("a3-benedict-negative", "3.3.1", "core", "produce", "f173/3.3.1.tests#sugars", "C:M R:M A:M S:M",
     "A urine sample is heated with Benedict's reagent and stays blue. Which conclusion is correct?",
     [["No reducing sugar was detected at the sensitivity of this test", ""],
-     ["There is definitely no sugar of any kind in the urine", "The test only detects reducing sugars, and only above a certain concentration."],
+     ["There is definitely no sugar of any kind in the urine", "A negative result for one category of sugar does not rule out every kind."],
      ["The reagent has turned positive for protein", "Biuret detects protein; Benedict's does not."],
-     ["The sample must be starch, so it needs iodine", "A blue result does not identify starch. It means no reducing sugar was detected."]],
+     ["The sample must be starch, so it needs iodine", "A blue Benedict's result does not by itself identify starch."]],
     "Benedict's turns from blue to green, yellow, orange or brick-red as reducing sugar increases. Blue means none detected, not none present.", "What does the test detect, and how sensitive is it?");
   S("a3-fehling-aldehyde", "3.3.1", "core", "recognise", "f173/3.3.1.tests#sugars", "C:M R:M A:M S:L",
     "Fehling's test on a sample gives a brick-red precipitate. What does this show?",
@@ -287,7 +287,7 @@
     "A sample is shaken with ethanol, then water is added. A cloudy white layer forms. A Sudan III test on another portion would show what?",
     [["Red-stained lipid droplets", ""],
      ["A blue-black colour", "Blue-black is iodine with starch."],
-     ["No stain, because Sudan III detects sugars", "Sudan III is a fat-soluble stain for lipids, not sugars."],
+     ["No stain, because Sudan III detects sugars", "Sudan III is a fat-soluble dye; it is not used to detect sugars."],
      ["A purple solution", "Purple is the biuret test for protein."]],
     "A cloudy emulsion shows lipid. Sudan III dissolves in lipid and stains it red, so both tests point to the same compound.", "What does Sudan III dissolve in?");
   S("a3-blot-choice", "3.4", "apply", "produce", "f173/3.4.blots#which", "C:H R:M A:H S:M",
@@ -584,7 +584,7 @@
     "A sample is acidified with dilute nitric acid and silver nitrate is added. A white precipitate forms. Which ion fits?",
     [["Chloride, which forms silver chloride", ""],
      ["Iodide, which forms silver iodide", "Silver iodide is pale yellow."],
-     ["Sulfate, which forms silver sulfate", "Sulfate is tested with barium chloride."],
+     ["Sulfate, which forms silver sulfate", "Sulfate is usually tested using acidified barium reagent."],
      ["Carbonate, which forms silver carbonate", "Acid removes carbonate before silver nitrate is added."]],
     "Silver chloride is white. Silver iodide is pale yellow. Acid is added first to remove carbonate.", "Which silver halide is white?");
   S("a3-anion-sulfate", "3.2.1", "core", "produce", "f173/3.2.1.anions#others", "C:M R:M A:M S:M",
@@ -597,7 +597,7 @@
   S("a3-strip-protein", "3.1", "core", "produce", "f173/3.1.strips#meaning", "C:M R:M A:M S:M",
     "A urine strip shows protein but no glucose. Which statement is the best reading of this result?",
     [["It flags possible kidney damage that needs follow-up", ""],
-     ["It proves the person has diabetes mellitus", "Glucose, not protein, is the strip marker linked to diabetes."],
+     ["It proves the person has diabetes mellitus", "A protein result on a strip cannot on its own show that a person has diabetes."],
      ["It shows the person has a urinary tract infection", "Leukocytes and nitrite are the strip markers linked to infection."],
      ["It shows the strip was read at the wrong time", "Nothing in the result suggests a timing error."]],
     "Protein in urine can point to kidney damage, but a strip is only a screen, so further tests confirm the cause.", "What can protein in urine point to?");
@@ -617,8 +617,8 @@
   S("a3-serial-dilution", "3.5.2", "apply", "produce", "f173/3.5.2.colorimetry#curve", "C:M R:M A:H S:M",
     "5 cm\u00b3 of an 80 mmol/dm\u00b3 solution is mixed with 5 cm\u00b3 of water. Then 5 cm\u00b3 of that is mixed with another 5 cm\u00b3 of water. What is the final concentration?",
     [["20 mmol/dm\u00b3, halved twice", ""],
-     ["40 mmol/dm\u00b3, halved once", "There are two dilution steps, so it is halved twice."],
-     ["10 mmol/dm\u00b3, divided by eight", "Each step halves it; two steps divide by four, not eight."],
+     ["40 mmol/dm\u00b3, halved once", "The second dilution must also be taken into account."],
+     ["10 mmol/dm\u00b3, divided by eight", "Dividing by eight assumes more dilution steps than the two described."],
      ["80 mmol/dm\u00b3, unchanged", "Adding water lowers the concentration."]],
     "Each step doubles the total volume, so the concentration is halved: 80 to 40 to 20 mmol/dm\u00b3.", "How much does each step halve it?");
 
@@ -733,7 +733,7 @@
     "The transducer converts a chemical change into a measurable signal.", "What is produced for the display?");
   S("a3-transmission", "3.5.2", "core", "produce", "f173/3.5.2.colorimetry#cuvette", "C:M R:M A:M S:M",
     "A colorimeter shows 80 %T. What percentage of the light does not pass through?",
-    [["20%, absorbed or scattered", ""], ["80%, absorbed by the sample", "80% is the light that passes through."], ["100%, as nothing is seen", "Most of the light passes."], ["8%, a tenth of the reading", "Subtract the reading from 100%."]],
+    [["20%, absorbed or scattered", ""], ["80%, absorbed by the sample", "80% is the light that passes through."], ["100%, as nothing is seen", "Most of the light passes."], ["8%, a tenth of the reading", "This calculation takes a tenth of the reading rather than finding the remainder."]],
     "100% minus 80% is 20%.", "What is left after the transmitted light?");
 
   // ---- Specification coverage questions, added 22 Dec
@@ -1027,7 +1027,7 @@
   // ---- General investigation skills (4.2, 4.3, 5.1), with examples unrelated to the assessed task; added 22 Dec
   S("a1-null-hypothesis", "4.2.1", "core", "produce", "f173/4.2.skills#hypothesis", "C:M R:M A:M S:M",
     "A student predicts that caffeine raises heart rate. What is the null hypothesis?",
-    [["Caffeine makes no difference to heart rate", ""], ["Caffeine raises the heart rate", "That is the hypothesis itself."], ["Caffeine might affect the body", "That is too vague to test."], ["Heart rate is measured in beats", "That is not a prediction."]],
+    [["Caffeine makes no difference to heart rate", ""], ["Caffeine raises the heart rate", "This repeats the student's prediction rather than setting up a null hypothesis."], ["Caffeine might affect the body", "That is too vague to test."], ["Heart rate is measured in beats", "That is not a prediction."]],
     "A null hypothesis states that there is no difference or no effect.", "Which statement predicts no effect?");
   S("a1-support-not-proof", "4.2.1", "core", "produce", "f173/4.2.skills#hypothesis", "C:M R:M A:M S:M",
     "A result agrees with a student's hypothesis. Which wording is best?",
@@ -1035,11 +1035,11 @@
     "Evidence supports a hypothesis. More evidence increases confidence.", "Can one test prove something?");
   S("a1-contamination-false", "4.2.3", "core", "produce", "f173/4.2.skills#method", "C:M R:M A:M S:M",
     "A pipette used for a glucose solution is reused for a water sample. What could this cause?",
-    [["A false positive result for glucose", ""], ["A false negative result for glucose", "Carried-over glucose makes a positive more likely."], ["A more accurate result for glucose", "Contamination makes the result less accurate."], ["No effect on the result at all", "Carried-over glucose would be detected."]],
+    [["A false positive result for glucose", ""], ["A false negative result for glucose", "The contamination adds glucose to the water sample; it does not remove glucose from it."], ["A more accurate result for glucose", "Contamination makes the result less accurate."], ["No effect on the result at all", "A reused pipette can carry material from its previous sample."]],
     "Glucose carried over on the pipette would be detected in the water sample.", "What is left on the pipette?");
   S("a1-hazard-risk", "4.2.4", "core", "produce", "f173/4.2.skills#method", "C:M R:M A:M S:M",
     "Which statement names a hazard?",
-    [["Hydrochloric acid is an irritant", ""], ["Acid may splash on the skin", "That describes a risk."], ["Wear gloves and eye protection", "That is a control measure."], ["Rinse the skin with water", "That is an emergency measure."]],
+    [["Hydrochloric acid is an irritant", ""], ["Acid may splash on the skin", "A possible exposure describes a risk; a hazard is a property capable of causing harm."], ["Wear gloves and eye protection", "Gloves and eye protection are control measures used to reduce exposure."], ["Rinse the skin with water", "Rinsing is an emergency measure used after exposure; it does not name a harmful property."]],
     "A hazard is the thing that could cause harm.", "Which statement names the harmful thing?");
   S("a1-hazard-symbol", "4.2.4", "core", "produce", "f173/4.2.skills#method", "C:M R:M A:M S:M",
     "A bottle carries a hazard symbol showing a flame. What does it mean?",
@@ -1275,7 +1275,7 @@
     "Two continuous variables are shown on a line graph.", "Are both variables continuous?");
   S("a1-anomaly-treat", "5.1.2", "core", "produce", "f173/5.1.errors#errors", "C:M R:M A:M S:M",
     "The cuvette was visibly dirty for the 0.67 reading only. The other absorbances were 0.41, 0.42 and 0.40. Which readings should be averaged?",
-    [["Leave out 0.67 and average the rest", ""], ["Average all four readings", "0.67 does not fit and would distort the mean."], ["Use 0.67, as it is the largest", "The largest reading is not the best one."], ["Change 0.67 to 0.41 first", "Readings are never changed."]],
+    [["Leave out 0.67 and average the rest", ""], ["Average all four readings", "One reading is much further from the others; consider whether it should be included."], ["Use 0.67, as it is the largest", "The largest reading is not the best one."], ["Change 0.67 to 0.41 first", "Readings are never changed."]],
     "Record the contaminated reading and the reason for excluding it. Use the three clean-cuvette readings for the mean.", "Which readings were made under comparable conditions?");
   S("a1-valid-repeatable", "5.3", "core", "produce", "f173/5.1.errors#terms", "C:M R:M A:M S:M",
     "Three repeats give almost the same value, but the balance was not zeroed. How are the results described?",
