@@ -1,0 +1,748 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "course": "OCR Biology A H420",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "scope": "OCR H420 specification v4.1 2.1.2(k–o); owner’s peptide-bond and primary-structure wording.",
+  "concept": {
+    "id": "proteins",
+    "title": "Amino acids and protein structure",
+    "spec": "OCR H420 2.1.2(k–o)",
+    "needs": [
+      "monopoly"
+    ],
+    "key": [
+      "Proteins are made of amino acids linked in polypeptide chains. Each amino acid has a central carbon bonded to an <b>amino group</b> (–NH₂), a <b>carboxyl group</b> (–COOH), a hydrogen atom and an <b>R group</b>. The R group differs between amino acids.",
+      "A <b>peptide bond</b> is a bond that forms between two amino acids in a condensation reaction, producing a dipeptide and water. Longer chains are polypeptides; a functioning protein may consist of one polypeptide or several associated chains.",
+      "<b>Primary structure</b>: the sequence of amino acids in a polypeptide joined together by peptide bonds. <b>Secondary</b>: α-helix or β-pleated sheet, held by hydrogen bonds. <b>Tertiary</b>: further folding, stabilised by interactions including hydrogen bonds, ionic bonds, disulfide bonds, hydrophobic interactions and hydrophilic interactions. <b>Quaternary</b>: association of more than one polypeptide chain.",
+      "The primary structure influences how a polypeptide folds, which can affect the protein’s structure and function.",
+      "<b>Globular proteins</b> have a compact shape. Haemoglobin is a conjugated globular protein: each of its four polypeptide chains has a non-protein haem group (a prosthetic group) that can bind oxygen. Insulin is a globular protein hormone; amylase is a globular enzyme.",
+      "<b>Fibrous proteins</b> have structural roles. Collagen provides tensile strength in tendons; keratin helps strengthen hair and nails; elastin allows tissues such as artery walls to stretch and recoil.",
+      "In a soluble globular protein, <b>hydrophilic R groups</b> often face outward and interact with water; <b>hydrophobic R groups</b> tend to cluster away from water in the interior. These interactions contribute to the protein’s folding.",
+      "Hydrolysis uses water to break peptide bonds, splitting polypeptides into shorter peptides or amino acids."
+    ],
+    "gate": "A change in primary structure can alter folding and function, helping explain some effects of mutations on enzymes, antibodies and carrier proteins.",
+    "st": 1,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: proteins are made of long chains of which small molecules?",
+      "opts": [
+        "Amino acids",
+        "Glucose",
+        "Fatty acids",
+        "Glycerol"
+      ],
+      "a": 0,
+      "why": "Proteins are chains of amino acids, folded into a specific shape.",
+      "hintPrompt": "Recall what protein digestion produces before those products are absorbed. Those products can be joined again during protein synthesis.",
+      "nomnem": true,
+      "fb": [
+        null,
+        "Glucose is a monosaccharide.",
+        "Fatty acids are components of triglycerides.",
+        "Glycerol is a component of triglycerides."
+      ]
+    },
+    {
+      "t": "tap",
+      "tier": "F",
+      "mode": "label",
+      "fig": "aminoAcid",
+      "q": "Label the general structure of an amino acid.",
+      "pts": [
+        [
+          30,
+          150
+        ],
+        [
+          300,
+          170
+        ],
+        [
+          230,
+          24
+        ]
+      ],
+      "labels": [
+        "amine group",
+        "carboxyl group",
+        "R group"
+      ],
+      "why": "In the general model shown, the central carbon is attached to an amino group, a carboxyl group, a hydrogen and an R group. The R group varies.",
+      "extra": [
+        "ester bond"
+      ],
+      "nomnem": true,
+      "hintPrompt": "Compare the atom symbols in the groups attached to the central carbon. Follow each leader to its group before choosing a label."
+    },
+    {
+      "t": "tap",
+      "tier": "F",
+      "mode": "spot",
+      "fig": "dipeptide",
+      "q": "Tap the peptide bond.",
+      "pts": [
+        [
+          107,
+          75
+        ],
+        [
+          167,
+          75
+        ],
+        [
+          227,
+          75
+        ],
+        [
+          287,
+          75
+        ]
+      ],
+      "names": [
+        "Bond between the first central carbon and the C=O carbon",
+        "Bond between the C=O carbon and the N",
+        "Bond between the N and the second central carbon",
+        "Bond between the second central carbon and the final carbon"
+      ],
+      "a": 1,
+      "why": "A peptide bond forms between two amino acids in a condensation reaction. It is between the carbon of one amino acid’s carboxyl group and the nitrogen of the other amino acid’s amine group.",
+      "tip": "Tap one of the circles on the diagram.",
+      "need": "Tap a circle on the diagram first.",
+      "hintPrompt": "Use each R group to locate an amino-acid unit. Which marked bonds lie within a unit, and which connect the two units?"
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What makes the 20 common amino acids different from each other?",
+      "opts": [
+        "Their R groups",
+        "Their amine groups",
+        "Their carboxyl groups",
+        "The number of peptide bonds in each"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The general model has a common amino group; compare the R groups.",
+        "The general model has a common carboxyl group; compare the R groups.",
+        "Free amino acids contain no peptide bonds."
+      ],
+      "why": "The 20 common amino acids share the general backbone but differ in their R groups.",
+      "hintPrompt": "Compare the shared backbone of two amino acids. Which attached part can vary while that backbone stays the same?",
+      "nomnem": true
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each level of protein structure to its description.",
+      "pairs": [
+        [
+          "Primary",
+          "The sequence of amino acids in a polypeptide joined together by peptide bonds"
+        ],
+        [
+          "Secondary",
+          "An α-helix or β-pleated sheet held by hydrogen bonds"
+        ],
+        [
+          "Tertiary",
+          "Further folding into a specific 3D shape"
+        ],
+        [
+          "Quaternary",
+          "More than one polypeptide chain"
+        ]
+      ],
+      "why": "Each level builds on the one before.",
+      "hintPrompt": "Work from the organisation of one chain to the association of separate chains. Distinguish a local repeating shape from the overall shape of a chain.",
+      "nomnem": true
+    },
+    {
+      "t": "multi",
+      "tier": "F",
+      "q": "Which three types of bond can stabilise a protein’s tertiary structure?",
+      "n": 3,
+      "opts": [
+        "Hydrogen bonds",
+        "Ionic bonds",
+        "Disulfide bridges",
+        "Glycosidic bonds",
+        "Ester bonds"
+      ],
+      "setOk": true,
+      "a": [
+        0,
+        1,
+        2
+      ],
+      "why": "Hydrogen bonds, ionic bonds and disulfide bonds can stabilise tertiary structure; hydrophobic and hydrophilic interactions also contribute.",
+      "hintPrompt": "Think about what can hold different parts of a folded polypeptide together. Separate those interactions from bonds used to assemble other biological molecules.",
+      "nomnem": true
+    },
+    {
+      "t": "build",
+      "tier": "F",
+      "q": "Build the word equation for forming a dipeptide.",
+      "tiles": [
+        "amino acid",
+        "+",
+        "amino acid",
+        "→",
+        "dipeptide",
+        "+",
+        "water"
+      ],
+      "extra": [
+        "glycerol"
+      ],
+      "chem": true,
+      "why": "Two amino acids join in a condensation reaction, forming a peptide bond and eliminating water.",
+      "hintPrompt": "Consider whether the reaction is joining units or splitting them. Decide which side of the arrow water belongs on, then account for both starting units.",
+      "nomnem": true
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about proteins.",
+      "text": "Amino acids join by {condensation} reactions to form {peptide} bonds. The sequence of amino acids is the {primary} structure. A protein made of more than one polypeptide has a/an {quaternary} structure.",
+      "extra": [
+        "hydrolysis",
+        "glycosidic"
+      ],
+      "why": "Condensation → peptide bonds → primary structure. Quaternary structure = more than one polypeptide.",
+      "hintPrompt": "Separate the reaction that joins units from the bond it forms. Then distinguish a chain’s sequence from the association of several chains.",
+      "nomnem": true
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "How many water molecules are released when a polypeptide of 120 amino acids is formed?",
+      "a": 119,
+      "unit": "molecules",
+      "why": "120 amino acids are joined by 119 peptide bonds. Each condensation reaction releases one water molecule.",
+      "alt": "a1-proteins-8",
+      "hintPrompt": "Model a short linear chain with a few amino acids. Count its joins, then relate the joins to the water molecules released.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Which answer correctly describes the formation of a dipeptide?",
+      "cards": [
+        "Two amino acids join in a condensation reaction. A peptide bond forms and a molecule of water is removed.",
+        "Two amino acids join together by a peptide bond to make a dipeptide. A molecule of water is used up in the reaction."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "Both answers",
+        "Neither answer"
+      ],
+      "fixed": true,
+      "a": 0,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "B says water is used, which describes hydrolysis",
+        "B does not name the peptide bond",
+        "A uses the word ‘condensation’, which is the only mark",
+        "B is longer, so it will score more"
+      ],
+      "a2": 0,
+      "why": "Condensation releases water. B’s ‘water is used up’ describes hydrolysis.",
+      "hint": "Compare what happens to water in each answer."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "A mutation changes one amino acid in the primary structure of an enzyme. Why might the enzyme stop working?",
+      "opts": [
+        "Bonds form in new places, so the tertiary structure and active site change shape",
+        "The peptide bonds next to it are hydrolysed, so the polypeptide chain falls apart",
+        "The new amino acid makes the enzyme a polysaccharide instead of a protein",
+        "The amino acid sequence does not affect the shape of a protein, only its size"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "An amino-acid substitution does not by itself mean the peptide bonds have been hydrolysed.",
+        "It is still a protein.",
+        "The sequence influences the interactions that form and therefore the shape of a protein."
+      ],
+      "why": "A change in the amino-acid sequence can alter interactions and folding, so the active site may change shape and the enzyme may no longer work.",
+      "hintPrompt": "Trace the effect of changing a side group: what interactions might change, and how could that affect substrate binding?",
+      "nomnem": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about protein structure.",
+      "text": "The secondary structure of a protein is held together by disulfide bonds between amino acids in the α-helix.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "disulfide"
+        ]
+      ],
+      "why": "Secondary structure (α-helix and β-pleated sheet) is held by hydrogen bonds. Disulfide bridges help hold the tertiary structure.",
+      "hintPrompt": "Identify the level of organisation being described. Check whether the named interaction fits a local repeating fold or a link between side groups.",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Describe the four levels of protein structure.",
+      "marks": [
+        "Primary: the sequence of amino acids, joined by peptide bonds",
+        "Secondary: folding into an α-helix or β-pleated sheet",
+        "held by hydrogen bonds",
+        "Tertiary: further folding into a specific 3D shape",
+        "stabilised by interactions including hydrogen bonds, ionic bonds, disulfide bonds and hydrophobic and hydrophilic interactions",
+        "Quaternary: more than one polypeptide chain"
+      ],
+      "hintPrompt": "For each level, say what is organised and how it is held together. Distinguish folding within one chain from bringing separate chains together.",
+      "noAnswerHints": true,
+      "nomnem": true
+    },
+    {
+      "t": "pairs",
+      "tier": "H",
+      "q": "Match each bond to its role in protein structure.",
+      "pairs": [
+        [
+          "Peptide bond",
+          "Joins amino acids in the primary structure"
+        ],
+        [
+          "Hydrogen bonds",
+          "Hold the α-helix and β-pleated sheet in shape"
+        ],
+        [
+          "Disulfide bridge",
+          "Strong bond between sulfur atoms in two R groups"
+        ],
+        [
+          "Ionic bond",
+          "Forms between oppositely charged R groups"
+        ]
+      ],
+      "decoys": [
+        "Joins amino acids by hydrolysis",
+        "Forms between two amino groups"
+      ],
+      "why": "Peptide bonds join amino acids; hydrogen bonds stabilise secondary structure. Hydrogen bonds, ionic interactions and disulfide bridges can stabilise tertiary structure, including interactions involving side groups.",
+      "nomnem": true,
+      "hintPrompt": "Compare the groups each bond joins, not just its strength. Distinguish chain-building links from interactions that stabilise a fold."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Insulin is made of two polypeptide chains held together by disulfide bridges. Which statement is correct?",
+      "opts": [
+        "It has a quaternary structure, because it has more than one polypeptide",
+        "It has no quaternary structure, because that needs four polypeptides",
+        "It has no quaternary structure, because disulfide bridges are tertiary bonds",
+        "It has a quaternary structure, because it contains disulfide bridges"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Quaternary means more than one polypeptide. Haemoglobin has four, but four is not the rule.",
+        "Disulfide bridges can hold different polypeptides together as well as folding one chain.",
+        "Disulfide bridges are also found within a single polypeptide (tertiary structure). The number of chains is what matters."
+      ],
+      "why": "Quaternary structure = more than one polypeptide chain. Two is enough.",
+      "hintPrompt": "Distinguish folding within one chain from the association of separate chains. Which relationship is described here?",
+      "nomnem": true
+    },
+    {
+      "t": "order",
+      "tier": "H",
+      "q": "Put these in order to explain how a change in DNA can stop an enzyme working.",
+      "items": [
+        "The base sequence of the gene changes",
+        "The sequence of amino acids (primary structure) changes",
+        "Interactions between parts of the polypeptide change",
+        "The tertiary structure changes",
+        "The active site is no longer complementary to the substrate",
+        "Fewer enzyme–substrate complexes form"
+      ],
+      "why": "This is one possible pathway from a DNA change to altered enzyme function; not every mutation has this effect.",
+      "nomnem": true,
+      "hintPrompt": "For each step, ask what has to change before it can happen. Keep changes to the genetic message, the protein and substrate binding distinct."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "How many water molecules are released when a polypeptide of 85 amino acids is formed?",
+      "a": 84,
+      "unit": "molecules",
+      "why": "85 amino acids are joined by 84 peptide bonds. Each condensation reaction releases one water molecule.",
+      "alt": "a1-proteins-8",
+      "hintPrompt": "Model a short linear chain with a few amino acids. Count its joins, then relate the joins to the water molecules released.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Which statement about quaternary structure is correct?",
+      "opts": [
+        "It is a protein made of more than one polypeptide chain",
+        "It is a protein made of exactly four polypeptide chains",
+        "It is the fourth type of bond found in a protein",
+        "It is the final folding of one polypeptide chain"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Haemoglobin has four chains, but two or more is enough.",
+        "Quaternary describes a level of structure, not a bond.",
+        "The folding of one chain is the tertiary structure."
+      ],
+      "why": "Quaternary structure = more than one polypeptide chain."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fig": "photo:fried-egg-white-set",
+      "q": "Egg white contains a lot of dissolved protein. The photograph shows an egg in a hot frying pan. The egg white has turned from clear to white because its proteins have been denatured.\nWhat has happened to the protein molecules?",
+      "opts": [
+        "Hydrogen bonds have broken, so the tertiary structure has changed",
+        "Peptide bonds have broken, so the primary structure has changed",
+        "The proteins have been hydrolysed into separate amino acids",
+        "The R groups have been removed, so the polypeptides are shorter"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Denaturation can change folding while peptide bonds and the amino acid sequence remain intact.",
+        "Denaturation does not necessarily hydrolyse peptide bonds; the polypeptide chains can remain intact.",
+        "The R groups are not removed; interactions stabilising the folded shape can be disrupted."
+      ],
+      "hint": "Which bonds hold the tertiary structure in shape? Which bonds join the amino acids?",
+      "why": "Heating can disrupt interactions such as hydrogen bonds, changing tertiary structure. Peptide bonds generally remain intact, so primary structure is unchanged."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which is a conjugated protein?",
+      "opts": [
+        "Haemoglobin, because it has non-protein haem groups",
+        "Insulin, because it is a hormone",
+        "Amylase, because it catalyses digestion",
+        "Keratin, because it is fibrous"
+      ],
+      "a": 0,
+      "why": "Haemoglobin is conjugated: its polypeptide chains are associated with non-protein haem groups.",
+      "hintPrompt": "Think about the shape, function and components of the proteins named."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which group contains three fibrous proteins?",
+      "opts": [
+        "Collagen, keratin and elastin",
+        "Insulin, haemoglobin and amylase",
+        "Collagen, amylase and insulin",
+        "Elastin, haemoglobin and insulin"
+      ],
+      "a": 0,
+      "why": "Collagen, keratin and elastin are fibrous proteins with structural roles.",
+      "hintPrompt": "Think about the shape, function and components of the proteins named."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which protein allows tissues such as artery walls to stretch and recoil?",
+      "opts": [
+        "Elastin",
+        "Insulin",
+        "Amylase",
+        "Haemoglobin"
+      ],
+      "a": 0,
+      "why": "Elastin gives elastic tissues the ability to stretch and recoil.",
+      "hintPrompt": "Think about the shape, function and components of the proteins named."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which pair gives two globular proteins?",
+      "opts": [
+        "Insulin and amylase",
+        "Collagen and keratin",
+        "Keratin and elastin",
+        "Collagen and elastin"
+      ],
+      "a": 0,
+      "why": "Insulin is a protein hormone and amylase is an enzyme; both are globular proteins.",
+      "hintPrompt": "Think about the shape, function and components of the proteins named."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Where are hydrophilic R groups often found in a soluble globular protein?",
+      "opts": [
+        "Facing the surrounding water",
+        "Only inside the haem group",
+        "Always joined to DNA",
+        "Only in the middle of a lipid bilayer"
+      ],
+      "a": 0,
+      "why": "Hydrophilic R groups can face outward and interact with water.",
+      "hintPrompt": "Think about whether the R group interacts readily with water."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Where do hydrophobic R groups tend to cluster in a soluble globular protein?",
+      "opts": [
+        "Away from water in the interior",
+        "Exclusively in the surrounding water",
+        "Inside the cell nucleus as free nucleotides",
+        "In a separate phospholipid bilayer"
+      ],
+      "a": 0,
+      "why": "Hydrophobic R groups tend to cluster away from water, contributing to folding.",
+      "hintPrompt": "Think about whether the R group interacts readily with water."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "How are peptide bonds broken during hydrolysis?",
+      "opts": [
+        "Water is used to break the bonds",
+        "Water is released as the bonds are broken",
+        "Phosphate groups join the amino acids together",
+        "Amino acids are linked by condensation"
+      ],
+      "a": 0,
+      "why": "Hydrolysis uses water to break peptide bonds; condensation forms peptide bonds and releases water.",
+      "hintPrompt": "Compare the roles of water in hydrolysis and condensation."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In haemoglobin, what is the haem group?",
+      "opts": [
+        "A non-protein prosthetic group that can bind oxygen",
+        "An amino acid in the polypeptide chain",
+        "A carbohydrate that stores energy",
+        "A phospholipid in the cell membrane"
+      ],
+      "a": 0,
+      "why": "Haem is a non-protein prosthetic group associated with haemoglobin; it can bind oxygen.",
+      "hintPrompt": "Think about the non-protein part of this conjugated protein."
+    }
+  ],
+  "photos": {
+    "fried-egg-white-set": {
+      "src": "/assets/catchup-photos/fried-egg-white-set.webp",
+      "w": 960,
+      "h": 720,
+      "alt": "A fried egg in a dark pan. The egg white around the yolk is white and solid. The yolk is yellow and shiny.",
+      "credit": [
+        [
+          "Fried egg cooking in a pan",
+          "https://commons.wikimedia.org/wiki/File:Fried_egg_cooking_in_a_pan.jpg"
+        ],
+        [
+          "Horacio Cambeiro"
+        ],
+        [
+          "CC BY-SA 3.0",
+          "https://creativecommons.org/licenses/by-sa/3.0/"
+        ],
+        [
+          "resized and converted to WebP"
+        ]
+      ]
+    }
+  },
+  "takeHome": [
+    "Primary structure is the sequence of amino acids in a polypeptide joined together by peptide bonds. Changes can alter a protein’s structure and function.",
+    "Secondary structure includes α-helices and β-pleated sheets held by hydrogen bonds.",
+    "Tertiary folding is stabilised by hydrogen and ionic bonds, disulfide bridges and hydrophobic/hydrophilic interactions.",
+    "Quaternary structure involves more than one polypeptide; haemoglobin also has haem prosthetic groups."
+  ],
+  "sourceExamNotes": [],
+  "sourceExamTraps": [
+    {
+      "exam": "Describe how amino acids join to form a polypeptide, and describe the levels of protein structure.",
+      "marks": 5,
+      "pupil": "Amino acids are joined by peptide bonds, formed in condensation reactions. Hydrogen bonds hold the secondary structure. Interactions between R groups hold the tertiary structure. A quaternary structure has four polypeptides.",
+      "ask": "Which part must be corrected?",
+      "opts": [
+        "Amino acids are joined by peptide bonds",
+        "Hydrogen bonds hold the secondary structure",
+        "Interactions between R groups hold the tertiary structure",
+        "A quaternary structure has four polypeptides"
+      ],
+      "a": 3,
+      "fb": [
+        "This is correct. Peptide bonds join amino acids.",
+        "This is correct. Hydrogen bonds hold the α-helix and β-pleated sheet.",
+        "This is correct. These include hydrogen bonds, ionic bonds and disulfide bridges.",
+        null
+      ],
+      "hint": "Haemoglobin has four polypeptides. Does every protein with a quaternary structure?",
+      "why": "‘Quaternary’ does not mean four. Any protein with more than one polypeptide has a quaternary structure.",
+      "write": "A quaternary structure contains more than one polypeptide.",
+      "from": "AQA report, June 2023, Paper 1: some students thought that quaternary structure means four polypeptides."
+    }
+  ],
+  "remaining": [
+    "Wider scientific and owner review of the copied lesson and its linked spider-silk Challenge remains open."
+  ],
+  "questionEvidence": [
+    {
+      "position": 1,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 2,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 3,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open. OCR H420/02 June 2022 Q16(a)(i) identifies the bond shown as a peptide bond."
+    },
+    {
+      "position": 4,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 5,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open. OCR H420/01 June 2019 Q20(a)(iii) credits quaternary structure or more than one polypeptide chain."
+    },
+    {
+      "position": 6,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 7,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 8,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open. OCR H420/01 June 2019 Q20(a)(iii) credits quaternary structure or more than one polypeptide chain. OCR H420/03 June 2024 Q5(d) examiner report highlights confusion between tertiary and quaternary structure."
+    },
+    {
+      "position": 9,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 10,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 11,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 12,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 13,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open. OCR H420/01 June 2019 Q20(a)(iii) credits quaternary structure or more than one polypeptide chain. OCR H420/01 June 2019 Q20(a)(iii) contrasts a single-chain protein without quaternary structure with haemoglobin."
+    },
+    {
+      "position": 14,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 15,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open. OCR H420/01 June 2019 Q20(a)(iii) credits quaternary structure or more than one polypeptide chain. OCR H420/03 June 2024 Q5(d) examiner report highlights confusion between tertiary and quaternary structure."
+    },
+    {
+      "position": 16,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 17,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 18,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open. OCR H420/01 June 2019 Q20(a)(iii) credits quaternary structure or more than one polypeptide chain. OCR H420/03 June 2024 Q5(d) examiner report highlights confusion between tertiary and quaternary structure."
+    },
+    {
+      "position": 19,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 20,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open. OCR H420/01 June 2019 Q20(a)(i–ii) credits non-protein prosthetic groups in conjugated proteins."
+    },
+    {
+      "position": 21,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 22,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 23,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 24,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open. OCR H420/01 June 2025 Q21(b) credits hydrophilic R groups on the outside of soluble globular haemoglobin."
+    },
+    {
+      "position": 25,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 26,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2(k–o), the copied AQA source and the owner’s peptide-bond and primary-structure wording; wider review remains open."
+    },
+    {
+      "position": 27,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Original practice: OCR Biology A H420 specification v4.1 2.1.2(n) identifies haemoglobin as a conjugated protein with a prosthetic group. OCR H420/01 June 2025 Q21(b) credits haem binding oxygen."
+    }
+  ],
+  "changes": [
+    "Copied the complete AQA lesson and linked spider-silk passage first.",
+    "Applied the owner’s chosen peptide-bond and primary-structure wording and added OCR hydrophobic interactions.",
+    "Reframed an uncited marking comparison as scientific reasoning and retained the complete multi-select set.",
+    "Added OCR H420 named globular and fibrous examples, hydrophilic interactions and four practice questions; review remains open.",
+    "Explained hydrophilic and hydrophobic interactions in a soluble globular protein and added two questions.",
+    "Qualified protein structure, substitution and denaturation feedback, and added hydrophilic interactions to the structure explanation.",
+    "Named haem as haemoglobin’s prosthetic group in the teaching and take-home, and added original practice for OCR H420 v4.1 2.1.2(n)."
+  ]
+}

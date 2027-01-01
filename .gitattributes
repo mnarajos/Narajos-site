@@ -1,0 +1,4 @@
+# Preserve whitespace in the byte-for-byte AQA source snapshot.
+data/ocr-biology-a/module2/source-code/alevel-index.html whitespace=-trailing-space
+data/ocr-biology-a/module2/source-code/gene-expression-support/alevel/catchup-figures.js whitespace=-trailing-space
+data/ocr-biology-a/module2/source-code/specialised-gcse/** whitespace=-trailing-space

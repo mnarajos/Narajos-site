@@ -18,9 +18,11 @@
     ...(id === "a3-flow" ? {catchup: "3.4.flowcytometry"} : {}),
     ...(source.startsWith("f173/3.4.blots#") ? {catchup: "3.4.blots"} : {}),
     ...(source.startsWith("f173/3.4.electrophoresis#") ? {catchup: "3.4.electrophoresis"} : {}),
+    ...(section === "2.4" ? {catchup: "2.4.microbiology"} : {}),
     ...(source.startsWith("f173/4.3.recording#") ? {catchup: "4.3.recording"} : {}),
     ...(source.startsWith("f173/4.2.skills#") ? {catchup: "4.2.skills"} : {}),
     ...(source.startsWith("f173/5.1.errors#") ? {catchup: "5.1.errors"} : {}),
+    ...(source.startsWith("f173/3.5.1.titration#") ? {catchup: "3.5.1.titration"} : {}),
     ...(source.startsWith("f173/2.5.immunoassays#") ? {catchup: "2.5.immunoassays"} : {}),
     ...(source.startsWith("f173/3.3.2.gcms#") ? {catchup: "3.3.2.gcms"} : {}),
     ...(source.startsWith("f173/2.3.haematology#") ? {catchup: "2.3.haematology"} : {}),
@@ -318,6 +320,105 @@
     explain: "Moles of alkali = ⟦20.0|1000⟧ × 0.100 = 0.00200. Moles of acid are the same, so concentration = ⟦0.00200|0.0250⟧ = 0.0800 mol/dm³.",
     misconception: "Using 25.0 cm³ for the alkali and 20.0 cm³ for the acid gives 0.125.",
     hintCue: "Find moles of alkali first, then divide by the acid volume in dm³." });
+
+  X("titre-delivered", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#method", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "The burette reads 3.65 cm³ before a titration and 21.90 cm³ at the endpoint. Calculate the titre in cm³.",
+    correct: 18.25,
+    tolerance: 0.0001,
+    answerUnit: "cm³",
+    model: "18.25 cm³",
+    explain: "Subtract the starting reading from the final reading: 21.90 − 3.65 = 18.25 cm³.",
+    misconception: "The final reading alone is the titre only if the burette started at zero.",
+    hintCue: "Which volume was delivered between the two readings?"
+  });
+  X("titre-concordant", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#method", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "A rough titre is 20.80 cm³. The accurate runs give 20.25, 20.35 and 20.65 cm³. Use runs within 0.10 cm³ of each other. Calculate their mean titre in cm³.",
+    correct: 20.3,
+    tolerance: 0.0001,
+    answerUnit: "cm³",
+    model: "20.30 cm³",
+    explain: "20.25 and 20.35 differ by 0.10. Their mean is (20.25 + 20.35) ÷ 2 = 20.30 cm³.",
+    misconception: "The rough run locates the endpoint. The 20.65 reading lies outside the stated range.",
+    hintCue: "Which two accurate runs meet the agreement criterion?"
+  });
+  X("titre-ratio", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#calc", "C:M R:M A:M S:M", {
+    type: "number",
+    stem: "A 10.0 cm³ acid sample reacts with 12.0 cm³ of 0.200 mol/dm³ alkali. Two moles of alkali react with each mole of acid. Calculate the acid concentration in mol/dm³.",
+    correct: 0.12,
+    tolerance: 0.0001,
+    answerUnit: "mol/dm³",
+    model: "0.120 mol/dm³",
+    explain: "The alkali supplies 0.0120 × 0.200 = 0.00240 mol. The acid contains half as many moles. Dividing 0.00120 mol by 0.0100 dm³ gives 0.120 mol/dm³.",
+    misconception: "Applying a 1:1 ratio doubles the calculated acid concentration.",
+    hintCue: "How many moles of acid react with the measured alkali?"
+  });
+  X("titre-overshoot", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#calc", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A student adds excess standard alkali to an acid sample and uses this titre to calculate the acid concentration. Explain how this affects the calculated concentration.",
+    markPoints: ["The recorded alkali volume exceeds the volume needed to react with the acid.", "The calculation assigns too many moles to the fixed acid sample, so its estimated concentration is too high."],
+    markNotes: [
+      {accept: ["More alkali was delivered than was needed for neutralisation."], notEnough: ["The titre is wrong. Say which way the volume changes."]},
+      {accept: ["The calculation counts extra alkali as if it reacted, so it overestimates the amount of acid in the same sample volume."], notEnough: ["The acid becomes more concentrated. Its calculated concentration changes, not the original sample."]}
+    ],
+    model: "The excess volume makes the calculation overestimate the alkali that reacted. This overestimates the acid moles in the pipetted volume and gives too high a concentration.",
+    explain: "Trace the effect from volume through moles to concentration.",
+    misconception: "The acid concentration in the original sample has not changed.",
+    hintCue: "Does all the delivered alkali react with acid?"
+  });
+  X("titre-colour", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#endpoint", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A red sample masks the indicator colour. Justify using a calibrated pH meter to locate the endpoint.",
+    markPoints: ["The sample colour obscures the indicator change.", "A meter measures pH independently of colour; the rapid change in pH identifies the endpoint region."],
+    markNotes: [
+      {accept: ["The background colour hides the indicator transition."], notEnough: ["The sample is red. Connect this to the difficulty in judging the endpoint."]},
+      {accept: ["The meter can detect a sharp change in pH even when no colour change can be seen."], notEnough: ["A meter is more accurate. Explain which signal it measures."]}
+    ],
+    model: "The red sample makes the indicator change difficult to judge. Meter readings reveal the steep change in pH even when the colour is obscured.",
+    explain: "Connect the sample property to the measurement the instrument makes.",
+    misconception: "A pH of 7 is not a universal endpoint.",
+    hintCue: "Which measured change remains detectable?"
+  });
+  X("titre-curve", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#endpoint", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "The pH readings after adding 14, 15, 16 and 17 cm³ of alkali are 4.3, 4.8, 9.1 and 9.5 respectively. Interpret the readings to locate the endpoint interval. Explain how to narrow it on a repeat.",
+    markPoints: ["The steepest rise occurs between 15 and 16 cm³.", "Take pH readings after smaller additions in that interval."],
+    markNotes: [
+      {accept: ["The largest pH change is from 4.8 to 9.1, between 15 and 16 cm³."], notEnough: ["Exactly 15.5 cm³. The readings only locate an interval."]},
+      {accept: ["Test more closely spaced volumes between 15 and 16 cm³ and record the pH at each."], notEnough: ["Repeat at the same four volumes. That leaves the interval just as wide."]}
+    ],
+    model: "The pH rises by 4.3 between 15 and 16 cm³. On a repeat, add smaller volumes and record pH more frequently within that range.",
+    explain: "The readings bracket the steep rise. They do not give an exact endpoint volume.",
+    misconception: "A higher final pH does not make 17 cm³ the endpoint.",
+    hintCue: "Compare changes between adjacent readings."
+  });
+  X("titre-thermal", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#endpoint", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "During a neutralisation, the temperature rises as titrant is added and then falls. Explain how the temperature pattern can help locate the endpoint in an opaque sample.",
+    markPoints: ["The peak or change from rising to falling temperature indicates the endpoint region in these data.", "A temperature reading does not depend on seeing an indicator change."],
+    markNotes: [
+      {accept: ["Use the titrant volume where the temperature trend turns from rising to falling."], notEnough: ["Give the peak temperature alone. The endpoint is located by the volume at that change."]},
+      {accept: ["A temperature probe can track the reaction even when the mixture hides a colour change."], notEnough: ["The mixture gets clearer. A change in clarity is unnecessary."]}
+    ],
+    model: "Locate the volume near the temperature peak, where the rising trend changes. A thermometer can follow this change in an opaque mixture.",
+    explain: "Compare the direction of change with the volume added.",
+    misconception: "A single high temperature without its associated volume or neighbouring readings cannot establish an endpoint.",
+    hintCue: "Where does the trend change?"
+  });
+  X("titre-auto", "3.5.1", "apply", "transfer", "f173/3.5.1.titration#endpoint", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A laboratory will titrate many similar samples. Compare using an autotitrator with judging each indicator endpoint by eye.",
+    markPoints: ["The autotitrator dispenses titrant and detects the endpoint using an instrument, reducing differences between observers.", "It requires calibration or has a higher equipment cost; visual titration uses simpler equipment."],
+    markNotes: [
+      {accept: ["An instrument applies the same endpoint rule across samples; different people may judge an indicator colour differently."], notEnough: ["It is always right. Its result still depends on setup and calibration."]},
+      {accept: ["A visual setup costs less, or the automated equipment needs calibration. Either comparison is relevant."], notEnough: ["It is better. Give a specific trade-off."]}
+    ],
+    model: "An autotitrator can apply the same endpoint criterion throughout the batch. It costs more and needs calibration. With a visual indicator, staff judge the colour change themselves.",
+    explain: "A useful comparison links the method to a consequence for repeated measurements.",
+    misconception: "Consistent results can still be biased if the instrument is poorly calibrated.",
+    hintCue: "Who or what decides when the endpoint has been reached?"
+  });
 
   // ---- Ions, strips and colorimetry (specification 3.1, 3.2.1, 3.5.2); taught in the four lessons added 21 Dec
   S("a3-cation-ammonium", "3.2.1", "core", "produce", "f173/3.2.1.cations#gas", "C:M R:M A:M S:M",
@@ -1018,6 +1119,44 @@
     "A blood sample does not clump with anti-A or with anti-B. What is the blood group?",
     [["Group O", ""], ["Group A", "Group A cells clump with anti-A."], ["Group B", "Group B cells clump with anti-B."], ["Group AB", "Group AB cells clump with both."]],
     "No clumping means that neither antigen A nor antigen B is present.", "Which group has neither antigen?");
+  X("findings-label", "2.4", "apply", "transfer", "f173/2.4.microbiology#reports", "C:M R:M A:L S:M", {
+    type: "written", stem: "The specimen label says P14. Its report says P41. Explain why the finding cannot yet be assigned to P14.",
+    markPoints: ["The identifiers refer to different records.", "The link between the specimen and the result must be verified before attributing the result to a person."],
+    markNotes: [{accept: ["The codes differ."], notEnough: ["Something is wrong. State the mismatch."]}, {accept: ["The finding could belong to another specimen."], notEnough: ["It must be a typing error. That assumes the cause."]}],
+    model: "The codes differ. Until the laboratory verifies which specimen the report describes, the result cannot be attributed to P14.",
+    explain: "A result can be technically correct and still be attached to the wrong record.", misconception: "Similar-looking codes do not establish identity.", hintCue: "What link is missing?" });
+  X("findings-scope", "2.4", "apply", "transfer", "f173/2.4.microbiology#reports", "C:M R:M A:M S:M", {
+    type: "written", stem: "A report says “target not detected in this sample”. Explain why “the sample contains no microorganisms” goes beyond the evidence.",
+    markPoints: ["The report concerns one target.", "Other microorganisms could be present without being reported by this test."],
+    markNotes: [{accept: ["Only the stated target was tested for."], notEnough: ["The test could be wrong. Consider its scope."]}, {accept: ["The test gives no result for other organisms."], notEnough: ["The sample must contain others. Their presence is unknown."]}],
+    model: "The result concerns the named target. It gives no evidence about whether other microorganisms were present.",
+    explain: "Keep a negative conclusion within the scope of the test and specimen.", misconception: "A negative result for one target does not establish sterility.", hintCue: "What was the test designed to detect?" });
+  X("findings-cause", "2.4", "apply", "transfer", "f173/2.4.microbiology#reports", "C:M R:M A:M S:M", {
+    type: "written", stem: "A skin sample contains an organism also found on healthy skin. Explain why this finding alone cannot establish the cause of a rash.",
+    markPoints: ["The result establishes presence in the sample.", "Presence on healthy skin provides another explanation for the finding, independent of the rash."],
+    markNotes: [{accept: ["The organism was detected."], notEnough: ["The patient has an infection. This assumes causation."]}, {accept: ["It may have been present before the rash as part of the usual skin microbiota."], notEnough: ["It can never cause illness. The evidence does not show that either."]}],
+    model: "The organism was present, but it also occurs on healthy skin. It could have been there independently of the rash.",
+    explain: "Laboratory findings are interpreted alongside clinical evidence.", misconception: "Finding an organism does not by itself show that it caused the symptoms.", hintCue: "What could explain the same finding on healthy skin?" });
+  X("findings-coverage", "2.4", "apply", "produce", "f173/2.4.microbiology#reports", "C:M R:M A:L S:M", {
+    type: "number", stem: "A batch contains 25 reports. Two are pending and three are invalid. Of the completed, valid reports, five are positive. Calculate the percentage positive among the completed, valid reports.",
+    correct: 25, tolerance: 0.001, answerUnit: "%", model: "25%.", explain: "25 − 2 − 3 = 20 valid reports. 5 ÷ 20 × 100% = 25%.", misconception: "Including pending or invalid reports treats an unknown outcome as negative.", hintCue: "Which reports have an interpretable outcome?" });
+  S("findings-observation", "2.4", "core", "complete", "f173/2.4.microbiology#reports", "C:M R:M A:L S:M",
+    "A laboratory photograph shows two pale circular patches. Which entry records only what is visible?",
+    [["Two pale, roughly circular patches are visible", ""], ["Two different species are present", "Patch count does not establish species count."], ["Both patches contain the same species", "Similar appearance alone does not establish identity."], ["The sample is contaminated", "The picture alone does not explain how the patches arose."]],
+    "Record the number, shape and appearance separately from any interpretation.", "What can a reader check directly in the photograph?");
+  X("findings-invalid", "2.4", "core", "produce", "f173/2.4.microbiology#reports", "C:L R:M A:L S:L", {
+    type: "short", stem: "A laboratory reports that a test failed its quality check. Which status applies to its result: positive, negative or invalid?",
+    accepted: ["invalid", "invalid result", "invalid test", "inconclusive", "uninterpretable"], model: "Invalid.", explain: "A failed quality check prevents interpretation in either direction.", misconception: "A negative result requires a valid test.", hintCue: "Can the result be interpreted?" });
+  X("findings-disposal", "2.4", "apply", "produce", "f173/2.4.microbiology#safe", "C:M R:M A:L S:M", {
+    type: "written", stem: "A used laboratory container looks clean. Explain why appearance alone cannot establish that it is safe for ordinary waste.",
+    markPoints: ["Microorganisms can be present without being visible.", "Discarding contaminated material could expose people who handle the waste."],
+    markNotes: [{accept: ["The absence of visible residue does not establish sterility."], notEnough: ["It looks dirty. The question says it looks clean."]}, {accept: ["People handling waste could come into contact with microorganisms."], notEnough: ["It is unsafe. Explain who could be exposed."]}],
+    model: "Microorganisms can remain on a surface that looks clean. Ordinary disposal could expose waste handlers, so the laboratory's waste rules still apply.",
+    explain: "The disposal decision depends on the material’s use and hazard.", misconception: "Visual inspection cannot establish sterility.", hintCue: "What could be present but invisible?" });
+  S("findings-role", "2.4", "core", "complete", "f173/2.4.microbiology#safe", "C:M R:M A:L S:L",
+    "A sample is contaminated during handling. Which consequence concerns the validity of the report?",
+    [["The reported finding may come from outside the original sample", ""], ["The original sample must have contained the reported organism", "Contamination introduces another possible source."], ["Every result in the batch must be negative", "One contamination event does not establish other outcomes."], ["A result recorded twice becomes valid", "Copying the same result does not resolve its origin."]],
+    "Asepsis helps preserve the link between the specimen and the reported finding.", "Which answer concerns where the finding came from?");
   S("a2-lawn-plate", "2.4", "core", "produce", "f173/2.4.microbiology#plates", "C:M R:M A:M S:M",
     "Which plate is most suitable for testing antibiotic discs?",
     [["A lawn plate, with even growth", ""], ["A streak plate, with single colonies", "Single colonies do not show clear zones around discs."], ["An uninoculated sterile plate", "There would be no bacteria to test."], ["A plate left open to the air", "That would be contaminated."]],

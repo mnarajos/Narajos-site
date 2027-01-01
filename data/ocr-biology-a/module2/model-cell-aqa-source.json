@@ -1,0 +1,582 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR H420 2.1.5(d) model-cell investigation",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "sav",
+    "title": "Surface area to volume ratio",
+    "spec": "3.3.1",
+    "needs": [],
+    "key": [
+      "The size and metabolic rate of an organism affect the amount of each substance it must exchange with its environment.",
+      "As an organism gets larger, its <b>surface area to volume ratio</b> gets smaller. Its surface is too small for diffusion alone to supply all its cells, and the diffusion distance to the cells in the middle is too long.",
+      "Larger organisms are adapted by a <b>flattened shape</b> or <b>specialised exchange surfaces</b> (gills, lungs, villi) and by <b>mass transport</b> systems.",
+      "Efficient exchange surfaces have a <b>large surface area</b>, a <b>short diffusion distance</b> and a <b>steep concentration gradient</b> that is maintained.",
+      "Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate."
+    ],
+    "gate": "Surface area to volume ratio explains why every exchange system in this topic exists. Every adaptation is about area, distance, or gradient.",
+    "st": 1,
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: why do large, multicellular organisms need exchange surfaces such as lungs?",
+      "opts": [
+        "They have a small surface area to volume ratio",
+        "Their cells are bigger, so each cell needs more oxygen",
+        "Their cells respire faster than the cells of small organisms",
+        "Gases cannot diffuse through a cell membrane"
+      ],
+      "a": 0,
+      "why": "Large organisms have a small surface area compared with their volume, so diffusion across their outer surface is too slow and they need special exchange surfaces."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In simple words, what happens to the surface area to volume ratio as an organism gets bigger?",
+      "opts": [
+        "It gets smaller",
+        "It gets bigger",
+        "It stays the same",
+        "It doubles each time"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Volume grows faster than surface area, so the ratio falls.",
+        "The ratio depends on size, so it does change.",
+        "It does not change by a fixed amount."
+      ],
+      "why": "Volume increases faster than surface area as size increases, so surface area to volume ratio decreases."
+    },
+    {
+      "t": "gen",
+      "tier": "F",
+      "g": "savc"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A single cell is a cube with sides of 10 µm. Calculate its surface area to volume ratio.",
+      "a": 0.6,
+      "unit": ": 1",
+      "why": "Surface area = 6 × 10 × 10 = 600 µm². Volume = 10 × 10 × 10 = 1000 µm³. ⟦600|1000⟧ = 0.6 : 1.",
+      "alt": "a3-sav-3"
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Why can a single-celled organism get enough oxygen by diffusion across its surface, but a large animal is unable to?",
+      "opts": [
+        "Its surface area to volume ratio is larger",
+        "The single-celled organism has a smaller surface area to volume ratio",
+        "Both have the same surface area to volume ratio"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Its surface is large compared with its volume, and every part is close to the surface",
+        "It needs more oxygen per gram than a large animal",
+        "Its cell-surface membrane is thicker, so the cell can store more oxygen for respiration inside the cell",
+        "Large animals have no exchange surfaces at all"
+      ],
+      "a2": 0,
+      "why": "Large surface area to volume ratio and short diffusion distances let diffusion across the surface meet the needs of a small organism.",
+      "fixed": true
+    },
+    {
+      "t": "multi",
+      "tier": "F",
+      "q": "Which three features make an exchange surface efficient?",
+      "n": 3,
+      "opts": [
+        "A large surface area",
+        "A short diffusion distance",
+        "A steep concentration gradient that is maintained",
+        "A thick wall to protect it",
+        "A small number of blood vessels"
+      ],
+      "a": [
+        0,
+        1,
+        2
+      ],
+      "why": "Rate of diffusion ∝ (surface area × difference in concentration) ÷ length of diffusion path."
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each adaptation by how it increases the rate of exchange.",
+      "cats": [
+        "Increases surface area",
+        "Shortens diffusion distance",
+        "Maintains a concentration gradient"
+      ],
+      "items": [
+        [
+          "Villi and microvilli in the ileum",
+          0
+        ],
+        [
+          "Many gill lamellae on each filament",
+          0
+        ],
+        [
+          "Alveolar epithelium one cell thick",
+          1
+        ],
+        [
+          "Capillaries pressed against the alveoli",
+          1
+        ],
+        [
+          "Blood flow carries absorbed oxygen away",
+          2
+        ],
+        [
+          "Ventilation brings in fresh air",
+          2
+        ]
+      ],
+      "why": "Every adaptation does one of three things: more area, shorter distance, or a steeper gradient."
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about large organisms.",
+      "text": "Larger organisms have a/an {smaller} surface area to volume ratio. Diffusion across their surface is too slow, so they have specialised {exchange} surfaces. Some have a/an {flattened} shape, so that no cell is far from the surface. Most also have a/an {mass} transport system.",
+      "extra": [
+        "larger",
+        "osmosis"
+      ],
+      "why": "Small surface area to volume ratio → need exchange surfaces, a flat shape, or mass transport."
+    },
+    {
+      "t": "build",
+      "tier": "F",
+      "q": "Build the equation for the surface area to volume ratio.",
+      "tiles": [
+        "surface area to volume ratio",
+        "=",
+        "surface area",
+        "÷",
+        "volume"
+      ],
+      "extra": [
+        "×",
+        "mass"
+      ],
+      "chem": false,
+      "why": "Surface area to volume ratio = ⟦surface area|volume⟧. Divide, then write the answer as ? : 1."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Which is the odd one out?",
+      "opts": [
+        "The skin of an elephant",
+        "Alveoli",
+        "The gill lamellae of a fish",
+        "Tracheoles"
+      ],
+      "a": 0,
+      "q2": "Why is it the odd one out?",
+      "opts2": [
+        "It is the only one not adapted for gas exchange",
+        "It is the only one found in a mammal",
+        "It is the only one with a large surface area",
+        "It is the only one that is moist"
+      ],
+      "a2": 0,
+      "why": "Alveoli, gill lamellae and tracheoles are specialised gas exchange surfaces. Elephant skin is not used for gas exchange."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "A question asks: “Explain why a flatworm does not need a specialised gas exchange system.” (2 marks) Which answer would score more marks?",
+      "cards": [
+        "Its flat shape gives it a large surface area to volume ratio, so the diffusion distance to every cell is short.",
+        "Being flat means no cell is far from the surface, and its surface area is large compared with its volume."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 2,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "Both give a large surface area to volume ratio and a short diffusion distance",
+        "Both explain the shape but neither mentions oxygen, so both lose a mark",
+        "Both are short, so neither can score two marks",
+        "Only answers that name diffusion can score, so both score one"
+      ],
+      "a2": 0,
+      "why": "Both make the same two points: large surface area to volume ratio and short diffusion distance.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A shrew has a much higher metabolic rate per gram of body mass than an elephant. Which is the best explanation?",
+      "opts": [
+        "The shrew has a larger surface area to volume ratio",
+        "The shrew has a smaller surface area to volume ratio",
+        "The shrew has a larger volume"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "It loses heat faster, so it must respire faster to keep its body temperature",
+        "It needs less energy because it is smaller",
+        "Its large surface absorbs more heat from the environment, so it needs to respire more",
+        "Smaller animals have more mitochondria in each cell"
+      ],
+      "a2": 0,
+      "why": "Large surface area to volume ratio → rapid heat loss → a high rate of respiration is needed to replace the heat.",
+      "fixed": true
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Explain why large multicellular organisms need specialised exchange surfaces and how these surfaces are adapted.",
+      "marks": [
+        "Large organisms have a small surface area to volume ratio",
+        "Diffusion distance to inner cells is too long",
+        "Diffusion across the body surface is too slow to meet their needs",
+        "Exchange surfaces have a large surface area (e.g. villi, alveoli, lamellae)",
+        "They are thin, giving a short diffusion distance",
+        "A concentration gradient is maintained (e.g. by blood flow or ventilation)"
+      ]
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "fixed": true,
+      "q": "A spherical cell grows until its diameter has doubled. What happens to its surface area to volume ratio?",
+      "opts": [
+        "It halves",
+        "It doubles",
+        "It stays the same",
+        "It becomes four times smaller"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The ratio gets smaller as a cell gets bigger.",
+        "Surface area and volume do not increase by the same factor.",
+        "Surface area becomes 4 times bigger, but volume becomes 8 times bigger: ⟦4|8⟧ = one half."
+      ],
+      "why": "Surface area depends on length², volume on length³. Doubling the diameter gives 4 × the area and 8 × the volume, so the ratio halves."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A single cell is a cube with sides of 5 µm. Calculate its surface area to volume ratio.",
+      "a": 1.2,
+      "unit": ": 1",
+      "why": "Surface area = 6 × 5 × 5 = 150 µm². Volume = 5 × 5 × 5 = 125 µm³. ⟦150|125⟧ = 1.2 : 1.",
+      "alt": "a3-sav-3"
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Marking trap. A student writes: “A larger organism has a smaller surface area, so it needs a specialised gas exchange system.” Would this answer gain the mark?",
+      "opts": [
+        "Gains the mark",
+        "Does not gain it"
+      ],
+      "a": 1,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "It must refer to the surface area to volume ratio",
+        "It is correct, because larger organisms have less surface",
+        "It should say larger organisms have a slower metabolism",
+        "It should say diffusion is faster in larger organisms"
+      ],
+      "a2": 0,
+      "why": "A larger organism has a larger surface area, but a smaller surface area to volume ratio. The ratio is what limits diffusion to all its cells.",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Two adults have the same mass, but person A has a larger surface area to volume ratio than person B. Explain why person A is likely to have a higher metabolic rate.",
+      "marks": [
+        "Person A loses heat more quickly",
+        "So a higher rate of respiration is needed to release heat and maintain body temperature"
+      ],
+      "why": "Energy is released, never produced. Link the ratio to heat loss, not to diffusion."
+    }
+  ],
+  "photoQuestions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fig": "photo:frog-on-hand",
+      "q": "A frog can absorb oxygen through its skin as well as through its lungs. The skin is thin and moist, and there are many capillaries just below it.\nHow do the capillaries help the frog to absorb oxygen?",
+      "opts": [
+        "Blood flow keeps the concentration gradient of oxygen steep",
+        "They use ATP to transport oxygen into the blood against its gradient",
+        "They increase the volume of the frog’s body",
+        "They make the diffusion pathway through the skin longer"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Oxygen moves into the blood by diffusion. This does not use ATP.",
+        "A larger volume would reduce the surface area to volume ratio.",
+        "The capillaries are just below the skin, so the diffusion pathway is short."
+      ],
+      "hint": "What does the blood do with the oxygen? How does this affect diffusion?",
+      "why": "The blood carries oxygen away from the skin. The oxygen concentration in the blood near the skin stays low, so the concentration gradient stays steep and oxygen diffuses in faster."
+    }
+  ],
+  "photos": {
+    "frog-on-hand": {
+      "src": "/assets/own-photos/frog-on-hand.webp",
+      "w": 720,
+      "h": 960,
+      "alt": "A small yellow-orange frog with dark markings and a dark patch behind the eye, sitting on the back of a hand in front of green grass.",
+      "credit": [
+        [
+          "Author’s own photograph",
+          "/terms/"
+        ]
+      ]
+    }
+  },
+  "challenge": {
+    "teaching": "<p>As an organism gets larger, its surface area to volume ratio gets smaller, so its surface is too small for diffusion alone and the diffusion distance to central cells is too long. Larger organisms have flattened shapes, specialised exchange surfaces and mass transport systems. Efficient exchange surfaces have a large surface area, a short diffusion distance and a maintained steep concentration gradient. Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate.</p>",
+    "tasks": {
+      "sa-ratio": {
+        "route": "challenge",
+        "title": "Which cube?",
+        "intro": "<p>Three agar cubes have sides of 1 cm, 2 cm and 3 cm.</p>",
+        "prompt": "Which cube has the largest surface area to volume ratio?",
+        "kind": "choice",
+        "choices": [
+          [
+            "1",
+            "The 1 cm cube"
+          ],
+          [
+            "2",
+            "The 2 cm cube"
+          ],
+          [
+            "3",
+            "The 3 cm cube"
+          ],
+          [
+            "same",
+            "They are all the same"
+          ]
+        ],
+        "answer": "1",
+        "hints": [
+          "For a cube of side L, the ratio is 6 ÷ L."
+        ],
+        "correct": "The 1 cm cube: ⟦6 cm²|1 cm³⟧ = 6:1, compared with 3:1 and 2:1.",
+        "retry": "Smaller objects have larger ratios.",
+        "model": "The 1 cm cube.",
+        "next": "sa-calc"
+      },
+      "sa-calc": {
+        "route": "challenge",
+        "title": "Calculate the ratio",
+        "intro": "<p>A cuboid of agar measures 4 cm × 2 cm × 1 cm.</p>",
+        "prompt": "Calculate its surface area to volume ratio. Enter the first number of the ratio to 1 (for 2.5 : 1, enter 2.5).",
+        "kind": "number",
+        "answer": 3.5,
+        "tolerance": 0.01,
+        "unitLabel": "",
+        "hints": [
+          "Surface area = 2(4×2 + 4×1 + 2×1). Volume = 4 × 2 × 1."
+        ],
+        "correct": "Surface area = 2(8 + 4 + 2) = 28 cm². Volume = 8 cm³. ⟦28|8⟧ = 3.5:1.",
+        "retry": "Add the areas of all six faces.",
+        "model": "3.5:1.",
+        "next": "sa-time"
+      },
+      "sa-time": {
+        "route": "challenge",
+        "title": "Agar cubes in acid",
+        "intro": "<p>Agar cubes containing an indicator were placed in acid. The time for the colour to change all the way through was recorded (simulated).</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Time for colour change in agar cubes\"><table><caption>Time for the whole cube to change colour</caption><thead><tr><th scope=\"col\">Side / cm</th><th scope=\"col\">Time / s</th></tr></thead><tbody><tr><th scope=\"row\">0.5</th><td>35</td></tr><tr><th scope=\"row\">1</th><td>140</td></tr><tr><th scope=\"row\">2</th><td>560</td></tr></tbody></table></div>",
+        "prompt": "Which statement best describes the pattern?",
+        "kind": "choice",
+        "choices": [
+          [
+            "four",
+            "Doubling the side length makes the time about four times longer"
+          ],
+          [
+            "two",
+            "Doubling the side length doubles the time"
+          ],
+          [
+            "same",
+            "The time does not depend on size"
+          ],
+          [
+            "less",
+            "Larger cubes change colour faster"
+          ]
+        ],
+        "answer": "four",
+        "hints": [
+          "Compare 35, 140 and 560."
+        ],
+        "correct": "35 → 140 → 560: each doubling of side length multiplies the time by 4, because the distance to the centre doubles and the ratio falls.",
+        "retry": "Divide each time by the one before.",
+        "model": "About four times longer for each doubling.",
+        "next": "sa-explain"
+      },
+      "sa-explain": {
+        "route": "challenge",
+        "title": "Why large animals need lungs",
+        "intro": "<p>A flatworm 1 mm thick gets enough oxygen by diffusion across its body surface. A mouse cannot.</p>",
+        "prompt": "Explain why a mouse needs specialised exchange surfaces and a transport system. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Use surface area to volume ratio and diffusion distance."
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>The mouse is larger, so has a smaller surface area to volume ratio.</li><li>Its surface is too small to supply all its cells / diffusion distance to inner cells is too long.</li><li>It has a high metabolic rate, so needs a lot of oxygen; lungs give a large surface area and blood carries oxygen to cells.</li></ul>",
+        "model": "The mouse has a much smaller surface area to volume ratio than a flatworm, so its body surface cannot supply enough oxygen, and inner cells are too far from the surface for diffusion. It also has a high metabolic rate. Lungs provide a large exchange surface and blood carries oxygen to the cells.",
+        "next": "sa-shrew"
+      },
+      "sa-shrew": {
+        "route": "challenge",
+        "title": "Heat loss in small mammals",
+        "intro": "<p>A pygmy shrew has a mass of about 5 g. An elephant has a mass of about 5,000 kg.</p>",
+        "prompt": "Which statement is correct?",
+        "kind": "choice",
+        "choices": [
+          [
+            "shrew",
+            "The shrew loses heat faster per gram, so needs a higher metabolic rate per gram"
+          ],
+          [
+            "elephant",
+            "The elephant loses heat faster per gram"
+          ],
+          [
+            "same",
+            "Both lose heat at the same rate per gram"
+          ],
+          [
+            "vol",
+            "The shrew has a smaller surface area to volume ratio"
+          ]
+        ],
+        "answer": "shrew",
+        "hints": [
+          "Small animals have a large surface area to volume ratio."
+        ],
+        "correct": "The shrew’s large surface area to volume ratio means it loses heat quickly, so it respires fast to keep warm.",
+        "retry": "Which has more surface per unit of volume?",
+        "model": "The shrew loses heat faster per gram.",
+        "next": "sa-rate"
+      },
+      "sa-rate": {
+        "route": "challenge",
+        "title": "Metabolic rate per gram",
+        "intro": "<p>A 20 g mouse uses 0.06 cm³ of oxygen per gram per minute. A 70 kg human uses 0.004 cm³ per gram per minute.</p>",
+        "prompt": "How many times greater is the mouse’s oxygen use per gram?",
+        "kind": "number",
+        "answer": 15,
+        "tolerance": 0,
+        "unitLabel": "times",
+        "hints": [
+          "⟦0.06|0.004⟧."
+        ],
+        "correct": "⟦0.06|0.004⟧ = 15 times.",
+        "retry": "Divide the mouse value by the human value.",
+        "model": "15 times.",
+        "next": "sa-evaluate"
+      },
+      "sa-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the model",
+        "intro": "<p>A student uses agar cubes to model how diffusion into animals changes with size.</p>",
+        "prompt": "Evaluate agar cubes as a model of oxygen supply to a large animal. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "What does the model show well, and what does it leave out?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger objects have smaller SA:V and longer diffusion distances / slower diffusion to the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
+        "model": "The cubes show well that as size increases, surface area to volume ratio falls and the centre takes longer to reach. But animals are not simple cubes, they have specialised exchange surfaces, they use oxygen in respiration, and blood carries oxygen around the body, so the model leaves out key features.",
+        "next": null
+      }
+    },
+    "ids": [
+      "sa-ratio",
+      "sa-calc",
+      "sa-time",
+      "sa-explain",
+      "sa-shrew",
+      "sa-rate",
+      "sa-evaluate"
+    ],
+    "previousTask": {
+      "sa-calc": "sa-ratio",
+      "sa-time": "sa-calc",
+      "sa-explain": "sa-time",
+      "sa-shrew": "sa-explain",
+      "sa-rate": "sa-shrew",
+      "sa-evaluate": "sa-rate"
+    }
+  },
+  "examNotes": [],
+  "examTraps": [
+    {
+      "exam": "A mouse has a higher metabolic rate per gram than a horse. Explain why.",
+      "marks": 3,
+      "pupil": "A mouse has a larger surface area to volume ratio. So it loses more heat per gram of body mass. Respiration produces heat to replace this.",
+      "ask": "Which word is rejected?",
+      "opts": [
+        "ratio",
+        "loses",
+        "produces",
+        "replace"
+      ],
+      "a": 2,
+      "fb": [
+        "This is correct. The comparison is of surface area to volume ratio.",
+        "This is correct. Heat is lost at the body surface.",
+        null,
+        "This is correct. The heat that is lost must be replaced."
+      ],
+      "hint": "Energy cannot be created. Which verb suggests that it is?",
+      "why": "Energy is not made. Respiration releases heat.",
+      "write": "Respiration releases heat to replace the heat that is lost.",
+      "from": "AQA report and mark scheme, June 2019, Paper 1: ‘heat is produced’ was rejected."
+    }
+  ],
+  "takeHome": [
+    "As an organism gets larger, its surface area to volume ratio falls, so diffusion alone cannot supply all its cells and the diffusion distance to central cells is too long.",
+    "Larger organisms are adapted by a flattened shape or specialised exchange surfaces (gills, lungs, villi) and by mass transport systems; efficient exchange surfaces have a large surface area, a short diffusion distance and a maintained steep concentration gradient.",
+    "Small mammals have a large surface area to volume ratio, so they lose heat quickly and need a high metabolic rate.",
+    "Compare surface area to volume ratios, not total surface areas."
+  ],
+  "sourceFileHashes": {
+    "public/alevel/index.html": "206e4e4d38a369adecafe045024f93a890c354edade505d685f73fea981b017d",
+    "public/alevel/questions/a3.js": "0ccc4da2ae3992ba6ced63ed8d6056be8496145068aab3cbdaecefe37c5169fe",
+    "public/alevel/lesson-challenges/engine.js": "e5b09577c058662e9dba767f78ac2e740468dd58b58a286651cd72e67b9eaafc",
+    "public/alevel/lesson-challenges/topic3.js": "289feab3ff26dc4661a3efd9f1ea9669e8d6669dab4abc9a681fc3e4c6315dab",
+    "public/alevel/photo-questions.js": "4b3529bfeac70a183dbf451ce7c8447499fc3fe48c911ce542f26415f6f4a2a0",
+    "public/alevel/take-home-data-1.js": "4f233c5290defe45dfd40b3d2d4237fc3672b95e22ad8782b6b6021617d14019",
+    "public/alevel/exam-notes-data.js": "866ff409769cb814759d69c9ec13a8c4e9c34ec1503595f443f0ce9c0958465d",
+    "public/alevel/exam-traps-data.js": "5a565137d12cd75f458a63458a29054aad5f8ccdd7d3964d6e420954a79a168e",
+    "public/alevel/teaching-data.js": "e6f97d035ebf917e45ef81dc443edc3c3af776027c5389479082b4097bc8f8f1",
+    "public/alevel/catchup-exchange-figures.js": "7f63546d52e82d58e740696c4efd7e94d6d18a79f8679107f30b993a6dae7fec",
+    "public/alevel/catchup-risk-surface-figures.js": "a7159f1c0a9f6986ca8143cfd8f0af16a279e5aef4ba77a85758e01f4f97fcc3",
+    "public/alevel/catchup-single-cell-exchange.js": "2efca1d0785922a1fbc10e434416fbcba9118dd29597d985d3908a0ee30807fd",
+    "public/assets/own-photos/frog-on-hand.webp": "78bc18da346bc9a70e0fa767b754cb07143ca0e3bf249b04ca99b746b8b5413d"
+  }
+}

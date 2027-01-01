@@ -1,0 +1,325 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.4 application",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "pass1",
+    "title": "Read the passage: lactose intolerance",
+    "spec": "3.1",
+    "needs": [
+      "sugars",
+      "enzymes",
+      "tests"
+    ],
+    "key": [
+      "<b>Read the whole passage once</b> before the questions. Then go back to the lines each question names.",
+      "‘<b>Use information from the passage</b>’ means use what the lines say. ‘<b>…and your own knowledge</b>’ means also add A-level biology that the passage does not give.",
+      "The passage is often about something you have not studied. The questions still test the specification: here, disaccharides, enzymes and the test for reducing sugars."
+    ],
+    "gate": "AQA papers often include a question built on a passage about an unfamiliar topic. The passage stays at the top of each question: tap its title to open or close it.",
+    "passage": {
+      "title": "Lactose intolerance",
+      "lines": [
+        "Milk contains the disaccharide lactose. In the small intestine, the enzyme",
+        "lactase hydrolyses lactose into glucose and galactose, which are absorbed into the blood.",
+        "In most mammals, less lactase is made after the young stop feeding on milk.",
+        "In some human populations, a mutation keeps lactase production high in adults.",
+        "In people who make little lactase, much of the lactose they drink is not hydrolysed.",
+        "It passes to the large intestine, where bacteria use it as a respiratory substrate.",
+        "Their anaerobic respiration releases gases, such as carbon dioxide and hydrogen,",
+        "which cause bloating. The lactose also makes the water potential of the gut contents",
+        "more negative, so water moves into the large intestine by osmosis, causing diarrhoea.",
+        "Lactose-free milk is made by passing milk over lactase that is immobilised on beads.",
+        "The lactase is not released into the milk, and the same beads can be used many times.",
+        "Doctors can test for lactose intolerance by measuring blood glucose after a lactose drink."
+      ]
+    },
+    "st": 5,
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: what type of molecule is lactase?",
+      "opts": [
+        "An enzyme",
+        "A sugar",
+        "A lipid",
+        "A hormone"
+      ],
+      "a": 0,
+      "why": "Lactase is an enzyme; -ase is a common enzyme-name ending. Lactose is the sugar it hydrolyses."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Lines 1–2: which bond does lactase hydrolyse?",
+      "opts": [
+        "Glycosidic bond",
+        "Peptide bond",
+        "Ester bond",
+        "Phosphodiester bond"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Peptide bonds join amino acids.",
+        "Ester bonds join glycerol and fatty acids.",
+        "Phosphodiester bonds join nucleotides."
+      ],
+      "why": "Lactose is a disaccharide, so its two monosaccharides are joined by a glycosidic bond."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Lines 3–4: which statement does the passage support?",
+      "opts": [
+        "Most adult mammals make less lactase than their young do",
+        "All adult humans make very little lactase, whatever their population",
+        "The mutation stops lactase being made in adults",
+        "Young mammals do not make any lactase while they feed on milk"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Line 4 says some human populations keep lactase production high.",
+        "Line 4 says the mutation keeps production high, not that it stops it.",
+        "Line 3 says less lactase is made after the young stop feeding on milk, so the young do make it."
+      ],
+      "why": "Line 3 says less lactase is made after the young stop feeding on milk. Read exactly what the lines say – no more."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Line 12: a person’s blood glucose rises very little after a lactose drink. A doctor says this suggests lactose intolerance. Which extra result would make this conclusion more secure?",
+      "hintPrompt": "Separate lactose hydrolysis, sugar absorption and the blood-glucose response.",
+      "hint": "Ask which comparison tests what happens after hydrolysis, and what it leaves unmeasured.",
+      "opts": [
+        "Their blood glucose rises normally after a glucose drink of the same mass",
+        "Their blood glucose rises very little after a second lactose drink as well",
+        "Their blood glucose was measured more often in the hour after the drink",
+        "Their blood glucose concentration is normal before the lactose drink"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Repeating the same test does not rule out a problem with absorbing glucose.",
+        "More readings give more detail but do not rule out other explanations.",
+        "A normal starting value does not show that glucose can be absorbed."
+      ],
+      "why": "A normal response to glucose supports absorption and a blood-glucose response without first hydrolysing lactose. Compared with the small lactose response, this makes reduced lactose hydrolysis more plausible. It does not measure lactase directly, exclude every alternative explanation or establish a diagnosis by itself."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Lines 6–7: what does ‘respiratory substrate’ mean here?",
+      "opts": [
+        "A molecule that bacteria break down to release energy",
+        "A product of respiration that the bacteria give out",
+        "An enzyme that the bacteria use to respire lactose",
+        "A gas, such as hydrogen, made in respiration"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That is a product, not a substrate.",
+        "A substrate is the molecule an enzyme acts on, not the enzyme.",
+        "Hydrogen is a product of the bacteria’s respiration."
+      ],
+      "why": "A respiratory substrate is the molecule that is respired – here, lactose."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Lines 1–2: lactase hydrolyses lactose, but not sucrose. Why?",
+      "opts": [
+        "Only lactose fits the active site",
+        "Sucrose is not a disaccharide",
+        "Sucrose has no glycosidic bond"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "The active site is complementary to lactose, not to sucrose",
+        "Sucrose is a monosaccharide, so there is no bond to hydrolyse",
+        "Sucrose is joined by a peptide bond, which lactase cannot hydrolyse",
+        "Sucrose denatures lactase, so the enzyme stops working"
+      ],
+      "a2": 0,
+      "why": "Enzymes are specific: the shape of lactase’s active site is complementary only to lactose."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A glass holds 250 cm³ of milk. Milk contains 4.8 g of lactose per 100 cm³. Calculate the mass of lactose in the glass.",
+      "a": 12,
+      "unit": "g",
+      "why": "4.8 × ⟦250|100⟧ = 12 g.",
+      "alt": "p1mass"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A carton holds 200 cm³ of milk. Milk contains 4.7 g of lactose per 100 cm³. Calculate the mass of lactose in the carton.",
+      "a": 9.4,
+      "unit": "g",
+      "why": "4.7 × ⟦200|100⟧ = 9.4 g.",
+      "alt": "p1mass"
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Lines 10–11: give one advantage of immobilising the lactase.",
+      "opts": [
+        "The lactase can be reused, and it does not end up in the milk",
+        "The lactase works faster, because it is not attached to anything",
+        "The milk is sterilised as it passes over the beads of lactase",
+        "The lactase changes the lactose into a protein the body can use"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Immobilised lactase is attached to beads.",
+        "The passage says nothing about sterilising, and lactase does not kill microorganisms.",
+        "Lactase hydrolyses lactose into sugars, not proteins."
+      ],
+      "why": "Lines 10–11 give both advantages: the enzyme stays on the beads, so it does not contaminate the milk, and it can be reused."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Lines 10–11: lactose-free milk still gives a brick-red precipitate in Benedict’s test. Explain why.",
+      "opts": [
+        "Its glucose and galactose are both reducing sugars",
+        "Some lactose is left, and lactose is the only reducing sugar",
+        "Lactase is a protein, and proteins turn Benedict’s reagent brick-red",
+        "The beads release reducing sugars into the milk as it flows past"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Glucose and galactose are reducing sugars too.",
+        "Proteins are tested with biuret reagent, not Benedict’s.",
+        "Line 11 says nothing is released from the beads."
+      ],
+      "why": "Lactose is hydrolysed into glucose and galactose, and both are reducing sugars."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Line 12: a person with lactose intolerance drinks a lactose solution. What happens to their blood glucose concentration?",
+      "opts": [
+        "It rises only a little",
+        "It rises a lot",
+        "It falls"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Little lactose is hydrolysed, so little glucose is absorbed",
+        "Lactose itself is absorbed and is measured as glucose",
+        "Bacteria in the large intestine use up the blood glucose",
+        "Lactose is hydrolysed in the large intestine, and the glucose is absorbed there"
+      ],
+      "a2": 0,
+      "why": "With little lactase, little glucose is released and absorbed, so blood glucose rises much less than in a person who makes plenty of lactase."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Use information from lines 5–9 and your own knowledge to explain why a person who makes little lactase gets bloating after drinking milk.",
+      "marks": [
+        "Little lactase, so most lactose is not hydrolysed in the small intestine",
+        "Lactose is a disaccharide, so it is not absorbed",
+        "The lactose reaches the large intestine, where bacteria respire it anaerobically",
+        "Gases such as carbon dioxide and hydrogen are released, causing bloating"
+      ]
+    }
+  ],
+  "photoQuestions": [],
+  "photos": {},
+  "challenge": null,
+  "examNotes": [],
+  "examTraps": [],
+  "takeHome": [
+    "Read the whole passage once, then return to the lines each question names.",
+    "'Use information from the passage' means use what the lines say; 'and your own knowledge' means also add A-level biology the passage does not give.",
+    "The passage is often unfamiliar, but the questions still test the specification, here disaccharides, enzymes and the test for reducing sugars."
+  ],
+  "vocabulary": [
+    {
+      "id": "lactase",
+      "term": "Lactase",
+      "meaning": "An enzyme in the small intestine that splits lactose into glucose and galactose.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "enzymes",
+        "sugars"
+      ],
+      "status": "additional",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/34-3-digestive-system-processes"
+      ],
+      "catchup": "#catchup-a1-pass1"
+    },
+    {
+      "id": "immobilised-enzyme",
+      "term": "Immobilised enzyme",
+      "meaning": "An enzyme fixed in place, for example by attaching it to beads, so it can act on a substance without travelling with it.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "enzymes",
+        "sugars"
+      ],
+      "status": "additional",
+      "support": "selective",
+      "sources": [
+        "https://edu.rsc.org/download?ac=11845"
+      ],
+      "catchup": "#catchup-a1-pass1",
+      "variants": [
+        "immobilised",
+        "immobilized",
+        "immobilised enzymes",
+        "immobilized enzyme"
+      ],
+      "match": {
+        "cue": "enzyme|lactase|beads|substrate"
+      }
+    }
+  ],
+  "inlineFigureNames": [],
+  "generatorNames": [],
+  "sourceFileHashes": {
+    "public/alevel/index.html": "206e4e4d38a369adecafe045024f93a890c354edade505d685f73fea981b017d",
+    "public/alevel/questions/a1.js": "19d7876a226f77c40af7508f08d982bb615a129f31d60d5b0a4d92218f4172f8",
+    "public/alevel/lesson-challenges/engine.js": "e5b09577c058662e9dba767f78ac2e740468dd58b58a286651cd72e67b9eaafc",
+    "public/alevel/lesson-challenges/topic1.js": "b4c2e954129116b4eb906cbd7f5141246df2ca3d89a1fbf914c2c293a81afaa3",
+    "public/alevel/photo-questions.js": "4b3529bfeac70a183dbf451ce7c8447499fc3fe48c911ce542f26415f6f4a2a0",
+    "public/alevel/lesson-photos.js": "69815e3c3300c71ad4aa90c2a3c33d9500ee0addc5aa05f1e54f292aaffb52cf",
+    "public/alevel/take-home-data-1.js": "4f233c5290defe45dfd40b3d2d4237fc3672b95e22ad8782b6b6021617d14019",
+    "public/alevel/exam-notes-data.js": "866ff409769cb814759d69c9ec13a8c4e9c34ec1503595f443f0ce9c0958465d",
+    "public/alevel/exam-traps-data.js": "5a565137d12cd75f458a63458a29054aad5f8ccdd7d3964d6e420954a79a168e",
+    "public/alevel/vocabulary-topics-1-4.js": "b8d9d939628451013238c6cc3a2b6dc6cb98a73bcee04c5c4edd24d78af5ee1f",
+    "public/alevel/exam-skills.js": "4fdde53dca57cf40ea5904d4c41640b64ce6852e2c9f6256861779e85c1c38c9",
+    "public/alevel/catchup-figures.js": "435227df7796e4d4578cb04e4a1f166293f3812236d0538f9de7d2d22838cf66",
+    "public/alevel/catchup-molecules-figures.js": "67ae7c87aaa96ab191850b481aebf2dd3957bc75899cca848776438803efb0f7",
+    "public/alevel/catchup-biomolecule-extra-figures.js": "3be40f322e20a3f2cc532e94dd34744beef429d922bfef4b3b77802798b19dbe",
+    "public/alevel/catchup-nucleic-comparison.js": "927e6ae0a055bc462f50cd8dd038a72e02b3c671785ffd39cc8b7e9902902461",
+    "public/alevel/catchup-lipid-storage.js": "e30ae37df4d991c51e55156b554cef2d18d2fd5491bf477d41e2a0f66e53b985",
+    "public/alevel/catchup-glucose-standards.js": "2175b0ed8f20173c3675e05f58d52affd87b86baf6ccd58e52fb4db70f4a7e44",
+    "public/assets/catchup-visuals.js": "8ca566ee08471966d21ba72e4d54bf74b9980f2a2e1905828e0567a90bf8b0b5",
+    "public/alevel/lesson-animations.js": "0d9d10a057729c7b5623c4e2b1597644c36d99a1f9ddf789a72a492a8d16ffc4",
+    "public/assets/lesson-animation.js": "3920ae296c64e9f18540c3d4be9749bc07052e98627bcdc3895f89e6051fa8c7"
+  }
+}

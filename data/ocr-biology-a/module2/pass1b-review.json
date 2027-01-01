@@ -1,0 +1,268 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "course": "OCR Biology A H420",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "scope": "Original spider-silk application passage linked to OCR H420 2.1.2(k–o).",
+  "concept": {
+    "id": "pass1b",
+    "title": "Read the passage 2: spider silk",
+    "spec": "OCR Biology A · application",
+    "needs": [
+      "proteins"
+    ],
+    "key": [
+      "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+      "‘<b>Use the information in the passage and your own knowledge</b>’: use what the lines say, and add the A-level biology that the passage does not give.",
+      "The questions get harder as you go: understand the passage, apply your biology to it, then evaluate a claim about it."
+    ],
+    "gate": "The passage stays at the top of each question: tap its title to open or close it.",
+    "passage": {
+      "title": "Spider silk",
+      "src": "Some numbers are simplified for practice.",
+      "lines": [
+        "Spider silk is made mostly of proteins called spidroins. Each spidroin is one very long polypeptide of up to 3500 amino acids.",
+        "Much of its primary structure is made of short sequences of amino acids repeated many times.",
+        "One type of repeat is a run of the amino acid alanine. Another type is rich in glycine.",
+        "The alanine-rich regions fold into β-pleated sheets, held by hydrogen bonds between neighbouring parts of the chains.",
+        "These sheets contribute to silk strength. Glycine-rich regions can form less ordered, stretchy parts.",
+        "Before it is spun, the silk is a concentrated solution of spidroins stored in a gland.",
+        "As it leaves the spider, the pH falls from about 7.6 to 5.7 and water is removed, so the chains line up and the β-pleated sheets form.",
+        "By mass, the strongest spider silk is stronger than steel.",
+        "Scientists have put spidroin genes into bacteria, but the bacteria make much shorter spidroins, and fibres spun from them are weaker."
+      ]
+    },
+    "st": 5,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: proteins are made from which smaller molecules?",
+      "opts": [
+        "Amino acids",
+        "Glucose molecules",
+        "Fatty acids",
+        "Nucleotides"
+      ],
+      "a": 0,
+      "why": "Proteins are polymers of amino acids.",
+      "fb": [
+        null,
+        "Glucose is a monosaccharide.",
+        "Fatty acids are components of triglycerides.",
+        "Nucleotides are the monomers of nucleic acids."
+      ]
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Line 2: what is meant by the primary structure of a spidroin?",
+      "opts": [
+        "The sequence of amino acids in a polypeptide joined together by peptide bonds",
+        "The folding of the chain into β-pleated sheets",
+        "The overall three-dimensional shape of the protein",
+        "The number of polypeptides joined in one protein"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That is the secondary structure.",
+        "That is the tertiary structure.",
+        "That is the quaternary structure."
+      ],
+      "why": "The primary structure is the sequence of amino acids in a polypeptide joined together by peptide bonds."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Line 4: which level of protein structure are the β-pleated sheets?",
+      "opts": [
+        "Secondary structure",
+        "Tertiary structure",
+        "Primary structure",
+        "Quaternary structure"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Hydrogen bonds between parts of polypeptide chains hold the sheets",
+        "Ionic bonds and disulfide bridges hold the final 3D shape",
+        "Peptide bonds join the amino acids in a particular order",
+        "The sheets form when two separate polypeptides join together"
+      ],
+      "a2": 0,
+      "why": "β-pleated sheets are a form of secondary structure, held by hydrogen bonds between sections of polypeptide chains."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Line 1: a spidroin has 3500 amino acid residues, and 30% of them are glycine. How many glycine residues does it contain?",
+      "a": 1050,
+      "unit": "",
+      "why": "⟦30|100⟧ × 3500 = 1050.",
+      "alt": "p1bgly"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A spidroin has 2800 amino acid residues, and 35% of them are alanine. How many alanine residues does it contain?",
+      "a": 980,
+      "unit": "",
+      "why": "⟦35|100⟧ × 2800 = 980.",
+      "alt": "p1bgly"
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Line 7: suggest how the fall in pH helps the chains to line up and form sheets.",
+      "opts": [
+        "Changing pH can change R-group charges and interactions as the chains align",
+        "It hydrolyses peptide bonds, so shorter chains can line up more easily",
+        "It adds water to the chains, so hydrogen bonds form between them",
+        "It denatures the spidroins, so they break down into single amino acids"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "A fall in pH does not hydrolyse peptide bonds here; the chains stay long.",
+        "Line 7 says water is removed, not added.",
+        "The chains stay as polypeptides; they are not broken into amino acids."
+      ],
+      "why": "Changing pH can alter ionisation of some R groups and their interactions. Along with water removal and alignment, this can favour sheet formation; the passage alone does not isolate the pH effect."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Line 9: suggest why fibres made from shorter spidroins are weaker.",
+      "opts": [
+        "Shorter chains could form fewer bonds and sheets linking them to other chains",
+        "Shorter chains contain no peptide bonds, so they break apart easily",
+        "Shorter chains cannot form any hydrogen bonds",
+        "Bacteria cannot make proteins, so the fibres contain no protein at all"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Every polypeptide has peptide bonds.",
+        "Shorter polypeptides can still form hydrogen bonds.",
+        "Bacteria do make the proteins; they are just shorter."
+      ],
+      "why": "Hydrogen bonds help stabilise β-pleated sheets. Shorter chains may have fewer repeats and form fewer interactions, providing a possible explanation for weaker fibres."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "A website says that spider silk is stronger than steel. Use line 8 to evaluate this claim.",
+      "opts": [
+        "Line 8 says by mass: a silk thread as thick as a steel wire may not be stronger",
+        "The claim is correct, because line 8 says spider silk is stronger than steel",
+        "The claim is wrong, because proteins are always weaker than metals",
+        "The claim cannot be judged, because no numbers are given in the passage"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Line 8 adds ‘by mass’, which the website leaves out.",
+        "Line 8 says the opposite for silk compared by mass.",
+        "The words ‘by mass’ are enough to evaluate the claim."
+      ],
+      "why": "Read the exact words: ‘by mass’ and ‘the strongest spider silk’. The website drops both qualifications."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Use lines 2–5 and your own knowledge to explain how the structure of spidroins makes silk both strong and stretchy.",
+      "marks": [
+        "The primary structure has repeated sequences of amino acids",
+        "Alanine-rich regions fold into β-pleated sheets (secondary structure)",
+        "Many hydrogen bonds hold the sheets together, so the silk is strong",
+        "Glycine-rich regions can form less ordered parts that contribute to stretchiness"
+      ]
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Line 1: a spidroin is one polypeptide made of 3500 amino acids. How many peptide bonds does it contain?",
+      "a": 3499,
+      "unit": "",
+      "why": "Each peptide bond joins two neighbouring amino acids, so one chain has one fewer bond than amino acids: 3500 − 1 = 3499."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this about spider silk. Tap the word that is wrong.",
+      "text": "The β-pleated sheets in spider silk are held by peptide bonds between neighbouring parts of the chains. The sheets make the silk strong.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "peptide"
+        ]
+      ],
+      "why": "Line 4: hydrogen bonds hold the sheets. Peptide bonds join the amino acids along each chain."
+    }
+  ],
+  "photos": {},
+  "questionEvidence": [
+    {
+      "position": 1,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
+    },
+    {
+      "position": 2,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
+    },
+    {
+      "position": 3,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
+    },
+    {
+      "position": 4,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
+    },
+    {
+      "position": 5,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
+    },
+    {
+      "position": 6,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
+    },
+    {
+      "position": 7,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
+    },
+    {
+      "position": 8,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
+    },
+    {
+      "position": 9,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
+    },
+    {
+      "position": 10,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
+    },
+    {
+      "position": 11,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against the copied spider-silk context and OCR H420 v4.1 2.1.2(k–o); wider review remains open."
+    }
+  ],
+  "remaining": [
+    "Wider scientific and owner review of this unfamiliar context remains open."
+  ]
+}
