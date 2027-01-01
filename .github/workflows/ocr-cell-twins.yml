@@ -192,6 +192,11 @@ jobs:
           node scripts/check-ocr-module3-carbon-dioxide-draft.mjs
           node scripts/check-ocr-module3-carbon-dioxide-review.mjs
           node scripts/check-ocr-carbon-dioxide-transport-content.mjs
+          node scripts/ocr-module3-plant-source-copy.mjs --verify
+          node scripts/check-ocr-module3-plant-review.mjs
+          node scripts/check-ocr-module3-root-pathways.mjs
+          node scripts/check-ocr-module3-xylem-learn-draft.mjs
+          node scripts/check-ocr-xylem-content.mjs
       - name: Compare both lesson twins with the PR base
         env:
           TWIN_BASE: ${{ github.event.pull_request.base.sha }}

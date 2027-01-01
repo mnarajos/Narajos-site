@@ -8,7 +8,8 @@
     "Leaf gas exchange now distinguishes evaporation at mesophyll walls from diffusion of water vapour through stomata; the stomatal trade-off is qualified.",
     "Exam-trap provenance is retained in the source snapshot but not displayed to students.",
     "OCR-specific pathways, phloem-loading detail, named species, figures, practicals, glossary and independent review remain outstanding.",
-    "Phloem teaching and the mass-flow challenge now distinguish the ATP-driven proton pump from H⁺/sucrose co-transport, following OCR H420/01 October 2021 Q20(e). The ringing question asks for a possible explanation rather than identifying the accumulated substance as observed fact."
+    "Phloem teaching and the mass-flow challenge now distinguish the ATP-driven proton pump from H⁺/sucrose co-transport, following OCR H420/01 October 2021 Q20(e). The ringing question asks for a possible explanation rather than identifying the accumulated substance as observed fact.",
+    "Four xylem option sets are marked as deliberate complete comparisons or a five-option multi-select."
   ],
   "lessons": [
     {
@@ -123,6 +124,7 @@
             "It decreases",
             "It stays the same"
           ],
+          "setOk": true,
           "a": 1,
           "q2": "Which is the best reason?",
           "opts2": [
@@ -176,6 +178,7 @@
             "Leave an air gap at the cut end of the stem",
             "Use a shoot with no leaves"
           ],
+          "setOk": true,
           "a": [
             0,
             1,
@@ -238,6 +241,7 @@
             "During the night",
             "It is the same all the time"
           ],
+          "setOk": true,
           "a": 0,
           "q2": "Which is the best reason?",
           "opts2": [
@@ -263,6 +267,7 @@
             "Answer B",
             "They would score the same"
           ],
+          "setOk": true,
           "fixed": true,
           "a": 0,
           "q2": "What is the best reason?",

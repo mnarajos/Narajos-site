@@ -11,6 +11,7 @@ assert.deepEqual(review.plantQuestionBank,source.plantQuestionBank);
 const copy=structuredClone(review.lessons),original=source.lessons;
 for(let i=0;i<copy.length;i++)for(let j=0;j<copy[i].examTraps.length;j++)if('from' in original[i].examTraps[j])copy[i].examTraps[j].from=original[i].examTraps[j].from;
 for(const i of [6,18])copy[0].revise[i].why=original[0].revise[i].why;
+for(const i of [4,7,11,12])delete copy[0].revise[i].setOk;
 copy[1].concept.key=original[1].concept.key;copy[1].takeHome=original[1].takeHome;
 for(const field of ['q','marks','why'])copy[1].revise[19][field]=original[1].revise[19][field];
 for(const field of ['criteria','model'])copy[1].challenge.tasks['challenge-ph-massflow'][field]=original[1].challenge.tasks['challenge-ph-massflow'][field];
