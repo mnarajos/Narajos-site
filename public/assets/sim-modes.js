@@ -12,6 +12,7 @@
              A function is called each time, so the sentence can follow the view on screen.
      change  called with the mode at the start and after each change: change(mode, start)
      modes   leave out a mode that the page does not have, for example ["explore","practice"]
+     subs    the second line of a mode's button, where the page's mode holds something else: {guided:"Predict, watch, explain"}
    It returns {mode, set(mode), refresh()}. document.body.dataset.simMode always holds the mode, for the page's stylesheet.
    The sentence is written under the switch, in an element with the id "sim-now".
    Keyboard: a mode chosen on the switch keeps the focus on its button, so the next Tab goes into what the mode shows. If a
@@ -20,13 +21,13 @@
 (function(){
 "use strict";
 const ALL=[["explore","Explore","Try the model"],["guided","Guided","Short checks"],["practice","Practice","Question sets"]];
-window.simModes=function({host="sim-modes",now={},change=()=>{},modes}={}){
+window.simModes=function({host="sim-modes",now={},change=()=>{},modes,subs={}}={}){
  const el=typeof host==="string"?document.getElementById(host):host;
  const list=ALL.filter(m=>!modes||modes.includes(m[0])),has=m=>list.some(x=>x[0]===m);
  let mode="explore";
  try{const asked=new URLSearchParams(location.search).get("mode");if(has(asked))mode=asked;}catch(e){}
  if(!has(mode))mode=list[0][0];
- el.innerHTML=`<div class="sim-modes" role="group" aria-label="How to use this simulation" data-n="${list.length}">${list.map(([k,name,sub])=>`<button type="button" data-sim-mode="${k}" aria-pressed="false"><b>${name}</b><span>${sub}</span></button>`).join("")}</div><p class="sim-now" id="sim-now" role="status"></p>`;
+ el.innerHTML=`<div class="sim-modes" role="group" aria-label="How to use this simulation" data-n="${list.length}">${list.map(([k,name,sub])=>`<button type="button" data-sim-mode="${k}" aria-pressed="false"><b>${name}</b><span>${subs[k]||sub}</span></button>`).join("")}</div><p class="sim-now" id="sim-now" role="status"></p>`;
  const say=el.querySelector(".sim-now");
  function refresh(){
   document.body.dataset.simMode=mode;

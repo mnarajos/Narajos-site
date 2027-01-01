@@ -171,6 +171,15 @@ Consistent across courses: route meanings, honest control and progress semantics
 
 **Pages with two modes.** If a page's questions are written for their own still figures and not for the moving model, it has Explore and Practice only, until guided checks are written for it (cardiac cycle and enzyme inhibition on 31 December 2026). A page with no questions has no switch.
 
+**Trial: a simulation with no questions after the prediction** (owner decision, 1 January 2027; Falling and parachutes only). The owner's reason: a student often meets a simulation when the idea is new, so it is not the place to be tested. Questions come later, after time to take the idea in, in Revise or a Milestone. On the trial page:
+
+- **Guided** is predict, watch, explain. One prediction (it can be skipped), each part of the run plays whole, then the explanation is shown as short lines. Pressing a line sets the picture to the moment it describes. Nothing is marked after the prediction. The lines are the points the page's earlier guided questions taught, in the same words.
+- **Explore** opens with the key controls only. "More controls" adds the other variables and a goal to try for; "Fewer controls" goes back. Nothing is marked.
+- There is no Practice mode. The page links to the lesson's questions in Revise, and an old `?mode=practice` address opens Explore.
+- The switch says what Guided holds on this page ("Predict, watch, explain").
+
+Status: a trial held for the owner's review. Rules 1 to 8 above still describe the other converted simulations. Do not convert another page, or remove its questions, until the owner has accepted the trial.
+
 **Not a route.** The modes are ways of using one simulation. They are not learning routes and do not replace Learn, Revise and Challenge.
 
 **Checks.** `scripts/check-simulation-modes.mjs` checks the switch on every page that has it: Explore asks nothing, each mode's line, the address, the keyboard and 320 px. Each simulation's own check covers what its modes hold.
