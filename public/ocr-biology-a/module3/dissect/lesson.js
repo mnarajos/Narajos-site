@@ -20,6 +20,7 @@ window.OcrDissectCopy = {
     "tasks": {
       "di-cover": {
         "route": "challenge",
+        "teaching": "<p>A gill arch supports gill filaments. External structures can protect delicate tissues.</p>",
         "title": "Expose the gills",
         "intro": "<p>Use your knowledge of practical examination and drawing.</p>",
         "prompt": "Which structure can be removed to expose the gills?",
@@ -53,6 +54,7 @@ window.OcrDissectCopy = {
       },
       "di-secure": {
         "route": "challenge",
+        "teaching": "<p>Plan dissections using a stable board and suitable equipment. Avoid holding a specimen by hand while cutting.</p>",
         "title": "Secure a specimen",
         "intro": "<p>Use your knowledge of practical examination and drawing.</p>",
         "prompt": "How can a fish be secured on the dissection board?",
@@ -86,6 +88,7 @@ window.OcrDissectCopy = {
       },
       "di-safety": {
         "route": "challenge",
+        "teaching": "<p>A scalpel is sharp and must be handled under supervision. Keep body parts clear of the blade.</p>",
         "title": "Safe cutting",
         "intro": "<p>Use your knowledge of practical examination and drawing.</p>",
         "prompt": "Which direction should the scalpel cut?",
@@ -119,6 +122,7 @@ window.OcrDissectCopy = {
       },
       "di-identify": {
         "route": "challenge",
+        "teaching": "<p>An exchange surface needs a large surface area and a short diffusion distance. Gill filaments are supported on gill arches.</p>",
         "title": "Identify the structures",
         "intro": "<p>Use your knowledge of practical examination and drawing.</p>",
         "prompt": "What are the small exchange plates on a fish gill filament called?",
@@ -152,6 +156,7 @@ window.OcrDissectCopy = {
       },
       "di-lines": {
         "route": "challenge",
+        "teaching": "<p>Biological drawings record structures that can be observed. They should show the proportions accurately.</p>",
         "title": "Drawing lines",
         "intro": "<p>Use your knowledge of practical examination and drawing.</p>",
         "prompt": "Which feature belongs in a biological drawing?",
@@ -185,6 +190,7 @@ window.OcrDissectCopy = {
       },
       "di-labels": {
         "route": "challenge",
+        "teaching": "<p>Labels identify structures in a drawing. Each label should point precisely to the structure it names.</p>",
         "title": "Labels",
         "intro": "<p>Use your knowledge of practical examination and drawing.</p>",
         "prompt": "How should label lines be drawn?",
@@ -218,6 +224,7 @@ window.OcrDissectCopy = {
       },
       "di-microscope": {
         "route": "challenge",
+        "teaching": "<p>Biologists select equipment according to the size of the structure. A prepared specimen can reveal features that are difficult to see unaided.</p>",
         "title": "Examine the gills",
         "intro": "<p>Use your knowledge of practical examination and drawing.</p>",
         "prompt": "Describe one way to examine removed gills closely.",
