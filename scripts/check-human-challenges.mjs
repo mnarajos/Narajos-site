@@ -951,6 +951,7 @@ load("human-biology/f172-copying-and-expression.js");
 load("human-biology/f172-genetics-gaps.js");
 load("human-biology/f172-linkage-mapping.js");
 load("human-biology/f172-complex-risk.js");
+load("human-biology/f174-f172-nea-teaching-gaps.js");
 load("human-biology/f173-graticule-lesson.js");
 load("human-biology/f173-sample-evidence.js");
 load("human-biology/teaching-flow-f173-gaps.js");
