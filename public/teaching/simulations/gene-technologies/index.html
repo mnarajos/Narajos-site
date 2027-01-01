@@ -23,9 +23,11 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="description" content="Interactive A-level Biology models of the polymerase chain reaction (PCR), genetic fingerprinting, recombinant DNA technology, and DNA probes.">
+<link rel="stylesheet" href="/assets/sim-modes.css">
 <link rel="stylesheet" href="/assets/simulation-shell.css">
 <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
 <script src="/assets/fractions.js"></script>
+<script src="/assets/sim-modes.js"></script>
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
 <script defer src="/assets/coloured-overlay.js"></script>
@@ -118,6 +120,12 @@ button.act:disabled{opacity:.45;cursor:not-allowed}
 .tab:hover{color:var(--txt)}
 .tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#12212b}
 .gt-sec[hidden]{display:none}
+/* The three modes (sim-modes.js). Explore: the models only, so the tasks and the task shown above a model are not drawn.
+   Guided: the Core tasks. Practice: Investigate further and Apply. */
+.sim-modes{--sm-on:var(--accent);--sm-soft:var(--panel);--sm-muted:var(--dim)}
+.sim-now{font-size:14px}
+body[data-sim-mode="explore"] :is(.gt-side,.gt-now){display:none}
+@media(min-width:1100px){body[data-sim-mode="explore"] .gt-cols{grid-template-columns:minmax(0,1fr)}}
 /* the gel */
 .ge-people{display:grid;gap:.5rem;margin:.1rem 0}
 .ge-copy{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;font-size:13px;line-height:1.3}
@@ -185,7 +193,8 @@ button.pq-seq{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.
   <p class="sub">AQA A-level Biology · Topic 8 · interactive models</p>
   <p class="related-note">Also in Topic 8: <a href="/teaching/simulations/gene-expression-mutation/">Gene expression and mutation</a>.</p>
 
-  <div class="tabs" id="tabs" role="group" aria-label="Models">
+  <div id="sim-modes"></div>
+<div class="tabs" id="tabs" role="group" aria-label="Models">
     <button type="button" class="tab" data-tab="pcr" aria-pressed="true">PCR</button>
     <button type="button" class="tab" data-tab="gel" aria-pressed="false">Genetic fingerprinting</button>
     <button type="button" class="tab" data-tab="rec" aria-pressed="false">Recombinant DNA</button>
@@ -411,6 +420,12 @@ const HOWTO={
     q1:"Press Start again. Choose GGACACCTC, then press Add the probe without heating the DNA.",
     q2:"Press Start again. Choose GGACTCCTC, then press Add a label, Heat the DNA, Add the probe, and Wash."}
 };
+/* The three modes (see sim-modes.js): the sets of tasks each mode shows. Explore shows none. */
+const SETS={guided:["core"],practice:["more","apply"]},PANELS=[];
+let WAY="explore";
+const NOW={explore:"Use the models. Nothing asks for an answer.",
+  guided:"Do the tasks in order. Some are done in the model. Some are questions.",
+  practice:"Choose Investigate further or Apply. Then do the tasks."};
 function TaskPanel(px,TASKS,root,onShow){
   const TEACH=TEACHING, IDEA=IDEAS[px], HOW=HOWTO[px];
   const T={area:"core",ti:{core:0,more:0,apply:0},done:{},hint:{},teach:{},ans:{},at:{},pick:{},wrong:{}};
@@ -418,7 +433,10 @@ function TaskPanel(px,TASKS,root,onShow){
   const AREAS=[["core","Core"],["more","Investigate further"],["apply","Apply"]];
   const list=()=>TASKS[T.area], current=()=>list()[Math.min(T.ti[T.area],list().length-1)];
   function draw(focusId){
-    $(px+"-areas").innerHTML='<span class="gt-lab">Tasks</span>'+AREAS.map(([k,n])=>`<button type="button" class="act" data-area="${k}" aria-pressed="${k===T.area}">${n}</button>`).join("");
+    const A=AREAS.filter(a=>(SETS[WAY]||[]).includes(a[0]));
+    if(!A.length){ $(px+"-areas").innerHTML=""; $(px+"-task").innerHTML=""; $(px+"-now").hidden=true; return; }
+    if(!A.some(a=>a[0]===T.area)){ T.area=A[0][0]; if(onShow) onShow(current()); }
+    $(px+"-areas").innerHTML=A.length>1?'<span class="gt-lab">Tasks</span>'+A.map(([k,n])=>`<button type="button" class="act" data-area="${k}" aria-pressed="${k===T.area}">${n}</button>`).join(""):"";
     const L=list(), i=Math.min(T.ti[T.area],L.length-1), t=L[i]; T.ti[T.area]=i;
     let h=`<h3 class="stepnum">Task ${i+1} of ${L.length}</h3>`;
     if(t.type==="write"){
@@ -457,6 +475,7 @@ function TaskPanel(px,TASKS,root,onShow){
     if(b.id===px+"-teachb"||b.id===px+"-teachx") return rtToggle(T.teach,current().id,px+"-teachb",px+"-teach");
     if(b.id===px+"-next"||b.id===px+"-prev"){ T.ti[T.area]+=b.id===px+"-next"?1:-1; if(onShow) onShow(current()); draw(); const h=$(px+"-task"); h.setAttribute("tabindex","-1"); h.focus(); return; }
   });
+  PANELS.push(draw);
   return {draw,current};
 }
 const K=t=>({t,ok:true}), X=(t,fb)=>({t,fb});
@@ -1195,10 +1214,11 @@ const PRB=(function(){
     if(!TABS[k]) k="pcr";
     for(const [t,id] of Object.entries(TABS)) document.getElementById(id).hidden=t!==k;
     bar.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===k));
-    if(push){ try{ history.replaceState(null,"",k==="pcr"?location.pathname:"?tab="+k); }catch(e){} }
+    if(push){ try{ const u=new URL(location.href); if(k==="pcr") u.searchParams.delete("tab"); else u.searchParams.set("tab",k); history.replaceState(null,"",u); }catch(e){} }
   }
   bar.addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) show(b.dataset.tab,true); });
   PCR.init(); GEL.init(); REC.init(); PRB.init();
+  simModes({now:NOW,change:m=>{ WAY=m; for(const draw of PANELS) draw(); }});
   show(new URLSearchParams(location.search).get("tab")||"pcr",false);
 })();
 </script>
