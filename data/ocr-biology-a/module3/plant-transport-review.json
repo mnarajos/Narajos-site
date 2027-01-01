@@ -10,7 +10,8 @@
     "OCR-specific pathways, phloem-loading detail, named species, figures, practicals, glossary and independent review remain outstanding.",
     "Phloem teaching and the mass-flow challenge now distinguish the ATP-driven proton pump from H⁺/sucrose co-transport, following OCR H420/01 October 2021 Q20(e). The ringing question asks for a possible explanation rather than identifying the accumulated substance as observed fact.",
     "Four xylem option sets are marked as deliberate complete comparisons or a five-option multi-select.",
-    "Phloem question 5 has a fourth distractor; three deliberate comparison or multi-select sets are marked as complete."
+    "Phloem question 5 has a fourth distractor; three deliberate comparison or multi-select sets are marked as complete.",
+    "Leaf questions now distinguish floating water-lily leaves from many land leaves, qualify the photosynthesis and wind explanations, and avoid implying all xerophytes share the same features. Complete comparisons and a five-option multi-select are marked."
   ],
   "lessons": [
     {
@@ -1544,7 +1545,7 @@
             "Root hair cells absorb water and mineral ions; they are not pores in a leaf.",
             "Chloroplasts contain chlorophyll for photosynthesis; they are organelles, not leaf pores."
           ],
-          "why": "Stomata are pores, mostly on the lower surface of a leaf, opened and closed by guard cells."
+          "why": "Stomata are pores opened and closed by guard cells. They are often more common on the lower surface of land leaves; floating water-lily leaves have stomata on the upper surface."
         },
         {
           "t": "tap",
@@ -1638,6 +1639,7 @@
             "It decreases",
             "It stays the same"
           ],
+          "setOk": true,
           "a": 1,
           "q2": "Which is the best reason?",
           "opts2": [
@@ -1686,7 +1688,7 @@
             "Oxygen can diffuse out slowly; this is not the main problem.",
             "Guard cells keep their chloroplasts."
           ],
-          "why": "Closing stomata reduces water loss but also reduces CO₂ uptake, so the rate of photosynthesis falls."
+          "why": "Closing stomata reduces water loss but also reduces CO₂ uptake, which can limit photosynthesis."
         },
         {
           "t": "cloze",
@@ -1747,6 +1749,7 @@
             "Answer B",
             "They would score the same"
           ],
+          "setOk": true,
           "fixed": true,
           "a": 0,
           "q2": "What is the best reason?",
@@ -1763,7 +1766,7 @@
         {
           "t": "multi",
           "tier": "H",
-          "q": "Which three features would you expect to see in the leaf of a xerophyte?",
+          "q": "Which three features can reduce water loss in a xerophytic leaf?",
           "n": 3,
           "opts": [
             "A thick waxy cuticle",
@@ -1772,22 +1775,24 @@
             "Many stomata on the upper surface",
             "A thin cuticle"
           ],
+          "setOk": true,
           "a": [
             0,
             1,
             2
           ],
-          "why": "Xerophytes have fewer stomata, often only on the lower surface, and a thick cuticle."
+          "why": "A thick cuticle, sunken stomata and hairs can reduce water loss. Xerophytes differ in their adaptations."
         },
         {
           "t": "two",
           "tier": "H",
-          "q": "A plant is moved from still air into a breeze. What happens to the rate of water loss from its leaves?",
+          "q": "A well-watered plant is moved from still air into a breeze. Other conditions, including temperature and stomatal opening, stay the same. What happens to the rate of water loss?",
           "opts": [
             "It increases",
             "It decreases",
             "It stays the same"
           ],
+          "setOk": true,
           "a": 0,
           "q2": "Which is the best reason?",
           "opts2": [
@@ -1988,7 +1993,7 @@
             "hints": [
               "Where is the air for a floating leaf?"
             ],
-            "correct": "A floating leaf’s underside touches water, so gas exchange must happen through stomata on the upper surface.",
+            "correct": "In a floating water-lily leaf, stomata on the upper surface are in contact with air and allow gas exchange.",
             "retry": "Think about where air is for a floating leaf.",
             "model": "Stomata face the air on the upper surface.",
             "next": "le-trade"

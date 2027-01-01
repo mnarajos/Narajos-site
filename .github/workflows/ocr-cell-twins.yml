@@ -200,6 +200,9 @@ jobs:
           node scripts/check-ocr-module3-phloem-loading.mjs
           node scripts/check-ocr-module3-phloem-learn-draft.mjs
           node scripts/check-ocr-phloem-content.mjs
+          node scripts/check-ocr-module3-named-plants.mjs
+          node scripts/check-ocr-module3-leafgas-learn-draft.mjs
+          node scripts/check-ocr-leafgas-content.mjs
       - name: Compare both lesson twins with the PR base
         env:
           TWIN_BASE: ${{ github.event.pull_request.base.sha }}

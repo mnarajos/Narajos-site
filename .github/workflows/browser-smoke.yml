@@ -947,6 +947,8 @@ jobs:
           node scripts/check-ocr-xylem-practice.mjs
           node scripts/check-ocr-phloem-browser.mjs
           node scripts/check-ocr-phloem-revise.mjs
+          node scripts/check-ocr-leafgas-browser.mjs
+          node scripts/check-ocr-leafgas-revise.mjs
           node scripts/check-ocr-module3-revise-resources.mjs
 
   ocr-cell-division:

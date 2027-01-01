@@ -17,6 +17,10 @@ copy[1].revise[4].opts.pop();for(const i of [7,8,12])delete copy[1].revise[i].se
 for(const field of ['q','marks','why'])copy[1].revise[19][field]=original[1].revise[19][field];
 for(const field of ['criteria','model'])copy[1].challenge.tasks['challenge-ph-massflow'][field]=original[1].challenge.tasks['challenge-ph-massflow'][field];
 copy[2].concept.key=original[2].concept.key;copy[2].concept.gate=original[2].concept.gate;
+for(const i of [4,10,11,12])delete copy[2].revise[i].setOk;
+for(const i of [0,6,11])copy[2].revise[i].why=original[2].revise[i].why;
+for(const i of [11,12])copy[2].revise[i].q=original[2].revise[i].q;
+copy[2].challenge.tasks['le-compare'].correct=original[2].challenge.tasks['le-compare'].correct;
 copy[2].revise[10].cards=original[2].revise[10].cards;copy[2].revise[15].marks=original[2].revise[15].marks;
 copy[2].challenge.tasks['le-marram'].criteria=original[2].challenge.tasks['le-marram'].criteria;copy[2].takeHome=original[2].takeHome;
 assert.deepEqual(copy,original,'Copied plant lessons must be retained apart from recorded edits.');
