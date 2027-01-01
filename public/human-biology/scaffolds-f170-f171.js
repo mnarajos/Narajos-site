@@ -3,6 +3,10 @@
  challenge.js shows them one step at a time: Hint, Another hint, then Sentence starters. Keyed by question id. */
 window.KeystoneHumanScaffolds={
  "lp-f170-islet-release":{"frame":["Compared with the other sample, insulin release will be …","Somatostatin acts on …"],"hints":["Think about how signals from one type of islet cell affect another."]},
+ "lp-f170-cytokinesis-photo":{"frame":["Inside the central outline I can see …","To count two separate cells I would need evidence that …"],"hints":["Compare the dark material with the boundaries around it."]},
+ "lp-f170-mitosis-photo-evidence":{"frame":["The stage is …","In the cell I can see …","This fits the stage because …"],"hints":["Where are the chromosomes relative to the centre of the cell?"]},
+ "lp-f170-red-cell-cycle":{"frame":["An early erythroblast can …","During maturation …","This means the mature erythrocyte cannot …"],"hints":["Think about what changes in the cell as it matures."]},
+ "lp-f170-meiosis-dna-count":{"frame":["After meiosis I, each chromosome …","That gives … DNA molecules.","In meiosis II …"],"hints":["Which structures stay together at the first division and separate at the second?"]},
  "sa-f171-baby-review":{"frame": ["The health visitor can listen to … and give advice about …", "For vaccinations, they can …", "They can also check …"], "hints": ["Think about the parent’s two questions first."]},
  "sa-f171-meal-plan-cost":{"frame": ["First, the dietitian finds out …", "Together they …", "Later, they …"], "hints": ["Listening comes before changing the plan."]},
  "sa-f171-acid-medicine-hernia":{"frame": ["A smaller, earlier meal means that …", "The medicine reduces …, so …", "Neither measure …"], "hints": ["Think about what is in the stomach when he lies down."]},
@@ -273,6 +277,7 @@ window.KeystoneHumanScaffolds={
  "lp-f171-unstable-oximeter":{"frame":["The display suggests …","To get a dependable reading …"],"hints":["Consider what a changing display tells you about the signal.","Which measurement conditions could the student change?"]},
  "lp-f171-strip-timing":{"frame":["The two colours might differ because …","To check this, the students could …"],"hints":["What condition does the colour chart specify?","Keep the sample constant and consider how to compare two fresh strips."]},
  "lp-f170-cilia-flagellum-compare":{"frame":["Both structures …","In the trachea …","In a sperm cell …"],"hints":["What travels over the lining?","Which structure drives movement of the entire cell?"]},
+ "lp-f170-fungal-feeding-roles":{"frame":["Both fungi …","The first obtains nutrients from …, whereas the second …"],"hints":["Compare what the hyphae do in each case.","Which material supplies each fungus with nutrients?"]},
  "lp-f170-gut-community":{"frame":["The community also includes …","Some resident bacteria …"],"hints":["Separate the claim about which organisms are present from the claim about what they do."]},
  "lp-f170-microscope-slide-support":{"frame":["The platform is the … and it …","The lens above the opening is the … and it …"],"hints":["Where would the slide rest?","Which lens is closest to the specimen?"]},
  "lp-f170-hepatocyte-granules":{"frame":["After the meal, glucose …","The granules show …","To conclude that membrane lipid synthesis increased …"],"hints":["Which substance can the liver store after a carbohydrate-rich meal?","Does a glycogen measurement tell you how fast membranes are being made?"]},
@@ -296,7 +301,7 @@ window.KeystoneHumanScaffolds={
  "lp-f171-low-but-steady":{"frame": ["At each visit, Sam is …, so …", "A low percentile …"], "hints": ["Compare his three percentiles.", "Are all small children ill?"]},
  "lp-f171-pkd-daily":{"frame": ["She may …, because …", "Her family may …, because …"], "hints": ["Think about the time that the treatment takes.", "How does she get to the hospital?"]},
  "lp-f171-knee-recovery":{"frame":["The operation changes …","To step up, Ravi also needs …"],"hints":["What changes at the joint?","What supplies the force to step up?"]},
- "lp-f171-exercise-and-medicine":{"frame": ["The classes help her to …", "Exercise does not …", "The medicine …"], "hints": ["What do the classes improve?", "Does exercise remove the disease?"]},
+ "lp-f171-exercise-and-medicine":{"frame": ["The class could …", "The medicine could …", "The observation cannot show …"], "hints": ["What might help her turn more steadily?", "What can change even if Parkinson’s disease is still present?"]},
  "lp-f171-room-changes":{"frame": ["The doctor should …, so that …", "The doctor should also …, so that …"], "hints": ["Think about privacy.", "What does the doctor miss while typing?"]},
  "lp-f171-waiting-room":{"frame": ["I choose Plan …", "It answers the question because …", "It is feasible because …"], "hints": ["Does the question need numbers or opinions?", "What can one nurse do in four weeks?"]},
  "lp-f171-two-risks":{"frame": ["Her immune system destroys fewer …, so …", "It also destroys fewer …, so …"], "hints": ["Explain the infections first.", "What else can the immune system destroy?"]},

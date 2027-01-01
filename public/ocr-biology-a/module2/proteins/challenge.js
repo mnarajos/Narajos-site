@@ -33,7 +33,7 @@ window.OcrCellChallenge = {
       "correct": "A peptide bond forms between amino acids in a condensation reaction.",
       "retry": "Consider both the monomers and the type of reaction.",
       "model": "A peptide bond forms between amino acids in a condensation reaction.",
-      "teaching": "<ul><li>Monomers join in a reaction that releases a water molecule. This is condensation.</li><li>Breaking the bond uses a water molecule. This is hydrolysis.</li><li>Each type of biological molecule has its own bond. Sugars are joined by glycosidic bonds. Glycerol and fatty acids are joined by ester bonds.</li></ul>",
+      "teaching": "<ul><li>Biological monomers can join when water is released, or be separated when water is used.</li><li>Different monomers form different bonds; for example, monosaccharides join through glycosidic bonds.</li></ul>",
       "next": "pr-new-water"
     },
     "pr-new-water": {
@@ -85,7 +85,7 @@ window.OcrCellChallenge = {
       "correct": "Primary structure is the sequence of amino acids in a polypeptide. Other levels may change but are not guaranteed to.",
       "retry": "Identify the level that is defined by amino acid sequence.",
       "model": "Primary structure is the sequence of amino acids in a polypeptide. Other levels may change but are not guaranteed to.",
-      "teaching": "<ul><li>Primary structure is the order of the amino acids in the chain.</li><li>Secondary structure is the chain coiling or folding into an α-helix or a β-pleated sheet.</li><li>Tertiary structure is the overall 3D shape of one chain.</li><li>Quaternary structure is how two or more chains fit together.</li></ul>",
+      "teaching": "<ul><li>Protein structure can be described at several levels, from the order of building blocks to the arrangement of whole chains.</li><li>A change at one level can affect other levels, but does not always do so.</li></ul>",
       "next": "pr-new-secondary"
     },
     "pr-new-secondary": {
@@ -119,7 +119,7 @@ window.OcrCellChallenge = {
       "correct": "Hydrogen bonds between parts of the peptide backbone stabilise the α-helix.",
       "retry": "Consider bonds within the polypeptide backbone rather than bonds in other biological molecules.",
       "model": "Hydrogen bonds between parts of the peptide backbone stabilise the α-helix.",
-      "teaching": "<ul><li>A polypeptide coils because parts of the chain attract each other.</li><li>A slightly positive hydrogen atom in one part is attracted to a slightly negative oxygen atom in another part.</li><li>These attractions are weak, but there are many of them along the chain.</li></ul>",
+      "teaching": "<ul><li>Attractions can form between slightly charged parts of molecules.</li><li>Individually weak interactions can stabilise a structure when many form together.</li></ul>",
       "next": "pr-new-tertiary"
     },
     "pr-new-tertiary": {
