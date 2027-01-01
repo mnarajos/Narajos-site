@@ -68,6 +68,8 @@ Add concise authored prompts that make the branch-specific decision explicit: al
 
 Verification (QA-01): `check-alevel-topic2-amag-hints.mjs` samples all four distinct generator branches and reaches both Hint stages at 320/1280. It retains a wrong numeric draft through Hint and Reteach return, keeps Help/answer feedback concealed until the expected point, completes the generated answer by keyboard, and checks mobile reflow. Exhaustive random draws, ordinary progression selection, other generated Topic 2 families (`mitidx`, `pct`, `units`), physical devices and manual assistive technology remain unreviewed.
 
+PR #2001 remains open pending a fresh hosted Guidance run against its corrected evidence headings; the hosted Browser, site-validation and glossary checks are green. The separate OCR cell-twin workflow still reports the pre-existing stale generated OCR page and is outside this Topic 2 source batch.
+
 ## Evidence rules
 
 The current coordination summary and latest release checkpoints govern disposition; earlier family rows and pending-check notes retain head-specific evidence/history. Historical family findings are head-specific: the exact-pair Hint rung was removed by #723 on16 December. This resolves that shared disclosure without implying all matching variants have been reviewed.
