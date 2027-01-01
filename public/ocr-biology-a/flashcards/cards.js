@@ -55,6 +55,26 @@ window.OcrFlashcards = {
           "id": "heart-and-cardiac-cycle",
           "label": "Heart and cardiac cycle",
           "learn": "/ocr-biology-a/module3/heart/"
+        },
+        {
+          "id": "cardiac-coordination",
+          "label": "Cardiac coordination",
+          "learn": "/ocr-biology-a/module3/cardiac-coordination/"
+        },
+        {
+          "id": "haemoglobin-and-bohr",
+          "label": "Haemoglobin and oxygen",
+          "learn": "/ocr-biology-a/module3/haemo/"
+        },
+        {
+          "id": "plant-adaptations",
+          "label": "Plant adaptations",
+          "learn": "/ocr-biology-a/module3/leafgas/"
+        },
+        {
+          "id": "plant-transport",
+          "label": "Plant transport",
+          "learn": "/ocr-biology-a/module3/xylem/"
         }
       ]
     },
@@ -1697,6 +1717,60 @@ window.OcrFlashcards = {
         "The sequence of contraction and relaxation of the heart during one heartbeat.",
         "cardiac cycle",
         []
+      ]
+    ],
+    "cardiac-coordination": [
+      [
+        "Describes heart muscle, which starts its own contraction without a nerve impulse",
+        "myogenic",
+        [],
+        3
+      ],
+      [
+        "The group of cells in the right atrium that starts each heartbeat",
+        "sinoatrial node",
+        [
+          "SAN"
+        ],
+        2
+      ],
+      [
+        "The node that delays the impulse before it passes to the ventricles",
+        "atrioventricular node",
+        [
+          "AVN"
+        ],
+        3
+      ]
+    ],
+    "haemoglobin-and-bohr": [
+      [
+        "Carries oxygen in red blood cells",
+        "haemoglobin"
+      ],
+      [
+        "The name for a higher carbon dioxide concentration lowering haemoglobin’s affinity for oxygen",
+        "Bohr effect",
+        [],
+        3
+      ]
+    ],
+    "plant-adaptations": [
+      [
+        "A plant adapted to live in dry conditions",
+        "xerophyte",
+        [],
+        3
+      ]
+    ],
+    "plant-transport": [
+      [
+        "In which plant tissue does water move up the stem?",
+        "xylem"
+      ],
+      [
+        "In which plant tissue is sucrose transported?",
+        "phloem"
       ]
     ]
   },

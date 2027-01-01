@@ -608,6 +608,78 @@
       "answer": "cardiac cycle",
       "kind": "lesson",
       "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "cardiac-coordination",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "myogenic",
+      "answer": "myogenic",
+      "kind": "copied",
+      "sourceCard": "a6-8",
+      "evidence": "OCR H420 specification 3.1.2(g)"
+    },
+    {
+      "topic": "cardiac-coordination",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "sinoatrial-node",
+      "answer": "sinoatrial node",
+      "kind": "copied",
+      "sourceCard": "a6-9",
+      "evidence": "OCR H420 specification 3.1.2(g)"
+    },
+    {
+      "topic": "cardiac-coordination",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "atrioventricular-node",
+      "answer": "atrioventricular node",
+      "kind": "copied",
+      "sourceCard": "a6-10",
+      "evidence": "OCR H420 specification 3.1.2(g)"
+    },
+    {
+      "topic": "haemoglobin-and-bohr",
+      "lessonFile": "public/ocr-biology-a/module3/haemo/vocabulary.js",
+      "lessonId": "haemoglobin",
+      "answer": "haemoglobin",
+      "kind": "copied",
+      "sourceCard": "proteins-4",
+      "evidence": "OCR H420 specification 3.1.2(i)"
+    },
+    {
+      "topic": "plant-adaptations",
+      "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+      "lessonId": "xerophyte",
+      "answer": "xerophyte",
+      "kind": "copied",
+      "sourceCard": "a3-4",
+      "evidence": "OCR H420 specification 3.1.3(e)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "xylem",
+      "answer": "xylem",
+      "kind": "copied",
+      "sourceCard": "where-29",
+      "evidence": "OCR H420 specification 3.1.3(b)"
+    },
+    {
+      "topic": "haemoglobin-and-bohr",
+      "lessonFile": "public/ocr-biology-a/module3/bohr/vocabulary.js",
+      "lessonId": "bohr-effect",
+      "answer": "bohr effect",
+      "kind": "copied",
+      "sourceCard": "a3-15",
+      "evidence": "OCR H420 specification 3.1.2(j)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "phloem",
+      "answer": "phloem",
+      "kind": "copied",
+      "sourceCard": "where-30",
+      "evidence": "OCR H420 specification 3.1.3(b)"
     }
   ]
 }
