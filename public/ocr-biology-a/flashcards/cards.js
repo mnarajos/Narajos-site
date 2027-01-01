@@ -75,6 +75,11 @@ window.OcrFlashcards = {
           "id": "plant-transport",
           "label": "Plant transport",
           "learn": "/ocr-biology-a/module3/xylem/"
+        },
+        {
+          "id": "carbon-dioxide-transport",
+          "label": "Carbon dioxide transport",
+          "learn": "/ocr-biology-a/module3/carbon-dioxide-transport/"
         }
       ]
     },
@@ -1741,6 +1746,11 @@ window.OcrFlashcards = {
           "AVN"
         ],
         3
+      ],
+      [
+        "Specialised heart muscle fibres that conduct the wave of electrical activity through the ventricles.",
+        "purkyne tissue",
+        []
       ]
     ],
     "haemoglobin-and-bohr": [
@@ -1753,6 +1763,31 @@ window.OcrFlashcards = {
         "Bohr effect",
         [],
         3
+      ],
+      [
+        "A red blood cell. It carries oxygen using haemoglobin.",
+        "erythrocyte",
+        []
+      ],
+      [
+        "How readily a molecule such as haemoglobin binds oxygen.",
+        "oxygen affinity",
+        []
+      ],
+      [
+        "The share of the total pressure contributed by one gas in a mixture.",
+        "partial pressure",
+        []
+      ],
+      [
+        "A graph showing how haemoglobin's oxygen saturation changes with oxygen partial pressure.",
+        "oxygen dissociation curve",
+        []
+      ],
+      [
+        "Binding at one site makes it easier for the same substance to bind at another site.",
+        "positive cooperativity",
+        []
       ]
     ],
     "plant-adaptations": [
@@ -1761,6 +1796,11 @@ window.OcrFlashcards = {
         "xerophyte",
         [],
         3
+      ],
+      [
+        "A plant adapted to living in water.",
+        "hydrophyte",
+        []
       ]
     ],
     "plant-transport": [
@@ -1771,6 +1811,83 @@ window.OcrFlashcards = {
       [
         "In which plant tissue is sucrose transported?",
         "phloem"
+      ],
+      [
+        "The loss of water vapour from a plant, mainly through stomata in its leaves.",
+        "transpiration",
+        []
+      ],
+      [
+        "The movement of water through the xylem from roots towards leaves.",
+        "transpiration stream",
+        []
+      ],
+      [
+        "The idea that loss of water from leaves pulls a continuous column of water up the xylem.",
+        "cohesion–tension theory",
+        []
+      ],
+      [
+        "The network of cell walls and spaces outside cell-surface membranes.",
+        "apoplast",
+        []
+      ],
+      [
+        "The cytoplasm of living plant cells connected by plasmodesmata.",
+        "symplast",
+        []
+      ],
+      [
+        "Channels connecting the cytoplasm of adjacent plant cells.",
+        "plasmodesmata",
+        []
+      ],
+      [
+        "A band in endodermal cell walls that blocks the apoplast pathway.",
+        "casparian strip",
+        []
+      ],
+      [
+        "A living cell that joins others end to end to form a tube carrying dissolved substances through the phloem.",
+        "sieve tube element",
+        []
+      ],
+      [
+        "A cell alongside a sieve tube that helps it function and can help move sugars into or out of the phloem.",
+        "companion cell",
+        []
+      ]
+    ],
+    "carbon-dioxide-transport": [
+      [
+        "An enzyme that catalyses the reversible reaction between carbon dioxide and water.",
+        "carbonic anhydrase",
+        []
+      ],
+      [
+        "A substance formed when carbon dioxide reacts with water; it can dissociate into hydrogen and hydrogencarbonate ions.",
+        "carbonic acid",
+        []
+      ],
+      [
+        "An ion formed when carbonic acid dissociates; it can be carried in blood plasma.",
+        "hydrogencarbonate ion",
+        []
+      ],
+      [
+        "Haemoglobin with hydrogen ions bound to it.",
+        "haemoglobinic acid",
+        []
+      ],
+      [
+        "The exchange of chloride and hydrogencarbonate ions across the red blood cell membrane.",
+        "chloride shift",
+        []
+      ],
+      [
+        "Haemoglobin with carbon dioxide bound to its globin part.",
+        "carbaminohaemoglobin",
+        []
       ]
     ]
   },

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import axe from 'axe-core';
 import {servePublic} from './browser-test-site.mjs';
-const topics=[['cardiac-coordination','Cardiac coordination'],['haemoglobin-and-bohr','Haemoglobin and oxygen'],['plant-adaptations','Plant adaptations'],['plant-transport','Plant transport']];
+const topics=[['carbon-dioxide-transport','Carbon dioxide transport'],['cardiac-coordination','Cardiac coordination'],['haemoglobin-and-bohr','Haemoglobin and oxygen'],['plant-adaptations','Plant adaptations'],['plant-transport','Plant transport']];
 const {server,base}=await servePublic();let browser;
 try{
   browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
