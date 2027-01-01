@@ -203,12 +203,15 @@ const support=read("support/index.html");
 requireTrue(home.includes('<a href="/support/">Support this website</a>'),"Footer support link missing");
 requireTrue(support.includes("I am aged 18 or over")&&support.includes("current students"),"Support declaration is incomplete");
 requireTrue(!support.includes('href="https://ko-fi.com/narajos"'),"Ko-fi link must only be enabled after both declarations");
-for(const [route,label] of [["/ks3/","KS3 Science"],["/alevel/","AQA A-level Biology"],["/human-biology/","Cambridge OCR AAQ Human Biology"]]){
+for(const [route,label] of [["/ks3/","KS3 Science"],["/human-biology/","Cambridge OCR AAQ Human Biology"]]){
  // The card holds a decorative drawing, the exam-board line, the subject name and an arrow; its text must still read as the course label.
  const card=home.match(new RegExp(`<a class="home-course[^"]*" href="${route}">([^]*?)</a>`));
  const cardText=card?card[1].replace(/<svg[\s\S]*?<\/svg>/g,"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim():"";
  requireTrue(cardText===label,`Homepage course entrance missing: ${label}`);
 }
+// A-level Biology offers the two exam boards as separate course choices.
+for(const [route,label] of [["/alevel/","AQA A-level Biology"],["/ocr-biology-a/","OCR Biology A"]])
+ requireTrue(home.includes(`<a href="${route}" aria-label="${label}">`),`Homepage course entrance missing: ${label}`);
 // GCSE is one card with a button for each course.
 for(const [course,label] of [["combined","Combined"],["triple","Triple"]])
  requireTrue(home.includes(`<a href="/gcse/?course=${course}" aria-label="${label} Science">${label}<svg`),`Homepage GCSE ${label} button missing`);
@@ -227,7 +230,7 @@ const simulationDestinations=[
 for(const href of simulationDestinations)requireTrue(simulationCards.filter(card=>card.href===href).length===1,"Missing or duplicate simulation card: "+href);
 requireTrue(simulationCards.every(card=>card.href),"Every simulation card must have a destination");
 requireTrue(new Set(simulationCards.map(card=>card.href)).size===simulationCards.length,"Duplicate simulation catalogue destination");
-requireTrue(/<a\b[^>]*href="\/alevel\/beetroot\/"[^>]*>(?:(?!<\/a>)[\s\S])*?<h3>Membrane permeability in beetroot<\/h3>(?:(?!<\/a>)[\s\S])*?<\/a>/.test(simulated),"Beetroot simulation card title or destination is incorrect");
+requireTrue(/<a\b[^>]*href="\/alevel\/beetroot\/"[^>]*>(?:(?!<\/a>)[\s\S])*?<h[34]>Membrane permeability in beetroot<\/h[34]>(?:(?!<\/a>)[\s\S])*?<\/a>/.test(simulated),"Beetroot simulation card title or destination is incorrect");
 requireTrue(existsSync(path.join(root,"assets/site-nav.js")),"Site nav script missing");
 requireTrue(existsSync(path.join(root,"assets/catchup-visuals.css")),"Catch-up diagram styles missing");
 requireTrue(alevel.includes('src="/assets/catchup-visuals.js"')&&alevel.includes("KeystoneCatchupVisuals.render(t,c.id)"),"A-level catch-up visuals not wired");

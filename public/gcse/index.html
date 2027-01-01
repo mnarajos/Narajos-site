@@ -282,7 +282,7 @@ table.ticks tr.right th,table.ticks tr.right td{border-color:var(--good)}table.t
 .gopts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 /* Picture options (15 November fix): keep all four in view. Smaller on short screens, four across on wide screens,
    and the Check button sits after the options instead of floating over them. */
-.actions.flow{position:static;background:none}.hr-axis-caption,.gcse-graph-caption{display:none}@media(max-width:42rem){.hr-axis-caption,.gcse-graph-caption{display:grid;gap:.2rem;margin:.4rem 0;line-height:1.35}}
+.actions.flow{position:static;background:none}/* Axis names are on the graph itself, so the repeated axis lines are not shown (owner decision, 31 December 2026). */.hr-axis-caption,.gcse-graph-caption{display:none}
 .rate-series-label{font-size:15px}
 @media(max-width:42rem){
  .rate-graph-scale text,.rate-graph-scale ~ .rate-series-label{font-size:19px}

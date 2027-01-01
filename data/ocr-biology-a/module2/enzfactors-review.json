@@ -1,0 +1,591 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "concept": {
+    "id": "enzfactors",
+    "title": "Factors affecting enzyme activity (part 1)",
+    "spec": "OCR H420 2.1.4(d–f)",
+    "needs": [
+      "enzymes"
+    ],
+    "key": [
+      "Rate increases with <b>enzyme concentration</b> and <b>substrate concentration</b> until another factor becomes limiting; at high substrate concentration all active sites are occupied.",
+      "At sufficiently high <b>temperature</b> or extreme <b>pH</b>, hydrogen and ionic bonds stabilising the tertiary structure can be disrupted. The active site changes shape and the enzyme is <b>denatured</b>.",
+      "In the standard reversible models, a <b>competitive inhibitor</b> has a shape similar to the substrate and binds to the active site; more substrate reduces its effect. A <b>non-competitive inhibitor</b> binds at a site other than the active site, changing the active site’s shape; more substrate does not reduce its effect.",
+      "In an enzyme investigation, the <b>initial rate</b> is the gradient of a tangent drawn at time 0. pH = −log₁₀[H⁺].",
+      "For rates measured 10 °C apart, the <b>temperature coefficient</b> Q₁₀ = rate at the higher temperature ÷ rate at the lower temperature. Compare rates measured over the same temperature interval."
+    ],
+    "gate": "Enzyme investigations develop skills in variables, uncertainty, tangents and graphs.",
+    "st": 4,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: what happens to most enzymes at a very high temperature?",
+      "opts": [
+        "They are denatured",
+        "They work faster and faster",
+        "They are killed",
+        "They turn into substrates"
+      ],
+      "a": 0,
+      "why": "High temperatures change the shape of the active site, so the substrate no longer fits. Enzymes are not alive, so they are denatured, not killed.",
+      "hintPrompt": "Think about the interactions that maintain an active site’s shape. How could very high temperature affect substrate binding?",
+      "nomnem": true,
+      "fb": [
+        null,
+        "High temperatures can change an enzyme’s tertiary structure and active site.",
+        "Enzymes are not living organisms, so they cannot be killed.",
+        "A substrate is a molecule an enzyme acts on."
+      ]
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fixed": true,
+      "q": "In the simplified model shown, which line is consistent with reversible competitive inhibition?",
+      "opts": [
+        "Line A",
+        "Line B",
+        "Line C",
+        "Lines B and C"
+      ],
+      "a": 1,
+      "fb": [
+        "Line A has no inhibitor – it reaches the maximum rate fastest.",
+        null,
+        "Line C levels off at a lower rate. This is consistent with the illustrated non-competitive model, but the graph alone does not prove a binding mechanism.",
+        "Only one of these lines can be overcome by more substrate."
+      ],
+      "why": "In this model the inhibited rate approaches the uninhibited maximum as substrate outcompetes the inhibitor for the active site.",
+      "fig": "inhibGraph",
+      "hintPrompt": "Compare the curves at low and high substrate concentrations. How would competition for the same binding region affect those two parts?",
+      "nomnem": true,
+      "hint": "A competitive inhibitor has a shape similar to the substrate and binds to the active site; more substrate reduces its effect."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fixed": true,
+      "q": "A student measures the effect of pH on catalase by collecting oxygen. Here are four steps from her method. Which step would make her results invalid?",
+      "opts": [
+        "She uses buffers to set the pH of each tube",
+        "She uses the same volume of hydrogen peroxide each time",
+        "She uses potato discs of different sizes at each pH",
+        "She measures the oxygen collected in the first 60 s"
+      ],
+      "a": 2,
+      "fb": [
+        "Buffers are needed to control pH.",
+        "Controlling the substrate volume is good practice.",
+        null,
+        "A fixed time is a fair way to compare rates."
+      ],
+      "why": "Different-sized discs can contain different amounts of catalase and expose different surface areas, so the test does not isolate pH.",
+      "hintPrompt": "The intended comparison is between pH values. Which step also changes the amount of enzyme available for the reaction?",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Why does the rate level off when enzyme active sites become saturated at high substrate concentration?",
+      "opts": [
+        "Active sites become saturated, so enzyme concentration limits the rate",
+        "The substrate molecules have been denatured by the enzyme",
+        "The enzyme molecules have been used up in the reaction",
+        "The products build up and block the substrate from reaching the enzyme"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "In this model enzyme saturation, rather than substrate denaturation, explains the plateau.",
+        "Enzymes are not used up in reactions.",
+        "The rate is limited by the number of active sites."
+      ],
+      "why": "When the available active sites are effectively saturated, adding more substrate cannot increase the rate in this model.",
+      "hintPrompt": "With enzyme concentration fixed, consider whether extra substrate can still find an available active site.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In a simplified model without substrate inhibition, which graph shows the rate as substrate concentration increases while enzyme concentration and other conditions remain fixed?",
+      "ax": [
+        "Substrate concentration",
+        "Rate of reaction"
+      ],
+      "opts": [
+        "Rises, then levels off",
+        "Rises steadily in a straight line",
+        "Rises to an optimum, then falls sharply",
+        "Falls as substrate concentration rises"
+      ],
+      "graphs": [
+        "plat",
+        "lin",
+        "enzT",
+        "fall"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "As active sites become saturated, enzyme concentration limits the rate in this model.",
+        "The stated model excludes substrate inhibition and approaches a plateau rather than a temperature-shaped peak.",
+        "More substrate means more enzyme–substrate complexes, so the rate rises at first."
+      ],
+      "why": "At low substrate concentration, substrate is limiting. At high concentration the active sites become effectively saturated and the rate approaches a maximum."
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "A student investigates the effect of temperature on the rate at which amylase hydrolyses starch. Sort each variable into the right group.",
+      "wordHelp": {
+        "incidental": [
+          "amylase",
+          "hydrolysis"
+        ],
+        "targets": [
+          "independent-variable",
+          "dependent-variable",
+          "control-variable"
+        ]
+      },
+      "cats": [
+        "Independent variable",
+        "Dependent variable",
+        "Control variable"
+      ],
+      "items": [
+        [
+          "Temperature of the water bath",
+          0
+        ],
+        [
+          "Time until a sample no longer turns iodine blue-black",
+          1
+        ],
+        [
+          "pH of the buffer solution",
+          2
+        ],
+        [
+          "Concentration of amylase",
+          2
+        ],
+        [
+          "Volume and concentration of starch solution",
+          2
+        ]
+      ],
+      "why": "Temperature is changed; time until iodine no longer turns blue-black is measured; pH and concentrations are controlled.",
+      "hintPrompt": "For each variable, ask whether it is deliberately changed, measured as an outcome, or held constant to make a fair comparison.",
+      "nomnem": true
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Use the tangent drawn at time 0. What is the initial rate of oxygen release?",
+      "a": 2,
+      "unit": "cm³ s⁻¹",
+      "why": "Gradient of the tangent = ⟦40 cm³|20 s⟧ = 2 cm³ s⁻¹.",
+      "fig": "tangentGraph",
+      "hint": "Use the gradient of the tangent.\nInitial rate = ⟦change in volume|change in time⟧",
+      "alt": "fx2",
+      "hintPrompt": "Choose two well-separated points on the tangent drawn at time zero, rather than averaging over the reaction curve. Use their changes in volume and time."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "On a different graph of oxygen released against time, the tangent drawn at time 0 passes through 0 cm³ at 0 s and 30 cm³ at 20 s. What is the initial rate of oxygen release?",
+      "a": 1.5,
+      "unit": "cm³ s⁻¹",
+      "why": "Gradient of the tangent = ⟦30 cm³|20 s⟧ = 1.5 cm³ s⁻¹.",
+      "hint": "Use the gradient of the tangent.\nInitial rate = ⟦change in volume|change in time⟧",
+      "alt": "fx2",
+      "hintPrompt": "Choose two well-separated points on the tangent drawn at time zero, rather than averaging over the reaction curve. Use their changes in volume and time."
+    },
+    {
+      "t": "gen",
+      "tier": "F",
+      "g": "arate"
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "The temperature of an enzyme-controlled reaction rises from 20 °C to 30 °C, below the optimum. What happens to the rate?",
+      "opts": [
+        "It increases",
+        "It decreases",
+        "It stays the same"
+      ],
+      "setOk": true,
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "More kinetic energy, more collisions",
+        "The active site changes shape to fit more substrate molecules at once",
+        "The enzyme is denatured, freeing more active sites",
+        "The activation energy of the reaction increases"
+      ],
+      "a2": 0,
+      "why": "More kinetic energy → more frequent collisions → more enzyme-substrate complexes.",
+      "alt": "r1-a1-enzfactors",
+      "altv": 0,
+      "hintPrompt": "Below the optimum, relate the temperature change to particle motion and encounters between enzyme and substrate. Use that link to explain the rate.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In a simplified model where the enzyme denatures at high temperature, which graph shows the reaction rate as temperature increases?",
+      "ax": [
+        "Temperature",
+        "Rate of reaction"
+      ],
+      "opts": [
+        "Rises to an optimum, then falls sharply",
+        "Falls steadily as temperature increases",
+        "Rises, then levels off",
+        "Rises steadily in a straight line"
+      ],
+      "graphs": [
+        "enzT",
+        "fall",
+        "plat",
+        "lin"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "At first, warming increases kinetic energy and the frequency of successful collisions.",
+        "The rate does not level off: above the optimum the enzyme denatures and the rate falls.",
+        "Rate rises with kinetic energy only up to the optimum; then it falls as the enzyme denatures."
+      ],
+      "why": "The rate initially rises as molecules gain kinetic energy. At sufficiently high temperatures interactions stabilising the enzyme are disrupted, changing the active site and reducing the rate.",
+      "alt": "r1-a1-enzfactors",
+      "altv": 1,
+      "hintPrompt": "Before you look, sketch it in your head: what happens at low values, and what happens at high values?",
+      "nomnem": true,
+      "hint": "Consider below-optimum collisions separately from above-optimum changes in the active site."
+    },
+    {
+      "t": "mcq",
+      "alt": "a1-enzfactors-b1",
+      "tier": "F",
+      "q": "Assume the reaction rate rises with temperature between room temperature and 40 °C. A student mixes room-temperature amylase and starch, then puts the tube in a 40 °C water bath. How is the time for starch to disappear affected?",
+      "opts": [
+        "It is longer, because the reaction starts below 40 °C",
+        "It is shorter, because the enzyme works faster at first",
+        "There is no effect, because the bath is still at 40 °C",
+        "There is no effect, because time is the dependent variable"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The mixture starts cooler, so the enzyme works more slowly at first.",
+        "The mixture is below 40 °C at the start, so the reaction is slower, not faster.",
+        "Time is measured, but a wrong starting temperature still changes it."
+      ],
+      "why": "Equilibrate the enzyme and starch separately, then maintain the mixture at the test temperature, so the reaction occurs under the intended conditions.",
+      "hintPrompt": "Consider the mixture’s temperature when the timer starts, and the time needed to reach the bath temperature.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Line C shows a non-competitive inhibitor. Why does adding more substrate fail to raise the rate to that of line A?",
+      "opts": [
+        "In this model, inhibited enzyme molecules cannot catalyse the reaction even when more substrate is added",
+        "The inhibitor competes with the substrate for the active site, so more substrate cannot help",
+        "The extra substrate is used up before all of the active sites become full",
+        "The inhibitor raises the activation energy, so no substrate can react at all"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Competition at the active site describes competitive inhibition, whose effect extra substrate can reduce.",
+        "There is plenty of substrate at high concentrations.",
+        "Inhibition can affect binding or catalysis. The option incorrectly claims that no substrate can react at all."
+      ],
+      "why": "In this simplified model, the inhibitor binds away from the active site and reduces the catalytic activity of some enzyme molecules. More substrate cannot restore the uninhibited maximum.",
+      "fig": "inhibGraph",
+      "alt": "r0-a1-enzfactors",
+      "altv": 0,
+      "hintPrompt": "The question describes enzyme molecules whose catalytic activity is reduced. Consider whether adding substrate can replace that lost activity.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In a simplified non-competitive model, only some enzyme is inhibited. When substrate concentration is greatly increased, what happens to the maximum rate?",
+      "opts": [
+        "It stays below the uninhibited maximum",
+        "It returns to the rate it had without the inhibitor",
+        "It rises above the rate it had without the inhibitor",
+        "It falls to zero and then stays at zero"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That happens with a competitive inhibitor, where extra substrate outcompetes it.",
+        "Extra substrate cannot make the enzyme work faster than its maximum.",
+        "Some enzyme molecules are not inhibited, so the reaction still happens."
+      ],
+      "why": "A non-competitive inhibitor binds away from the active site, so extra substrate cannot reverse its effect.",
+      "seq": "noncomp",
+      "alt": "r0-a1-enzfactors",
+      "altv": 1,
+      "hintPrompt": "Distinguish adding more substrate from restoring the activity of enzyme molecules affected by an inhibitor.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In this simplified non-competitive model, why does adding more substrate fail to restore the uninhibited rate?",
+      "opts": [
+        "The inhibitor binds away from the active site and changes its shape",
+        "Extra substrate outcompetes the inhibitor for the active site",
+        "The inhibitor is used up as the reaction continues",
+        "Extra substrate denatures the remaining enzyme"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That describes competitive inhibition, which extra substrate can overcome.",
+        "Inhibitors are not used up like substrates.",
+        "In this model adding substrate does not reverse inhibition by denaturing the enzyme."
+      ],
+      "why": "In this model the inhibitor binds at another site and can alter the enzyme’s shape and activity; extra substrate does not reverse that effect.",
+      "seq": "noncomp",
+      "alt": "r0-a1-enzfactors",
+      "altv": 1,
+      "hintPrompt": "Compare where substrate and inhibitor bind. Would they be competing for the same place?",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "In a simplified non-competitive model, mercury ions inhibit an enzyme by binding away from its active site. What happens if more substrate is added?",
+      "opts": [
+        "The rate remains below the uninhibited comparison, because inhibition persists",
+        "The rate recovers, as substrate competes for the active site",
+        "The rate recovers, as the ions are washed out by substrate",
+        "The rate rises above its normal maximum"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The ions are not in the active site, so there is nothing for substrate to compete with.",
+        "Substrate does not remove bound ions.",
+        "In this model the inhibitor reduces the maximum rate; adding substrate cannot raise it above the uninhibited maximum."
+      ],
+      "why": "In this simplified model, the ions inhibit the enzyme without competing for the active site, so adding substrate does not restore the uninhibited maximum rate.",
+      "seq": "noncomp",
+      "alt": "r0-a1-enzfactors",
+      "altv": 1,
+      "hintPrompt": "Use the stated non-competitive model. Decide whether extra substrate could compete directly with the bound ions.",
+      "nomnem": true
+    },
+    {
+      "t": "order",
+      "tier": "F",
+      "alt": "a1-enzfactors-b1",
+      "q": "Put these steps in order to investigate the effect of temperature on the time taken for amylase to hydrolyse starch.",
+      "items": [
+        "Place the amylase solution and the starch solution in separate tubes in a water bath at the chosen temperature",
+        "Wait until both solutions have reached the temperature of the water bath",
+        "Mix the solutions, keep them in the water bath and start the timer",
+        "Test a drop of the mixture with iodine solution at regular intervals",
+        "Record the time at which the iodine solution stops turning blue-black"
+      ],
+      "why": "Equilibrate the enzyme and substrate separately before mixing, then keep the mixture at the chosen temperature.",
+      "hintPrompt": "Which preparations must be complete before you start timing, and which observations require the reaction to have begun?",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "F",
+      "q": "In a simplified model without substrate inhibition, describe and explain the effect of increasing substrate concentration on reaction rate when enzyme concentration is fixed.",
+      "marks": [
+        "The rate increases as the substrate concentration increases",
+        "More substrate molecules means more frequent collisions with active sites, so more enzyme–substrate complexes form",
+        "At high substrate concentration the rate levels off",
+        "Because the available active sites become effectively saturated (enzyme concentration is limiting)"
+      ],
+      "hintPrompt": "Compare a small and a large addition of substrate with the same amount of enzyme. Link each effect on the rate to encounters and the availability of active sites.",
+      "nomnem": true,
+      "noAnswerHints": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A reversible competitive inhibitor is added to an enzyme. The substrate concentration is then increased to a very high level. What happens to the reaction rate?",
+      "opts": [
+        "It rises to almost the maximum rate",
+        "It stays low",
+        "It falls to zero"
+      ],
+      "setOk": true,
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "At very high substrate concentration, substrate competes more successfully for the active site",
+        "The inhibitor has permanently changed the shape of the active site",
+        "The inhibitor is used up by the enzyme during the reaction, so it stops",
+        "The enzyme is denatured by the high substrate concentration"
+      ],
+      "a2": 0,
+      "why": "In this simplified model, a reversible competitive inhibitor competes with substrate for the active site, so high substrate concentration reduces its effect."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "A student investigates the effect of pH on the rate of an enzyme-controlled reaction. Give three variables the student should control.",
+      "marks": [
+        "Temperature",
+        "Volume and concentration of the enzyme solution",
+        "Volume and concentration of the substrate solution"
+      ],
+      "why": "Give a quantity you can set. Do not list pH, which is the variable being changed."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Use the graph. Explain why the rate of reaction at pH 12 is much lower than at pH 8.",
+      "marks": [
+        "At pH 12, hydrogen and ionic bonds in the enzyme’s tertiary structure can be disrupted",
+        "The active site changes shape, so it is no longer complementary to the substrate",
+        "Fewer enzyme–substrate complexes form"
+      ],
+      "why": "Bonds → tertiary structure → active site → complexes.",
+      "fig": "enzymeGraph"
+    },
+    {
+      "t": "num",
+      "tier": "H",
+      "q": "An enzyme reaction has an initial rate of 2.0 units per minute at 20 °C and 4.0 units per minute at 30 °C. What is its Q₁₀ over this interval?",
+      "a": 2,
+      "tol": 0.01,
+      "why": "Q₁₀ = rate at 30 °C ÷ rate at 20 °C = 4.0 ÷ 2.0 = 2.",
+      "hint": "Divide the rate at the higher temperature by the rate at the temperature 10 °C lower."
+    }
+  ],
+  "photos": {},
+  "questionEvidence": [
+    {
+      "position": 1,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 2,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. OCR H420/03 June 2023 Q2(d)(ii) examiner report notes that an unplateaued curve may not identify the inhibition type."
+    },
+    {
+      "position": 3,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 4,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 5,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 6,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open. The feedback names the iodine end point rather than assuming that all starch bonds have been hydrolysed."
+    },
+    {
+      "position": 7,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 8,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 9,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 10,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 11,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 12,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 13,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 14,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 15,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 16,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 17,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 18,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 19,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 20,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 21,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    },
+    {
+      "position": 22,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.4, the copied AQA source and the relevant model assumptions; wider review remains open."
+    }
+  ],
+  "remaining": [
+    "Wider scientific and owner review of the copied lesson and linked material remains open."
+  ]
+}

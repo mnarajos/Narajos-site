@@ -1,0 +1,149 @@
+{
+  "scope": "AQA-attributed copied items removed where checked OCR evidence does not establish their marking points; original source snapshots are retained.",
+  "items": [
+    {
+      "source": "membrane",
+      "question": "A peptide kills bacteria by forming channels in their cell-surface membranes. It does not damage human cells, which have cholesterol in their membranes. Suggest why.",
+      "originalFrom": "AQA report and mark scheme, June 2022, Paper 1: answers about a ‘stronger’ membrane were not credited.",
+      "retainedOcrCitation": "OCR H420/01 June 2024 Q21(c)(iii)",
+      "reason": "The peptide/cholesterol mark allocation has no direct OCR match in the papers checked.",
+      "snapshotQuestion": "A peptide kills bacteria by forming channels in their cell-surface membranes. It does not damage human cells, which have cholesterol in their membranes. Suggest why."
+    },
+    {
+      "source": "lipids",
+      "question": "Compare and contrast the structure of triglycerides and phospholipids.",
+      "originalFrom": "AQA report, June 2018, Paper 1: many students described each molecule separately.",
+      "retainedOcrCitation": "OCR H420/01 June 2024 Q15",
+      "reason": "The triglyceride/phospholipid comparison has no direct OCR marking comparison in the papers checked.",
+      "snapshotQuestion": "Compare and contrast the structure of triglycerides and phospholipids."
+    },
+    {
+      "source": "diffusion",
+      "question": "Describe how ions move across a cell-surface membrane by facilitated diffusion.",
+      "originalFrom": "AQA report, June 2024, Paper 1: only about a fifth of students gained full marks for defining facilitated diffusion and active transport.",
+      "retainedOcrCitation": "OCR H420/03 June 2024 Q4(c)(i)",
+      "reason": "The copied AQA facilitated-diffusion allocation is not established by the OCR direction-of-gradient question.",
+      "snapshotQuestion": "Describe how ions move across a cell-surface membrane by facilitated diffusion."
+    },
+    {
+      "source": "mitosis",
+      "question": "Describe the behaviour of chromosomes during prophase and anaphase of mitosis.",
+      "originalFrom": "AQA report and mark scheme, June 2024, Paper 1: ‘homologous chromosomes’ moving apart was rejected.",
+      "retainedOcrCitation": "OCR H420/02 June 2024 Q21(b)(i)",
+      "reason": "The copied anaphase allocation is not established by the OCR prophase question.",
+      "snapshotQuestion": "Describe the behaviour of chromosomes during prophase and anaphase of mitosis."
+    },
+    {
+      "source": "mitindex",
+      "question": "A student counted 40 cells in a root tip squash. Chromosomes were visible in 8 of them. A graph has the axis label ‘Mitotic index (proportion of cells in mitosis)’. What value should the student plot?",
+      "originalFrom": "AQA report, June 2024, Paper 1: some students multiplied by 100 when the axis showed a proportion.",
+      "retainedOcrCitation": "OCR H420/02 June 2024 Q21(c)",
+      "reason": "The proportion-axis allocation is not directly established by the OCR calculation question.",
+      "snapshotQuestion": "A student counted 40 cells in a root tip squash. Chromosomes were visible in 8 of them. A graph has the axis label ‘Mitotic index (proportion of cells in mitosis)’. What value should the student plot?"
+    },
+    {
+      "source": "chromat",
+      "question": "Describe how to separate photosynthetic pigments by chromatography, after the pigments have been spotted on the origin.",
+      "originalFrom": "AQA report, June 2019, Paper 2: about 12% of students gained both marks. Water was an unsuitable solvent.",
+      "retainedOcrCitation": "OCR H420/01 June 2025 Q16(b)(iii)",
+      "reason": "The copied solvent-origin and pencil/ink allocations have no direct match in the OCR Rf question.",
+      "snapshotQuestion": "Describe how to separate pigments by chromatography, after the pigments have been spotted on the origin."
+    },
+    {
+      "source": "chromat",
+      "question": "Explain why the origin is drawn in pencil and not in ink.",
+      "originalFrom": "AQA report, June 2019, Paper 2: about 20% of students gained the mark. Many did not give the consequence.",
+      "retainedOcrCitation": "OCR H420/01 June 2025 Q16(b)(iii)",
+      "reason": "The copied solvent-origin and pencil/ink allocations have no direct match in the OCR Rf question.",
+      "snapshotQuestion": "Explain why the origin is drawn in pencil and not in ink."
+    },
+    {
+      "source": "polysac",
+      "question": "Compare and contrast the structure of starch and the structure of cellulose.",
+      "originalFrom": "AQA report, June 2022, Paper 1: lists of structures with no comparison earned no marks.",
+      "retainedOcrCitation": "OCR H420/01 June 2024 Q16(a)",
+      "reason": "The copied starch/cellulose comparison allocation has no direct OCR match in the papers checked.",
+      "snapshotQuestion": "Compare and contrast the structure of starch and the structure of cellulose."
+    },
+    {
+      "source": "replication",
+      "question": "Describe how DNA is replicated.",
+      "originalFrom": "AQA report and mark scheme, June 2018, Paper 1: ‘hydrolyses hydrogen bonds’ was rejected.",
+      "retainedOcrCitation": "OCR H420/03 June 2023 Q7(b)",
+      "reason": "The specific AQA marking restriction was not confirmed by the OCR source checked.",
+      "snapshotQuestion": "Describe how DNA is replicated."
+    },
+    {
+      "source": "enzfactors2",
+      "question": "Scientists measured how quickly an enzyme hydrolysed its substrate in a buffer solution at pH 5. Describe a control for this investigation.",
+      "originalFrom": "AQA report, June 2022, Paper 1: only 2% of students scored two or three marks. Many changed the enzyme or the pH.",
+      "retainedOcrCitation": "OCR H420/01 June 2025 Q17(a)(ii)",
+      "reason": "The specific AQA marking restriction was not confirmed by the OCR source checked.",
+      "snapshotQuestion": "Scientists measured how quickly an enzyme hydrolysed its substrate in a buffer solution at pH 5. Describe a control for this investigation."
+    },
+    {
+      "source": "atp",
+      "question": "Describe the structure of a molecule of ATP.",
+      "originalFrom": "AQA report, June 2024, Paper 1: errors included ‘ADP and Pi’, and ‘adenine’ where ‘adenosine’ was needed.",
+      "retainedOcrCitation": "OCR H420/01 November 2020 Q16(a)(i)",
+      "reason": "The copied AQA marking restriction was not directly established by the OCR source checked.",
+      "snapshotQuestion": "Describe the structure of a molecule of ATP."
+    },
+    {
+      "source": "proteins",
+      "question": "Describe how amino acids join to form a polypeptide, and describe the levels of protein structure.",
+      "originalFrom": "AQA report, June 2023, Paper 1: some students thought that quaternary structure means four polypeptides.",
+      "retainedOcrCitation": "OCR H420/01 June 2019 Q20(a)(iii)",
+      "reason": "The copied AQA marking restriction was not directly established by the OCR source checked.",
+      "snapshotQuestion": "Describe how amino acids join to form a polypeptide, and describe the levels of protein structure."
+    },
+    {
+      "source": "meiosis",
+      "question": "What is meant by a homologous pair of chromosomes?",
+      "originalFrom": "AQA report and mark scheme, June 2018, Paper 1: 36.9% of students were correct. ‘Same alleles’ was rejected.",
+      "retainedOcrCitation": "OCR H420/02 June 2024 Q21(b)(ii)",
+      "reason": "The copied AQA marking restriction was not directly established by the OCR source checked.",
+      "snapshotQuestion": "What is meant by a homologous pair of chromosomes?"
+    },
+    {
+      "source": "nucleic",
+      "question": "Give two structural differences between a DNA molecule and a tRNA molecule.",
+      "originalFrom": "AQA report and mark scheme, June 2022, Paper 1: T and U were ignored, and ‘helix’ needed ‘double’.",
+      "retainedOcrCitation": "OCR H420/02 October 2021 Q16(a)(ii)",
+      "reason": "The copied AQA marking allocation was not directly established by the OCR source checked.",
+      "snapshotQuestion": "Give two structural differences between a DNA molecule and a tRNA molecule."
+    },
+    {
+      "source": "osmosis",
+      "question": "A bag made from a partially permeable membrane contained sugar solution. It was placed in a beaker of pure water, and the volume of the solution increased. Explain why.",
+      "originalFrom": "AQA report, June 2024, Paper 1: about 12% of students gained full marks. Many wrote about concentration, not water potential.",
+      "retainedOcrCitation": "OCR H420/01 June 2024 Q18(d)",
+      "reason": "The copied AQA marking allocation was not directly established by the OCR source checked.",
+      "snapshotQuestion": "A bag made from a partially permeable membrane contained sugar solution. It was placed in a beaker of water, and the volume of the solution increased. Explain why."
+    },
+    {
+      "source": "tests",
+      "question": "A solution gives no detectable reducing sugar. Describe a test for a non-reducing sugar.",
+      "originalFrom": "AQA report and mark scheme, June 2019, Paper 1: hardly any students mentioned boiling with acid.",
+      "retainedOcrCitation": "OCR H420/03 October 2021 Q4(a)",
+      "reason": "The copied AQA marking allocation was not directly established by the OCR source checked.",
+      "snapshotQuestion": "Describe how you would show that a solution contains sucrose but no reducing sugar."
+    },
+    {
+      "source": "tests",
+      "question": "A syrup contains sucrose, glucose and fructose. It gives a red precipitate when heated with Benedict’s reagent. Explain this result.",
+      "originalFrom": "AQA report, June 2024, Paper 1: some students explained a positive result by naming sucrose.",
+      "retainedOcrCitation": "OCR H420/03 October 2021 Q4(a)",
+      "reason": "The copied AQA marking allocation was not directly established by the OCR source checked.",
+      "snapshotQuestion": "A syrup contains sucrose, glucose and fructose. It gives a red precipitate when heated with Benedict’s reagent. Explain this result."
+    },
+    {
+      "source": "model-cell-aqa",
+      "question": "In the same cool environment, a mouse and a horse maintain their body temperatures. Assume similar insulation and skin-to-air temperature differences. The mouse has a higher metabolic rate per gram. Explain why.",
+      "originalFrom": "AQA report and mark scheme, June 2019, Paper 1: ‘heat is produced’ was rejected.",
+      "retainedOcrCitation": "OCR H420/03 June 2022 Q2(a)(ii)",
+      "reason": "The copied AQA heat-language marking restriction was not directly established by the OCR source checked.",
+      "snapshotQuestion": "A mouse has a higher metabolic rate per gram than a horse. Explain why."
+    }
+  ]
+}

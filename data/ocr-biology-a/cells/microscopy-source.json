@@ -1,0 +1,869 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "sourceCommit": "31724eb4688b1b2989067345651a523e92edc119",
+  "source": {
+    "concept": "public/alevel/index.html",
+    "family": "public/alevel/teaching-data.js",
+    "revise": "public/alevel/questions/a2.js",
+    "challenge": "public/alevel/microscopy-evidence/learning.js",
+    "examNotes": "public/alevel/exam-notes-data.js",
+    "examTraps": "public/alevel/exam-traps-data.js",
+    "takeHome": "public/alevel/take-home-data-1.js"
+  },
+  "concept": {
+    "id": "micro",
+    "title": "Microscopes and magnification",
+    "spec": "3.2.1.3",
+    "needs": [
+      "euk"
+    ],
+    "key": [
+      "<b>Magnification</b> = ⟦size of image|size of real object⟧.",
+      "<b>Resolution</b> is the minimum distance apart two objects can be for them to be seen as separate.",
+      "Optical microscopes use light. Light has a long wavelength, so resolution is low: you cannot see ribosomes or the inside of mitochondria.",
+      "Electron microscopes use a beam of electrons, which has a much shorter wavelength, so resolution is much higher.",
+      "A <b>transmission electron microscope</b> passes electrons through a thin specimen: very high resolution, 2-D image. A <b>scanning electron microscope</b> scans electrons across the surface: 3-D image, lower resolution than a transmission electron microscope.",
+      "Electron microscopes need a vacuum, so specimens must be dead. Preparation can create <b>artefacts</b>.",
+      "An <b>eyepiece graticule</b> is calibrated with a <b>stage micrometer</b> so that cells can be measured."
+    ],
+    "gate": "Use consistent units when calculating magnification.",
+    "st": 4,
+    "qs": []
+  },
+  "teachingFamily": {
+    "id": "a2micro",
+    "title": "Microscopes and magnification",
+    "topics": [
+      "a2"
+    ],
+    "papers": [
+      "p1",
+      "p3"
+    ],
+    "principle": "Magnification = ⟦image size|actual size⟧, with both in the same unit. Resolution is how close two objects can be and still be seen as separate.",
+    "figureFamily": "micro",
+    "keyFigure": 0,
+    "stepFigures": [
+      null,
+      0,
+      1,
+      2,
+      3,
+      0,
+      null
+    ],
+    "stepPhotos": {
+      "4": [
+        "tem-mitochondrion",
+        "sem-blood-cells"
+      ]
+    },
+    "stepHeadings": [
+      "",
+      "Magnification",
+      "Same units first",
+      "Resolution",
+      "TEM and SEM",
+      "Put it together",
+      "Try another"
+    ],
+    "model": [
+      "",
+      "Magnification is how many times bigger the image is than the real object: magnification = ⟦image size|actual size⟧.",
+      "Both sizes must be in the same unit. To change to a smaller unit, multiply by 1000: mm to µm, or µm to nm.",
+      "Resolution is the smallest distance apart two objects can be and still be seen as separate. Electron microscopes have a much higher resolution than light microscopes, because electrons have a shorter wavelength than light.",
+      "A transmission electron microscope (TEM) gives 2D images of thin sections with the highest resolution. A scanning electron microscope (SEM) gives 3D images of surfaces. Both need a vacuum, so the specimens are dead.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
+      "The same method, with different numbers."
+    ],
+    "checks": [
+      {
+        "label": "Prior learning check",
+        "kind": "number",
+        "prompt": "How many micrometres (µm) are in 1 millimetre (mm)?",
+        "answer": 1000,
+        "why": "1 mm = 1000 µm.",
+        "hints": [
+          "Micro- means one millionth of a metre; milli- means one thousandth."
+        ],
+        "numberFeedback": {
+          "10": "1 mm = 1000 µm.",
+          "100": "1 mm = 1000 µm."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which equation gives the actual size?",
+        "options": [
+          [
+            "image size × magnification",
+            "That gives a size bigger than the image."
+          ],
+          [
+            "image size ÷ magnification",
+            ""
+          ],
+          [
+            "magnification ÷ image size",
+            "Cover A in the triangle: I over M."
+          ]
+        ],
+        "answer": 1,
+        "why": "Actual size = ⟦image size|magnification⟧.",
+        "hints": [
+          "Start with magnification = ⟦image size|actual size⟧. How can you rearrange it?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "Convert 2.5 mm into µm.",
+        "answer": 2500,
+        "why": "2.5 × 1000 = 2500 µm.",
+        "hints": [
+          "µm is the smaller unit, so multiply by 1000."
+        ],
+        "unit": "µm",
+        "numberFeedback": {
+          "250": "Multiply by 1000, not 100.",
+          "0.0025": "Going to a smaller unit, multiply by 1000."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Why do electron microscopes have a higher resolution?",
+        "options": [
+          [
+            "Electrons have a shorter wavelength than light",
+            ""
+          ],
+          [
+            "They magnify more",
+            "Magnification alone does not separate objects; resolution does."
+          ],
+          [
+            "They use coloured stains",
+            "Stains add contrast, not resolution."
+          ],
+          [
+            "Their lenses are made of better glass",
+            "Electron microscopes use electromagnets, not glass lenses. Resolution depends on wavelength."
+          ]
+        ],
+        "answer": 0,
+        "why": "A shorter wavelength lets objects closer together be seen as separate.",
+        "hints": [
+          "Think about wavelength."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which microscope gives a 3D image of a cell's surface?",
+        "options": [
+          [
+            "TEM",
+            "TEM gives 2D images of thin sections."
+          ],
+          [
+            "SEM",
+            ""
+          ],
+          [
+            "Light microscope",
+            "Light microscopes do not give 3D surface images at this detail."
+          ]
+        ],
+        "answer": 1,
+        "why": "SEM scans the surface to give a 3D image.",
+        "hints": [
+          "Compare how the electron microscopes examine a specimen."
+        ]
+      },
+      {
+        "label": "Try this question",
+        "kind": "number",
+        "prompt": "An image of a mitochondrion is 30 mm long. The magnification is × 15 000. What is its actual length in µm?",
+        "answer": 2,
+        "why": "30 mm = 30 000 µm. ⟦30 000|15 000⟧ = 2 µm.",
+        "hints": [
+          "Which relationship links image size, actual size and magnification? Make the size units match."
+        ],
+        "unit": "µm",
+        "numberFeedback": {
+          "2000": "Convert the image size to µm first, then divide.",
+          "450000": "Divide by the magnification; do not multiply.",
+          "0.002": "That is in mm. Convert to µm: × 1000."
+        },
+        "worked": [
+          "Write the equation: actual size = ⟦image size|magnification⟧.",
+          "Put the image size in µm: 30 mm × 1000 = 30 000 µm.",
+          "Divide: ⟦30 000|15 000⟧ = 2.",
+          "The mitochondrion is 2 µm long."
+        ]
+      },
+      {
+        "label": "Try another",
+        "kind": "number",
+        "prompt": "A cell is 50 µm wide. In a drawing it is 25 mm wide. What is the magnification?",
+        "answer": 500,
+        "why": "25 mm = 25 000 µm. ⟦25 000|50⟧ = × 500.",
+        "hints": [
+          "Which way round should you use image size and actual size to find magnification? Make their units match."
+        ],
+        "numberFeedback": {
+          "0.5": "Convert 25 mm to µm (25 000 µm) before dividing.",
+          "0.002": "Magnification = ⟦image|actual⟧, not actual ÷ image."
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "number",
+        "guided": true,
+        "prompt": "Convert 0.4 µm into nm.",
+        "answer": 400,
+        "unit": "nm",
+        "hints": [
+          "nm is the smaller unit, so multiply by 1000."
+        ],
+        "why": "0.4 × 1000 = 400 nm.",
+        "numberFeedback": {
+          "0.0004": "Going to a smaller unit, multiply by 1000."
+        }
+      },
+      {
+        "kind": "number",
+        "prompt": "A chloroplast is 5 µm long. It is shown at × 4000. How long is the image in mm?",
+        "answer": 20,
+        "unit": "mm",
+        "hints": [
+          "image size = actual size × magnification. Then convert µm to mm."
+        ],
+        "why": "5 × 4000 = 20 000 µm = 20 mm.",
+        "numberFeedback": {
+          "20000": "That is in µm. Divide by 1000 for mm."
+        }
+      },
+      {
+        "kind": "choice",
+        "prompt": "Why can a light microscope not show ribosomes?",
+        "options": [
+          "Ribosomes are smaller than the resolution of a light microscope",
+          "Ribosomes are not stained",
+          "Light microscopes cannot magnify above × 10"
+        ],
+        "answer": 0,
+        "hints": [
+          "Compare a ribosome’s size with the smallest detail the instrument can resolve."
+        ],
+        "why": "Ribosomes are about 20 nm, far below the light microscope's resolution of about 200 nm."
+      }
+    ],
+    "catchup": "a2-micro",
+    "misconception": "Forgetting to convert units before dividing, or confusing magnification with resolution.",
+    "specification": "3.2.1.3",
+    "schemaVersion": 1
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "prerequisiteOnly": true,
+      "q": "From GCSE: what is a microscope used for?",
+      "opts": [
+        "To see things that are too small to see by eye",
+        "To measure the mass of cells",
+        "To count the number of organisms in a field",
+        "To make cells grow more quickly"
+      ],
+      "a": 0,
+      "why": "A microscope magnifies small objects, such as cells.",
+      "hintPrompt": "Think about what limits the small structures you can distinguish with the unaided eye.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In simple words, what does resolution mean?",
+      "opts": [
+        "How close two points can be and still be seen as two separate points",
+        "How many times bigger the image looks than the real object when seen through the lens",
+        "How bright and clear the image looks",
+        "How much of the specimen can be seen at once"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That is magnification.",
+        "Brightness does not decide whether two points can be told apart.",
+        "That is the field of view."
+      ],
+      "why": "High resolution means you can tell apart two points that are very close together.",
+      "hintPrompt": "Imagine enlarging one blurred patch until it is bigger. Would that alone reveal whether it contains two nearby objects?",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Now in exam wording. What is resolution?",
+      "opts": [
+        "The minimum distance apart that two objects can be in order for them to appear as separate items",
+        "The number of times larger an image is compared with the real size of the object being viewed under the microscope",
+        "The maximum size of an object that can be seen with a microscope",
+        "The wavelength of the radiation used to form an image"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That is magnification.",
+        "Resolution is about how close objects can be, not how large they are.",
+        "Wavelength affects resolution but is not the definition of resolution."
+      ],
+      "why": "Resolution: the minimum distance apart two objects can be and still be seen as separate.",
+      "hintPrompt": "Separate the idea of making an image larger from finding out whether one blur represents two objects.",
+      "nomnem": true
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each statement: optical, transmission electron, or scanning electron microscope?",
+      "cats": [
+        "Optical microscope",
+        "Transmission electron microscope",
+        "Scanning electron microscope"
+      ],
+      "items": [
+        [
+          "Can be used to look at living cells",
+          0
+        ],
+        [
+          "Uses light, so resolution is lowest",
+          0
+        ],
+        [
+          "Electrons pass through a very thin specimen",
+          1
+        ],
+        [
+          "Gives the highest resolution",
+          1
+        ],
+        [
+          "Gives a 3-D image of the surface",
+          2
+        ],
+        [
+          "Electrons are scanned across the surface",
+          2
+        ]
+      ],
+      "why": "Optical: light, living cells possible. Transmission electron microscope: electrons through the specimen, highest resolution, 2-D. Scanning electron microscope: electrons over the surface, 3-D.",
+      "alt": "a2-micro-3",
+      "hintPrompt": "For each statement, trace the radiation used and its route through or across the specimen. Then consider preparation and the information in the image.",
+      "nomnem": true
+    },
+    {
+      "t": "gen",
+      "tier": "F",
+      "g": "amag"
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Why does an electron microscope have a higher resolution than an optical microscope?",
+      "opts": [
+        "Electrons have a shorter wavelength than light",
+        "Electrons have a longer wavelength than light",
+        "Electrons are smaller than the specimen"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Shorter wavelength resolves closer points",
+        "It uses stronger magnetic lenses, which magnify the image many more times than glass lenses",
+        "The vacuum removes air that would blur the image",
+        "Electrons can pass through thicker specimens than light can"
+      ],
+      "a2": 0,
+      "why": "Resolution depends on wavelength. The beam of electrons has a much shorter wavelength than light.",
+      "fixed": true,
+      "hintPrompt": "Imagine distinguishing very close points using waves of different wavelengths. How could the wavelength affect the spacing you can distinguish?",
+      "nomnem": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this about the transmission electron microscope.",
+      "text": "A transmission electron microscope can be used to view living cells because the beam of electrons passes through a thin section of the specimen.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "living"
+        ]
+      ],
+      "why": "In this comparison, conventional transmission electron microscopy uses a prepared specimen in a vacuum. The optical microscope can show living cells.",
+      "hintPrompt": "Follow specimen preparation through sectioning and the conditions inside the microscope. Check whether the claimed capability is consistent with those conditions.",
+      "nomnem": true
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "An eyepiece graticule has been calibrated: one eyepiece unit = 2.5 µm. A cell is 12 eyepiece units long. What is its real length?",
+      "a": 30,
+      "unit": "µm",
+      "why": "Actual length = number of eyepiece units × length of one unit = 12 × 2.5 = 30 µm.",
+      "alt": "a2-micro-7",
+      "hintPrompt": "Each eyepiece unit represents a calibrated length. How can you combine that length per unit with the number of units across the cell? Check that the resulting unit is a length."
+    },
+    {
+      "t": "gen",
+      "tier": "H",
+      "g": "amag",
+      "h": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A question asks: “A scientist used a transmission electron microscope to look at a cell. Suggest why some structures seen in the image may not be present in the living cell.” (2 marks) Which answer would score more marks?",
+      "cards": [
+        "The specimen was prepared by fixing, staining, and cutting it into thin sections. This preparation can create artefacts, which look like structures but were not in the living cell.",
+        "The specimen must be dead to go in the microscope, so some organelles may have broken down after the cell died. This changes how they look, so they may not look as they did in the living cell."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 0,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "A links preparation to artefacts",
+        "B does not mention that the cell is dead",
+        "B is longer, so it must contain both marks",
+        "B uses the word ‘organelles’, which is not on the mark scheme"
+      ],
+      "a2": 0,
+      "why": "Artefacts are features produced by fixing, staining, or cutting the specimen.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Why can a transmission electron microscope show finer detail than an optical microscope?",
+      "opts": [
+        "It has a higher resolution: it resolves points closer together",
+        "It has a higher magnification, so the image of the cell is larger",
+        "It has a larger resolution limit, so it can resolve more of the cell",
+        "It produces a larger image, so more of the detail can be seen"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Magnification makes the image bigger, not more detailed. Mark schemes ignore ‘magnification’ when resolution is needed.",
+        "Its resolution limit (minimum distance) is smaller, not larger.",
+        "A bigger image without higher resolution is just a bigger blur."
+      ],
+      "why": "Higher resolution = can distinguish two points that are closer together. Mark schemes credit ‘higher resolution’ and ignore ‘magnification’ or ‘detail’ given instead.",
+      "hintPrompt": "Distinguish detail present when an image forms from enlargement of that image afterwards. What can enlargement alone change?",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "An optical microscope can resolve two points 200 nm apart. A transmission electron microscope can resolve two points 0.2 nm apart. Which has the higher resolution?",
+      "opts": [
+        "The electron microscope",
+        "The optical microscope",
+        "They are the same"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "It can distinguish two points that are closer together",
+        "A larger number means points further apart can be resolved",
+        "Its image is larger, because 200 is the bigger number",
+        "Resolution depends only on magnification"
+      ],
+      "a2": 0,
+      "why": "A smaller minimum distance means a higher resolution. Avoid ‘larger resolution’: say ‘higher resolution’ or ‘resolves points closer together’.",
+      "fixed": true,
+      "hintPrompt": "What does the minimum distance between distinguishable points tell you about resolution?"
+    },
+    {
+      "t": "pairs",
+      "tier": "H",
+      "q": "Match each term to its meaning.",
+      "pairs": [
+        [
+          "Magnification",
+          "How many times larger the image is than the real object"
+        ],
+        [
+          "Resolution",
+          "Minimum distance apart two objects can be and still be seen as separate"
+        ],
+        [
+          "Artefact",
+          "Structure in an image that was not present in the living cell"
+        ],
+        [
+          "Eyepiece graticule",
+          "Scale in the eyepiece, with no units until it is calibrated"
+        ],
+        [
+          "Stage micrometer",
+          "Slide with an accurate scale, used to calibrate the eyepiece scale"
+        ]
+      ],
+      "decoys": [
+        "Largest image size a microscope can produce"
+      ],
+      "why": "Magnifying an image does not improve its resolution. The graticule is calibrated against the stage micrometer at each magnification.",
+      "hintPrompt": "Distinguish image properties from preparation effects and measurement scales. For the scales, ask which one has a known physical length.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Two organelles are 150 nm apart. They are viewed with an optical microscope that has a resolution of 200 nm. What is seen?",
+      "opts": [
+        "One structure, because they are closer together than 200 nm",
+        "Two structures, once the magnification is made high enough",
+        "Two structures, but blurred because of the stain that is used",
+        "One structure, because optical microscopes cannot show organelles"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Higher magnification makes the image bigger, not more detailed.",
+        "Staining improves contrast, not resolution.",
+        "Optical microscopes can show larger organelles, such as nuclei."
+      ],
+      "why": "Resolution is the minimum distance apart at which two objects can be seen as separate. Objects closer than that appear as one, at any magnification.",
+      "hintPrompt": "Use the resolution limit as a threshold. Compare the separation with that threshold before thinking about image enlargement.",
+      "nomnem": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about microscopes. Tap the word that is wrong.",
+      "text": "The scanning electron microscope scans a beam of electrons across the surface of a specimen. It has a higher resolution than the transmission electron microscope.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "higher"
+        ]
+      ],
+      "why": "In the conventional microscopes compared here, the scanning electron microscope has lower resolution than the transmission electron microscope, but provides a view of surface structure.",
+      "hintPrompt": "Contrast a surface view with a thin-section view. Check the claimed relative ability to distinguish close points.",
+      "nomnem": true
+    },
+    {
+      "t": "tick",
+      "tier": "F",
+      "q": "Tick every microscope that each statement describes.",
+      "cols": [
+        "Optical",
+        "Transmission electron",
+        "Scanning electron"
+      ],
+      "rows": [
+        [
+          "Uses a beam of electrons",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Can view living specimens",
+          [
+            0
+          ]
+        ],
+        [
+          "Gives a 3-D image",
+          [
+            2
+          ]
+        ],
+        [
+          "Specimen is in a vacuum",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "Highest resolution",
+          [
+            1
+          ]
+        ],
+        [
+          "Can show a specimen’s natural colours",
+          [
+            0
+          ]
+        ]
+      ],
+      "why": "Electron microscopes use electron beams in a vacuum with prepared specimens. In this comparison, the transmission electron microscope gives the highest resolution and the scanning electron microscope shows surface structure. The optical microscope can show living specimens and natural colours; colour may be added to electron micrographs afterwards.",
+      "alt": "a2-micro-3",
+      "hintPrompt": "Judge each column independently using the radiation, specimen conditions and image information. A feature may apply to more than one instrument.",
+      "nomnem": true
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "An eyepiece graticule has been calibrated: one eyepiece unit = 1.5 µm. A cell is 16 eyepiece units long. What is its real length?",
+      "a": 24,
+      "unit": "µm",
+      "why": "Actual length = number of eyepiece units × length of one unit = 16 × 1.5 = 24 µm.",
+      "alt": "a2-micro-7",
+      "hintPrompt": "Each eyepiece unit represents a calibrated length. How can you combine that length per unit with the number of units across the cell? Check that the resulting unit is a length."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "In an electron micrograph, a mitochondrion is 30 mm long. The magnification is ×12 000. Calculate its actual length in µm.",
+      "a": 2.5,
+      "unit": "µm",
+      "why": "Magnification = ⟦image size|actual size⟧, so actual size = ⟦image size|magnification⟧. 30 mm = 30 000 µm. Actual size = ⟦30 000|12 000⟧ = 2.5 µm.",
+      "hintPrompt": "The answer must be in µm, but the image length is in mm. Which value should you convert before using magnification?",
+      "methodHint": "Use actual size = image size ÷ magnification. Convert the image length to µm first, then divide by 12 000.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "What is the difference between magnification and resolution?",
+      "opts": [
+        "Magnification is how much larger the image is; resolution is the detail that can be seen",
+        "Magnification is the detail that can be seen; resolution is how much larger the image is",
+        "Magnification is for optical microscopes; resolution is for electron microscopes",
+        "Magnification and resolution both mean how large the image is"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "These are the wrong way round.",
+        "Both terms apply to every microscope.",
+        "They are different: an image can be large but blurred."
+      ],
+      "why": "Resolution is the minimum distance apart two objects can be and still be seen as separate.",
+      "hintPrompt": "Imagine enlarging a blurred image. Which property changes, and which would require two nearby points to become distinguishable?",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "A section of tissue must be very thin to be viewed with an optical microscope. Explain why.",
+      "marks": [
+        "A thin section has a single layer, or only a few layers, of cells",
+        "So light can pass through it"
+      ],
+      "why": "Say what thin means for the cells, then what it allows. Thin sections do not increase magnification or resolution."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Explain why a transmission electron microscope can show the internal structure of a mitochondrion but an optical microscope cannot.",
+      "marks": [
+        "Electrons have a shorter wavelength than light",
+        "So the electron microscope has a higher resolution"
+      ],
+      "why": "The answer is about resolution, not magnification."
+    }
+  ],
+  "challenge": {
+    "teaching": "<p>An eyepiece graticule has arbitrary divisions. Calibrate it against a stage micrometer at the objective used: real length ÷ matching graticule divisions gives µm per division. Recalibrate after changing the objective.</p><p>A scale bar resizes with its image. Compare lengths in the same image units, then multiply the ratio by the bar's real length. Enlarging an image cannot recover detail that was not resolved.</p><p>Magnification = size of image ÷ size of real object. Resolution is the minimum distance apart that two objects can be for them to appear as separate items. A smaller value means finer detail can be seen. Electron microscopy can show finer structure, but preparation may introduce artefacts and conventional electron microscopy does not show living cells.</p>",
+    "tasks": {
+      "microscope": {
+        "route": "challenge",
+        "title": "Choose a microscope",
+        "intro": "<p>A student wants to see the ribosomes in a liver cell. Ribosomes are about 0.025 µm across. A light microscope has a resolution of about 0.2 µm; a transmission electron microscope (TEM) has a resolution of about 0.0002 µm.</p>",
+        "prompt": "Which microscope should the student use?",
+        "kind": "choice",
+        "choices": [
+          [
+            "tem",
+            "The TEM, because its resolution is smaller than the size of a ribosome"
+          ],
+          [
+            "light",
+            "The light microscope, because it can magnify enough"
+          ],
+          [
+            "either",
+            "Either, if the image is enlarged enough"
+          ],
+          [
+            "light2",
+            "The light microscope, because ribosomes are coloured"
+          ]
+        ],
+        "answer": "tem",
+        "hints": [
+          "Compare each resolution with 0.025 µm."
+        ],
+        "correct": "Ribosomes (0.025 µm) are smaller than the light microscope’s resolution (0.2 µm), so only the TEM can show them as separate structures.",
+        "retry": "Enlarging an image does not improve resolution.",
+        "model": "The TEM.",
+        "next": "calibrate"
+      },
+      "magnification": {
+        "route": "challenge",
+        "title": "Calculate the magnification",
+        "intro": "<p>In an electron micrograph, a mitochondrion is 30 mm long. Its actual length is 2 µm. (1 mm = 1000 µm.)</p>",
+        "prompt": "Calculate the magnification of the micrograph.",
+        "kind": "number",
+        "answer": 15000,
+        "tolerance": 0,
+        "unitLabel": "times",
+        "hints": [
+          "Convert 30 mm to µm first."
+        ],
+        "correct": "30 mm = 30,000 µm; ⟦30,000|2⟧ = ×15,000.",
+        "retry": "Image size and actual size must be in the same units.",
+        "model": "×15,000.",
+        "next": "resolution"
+      },
+      "calibrate": {
+        "route": "challenge",
+        "title": "Calibrate the measurement",
+        "intro": "<p>These measurements are simulated. The first diagram shows the eyepiece graticule and a stage micrometer at objective A. The second shows a cell measured with the same objective and eyepiece.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 262\" role=\"img\" aria-labelledby=\"micro-calib-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"micro-calib-fig-t\">Two diagrams. The first shows an eyepiece graticule numbered 0 to 20 lined up above a stage micrometer scale numbered 0 to 50 micrometres, with the 0 marks together and the 20 mark of the graticule level with the 50 micrometre mark. The second shows a cell above the same graticule, from division 1 to division 19.</title><text x=\"14\" y=\"16\" font-size=\"14\" fill=\"#000\">Eyepiece graticule, lined up</text><text x=\"14\" y=\"32\" font-size=\"14\" fill=\"#000\">with a stage micrometer</text><text x=\"12\" y=\"52\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><text x=\"80\" y=\"52\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">5</text><text x=\"148\" y=\"52\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">10</text><text x=\"216\" y=\"52\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">15</text><text x=\"284\" y=\"52\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">20</text><path d=\"M12 66V57\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M25.6 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M39.2 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M52.8 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M66.4 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M80 66V57\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M93.6 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M107.2 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M120.8 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M134.39999999999998 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M148 66V57\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M161.6 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M175.2 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M188.79999999999998 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M202.4 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M216 66V57\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M229.6 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M243.2 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M256.79999999999995 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M270.4 66V61\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M284 66V57\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M12 66H284\" stroke=\"#4d6f8f\" stroke-width=\"1.6\"/><path d=\"M12 78H284\" stroke=\"#8a6d3b\" stroke-width=\"1.6\"/><path d=\"M12 78V86\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"12\" y=\"102\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><path d=\"M66.4 78V86\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"66.4\" y=\"102\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">10</text><path d=\"M120.8 78V86\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"120.8\" y=\"102\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">20</text><path d=\"M175.2 78V86\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"175.2\" y=\"102\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">30</text><path d=\"M229.6 78V86\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"229.6\" y=\"102\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">40</text><path d=\"M284 78V86\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"284\" y=\"102\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">50</text><text x=\"14\" y=\"124\" font-size=\"14\" fill=\"#000\">Stage micrometer / µm</text><text x=\"14\" y=\"158\" font-size=\"14\" fill=\"#000\">The same graticule, used to</text><text x=\"14\" y=\"174\" font-size=\"14\" fill=\"#000\">measure a cell</text><ellipse cx=\"148\" cy=\"198\" rx=\"122.39999999999999\" ry=\"15\" fill=\"#e3efdc\" stroke=\"#6b8f5e\" stroke-width=\"1.6\"/><circle cx=\"164\" cy=\"198\" r=\"7\" fill=\"#c9d9e8\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M12 232V223\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M25.6 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M39.2 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M52.8 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M66.4 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M80 232V223\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M93.6 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M107.2 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M120.8 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M134.39999999999998 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M148 232V223\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M161.6 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M175.2 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M188.79999999999998 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M202.4 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M216 232V223\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M229.6 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M243.2 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M256.79999999999995 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M270.4 232V227\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M284 232V223\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><path d=\"M12 232H284\" stroke=\"#4d6f8f\" stroke-width=\"1.6\"/><text x=\"12\" y=\"254\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><text x=\"80\" y=\"254\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">5</text><text x=\"148\" y=\"254\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">10</text><text x=\"216\" y=\"254\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">15</text><text x=\"284\" y=\"254\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">20</text></svg></div></figure>",
+        "prompt": "Calculate the cell length in µm.",
+        "kind": "number",
+        "answer": 45,
+        "tolerance": 0.01,
+        "unitLabel": "µm",
+        "hints": [
+          "Use the first diagram to find the real length of one graticule division before measuring the cell."
+        ],
+        "correct": "⟦50|20⟧ = 2.5 µm per division; 18 × 2.5 = 45 µm.",
+        "retry": "The calibration is 50 µm for 20 divisions. Use the length of one division, then multiply by the cell’s 18 divisions.",
+        "model": "(⟦50|20⟧) × 18 = 45 µm.",
+        "next": "objective"
+      },
+      "objective": {
+        "route": "challenge",
+        "title": "Change the objective",
+        "intro": "<p>With objective B, 25 graticule divisions match 20 µm. The same cell now spans about 56 divisions. The original calibration for objective A was 2.5 µm per division.</p>",
+        "prompt": "A student uses the objective A calibration and reports 140 µm. Explain the error and calculate the correct length. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Does a graticule division represent the same real length after the objective changes?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Each division now represents a different length / the student should recalibrate.</li><li>⟦20|25⟧ = 0.8 µm per division.</li><li>56 × 0.8 = 44.8 µm (about 45 µm).</li></ul>",
+        "model": "The student used the wrong calibration. At B each division represents ⟦20|25⟧ = 0.80 µm, giving 56 × 0.80 = 44.8 µm (about 45 µm). Changing the objective changes the image size and the real length per division, not the cell’s size. The small difference is consistent with approximate readings; it is not evidence of growth.",
+        "next": "scale"
+      },
+      "scale": {
+        "route": "challenge",
+        "title": "Use a resized image",
+        "intro": "<figure class=\"osm-figure\"><svg viewBox=\"0 0 360 150\" role=\"img\" aria-labelledby=\"micro-scale-title micro-scale-desc\" style=\"display:block;width:100%;height:auto;color:var(--ink,#24323e)\"><title id=\"micro-scale-title\">Cell image and scale bar</title><desc id=\"micro-scale-desc\">A simplified cell outline spans 225 image pixels. The scale bar below spans 100 image pixels and represents 12 micrometres. Both are resized together.</desc><rect x=\"45\" y=\"20\" width=\"225\" height=\"55\" rx=\"27\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M45 103h100m-100-5v10m100-10v10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><text x=\"95\" y=\"134\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"17\">12 µm</text></svg><figcaption>Schematic cell image. In the original image, cell length = 225 pixels and bar length = 100 pixels. The bar represents 12 µm. These measurements do not depend on your screen size.</figcaption></figure>",
+        "prompt": "The complete image, including its bar, is enlarged by a factor of two. Calculate the cell’s actual length in µm.",
+        "kind": "number",
+        "answer": 27,
+        "tolerance": 0.01,
+        "unitLabel": "µm",
+        "hints": [
+          "Compare the cell and scale bar in the same image units. What happens to their ratio when both are enlarged?"
+        ],
+        "correct": "(⟦225|100⟧) × 12 = 27 µm. After enlargement the ratio is ⟦450|200⟧, giving the same answer.",
+        "retry": "The cell is 225/100 times the scale bar’s length. The bar represents 12 µm, and both lengths double together.",
+        "model": "(⟦225|100⟧) × 12 = 27 µm; enlargement leaves this ratio unchanged.",
+        "next": "magnification"
+      },
+      "resolution": {
+        "route": "challenge",
+        "title": "Distinguish detail from enlargement",
+        "intro": "<p>Two structures in a cell are 0.08 µm apart. Under the stated imaging conditions, microscope L has a resolution limit of 0.20 µm and microscope E a limit of 0.02 µm. Assume adequate contrast.</p>",
+        "prompt": "Which statement is supported?",
+        "kind": "choice",
+        "choices": [
+          [
+            "e",
+            "E can distinguish the points under these conditions; enlarging L’s recorded image cannot recover their separation"
+          ],
+          [
+            "both",
+            "Both distinguish the points if their images are displayed at the same large size"
+          ],
+          [
+            "l",
+            "L resolves finer detail because its resolution-limit number is larger"
+          ]
+        ],
+        "answer": "e",
+        "hints": [
+          "Compare the point separation with each minimum resolvable separation."
+        ],
+        "correct": "0.08 µm is above E’s 0.02 µm limit but below L’s 0.20 µm limit. Display enlargement cannot supply missing recorded detail.",
+        "retry": "The smaller limit allows closer points to be distinguished; display size and resolving power are different.",
+        "model": "Only E can distinguish the two points under the stated conditions.",
+        "next": "evaluate"
+      },
+      "evaluate": {
+        "route": "challenge",
+        "title": "Evaluate a structural claim",
+        "intro": "<p>Researchers compare conventional transmission electron micrographs of matched treated and untreated cell samples. Treated cells show less distinct mitochondrial internal membranes. Only one independently prepared sample was examined for each condition.</p>",
+        "prompt": "A student concludes that the treatment stops ATP production in every cell. Evaluate this conclusion. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Separate what the images show from the claimed function and population-wide effect."
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>The micrographs show a change in structure (fewer / less distinct cristae), not ATP production.</li><li>Only one sample per condition / not every cell was examined, so cannot generalise.</li><li>Preparation for electron microscopy can produce artefacts.</li><li>Measure ATP production / respiration rate in treated and untreated cells.</li></ul><p>Any three.</p>",
+        "model": "The images show an apparent structural difference in the sampled sections; they do not directly measure ATP synthesis or establish an effect in every cell. Section orientation, preparation artefacts and sampling could affect appearance. Compare independently prepared biological samples under matched imaging/preparation conditions, with representative fields and appropriate untreated controls. Measure ATP production using a validated controlled assay alongside the images. Even a change in ATP content alone would not uniquely establish its rate of synthesis because ATP is also used.",
+        "next": null
+      }
+    },
+    "first": "microscope"
+  },
+  "examNotes": [
+    [
+      "Magnification is how much bigger the image is. Resolution is how much detail can be seen.",
+      "Magnification = image size"
+    ]
+  ],
+  "examTraps": [
+    {
+      "exam": "Small lipid droplets in an emulsion could not be seen with an optical microscope. Explain why.",
+      "marks": 1,
+      "ask": "Which answer gains the mark?",
+      "opts": [
+        "The droplets are too small to be seen",
+        "The magnification of the microscope is too low",
+        "The resolution of the microscope is too low",
+        "The droplets are too thin for light to pass through"
+      ],
+      "a": 2,
+      "fb": [
+        "This repeats the question. Explain why small objects cannot be seen.",
+        "A higher magnification would give a larger image, but no more detail.",
+        null,
+        "Light passes through thin specimens easily."
+      ],
+      "hint": "Would a larger image help? What limits the detail that an optical microscope can show?",
+      "why": "Light has a long wavelength, so an optical microscope has a low resolution. Very small objects cannot be distinguished.",
+      "write": "The resolution of an optical microscope is too low to show the droplets, because of the wavelength of light.",
+      "from": "AQA report and mark scheme, June 2019, Paper 1: ‘too small’ and magnification gained no credit."
+    }
+  ],
+  "takeHome": [
+    "Magnification = ⟦image size|actual size⟧, with both in the same unit; rearranged, A = I ÷ M and I = A × M.",
+    "Resolution is how close two objects can be and still be seen as separate; making an image bigger does not add detail.",
+    "Convert both measurements to the same unit before calculating magnification."
+  ],
+  "photoQuestions": [],
+  "photos": {}
+}

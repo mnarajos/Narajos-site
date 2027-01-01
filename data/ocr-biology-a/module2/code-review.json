@@ -1,0 +1,416 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "concept": {
+    "id": "code",
+    "title": "The genetic code",
+    "spec": "OCR H420 2.1.3(f)",
+    "needs": [
+      "dnachrom"
+    ],
+    "key": [
+      "A sequence of three DNA bases, called a <b>triplet</b>, can code for a specific amino acid. Some triplets specify stop signals.",
+      "The genetic code is <b>nearly universal</b>: almost all organisms use the same triplet assignments. The code is also <b>non-overlapping</b> (each base is part of only one triplet in a reading frame) and <b>degenerate</b> (more than one triplet codes for most amino acids).",
+      "In eukaryotes, much nuclear DNA does not code for polypeptides. Some non-protein-coding sequences encode functional RNA, such as tRNA or rRNA. Repeated non-coding sequences can occur between genes.",
+      "In many protein-coding genes, <b>exons</b> are retained in mature mRNA and can include coding and untranslated regions. Intervening <b>introns</b> are removed during splicing."
+    ],
+    "gate": "Degenerate explains silent mutations; non-overlapping explains frameshifts. These words do real work later in the topic.",
+    "st": 1,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "A protein-coding gene specifies the sequence of amino acids in…",
+      "opts": [
+        "a polypeptide",
+        "a carbohydrate",
+        "a lipid",
+        "a vitamin"
+      ],
+      "a": 0,
+      "why": "A protein-coding gene specifies the amino acid sequence of a polypeptide.",
+      "fb": [
+        null,
+        "Carbohydrates include sugars and polysaccharides; a gene does not directly code for a carbohydrate.",
+        "Lipids include fats and oils; a gene does not directly code for a lipid.",
+        "Vitamins are nutrients needed in small amounts; a gene does not directly code for a vitamin."
+      ]
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each property of the genetic code to its meaning.",
+      "pairs": [
+        [
+          "Universal",
+          "The same triplet generally codes for the same amino acid across organisms"
+        ],
+        [
+          "Non-overlapping",
+          "Each base is read as part of only one triplet"
+        ],
+        [
+          "Degenerate",
+          "Most amino acids are coded for by more than one triplet"
+        ]
+      ],
+      "why": "Universal, non-overlapping and degenerate – learn the meaning of each."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A gene has 900 bases in its protein-coding region, including a stop triplet. How many amino acids are coded for?",
+      "a": 299,
+      "unit": "amino acids",
+      "why": "⟦900|3⟧ = 300 triplets. One is a stop triplet, which does not code for an amino acid, so 299.",
+      "alt": "a4-code-2"
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Look at the table. GGC and GGA both code for glycine. Which property of the code does this show?",
+      "opts": [
+        "Degenerate",
+        "Universal",
+        "Non-overlapping",
+        "Triplet"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "More than one triplet can code for the same amino acid",
+        "The same codon works in every organism",
+        "Each base is only read once",
+        "The codons are read in groups of three bases, one after another"
+      ],
+      "a2": 0,
+      "why": "Two different codons for one amino acid shows the code is degenerate.",
+      "fig": "codonTable",
+      "fixed": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "A human gene is inserted into a bacterium, which then makes the human protein. Which property of the genetic code makes this possible?",
+      "opts": [
+        "It is universal",
+        "It is degenerate",
+        "It is non-overlapping",
+        "It contains introns"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Degenerate means several triplets code for one amino acid.",
+        "Non-overlapping means each base is read once.",
+        "Bacteria generally cannot splice introns from eukaryotic pre-mRNA, so an appropriate intron-free sequence is needed."
+      ],
+      "why": "The genetic code is nearly universal: these codons specify the same amino acids in the human and bacterial cells, though rare exceptions exist."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "A human gene is inserted into a bacterial cell, and the bacterial cell makes the human protein. Explain why the bacterial cell can do this. (2 marks)",
+      "marks": [
+        "The genetic code is universal: the same triplets code for the same amino acids in bacteria and humans",
+        "Both bacteria and humans use ribosomes and tRNA to translate mRNA",
+        "Both use transcription and translation to express the gene"
+      ],
+      "why": "Explain that the same triplets specify the same amino acids in bacteria and humans. Both also use transcription and translation; their processes are not identical in every detail."
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each description: exon or intron?",
+      "cats": [
+        "Exon",
+        "Intron"
+      ],
+      "items": [
+        [
+          "Can contain a sequence coding for amino acids",
+          0
+        ],
+        [
+          "Remains in the mature mRNA",
+          0
+        ],
+        [
+          "Non-coding sequence within a gene",
+          1
+        ],
+        [
+          "Removed by splicing",
+          1
+        ]
+      ],
+      "why": "Exons are retained in mature mRNA and can include coding and untranslated regions; introns are removed by splicing."
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about non-coding DNA.",
+      "text": "In eukaryotes, much of the nuclear DNA does not code for {polypeptides}. Between genes there can be multiple {repeats} of base sequences. In many protein-coding genes, sections called {exons} remain in mature mRNA and intervening {introns} are removed by splicing.",
+      "extra": [
+        "proteins only",
+        "codons"
+      ],
+      "why": "Non-protein-coding DNA includes repeats between genes. In many genes introns are removed and exons retained during mRNA splicing."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this about the genetic code.",
+      "text": "The genetic code is overlapping, so each base is read as part of only one triplet.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "overlapping"
+        ]
+      ],
+      "why": "The code is non-overlapping: each base belongs to only one triplet."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Which word is the odd one out?",
+      "opts": [
+        "Intron",
+        "Universal",
+        "Degenerate",
+        "Non-overlapping"
+      ],
+      "a": 0,
+      "q2": "Why is it the odd one out?",
+      "opts2": [
+        "It is the only one that is a section of DNA",
+        "It is the only one that applies to the DNA of all living organisms",
+        "It is the only one about amino acids",
+        "It is the only one about triplets"
+      ],
+      "a2": 0,
+      "why": "Universal, degenerate and non-overlapping are properties of the code. An intron is a non-coding sequence."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A sequence of DNA is ATG TTT GGC. One base is added after the first triplet. What happens to the triplets that follow?",
+      "teaching": "/ocr-biology-a/module2/gene-code/",
+      "opts": [
+        "The reading frame shifts",
+        "Only one triplet is read in a different position",
+        "The reading frame stays the same",
+        "The first triplet moves but every later group stays unchanged"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "The code is read in threes without overlapping, so the grouping of later bases shifts",
+        "The code is degenerate, so the amino acids coded for by later triplets stay the same",
+        "The code is universal, so the same amino acids are still coded for",
+        "The added base is removed from the mRNA during splicing"
+      ],
+      "a2": 0,
+      "why": "Adding or deleting a base shifts the reading frame: a frameshift.",
+      "fixed": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Two students answer a question on the degenerate genetic code. Which answer is more accurate?",
+      "cards": [
+        "Most amino acids are coded for by more than one triplet.",
+        "Each amino acid is coded for by a triplet of three bases."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "setOk": true,
+      "fixed": true,
+      "a": 0,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "B describes the triplet code, not degeneracy",
+        "B does not mention amino acids",
+        "A says ‘more than one’, but any answer about triplets scores",
+        "A is shorter, so it is clearer"
+      ],
+      "a2": 0,
+      "why": "Degenerate = most amino acids have more than one triplet.",
+      "hint": "Check whether the scientific terms and their relationships are used correctly."
+    },
+    {
+      "t": "pairs",
+      "tier": "H",
+      "q": "Match each term to its meaning.",
+      "pairs": [
+        [
+          "Degenerate",
+          "More than one triplet codes for the same amino acid"
+        ],
+        [
+          "Non-overlapping",
+          "Each base is part of only one triplet"
+        ],
+        [
+          "Universal",
+          "The same triplet generally codes for the same amino acid across organisms"
+        ],
+        [
+          "Intron",
+          "Intervening sequence removed from an initial RNA transcript"
+        ],
+        [
+          "Exon",
+          "A base sequence in a gene that codes for a sequence of amino acids"
+        ]
+      ],
+      "decoys": [
+        "Each triplet codes for more than one amino acid"
+      ],
+      "why": "Degeneracy is why some substitution mutations are silent: the new triplet may code for the same amino acid."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "A gene has 900 coding bases. Assuming all 900 specify amino acids and excluding any stop triplet, what is the maximum number of amino acids in the polypeptide?",
+      "opts": [
+        "300",
+        "900",
+        "450",
+        "2700"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Three bases, not one, code for each amino acid.",
+        "The code is a triplet code, not a doublet code.",
+        "Divide by three; do not multiply."
+      ],
+      "why": "The code is read in triplets: 900 ÷ 3 = 300 amino acids under the stated assumption. If 900 bases instead included one stop triplet, 299 would specify amino acids."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A gene has 600 bases in its protein-coding region, including a stop triplet. How many amino acids are coded for?",
+      "a": 199,
+      "unit": "amino acids",
+      "why": "⟦600|3⟧ = 200 triplets. One is a stop triplet, which does not code for an amino acid, so 199.",
+      "alt": "a4-code-2"
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Define non-protein-coding DNA and give one location where non-coding repeated sequences can occur.",
+      "marks": [
+        "Non-protein-coding DNA does not code for a polypeptide",
+        "Non-coding repeated sequences can occur between genes"
+      ],
+      "why": "Some non-protein-coding DNA encodes functional RNA. Repeated sequences can occur between genes, as well as in other regions."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "The genetic code is universal, non-overlapping and degenerate. Describe what each of these terms means.",
+      "marks": [
+        "Universal: the same triplet generally codes for the same amino acid across organisms",
+        "Non-overlapping: each base is part of only one triplet",
+        "Degenerate: more than one triplet codes for most amino acids"
+      ],
+      "why": "State what triplets specify. The code is nearly universal, with rare exceptions; non-overlapping refers to each base in a reading frame."
+    }
+  ],
+  "photos": {},
+  "questionEvidence": [
+    {
+      "position": 1,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 2,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/02 June 2022 Q16(b)(iv) credits degeneracy and the possibility that a mutation leaves the amino acid unchanged; the examiner report distinguishes properties of the genetic code from properties of bases."
+    },
+    {
+      "position": 3,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 4,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/02 June 2022 Q16(b)(iv) credits degeneracy and the possibility that a mutation leaves the amino acid unchanged; the examiner report distinguishes properties of the genetic code from properties of bases."
+    },
+    {
+      "position": 5,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 6,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 7,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 8,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 9,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 10,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 11,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 12,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/02 June 2022 Q16(b)(iv) credits degeneracy and the possibility that a mutation leaves the amino acid unchanged; the examiner report distinguishes properties of the genetic code from properties of bases."
+    },
+    {
+      "position": 13,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/02 June 2022 Q16(b)(iv) credits degeneracy and the possibility that a mutation leaves the amino acid unchanged; the examiner report distinguishes properties of the genetic code from properties of bases."
+    },
+    {
+      "position": 14,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 15,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 16,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open."
+    },
+    {
+      "position": 17,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.3, the copied AQA source and the stated examples and assumptions; wider review remains open. OCR H420/02 June 2022 Q16(b)(iv) credits degeneracy and the possibility that a mutation leaves the amino acid unchanged; the examiner report distinguishes properties of the genetic code from properties of bases."
+    }
+  ]
+}
