@@ -4942,9 +4942,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
   return;
  }
  if(exam&&exam.hasCatchup(t,c.id)){
-  var recapAtEnd=t==='a7'&&c.id==='dihybrid';
-  var takeHome=takeHomeBox(t,c.id);
-  render(h+(recapAtEnd?'':takeHome)+'<div class="al-catchup-journey"></div>'+(recapAtEnd?takeHome:''),focus);
+  render(h+'<div class="al-catchup-journey"></div>'+takeHomeBox(t,c.id),focus);
   var recap=document.createElement('details');
   recap.className='al-key-notes';
   // Arriving from a question (with a return link), open the notes so the reference is in view.
@@ -4964,7 +4962,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
   exam.catchup(main.querySelector('.al-catchup-journey'),t,c.id,{notes:recap,extra:extra,topic7Actions:t==='a7'?{primaryLabel:returningTopic7?'Return to your question':'Revise this subtopic',primaryHref:'#lesson-a7-'+c.id,nextLabel:nextTopic7?'Next subtopic: '+nextTopic7.title:'',nextHref:nextTopic7?topicLearnHref('a7',nextTopic7):''}:null});
   return;
  }
- var contents=pilotContents(t,c.id);h+=takeHomeBox(t,c.id)+contents;
+ var contents=pilotContents(t,c.id);h+=contents;
  h+='<p class="spec">'+esc(DATA[t].code)+'</p>';
  if(c.sections){
   h+='<nav class="p3-contents" aria-label="In this lesson"><h2 id="p3c">In this lesson</h2><ol>'+c.sections.map(function(x){return '<li><button type="button" class="linkbtn" data-p3-jump="p3sec-'+x.id+'">'+esc(x.title)+'</button></li>';}).join('')+'</ol></nav>';
@@ -4973,7 +4971,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  var visual=window.KeystoneCatchupVisuals?window.KeystoneCatchupVisuals.render(t,c.id):'';
  var action='<div class="actions companion-lesson-actions">'+
  (ready?'<a class="btn primary" href="#lesson-'+t+'-'+c.id+'">Start questions</a>':'<a class="btn primary" href="#topic-'+t+'">Review prerequisites</a>')+'</div>';
- h+=(contents?'<p><button type="button" class="linkbtn" data-pilot-jump="pilot-contents">Back to lesson contents</button></p>':'')+(synapse?action+visual:visual+action);
+ h+=(contents?'<p><button type="button" class="linkbtn" data-pilot-jump="pilot-contents">Back to lesson contents</button></p>':'')+(synapse?takeHomeBox(t,c.id)+action+visual:visual+takeHomeBox(t,c.id)+action);
  if(isPolymerConcept(t,c))h+='<p><a href="#polymer-'+c.id+'?route=learn">Continue: '+(c.id==='enzymes'?'enzyme specificity in unfamiliar contexts':'unfamiliar polymer structures')+'</a> · <a href="/alevel/independent-practice/polymer-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  render(h,focus);
  if(window._p3Sec){var tgt=document.getElementById("p3sec-"+window._p3Sec);window._p3Sec="";if(tgt)setTimeout(function(){tgt.scrollIntoView();var hh=tgt.querySelector("h2");if(hh)hh.focus({preventScroll:true});},0);}
