@@ -15,7 +15,9 @@
   const causes = all.find(item => nameOf(item) === "input:causes");
   if (!causes) return;
   const paragraphs = causes.paragraphs;
-  causes.paragraphs = paragraphs.slice(0, 1);
+  causes.paragraphs = paragraphs.slice(0, 1).concat(
+    "An autoimmune condition can affect fertility if the immune system damages ovarian tissue. Follicles may then fail to mature, so ovulation can become irregular or stop. Having an autoimmune condition alone does not show that the ovaries are affected."
+  );
   causes.heading = "Causes of infertility";
   const tests = { type: "input", key: "investigations", heading: "History and tests", paragraphs: paragraphs.slice(1) };
   all.splice(all.indexOf(causes) + 1, 0, tests);

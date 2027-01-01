@@ -12,7 +12,8 @@
   if(route==='questions'){location.assign('/ocr-biology-a/cells/revise/?lesson=osmosis#lesson-a2-osmosis');return;}
   if(!['learn','revise','challenge'].includes(route))route='learn';unmount();host.replaceChildren();
   document.querySelectorAll('[data-route]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.route===route)));
-  unmount=pilot.mount(host,{route,task:task||null,returnTask:returnTask||null,modeFrom:modeFrom||null,modeOverview:!!modeOverview});host.querySelector('.osm-routes')?.remove();
+  if(route==='learn'){unmount=()=>{};window.OcrLessonChecks.page(host,notes);}
+  else{unmount=pilot.mount(host,{route,task:task||null,returnTask:returnTask||null,modeFrom:modeFrom||null,modeOverview:!!modeOverview});host.querySelector('.osm-routes')?.remove();}
   // Keep the shared videos and adapt their explanatory text for this OCR copy.
   const captions={
    'osmosis-utube-ks5':['Water molecules move both ways through the membrane, with net movement from higher to lower water potential. In this model the solute cannot cross the membrane.','In this model, water crosses a partially permeable membrane in both directions, with net movement from the dilute solution on the left to the concentrated solution on the right. The levels change until equilibrium is reached; the illustrated solute cannot cross.'],

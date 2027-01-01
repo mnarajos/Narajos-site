@@ -13,7 +13,14 @@
   "a2/active/key": ["membrane-cotransport-ileum"],
   // "step2": above the still figure in the lesson step "How the carrier works" (steps count from 0).
   "a2/active/step2": ["membrane-active-transport"],
-  "a3/absorption/0": ["membrane-cotransport-ileum"],
+  // Above "Sodium–glucose co-transport" and "Micelles deliver lipid products": co-transport, then micelles.
+  "a3/absorption/0": ["membrane-cotransport-ileum", "micelle-lipid-absorption"],
+  // Above "Lipid absorption into a lacteal".
+  "a3/absorption/1": ["lipid-absorption-lacteal"],
+  // Above "Lipid and protein digestion".
+  "a3/digestion/1": ["lipid-digestion-micelle-formation"],
+  // Above "Phospholipids in water".
+  "a1/lipids/1": ["lipid-structures-in-water"],
   // In "Review key knowledge" (collapsed) above "Net water movement across a membrane".
   // The visible Learn steps carry the U-tube animation (exam-skills.js, osmosis-theory-pilot.js).
   "a2/osmosis/1": ["osmosis-red-blood-cells-ks5", "osmosis-plant-cells-ks5"],
@@ -25,6 +32,8 @@
   "a6/actionpot/0": ["axon-voltage-gated-channels", "axon-action-potential-propagation"],
   // After the numbered explanation, above "Conduction along a myelinated axon": both axons side by side, then why.
   "a6/speed/0": ["axon-conduction-side-by-side", "axon-myelin-insulation"],
+  // Above "The refractory region and impulse direction": one direction and the maximum frequency, then why (one place on the membrane).
+  "a6/speed/1": ["axon-refractory-period", "axon-refractory-mechanism"],
   // Above "Calcium triggers transmitter release" (the synapse lesson has named note groups; see index.html).
   "a6/synapse/0": ["synapse-calcium-channels"],
   // Above "Induced fit at the active site".

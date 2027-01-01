@@ -16,15 +16,16 @@
       "creditDisclosure": true
     },
     heartFibrosis: {
-      "src": "/assets/micrographs/hb-cardiac-interstitial-fibrosis.webp",
-      "width": 887,
-      "height": 820,
+      "src": "/assets/micrographs/hb-cardiac-fibrosis-close.webp",
+      "width": 840,
+      "height": 800,
       "credit": "Mikael Häggström",
       "licence": "CC0",
       "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Histopathology_of_interstitial_fibrosis_of_chronic_ischemic_heart_disease.jpg",
-      "alt": "Bundles of muscle occupy several parts of the section. Broad areas of fine fibrous material separate some bundles.",
-      "caption": "Heart muscle with a lot of fibrous tissue. The dark pink areas are bundles of muscle. The pale pink areas between them are fibrous tissue.",
+      "alt": "A stained section of heart wall. On the right, rounded dark pink cells are packed closely together. On the left and above them is a wide pale pink area of fine fibres.",
+      "changes": "Cropped, enlarged and converted to WebP",
+      "caption": "Heart muscle with a lot of fibrous tissue. The muscle cells are dark and rounded. The fibrous tissue is pale and wavy.",
       "creditDisclosure": true
     },
     lungReference: {
@@ -75,9 +76,9 @@
   kit.finish([
     {type:"input", key:"reference", heading:"How does the direction of a slice affect what you see?", paragraphs:lesson.explain, photos:[photos.heartReference]},
     {type:"input", key:"fibrous", heading:"What changes between bundles of heart muscle?", paragraphs:[
-      "In the healthy section, the bands of muscle lie close together. In this section, there are wide areas of fibrous tissue between the bundles of muscle. Fibrous tissue is a type of connective tissue, like the tissue in a scar.","The dark pink areas are muscle. The pale pink areas are fibrous tissue. The muscle looks different from the healthy section because it was cut at a different angle.",
+      "In the healthy section, the bands of muscle lie close together. In this section, there are wide areas of fibrous tissue between the bundles of muscle. Fibrous tissue is a type of connective tissue, like the tissue in a scar.","To spot fibrous tissue, look for fine, wavy fibres with few cells between them. The muscle cells are darker and packed closely together.","The healthy section was cut along the muscle cells, so they look like long bands. This section was cut across the cells, so each one looks like a small rounded shape.",
       "Heart muscle contracts to pump blood. Fibrous tissue does not contract like muscle, and a lot of it makes the wall of the heart stiffer. So the heart may fill with less blood. The section shows the structure of the tissue. It cannot show how much blood the heart pumps in a minute."
-    ],photos:[photos.heartFibrosis]},
+    ],photos:[photos.heartFibrosis],afterTable:[{src:"/human-biology/f170-heart-fibrosis.svg",width:320,height:373,compact:true,alt:"Drawing of the section above. Rounded heart muscle cells are packed closely together. A wide area of fibrous tissue, drawn as fine wavy lines, lies beside them.",caption:"A drawing of the same section. The muscle cells are cut across."}]},
     {type:"ask",id:"observation",q:kit.choice("observation","Distinguish","Which statement is a direct observation from the affected heart section?",1,[
       ["The left ventricle pumps less blood each minute.","Cardiac output needs a functional measurement."],
       ["There is fibrous tissue between the bundles of muscle.",""],

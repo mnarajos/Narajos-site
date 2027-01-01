@@ -337,7 +337,7 @@ const focusedLessons={
  "f172/a4.engineering":{area:"a4",section:"a4",title:"Genetic engineering and CRISPR",practice:"a4",lines:["Compare genetic engineering with gene therapy."]},
  "f172/a2.patterns":{area:"a2",section:"a2",title:"Codominance, sex linkage and pedigrees",practice:"a2",lines:["Predict X-linked outcomes and read a family tree."]},
  "f172/a2.mutations":{area:"a2",section:"a2",title:"Mutations and chromosome changes",practice:"a2",lines:["Describe mutations and read a karyotype."]},
- "f172/1.1":{area:"a1",section:"1.1",title:"How can a cell use the same DNA in different ways?",practice:"a1",lines:["Compare replication, transcription and translation by following their products."]},
+ "f172/1.1":{area:"a1",section:"1.1",title:"How can a cell use the same DNA in different ways?",practice:"1.1",lines:["Compare replication, transcription and translation by following their products."]},
  "f172/1.3.1":{area:"a1",section:"1.3.1",title:"How can inheritance help map a human gene?",practice:"a1",lines:["Use the proportion of changed combinations to compare genetic markers."]},
  "f172/2.3.3":{area:"a2",section:"2.3.3",title:"Why can a condition run in families without a simple inheritance pattern?",practice:"a2",lines:["Explain genetic predisposition using family and group evidence."]},
  "f173/2.2.1":{area:"a2",section:"2.2.1",title:"What can a cell sample or a tissue section show?",practice:"a2",lines:["Compare cell features with the arrangement of a tissue."]},
@@ -352,7 +352,7 @@ const focusedLessons={
  "f175/a4.compare":{area:"a4",section:"a4",title:"Comparing IUI, IVF and ICSI",practice:"a4",lines:["Compare the methods and how clinics are regulated."]},
  "f175/1.4":{area:"a1",section:"1.4",title:"How do contraceptive methods differ?",practice:"lesson-1.4-revise",lines:["Trace the routes of the gametes to compare where contraceptive methods act."]},
  "f175/2.4":{area:"a2",section:"2.4",title:"Interpreting signs of pre-eclampsia",practice:"a2",lines:["Explain why the team assesses both the pregnant patient and the baby."]},
- "f175/4.2":{area:"a4",section:"4.2",title:"What does a fertility treatment success rate measure?",practice:"a4",lines:["Compare like outcomes for the group that answers the question."]},
+ "f175/4.2":{area:"a4",section:"4.2",title:"What does a fertility treatment success rate measure?",practice:"4.2",lines:["Compare like outcomes for the group that answers the question."]},
  "f171/5.2": {area:"a5",section:"5.2",title:"Choosing a healthcare study design",practice:"lesson-5.2-revise",lines:["How researchers select groups determines which comparison they can make."]},
  "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
@@ -561,7 +561,7 @@ function practiceLabel(unit,id,topic){
  return (unit==="f171"&&labels[id])||"Practise "+topic.replace(/\S+/g,function(w){return /[A-Z].*[A-Z]/.test(w)?w:w.toLowerCase();});
 }
 // Lessons that open a simulation. Bacteria and antibiotics: F170 4.1.3 and 4.1.4 (sampling, aseptic technique, bacterial growth) and F171 2.1 (treating disease). F173 2.1 calibration opens the cheek cell page; F173 a3 opens the A-level chromatography (Rf) page. Cell fractionation: F170 1.1.2 and F173 3.4 (centrifugation).
-var BACTERIA_SIM="/human-biology/bacteria-antibiotics/",FRACTION_SIM="/teaching/simulations/cell-fractionation/?course=hb";
+var BACTERIA_SIM="/human-biology/bacteria-antibiotics/",FRACTION_SIM="/teaching/simulations/cell-fractionation/?course=hb&mode=guided";   /* a lesson link opens the simulation in Guided (see /assets/sim-modes.js) */
 var simulationLessons={"f170/4.1.3":BACTERIA_SIM,"f170/4.1.4":BACTERIA_SIM,"f171/a2":BACTERIA_SIM,"f170/1.1.2":FRACTION_SIM,"f173/3.4.centrifugation":FRACTION_SIM,"f173/2.1.calibration":"/human-biology/cheek-cells/","f173/a3":"/alevel/chromatography/"};
 function simulationLink(unit,id){
  if(!simulationLessons[unit+"/"+id])return "";
@@ -584,6 +584,11 @@ function relatedLinks(unit,id,origin,practice,label,back){
  const primary=activities+(exactLessonPractice?(resume||practiceLink):resume+build+(!resume&&!build?practiceLink:""));
  let further=exactLessonPractice?build+(resume?practiceLink:""):(build||resume?practiceLink:"");
  if(transplantTopic)further+='<a href="#challenge/f170/p-phys-treatment-types">Classify surgery, transplantation and artificial support</a>';
+ const focused=unit==="f170"&&window.KeystoneHumanProgressions?.tissueRoutes?.[id];
+ if(focused?.sectionRevise){
+  const activity="revise/f170/"+id+"?from="+origin;
+  if(!sameQuestionSet(activity,back))further+='<a href="#'+esc(activity)+'">'+esc(focused.title)+'</a>';
+ }
  const other=lessonFor(unit,id)?.further || [];
  for(const [route,title] of other){
   const href=route.startsWith("challenge/")?route+"?from="+origin:route;
@@ -942,10 +947,10 @@ const recapFigureMap = {
  "f170/4.2/1": [nutritionRecap("f170-microbiota-benefits", "Resident gut microbes and an incoming potential pathogen compete for space and nutrients near the lining. Some gut bacteria also synthesise vitamins.", "Compare the competing microbes, then follow the example of vitamin synthesis. Competition can make establishment harder, but does not prevent every infection.", 395)],
  "f171/1.2.1.airways/1": [["f171/1.2.1.airways", "explainDiagrams", 1]],
  "f171/1.2.1.airways/2": [["f171/1.2.1.airways", "explainDiagrams", 2]],
- "f170/4.1.2/2": [nutritionRecap("f170-fungal-disease-examples", "Selected examples show aspergillosis affecting lungs, Candida-associated thrush affecting the mouth, and tinea pedis affecting foot skin, often caused by dermatophytes such as Trichophyton.", "Use these as examples of sites, not diagnostic signs or the only sites affected. Tinea names an infection, not a fungal genus.", 465)],
+ "f170/4.1.2/2": [nutritionRecap("f170-fungal-disease-examples", "An outline of a person with three shaded areas: the lungs for aspergillosis, caused by Aspergillus; the opening of the vagina for vaginal candidiasis, caused by Candida; and the skin around the toes of one foot for athlete's foot, often caused by Trichophyton.", "Each label gives the disease, then a fungus that causes it. These are examples of sites, not the only sites affected. Athlete's foot is also called tinea pedis.", 436)],
  "f171/1.2.1.renal/1": [["f171/1.2.1.renal", "explainDiagrams", 1]],
  "f171/1.2.1.renal/2": [["f171/1.2.1.renal", "explainDiagrams", 2]],
- "f170/4.1.2/0": [nutritionRecap("f170-fungal-hyphae", "A branching network of hyphae extends through a substrate. An enlarged hypha has a chitin-containing wall and cross-walls called septa, which occur in some fungi.", "Follow one hypha into the branching mycelium. The enlarged wall and septa are simplified; septal pores and scale are omitted.", 390)],
+ "f170/4.1.2/0": [nutritionRecap("f170-fungal-hyphae", "A branching network of hyphae extends through a substrate. An enlarged section of a hypha shows two cross-walls (septa). Each has a central pore.", "Follow one hypha into the branching mycelium. The enlarged section shows one type of hypha. Each septum shown has a pore connecting the compartments on either side.", 390)],
  "f170/4.1.2/1": [nutritionRecap("f170-fungal-digestion", "A hypha releases enzymes outside the cell; large food molecules are broken into smaller soluble products, which are absorbed. Saprotrophs use non-living material, while parasites obtain resources from living hosts.", "Follow enzyme release, extracellular breakdown and absorption. The two nutritional sources are examples; the model is not to scale.", 425)],
  "f171/1.2.1.hodgkin/1": [["f171/1.2.1.hodgkin", "explainDiagrams", 1]],
  "f171/1.2.1.pkd/1": [["f171/1.2.1.pkd", "modelDiagrams", 1]],
@@ -953,7 +958,7 @@ const recapFigureMap = {
  "f170/4.1.4/1": [["f170/4.1.4", "modelDiagrams", 0], ["f170/4.1.4", "explainDiagrams", 0]],
  "f170/4.1.1/1": [["f170/4.1.1", "explainDiagrams", 0], ["f170/4.1.1", "explainPhotos", 1]],
  "f171/2.2/1": [["f171/2.2", "explainDiagrams", 0]],
- "f170/3.3.3/1": [nutritionRecap("f170-menopause-therapy", "A skin patch illustrates systemic therapy delivering hormone into blood, which may relieve hot flushes. Vaginal oestrogen acts mainly in vaginal tissue and can relieve dryness; the examples have different indications.", "Compare systemic and local routes: vaginal oestrogen can help dryness but does not treat hot flushes. Individual suitability and risks need separate assessment; the figure does not establish a treatment choice.", 405)],
+ "f170/3.3.3/1": [nutritionRecap("f170-menopause-therapy", "Two sections. A skin patch on the skin: hormone passes by simple diffusion through the skin into a blood capillary and is carried to the whole body. Vaginal oestrogen on the lining of the vagina: the hormone passes into the lining and acts mainly there.", "Compare where the hormone goes. From a skin patch it enters the blood and reaches the whole body, so it can relieve hot flushes. Vaginal oestrogen acts mainly in the lining of the vagina, so it can relieve dryness but does not treat hot flushes.", 412)],
  "f170/3.3.3/0": [nutritionRecap("f170-menopause-change", "A schematic compares ovarian follicular activity before and after decline, with changing hormone patterns followed by irregular cycles and eventual cessation of periods. Hot flushes and vaginal dryness can occur, but experiences vary.", "Follow declining follicular activity to changing ovarian hormones and menstrual cycles. The follicle symbols are not counts; symptoms vary.", 420)],
  "f170/3.3.3/2": [nutritionRecap("f170-prostate-enlargement", "Two simplified sections show the urethra running from the bladder through the prostate; an enlarged prostate can narrow the channel and affect urination.", "Compare the urethra through each prostate. Enlargement can restrict urine flow but does not always cause symptoms; these drawings are not to scale.", 470), nutritionRecap('f170-age-fertility', 'Two schematic ovaries show a general decline in remaining follicles with age. An upward arrow notes that some pregnancy risks, such as miscarriage, increase with maternal age on average. Symbols are not counts or predictions for an individual.', 'Compare these qualitative examples: follicle reserve generally falls with age, and some pregnancy risks can increase. Fertility and pregnancy outcomes vary between individuals; the dots are not measurements.', 370)],
  "f170/3.3.2/1": [nutritionRecap('f170-ovarian-lining', 'A developing follicle produces oestrogen, which supports regrowth of the uterine lining. After ovulation, the corpus luteum produces progesterone, helping maintain and prepare the lining. The simplified diagrams show selected roles; both hormones have other effects.', 'Compare two contributions to the uterine lining: oestrogen supports regrowth, and progesterone helps maintain and prepare it. The ovarian cycle is simplified.', 365), ["f170/3.3.2", "explainDiagrams", 1], nutritionRecap('f170-testosterone-puberty', 'Testosterone contributes to selected puberty changes: development of facial and body hair, larynx and vocal-fold growth associated with a lower voice, and muscle development. The extent and timing vary between individuals; these features are not diagnostic.', 'Explore three examples of changes testosterone can support at puberty. Timing and extent vary, and these characteristics are not exclusive to one sex or diagnostic.', 365)],
@@ -977,7 +982,7 @@ const recapFigureMap = {
  "f170/1.1.5/2": [["f172/a2", "teachingDiagram"], nutritionRecap('f170-mitochondrial-donation', 'In usual fertilisation, the egg contributes most embryonic mitochondria and one set of nuclear DNA; sperm contributes the other set of nuclear DNA. In one mitochondrial donation approach, nuclear DNA from the intended mother is placed in a donor egg whose nuclear DNA has been removed, then sperm contributes nuclear DNA. Most resulting mitochondria come from the donor egg; some maternal mitochondrial DNA can remain.', 'Compare the mitochondrial source in the two examples. Mitochondrial donation may reduce transmission of some mitochondrial-DNA disorders, but it is not a guarantee and does not prevent disorders caused by nuclear DNA. The diagram simplifies one approach.', 430)],
  "f170/2.1.4/0": [["f170/1.1.4.surface", "explainDiagrams", 2], nutritionRecap('f170-transplant-risk', 'A donor and recipient share some schematic tissue-marker symbols. Matching helps assess compatibility. A medicine symbol represents immunosuppression, which reduces immune responses against the transplanted organ. Neither approach makes rejection impossible.', 'Compare the donor and recipient markers, then the reduced immune response to the organ. Matching and immunosuppressants can reduce rejection risk; rejection is still possible. The symbols are illustrative, not test results.', 390)],
  "f170/2.1.4/1": [nutritionRecap("ventricular-assist", "A simplified ventricular assist device carries blood from the left ventricle through a pump to the aorta, supporting circulation.", "Follow blood from the ventricle through the assist pump to the aorta. Such support may bridge to recovery or transplant; infection and clotting remain possible.", 300), nutritionRecap('f170-vad-risks', 'A schematic shows germs near a driveline passing through skin; organisms may enter at the exit site in some ventricular assist devices. A second schematic shows a clot within a blood pathway that can obstruct flow. These are possible complications, not inevitable outcomes.', 'Compare two possible complications of a ventricular assist device: infection at a driveline exit and a clot affecting blood flow. Not every device or patient experiences these problems.', 360)],
- "f170/2.1.4/2": [nutritionRecap("valve-repair", "Two schematic views compare a heart valve with a gap allowing backflow during closure and a repaired valve with the leaflets meeting.", "Compare closure in this example. Repair can reduce backflow while retaining the organ; results vary with the problem and procedure.", 300)],
+ "f170/2.1.4/2": [nutritionRecap("valve-repair", "A section through the whole heart, showing all four chambers, drawn twice while the ventricles relax. Before repair, the leaflets of the valve between the left ventricle and the aorta leave a gap, and some blood flows back from the aorta into the ventricle. After repair, the leaflets meet and no blood flows back.", "Compare the valve between the left ventricle and the aorta in the two drawings. Repair lets the leaflets meet, so blood no longer flows back. The patient keeps their own heart; results vary with the problem and the procedure.", 604)],
  "f170/1.1.2/2": [["f170/1.1.2", "explainDiagrams", 2]],
  "f170/1.1.2/3": [["f170/1.1.2", "modelDiagrams", 3], ["f170/1.1.2", "afterComparisonDiagrams", 1], ["f170/1.1.2.counting", "explainDiagrams", 0]],
  "f170/1.1.1.signals/1": [["f170/1.1.1.signals", "explainDiagrams", 1]],
@@ -1146,7 +1151,9 @@ function lessonRevision(unit,id,origin,scope){
  if(tissue){
   // Both Learn return links keep the original step of an unfinished set.
   const base="revise/f170/"+id,back=questionReturn(origin);
-  return {href:back?.split("?")[0]===base?back:base+"?from="+origin,title:tissue.title};
+  if(back?.split("?")[0]===base)return {href:back,title:tissue.title};
+  if(tissue.sectionRevise)return {href:"challenge/f170/"+id+"?from="+origin};
+  return {href:base+"?from="+origin,title:tissue.title};
  }
  if(window.KeystoneHumanChallenge?.canReviseLesson(unit,id,scope))return {href:"challenge/"+unit+"/"+scope+"?from="+origin};
  return {};

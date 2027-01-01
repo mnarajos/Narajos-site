@@ -7,9 +7,7 @@ try {
  for(const width of [390,1280]){
   const page=await browser.newPage({viewport:{width,height:844}}),errors=[]; page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'/ocr-biology-a/module2/membranes/');
-  await page.getByRole('button',{name:'Start step by step'}).click();
-  await page.locator('.al-contents summary').click();
-  await page.locator('.al-contents').getByRole('button',{name:'Exam traps'}).click();
+  await page.locator('[data-exam-traps]').click();
   const box=page.locator('.exam-traps'); await box.waitFor({state:'visible'});
   await box.locator('input[value="1"]').check(); await box.getByRole('button',{name:'Check',exact:true}).click(); assert.match(await box.innerText(),/Not quite/);
   await box.getByRole('button',{name:'Hint',exact:true}).click(); assert(await box.locator('.et-hint').count());

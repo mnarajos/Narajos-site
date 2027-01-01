@@ -111,7 +111,9 @@ export const gcseLearnPhotos = {
   ],
   "b3-mabuses": [
     {after: 0, id: "lateral-flow-test-control-line-only", title: "A test strip with antibodies",
-      note: "Pregnancy tests use a strip like this, with monoclonal antibodies on it. This is a different rapid test: only the control line (C) shows."}
+      note: "Pregnancy tests use a strip like this, with monoclonal antibodies on it. This is a different rapid test: only the control line (C) shows."},
+    {after: 1, id: "dupilumab-prefilled-syringe", title: "A monoclonal antibody as a medicine",
+      note: "This pre-filled syringe has a needle inside its plastic case. It injects dupilumab, a monoclonal antibody. It binds to a receptor on some cells and blocks signals that cause inflammation. It treats conditions such as severe eczema and asthma. It is a protein, so it is injected, not swallowed, and kept in a fridge so that it does not denature. Names ending in mab often show a monoclonal antibody."}
   ],
   "b3-plantdetect": [
     {after: 0, id: "leaf-miner-tracks", title: "Damage on a leaf",
@@ -496,6 +498,8 @@ export const gcseLearnPhotos = {
   "b3-devel": [
     {after: 0, id: "white-foxglove-flowers", title: "A foxglove",
     note: "Digitalis was first extracted from foxgloves. The whole plant is poisonous, so the dose of the drug has to be exactly right."},
+    {after: 1, id: "dupilumab-medicine-box", title: "What a new medicine can cost",
+      note: "Developing and testing a new drug takes years and costs a great deal. Antibody medicines are also expensive to make, because they are produced by living cells. In 2026 the list price of this box of two pens was about £1,265."},
     {after: 4, build: placeboCapsules}
   ],
   "b2-lungs2": [
@@ -596,15 +600,27 @@ export const gcseLearnPhotos = {
   "p6-hazards": [{after: 0, id: "sunburn-on-legs-sock-line", title: "Sunburn after a day of hiking",
     note: "Ultraviolet waves have burnt the skin on the calves. The ankles were covered by socks, so they are not burnt."}, {after: 3, id: "sunscreen-in-ultraviolet", title: "Sun cream in visible light and ultraviolet",
     note: "Left: a normal photo. Right: a photo taken with ultraviolet. A sun was drawn on the skin with sun cream. It looks dark on the right because the sun cream absorbs ultraviolet, so less reaches the skin."}],
-  "p6-emprops": {after: 1, id: "pencil-refraction-in-water", title: "A pencil that looks broken",
-    note: "The pencil is straight. Light from the part under water changes direction as it leaves the water and glass, so that part seems to be in a different place."},
+  "p6-emprops": [
+    {after: 1, animation: "own-spoon-in-glass-filling-with-water"},
+    {after: 1, id: "spoon-empty-and-full-glass", title: "Air in the glass, then water",
+    note: "The yellow lines follow one edge of the handle. Left: with air in the glass, there is only a very small step where light passes through the glass. Right: with water in the glass, light goes from water, through glass, into air. It changes direction, mostly where it leaves the glass for the air, so the handle below the water seems to be somewhere else."}
+  ],
+  "p6-lenses": [
+    {after: 0, id: "straw-wider-under-water", title: "Water in a beaker acting as a lens",
+    note: "Seen from the front, the straw looks wider below the water. The beaker is round, so the water in it is thicker in the middle than at the sides. It acts like a convex lens and makes the straw look wider."},
+    ...[].concat(gcseLearnFigures["p6-lenses"])
+  ],
   "b6-geneng": [
     {after: 1, build: insulinGeneTransfer},
     {after: 2, id: "human-insulin-vial", title: "Human insulin made by bacteria",
     note: "A bottle of human insulin for injection. The human insulin gene was put into bacteria, and the bacteria make the insulin. The label is in Czech."}
   ],
-  "b7-chains2": {after: 0, id: "quadrat-counting-on-grass", title: "Counting in a quadrat",
+  "b7-chains2": [
+    {after: 0, id: "quadrat-counting-on-grass", title: "Counting in a quadrat",
     note: "The frame is a quadrat. You count the chosen organism inside it, then repeat this in other places. The small squares help you to keep track of what you have counted."},
+    {after: 2, id: "light-and-temperature-meter", title: "Measuring the conditions",
+    note: "This meter measures light intensity and temperature. Along a transect, you can take a reading at each quadrat and compare it with the organisms that you find there."}
+  ],
   "c9-greenhouse": {after: 1, id: "rice-terraces-in-valley", title: "Rice fields",
     note: "Rice is often grown in flooded fields. Microorganisms in the wet soil make methane, which is a greenhouse gas."},
   "c10-resources": {after: 1, id: "ewes-with-and-without-fleece", title: "Wool is a renewable resource",
@@ -634,7 +650,9 @@ export const gcseLearnPhotos = {
   "b1-mitosis": [
     {after: 0, build: cellCycleThree},
     {after: 2, id: "mitosis-three-stages", title: "Three human cells",
-      note: "The chromosomes are blue. In the first cell, mitosis has begun. In the second cell, one set of chromosomes is being pulled to each end. The third cell has two separate sets, and the cell is starting to divide."}
+      note: "The chromosomes are blue. In the first cell, mitosis has begun. In the second cell, one set of chromosomes is being pulled to each end. The third cell has two separate sets, and the cell is starting to divide."},
+    {after: 4, id: "garlic-cloves-on-water-tubes", title: "Growing roots from garlic",
+      note: "Each clove rests on a test tube of water. Roots can grow from the base of a clove. New cells for the roots are made by mitosis."}
   ],
   "b4-photo": [
     {after: 1, id: "oxalis-leaves-spread-out", title: "Leaves that absorb light",
@@ -692,8 +710,12 @@ export const gcseLearnPhotos = {
     {after: 4, id: "lorry-in-wind-tunnel", title: "Testing the shape of a lorry",
     note: "Air is blown towards the lorry, and the white smoke shows how the air moves. It flows smoothly over the curved roof, so there is less air resistance. The engine wastes less energy, so the lorry uses less fuel."}
   ],
-  "p2-power": {after: 0, id: "toaster-elements-glowing", title: "Inside a toaster",
+  "p2-power": [
+    {after: 0, id: "toaster-elements-glowing", title: "Inside a toaster",
     note: "A current heats the metal strips until they glow. Energy is transferred from the mains to the thermal store of the strips, and then to the bread."},
+    {after: 1, id: "microscope-power-label", title: "A label on a microscope",
+    note: "The label reads DC 7.5 V and 1000 mA. Change 1000 mA into 1.0 A, then use these values to work out the power."}
+  ],
   "p3-density": [
     {after: 3, build: statesDensity},
     {after: 4, id: "density-equipment-and-objects", title: "Equipment for measuring density",

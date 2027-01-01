@@ -147,6 +147,8 @@
 .catchup-drawing { display: grid; align-items: center; justify-items: center; min-width: 0; }
 .catchup-drawing :is(svg, img) { display: block; width: min(100%, 25rem); height: auto; padding: .25rem; }
 .catchup-picture img.catchup-photo { display: block; width: 100%; max-width: none; height: auto; border-radius: 0; background: #fff; }
+/* Question photographs: a tall one must not push the answers off a phone screen. */
+.school-check .catchup-picture img.catchup-photo:not(.catchup-photo-tile) { width: auto; max-width: 100%; max-height: 22rem; margin-inline: auto; }
 .catchup-picture img.catchup-photo[src$="/copper-deposit.webp"] { max-width: 640px; margin-inline: auto; }
 .catchup-picture img.catchup-photo[src$="/molten-salt.webp"] { max-width: 400px; margin-inline: auto; }
 .catchup-picture img.catchup-photo[src$="/potassium-water.webp"] { max-width: 400px; margin-inline: auto; }

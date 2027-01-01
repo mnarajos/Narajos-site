@@ -114,7 +114,7 @@ export const gcseLearnTextP1 = {
   idea: "Electrical appliances transfer energy. The power of an appliance is the energy that it transfers each second.",
   parts: [
    ["Energy transfers in appliances", "Appliances transfer energy from the mains or from a battery. An electric motor transfers energy to a kinetic store. A heating device, such as the toaster in the photo below, transfers energy to a thermal store. The amount of energy depends on the power of the appliance and on how long it is switched on for."],
-   ["Power from potential difference and current", "[[equation:powervi]]\nFor example, a kettle has a potential difference of 230 V across it and a current of 10 A.\n[[reminder:powervi]]\nP = 230 × 10\nP = 2300 W"],
+   ["Power from potential difference and current", "[[equation:powervi]]\nFor example, a kettle has a potential difference of 230 V across it and a current of 10 A.\n[[reminder:powervi]]\nP = 230 × 10\nP = 2300 W \nThe photo below shows a power label on a microscope."],
    ["Power from current and resistance", "[[equation:poweri2r]]\nFor example, the current in a 5 Ω resistor is 2 A.\n[[recall:poweri2r]]\nP = 2² × 5\nSquare the current first: P = 4 × 5 = 20 W"],
    ["Energy from power and time", "[[equation:energypt]]\nFor example, a 2000 W kettle is switched on for 3 minutes.\n[[recall:energypt]]\ntime (t) = 3 × 60 = 180 s\nE = 2000 × 180\nE = 360 000 J"],
    ["Energy from charge", "When charge flows in a circuit, energy is transferred. \n[[equation:energyqv]]\nFor example, a charge of 30 C flows through a potential difference of 12 V.\n[[recall:energyqv]]\nE = 30 × 12\nE = 360 J"]

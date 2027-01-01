@@ -47,8 +47,8 @@
       "The gene is transcribed into mRNA, and the mRNA is translated at a ribosome.",
       "Name the two stages and say where each happens.", "Read the section on DNA and protein synthesis.")));
   L["f172/a1.expression"] = lesson("Explain why cells with the same genes can differ, and interpret measurements of gene expression.",
-    ["Cells of one person have the same genes but switch on different ones.",
-      "Phenotype depends on genotype and environment.", "Equal numbers of cells must be compared when measuring mRNA."],
+    ["Most nucleated body cells of one person contain the same genes but express different ones.",
+      "Phenotype depends on genotype and environment.", "Compare mRNA per cell. A total from more cells can be higher even if each cell makes the same amount."],
     take(["input:expression", "ask:express", "input:message-level", "ask:message-evidence"]).concat(write("expression-write",
       "Explain why a skin cell and a pancreas cell from one person make different proteins.",
       ["Both cells contain the same genes.", "Different genes are expressed (switched on) in each type of cell."],

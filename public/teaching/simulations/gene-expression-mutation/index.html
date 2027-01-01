@@ -37,6 +37,12 @@ body{margin:0;background:var(--bg);color:var(--txt);
 h1{font-size:19px;margin:0 0 2px;letter-spacing:.2px}
 .sub{font-size:12.5px;color:var(--dim);margin:0 0 12px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+/* The three modes (/assets/sim-modes.js). Explore: the models only, so the tasks and the task shown above a model are not drawn.
+   Guided: the Core tasks. Practice: Investigate further and Apply. */
+.sim-modes{--sm-on:var(--accent);--sm-soft:var(--panel);--sm-muted:var(--dim)}
+.sim-now{font-size:14px}
+body[data-sim-mode="explore"] :is(#mu-side,#ca-side,.mu-now){display:none}
+@media(min-width:1100px){body[data-sim-mode="explore"] :is(#mu-cols,#ca-cols){grid-template-columns:minmax(0,1fr)}}
 .main[hidden],#mut[hidden]{display:none}
 #mut{max-width:1000px}
 .mu-now{border-left:4px solid var(--accent);background:var(--panel2);padding:.45rem .7rem;border-radius:0 9px 9px 0;margin:.5rem 0;font-weight:700;line-height:1.45;max-width:62ch}
@@ -210,6 +216,8 @@ ul.facts li{margin-bottom:5px}
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
 <script defer src="/assets/coloured-overlay.js"></script>
+<link rel="stylesheet" href="/assets/sim-modes.css">
+<script src="/assets/sim-modes.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -217,6 +225,7 @@ ul.facts li{margin-bottom:5px}
   <h1>Gene expression and mutation</h1>
   <p class="sub">AQA A-level Biology · Topic 8 · interactive molecular models</p>
 
+  <div id="sim-modes"></div>
   <div class="tabs" id="tabs"></div>
 
   <p class="moved-note related-note">Also in Topic 8: <a href="/teaching/simulations/gene-technologies/">Gene technologies</a> (PCR, genetic fingerprinting, recombinant DNA, and DNA probes).</p>
@@ -245,7 +254,7 @@ ul.facts li{margin-bottom:5px}
     </div>
     <div class="mu-pp" id="mu-pp"></div>
     <div class="mu-result" id="mu-result" role="status" aria-live="polite"></div>
-    <div class="mu-row"><button type="button" class="act" id="mu-reset">↺ Start again with the original gene</button></div>
+    <div class="mu-row"><button type="button" class="act" id="mu-reset">Start again with the original gene</button></div>
     <details id="mu-allwrap"><summary>Show the whole gene (24 triplets)</summary>
       <p class="mu-cap">Original gene</p><div id="mu-all-orig"></div>
       <p class="mu-cap">After the mutation</p><div id="mu-all-after"></div></details>
@@ -270,7 +279,7 @@ ul.facts li{margin-bottom:5px}
     <h3 class="ca-h"><span class="stepnum">Step 2</span> See the effect on cell division</h3>
     <div class="ca-panel" id="ca-div"></div>
     <div class="mu-result" id="ca-result" role="status" aria-live="polite"></div>
-    <div class="mu-row"><button type="button" class="act" id="ca-reset">↺ Start again</button></div>
+    <div class="mu-row"><button type="button" class="act" id="ca-reset">Start again</button></div>
 
     <h3 class="ca-h"><span class="stepnum">Step 3</span> Compare two kinds of tumour</h3>
     <div class="ca-panel"><div class="ca-tum">
@@ -302,7 +311,7 @@ ul.facts li{margin-bottom:5px}
       <div class="ctrls">
         <button class="act" id="btn-run">▶ Play</button>
         <button class="act" id="btn-step">⏭ Step</button>
-        <button class="act" id="btn-reset">↺ Reset</button>
+        <button class="act" id="btn-reset">Reset</button>
         <button class="act" id="btn-mode" style="display:none"></button>
         <button class="act" id="btn-mode2" style="display:none"></button>
         <select class="act" id="sel-view" style="display:none"></select>
@@ -2334,6 +2343,13 @@ function drawGX(){
 /* =======================================================================
    Stages, state, wiring
    ======================================================================= */
+/* The three modes (see /assets/sim-modes.js): the sets of tasks each mode shows in Gene mutations and Cancer. Explore shows none.
+   Control of gene expression has no tasks, so every mode shows its model. */
+const SETS={guided:["core"],practice:["more","apply"]},PANELS=[];
+let WAY="explore",MODE=null;
+const NOW={explore:"Use the models. Nothing asks for an answer.",
+  guided:"Do the tasks in order. Some are done in the model. Some are questions.",
+  practice:"Choose Investigate further or Apply. Then do the tasks."};
 /* =======================================================================
    Gene mutations (AQA 3.4.3 and 3.8.1). A DOM section, not a canvas, so every sequence is real text.
    The gene is the first 24 triplets of the human beta-globin gene (HBB). The DNA row is the template strand,
@@ -2630,8 +2646,12 @@ const MU=(function(){
   const AREAS=[["core","Core"],["more","Investigate further"],["apply","Apply"]];
   const list=()=>TASKS[M.area].filter(t=>(t.year||12)<=M.year);
   function aim(){ const L=list(), t=L[Math.min(M.ti[M.area],L.length-1)]; if(t&&t.at){ showTriplet(t.at); draw(); } }
+  PANELS.push(()=>drawTasks());
   function drawTasks(focusFb){
-    $("mu-areas").innerHTML='<span class="mu-lab">Tasks</span>'+AREAS.map(([k,n])=>`<button type="button" class="act" data-area="${k}" aria-pressed="${k===M.area}">${n}</button>`).join("");
+    const A=AREAS.filter(a=>(SETS[WAY]||[]).includes(a[0])&&TASKS[a[0]].some(t=>(t.year||12)<=M.year));
+    if(!A.length){ $("mu-areas").innerHTML=""; $("mu-task").innerHTML=""; $("mu-now").hidden=true; return; }
+    if(!A.some(a=>a[0]===M.area)){ M.area=A[0][0]; aim(); }
+    $("mu-areas").innerHTML=A.length>1?'<span class="mu-lab">Tasks</span>'+A.map(([k,n])=>`<button type="button" class="act" data-area="${k}" aria-pressed="${k===M.area}">${n}</button>`).join(""):"";
     const L=list(), i=Math.min(M.ti[M.area],L.length-1), t=L[i]; M.ti[M.area]=i;
     let h=`<h3 class="stepnum">Task ${i+1} of ${L.length}</h3>`;
     if(t.type==="write"){
@@ -2765,6 +2785,7 @@ tabsEl.hidden=ORDER.length<2;   // a page with one section needs no tab bar
 function showMutation(k){ const m=document.getElementById("mut"), c=document.getElementById("can"); if(!m) return false;
   const on=k==="mutation"||k==="cancer"; m.hidden=k!=="mutation"; if(c) c.hidden=k!=="cancer"; document.querySelector(".main").hidden=on; if(on){ setRun(false); if(k==="mutation") MU.shown(); } return on; }
 function select(k){ S.sub=k;
+  if(MODE) MODE.refresh();
   [...tabsEl.children].forEach(b=>b.classList.toggle("on",b.dataset.k===k));
   if(showMutation(k)) return;
   if(k==="replication") RPS=null; else if(k==="transcription") TRS=null;
@@ -3093,8 +3114,12 @@ const CA=(function(){
   };
   const AREAS=[["core","Core"],["more","Investigate further"],["apply","Apply"]];
   const cur=()=>TASKS[C.area][Math.min(C.ti[C.area],TASKS[C.area].length-1)];
+  PANELS.push(()=>drawTasks());
   function drawTasks(focusId){
-    $("ca-areas").innerHTML='<span class="mu-lab">Tasks</span>'+AREAS.map(([k,n])=>`<button type="button" class="act" data-area="${k}" aria-pressed="${k===C.area}">${n}</button>`).join("");
+    const A=AREAS.filter(a=>(SETS[WAY]||[]).includes(a[0]));
+    if(!A.length){ $("ca-areas").innerHTML=""; $("ca-task").innerHTML=""; $("ca-now").hidden=true; return; }
+    if(!A.some(a=>a[0]===C.area)) C.area=A[0][0];
+    $("ca-areas").innerHTML=A.length>1?'<span class="mu-lab">Tasks</span>'+A.map(([k,n])=>`<button type="button" class="act" data-area="${k}" aria-pressed="${k===C.area}">${n}</button>`).join(""):"";
     const L=TASKS[C.area], i=Math.min(C.ti[C.area],L.length-1), t=L[i]; C.ti[C.area]=i;
     let h=`<h3 class="stepnum">Task ${i+1} of ${L.length}</h3>`;
     if(t.type==="write"){
@@ -3159,6 +3184,7 @@ const CA=(function(){
   S.gxView=view;
   MU.init(); if(year===12) MU.setYear(12);
   CA.init();
+  MODE=simModes({now:m=>S.sub==="genex"?"This part has no tasks. Use the model.":NOW[m],change:m=>{ WAY=m; for(const draw of PANELS) draw(); }});
   select(tab);
 })();
 size();

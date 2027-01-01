@@ -117,7 +117,7 @@ Object.assign(window.ALevelTakeHomeData,{
 "a2-fract": [
 "Cell fractionation: homogenise the tissue in cold, isotonic, buffered solution, filter, then spin in a centrifuge at increasing speeds.",
 "The pellet formed at each spin is separated and the supernatant is spun again; greater speeds sediment smaller components.",
-"Marker activities show enrichment, but enrichment does not mean a fraction is pure."
+"Cold reduces enzyme activity, isotonic prevents organelles bursting or shrivelling by osmosis, and a buffer keeps the pH constant."
 ],
 "a2-hiv": [
 "HIV destroys helper T cells, so fewer B cells and cytotoxic T cells are stimulated. Untreated infection can lead to AIDS.",

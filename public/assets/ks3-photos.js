@@ -16,6 +16,8 @@ const ks3Photos = {
     "The insect is feeding at the centre of the flower. Pollen can stick to its body, and it may carry the pollen to another flower."],
     1: ["newly-fertilised-human-egg", "A human egg cell soon after a sperm cell entered it",
     "The two small round shapes in the middle are nuclei. One came from the egg cell and one came from the sperm cell. They have not joined yet."]},
+  "light-and-sound": {2: ["straw-empty-and-with-water", "A straw before and after adding water",
+    "Left: a metal straw in an empty beaker. Right: the beaker now has water in it. The straw is still in one piece, but it looks broken at the water."]},
   space: {0: ["earth-half-in-daylight", "Day and night on Earth",
     "A spacecraft called Galileo took this photo of Earth in 1992. The Sun is shining from the right. It is daytime on the bright half and night on the dark half."]},
   "periodic-table": {
