@@ -1326,6 +1326,25 @@
             "Tissue fluid surrounds cells; it is not air."
           ],
           "why": "White blood cells, including lymphocytes, can occur in tissue fluid."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Which can explain why lymph contains more protein than tissue fluid?",
+          "opts": [
+            "Plasma cells produce antibodies that enter the lymph",
+            "All large plasma proteins pass freely out of capillaries",
+            "Lymphocytes are too large to leave the blood",
+            "Lymph contains more oxygen than tissue fluid"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Most large plasma proteins remain in the blood.",
+            "Some lymphocytes can leave capillaries and enter tissue fluid.",
+            "Oxygen concentration does not explain antibody production."
+          ],
+          "why": "Antibodies made by plasma cells can add protein to lymph."
         }
       ],
       "photoQuestions": [],

@@ -194,7 +194,7 @@ window.OcrLearn = {
       "title": "Blood, tissue fluid and lymph",
       "text": [
         "Tissue fluid is formed from blood plasma, but contains much less large plasma protein. It surrounds cells.",
-        "Fluid entering lymphatic vessels is called lymph. White blood cells, including lymphocytes, can be present in tissue fluid and lymph."
+        "Fluid entering lymphatic vessels is called lymph. White blood cells, including lymphocytes, can be present in tissue fluid and lymph. Plasma cells can add antibodies to lymph, so it can contain more protein than tissue fluid."
       ],
       "question": {
         "ask": "Which statement about tissue fluid is correct?",
