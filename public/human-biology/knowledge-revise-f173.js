@@ -575,8 +575,8 @@
   });
   X("ion-iodide", "3.2.1", "core", "produce", "f173/3.2.1.anions#halide", "C:M R:M A:M S:M", {
     type: "short",
-    stem: "Dilute nitric acid followed by silver nitrate gives a pale yellow precipitate. The sample contains chloride or iodide. Identify the anion.",
-    accepted: ["iodide", "iodide ion", "iodide ions", "I−", "I-"],
+    stem: "A solution of a halide salt gives a pale yellow precipitate after dilute nitric acid and silver nitrate are added. Identify the halide.",
+    accepted: ["iodide", "iodide ion", "iodide ions", "I−", "I-", "I⁻"],
     model: "Iodide (I⁻).",
     explain: "Silver iodide is pale yellow; silver chloride is white.",
     misconception: "Iodine is the element; iodide is the dissolved ion.",
@@ -584,12 +584,12 @@
   });
   X("ion-carbonate", "3.2.1", "core", "produce", "f173/3.2.1.anions#others", "C:M R:M A:M S:M", {
     type: "short",
-    stem: "Adding dilute acid releases a gas that turns limewater cloudy. Which ion fits this observation in a choice between sulfate and carbonate?",
+    stem: "A salt contains an anion with a 2− charge. Adding dilute acid releases a gas that turns limewater cloudy. Identify the anion.",
     accepted: ["carbonate", "carbonate ion", "carbonate ions", "CO3²⁻", "CO3^2-", "CO3 2-", "CO₃²⁻", "CO32-"],
     model: "Carbonate.",
     explain: "Carbonate reacts with dilute acid to produce carbon dioxide, which turns limewater cloudy.",
     misconception: "The question asks for the dissolved ion rather than the gas.",
-    hintCue: "Which candidate releases carbon dioxide with acid?"
+    hintCue: "Which ion releases carbon dioxide when it reacts with an acid?"
   });
   X("ion-phosphate", "3.2.1", "core", "produce", "f173/3.2.1.anions#others", "C:M R:M A:M S:M", {
     type: "short",
