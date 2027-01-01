@@ -664,6 +664,12 @@
      ["The monitor measures insulin, not glucose", "A continuous monitor measures glucose, not insulin."],
      ["Exercise raises blood glucose", "Exercise can change blood glucose; a rise would not explain the low finger-prick reading described."]],
     "Glucose in tissue fluid follows blood glucose after a delay, so rapid changes show first in blood.", "Where does each device measure?");
+  X("a4-lining-evidence", "4.1.2", "apply", "produce", "f174/a4#imaging", "C:M R:L A:L S:M", {
+    catchup: "a4", type: "written", stem: "A clinician needs to see the surface of the stomach lining and collect cells from a changed area. Compare what endoscopy and an ultrasound scan alone can provide.",
+    markPoints: ["Endoscopy gives a direct view of the lining so the clinician can select an area for a biopsy.", "Ultrasound uses sound waves to form an image. The scan alone does not collect a sample for examining the cells."],
+    markNotes: [{accept:["a camera guides sampling of the visible patch"],notEnough:["endoscopy looks inside"]},{accept:["an ultrasound image provides structural information but no tissue specimen"],notEnough:["ultrasound is safe"]}],
+    model: "With endoscopy the clinician can see the patch and take a small tissue sample from it. Ultrasound can image structures using sound waves, but the scan alone supplies no cells to examine.",
+    explain: "Link each method to the evidence the clinician needs.", misconception: "Seeing a change on an image does not show what its cells look like under a microscope.", hintCue: "Which evidence needs a piece of tissue?" });
   S("a4-endoscopy", "4.1.2", "core", "recognise", "f174/a4#imaging", "C:M R:H A:M S:L",
     "Which investigation shows bone best?",
     [["An X-ray", ""],
