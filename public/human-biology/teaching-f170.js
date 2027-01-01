@@ -763,7 +763,8 @@ window.KeystoneHumanLessons = {
         ["Hepatocyte", "Ribosomes on rough ER make plasma proteins for secretion. Smooth ER helps make membrane lipids and contains enzymes that modify some drugs. After a carbohydrate-rich meal, glucose can be stored as glycogen granules in the cytoplasm."],
         ["Trachea and oviduct", "Tracheal cilia move mucus and trapped particles towards the throat. Cilia in the oviduct help move the oocyte towards the uterus, alongside muscular contractions."],
         ["Alveolus", "A thin, flattened squamous cell forms part of a very short path between air and blood for oxygen and carbon dioxide."],
-        ["Surface and upper gastric pits", "Surface mucous cells release mucus from vesicles at their exposed end. The mucus retains bicarbonate and protects the lining from acid and digestive enzymes."]
+        ["Surface and upper gastric pits", "Surface mucous cells release mucus from vesicles at their exposed end. The mucus retains bicarbonate and protects the lining from acid and digestive enzymes."],
+        ["Sperm cell", "The flagellum (tail) beats to propel the whole sperm cell through fluid. An airway cell stays in the lining while its cilia move mucus past it."]
       ]},
       modelTitle: "Explain reabsorption in a renal tubule cell",
       model: ["Start at the filtrate. Microvilli give the cell a large surface area, so more glucose can be reabsorbed.",
