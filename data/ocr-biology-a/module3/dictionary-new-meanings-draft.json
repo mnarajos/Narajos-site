@@ -8,7 +8,7 @@
     "H420/03 June 2025 Q1(c) describes pathways and co-transport in phloem loading; it does not itself establish every wider root-specific detail.",
     "All 18 exact terms were also checked against every row of the source workbook, including unapproved rows.",
     "The four ECG terms were also checked across all sheets and rows of the source workbook; no matching bradycardia, tachycardia, ectopic or fibrillation text was found. Check latest main and open work again before assigning IDs.",
-    "SCI-1877–1897 are provisionally reserved for the 21 named candidates below after checking current main and open dictionary workbooks. These are proposals only: no workbook row, published dictionary entry or owner approval has been created. Mass flow hypothesis remains unassigned pending sense review."
+    "SCI-1877–1898 are provisionally reserved for the 22 named candidates below after checking current main and open dictionary workbooks. These are proposals only: no workbook row, published dictionary entry or owner approval has been created. The phloem mass-flow hypothesis is recorded separately from the general mass-flow process after source comparison."
   ],
   "possibleExistingSenses": [
     {
@@ -29,7 +29,7 @@
     {
       "term": "mass flow hypothesis",
       "id": "SCI-1439",
-      "note": "Existing mass flow entry defines movement down a pressure difference; compare the phenomenon with the hypothesis before deciding whether a separate sense is needed."
+      "note": "SCI-1439 defines the general mass-flow process; the proposed term describes the phloem source-to-sink explanatory model. The two are related but distinct; independent review remains."
     }
   ],
   "entries": [
@@ -174,9 +174,11 @@
       "term": "Mass flow hypothesis",
       "definition": "The idea that a pressure difference pushes dissolved substances through the phloem from sources to sinks.",
       "sources": [
-        "OCR H420 specification 3.1.3(b,f)"
+        "OCR H420 specification 3.1.3(b,f)",
+        "OCR H420/01 October 2021 Q20(e), https://www.ocr.org.uk/Images/667266-mark-scheme-biological-processes.pdf"
       ],
-      "review": "compare existing SCI-1439 mass flow before deciding whether a separate sense is needed; no dictionary ID allocated"
+      "review": "SCI-1439 defines the general movement of solution down a pressure difference; this candidate names the phloem source-to-sink explanatory model. OCR Q20(e) credits bulk sucrose transport by a pressure difference and movement from source to sink. Independent review needed; no workbook ID allocated.",
+      "proposedEntryId": "SCI-1898"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
