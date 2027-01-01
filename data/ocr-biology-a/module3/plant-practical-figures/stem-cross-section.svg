@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" role="img" aria-labelledby="title desc">
+<title id="title">Typical herbaceous dicot stem cross section</title>
+<desc id="desc">Eight vascular bundles form a ring. In each bundle the phloem is towards the outside and the xylem towards the centre.</desc>
+<rect width="360" height="300" fill="white"/>
+<circle cx="180" cy="116" r="95" fill="#f7f7ed" stroke="#355447" stroke-width="3"/>
+<g transform="translate(180 116)" stroke="#173c35" stroke-width="1.5">
+<g id="bundle"><path d="M-14 -83 Q0 -88 14 -83 L12 -71 L-12 -71 Z" fill="#6fb18f"/><path d="M-12 -70 L12 -70 L10 -57 L-10 -57 Z" fill="#d86758"/></g>
+<use href="#bundle" transform="rotate(45)"/><use href="#bundle" transform="rotate(90)"/><use href="#bundle" transform="rotate(135)"/><use href="#bundle" transform="rotate(180)"/><use href="#bundle" transform="rotate(225)"/><use href="#bundle" transform="rotate(270)"/><use href="#bundle" transform="rotate(315)"/>
+</g>
+<text x="180" y="120" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#24352d">centre</text>
+<rect x="38" y="236" width="20" height="16" fill="#d86758" stroke="#173c35"/><text x="67" y="249" font-family="sans-serif" font-size="16" fill="#182b22">Xylem: towards centre</text>
+<rect x="38" y="266" width="20" height="16" fill="#6fb18f" stroke="#173c35"/><text x="67" y="279" font-family="sans-serif" font-size="16" fill="#182b22">Phloem: towards outside</text>
+</svg>
