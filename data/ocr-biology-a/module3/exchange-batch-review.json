@@ -1,0 +1,2715 @@
+{
+  "status": "draft-not-ready-for-students",
+  "source": "exchange-batch-source.json",
+  "lessons": [
+    {
+      "id": "lungs",
+      "concept": {
+        "id": "lungs",
+        "title": "The human gas exchange system",
+        "spec": "OCR H420 3.1.1(c,h)",
+        "needs": [],
+        "key": [
+          "Air passes down the <b>trachea</b>, into two <b>bronchi</b>, then into narrower <b>bronchioles</b>, and finally into millions of <b>alveoli</b>.",
+          "The <b>alveolar epithelium</b> is made of thin, flattened cells, one cell thick. Each alveolus is surrounded by a network of capillaries whose <b>endothelium</b> is also one cell thick.",
+          "Oxygen diffuses from the alveolar air across the alveolar epithelium and the capillary endothelium into the blood.",
+          "Millions of alveoli give a very large surface area. <b>Ventilation</b> and <b>blood flow</b> maintain a steep concentration gradient."
+        ],
+        "gate": "The alveolus is the textbook example of an efficient exchange surface: area, distance, gradient.",
+        "st": 1,
+        "qs": []
+      },
+      "revise": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "prerequisiteOnly": true,
+          "q": "From GCSE: in which part of the lungs does gas exchange take place?",
+          "opts": [
+            "Alveoli",
+            "Trachea",
+            "Bronchi",
+            "Diaphragm"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "The trachea carries air towards the lungs; it is not the main gas-exchange surface.",
+            "The bronchi carry air into the lungs; they are not the main gas-exchange surface.",
+            "The diaphragm is a muscle involved in ventilation; it is not a gas-exchange surface."
+          ],
+          "why": "Oxygen diffuses into the blood, and carbon dioxide diffuses out, across the walls of the alveoli."
+        },
+        {
+          "t": "tap",
+          "tier": "F",
+          "mode": "label",
+          "fig": "lungsFig",
+          "q": "Label the human gas exchange system.",
+          "pts": [
+            [
+              236,
+              22
+            ],
+            [
+              268,
+              96
+            ],
+            [
+              20,
+              128
+            ],
+            [
+              296,
+              196
+            ],
+            [
+              60,
+              252
+            ]
+          ],
+          "labels": [
+            "trachea",
+            "bronchus",
+            "bronchiole",
+            "alveoli",
+            "diaphragm"
+          ],
+          "why": "Trachea → bronchi → bronchioles → alveoli. The diaphragm is the sheet of muscle under the lungs.",
+          "extra": [
+            "oesophagus"
+          ]
+        },
+        {
+          "t": "order",
+          "tier": "F",
+          "q": "Put these in order to show the path of air into the lungs.",
+          "items": [
+            "Trachea",
+            "Bronchus",
+            "Bronchiole",
+            "Alveolus"
+          ],
+          "why": "The airways branch and get narrower: trachea → bronchi → bronchioles → alveoli."
+        },
+        {
+          "t": "order",
+          "tier": "F",
+          "q": "Put these in order to show the path of oxygen from the air in an alveolus to the blood.",
+          "items": [
+            "Air in the alveolus",
+            "Alveolar epithelium",
+            "Capillary endothelium",
+            "Blood plasma",
+            "Red blood cell"
+          ],
+          "why": "Oxygen crosses two thin layers of cells – the alveolar epithelium and the capillary endothelium – into the blood."
+        },
+        {
+          "t": "multi",
+          "tier": "F",
+          "q": "Which three features make the alveoli efficient at gas exchange?",
+          "n": 3,
+          "opts": [
+            "A very large total surface area",
+            "An epithelium one cell thick",
+            "A dense network of capillaries",
+            "Walls supported by cartilage",
+            "A thick layer of muscle"
+          ],
+          "setOk": true,
+          "a": [
+            0,
+            1,
+            2
+          ],
+          "why": "Large area, short distance, and blood flow to maintain the gradient. Cartilage is in the trachea and bronchi."
+        },
+        {
+          "t": "match",
+          "tier": "F",
+          "q": "Match each structure to its role.",
+          "pairs": [
+            [
+              "Trachea",
+              "Rings of cartilage keep it open"
+            ],
+            [
+              "Bronchiole",
+              "Muscle in the walls can narrow it to control airflow"
+            ],
+            [
+              "Alveolus",
+              "Site of gas exchange"
+            ],
+            [
+              "Capillary",
+              "Carries blood close to the alveolar air"
+            ]
+          ],
+          "why": "Cartilage holds the larger airways open; bronchioles control airflow; gas exchange happens in the alveoli."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "What type of cell makes up the alveolar epithelium?",
+          "opts": [
+            "Thin, flattened cells",
+            "Tall cells with cilia",
+            "Muscle cells",
+            "Cells with thick cellulose walls"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Thin cells, short distance",
+            "Cilia move oxygen across the alveolus",
+            "Muscle cells contract to push oxygen into the blood",
+            "Tall cells give a larger surface area"
+          ],
+          "a2": 0,
+          "why": "Squamous (thin, flattened) epithelium, one cell thick, gives a short diffusion pathway.",
+          "fixed": true
+        },
+        {
+          "t": "cloze",
+          "tier": "F",
+          "q": "Complete the sentences about the alveoli.",
+          "text": "Oxygen diffuses across the alveolar {epithelium} and the capillary {endothelium}. Each layer is only one cell {thick}. Millions of alveoli give a large {surface} area.",
+          "extra": [
+            "thin",
+            "cartilage"
+          ],
+          "why": "Two one-cell-thick layers and a huge surface area."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "A question asks: “Explain how a steep concentration gradient of oxygen is maintained between the alveoli and the blood.” (2 marks) Which answer would score more marks?",
+          "cards": [
+            "Ventilation brings in fresh air, and the alveoli have a large surface area, so oxygen diffuses into the blood quickly.",
+            "Ventilation brings in fresh air with a high oxygen concentration. Blood flow carries oxygenated blood away and brings deoxygenated blood."
+          ],
+          "opts": [
+            "Answer A",
+            "Answer B",
+            "They would score the same"
+          ],
+          "setOk": true,
+          "fixed": true,
+          "a": 1,
+          "q2": "What is the best reason?",
+          "opts2": [
+            "B adds blood flow; surface area is not about the gradient",
+            "A does not mention ventilation",
+            "B mentions deoxygenated blood, which is the only mark",
+            "A is shorter, so it is clearer"
+          ],
+          "a2": 0,
+          "why": "The gradient is kept steep by ventilation (fresh air in) and blood flow (oxygenated blood carried away).",
+          "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "F",
+          "q": "A student wrote this about the lungs.",
+          "text": "The alveolar epithelium is many cells thick, which gives a short diffusion pathway for oxygen.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "many"
+            ]
+          ],
+          "why": "The alveolar epithelium is one cell thick. A thick wall would give a long diffusion pathway."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "Which is the odd one out?",
+          "opts": [
+            "Alveolus",
+            "Trachea",
+            "Bronchus",
+            "Bronchiole"
+          ],
+          "a": 0,
+          "q2": "Why is it the odd one out?",
+          "opts2": [
+            "It is the only one where gas exchange happens",
+            "It is the only one that carries air",
+            "It is the only one found inside the chest cavity",
+            "It is the only one lined with cells"
+          ],
+          "a2": 0,
+          "why": "The trachea, bronchi, and bronchioles carry air. Gas exchange happens only in the alveoli."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "Why does carbon dioxide diffuse out of the blood into the alveoli?",
+          "opts": [
+            "Its concentration is higher in the blood",
+            "Its concentration is higher in the alveoli",
+            "Its concentration is the same in both places"
+          ],
+          "setOk": true,
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Ventilation keeps alveolar CO₂ low",
+            "Carbon dioxide is pumped into the alveoli by active transport",
+            "Oxygen pushes carbon dioxide out of the blood",
+            "Haemoglobin carries it to the lungs and releases it there by active transport into the alveoli"
+          ],
+          "a2": 0,
+          "why": "CO₂ moves down its concentration gradient. Ventilation keeps its concentration in the alveoli low.",
+          "fixed": true
+        },
+        {
+          "t": "pairs",
+          "tier": "H",
+          "q": "Match each structure to its description.",
+          "pairs": [
+            [
+              "Alveolus",
+              "Air sac where gas exchange takes place"
+            ],
+            [
+              "Bronchiole",
+              "Small airway with smooth muscle, leading to the alveoli"
+            ],
+            [
+              "Trachea",
+              "Airway held open by C-shaped rings of cartilage"
+            ],
+            [
+              "External intercostal muscles",
+              "Contract to move the ribcage up and out during inspiration"
+            ],
+            [
+              "Diaphragm",
+              "Contracts and flattens during inspiration"
+            ]
+          ],
+          "decoys": [
+            "Contract to move the ribcage up and out during expiration"
+          ],
+          "why": "In inspiration, the external intercostals and diaphragm contract. Normal expiration is mainly passive; in forced expiration the internal intercostals contract."
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "A question asks why the alveoli allow efficient gas exchange. Which answer is the most precise?",
+          "opts": [
+            "The walls are one cell thick, so diffusion is faster",
+            "The walls are one cell thick, so more gas exchange happens",
+            "The alveoli are small, so more oxygen fits in each one",
+            "The lungs are large, so they have a big surface area"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "‘More gas exchange’ is vague: say what happens to the rate of diffusion.",
+            "Small alveoli increase the total surface area; their size is not about oxygen ‘fitting in’.",
+            "Refer to the exchange surface itself (the alveolar epithelium), not the whole organ."
+          ],
+          "why": "Link each feature to the rate of diffusion: a short diffusion distance, a large surface area or a steep concentration gradient gives faster diffusion."
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "Which answer explains most precisely why a thin exchange surface is an advantage?",
+          "opts": [
+            "It gives a short diffusion distance, so diffusion is faster",
+            "It lets a lot more gas exchange happen across it",
+            "It makes the surface area of the exchange surface larger",
+            "It means gases can get through it more easily"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Too vague – say what happens to the rate of diffusion.",
+            "Thickness does not change the surface area.",
+            "Too vague – gases could get through a thick wall too, just more slowly."
+          ],
+          "why": "Name the feature, then its effect on the rate of diffusion: short distance, large area or steep gradient → faster diffusion."
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Particulate matter in polluted air kills some of the epithelial cells lining the alveoli. The dead cells are replaced by thickened tissue. Explain why this reduces gas exchange in the lungs.",
+          "marks": [
+            "The surface area available for gas exchange is reduced",
+            "The diffusion distance is increased by the thicker tissue",
+            "So the rate of diffusion, and so of gas exchange, is slower"
+          ],
+          "hintPrompt": "Say what changes in the exchange surface and what that does to diffusion. Write slower, not less, when you describe the rate.",
+          "noAnswerHints": true,
+          "nomnem": true
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Which tissue supports the trachea and helps prevent it collapsing?",
+          "opts": [
+            "Cartilage",
+            "Goblet cells",
+            "Smooth muscle",
+            "Capillary endothelium"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Goblet cells secrete mucus.",
+            "Smooth muscle changes airway diameter.",
+            "Capillary endothelium lines blood capillaries."
+          ],
+          "why": "Cartilage supports the trachea."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "What is the function of cilia in the airways?",
+          "opts": [
+            "Move mucus towards the throat",
+            "Secrete mucus",
+            "Transport oxygen in the blood",
+            "Contract to narrow bronchioles"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Goblet cells secrete mucus.",
+            "Oxygen is carried in the blood, not by cilia.",
+            "Smooth muscle changes the airway diameter."
+          ],
+          "why": "Cilia move mucus and trapped material towards the throat."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Which structure contains goblet cells?",
+          "opts": [
+            "Trachea",
+            "Alveolus",
+            "Alveolar capillary",
+            "Red blood cell"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Alveoli do not contain goblet cells.",
+            "A capillary is a blood vessel.",
+            "A red blood cell carries respiratory gases."
+          ],
+          "why": "Goblet cells are present in the trachea."
+        }
+      ],
+      "photoQuestions": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "fig": "photo:hb-lung-emphysema-comparison",
+          "q": "The micrograph shows lung tissue from a person with emphysema. The pink lines are the walls of the alveoli. On the left, many of the walls have broken down, so the air spaces are very large. On the right, there are more walls and the spaces are smaller.\nWhy does a person with this damage get tired quickly during exercise?",
+          "opts": [
+            "Less oxygen enters the blood, so aerobic respiration in the muscles is slower",
+            "More oxygen enters the blood, so the muscles respire too fast and run out of glucose",
+            "The larger spaces hold more air, so the muscles receive too much carbon dioxide",
+            "The damaged walls absorb the oxygen, so no oxygen can reach the blood"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "The surface area is smaller, so less oxygen enters the blood.",
+            "Large spaces do not mean more gas exchange. The surface area for gas exchange is smaller.",
+            "Some gas exchange still takes place, but it is slower because the surface area is smaller."
+          ],
+          "hint": "What happens to the surface area when the walls break down?",
+          "why": "When the walls break down, the surface area for gas exchange is smaller. Less oxygen diffuses into the blood in a given time. The muscles have less oxygen for aerobic respiration, so less ATP is made."
+        }
+      ],
+      "photos": {
+        "hb-lung-emphysema-comparison": {
+          "src": "/assets/micrographs/hb-lung-emphysema-comparison.webp",
+          "w": 900,
+          "h": 542,
+          "alt": "Light micrograph of lung tissue. On the left, there are a few very large white spaces with thin, broken pink walls. On the right, there are many smaller white spaces with more pink walls between them.",
+          "credit": [
+            [
+              "Emphysema low mag",
+              "https://commons.wikimedia.org/wiki/File:Emphysema_low_mag.jpg"
+            ],
+            [
+              "Nephron"
+            ],
+            [
+              "CC BY-SA 3.0",
+              "https://creativecommons.org/licenses/by-sa/3.0/"
+            ],
+            [
+              "resized and converted to WebP"
+            ]
+          ]
+        }
+      },
+      "challenge": {
+        "teaching": "<p>Air passes down the trachea, into two bronchi, then bronchioles, and into millions of alveoli. The alveolar epithelium is one cell thick, with flattened cells, and is surrounded by capillaries whose endothelium is also one cell thick. Oxygen diffuses from alveolar air across the epithelium and endothelium into the blood. Millions of alveoli give a very large surface area; ventilation and blood flow maintain a steep concentration gradient.</p>",
+        "tasks": {
+          "lu-route": {
+            "route": "challenge",
+            "title": "Route of air",
+            "intro": "<figure class=\"osm-figure lesson-challenge-figure lesson-challenge-photo\" style=\"margin:1rem 0;width:100%;max-width:24rem\"><img src=\"/assets/micrographs/wellcome-lung-alveoli-sem.webp\" width=\"640\" height=\"474\" alt=\"Coloured scanning electron micrograph of lung tissue, showing many small air sacs with very thin walls.\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:6px\"><figcaption style=\"font-size:.8rem\">David Gregory and Debbie Marshall, Wellcome Collection. CC BY 4.0.</figcaption></figure><p>The micrograph shows alveoli in a human lung. Air is breathed in through the mouth.</p>",
+            "prompt": "Which is the correct order?",
+            "kind": "choice",
+            "choices": [
+              [
+                "right",
+                "Trachea → bronchus → bronchiole → alveolus"
+              ],
+              [
+                "w1",
+                "Bronchus → trachea → bronchiole → alveolus"
+              ],
+              [
+                "w2",
+                "Trachea → bronchiole → bronchus → alveolus"
+              ],
+              [
+                "w3",
+                "Alveolus → bronchiole → bronchus → trachea"
+              ]
+            ],
+            "answer": "right",
+            "hints": [
+              "The tubes get narrower."
+            ],
+            "correct": "Trachea, then two bronchi, then narrower bronchioles, then alveoli.",
+            "retry": "The bronchi branch from the trachea.",
+            "model": "Trachea → bronchus → bronchiole → alveolus.",
+            "next": "lu-cells"
+          },
+          "lu-cells": {
+            "route": "challenge",
+            "title": "How many cells to cross?",
+            "intro": "<p>An oxygen molecule diffuses from alveolar air into a red blood cell.</p>",
+            "prompt": "Which layers of cells does it cross?",
+            "kind": "choice",
+            "choices": [
+              [
+                "two",
+                "The alveolar epithelium and the capillary endothelium"
+              ],
+              [
+                "one",
+                "Only the capillary endothelium"
+              ],
+              [
+                "muscle",
+                "A layer of smooth muscle and cartilage"
+              ],
+              [
+                "four",
+                "Four layers of epithelial cells"
+              ]
+            ],
+            "answer": "two",
+            "hints": [
+              "Both layers are one cell thick."
+            ],
+            "correct": "It crosses the alveolar epithelium and the capillary endothelium, each one cell thick.",
+            "retry": "Alveoli and capillaries each have a wall one cell thick.",
+            "model": "Alveolar epithelium and capillary endothelium.",
+            "next": "lu-distance"
+          },
+          "lu-distance": {
+            "route": "challenge",
+            "title": "Diffusion distance",
+            "intro": "<figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 240\" role=\"img\" aria-labelledby=\"lu-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"lu-fig-t\">Section through the wall between an alveolus and a capillary. From left to right: alveolar air, the alveolar epithelium (0.2 µm thick), a very thin gap, the capillary endothelium (0.3 µm thick), then plasma with a red blood cell.</title><rect x=\"10\" y=\"64\" width=\"90\" height=\"104\" fill=\"#eaf1fa\"/><rect x=\"100\" y=\"64\" width=\"20\" height=\"104\" fill=\"#f2d8bd\" stroke=\"#e0b07c\"/><rect x=\"146\" y=\"64\" width=\"30\" height=\"104\" fill=\"#f4cdc8\" stroke=\"#d98f86\"/><rect x=\"176\" y=\"64\" width=\"114\" height=\"104\" fill=\"#fbe9e7\"/><ellipse cx=\"236\" cy=\"132\" rx=\"24\" ry=\"28\" fill=\"#e88f88\"/><text x=\"55\" y=\"112\" font-size=\"14\" fill=\"#000\" text-anchor=\"middle\">alveolar</text><text x=\"55\" y=\"128\" font-size=\"14\" fill=\"#000\" text-anchor=\"middle\">air</text><text x=\"236\" y=\"84\" font-size=\"14\" fill=\"#000\" text-anchor=\"middle\">plasma</text><path d=\"M110 64L110 30\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"134\" y=\"22\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">alveolar epithelium</text><path d=\"M161 64L161 52\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"150\" y=\"44\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">capillary endothelium</text><path d=\"M100 180V188M120 180V188M100 184H120\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M146 180V188M176 180V188M146 184H176\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M110 184V198M161 184V216\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"110\" y=\"214\" font-size=\"14\" fill=\"#000\" text-anchor=\"middle\">0.2 µm</text><text x=\"161\" y=\"232\" font-size=\"14\" fill=\"#000\" text-anchor=\"middle\">0.3 µm</text><path d=\"M246 155L262 190\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"296\" y=\"206\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">red blood cell</text></svg></div><figcaption>Not to scale.</figcaption></figure><p>An oxygen molecule diffuses from the alveolar air into the plasma.</p>",
+            "prompt": "Use the diagram to find the total thickness of the two cell layers it crosses, in µm.",
+            "kind": "number",
+            "answer": 0.5,
+            "tolerance": 0.001,
+            "unitLabel": "µm",
+            "hints": [
+              "Add the two."
+            ],
+            "correct": "0.2 + 0.3 = 0.5 µm.",
+            "retry": "Add the thickness of both layers.",
+            "model": "0.5 µm.",
+            "next": "lu-area"
+          },
+          "lu-area": {
+            "route": "challenge",
+            "title": "Total surface area",
+            "intro": "<p>An adult lung has about 480 million alveoli. Each has a surface area of about 0.15 mm².</p>",
+            "prompt": "Calculate the total surface area of the alveoli, in m². (1 m² = 1,000,000 mm²)",
+            "kind": "number",
+            "answer": 72,
+            "tolerance": 0.05,
+            "unitLabel": "m²",
+            "hints": [
+              "480,000,000 × 0.15 mm², then ÷ 1,000,000."
+            ],
+            "correct": "480,000,000 × 0.15 = 72,000,000 mm² = 72 m².",
+            "retry": "Multiply first, then convert mm² to m².",
+            "model": "72 m².",
+            "next": "lu-gradient"
+          },
+          "lu-gradient": {
+            "route": "challenge",
+            "title": "Maintaining the gradient",
+            "intro": "<p>The concentration of oxygen in the alveoli stays higher than in the blood arriving at the lungs.</p>",
+            "prompt": "Explain how a steep oxygen concentration gradient is maintained. (2 marks)",
+            "kind": "written",
+            "hints": [
+              "One process brings air; the other removes blood."
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Ventilation brings fresh air with a high oxygen concentration into the alveoli.</li><li>Blood flow carries oxygenated blood away and brings deoxygenated blood, keeping the blood oxygen concentration low.</li></ul>",
+            "model": "Breathing (ventilation) keeps replacing alveolar air with fresh air rich in oxygen, while blood flow carries oxygenated blood away and brings in blood low in oxygen, so the gradient stays steep.",
+            "next": "lu-fluid"
+          },
+          "lu-fluid": {
+            "route": "challenge",
+            "title": "Fluid in the alveoli",
+            "intro": "<p>In pneumonia, the alveoli partly fill with fluid.</p>",
+            "prompt": "Which effect would this have?",
+            "kind": "choice",
+            "choices": [
+              [
+                "less",
+                "Longer diffusion distance and less surface area in contact with air, so less oxygen enters the blood"
+              ],
+              [
+                "more",
+                "More oxygen enters the blood"
+              ],
+              [
+                "co2",
+                "Only carbon dioxide exchange is affected"
+              ],
+              [
+                "none",
+                "No effect, because fluid contains oxygen"
+              ]
+            ],
+            "answer": "less",
+            "hints": [
+              "Gas must diffuse through the fluid."
+            ],
+            "correct": "Fluid increases the diffusion distance and reduces the surface area exposed to air, so less oxygen diffuses into the blood.",
+            "retry": "Think about distance and area.",
+            "model": "Less oxygen enters the blood.",
+            "next": "lu-evaluate"
+          },
+          "lu-evaluate": {
+            "route": "challenge",
+            "title": "Evaluate the claim",
+            "intro": "<p>A student says: “The lungs are efficient because they are big organs.”</p>",
+            "prompt": "Evaluate this statement. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "What actually makes exchange efficient?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Efficiency comes from the very large surface area of millions of alveoli, not the size of the organ itself.</li><li>A short diffusion distance: epithelium and endothelium are each one cell thick.</li><li>A steep gradient maintained by ventilation and blood flow.</li></ul><p>Any three.</p>",
+            "model": "The size of the organ is not what matters. The lungs are efficient because millions of alveoli give a huge surface area, the alveolar epithelium and capillary endothelium are each one cell thick, giving a short diffusion distance, and ventilation and blood flow keep the gradient steep.",
+            "next": null
+          }
+        },
+        "ids": [
+          "lu-route",
+          "lu-cells",
+          "lu-distance",
+          "lu-area",
+          "lu-gradient",
+          "lu-fluid",
+          "lu-evaluate"
+        ],
+        "previousTask": {
+          "lu-cells": "lu-route",
+          "lu-distance": "lu-cells",
+          "lu-area": "lu-distance",
+          "lu-gradient": "lu-area",
+          "lu-fluid": "lu-gradient",
+          "lu-evaluate": "lu-fluid"
+        }
+      },
+      "takeHome": [
+        "Air passes through the trachea, bronchi and bronchioles to millions of alveoli.",
+        "Oxygen diffuses from alveolar air across the alveolar epithelium and capillary endothelium into blood.",
+        "Each layer is one cell thick, giving a short diffusion distance; millions of alveoli provide a large surface area.",
+        "Ventilation and blood flow maintain a steep concentration gradient."
+      ],
+      "examNotes": [],
+      "examTraps": [],
+      "vocabulary": [
+        {
+          "id": "mammal-trachea",
+          "term": "Trachea (mammals)",
+          "meaning": "The main tube leading from the throat towards the lungs.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "diffusion",
+            "sav"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange",
+            "https://openstax.org/books/biology-2e/pages/39-3-breathing"
+          ],
+          "catchup": "#catchup-a3-lungs",
+          "variants": [
+            "trachea",
+            "windpipe"
+          ],
+          "match": {
+            "cue": "mammal|lung|bronch|cartilage|throat|windpipe"
+          }
+        },
+        {
+          "id": "cartilage",
+          "term": "Cartilage",
+          "meaning": "A firm, flexible tissue. It supports body parts and can cushion joints.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "diffusion",
+            "sav"
+          ],
+          "status": "prerequisite",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange",
+            "https://openstax.org/books/biology-2e/pages/39-3-breathing"
+          ],
+          "catchup": "#catchup-a3-lungs",
+          "here": "Cartilage helps stop the main airway from collapsing."
+        },
+        {
+          "id": "bronchus",
+          "term": "Bronchus",
+          "meaning": "A large airway that branches from the main airway and leads into a lung.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "diffusion",
+            "sav"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange",
+            "https://openstax.org/books/biology-2e/pages/39-3-breathing"
+          ],
+          "catchup": "#catchup-a3-lungs",
+          "variants": [
+            "bronchi"
+          ]
+        },
+        {
+          "id": "bronchiole",
+          "term": "Bronchiole",
+          "meaning": "A small branching airway inside a lung.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "diffusion",
+            "sav"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange",
+            "https://openstax.org/books/biology-2e/pages/39-3-breathing"
+          ],
+          "catchup": "#catchup-a3-lungs",
+          "variants": [
+            "bronchioles"
+          ]
+        },
+        {
+          "id": "alveolus",
+          "term": "Alveolus",
+          "meaning": "A tiny air sac in a lung. Oxygen and carbon dioxide move between its air and the nearby blood.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "diffusion",
+            "sav"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange",
+            "https://openstax.org/books/biology-2e/pages/39-3-breathing"
+          ],
+          "catchup": "#catchup-a3-lungs",
+          "variants": [
+            "alveoli",
+            "alveolar sac",
+            "alveolar sacs"
+          ]
+        },
+        {
+          "id": "epithelium",
+          "term": "Epithelium",
+          "meaning": "A layer of cells that covers a surface or lines a cavity.",
+          "topics": [
+            3,
+            6
+          ],
+          "prerequisites": [
+            "diffusion",
+            "sav"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange",
+            "https://openstax.org/books/biology-2e/pages/39-3-breathing"
+          ],
+          "catchup": "#catchup-a3-lungs",
+          "variants": [
+            "epithelial",
+            "epithelia",
+            "epithelial cells",
+            "epithelial cell"
+          ],
+          "here": "The epithelium in an alveolus is thin, so gases cross it over a short distance."
+        }
+      ]
+    },
+    {
+      "id": "fish",
+      "concept": {
+        "id": "fish",
+        "title": "Gas exchange in fish",
+        "spec": "OCR H420 3.1.1(f,g)",
+        "needs": [],
+        "key": [
+          "Fish gills are made of many <b>gill filaments</b>, each covered in thin <b>lamellae</b>. This gives a large surface area and a short diffusion distance.",
+          "Water enters the mouth and is forced over the gills.",
+          "In the <b>countercurrent</b> system, blood in the lamellae flows in the <b>opposite direction</b> to the water. Water can maintain a higher oxygen partial pressure than the adjacent blood along the <b>whole length</b> of the lamella, maintaining a diffusion gradient.",
+          "In parallel flow, the gradient decreases and may reach equilibrium; where the partial pressures are equal, there is no net diffusion."
+        ],
+        "gate": "The countercurrent principle reappears in kidneys and in heat exchange. Learn the idea, not just the fish.",
+        "st": 2,
+        "qs": []
+      },
+      "revise": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "q": "Which organs do fish use for gas exchange?",
+          "opts": [
+            "Gills",
+            "Lungs",
+            "Fins",
+            "Scales"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Lungs exchange gases in mammals, but most fish do not have lungs.",
+            "Fins help fish to move; they are not the main gas-exchange organs.",
+            "Scales protect the body; they are not the main gas-exchange organs."
+          ],
+          "why": "Fish absorb oxygen from water as it flows over their gills."
+        },
+        {
+          "t": "order",
+          "tier": "F",
+          "q": "Put these in order to show the path of water through a fish’s gas exchange system.",
+          "items": [
+            "Water enters through the mouth",
+            "It is forced over the gill filaments",
+            "It flows between the lamellae, opposite to the blood",
+            "It leaves through the gill openings"
+          ],
+          "why": "Mouth → gill filaments → between the lamellae → out through the gill openings."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "fixed": true,
+          "q": "Look at the diagram. Which one shows the countercurrent system?",
+          "opts": [
+            "X",
+            "Y",
+            "Both X and Y",
+            "Neither X nor Y"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "In Y the water and blood flow in the same direction: parallel flow.",
+            "Only one diagram has water and blood flowing in opposite directions.",
+            "One diagram does show water and blood flowing in opposite directions."
+          ],
+          "why": "In X the water flows right to left and the blood flows left to right: they flow in opposite directions.",
+          "fig": "gillFlow"
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "Look at diagram X. What is the highest oxygen partial pressure in the blood?",
+          "a": 9,
+          "unit": "kPa",
+          "why": "The blood leaves at 9 kPa, next to incoming water at 10 kPa. The higher water partial pressure maintains a gradient.",
+          "fig": "gillFlow",
+          "alt": "fx4"
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "Look at diagram Y. What is the highest oxygen partial pressure in the blood?",
+          "a": 5,
+          "unit": "kPa",
+          "why": "In this model of parallel flow, both water and blood reach 5 kPa at the end, so there is no net diffusion there.",
+          "fig": "gillFlow",
+          "alt": "fx4"
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "Look at diagram Y. What happens to net oxygen diffusion into the blood at the right-hand end?",
+          "opts": [
+            "It stops",
+            "It speeds up",
+            "It stays the same",
+            "It slows down but does not stop"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Water and blood both reach 5 kPa, so there is no partial-pressure gradient",
+            "The blood is moving faster at that end, so it has less time to absorb oxygen",
+            "The lamellae are thicker at that end",
+            "More water flows at that end"
+          ],
+          "a2": 0,
+          "why": "In this model the water and blood reach equal oxygen partial pressures at the end. With no gradient, there is no net diffusion there.",
+          "fig": "gillFlow",
+          "fixed": true
+        },
+        {
+          "t": "match",
+          "tier": "F",
+          "q": "Match each feature of the gills to how it helps gas exchange.",
+          "pairs": [
+            [
+              "Many gill filaments with lamellae",
+              "Large surface area"
+            ],
+            [
+              "Thin lamellae",
+              "Short diffusion distance"
+            ],
+            [
+              "Countercurrent flow",
+              "Gradient maintained along the whole lamella"
+            ],
+            [
+              "Constant flow of water over the gills",
+              "Brings in water with a high oxygen concentration"
+            ]
+          ],
+          "why": "Area, distance, and gradient – the three factors again."
+        },
+        {
+          "t": "cloze",
+          "tier": "F",
+          "q": "Complete the sentences about gills.",
+          "text": "Each gill is made of many gill {filaments}. These are covered in thin {lamellae}, which give a large surface area. Blood flows through the lamellae in the {opposite} direction to the water. This is called {countercurrent} flow.",
+          "extra": [
+            "same",
+            "alveoli"
+          ],
+          "why": "Filaments → lamellae → countercurrent flow."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "F",
+          "q": "A student wrote this about fish.",
+          "text": "In the countercurrent system, water and blood flow in the same direction, so a diffusion gradient is kept along the whole lamella.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "same"
+            ]
+          ],
+          "why": "They flow in opposite directions. With parallel flow the gradient can decrease towards equilibrium."
+        },
+        {
+          "t": "pick",
+          "tier": "F",
+          "q": "Read the text about gills.",
+          "text": "Water passes over the gill filaments. Each filament is covered in lamellae, where blood flows in the opposite direction to the water. This countercurrent flow keeps a steep diffusion gradient.",
+          "asks": [
+            [
+              "Tap the word for the thin plates where gas exchange happens.",
+              "lamellae"
+            ],
+            [
+              "Tap the word for the flow system that keeps the gradient steep.",
+              "countercurrent"
+            ],
+            [
+              "Tap the word for the structures that the lamellae cover.",
+              "filaments"
+            ]
+          ],
+          "why": "Filaments carry lamellae; lamellae are the exchange surface; countercurrent flow maintains the gradient."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "A question asks: “Explain how the countercurrent principle allows efficient gas exchange in fish.” (2 marks) Which answer would score more marks?",
+          "cards": [
+            "Water flows over the gills in the opposite direction to the blood, so more oxygen diffuses into the blood than in other animals.",
+            "Water can maintain a higher oxygen partial pressure than adjacent blood along the whole lamella, maintaining a diffusion gradient."
+          ],
+          "opts": [
+            "Answer A",
+            "Answer B",
+            "They would score the same"
+          ],
+          "setOk": true,
+          "fixed": true,
+          "a": 1,
+          "q2": "What is the best reason?",
+          "opts2": [
+            "B explains that a gradient is kept along the whole lamella",
+            "A does not say the blood and water flow in opposite directions",
+            "A says ‘more oxygen diffuses’, which is the same as B’s point",
+            "B mentions the lamella, and naming the structure is a mark"
+          ],
+          "a2": 0,
+          "why": "Describing the direction of flow is not enough. The marks are for the gradient being maintained along the whole length.",
+          "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "In a model of countercurrent flow, water has a higher oxygen partial pressure than adjacent blood at every point. What does this allow?",
+          "opts": [
+            "Net diffusion into the blood along the lamella",
+            "Equilibrium at every point",
+            "Diffusion from blood into water along the lamella",
+            "No oxygen molecules cross in either direction"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "A local oxygen partial-pressure gradient is maintained",
+            "Water flows more slowly than blood, so every part of the blood spends longer at the gill",
+            "The lamellae are thicker at the end",
+            "Fish blood has no plasma"
+          ],
+          "a2": 0,
+          "why": "In this model, the higher partial pressure in the adjacent water maintains a gradient for net oxygen diffusion into blood throughout the lamella. The result depends on the conditions.",
+          "fixed": true
+        },
+        {
+          "t": "cloze",
+          "six": true,
+          "tier": "H",
+          "q": "Explain how the gills of a fish are adapted for efficient gas exchange.",
+          "text": "Gills have many {filaments|alveoli|tracheoles} covered in {lamellae|villi|spiracles}, which give a large surface area.¶The lamellae are {thin|thick|waxy}, so the diffusion distance is short.¶Blood and water flow in {opposite|the same|random} directions. This can keep the oxygen partial pressure in adjacent water {higher|lower|equal} than in blood, maintaining a diffusion gradient along the {whole length|first half|end} of the lamella.",
+          "why": "Large surface area, short distance, and a gradient maintained by countercurrent flow."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "In a model gill with parallel flow, oxygen partial pressure in both water and blood is 5 kPa at the end. What is the net oxygen movement there?",
+          "opts": [
+            "No net diffusion",
+            "Net diffusion into blood",
+            "Net diffusion into water"
+          ],
+          "setOk": true,
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "The oxygen partial pressures are equal, so there is no gradient",
+            "Parallel flow always keeps a gradient along the whole lamella",
+            "Blood can only ever hold half as much oxygen as water",
+            "The blood and water mix together"
+          ],
+          "a2": 0,
+          "why": "In this example the stated partial pressures are equal at the end, so there is no net diffusion there. Parallel flow does not necessarily reach equilibrium in every gill.",
+          "fixed": true
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "A disease causes uncontrolled cell division in the gills of a fish, so the lamellae become thicker. Explain how this affects gas exchange.",
+          "marks": [
+            "The lamellae are thicker, with more cells between the water and the blood",
+            "So the diffusion distance is longer",
+            "So oxygen diffuses into the blood more slowly, so gas exchange is slower"
+          ],
+          "hintPrompt": "Say what has changed in the lamellae, what that does to the distance oxygen must diffuse, and what that does to the rate. The word is slower, not less.",
+          "noAnswerHints": true,
+          "nomnem": true
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "What happens as water enters the buccal cavity of a bony fish?",
+          "opts": [
+            "The floor of the buccal cavity lowers",
+            "The floor of the buccal cavity rises",
+            "The mouth stays closed",
+            "Blood and water mix in the gills"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Raising the floor helps force water across the gills.",
+            "Water enters through the mouth.",
+            "The exchange surface separates blood and water."
+          ],
+          "why": "Lowering the floor increases cavity volume and helps draw water in."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "What happens while water passes across the gills and leaves the buccal cavity?",
+          "opts": [
+            "The mouth closes and the operculum opens",
+            "The mouth opens and the operculum closes",
+            "The mouth and operculum both remain closed",
+            "Blood passes out through the mouth"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "This is associated with water entering, rather than leaving across the gills.",
+            "Water needs a route out across the gills.",
+            "Blood stays within the circulatory system."
+          ],
+          "why": "Water passes over the gills and leaves beneath the open operculum."
+        }
+      ],
+      "photoQuestions": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "fig": "photo:wellcome-sturgeon-gill",
+          "q": "The photograph shows a gill from a sturgeon, which is a type of fish. The many dark red strips are gill filaments. Each filament has many lamellae, which are too small to see here. When a fish is out of water, its filaments stick together.\nHow does this affect gas exchange?",
+          "opts": [
+            "The surface area is smaller, so less oxygen diffuses into the blood",
+            "The diffusion pathway is shorter, so more oxygen diffuses into the blood",
+            "The concentration gradient reverses, so the blood takes in no carbon dioxide",
+            "The countercurrent flow is faster, so more oxygen diffuses into the blood"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "When the filaments stick together, oxygen has further to diffuse to reach most of the lamellae.",
+            "Carbon dioxide leaves the blood at the gills. The blood does not take it in.",
+            "No water flows between the filaments, so there is no countercurrent flow."
+          ],
+          "hint": "What do the many filaments and lamellae give the gill?",
+          "why": "Water keeps the filaments and lamellae apart. When they stick together, less of their surface is exposed. The surface area for gas exchange is much smaller, so the fish gets too little oxygen."
+        }
+      ],
+      "photos": {
+        "wellcome-sturgeon-gill": {
+          "src": "/assets/micrographs/wellcome-sturgeon-gill.webp",
+          "w": 480,
+          "h": 640,
+          "alt": "A curved gill on a black background. A pale, stiff bar runs down one side, and many thin, dark red strips fan out from it.",
+          "credit": [
+            [
+              "Gill from a sturgeon, Wellcome Collection",
+              "https://wellcomecollection.org/works/j987ugjq"
+            ],
+            [
+              "Michael Frank, Royal College of Surgeons"
+            ],
+            [
+              "CC BY 4.0",
+              "https://creativecommons.org/licenses/by/4.0/"
+            ],
+            [
+              "resized and converted to WebP"
+            ]
+          ]
+        }
+      },
+      "challenge": {
+        "teaching": "<p>Gills have many gill filaments covered in thin lamellae, giving a large surface area and short diffusion distance. Water enters the mouth and is forced over the gills. In the countercurrent system, blood in the lamellae flows the opposite way to the water, so the water stays more oxygenated than the blood next to it along the whole lamella and a diffusion gradient is maintained. In parallel flow the gradient falls and can reach equilibrium.</p>",
+        "tasks": {
+          "fi-counter": {
+            "route": "challenge",
+            "title": "Countercurrent flow",
+            "intro": "<figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 162\" role=\"img\" aria-labelledby=\"fi-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"fi-fig-t\">Diagram of one gill lamella. Blood flows inside the lamella from left to right. Water flows over both surfaces of the lamella from right to left.</title><defs><marker id=\"fi-arr-r\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#c0392b\"/></marker><marker id=\"fi-arr-b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#3b6fb6\"/></marker></defs><rect x=\"20\" y=\"52\" width=\"210\" height=\"54\" rx=\"27\" fill=\"#f6d2cc\" stroke=\"#d29a91\" stroke-width=\"2\"/><path d=\"M54 90H196\" stroke=\"#c0392b\" stroke-width=\"3\" marker-end=\"url(#fi-arr-r)\"/><path d=\"M232 34H22\" stroke=\"#3b6fb6\" stroke-width=\"3\" marker-end=\"url(#fi-arr-b)\"/><path d=\"M232 126H22\" stroke=\"#3b6fb6\" stroke-width=\"3\" marker-end=\"url(#fi-arr-b)\"/><text x=\"127\" y=\"22\" font-size=\"14\" fill=\"#000\" text-anchor=\"middle\">water</text><text x=\"127\" y=\"152\" font-size=\"14\" fill=\"#000\" text-anchor=\"middle\">water</text><text x=\"125\" y=\"76\" font-size=\"14\" fill=\"#000\" text-anchor=\"middle\">blood</text><path d=\"M226 92L242 104\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"246\" y=\"109\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">lamella</text></svg></div></figure><p>The diagram shows the flow of blood and water at one gill lamella.</p>",
+            "prompt": "What does “countercurrent” mean here?",
+            "kind": "choice",
+            "choices": [
+              [
+                "opp",
+                "Blood and water flow in opposite directions"
+              ],
+              [
+                "same",
+                "Blood and water flow in the same direction"
+              ],
+              [
+                "still",
+                "Water stays still while blood moves"
+              ],
+              [
+                "pulse",
+                "Water flows in pulses"
+              ]
+            ],
+            "answer": "opp",
+            "hints": [
+              "Counter means against."
+            ],
+            "correct": "Blood flows in the opposite direction to the water passing over the lamellae.",
+            "retry": "Same-direction flow is parallel flow.",
+            "model": "Opposite directions.",
+            "next": "fi-read"
+          },
+          "fi-read": {
+            "route": "challenge",
+            "title": "Read the graph",
+            "intro": "<p>The graph shows the oxygen partial pressure in water and blood along one lamella with countercurrent flow.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 254\" role=\"img\" aria-labelledby=\"fi-read-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"fi-read-fig-t\">Graph of oxygen partial pressure along one lamella with countercurrent flow. Water falls steadily from 10 kPa where it enters to 2 kPa where it leaves. Blood, next to it, is always 1.5 kPa lower: 8.5 kPa where water enters, 4.5 kPa in the middle and 0.5 kPa where water leaves.</title><path d=\"M58 14V182\" stroke=\"#e3e7e6\"/><path d=\"M114.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M171 14V182\" stroke=\"#e3e7e6\"/><path d=\"M227.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M284 14V182\" stroke=\"#e3e7e6\"/><path d=\"M58 182H284\" stroke=\"#e3e7e6\"/><path d=\"M58 148.4H284\" stroke=\"#e3e7e6\"/><path d=\"M58 114.8H284\" stroke=\"#e3e7e6\"/><path d=\"M58 81.2H284\" stroke=\"#e3e7e6\"/><path d=\"M58 47.599999999999994H284\" stroke=\"#e3e7e6\"/><path d=\"M58 14H284\" stroke=\"#e3e7e6\"/><text x=\"58\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><text x=\"114.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">25</text><text x=\"171\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">50</text><text x=\"227.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">75</text><text x=\"284\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">100</text><text x=\"52\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">0</text><text x=\"52\" y=\"152.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">2</text><text x=\"52\" y=\"118.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">4</text><text x=\"52\" y=\"85.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">6</text><text x=\"52\" y=\"51.599999999999994\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">8</text><text x=\"52\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">10</text><path d=\"M58 14V182H284\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><text x=\"171\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Distance along lamella from where</text><text x=\"171\" y=\"248\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">water enters / %</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Oxygen partial pressure / kPa</text><path d=\"M58.0 14.0L114.5 47.6L171.0 81.2L227.5 114.8L284.0 148.4\" stroke=\"#3b6fb6\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"58.0\" cy=\"14.0\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"114.5\" cy=\"47.6\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"171.0\" cy=\"81.2\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"227.5\" cy=\"114.8\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"284.0\" cy=\"148.4\" r=\"2.6\" fill=\"#3b6fb6\"/><text x=\"234.28\" y=\"103.04\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">water</text><path d=\"M58.0 39.2L114.5 72.8L171.0 106.4L227.5 140.0L284.0 173.6\" stroke=\"#c0392b\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"58.0\" cy=\"39.2\" r=\"2.6\" fill=\"#c0392b\"/><circle cx=\"114.5\" cy=\"72.8\" r=\"2.6\" fill=\"#c0392b\"/><circle cx=\"171.0\" cy=\"106.4\" r=\"2.6\" fill=\"#c0392b\"/><circle cx=\"227.5\" cy=\"140.0\" r=\"2.6\" fill=\"#c0392b\"/><circle cx=\"284.0\" cy=\"173.6\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"171\" y=\"161.84\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">blood</text></svg></div><figcaption>Simulated data.</figcaption></figure>",
+            "prompt": "What is the difference in oxygen partial pressure between water and blood in the middle of the lamella?",
+            "kind": "number",
+            "answer": 1.5,
+            "tolerance": 0,
+            "unitLabel": "kPa",
+            "hints": [
+              "6.0 − 4.5."
+            ],
+            "correct": "6.0 − 4.5 = 1.5 kPa; the difference is similar along the whole lamella.",
+            "retry": "Subtract the blood value from the water value.",
+            "model": "1.5 kPa.",
+            "next": "fi-why"
+          },
+          "fi-why": {
+            "route": "challenge",
+            "title": "Why countercurrent is efficient",
+            "intro": "<p>The graph shows the oxygen partial pressure in water and blood along one lamella with countercurrent flow.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 254\" role=\"img\" aria-labelledby=\"fi-why-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"fi-why-fig-t\">Graph of oxygen partial pressure along one lamella with countercurrent flow. Water falls steadily from 10 kPa where it enters to 2 kPa where it leaves. Blood, next to it, is always 1.5 kPa lower: 8.5 kPa where water enters, 4.5 kPa in the middle and 0.5 kPa where water leaves.</title><path d=\"M58 14V182\" stroke=\"#e3e7e6\"/><path d=\"M114.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M171 14V182\" stroke=\"#e3e7e6\"/><path d=\"M227.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M284 14V182\" stroke=\"#e3e7e6\"/><path d=\"M58 182H284\" stroke=\"#e3e7e6\"/><path d=\"M58 148.4H284\" stroke=\"#e3e7e6\"/><path d=\"M58 114.8H284\" stroke=\"#e3e7e6\"/><path d=\"M58 81.2H284\" stroke=\"#e3e7e6\"/><path d=\"M58 47.599999999999994H284\" stroke=\"#e3e7e6\"/><path d=\"M58 14H284\" stroke=\"#e3e7e6\"/><text x=\"58\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><text x=\"114.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">25</text><text x=\"171\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">50</text><text x=\"227.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">75</text><text x=\"284\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">100</text><text x=\"52\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">0</text><text x=\"52\" y=\"152.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">2</text><text x=\"52\" y=\"118.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">4</text><text x=\"52\" y=\"85.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">6</text><text x=\"52\" y=\"51.599999999999994\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">8</text><text x=\"52\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">10</text><path d=\"M58 14V182H284\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><text x=\"171\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Distance along lamella from where</text><text x=\"171\" y=\"248\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">water enters / %</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Oxygen partial pressure / kPa</text><path d=\"M58.0 14.0L114.5 47.6L171.0 81.2L227.5 114.8L284.0 148.4\" stroke=\"#3b6fb6\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"58.0\" cy=\"14.0\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"114.5\" cy=\"47.6\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"171.0\" cy=\"81.2\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"227.5\" cy=\"114.8\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"284.0\" cy=\"148.4\" r=\"2.6\" fill=\"#3b6fb6\"/><text x=\"234.28\" y=\"103.04\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">water</text><path d=\"M58.0 39.2L114.5 72.8L171.0 106.4L227.5 140.0L284.0 173.6\" stroke=\"#c0392b\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"58.0\" cy=\"39.2\" r=\"2.6\" fill=\"#c0392b\"/><circle cx=\"114.5\" cy=\"72.8\" r=\"2.6\" fill=\"#c0392b\"/><circle cx=\"171.0\" cy=\"106.4\" r=\"2.6\" fill=\"#c0392b\"/><circle cx=\"227.5\" cy=\"140.0\" r=\"2.6\" fill=\"#c0392b\"/><circle cx=\"284.0\" cy=\"173.6\" r=\"2.6\" fill=\"#c0392b\"/><text x=\"171\" y=\"161.84\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">blood</text></svg></div><figcaption>Simulated data.</figcaption></figure>",
+            "prompt": "Explain why the countercurrent system allows blood to take up so much oxygen. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "Look at the gap between the two lines at each position."
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Water has a higher oxygen partial pressure than adjacent blood along the whole lamella.</li><li>So an oxygen diffusion gradient is maintained along the exchange surface.</li><li>In this model, blood leaving the lamella is next to entering water at 10 kPa and reaches 8.5 kPa; equilibrium is not reached.</li></ul>",
+            "model": "Along the lamella the water has a higher oxygen partial pressure than the adjacent blood, so oxygen diffuses into the blood. In this model, blood leaving the lamella meets water at 10 kPa and reaches 8.5 kPa.",
+            "next": "fi-parallel"
+          },
+          "fi-parallel": {
+            "route": "challenge",
+            "title": "Parallel flow",
+            "intro": "<p>In a model with parallel flow, water and blood flow in the same direction. At one point, their oxygen partial pressures become equal.</p>",
+            "prompt": "What happens to net oxygen diffusion at that point?",
+            "kind": "choice",
+            "choices": [
+              [
+                "none",
+                "There is no net diffusion"
+              ],
+              [
+                "in",
+                "There is net diffusion into the blood"
+              ],
+              [
+                "out",
+                "There is net diffusion into the water"
+              ],
+              [
+                "active",
+                "Oxygen is pumped into the blood by active transport"
+              ]
+            ],
+            "answer": "none",
+            "hints": [
+              "A difference in oxygen partial pressure is needed for net diffusion."
+            ],
+            "correct": "When the oxygen partial pressures are equal, there is no net diffusion at that point.",
+            "retry": "Compare the partial pressures on the two sides.",
+            "model": "There is no net diffusion where the partial pressures are equal.",
+            "next": "fi-area"
+          },
+          "fi-area": {
+            "route": "challenge",
+            "title": "Surface area of gills",
+            "intro": "<figure class=\"osm-figure lesson-challenge-figure lesson-challenge-photo\" style=\"margin:1rem 0;width:100%;max-width:16rem\"><img src=\"/assets/micrographs/wellcome-sturgeon-gill.webp\" width=\"480\" height=\"640\" alt=\"Photograph of one gill arch from a sturgeon, with hundreds of thin red gill filaments in a row along the curved arch.\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:6px\"><figcaption style=\"font-size:.8rem\">Michael Frank, Royal College of Surgeons, Wellcome Collection. CC BY 4.0.</figcaption></figure><p>The photograph shows one gill arch from a sturgeon. A fish has 4 gill arches on each side. Each arch has 200 filaments. Each filament has a total lamella area of 2.5 mm².</p>",
+            "prompt": "Calculate the total lamella surface area of the fish’s gills, in mm².",
+            "kind": "number",
+            "answer": 4000,
+            "tolerance": 0,
+            "unitLabel": "mm²",
+            "hints": [
+              "8 arches × 200 filaments × 2.5 mm²."
+            ],
+            "correct": "8 × 200 × 2.5 = 4,000 mm².",
+            "retry": "Remember both sides: 8 arches.",
+            "model": "4,000 mm².",
+            "next": "fi-active"
+          },
+          "fi-active": {
+            "route": "challenge",
+            "title": "Active fish",
+            "intro": "<p>Tuna swim fast and continuously. Their gills have more lamellae per filament and thinner lamellae than slow-moving fish.</p>",
+            "prompt": "Explain how these features help tuna. (2 marks)",
+            "kind": "written",
+            "hints": [
+              "Link each feature to a factor affecting diffusion."
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>More lamellae give a larger surface area for gas exchange.</li><li>Thinner lamellae give a shorter diffusion distance, so more oxygen diffuses into the blood per second for their high rate of respiration.</li></ul>",
+            "model": "More lamellae give a larger surface area, and thinner lamellae a shorter diffusion distance. Together, oxygen diffuses into the blood faster, supplying their high rate of respiration.",
+            "next": "fi-evaluate"
+          },
+          "fi-evaluate": {
+            "route": "challenge",
+            "title": "Evaluate the claim",
+            "intro": "<p>A student says: “Fish gills collapse out of water, so fish die in air because there is no oxygen in air.”</p>",
+            "prompt": "Evaluate this statement. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "Is there oxygen in air? What happens to the gill structure?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Air contains oxygen, so “no oxygen in air” is wrong.</li><li>Out of water, the filaments / lamellae stick together, greatly reducing the surface area.</li><li>The lamellae may also dry out, so not enough oxygen diffuses into the blood and the fish dies.</li></ul><p>Any three.</p>",
+            "model": "Air contains oxygen, so that part is wrong. The reason fish die is that, without water to support them, the filaments and lamellae stick together and the surface area falls hugely; they also dry out. Too little oxygen diffuses into the blood.",
+            "next": null
+          }
+        },
+        "ids": [
+          "fi-counter",
+          "fi-read",
+          "fi-why",
+          "fi-parallel",
+          "fi-area",
+          "fi-active",
+          "fi-evaluate"
+        ],
+        "previousTask": {
+          "fi-read": "fi-counter",
+          "fi-why": "fi-read",
+          "fi-parallel": "fi-why",
+          "fi-area": "fi-parallel",
+          "fi-active": "fi-area",
+          "fi-evaluate": "fi-active"
+        }
+      },
+      "takeHome": [
+        "In fish gills, water and blood flow in opposite directions (countercurrent).",
+        "Because of this, the water always has a higher dissolved oxygen concentration than the blood at each position, so diffusion continues along the whole length."
+      ],
+      "examNotes": [],
+      "examTraps": [
+        {
+          "exam": "A disease causes extra cells to grow between the water and the blood in the gill lamellae of a fish. Explain the effect on gas exchange.",
+          "marks": 3,
+          "pupil": "The lamellae are thicker, so the diffusion distance is longer and there is less gas exchange.",
+          "ask": "Which change gains the final mark?",
+          "opts": [
+            "Change ‘less’ to ‘less efficient’",
+            "Change ‘less’ to ‘slower’",
+            "Change ‘gas exchange’ to ‘ventilation’",
+            "Change ‘longer’ to ‘steeper’"
+          ],
+          "a": 1,
+          "fb": [
+            "‘Efficient’ is ignored too. Say what happens to the rate.",
+            null,
+            "The question is about gases crossing the lamellae, not water moving over them.",
+            "A distance is longer. A gradient is steeper."
+          ],
+          "hint": "What does a longer distance do to the rate of diffusion?",
+          "why": "A longer diffusion distance affects the rate. The mark scheme needs ‘slower’.",
+          "write": "The lamellae are thicker, so there is a longer diffusion distance and gas exchange is slower.",
+          "from": "AQA report and mark scheme, June 2022, Paper 1: ‘less’ diffusion was not credited. ‘Slower’ was required."
+        }
+      ],
+      "vocabulary": [
+        {
+          "id": "gill-filament",
+          "term": "Gill filament",
+          "meaning": "One of the thin structures projecting from a fish’s gill arch. It carries smaller exchange surfaces.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "sav",
+            "diffusion"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange"
+          ],
+          "catchup": "#catchup-a3-fish",
+          "variants": [
+            "gill filaments"
+          ]
+        },
+        {
+          "id": "gill-lamella",
+          "term": "Gill lamella",
+          "meaning": "One of the small, thin plates on a gill filament where gases diffuse between water and blood.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "sav",
+            "diffusion"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange"
+          ],
+          "catchup": "#catchup-a3-fish",
+          "variants": [
+            "gill lamellae",
+            "lamella",
+            "lamellae"
+          ],
+          "match": {
+            "cue": "gill|water|fish|filament|capillary|countercurrent"
+          }
+        },
+        {
+          "id": "countercurrent-exchange",
+          "term": "Countercurrent exchange",
+          "meaning": "Exchange between two fluids flowing past one another in opposite directions.",
+          "topics": [
+            3,
+            6
+          ],
+          "prerequisites": [
+            "sav",
+            "diffusion"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange"
+          ],
+          "catchup": "#catchup-a3-fish",
+          "variants": [
+            "countercurrent flow",
+            "counter-current exchange",
+            "countercurrent",
+            "counter-current"
+          ],
+          "here": "In gills, this arrangement keeps oxygen concentration higher in the water than in the blood along the exchange surface."
+        }
+      ]
+    },
+    {
+      "id": "insects",
+      "concept": {
+        "id": "insects",
+        "title": "Gas exchange in single-celled organisms and insects",
+        "spec": "OCR H420 3.1.1(f,h)",
+        "needs": [],
+        "key": [
+          "Single-celled organisms exchange gases by diffusion across their <b>cell-surface membrane</b>: they have a large surface area to volume ratio and a short diffusion distance.",
+          "Insects have a <b>tracheal system</b>. Air enters through <b>spiracles</b>, moves along <b>tracheae</b>, then into narrow <b>tracheoles</b> that reach the cells. Oxygen diffuses directly into the cells.",
+          "Rhythmic <b>abdominal pumping</b> ventilates the tracheae. In a model of intense flight, <b>lactate</b> in muscle makes the water potential more negative, so water moves out of the tracheoles by osmosis and more air reaches the cells.",
+          "Insects limit water loss with a <b>waterproof, waxy cuticle</b>, <b>spiracles that can close</b>, and hairs around the spiracles that trap moist air."
+        ],
+        "gate": "Every gas exchange system balances more exchange against more water loss. Insects show the trade-off clearly.",
+        "st": 2,
+        "qs": []
+      },
+      "revise": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "prerequisiteOnly": true,
+          "q": "From GCSE: which gas do animal cells take in for aerobic respiration?",
+          "opts": [
+            "Oxygen",
+            "Carbon dioxide",
+            "Nitrogen",
+            "Hydrogen"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Carbon dioxide is released during aerobic respiration, rather than taken in for it.",
+            "Nitrogen makes up much of the air, but animal cells do not use it for aerobic respiration.",
+            "Hydrogen is a gas, but animal cells do not normally use hydrogen gas for aerobic respiration."
+          ],
+          "why": "Cells take in oxygen for aerobic respiration and release carbon dioxide."
+        },
+        {
+          "t": "order",
+          "tier": "F",
+          "q": "Put these in order to show how oxygen reaches an insect’s flight muscle.",
+          "items": [
+            "Spiracle",
+            "Trachea",
+            "Tracheole",
+            "Muscle cell"
+          ],
+          "why": "Air enters the spiracles, moves along the tracheae into the tracheoles, and oxygen diffuses into the muscle cells."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Why can a single-celled organism exchange gases across its cell-surface membrane?",
+          "opts": [
+            "It has a large surface area to volume ratio and a short diffusion distance",
+            "It has a tracheal system inside its cytoplasm that carries oxygen",
+            "It uses haemoglobin in its cytoplasm to carry oxygen to its organelles",
+            "Its cell-surface membrane actively pumps oxygen in"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Tracheal systems are found in insects.",
+            "Single-celled organisms do not need a transport pigment.",
+            "Oxygen moves by diffusion, not active transport."
+          ],
+          "why": "Small size gives a large surface area to volume ratio and short diffusion distances, so diffusion alone is enough."
+        },
+        {
+          "t": "match",
+          "tier": "F",
+          "q": "Match each part of the insect gas exchange system to its role.",
+          "pairs": [
+            [
+              "Spiracle",
+              "Opening that can close to reduce water loss"
+            ],
+            [
+              "Trachea",
+              "Tube supported by rings that carries air inwards"
+            ],
+            [
+              "Tracheole",
+              "Narrow tube that reaches individual cells"
+            ],
+            [
+              "Cuticle",
+              "Waxy, waterproof layer that reduces evaporation"
+            ]
+          ],
+          "why": "Spiracles control entry and water loss; tracheae and tracheoles carry air; the cuticle waterproofs."
+        },
+        {
+          "t": "cloze",
+          "tier": "F",
+          "q": "Complete the sentences about the insect tracheal system.",
+          "text": "Air enters through {spiracles} along the side of the body. It moves along {tracheae}, which branch into {tracheoles}. Oxygen {diffuses} straight into the cells, so insects do not use blood to carry oxygen.",
+          "extra": [
+            "alveoli",
+            "bronchi"
+          ],
+          "why": "Spiracles → tracheae → tracheoles → cells, by diffusion."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "Which action by an insect’s spiracles can reduce water loss?",
+          "opts": [
+            "They are closed",
+            "They are wide open",
+            "They are removed",
+            "They pump liquid water into the tracheae"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Closing them reduces water loss by evaporation",
+            "Closing them stops carbon dioxide from building up",
+            "Open spiracles let water in from the air",
+            "Resting insects need no oxygen at all"
+          ],
+          "a2": 0,
+          "why": "Closing spiracles reduces water loss by evaporation.",
+          "fixed": true
+        },
+        {
+          "t": "multi",
+          "tier": "F",
+          "q": "Which three features help an insect to limit water loss?",
+          "n": 3,
+          "opts": [
+            "A waterproof, waxy cuticle",
+            "Spiracles that can be closed",
+            "Hairs around the spiracles that trap moist air",
+            "Many branching tracheoles",
+            "Rhythmic abdominal pumping"
+          ],
+          "setOk": true,
+          "a": [
+            0,
+            1,
+            2
+          ],
+          "why": "Tracheoles and abdominal pumping increase gas exchange. They do not reduce water loss."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "Some insects rhythmically contract their abdominal muscles. What is the effect?",
+          "opts": [
+            "It ventilates the tracheae",
+            "The spiracles are sealed shut",
+            "Blood is pumped into the tracheoles and spiracles",
+            "Water is pumped over gills"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Pressure changes ventilate the tracheae, keeping the gradient steep",
+            "It squeezes the spiracles shut, which stops water evaporating from the tracheae",
+            "It forces oxygen to bind to haemoglobin",
+            "It makes the tracheoles grow longer"
+          ],
+          "a2": 0,
+          "why": "Abdominal pumping is ventilation: it renews the air and maintains a steep gradient.",
+          "fixed": true
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "F",
+          "q": "A student wrote this about insects.",
+          "text": "Oxygen diffuses from the tracheoles into the blood, which carries it to the muscle cells.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "blood"
+            ]
+          ],
+          "why": "In insects oxygen diffuses directly from the tracheoles into the cells. The blood does not carry oxygen."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "Which is the odd one out?",
+          "opts": [
+            "Alveolus",
+            "Spiracle",
+            "Trachea",
+            "Tracheole"
+          ],
+          "a": 0,
+          "q2": "Why is it the odd one out?",
+          "opts2": [
+            "It is the only one not found in insects",
+            "It is the only one that contains air",
+            "It is the only one made of cells",
+            "It is the only one where oxygen moves in by diffusion"
+          ],
+          "a2": 0,
+          "why": "Spiracles, tracheae and tracheoles are insect structures. Alveoli are in mammals."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "In a model of intense flight, the fluid at the ends of the tracheoles is drawn into the muscle cells. Why is this an advantage?",
+          "opts": [
+            "Faster oxygen supply",
+            "Less carbon dioxide is produced",
+            "The muscle cells need less oxygen during flight",
+            "Oxygen can no longer diffuse into muscles"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Gases diffuse faster in air",
+            "Water carries dissolved oxygen faster than air does, so the cells get more oxygen",
+            "The fluid is used as a source of energy",
+            "It stops lactate leaving the muscle cells"
+          ],
+          "a2": 0,
+          "why": "In this model, lactate makes the water potential of the muscle cells more negative, so water leaves the tracheoles by osmosis. Air fills the ends, and diffusion through air is faster.",
+          "fixed": true
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "A question asks: “Describe how oxygen reaches the flight muscles of an insect.” (3 marks) Which answer would score more marks?",
+          "cards": [
+            "Air enters through spiracles and passes along tracheae. Oxygen then diffuses into the blood, which carries it to the flight muscles.",
+            "Air enters through spiracles and moves along tracheae into tracheoles. Oxygen diffuses down its concentration gradient into the muscle cells."
+          ],
+          "opts": [
+            "Answer A",
+            "Answer B",
+            "They would score the same"
+          ],
+          "setOk": true,
+          "fixed": true,
+          "a": 1,
+          "q2": "What is the best reason?",
+          "opts2": [
+            "A has the blood carrying oxygen to the muscles",
+            "A does not mention spiracles",
+            "B says ‘down its concentration gradient’, which is all that is needed",
+            "B is longer, so it must score more"
+          ],
+          "a2": 0,
+          "why": "In insects, tracheoles deliver oxygen directly to the cells. The blood does not carry oxygen.",
+          "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Explain how the insect gas exchange system is adapted for efficient gas exchange while limiting water loss.",
+          "marks": [
+            "Many tracheoles give a large surface area",
+            "Tracheoles reach the cells, so the diffusion distance is short",
+            "Abdominal pumping ventilates, maintaining a concentration gradient",
+            "Waxy, waterproof cuticle reduces evaporation",
+            "Spiracles can close to reduce water loss",
+            "Hairs around spiracles trap moist air, reducing the water potential gradient"
+          ]
+        },
+        {
+          "t": "pairs",
+          "tier": "H",
+          "q": "Match each structure to its description.",
+          "pairs": [
+            [
+              "Spiracle",
+              "Opening in an insect’s body surface that can close"
+            ],
+            [
+              "Tracheole",
+              "Fine tube where gases exchange with the insect’s cells"
+            ],
+            [
+              "Gill lamella",
+              "Thin plate on a gill filament with many capillaries"
+            ],
+            [
+              "Countercurrent flow",
+              "Blood and water flow in opposite directions"
+            ]
+          ],
+          "decoys": [
+            "Blood and water flow in the same direction"
+          ],
+          "why": "Countercurrent flow can maintain a gradient along the lamella. In parallel flow, the gradient may decrease towards equilibrium."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "H",
+          "q": "A student wrote this about insects. Tap the word that is wrong.",
+          "text": "In a model of intense flight, lactate builds up in the muscle cells and fluid is drawn out of the ends of the tracheoles. This decreases the rate of gas exchange.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "decreases"
+            ]
+          ],
+          "why": "With less fluid, more of the tracheole wall is exposed to air and gases diffuse faster in air than in liquid, so the rate of gas exchange increases."
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "A large beetle is kept in air with a very low humidity. It keeps its spiracles closed for long periods. What is the cost of doing this?",
+          "opts": [
+            "Less oxygen reaches its cells, so less aerobic respiration can happen",
+            "More water evaporates, because the tracheae fill up with dry air",
+            "Carbon dioxide diffuses into its cells from the air much more quickly",
+            "Its tracheoles collapse, because no air is pushing them open"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Closing the spiracles reduces water loss; that is the benefit.",
+            "Carbon dioxide is produced in the cells and needs to leave.",
+            "Tracheae are held open by rings of chitin."
+          ],
+          "why": "It is a trade-off: closed spiracles save water but stop gas exchange. Insects open them just often enough."
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Explain the importance of one adaptation of the tracheoles of an insect for gas exchange.",
+          "marks": [
+            "A named adaptation, for example thin walls, or ending in the muscle cells",
+            "Linked to diffusion, for example a short diffusion distance, so oxygen diffuses quickly or directly into the cells"
+          ],
+          "hintPrompt": "Name one feature, then say what it does to diffusion. Saying it increases gas exchange does not link the feature to diffusion.",
+          "noAnswerHints": true,
+          "nomnem": true
+        }
+      ],
+      "photoQuestions": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "fig": "photo:amoeba-proteus-pseudopodia",
+          "q": "The photograph shows an amoeba. It is one cell that lives in water. It has no gas exchange system. Long extensions of its cytoplasm reach out into the water.\nHow do the extensions affect gas exchange, compared with a round cell of the same volume?",
+          "opts": [
+            "The surface area is larger, so more oxygen diffuses in each second",
+            "The surface area is smaller, so less oxygen diffuses in each second",
+            "The volume is larger, so the cell needs a gas exchange system",
+            "The diffusion pathway is longer, so oxygen enters by active transport"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "The extensions add to the surface of the cell. A round shape has the smallest surface area for its volume.",
+            "The question says that the volume is the same.",
+            "The diffusion pathway to each part of the cytoplasm is short. Oxygen enters cells by diffusion, not by active transport."
+          ],
+          "hint": "Does the shape change the surface area, the volume or both?",
+          "why": "The extensions give the cell a larger surface area to volume ratio. Oxygen diffuses into the cell across its cell-surface membrane, so a larger surface area gives a higher rate of diffusion."
+        }
+      ],
+      "photos": {
+        "amoeba-proteus-pseudopodia": {
+          "src": "/assets/catchup-photos/amoeba-proteus-pseudopodia.webp",
+          "w": 960,
+          "h": 737,
+          "alt": "A light-microscope photograph of one amoeba on a grey background. The cell has an irregular shape with about eight finger-like projections, and its cytoplasm looks grainy.",
+          "credit": [
+            [
+              "Amoeba proteus with many pseudopodia",
+              "https://commons.wikimedia.org/wiki/File:Amoeba_proteus_with_many_pseudopodia.jpg"
+            ],
+            [
+              "SmallRex"
+            ],
+            [
+              "CC BY-SA 4.0",
+              "https://creativecommons.org/licenses/by-sa/4.0/"
+            ],
+            [
+              "resized and converted to WebP"
+            ]
+          ]
+        }
+      },
+      "challenge": {
+        "teaching": "<p>Single-celled organisms exchange gases across their cell-surface membrane (large surface area to volume ratio, short distance). Insects use a tracheal system: air enters through spiracles, travels along tracheae into tracheoles that reach the cells, and oxygen diffuses into the cells. Abdominal pumping ventilates the tracheae. In flight, lactate in muscles lowers water potential, so water leaves the tracheoles by osmosis and air moves further in. A waxy cuticle, closable spiracles and hairs reduce water loss.</p>",
+        "tasks": {
+          "in-path": {
+            "route": "challenge",
+            "title": "Follow the air",
+            "intro": "<figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 200\" role=\"img\" aria-labelledby=\"in-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"in-fig-t\">Diagram of part of an insect tracheal system. An opening in the body wall, the spiracle, leads into a wide trachea. The trachea branches into narrower tubes and then into many fine tracheoles that end among muscle cells.</title><g transform=\"scale(0.857)\"><path d=\"M20 60H330V170H20Z\" fill=\"#f4ecd8\" stroke=\"#b39c6e\" stroke-width=\"3.5\"/><rect x=\"16\" y=\"104\" width=\"8\" height=\"18\" rx=\"3\" fill=\"#fff\" stroke=\"#8c6d46\" stroke-width=\"2.4\"/><path d=\"M24 113H110\" stroke=\"#8fa9c4\" stroke-width=\"9\" fill=\"none\"/><path d=\"M110 113L170 82M110 113L170 113M110 113L170 144\" stroke=\"#8fa9c4\" stroke-width=\"4.6\" fill=\"none\"/><path d=\"M170 82L215 70M170 82L215 92M170 113L215 104M170 113L215 122M170 144L215 136M170 144L215 156\" stroke=\"#8fa9c4\" stroke-width=\"2\" fill=\"none\"/><rect x=\"215\" y=\"66\" width=\"86\" height=\"94\" rx=\"8\" fill=\"#e7b5ad\" stroke=\"#c96f63\" stroke-width=\"2.4\"/></g><text x=\"4\" y=\"22\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">spiracle</text><text x=\"84\" y=\"22\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">trachea</text><text x=\"156\" y=\"22\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">tracheole</text><path d=\"M26 28L17 89\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M94 28L62 93\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M172 28L167 65\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"17\" y=\"190\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">body wall</text><text x=\"283\" y=\"190\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">muscle cells</text><path d=\"M50 147L50 174\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M235 138L235 174\" stroke=\"#000\" stroke-width=\"1.1\"/></svg></div><figcaption>Simplified. Not to scale.</figcaption></figure><p>Oxygen travels from the air to a flight muscle cell in a locust.</p>",
+            "prompt": "Which is the correct route?",
+            "kind": "choice",
+            "choices": [
+              [
+                "right",
+                "Spiracle → trachea → tracheole → muscle cell"
+              ],
+              [
+                "w1",
+                "Trachea → spiracle → tracheole → muscle cell"
+              ],
+              [
+                "w2",
+                "Spiracle → blood → trachea → muscle cell"
+              ],
+              [
+                "w3",
+                "Tracheole → trachea → spiracle → muscle cell"
+              ]
+            ],
+            "answer": "right",
+            "hints": [
+              "Air enters through openings on the body surface."
+            ],
+            "correct": "Air enters through spiracles, travels along tracheae into tracheoles, and oxygen diffuses into the cells.",
+            "retry": "Spiracles are the openings.",
+            "model": "Spiracle → trachea → tracheole → cell.",
+            "next": "in-amoeba"
+          },
+          "in-amoeba": {
+            "route": "challenge",
+            "title": "A single-celled organism",
+            "intro": "<p>An amoeba has no lungs or gills.</p>",
+            "prompt": "Why can it get enough oxygen by diffusion across its cell-surface membrane?",
+            "kind": "choice",
+            "choices": [
+              [
+                "ratio",
+                "It has a large surface area to volume ratio and a short diffusion distance"
+              ],
+              [
+                "slow",
+                "It does not respire"
+              ],
+              [
+                "blood",
+                "It has blood that carries oxygen"
+              ],
+              [
+                "pump",
+                "It pumps oxygen in using ATP"
+              ]
+            ],
+            "answer": "ratio",
+            "hints": [
+              "Think about size."
+            ],
+            "correct": "Its small size gives a large surface area to volume ratio and a short diffusion distance.",
+            "retry": "Amoebae respire aerobically.",
+            "model": "Large SA:V and short distance.",
+            "next": "in-spiracle"
+          },
+          "in-spiracle": {
+            "route": "challenge",
+            "title": "Spiracles and water loss",
+            "intro": "<p>Scientists measured water loss from insects with spiracles held open or closed (simulated).</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Water loss from insects\"><table><caption>Water lost / mg per hour</caption><thead><tr><th scope=\"col\">Spiracles</th><th scope=\"col\">Water loss</th></tr></thead><tbody><tr><th scope=\"row\">Open</th><td>1.8</td></tr><tr><th scope=\"row\">Closed</th><td>0.6</td></tr></tbody></table></div>",
+            "prompt": "Calculate the percentage decrease in water loss when the spiracles are closed. Give your answer to the nearest whole number.",
+            "kind": "number",
+            "answer": 67,
+            "tolerance": 0.5,
+            "unitLabel": "%",
+            "hints": [
+              "⟦1.8 − 0.6|1.8⟧ × 100."
+            ],
+            "correct": "⟦1.2|1.8⟧ × 100% = 66.7%, so 67%.",
+            "retry": "Divide the decrease by the open value.",
+            "model": "67%.",
+            "next": "in-flight"
+          },
+          "in-flight": {
+            "route": "challenge",
+            "title": "During flight",
+            "intro": "<p>In a model of intense flight, lactate builds up in the flight muscles and the ends of the tracheoles contain less water than at rest.</p>",
+            "prompt": "Explain why less water in the tracheoles helps the insect during flight. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "Start with lactate in the muscle."
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Lactate builds up in the flight muscles, which lowers the water potential of the muscle cells.</li><li>Water moves out of the tracheoles into the muscle by osmosis.</li><li>Air (oxygen) moves further into the tracheoles / gas diffuses faster in air than in water, so more oxygen reaches the muscle.</li></ul>",
+            "model": "In this model, flight muscles produce lactate, which makes their water potential more negative. Water moves from the tracheoles into the muscles by osmosis, so air fills more of each tracheole and oxygen reaches the muscle cells faster.",
+            "next": "in-trade"
+          },
+          "in-trade": {
+            "route": "challenge",
+            "title": "A trade-off",
+            "intro": "<p>Insects need oxygen but must also conserve water.</p>",
+            "prompt": "Which feature reduces water loss but also reduces gas exchange?",
+            "kind": "choice",
+            "choices": [
+              [
+                "spiracle",
+                "Closing the spiracles"
+              ],
+              [
+                "cuticle",
+                "Having tracheoles close to every cell"
+              ],
+              [
+                "pump",
+                "Abdominal pumping"
+              ],
+              [
+                "lactate",
+                "Lactate in flight muscle"
+              ]
+            ],
+            "answer": "spiracle",
+            "hints": [
+              "Which feature stops air entering?"
+            ],
+            "correct": "Closed spiracles reduce evaporation but also stop air entering, limiting gas exchange.",
+            "retry": "The other features increase gas exchange.",
+            "model": "Closing the spiracles.",
+            "next": "in-hairs"
+          },
+          "in-hairs": {
+            "route": "challenge",
+            "title": "Hairs around spiracles",
+            "intro": "<p>Desert beetles have dense hairs around their spiracles.</p>",
+            "prompt": "Explain how the hairs reduce water loss. (2 marks)",
+            "kind": "written",
+            "hints": [
+              "What do the hairs trap?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Hairs trap moist air next to the spiracles.</li><li>This reduces the water potential gradient / concentration gradient of water vapour, so less water evaporates.</li></ul>",
+            "model": "The hairs trap a layer of moist air around the spiracles. This reduces the water potential gradient between the tracheae and the outside air, so less water vapour diffuses out.",
+            "next": "in-evaluate"
+          },
+          "in-evaluate": {
+            "route": "challenge",
+            "title": "Evaluate the claim",
+            "intro": "<p>The graph shows the CO₂ released by a resting cockroach over 30 minutes in a simulated study.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"in-co2-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"in-co2-fig-t\">Graph of carbon dioxide released by a resting cockroach over 30 minutes. The rate stays near zero, with a sharp burst up to 3 units about every 5 minutes, at 2, 7, 12, 17, 22 and 27 minutes.</title><path d=\"M75 14V182\" stroke=\"#e3e7e6\"/><path d=\"M109.83333333333333 14V182\" stroke=\"#e3e7e6\"/><path d=\"M144.66666666666666 14V182\" stroke=\"#e3e7e6\"/><path d=\"M179.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M214.33333333333331 14V182\" stroke=\"#e3e7e6\"/><path d=\"M249.16666666666669 14V182\" stroke=\"#e3e7e6\"/><path d=\"M284 14V182\" stroke=\"#e3e7e6\"/><path d=\"M75 182H284\" stroke=\"#e3e7e6\"/><path d=\"M75 158H284\" stroke=\"#e3e7e6\"/><path d=\"M75 134H284\" stroke=\"#e3e7e6\"/><path d=\"M75 110H284\" stroke=\"#e3e7e6\"/><path d=\"M75 86H284\" stroke=\"#e3e7e6\"/><path d=\"M75 62H284\" stroke=\"#e3e7e6\"/><path d=\"M75 38H284\" stroke=\"#e3e7e6\"/><path d=\"M75 14H284\" stroke=\"#e3e7e6\"/><text x=\"75\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><text x=\"109.83333333333333\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">5</text><text x=\"144.66666666666666\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">10</text><text x=\"179.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">15</text><text x=\"214.33333333333331\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">20</text><text x=\"249.16666666666669\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">25</text><text x=\"284\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">30</text><text x=\"69\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">0.0</text><text x=\"69\" y=\"162\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">0.5</text><text x=\"69\" y=\"138\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">1.0</text><text x=\"69\" y=\"114\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">1.5</text><text x=\"69\" y=\"90\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">2.0</text><text x=\"69\" y=\"66\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">2.5</text><text x=\"69\" y=\"42\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">3.0</text><text x=\"69\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">3.5</text><path d=\"M75 14V182H284\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><text x=\"179.5\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Time / minutes</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">CO₂ released / arbitrary</text><text transform=\"translate(31 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">units</text><path d=\"M75.0 177.2L84.8 177.2L88.9 38.0L93.1 177.2L119.6 177.2L123.8 38.0L127.9 177.2L154.4 177.2L158.6 38.0L162.8 177.2L189.3 177.2L193.4 38.0L197.6 177.2L224.1 177.2L228.3 38.0L232.4 177.2L258.9 177.2L263.1 38.0L267.3 177.2L284.0 177.2\" stroke=\"#3b6fb6\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/></svg></div><figcaption>Simulated data.</figcaption></figure>",
+            "prompt": "A student says: “This proves that the cockroach exchanges gases only once every 5 minutes, when its spiracles open.” Evaluate this statement. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "What was measured, what was not measured, and what was assumed?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>For: the bursts are consistent with the spiracles opening about every 5 minutes and releasing CO₂ that has built up in the tracheae.</li><li>Against: the spiracles were not observed, so their opening is inferred, not proved.</li><li>Against: only CO₂ release was measured, not oxygen uptake / a small amount of CO₂ is released between bursts, so some gas exchange continues.</li><li>Against: respiration produces CO₂ all the time; it is stored in the tracheae and released in bursts.</li><li>Against: one resting cockroach / simulated data, so it cannot be generalised.</li></ul><p>Any three, including at least one point against.</p>",
+            "model": "The bursts are consistent with the spiracles opening about every 5 minutes and releasing CO₂ that has built up. But the spiracles were not observed, so this is inferred. Only CO₂ release was measured, and a small amount is released between bursts, so gas exchange does not stop completely. The cockroach respires all the time; the CO₂ is stored and released in bursts. Only one resting cockroach was studied.",
+            "next": null
+          }
+        },
+        "ids": [
+          "in-path",
+          "in-amoeba",
+          "in-spiracle",
+          "in-flight",
+          "in-trade",
+          "in-hairs",
+          "in-evaluate"
+        ],
+        "previousTask": {
+          "in-amoeba": "in-path",
+          "in-spiracle": "in-amoeba",
+          "in-flight": "in-spiracle",
+          "in-trade": "in-flight",
+          "in-hairs": "in-trade",
+          "in-evaluate": "in-hairs"
+        }
+      },
+      "takeHome": [
+        "Single-celled organisms exchange gases by diffusion across the cell-surface membrane, helped by a large surface area to volume ratio and a short diffusion distance.",
+        "In insects, air enters spiracles and travels through tracheae and tracheoles; oxygen diffuses directly into cells.",
+        "Abdominal pumping ventilates tracheae. During flight, lactate lowers muscle water potential, drawing water out of tracheoles by osmosis so more air enters.",
+        "A waxy cuticle, closable spiracles and hairs trapping moist air reduce water loss."
+      ],
+      "examNotes": [],
+      "examTraps": [
+        {
+          "exam": "Describe and explain one way that the gas exchange surface of an insect is adapted for efficient gas exchange.",
+          "marks": 2,
+          "ask": "Which answer gains both marks?",
+          "opts": [
+            "The spiracles can close, so less water vapour diffuses out of the insect",
+            "The waxy cuticle is waterproof, so less gas escapes from the body",
+            "The abdomen pumps, so air moves in and out of the tracheae",
+            "The tracheoles are highly branched, so there is a short diffusion pathway to the cells"
+          ],
+          "a": 3,
+          "fb": [
+            "Spiracles are openings to the tracheal system, not the exchange surface. Closing them reduces water loss.",
+            "The cuticle is not the gas exchange surface.",
+            "This is ventilation. It is not an adaptation of the exchange surface.",
+            null
+          ],
+          "hint": "First find the exchange surface: where does oxygen pass into the cells?",
+          "why": "The exchange surface is the walls of the tracheoles. An answer about spiracles or water loss does not answer the question.",
+          "write": "Tracheoles are highly branched, giving a large surface area and a short diffusion pathway to the cells.",
+          "from": "AQA report, June 2023, Paper 1: many students wrote about spiracles or saving water."
+        }
+      ],
+      "vocabulary": [
+        {
+          "id": "spiracle",
+          "term": "Spiracle",
+          "meaning": "An opening on the body of an insect that lets air enter or leave its internal tubes.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "sav",
+            "diffusion"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange"
+          ],
+          "catchup": "#catchup-a3-insects",
+          "variants": [
+            "spiracles"
+          ]
+        },
+        {
+          "id": "insect-trachea",
+          "term": "Trachea (insects)",
+          "meaning": "One of the tubes that carries air into an insect from an opening in its body.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "sav",
+            "diffusion"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange"
+          ],
+          "catchup": "#catchup-a3-insects",
+          "variants": [
+            "trachea",
+            "tracheae"
+          ],
+          "match": {
+            "cue": "insect|spiracle|tracheole|abdomen"
+          }
+        },
+        {
+          "id": "tracheole",
+          "term": "Tracheole",
+          "meaning": "A fine branch of an insect’s air tubes. Gases can diffuse between it and nearby cells.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "sav",
+            "diffusion"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-1-systems-of-gas-exchange"
+          ],
+          "catchup": "#catchup-a3-insects",
+          "variants": [
+            "tracheoles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dissect",
+      "concept": {
+        "id": "dissect",
+        "title": "Dissection (RP5)",
+        "spec": "OCR H420 3.1.1(g–h)",
+        "needs": [],
+        "key": [
+          "Examine and draw the gaseous exchange system of a bony fish and/or insect trachea.",
+          "Use a <b>sharp</b> scalpel, cut <b>away from your body</b>, on a dissecting board. Wash your hands afterwards and dispose of tissue safely.",
+          "Scientific drawings use clear, continuous lines, no shading, label lines drawn with a ruler that do not cross, and a scale or magnification.",
+          "Ethical issues: animals may be killed for dissection. Organs from animals killed for food reduce this concern."
+        ],
+        "gate": "Dissection connects diagrams to real tissue. Examine and draw the structures you can see.",
+        "st": 4,
+        "qs": []
+      },
+      "revise": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "q": "Which piece of equipment is used to cut tissue in a dissection?",
+          "opts": [
+            "Scalpel",
+            "Pipette",
+            "Thermometer",
+            "Measuring cylinder"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "A pipette transfers liquid; it is not used to cut tissue.",
+            "A thermometer measures temperature; it is not used to cut tissue.",
+            "A measuring cylinder measures liquid volume; it is not used to cut tissue."
+          ],
+          "why": "A scalpel or dissecting scissors are used to cut. They are sharp, so they must be handled with care."
+        },
+        {
+          "t": "multi",
+          "tier": "F",
+          "q": "Which three are safe practice during a dissection?",
+          "n": 3,
+          "opts": [
+            "Cut away from your body and fingers",
+            "Use a dissecting board",
+            "Wash your hands after the dissection",
+            "Use a blunt scalpel",
+            "Hold the tissue in your hand while cutting it"
+          ],
+          "setOk": true,
+          "a": [
+            0,
+            1,
+            2
+          ],
+          "why": "A sharp scalpel is safer: a blunt one needs more force and slips more easily."
+        },
+        {
+          "t": "sort",
+          "tier": "F",
+          "q": "Sort each feature of a biological drawing: good practice or poor practice?",
+          "cats": [
+            "Good practice",
+            "Poor practice"
+          ],
+          "items": [
+            [
+              "Clear, continuous lines",
+              0
+            ],
+            [
+              "Label lines drawn with a ruler",
+              0
+            ],
+            [
+              "Label lines that do not cross",
+              0
+            ],
+            [
+              "Shading to show depth",
+              1
+            ],
+            [
+              "Arrowheads on the label lines",
+              1
+            ],
+            [
+              "Sketchy, broken lines",
+              1
+            ]
+          ],
+          "why": "Biological drawings use clean lines, no shading, and ruled label lines without arrowheads."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "The trachea has C-shaped rings of cartilage. What is the function of the cartilage?",
+          "opts": [
+            "It keeps the trachea open",
+            "It contracts to move air",
+            "It traps dust and bacteria",
+            "It makes red blood cells"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "It is strong, so the trachea does not collapse when pressure falls",
+            "It is elastic, so it recoils and pushes air down into the bronchi",
+            "It produces mucus that traps dust and microbes",
+            "It allows gas exchange between air and blood in the trachea"
+          ],
+          "a2": 0,
+          "why": "Cartilage supports the trachea so the trachea stays open during inspiration, when the pressure falls.",
+          "fixed": true
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "In a dissected heart, which ventricle has the thicker wall?",
+          "opts": [
+            "The left ventricle",
+            "The right ventricle",
+            "Both are the same"
+          ],
+          "setOk": true,
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "It pumps blood around the whole body",
+            "It pumps blood only to the lungs, which are further from the heart than the body",
+            "It holds a larger volume of blood",
+            "It contains the pacemaker"
+          ],
+          "a2": 0,
+          "why": "More muscle in the left ventricle wall contracts more forcefully, producing the higher pressure needed for the systemic circulation.",
+          "fixed": true
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "A student’s drawing of a heart is 9 cm long. The real heart is 12 cm long. Calculate the magnification of the drawing.",
+          "a": 0.75,
+          "unit": "× (times)",
+          "why": "Magnification = ⟦drawing size|real size⟧ = ⟦9|12⟧ = ×0.75.",
+          "alt": "a3-dissect-5"
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Which is an ethical issue linked to dissection?",
+          "opts": [
+            "Animals may be killed for dissection",
+            "The scalpel may cause cuts",
+            "The tissue may contain bacteria that could cause disease",
+            "The drawing may not be to scale"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "This is a safety issue, not an ethical one.",
+            "This is a hygiene and safety issue.",
+            "This is about accuracy, not ethics."
+          ],
+          "why": "Using organs from animals killed for food reduces this concern."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "F",
+          "q": "A student wrote this safety advice.",
+          "text": "Use a blunt scalpel during the dissection, because it is less likely to cut you.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "blunt"
+            ]
+          ],
+          "why": "A sharp scalpel is safer: a blunt one needs more force and is more likely to slip."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "A question asks: “Give two ways to reduce the risk of harm during a dissection.” (2 marks) Which answer would score more marks?",
+          "cards": [
+            "Cut away from your body, and wash your hands after handling the tissue.",
+            "Use a dissecting board so the scalpel cannot slip onto your hand, and dispose of the tissue in a sealed bag."
+          ],
+          "opts": [
+            "Answer A",
+            "Answer B",
+            "They would score the same"
+          ],
+          "setOk": true,
+          "fixed": true,
+          "a": 2,
+          "q2": "What is the best reason?",
+          "opts2": [
+            "Each gives two specific precautions",
+            "Neither mentions goggles, so both score zero",
+            "Both mention the scalpel, so they score the same",
+            "Only precautions about the scalpel can score"
+          ],
+          "a2": 0,
+          "why": "Any two specific precautions score.",
+          "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "A student dissects a sheep’s lungs. Which structure would be the odd one out?",
+          "opts": [
+            "Aorta",
+            "Trachea",
+            "Bronchus",
+            "Bronchiole"
+          ],
+          "a": 0,
+          "q2": "Why is it the odd one out?",
+          "opts2": [
+            "It is the only one that carries blood, not air",
+            "It is the only one with rings of cartilage in its wall",
+            "It is the only one that branches",
+            "It is the only one that carries air"
+          ],
+          "a2": 0,
+          "why": "The trachea, bronchi and bronchioles are airways. The aorta is a blood vessel."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "Why are the rings of cartilage in the trachea C-shaped rather than complete rings?",
+          "opts": [
+            "So the oesophagus can expand",
+            "So that the trachea can contract to push air",
+            "So that gas exchange can also happen through the gap in each ring",
+            "So mucus can move into the bloodstream"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "The oesophagus can press into the gap",
+            "Smooth muscle in the gap contracts to squeeze air down into the bronchi",
+            "Oxygen diffuses through the gap into the blood",
+            "The gap lets mucus drain out"
+          ],
+          "a2": 0,
+          "why": "The open part of each C faces the oesophagus. The gap lets swallowed food pass more easily.",
+          "fixed": true
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "A student’s drawing of a kidney is 15 cm long. The real kidney is 5 cm long. Calculate the magnification of the drawing.",
+          "a": 3,
+          "unit": "× (times)",
+          "why": "Magnification = ⟦drawing size|real size⟧ = ⟦15|5⟧ = ×3.",
+          "alt": "a3-dissect-5"
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "which feature makes a biological drawing of a dissected heart acceptable?",
+          "opts": [
+            "Clear single lines, ruled label lines, and no shading",
+            "Careful shading to show which of the parts are deeper",
+            "Colours to show oxygenated and deoxygenated blood",
+            "Arrows sketched on to show the direction of blood flow"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Shading is not used in biological drawings.",
+            "Colour is not used in biological drawings.",
+            "The drawing should show what is seen, not add flow arrows."
+          ],
+          "why": "Use a sharp pencil, clear continuous lines, no shading, and label lines that do not cross."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "why are the gill filaments of a fish examined under water?",
+          "opts": [
+            "So the filaments float apart, showing the surface area",
+            "To keep the fish’s gill tissue alive while it is examined",
+            "To wash the blood away from the gill filaments first",
+            "To stop the gills drying out the blade of the scalpel"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "The fish is already dead.",
+            "Washing blood is not the reason.",
+            "Drying is a problem for the gills, not the scalpel."
+          ],
+          "why": "In water the filaments and lamellae separate, as they do in the living fish, showing the large surface area. In air they stick together."
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Give three features of a good scientific drawing of a dissected organ.",
+          "marks": [
+            "Clear, continuous lines with no shading",
+            "Labels with ruled lines that do not cross",
+            "A scale or magnification"
+          ],
+          "why": "These are rules for drawing, not for dissecting."
+        }
+      ],
+      "photoQuestions": [
+        {
+          "t": "two",
+          "tier": "H",
+          "fig": "photo:lamb-heart-opened-valve",
+          "q": "The photograph shows the inside of a ventricle in a lamb heart. The pale flap of tissue is part of an atrioventricular valve. Thin white cords hold the flap in place when the valve is closed.\nIn one person, some of these cords have broken, so the valve does not close fully.\nWhere does blood flow when the ventricle contracts?",
+          "opts": [
+            "Into the artery and back into the atrium",
+            "Only into the artery",
+            "Into the artery and the other ventricle",
+            "Blood does not flow"
+          ],
+          "a": 0,
+          "q2": "Why?",
+          "opts2": [
+            "The pressure in the ventricle is higher than in the atrium",
+            "The pressure in the atrium is higher than in the ventricle",
+            "The pressure in the artery is lower than in the atrium",
+            "The pressure in the ventricle is the same as in the atrium"
+          ],
+          "a2": 0,
+          "hint": "Blood moves from higher pressure to lower pressure. Which chamber has the higher pressure when the ventricle contracts?",
+          "why": "When the ventricle contracts, the pressure in the ventricle becomes higher than the pressure in the atrium. This normally causes the atrioventricular valve to close. Here the valve does not close fully, so some blood flows back into the atrium. The rest flows into the artery. Blood cannot flow into the other ventricle, because a wall of muscle separates the two ventricles. You do not need to know about the cords for the exam."
+        }
+      ],
+      "photos": {
+        "lamb-heart-opened-valve": {
+          "src": "/assets/contributed-photos/lamb-heart-opened-valve.webp",
+          "w": 750,
+          "h": 1000,
+          "alt": "A lamb heart cut open and held in blue gloves. Inside is a deep chamber with a thick, dark red wall. Thin white cords stretch from the wall to a pale, thin flap of tissue.",
+          "credit": [
+            [
+              "Mr R Meade, with permission"
+            ]
+          ]
+        }
+      },
+      "challenge": {
+        "teaching": "<p>Follow safe practical instructions, examine the structures visible and record them with clear biological drawings.</p>",
+        "tasks": {
+          "di-cover": {
+            "route": "challenge",
+            "title": "Expose the gills",
+            "intro": "<p>Use your knowledge of practical examination and drawing.</p>",
+            "prompt": "Which structure can be removed to expose the gills?",
+            "next": "di-secure",
+            "kind": "choice",
+            "choices": [
+              [
+                "operculum",
+                "Operculum"
+              ],
+              [
+                "tracheole",
+                "Tracheole"
+              ],
+              [
+                "alveolus",
+                "Alveolus"
+              ],
+              [
+                "stoma",
+                "Stoma"
+              ]
+            ],
+            "answer": "operculum",
+            "hints": [
+              "Think about the structure or safe practical method described in the lesson."
+            ],
+            "correct": "The operculum covers the gills.",
+            "retry": "Look again at the practical method in the lesson.",
+            "model": "The operculum covers the gills."
+          },
+          "di-secure": {
+            "route": "challenge",
+            "title": "Secure a specimen",
+            "intro": "<p>Use your knowledge of practical examination and drawing.</p>",
+            "prompt": "How can a fish be secured on the dissection board?",
+            "next": "di-safety",
+            "kind": "choice",
+            "choices": [
+              [
+                "pins",
+                "Use pins"
+              ],
+              [
+                "hand",
+                "Hold it by hand while cutting"
+              ],
+              [
+                "air",
+                "Suspend it in air"
+              ],
+              [
+                "warm",
+                "Heat the specimen"
+              ]
+            ],
+            "answer": "pins",
+            "hints": [
+              "Think about the structure or safe practical method described in the lesson."
+            ],
+            "correct": "Pins can secure the specimen without holding it by hand while cutting.",
+            "retry": "Look again at the practical method in the lesson.",
+            "model": "Pins can secure the specimen without holding it by hand while cutting."
+          },
+          "di-safety": {
+            "route": "challenge",
+            "title": "Safe cutting",
+            "intro": "<p>Use your knowledge of practical examination and drawing.</p>",
+            "prompt": "Which direction should the scalpel cut?",
+            "next": "di-identify",
+            "kind": "choice",
+            "choices": [
+              [
+                "away",
+                "Away from the body"
+              ],
+              [
+                "towards",
+                "Towards the body"
+              ],
+              [
+                "hand",
+                "Towards the hand holding the specimen"
+              ],
+              [
+                "none",
+                "Without a dissection board"
+              ]
+            ],
+            "answer": "away",
+            "hints": [
+              "Think about the structure or safe practical method described in the lesson."
+            ],
+            "correct": "Cut away from the body using a dissection board.",
+            "retry": "Look again at the practical method in the lesson.",
+            "model": "Cut away from the body using a dissection board."
+          },
+          "di-identify": {
+            "route": "challenge",
+            "title": "Identify the structures",
+            "intro": "<p>Use your knowledge of practical examination and drawing.</p>",
+            "prompt": "What are the small exchange plates on a fish gill filament called?",
+            "next": "di-lines",
+            "kind": "choice",
+            "choices": [
+              [
+                "lamellae",
+                "Gill lamellae"
+              ],
+              [
+                "alveoli",
+                "Alveoli"
+              ],
+              [
+                "tracheoles",
+                "Tracheoles"
+              ],
+              [
+                "stomata",
+                "Stomata"
+              ]
+            ],
+            "answer": "lamellae",
+            "hints": [
+              "Think about the structure or safe practical method described in the lesson."
+            ],
+            "correct": "Gill filaments bear lamellae.",
+            "retry": "Look again at the practical method in the lesson.",
+            "model": "Gill filaments bear lamellae."
+          },
+          "di-lines": {
+            "route": "challenge",
+            "title": "Drawing lines",
+            "intro": "<p>Use your knowledge of practical examination and drawing.</p>",
+            "prompt": "Which feature belongs in a biological drawing?",
+            "next": "di-labels",
+            "kind": "choice",
+            "choices": [
+              [
+                "lines",
+                "Clear single continuous lines"
+              ],
+              [
+                "shade",
+                "Heavy shading"
+              ],
+              [
+                "sketch",
+                "Several sketchy outlines for each boundary"
+              ],
+              [
+                "guess",
+                "Structures added from memory"
+              ]
+            ],
+            "answer": "lines",
+            "hints": [
+              "Think about the structure or safe practical method described in the lesson."
+            ],
+            "correct": "Draw visible structures using clear single lines without shading.",
+            "retry": "Look again at the practical method in the lesson.",
+            "model": "Draw visible structures using clear single lines without shading."
+          },
+          "di-labels": {
+            "route": "challenge",
+            "title": "Labels",
+            "intro": "<p>Use your knowledge of practical examination and drawing.</p>",
+            "prompt": "How should label lines be drawn?",
+            "next": "di-microscope",
+            "kind": "choice",
+            "choices": [
+              [
+                "ruled",
+                "Straight, ruled and not crossing"
+              ],
+              [
+                "arrows",
+                "As arrows showing blood flow"
+              ],
+              [
+                "cross",
+                "Crossing to save space"
+              ],
+              [
+                "colour",
+                "Using colours instead of words"
+              ]
+            ],
+            "answer": "ruled",
+            "hints": [
+              "Think about the structure or safe practical method described in the lesson."
+            ],
+            "correct": "Use straight ruled label lines that do not cross.",
+            "retry": "Look again at the practical method in the lesson.",
+            "model": "Use straight ruled label lines that do not cross."
+          },
+          "di-microscope": {
+            "route": "challenge",
+            "title": "Examine the gills",
+            "intro": "<p>Use your knowledge of practical examination and drawing.</p>",
+            "prompt": "Describe one way to examine removed gills closely.",
+            "next": null,
+            "kind": "written",
+            "hints": [
+              "Say what tissue is examined and how."
+            ],
+            "criteria": "<p>Mark point:</p><ul><li>Observe removed gills under a microscope.</li></ul>",
+            "model": "Remove the gills and observe them under a microscope."
+          }
+        },
+        "ids": [
+          "di-cover",
+          "di-secure",
+          "di-safety",
+          "di-identify",
+          "di-lines",
+          "di-labels",
+          "di-microscope"
+        ],
+        "previousTask": {
+          "di-secure": "di-cover",
+          "di-safety": "di-secure",
+          "di-identify": "di-safety",
+          "di-lines": "di-identify",
+          "di-labels": "di-lines",
+          "di-microscope": "di-labels"
+        }
+      },
+      "takeHome": [
+        "Required practical 5: dissect a gas exchange or mass transport system, or an organ within one (for example lungs, trachea, heart or fish gills).",
+        "Use a sharp scalpel on a dissecting board, cut away from your body, wash your hands afterwards and dispose of tissue safely.",
+        "Scientific drawings use clear continuous lines, no shading, ruled label lines that do not cross, and a scale or magnification; ethical issues include animals killed for dissection."
+      ],
+      "examNotes": [],
+      "examTraps": [],
+      "vocabulary": []
+    }
+  ],
+  "implementationNotes": {
+    "lungs": [
+      "Add distribution and functions of cartilage, ciliated epithelium, goblet cells, smooth muscle and elastic fibres from trachea to alveoli.",
+      "Add examination and drawing of microscope slides (PAG1); distinguish observation from completing practical work."
+    ],
+    "fish": [
+      "Add buccal pressure and volume changes, mouth and operculum valve sequence.",
+      "Carry attached haemoglobin-evidence practice; adapt learner navigation and isolate saved state."
+    ],
+    "insects": [
+      "Add thoracic and abdominal movement changing body volume and gas exchange with tracheal fluid."
+    ],
+    "dissect": [
+      "Adapt RP5 labels to OCR PAG2, fish and/or insect.",
+      "Source has no Challenge set: prepare seven appropriate tasks without dropping copied Revise.",
+      "Retain biological drawing and safety guidance, and make clear observation is not completion of a dissection."
+    ]
+  }
+}
