@@ -350,6 +350,7 @@ window.KeystoneHumanScaffolds={
  "lp-f170-stomach-report":{"frame":["The camera shows …","The sample shows …","Both are possible because …"],"hints":["What has happened at the surface?","What can the tissue sample show about the cells?"]},
  "lp-f170-outlet-weight":{"frame": ["Food leaves his stomach …, because …", "So he feels …", "He absorbs …"], "hints": ["What does a narrow outlet do to food?", "How does he feel after a small meal?"]},
  "lp-f170-sweat-sketch":{"frame": ["… is on the x-axis and … is on the y-axis.", "The line …", "Then the line …"], "hints": ["Time always goes on the same axis.", "What does a steady rate look like?"]},
+ "lp-f170-cold-heat-balance":{"frame":["When she shivers, her muscles …","With less blood reaching the skin, …"],"hints":["Consider heat production and heat loss separately."]},
  "lp-f170-old-man-cold":{"frame": ["Cold hands show only …", "Confusion …", "Hypothermia means …"], "hints": ["Can skin be cold when the core is normal?", "At what core temperature does hypothermia start?"]},
  "lp-f170-variation-answer":{"frame": ["Before birth, hormones …", "The hormone levels, or …, were …", "So …"], "hints": ["What do hormones control before birth?", "What could be different from usual?"]},
  "lp-f170-pregnant-no-egg":{"frame": ["In pregnancy, … and … stay high.", "They stop the release of …", "So …"], "hints": ["Which two hormones keep the lining in place?", "Which hormones make a follicle grow and cause ovulation?"]},
