@@ -192,6 +192,29 @@ add("social-media", "5.1.1", "multi", "apply", 2, "sentences", "Health data from
    explain: "The posts are not checked by a doctor, and the people who post do not represent the whole population. In the exam, if you tick more boxes than the question asks for, you score 0.",
    misconception: "A large amount of data can still be wrong, or can miss out some groups of people.", hintCue: "A limitation is a problem with the data. Which people are missing? Is the diagnosis correct?" });
 
+written("prepare-waits", "5.1.2", "apply", 2, "case", "Preparing waiting-time records",
+ "Two clinics record waiting times for every appointment. One uses minutes and the other hours. A team wants to compare urgent appointments only. Describe one extraction step and one transformation step.",
+ [["Extract the records for urgent appointments from both clinics.", ["filter for urgent visits at each site"], ["collect more records"]],
+  ["Convert the waiting times into a common unit.", ["multiply hours by 60 to give minutes", "divide minutes by 60 to give hours"], ["calculate the mean"]]],
+ "Credit selection of the relevant records and a change that makes their values comparable.",
+ "Select urgent appointment records at both clinics. Multiply the times in hours by 60 so that every waiting time is in minutes.",
+ "Extraction chooses which data to use. Transformation changes how those data are represented.",
+ "Converting units cannot correct the inclusion of routine appointments.", "Which records belong in the comparison? What would make their values comparable?");
+calculate("attendance-upper-bound", "5.1.2", "apply", "Interpreting incomplete attendance records",
+ "A service booked 50 appointments. It recorded 32 as attended and 12 as missed. The rest have no recorded outcome. Calculate the highest possible attendance percentage for all 50 appointments.",
+ 76, "%", ["50 − 32 − 12 = 6 unknown outcomes.", "At most 32 + 6 = 38 appointments were attended.", "38 ÷ 50 × 100 = 76%."],
+ [[64, "64% counts confirmed attendance only. Some unknown outcomes could also be attendances."], [100, "Twelve appointments are known to have been missed."]],
+ "The upper bound assumes every appointment with a missing outcome was attended. It is a limit on what the records allow.",
+ "A blank establishes neither attendance nor absence.", "Which outcomes are certain, and which might add to the attendance count?");
+written("use-demand-forecast", "5.1.2", "apply", 2, "case", "Using a forecast to plan care",
+ "A clinic forecasts 48 appointments next Monday. It has 40 slots and can offer an extra session of ten slots. Explain how prescriptive analytics could use the forecast to guide a decision.",
+ [["Recommend opening the extra session.", ["use some of the extra capacity to meet the expected shortfall"], ["predict 48 appointments"]],
+  ["The forecast exceeds capacity by eight slots, which the extra session could cover.", ["50 slots would be enough if demand matches the forecast"], ["some people might attend"]]],
+ "Credit a feasible decision linked to the forecast and capacity.",
+ "Open the extra session. Demand is forecast to exceed capacity by eight appointments, and ten extra slots would cover that shortfall.",
+ "The forecast estimates demand. A prescription uses that estimate and the available options to recommend an action.",
+ "Forecast demand is uncertain. Opening extra slots does not guarantee that they will all be used.", "How does the forecast compare with the slots already available?");
+
 /* ---------- Calculate ---------- */
 calculate("mean-sigfig", "4.1.calculations", "apply", "A mean to 2 significant figures", "A patient’s blood glucose readings are 5.8, 7.4, 6.6, 8.9 and 7.1 mmol/L.\n\nCalculate the mean. Round it to 2 significant figures.",
  7.2, "mmol/L", ["Mean = ⟦35.8|5⟧", "= 7.16, which is 7.2 mmol/L to 2 significant figures"],

@@ -2,6 +2,8 @@
  Each entry may add up to two further hints after the question's own first hint, and a sentence frame (start-of-sentence prompts, one per mark point or group, that give the structure but not the biology).
  challenge.js shows them one step at a time: Hint, Another hint, then Sentence starters. Keyed by question id. */
 window.KeystoneHumanScaffolds={
+ "sa-f171-prepare-waits":{"frame":["For extraction, select …","For transformation, change …"],"hints":["Think about the visit type and how the time is recorded."]},
+ "sa-f171-use-demand-forecast":{"frame":["I would recommend …","The figures support this because …"],"hints":["What could the clinic change in response to the estimate?"]},
  "sa-f171-survey-invitations":{"frame":["Choose the people to invite by …","This includes …"],"hints":["Think about where the invitation list comes from."]},
  "sa-f171-regional-records":{"frame":["First group the practices by …","Within each group, combine records for …"],"hints":["Look at the headings you would need for each pair of values."]},
  "lp-f170-cytokinesis-photo":{"frame":["Inside the central outline I can see …","To count two separate cells I would need evidence that …"],"hints":["Compare the dark material with the boundaries around it."]},
