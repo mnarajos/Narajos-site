@@ -407,7 +407,7 @@
             }
           }, remaining));
         }
-        section.querySelector("[data-hb-retry]").hidden = !(state.accepted || state.outcome === "selfReview");
+        section.querySelector("[data-hb-retry]").hidden = state.outcome !== "selfReview";
         window.SiteVocabulary?.update();
       }
       let html = "";

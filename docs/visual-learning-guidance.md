@@ -42,6 +42,7 @@ In an animation there is a second kind: two things moving at once in different p
 - Write a value on the thing it measures. Do not add a meter or key elsewhere.
 - **Blur what is not in use** (owner's method, 30 and 31 December 2026). Every part stays on screen, so students see the whole system, but only one part is sharp. Finish with everything sharp.
 - Never blur the compartment names, a value the student needs, or the thing that is about to act.
+- Do not blur a part while it is changing (owner decision, 31 December 2026). A graph that is being drawn, or a count that is going up, is in use, even when the action is somewhere else.
 - Do not solve it by hiding a part, by sliding the view, or by showing separate scenes, if the parts work together.
 - A graph drawn in step with the action is justified when reading the graph is part of the idea. Then keep the action simple.
 

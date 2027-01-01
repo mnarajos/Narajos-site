@@ -19,6 +19,10 @@ try {
   assert.match(await host.locator('.osm-feedback').innerText(),/unit given is µm/i);
   await host.locator('#osmosis-answer').fill('1000');await host.getByRole('button',{name:'Check answer'}).click();
   assert.equal(await host.locator('.osm-feedback').getAttribute('data-outcome'),'correct');
+  // After a right answer the next task sits straight under the result, and nothing invites the student back.
+  assert.equal(await host.locator('.osm-feedback + .osm-next > .osm-next-link.osm-primary').count(),1);
+  assert.equal(await host.getByRole('button',{name:'Try again'}).count(),0);
+  assert.equal(await host.locator('.osm-primary').count(),1);
   await page.evaluate(()=>window.testPilot.mount(document.querySelector('#host'),{route:'learn',task:'mag'}));
   assert.match(await host.innerText(),/Magnification has no units\. Type the number/);
   assert.equal(await host.locator('#osm-answer-unit').count(),0);
