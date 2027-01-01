@@ -29,8 +29,21 @@ try{
   if(/outer shell/.test(t))assert.equal(s.a,z===2?'2':g===0?'8':String(g),id);
   if(lv===4){const n=g<=3?g:8-g;assert.equal(s.a,step?n+(g<=3?'+':'−'):(g<=3?'loses ':'gains ')+n,id);}
   if(lv===6){assert.equal(s.a,[3,4,11,12,13,19,20,26,29,30,47,82].includes(z)?'Metal':g===0?'Monatomic':'Diatomic',id);assert(![5,6,14,15,16].includes(z),id+' is left out');}
+  if(lv===5){const half=[17,29].includes(z);assert.equal(t.startsWith('An isotope of'),half,id);if(half)assert(s.opts.includes(String(+/mass number of (\d+)/.exec(t)[1]+1)),id+' offers the other whole number');}
   if(lv===5){const A=+/mass number of (\d+)/.exec(t)[1];assert(Math.abs(A-parseFloat(e[3]))<=.5,id);assert.equal(+s.a,/neutrons/.test(t)?A-z:z,id);}
  }
+
+
+ // Before Go, number choices are blurred; the buttons do not move at Go or between questions.
+ for(const width of [320,390,1280]){const p=await open(width);
+  for(let i=0;i<7;i++){await p.locator('.pg-level').nth(i).click();
+   const top=()=>p.evaluate(()=>{const b=document.querySelector('.pg-o')||document.querySelector('.pg-table');return Math.round(b.getBoundingClientRect().top+scrollY);});
+   if(i===2||i===5)assert.equal(await p.locator('.pg-o .pg-blur').count(),4,'number choices are hidden');
+   await p.waitForTimeout(700);assert(await p.evaluate(()=>{const c=document.querySelector('#pg-card').getBoundingClientRect(),a=document.querySelector('.pg-pad').getBoundingClientRect(),q=document.querySelector('.pg-q').getBoundingClientRect();return c.top>=a.bottom-1&&c.top>=q.bottom&&c.right<=innerWidth+1;}),`level ${i+1} at ${width}: the instructions sit below the question and buttons`);const before=await top();await p.locator('#pg-start').click();await p.locator('#pg-q').waitFor();await p.waitForTimeout(700);assert.equal(await top(),before,`level ${i+1} at ${width}: nothing moves at Go`);
+   const tall=await p.evaluate(i=>{const g=window.__pg._levels[i],q=document.querySelector('#pg-q'),h=q.offsetHeight,o=[];g.pool.forEach(z=>{for(let k=0;k<12;k++)g.make(z,k).forEach(s=>{q.innerHTML=s.q;if(q.offsetHeight>h&&!o.includes(s.q))o.push(s.q);});});return o.map(x=>x.replace(/<[^>]+>/g,''));},i);
+   assert.deepEqual(tall,[],`level ${i+1} at ${width}: every question fits the same space`);
+   await p.locator('#pg-quit').click();}
+  assert.deepEqual(p.errors,[]);await p.context().close();}
 
  // The table: AQA's layout, inside the screen at every width.
  const layout=await page.evaluate(()=>({n:PT.length,og:PTZ[118]&&PTZ[118][1]}));assert.deepEqual(layout,{n:90,og:'Og'});
@@ -49,7 +62,7 @@ try{
  const saved=p=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);
  await page.clock.install();await page.reload();await page.locator('.pg-level').first().waitFor();
  assert.equal(await page.locator('.pg-level').count(),7);
- await page.locator('.pg-level').first().click();assert.equal(await page.locator('#pg-q').count(),0,'nothing to look for before Go');assert(await page.locator('#pg-start').isVisible());
+ await page.locator('.pg-level').first().click();assert.equal(await page.locator('#pg-q').count(),0,'nothing to look for before Go');assert(await page.locator('.pg-q .pg-v.pg-blur').count()>0,'the element is blurred before Go');assert(await page.locator('#pg-start').isVisible());
  await page.locator('#pg-start').click();assert.equal(await page.locator('#pg-count').innerText(),'3');assert.equal(await page.locator('#pg-table').count(),0);await counted(page);assert.match(await page.locator('#pg-time').innerText(),/^6[67]$/,'67 seconds');
  let n=await now(page);
  assert(!(await page.locator('header.top').isVisible())&&!(await page.locator('footer').isVisible()),'the round fills the screen');
@@ -74,7 +87,7 @@ try{
  assert.match(await page.locator('#pg-prog').innerText(),/^13 right/);
  await timeUp(page);
  assert.match(await page.locator('.pg-score').innerText(),/^13 right in 67 seconds$/);assert.equal(await page.locator('.pg-big .on').count(),2);
- assert.equal(await page.locator('.pg-miss li').count(),1);assert.match(await page.locator('main').innerText(),/10 more for three stars\./);
+ assert.equal(await page.locator('.pg-miss li').count(),1);assert.match(await page.locator('main').innerText(),/5 more for three stars\./);
  assert.match(await page.locator('.pg-end .primary').innerText(),/^Next: Groups and periods$/);
  assert.deepEqual((await saved(page)).best[0],{score:13,stars:2});
  // A lower score keeps the best; a low score makes another go the main button.
