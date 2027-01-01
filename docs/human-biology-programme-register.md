@@ -57,7 +57,9 @@ The table combines the complete live route inventory with targeted production re
 
 The tissue culture item (`f170-culture-maintenance-needs`, 1.2.3-r01) appeared in a 15-question production session and the ordered queue recovered after reload. The question samples maintenance within this broader row.
 
-**Queued question inventory against main `4b91375b3`.** The 19 reviewed branches contained 259 additional question IDs across F170 (11), F171 (5), F172 (35), F173 (134), F174 (59) and F175 (15). Each new ID appeared on one branch. These figures count bank entries pending release. The unit ledgers give the evidence for individual objectives.
+**Combined release check against main `56665fbab`.** The 22 reviewed PRs together add 263 question IDs across F170 (11), F171 (7), F172 (36), F173 (134), F174 (59) and F175 (16). The combined build preserved the loaded question fields of all six unit builds and their ledger edits, including the coordinator’s F170 reference corrections. The question and register checks passed with 832 requirement rows. The unit ledgers record assessed objectives separately.
+
+Chromium followed the visible Revise link from each of the 219 Learn lessons in the combined build, including the standalone membrane activity. First-session ranges were F170 10–15, F171 10–14, F172 10–14, F173 10–12, F174 10–13 and F175 10–18. Each engine session contained distinct IDs. Every numbered coursework lesson opened practice narrower than the whole area. These are pre-release results. The production table above continues to track what students can reach on the live site.
 
 The two cell-surface batches share one comparison objective. [#2009](https://github.com/mnarajos/Narajos-site/pull/2009) teaches what airway cilia and the sperm flagellum move. [#1922](https://github.com/mnarajos/Narajos-site/pull/1922) owns its written Revise question. After both merge, the coordinator should verify the comparison on the live lesson and confirm row `1.1.1-r09` once. The similar F173 antibody questions in #1893 and #1926 retrieve the same recognition principle in different technique lessons. Both can contribute to their respective lesson pools.
 
