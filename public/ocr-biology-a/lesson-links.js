@@ -48,6 +48,9 @@ window.OcrLessonLinks = {
   "/ocr-biology-a/module3/haemo/": [["practice","/ocr-biology-a/module3/fish/practice/","Independent practice"],["challenge","/ocr-biology-a/module3/haemo/#challenge","Challenge"]],
   "/ocr-biology-a/module3/bohr/": [["practice","/ocr-biology-a/module3/fish/practice/","Independent practice"],["challenge","/ocr-biology-a/module3/bohr/#challenge","Challenge"]],
   "/ocr-biology-a/module3/carbon-dioxide-transport/": [["challenge","/ocr-biology-a/module3/carbon-dioxide-transport/#challenge","Challenge"]],
+  "/ocr-biology-a/module3/xylem/": [["practice","/ocr-biology-a/module3/xylem/practice/","Independent practice"],["challenge","/ocr-biology-a/module3/xylem/#challenge","Challenge"]],
+  "/ocr-biology-a/module3/phloem/": [["practice","/ocr-biology-a/module3/xylem/practice/","Independent practice"],["challenge","/ocr-biology-a/module3/phloem/#challenge","Challenge"]],
+  "/ocr-biology-a/module3/leafgas/": [["challenge","/ocr-biology-a/module3/leafgas/#challenge","Challenge"]],
   "/ocr-biology-a/module4/phagocytosis/": [["video","/ocr-biology-a/module4/phagocytosis/","Video in this lesson"],["challenge","/ocr-biology-a/module4/phagocytosis/#challenge","Challenge"]],
   "/ocr-biology-a/module5/homeostasis/": [["challenge","/ocr-biology-a/module5/homeostasis/#challenge","Challenge"]],
   "/ocr-biology-a/module6/biomass/": [["challenge","/ocr-biology-a/module6/biomass/#challenge","Challenge"]]
