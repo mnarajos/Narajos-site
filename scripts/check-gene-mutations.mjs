@@ -9,7 +9,9 @@ const PAGE = '/teaching/simulations/gene-expression-mutation/';
 const site = await servePublic({ directory: 'public' });
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
 const errors = [];
-const open = async (query = '', viewport = { width: 1280, height: 900 }) => {
+// The page has three modes (/assets/sim-modes.js). Guided shows the Core tasks, Practice shows Investigate further and Apply,
+// and Explore (the mode a plain address opens) shows the model with no tasks.
+const open = async (query = '?mode=guided', viewport = { width: 1280, height: 900 }) => {
   const page = await browser.newPage({ viewport });
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
@@ -174,6 +176,8 @@ try {
     if (n < 10) await task.getByRole('button', { name: /Next task/ }).click();
   }
   // Investigate further: the mystery mutation hides its explanation until it is identified
+  await page.locator('button[data-sim-mode="practice"]').click();
+  assert.deepEqual(await page.locator('#mu-areas button').allInnerTexts(), ['Investigate further', 'Apply'], 'Practice offers the two longer sets');
   await page.getByRole('button', { name: 'Investigate further', exact: true }).click();
   for (let n = 1; n < 5; n++) await task.getByRole('button', { name: /Next task/ }).click();
   await task.getByRole('button', { name: 'Show the mutated gene' }).click();
@@ -189,6 +193,21 @@ try {
   assert.equal(await task.getByRole('button', { name: 'Check' }).count(), 0, 'written answers are not marked automatically');
   await task.getByText('Compare with the marking points').click();
   assert.match(await task.locator('details').innerText(), /Hydrogen, ionic or disulfide bonds form in different places/);
+  await page.close();
+
+  // 7b. Explore: the model with no tasks, at full width; changing mode keeps the mutation that was made
+  page = await open('');
+  assert.equal(await page.locator('button[data-sim-mode="explore"]').getAttribute('aria-pressed'), 'true', 'a plain address opens in Explore');
+  assert.match(await page.locator('#sim-now').innerText(), /^Explore: Use the models\. Nothing asks for an answer\.$/);
+  assert.equal(await page.locator('#mu-side').isHidden() && await page.locator('#mu-now').isHidden(), true, 'no task is shown in Explore');
+  await type(page, 'Substitution'); await base(page, 'A'); await tap(page, 7, 2);
+  assert.match(await result(page), /Glu to Val/);
+  await page.locator('button[data-sim-mode="guided"]').click();
+  assert.match(await page.locator('#mu-task h3').innerText(), /Task 1 of 10/i, 'Guided brings the Core tasks back');
+  assert.match(page.url(), /\?mode=guided$/, 'the mode is kept in the address');
+  assert.match(await result(page), /Glu to Val/);
+  await page.locator('#tabs').getByRole('button', { name: 'Control of gene expression' }).click();
+  assert.match(await page.locator('#sim-now').innerText(), /^Guided: This part has no tasks\. Use the model\.$/);
   await page.close();
 
   // 8. Links: Year 12 setting, gene expression tab and views
@@ -245,7 +264,7 @@ try {
   bar = await pp(); assert.deepEqual([bar.made, bar.diff, kinds(bar.orig, 'gap'), bar.after.length], [25, 1, 1, 25]);
   await page.close();
 
-  page = await open('', { width: 320, height: 700 });
+  page = await open('?mode=guided', { width: 320, height: 700 });
   await type(page, 'Deletion'); await tap(page, 7, 2);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'no sideways scrolling at 320 px');
   assert.match(await page.locator('#mu-now').innerText(), /^Task: Triplet 3 codes for His/, 'the current task is repeated above the model on a phone');
