@@ -42,3 +42,11 @@ body.pg-playing main{padding-top:.4rem;padding-bottom:1rem}
 /* The element's square, large, for questions about its numbers. */
 .pg-tile{text-align:center;margin:0 0 .6rem}.pg-tile:empty{display:none}.pg-tile .pt-tile.big{float:none;margin:0}
 @media (max-width:699px){.pg-msg{min-height:4.5em}}
+/* Instructions and countdown. */
+.pg-which{margin:.6rem 0 0;color:var(--muted);font-weight:700}
+.pg-count{margin:0;min-height:55vh;display:flex;align-items:center;justify-content:center;font-size:7rem;font-weight:800;color:var(--acc)}
+@media (prefers-reduced-motion:no-preference){.pg-count b{animation:pg-pop .35s both}}
+/* The element's square is what to read, so it is large and the table stands back. */
+.pg-pad[data-n="3"]{grid-template-columns:repeat(3,1fr)}
+.pg-tile .pt-tile.big{min-width:10rem;padding:.6rem 1rem;border-width:3px}.pg-tile .pt-tile .pt-sym{font-size:3.6rem}.pg-tile .pt-tile .pt-ar,.pg-tile .pt-tile .pt-z{font-size:1.8rem;font-weight:700}.pg-tile .pt-tile .pt-name{font-size:1rem}
+.pg-table.pg-hide{display:none}.pg-table.pg-dim{opacity:.4;pointer-events:none;cursor:default}
