@@ -61,6 +61,16 @@ The tissue culture item (`f170-culture-maintenance-needs`, 1.2.3-r01) appeared i
 
 Chromium followed the visible Revise link from each of the 219 Learn lessons in the combined build, including the standalone membrane activity. First-session ranges were F170 10–15, F171 10–14, F172 10–14, F173 10–12, F174 10–13 and F175 10–18. Each engine session contained distinct IDs. Every numbered coursework lesson opened practice narrower than the whole area. These are pre-release results. The production table above continues to track what students can reach on the live site.
 
+**Written practice follow-up against the same main.** The 25-batch combined build includes nine more written questions across eight lessons, bringing the total additions to 272 IDs and the checked bank to 2,910 entries. The register still contains 832 rows. At 320 and 1280 pixels, the coordinator followed each affected lesson’s Revise link and confirmed that its question pool contained every new ID.
+
+| Unit and batch | Lessons and first-session sizes | What students now explain independently |
+| --- | --- | --- |
+| [F175 #2013](https://github.com/mnarajos/Narajos-site/pull/2013) | Cycle 11, fertility barriers 12, assisted conception 12 | Follicle growth versus oocyte release, the effect of a tubal blockage, and what embryo transfer establishes. |
+| [F172 #2014](https://github.com/mnarajos/Narajos-site/pull/2014) | Genetic results 11, therapy aims 12, delivery 11, engineering 11 | A variant of uncertain effect, enzyme function after treatment, inheritance after somatic treatment, and receiving an engineered product. |
+| [F170 #2015](https://github.com/mnarajos/Narajos-site/pull/2015) | Hormone sources 12 | How somatostatin affects insulin release and how two thyroid hormones differ in action. The thyroid comparison contributes to two register rows. |
+
+The seven F172 and F175 pools previously offered only selected or ordered responses. Each now includes a written response. Pool membership establishes that an item is selectable. It does not establish mastery, complete row coverage or selection on every rotation. The coordinator owns production rechecks after the hosted gates clear.
+
 The two cell-surface batches share one comparison objective. [#2009](https://github.com/mnarajos/Narajos-site/pull/2009) teaches what airway cilia and the sperm flagellum move. [#1922](https://github.com/mnarajos/Narajos-site/pull/1922) owns its written Revise question. After both merge, the coordinator should verify the comparison on the live lesson and confirm row `1.1.1-r09` once. The similar F173 antibody questions in #1893 and #1926 retrieve the same recognition principle in different technique lessons. Both can contribute to their respective lesson pools.
 
 **F170 release check against main `6b26e002`.** On production, lessons 2.2.1 and 3.3.1 each opened one question, 2.2.3 and 3.1.2 each opened three, and the standalone membrane activity (1.1.4.surface) offered four distinct prompts. Combining current main with #1884 at `1857c7ce` in isolation gave ten distinct questions on each of the five routes. The four stored queues reopened in the same order. The standalone activity was checked by navigating its numbered prompts. The live shortfall remains until the PR passes hosted checks and deploys.
