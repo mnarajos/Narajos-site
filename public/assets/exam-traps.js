@@ -25,6 +25,8 @@
   function body(k) {
     var s = saved(k), q = data[k][s.at], r = s.q[s.at], n = data[k].length;
     var h = '<div class="et-head"><h2 id="et-h">Exam traps</h2>' + (human ? "" : '<p class="et-count">Question ' + (s.at + 1) + " of " + n + "</p>") + "</div>"; /* Human Biology lessons show no question counters. */
+    /* On a lesson's question page the panel sits under another question, so its buttons say which one they belong to. */
+    var own = !gcse && !human && !ocr && /^#lesson-/.test(location.hash || "");
     if (s.at === 0) h += '<p class="et-intro">Practise giving the detail needed to earn the marks.</p>';
     h += '<p class="et-exam" id="et-q" tabindex="-1"><strong>Exam-style question:</strong> ' + esc(q.exam) + ' <span class="et-marks">(' + q.marks + (q.marks === 1 ? " mark" : " marks") + (q.higher ? ',</span> <span class="et-marks">Higher tier' : "") + ")</span></p>";
     if (q.table) h += '<div class="et-table"><table><thead><tr>' + q.table.head.map(function (c) { return '<th scope="col">' + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
@@ -32,14 +34,14 @@
     if (q.pupil) h += '<blockquote class="et-pupil"><p><strong>A student’s answer:</strong> ' + esc(q.pupil) + "</p></blockquote>";
     h += '<fieldset class="et-opts"' + (r.done ? " disabled" : "") + "><legend>" + esc(q.ask) + "</legend>" + r.order.map(function (i) {
       return '<label class="' + (r.done && i === q.a ? "et-right" : "") + '"><input type="radio" name="et" value="' + i + '"' + (r.pick === i ? " checked" : "") + "><span>" + esc(q.opts[i]) + "</span></label>"; }).join("") + "</fieldset>";
-    if (!r.done) h += '<div class="et-row"><button type="button" class="' + B + ' primary btn-primary" data-et="check">Check</button><button type="button" class="' + B + S + '" data-et="hint">Hint</button>' +
-      (r.wrong > 1 ? '<button type="button" class="' + B + S + '" data-et="show">Show answer</button>' : "") + "</div>";
+    if (!r.done) h += '<div class="et-row"><button type="button" class="' + B + ' primary btn-primary" data-et="check">' + (own ? "Check exam trap" : "Check") + '</button><button type="button" class="' + B + S + '" data-et="hint">' + (own ? "Exam trap hint" : "Hint") + '</button>' +
+      (r.wrong > 1 ? '<button type="button" class="' + B + S + '" data-et="show">' + (own ? "Show exam trap answer" : "Show answer") + '</button>' : "") + "</div>";
     if (r.hint && !r.done) h += '<p class="et-hint"><strong>Hint:</strong> ' + esc(q.hint) + "</p>";
     h += '<div class="et-fb" role="status" tabindex="-1">';
     if (r.done) h += "<p><strong>" + (r.shown ? "Answer: " + esc(q.opts[q.a]) + "." : "Correct.") + "</strong> " + esc(q.why) + '</p><p class="et-write"><strong>Write this in the exam:</strong> ' + esc(q.write) + "</p>";
     else if (r.checked) h += "<p>" + (r.pick === null ? "Choose an answer first." : "<strong>Not quite.</strong> " + esc(q.fb[r.pick]) + " Try again.") + "</p>";
     h += "</div>";
-    if (n > 1) h += '<div class="et-row et-nav">' + (s.at ? '<button type="button" class="' + B + S + '" data-et="prev">Previous question</button>' : "") + (s.at < n - 1 ? '<button type="button" class="' + B + S + ' et-next" data-et="next">Next question</button>' : "") + "</div>";
+    if (n > 1) h += '<div class="et-row et-nav">' + (s.at ? '<button type="button" class="' + B + S + '" data-et="prev">' + (own ? "Previous exam trap" : "Previous question") + '</button>' : "") + (s.at < n - 1 ? '<button type="button" class="' + B + S + ' et-next" data-et="next">' + (own ? "Next exam trap" : "Next question") + '</button>' : "") + "</div>";
     return h;
   }
   function draw(box, focusOn) {

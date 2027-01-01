@@ -36,6 +36,7 @@ try {
     // Question-card lessons warn in yellow boxes on Learn; their practice questions are on the lesson's question page.
     const route = cardKeys.has(key) ? 'lesson' : 'catchup';
     await page.goto(`${base}/alevel/#${route}-${key}`, {waitUntil:"domcontentloaded",timeout:60000});
+    const own = route === 'lesson', label = (plain, trap) => own ? trap : plain;
     const box = page.locator('.exam-traps'), skip = page.getByRole('button', { name: 'Go straight to questions', exact: true });
     await box.waitFor({ state: 'attached' }); 
     // The panel shows at once, or waits behind the lesson's own controls: wait for whichever this lesson has.
@@ -54,16 +55,16 @@ try {
     await box.waitFor({ state: 'visible' });
     for (const [n, q] of traps.entries()) {
       assert.equal(await box.locator('.et-count').innerText(), `Question ${n + 1} of ${traps.length}`);
-      await box.getByRole('button', { name: 'Check', exact: true }).click();
+      await box.getByRole('button', { name: label('Check', 'Check exam trap'), exact: true }).click();
       assert.match(await box.locator('.et-fb').innerText(), /Choose an answer first/);
       const wrong = (q.a + 1) % 4;
       await box.locator(`input[value="${wrong}"]`).check();
-      await box.getByRole('button', { name: 'Check', exact: true }).click();
+      await box.getByRole('button', { name: label('Check', 'Check exam trap'), exact: true }).click();
       assert(normaliseEquationText(await box.locator('.et-fb').innerText()).includes(normaliseEquationText(q.fb[wrong])), `${key} ${n}: specific feedback`);
-      await box.getByRole('button', { name: 'Hint', exact: true }).click();
+      await box.getByRole('button', { name: label('Hint', 'Exam trap hint'), exact: true }).click();
       assert(await box.locator('.et-hint').isVisible());
       await box.locator(`input[value="${q.a}"]`).check();
-      await box.getByRole('button', { name: 'Check', exact: true }).press('Enter');
+      await box.getByRole('button', { name: label('Check', 'Check exam trap'), exact: true }).press('Enter');
       const done = await box.locator('.et-fb').innerText();
       assert.match(done, /Correct\./); assert((q.write.includes('÷') || normaliseEquationText(done).includes(normaliseEquationText(q.write))) && !done.includes(q.from), `${key} ${n}: wording without learner-facing source`);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${key} ${n}: fits ${width}px`);
@@ -72,10 +73,10 @@ try {
         assert(await box.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth + 1), `${key} ${n}: fits with 200% text`);
         await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
       }
-      if (n < traps.length - 1) await box.getByRole('button', { name: 'Next question', exact: true }).click();
+      if (n < traps.length - 1) await box.getByRole('button', { name: label('Next question', 'Next exam trap'), exact: true }).click();
     }
     if (traps.length > 1) {
-      await box.getByRole('button', { name: 'Previous question', exact: true }).click();
+      await box.getByRole('button', { name: label('Previous question', 'Previous exam trap'), exact: true }).click();
       assert.match(await box.locator('.et-fb').innerText(), /Correct/, 'answers are kept when going back');
     } else assert.equal(await box.locator('.et-nav').count(), 0, `${key}: one question needs no paging`);
     await page.evaluate(() => { location.hash = '#flashcards'; });
