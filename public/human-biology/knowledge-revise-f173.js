@@ -825,7 +825,7 @@
   X("flow-cluster", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#plot", "C:M R:M A:M S:M", {
     catchup: "3.4.flowcytometry",
     type: "written",
-    stem: "Compare groups P and Q using both axes. What do the positions suggest about the cells?",
+    stem: "Compare the positions of groups P and Q on both axes. Interpret what their positions suggest about the cells.",
     figure: {"src": "/human-biology/f173-flow-sample-groups.svg", "width": 344, "height": 224, "alt": "Forward scatter increases rightwards and side scatter increases upwards. Groups P and Q span similar horizontal positions. Group P lies above Q."},
     markPoints: ["The groups overlap horizontally, suggesting broadly similar sizes.", "P lies higher, suggesting greater internal complexity."],
     markNotes: [{"accept": ["Their forward scatter covers much the same range."], "notEnough": ["They are exactly the same size."]}, {"accept": ["P has more side scatter, consistent with greater granularity."], "notEnough": ["P contains more cells."]}],
