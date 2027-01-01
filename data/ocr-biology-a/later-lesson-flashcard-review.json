@@ -856,6 +856,76 @@
       "answer": "companion cell",
       "kind": "lesson",
       "evidence": "OCR H420 specification 3.1.3(b)"
+    },
+    {
+      "topic": "plant-adaptations",
+      "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+      "lessonId": "stoma",
+      "answer": "stoma",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(a,e)",
+      "acceptedAlternatives": [
+        "stomata"
+      ]
+    },
+    {
+      "topic": "plant-adaptations",
+      "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+      "lessonId": "guard-cell",
+      "answer": "guard cell",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(a,e)"
+    },
+    {
+      "topic": "plant-adaptations",
+      "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+      "lessonId": "spongy-mesophyll",
+      "answer": "spongy mesophyll",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(a,e)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "translocation",
+      "answer": "translocation",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(f)",
+      "shortAnswer": true
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "phloem-source",
+      "answer": "source",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(f)",
+      "shortAnswer": true
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "phloem-sink",
+      "answer": "sink",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(f)",
+      "shortAnswer": true
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "mass-flow-hypothesis",
+      "answer": "mass flow hypothesis",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(f)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "proton-pump",
+      "answer": "proton pump",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(f)"
     }
   ]
 }

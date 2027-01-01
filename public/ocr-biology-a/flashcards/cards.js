@@ -1801,6 +1801,23 @@ window.OcrFlashcards = {
         "A plant adapted to living in water.",
         "hydrophyte",
         []
+      ],
+      [
+        "A pore in a leaf surface through which gases can pass. Guard cells control how far it opens.",
+        "stoma",
+        [
+          "stomata"
+        ]
+      ],
+      [
+        "One of the two cells that change shape to open or close a leaf pore.",
+        "guard cell",
+        []
+      ],
+      [
+        "Leaf tissue made of loosely packed cells with air spaces between them.",
+        "spongy mesophyll",
+        []
       ]
     ],
     "plant-transport": [
@@ -1855,6 +1872,31 @@ window.OcrFlashcards = {
       [
         "A cell alongside a sieve tube that helps it function and can help move sugars into or out of the phloem.",
         "companion cell",
+        []
+      ],
+      [
+        "Movement of dissolved sugars and other organic substances through phloem.",
+        "translocation",
+        []
+      ],
+      [
+        "A part of a plant that supplies sugars to the phloem. Assimilates include sugars and amino acids.",
+        "source",
+        []
+      ],
+      [
+        "A part of a plant that takes up sugar from the phloem to use or store. Assimilates include sugars and amino acids.",
+        "sink",
+        []
+      ],
+      [
+        "The idea that a pressure difference pushes dissolved substances through the phloem from sources to sinks.",
+        "mass flow hypothesis",
+        []
+      ],
+      [
+        "A membrane protein that uses energy from ATP to move H⁺ across a membrane.",
+        "proton pump",
         []
       ]
     ],
