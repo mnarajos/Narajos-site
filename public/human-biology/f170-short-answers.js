@@ -207,10 +207,10 @@ sentences("gap-fungi", "4.1.2", "How fungi grow and feed", "Complete the sentenc
  "One thread is a hypha. The whole network is a mycelium.", "Which word means one thread, and which means the whole network?");
 
 /* ---------- Calculate ---------- */
-calculate("sphere-volume", "1.1.2.units", "apply", "The volume of a cell", "A white blood cell is a sphere with a diameter of 12 µm.\n\nVolume = ⟦4|3⟧ × π × r³\n\nUse π = 3.14 to calculate the volume. Give your answer to the nearest whole number.",
- 904, "µm³", ["Radius = half of 12 µm = 6 µm", "r³ = 6 × 6 × 6 = 216", "⟦4|3⟧ × 3.14 × 216 = 904 µm³"],
+calculate("sphere-volume", "1.1.2.units", "apply", "The volume of a cell", "Model a white blood cell as a sphere with a diameter of 12 µm.\n\nVolume = ⟦4|3⟧ × π × r³\n\nUse π = 3.14 to calculate the volume. Give your answer to the nearest whole number.",
+ 904, "µm³", ["Radius = half of 12 µm = 6 µm", "r³ = 6 × 6 × 6 = 216", "⟦4|3⟧ × 3.14 × 216 = 904.32 µm³, which rounds to 904 µm³"],
  [[7235, "This uses the diameter, 12. The equation needs the radius."], [7234.56, "This uses the diameter, 12. The equation needs the radius."], [151, "This uses 6 × 6. The equation has r³, so use 6 × 6 × 6."], [150.72, "This uses 6 × 6. The equation has r³, so use 6 × 6 × 6."], [678, "This leaves out ⟦4|3⟧."], [678.24, "This leaves out ⟦4|3⟧."]],
- "Halve the diameter first. If you use the π button on a calculator you get 905, which is also accepted.", "The equation uses the radius, not the diameter.", "Halve the diameter first. Then multiply the radius by itself three times.", { tolerance: 1 });
+ "Use the supplied value of π. Round only after calculating the volume.", "The equation uses the radius, not the diameter.", "Halve the diameter first. To cube the radius, calculate r × r × r.", { tolerance: 0 });
 calculate("surface-ratio", "1.1.2.units", "apply", "A surface area to volume ratio", "A round bacterium has a diameter of 2 µm.\n\nSurface area = 4 × π × r²\n\nVolume = ⟦4|3⟧ × π × r³\n\nUse π = 3.14. Find the ratio of surface area to volume, and write the missing number: ___ : 1",
  3, "", ["Surface area = 4 × 3.14 × 1 × 1 = 12.56 µm²", "Volume = ⟦4|3⟧ × 3.14 × 1 × 1 × 1 = 4.19 µm³", "⟦12.56|4.19⟧ = 3, so the ratio is 3 : 1"],
  [[1.5, "This uses the diameter, 2. The equations need the radius."], [0.33, "This divides the volume by the surface area. Divide the surface area by the volume."], [12.56, "This is the surface area. Now divide it by the volume."], [4.19, "This is the volume. Divide the surface area by it."]],
