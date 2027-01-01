@@ -117,6 +117,13 @@ s("f171-hiatus-silent","1.2.1.hiatus","apply","A scan shows that a man has a hia
  "A hiatus hernia does not always cause symptoms.","The scan shows where the stomach is. Only the patient can report heartburn.","A change in structure does not always cause a symptom.","Does every patient with this hernia have reflux?"),
 
 /* ---------- 1.2.1 Hodgkin lymphoma ---------- */
+w("f171-hodgkin-swallowing","1.2.1.hodgkin","apply","Before treatment for Hodgkin lymphoma, a scan showed enlarged lymph nodes pressing on Sam’s oesophagus. Sam now swallows food more easily. Explain one change that could account for this improvement and why easier swallowing alone cannot show that the lymphoma has gone.",
+ [["The nodes may have become smaller, reducing pressure on the oesophagus.",["the enlarged nodes may compress the food pipe less"],["the patient feels better"]],
+  ["Food can pass more easily through the less narrowed oesophagus.",["there is more space for food to pass"],["the patient is eating better"]],
+  ["Some lymphoma could remain even if the nodes press less on the oesophagus.",["a change in swallowing does not show whether abnormal cells remain"],["treatment always cures lymphoma"]]],
+ "The nodes may have shrunk enough to press less on the oesophagus, leaving more room for food to pass. Lymphoma cells could still be present even though swallowing is easier.",
+ "Use the earlier scan to explain the symptom change. Easier swallowing tells you how the oesophagus is functioning, but cannot establish whether lymphoma cells remain.",
+ "Relief of pressure can improve swallowing before all disease has cleared.","What could change around the oesophagus while some lymphoma remains?"),
 s("f171-hodgkin-tissue","1.2.1.hodgkin","core","In which tissue does Hodgkin lymphoma begin?","Lymphatic tissue",
  [["Nervous tissue","Hodgkin lymphoma does not begin in neurones."],["Muscle tissue","Hodgkin lymphoma does not begin in muscles."],["Lung tissue","Enlarged nodes in the chest can press on the airways, but the cancer does not begin in the lung."]],
  "Lymphatic tissue","The cancer cells collect in lymph nodes, so the nodes become larger.","The name gives a clue: ‘lymphoma’ is a cancer of the lymphatic system.","Look at the first part of the word ‘lymphoma’."),
