@@ -808,7 +808,7 @@ var reviewed={
  "ls-f171-a1-challenge-2":["Both are sym"],
  "f171-hiatus-mechanism-transfer":["The oesophag","Food leaves "],
  "f171-hodgkin-mechanism-transfer":["The cancer s","Stomach acid"],
- "f171-photo-hiatus-diagram":["The whole of","The right lo","The first pa"],
+ "f171-photo-hiatus-diagram":["The whole st","The outlet a","The first pa"],
  "lp-f171-aaa-meaning":["A clot of bl","A hole in th"],
  "lp-f171-anaemia-diet":["Sickle cell ","Cystic fibro","Polycystic k"],
  "lp-f171-aorta-stretch":["It stays sti","It closes to"],
