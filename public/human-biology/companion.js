@@ -561,7 +561,7 @@ function practiceLabel(unit,id,topic){
  return (unit==="f171"&&labels[id])||"Practise "+topic.replace(/\S+/g,function(w){return /[A-Z].*[A-Z]/.test(w)?w:w.toLowerCase();});
 }
 // Lessons that open a simulation. Bacteria and antibiotics: F170 4.1.3 and 4.1.4 (sampling, aseptic technique, bacterial growth) and F171 2.1 (treating disease). F173 2.1 calibration opens the cheek cell page; F173 a3 opens the A-level chromatography (Rf) page. Cell fractionation: F170 1.1.2 and F173 3.4 (centrifugation).
-var BACTERIA_SIM="/human-biology/bacteria-antibiotics/",FRACTION_SIM="/teaching/simulations/cell-fractionation/?course=hb";
+var BACTERIA_SIM="/human-biology/bacteria-antibiotics/",FRACTION_SIM="/teaching/simulations/cell-fractionation/?course=hb&mode=guided";   /* a lesson link opens the simulation in Guided (see /assets/sim-modes.js) */
 var simulationLessons={"f170/4.1.3":BACTERIA_SIM,"f170/4.1.4":BACTERIA_SIM,"f171/a2":BACTERIA_SIM,"f170/1.1.2":FRACTION_SIM,"f173/3.4.centrifugation":FRACTION_SIM,"f173/2.1.calibration":"/human-biology/cheek-cells/","f173/a3":"/alevel/chromatography/"};
 function simulationLink(unit,id){
  if(!simulationLessons[unit+"/"+id])return "";

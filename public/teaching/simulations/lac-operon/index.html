@@ -52,7 +52,9 @@
   .pick{border:0;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}.pick legend{font-size:13.5px;font-weight:700;padding:0 0 5px}
   .pick button{flex:1 1 0;min-width:0;border:1.5px solid var(--accent-deep);background:#fff;color:var(--accent-deep);border-radius:10px;min-height:44px;padding:5px 6px;font:700 13px/1.2 system-ui;cursor:pointer}
   .pick button[aria-pressed="true"]{background:var(--accent-deep);color:#fff}.pick button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
-  #ask-panel{--acc:var(--accent-deep);--acc-soft:#eaf3fc;--tc:var(--accent)}
+  #ask-panel,.guide{--acc:var(--accent-deep);--acc-soft:#eaf3fc;--tc:var(--accent)}
+  /* The three modes (sim-modes.js). The switch sits in the header. .guide is the place under the model's buttons that holds the guided question. */
+  .guide:empty{display:none}.guide .task{margin:.2rem 0 .4rem}
   .read-fig{border-radius:10px}
   @media(min-width:1001px){ #model-panel{grid-template:"view msg" auto "view side" 1fr / minmax(0,1.9fr) minmax(0,1fr)} #lac-msg{grid-area:msg} .view{grid-area:view} .side{grid-area:side}
     #ask-canvas{height:290px} }
@@ -60,6 +62,7 @@
   @media(max-width:600px){ #lac-canvas{aspect-ratio:400/520} #lac-msg{font-size:13.5px;min-height:98px} }
   @media(max-width:360px){ #lac-msg{min-height:118px} }
 </style>
+<link rel="stylesheet" href="/assets/sim-modes.css">
 <link rel="stylesheet" href="/assets/sim-question-panel.css"><link rel="stylesheet" href="/assets/sim-help.css">
 <link rel="stylesheet" href="/assets/simulation-shell.css">
 <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
@@ -76,10 +79,7 @@
     <h1 class="t">The lac operon</h1>
     <div class="s">How bacteria switch genes on and off · OCR A 6.1.1(b)</div>
   </div>
-  <div class="tabs" role="group" aria-label="Choose a view">
-    <button class="tab" data-view="model" aria-pressed="true">Model</button>
-    <button class="tab" data-view="ask" aria-pressed="false">Questions</button>
-  </div>
+  <div id="sim-modes"></div>
 </header>
 
 <main>
@@ -95,6 +95,7 @@
         <div><dt>Operator</dt><dd id="lac-op">repressor bound</dd></div>
         <div><dt>Structural genes</dt><dd id="lac-on">not being transcribed</dd></div>
       </dl>
+      <div class="guide" id="guide"></div>
       <details class="notes"><summary>Key words</summary>
         <p><b>Transcription:</b> making mRNA from the base sequence of a gene. RNA polymerase is the enzyme that joins the mRNA nucleotides together.</p>
         <p><b>Translation:</b> making a protein from the base sequence of mRNA, at a ribosome.</p>
@@ -119,14 +120,15 @@
       <canvas id="ask-canvas" class="read-fig" role="img" aria-label="The lac operon"></canvas>
     </div>
     <div class="read-q">
-      <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
-      <section aria-label="Questions" id="tasks"></section>
+      <div id="qbox"><p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
+      <section aria-label="Questions" id="tasks"></section></div>
     </div>
   </section>
   <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 </main>
 <footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
+<script src="/assets/sim-modes.js"></script>
 <script src="/assets/sim-help.js"></script><script src="/assets/sim-questions.js"></script>
 <script>
 "use strict";
@@ -370,14 +372,23 @@ let last=0;
 function frame(now){if(S.run&&now-last>14){last=now;step();draw();if(S.t%6===0)ui();}requestAnimationFrame(frame);}
 function setView(v){
   document.body.dataset.view=v;$("model-panel").hidden=v!=="model";$("ask-panel").hidden=v!=="ask";
-  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));
   if(v==="ask"){setRun(false);drawAsk();} else {draw();ui(true);}
+  placeQ();
 }
 
 /* ---------- questions ----------
    Core checks the parts and the two states, then sums them up in one gap-fill. Apply uses mutations and a new setting,
    which can only be answered from how the parts work. */
 let ASK=null;
+/* The three modes (see sim-modes.js). Explore: the model. Guided: the model, with three questions under its buttons, in the order
+   the model goes. Practice: the questions, each with its own figure. */
+const NOW={explore:"Use the model. Nothing asks for an answer.",
+  guided:"Use the model. Then answer the question under its buttons. You can skip a question.",
+  practice:"Answer the questions. Each question has its own figure."};
+let WAY="explore";
+function placeQ(){if(!ASK)return;const box=$("qbox");
+  if(WAY==="guided"){$("guide").appendChild(box);ASK.guide(true);}else{document.querySelector("#ask-panel .read-q").appendChild(box);ASK.guide(null);}}
+function way(m){WAY=m;setView(m==="practice"?"ask":"model");}
 function figState(on,small){                                        // a still picture of the operon, using the same drawings
   const keep={...S};
   S.lay=small?{small:true,W:372,H:200,mem:-40,dna:122,sc:.8,g:{reg:[3,69],pro:[78,136],op:[136,194],Z:[194,264],Y:[264,320],A:[320,369]}}
@@ -406,7 +417,7 @@ function drawAsk(){
   back();
 }
 const TASKS=[
-  {id:"c1",area:"core",type:"mcq",fig:"off",short:"With no lactose, the repressor is bound to the operator",
+  {id:"c1",area:"core",g:true,gn:1,type:"mcq",fig:"off",short:"With no lactose, the repressor is bound to the operator",
     q:"There is no lactose. Where is the repressor bound?",
     opts:[{t:"The operator",ok:true},{t:"The promoter",fb:"The promoter is where RNA polymerase binds. Read the label on the DNA under the repressor."},
       {t:"The regulator gene",fb:"The regulator gene codes for the repressor. The repressor binds somewhere else on the DNA."},
@@ -421,13 +432,13 @@ const TASKS=[
       {t:"The repressor changes the base sequence of the promoter",fb:"The base sequence of the DNA does not change. The repressor is only bound to it."}],
     hint:"What must bind to the promoter before transcription can start?",
     why:"RNA polymerase must bind to the promoter to start transcription. The repressor on the operator blocks this, so no mRNA is made."},
-  {id:"c3",area:"core",type:"mcq",fig:"on",short:"Lactose binds to the repressor and changes its shape",
+  {id:"c3",area:"core",g:true,gn:2,type:"mcq",fig:"on",short:"Lactose binds to the repressor and changes its shape",
     q:"Lactose is now in the cell. What does it do?",
     opts:[{t:"It binds to the repressor, which changes shape and cannot bind to the operator",ok:true},
-      {t:"It binds to the operator, so there is no space on the DNA for the repressor",fb:"Look at where lactose is in the figure. It is bound to a protein, not to the DNA."},
-      {t:"It binds to RNA polymerase, which changes shape and can now bind to the promoter",fb:"Look at where lactose is in the figure. RNA polymerase could always fit the promoter, but it was blocked."},
-      {t:"It binds to the regulator gene, so that no more of the repressor can be made",fb:"Look at where lactose is in the figure. The repressor is still in the cell, but it has changed shape."}],
-    hint:"Find lactose in the figure. What is it attached to?",
+      {t:"It binds to the operator, so there is no space on the DNA for the repressor",fb:"Look at where lactose is in the model. It binds to a protein, not to the DNA."},
+      {t:"It binds to RNA polymerase, which changes shape and can now bind to the promoter",fb:"Look at where lactose is in the model. RNA polymerase could always fit the promoter, but it was blocked."},
+      {t:"It binds to the regulator gene, so that no more of the repressor can be made",fb:"Look at where lactose is in the model. The repressor is still in the cell, but it has changed shape."}],
+    hint:"Press Add lactose, then watch a lactose molecule inside the cell. What does it bind to?",
     why:"Lactose binds to the repressor. The repressor changes shape and leaves the operator, so RNA polymerase can bind to the promoter."},
   {id:"c4",area:"core",type:"mcq",fig:"off",short:"The repressor is a protein; the other parts are lengths of DNA",
     q:"Which of these is a protein, and not a length of DNA?",
@@ -464,7 +475,7 @@ const TASKS=[
       {t:"It does not need a regulator gene when there is no lactose",fb:"With no lactose, the repressor made from the regulator gene is what keeps the genes switched off."}],
     hint:"What does a cell need in order to make a protein?",
     why:"Making proteins needs ATP and amino acids. With no lactose to break down, β-galactosidase would have nothing to do."},
-  {id:"f3",area:"further",type:"mcq",fig:"on",short:"When lactose runs out, the repressor binds to the operator again",
+  {id:"f3",area:"further",g:true,gn:3,type:"mcq",fig:"on",short:"When lactose runs out, the repressor binds to the operator again",
     q:"The bacterium breaks down all the lactose. What happens next?",
     opts:[{t:"The repressor returns to its first shape and binds to the operator",ok:true},{t:"The repressor is broken down, and a new one must be made from mRNA",fb:"The repressor is not used up. What was keeping it in its changed shape?"},
       {t:"RNA polymerase stays on the DNA and keeps transcribing the genes",fb:"With no lactose, the repressor can bind to the operator again. What does that do to RNA polymerase?"},
@@ -507,8 +518,11 @@ $("lac-reset").addEventListener("click",()=>{setRun(false);reset();draw();ui(tru
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
 window.addEventListener("resize",layout);
 layout();
-ASK=simQuestions({tasks:TASKS,teach:{c1:PARTS,c2:STATES,c3:STATES,c4:PARTS,c5:PARTS,c6:STATES,f1:LEVELS,f2:STATES,f3:STATES,a1:STATES,a2:STATES,a3:STATES,a4:STATES},key:"nj-lac-operon-v1",changed:drawAsk});
-if(new URLSearchParams(location.search).get("view")==="questions") setView("ask");
+ASK=simQuestions({tasks:TASKS,teach:{c1:PARTS,c2:STATES,c3:STATES,c4:PARTS,c5:PARTS,c6:STATES,f1:LEVELS,f2:STATES,f3:STATES,a1:STATES,a2:STATES,a3:STATES,a4:STATES},key:"nj-lac-operon-v1",changed:drawAsk,
+  after:()=>["Go to Practice",()=>{MODE.set("practice");document.querySelector("header").scrollIntoView({block:"start"});}]});
+const MODE=simModes({now:NOW,change:way});
+/* an earlier address: ?view=questions opened the questions, which are now Practice */
+if(new URLSearchParams(location.search).get("view")==="questions") MODE.set("practice");
 requestAnimationFrame(frame);
 </script>
 </body>

@@ -1,5 +1,6 @@
 // Browser check for the falling object and parachute simulation (/teaching/simulations/falling-and-parachutes/), AQA GCSE Physics.
-// Five stages: the fall, the parachute, explaining terminal velocity, reading the graph, exam checks.
+// Three modes (/assets/sim-modes.js). Explore: the model with no questions. Guided: one fall that stops for five questions,
+// each of which can be skipped. Practice: four sets of questions (forces, explaining terminal velocity, the graph, exam checks).
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
@@ -7,17 +8,21 @@ const PAGE = '/teaching/simulations/falling-and-parachutes/';
 const site = await servePublic({ directory: 'public' });
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});
 const errors = [];
-async function open(width = 390, height = 700, motion = 'reduce') {
+async function open(width = 390, height = 700, motion = 'reduce', query = '') {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: motion });
   // Time only moves when the test moves it.
   await context.addInitScript(() => { window.requestAnimationFrame = () => 1; });
   const page = await context.newPage(); page.on('pageerror', e => errors.push(e.message));
-  await page.goto(site.base + PAGE); await page.waitForFunction(() => window.__fall); return page;
+  await page.goto(site.base + PAGE + query); await page.waitForFunction(() => window.__fall); return page;
 }
 const fits = async (page, what) => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), what + ': no sideways scroll');
 const inView = (page, q, what) => page.evaluate(q => [...document.querySelectorAll(q)].every(e => { const r = e.getBoundingClientRect(); return r.top >= -1 && r.bottom <= innerHeight + 1; }), q).then(ok => assert.ok(ok, what + ': in view'));
+const pressed = page => page.locator('#sim-modes [aria-pressed="true"]').getAttribute('data-sim-mode');
+const buttons = (page, q = '#work button') => page.locator(q).allInnerTexts();
 // The right answer to the question on screen.
-const right = page => page.evaluate(() => { const t = window.__fall, m = t.S.mode, st = t.FALLS[m] ? t.FALLS[m].steps[t.fallAt[m].step] : t.LISTS[m][t.at[m].item].steps[t.at[m].step]; return { opt: st.opts && st.opts.findIndex(o => !o[1]), wrong: st.opts && st.opts.findIndex(o => o[1]), ans: st.ans }; });
+const right = page => page.evaluate(() => { const t = window.__fall, S = t.S, w = t.at[S.mode];
+  const st = S.way === 'guided' ? (t.GD.guess === null ? t.PREDICT : t.GUIDED[t.GD.step]) : t.LISTS[S.mode][w.item].steps[w.step];
+  return { opt: st.opts && st.opts.findIndex(o => !o[1]), wrong: st.opts && st.opts.findIndex(o => o[1]), ans: st.ans, line: st.line }; });
 async function solve(page, what) {
   const a = await right(page);
   if (a.opt === undefined) { await page.fill('#wn', '999'); await page.click('[data-check]'); } else await page.click(`[data-pick="${a.wrong}"]`);
@@ -25,6 +30,7 @@ async function solve(page, what) {
   await inView(page, '#work .q, #work .choices, #work .enter', what + ' after a wrong answer');
   if (a.opt === undefined) { await page.fill('#wn', String(a.ans)); await page.press('#wn', 'Enter'); } else await page.click(`[data-pick="${a.opt}"]`);
   assert.match(await page.locator('#wfb').innerText(), /Correct/, what);
+  return a;
 }
 try {
   // The model: nothing at the start, both terminal velocities, and never moving upwards.
@@ -33,58 +39,144 @@ try {
   assert.equal(m.start.v, 0); assert.ok(Math.abs(m.before.v - 50) < .2 && Math.abs(m.before.drag - 800) < 5);
   assert.ok(Math.abs(m.end.v - 6) < .1 && Math.abs(m.end.drag - 800) < 5); assert.ok(m.min > 0); assert.ok(m.peak > 1500);
   await model.context().close();
+
   for (const width of [320, 390, 1280]) {
-    const page = await open(width);
-    for (const mode of ['fall', 'chute']) {
-      await page.click(`#modes [data-mode="${mode}"]`);
-      if (mode === 'fall') {
-        assert.equal(await page.locator('[data-go]').count(), 0, 'predict before jumping');
-        await inView(page, '#pic', 'picture with the prediction at ' + width);
-        await page.click('[data-pick="0"]');
-      }
-      const count = await page.evaluate(m => window.__fall.FALLS[m].steps.length, mode);
-      for (let k = 0; k < count; k++) {
-        if (await page.locator('[data-go]').count()) {
-          await inView(page, '#pic, [data-go]', `${mode} step ${k + 1} before falling at ${width}`);
-          await page.click('[data-go]');
-        }
-        await inView(page, '#work .q, #work .choices', `${mode} step ${k + 1} at ${width}`);
-        await solve(page, `${mode} question ${k + 1} at ${width}`);
-      }
-      await fits(page, mode + ' ' + width);
-      if (mode === 'fall') assert.match(await page.locator('#work').innerText(), /Your prediction: .*✓/);
+    // ---- Explore: the address with no mode. The model runs and nothing asks for an answer. ----
+    let page = await open(width);
+    const now = () => page.locator('#sim-now').innerText();
+    assert.equal(await pressed(page), 'explore', 'a plain address opens in Explore');
+    assert.deepEqual(await page.locator('#sim-modes button b').allInnerTexts(), ['Explore', 'Guided', 'Practice']);
+    assert.match(await now(), /^Explore: Press Jump\. Watch the two force arrows\. Press Open the parachute when you choose\.$/);
+    assert.equal(await page.locator('#modes').isHidden(), true, 'the sets of questions belong to Practice');
+    assert.deepEqual(await buttons(page), ['Jump'], 'one thing to do at the start');
+    await inView(page, '#pic, [data-x="go"]', 'the model and Jump at ' + width);
+    const fall = async seconds => { for (let n = 0; n < seconds / 2; n++) await page.click('[data-x="go"]'); };
+    await fall(2);
+    assert.deepEqual(await buttons(page), ['Fall for 2 more seconds', 'Open the parachute', 'Start again'], 'every button says what it does');
+    await fall(18);
+    let e = await page.evaluate(() => { const t = window.__fall; return { t: t.E.t, v: t.E.path.at(-1).v, drag: t.E.path.at(-1).drag }; });
+    assert.ok(e.t === 20 && Math.abs(e.v - 50) < .3 && Math.abs(e.drag - 800) < 8, 'the first terminal velocity is 50 m/s');
+    assert.match(await page.locator('#pic').getAttribute('aria-label'), /parachute closed after 20 seconds\. Velocity 50 metres per second/);
+    await page.click('[data-x="open"]');   // opens the parachute and carries on
+    assert.equal(await page.locator('[data-x="open"]').count(), 0, 'the parachute opens once');
+    await fall(14);
+    e = await page.evaluate(() => { const t = window.__fall; return { t: t.E.t, open: t.E.open, v: t.E.path.at(-1).v, min: Math.min(...t.E.path.slice(1).map(p => p.v)) }; });
+    assert.ok(e.open === 20 && e.t === 36 && Math.abs(e.v - 6) < .1 && e.min > 0, 'the second terminal velocity is 6 m/s, and the skydiver never moves upwards');
+    assert.match(await page.locator('#pic').getAttribute('aria-label'), /parachute open after 36 seconds\. Velocity 6 metres per second/);
+    await fall(4);
+    assert.match(await page.locator('#xctl').innerText(), /The model stops after 40 seconds\./);
+    assert.deepEqual(await buttons(page), ['Start again']);
+    await page.click('[data-x="again"]');
+    assert.deepEqual(await buttons(page), ['Jump']);
+    assert.equal(await page.locator('#work [data-pick], #work [data-check], #work [data-skip]').count(), 0, 'Explore never asks a question');
+    await fits(page, 'explore ' + width);
+
+    // ---- Guided: predict, then one fall that stops for five questions ----
+    await page.click('button[data-sim-mode="guided"]');
+    assert.match(page.url(), /\?mode=guided$/, 'the mode is kept in the address');
+    assert.match(await now(), /^Guided: Predict first\. Then press Jump\. The fall stops for 5 questions\. You can skip a question\.$/);
+    assert.equal(await page.locator('[data-go]').count(), 0, 'predict before jumping');
+    assert.match(await page.locator('#work .q').innerText(), /^Predict: /);
+    assert.equal(await page.locator('[data-skip]').innerText(), 'Skip the prediction');
+    await inView(page, '#pic', 'picture with the prediction at ' + width);
+    await page.click('[data-pick="0"]');
+    const guided = await page.evaluate(() => window.__fall.GUIDED.map(g => g.go));
+    assert.deepEqual(guided, ['Jump', 'Keep falling', 'Keep falling', 'Open the parachute', 'Keep falling']);
+    for (const [k, go] of guided.entries()) {
+      assert.equal(await page.locator('[data-go]').innerText(), go);
+      await inView(page, '#pic, [data-go]', `guided step ${k + 1} before falling at ${width}`);
+      if (k === 3) assert.match(await page.locator('#work').innerText(), /Your prediction: .*✓/, 'the prediction is settled when the first terminal velocity is on the graph');
+      await page.click('[data-go]');
+      assert.equal(await page.locator('#work .n').innerText(), `Question ${k + 1} of 5`);
+      assert.equal(await page.locator('[data-skip]').innerText(), 'Skip this question');
+      await inView(page, '#work .q, #work .choices', `guided question ${k + 1} at ${width}`);
+      const a = await solve(page, `guided question ${k + 1} at ${width}`);
+      if (k < 4) assert.ok((await page.locator('#wfb').innerText()).includes(a.line), 'a right answer gives the point to remember');
     }
-    for (const mode of ['explain', 'graph', 'exam']) {
+    assert.match(await page.locator('#work h3').innerText(), /^What happened$/);
+    assert.equal(await page.locator('#work .done-list li').count(), 5);
+    assert.deepEqual(await buttons(page), ['Start again', 'Go to Practice']);
+    await fits(page, 'guided ' + width);
+
+    // ---- Practice: four sets of questions, in any order ----
+    await page.click('[data-way="practice"]');
+    assert.equal(await pressed(page), 'practice'); assert.match(page.url(), /\?mode=practice$/);
+    assert.match(await now(), /^Practice: Choose a set of questions\. Answer the questions in order\.$/);
+    const sets = ['forces', 'explain', 'graph', 'exam'];
+    assert.deepEqual(await page.locator('#modes button').evaluateAll(bs => bs.map(b => b.dataset.mode)), sets);
+    for (const [s, mode] of sets.entries()) {
       await page.click(`#modes [data-mode="${mode}"]`);
       const parts = await page.evaluate(m => window.__fall.LISTS[m].map(p => p.steps.length), mode);
       for (const [i, n] of parts.entries()) {
-        for (let k = 0; k < n; k++) await solve(page, `${mode} ${i + 1}.${k + 1} at ${width}`);
+        for (let k = 0; k < n; k++) {
+          assert.equal(await page.locator('#work .n').last().innerText(), `Question ${k + 1} of ${n}`);
+          if (mode === 'forces') assert.equal(await page.evaluate(() => { const t = window.__fall, w = t.at.forces; return t.S.t === t.LISTS.forces[0].steps[w.step].at; }), true, 'the model is stopped at the moment the question is about');
+          await solve(page, `${mode} ${i + 1}.${k + 1} at ${width}`);
+        }
         await fits(page, mode + ' ' + width);
         if (i < parts.length - 1) await page.click('[data-item="1"]');
       }
+      const next = page.locator('#work [data-mode]');
+      if (s < sets.length - 1) assert.match(await next.innerText(), /^Next set: /, 'the way on from a finished set is named');
+      else assert.equal(await next.count(), 0);
     }
     await page.context().close();
   }
-  // With motion allowed the fall takes time: the question waits until the skydiver gets there.
-  const page = await open(390, 700, 'no-preference');
+
+  // Guided: every question can be skipped, and a skipped question is not marked.
+  let page = await open(390, 700, 'reduce', '?mode=guided');
+  assert.equal(await pressed(page), 'guided', 'the address opens the mode it names');
+  await page.click('[data-skip]');
+  for (let k = 0; k < 5; k++) { await page.click('[data-go]'); assert.equal(await page.locator('#wfb').count(), 0); await page.click('[data-skip]'); }
+  assert.match(await page.locator('#work h3').innerText(), /^What happened$/);
+  assert.doesNotMatch(await page.locator('#work').innerText(), /Your prediction|Not yet|Correct/);
+  await page.click('[data-again]');
+  assert.match(await page.locator('#work .q').innerText(), /^Predict: /, 'Start again goes back to the prediction');
+  // Keyboard: the modes are buttons in one group, and the chosen one is pressed.
+  await page.focus('button[data-sim-mode="practice"]'); await page.keyboard.press('Enter');
+  assert.equal(await pressed(page), 'practice');
+  assert.equal(await page.locator('#sim-modes').getByRole('group', { name: 'How to use this simulation' }).count(), 1);
+  await page.context().close();
+  page = await open(390, 700, 'reduce', '?mode=practice');
+  assert.equal(await pressed(page), 'practice'); assert.equal(await page.locator('#modes').isVisible(), true);
+  await page.click('button[data-sim-mode="explore"]');
+  assert.doesNotMatch(page.url(), /mode=/, 'Explore is the plain address');
+  await page.context().close();
+
+  // With motion allowed the guided fall takes time: the question waits until the skydiver gets there.
+  page = await open(390, 700, 'no-preference', '?mode=guided');
   await page.click('[data-pick="0"]');
-  await solve(page, 'first question');
   await page.click('[data-go]');
   await inView(page, '#pic, [data-go]', 'while falling');
   await page.evaluate(() => { for (let i = 0; i < 10; i++) window.__fall.step(.05); });
   assert.equal(await page.locator('[data-pick]').count(), 0); assert.equal(await page.locator('[data-go]').isDisabled(), true);
+  assert.equal(await page.locator('[data-go]').innerText(), 'Falling…');
   // Leaving in the middle of a fall and coming back starts that part of the fall again.
-  await page.click('#modes [data-mode="exam"]'); await page.click('#modes [data-mode="fall"]');
+  await page.click('button[data-sim-mode="practice"]'); await page.click('button[data-sim-mode="guided"]');
   assert.equal(await page.locator('[data-go]').isDisabled(), false);
   await page.click('[data-go]'); await page.evaluate(() => { for (let i = 0; i < 40; i++) window.__fall.step(.05); });
   assert.ok(await page.locator('[data-pick]').count() > 1);
+  // Explore with motion: the fall can be paused, and the parachute opened, at any moment.
+  await page.click('button[data-sim-mode="explore"]'); await page.click('[data-x="go"]');
+  assert.deepEqual(await buttons(page), ['Open the parachute', 'Pause']);
+  await page.evaluate(() => { for (let i = 0; i < 50; i++) window.__fall.step(.05); });
+  await page.click('[data-x="pause"]');
+  assert.deepEqual(await buttons(page), ['Carry on', 'Open the parachute', 'Start again']);
+  assert.ok(Math.abs(await page.evaluate(() => window.__fall.E.t) - 5) < 1e-6, 'the fall plays at twice real speed and stops where it was paused');
+  await page.click('[data-x="go"]'); await page.evaluate(() => { for (let i = 0; i < 30; i++) window.__fall.step(.05); });
+  await page.click('[data-x="open"]');
+  assert.deepEqual(await buttons(page), ['Pause'], 'the parachute opens while the fall carries on');
+  assert.ok(Math.abs(await page.evaluate(() => window.__fall.E.open) - 8) < 1e-6, 'the parachute opens at the moment the button is pressed');
+  await page.evaluate(() => { for (let i = 0; i < 200; i++) window.__fall.step(.05); });
+  assert.ok(await page.evaluate(() => { const t = window.__fall; return Math.abs(t.E.path.at(-1).v - 6) < .2 && t.S.running; }), 'a parachute opened early still ends at 6 m/s');
   await page.context().close();
-  // The ways in: the list of simulations and the falling objects lessons.
+
+  // The ways in: the list of simulations opens Explore, and the falling objects lessons open Guided.
   const list = await browser.newPage(); await list.goto(site.base + '/teaching/simulations/'); assert.equal(await list.locator(`a.sim-card[href="${PAGE}"]`).count(), 1);
   for (const topic of ['p5-terminal', 'p5-terminalgraphs']) {
     await list.goto(site.base + `/science-catch-up/lesson/?generic=1&topic=${topic}&title=Falling%20objects&code=P5&year=10&from=gcse`);
-    await list.locator(`.hub-more a[href="${PAGE}"]`).first().waitFor();
+    await list.locator(`.hub-more a[href="${PAGE}?mode=guided"]`).first().waitFor();
   }
   assert.deepEqual(errors, []);
-  console.log('Falling and parachutes: model, both falls, explanation, graph and exam checks checked at 320 to 1280 px');
+  console.log('Falling and parachutes: model, Explore, the guided fall (answered and skipped), four practice sets, the address of each mode and the ways in checked at 320 to 1280 px');
 } finally { await browser.close(); site.server.close(); }
