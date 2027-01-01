@@ -3912,6 +3912,18 @@
       "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
       "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
       "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "c279419f6bb0f6b72dad21b91aef52513ed072efcc55bffeed59381778d297bf",
+      "ocr": "507719e272b85a2819c4b5b668995886c71f9f2792c2f75dd89f39784370e01f",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "3463be4bb113aba28f8cd8ba6181246fb4946e919efd0cd416b6fb7ee0b1b473",
+      "ocr": "4174bc8aef632324245e64342608b3711efc99a9e0489455bdffc6982969b1ce",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
     }
   ]
 }
