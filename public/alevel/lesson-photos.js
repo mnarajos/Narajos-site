@@ -72,9 +72,9 @@
    alt: "A pale stone plaque on a brick wall. It says that E. D. Adrian first recorded impulses from single nerve fibres in this building, and that A. L. Hodgkin and A. F. Huxley determined the mechanism and principles of their conduction. Below the words is a line that rises to one sharp peak and falls again.",
    caption: "Adrian recorded impulses from single nerve fibres. Hodgkin and Huxley then worked out how they are conducted. The line at the bottom is a simple sketch of an action potential."
   },
-   "dupilumab-pen": {
-   dir: "own-photos", file: "dupilumab-injection-pen", width: 1280, height: 356, own: true,
-   alt: "A hand holds a white injection pen with a green cap marked with an arrow. The pen is labelled Dupixent 300 mg injection, dupilumab, and has a small viewing window.",
+   "dupilumab-syringe": {
+   dir: "own-photos", file: "dupilumab-prefilled-syringe", width: 1280, height: 356, own: true,
+   alt: "A hand holds a pre-filled syringe inside a white plastic case with a green cap marked with an arrow. It is labelled Dupixent 300 mg injection, dupilumab, and has a small viewing window.",
    caption: "Dupilumab is a monoclonal antibody used to treat some conditions, such as severe asthma. Its binding sites are complementary to part of a receptor for two cell-signalling proteins, interleukin-4 and interleukin-13. When it binds, these proteins cannot signal through the receptor, so there is less inflammation. It is a protein, so it is injected rather than swallowed and is kept in a fridge. It is made in hamster cells by recombinant DNA technology, not by hybridoma cells."
   },
    "lateral-flow": {
@@ -261,7 +261,7 @@
   "a3/leafgas/1": ["cactus"],
   "a5/limiting/1": ["seedlings-lamp"],
   "a4/aseptic/0": ["streak-plate"],
-  "a2/hiv/2": ["lateral-flow", "dupilumab-pen"],
+  "a2/hiv/2": ["lateral-flow", "dupilumab-syringe"],
   "a6/kidney/0": ["kidney-cut"],
   "a6/actionpot/0": ["plaque-nerve-impulses"],
   "a2/mitindex/1": ["root-tip-mitosis"],
