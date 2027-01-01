@@ -272,8 +272,8 @@
      ["Minerals are needed in larger amounts than all nutrients", "Minerals are needed in small amounts too."],
      ["Vitamins are only found in meat", "Vitamins are found in many foods, including fruit and vegetables."]],
     "Vitamins are organic compounds; minerals such as iron and calcium are inorganic elements.", "Which is a single element?");
-  X("a1-energy", "3.1.1", "apply", "produce", "f174/a1#macro", "C:M R:M A:L S:M", {
-    type: "number", stem: "A snack contains 12 g of carbohydrate and 4 g of fat. Using 17 kJ/g for carbohydrate and 37 kJ/g for fat, calculate the energy in kJ.",
+  X("a1-energy", "3.1.1", "apply", "produce", "f174/1.1#amounts", "C:M R:M A:L S:M", {
+    catchup: "1.1", type: "number", stem: "A snack contains 12 g of carbohydrate and 4 g of fat. Using 17 kJ/g for carbohydrate and 37 kJ/g for fat, calculate the energy in kJ.",
     correct: 352, tolerance: 0, answerUnit: "kJ", model: "352 kJ",
     explain: "12 × 17 = 204 kJ and 4 × 37 = 148 kJ, giving 352 kJ.",
     misconception: "Using one energy value for both nutrients gives the wrong total.",
@@ -756,6 +756,13 @@
     markNotes: [{"accept": ["the body synthesises sufficient quantities of one"], "notEnough": ["one is unnecessary"]}, {"accept": ["the other must be obtained from food"], "notEnough": ["one comes from plants"]}],
     model: "Both can be needed for protein synthesis. Essential describes the need for a dietary supply.", explain: "Cells can make enough of a non-essential amino acid. An essential amino acid must be supplied in the diet because the body cannot make enough.",
     misconception: "Non-essential does not mean that proteins can always be made without that amino acid.", hintCue: "Consider where each amino acid comes from." });
+  X("equal-mass-energy", "3.1.1", "apply", "produce", "f174/1.1#amounts", "C:M R:L A:L S:M", {
+    catchup: "1.1", type: "written", stem: "Three portions each contain 5 g of a different nutrient: fat, protein or carbohydrate. Compare the energy supplied by the portions and explain your comparison.",
+    markPoints: ["The fat supplies the most energy. The protein and carbohydrate supply about the same amount.", "The masses are equal, but fat supplies about 37 kJ per gram compared with about 17 kJ per gram for both protein and carbohydrate."],
+    markNotes: [{accept:["about 185 kJ from fat and about 85 kJ from each of the others"],notEnough:["fat has more calories"]},{accept:["each gram of fat supplies just over twice the energy of a gram of either of the others"],notEnough:["they all weigh 5 g"]}],
+    model: "Fat supplies about 185 kJ. Protein and carbohydrate each supply about 85 kJ. All three masses are equal, so the difference comes from the energy per gram: about 37 kJ for fat and 17 kJ for the other two.",
+    explain: "A comparison using relative amounts is enough. Numerical working is another way to show the same relationship.",
+    misconception: "Protein can supply energy as well as providing amino acids for growth and repair.", hintCue: "Which two nutrients have similar energy values per gram?" });
   X("meal-energy-protein", "1.1", "apply", "produce", "f174/1.1#amounts", "C:M R:L A:M S:M", {
     catchup: "1.1", type: "written",
     stem: "A meal is changed by removing some beans and adding enough oil to keep its energy content the same. Explain how the change affects the supply of building materials for growth.",

@@ -36,7 +36,7 @@
       "Cells can store triglycerides and use their fatty acids as fuel. Phospholipids have a different structure and form the bilayer of cell membranes."
     ]},
     {type: "input", key: "amounts", heading: "Why do the amounts of different nutrients matter?", paragraphs: [
-      "A gram of fat supplies about 37 kJ. A gram of carbohydrate supplies about 17 kJ. A smaller mass of fat can therefore supply the same energy as a larger mass of carbohydrate.",
+      "A gram of fat supplies about 37 kJ. Carbohydrate and protein each supply about 17 kJ per gram. A smaller mass of fat can therefore supply the same energy as a larger mass of carbohydrate.",
       "Energy is only one requirement. During growth, cells also need amino acids to build new proteins. Adding oil can increase a meal’s energy content, but it does not supply those amino acids."
     ]},
     {type:"ask",id:"draw",heading:"Try it yourself",q:window.KeystoneHumanTeaching.written(
