@@ -1131,16 +1131,16 @@
   X("marker-lipids", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#markers", "C:M R:M A:M S:M", {
     type: "written",
     stem: "After a change in diet, a second blood test gives a lower triglyceride result. Assess the claim that blood cholesterol must also have fallen.",
-    markPoints: ["Triglycerides and cholesterol are different lipids.", "Compare cholesterol measurements from before and after the change."],
-    markNotes: [{"accept": ["The test reported only triglycerides."], "notEnough": ["Both are fats."]}, {"accept": ["Two comparable cholesterol results are needed to establish its direction of change."], "notEnough": ["Assume both change by the same amount."]}],
+    markPoints: ["Triglycerides and cholesterol are different lipids.", "The direction of change in cholesterol is unknown because only the triglyceride results are given."],
+    markNotes: [{"accept": ["The test reported only triglycerides."], "notEnough": ["Both are fats."]}, {"accept": ["Cholesterol could have stayed the same or risen while triglycerides fell.", "Compare cholesterol results from both occasions to find out."], "notEnough": ["Assume both change by the same amount."]}],
     model: "The result shows a change in triglycerides. It cannot establish the trend in cholesterol without cholesterol measurements from both occasions.",
-    explain: "Name the analyte that the test actually measured.",
+    explain: "Use the name of the lipid measured to judge what the result can show.",
     misconception: "A lipid measurement does not stand for every lipid.",
     hintCue: "Which measurement is missing?"
   });
   X("marker-meal", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#markers", "C:M R:M A:M S:M", {
     type: "written",
-    stem: "A first triglyceride sample was collected fasting. The second was collected just after a meal and gave a higher result. Assess whether this shows a lasting rise.",
+    stem: "A first triglyceride sample was collected fasting. The second was collected two hours after a meal and gave a higher result. Assess whether this shows a lasting rise.",
     markPoints: ["A recent meal may affect triglycerides.", "Compare repeat measurements under similar conditions before concluding the rise persists."],
     markNotes: [{"accept": ["The samples were collected under different conditions."], "notEnough": ["Eating makes every blood test invalid."]}, {"accept": ["Use the same preparation requested by the laboratory for the comparison."], "notEnough": ["Two readings always prove a trend."]}],
     model: "The higher value may reflect the different sampling conditions. Comparable repeat measurements would provide stronger evidence of a lasting rise.",
@@ -1191,10 +1191,10 @@
   X("marker-tissue", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#samples", "C:M R:M A:M S:M", {
     type: "written",
     stem: "A team needs to see whether the villi in a person’s small intestine are shortened. Justify using a tissue sample for this question and describe one disadvantage.",
-    markPoints: ["A biopsy preserves tissue structure for examination.", "Obtaining tissue is invasive and carries some risk."],
-    markNotes: [{"accept": ["The villi themselves can be examined under a microscope."], "notEnough": ["It measures blood vitamin levels."]}, {"accept": ["It is more invasive than collecting a blood or saliva sample."], "notEnough": ["It always damages the whole intestine."]}],
+    markPoints: ["A biopsy preserves tissue structure for examination.", "One disadvantage is the risk or discomfort of obtaining tissue. Another is that the sample represents only a small part of the lining."],
+    markNotes: [{"accept": ["The villi themselves can be examined under a microscope."], "notEnough": ["It measures blood vitamin levels."]}, {"accept": ["The procedure can cause discomfort or bleeding.", "A small biopsy may miss a change elsewhere in the lining."], "notEnough": ["It always damages the whole intestine."]}],
     model: "A sample of intestinal lining lets the team examine the villi directly. Taking the biopsy is invasive, so the benefit of seeing the tissue must justify the procedure.",
-    explain: "The question concerns tissue structure rather than a circulating concentration.",
+    explain: "Give one disadvantage. A well-explained sampling limitation is as valid as a risk to the patient.",
     misconception: "A low nutrient level alone does not show villus shape.",
     hintCue: "What feature must the sample preserve?"
   });
