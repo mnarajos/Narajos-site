@@ -4,8 +4,8 @@
   "scope": "Exact reviewed upstream changes; copied source snapshots remain pinned and unchanged.",
   "files": {
     "public/gcse/index.html": {
-      "sha256": "ca645be09661ac958c2328cd3bffb470de8d2bac57c3131c8364a6f8c9f4d21c",
-      "reason": "Changes add chemistry questions and homepage sharing; the copied B1 specialised-cell and differentiation concepts are unchanged. Main to 31 December: further question, photo and feedback changes; the specialised-cell and differentiation concepts are byte-identical to the last review. Checked again at 63a1a80e: both concepts are byte-identical. Checked again at 8589f1e2: one line changes how graph axis names show on phones; the copied concepts are byte-identical. Checked on 1 January 2027: only button words changed (Try again; Delete saved work); the copied specialised-cell and differentiation concepts are unchanged."
+      "sha256": "84d0b2e8ed87d880603c7e895b70fc4892df52539120ca6db2b80f305b90dcae",
+      "reason": "Changes add chemistry questions and homepage sharing; the copied B1 specialised-cell and differentiation concepts are unchanged. Main to 31 December: further question, photo and feedback changes; the specialised-cell and differentiation concepts are byte-identical to the last review. Checked again at 63a1a80e: both concepts are byte-identical. Checked again at 8589f1e2: one line changes how graph axis names show on phones; the copied concepts are byte-identical. Checked on 1 January 2027: only button words changed (Try again; Delete saved work); the copied specialised-cell and differentiation concepts are unchanged. Checked again after merging the periodic table game (1 January 2027): the copied concepts are byte-identical to main."
     },
     "public/gcse/photo-questions.js": {
       "sha256": "31278bf687c0337f99f56340693b01598cdfb61640a4e41d672647a25e941952",
