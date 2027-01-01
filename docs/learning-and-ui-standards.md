@@ -144,7 +144,7 @@ Consistent across courses: route meanings, honest control and progress semantics
 
 ### The three modes of a simulation (owner decision, 31 December 2026)
 
-**Who decided what.** The owner decided that a simulation has three modes, that it opens in Explore from the list of simulations and in Guided from a lesson, and that every button must say what it does and the student must always know what to do. The detailed rules for Guided below were written by Claude on the owner's instruction to use its own judgement, and stay open to correction after the owner's sample review.
+**Who decided what.** The owner decided that a simulation has three modes, that it opens in Explore from the list of simulations and in Guided from a lesson, and that every button must say what it does and the student must always know what to do. On 1 January 2027 the owner also chose, for Falling and parachutes, "one prediction, the whole run without a stop, then the questions with replay"; rule 1 below is that choice. The other rules for Guided were written by Claude on the owner's instruction to use its own judgement. All of them stay open to correction after the owner's sample review.
 
 **Scope.** The simulations under `/teaching/simulations/` that have questions. The practical simulations and models under `/alevel/`, in Human Biology and in Key Stage 3 keep their present layouts until they are converted; do not treat this as a rollout instruction for them.
 
@@ -160,13 +160,14 @@ Consistent across courses: route meanings, honest control and progress semantics
 
 **Rules for Guided.**
 
-1. Use the page's existing questions. New guided questions are written or approved by a teacher.
-2. A guided check can be answered from the model on screen. Its wording and its hint may point at the model ("Press Add lactose, then watch…"); a Practice question must stand alone with its own figure.
-3. Keep them few: normally one or two for each view or stage of the model. Where a page's Core set was written as a walk through the model (gene technologies; gene expression and mutation), that set is its Guided mode.
-4. Put observation and recall before explanation.
-5. Every guided check and every prediction can be skipped, and a skipped check is not marked.
-6. A guided check is not repeated in Practice: it moves, and the Practice sets keep the rest.
-7. After the last guided check the filled button names where it goes: "Next: " and the next view of the model, or "Go to Practice".
+1. **No question stops a run.** Where the model plays a process from start to end (a fall, a journey, a run of the trolley), Guided asks for one prediction, plays the whole run without a stop, and only then asks its questions. Each question sets the picture to the moment it is about, and "Watch again" replays the run and comes back to the same question. Status: the owner's choice for Falling and parachutes (1 January 2027), also held for review as a pilot in pull request 1998. The other converted simulations already asked nothing during a run. Do not treat this as an instruction to convert other pages.
+2. Use the page's existing questions. New guided questions are written or approved by a teacher.
+3. A guided check can be answered from the model on screen. Its wording and its hint may point at the model ("Press Add lactose, then watch…"); a Practice question must stand alone with its own figure.
+4. Where the student works the model by hand (a view of the eye, the lac operon), keep the checks few: normally one or two for each view. Where a page's Core set was written as a walk through the model (gene technologies; gene expression and mutation), that set is its Guided mode.
+5. Put observation and recall before explanation.
+6. Every guided check and every prediction can be skipped, and a skipped check is not marked.
+7. A guided check is not repeated in Practice: it moves, and the Practice sets keep the rest.
+8. After the last guided check the filled button names where it goes: "Next: " and the next view of the model, or "Go to Practice".
 
 **Pages with two modes.** If a page's questions are written for their own still figures and not for the moving model, it has Explore and Practice only, until guided checks are written for it (cardiac cycle and enzyme inhibition on 31 December 2026). A page with no questions has no switch.
 

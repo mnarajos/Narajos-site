@@ -1,7 +1,8 @@
 /* Explore, Guided and Practice: the three ways to use a simulation (owner decision, 31 December 2026; the rule is in
    docs/learning-and-ui-standards.md, "The three modes of a simulation").
    - Explore: the model only. Nothing asks for an answer, and no control waits for one.
-   - Guided: a few short checks while the student uses the model. Every check can be skipped.
+   - Guided: short checks with the model. No question stops a run: where the model plays a process, the questions come after it.
+     Every check can be skipped.
    - Practice: the question sets.
    A page opens in Explore. A link from a lesson adds ?mode=guided, so the page opens in Guided; ?mode=practice opens the question
    sets. Choosing a mode puts it in the address, so a teacher can copy the link for the mode on screen. The choice is not saved.
