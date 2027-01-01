@@ -30,6 +30,9 @@ copy[2].concept.key=original[2].concept.key;copy[2].concept.gate=original[2].con
 for(const i of [4,10,11,12])delete copy[2].revise[i].setOk;
 for(const i of [0,6,11])copy[2].revise[i].why=original[2].revise[i].why;
 for(const i of [11,12])copy[2].revise[i].q=original[2].revise[i].q;
+assert.equal(copy[2].revise[13].decoys[0],'Pump water vapour out of the leaf using ATP');assert.equal(copy[2].revise[13].why,'Stomata are pores for gas exchange; water vapour also diffuses out when they are open.');copy[2].revise[13].decoys[0]=original[2].revise[13].decoys[0];copy[2].revise[13].why=original[2].revise[13].why;
+for(const [i,value] of [[1,'To pump water vapour out using ATP'],[3,'To stop sunlight reaching the leaf']]){assert.equal(copy[2].revise[14].opts[i],value);copy[2].revise[14].opts[i]=original[2].revise[14].opts[i];}
+for(const [i,value] of [[1,'Water vapour leaves by diffusion; it is not pumped out using ATP.'],[2,'Plants respire during the day and at night.'],[3,'Open stomata are pores; they do not stop sunlight reaching the leaf.']]){assert.equal(copy[2].revise[14].fb[i],value);copy[2].revise[14].fb[i]=original[2].revise[14].fb[i];}assert.equal(copy[2].revise[14].why,'Open stomata allow carbon dioxide to diffuse in for photosynthesis; water vapour also diffuses out.');copy[2].revise[14].why=original[2].revise[14].why;
 copy[2].challenge.tasks['le-compare'].correct=original[2].challenge.tasks['le-compare'].correct;
 copy[2].revise[10].cards=original[2].revise[10].cards;copy[2].revise[15].marks=original[2].revise[15].marks;
 copy[2].challenge.tasks['le-marram'].criteria=original[2].challenge.tasks['le-marram'].criteria;copy[2].takeHome=original[2].takeHome;

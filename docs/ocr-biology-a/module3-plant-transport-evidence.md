@@ -31,3 +31,5 @@ OCR H420/03 June 2025 Q1(c) [examiner report](https://www.ocr.org.uk/Images/7521
 OCR H420/03 June 2025 Q1(a) [examiner report](https://www.ocr.org.uk/Images/752104-examiners-report-unified-biology.pdf) distinguishes phloem tissue from a sieve-tube element or companion cell. The OCR Learn and Revise draft makes that distinction explicit.
 
 OCR H420 3.1.3(a) also requires the need for transport in multicellular plants, including size, metabolic activity and surface area to volume ratio. The xylem Learn and Revise draft now makes that need explicit.
+
+The copied stomatal-opening question and matching decoy now distinguish diffusion from active pumping and avoid implying that water loss has no useful effects. OCR H420/03 June 2024 Q3(d) credits the water-vapour diffusion gradient; the original AQA questions remain in the pinned source.

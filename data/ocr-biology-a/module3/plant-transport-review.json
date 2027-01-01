@@ -1828,9 +1828,9 @@
             ]
           ],
           "decoys": [
-            "Open the stoma so that water can be lost"
+            "Pump water vapour out of the leaf using ATP"
           ],
-          "why": "Stomata open for gas exchange (carbon dioxide in for photosynthesis). Water loss is an unavoidable side effect, not the purpose."
+          "why": "Stomata are pores for gas exchange; water vapour also diffuses out when they are open."
         },
         {
           "t": "mcq",
@@ -1838,18 +1838,18 @@
           "q": "Why do most plants open their stomata during the day?",
           "opts": [
             "To let carbon dioxide in for photosynthesis",
-            "To let water vapour out by transpiration",
+            "To pump water vapour out using ATP",
             "To let oxygen in, as plants only respire in the day",
-            "To let heat out, as leaves are warmed by the Sun"
+            "To stop sunlight reaching the leaf"
           ],
           "a": 0,
           "fb": [
             null,
-            "Water loss is an unavoidable result of open stomata, not their purpose.",
-            "Plants respire all the time, and need little oxygen compared with the carbon dioxide used in the light.",
-            "Evaporation does cool a leaf, but that is not why stomata open."
+            "Water vapour leaves by diffusion; it is not pumped out using ATP.",
+            "Plants respire during the day and at night.",
+            "Open stomata are pores; they do not stop sunlight reaching the leaf."
           ],
-          "why": "Stomata open for gas exchange. Transpiration is the price the plant pays – which is why xerophytes have adaptations to reduce transpiration."
+          "why": "Open stomata allow carbon dioxide to diffuse in for photosynthesis; water vapour also diffuses out."
         },
         {
           "t": "short",
