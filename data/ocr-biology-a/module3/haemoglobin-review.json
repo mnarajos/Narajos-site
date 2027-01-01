@@ -1,0 +1,1630 @@
+{
+  "status": "partial-review-not-for-learner-display",
+  "source": "animal-transport-source.json",
+  "ocrTarget": "OCR Biology A H420 3.1.2(i,j)",
+  "reviewNotes": [
+    "The two complete AQA lessons and the separately attached extra practice are retained; original snapshots remain unchanged.",
+    "Bohr question 17 no longer attributes the pH decrease directly to lactate; it states that pH falls and asks for the effect.",
+    "Bohr question 18 and exam-trap provenance no longer display past-paper references.",
+    "Bohr questions 19 and 23 assume that a lower-affinity curve remains almost saturated at lung oxygen partial pressure. This must be made conditional on a supplied curve or data; a lower affinity alone does not determine how large the change is.",
+    "The transport of carbon dioxide, including carbonic anhydrase and the chloride shift, requires separately evidenced teaching and questions.",
+    "Graphs, challenge activities, figures, independent practice, word help and flashcards are retained but not yet fully reviewed or adapted for OCR."
+  ],
+  "lessons": [
+    {
+      "id": "haemo",
+      "concept": {
+        "id": "haemo",
+        "title": "Haemoglobin and the dissociation curve",
+        "spec": "3.3.4.1",
+        "needs": [],
+        "key": [
+          "Haemoglobins are a group of chemically similar proteins with a <b>quaternary structure</b>: four polypeptide chains, each with a <b>haem group</b> containing iron (Fe²⁺) that binds oxygen.",
+          "Haemoglobin <b>loads</b> (associates with) oxygen where the partial pressure of oxygen is high, such as the lungs, and <b>unloads</b> (dissociates) it where the partial pressure is low, such as respiring tissues.",
+          "<b>Affinity</b> is how readily haemoglobin binds oxygen.",
+          "The oxyhaemoglobin dissociation curve is S-shaped. Binding of the first oxygen changes the shape of the haemoglobin, making it easier for further oxygen molecules to bind: <b>cooperative binding</b>.",
+          "<b>Carbon monoxide</b> binds to haem groups and forms <b>carboxyhaemoglobin</b>. Fewer haem groups are left for oxygen, so the maximum saturation falls. The remaining haem groups hold oxygen more tightly, so less oxygen is unloaded where the partial pressure of oxygen is low."
+        ],
+        "gate": "Reading the dissociation curve is a core data skill: every shift left or right is explained by affinity.",
+        "st": 2,
+        "qs": []
+      },
+      "revise": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "prerequisiteOnly": true,
+          "q": "From GCSE: which cells carry oxygen in the blood?",
+          "opts": [
+            "Red blood cells",
+            "White blood cells",
+            "Platelets",
+            "Nerve cells"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "White blood cells help defend against pathogens; carrying oxygen is not their main role.",
+            "Platelets help blood to clot; carrying oxygen is not their main role.",
+            "Nerve cells transmit electrical impulses; they are not blood cells that carry oxygen."
+          ],
+          "why": "Red blood cells contain haemoglobin, which binds oxygen."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "In simple words, where does haemoglobin pick up oxygen?",
+          "opts": [
+            "In the lungs",
+            "In the muscles, where there is a lot of oxygen",
+            "In the heart, where blood is pumped",
+            "In the kidneys, where blood is filtered"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Respiring muscles use oxygen, so the partial pressure of oxygen there is low.",
+            "The heart pumps blood but does not load it with oxygen.",
+            "The kidneys filter blood; they do not load oxygen."
+          ],
+          "why": "High partial pressure of oxygen in the lungs → haemoglobin loads oxygen."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Now in exam wording. What is meant by the affinity of haemoglobin for oxygen?",
+          "opts": [
+            "How readily haemoglobin associates with oxygen",
+            "The total mass of oxygen carried by the blood",
+            "The speed at which blood flows to the tissues",
+            "The partial pressure of oxygen in the lungs"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "This depends on the amount of haemoglobin, not its affinity.",
+            "Flow rate is not a property of haemoglobin.",
+            "This is a property of the air, not the haemoglobin."
+          ],
+          "why": "High affinity: binds oxygen readily, releases it less readily. Low affinity: releases oxygen readily."
+        },
+        {
+          "t": "sort",
+          "tier": "F",
+          "q": "Sort each condition: does haemoglobin load or unload oxygen?",
+          "cats": [
+            "Loads oxygen",
+            "Unloads oxygen"
+          ],
+          "items": [
+            [
+              "In the lungs",
+              0
+            ],
+            [
+              "High partial pressure of oxygen",
+              0
+            ],
+            [
+              "Low carbon dioxide concentration",
+              0
+            ],
+            [
+              "In a respiring muscle",
+              1
+            ],
+            [
+              "Low partial pressure of oxygen",
+              1
+            ],
+            [
+              "High carbon dioxide concentration",
+              1
+            ]
+          ],
+          "why": "Loading: high pO₂, low CO₂. Unloading: low pO₂, high CO₂."
+        },
+        {
+          "t": "cloze",
+          "tier": "F",
+          "q": "Complete the sentences about haemoglobin.",
+          "text": "Haemoglobin is a protein with a/an {quaternary} structure. It has four {polypeptide} chains, each with a/an {haem} group. Each of these contains a/an {iron} ion that binds one oxygen molecule.",
+          "extra": [
+            "tertiary",
+            "glycogen"
+          ],
+          "why": "Four polypeptides, four haem groups, four oxygen molecules."
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "Look at the graph. What is the percentage saturation of haemoglobin at 4 kPa on the low CO₂ curve?",
+          "wordHelp": {
+            "incidental": [
+              "haemoglobin"
+            ]
+          },
+          "a": 55,
+          "unit": "%",
+          "why": "Read up from 4 kPa to the low CO₂ line, then across: 55%.",
+          "fig": "dissocCurve",
+          "tol": 2,
+          "alt": "fx8"
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "Look at the graph. What is the percentage saturation of haemoglobin at 6 kPa on the low CO₂ curve?",
+          "wordHelp": {
+            "incidental": [
+              "haemoglobin"
+            ]
+          },
+          "a": 80,
+          "unit": "%",
+          "why": "Read up from 6 kPa to the low CO₂ line, then across: 80%.",
+          "fig": "dissocCurve",
+          "tol": 2,
+          "alt": "fx8"
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "Use the low CO₂ curve. Blood leaves the lungs at 12 kPa and reaches a muscle where the partial pressure is 4 kPa. By how many percentage points does the saturation fall?",
+          "a": 42,
+          "unit": "percentage points",
+          "why": "12 kPa → 97%. 4 kPa → 55%. 97 − 55 = 42.",
+          "fig": "dissocCurve",
+          "tol": 2,
+          "alt": "fx9"
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "Use the high CO₂ curve. Blood leaves the lungs at 12 kPa and reaches a muscle where the partial pressure is 4 kPa. By how many percentage points does the saturation fall?",
+          "a": 59,
+          "unit": "percentage points",
+          "why": "12 kPa → 94%. 4 kPa → 35%. 94 − 35 = 59.",
+          "fig": "dissocCurve",
+          "tol": 2,
+          "alt": "fx9"
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "At a very low partial pressure of oxygen, how easily does the first oxygen molecule bind to haemoglobin?",
+          "opts": [
+            "With difficulty",
+            "Very easily",
+            "It cannot bind at all"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Before the first oxygen binds, haemoglobin has a lower affinity for oxygen",
+            "Haemoglobin has its highest affinity when there is little oxygen in the blood around it",
+            "No haem groups are present at low partial pressure",
+            "Iron only binds oxygen above 10 kPa"
+          ],
+          "a2": 0,
+          "why": "This is why the curve is shallow at first. After the first oxygen binds, the shape changes and the next ones bind more easily: cooperative binding.",
+          "fixed": true
+        },
+        {
+          "t": "order",
+          "tier": "F",
+          "q": "Put these in order as blood travels from the lungs to a muscle.",
+          "items": [
+            "Haemoglobin associates with oxygen in the lungs",
+            "Oxyhaemoglobin is carried in the blood",
+            "The partial pressure of oxygen is low in the respiring muscle",
+            "Oxyhaemoglobin dissociates",
+            "Oxygen diffuses into the muscle cells"
+          ],
+          "why": "Load in the lungs, carry, unload where pO₂ is low."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "F",
+          "q": "A student wrote this about haemoglobin.",
+          "text": "In respiring tissues the partial pressure of oxygen is low, so haemoglobin loads oxygen.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "loads"
+            ]
+          ],
+          "why": "At low partial pressure haemoglobin unloads (dissociates from) oxygen."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "A question asks: “Explain the advantage of the steep part of the oxyhaemoglobin dissociation curve.” (2 marks) Which answer would score more marks?",
+          "cards": [
+            "Haemoglobin is very saturated with oxygen at high partial pressures of oxygen, so it can load and carry a lot of oxygen to the respiring muscles.",
+            "In the steep part, a small fall in partial pressure of oxygen causes a large fall in saturation, so a lot of oxygen is unloaded to respiring tissues."
+          ],
+          "opts": [
+            "Answer A",
+            "Answer B",
+            "They would score the same"
+          ],
+          "fixed": true,
+          "a": 1,
+          "q2": "What is the best reason?",
+          "opts2": [
+            "A describes the flat top of the curve, not the steep part",
+            "A does not mention oxygen",
+            "B mentions respiring tissues, which is the only mark",
+            "A is shorter, so it has fewer points"
+          ],
+          "a2": 0,
+          "why": "A describes the flat top of the curve, not the steep part.",
+          "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Explain how the structure of haemoglobin is related to its function.",
+          "marks": [
+            "Quaternary structure of four polypeptide chains",
+            "Each chain has a haem group containing iron",
+            "So each molecule carries four oxygen molecules",
+            "Binding of the first oxygen changes the shape (cooperative binding)",
+            "Making it easier for more oxygen to bind or loads at high pO₂",
+            "Shape changes allow it to unload oxygen at low pO₂"
+          ]
+        },
+        {
+          "t": "pairs",
+          "tier": "H",
+          "q": "Match each term to its meaning.",
+          "pairs": [
+            [
+              "Affinity",
+              "How readily haemoglobin binds oxygen"
+            ],
+            [
+              "Loading",
+              "Oxygen associating with haemoglobin"
+            ],
+            [
+              "Unloading",
+              "Oxygen dissociating from haemoglobin"
+            ],
+            [
+              "Cooperative binding",
+              "Binding of the first oxygen makes it easier for the next to bind"
+            ],
+            [
+              "Bohr effect",
+              "Higher carbon dioxide concentration lowers haemoglobin’s affinity"
+            ]
+          ],
+          "decoys": [
+            "Higher carbon dioxide concentration raises haemoglobin’s affinity"
+          ],
+          "why": "In respiring tissues, more carbon dioxide lowers affinity, so the curve shifts right and more oxygen is unloaded."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "Carbon monoxide binds to haemoglobin at the same site as oxygen, and binds much more strongly. A person breathes in a little carbon monoxide. What happens to the oxygen delivered to their tissues?",
+          "opts": [
+            "It decreases",
+            "It increases",
+            "It stays the same"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Fewer haem groups are free to bind oxygen in the lungs",
+            "The affinity of haemoglobin for oxygen is lower in the tissues",
+            "Carbon monoxide shifts the curve right, so more oxygen unloads",
+            "The partial pressure of oxygen in the lungs is much lower"
+          ],
+          "a2": 0,
+          "why": "Use the information given, not a memorised line about affinity: carbon monoxide occupies the binding sites, so less oxygen is loaded and carried."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Which graph shows the oxyhaemoglobin dissociation curve?",
+          "ax": [
+            "Partial pressure of oxygen",
+            "Saturation with oxygen"
+          ],
+          "opts": [
+            "S-shaped (sigmoid) curve",
+            "Rises steeply from the start, then levels off",
+            "Rises steadily in a straight line",
+            "Rises more and more steeply"
+          ],
+          "graphs": [
+            "sig",
+            "plat",
+            "lin",
+            "expo"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "The first oxygen binds with difficulty, so the curve starts shallow before it becomes steep.",
+            "Saturation cannot keep rising in a straight line; it levels off as haemoglobin nears 100%.",
+            "Saturation levels off near 100%, so the curve cannot keep getting steeper."
+          ],
+          "why": "Binding the first oxygen is difficult; it changes the shape of haemoglobin so the next ones bind more easily (steep middle). As saturation approaches 100%, fewer binding sites remain available, so the curve levels off: an S shape."
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Carbon monoxide is made when fuels burn incompletely. In a person who has breathed it in, half of the haem groups in their haemoglobin are bound to carbon monoxide. The dissociation curve for this blood levels off at 50% saturation and lies to the left of the normal curve. Use this to explain the effect on how much oxygen the blood loads in the lungs and unloads in respiring tissues.",
+          "marks": [
+            "Less oxygen is loaded at high partial pressure of oxygen, because the maximum saturation is only 50%",
+            "At low partial pressure of oxygen, the haemoglobin has a higher affinity for oxygen",
+            "So less oxygen is unloaded in respiring tissues"
+          ],
+          "hintPrompt": "Read the two features of the curve: where it levels off, and which side of the normal curve it lies on. Link each to loading, then to unloading.",
+          "noAnswerHints": true,
+          "nomnem": true
+        }
+      ],
+      "photoQuestions": [],
+      "photos": {},
+      "challenge": {
+        "teaching": "<p>Haemoglobin with a higher affinity for oxygen has a curve further to the left: it loads oxygen more readily but unloads it less readily. The curve is S-shaped because binding of the first oxygen molecule changes the shape of haemoglobin, making it easier for further oxygen molecules to bind. Subtract unloading saturation from loading saturation to find the fall in percentage points. Comparing oxygen release per volume also requires equal oxygen capacity.</p>",
+        "tasks": {
+          "challenge-left": {
+            "route": "challenge",
+            "title": "Read the curves",
+            "intro": "<p>A fetus gets oxygen from its mother’s blood across the placenta. The graph shows simulated dissociation curves for fetal and adult haemoglobin.</p><figure class=\"haemo-figure\" style=\"margin:1rem 0;width:100%\"><svg viewBox=\"0 0 300 242\" role=\"img\" aria-labelledby=\"hb-fetal-t\" style=\"display:block;width:100%;max-width:20rem;height:auto;background:#fff\"><title id=\"hb-fetal-t\">Oxygen dissociation curves for fetal haemoglobin F and adult haemoglobin A. At 3 kPa, F is 62% saturated and A is 40% saturated.</title>\n<g stroke=\"#1f2933\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M58 24V190H286\"/><path d=\"M58 190v5\"/><path d=\"M90.3 190v5\"/><path d=\"M122.6 190v5\"/><path d=\"M154.89999999999998 190v5\"/><path d=\"M187.2 190v5\"/><path d=\"M219.5 190v5\"/><path d=\"M251.79999999999998 190v5\"/><path d=\"M284.09999999999997 190v5\"/><path d=\"M53 190h5\"/><path d=\"M53 148.5h5\"/><path d=\"M53 107h5\"/><path d=\"M53 65.5h5\"/><path d=\"M53 24h5\"/></g>\n<g stroke=\"#d5dde0\" stroke-width=\"1\"><path d=\"M58 148.5H286\"/><path d=\"M58 107H286\"/><path d=\"M58 65.5H286\"/><path d=\"M58 24H286\"/></g>\n<g font-size=\"14\" fill=\"#000\"><text x=\"58\" y=\"212\" text-anchor=\"middle\">0</text><text x=\"90.3\" y=\"212\" text-anchor=\"middle\">2</text><text x=\"122.6\" y=\"212\" text-anchor=\"middle\">4</text><text x=\"154.89999999999998\" y=\"212\" text-anchor=\"middle\">6</text><text x=\"187.2\" y=\"212\" text-anchor=\"middle\">8</text><text x=\"219.5\" y=\"212\" text-anchor=\"middle\">10</text><text x=\"251.79999999999998\" y=\"212\" text-anchor=\"middle\">12</text><text x=\"284.09999999999997\" y=\"212\" text-anchor=\"middle\">14</text><text x=\"49\" y=\"195\" text-anchor=\"end\">0</text><text x=\"49\" y=\"153.5\" text-anchor=\"end\">25</text><text x=\"49\" y=\"112\" text-anchor=\"end\">50</text><text x=\"49\" y=\"70.5\" text-anchor=\"end\">75</text><text x=\"49\" y=\"29\" text-anchor=\"end\">100</text><text x=\"172\" y=\"234\" text-anchor=\"middle\">Partial pressure of oxygen / kPa</text><text x=\"14\" y=\"107\" text-anchor=\"middle\" transform=\"rotate(-90 14 107)\">Saturation / %</text></g>\n<path d=\"M58.0 190.0L61.2 189.8L64.5 188.8L67.7 186.6L70.9 182.7L74.2 177.1L77.4 169.9L80.6 161.3L83.8 151.7L87.1 141.6L90.3 131.3L93.5 121.2L96.8 111.6L100.0 102.6L103.2 94.4L106.4 87.0L109.7 80.3L112.9 74.4L116.1 69.2L119.4 64.5L122.6 60.4L125.8 56.8L129.1 53.6L132.3 50.8L135.5 48.3L138.8 46.1L142.0 44.2L145.2 42.4L148.4 40.9L151.7 39.5L154.9 38.3L158.1 37.2L161.4 36.2L164.6 35.3L167.8 34.4L171.0 33.7L174.3 33.0L177.5 32.4L180.7 31.9L184.0 31.3L187.2 30.9L190.4 30.5L193.7 30.1L196.9 29.7L200.1 29.4L203.3 29.1L206.6 28.8L209.8 28.5L213.0 28.3L216.3 28.1L219.5 27.8L222.7 27.6L226.0 27.5L229.2 27.3L232.4 27.1L235.6 27.0L238.9 26.8L242.1 26.7L245.3 26.6L248.6 26.5L251.8 26.4L255.0 26.3L258.3 26.2L261.5 26.1L264.7 26.0L267.9 25.9L271.2 25.8L274.4 25.8L277.6 25.7L280.9 25.6L284.1 25.6\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><text x=\"77.53\" y=\"121.18320593171585\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">F</text><path d=\"M58.0 190.0L61.2 189.9L64.5 189.5L67.7 188.6L70.9 187.0L74.2 184.5L77.4 181.3L80.6 177.1L83.8 172.1L87.1 166.4L90.3 160.0L93.5 153.1L96.8 146.0L100.0 138.6L103.2 131.3L106.4 124.0L109.7 117.0L112.9 110.2L116.1 103.8L119.4 97.8L122.6 92.2L125.8 87.0L129.1 82.1L132.3 77.7L135.5 73.6L138.8 69.9L142.0 66.4L145.2 63.3L148.4 60.4L151.7 57.8L154.9 55.4L158.1 53.2L161.4 51.2L164.6 49.4L167.8 47.7L171.0 46.1L174.3 44.7L177.5 43.4L180.7 42.2L184.0 41.1L187.2 40.1L190.4 39.1L193.7 38.3L196.9 37.5L200.1 36.7L203.3 36.0L206.6 35.4L209.8 34.8L213.0 34.2L216.3 33.7L219.5 33.2L222.7 32.8L226.0 32.3L229.2 31.9L232.4 31.6L235.6 31.2L238.9 30.9L242.1 30.6L245.3 30.3L248.6 30.0L251.8 29.8L255.0 29.5L258.3 29.3L261.5 29.1L264.7 28.9L267.9 28.7L271.2 28.5L274.4 28.3L277.6 28.1L280.9 28.0L284.1 27.8\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\"/><text x=\"141.98\" y=\"82.43106958838455\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">A</text></svg><figcaption>F: fetal haemoglobin (dashed line). A: adult haemoglobin (solid line).</figcaption></figure>",
+            "prompt": "Which haemoglobin has the higher affinity for oxygen?",
+            "kind": "choice",
+            "choices": [
+              [
+                "f",
+                "Fetal haemoglobin, because its curve is to the left"
+              ],
+              [
+                "a",
+                "Adult haemoglobin, because its curve is to the right"
+              ],
+              [
+                "same",
+                "Both, because both reach about 100%"
+              ],
+              [
+                "a2",
+                "Adult haemoglobin, because it is more saturated at 12 kPa"
+              ]
+            ],
+            "answer": "f",
+            "hints": [
+              "At the same partial pressure, which is more saturated?"
+            ],
+            "correct": "At a given partial pressure such as 3 kPa, fetal haemoglobin is more saturated: its curve is to the left, so it has a higher affinity.",
+            "retry": "Compare saturations at a low partial pressure such as 3 kPa.",
+            "model": "Fetal haemoglobin.",
+            "next": "challenge-shape"
+          },
+          "challenge-shape": {
+            "route": "challenge",
+            "title": "Explain the S shape",
+            "intro": "<p>A fetus gets oxygen from its mother’s blood across the placenta. The graph shows simulated dissociation curves for fetal and adult haemoglobin.</p><figure class=\"haemo-figure\" style=\"margin:1rem 0;width:100%\"><svg viewBox=\"0 0 300 242\" role=\"img\" aria-labelledby=\"hb-fetal-t\" style=\"display:block;width:100%;max-width:20rem;height:auto;background:#fff\"><title id=\"hb-fetal-t\">Oxygen dissociation curves for fetal haemoglobin F and adult haemoglobin A. At 3 kPa, F is 62% saturated and A is 40% saturated.</title>\n<g stroke=\"#1f2933\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M58 24V190H286\"/><path d=\"M58 190v5\"/><path d=\"M90.3 190v5\"/><path d=\"M122.6 190v5\"/><path d=\"M154.89999999999998 190v5\"/><path d=\"M187.2 190v5\"/><path d=\"M219.5 190v5\"/><path d=\"M251.79999999999998 190v5\"/><path d=\"M284.09999999999997 190v5\"/><path d=\"M53 190h5\"/><path d=\"M53 148.5h5\"/><path d=\"M53 107h5\"/><path d=\"M53 65.5h5\"/><path d=\"M53 24h5\"/></g>\n<g stroke=\"#d5dde0\" stroke-width=\"1\"><path d=\"M58 148.5H286\"/><path d=\"M58 107H286\"/><path d=\"M58 65.5H286\"/><path d=\"M58 24H286\"/></g>\n<g font-size=\"14\" fill=\"#000\"><text x=\"58\" y=\"212\" text-anchor=\"middle\">0</text><text x=\"90.3\" y=\"212\" text-anchor=\"middle\">2</text><text x=\"122.6\" y=\"212\" text-anchor=\"middle\">4</text><text x=\"154.89999999999998\" y=\"212\" text-anchor=\"middle\">6</text><text x=\"187.2\" y=\"212\" text-anchor=\"middle\">8</text><text x=\"219.5\" y=\"212\" text-anchor=\"middle\">10</text><text x=\"251.79999999999998\" y=\"212\" text-anchor=\"middle\">12</text><text x=\"284.09999999999997\" y=\"212\" text-anchor=\"middle\">14</text><text x=\"49\" y=\"195\" text-anchor=\"end\">0</text><text x=\"49\" y=\"153.5\" text-anchor=\"end\">25</text><text x=\"49\" y=\"112\" text-anchor=\"end\">50</text><text x=\"49\" y=\"70.5\" text-anchor=\"end\">75</text><text x=\"49\" y=\"29\" text-anchor=\"end\">100</text><text x=\"172\" y=\"234\" text-anchor=\"middle\">Partial pressure of oxygen / kPa</text><text x=\"14\" y=\"107\" text-anchor=\"middle\" transform=\"rotate(-90 14 107)\">Saturation / %</text></g>\n<path d=\"M58.0 190.0L61.2 189.8L64.5 188.8L67.7 186.6L70.9 182.7L74.2 177.1L77.4 169.9L80.6 161.3L83.8 151.7L87.1 141.6L90.3 131.3L93.5 121.2L96.8 111.6L100.0 102.6L103.2 94.4L106.4 87.0L109.7 80.3L112.9 74.4L116.1 69.2L119.4 64.5L122.6 60.4L125.8 56.8L129.1 53.6L132.3 50.8L135.5 48.3L138.8 46.1L142.0 44.2L145.2 42.4L148.4 40.9L151.7 39.5L154.9 38.3L158.1 37.2L161.4 36.2L164.6 35.3L167.8 34.4L171.0 33.7L174.3 33.0L177.5 32.4L180.7 31.9L184.0 31.3L187.2 30.9L190.4 30.5L193.7 30.1L196.9 29.7L200.1 29.4L203.3 29.1L206.6 28.8L209.8 28.5L213.0 28.3L216.3 28.1L219.5 27.8L222.7 27.6L226.0 27.5L229.2 27.3L232.4 27.1L235.6 27.0L238.9 26.8L242.1 26.7L245.3 26.6L248.6 26.5L251.8 26.4L255.0 26.3L258.3 26.2L261.5 26.1L264.7 26.0L267.9 25.9L271.2 25.8L274.4 25.8L277.6 25.7L280.9 25.6L284.1 25.6\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><text x=\"77.53\" y=\"121.18320593171585\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">F</text><path d=\"M58.0 190.0L61.2 189.9L64.5 189.5L67.7 188.6L70.9 187.0L74.2 184.5L77.4 181.3L80.6 177.1L83.8 172.1L87.1 166.4L90.3 160.0L93.5 153.1L96.8 146.0L100.0 138.6L103.2 131.3L106.4 124.0L109.7 117.0L112.9 110.2L116.1 103.8L119.4 97.8L122.6 92.2L125.8 87.0L129.1 82.1L132.3 77.7L135.5 73.6L138.8 69.9L142.0 66.4L145.2 63.3L148.4 60.4L151.7 57.8L154.9 55.4L158.1 53.2L161.4 51.2L164.6 49.4L167.8 47.7L171.0 46.1L174.3 44.7L177.5 43.4L180.7 42.2L184.0 41.1L187.2 40.1L190.4 39.1L193.7 38.3L196.9 37.5L200.1 36.7L203.3 36.0L206.6 35.4L209.8 34.8L213.0 34.2L216.3 33.7L219.5 33.2L222.7 32.8L226.0 32.3L229.2 31.9L232.4 31.6L235.6 31.2L238.9 30.9L242.1 30.6L245.3 30.3L248.6 30.0L251.8 29.8L255.0 29.5L258.3 29.3L261.5 29.1L264.7 28.9L267.9 28.7L271.2 28.5L274.4 28.3L277.6 28.1L280.9 28.0L284.1 27.8\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\"/><text x=\"141.98\" y=\"82.43106958838455\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">A</text></svg><figcaption>F: fetal haemoglobin (dashed line). A: adult haemoglobin (solid line).</figcaption></figure>",
+            "prompt": "Why does the curve rise steeply between about 2 and 6 kPa?",
+            "kind": "choice",
+            "choices": [
+              [
+                "coop",
+                "After one oxygen binds, haemoglobin changes shape, making it easier for more oxygen to bind"
+              ],
+              [
+                "diff",
+                "Oxygen diffuses faster at higher partial pressures"
+              ],
+              [
+                "four",
+                "Each haemoglobin molecule can only bind one oxygen"
+              ],
+              [
+                "denature",
+                "Haemoglobin is denatured at low partial pressures"
+              ]
+            ],
+            "answer": "coop",
+            "hints": [
+              "Haemoglobin has four polypeptides, each with a haem group."
+            ],
+            "correct": "Binding of the first oxygen changes the quaternary structure, increasing the affinity of the remaining binding sites.",
+            "retry": "Think about how binding one oxygen affects the next.",
+            "model": "Cooperative binding: the shape changes after the first oxygen binds.",
+            "next": "challenge-fetal-unload"
+          },
+          "challenge-fetal-unload": {
+            "route": "challenge",
+            "title": "Oxygen unloaded",
+            "intro": "<p>The table gives values read from the curves.</p><div class=\"haemo-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Saturation of fetal and adult haemoglobin\"><table class=\"haemo-table\"><caption>Percentage saturation read from the curves</caption><thead><tr><th scope=\"col\">Partial pressure of oxygen / kPa</th><th scope=\"col\">Fetal / %</th><th scope=\"col\">Adult / %</th></tr></thead><tbody><tr><th scope=\"row\">12 (lungs)</th><td>99</td><td>97</td></tr><tr><th scope=\"row\">3 (placenta / tissue)</th><td>62</td><td>40</td></tr><tr><th scope=\"row\">2 (very active tissue)</th><td>35</td><td>18</td></tr></tbody></table></div>",
+            "prompt": "By how many percentage points does adult haemoglobin’s saturation fall between the lungs (12 kPa) and tissue at 3 kPa?",
+            "kind": "number",
+            "answer": 57,
+            "tolerance": 0,
+            "unitLabel": "percentage points",
+            "hints": [
+              "Subtract the 3 kPa value from the 12 kPa value."
+            ],
+            "correct": "The fall in saturation is 97 − 40 = 57 percentage points.",
+            "retry": "Use the adult column.",
+            "model": "57 percentage points.",
+            "next": "challenge-placenta"
+          },
+          "challenge-placenta": {
+            "route": "challenge",
+            "title": "Explain the advantage",
+            "intro": "<p>A fetus gets oxygen from its mother’s blood across the placenta. The graph shows simulated dissociation curves for fetal and adult haemoglobin.</p><figure class=\"haemo-figure\" style=\"margin:1rem 0;width:100%\"><svg viewBox=\"0 0 300 242\" role=\"img\" aria-labelledby=\"hb-fetal-t\" style=\"display:block;width:100%;max-width:20rem;height:auto;background:#fff\"><title id=\"hb-fetal-t\">Oxygen dissociation curves for fetal haemoglobin F and adult haemoglobin A. At 3 kPa, F is 62% saturated and A is 40% saturated.</title>\n<g stroke=\"#1f2933\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M58 24V190H286\"/><path d=\"M58 190v5\"/><path d=\"M90.3 190v5\"/><path d=\"M122.6 190v5\"/><path d=\"M154.89999999999998 190v5\"/><path d=\"M187.2 190v5\"/><path d=\"M219.5 190v5\"/><path d=\"M251.79999999999998 190v5\"/><path d=\"M284.09999999999997 190v5\"/><path d=\"M53 190h5\"/><path d=\"M53 148.5h5\"/><path d=\"M53 107h5\"/><path d=\"M53 65.5h5\"/><path d=\"M53 24h5\"/></g>\n<g stroke=\"#d5dde0\" stroke-width=\"1\"><path d=\"M58 148.5H286\"/><path d=\"M58 107H286\"/><path d=\"M58 65.5H286\"/><path d=\"M58 24H286\"/></g>\n<g font-size=\"14\" fill=\"#000\"><text x=\"58\" y=\"212\" text-anchor=\"middle\">0</text><text x=\"90.3\" y=\"212\" text-anchor=\"middle\">2</text><text x=\"122.6\" y=\"212\" text-anchor=\"middle\">4</text><text x=\"154.89999999999998\" y=\"212\" text-anchor=\"middle\">6</text><text x=\"187.2\" y=\"212\" text-anchor=\"middle\">8</text><text x=\"219.5\" y=\"212\" text-anchor=\"middle\">10</text><text x=\"251.79999999999998\" y=\"212\" text-anchor=\"middle\">12</text><text x=\"284.09999999999997\" y=\"212\" text-anchor=\"middle\">14</text><text x=\"49\" y=\"195\" text-anchor=\"end\">0</text><text x=\"49\" y=\"153.5\" text-anchor=\"end\">25</text><text x=\"49\" y=\"112\" text-anchor=\"end\">50</text><text x=\"49\" y=\"70.5\" text-anchor=\"end\">75</text><text x=\"49\" y=\"29\" text-anchor=\"end\">100</text><text x=\"172\" y=\"234\" text-anchor=\"middle\">Partial pressure of oxygen / kPa</text><text x=\"14\" y=\"107\" text-anchor=\"middle\" transform=\"rotate(-90 14 107)\">Saturation / %</text></g>\n<path d=\"M58.0 190.0L61.2 189.8L64.5 188.8L67.7 186.6L70.9 182.7L74.2 177.1L77.4 169.9L80.6 161.3L83.8 151.7L87.1 141.6L90.3 131.3L93.5 121.2L96.8 111.6L100.0 102.6L103.2 94.4L106.4 87.0L109.7 80.3L112.9 74.4L116.1 69.2L119.4 64.5L122.6 60.4L125.8 56.8L129.1 53.6L132.3 50.8L135.5 48.3L138.8 46.1L142.0 44.2L145.2 42.4L148.4 40.9L151.7 39.5L154.9 38.3L158.1 37.2L161.4 36.2L164.6 35.3L167.8 34.4L171.0 33.7L174.3 33.0L177.5 32.4L180.7 31.9L184.0 31.3L187.2 30.9L190.4 30.5L193.7 30.1L196.9 29.7L200.1 29.4L203.3 29.1L206.6 28.8L209.8 28.5L213.0 28.3L216.3 28.1L219.5 27.8L222.7 27.6L226.0 27.5L229.2 27.3L232.4 27.1L235.6 27.0L238.9 26.8L242.1 26.7L245.3 26.6L248.6 26.5L251.8 26.4L255.0 26.3L258.3 26.2L261.5 26.1L264.7 26.0L267.9 25.9L271.2 25.8L274.4 25.8L277.6 25.7L280.9 25.6L284.1 25.6\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><text x=\"77.53\" y=\"121.18320593171585\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">F</text><path d=\"M58.0 190.0L61.2 189.9L64.5 189.5L67.7 188.6L70.9 187.0L74.2 184.5L77.4 181.3L80.6 177.1L83.8 172.1L87.1 166.4L90.3 160.0L93.5 153.1L96.8 146.0L100.0 138.6L103.2 131.3L106.4 124.0L109.7 117.0L112.9 110.2L116.1 103.8L119.4 97.8L122.6 92.2L125.8 87.0L129.1 82.1L132.3 77.7L135.5 73.6L138.8 69.9L142.0 66.4L145.2 63.3L148.4 60.4L151.7 57.8L154.9 55.4L158.1 53.2L161.4 51.2L164.6 49.4L167.8 47.7L171.0 46.1L174.3 44.7L177.5 43.4L180.7 42.2L184.0 41.1L187.2 40.1L190.4 39.1L193.7 38.3L196.9 37.5L200.1 36.7L203.3 36.0L206.6 35.4L209.8 34.8L213.0 34.2L216.3 33.7L219.5 33.2L222.7 32.8L226.0 32.3L229.2 31.9L232.4 31.6L235.6 31.2L238.9 30.9L242.1 30.6L245.3 30.3L248.6 30.0L251.8 29.8L255.0 29.5L258.3 29.3L261.5 29.1L264.7 28.9L267.9 28.7L271.2 28.5L274.4 28.3L277.6 28.1L280.9 28.0L284.1 27.8\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\"/><text x=\"141.98\" y=\"82.43106958838455\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">A</text></svg><figcaption>F: fetal haemoglobin (dashed line). A: adult haemoglobin (solid line).</figcaption></figure><div class=\"haemo-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Saturation of fetal and adult haemoglobin\"><table class=\"haemo-table\"><caption>Percentage saturation read from the curves</caption><thead><tr><th scope=\"col\">Partial pressure of oxygen / kPa</th><th scope=\"col\">Fetal / %</th><th scope=\"col\">Adult / %</th></tr></thead><tbody><tr><th scope=\"row\">12 (lungs)</th><td>99</td><td>97</td></tr><tr><th scope=\"row\">3 (placenta / tissue)</th><td>62</td><td>40</td></tr><tr><th scope=\"row\">2 (very active tissue)</th><td>35</td><td>18</td></tr></tbody></table></div>",
+            "prompt": "Explain why fetal haemoglobin having a higher affinity for oxygen is important. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "At the placenta, which haemoglobin is loading and which is unloading?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>The partial pressure of oxygen at the placenta is low (e.g. 3 kPa).</li><li>At this partial pressure, adult haemoglobin unloads oxygen / has a low saturation (40%).</li><li>Fetal haemoglobin loads readily at low partial pressure. Oxygen diffuses from maternal to fetal blood down a partial-pressure gradient.</li></ul>",
+            "model": "At the placenta the partial pressure of oxygen is low. Here the mother’s haemoglobin unloads oxygen (40% saturated at 3 kPa), and oxygen diffuses from maternal to fetal blood down its partial-pressure gradient. The higher affinity of fetal haemoglobin helps it load at low partial pressure.",
+            "next": "challenge-carry"
+          },
+          "challenge-carry": {
+            "route": "challenge",
+            "title": "Volume of oxygen carried",
+            "intro": "<p>1 g of fully saturated haemoglobin carries 1.34 cm³ of oxygen. A sample of adult blood contains 15 g of haemoglobin per 100 cm³. In the lungs it is 97% saturated.</p>",
+            "prompt": "Calculate the volume of oxygen carried by haemoglobin in 100 cm³ of this blood. Give your answer to one decimal place.",
+            "kind": "number",
+            "answer": 19.5,
+            "tolerance": 0.05,
+            "unitLabel": "cm³",
+            "hints": [
+              "15 × 1.34 gives the volume when fully saturated."
+            ],
+            "correct": "15 × 1.34 × 0.97 = 19.5 cm³.",
+            "retry": "Find the fully saturated volume, then multiply by 0.97.",
+            "model": "19.5 cm³.",
+            "next": "challenge-llama"
+          },
+          "challenge-llama": {
+            "route": "challenge",
+            "title": "Living at altitude",
+            "intro": "<p>Llamas live high in the Andes, where the partial pressure of oxygen in the air is low. Llama haemoglobin’s dissociation curve is to the left of human haemoglobin’s.</p>",
+            "prompt": "How does this help llamas?",
+            "kind": "choice",
+            "choices": [
+              [
+                "load",
+                "Their haemoglobin can still become highly saturated in the lungs at low partial pressure"
+              ],
+              [
+                "unload",
+                "Their haemoglobin unloads oxygen more readily in the lungs"
+              ],
+              [
+                "less",
+                "They need less oxygen for respiration"
+              ],
+              [
+                "more",
+                "They have more haemoglobin, so the curve moves left"
+              ]
+            ],
+            "answer": "load",
+            "hints": [
+              "A curve to the left means higher affinity."
+            ],
+            "correct": "Higher affinity means llama haemoglobin loads oxygen well even when the partial pressure in the lungs is low.",
+            "retry": "Higher affinity helps loading, not unloading.",
+            "model": "It loads oxygen readily at low partial pressure.",
+            "next": "challenge-fetal-evaluate"
+          },
+          "challenge-fetal-evaluate": {
+            "route": "challenge",
+            "title": "Evaluate the claim",
+            "intro": "<p>For the after-birth comparison, assume equal haemoglobin oxygen capacity per volume, equal blood flow and equilibrium at the same lung and tissue pressures. Ignore dissolved oxygen.</p><p>A fetus gets oxygen from its mother’s blood across the placenta. The graph shows simulated dissociation curves for fetal and adult haemoglobin.</p><figure class=\"haemo-figure\" style=\"margin:1rem 0;width:100%\"><svg viewBox=\"0 0 300 242\" role=\"img\" aria-labelledby=\"hb-fetal-t\" style=\"display:block;width:100%;max-width:20rem;height:auto;background:#fff\"><title id=\"hb-fetal-t\">Oxygen dissociation curves for fetal haemoglobin F and adult haemoglobin A. At 3 kPa, F is 62% saturated and A is 40% saturated.</title>\n<g stroke=\"#1f2933\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M58 24V190H286\"/><path d=\"M58 190v5\"/><path d=\"M90.3 190v5\"/><path d=\"M122.6 190v5\"/><path d=\"M154.89999999999998 190v5\"/><path d=\"M187.2 190v5\"/><path d=\"M219.5 190v5\"/><path d=\"M251.79999999999998 190v5\"/><path d=\"M284.09999999999997 190v5\"/><path d=\"M53 190h5\"/><path d=\"M53 148.5h5\"/><path d=\"M53 107h5\"/><path d=\"M53 65.5h5\"/><path d=\"M53 24h5\"/></g>\n<g stroke=\"#d5dde0\" stroke-width=\"1\"><path d=\"M58 148.5H286\"/><path d=\"M58 107H286\"/><path d=\"M58 65.5H286\"/><path d=\"M58 24H286\"/></g>\n<g font-size=\"14\" fill=\"#000\"><text x=\"58\" y=\"212\" text-anchor=\"middle\">0</text><text x=\"90.3\" y=\"212\" text-anchor=\"middle\">2</text><text x=\"122.6\" y=\"212\" text-anchor=\"middle\">4</text><text x=\"154.89999999999998\" y=\"212\" text-anchor=\"middle\">6</text><text x=\"187.2\" y=\"212\" text-anchor=\"middle\">8</text><text x=\"219.5\" y=\"212\" text-anchor=\"middle\">10</text><text x=\"251.79999999999998\" y=\"212\" text-anchor=\"middle\">12</text><text x=\"284.09999999999997\" y=\"212\" text-anchor=\"middle\">14</text><text x=\"49\" y=\"195\" text-anchor=\"end\">0</text><text x=\"49\" y=\"153.5\" text-anchor=\"end\">25</text><text x=\"49\" y=\"112\" text-anchor=\"end\">50</text><text x=\"49\" y=\"70.5\" text-anchor=\"end\">75</text><text x=\"49\" y=\"29\" text-anchor=\"end\">100</text><text x=\"172\" y=\"234\" text-anchor=\"middle\">Partial pressure of oxygen / kPa</text><text x=\"14\" y=\"107\" text-anchor=\"middle\" transform=\"rotate(-90 14 107)\">Saturation / %</text></g>\n<path d=\"M58.0 190.0L61.2 189.8L64.5 188.8L67.7 186.6L70.9 182.7L74.2 177.1L77.4 169.9L80.6 161.3L83.8 151.7L87.1 141.6L90.3 131.3L93.5 121.2L96.8 111.6L100.0 102.6L103.2 94.4L106.4 87.0L109.7 80.3L112.9 74.4L116.1 69.2L119.4 64.5L122.6 60.4L125.8 56.8L129.1 53.6L132.3 50.8L135.5 48.3L138.8 46.1L142.0 44.2L145.2 42.4L148.4 40.9L151.7 39.5L154.9 38.3L158.1 37.2L161.4 36.2L164.6 35.3L167.8 34.4L171.0 33.7L174.3 33.0L177.5 32.4L180.7 31.9L184.0 31.3L187.2 30.9L190.4 30.5L193.7 30.1L196.9 29.7L200.1 29.4L203.3 29.1L206.6 28.8L209.8 28.5L213.0 28.3L216.3 28.1L219.5 27.8L222.7 27.6L226.0 27.5L229.2 27.3L232.4 27.1L235.6 27.0L238.9 26.8L242.1 26.7L245.3 26.6L248.6 26.5L251.8 26.4L255.0 26.3L258.3 26.2L261.5 26.1L264.7 26.0L267.9 25.9L271.2 25.8L274.4 25.8L277.6 25.7L280.9 25.6L284.1 25.6\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><text x=\"77.53\" y=\"121.18320593171585\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">F</text><path d=\"M58.0 190.0L61.2 189.9L64.5 189.5L67.7 188.6L70.9 187.0L74.2 184.5L77.4 181.3L80.6 177.1L83.8 172.1L87.1 166.4L90.3 160.0L93.5 153.1L96.8 146.0L100.0 138.6L103.2 131.3L106.4 124.0L109.7 117.0L112.9 110.2L116.1 103.8L119.4 97.8L122.6 92.2L125.8 87.0L129.1 82.1L132.3 77.7L135.5 73.6L138.8 69.9L142.0 66.4L145.2 63.3L148.4 60.4L151.7 57.8L154.9 55.4L158.1 53.2L161.4 51.2L164.6 49.4L167.8 47.7L171.0 46.1L174.3 44.7L177.5 43.4L180.7 42.2L184.0 41.1L187.2 40.1L190.4 39.1L193.7 38.3L196.9 37.5L200.1 36.7L203.3 36.0L206.6 35.4L209.8 34.8L213.0 34.2L216.3 33.7L219.5 33.2L222.7 32.8L226.0 32.3L229.2 31.9L232.4 31.6L235.6 31.2L238.9 30.9L242.1 30.6L245.3 30.3L248.6 30.0L251.8 29.8L255.0 29.5L258.3 29.3L261.5 29.1L264.7 28.9L267.9 28.7L271.2 28.5L274.4 28.3L277.6 28.1L280.9 28.0L284.1 27.8\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\"/><text x=\"141.98\" y=\"82.43106958838455\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">A</text></svg><figcaption>F: fetal haemoglobin (dashed line). A: adult haemoglobin (solid line).</figcaption></figure><div class=\"haemo-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Saturation of fetal and adult haemoglobin\"><table class=\"haemo-table\"><caption>Percentage saturation read from the curves</caption><thead><tr><th scope=\"col\">Partial pressure of oxygen / kPa</th><th scope=\"col\">Fetal / %</th><th scope=\"col\">Adult / %</th></tr></thead><tbody><tr><th scope=\"row\">12 (lungs)</th><td>99</td><td>97</td></tr><tr><th scope=\"row\">3 (placenta / tissue)</th><td>62</td><td>40</td></tr><tr><th scope=\"row\">2 (very active tissue)</th><td>35</td><td>18</td></tr></tbody></table></div>",
+            "prompt": "A student says: “Fetal haemoglobin is better than adult haemoglobin, so adults should keep it after birth.” Evaluate this claim. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "Compare loading and unloading using the 12 kPa and 2 kPa rows."
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Fetal haemoglobin loads more at low partial pressure (62% vs 40% at 3 kPa), which suits the placenta.</li><li>For the stated 12 to 2 kPa comparison, fetal saturation falls 64 points and adult saturation falls 79 points.</li><li>With equal capacity and blood flow, adult haemoglobin releases more oxygen to tissues in this comparison. The result depends on the stated conditions.</li></ul><p>Any three, including at least one point for and one against.</p>",
+            "model": "Fetal haemoglobin is better at loading oxygen at low partial pressure (62% compared with 40% at 3 kPa), which suits the placenta. Between 12 and 2 kPa, the fetal saturation falls 64 points and the adult saturation falls 79 points. Under the stated assumptions, the adult sample releases more oxygen to tissues. Which is better depends on the conditions.",
+            "next": null
+          }
+        },
+        "ids": [
+          "challenge-left",
+          "challenge-shape",
+          "challenge-fetal-unload",
+          "challenge-placenta",
+          "challenge-carry",
+          "challenge-llama",
+          "challenge-fetal-evaluate"
+        ],
+        "previousTask": {
+          "challenge-shape": "challenge-left",
+          "challenge-fetal-unload": "challenge-shape",
+          "challenge-placenta": "challenge-fetal-unload",
+          "challenge-carry": "challenge-placenta",
+          "challenge-llama": "challenge-carry",
+          "challenge-fetal-evaluate": "challenge-llama"
+        }
+      },
+      "takeHome": [
+        "Haemoglobin is a protein with quaternary structure: four polypeptide chains, each with a haem group containing Fe²⁺ that binds oxygen.",
+        "Affinity is how readily haemoglobin binds oxygen. It loads oxygen where the partial pressure is high (lungs) and unloads it where it is low (respiring tissues).",
+        "The dissociation curve is S-shaped because binding the first oxygen changes the shape of haemoglobin, making further binding easier (cooperative binding)."
+      ],
+      "examNotes": [],
+      "examTraps": [
+        {
+          "exam": "Carbon monoxide increases the affinity of haemoglobin for oxygen. Explain why this reduces the oxygen supplied to respiring tissues.",
+          "marks": 2,
+          "ask": "Which answer gains credit?",
+          "opts": [
+            "Haemoglobin loads less oxygen, because its affinity is lower",
+            "The pH of the blood falls, so the curve shifts to the right and more is unloaded",
+            "At a low partial pressure of oxygen, haemoglobin holds more oxygen, so less is unloaded",
+            "Carbon monoxide reacts with oxygen, so there is less in the blood"
+          ],
+          "a": 2,
+          "fb": [
+            "The question says that the affinity is higher, not lower.",
+            "This is the Bohr effect, which involves carbon dioxide.",
+            null,
+            "Carbon monoxide binds to haemoglobin, not to oxygen."
+          ],
+          "hint": "Use the information given: the affinity is higher. What happens in tissues where the partial pressure of oxygen is low?",
+          "why": "A higher affinity means that haemoglobin holds on to its oxygen, even in respiring tissues.",
+          "write": "At a low partial pressure of oxygen, haemoglobin has a higher affinity, so less oxygen is unloaded to respiring tissues."
+        }
+      ],
+      "vocabulary": [
+        {
+          "id": "haemoglobin",
+          "term": "Haemoglobin",
+          "meaning": "A protein in red blood cells that reversibly binds oxygen.",
+          "topics": [
+            1,
+            3
+          ],
+          "prerequisites": [
+            "proteins",
+            "lungs"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+          ],
+          "catchup": "#catchup-a3-haemo",
+          "variants": [
+            "hemoglobin",
+            "haemoglobins"
+          ]
+        },
+        {
+          "id": "erythrocyte",
+          "term": "Erythrocyte",
+          "meaning": "A red blood cell. It carries oxygen using haemoglobin.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "proteins",
+            "lungs"
+          ],
+          "status": "additional",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+          ],
+          "catchup": "#catchup-a3-haemo",
+          "variants": [
+            "erythrocytes"
+          ],
+          "synonyms": [
+            "red blood cell",
+            "red blood cells"
+          ]
+        },
+        {
+          "id": "oxygen-affinity",
+          "term": "Oxygen affinity",
+          "meaning": "How readily a molecule such as haemoglobin binds oxygen.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "proteins",
+            "lungs"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+          ],
+          "catchup": "#catchup-a3-haemo",
+          "variants": [
+            "affinity for oxygen"
+          ],
+          "here": "At the same oxygen partial pressure, haemoglobin with higher affinity is more saturated with oxygen."
+        },
+        {
+          "id": "partial-pressure",
+          "term": "Partial pressure",
+          "meaning": "The share of the total pressure contributed by one gas in a mixture.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "proteins",
+            "lungs"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+          ],
+          "catchup": "#catchup-a3-haemo",
+          "variants": [
+            "partial pressures"
+          ],
+          "here": "Oxygen partial pressure indicates how available oxygen is to bind to haemoglobin."
+        },
+        {
+          "id": "oxygen-dissociation-curve",
+          "term": "Oxygen dissociation curve",
+          "meaning": "A graph showing how haemoglobin's oxygen saturation changes with oxygen partial pressure.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "proteins",
+            "lungs"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+          ],
+          "catchup": "#catchup-a3-haemo",
+          "variants": [
+            "dissociation curve",
+            "dissociation curves",
+            "oxygen dissociation curves"
+          ]
+        },
+        {
+          "id": "positive-cooperativity",
+          "term": "Positive cooperativity",
+          "meaning": "Binding at one site makes it easier for the same substance to bind at another site.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "proteins",
+            "lungs"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+          ],
+          "catchup": "#catchup-a3-haemo",
+          "variants": [
+            "cooperative binding",
+            "cooperativity"
+          ],
+          "here": "When one oxygen molecule binds to haemoglobin, further oxygen molecules bind more readily."
+        }
+      ]
+    },
+    {
+      "id": "bohr",
+      "concept": {
+        "id": "bohr",
+        "pick": 19,
+        "title": "The Bohr effect and different haemoglobins",
+        "spec": "3.3.4.1",
+        "needs": [
+          "haemo"
+        ],
+        "key": [
+          "The <b>Bohr effect</b>: a higher concentration of carbon dioxide lowers the affinity of haemoglobin for oxygen. The curve shifts to the <b>right</b>, so more oxygen is unloaded in respiring tissues.",
+          "Carbon dioxide forms an acid in the blood, lowering the pH. This changes the shape of the haemoglobin.",
+          "Different organisms have different types of haemoglobin with different oxygen transport properties.",
+          "A curve to the <b>left</b> (higher affinity) suits a <b>foetus</b> or an animal in a <b>low-oxygen environment</b>. A curve to the <b>right</b> (lower affinity) suits a small, active animal with a high metabolic rate."
+        ],
+        "gate": "At the same oxygen partial pressure, a left shift means higher affinity. Compare lung and tissue saturations to judge unloading.",
+        "st": 3,
+        "qs": []
+      },
+      "revise": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "prerequisiteOnly": true,
+          "q": "From GCSE: which gas is produced by respiring cells?",
+          "opts": [
+            "Carbon dioxide",
+            "Oxygen",
+            "Nitrogen",
+            "Hydrogen"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Oxygen is used in aerobic respiration; it is not the usual waste gas produced by animal cells.",
+            "Nitrogen is abundant in air; it is not the usual waste gas produced by animal cells.",
+            "Hydrogen is a gas; it is not the usual waste gas produced by animal-cell respiration."
+          ],
+          "why": "Respiring cells produce carbon dioxide. This lesson is about how carbon dioxide affects haemoglobin."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "fixed": true,
+          "q": "Look at the graph. Which curve shows the blood in an actively respiring muscle?",
+          "opts": [
+            "High CO₂",
+            "Low CO₂",
+            "Both curves",
+            "Neither curve"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Respiring muscle produces CO₂, so the CO₂ concentration is high.",
+            "The two curves show different CO₂ concentrations; only one matches muscle.",
+            "One of the curves matches the conditions in a respiring muscle."
+          ],
+          "why": "Respiring cells release CO₂. The high CO₂ curve is shifted to the right: the Bohr effect.",
+          "fig": "dissocCurve"
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "What does a higher carbon dioxide concentration do to the affinity of haemoglobin for oxygen?",
+          "opts": [
+            "It increases",
+            "It decreases",
+            "It stays the same"
+          ],
+          "a": 1,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Lower pH changes its shape",
+            "CO₂ blocks the haem groups permanently",
+            "CO₂ increases the partial pressure of oxygen in the blood plasma",
+            "CO₂ adds more iron to the haem groups"
+          ],
+          "a2": 0,
+          "why": "Lower affinity → more oxygen unloaded where it is needed.",
+          "fig": "dissocCurve",
+          "fixed": true
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "Look at the graph. At 4 kPa, how much lower is the saturation at high CO₂ than at low CO₂?",
+          "a": 20,
+          "unit": "percentage points",
+          "why": "Low CO₂: 55%. High CO₂: 35%. 55 − 35 = 20.",
+          "fig": "dissocCurve",
+          "tol": 2,
+          "alt": "fx10"
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "Look at the graph. At 6 kPa, how much lower is the saturation at high CO₂ than at low CO₂?",
+          "a": 18,
+          "unit": "percentage points",
+          "why": "Low CO₂: 80%. High CO₂: 62%. 80 − 62 = 18.",
+          "fig": "dissocCurve",
+          "tol": 2,
+          "alt": "fx10"
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "Look at the graph. How does the affinity of foetal haemoglobin compare with adult haemoglobin?",
+          "opts": [
+            "It is higher",
+            "It is lower",
+            "It is the same"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "So it loads oxygen in the placenta, where maternal haemoglobin unloads",
+            "So it can unload more oxygen to the mother’s tissues during pregnancy",
+            "Because the foetus has a larger surface area to volume ratio",
+            "Because the foetus does not respire"
+          ],
+          "a2": 0,
+          "why": "The foetal curve is to the left. At the same partial pressure, foetal haemoglobin is more saturated, so oxygen moves from mother to foetus.",
+          "fig": "fetalCurve",
+          "fixed": true
+        },
+        {
+          "t": "sort",
+          "tier": "F",
+          "q": "Sort each organism or situation: would its dissociation curve be shifted left or right?",
+          "cats": [
+            "Shifted left (higher affinity)",
+            "Shifted right (lower affinity)"
+          ],
+          "items": [
+            [
+              "A foetus",
+              0
+            ],
+            [
+              "A llama living at high altitude",
+              0
+            ],
+            [
+              "A lugworm in a low-oxygen burrow",
+              0
+            ],
+            [
+              "A mouse with a high metabolic rate",
+              1
+            ],
+            [
+              "Blood in an exercising muscle",
+              1
+            ]
+          ],
+          "why": "Low-oxygen environments need high affinity. High respiration rates need easy unloading."
+        },
+        {
+          "t": "cloze",
+          "tier": "F",
+          "q": "Complete the sentences about the Bohr effect.",
+          "text": "In respiring tissues the concentration of carbon {dioxide} is high. This {lowers} the affinity of haemoglobin for oxygen. The dissociation curve shifts to the {right}, so more oxygen is {unloaded}.",
+          "extra": [
+            "left",
+            "raises"
+          ],
+          "why": "High CO₂ → lower affinity → curve right → more unloading."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "F",
+          "q": "A student wrote this about the Bohr effect.",
+          "text": "Carbon dioxide increases the affinity of haemoglobin for oxygen, so more oxygen is released to respiring tissues.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "increases"
+            ]
+          ],
+          "why": "Carbon dioxide decreases the affinity, which is why more oxygen is released."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "Which animal is the odd one out, based on the position of its oxygen dissociation curve?",
+          "opts": [
+            "Shrew",
+            "Llama at high altitude",
+            "Lugworm in a burrow",
+            "Mammal foetus"
+          ],
+          "a": 0,
+          "q2": "Why is it the odd one out?",
+          "opts2": [
+            "It is the only one with a curve shifted right",
+            "It is the only one that is a mammal",
+            "It is the only one that lives on land and breathes air",
+            "It is the only one with haemoglobin"
+          ],
+          "a2": 0,
+          "why": "The llama, lugworm and foetus need high affinity (curve left). The small, active shrew needs to unload oxygen easily (curve right)."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "A mouse has a dissociation curve to the right of a human’s curve. How does mouse haemoglobin compare?",
+          "opts": [
+            "It unloads oxygen more readily to its cells",
+            "It loads oxygen more readily",
+            "It carries no oxygen"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "A mouse has a large surface area to volume ratio and a high metabolic rate, so it needs oxygen fast",
+            "A mouse lives in a low-oxygen environment",
+            "A mouse has a smaller surface area to volume ratio, so it loses less heat and needs to respire more slowly",
+            "Mouse haemoglobin has more haem groups"
+          ],
+          "a2": 0,
+          "why": "Lower affinity means oxygen is released more readily to rapidly respiring cells.",
+          "fixed": true,
+          "fig": "mouseCurve"
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "A question asks: “Explain how the Bohr effect benefits an exercising muscle.” (2 marks) Which answer would score more marks?",
+          "cards": [
+            "More CO₂ from respiration lowers the affinity of haemoglobin for oxygen, so more oxygen is unloaded to the muscle cells.",
+            "More CO₂ from respiration increases the affinity of haemoglobin for oxygen, so it unloads more oxygen to the muscle cells during exercise."
+          ],
+          "opts": [
+            "Answer A",
+            "Answer B",
+            "They would score the same"
+          ],
+          "fixed": true,
+          "a": 0,
+          "q2": "What is the best reason?",
+          "opts2": [
+            "B has affinity going the wrong way",
+            "B does not mention CO₂",
+            "A mentions respiration, which is the extra mark",
+            "B is longer, so it explains more"
+          ],
+          "a2": 0,
+          "why": "Higher CO₂ lowers affinity, so more oxygen is unloaded where it is needed.",
+          "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        },
+        {
+          "t": "cloze",
+          "six": true,
+          "tier": "H",
+          "q": "Explain how the dissociation curves of foetal and adult haemoglobin allow the foetus to obtain oxygen.",
+          "text": "Foetal haemoglobin has a/an {higher|lower|equal} affinity for oxygen than adult haemoglobin.¶Its dissociation curve is to the {left|right|same position}.¶In the placenta the partial pressure of oxygen is {low|high|zero}. Here the mother’s haemoglobin {unloads|loads|keeps} oxygen.¶Foetal haemoglobin is {more|less|equally} saturated at this partial pressure, so oxygen moves from the mother’s blood to the {foetus’s|mother’s|placenta’s} blood.",
+          "why": "Higher affinity → curve left → foetal haemoglobin loads oxygen where maternal haemoglobin unloads."
+        },
+        {
+          "t": "mcq",
+          "alt": "a3-bohr-b2",
+          "tier": "H",
+          "q": "In respiring muscle, the oxyhaemoglobin dissociation curve shifts to the right. What does this mean for haemoglobin at the same partial pressure of oxygen?",
+          "opts": [
+            "It is less saturated, so more oxygen has been unloaded",
+            "It can never become fully saturated, even in the lungs",
+            "It is more saturated, so more oxygen has been loaded",
+            "It carries carbon dioxide in place of the oxygen"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "A lower affinity does not lower the maximum: at a high partial pressure in the lungs, haemoglobin still becomes almost fully saturated.",
+            "A shift to the right means a lower saturation at each partial pressure.",
+            "Carbon dioxide lowers the affinity; carbon dioxide does not take oxygen’s place."
+          ],
+          "why": "A right shift lowers the saturation at a given partial pressure in the tissues. The top of the curve still reaches nearly 100% in the lungs."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "In respiring muscle, the concentration of carbon dioxide rises. What happens to the oxyhaemoglobin dissociation curve?",
+          "opts": [
+            "It shifts to the right",
+            "It shifts to the left",
+            "It stays where it is",
+            "It becomes a straight line"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "A shift to the left means a higher affinity, which happens where carbon dioxide is low.",
+            "Carbon dioxide concentration does change the curve: this is the Bohr effect.",
+            "The curve keeps its S shape; it moves sideways."
+          ],
+          "why": "More carbon dioxide shifts the curve to the right (the Bohr effect).",
+          "seq": "bohr"
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Why does this shift help the muscle?",
+          "opts": [
+            "Haemoglobin’s affinity for oxygen falls, so more oxygen is unloaded",
+            "Haemoglobin’s affinity for oxygen rises, so more oxygen is loaded",
+            "Carbon dioxide replaces oxygen inside the muscle cells",
+            "More haemoglobin is made in the muscle tissue"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "A rise in affinity would make haemoglobin hold on to oxygen, not release it.",
+            "Carbon dioxide does not replace oxygen in cells.",
+            "Haemoglobin is in red blood cells; muscle does not make more of it."
+          ],
+          "why": "Lower affinity means that, at the same partial pressure of oxygen, haemoglobin unloads more oxygen to the respiring cells.",
+          "seq": "bohr"
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "During hard exercise, the pH of blood in the muscles falls. What is the effect on oxygen unloading?",
+          "opts": [
+            "More oxygen is unloaded, as lower pH reduces haemoglobin’s affinity",
+            "Less oxygen is unloaded, as lower pH increases haemoglobin’s affinity",
+            "There is no effect, as pH does not affect haemoglobin",
+            "Oxygen is unloaded in the lungs instead of in the muscles"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Lower pH reduces affinity; it does not increase it.",
+            "Carbon dioxide works by lowering pH, so pH does affect haemoglobin.",
+            "Affinity is high in the lungs, so oxygen is loaded there, not unloaded."
+          ],
+          "why": "Lower pH reduces haemoglobin’s affinity for oxygen, so the curve shifts right and more oxygen is unloaded.",
+          "seq": "bohr"
+        },
+        {
+          "t": "mcq",
+          "alt": "a3-bohr-b1",
+          "tier": "H",
+          "q": "A drug lowers haemoglobin’s affinity for oxygen. How does the dissociation curve change?",
+          "opts": [
+            "It shifts right, but still reaches about the same maximum saturation",
+            "It shifts right, and its maximum saturation becomes much lower",
+            "It shifts left, but still reaches about the same maximum saturation",
+            "It keeps its position, but the whole curve sits lower down on the graph"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Lower affinity does not stop haemoglobin filling up at high partial pressures.",
+            "A left shift means higher affinity.",
+            "That would be a lower maximum saturation, not a lower affinity."
+          ],
+          "why": "Affinity is how readily haemoglobin binds oxygen, so it changes where the curve sits. At high partial pressures, haemoglobin can still become almost fully saturated."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "Compare haemoglobin with a lower affinity for oxygen with normal haemoglobin, at the high partial pressure of oxygen in the lungs. How does its percentage saturation compare?",
+          "opts": [
+            "About the same",
+            "Much lower",
+            "Slightly higher"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Both curves level off near full saturation at high partial pressures",
+            "A lower affinity means a much lower maximum saturation, so less oxygen loads",
+            "A lower affinity means oxygen binds more readily to the haemoglobin",
+            "Lungs have a low partial pressure, so neither loads much oxygen"
+          ],
+          "a2": 0,
+          "why": "The difference shows at low partial pressures, in respiring tissues, where the lower-affinity haemoglobin unloads more oxygen."
+        },
+        {
+          "t": "sort",
+          "tier": "F",
+          "alt": "a3-bohr-b1",
+          "q": "Sort each example: is its oxyhaemoglobin dissociation curve to the right or to the left of the curve for adult human blood at rest?",
+          "cats": [
+            "To the right",
+            "To the left"
+          ],
+          "items": [
+            [
+              "Blood in a muscle with a high carbon dioxide concentration",
+              0
+            ],
+            [
+              "Blood with a lower pH",
+              0
+            ],
+            [
+              "Blood at a higher temperature",
+              0
+            ],
+            [
+              "Fetal haemoglobin",
+              1
+            ],
+            [
+              "Haemoglobin of a llama living at high altitude",
+              1
+            ],
+            [
+              "Haemoglobin of a lugworm living in burrows low in oxygen",
+              1
+            ]
+          ],
+          "why": "A curve to the right shows lower affinity, so more oxygen is unloaded. Animals living where oxygen is scarce, and a fetus, have haemoglobin with higher affinity, so their curves are to the left."
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "alt": "a3-bohr-b2",
+          "q": "Explain how the Bohr effect helps a muscle that is respiring quickly.",
+          "marks": [
+            "The muscle releases more carbon dioxide from respiration",
+            "Carbon dioxide lowers the pH of the blood",
+            "This changes the shape (tertiary structure) of haemoglobin",
+            "Haemoglobin’s affinity for oxygen falls",
+            "So more oxygen is unloaded to the muscle at the same partial pressure of oxygen"
+          ],
+          "why": "The curve shifts to the right exactly where more oxygen is needed."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "Marking trap. A student writes: “In respiring muscle, more carbon dioxide lowers haemoglobin’s affinity for oxygen, so more oxygen is unloaded.” Would this answer gain the mark?",
+          "opts": [
+            "Gains the mark",
+            "Does not gain it"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "It links carbon dioxide, affinity and unloading correctly",
+            "It is wrong, because carbon dioxide raises the affinity",
+            "It is wrong, because it should mention the lungs",
+            "It is wrong, because muscle does not need oxygen"
+          ],
+          "a2": 0,
+          "why": "This is a precise answer: it names the cause (carbon dioxide), the change (lower affinity) and the effect (more oxygen unloaded to respiring tissue).",
+          "nomnem": true
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "A mutation gives a person haemoglobin with a lower affinity for oxygen. What is the saturation of this haemoglobin with oxygen in the lungs, where the partial pressure of oxygen is high?",
+          "opts": [
+            "Still close to 100%",
+            "About 50%",
+            "Close to 0%"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "The curve is shifted to the right, but it still levels off near 100%",
+            "A lower affinity means that the haemoglobin can never be fully loaded",
+            "A lower affinity means the haemoglobin releases its oxygen in the lungs",
+            "The curve is shifted to the left, so less oxygen is loaded"
+          ],
+          "a2": 0,
+          "why": "A lower affinity shifts the curve right: less saturated at low partial pressures, so more unloading in tissues. A lower affinity does not lower the maximum saturation.",
+          "fixed": true
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "Llamas live at high altitude. Their haemoglobin has a higher affinity for oxygen than human haemoglobin. Which explanation fits?",
+          "opts": [
+            "It loads more oxygen at the low partial pressure of oxygen in their lungs",
+            "Each haemoglobin molecule can carry more oxygen than a human haemoglobin molecule"
+          ],
+          "a": 0,
+          "q2": "What makes it the right explanation?",
+          "opts2": [
+            "Affinity changes where the curve sits, not how much oxygen each molecule holds",
+            "Higher affinity means each haemoglobin molecule has more haem groups to carry oxygen",
+            "Higher affinity means the curve reaches a higher maximum saturation"
+          ],
+          "a2": 0,
+          "why": "A curve to the left loads oxygen at lower partial pressures. Each haemoglobin molecule still carries up to four oxygen molecules.",
+          "fit": true,
+          "nomnem": true
+        }
+      ],
+      "photoQuestions": [],
+      "photos": {},
+      "challenge": {
+        "teaching": "<p>A higher carbon dioxide concentration lowers the affinity of haemoglobin for oxygen, shifting the curve to the right (the Bohr effect). Carbon dioxide forms an acid, lowering pH and changing the shape of haemoglobin. In respiring tissues, more oxygen is unloaded; in the lungs, carbon dioxide is low, so oxygen is loaded readily.</p>",
+        "tasks": {
+          "challenge-bohr-read": {
+            "route": "challenge",
+            "title": "Read the curves",
+            "intro": "<p>The graph shows simulated dissociation curves for adult haemoglobin at low and high carbon dioxide.</p><figure class=\"haemo-figure\" style=\"margin:1rem 0;width:100%\"><svg viewBox=\"0 0 300 242\" role=\"img\" aria-labelledby=\"hb-bohr-t\" style=\"display:block;width:100%;max-width:20rem;height:auto;background:#fff\"><title id=\"hb-bohr-t\">Oxygen dissociation curves for adult haemoglobin at low and high carbon dioxide concentration. At 4 kPa, saturation is 59% at low carbon dioxide and 42% at high carbon dioxide.</title>\n<g stroke=\"#1f2933\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M58 24V190H286\"/><path d=\"M58 190v5\"/><path d=\"M90.3 190v5\"/><path d=\"M122.6 190v5\"/><path d=\"M154.89999999999998 190v5\"/><path d=\"M187.2 190v5\"/><path d=\"M219.5 190v5\"/><path d=\"M251.79999999999998 190v5\"/><path d=\"M284.09999999999997 190v5\"/><path d=\"M53 190h5\"/><path d=\"M53 148.5h5\"/><path d=\"M53 107h5\"/><path d=\"M53 65.5h5\"/><path d=\"M53 24h5\"/></g>\n<g stroke=\"#d5dde0\" stroke-width=\"1\"><path d=\"M58 148.5H286\"/><path d=\"M58 107H286\"/><path d=\"M58 65.5H286\"/><path d=\"M58 24H286\"/></g>\n<g font-size=\"14\" fill=\"#000\"><text x=\"58\" y=\"212\" text-anchor=\"middle\">0</text><text x=\"90.3\" y=\"212\" text-anchor=\"middle\">2</text><text x=\"122.6\" y=\"212\" text-anchor=\"middle\">4</text><text x=\"154.89999999999998\" y=\"212\" text-anchor=\"middle\">6</text><text x=\"187.2\" y=\"212\" text-anchor=\"middle\">8</text><text x=\"219.5\" y=\"212\" text-anchor=\"middle\">10</text><text x=\"251.79999999999998\" y=\"212\" text-anchor=\"middle\">12</text><text x=\"284.09999999999997\" y=\"212\" text-anchor=\"middle\">14</text><text x=\"49\" y=\"195\" text-anchor=\"end\">0</text><text x=\"49\" y=\"153.5\" text-anchor=\"end\">25</text><text x=\"49\" y=\"112\" text-anchor=\"end\">50</text><text x=\"49\" y=\"70.5\" text-anchor=\"end\">75</text><text x=\"49\" y=\"29\" text-anchor=\"end\">100</text><text x=\"172\" y=\"234\" text-anchor=\"middle\">Partial pressure of oxygen / kPa</text><text x=\"14\" y=\"107\" text-anchor=\"middle\" transform=\"rotate(-90 14 107)\">Saturation / %</text></g>\n<path d=\"M58.0 190.0L61.2 189.9L64.5 189.5L67.7 188.6L70.9 187.0L74.2 184.5L77.4 181.3L80.6 177.1L83.8 172.1L87.1 166.4L90.3 160.0L93.5 153.1L96.8 146.0L100.0 138.6L103.2 131.3L106.4 124.0L109.7 117.0L112.9 110.2L116.1 103.8L119.4 97.8L122.6 92.2L125.8 87.0L129.1 82.1L132.3 77.7L135.5 73.6L138.8 69.9L142.0 66.4L145.2 63.3L148.4 60.4L151.7 57.8L154.9 55.4L158.1 53.2L161.4 51.2L164.6 49.4L167.8 47.7L171.0 46.1L174.3 44.7L177.5 43.4L180.7 42.2L184.0 41.1L187.2 40.1L190.4 39.1L193.7 38.3L196.9 37.5L200.1 36.7L203.3 36.0L206.6 35.4L209.8 34.8L213.0 34.2L216.3 33.7L219.5 33.2L222.7 32.8L226.0 32.3L229.2 31.9L232.4 31.6L235.6 31.2L238.9 30.9L242.1 30.6L245.3 30.3L248.6 30.0L251.8 29.8L255.0 29.5L258.3 29.3L261.5 29.1L264.7 28.9L267.9 28.7L271.2 28.5L274.4 28.3L277.6 28.1L280.9 28.0L284.1 27.8\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\"/><text x=\"90.44999999999999\" y=\"124.02748711517391\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">L</text><path d=\"M58.0 190.0L61.2 190.0L64.5 189.8L67.7 189.3L70.9 188.4L74.2 187.2L77.4 185.4L80.6 183.2L83.8 180.4L87.1 177.1L90.3 173.3L93.5 169.0L96.8 164.3L100.0 159.2L103.2 153.9L106.4 148.4L109.7 142.7L112.9 137.0L116.1 131.3L119.4 125.6L122.6 120.1L125.8 114.7L129.1 109.5L132.3 104.5L135.5 99.8L138.8 95.3L142.0 91.0L145.2 87.0L148.4 83.2L151.7 79.6L154.9 76.3L158.1 73.2L161.4 70.3L164.6 67.5L167.8 65.0L171.0 62.6L174.3 60.4L177.5 58.4L180.7 56.4L184.0 54.7L187.2 53.0L190.4 51.4L193.7 50.0L196.9 48.6L200.1 47.3L203.3 46.1L206.6 45.0L209.8 44.0L213.0 43.0L216.3 42.1L219.5 41.2L222.7 40.4L226.0 39.7L229.2 38.9L232.4 38.3L235.6 37.6L238.9 37.0L242.1 36.5L245.3 35.9L248.6 35.4L251.8 35.0L255.0 34.5L258.3 34.1L261.5 33.7L264.7 33.3L267.9 33.0L271.2 32.6L274.4 32.3L277.6 32.0L280.9 31.7L284.1 31.4\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><text x=\"154.89999999999998\" y=\"92.29374684000638\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">H</text></svg><figcaption>L: low carbon dioxide (solid line). H: high carbon dioxide (dashed line).</figcaption></figure>",
+            "prompt": "What is the effect of a high carbon dioxide concentration on the curve?",
+            "kind": "choice",
+            "choices": [
+              [
+                "right",
+                "It moves to the right, so haemoglobin has a lower affinity"
+              ],
+              [
+                "left",
+                "It moves to the left, so haemoglobin has a higher affinity"
+              ],
+              [
+                "none",
+                "It has no effect"
+              ],
+              [
+                "higher",
+                "It reaches a higher maximum saturation"
+              ]
+            ],
+            "answer": "right",
+            "hints": [
+              "Compare the two curves at 4 kPa."
+            ],
+            "correct": "Curve H is to the right of curve L: at the same partial pressure, haemoglobin is less saturated, so its affinity is lower.",
+            "retry": "At 4 kPa, which curve shows the lower saturation?",
+            "model": "To the right: lower affinity.",
+            "next": "challenge-bohr-why"
+          },
+          "challenge-bohr-why": {
+            "route": "challenge",
+            "title": "Why does it shift?",
+            "intro": "<p>The graph shows simulated dissociation curves for adult haemoglobin at low and high carbon dioxide.</p><figure class=\"haemo-figure\" style=\"margin:1rem 0;width:100%\"><svg viewBox=\"0 0 300 242\" role=\"img\" aria-labelledby=\"hb-bohr-t\" style=\"display:block;width:100%;max-width:20rem;height:auto;background:#fff\"><title id=\"hb-bohr-t\">Oxygen dissociation curves for adult haemoglobin at low and high carbon dioxide concentration. At 4 kPa, saturation is 59% at low carbon dioxide and 42% at high carbon dioxide.</title>\n<g stroke=\"#1f2933\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M58 24V190H286\"/><path d=\"M58 190v5\"/><path d=\"M90.3 190v5\"/><path d=\"M122.6 190v5\"/><path d=\"M154.89999999999998 190v5\"/><path d=\"M187.2 190v5\"/><path d=\"M219.5 190v5\"/><path d=\"M251.79999999999998 190v5\"/><path d=\"M284.09999999999997 190v5\"/><path d=\"M53 190h5\"/><path d=\"M53 148.5h5\"/><path d=\"M53 107h5\"/><path d=\"M53 65.5h5\"/><path d=\"M53 24h5\"/></g>\n<g stroke=\"#d5dde0\" stroke-width=\"1\"><path d=\"M58 148.5H286\"/><path d=\"M58 107H286\"/><path d=\"M58 65.5H286\"/><path d=\"M58 24H286\"/></g>\n<g font-size=\"14\" fill=\"#000\"><text x=\"58\" y=\"212\" text-anchor=\"middle\">0</text><text x=\"90.3\" y=\"212\" text-anchor=\"middle\">2</text><text x=\"122.6\" y=\"212\" text-anchor=\"middle\">4</text><text x=\"154.89999999999998\" y=\"212\" text-anchor=\"middle\">6</text><text x=\"187.2\" y=\"212\" text-anchor=\"middle\">8</text><text x=\"219.5\" y=\"212\" text-anchor=\"middle\">10</text><text x=\"251.79999999999998\" y=\"212\" text-anchor=\"middle\">12</text><text x=\"284.09999999999997\" y=\"212\" text-anchor=\"middle\">14</text><text x=\"49\" y=\"195\" text-anchor=\"end\">0</text><text x=\"49\" y=\"153.5\" text-anchor=\"end\">25</text><text x=\"49\" y=\"112\" text-anchor=\"end\">50</text><text x=\"49\" y=\"70.5\" text-anchor=\"end\">75</text><text x=\"49\" y=\"29\" text-anchor=\"end\">100</text><text x=\"172\" y=\"234\" text-anchor=\"middle\">Partial pressure of oxygen / kPa</text><text x=\"14\" y=\"107\" text-anchor=\"middle\" transform=\"rotate(-90 14 107)\">Saturation / %</text></g>\n<path d=\"M58.0 190.0L61.2 189.9L64.5 189.5L67.7 188.6L70.9 187.0L74.2 184.5L77.4 181.3L80.6 177.1L83.8 172.1L87.1 166.4L90.3 160.0L93.5 153.1L96.8 146.0L100.0 138.6L103.2 131.3L106.4 124.0L109.7 117.0L112.9 110.2L116.1 103.8L119.4 97.8L122.6 92.2L125.8 87.0L129.1 82.1L132.3 77.7L135.5 73.6L138.8 69.9L142.0 66.4L145.2 63.3L148.4 60.4L151.7 57.8L154.9 55.4L158.1 53.2L161.4 51.2L164.6 49.4L167.8 47.7L171.0 46.1L174.3 44.7L177.5 43.4L180.7 42.2L184.0 41.1L187.2 40.1L190.4 39.1L193.7 38.3L196.9 37.5L200.1 36.7L203.3 36.0L206.6 35.4L209.8 34.8L213.0 34.2L216.3 33.7L219.5 33.2L222.7 32.8L226.0 32.3L229.2 31.9L232.4 31.6L235.6 31.2L238.9 30.9L242.1 30.6L245.3 30.3L248.6 30.0L251.8 29.8L255.0 29.5L258.3 29.3L261.5 29.1L264.7 28.9L267.9 28.7L271.2 28.5L274.4 28.3L277.6 28.1L280.9 28.0L284.1 27.8\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\"/><text x=\"90.44999999999999\" y=\"124.02748711517391\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">L</text><path d=\"M58.0 190.0L61.2 190.0L64.5 189.8L67.7 189.3L70.9 188.4L74.2 187.2L77.4 185.4L80.6 183.2L83.8 180.4L87.1 177.1L90.3 173.3L93.5 169.0L96.8 164.3L100.0 159.2L103.2 153.9L106.4 148.4L109.7 142.7L112.9 137.0L116.1 131.3L119.4 125.6L122.6 120.1L125.8 114.7L129.1 109.5L132.3 104.5L135.5 99.8L138.8 95.3L142.0 91.0L145.2 87.0L148.4 83.2L151.7 79.6L154.9 76.3L158.1 73.2L161.4 70.3L164.6 67.5L167.8 65.0L171.0 62.6L174.3 60.4L177.5 58.4L180.7 56.4L184.0 54.7L187.2 53.0L190.4 51.4L193.7 50.0L196.9 48.6L200.1 47.3L203.3 46.1L206.6 45.0L209.8 44.0L213.0 43.0L216.3 42.1L219.5 41.2L222.7 40.4L226.0 39.7L229.2 38.9L232.4 38.3L235.6 37.6L238.9 37.0L242.1 36.5L245.3 35.9L248.6 35.4L251.8 35.0L255.0 34.5L258.3 34.1L261.5 33.7L264.7 33.3L267.9 33.0L271.2 32.6L274.4 32.3L277.6 32.0L280.9 31.7L284.1 31.4\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><text x=\"154.89999999999998\" y=\"92.29374684000638\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">H</text></svg><figcaption>L: low carbon dioxide (solid line). H: high carbon dioxide (dashed line).</figcaption></figure>",
+            "prompt": "Which explains how carbon dioxide lowers haemoglobin’s affinity for oxygen?",
+            "kind": "choice",
+            "choices": [
+              [
+                "acid",
+                "Carbon dioxide forms an acid, lowering pH and changing the shape of haemoglobin"
+              ],
+              [
+                "compete",
+                "Carbon dioxide binds to the haem groups in place of oxygen"
+              ],
+              [
+                "temp",
+                "Carbon dioxide raises the temperature of the blood"
+              ],
+              [
+                "dilute",
+                "Carbon dioxide dilutes the oxygen in the blood"
+              ]
+            ],
+            "answer": "acid",
+            "hints": [
+              "What does dissolved carbon dioxide do to pH?"
+            ],
+            "correct": "Dissolved carbon dioxide forms carbonic acid; the lower pH changes haemoglobin’s tertiary/quaternary structure so oxygen is released more easily.",
+            "retry": "Think about pH.",
+            "model": "Lower pH changes haemoglobin’s shape.",
+            "next": "challenge-bohr-unload"
+          },
+          "challenge-bohr-unload": {
+            "route": "challenge",
+            "title": "Unloading in muscle",
+            "intro": "<p>Blood leaves the lungs, where carbon dioxide is low, and reaches exercising muscle, where carbon dioxide is high and the partial pressure of oxygen is 3 kPa.</p><div class=\"haemo-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Saturation at low and high carbon dioxide\"><table class=\"haemo-table\"><caption>Percentage saturation of adult haemoglobin</caption><thead><tr><th scope=\"col\">Partial pressure of oxygen / kPa</th><th scope=\"col\">Low CO₂ / %</th><th scope=\"col\">High CO₂ / %</th></tr></thead><tbody><tr><th scope=\"row\">12 (lungs)</th><td>97</td><td>93</td></tr><tr><th scope=\"row\">3 (respiring muscle)</th><td>40</td><td>25</td></tr></tbody></table></div>",
+            "prompt": "By how many percentage points does saturation fall between the lungs and the exercising muscle?",
+            "kind": "number",
+            "answer": 72,
+            "tolerance": 0,
+            "unitLabel": "percentage points",
+            "hints": [
+              "Use the lungs value for low CO₂ and the muscle value for high CO₂."
+            ],
+            "correct": "97 − 25 = 72 percentage points. Without the Bohr effect it would be 97 − 40 = 57.",
+            "retry": "Haemoglobin loads at low CO₂ in the lungs and unloads at high CO₂ in muscle.",
+            "model": "72 percentage points.",
+            "next": "challenge-bohr-explain"
+          },
+          "challenge-bohr-explain": {
+            "route": "challenge",
+            "title": "Explain the advantage",
+            "intro": "<p>The graph shows simulated dissociation curves for adult haemoglobin at low and high carbon dioxide.</p><figure class=\"haemo-figure\" style=\"margin:1rem 0;width:100%\"><svg viewBox=\"0 0 300 242\" role=\"img\" aria-labelledby=\"hb-bohr-t\" style=\"display:block;width:100%;max-width:20rem;height:auto;background:#fff\"><title id=\"hb-bohr-t\">Oxygen dissociation curves for adult haemoglobin at low and high carbon dioxide concentration. At 4 kPa, saturation is 59% at low carbon dioxide and 42% at high carbon dioxide.</title>\n<g stroke=\"#1f2933\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M58 24V190H286\"/><path d=\"M58 190v5\"/><path d=\"M90.3 190v5\"/><path d=\"M122.6 190v5\"/><path d=\"M154.89999999999998 190v5\"/><path d=\"M187.2 190v5\"/><path d=\"M219.5 190v5\"/><path d=\"M251.79999999999998 190v5\"/><path d=\"M284.09999999999997 190v5\"/><path d=\"M53 190h5\"/><path d=\"M53 148.5h5\"/><path d=\"M53 107h5\"/><path d=\"M53 65.5h5\"/><path d=\"M53 24h5\"/></g>\n<g stroke=\"#d5dde0\" stroke-width=\"1\"><path d=\"M58 148.5H286\"/><path d=\"M58 107H286\"/><path d=\"M58 65.5H286\"/><path d=\"M58 24H286\"/></g>\n<g font-size=\"14\" fill=\"#000\"><text x=\"58\" y=\"212\" text-anchor=\"middle\">0</text><text x=\"90.3\" y=\"212\" text-anchor=\"middle\">2</text><text x=\"122.6\" y=\"212\" text-anchor=\"middle\">4</text><text x=\"154.89999999999998\" y=\"212\" text-anchor=\"middle\">6</text><text x=\"187.2\" y=\"212\" text-anchor=\"middle\">8</text><text x=\"219.5\" y=\"212\" text-anchor=\"middle\">10</text><text x=\"251.79999999999998\" y=\"212\" text-anchor=\"middle\">12</text><text x=\"284.09999999999997\" y=\"212\" text-anchor=\"middle\">14</text><text x=\"49\" y=\"195\" text-anchor=\"end\">0</text><text x=\"49\" y=\"153.5\" text-anchor=\"end\">25</text><text x=\"49\" y=\"112\" text-anchor=\"end\">50</text><text x=\"49\" y=\"70.5\" text-anchor=\"end\">75</text><text x=\"49\" y=\"29\" text-anchor=\"end\">100</text><text x=\"172\" y=\"234\" text-anchor=\"middle\">Partial pressure of oxygen / kPa</text><text x=\"14\" y=\"107\" text-anchor=\"middle\" transform=\"rotate(-90 14 107)\">Saturation / %</text></g>\n<path d=\"M58.0 190.0L61.2 189.9L64.5 189.5L67.7 188.6L70.9 187.0L74.2 184.5L77.4 181.3L80.6 177.1L83.8 172.1L87.1 166.4L90.3 160.0L93.5 153.1L96.8 146.0L100.0 138.6L103.2 131.3L106.4 124.0L109.7 117.0L112.9 110.2L116.1 103.8L119.4 97.8L122.6 92.2L125.8 87.0L129.1 82.1L132.3 77.7L135.5 73.6L138.8 69.9L142.0 66.4L145.2 63.3L148.4 60.4L151.7 57.8L154.9 55.4L158.1 53.2L161.4 51.2L164.6 49.4L167.8 47.7L171.0 46.1L174.3 44.7L177.5 43.4L180.7 42.2L184.0 41.1L187.2 40.1L190.4 39.1L193.7 38.3L196.9 37.5L200.1 36.7L203.3 36.0L206.6 35.4L209.8 34.8L213.0 34.2L216.3 33.7L219.5 33.2L222.7 32.8L226.0 32.3L229.2 31.9L232.4 31.6L235.6 31.2L238.9 30.9L242.1 30.6L245.3 30.3L248.6 30.0L251.8 29.8L255.0 29.5L258.3 29.3L261.5 29.1L264.7 28.9L267.9 28.7L271.2 28.5L274.4 28.3L277.6 28.1L280.9 28.0L284.1 27.8\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\"/><text x=\"90.44999999999999\" y=\"124.02748711517391\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">L</text><path d=\"M58.0 190.0L61.2 190.0L64.5 189.8L67.7 189.3L70.9 188.4L74.2 187.2L77.4 185.4L80.6 183.2L83.8 180.4L87.1 177.1L90.3 173.3L93.5 169.0L96.8 164.3L100.0 159.2L103.2 153.9L106.4 148.4L109.7 142.7L112.9 137.0L116.1 131.3L119.4 125.6L122.6 120.1L125.8 114.7L129.1 109.5L132.3 104.5L135.5 99.8L138.8 95.3L142.0 91.0L145.2 87.0L148.4 83.2L151.7 79.6L154.9 76.3L158.1 73.2L161.4 70.3L164.6 67.5L167.8 65.0L171.0 62.6L174.3 60.4L177.5 58.4L180.7 56.4L184.0 54.7L187.2 53.0L190.4 51.4L193.7 50.0L196.9 48.6L200.1 47.3L203.3 46.1L206.6 45.0L209.8 44.0L213.0 43.0L216.3 42.1L219.5 41.2L222.7 40.4L226.0 39.7L229.2 38.9L232.4 38.3L235.6 37.6L238.9 37.0L242.1 36.5L245.3 35.9L248.6 35.4L251.8 35.0L255.0 34.5L258.3 34.1L261.5 33.7L264.7 33.3L267.9 33.0L271.2 32.6L274.4 32.3L277.6 32.0L280.9 31.7L284.1 31.4\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><text x=\"154.89999999999998\" y=\"92.29374684000638\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">H</text></svg><figcaption>L: low carbon dioxide (solid line). H: high carbon dioxide (dashed line).</figcaption></figure>",
+            "prompt": "Explain how the Bohr effect helps muscles during exercise. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "Start with the extra respiration."
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>More (aerobic) respiration in exercising muscle produces more carbon dioxide.</li><li>Higher carbon dioxide lowers the affinity of haemoglobin / shifts the curve to the right.</li><li>So more oxygen is unloaded to the muscle (for respiration).</li></ul>",
+            "model": "Exercising muscle respires faster and produces more carbon dioxide. This lowers haemoglobin’s affinity for oxygen, shifting the curve to the right, so more oxygen is unloaded to the muscle cells for respiration.",
+            "next": "challenge-bohr-lungs"
+          },
+          "challenge-bohr-lungs": {
+            "route": "challenge",
+            "title": "Back in the lungs",
+            "intro": "<p>The graph shows simulated dissociation curves for adult haemoglobin at low and high carbon dioxide.</p><figure class=\"haemo-figure\" style=\"margin:1rem 0;width:100%\"><svg viewBox=\"0 0 300 242\" role=\"img\" aria-labelledby=\"hb-bohr-t\" style=\"display:block;width:100%;max-width:20rem;height:auto;background:#fff\"><title id=\"hb-bohr-t\">Oxygen dissociation curves for adult haemoglobin at low and high carbon dioxide concentration. At 4 kPa, saturation is 59% at low carbon dioxide and 42% at high carbon dioxide.</title>\n<g stroke=\"#1f2933\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M58 24V190H286\"/><path d=\"M58 190v5\"/><path d=\"M90.3 190v5\"/><path d=\"M122.6 190v5\"/><path d=\"M154.89999999999998 190v5\"/><path d=\"M187.2 190v5\"/><path d=\"M219.5 190v5\"/><path d=\"M251.79999999999998 190v5\"/><path d=\"M284.09999999999997 190v5\"/><path d=\"M53 190h5\"/><path d=\"M53 148.5h5\"/><path d=\"M53 107h5\"/><path d=\"M53 65.5h5\"/><path d=\"M53 24h5\"/></g>\n<g stroke=\"#d5dde0\" stroke-width=\"1\"><path d=\"M58 148.5H286\"/><path d=\"M58 107H286\"/><path d=\"M58 65.5H286\"/><path d=\"M58 24H286\"/></g>\n<g font-size=\"14\" fill=\"#000\"><text x=\"58\" y=\"212\" text-anchor=\"middle\">0</text><text x=\"90.3\" y=\"212\" text-anchor=\"middle\">2</text><text x=\"122.6\" y=\"212\" text-anchor=\"middle\">4</text><text x=\"154.89999999999998\" y=\"212\" text-anchor=\"middle\">6</text><text x=\"187.2\" y=\"212\" text-anchor=\"middle\">8</text><text x=\"219.5\" y=\"212\" text-anchor=\"middle\">10</text><text x=\"251.79999999999998\" y=\"212\" text-anchor=\"middle\">12</text><text x=\"284.09999999999997\" y=\"212\" text-anchor=\"middle\">14</text><text x=\"49\" y=\"195\" text-anchor=\"end\">0</text><text x=\"49\" y=\"153.5\" text-anchor=\"end\">25</text><text x=\"49\" y=\"112\" text-anchor=\"end\">50</text><text x=\"49\" y=\"70.5\" text-anchor=\"end\">75</text><text x=\"49\" y=\"29\" text-anchor=\"end\">100</text><text x=\"172\" y=\"234\" text-anchor=\"middle\">Partial pressure of oxygen / kPa</text><text x=\"14\" y=\"107\" text-anchor=\"middle\" transform=\"rotate(-90 14 107)\">Saturation / %</text></g>\n<path d=\"M58.0 190.0L61.2 189.9L64.5 189.5L67.7 188.6L70.9 187.0L74.2 184.5L77.4 181.3L80.6 177.1L83.8 172.1L87.1 166.4L90.3 160.0L93.5 153.1L96.8 146.0L100.0 138.6L103.2 131.3L106.4 124.0L109.7 117.0L112.9 110.2L116.1 103.8L119.4 97.8L122.6 92.2L125.8 87.0L129.1 82.1L132.3 77.7L135.5 73.6L138.8 69.9L142.0 66.4L145.2 63.3L148.4 60.4L151.7 57.8L154.9 55.4L158.1 53.2L161.4 51.2L164.6 49.4L167.8 47.7L171.0 46.1L174.3 44.7L177.5 43.4L180.7 42.2L184.0 41.1L187.2 40.1L190.4 39.1L193.7 38.3L196.9 37.5L200.1 36.7L203.3 36.0L206.6 35.4L209.8 34.8L213.0 34.2L216.3 33.7L219.5 33.2L222.7 32.8L226.0 32.3L229.2 31.9L232.4 31.6L235.6 31.2L238.9 30.9L242.1 30.6L245.3 30.3L248.6 30.0L251.8 29.8L255.0 29.5L258.3 29.3L261.5 29.1L264.7 28.9L267.9 28.7L271.2 28.5L274.4 28.3L277.6 28.1L280.9 28.0L284.1 27.8\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\"/><text x=\"90.44999999999999\" y=\"124.02748711517391\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">L</text><path d=\"M58.0 190.0L61.2 190.0L64.5 189.8L67.7 189.3L70.9 188.4L74.2 187.2L77.4 185.4L80.6 183.2L83.8 180.4L87.1 177.1L90.3 173.3L93.5 169.0L96.8 164.3L100.0 159.2L103.2 153.9L106.4 148.4L109.7 142.7L112.9 137.0L116.1 131.3L119.4 125.6L122.6 120.1L125.8 114.7L129.1 109.5L132.3 104.5L135.5 99.8L138.8 95.3L142.0 91.0L145.2 87.0L148.4 83.2L151.7 79.6L154.9 76.3L158.1 73.2L161.4 70.3L164.6 67.5L167.8 65.0L171.0 62.6L174.3 60.4L177.5 58.4L180.7 56.4L184.0 54.7L187.2 53.0L190.4 51.4L193.7 50.0L196.9 48.6L200.1 47.3L203.3 46.1L206.6 45.0L209.8 44.0L213.0 43.0L216.3 42.1L219.5 41.2L222.7 40.4L226.0 39.7L229.2 38.9L232.4 38.3L235.6 37.6L238.9 37.0L242.1 36.5L245.3 35.9L248.6 35.4L251.8 35.0L255.0 34.5L258.3 34.1L261.5 33.7L264.7 33.3L267.9 33.0L271.2 32.6L274.4 32.3L277.6 32.0L280.9 31.7L284.1 31.4\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><text x=\"154.89999999999998\" y=\"92.29374684000638\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">H</text></svg><figcaption>L: low carbon dioxide (solid line). H: high carbon dioxide (dashed line).</figcaption></figure>",
+            "prompt": "Why is it an advantage that carbon dioxide concentration is low in the lungs?",
+            "kind": "choice",
+            "choices": [
+              [
+                "load",
+                "Haemoglobin’s affinity is higher, so it loads oxygen readily"
+              ],
+              [
+                "unload",
+                "Haemoglobin unloads oxygen into the alveoli"
+              ],
+              [
+                "ph",
+                "Blood pH falls, helping oxygen bind"
+              ],
+              [
+                "none",
+                "It makes no difference, because partial pressure of oxygen is high"
+              ]
+            ],
+            "answer": "load",
+            "hints": [
+              "Which curve applies in the lungs?"
+            ],
+            "correct": "With low carbon dioxide, haemoglobin has a higher affinity, so it becomes highly saturated as it passes through the lungs.",
+            "retry": "Low carbon dioxide means the curve is further left.",
+            "model": "Higher affinity, so oxygen loads readily.",
+            "next": "challenge-bohr-mouse"
+          },
+          "challenge-bohr-mouse": {
+            "route": "challenge",
+            "title": "A small mammal",
+            "intro": "<p>A mouse has a much higher rate of respiration per gram of body mass than a human. Mouse haemoglobin’s dissociation curve is to the right of human haemoglobin’s.</p>",
+            "prompt": "How does this help the mouse?",
+            "kind": "choice",
+            "choices": [
+              [
+                "unload",
+                "Its haemoglobin unloads oxygen more readily to its tissues"
+              ],
+              [
+                "load",
+                "Its haemoglobin loads oxygen more readily at low partial pressure"
+              ],
+              [
+                "co2",
+                "Its tissues produce less carbon dioxide"
+              ],
+              [
+                "more",
+                "It needs less oxygen"
+              ]
+            ],
+            "answer": "unload",
+            "hints": [
+              "A curve to the right means lower affinity."
+            ],
+            "correct": "Lower affinity means oxygen is unloaded more readily, supplying the high rate of respiration.",
+            "retry": "Lower affinity helps unloading.",
+            "model": "It unloads oxygen more readily.",
+            "next": "challenge-bohr-evaluate"
+          },
+          "challenge-bohr-evaluate": {
+            "route": "challenge",
+            "title": "Evaluate the claim",
+            "intro": "<p>The graph shows simulated dissociation curves for adult haemoglobin at low and high carbon dioxide.</p><figure class=\"haemo-figure\" style=\"margin:1rem 0;width:100%\"><svg viewBox=\"0 0 300 242\" role=\"img\" aria-labelledby=\"hb-bohr-t\" style=\"display:block;width:100%;max-width:20rem;height:auto;background:#fff\"><title id=\"hb-bohr-t\">Oxygen dissociation curves for adult haemoglobin at low and high carbon dioxide concentration. At 4 kPa, saturation is 59% at low carbon dioxide and 42% at high carbon dioxide.</title>\n<g stroke=\"#1f2933\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M58 24V190H286\"/><path d=\"M58 190v5\"/><path d=\"M90.3 190v5\"/><path d=\"M122.6 190v5\"/><path d=\"M154.89999999999998 190v5\"/><path d=\"M187.2 190v5\"/><path d=\"M219.5 190v5\"/><path d=\"M251.79999999999998 190v5\"/><path d=\"M284.09999999999997 190v5\"/><path d=\"M53 190h5\"/><path d=\"M53 148.5h5\"/><path d=\"M53 107h5\"/><path d=\"M53 65.5h5\"/><path d=\"M53 24h5\"/></g>\n<g stroke=\"#d5dde0\" stroke-width=\"1\"><path d=\"M58 148.5H286\"/><path d=\"M58 107H286\"/><path d=\"M58 65.5H286\"/><path d=\"M58 24H286\"/></g>\n<g font-size=\"14\" fill=\"#000\"><text x=\"58\" y=\"212\" text-anchor=\"middle\">0</text><text x=\"90.3\" y=\"212\" text-anchor=\"middle\">2</text><text x=\"122.6\" y=\"212\" text-anchor=\"middle\">4</text><text x=\"154.89999999999998\" y=\"212\" text-anchor=\"middle\">6</text><text x=\"187.2\" y=\"212\" text-anchor=\"middle\">8</text><text x=\"219.5\" y=\"212\" text-anchor=\"middle\">10</text><text x=\"251.79999999999998\" y=\"212\" text-anchor=\"middle\">12</text><text x=\"284.09999999999997\" y=\"212\" text-anchor=\"middle\">14</text><text x=\"49\" y=\"195\" text-anchor=\"end\">0</text><text x=\"49\" y=\"153.5\" text-anchor=\"end\">25</text><text x=\"49\" y=\"112\" text-anchor=\"end\">50</text><text x=\"49\" y=\"70.5\" text-anchor=\"end\">75</text><text x=\"49\" y=\"29\" text-anchor=\"end\">100</text><text x=\"172\" y=\"234\" text-anchor=\"middle\">Partial pressure of oxygen / kPa</text><text x=\"14\" y=\"107\" text-anchor=\"middle\" transform=\"rotate(-90 14 107)\">Saturation / %</text></g>\n<path d=\"M58.0 190.0L61.2 189.9L64.5 189.5L67.7 188.6L70.9 187.0L74.2 184.5L77.4 181.3L80.6 177.1L83.8 172.1L87.1 166.4L90.3 160.0L93.5 153.1L96.8 146.0L100.0 138.6L103.2 131.3L106.4 124.0L109.7 117.0L112.9 110.2L116.1 103.8L119.4 97.8L122.6 92.2L125.8 87.0L129.1 82.1L132.3 77.7L135.5 73.6L138.8 69.9L142.0 66.4L145.2 63.3L148.4 60.4L151.7 57.8L154.9 55.4L158.1 53.2L161.4 51.2L164.6 49.4L167.8 47.7L171.0 46.1L174.3 44.7L177.5 43.4L180.7 42.2L184.0 41.1L187.2 40.1L190.4 39.1L193.7 38.3L196.9 37.5L200.1 36.7L203.3 36.0L206.6 35.4L209.8 34.8L213.0 34.2L216.3 33.7L219.5 33.2L222.7 32.8L226.0 32.3L229.2 31.9L232.4 31.6L235.6 31.2L238.9 30.9L242.1 30.6L245.3 30.3L248.6 30.0L251.8 29.8L255.0 29.5L258.3 29.3L261.5 29.1L264.7 28.9L267.9 28.7L271.2 28.5L274.4 28.3L277.6 28.1L280.9 28.0L284.1 27.8\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\"/><text x=\"90.44999999999999\" y=\"124.02748711517391\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">L</text><path d=\"M58.0 190.0L61.2 190.0L64.5 189.8L67.7 189.3L70.9 188.4L74.2 187.2L77.4 185.4L80.6 183.2L83.8 180.4L87.1 177.1L90.3 173.3L93.5 169.0L96.8 164.3L100.0 159.2L103.2 153.9L106.4 148.4L109.7 142.7L112.9 137.0L116.1 131.3L119.4 125.6L122.6 120.1L125.8 114.7L129.1 109.5L132.3 104.5L135.5 99.8L138.8 95.3L142.0 91.0L145.2 87.0L148.4 83.2L151.7 79.6L154.9 76.3L158.1 73.2L161.4 70.3L164.6 67.5L167.8 65.0L171.0 62.6L174.3 60.4L177.5 58.4L180.7 56.4L184.0 54.7L187.2 53.0L190.4 51.4L193.7 50.0L196.9 48.6L200.1 47.3L203.3 46.1L206.6 45.0L209.8 44.0L213.0 43.0L216.3 42.1L219.5 41.2L222.7 40.4L226.0 39.7L229.2 38.9L232.4 38.3L235.6 37.6L238.9 37.0L242.1 36.5L245.3 35.9L248.6 35.4L251.8 35.0L255.0 34.5L258.3 34.1L261.5 33.7L264.7 33.3L267.9 33.0L271.2 32.6L274.4 32.3L277.6 32.0L280.9 31.7L284.1 31.4\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><text x=\"154.89999999999998\" y=\"92.29374684000638\" font-size=\"14\" font-weight=\"700\" fill=\"#000\">H</text></svg><figcaption>L: low carbon dioxide (solid line). H: high carbon dioxide (dashed line).</figcaption></figure><div class=\"haemo-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Saturation at low and high carbon dioxide\"><table class=\"haemo-table\"><caption>Percentage saturation of adult haemoglobin</caption><thead><tr><th scope=\"col\">Partial pressure of oxygen / kPa</th><th scope=\"col\">Low CO₂ / %</th><th scope=\"col\">High CO₂ / %</th></tr></thead><tbody><tr><th scope=\"row\">12 (lungs)</th><td>97</td><td>93</td></tr><tr><th scope=\"row\">3 (respiring muscle)</th><td>40</td><td>25</td></tr></tbody></table></div>",
+            "prompt": "A student says: “The Bohr effect is a disadvantage, because haemoglobin carries less oxygen when carbon dioxide is high.” Evaluate this claim. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "Compare the effect of high CO₂ at 12 kPa with its effect at 3 kPa."
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>True that at the same partial pressure, haemoglobin is less saturated at high carbon dioxide.</li><li>But in the lungs carbon dioxide is low, and even at high CO₂ the difference at 12 kPa is small (97% vs 93%).</li><li>At 3 kPa, high CO₂ gives 25% compared with 40%, so 15 percentage points more oxygen is unloaded where it is needed / the effect increases delivery to respiring tissue.</li></ul><p>Any three.</p>",
+            "model": "It is true that haemoglobin is less saturated at high carbon dioxide. But loading happens in the lungs, where carbon dioxide is low, and even at 12 kPa the difference is small (97% compared with 93%). In respiring muscle, saturation falls to 25% instead of 40%, so 15 percentage points more oxygen is unloaded where it is needed. The effect is an advantage.",
+            "next": null
+          }
+        },
+        "ids": [
+          "challenge-bohr-read",
+          "challenge-bohr-why",
+          "challenge-bohr-unload",
+          "challenge-bohr-explain",
+          "challenge-bohr-lungs",
+          "challenge-bohr-mouse",
+          "challenge-bohr-evaluate"
+        ],
+        "previousTask": {
+          "challenge-bohr-why": "challenge-bohr-read",
+          "challenge-bohr-unload": "challenge-bohr-why",
+          "challenge-bohr-explain": "challenge-bohr-unload",
+          "challenge-bohr-lungs": "challenge-bohr-explain",
+          "challenge-bohr-mouse": "challenge-bohr-lungs",
+          "challenge-bohr-evaluate": "challenge-bohr-mouse"
+        }
+      },
+      "takeHome": [
+        "At the same oxygen partial pressure, more carbon dioxide lowers haemoglobin’s oxygen affinity, shifting the curve right.",
+        "This Bohr effect increases oxygen unloading in respiring tissues.",
+        "Carbon dioxide forms an acid in blood, lowering pH and changing haemoglobin’s shape.",
+        "A left shift (higher affinity) suits a foetus or animal in low oxygen; a right shift (lower affinity) suits a small, active animal with a high metabolic rate."
+      ],
+      "examNotes": [
+        [
+          "For a dissociation curve, use the curve you are given.",
+          "At the same oxygen partial pressure"
+        ]
+      ],
+      "examTraps": [
+        {
+          "exam": "The oxygen dissociation curve for a mouse is to the right of the curve for a horse. Explain the advantage to the mouse.",
+          "marks": 2,
+          "pupil": "The mouse has a lower affinity for oxygen, so oxygen can be released.",
+          "ask": "Which rewrite gains both marks?",
+          "opts": [
+            "Mouse haemoglobin has a lower affinity for oxygen, so more oxygen is unloaded for respiration",
+            "Mouse haemoglobin has a higher affinity for oxygen, so more oxygen is loaded in the lungs",
+            "The mouse has a lower affinity for oxygen, so it needs less oxygen for respiration",
+            "The mouse has a lower affinity for oxygen, so oxygen is loaded more readily"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "A curve to the right shows a lower affinity.",
+            "The mouse needs more oxygen per gram, not less.",
+            "A lower affinity means that oxygen is loaded less readily and unloaded more readily."
+          ],
+          "hint": "Which molecule has the affinity? Is ‘can be released’ a comparison?",
+          "why": "An animal does not have an affinity for oxygen. Its haemoglobin does. The second mark needs ‘more’ oxygen.",
+          "write": "Mouse haemoglobin has a lower affinity for oxygen, so more oxygen is unloaded to cells for respiration."
+        }
+      ],
+      "vocabulary": [
+        {
+          "id": "bohr-effect",
+          "term": "Bohr effect",
+          "meaning": "Haemoglobin binds oxygen less readily when carbon dioxide rises and pH falls.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "proteins",
+            "lungs"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+          ],
+          "catchup": "#catchup-a3-bohr",
+          "here": "This helps oxygen leave the blood where respiration is releasing carbon dioxide."
+        }
+      ]
+    }
+  ],
+  "haemoglobinAdditionalPractice": {
+    "teaching": "<p>At the same oxygen partial pressure, higher saturation indicates higher affinity under these stated conditions. Loading and unloading depend on the lung and tissue partial pressures, not the affinity label alone.</p><p>Subtract tissue saturation from lung saturation to find the percentage-point fall. If haemoglobin oxygen capacity is equal, this fall compares oxygen released per equal volume of blood. Delivery per unit time also depends on blood flow; haemoglobin concentration, dissolved oxygen and other conditions can change the comparison.</p>",
+    "tasks": {
+      "challenge-affinity": {
+        "route": "challenge",
+        "title": "Compare affinity",
+        "intro": "<p>Two haemoglobin samples, A and B, are equilibrated at each stated oxygen partial pressure. Results are simulated. Each blood sample has the same haemoglobin concentration and oxygen-carrying capacity. Assume each reaches the listed equilibrium saturation, ignore dissolved oxygen and hold blood flow constant. A and B are compared at the same lung and tissue partial pressures.</p><div class=\"haemo-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Simulated haemoglobin saturation data\"><table class=\"haemo-table\"><caption>Haemoglobin saturation at each oxygen partial pressure</caption><thead><tr><th scope=\"col\">Oxygen partial pressure / kPa</th><th scope=\"col\">A / %</th><th scope=\"col\">B / %</th></tr></thead><tbody><tr><th scope=\"row\">10 (lung, condition 1)</th><td>96</td><td>99</td></tr><tr><th scope=\"row\">5 (lung, condition 2)</th><td>72</td><td>86</td></tr><tr><th scope=\"row\">4 (lung, condition 3)</th><td>60</td><td>80</td></tr><tr><th scope=\"row\">3 (tissue, all conditions)</th><td>48</td><td>65</td></tr></tbody></table></div>",
+        "prompt": "At 3 kPa, which sample has the higher saturation?",
+        "kind": "choice",
+        "choices": [
+          [
+            "a",
+            "A"
+          ],
+          [
+            "b",
+            "B"
+          ],
+          [
+            "same",
+            "They are equal"
+          ]
+        ],
+        "answer": "b",
+        "hints": [
+          "Compare A and B at the same partial pressure."
+        ],
+        "correct": "B is 65% saturated compared with 48% for A at 3 kPa. B has the higher oxygen affinity under these conditions.",
+        "retry": "Use the row at 3 kPa and compare the two saturations.",
+        "model": "B: 65% compared with 48% for A at 3 kPa.",
+        "next": "challenge-unload"
+      },
+      "challenge-unload": {
+        "route": "challenge",
+        "title": "Compare unloading",
+        "intro": "<p>Two haemoglobin samples, A and B, are equilibrated at each stated oxygen partial pressure. Results are simulated. Each blood sample has the same haemoglobin concentration and oxygen-carrying capacity. Assume each reaches the listed equilibrium saturation, ignore dissolved oxygen and hold blood flow constant. A and B are compared at the same lung and tissue partial pressures.</p><div class=\"haemo-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Simulated haemoglobin saturation data\"><table class=\"haemo-table\"><caption>Haemoglobin saturation at each oxygen partial pressure</caption><thead><tr><th scope=\"col\">Oxygen partial pressure / kPa</th><th scope=\"col\">A / %</th><th scope=\"col\">B / %</th></tr></thead><tbody><tr><th scope=\"row\">10 (lung, condition 1)</th><td>96</td><td>99</td></tr><tr><th scope=\"row\">5 (lung, condition 2)</th><td>72</td><td>86</td></tr><tr><th scope=\"row\">4 (lung, condition 3)</th><td>60</td><td>80</td></tr><tr><th scope=\"row\">3 (tissue, all conditions)</th><td>48</td><td>65</td></tr></tbody></table></div>",
+        "prompt": "In condition 1, by how many percentage points does A’s saturation fall between lungs and tissue?",
+        "kind": "number",
+        "answer": 48,
+        "tolerance": 0,
+        "unitLabel": "percentage points",
+        "hints": [
+          "Subtract A’s tissue saturation from its lung saturation."
+        ],
+        "correct": "96 − 48 = 48 percentage points. B falls by 99 − 65 = 34 percentage points. With equal capacity and flow, A releases more oxygen per equal volume of blood in this model.",
+        "retry": "Use A’s 10 kPa lung value and 3 kPa tissue value.",
+        "model": "96 − 48 = 48 percentage points.",
+        "next": "challenge-altitude"
+      },
+      "challenge-altitude": {
+        "route": "challenge",
+        "title": "Change lung conditions",
+        "intro": "<p>Two haemoglobin samples, A and B, are equilibrated at each stated oxygen partial pressure. Results are simulated. Each blood sample has the same haemoglobin concentration and oxygen-carrying capacity. Assume each reaches the listed equilibrium saturation, ignore dissolved oxygen and hold blood flow constant. A and B are compared at the same lung and tissue partial pressures.</p><div class=\"haemo-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Simulated haemoglobin saturation data\"><table class=\"haemo-table\"><caption>Haemoglobin saturation at each oxygen partial pressure</caption><thead><tr><th scope=\"col\">Oxygen partial pressure / kPa</th><th scope=\"col\">A / %</th><th scope=\"col\">B / %</th></tr></thead><tbody><tr><th scope=\"row\">10 (lung, condition 1)</th><td>96</td><td>99</td></tr><tr><th scope=\"row\">5 (lung, condition 2)</th><td>72</td><td>86</td></tr><tr><th scope=\"row\">4 (lung, condition 3)</th><td>60</td><td>80</td></tr><tr><th scope=\"row\">3 (tissue, all conditions)</th><td>48</td><td>65</td></tr></tbody></table></div>",
+        "prompt": "In condition 2, which sample releases more oxygen per equal volume of blood between the lungs and tissue?",
+        "kind": "choice",
+        "choices": [
+          [
+            "a",
+            "A"
+          ],
+          [
+            "b",
+            "B"
+          ],
+          [
+            "same",
+            "They release the same amount"
+          ]
+        ],
+        "answer": "a",
+        "hints": [
+          "Calculate the fall in saturation for each sample using 5 kPa in the lungs and 3 kPa in the tissue."
+        ],
+        "correct": "A falls 72 − 48 = 24 percentage points; B falls 86 − 65 = 21. B loads more, but its higher tissue saturation means it retains more oxygen in this comparison.",
+        "retry": "Compare the lung-to-tissue falls, not the lung saturations alone.",
+        "model": "A falls by 24 points and B by 21 points; equal capacity makes A’s release greater per equal volume of blood.",
+        "next": "challenge-low-oxygen"
+      },
+      "challenge-low-oxygen": {
+        "route": "challenge",
+        "title": "Lower lung oxygen further",
+        "intro": "<p>Two haemoglobin samples, A and B, are equilibrated at each stated oxygen partial pressure. Results are simulated. Each blood sample has the same haemoglobin concentration and oxygen-carrying capacity. Assume each reaches the listed equilibrium saturation, ignore dissolved oxygen and hold blood flow constant. A and B are compared at the same lung and tissue partial pressures.</p><div class=\"haemo-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Simulated haemoglobin saturation data\"><table class=\"haemo-table\"><caption>Haemoglobin saturation at each oxygen partial pressure</caption><thead><tr><th scope=\"col\">Oxygen partial pressure / kPa</th><th scope=\"col\">A / %</th><th scope=\"col\">B / %</th></tr></thead><tbody><tr><th scope=\"row\">10 (lung, condition 1)</th><td>96</td><td>99</td></tr><tr><th scope=\"row\">5 (lung, condition 2)</th><td>72</td><td>86</td></tr><tr><th scope=\"row\">4 (lung, condition 3)</th><td>60</td><td>80</td></tr><tr><th scope=\"row\">3 (tissue, all conditions)</th><td>48</td><td>65</td></tr></tbody></table></div>",
+        "prompt": "In condition 3, the lung partial pressure falls to 4 kPa while tissue partial pressure remains at 3 kPa. Which sample releases more oxygen per equal volume of blood?",
+        "kind": "choice",
+        "choices": [
+          [
+            "a",
+            "A"
+          ],
+          [
+            "b",
+            "B"
+          ],
+          [
+            "same",
+            "They release the same amount"
+          ]
+        ],
+        "answer": "b",
+        "hints": [
+          "For each sample, subtract the tissue saturation at 3 kPa from the lung saturation at 4 kPa."
+        ],
+        "correct": "A falls 60 − 48 = 12 percentage points; B falls 80 − 65 = 15. B now releases more per equal blood volume because its greater loading more than offsets its higher tissue saturation.",
+        "retry": "Calculate both lung-to-tissue saturation falls before comparing them.",
+        "model": "A falls by 12 points and B by 15 points. Under the equal-capacity assumption, B releases more per equal blood volume in this condition.",
+        "next": "challenge-evaluate"
+      },
+      "challenge-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the claim",
+        "intro": "<p>Two haemoglobin samples, A and B, are equilibrated at each stated oxygen partial pressure. Results are simulated. Each blood sample has the same haemoglobin concentration and oxygen-carrying capacity. Assume each reaches the listed equilibrium saturation, ignore dissolved oxygen and hold blood flow constant. A and B are compared at the same lung and tissue partial pressures.</p><div class=\"haemo-table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Simulated haemoglobin saturation data\"><table class=\"haemo-table\"><caption>Haemoglobin saturation at each oxygen partial pressure</caption><thead><tr><th scope=\"col\">Oxygen partial pressure / kPa</th><th scope=\"col\">A / %</th><th scope=\"col\">B / %</th></tr></thead><tbody><tr><th scope=\"row\">10 (lung, condition 1)</th><td>96</td><td>99</td></tr><tr><th scope=\"row\">5 (lung, condition 2)</th><td>72</td><td>86</td></tr><tr><th scope=\"row\">4 (lung, condition 3)</th><td>60</td><td>80</td></tr><tr><th scope=\"row\">3 (tissue, all conditions)</th><td>48</td><td>65</td></tr></tbody></table></div>",
+        "prompt": "A student claims that B always supplies more oxygen to tissues because it has higher affinity. Evaluate the claim using all three conditions and explain what else is needed to compare oxygen delivery per minute.",
+        "kind": "written",
+        "hints": [
+          "Compare all three lung-to-tissue differences. What determines oxygen per unit blood, and how much blood arrives each minute?"
+        ],
+        "criteria": "Compare all three saturation differences, explain the loading–unloading trade-off and identify capacity and flow assumptions.",
+        "model": "B loads more at each stated lung pressure but also remains more saturated at the tissue pressure. A falls by 48 versus B’s 34 points in condition 1 and by 24 versus 21 in condition 2; in condition 3, A falls by 12 versus B’s 15 points. Under the equal-capacity assumption A releases more per equal blood volume in the first two comparisons, while B releases more in the third. Delivery per minute also depends on blood flow and oxygen capacity, including haemoglobin concentration; the results do not establish what happens under other pressures or conditions.",
+        "next": null
+      }
+    },
+    "ids": [
+      "challenge-affinity",
+      "challenge-unload",
+      "challenge-altitude",
+      "challenge-low-oxygen",
+      "challenge-evaluate"
+    ],
+    "previousTask": {
+      "challenge-unload": "challenge-affinity",
+      "challenge-altitude": "challenge-unload",
+      "challenge-low-oxygen": "challenge-altitude",
+      "challenge-evaluate": "challenge-low-oxygen"
+    }
+  }
+}
