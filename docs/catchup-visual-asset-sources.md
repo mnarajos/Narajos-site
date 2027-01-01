@@ -789,6 +789,8 @@ New original figures, drawn by script:
 - `public/human-biology/f170-impulse-points.svg`: the curve of `f170-membrane-potential.svg` with four lettered points and more values on the axis. Illustrative values.
 - `public/human-biology/f170-three-arteries.svg`: a normal artery, an artery with a plaque inside its wall and an artery with a bulge, cut lengthways. Not to scale.
 
+`hb-cardiac-fibrosis-close.webp` (31 December 2026) is a close-up cropped from `hb-cardiac-interstitial-fibrosis.webp` (Mikael Häggström, CC0), enlarged and converted to WebP. The two `f170-heart-fibrosis` drawings are traced from it.
+
 Four photographs already in lessons are also used in questions, with the same credits: `hb-cardiac-interstitial-fibrosis.webp`, `hb-lung-emphysema-comparison.webp`, `wellcome-normal-brain-sagittal-mri.webp` and `radiopaedia-normal-cervical-axial-mri.webp`.
 
 ### Human Biology maths lessons: figures added 24 December 2026
