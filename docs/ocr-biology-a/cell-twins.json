@@ -4248,6 +4248,42 @@
       "aqa": "080a71f603d19ba055c201450410103a1e5b1348cf4c68da8ceed1d97fda0145",
       "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
       "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "a599dc0849a3ddddf8e8e005d773fe20cf1b195e4f5e0de9dc7b98e1038f7a34",
+      "ocr": "ce15b670fbc17428250cba527f31d208a0cbf09233da91cd4390513aecfc0dbf",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "4c922795614aa04e952c24c855998b83c6eb596a2292c6e98891186b849c09c0",
+      "ocr": "2b00328066ed0646b3bd2d69a89a739a8691b84f5ef8501932c123df3ba533c6",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "3d4fef97f538ea1b8a8dd0f55a98a49e1eb0e8f5e59f19af77b63a3cdc2bbbc8",
+      "ocr": "3aa3341f92d6fa6928dadba764658d1b06dde32a891fb8da2d450af6baab627b",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "c76e79ed4a38d72acd898526b05eb9cacdcddc5ade1517884af68ac3db5a5e07",
+      "ocr": "188d6d4605fd9195c31dea0c0e76eec16f172a424d8f53aa4918c648f2bd7a62",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "6b706718a96f168c94cb83ce6b669120784c59aca5dcff7f9568f90ed9d54d3a",
+      "ocr": "dbc6bdd53ded6f31220a6ee0ff789a4b25dd8482aa6b70fd0f69daca8d733807",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "1789505fc7d0c50dc25dc1eba9582cf85b06c4b67c31bf25836603c738fd3c2a",
+      "ocr": "0ca39d20c755b5f014a8a19f5f2bdbbb27a314e647c8acbe8fbc72198dbc05f5",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     }
   ]
 }
