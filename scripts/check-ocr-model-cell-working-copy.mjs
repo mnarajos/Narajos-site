@@ -11,6 +11,7 @@ assert.equal(review.questions.length,original.length+1);
 assert.match(review.questions[original.length].q,/exchange surface/i);
 assert.deepEqual(review.challenge.ids.filter(id=>id!=='sa-plan'),source.challenge.ids);
 assert(review.challenge.ids.includes('sa-plan'));
+for(const id of review.challenge.ids)assert(review.challenge.tasks[id].teaching?.includes("<li>"),`${id} needs task-specific teaching`);
 assert.deepEqual(review.photos,source.photos);
 assert.deepEqual(review.sourceExamTraps,source.examTraps);
 assert.equal(review.questionEvidence.length,review.questions.length);

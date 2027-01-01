@@ -89,7 +89,7 @@ function plView(){const pl=cr.plate;if(!pl)return`<div class="fig app"><p class=
   h+=`<div class="row mrow"><button type="button" class="btn small icon" id="rturn" title="Turn the ruler 90°" aria-label="Turn the ruler 90 degrees">${I("turn",20)}</button></div>`;}
  else{h+=`<div id="plwrap"><svg id="psvg" viewBox="0 0 560 520" role="img" aria-label="${esc(plAria(pl,t))}">${pv.view==="exam"&&ready?plateExam(pl):platePhoto(pl,t)}</svg></div>`;
   h+=`<p class="cap1">${ready?(pv.view==="exam"?"The same plate drawn as exam papers do: bacterial lawn grey, clear zones white.":"Your plate after 48 hours at 25 °C, lid on. Plates are never opened after incubation."):"Incubating at 25 °C…"}</p>`;
-  if(ready)h+=`<div class="row"><button type="button" class="btn small icon" id="replay" title="Watch the incubation again" aria-label="Watch the incubation again">${I("reset",20)}</button></div>`;}
+  if(ready)h+=`<div class="row"><button type="button" class="btn small icon" id="replay" title="Replay incubation" aria-label="Replay incubation">${I("reset",20)}</button></div>`;}
 //@@ alevel
  if(pv.mode!=="measure"||!ready)h+=`<div class="key">${AB.map(([L,n])=>`<span><b>${L}</b>${n}</span>`).join("")}</div>`;h+=`</div>`;
 //@@ human

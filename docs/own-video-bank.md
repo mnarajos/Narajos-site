@@ -14,7 +14,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 
 - **Picking up an unplaced clip.** "Possible use" notes are suggestions, not instructions. Check `public/assets/lesson-animation.js` and the lesson files first, watch the clip before captioning, apply the places and blur rules, check AQA wording, and update this file with where it was placed. Clips play muted.
 
-## Files (85)
+## Files (86)
 
 | File | Size (px) | Length | What is shown |
 | --- | --- | --- | --- |
@@ -113,3 +113,4 @@ Also placed with the same credit: Slinky drop (GCSE Physics resultant force; KS3
 | `own-orange-fish-resting-on-leaf.mp4` | 720 x 1280 | 9.8 s | an orange fish resting on a leaf in a tank, then a close view of its head, eye and gill cover. Sound removed. Possible use: gas exchange in fish, gill cover. Watch it to confirm whether the gill cover can be seen moving before the caption says so. Added 30 December 2026. |
 | `own-mimosa-leaves-folding-when-touched.mp4` | 720 x 1280 | 17.0 s | a finger taps the leaves of a potted Mimosa and the leaflets fold together. PLACED: GCSE Learn b3-plantdefence, 31 December 2026. |
 | `own-mimosa-leaf-held-and-shaken.mp4` | 720 x 1280 | 11.8 s | a hand holds one picked Mimosa leaf over a metal sink and waves it. Possible use: not yet known; ask Dr Narajos what it was meant to show. |
+| `own-spoon-in-glass-filling-with-water.mp4` | 720 x 1280 | 32.2 s | water poured into a glass holding a spoon; the handle appears to break at the water line. Sound removed. PLACED: GCSE Learn p6-emprops, 1 January 2027, with a two-panel still `spoon-empty-and-full-glass.webp` (frames at about 1 s and the end, cropped, dashed guide line and circle added). |

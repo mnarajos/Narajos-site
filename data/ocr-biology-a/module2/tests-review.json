@@ -480,6 +480,7 @@
         "correct": "Iodine/potassium iodide turns from orange to blue-black with starch.",
         "retry": "Which test is specific to starch?",
         "model": "Iodine/potassium iodide: blue-black.",
+        "teaching": "<ul><li>Biochemical tests use reagents that produce an observable result with particular substances.</li><li>Choose a test for the substance of interest and compare its result with suitable controls.</li></ul>",
         "next": "te-sucrose"
       },
       "te-sucrose": {
@@ -513,6 +514,7 @@
         "correct": "Acid hydrolyses sucrose into glucose and fructose, which are reducing sugars. Neutralising lets Benedict’s work. A positive result after hydrolysis does not identify sucrose specifically.",
         "retry": "Benedict’s detects reducing sugars directly.",
         "model": "Hydrolyse with acid, neutralise, then repeat Benedict’s. A positive result is consistent with a non-reducing sugar under these conditions; it does not identify sucrose specifically.",
+        "teaching": "<ul><li>Some reagents respond to only certain kinds of sugar.</li><li>Conditions such as pH and temperature can affect a test; use a control to check that the procedure works.</li></ul>",
         "next": "te-read"
       },
       "te-read": {
@@ -530,6 +532,7 @@
         "correct": "The readings are in proportion: ⟦0.46|0.10⟧ = 4.6 mmol dm⁻³, which lies between the 4 and 6 standards. In a quantitative Benedict’s method that measures remaining blue reagent, absorbance falls as glucose concentration rises, so check which reagent a question uses.",
         "retry": "Find where 0.46 lies between 0.40 and 0.60.",
         "model": "4.6 mmol dm⁻³.",
+        "teaching": "<ul><li>A calibration uses known standards to relate a measured signal to concentration.</li><li>For example, if readings 0.2 and 0.4 correspond to 2 and 4 units on a straight-line calibration, a reading of 0.3 corresponds to 3 units.</li></ul>",
         "next": "te-range"
       },
       "te-range": {
@@ -563,6 +566,7 @@
         "correct": "Readings beyond the highest standard cannot be relied on; dilute the sample by a known factor so it falls within the range.",
         "retry": "The calibration was only made between 0 and 8 mmol dm⁻³.",
         "model": "It is outside the calibrated range.",
+        "teaching": "<ul><li>Calibration relates a measured response to known standards.</li><li>A straight-line trend is a model; experimental measurements establish where it has been checked.</li></ul>",
         "next": "te-milk"
       },
       "te-milk": {
@@ -596,6 +600,7 @@
         "correct": "Reducing sugar, protein and lipid were detected. Benedict’s does not identify the sugar; ordinary milk commonly contains lactose.",
         "retry": "A brick-red result shows a reducing sugar, not specifically glucose.",
         "model": "Reducing sugar, protein and lipid; no starch detected.",
+        "teaching": "<ul><li>Different biochemical tests detect different classes of molecule.</li><li>A test result can indicate a class without identifying the exact molecule within that class.</li></ul>",
         "next": "te-control"
       },
       "te-control": {
@@ -609,6 +614,7 @@
         ],
         "criteria": "<p>Mark points:</p><ul><li>Positive control: test a known glucose solution to show the Benedict’s reagent works.</li><li>Test a new sample for non-reducing sugar (acid hydrolysis, neutralise, Benedict’s again).</li><li>Negative control with water to compare colours.</li></ul><p>Any two.</p>",
         "model": "Test a known glucose solution at the same time to check that the reagent works. Then test a new sample of the drink for non-reducing sugars by boiling with acid, neutralising and repeating Benedict’s, because sucrose would give no colour change at first.",
+        "teaching": "<ul><li>A positive control contains a known target and checks whether the test can produce a positive result.</li><li>For example, a known starch sample can act as a positive control when testing a reagent for starch.</li></ul>",
         "next": "te-evaluate"
       },
       "te-evaluate": {
@@ -622,6 +628,7 @@
         ],
         "criteria": "<p>Mark points:</p><ul><li>A negative result means lipid was not detected under these conditions.</li><li>There may be too little lipid to detect / the test is not very sensitive.</li><li>No positive control was mentioned, so it is not known the test worked; the test is qualitative only.</li></ul><p>Any three.</p>",
         "model": "A negative result only means lipid was not detected. A small amount might be below the level the test can detect, and without a positive control we do not know the test was done correctly. The emulsion test is qualitative, so “no fat at all” is not justified.",
+        "teaching": "<ul><li>Tests have detection limits, and sampling or preparation can affect the result.</li><li>Positive and negative controls check different parts of an investigation.</li></ul>",
         "next": null
       }
     },

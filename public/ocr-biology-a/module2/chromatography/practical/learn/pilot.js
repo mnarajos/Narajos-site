@@ -55,6 +55,7 @@
       model: "Rf = ⟦28|70⟧ = 0.40. The spot travelled 0.40 of the solvent-front distance.", next: "challenge-compare"
     },
     "challenge-compare": {
+      teaching: "<ul><li>Relative movement compares a spot’s travel from the origin with the solvent front’s travel.</li><li>Consider the balance between movement with the solvent and interactions with the stationary phase.</li></ul>",
       route: "challenge", title: "Compare pigment movement",
       intro: `<p>Two spots from one unfamiliar leaf extract are separated on the same paper chromatogram. Their centres are 24 mm and 56 mm from the origin. The solvent front is 80 mm from the origin. Treat both spots as clearly resolved.</p>`,
       prompt: "Which spot's movement is most consistent with greater relative retention by the paper under these conditions?", kind: "choice",
@@ -65,6 +66,7 @@
       model: "The 24 mm spot: its Rf is ⟦24|80⟧ = 0.30, compared with ⟦56|80⟧ = 0.70. Its lower relative travel is consistent with greater retention relative to movement in this solvent.", next: "challenge-evaluate"
     },
     "challenge-evaluate": {
+      teaching: "<ul><li>Similar measurements can be consistent with more than one explanation.</li><li>Measurement uncertainty matters when comparing close results. Separate evidence for a possible match from proof of identity.</li></ul>",
       route: "challenge", title: "Evaluate pigment evidence",
       intro: `<p>A student runs extracts from two unfamiliar plants side by side on the same paper, in the same solvent. The solvent front is 80 mm from the origin. A clearly resolved green spot in plant A is 56 mm from the origin; a green spot in plant B is 54 mm from the origin. These are illustrative results.</p><p>The student concludes: “The green spots must contain the same pigment.”</p>`,
       prompt: "Evaluate this conclusion and suggest how to improve the evidence. Write your reasoning, then review it against the criteria.", kind: "written",

@@ -4,6 +4,7 @@ window.OcrCellChallenge = {
   "teaching": "<p>Membranes follow the fluid-mosaic model: a phospholipid bilayer (fluid, because phospholipids move) with proteins scattered through it (a mosaic). Some glycoproteins and glycolipids act as receptors or in cell recognition; cholesterol can restrict phospholipid movement and help stabilise the membrane. In a beetroot membrane investigation, damaged membranes let more red pigment leak from beetroot, measured with a colorimeter.</p>",
   "tasks": {
     "me-fluid": {
+      "teaching": "<ul><li>A scientific model describes features of a structure and how it behaves.</li><li>“Fluid” concerns movement; a “mosaic” contains different components arranged together.</li></ul>",
       "route": "challenge",
       "title": "Why “fluid mosaic”?",
       "intro": "<p>Cell membranes are described by the fluid-mosaic model.</p>",
@@ -37,6 +38,7 @@ window.OcrCellChallenge = {
       "next": "me-read"
     },
     "me-read": {
+      "teaching": "<ul><li>To find the largest change between neighbouring measurements, subtract each value from the next.</li><li>For example, in the sequence 1, 3, 4 the changes are 2 and 1.</li></ul>",
       "route": "challenge",
       "title": "Read the results",
       "intro": "<p>Beetroot cylinders were placed in water at different temperatures. A colorimeter measured how much red pigment leaked out.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Beetroot pigment results\"><table><caption>Absorbance of the surrounding solution after 30 minutes (simulated)</caption><thead><tr><th scope=\"col\">Temperature / °C</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">20</th><td>0.10</td></tr><tr><th scope=\"row\">40</th><td>0.14</td></tr><tr><th scope=\"row\">50</th><td>0.35</td></tr><tr><th scope=\"row\">60</th><td>0.80</td></tr><tr><th scope=\"row\">70</th><td>0.95</td></tr></tbody></table></div>",
@@ -70,6 +72,7 @@ window.OcrCellChallenge = {
       "next": "me-percent"
     },
     "me-percent": {
+      "teaching": "<ul><li>Percentage increase compares the increase with the initial value.</li><li>For example, an increase from 20 to 30 is 10 out of 20, or 50%.</li></ul>",
       "route": "challenge",
       "title": "How much did absorbance increase?",
       "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Beetroot pigment results\"><table><caption>Absorbance of the surrounding solution after 30 minutes (simulated)</caption><thead><tr><th scope=\"col\">Temperature / °C</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">20</th><td>0.10</td></tr><tr><th scope=\"row\">40</th><td>0.14</td></tr><tr><th scope=\"row\">50</th><td>0.35</td></tr><tr><th scope=\"row\">60</th><td>0.80</td></tr><tr><th scope=\"row\">70</th><td>0.95</td></tr></tbody></table></div>",
@@ -87,6 +90,7 @@ window.OcrCellChallenge = {
       "next": "me-explain"
     },
     "me-explain": {
+      "teaching": "<ul><li>Cell membranes contain phospholipids and proteins.</li><li>Temperature can affect molecular movement and the structure of proteins. Link the effect to what was measured.</li></ul>",
       "route": "challenge",
       "title": "Explain the leak",
       "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Beetroot pigment results\"><table><caption>Absorbance of the surrounding solution after 30 minutes (simulated)</caption><thead><tr><th scope=\"col\">Temperature / °C</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">20</th><td>0.10</td></tr><tr><th scope=\"row\">40</th><td>0.14</td></tr><tr><th scope=\"row\">50</th><td>0.35</td></tr><tr><th scope=\"row\">60</th><td>0.80</td></tr><tr><th scope=\"row\">70</th><td>0.95</td></tr></tbody></table></div>",
@@ -100,6 +104,7 @@ window.OcrCellChallenge = {
       "next": "me-control"
     },
     "me-control": {
+      "teaching": "<ul><li>A controlled variable is kept the same to make a comparison fair.</li><li>For example, when investigating pH and enzyme activity, temperature can be kept constant.</li></ul>",
       "route": "challenge",
       "title": "Control the variables",
       "intro": "<p>A student repeats the investigation.</p>",
@@ -133,6 +138,7 @@ window.OcrCellChallenge = {
       "next": "me-cholesterol"
     },
     "me-cholesterol": {
+      "teaching": "<ul><li>Membrane fluidity describes how readily its components can move within the membrane.</li><li>The effect of cholesterol can depend on temperature, so use the conditions given.</li></ul>",
       "route": "challenge",
       "title": "Role of cholesterol",
       "intro": "<p>Cholesterol molecules sit between phospholipids in animal cell membranes.</p>",
@@ -146,6 +152,7 @@ window.OcrCellChallenge = {
       "next": "me-evaluate"
     },
     "me-evaluate": {
+      "teaching": "<ul><li>Distinguish what an instrument measures from a claim about a structure that was not observed directly.</li><li>Strong conclusions require evidence that also addresses uncertainty and variation.</li></ul>",
       "route": "challenge",
       "title": "Evaluate the conclusion",
       "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Beetroot pigment results\"><table><caption>Absorbance of the surrounding solution after 30 minutes (simulated)</caption><thead><tr><th scope=\"col\">Temperature / °C</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">20</th><td>0.10</td></tr><tr><th scope=\"row\">40</th><td>0.14</td></tr><tr><th scope=\"row\">50</th><td>0.35</td></tr><tr><th scope=\"row\">60</th><td>0.80</td></tr><tr><th scope=\"row\">70</th><td>0.95</td></tr></tbody></table></div><p>Each temperature was tested once.</p>",

@@ -82,6 +82,7 @@
       model: "⟦20.0 mm|400⟧ = 0.050 mm = 50 µm. The calculation uses the magnification for the stated print size.", next: "challenge-sample"
     },
     "challenge-sample": {
+      teaching: "<ul><li>Selection bias arises when the way observations are chosen favours a particular outcome.</li><li>Define the population of interest and consider whether the selection method depends on the feature being measured.</li></ul>",
       route: "challenge", title: "Choose fields fairly", intro: `<p>A student wants an estimate of the mitotic index for the meristem of an onion root tip. The slide contains many microscope fields.</p>`,
       prompt: "Which sampling decision best reduces bias towards dividing cells?", kind: "choice",
       choices: [["positions", "Choose field positions across the meristem before looking for dividing cells"], ["clusters", "Choose only fields with many clear chromosome clusters"], ["first", "Count one field chosen because it gives the highest index"]], answer: "positions",
@@ -91,6 +92,7 @@
       model: "Choose field positions across the same meristem region without selecting for visible dividing cells. This reduces selection bias; it does not guarantee a representative sample.", next: "challenge-evaluate"
     },
     "challenge-evaluate": {
+      teaching: "<ul><li>A proportion compares a part with the total. For example, five out of 20 is 0.25.</li><li>Differences between samples can reflect selection and sampling variation as well as a real difference in the populations.</li></ul>",
       route: "challenge", title: "Interpret and evaluate an estimate", intro: `<p>Two students use the same counting rules on illustrative onion root-tip samples. Student A chooses fields across the meristem before looking for dividing cells and finds 12 cells in mitosis out of 60 clearly classified cells. Student B selects the fields with the most visible dividing cells and finds 15 cells in mitosis out of 100 clearly classified cells.</p>`,
       prompt: "Calculate each mitotic index and explain why these results alone cannot establish that the root tips differ in their underlying mitotic index. Write your reasoning, then review it against the criteria.", kind: "written",
       hints: ["First calculate each proportion, then consider how the fields were selected and what else could vary."],

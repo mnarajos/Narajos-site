@@ -3,6 +3,7 @@ window.OcrCellChallenge = {
   "teaching": "<p>Active transport moves substances against their concentration gradient using carrier proteins and energy from ATP. Co-transport can use an ion gradient maintained by active transport. Endocytosis and exocytosis move materials in vesicles across the cell surface membrane.</p>",
   "tasks": {
     "ac-new-gradient": {
+      "teaching": "<ul><li>Diffusion is net movement down a concentration gradient and does not require ATP directly.</li><li>Compare the starting concentrations and the direction in which the substance must move.</li></ul>",
       "route": "challenge",
       "title": "Against the gradient",
       "intro": "<p>A root hair cell has a higher concentration of nitrate ions than the soil solution.</p>",
@@ -36,6 +37,7 @@ window.OcrCellChallenge = {
       "next": "ac-new-atp"
     },
     "ac-new-atp": {
+      "teaching": "<ul><li>Cells can couple energy transfers to processes that would not proceed in the same way on their own.</li><li>When evaluating an inhibitor, use the stated assumptions about other conditions.</li></ul>",
       "route": "challenge",
       "title": "Effect of an inhibitor",
       "intro": "<p>A treatment lowers ATP availability. Assume the membrane remains intact and other conditions stay the same.</p>",
@@ -49,6 +51,7 @@ window.OcrCellChallenge = {
       "next": "ac-new-table"
     },
     "ac-new-table": {
+      "teaching": "<ul><li>A decrease is the original value minus the later value.</li><li>For example, a fall from 25 to 9 is a decrease of 16 units.</li></ul>",
       "route": "challenge",
       "title": "Compare uptake",
       "intro": "<p>Simulated uptake is 18 arbitrary units without an inhibitor and 6 with it.</p>",
@@ -66,6 +69,7 @@ window.OcrCellChallenge = {
       "next": "ac-new-carrier"
     },
     "ac-new-carrier": {
+      "teaching": "<ul><li>Molecular interactions depend on complementary features.</li><li>For example, an enzyme can bind particular substrates but not every molecule it encounters.</li></ul>",
       "route": "challenge",
       "title": "Carrier specificity",
       "intro": "<p>Two ions have different shapes and charges. A particular carrier transports one of them.</p>",
@@ -99,6 +103,7 @@ window.OcrCellChallenge = {
       "next": "ac-new-cotransport"
     },
     "ac-new-cotransport": {
+      "teaching": "<ul><li>A concentration gradient reflects unequal distribution of a substance across a membrane.</li><li>Coupling links two processes so that a change associated with one can drive the other.</li></ul>",
       "route": "challenge",
       "title": "Coupled transport",
       "intro": "<p>A cell maintains a sodium ion gradient using an ATP-driven pump. Sodium then moves down its gradient through a co-transporter while glucose moves into the cell against its concentration gradient.</p>",
@@ -112,6 +117,7 @@ window.OcrCellChallenge = {
       "next": "ac-new-endo"
     },
     "ac-new-endo": {
+      "teaching": "<ul><li>Vesicles are small membrane-bound compartments that can carry material.</li><li>When comparing vesicle processes, track whether the material starts inside or outside the cell.</li></ul>",
       "route": "challenge",
       "title": "Into a vesicle",
       "intro": "<p>A cell takes in a large particle by engulfing it in a section of cell surface membrane.</p>",
@@ -145,6 +151,7 @@ window.OcrCellChallenge = {
       "next": "ac-new-explain"
     },
     "ac-new-explain": {
+      "teaching": "<ul><li>A vesicle has a membrane around its contents and can move through the cell.</li><li>Trace the contents from the vesicle to their final location and consider the membranes involved.</li></ul>",
       "route": "challenge",
       "title": "Secretion",
       "intro": "<p>A secretory cell releases a protein outside the cell in a vesicle.</p>",

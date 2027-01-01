@@ -15,7 +15,9 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What is the variable changed when comparing insulating materials?","The insulating material",["material","type of insulation","type of insulating material"],"F","triple"],
  ["In a cooling investigation, name a measurement used to compare insulators.","Temperature change over a fixed time",[],"F","triple"],
  ["For a fair comparison of insulating materials, name one variable to control.","Starting temperature, water volume or insulation thickness",[],"F","triple"],
- ["What indicates a better thermal insulator in a cooling investigation?","A smaller temperature decrease over the same time",[],"F","triple"]
+ ["What indicates a better thermal insulator in a cooling investigation?","A smaller temperature decrease over the same time",[],"F","triple"],
+ ["In physics, what is a system?","An object or a group of objects that interact"],
+ ["What is a renewable energy resource?","An energy resource that is replenished as it is used"]
  ],
  p2:[
  ["What is the SI unit of electric current?","Ampere",["amp","A"]],
@@ -116,7 +118,9 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What is the force equal to in terms of momentum change?","Rate of change of momentum",["change in momentum / time","change in momentum divided by time","change in momentum per second"],"H","triple"],
  ["Why do airbags reduce the force on a person in a collision?","They increase the time taken for the momentum to change",[],"H","triple"],
  ["When a falling object reaches terminal velocity, how do its weight and drag compare?","They are equal",["equal","balanced","the same"],"F","triple"],
- ["How does a greater braking force affect a vehicle's deceleration?","It increases",["increases","deceleration increases","it rises"],"F","triple"]
+ ["How does a greater braking force affect a vehicle's deceleration?","It increases",["increases","deceleration increases","it rises"],"F","triple"],
+ ["What is a vector quantity?","A quantity that has both magnitude and direction"],
+ ["What is elastic deformation?","The object returns to its original shape when the force is removed"]
  ],
  p6:[
  ["What is a transverse wave?","A wave with oscillations perpendicular to the direction of energy transfer",[]],

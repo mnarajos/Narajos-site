@@ -499,6 +499,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script src="/assets/share-address.js"></script>
 <link rel="stylesheet" href="/gcse/gcse-skin.css">
 <link rel="stylesheet" href="/gcse/lesson-hub.css">
+<link rel="stylesheet" href="/gcse/periodic-game.css">
 <link rel="stylesheet" href="/gcse/dotx.css">
 <script src="/gcse/dotx.js"></script>
 <script src="/gcse/lesson-videos.js"></script>
@@ -532,7 +533,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
       </div>
     </fieldset>
       <div data-overlay-settings></div>
-      <button type="button" class="btn" id="clear-gcse-data" data-clear-course="gcse">Clear browser data for this course</button>
+      <button type="button" class="btn" id="clear-gcse-data" data-clear-course="gcse">Delete saved work for this course</button>
       <p class="small">Settings and flashcard review progress are saved in this browser. Lesson scores are not saved. There is no login and no upload of your answers.</p>
     </div></details>
   </div>
@@ -560,6 +561,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script src="/assets/flashcard-photos.js"></script>
 <script src="/assets/flashcard-runner.js"></script>
 <script src="/gcse/flashcards-app.js"></script>
+<script src="/gcse/periodic-game.js"></script>
 <script>
 (function(){
 "use strict";
@@ -5984,7 +5986,7 @@ var EQS=[
 function ptTable(){var g='<div class="pt-wrap" role="region" tabindex="0" aria-label="Periodic table (scroll sideways)"><table class="pt"><thead><tr><th></th>';
  var heads={1:"1",2:"2",13:"3",14:"4",15:"5",16:"6",17:"7",18:"0"};
  for(var c=1;c<=18;c++)g+='<th scope="col">'+(heads[c]||"")+'</th>';g+='</tr></thead><tbody>';
- for(var p=1;p<=7;p++){g+='<tr><th scope="row">'+p+'</th>';for(var c=1;c<=18;c++){var e=PT.filter(function(x){return x[4]===p&&x[5]===c;})[0];
+ for(var p=1;p<=7;p++){g+='<tr><th scope="row">'+p+'</th>';for(var c=1;c<=18;c++){var e=PT.filter(function(x){return x[4]===p&&(x[0]===1?8:x[5])===c;})[0];/* hydrogen on its own in the middle, as on AQA's sheet */
   g+=e?'<td><button type="button" class="pt-cell'+(c>=3&&c<=12?' tm':'')+'" data-z="'+e[0]+'" aria-label="'+e[2]+', atomic number '+e[0]+', relative atomic mass '+e[3]+'"><span class="pt-ar">'+e[3]+'</span><span class="pt-sym">'+e[1]+'</span><span class="pt-z">'+e[0]+'</span></button></td>':'<td></td>';}
   g+='</tr>';}
  return g+'</tbody></table></div><p class="small">Key: relative atomic mass at the top, atomic (proton) number at the bottom. The lanthanides (58–71) and actinides (90–103) are left out, as on the AQA sheet. Tap an element to see it larger.</p><div id="pt-zoom" aria-live="polite"></div>';}
@@ -5999,7 +6001,7 @@ function resKind(q){var sci=(isSk()?L.slop.t:L.t||"").charAt(0);
 function openRes(kind){var d=$("#resdlg");if(!d){d=document.createElement("dialog");d.id="resdlg";d.className="resdlg";document.body.appendChild(d);}
  d.innerHTML='<div class="res-head"><h2>'+(kind==="pt"?"Periodic table":"Physics equations")+'</h2><button type="button" class="btn" id="resclose">Close</button></div>'+(kind==="pt"?ptTable():eqTable());
  $("#resclose").onclick=function(){d.close();};
- d.addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".pt-cell"):null;if(b){var el=PTZ[+b.dataset.z];$("#pt-zoom").innerHTML=ptTile(el,true)+'<p>'+el[2]+': atomic number '+el[0]+', relative atomic mass '+el[3]+(ptGroup(el)!==null?', Group '+ptGroup(el):', transition metal')+', Period '+el[4]+'.</p>';}});
+ d.addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".pt-cell"):null;if(b){var el=PTZ[+b.dataset.z];$("#pt-zoom").innerHTML=ptTile(el,true)+'<p>'+el[2]+': atomic number '+el[0]+', relative atomic mass '+el[3]+(el[0]===1?'':ptGroup(el)!==null?', Group '+ptGroup(el):', transition metal')+', Period '+el[4]+'.</p>';}});
  if(d.showModal)d.showModal();else d.setAttribute("open","");}
 function resBtn(q){var k=resKind(q);if(!k)return '';/* The periodic table is a small icon button so it does not compete with the question; its name is given to screen readers and on hover. Equations keeps its word. */if(k==="pt")return '<button type="button" class="resbtn resbtn-icon" id="resbtn" data-k="pt" aria-label="Periodic table" title="Periodic table"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="currentColor"><rect x="1.7" y="6.3" width="2.4" height="2.4" rx=".4"/><rect x="19.7" y="6.3" width="2.4" height="2.4" rx=".4"/><rect x="1.7" y="9.3" width="2.4" height="2.4" rx=".4"/><rect x="4.7" y="9.3" width="2.4" height="2.4" rx=".4"/><rect x="13.7" y="9.3" width="2.4" height="2.4" rx=".4"/><rect x="16.7" y="9.3" width="2.4" height="2.4" rx=".4"/><rect x="19.7" y="9.3" width="2.4" height="2.4" rx=".4"/><rect x="1.7" y="12.3" width="2.4" height="2.4" rx=".4"/><rect x="4.7" y="12.3" width="2.4" height="2.4" rx=".4"/><rect x="7.7" y="12.3" width="2.4" height="2.4" rx=".4"/><rect x="10.7" y="12.3" width="2.4" height="2.4" rx=".4"/><rect x="13.7" y="12.3" width="2.4" height="2.4" rx=".4"/><rect x="16.7" y="12.3" width="2.4" height="2.4" rx=".4"/><rect x="19.7" y="12.3" width="2.4" height="2.4" rx=".4"/><rect x="1.7" y="15.3" width="2.4" height="2.4" rx=".4"/><rect x="4.7" y="15.3" width="2.4" height="2.4" rx=".4"/><rect x="7.7" y="15.3" width="2.4" height="2.4" rx=".4"/><rect x="10.7" y="15.3" width="2.4" height="2.4" rx=".4"/><rect x="13.7" y="15.3" width="2.4" height="2.4" rx=".4"/><rect x="16.7" y="15.3" width="2.4" height="2.4" rx=".4"/><rect x="19.7" y="15.3" width="2.4" height="2.4" rx=".4"/></svg></button>';return '<button type="button" class="resbtn" id="resbtn" data-k="'+k+'" aria-label="Resources: physics equations" title="Resources"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Equations</span></button>';}
 
@@ -8823,7 +8825,7 @@ function check(){
  if(!ok&&!L.dk&&q.t!=="two"&&q.t!=="pick"&&!(q.t==="match"&&q.tp)){
   /* Multiple choice: Try again is the one filled action, the choice is kept and each option already tried stays marked. */
   var mcqRetry=q.t==="mcq"&&!L.rvMode;
-  if(!mcqRetry)fb.insertAdjacentHTML("beforeend",'<button type="button" class="btn" id="retry-current">Try this answer again</button>');
+  if(!mcqRetry)fb.insertAdjacentHTML("beforeend",'<button type="button" class="btn" id="retry-current">Try again</button>');
   L.cur.tryAgain=function(){
    enabledBefore.forEach(function(el){if(el.isConnected)el.disabled=false;});
    if(mcqRetry)$$(".opt.wrong .mark",f).forEach(function(el){el.textContent="✗ Not this one";});
@@ -9060,6 +9062,9 @@ function startMix(cfg,lv0){var p=cfg.p,all=mixPool(cfg.topics,cfg.topics.length=
     mix:{all:all,bands:[rest.slice(0,k),rest.slice(k),hard]}};
  document.body.dataset.view="lesson";nextSlop();}
 /* ---------- Routing ---------- */
+/* "Using the periodic table" is a game (periodic-game.js); mixed practice keeps its question levels. */
+var PTGAME=window.GcsePeriodicGame.create({render:render,esc:esc,back:function(){return backTo("#practice");}});
+window.__pg=PTGAME;/* read by scripts/check-gcse-periodic-game.mjs */
 /* Where "Leave lesson", "Finish practice" and the results screen go back to:
    the last page with a choice of topics or lessons (home, a topic, a paper, Skills practice, Required practicals). */
 var BACK="";
@@ -9086,7 +9091,7 @@ function route(focus,previousHash){
   document.body.dataset.sci=(/-(\w)/.exec(h)||[])[1]||"";
   return KGFC.route(h,previousHash);
  }
- KGFC.leave();
+ KGFC.leave();PTGAME.leave();
  var sm=/^(?:topic|subtopic|lesson|papers?|mix|practicals)-([bcp])/.exec(h),sk0=/^practice-([a-z]+)$/.exec(h);
  if(!sm&&sk0){var sk1=SKILLS.filter(function(x){return x.id===sk0[1];})[0];if(sk1&&sk1.t)sm=[0,sk1.t.charAt(0)];}
  if(!/^(lesson|practice|mix)-/.test(h))BACK="#"+h;
@@ -9124,7 +9129,7 @@ function route(focus,previousHash){
  if(h==="practice")return showPractice(focus);
  if((m=/^practicals(?:-([bcp]))?$/.exec(h)))return showPracticals(focus,m[1]);
  if((m=/^paper-([a-z0-9]+)$/.exec(h))){var pp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(pp)return showPaper(pp,focus);}
- if((m=/^practice-([a-z]+)$/.exec(h))){var sk=SKILLS.filter(function(x){return x.id===m[1];})[0];if(sk&&!(sk.ht&&S.tier==="F"))return startSlop(sk);return showPractice(focus);}
+ if((m=/^practice-([a-z]+)$/.exec(h))){var sk=SKILLS.filter(function(x){return x.id===m[1];})[0];if(sk&&sk.id==="ptread"){L=null;document.body.dataset.view="page";return PTGAME.start(focus);}if(sk&&!(sk.ht&&S.tier==="F"))return startSlop(sk);return showPractice(focus);}
  showHome(focus);
 }
 window.addEventListener("hashchange",function(event){route(true,new URL(event.oldURL).hash);});

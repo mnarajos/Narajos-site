@@ -503,6 +503,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/assets/lesson-animation.css">
 <link rel="stylesheet" href="/assets/topic-finder.css">
 <link rel="stylesheet" href="/alevel/exam-skills.css">
+
 <link rel="stylesheet" href="/assets/exam-traps.css">
 <link rel="stylesheet" href="/alevel/plan-investigation.css">
 <link rel="stylesheet" href="/assets/stretch.css">
@@ -597,10 +598,10 @@ window.ALevelStart={stage:0,then:null,late:null,can:function(){return false;},sc
     <summary>Settings</summary>
     <div data-overlay-settings></div>
     <div>
-      <button type="button" class="btn" id="reset">Clear browser data for this course</button>
+      <button type="button" class="btn" id="reset">Delete saved work for this course</button>
       <div class="confirm" id="reset-confirm" hidden>
         <span>Clear saved A-level Biology progress, unfinished work and settings from this browser? This cannot be undone.</span>
-        <button type="button" class="btn primary" id="reset-yes">Yes, clear course data</button>
+        <button type="button" class="btn primary" id="reset-yes">Yes, delete saved work</button>
         <button type="button" class="btn" id="reset-no">Cancel</button>
       </div>
     </div>
@@ -4941,6 +4942,17 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
   render(h,focus);
   return;
  }
+ /* These lessons are one page of short sections with question cards, in place of the step screens. */
+ if(window.ALevelCardLessons&&window.ALevelCardLessons[t+'-'+c.id]){
+  var cardKey=t+'-'+c.id,cardNotes=document.createElement('div');
+  cardNotes.innerHTML=catchupChunks(notes,false,t,c.id)+(window.KeystoneCatchupVisuals?window.KeystoneCatchupVisuals.render(t,c.id):'');
+  var practice=window.ALevelCardLessons[cardKey].practice;
+  render(h+'<div class="'+(practice?'':'al-catchup-journey ')+'al-card-lesson"></div>'+(practice?'<details class="al-key-notes al-card-practice"'+(suspendedA1Lesson||window._cardPracticeOpen===cardKey?' open':'')+'><summary>'+esc(practice)+'</summary><div class="al-catchup-journey"></div></details>':'')+takeHomeBox(t,c.id)+'<p class="al-card-after">'+'<a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">More topic questions</a></p>',focus);
+  window.ALevelLessonChecks.page(main.querySelector('.al-card-lesson'),cardKey,cardNotes);
+  if(practice)main.querySelector('.al-card-practice').addEventListener('toggle',function(){if(this.isConnected)window._cardPracticeOpen=this.open?cardKey:'';});
+  if(practice)exam.catchup(main.querySelector('.al-card-practice .al-catchup-journey'),t,c.id,{notes:null,extra:document.createElement('div'),topic7Actions:null});
+  return;
+ }
  if(exam&&exam.hasCatchup(t,c.id)){
   render(h+'<div class="al-catchup-journey"></div>'+takeHomeBox(t,c.id),focus);
   var recap=document.createElement('details');
@@ -5681,7 +5693,7 @@ function cardBack(){if(!F.hist.length||F.phase!=="q")return;var p=F.hist.pop();i
 var F=null;
 
 function showCard(){
- if(!F.q.length){render('<p class="crumb"><a href="'+backHref(F.k)+'">← Back</a></p><div class="fb good"><h1>'+KeystoneFeedback.markup("complete",{label:"Set complete",animate:true})+'</h1><p>You got all '+F.n+' cards right. Cards you passed or missed came back until you knew them.</p></div><p><button type="button" class="btn primary big" id="again">Do the set again</button></p><p><a class="btn big" href="'+backHref(F.k)+'">Back</a></p>');$("#again").onclick=function(){startCards(F.k,F.direct);};return;}
+ if(!F.q.length){render('<p class="crumb"><a href="'+backHref(F.k)+'">← Back</a></p><div class="fb good"><h1>'+KeystoneFeedback.markup("complete",{label:"Set complete",animate:true})+'</h1><p>You got all '+F.n+' cards right. Cards you passed or missed came back until you knew them.</p></div><p><button type="button" class="btn primary big" id="again">Start again</button></p><p><a class="btn big" href="'+backHref(F.k)+'">Back</a></p>');$("#again").onclick=function(){startCards(F.k,F.direct);};return;}
  F.cur=F.q.shift();F.phase="q";FCRET=null;
  var h='<p class="crumb">'+(F.hist.length?'<button type="button" class="qback" id="cback" aria-label="Back to the previous card">←</button> ':'')+'<a href="'+backHref(F.k)+'">✕ Leave flashcards</a></p><p class="spec">'+esc(deckName(F.k))+' · '+F.done+' of '+F.n+' done · '+(F.q.length+1)+' left in the queue</p>'+
   '<form id="fcf" novalidate><h1 class="fcq">'+fmt(F.cur[0])+'</h1>'+fcInput(F.cur)+'<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
@@ -6752,6 +6764,8 @@ route(false);
 <script type="text/plain" data-stage="3" src="/alevel/plan-investigation-progression.js"></script>
 <script type="text/plain" data-stage="3" data-for="other exam" src="/alevel/plan-investigation.js"></script>
 <script type="text/plain" data-stage="3" src="/alevel/exam-skills.js"></script>
+
+
 <script>
 /* Fetches the files above: first what the open page needs, then the rest a topic at a time, so that a student who moves
    on is never waiting for every file. */
