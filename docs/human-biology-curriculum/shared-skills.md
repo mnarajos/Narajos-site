@@ -209,7 +209,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M1.8-r01 | Interpret spread including standard deviation and range | Recognise/interpret | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
+| M1.8-r01 | Interpret dispersion using standard deviation and range | Calculate/interpret | [F173 errors and anomalies](https://narajos.com/human-biology/#catchup/f173/5.1.errors) | Calculate a range before and after adding an unusual reading; distinguish the two endpoints from spread around the mean | `f173-r-errors-spread` | Two small sets of mass readings and their supplied sample standard deviations | The written response compares sets with the same range. OCR asks for understanding of dispersion; computing a standard deviation is unnecessary here. F174 nutrition contexts remain to be checked. | Verified | Medium | Review F174 transfer |
 
 ## M2.1
 

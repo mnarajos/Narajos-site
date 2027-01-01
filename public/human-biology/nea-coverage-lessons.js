@@ -181,6 +181,9 @@
         ["c", "systematic", "A colorimeter was not zeroed, so every reading is 0.05 too high. What type of error is this?", "A systematic error.",
           [["A measurement error that averages out.", "Every reading is shifted the same way, so it does not average out."], ["An anomalous result in one reading.", "All the readings are affected, not only one."], ["No error, as the readings agree.", "The readings are all too high, so they are not accurate."]],
           "A systematic error shifts all the readings in the same direction.", "Are all the readings affected in the same way?"],
+        ["i", "spread", "How far apart are repeat readings?", [
+          "The range is the highest reading minus the lowest. For times of 9, 10, 10 and 11 seconds, the range is 11 − 9 = 2 seconds. A further reading of 20 seconds raises the range to 11 seconds.",
+          "Standard deviation summarises how far readings are spread around their mean. It uses every reading and has the same unit as the measurements. A large departure from the mean can increase it. Check the measurement record before deciding how to handle an unusual reading."]],
         ["i", "terms", "Repeatable, accurate and valid", [
           "Results are repeatable when repeats give similar values. A result is accurate when it is close to the true value. A method is valid when it measures what it is meant to measure, with the other variables controlled. Results can be repeatable without being accurate: a balance that reads 0.2 g too high gives repeats that agree but are all wrong."]],
         ["w", "systematic-written", "Explain why taking more repeats does not remove a systematic error.",
