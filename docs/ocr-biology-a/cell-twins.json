@@ -3726,6 +3726,192 @@
       "aqa": "a973232daadac6c2466c3e42d42a51f8fb322c5c0f4bf95cabd2225dfad69ec6",
       "ocr": "8297273240b263f44811b9a95676dfadec8f90758669f94cd7472eef3d2040b9",
       "reason": "OCR A pages only had the take home box rebuilt in its new place at the end of the lesson; AQA already has this change."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "85dbea07c0a231b1b85404070b9054be8b7f88fc8542df07e0cb3d31c784599f",
+      "ocr": "31643077ee75d810cee46acde18327aae61dab56fa8b897159e184c1fa8a845f",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "393a7f6af3850d6fd7da1dcdf5bd2e2081468a385ae24138c8a5d0df77af38a3",
+      "ocr": "90812072c7fffce622dc51c572af3046f5d650af321a8a4c16494eb852331bd3",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "2cfcf31e01c6ada8348f4e5c9351ec317e033dcc30a6ecdc24b95afd82851d87",
+      "ocr": "c4f2ac34e47517b7dd59ad28a55208824e781876fa3f8f88321918fcdd896cc1",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "66fd0fa1a0274852a403d1c39b6fb33241b0bd7fc99942d75ec287e7d0378ef2",
+      "ocr": "3ead5767400e0cf65ec5b9798b6ef7e318ea41efd6c46f8bfd932393c1adec28",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "46cb4a658c085456b81ec611088ca2e116ccf528d105650a461745bcf4939d8d",
+      "ocr": "a1e963d8c075f1490e9233bb9aa0834eeadd79665d813cfdc726218583b23408",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-active",
+      "aqa": "2856b28474a2add56f27658e5c144559dc2ccf2ce271364bca639e309f575d0a",
+      "ocr": "e4236369c71563bf9652038504183041dd1b64a55889c528c1ce0b2f2be49d8c",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "5b6be074d5ac2efa551d1b60e51e2510d1100a41eea3cd91450b774ab6589231",
+      "ocr": "89177485100d01811bb2208ff483d9bccd4bdcddbbc1aed2401c5477c7a37dce",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "384e5362b1e8085d1db5eafac33691b7804ae59eb1af9c6e7c8ea92f6680d571",
+      "ocr": "4f78ee135c37315e850d3a2e5c4f0a4dfd3081c774965ea8b53589206f6578c7",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "238a5e5356b421aff18c3a97b4e20c49b261d5e13cc5d4b277a14b6ea7b213ec",
+      "ocr": "6d2cb6f4f33f10194398e58287170c87334a369100af8b05d817c8fc8cfc11ad",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "4a867adf1bc3411406a1023f34819587ab97a5caeb637a1cfa1537fbccc2ebc4",
+      "ocr": "e97aa40d1143b9882be67311e5aff52001f25350f6b58981b03bb38c0306ba4f",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "96cbcf7add0a4045fbe465b351558fd291042eed38ec741dec6d5ae432b887cd",
+      "ocr": "72ccf37d6a58b25789e107b5900d6f469442aa5d45f5231dd26d25b1c1379a4b",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "6662435b9651431e392a36b689aefecad1ddf35b100b800edd1a2a3b37ced880",
+      "ocr": "b315a22822343c0941741a1f5b6787a626af8025dbeaa8adf2e531592e30dfec",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "2c99b37e68516423e65f88273ccd0beec0d53b7cbb83c34813f5ef305e1added",
+      "ocr": "755750209de3844d5eacdbc94e0d4b98a07dab82993725dc40a23bf0e9906ce8",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "589d313640205137cc50bcaac2d791c3dc9fc0d3a0f4488bda113f928e3d0c8b",
+      "ocr": "8ea0b830154663546b3359d903223e6297fc2b2a2ed293691874246c03e26e0e",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "a9dcfb6e7841537730e078e4bce0a3c0c24714ea7c079acb6b0c5be1f686b654",
+      "ocr": "cf4be9432519231ea2c5e270baeb5219840bbdd737a43b87b7e351c50f795e57",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-mitindex",
+      "aqa": "8f3a639559b5f1851f83a0e35775fda7991df784146db98a18f8e022896c0d82",
+      "ocr": "7142d6fccaf7fad9e5ca8cdc3bc97afb9ae35b3fe9325411486e8a4f4498cf98",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "fae30f1303bd21b92aad9a0a615da4669768b9ea78b4cf15ed5ef18231c0d6cc",
+      "ocr": "f16b9ea228cca6e7bc58996defe0240ef8d29c7a6732bca67efe38ef462d1e9f",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "c4b2396d6d01fd76589a272914972b444dc9939e3499f837604a9e1e59603706",
+      "ocr": "441768a9587134f3b3785fcb18155bd66e3078e912fdcb3fa366fca61c61ccac",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "e9d4b9fdb4e562ea8a97fa484d79a031332612213d6f296724fc36ef425d4d83",
+      "ocr": "59503c8653a9cd4b5a65b194444f9e875bfaf13f34e22f494455869a9ef647df",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "fe4e6b3c984b986f6a7dc5435323a4ca405de90c12a6056518f7bf0df4e0e6b8",
+      "ocr": "8c8dadfed292ad384c363e20d548c987b54a860556451c2e7696c274b8913ef5",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "6321e8d7ea853ec00d9e85919daa380a20cc388eb7e0a199d8a2ad8434d3bbde",
+      "ocr": "21cc7ca2398ff44dadf7d93a18f02170c736e962da851c2d424251666fc82e6c",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "dc6780f247528278c22f652f9e31d94b7cc7de4742690c49b02da0aaeafc1a8f",
+      "ocr": "3749fcf678323beb47767fba4d0f8882d38250c14647289326bc507065411379",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "39ae9295fc2e6a100437203aaf77fad55fd66ce1b0181b0d25070c9bdf771d6a",
+      "ocr": "b239d0dd749263a9d2dab3b64dc76b792ae5a7debd153c5a2d3e00baddbb59a2",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "104bb69d36079da4aabc6aaef1a35b5b1e415f1bf44fb781783db20167332366",
+      "ocr": "4534eaabe0a068730b535b46df5e53e1f7475aca8fee8a187e57301006817246",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "030883e5bec95368cfa10a49470aae905e3106e7f0a5b9ce601df759d452c120",
+      "ocr": "10c0e7521baf62d7a94a7e061408c329ae208fd9c0c997f9cf75a5656f8eea1f",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "eb15839d913ae506dddf5dd922ceab872185f58340d176a5c27188733ec7eea8",
+      "ocr": "44321e66b6e116ea613815a95f34dfa71ead122970a17e928bbbc72a79a2a8fe",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "43b126361cb0f3ba63698d5da208a8b2cc74de2286556fa230e62aa88cb6c76c",
+      "ocr": "d839a1151a4b6332579d4b8157b1bb82b6a8351de31c8c0de764bfde7df9338f",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "7593c70d106bdf962af7aecd2dc73c1829b50ceda7440246cdfd10ae1abaf701",
+      "ocr": "6a00b7d7b9322c473c88822b301eee8955a483e46de2b89b8d5219f9f9ec54b8",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-chromatography",
+      "aqa": "b8fe1d403d43421a2ea0c3f3c9ab1824694fc8c28e3be672a22e386f5370c2be",
+      "ocr": "8297273240b263f44811b9a95676dfadec8f90758669f94cd7472eef3d2040b9",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "e26d9bb9b992741038ecbdc0fa2fa6fa4265ed5b943ffbd35e02179191e5d9e0",
+      "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
+      "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
+      "reason": "AQA lesson pages move to question cards, a layout change; OCR A question cards follow in pull request 1918."
     }
   ]
 }
