@@ -60,6 +60,7 @@ window.OcrModelCellCopy = {
         "correct": "The 1 cm cube: ⟦6 cm²|1 cm³⟧ = 6:1, compared with 3:1 and 2:1.",
         "retry": "For cubes of the same shape, a smaller cube has a larger surface area to volume ratio.",
         "model": "The 1 cm cube.",
+        "teaching": "<ul><li>Surface area measures the outside of an object; volume measures the space inside it.</li><li>When every length is scaled by the same factor, area changes by its square and volume by its cube.</li></ul>",
         "next": "sa-calc"
       },
       "sa-calc": {
@@ -77,6 +78,7 @@ window.OcrModelCellCopy = {
         "correct": "Surface area = 2(8 + 4 + 2) = 28 cm². Volume = 8 cm³. ⟦28|8⟧ = 3.5:1.",
         "retry": "Add the areas of all six faces.",
         "model": "3.5:1.",
+        "teaching": "<ul><li>A cuboid has three pairs of equal rectangular faces. Add the areas of all six faces and divide by its volume.</li><li>For a cuboid of 3 cm by 2 cm by 2 cm, the surface area is 32 cm² and the volume is 12 cm³.</li></ul>",
         "next": "sa-time"
       },
       "sa-time": {
@@ -110,6 +112,7 @@ window.OcrModelCellCopy = {
         "correct": "In these simulated data, each doubling of side length increases the time fourfold. Larger cubes have a longer distance to the centre; these data do not establish a universal fourfold rule.",
         "retry": "Divide each time by the one before.",
         "model": "About four times longer for each doubling.",
+        "teaching": "<ul><li>A multiplicative comparison asks how many times one value is another.</li><li>For example, the sequence 3, 6, 12 doubles at each step.</li></ul>",
         "next": "sa-plan"
       },
       "sa-explain": {
@@ -123,6 +126,7 @@ window.OcrModelCellCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>The mouse has a smaller surface area to volume ratio in this comparison.</li><li>Diffusion across the body surface is too slow to meet its needs / the diffusion distance to inner cells is long.</li><li>Lungs provide a large exchange surface and blood carries oxygen to cells.</li></ul>",
         "model": "The mouse has a smaller surface area relative to its volume, so its body surface cannot supply enough oxygen. Its inner cells also have a longer diffusion distance. Lungs provide a large exchange surface and blood carries oxygen to cells.",
+        "teaching": "<ul><li>Diffusion is net movement from a higher to a lower concentration.</li><li>Consider the area available for exchange, the distance to cells and how supply reaches different parts of an organism.</li></ul>",
         "next": "sa-shrew"
       },
       "sa-shrew": {
@@ -156,6 +160,7 @@ window.OcrModelCellCopy = {
         "correct": "Under these assumptions, the shrew can lose heat faster per unit mass and require more metabolic heat to maintain its body temperature.",
         "retry": "Which has more surface per unit of volume?",
         "model": "The shrew can lose heat faster per unit body mass under these assumptions.",
+        "teaching": "<ul><li>Heat can be transferred across a body surface to cooler surroundings.</li><li>For a fair comparison, consider surface area relative to mass and state assumptions about insulation and temperature.</li></ul>",
         "next": "sa-rate"
       },
       "sa-rate": {
@@ -173,6 +178,7 @@ window.OcrModelCellCopy = {
         "correct": "⟦0.06|0.004⟧ = 15 times.",
         "retry": "Divide the mouse value by the human value.",
         "model": "15 times.",
+        "teaching": "<ul><li>To compare two rates expressed in the same units, divide one by the other.</li><li>For example, a rate of 12 compared with a rate of 4 is three times as large.</li></ul>",
         "next": "sa-evaluate"
       },
       "sa-evaluate": {
@@ -186,6 +192,7 @@ window.OcrModelCellCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger cubes have smaller SA:V and longer diffusion distances / longer time for the colour change to reach the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
         "model": "The cubes show well that as size increases, surface area to volume ratio falls and the centre takes longer to reach. But animals are not simple cubes, they have specialised exchange surfaces, they use oxygen in respiration, and blood carries oxygen around the body, so the model leaves out key features.",
+        "teaching": "<ul><li>A model represents selected features of a more complex system; it is not the system itself.</li><li>For example, a map can show distance well while leaving out traffic. Consider both the useful comparison and the omitted features.</li></ul>",
         "next": null
       },
       "sa-plan": {
@@ -199,6 +206,7 @@ window.OcrModelCellCopy = {
         ],
         "criteria": "<p>Possible points:</p><ul><li>Use measured cubes of different side lengths and place each in the solution for the same measured time, short enough that every cube retains a core of unchanged colour.</li><li>Cut each cube and measure penetration depth from a face to the colour boundary.</li><li>Divide depth by time to estimate a mean boundary movement rate.</li><li>Control two suitable variables, such as solution concentration, temperature, solution volume or agar composition.</li><li>Repeat each size and calculate a mean.</li><li>Give a limitation: the indicator boundary is an indirect estimate, or agar has no cell-surface membrane.</li></ul>",
         "model": "Use cubes with measured side lengths and expose each to the same solution for the same measured time, short enough that every cube retains a core of unchanged colour. Cut each cube and measure the depth of the colour change from a face. Divide depth by time for a mean boundary movement rate. Keep solution concentration, temperature, volume and agar composition constant, repeat each size and calculate a mean. The colour boundary is an indirect estimate, and agar has no cell-surface membrane.",
+        "teaching": "<ul><li>A fair comparison changes the factor of interest while keeping other relevant conditions controlled.</li><li>Independent repeats allow a mean to be calculated and help reveal variation. Measurements can be used to estimate rates.</li></ul>",
         "next": "sa-explain"
       }
     },

@@ -8,7 +8,7 @@ assert.equal(draft.sourceCommit,source.sourceCommit);
 assert.deepEqual(draft.questions.slice(0,source.revise.length).map(q=>q.t),source.revise.map(q=>q.t));
 assert.deepEqual(draft.questions.slice(source.revise.length),source.photoQuestions);
 assert.deepEqual(draft.photos,source.photos);
-assert.equal(source.challenge,null);assert.equal(draft.challenge.ids.length,4);
+assert.equal(source.challenge,null);assert.equal(draft.challenge.ids.length,4);for(const id of draft.challenge.ids)assert(draft.challenge.tasks[id].teaching?.includes("<li>"),`${id} needs task-specific teaching`);
 assert.equal(draft.questionEvidence.length,draft.questions.length);
 
 assert.ok(draft.remaining.length);
