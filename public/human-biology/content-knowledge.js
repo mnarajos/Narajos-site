@@ -1070,7 +1070,7 @@ window.KeystoneHumanKnowledge={
       "optionFeedback": [
         null,
         "FSH is important in developing the follicle. Focus on the signal that triggers release.",
-        "Rising oestrogen helps bring about the LH surge. The LH surge then acts on the follicle.",
+        "Oestrogen is involved earlier in the cycle; this option does not identify the immediate signal.",
         "Progesterone secretion rises mainly after ovulation and supports the uterine lining."
       ]
     },
@@ -1094,7 +1094,7 @@ window.KeystoneHumanKnowledge={
       "misconception": "Ovulation releases the oocyte from its follicle. Entry into the oviduct is a separate step.",
       "hintCue": "Trace the oocyte's short journey from the ovary to the opening of the oviduct.",
       "optionFeedback": [
-        "The sperm have already passed through the uterine cavity and reached the oviduct. Look at the oocyte's route.",
+        "The sperm have already passed through the uterus; this option describes a step that has already happened.",
         null,
         "The case says that ovulation occurs normally. Find the next step after release that depends on the fimbriae.",
         "The fimbriae act before the usual meeting of gametes. Attachment of an existing blastocyst takes place in the uterine lining."
@@ -2015,8 +2015,8 @@ window.KeystoneHumanKnowledge={
       "optionFeedback": [
         null,
         "The cervix is the narrow lower part of the uterus. Follow the line leading to A from beside the ovary.",
-        "The ovary is the oval structure beside A. The arrow identifies the tube extending towards the uterus.",
-        "The vagina is below the cervix. The label points to a tube extending from the upper part of the uterus."
+        "The ovary is the oval structure beside the labelled feature.",
+        "The vagina lies below the cervix, not at the labelled position."
       ]
     },
     {
@@ -2088,7 +2088,7 @@ window.KeystoneHumanKnowledge={
         null,
         "The square-only parent always contributes S. A CC genotype is impossible in this cross.",
         "The CS parent can pass on either C or S.",
-        "The CS parent contributes C in half of the predicted outcomes."
+        "The trait described expresses both alleles in a CS individual; it does not state that square is dominant."
       ],
       "samAligned": false,
       "knowledgeOnly": true
@@ -2141,7 +2141,7 @@ window.KeystoneHumanKnowledge={
       "misconception": "Loss of inhibition can bring a neurone closer to threshold without increasing excitation.",
       "hintCue": "Compare both readings against −50 mV.",
       "optionFeedback": [
-        "−55 mV remains below the threshold of −50 mV.",
+        "The suggested firing is not supported by the measured voltages; compare the response with the threshold.",
         "The question says excitation stayed constant.",
         null,
         "−55 mV is closer to −50 mV than −63 mV is."
@@ -2170,7 +2170,7 @@ window.KeystoneHumanKnowledge={
       "hintCue": "Find what is missing from the comparison before interpreting the counts.",
       "optionFeedback": [
         "The records do not establish that the medicine caused the events.",
-        "Exposure denominators and comparable follow-up are missing.",
+        "The number of reports alone is not an individual's probability of an adverse event.",
         null,
         "The number exposed cannot be inferred from the number of reports."
       ],
@@ -2199,7 +2199,7 @@ window.KeystoneHumanKnowledge={
         "0.80 divides positions from the bottom edge. Subtract the baseline from both readings first.",
         null,
         "Different substances can move the same relative distance under one set of conditions.",
-        "0.50 applies to the lower unknown spot. The question asks about the upper one, which aligns with K."
+        "The 0.50 value describes a different spot; the question asks about the upper spot."
       ],
       "safeOptionFeedback": [0],
       "misconception": "Distance travelled starts at the baseline. Matching movement supports a possible match.",

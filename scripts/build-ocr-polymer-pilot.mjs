@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+import {reteach} from './ocr-reteach-overlay.mjs';import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 const source='data/ocr-biology-a/module2/source-code/enzyme-support/alevel/polymer-specificity/';
 const target='public/ocr-biology-a/module2/polysaccharides/polymer/';
@@ -59,5 +59,5 @@ const enzymeJs=js.replace(polyHref,"topicHref: '/ocr-biology-a/module2/enzymes/'
  .replace(polyRevise,"revise.href = '/ocr-biology-a/cells/revise/?lesson=enzymes#lesson-a1-enzymes';");
 const css=readFileSync(source+'learning.css','utf8');
 const files={[target+'pilot.js']:js,[target+'learning.css']:css,[enzymeTarget+'pilot.js']:enzymeJs,[enzymeTarget+'learning.css']:css};
-if(process.argv.includes('--verify')){for(const [path,v] of Object.entries(files))assert.equal(readFileSync(path,'utf8'),v,`${path} is stale`);console.log('Both OCR polymer pilots match the copied source and declared adaptations.');}
+for(const path of Object.keys(files))files[path]=reteach(path,files[path]);if(process.argv.includes('--verify')){for(const [path,v] of Object.entries(files))assert.equal(readFileSync(path,'utf8'),v,`${path} is stale`);console.log('Both OCR polymer pilots match the copied source and declared adaptations.');}
 else{for(const dir of [target,enzymeTarget])mkdirSync(dir,{recursive:true});for(const [path,v] of Object.entries(files))writeFileSync(path,v);console.log('Generated both hidden OCR polymer pilots from the full source.');}
