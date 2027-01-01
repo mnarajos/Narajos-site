@@ -23,6 +23,7 @@
     ...(source.startsWith("f173/4.3.recording#") ? {catchup: "4.3.recording"} : {}),
     ...(source.startsWith("f173/4.2.skills#") ? {catchup: "4.2.skills"} : {}),
     ...(source.startsWith("f173/5.1.errors#") ? {catchup: "5.1.errors"} : {}),
+    ...(source.startsWith("f173/3.3.1.tests#") ? {catchup: "3.3.1.tests"} : {}),
     ...(source.startsWith("f173/3.5.1.titration#") ? {catchup: "3.5.1.titration"} : {}),
     ...(source.startsWith("f173/2.5.immunoassays#") ? {catchup: "2.5.immunoassays"} : {}),
     ...(source.startsWith("f173/3.3.2.gcms#") ? {catchup: "3.3.2.gcms"} : {}),
@@ -274,6 +275,76 @@
     hintCue: "Which fragments travel furthest, and what does a match actually show?" });
 
   // ---- NEA gap fixes (21 Dec): chemical tests, blotting and titration (specification 3.3.1, 3.4, 3.5.1)
+  X("chem-protein-reagent", "3.3.1", "core", "produce", "f173/3.3.1.tests#lipids", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "Which reagent gives a violet result with a protein solution?",
+    accepted: ["biuret", "biuret reagent", "biuret solution", "biuret reagent solution"],
+    model: "Biuret reagent.",
+    explain: "Biuret reagent is blue. A violet colour indicates peptide bonds in the sample.",
+    misconception: "Benedict’s reagent is also blue initially but tests for reducing substances.",
+    hintCue: "Give the name of the protein test reagent."
+  });
+  X("chem-sugar-specific", "3.3.1", "apply", "transfer", "f173/3.3.1.tests#sugars", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Fehling’s test forms a brick-red precipitate in an unknown liquid. Assess the claim that this identifies glucose.",
+    markPoints: ["The observation supports the presence of a reducing substance.", "Other reducing sugars or aldehydes can give the same result, so glucose has not been identified specifically."],
+    markNotes: [{"accept": ["a substance reduced copper(II) ions"], "notEnough": ["saying only that the solution changed colour"]}, {"accept": ["another reducing sugar could produce this precipitate"], "notEnough": ["claiming the precipitate proves glucose is the only sugar"]}],
+    model: "Glucose is one possibility. Other reducing substances also produce the precipitate. A glucose-specific test would be needed to support the identification.",
+    explain: "Distinguish the group detected by a reagent from a named compound.",
+    misconception: "The strength of the colour does not make the reagent more specific.",
+    hintCue: "What else can reduce the reagent?"
+  });
+  X("chem-unequal-heating", "3.3.1", "apply", "transfer", "f173/3.3.1.tests#sugars", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two samples are compared with Benedict’s reagent. One is heated for one minute and stays green. The other is heated for five minutes and turns orange. Explain why the colour difference is inconclusive.",
+    markPoints: ["Heating time differs, so the reactions may have progressed to different extents.", "Repeat using the same heating conditions before comparing the samples."],
+    markNotes: [{"accept": ["a procedural difference could explain the colours"], "notEnough": ["automatically ranking the orange sample higher"]}, {"accept": ["match heating time and water-bath temperature"], "notEnough": ["repeating the two different timings"]}],
+    model: "The colour depends on reaction conditions as well as the sample. Match the heating time and temperature before using colour as a rough comparison.",
+    explain: "Identify the changed condition and explain its effect on the comparison.",
+    misconception: "Even under matched conditions this colour test gives only an approximate comparison.",
+    hintCue: "What differed besides the two samples?"
+  });
+  X("chem-lipid-evidence", "3.3.1", "apply", "transfer", "f173/3.3.1.tests#lipids", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "One portion of a clear food extract forms a white emulsion after the ethanol test. Sudan III stains a separate oily layer red in another portion. Interpret the two observations.",
+    markPoints: ["The emulsion supports the presence of dispersed lipid droplets.", "Sudan III dissolves in lipid and colours that layer, providing supporting evidence for lipid."],
+    markNotes: [{"accept": ["cloudiness appears when water is added to the ethanol extract"], "notEnough": ["calling the cloud a protein precipitate"]}, {"accept": ["the oily layer takes up the dye"], "notEnough": ["saying any red reagent proves lipid"]}],
+    model: "Both observations support lipid in the extract. The emulsion test makes droplets visible; Sudan III concentrates in the lipid layer and stains it.",
+    explain: "State what changed in each test.",
+    misconception: "Neither observation identifies the particular lipid.",
+    hintCue: "Where is the Sudan dye after the test?"
+  });
+  X("chem-positive-fails", "3.3.1", "apply", "transfer", "f173/3.3.1.tests#controls", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A known glucose solution and an unknown both stay blue after heating with Benedict’s reagent. Water also stays blue. Evaluate the conclusion that the unknown lacks reducing sugar.",
+    markPoints: ["The glucose positive control failed to give the expected change.", "The negative result for the unknown is inconclusive until the test is repeated with a working positive control."],
+    markNotes: [{"accept": ["the test did not demonstrate detection of known glucose"], "notEnough": ["treating water staying blue as proof that all controls passed"]}, {"accept": ["repeat after checking heating conditions and reagent"], "notEnough": ["concluding there is no glucose from the unknown colour alone"]}],
+    model: "The water stayed blue as expected, but the test missed the known glucose. Check the heating and reagent, then repeat all three before interpreting the unknown.",
+    explain: "The positive control tests whether the method can detect the target.",
+    misconception: "A correct negative control cannot compensate for a failed positive control.",
+    hintCue: "Which tube should have changed colour?"
+  });
+  X("chem-blank-fails", "3.3.1", "apply", "transfer", "f173/3.3.1.tests#controls", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A protein solution, a water blank and an unknown all turn violet with biuret reagent. Explain why the unknown cannot be reported as positive from this run.",
+    markPoints: ["The water blank should remain blue; violet suggests contamination or another problem.", "The unknown’s violet result may have the same cause, so repeat with clean equipment and fresh controls."],
+    markNotes: [{"accept": ["an unexpected signal appears without added protein"], "notEnough": ["assuming violet in all tubes validates the run"]}, {"accept": ["the unknown result cannot be attributed to its protein until the blank works"], "notEnough": ["subtracting the colour of the blank by eye"]}],
+    model: "The blank gave a protein-like signal. Until its cause is resolved, a violet unknown is inconclusive. Repeat with clean materials and both controls.",
+    explain: "The blank checks whether the procedure itself gives an unexpected signal.",
+    misconception: "A working positive control does not validate a failed blank.",
+    hintCue: "What should water do with biuret reagent?"
+  });
+  X("chem-two-targets", "3.3.1", "apply", "transfer", "f173/3.3.1.tests#lipids", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "An extract forms a white emulsion in the lipid test and stays blue with biuret reagent. Both sets of controls work. Interpret both results without making a claim about purity.",
+    markPoints: ["The emulsion supports lipid in the extract.", "Biuret detected no protein; a low amount could be below detection, and other substances were not tested."],
+    markNotes: [{"accept": ["lipid droplets produced cloudiness"], "notEnough": ["concluding that the extract is pure fat"]}, {"accept": ["protein was not detected under these conditions"], "notEnough": ["stating that no molecule of protein is present"]}],
+    model: "Lipid was detected. Protein was not detected by biuret under these conditions. Those findings neither prove the extract contains only lipid nor exclude trace protein.",
+    explain: "Report each result against its own test.",
+    misconception: "A negative protein result is not proof of a pure lipid sample.",
+    hintCue: "Which substances did these tests actually examine?"
+  });
+
   S("a3-benedict-negative", "3.3.1", "core", "produce", "f173/3.3.1.tests#sugars", "C:M R:M A:M S:M",
     "A urine sample is heated with Benedict's reagent and stays blue. Which conclusion is correct?",
     [["No reducing sugar was detected at the sensitivity of this test", ""],
@@ -558,8 +629,8 @@
   });
   X("ion-iodide", "3.2.1", "core", "produce", "f173/3.2.1.anions#halide", "C:M R:M A:M S:M", {
     type: "short",
-    stem: "Dilute nitric acid followed by silver nitrate gives a pale yellow precipitate. The sample contains chloride or iodide. Identify the anion.",
-    accepted: ["iodide", "iodide ion", "iodide ions", "I−", "I-"],
+    stem: "A solution of a halide salt gives a pale yellow precipitate after dilute nitric acid and silver nitrate are added. Identify the halide.",
+    accepted: ["iodide", "iodide ion", "iodide ions", "I−", "I-", "I⁻"],
     model: "Iodide (I⁻).",
     explain: "Silver iodide is pale yellow; silver chloride is white.",
     misconception: "Iodine is the element; iodide is the dissolved ion.",
@@ -567,12 +638,12 @@
   });
   X("ion-carbonate", "3.2.1", "core", "produce", "f173/3.2.1.anions#others", "C:M R:M A:M S:M", {
     type: "short",
-    stem: "Adding dilute acid releases a gas that turns limewater cloudy. Which ion fits this observation in a choice between sulfate and carbonate?",
+    stem: "A salt contains an anion with a 2− charge. Adding dilute acid releases a gas that turns limewater cloudy. Identify the anion.",
     accepted: ["carbonate", "carbonate ion", "carbonate ions", "CO3²⁻", "CO3^2-", "CO3 2-", "CO₃²⁻", "CO32-"],
     model: "Carbonate.",
     explain: "Carbonate reacts with dilute acid to produce carbon dioxide, which turns limewater cloudy.",
     misconception: "The question asks for the dissolved ion rather than the gas.",
-    hintCue: "Which candidate releases carbon dioxide with acid?"
+    hintCue: "Which ion releases carbon dioxide when it reacts with an acid?"
   });
   X("ion-phosphate", "3.2.1", "core", "produce", "f173/3.2.1.anions#others", "C:M R:M A:M S:M", {
     type: "short",
