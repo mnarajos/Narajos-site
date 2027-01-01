@@ -100,12 +100,12 @@
     });
     host.append(list);
     const note = el('p', '', 'plan-storage'); note.dataset.planStorage = ''; host.append(note);
-    const reset = action(resetPending ? 'Confirm reset of these investigations' : 'Reset investigation progress', 'reset', () => {
+    const reset = action(resetPending ? 'Confirm delete' : 'Delete saved work', 'reset', () => {
       if (!resetPending) { resetPending = true; overview(); host.querySelector('[data-plan-action="reset"]').focus(); return; }
       memory = { stages: {} }; resetPending = false; persist(); overview(); focus(host.querySelector('h1'));
     });
     host.append(reset);
-    if (resetPending) host.append(action('Cancel reset', 'cancel-reset', () => { resetPending = false; overview(); host.querySelector('[data-plan-action="reset"]').focus(); }));
+    if (resetPending) host.append(action('Cancel', 'cancel-reset', () => { resetPending = false; overview(); host.querySelector('[data-plan-action="reset"]').focus(); }));
     persist();
   }
   function brief(item, collapsible) {

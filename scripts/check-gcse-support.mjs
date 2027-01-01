@@ -97,7 +97,7 @@ try {
   await page.locator('#act').press('Enter');
   assert(await page.locator('#fb').isVisible());
   assert.equal(await page.locator('.tgt[data-k="4"].right').count(), 0, 'Incorrect answer does not reveal the correct point');
-  await page.getByRole('button', {name:'Try this answer again'}).press('Enter');
+  await page.getByRole('button', {name:'Try again'}).press('Enter');
   await page.locator('.tgt[data-k="4"]').tap();
   await page.locator('#act').press('Enter');
   assert.equal(await page.locator('#fb [data-learning-feedback="correct"]').count(), 1, 'Correct retry receives shared unqualified praise');
@@ -119,7 +119,7 @@ try {
   assert.equal(await page.locator('.opt[data-i="0"].right').count(), 0);
   await checkChloroplastLookup(false);
   // Multiple choice: Try again is the one filled action, and Continue is not offered until the answer is corrected or shown.
-  assert.equal(await page.getByRole('button', {name:'Try this answer again'}).count(), 0);
+  assert.equal(await page.locator('#retry-current').count(), 0);
   assert.equal(await page.getByRole('button', {name:'Continue', exact:true}).filter({visible:true}).count(), 0, 'A wrong answer cannot be skipped');
   await page.getByRole('button', {name:'Try again', exact:true}).press('Enter');
   assert(await page.locator('input[name=a][value="2"]').isChecked(), 'Try again keeps the earlier choice');

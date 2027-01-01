@@ -404,7 +404,7 @@ body.pres .chain{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}body.p
           <button class="btn small" id="sback" type="button" aria-label="Back a step"><span class="pi" aria-hidden="true">⏮</span><span class="ws">Back</span></button>
           <button class="btn small primary" id="splay" type="button"><span class="pi" aria-hidden="true">▶</span>Play</button>
           <button class="btn small" id="snext" type="button" aria-label="Next step"><span>Next step</span><span class="pi r" aria-hidden="true">⏭</span></button>
-          <button class="btn small" id="sreset" type="button" aria-label="Reset"><span class="pi" aria-hidden="true">↺</span><span class="ws">Reset</span></button>
+          <button class="btn small" id="sreset" type="button" aria-label="Reset">Reset</button>
         </div>
       </div>
       <div class="stimbar" id="livebox" hidden>
@@ -412,7 +412,7 @@ body.pres .chain{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}body.p
           <button type="button" class="btn stim" id="lstim" aria-pressed="false" aria-describedby="stimhelp">Press and hold to stimulate</button>
           <button type="button" class="btn small" id="lone">One impulse</button>
           <button type="button" class="btn small" id="lplay"><span class="pi" aria-hidden="true">⏸</span>Pause</button>
-          <button type="button" class="btn small" id="lreset" aria-label="Reset the live model"><span class="pi" aria-hidden="true">↺</span><span class="ws">Reset</span></button>
+          <button type="button" class="btn small" id="lreset" aria-label="Reset the live model">Reset</button>
         </div>
         <p class="spec" id="stimhelp">Hold with the mouse, a finger, or the space bar. Letting go stops the impulses.</p>
       </div>
@@ -1123,7 +1123,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Spot on!</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
-   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div>${afterRow(t)}</div>`;}
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try again</button></div>${afterRow(t)}</div>`;}
   return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${NarajosOptionOrder.order(t.opts.map(o=>o.t),()=>shuffled(t.opts.length,hash(t.id))).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
@@ -1179,7 +1179,7 @@ function renderTasks(scroll){if(!B)return;const hub=false;if(ST.sec==null||SECTI
  const at=activeTask();syncTaskView(at);let h="";
  if(hub)h=hubHTML();else{const sec=SECTIONS[ST.sec],i=at?sec.tasks.indexOf(at):sec.tasks.length,help=sec.help;
   const ixa=inArea(sec.area);h=`<div class="sechead">${partsNav(sec)}<p class="phase">${AREAS.find(a=>a[0]===sec.area)[1]}${ixa.length>1?`: part ${ixa.indexOf(ST.sec)+1} of ${ixa.length}`:""}</p><h2>${sec.name}</h2><p class="spec">${sec.intro}</p>`;
-  if(sec.start&&at&&secStarted(ST.sec))h+=`<details><summary>Restart this model</summary><p><button type="button" class="btn small" data-act="start">Restart this part’s model</button></p></details>`;
+  if(sec.start&&at&&secStarted(ST.sec))h+=`<details><summary>Reset this model</summary><p><button type="button" class="btn small" data-act="start">Reset this part</button></p></details>`;
   h+=`<p class="prog">Task ${Math.min(i+1,sec.tasks.length)} of ${sec.tasks.length}</p><div class="pbar"><span style="width:${(i/sec.tasks.length*100).toFixed(0)}%"></span></div></div>`;
   h+=at?renderTask(at,help):sectionSummary(sec,ST.sec);
   const doneT=sec.tasks.filter(t=>ST.adv[t.id]);

@@ -39,7 +39,8 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["Which blood vessels have very thin walls for exchange of substances?","Capillaries",["capillary"]],
  ["Which part of the heart pumps oxygenated blood to the body?","Left ventricle"],
  ["What is the function of haemoglobin?","Transport oxygen in red blood cells",["carry oxygen"]],
- ["Name one lifestyle factor that increases coronary heart disease risk.","Smoking",["poor diet","lack of exercise","obesity"]]
+ ["Name one lifestyle factor that increases coronary heart disease risk.","Smoking",["poor diet","lack of exercise","obesity"]],
+ ["What is a double circulatory system?","One side of the heart pumps blood to the lungs and the other side pumps blood to the rest of the body"]
  ],
  b3:[
  ["Define pathogen","A microorganism that causes disease",[]],
@@ -201,7 +202,9 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["Why can asexual reproduction be more time-efficient than sexual reproduction?","No mate is needed",["no mate needed","no need to find a mate","a mate is not needed"],"F","triple"],
  ["When conditions are favourable, how does the speed of asexual reproduction compare with sexual reproduction?","Faster",["it is faster","quicker","more rapid"],"F","triple"],
  ["In which host does the malaria parasite reproduce sexually?","Mosquito",["a mosquito","mosquitoes"],"F","triple"],
- ["In which host does the malaria parasite reproduce asexually?","Human",["a human","humans","a person"],"F","triple"]
+ ["In which host does the malaria parasite reproduce asexually?","Human",["a human","humans","a person"],"F","triple"],
+ ["What is a dominant allele?","An allele that is expressed even if only one copy is present. Saying it is ‘stronger’ does not score"],
+ ["What is the genome of an organism?","All the genetic material of the organism. ‘All the chromosomes’ does not score"]
  ],
  b7:[
  ["Define ecosystem","A community of organisms interacting with each other and their non-living environment.",[]],
