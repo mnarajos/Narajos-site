@@ -600,8 +600,11 @@ export const gcseLearnPhotos = {
   "p6-hazards": [{after: 0, id: "sunburn-on-legs-sock-line", title: "Sunburn after a day of hiking",
     note: "Ultraviolet waves have burnt the skin on the calves. The ankles were covered by socks, so they are not burnt."}, {after: 3, id: "sunscreen-in-ultraviolet", title: "Sun cream in visible light and ultraviolet",
     note: "Left: a normal photo. Right: a photo taken with ultraviolet. A sun was drawn on the skin with sun cream. It looks dark on the right because the sun cream absorbs ultraviolet, so less reaches the skin."}],
-  "p6-emprops": {after: 1, id: "pencil-refraction-in-water", title: "A pencil that looks broken",
-    note: "The pencil is straight. Light from the part under water changes direction as it leaves the water and glass, so that part seems to be in a different place."},
+  "p6-emprops": [
+    {after: 1, animation: "own-spoon-in-glass-filling-with-water"},
+    {after: 1, id: "spoon-empty-and-full-glass", title: "Air in the glass, then water",
+    note: "The dashed line carries on along the handle. Left: with air in the glass, light passes through the thin glass wall and the handle hardly seems to move. Right: with water in the glass, light goes from water, through glass, into air. It changes direction, mostly where it leaves the glass for the air, so the handle below the water seems to be somewhere else."}
+  ],
   "b6-geneng": [
     {after: 1, build: insulinGeneTransfer},
     {after: 2, id: "human-insulin-vial", title: "Human insulin made by bacteria",
