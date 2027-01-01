@@ -1,0 +1,215 @@
+{
+  "status": "unapproved-draft-no-ids",
+  "course": "ocr-biology-a-h420",
+  "scope": "OCR Biology A Module 3 transport",
+  "notes": [
+    "Definitions are taken from the hidden OCR lesson drafts, not yet approved dictionary rows.",
+    "Existing aliases and senses must be checked again against latest main and open work before allocating an ID.",
+    "H420/03 June 2025 Q1(c) describes pathways and co-transport in phloem loading; it does not itself establish every wider root-specific detail."
+  ],
+  "possibleExistingSenses": [
+    {
+      "term": "erythrocyte",
+      "id": "SCI-0758",
+      "note": "Red blood cell: compare wording and consider an alias."
+    },
+    {
+      "term": "stoma",
+      "id": "SCI-0875",
+      "note": "Stomata: compare singular/plural and definition."
+    },
+    {
+      "term": "oxygen affinity",
+      "id": "SCI-1436",
+      "note": "Affinity: compare scope and wording."
+    }
+  ],
+  "entries": [
+    {
+      "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
+      "lessonId": "carbonic-anhydrase",
+      "term": "carbonic anhydrase",
+      "definition": "An enzyme that catalyses the reversible reaction between carbon dioxide and water.",
+      "sources": [
+        "OCR H420 specification 3.1.2(i)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
+      "lessonId": "carbonic-acid",
+      "term": "carbonic acid",
+      "definition": "A substance formed when carbon dioxide reacts with water; it can dissociate into hydrogen and hydrogencarbonate ions.",
+      "sources": [
+        "OCR H420 specification 3.1.2(i)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
+      "lessonId": "hydrogencarbonate-ion",
+      "term": "hydrogencarbonate ion",
+      "definition": "An ion formed when carbonic acid dissociates; it can be carried in blood plasma.",
+      "sources": [
+        "OCR H420 specification 3.1.2(i)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
+      "lessonId": "haemoglobinic-acid",
+      "term": "haemoglobinic acid",
+      "definition": "Haemoglobin with hydrogen ions bound to it.",
+      "sources": [
+        "OCR H420 specification 3.1.2(i)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
+      "lessonId": "chloride-shift",
+      "term": "chloride shift",
+      "definition": "The exchange of chloride and hydrogencarbonate ions across the red blood cell membrane.",
+      "sources": [
+        "OCR H420 specification 3.1.2(i)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
+      "lessonId": "carbaminohaemoglobin",
+      "term": "carbaminohaemoglobin",
+      "definition": "Haemoglobin with carbon dioxide bound to its globin part.",
+      "sources": [
+        "OCR H420 specification 3.1.2(i)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "purkyne-tissue",
+      "term": "Purkyne tissue",
+      "definition": "Specialised heart muscle fibres that conduct the wave of electrical activity through the ventricles.",
+      "sources": [
+        "OCR H420/01 June 2025 Q20(c–d), https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf",
+        "OCR H420 specification 3.1.2(g)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/haemo/vocabulary.js",
+      "lessonId": "positive-cooperativity",
+      "term": "Positive cooperativity",
+      "definition": "Binding at one site makes it easier for the same substance to bind at another site.",
+      "sources": [
+        "OCR H420 specification 3.1.2(j)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+      "lessonId": "spongy-mesophyll",
+      "term": "Spongy mesophyll",
+      "definition": "Leaf tissue made of loosely packed cells with air spaces between them.",
+      "sources": [
+        "OCR H420 specification 3.1.3(e)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+      "lessonId": "hydrophyte",
+      "term": "hydrophyte",
+      "definition": "A plant adapted to living in water.",
+      "sources": [
+        "OCR H420 specification 3.1.3(e)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "sieve-tube-element",
+      "term": "Sieve tube element",
+      "definition": "A living cell that joins others end to end to form a tube carrying dissolved substances through the phloem.",
+      "sources": [
+        "OCR H420 specification 3.1.3(b,f)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "companion-cell",
+      "term": "Companion cell",
+      "definition": "A cell alongside a sieve tube that helps it function and can help move sugars into or out of the phloem.",
+      "sources": [
+        "OCR H420/03 June 2025 Q1(c), https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
+        "OCR H420 specification 3.1.3(b,f)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "mass-flow-hypothesis",
+      "term": "Mass flow hypothesis",
+      "definition": "The idea that a pressure difference pushes dissolved substances through the phloem from sources to sinks.",
+      "sources": [
+        "OCR H420 specification 3.1.3(b,f)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "proton-pump",
+      "term": "proton pump",
+      "definition": "A membrane protein that uses energy from ATP to move H⁺ across a membrane.",
+      "sources": [
+        "OCR H420/03 June 2025 Q1(c), https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
+        "OCR H420 specification 3.1.3(b,f)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "apoplast",
+      "term": "apoplast",
+      "definition": "The network of cell walls and spaces outside cell-surface membranes.",
+      "sources": [
+        "OCR H420/03 June 2025 Q1(c), https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
+        "OCR H420 specification 3.1.3(d)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "symplast",
+      "term": "symplast",
+      "definition": "The cytoplasm of living plant cells connected by plasmodesmata.",
+      "sources": [
+        "OCR H420/03 June 2025 Q1(c), https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
+        "OCR H420 specification 3.1.3(d)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "plasmodesmata",
+      "term": "plasmodesmata",
+      "definition": "Channels connecting the cytoplasm of adjacent plant cells.",
+      "sources": [
+        "OCR H420/03 June 2025 Q1(c), https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
+        "OCR H420 specification 3.1.3(d)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "casparian-strip",
+      "term": "Casparian strip",
+      "definition": "A band in endodermal cell walls that blocks the apoplast pathway.",
+      "sources": [
+        "OCR H420 specification 3.1.3(d)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    }
+  ]
+}

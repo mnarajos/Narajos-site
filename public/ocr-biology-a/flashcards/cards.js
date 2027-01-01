@@ -70,6 +70,16 @@ window.OcrFlashcards = {
           "id": "carbon-dioxide-transport",
           "label": "Carbon dioxide transport",
           "learn": "/ocr-biology-a/module3/carbon-dioxide-transport/"
+        },
+        {
+          "id": "plant-adaptations",
+          "label": "Plant adaptations",
+          "learn": "/ocr-biology-a/module3/leafgas/"
+        },
+        {
+          "id": "plant-transport",
+          "label": "Plant transport",
+          "learn": "/ocr-biology-a/module3/xylem/"
         }
       ]
     },
@@ -1808,6 +1818,116 @@ window.OcrFlashcards = {
       [
         "Haemoglobin with carbon dioxide bound to its globin part.",
         "carbaminohaemoglobin",
+        []
+      ]
+    ],
+    "plant-adaptations": [
+      [
+        "A plant adapted to live in dry conditions",
+        "xerophyte",
+        [],
+        3
+      ],
+      [
+        "A plant adapted to living in water.",
+        "hydrophyte",
+        []
+      ],
+      [
+        "A pore in a leaf surface through which gases can pass. Guard cells control how far it opens.",
+        "stoma",
+        [
+          "stomata"
+        ]
+      ],
+      [
+        "One of the two cells that change shape to open or close a leaf pore.",
+        "guard cell",
+        []
+      ],
+      [
+        "Leaf tissue made of loosely packed cells with air spaces between them.",
+        "spongy mesophyll",
+        []
+      ]
+    ],
+    "plant-transport": [
+      [
+        "In which plant tissue does water move up the stem?",
+        "xylem"
+      ],
+      [
+        "In which plant tissue is sucrose transported?",
+        "phloem"
+      ],
+      [
+        "The loss of water vapour from a plant, mainly through stomata in its leaves.",
+        "transpiration",
+        []
+      ],
+      [
+        "The movement of water through the xylem from roots towards leaves.",
+        "transpiration stream",
+        []
+      ],
+      [
+        "The idea that loss of water from leaves pulls a continuous column of water up the xylem.",
+        "cohesion–tension theory",
+        []
+      ],
+      [
+        "The network of cell walls and spaces outside cell-surface membranes.",
+        "apoplast",
+        []
+      ],
+      [
+        "The cytoplasm of living plant cells connected by plasmodesmata.",
+        "symplast",
+        []
+      ],
+      [
+        "Channels connecting the cytoplasm of adjacent plant cells.",
+        "plasmodesmata",
+        []
+      ],
+      [
+        "A band in endodermal cell walls that blocks the apoplast pathway.",
+        "casparian strip",
+        []
+      ],
+      [
+        "A living cell that joins others end to end to form a tube carrying dissolved substances through the phloem.",
+        "sieve tube element",
+        []
+      ],
+      [
+        "A cell alongside a sieve tube that helps it function and can help move sugars into or out of the phloem.",
+        "companion cell",
+        []
+      ],
+      [
+        "Movement of dissolved sugars and other organic substances through phloem.",
+        "translocation",
+        []
+      ],
+      [
+        "A part of a plant that supplies sugars to the phloem. Assimilates include sugars and amino acids.",
+        "source",
+        []
+      ],
+      [
+        "A part of a plant that takes up sugar from the phloem to use or store. Assimilates include sugars and amino acids.",
+        "sink",
+        []
+      ],
+      [
+        "The idea that a pressure difference pushes dissolved substances through the phloem from sources to sinks.",
+        "mass flow hypothesis",
+        []
+      ],
+      [
+        "A membrane protein that uses energy from ATP to move H⁺ across a membrane.",
+        "proton pump",
         []
       ]
     ]

@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import{readFileSync}from'node:fs';
+const src=JSON.parse(readFileSync('data/ocr-biology-a/module3/plant-transport-source.json','utf8')).plantQuestionBank;
+const copy=JSON.parse(readFileSync('public/ocr-biology-a/module3/plant-transport-extra/questions.json','utf8'));
+assert.equal(copy.sets.length,6);assert.equal(copy.sets.reduce((n,s)=>n+s.parts.length,0),27);
+const normal=structuredClone(copy);normal.sets.forEach((set,i)=>{assert(set.context.join(' ').length<=src.sets[i].context.join(' ').length);set.context=src.sets[i].context;});assert.deepEqual(normal,src,'All copied questions, tables and marking points must remain intact.');
+const originalScript=readFileSync('data/ocr-biology-a/module3/source-code/alevel/plant-transport/plant-transport.js','utf8');
+const expectedScript=originalScript.replaceAll('/alevel/plant-transport/','/ocr-biology-a/module3/plant-transport-extra/').replaceAll('width="1400" height="940"','width="360" height="340"').replaceAll('topicHref: "#topic-a3"','topicHref: "/ocr-biology-a/#module-3"').replaceAll('narajos.plant-transport.pilot.v1.','narajos.ocr-a.biology.module3.plant-extra.v1.');
+assert.equal(readFileSync('public/ocr-biology-a/module3/plant-transport-extra/plant-transport.js','utf8'),expectedScript,'The copied practice engine must remain intact except for OCR paths and storage.');
+const html=readFileSync('public/ocr-biology-a/module3/plant-transport-extra/index.html','utf8');assert.match(html,/noindex/);assert.match(html,/OCR Biology A/);assert.equal((html.match(/task=challenge-/g)||[]).length,6);
+console.log('Plant extra practice retains six source sets and all 27 parts; contexts are shortened.');

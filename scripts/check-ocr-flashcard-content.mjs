@@ -43,7 +43,9 @@ for (const item of later.cards) {
   const window = {ocrSlug: item.lessonFile.split('/')[3], NarajosVocabularyEngine: {create(config) { entries = config.entries; return {append() {}}; }}};
   vm.runInNewContext(readFileSync(item.lessonFile, 'utf8'), {window});
   const lesson = entries.find(term => term.id === item.lessonId);
-  assert(lesson && lesson.term.toLowerCase() === item.answer, `${item.answer}: source lesson term`);
+  assert(lesson, `${item.answer}: source lesson term`);
+  if (item.shortAnswer) assert.equal(lesson.term.toLowerCase(), item.answer + (item.answer === 'translocation' ? ' (plants)' : ' (phloem)'), `${item.answer}: explicitly scoped short answer`);
+  else assert.equal(lesson.term.toLowerCase(), item.answer, `${item.answer}: source lesson term`);
   assert.match(item.evidence, /^OCR H420 specification [3456]\./);
   let expected;
   if (item.kind === 'copied') {
@@ -71,6 +73,15 @@ for (const item of added.cards.filter(entry => entry.reviewBatch === 'module2-co
     assert.equal(matcher.match(alternative, [item.answer, ...item.acceptedAlternatives]), 'exact', `${item.answer}: accepted alternative`);
     for (const other of all) {
       if (other[1] === item.answer) continue;
+      assert.equal(matcher.match(alternative, [other[1], ...(other[2] || [])]), '', `${alternative} must not be accepted as ${other[1]}`);
+    }
+  }
+}
+for (const item of later.cards.filter(entry => entry.acceptedAlternatives?.length)) {
+  for (const alternative of item.acceptedAlternatives) {
+    assert.equal(matcher.match(alternative, [item.answer, ...item.acceptedAlternatives]), 'exact', `${item.answer}: accepted alternative`);
+    for (const other of all) {
+      if (String(other[1]).toLowerCase() === item.answer.toLowerCase()) continue;
       assert.equal(matcher.match(alternative, [other[1], ...(other[2] || [])]), '', `${alternative} must not be accepted as ${other[1]}`);
     }
   }

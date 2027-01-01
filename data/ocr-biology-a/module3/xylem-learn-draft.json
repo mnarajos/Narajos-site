@@ -1,0 +1,263 @@
+{
+  "status": "draft-not-for-learner-display",
+  "sourceReview": "plant-transport-review.json",
+  "rootSource": "root-pathways-draft.json",
+  "specification": "OCR Biology A H420 3.1.3(b–d)",
+  "big": {
+    "ask": "How does water move from the soil through a plant and into the air?",
+    "model": "Water crosses roots by apoplast and symplast pathways. Evaporation from leaves creates tension that pulls a continuous water column through xylem."
+  },
+  "takeHome": [
+    "Xylem transports water and mineral ions through dead, hollow, lignified vessels with no end walls.",
+    "Evaporation and loss through stomata lower mesophyll water potential; water enters from xylem, creating tension that pulls water up.",
+    "Hydrogen bonds hold water molecules together (cohesion); water also sticks to vessel walls (adhesion).",
+    "Transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement; a potometer estimates it from water uptake.",
+    "Water crosses root tissues by apoplast and symplast pathways; the Casparian strip blocks the wall route at the endodermis."
+  ],
+  "sections": [
+    {
+      "title": "Xylem vessels",
+      "text": [
+        "<b>Xylem</b> is the tissue that transports water and mineral ions in solution. Xylem vessels are long, hollow tubes of dead cells with no end walls, strengthened by lignin."
+      ],
+      "question": {
+        "ask": "From GCSE: which tissue transports water up a plant?",
+        "hint": "Consider which tissue carries water.",
+        "why": "Xylem carries water and mineral ions from the roots to the leaves.",
+        "options": [
+          {
+            "text": "Xylem",
+            "right": true
+          },
+          {
+            "text": "Phloem",
+            "why": "Phloem transports organic substances such as sugars; it is not the water-transport tissue asked for."
+          },
+          {
+            "text": "Epidermis",
+            "why": "The epidermis forms an outer covering; it is not the tissue transporting water up the plant."
+          },
+          {
+            "text": "Mesophyll",
+            "why": "Mesophyll contains photosynthesising cells in leaves; it is not the tissue transporting water up the plant."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Evaporation and tension",
+      "text": [
+        "<b>Cohesion-tension</b>: water evaporates from mesophyll cells into the air spaces and diffuses out through the stomata (<b>transpiration</b>). This makes the water potential of the mesophyll cells more negative, so water moves into them from the xylem."
+      ],
+      "sourceFigure": "water-potential",
+      "question": {
+        "ask": "What happens when water evaporates from mesophyll cell walls?",
+        "hint": "Compare water potential in the leaf cells with the xylem.",
+        "why": "The mesophyll water potential becomes more negative, so water moves from the xylem into the leaf cells.",
+        "options": [
+          {
+            "text": "The mesophyll water potential becomes more negative.",
+            "right": true
+          },
+          {
+            "text": "The mesophyll water potential becomes less negative.",
+            "why": "Water is lost from the mesophyll cell walls."
+          },
+          {
+            "text": "Sucrose is loaded into the xylem.",
+            "why": "Sucrose is transported in phloem."
+          },
+          {
+            "text": "Lignin pumps water into the leaf.",
+            "why": "Lignin strengthens xylem vessel walls."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Cohesion and adhesion",
+      "text": [
+        "This pulls water up the xylem, creating <b>tension</b>. Water molecules are held together by <b>hydrogen bonds</b> (<b>cohesion</b>), so a continuous column of water is pulled up. Water also sticks to the xylem walls (<b>adhesion</b>)."
+      ],
+      "question": {
+        "ask": "What holds water molecules together in a continuous column in the xylem?",
+        "hint": "What attracts one water molecule to another?",
+        "why": "Cohesion: hydrogen bonds between water molecules. Adhesion: water sticking to the walls.",
+        "options": [
+          {
+            "text": "Hydrogen bonds between water molecules (cohesion)",
+            "right": true
+          },
+          {
+            "text": "Covalent bonds between water molecules",
+            "why": "Water molecules are held to each other by hydrogen bonds, not covalent bonds."
+          },
+          {
+            "text": "Lignin in the cell walls",
+            "why": "Lignin strengthens the walls; lignin does not join water molecules together."
+          },
+          {
+            "text": "Active transport by the living cells that line the xylem vessels",
+            "why": "Mature xylem vessel elements are dead and do not actively pump water. Xylem tissue also contains living cells."
+          }
+        ]
+      },
+      "sourceFigure": "cohesion"
+    },
+    {
+      "title": "Factors affecting transpiration",
+      "text": [
+        "In a well-watered plant, transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement. Other conditions and changes in stomatal opening can affect the response. A <b>potometer</b> measures water uptake, which estimates transpiration."
+      ],
+      "sourceFigure": "transpiration-air",
+      "question": {
+        "ask": "Why does higher humidity usually slow transpiration when other conditions stay the same?",
+        "hint": "Compare water vapour inside and outside the leaf.",
+        "why": "More water vapour outside reduces the gradient, so water vapour diffuses out more slowly.",
+        "options": [
+          {
+            "text": "The water-vapour concentration gradient is smaller.",
+            "right": true
+          },
+          {
+            "text": "The stomata always open wider.",
+            "why": "The question keeps stomatal opening the same."
+          },
+          {
+            "text": "Humidity always makes the air warmer.",
+            "why": "Temperature is a separate environmental factor."
+          },
+          {
+            "text": "The xylem vessels become wider.",
+            "why": "Humidity affects water vapour in the air."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Using a potometer",
+      "text": [
+        "A potometer estimates transpiration from water uptake. Some water taken up is used or retained by the plant."
+      ],
+      "question": {
+        "ask": "Why does a potometer measure the rate of water uptake rather than the rate of transpiration?",
+        "hint": "What happens to water that stays in the plant?",
+        "why": "A potometer measures water uptake. Some water taken up is used or retained by the plant, so uptake is an estimate of transpiration.",
+        "options": [
+          {
+            "text": "Some water is used in photosynthesis",
+            "right": true
+          },
+          {
+            "text": "The potometer only measures water lost at night",
+            "why": "A potometer measures uptake at any time."
+          },
+          {
+            "text": "Water uptake is always slower than transpiration, so the potometer underestimates the rate",
+            "why": "Uptake and transpiration are usually similar, but not identical."
+          },
+          {
+            "text": "Water is lost from the potometer through the bubble",
+            "why": "The apparatus should be airtight."
+          }
+        ]
+      },
+      "sourceFigure": "potometer"
+    },
+    {
+      "title": "The apoplast pathway",
+      "text": [
+        "The apoplast is the network of plant cell walls and spaces outside cell-surface membranes. Water can move through water-filled parts of this network."
+      ],
+      "question": {
+        "ask": "What is the apoplast pathway?",
+        "hint": "Follow the route through the root.",
+        "why": "The apoplast is the network of cell walls and spaces outside cell-surface membranes.",
+        "options": [
+          {
+            "text": "Water movement through cell walls and spaces outside cell-surface membranes",
+            "right": true
+          },
+          {
+            "text": "Water movement only through cytoplasm",
+            "why": "Cytoplasm is inside cell-surface membranes."
+          },
+          {
+            "text": "Movement of sugar inside phloem sieve tubes",
+            "why": "Phloem transports dissolved organic substances."
+          },
+          {
+            "text": "Water movement from the leaf into the atmosphere only",
+            "why": "The pathway also describes movement across root tissues."
+          }
+        ]
+      },
+      "sourceFigure": "root-pathways"
+    },
+    {
+      "title": "The symplast pathway",
+      "text": [
+        "The symplast is the cytoplasm of living plant cells connected by channels called plasmodesmata.",
+        "Water enters the symplast by crossing a cell-surface membrane. It then moves between cells through plasmodesmata."
+      ],
+      "question": {
+        "ask": "What connects the cytoplasm of adjacent cells in the symplast?",
+        "hint": "Follow the route through the root.",
+        "why": "Plasmodesmata are channels connecting the cytoplasm of adjacent plant cells.",
+        "options": [
+          {
+            "text": "Plasmodesmata",
+            "right": true
+          },
+          {
+            "text": "Sieve plates",
+            "why": "Sieve plates connect sieve-tube elements."
+          },
+          {
+            "text": "Stomata",
+            "why": "Stomata are pores in the epidermis."
+          },
+          {
+            "text": "Lignin",
+            "why": "Lignin strengthens xylem vessel walls."
+          }
+        ]
+      }
+    },
+    {
+      "title": "The endodermis",
+      "text": [
+        "An endodermis is a layer of cells surrounding the vascular tissue in a root. A band in its cell walls, called the Casparian strip, blocks the pathway through the walls at this layer.",
+        "The wall pathway is blocked here, so water moving towards the xylem must cross a cell-surface membrane."
+      ],
+      "question": {
+        "ask": "What happens to the apoplast pathway at the Casparian strip?",
+        "hint": "Follow the route through the root.",
+        "why": "The Casparian strip blocks the route through cell walls at the endodermis.",
+        "options": [
+          {
+            "text": "The wall pathway is blocked, so water must cross a cell-surface membrane",
+            "right": true
+          },
+          {
+            "text": "Water passes freely through the strip in cell walls",
+            "why": "The strip forms a barrier in the endodermal wall."
+          },
+          {
+            "text": "Water is converted into sucrose",
+            "why": "Water and sucrose are different substances."
+          },
+          {
+            "text": "The xylem vessel disappears",
+            "why": "The strip is in the endodermis surrounding the vascular tissue."
+          }
+        ]
+      }
+    }
+  ],
+  "reviewNotes": [
+    "The first five cards adapt the retained AQA xylem concept and questions. The last three retain the copied AQA root-pathway explanations.",
+    "The original xylem figures, root-pathway figure, practice and all eight Challenge tasks are preserved in the pinned source.",
+    "Integration, OCR dictionary/card tags and independent science review remain outstanding."
+  ]
+}
