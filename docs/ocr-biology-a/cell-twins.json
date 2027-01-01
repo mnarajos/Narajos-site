@@ -4252,6 +4252,18 @@
       "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
       "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
       "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "e26d9bb9b992741038ecbdc0fa2fa6fa4265ed5b943ffbd35e02179191e5d9e0",
+      "ocr": "470872364799e02f2eb621c2127f6c2ef1cf91a8d0e689d66ce352f9b6c5c291",
+      "reason": "AQA changed a fractionation take-home message in a shared source file; its ventilation material is unchanged. OCR ventilation adds question-specific Reteach, reviewed separately under issue 1974."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
+      "ocr": "470872364799e02f2eb621c2127f6c2ef1cf91a8d0e689d66ce352f9b6c5c291",
+      "reason": "AQA changed a fractionation take-home message in a shared source file; its spirometry material is unchanged. OCR spirometry adds question-specific Reteach, reviewed separately under issue 1974."
     }
   ]
 }
