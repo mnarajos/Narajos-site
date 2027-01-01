@@ -938,6 +938,9 @@ jobs:
           node scripts/check-ocr-bohr-browser.mjs
           node scripts/check-ocr-bohr-revise.mjs
           node scripts/check-ocr-module3-progress-isolation.mjs
+          node scripts/check-ocr-carbon-dioxide-transport-browser.mjs
+          node scripts/check-ocr-carbon-dioxide-transport-revise.mjs
+          node scripts/check-ocr-module3-exam-tips.mjs
 
   ocr-cell-division:
     needs: scope
