@@ -217,5 +217,117 @@ window.OcrXylemCopy = {
       "challenge-xy-change"
     ],
     "previousTask": {}
+  },
+  "practical": {
+    "tasks": {
+      "plant-practical-1": {
+        "route": "challenge",
+        "title": "Choose a section",
+        "intro": "<p>Use the plant practical teaching and the observations described.</p>",
+        "prompt": "A student wants to see how the vascular bundles are arranged around a stem. Describe the direction of the cut needed.",
+        "kind": "written",
+        "hints": [
+          "Think about the tissue, cut or drawing method described in the lesson."
+        ],
+        "criteria": "<p>Points to include:</p><ul><li>Cut across the stem to make a transverse section.</li></ul>",
+        "model": "Cut across the stem to make a transverse section.",
+        "next": "plant-practical-2"
+      },
+      "plant-practical-2": {
+        "route": "challenge",
+        "title": "Compare sections",
+        "intro": "<p>Use the plant practical teaching and the observations described.</p>",
+        "prompt": "Explain the difference between a transverse section and a longitudinal section of a stem.",
+        "kind": "written",
+        "hints": [
+          "Think about the tissue, cut or drawing method described in the lesson."
+        ],
+        "criteria": "<p>Points to include:</p><ul><li>A transverse section is cut across the stem.</li><li>A longitudinal section is cut along the length of the stem.</li></ul>",
+        "model": "A transverse section is cut across the stem; a longitudinal section is cut along its length.",
+        "next": "plant-practical-3"
+      },
+      "plant-practical-3": {
+        "route": "challenge",
+        "title": "Stem bundles",
+        "intro": "<p>Use the plant practical teaching and the observations described.</p>",
+        "prompt": "Describe the positions of xylem and phloem in a vascular bundle in a typical herbaceous dicot stem cross section.",
+        "kind": "written",
+        "hints": [
+          "Think about the tissue, cut or drawing method described in the lesson."
+        ],
+        "criteria": "<p>Points to include:</p><ul><li>Xylem is towards the centre of the stem.</li><li>Phloem is towards the outside of the stem.</li></ul>",
+        "model": "Xylem is towards the centre of the stem and phloem is towards the outside.",
+        "next": "plant-practical-4"
+      },
+      "plant-practical-4": {
+        "route": "challenge",
+        "title": "Root tissues",
+        "intro": "<p>Use the plant practical teaching and the observations described.</p>",
+        "prompt": "Describe the positions of xylem and phloem in a typical herbaceous dicot root cross section.",
+        "kind": "written",
+        "hints": [
+          "Think about the tissue, cut or drawing method described in the lesson."
+        ],
+        "criteria": "<p>Points to include:</p><ul><li>The xylem forms a central star.</li><li>The phloem is between the arms of the xylem.</li></ul>",
+        "model": "The xylem forms a central star, with phloem between its arms.",
+        "next": "plant-practical-5"
+      },
+      "plant-practical-5": {
+        "route": "challenge",
+        "title": "Identify the tissue",
+        "intro": "<p>Use the plant practical teaching and the observations described.</p>",
+        "prompt": "A student looks at a stained stem section and sees groups of wide cells with thick walls. Explain why xylem is a possible identification.",
+        "kind": "written",
+        "hints": [
+          "Think about the tissue, cut or drawing method described in the lesson."
+        ],
+        "criteria": "<p>Points to include:</p><ul><li>Xylem vessels have thick, lignified walls.</li><li>Xylem vessels are hollow / have no cell contents when mature.</li></ul>",
+        "model": "Xylem vessels have thick, lignified walls and are hollow when mature. Their position in the section can provide more evidence.",
+        "next": "plant-practical-6"
+      },
+      "plant-practical-6": {
+        "route": "challenge",
+        "title": "Record observations",
+        "intro": "<p>Use the plant practical teaching and the observations described.</p>",
+        "prompt": "Describe how to make a biological drawing of the tissues seen in a stained section.",
+        "kind": "written",
+        "hints": [
+          "Think about the tissue, cut or drawing method described in the lesson."
+        ],
+        "criteria": "<p>Points to include:</p><ul><li>Draw the structures observed with clear single lines and no shading.</li><li>Use straight ruled label lines that do not cross.</li><li>Include an appropriate scale or magnification.</li></ul>",
+        "model": "Draw the observed structures with clear single lines and no shading. Add straight ruled label lines and an appropriate scale or magnification.",
+        "next": "plant-practical-7"
+      },
+      "plant-practical-7": {
+        "route": "challenge",
+        "title": "Use the evidence",
+        "intro": "<p>Use the plant practical teaching and the observations described.</p>",
+        "prompt": "A student says a tissue is xylem only because it is red. Explain why colour alone may not be enough to identify the tissue.",
+        "kind": "written",
+        "hints": [
+          "Think about the tissue, cut or drawing method described in the lesson."
+        ],
+        "criteria": "<p>Points to include:</p><ul><li>Colours depend on the stain used.</li><li>Use visible structure and position in the specimen as additional evidence.</li></ul>",
+        "model": "Colours depend on the stain used. The student should also consider the tissue’s visible structure and position.",
+        "next": null
+      }
+    },
+    "ids": [
+      "plant-practical-1",
+      "plant-practical-2",
+      "plant-practical-3",
+      "plant-practical-4",
+      "plant-practical-5",
+      "plant-practical-6",
+      "plant-practical-7"
+    ],
+    "previousTask": {
+      "plant-practical-2": "plant-practical-1",
+      "plant-practical-3": "plant-practical-2",
+      "plant-practical-4": "plant-practical-3",
+      "plant-practical-5": "plant-practical-4",
+      "plant-practical-6": "plant-practical-5",
+      "plant-practical-7": "plant-practical-6"
+    }
   }
 };

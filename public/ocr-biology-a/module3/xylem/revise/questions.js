@@ -447,6 +447,82 @@ window.ALevelAddQuestions("a3",{
         "Photosynthesis uses light energy to make organic substances."
       ],
       "why": "Osmosis is the net movement of water across a partially permeable membrane from higher to lower water potential."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which cut produces a transverse section of a stem?",
+      "opts": [
+        "A cut across the stem",
+        "A cut along the stem",
+        "A cut around a leaf edge only",
+        "No cut at all"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "A cut along its length produces a longitudinal section.",
+        "This does not section the stem.",
+        "A section is a slice through the specimen."
+      ],
+      "why": "A transverse cut goes across the stem."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Where is the xylem in a typical herbaceous dicot stem vascular bundle?",
+      "opts": [
+        "Towards the centre of the stem",
+        "Towards the outside of the bundle",
+        "Only in the epidermis",
+        "Only in the pith"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Phloem lies towards the outside of a typical bundle.",
+        "The epidermis is the outer covering, not the vascular bundle.",
+        "The vascular bundles are arranged around the pith."
+      ],
+      "why": "Xylem lies towards the inside of the bundle."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Where is the phloem in the cross section of a typical herbaceous dicot root?",
+      "opts": [
+        "Between the arms of the central xylem",
+        "Only in the root hairs",
+        "Outside the root epidermis",
+        "Only in the cuticle"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Root hairs are extensions of epidermal cells.",
+        "The vascular tissue is inside the root.",
+        "A cuticle is an outer protective layer, not vascular tissue."
+      ],
+      "why": "Phloem lies between the arms of the central xylem."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What should a biological drawing show?",
+      "opts": [
+        "The visible structures in the specimen",
+        "Details added from memory that are not visible",
+        "Only a coloured background",
+        "Shading instead of tissue outlines"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "A drawing records the specimen observed.",
+        "A background alone does not record tissue boundaries.",
+        "Clear outlines show the visible boundaries."
+      ],
+      "why": "Draw what you actually observe, with clear lines and labels."
     }
   ]
 });

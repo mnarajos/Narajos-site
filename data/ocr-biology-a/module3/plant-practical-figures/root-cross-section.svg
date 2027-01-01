@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" role="img" aria-labelledby="title desc">
-<title id="title">Typical herbaceous dicot root cross section</title>
-<desc id="desc">Xylem forms a central star, with phloem between its arms.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" role="img" aria-labelledby="root-title root-desc">
+<title id="root-title">Typical herbaceous dicot root cross section</title>
+<desc id="root-desc">Xylem forms a central star, with phloem between its arms.</desc>
 <rect width="360" height="300" fill="white"/>
 <circle cx="180" cy="112" r="93" fill="#f7f7ed" stroke="#355447" stroke-width="3"/>
 <circle cx="180" cy="112" r="53" fill="#eef5ef" stroke="#627c69" stroke-width="2"/>

@@ -1,4 +1,4 @@
-/* Unpublished OCR xylem and root-pathway Learn draft. */
+/* Unpublished OCR xylem, root pathways and plant practical Learn draft. */
 window.OcrLearn = {
   "big": {
     "ask": "How does water move from the soil through a plant and into the air?",
@@ -9,7 +9,8 @@ window.OcrLearn = {
     "Evaporation and loss through stomata lower mesophyll water potential; water enters from xylem, creating tension that pulls water up.",
     "Hydrogen bonds hold water molecules together (cohesion); water also sticks to vessel walls (adhesion).",
     "Transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement; a potometer estimates it from water uptake.",
-    "Water crosses root tissues by apoplast and symplast pathways; the Casparian strip blocks the wall route at the endodermis."
+    "Water crosses root tissues by apoplast and symplast pathways; the Casparian strip blocks the wall route at the endodermis.",
+    "In a typical herbaceous dicot, vascular tissue has characteristic positions in root and stem sections. Examine and draw stained sections in practical work."
   ],
   "sections": [
     {
@@ -266,6 +267,132 @@ window.OcrLearn = {
           {
             "text": "The xylem vessel disappears",
             "why": "The strip is in the endodermis surrounding the vascular tissue."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Sections through a stem",
+      "text": [
+        "A transverse section is cut across the stem. A longitudinal section is cut along its length.",
+        "Follow your teacher’s safety instructions: use a dissection board and cut away from your hands and body. This page prepares you for practical work; it does not replace it."
+      ],
+      "question": {
+        "ask": "Which cut produces a transverse section of a stem?",
+        "hint": "Consider the direction of the stem’s length.",
+        "why": "A transverse cut goes across the stem.",
+        "options": [
+          {
+            "text": "A cut across the stem",
+            "right": true
+          },
+          {
+            "text": "A cut along the stem",
+            "why": "A cut along its length produces a longitudinal section."
+          },
+          {
+            "text": "A cut around a leaf edge only",
+            "why": "This does not section the stem."
+          },
+          {
+            "text": "No cut at all",
+            "why": "A section is a slice through the specimen."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Vascular tissue in a stem",
+      "text": [
+        "In a typical herbaceous dicot stem cross section, vascular bundles form a ring. Xylem is towards the inside of each bundle and phloem is towards the outside."
+      ],
+      "question": {
+        "ask": "Where is the xylem in a typical herbaceous dicot stem vascular bundle?",
+        "hint": "Compare its position with the centre of the stem.",
+        "why": "Xylem lies towards the inside of the bundle.",
+        "options": [
+          {
+            "text": "Towards the centre of the stem",
+            "right": true
+          },
+          {
+            "text": "Towards the outside of the bundle",
+            "why": "Phloem lies towards the outside of a typical bundle."
+          },
+          {
+            "text": "Only in the epidermis",
+            "why": "The epidermis is the outer covering, not the vascular bundle."
+          },
+          {
+            "text": "Only in the pith",
+            "why": "The vascular bundles are arranged around the pith."
+          }
+        ]
+      },
+      "drawing": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\" role=\"img\" aria-labelledby=\"stem-title stem-desc\">\n<title id=\"stem-title\">Typical herbaceous dicot stem cross section</title>\n<desc id=\"stem-desc\">Eight vascular bundles form a ring. In each bundle the phloem is towards the outside and the xylem towards the centre.</desc>\n<rect width=\"360\" height=\"300\" fill=\"white\"/>\n<circle cx=\"180\" cy=\"116\" r=\"95\" fill=\"#f7f7ed\" stroke=\"#355447\" stroke-width=\"3\"/>\n<g transform=\"translate(180 116)\" stroke=\"#173c35\" stroke-width=\"1.5\">\n<g id=\"bundle\"><path d=\"M-14 -83 Q0 -88 14 -83 L12 -71 L-12 -71 Z\" fill=\"#6fb18f\"/><path d=\"M-12 -70 L12 -70 L10 -57 L-10 -57 Z\" fill=\"#d86758\"/></g>\n<use href=\"#bundle\" transform=\"rotate(45)\"/><use href=\"#bundle\" transform=\"rotate(90)\"/><use href=\"#bundle\" transform=\"rotate(135)\"/><use href=\"#bundle\" transform=\"rotate(180)\"/><use href=\"#bundle\" transform=\"rotate(225)\"/><use href=\"#bundle\" transform=\"rotate(270)\"/><use href=\"#bundle\" transform=\"rotate(315)\"/>\n</g>\n<text x=\"180\" y=\"120\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#24352d\">centre</text>\n<rect x=\"38\" y=\"236\" width=\"20\" height=\"16\" fill=\"#d86758\" stroke=\"#173c35\"/><text x=\"67\" y=\"249\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#182b22\">Xylem: towards centre</text>\n<rect x=\"38\" y=\"266\" width=\"20\" height=\"16\" fill=\"#6fb18f\" stroke=\"#173c35\"/><text x=\"67\" y=\"279\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#182b22\">Phloem: towards outside</text>\n</svg>",
+        "caption": "Simplified stem cross section of a typical herbaceous dicot. Arrangements vary between plants."
+      }
+    },
+    {
+      "title": "Roots and leaves",
+      "text": [
+        "In a typical herbaceous dicot root cross section, xylem forms a central star with phloem between its arms. In a leaf, xylem and phloem occur in vascular bundles in the veins."
+      ],
+      "question": {
+        "ask": "Where is the phloem in the cross section of a typical herbaceous dicot root?",
+        "hint": "Think about the arms of the central xylem.",
+        "why": "Phloem lies between the arms of the central xylem.",
+        "options": [
+          {
+            "text": "Between the arms of the central xylem",
+            "right": true
+          },
+          {
+            "text": "Only in the root hairs",
+            "why": "Root hairs are extensions of epidermal cells."
+          },
+          {
+            "text": "Outside the root epidermis",
+            "why": "The vascular tissue is inside the root."
+          },
+          {
+            "text": "Only in the cuticle",
+            "why": "A cuticle is an outer protective layer, not vascular tissue."
+          }
+        ]
+      },
+      "drawing": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\" role=\"img\" aria-labelledby=\"root-title root-desc\">\n<title id=\"root-title\">Typical herbaceous dicot root cross section</title>\n<desc id=\"root-desc\">Xylem forms a central star, with phloem between its arms.</desc>\n<rect width=\"360\" height=\"300\" fill=\"white\"/>\n<circle cx=\"180\" cy=\"112\" r=\"93\" fill=\"#f7f7ed\" stroke=\"#355447\" stroke-width=\"3\"/>\n<circle cx=\"180\" cy=\"112\" r=\"53\" fill=\"#eef5ef\" stroke=\"#627c69\" stroke-width=\"2\"/>\n<path d=\"M180 65 L191 101 L227 112 L191 123 L180 159 L169 123 L133 112 L169 101 Z\" fill=\"#d86758\" stroke=\"#173c35\" stroke-width=\"2\"/>\n<g fill=\"#6fb18f\" stroke=\"#173c35\" stroke-width=\"2\"><circle cx=\"158\" cy=\"90\" r=\"9\"/><circle cx=\"202\" cy=\"90\" r=\"9\"/><circle cx=\"202\" cy=\"134\" r=\"9\"/><circle cx=\"158\" cy=\"134\" r=\"9\"/></g>\n<rect x=\"38\" y=\"230\" width=\"20\" height=\"16\" fill=\"#d86758\" stroke=\"#173c35\"/><text x=\"67\" y=\"243\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#182b22\">Central xylem</text>\n<rect x=\"38\" y=\"260\" width=\"20\" height=\"16\" fill=\"#6fb18f\" stroke=\"#173c35\"/><text x=\"67\" y=\"273\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#182b22\">Phloem between arms</text>\n</svg>",
+        "caption": "Simplified root cross section of a typical herbaceous dicot. Arrangements vary between plants."
+      }
+    },
+    {
+      "title": "Examine and draw",
+      "text": [
+        "Examine stained sections under a microscope and identify the tissues you can see. Stains help make different tissues distinguishable; colours depend on the stain used.",
+        "Draw the observed tissues using clear single lines and no shading. Add straight, ruled label lines and an appropriate scale or magnification."
+      ],
+      "question": {
+        "ask": "What should a biological drawing show?",
+        "hint": "Think about the specimen being examined.",
+        "why": "Draw what you actually observe, with clear lines and labels.",
+        "options": [
+          {
+            "text": "The visible structures in the specimen",
+            "right": true
+          },
+          {
+            "text": "Details added from memory that are not visible",
+            "why": "A drawing records the specimen observed."
+          },
+          {
+            "text": "Only a coloured background",
+            "why": "A background alone does not record tissue boundaries."
+          },
+          {
+            "text": "Shading instead of tissue outlines",
+            "why": "Clear outlines show the visible boundaries."
           }
         ]
       }

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" role="img" aria-labelledby="title desc">
-<title id="title">Typical herbaceous dicot stem cross section</title>
-<desc id="desc">Eight vascular bundles form a ring. In each bundle the phloem is towards the outside and the xylem towards the centre.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" role="img" aria-labelledby="stem-title stem-desc">
+<title id="stem-title">Typical herbaceous dicot stem cross section</title>
+<desc id="stem-desc">Eight vascular bundles form a ring. In each bundle the phloem is towards the outside and the xylem towards the centre.</desc>
 <rect width="360" height="300" fill="white"/>
 <circle cx="180" cy="116" r="95" fill="#f7f7ed" stroke="#355447" stroke-width="3"/>
 <g transform="translate(180 116)" stroke="#173c35" stroke-width="1.5">
