@@ -7,6 +7,7 @@ assert.equal(draft.status,'working-copy-not-for-learner-display');
 assert.equal(draft.sourceCommit,source.sourceCommit);
 assert.deepEqual(draft.questions.slice(0,source.revise.length).map(q=>q.t),source.revise.map(q=>q.t));
 assert.deepEqual(draft.challenge.ids,source.challenge.ids);
+for(const id of draft.challenge.ids)assert(draft.challenge.tasks[id].teaching?.includes("<li>"),`${id} needs task-specific teaching`);
 const photos=structuredClone(draft.questions.slice(source.revise.length,source.revise.length+source.photoQuestions.length));photos[0].fb=source.photoQuestions[0].fb;photos[0].why=source.photoQuestions[0].why;assert.deepEqual(photos,source.photoQuestions);
 assert.deepEqual(draft.photos,source.photos);
 assert.equal(draft.questionEvidence.length,draft.questions.length);

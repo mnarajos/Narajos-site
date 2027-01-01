@@ -74,7 +74,7 @@
   S("a1-embryo", "1.3", "apply", "produce", "f175/a1#fusion", "C:M R:M A:M S:M",
     "Ten weeks after fertilisation, is the developing human called an embryo or a foetus, and why?",
     [["A foetus, because the main organs have begun to form and continue to mature", ""],
-     ["An embryo, because it has not yet been born", "It is called a foetus from about eight weeks after fertilisation."],
+     ["An embryo, because it has not yet been born", "The name changes during pregnancy; not being born does not mean it stays an embryo."],
      ["A blastocyst, because it is still a hollow ball of cells", "The blastocyst stage is in the first week."],
      ["A zygote, because it came from one fertilised cell", "Zygote describes the single fertilised cell only."]],
     "After eight completed weeks from fertilisation the term foetus is used. Organs continue to grow and mature.", "When do the main organs form?");
@@ -111,22 +111,22 @@
     "Where do the cells come from in chorionic villus sampling?",
     [["The placenta", ""],
      ["The amniotic fluid", "Amniocentesis samples amniotic fluid."],
-     ["The mother's blood", "That is a screening blood test."],
+     ["The mother's blood", "A maternal blood sample is taken from the mother, not directly from tissue in the pregnancy."],
      ["The umbilical cord after birth", "CVS is done during pregnancy."]],
     "CVS takes cells from the chorionic villi of the placenta, which share the foetus's genes.", "Chorionic villi are part of which organ?");
   S("a2-ectopic", "2.4", "core", "recognise", "f175/a2#complications", "C:M R:M A:M S:L",
     "Where does an ectopic pregnancy most often implant?",
     [["In an oviduct", ""],
      ["In the endometrium of the uterus", "Implantation in the uterus lining is normal."],
-     ["In the ovary's follicle", "This is rare; most ectopic pregnancies are in an oviduct."],
+     ["In the ovary's follicle", "Implantation in an ovarian follicle can occur but is uncommon."],
      ["In the placenta", "The placenta forms after implantation."]],
     "Ectopic means outside the usual place. Most implant in an oviduct, which cannot support the pregnancy.", "Where does the blastocyst travel?");
   S("a2-gdm", "2.4", "apply", "produce", "f175/a2#complications", "C:H R:M A:H S:M",
     "Why can blood glucose rise during pregnancy in gestational diabetes?",
     [["Placental hormones reduce the response to insulin", ""],
      ["The foetus releases glucose into the mother's blood", "The foetus takes glucose from the mother."],
-     ["The pancreas stops making all insulin", "That describes type 1 diabetes, not gestational diabetes."],
-     ["The kidneys stop filtering glucose", "The cause is reduced insulin response."]],
+     ["The pancreas stops making all insulin", "Insulin production varies in diabetes; gestational diabetes does not mean the pancreas has stopped making all insulin."],
+     ["The kidneys stop filtering glucose", "The kidneys continue to filter blood glucose; the option does not account for gestational diabetes."]],
     "Hormones from the placenta make cells respond less to insulin, so glucose can stay high.", "Which organ makes hormones in pregnancy?");
   S("a2-preterm", "2.4", "apply", "produce", "f175/a2#complications", "C:M R:H A:M S:M",
     "Why may a baby born at 30 weeks need help with breathing?",
@@ -215,7 +215,7 @@
   S("a2-pe", "2.4", "apply", "produce", "f175/a2#complications", "C:M R:M A:M S:M",
     "At 32 weeks a woman has raised blood pressure and protein in her urine. Which condition do these signs suggest?",
     [["Pre-eclampsia", ""],
-     ["Gestational diabetes", "That is detected by raised glucose, not protein and blood pressure."],
+     ["Gestational diabetes", "Glucose testing investigates gestational diabetes; raised blood pressure and urine protein do not by themselves establish it."],
      ["Ectopic pregnancy", "That is an early implantation problem."],
      ["Multiple pregnancy", "That is found on a scan."]],
     "Raised blood pressure with protein in the urine after 20 weeks suggests pre-eclampsia.", "Which signs are checked at every visit?");
@@ -258,7 +258,7 @@
     "What is endometriosis?",
     [["Tissue like the uterine lining growing outside the uterus", ""],
      ["A blockage of the vas deferens", "That affects sperm transport in males."],
-     ["A lack of the hormone FSH", "Endometriosis is about tissue in the wrong place, not FSH."],
+     ["A lack of the hormone FSH", "FSH is a hormone; a hormone deficiency is not what the term endometriosis describes."],
      ["Implantation in an oviduct", "That is an ectopic pregnancy."]],
     "Endometrium-like tissue outside the uterus can cause pain and scarring that reduce fertility.", "Endo-metrium refers to which lining?");
   S("a3-semen", "3.3", "core", "recognise", "f175/a3#causes", "C:M R:M A:M S:L",
@@ -279,21 +279,21 @@
     "A woman had a pelvic infection years ago and now cannot conceive, although she ovulates. Which cause fits best?",
     [["Scarred, blocked oviducts", ""],
      ["Anovulation", "She ovulates, so anovulation is ruled out."],
-     ["Low sperm count", "Her history points to the female tract."],
+     ["Low sperm count", "A semen analysis would be needed to assess sperm count; the woman's history does not measure it."],
      ["Pre-eclampsia", "That occurs in pregnancy."]],
     "Infection can scar the oviducts, so gametes cannot meet even though ovulation happens.", "What can infection damage?");
   S("a3-several", "3.3", "apply", "produce", "f175/a3#causes", "C:H R:M A:H S:M",
     "A couple's semen analysis is normal. Why does the clinic still investigate further?",
     [["Infertility can arise at other steps, such as ovulation or the oviducts", ""],
-     ["A normal semen analysis proves the female has a problem", "It rules out one cause; it does not prove another."],
-     ["Semen analysis is never reliable", "It is a useful test; other steps still need checking."],
+     ["A normal semen analysis proves the female has a problem", "A normal result makes one cause less likely; it does not show which cause is present."],
+     ["Semen analysis is never reliable", "Semen analysis measures characteristics of sperm; it is a useful investigation."],
      ["The couple must start IVF straight away", "Investigation comes before choosing treatment."]],
     "Each test checks one step. Other steps still need checking.", "How many steps are there?");
   S("a3-age", "3.1", "apply", "produce", "f175/a3#causes", "C:M R:H A:M S:M",
     "Why is a woman's age asked about early in a fertility history?",
     [["Fertility declines with age as the number and quality of oocytes fall", ""],
      ["Age decides the sperm count", "Sperm count is measured in the male."],
-     ["Older women do not ovulate at all", "Ovulation continues until menopause."],
+     ["Older women do not ovulate at all", "Some older women continue to ovulate; age alone does not mean ovulation has stopped."],
      ["Age has no effect on fertility", "Age is one of the strongest factors."]],
     "Oocyte numbers and quality decline with age, which affects the chance and urgency of treatment.", "What happens to oocytes over time?");
   X("a3-written", "3.3", "stretch", "transfer", "f175/a3#causes", "C:H R:M A:H S:H", {
@@ -393,15 +393,15 @@
   S("a4-eligible", "4.2", "apply", "produce", "f175/a4#compare", "C:H R:M A:H S:M",
     "A couple meets the eligibility rules for funded IVF. What does this tell them?",
     [["They can be offered treatment, but it does not predict success", ""],
-     ["Their treatment is certain to succeed", "Eligibility is about access, not the chance of success."],
+     ["Their treatment is certain to succeed", "Fertility treatment outcomes vary between individuals and cycles."],
      ["They do not need consent forms", "Consent is still required."],
      ["They need no investigations", "Investigations still guide treatment."]],
     "Eligibility decides who is offered treatment. The chance of success depends on other factors such as age.", "Is access the same as success?");
   S("a4-hfea", "4.3", "core", "recognise", "f175/a4#compare", "C:M R:H A:M S:L",
     "What is the role of the HFEA in the UK?",
     [["It licenses and regulates fertility clinics", ""],
-     ["It carries out IVF in hospitals", "Clinics carry out treatment; the HFEA regulates them."],
-     ["It decides each couple's diagnosis", "Clinicians diagnose; the HFEA regulates."],
+     ["It carries out IVF in hospitals", "IVF treatment is carried out in clinics by healthcare professionals."],
+     ["It decides each couple's diagnosis", "Diagnosis is a clinical decision, not a role of the regulator."],
      ["It manufactures fertility drugs", "Drug companies make medicines."]],
     "The HFEA licenses clinics, sets rules and publishes information, including success rates.", "Regulator or provider?");
   S("a4-consent", "4.3", "apply", "produce", "f175/a4#compare", "C:H R:M A:H S:M",
@@ -409,7 +409,7 @@
     [["Each person has a say in how embryos from their gametes are used", ""],
      ["Consent makes the embryos more likely to implant", "Consent does not affect implantation."],
      ["Storage is illegal in all cases", "Storage is allowed with consent and a licence."],
-     ["Only the clinic decides what happens to embryos", "The people providing the gametes must consent."]],
+     ["Only the clinic decides what happens to embryos", "Written consent records people's choices; a clinic cannot assume it has sole authority."]],
     "Consent protects each person's right to decide how their gametes and embryos are used.", "Whose gametes formed the embryos?");
   X("a4-written", "4.1", "stretch", "transfer", "f175/a4#compare", "C:H R:M A:H S:H", {
     type: "written", stem: "A woman has blocked oviducts and her partner has a low sperm count. Explain which treatment is most suitable.",
@@ -535,8 +535,8 @@
     "An athlete with very low body fat has stopped having periods. Which explanation fits?",
     [["Low body weight can stop ovulation", ""],
      ["Her oviducts have become blocked by exercise", "Exercise does not block the oviducts."],
-     ["Her uterus has stopped making progesterone", "Progesterone comes from the corpus luteum after ovulation."],
-     ["She has an ectopic pregnancy", "Missing periods here are explained by low body weight."]],
+     ["Her uterus has stopped making progesterone", "Progesterone is a hormone produced by ovarian tissue; this option misidentifies the organ."],
+     ["She has an ectopic pregnancy", "An ectopic pregnancy cannot be inferred from the information given."]],
     "Very low body weight can disrupt hormone signals, so ovulation and periods stop.", "Which step needs enough body fat?");
   S("a4-embryologist", "4.1", "core", "recognise", "f175/a4#methods", "C:M R:M A:M S:L",
     "In an IVF clinic, who usually carries out fertilisation in the laboratory?",
@@ -855,7 +855,7 @@
     "In a vasectomy the sperm ducts are cut or sealed.", "Which operation is carried out on men?");
   S("a1-pill-interaction", "1.4", "core", "produce", "f175/1.4#interaction", "C:M R:M A:M S:M",
     "Why can some other medicines make the contraceptive pill less effective?",
-    [["They lower the level of its hormones", ""], ["They make condoms split more easily", "The pill does not involve condoms."], ["They increase the number of eggs", "The issue is the hormone level from the pill."], ["They block the oviducts", "Medicines do not block the oviducts."]],
+    [["They lower the level of its hormones", ""], ["They make condoms split more easily", "The pill does not involve condoms."], ["They increase the number of eggs", "These interactions change how some medicines work; there is no evidence here that they increase egg number."], ["They block the oviducts", "Medicines do not block the oviducts."]],
     "Some medicines speed up the breakdown of the pill's hormones or reduce their absorption.", "What does the pill depend on?");
   X("precon-timing", "3.3", "apply", "transfer", "f175/3.3.preconception#care", "C:M R:M A:M S:M", {
     type:"written",stem:"Explain why folic acid is advised before a pregnancy is confirmed when its protective effect concerns the developing embryo.",
@@ -908,7 +908,7 @@
     "In laparoscopy a thin camera is passed through a small cut.", "Which test is an operation?");
   S("a3-complementary", "3.3", "core", "produce", "f175/3.3.preconception#care", "C:M R:M A:M S:M",
     "Which statement about acupuncture and fertility is most accurate?",
-    [["Evidence that it helps fertility is limited", ""], ["It is proven to unblock oviducts", "There is no such evidence."], ["It replaces all medical fertility treatment", "It is used alongside medical care."], ["It is regulated by the HFEA", "The HFEA regulates fertility clinics."]],
+    [["Evidence that it helps fertility is limited", ""], ["It is proven to unblock oviducts", "There is no such evidence."], ["It replaces all medical fertility treatment", "Medical investigations and treatments may still be needed."], ["It is regulated by the HFEA", "The HFEA regulates fertility clinics."]],
     "Complementary therapies may reduce stress, but evidence for improved fertility is limited.", "How strong is the evidence?");
   function pelvicScan(file, width, height, alt, caseId, contributor, adaptation) {
     return {src: "/assets/micrographs/" + file + ".webp", width, height, alt,
@@ -968,7 +968,7 @@
     "A simple cyst contains only clear fluid. A solid part means that more tests are needed.", "What does solid tissue look like on ultrasound?");
   S("a3-scarring-image", "3.2", "core", "recognise", "f175/3.2.images#scarring", "C:M R:M A:M S:M",
     "On an ultrasound image, a thin, dark band splits the pale lining of the uterus into two parts. What does this suggest?",
-    [["Scarring in the uterus", ""], ["A fibroid in the uterus", "A fibroid is a large, solid, round lump joined to the uterus."], ["A polycystic ovary", "A polycystic ovary has many small black circles around its edge."], ["A blocked oviduct", "A blocked oviduct is found by testing whether dye can pass through it."]],
+    [["Scarring in the uterus", ""], ["A fibroid in the uterus", "Fibroids are solid growths in or around the uterus; appearance and size can vary."], ["A polycystic ovary", "A polycystic ovary has many small black circles around its edge."], ["A blocked oviduct", "A blocked oviduct is found by testing whether dye can pass through it."]],
     "In a normal uterus, the pale lining is one area. Scar tissue can split it.", "What can form in the lining after an infection or an operation?");
   // F175 4.1: link the treatment to the affected part of reproduction.
   const treatmentLesson = "f175/4.1.treatments";
@@ -1040,7 +1040,7 @@
     "A group proportion is not a schedule of individual outcomes.", "Whose outcomes were actually observed?");
   S("a4-clomiphene", "4.1", "core", "produce", "f175/4.1.treatments#options", "C:M R:M A:M S:M",
     "What is clomiphene used for in fertility treatment?",
-    [["To start ovulation", ""], ["To unblock the oviducts", "Surgery, not clomiphene, treats blocked oviducts."], ["To increase sperm movement", "Clomiphene is used to bring about ovulation."], ["To prevent implantation", "That would prevent pregnancy."]],
+    [["To start ovulation", ""], ["To unblock the oviducts", "Surgery, not clomiphene, treats blocked oviducts."], ["To increase sperm movement", "Low sperm motility is a male-factor problem; this question concerns the medicine's use in ovarian fertility treatment."], ["To prevent implantation", "That would prevent pregnancy."]],
     "Clomiphene is a medicine that brings about ovulation.", "What is missing when a woman is not ovulating?");
 
   // ------------------------------------------------ Full sets for the three conception lessons (30 Dec)
@@ -1058,7 +1058,7 @@
     "Sperm travel from the epididymis along the vas deferens.", "Think about the male route.");
   C("g-exit", "1.2", "core", RO, "Through which tube does semen leave the body?",
     "Urethra",
-    [["Vas deferens", "The vas deferens leads towards the urethra."], ["Oviduct", "The oviduct is in the female."], ["Ureter", "A ureter carries urine to the bladder."]],
+    [["Vas deferens", "The vas deferens carries sperm away from the epididymis; it is not the final exit from the body."], ["Oviduct", "The oviduct is in the female."], ["Ureter", "A ureter carries urine to the bladder."]],
     "Semen leaves through the urethra.", "It is the last part of the route.");
   C("g-secretions", "1.2", "core", RO, "What adds secretions to form semen?",
     "Accessory glands",
@@ -1074,7 +1074,7 @@
     "Both routes can reach the ampulla of an oviduct.", "It is the wide part of the oviduct.");
   C("g-sides", "1.2", "apply", ME, "An oocyte is in the left oviduct and all the sperm are in the right oviduct. Why can fertilisation not happen then?",
     "The two gametes cannot meet",
-    [["The oocyte has no chromosomes", "The oocyte carries chromosomes."], ["Sperm cannot enter any oviduct", "They are in the right oviduct."], ["The uterus lining has been shed", "This does not stop gametes meeting."]],
+    [["The oocyte has no chromosomes", "The oocyte carries chromosomes."], ["Sperm cannot enter any oviduct", "They are in the right oviduct."], ["The uterus lining has been shed", "The location of the gametes is the important information here; the option does not address where they are."]],
     "Gametes in different oviducts cannot fuse.", "What has to happen before they can fuse?");
   X("g-written", "1.2", "apply", "produce", ME, "C:M R:M A:M S:M", {
     type: "written", stem: "Both oviducts of a woman are blocked. Explain why fertilisation cannot happen naturally.",
@@ -1097,11 +1097,11 @@
     "The follicle stays in the ovary and forms the corpus luteum.", "It stays in the ovary.");
   C("h-oestrogen", "1.1", "core", CY, "Which hormone from the growing follicle helps rebuild the uterine lining?",
     "Oestrogen",
-    [["LH", "LH triggers ovulation."], ["FSH", "FSH supports follicle growth."], ["Progesterone from the testes", "The lining is rebuilt by oestrogen from the follicle."]],
+    [["LH", "LH triggers ovulation."], ["FSH", "FSH supports follicle growth."], ["Progesterone from the testes", "Progesterone is a steroid hormone; this option does not identify a hormone from the growing follicle."]],
     "Oestrogen helps rebuild the lining after menstruation.", "The follicle releases it before ovulation.");
   C("h-day-one", "1.1", "warmup", CY, "What is day 1 of the menstrual cycle?",
     "The first day of bleeding",
-    [["The day of ovulation", "Ovulation comes later and its day varies."], ["The day of implantation", "Implantation only follows fertilisation."], ["The last day of bleeding", "Counting starts when bleeding starts."]],
+    [["The day of ovulation", "Ovulation comes later and its day varies."], ["The day of implantation", "Implantation only follows fertilisation."], ["The last day of bleeding", "The last day of bleeding is a different point from its beginning."]],
     "Day 1 is the first day of menstrual bleeding.", "Counting starts with menstruation.");
   C("h-window", "1.1", "apply", CY, "Why can the fertile window start several days before ovulation?",
     "Sperm can survive for several days",
@@ -1109,7 +1109,7 @@
     "Sperm can stay able to fertilise for up to about five days.", "Which gamete can wait?");
   C("h-no-ovulation", "1.1", "apply", CY, "In one cycle there is no ovulation. What follows for fertilisation in that cycle?",
     "There is no released oocyte to fertilise",
-    [["Sperm can fertilise the follicle wall", "Sperm fertilise an oocyte."], ["The oocyte is fertilised a month late", "No oocyte has been released."], ["It happens in the uterus instead", "Without an oocyte it cannot happen."]],
+    [["Sperm can fertilise the follicle wall", "A follicle wall is not itself a gamete, so it cannot be fertilised."], ["The oocyte is fertilised a month late", "Fertilisation requires a sperm and a suitable egg cell; a month delay is not described here."], ["It happens in the uterus instead", "A change of location alone cannot provide a gamete that is not available."]],
     "No ovulation means no released oocyte.", "What does ovulation release?");
 
   // Fertilisation and early development
@@ -1154,19 +1154,19 @@
   const ST = "f175/a3#steps", BL = "f175/a3#blocked", CA = "f175/a3#causes";
   C("t3-s-ovulation", "3.2", "warmup", ST, "What is ovulation?",
     "Release of an oocyte from an ovary",
-    [["Joining of a sperm with an oocyte", "That is fertilisation."], ["Attachment of an embryo to the uterus", "That is implantation."], ["Movement of sperm along the vas deferens", "That is part of the male route."]],
+    [["Joining of a sperm with an oocyte", "That is fertilisation."], ["Attachment of an embryo to the uterus", "That is implantation."], ["Movement of sperm along the vas deferens", "The vas deferens carries sperm; this is part of the male reproductive route."]],
     "Ovulation is the release of an oocyte.", "It happens at the ovary.");
   C("t3-s-none", "3.2", "core", ST, "What is anovulation?",
     "No oocyte is released",
-    [["No sperm are being made", "This is about ovulation."], ["No embryo is able to implant", "This is about ovulation."], ["No lining forms in the uterus", "This is about ovulation."]],
+    [["No sperm are being made", "Sperm are made in the testes; the term concerns the ovary."], ["No embryo is able to implant", "Implantation happens after fertilisation; this term describes a different stage."], ["No lining forms in the uterus", "The uterine lining changes during the cycle; this term refers to a different process."]],
     "Anovulation means ovulation does not happen.", "Look for the word ovulation.");
   C("t3-s-count", "3.2", "core", ST, "How can a very low sperm count reduce fertility?",
     "Fewer sperm can reach the oocyte",
-    [["The oocyte cannot be released from the ovary", "Sperm count does not control ovulation."], ["The oviducts cannot move the oocyte along", "Sperm count does not affect this."], ["The uterus is unable to form a thick lining", "Sperm count does not affect the lining."]],
+    [["The oocyte cannot be released from the ovary", "Sperm count does not control ovulation."], ["The oviducts cannot move the oocyte along", "Sperm count does not control how the oviduct moves an oocyte."], ["The uterus is unable to form a thick lining", "Sperm count does not affect the lining."]],
     "With fewer sperm, fewer are likely to reach the oocyte.", "Think about the journey.");
   C("t3-s-implant", "3.2", "core", ST, "What is implantation?",
     "The embryo attaching to the uterus lining",
-    [["The release of an oocyte from a follicle in the ovary", "That is ovulation."], ["The joining of one sperm with one oocyte in the oviduct", "That is fertilisation."], ["The movement of sperm from the testes to the urethra", "That is part of the male route."]],
+    [["The release of an oocyte from a follicle in the ovary", "That is ovulation."], ["The joining of one sperm with one oocyte in the oviduct", "That is fertilisation."], ["The movement of sperm from the testes to the urethra", "The vas deferens carries sperm; this is part of the male reproductive route."]],
     "In implantation the embryo attaches to the lining of the uterus.", "It happens in the uterus.");
   C("t3-s-where", "3.2", "core", ST, "Where does fertilisation usually take place?",
     "In an oviduct",
@@ -1186,7 +1186,7 @@
     "Implantation takes place in the lining of the uterus.", "What happens at the lining?");
   C("t3-s-motile", "3.2", "apply", ST, "Sperm cannot swim well. Which step is most affected?",
     "Sperm reaching the oocyte",
-    [["Release of the oocyte from the ovary", "Sperm movement does not control ovulation."], ["Growth of a follicle inside the ovary", "Sperm movement does not affect follicles."], ["Attachment of an embryo in the uterus", "The main problem comes earlier."]],
+    [["Release of the oocyte from the ovary", "Sperm movement does not control ovulation."], ["Growth of a follicle inside the ovary", "Sperm movement does not affect follicles."], ["Attachment of an embryo in the uterus", "Implantation happens after fertilisation; poor sperm movement affects an earlier step."]],
     "Sperm need to move to reach the oocyte.", "Why do sperm have a tail?");
   C("t3-s-meet", "3.2", "apply", BL, "Which step needs an open route through an oviduct?",
     "A sperm meeting the oocyte",
@@ -1194,7 +1194,7 @@
     "Gametes meet in an oviduct.", "Which step happens there?");
   C("t3-c-test", "3.2", "core", CA, "Which test helps to show whether ovulation has happened?",
     "A blood progesterone test",
-    [["A test of the blood sugar level", "This does not show ovulation."], ["A test of the volume of the lungs", "This does not show ovulation."], ["A test of how well the eyes see", "This does not show ovulation."]],
+    [["A test of the blood sugar level", "Blood sugar testing measures glucose, not whether ovulation has occurred."], ["A test of the volume of the lungs", "Lung volume measures breathing, not whether ovulation has occurred."], ["A test of how well the eyes see", "An eye test measures vision, not whether ovulation has occurred."]],
     "Progesterone rises after ovulation.", "Which hormone rises afterwards?");
   C("t3-c-image", "3.2", "core", CA, "Why are images of the oviducts and uterus used in fertility tests?",
     "To look for blockages or other changes",
@@ -1202,7 +1202,7 @@
     "Imaging shows structure.", "What can a picture show?");
   C("t3-c-medicine", "3.2", "apply", CA, "Why does a medicine that stimulates ovulation not solve blocked oviducts?",
     "It does not remove the blockage",
-    [["It stops the ovary releasing any oocytes", "It helps ovulation."], ["It lowers the number of sperm that are made", "It acts on the person with anovulation."], ["It causes the lining of the uterus to be lost", "That is not how it works here."]],
+    [["It stops the ovary releasing any oocytes", "The medicine stimulates ovulation instead of stopping it."], ["It lowers the number of sperm that are made", "The medicine acts on the ovaries; it does not lower a partner’s sperm production."], ["It causes the lining of the uterus to be lost", "The medicine stimulates ovulation; loss of the uterine lining does not explain the blockage."]],
     "The sperm and oocyte still cannot meet.", "What is the problem in the oviduct?");
 
   // ------------------------------------------------ Assisted reproduction, split into two lessons (31 Dec)
@@ -1212,7 +1212,7 @@
     "In vitro fertilisation happens outside the body.", "In vitro means in glass.");
   C("t4-inject", "4.1", "core", "f175/a4#methods", "What is injected into the oocyte in ICSI?",
     "One sperm",
-    [["One embryo", "The embryo forms after fertilisation."], ["Many sperm", "ICSI uses a single sperm."], ["A hormone", "Hormones are not injected into the oocyte."]],
+    [["One embryo", "The embryo forms after fertilisation."], ["Many sperm", "ICSI uses a single sperm."], ["A hormone", "Hormones can stimulate follicles, but they are not injected into the oocyte."]],
     "In ICSI one sperm is injected into an oocyte.", "The S in ICSI stands for this.");
   C("t4-form", "4.1", "core", "f175/a4#methods", "How are IVF and ICSI related?",
     "ICSI is a form of IVF",
@@ -1224,7 +1224,7 @@
     "Transfer places an embryo in the uterus.", "Where must the embryo go?");
   C("t4-after", "4.1", "core", "f175/a4#transfer", "What must happen after transfer for a pregnancy to begin?",
     "The embryo must implant",
-    [["The ovary must release sperm", "Ovaries release oocytes."], ["The oocyte must be fertilised", "This has already happened."], ["The oviduct must be blocked", "This is not needed."]],
+    [["The ovary must release sperm", "Ovaries release oocytes."], ["The oocyte must be fertilised", "This has already happened."], ["The oviduct must be blocked", "An oviduct blockage does not explain how a transferred embryo establishes a pregnancy."]],
     "The embryo must implant in the lining of the uterus.", "What does the embryo attach to?");
   C("t4-sequence", "4.1", "apply", "f175/a4#transfer", "Which order is correct for an IVF cycle?",
     "Collection, fertilisation, transfer",
@@ -1248,6 +1248,6 @@
     "In IVF and ICSI, fertilisation happens outside the body.", "Which one happens inside?");
   C("t4-hormones", "4.1", "core", "f175/a4#compare", "Why are hormones given before oocytes are collected for IVF?",
     "To help follicles to mature",
-    [["To stop the sperm from moving", "Sperm must reach the oocyte."], ["To close both of the oviducts", "Hormones are not given for this."], ["To remove the uterus lining", "The lining is needed for implantation."]],
+    [["To stop the sperm from moving", "Sperm must reach the oocyte."], ["To close both of the oviducts", "The hormones are used to stimulate the ovaries, not close the oviducts."], ["To remove the uterus lining", "The lining is needed for implantation."]],
     "Hormones stimulate the ovaries so that oocytes can be collected.", "Where does an oocyte grow?");
 })();
