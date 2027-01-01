@@ -42,13 +42,22 @@ try {
         await inView(page, '#pic', 'picture with the prediction at ' + width);
         await page.click('[data-pick="0"]');
       }
+      // One press plays the whole fall. No question is asked until it has finished.
+      assert.equal(await page.locator('[data-pick]').count(), 0, mode + ': no question before the fall');
+      await inView(page, '#pic, [data-go]', `${mode} before falling at ${width}`);
+      await page.click('[data-go]');
+      assert.equal(await page.evaluate(m => window.__fall.S.t === window.__fall.FALLS[m].end, mode), true, mode + ': the fall runs to its end');
+      assert.equal(await page.locator('[data-pick]').count(), 0, mode + ': no question until Next is pressed');
+      if (mode === 'fall') assert.match(await page.locator('#work').innerText(), /Your prediction: .*✓/, 'prediction answered when the fall ends');
+      await inView(page, '#pic, [data-ask]', `${mode} after falling at ${width}`);
+      await page.click('[data-ask]');
       const count = await page.evaluate(m => window.__fall.FALLS[m].steps.length, mode);
       for (let k = 0; k < count; k++) {
-        if (await page.locator('[data-go]').count()) {
-          await inView(page, '#pic, [data-go]', `${mode} step ${k + 1} before falling at ${width}`);
-          await page.click('[data-go]');
-        }
+        // The picture shows the moment the question asks about, and the fall can be watched again.
+        assert.equal(await page.evaluate(m => { const t = window.__fall; return t.S.t === t.FALLS[m].steps[t.fallAt[m].step].to; }, mode), true, `${mode} question ${k + 1}: picture at its moment`);
+        assert.equal(await page.locator('[data-go]').innerText(), 'Watch again');
         await inView(page, '#work .q, #work .choices', `${mode} step ${k + 1} at ${width}`);
+        if (k === 1) { await page.click('[data-go]'); assert.equal(await page.evaluate(m => window.__fall.fallAt[m].step, mode), 1, 'watching again keeps the place'); }
         await solve(page, `${mode} question ${k + 1} at ${width}`);
       }
       await fits(page, mode + ' ' + width);
@@ -65,19 +74,19 @@ try {
     }
     await page.context().close();
   }
-  // With motion allowed the fall takes time: the question waits until the skydiver gets there.
+  // With motion allowed the fall takes time, and nothing interrupts it.
   const page = await open(390, 700, 'no-preference');
   await page.click('[data-pick="0"]');
-  await solve(page, 'first question');
   await page.click('[data-go]');
   await inView(page, '#pic, [data-go]', 'while falling');
   await page.evaluate(() => { for (let i = 0; i < 10; i++) window.__fall.step(.05); });
   assert.equal(await page.locator('[data-pick]').count(), 0); assert.equal(await page.locator('[data-go]').isDisabled(), true);
-  // Leaving in the middle of a fall and coming back starts that part of the fall again.
+  // Leaving in the middle of a fall and coming back starts the fall again.
   await page.click('#modes [data-mode="exam"]'); await page.click('#modes [data-mode="fall"]');
-  assert.equal(await page.locator('[data-go]').isDisabled(), false);
-  await page.click('[data-go]'); await page.evaluate(() => { for (let i = 0; i < 40; i++) window.__fall.step(.05); });
-  assert.ok(await page.locator('[data-pick]').count() > 1);
+  assert.equal(await page.locator('[data-go]').isDisabled(), false); assert.equal(await page.evaluate(() => window.__fall.S.t), 0);
+  await page.click('[data-go]'); await page.evaluate(() => { for (let i = 0; i < 200; i++) window.__fall.step(.05); });
+  assert.equal(await page.evaluate(() => window.__fall.S.t), 19); assert.equal(await page.locator('[data-pick]').count(), 0);
+  await page.click('[data-ask]'); assert.ok(await page.locator('[data-pick]').count() > 1);
   await page.context().close();
   // The ways in: the list of simulations and the falling objects lessons.
   const list = await browser.newPage(); await list.goto(site.base + '/teaching/simulations/'); assert.equal(await list.locator(`a.sim-card[href="${PAGE}"]`).count(), 1);

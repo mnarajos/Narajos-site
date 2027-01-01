@@ -141,7 +141,7 @@ figcaption{font-size:.9rem;color:#4f5057;padding:.1rem .3rem .2rem}
 <main id="main" class="wrap" tabindex="-1">
   <nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/gcse/#subtopic-p5-terminal">← Falling objects lesson</a> · <a href="/teaching/simulations/">All simulations</a></nav>
   <h1>Falling and parachutes</h1>
-  <p class="lead">Jump, watch the forces change, then explain terminal velocity.</p>
+  <p class="lead">Predict, watch the whole fall, then explain terminal velocity.</p>
   <div class="pick" id="modes" role="group" aria-label="What to do"></div>
   <p class="sr-only" id="say" role="status" aria-live="polite"></p>
   <div id="work"></div>
@@ -168,18 +168,18 @@ const M=(ask,opts,line,x={})=>({ask,opts,line,...x});   /* each choice is [text,
 
 /* the two falls: "to" is the time the fall runs to before the question is asked */
 const FALLS={
- fall:{from:0,title:"Jump, with the parachute closed",steps:[
+ fall:{from:0,end:19,go:"Watch the fall",look:"Watch the two arrows as the velocity changes.",title:"Jump, with the parachute closed",steps:[
   M("Just after jumping, which force is by far the biggest?",[["Weight, downwards",""],["Air resistance, upwards","The skydiver has hardly any speed yet, so there is hardly any air resistance."],["Upthrust, upwards","Upthrust from the air is tiny for a skydiver."],["The two forces are equal","Then the skydiver would not start to speed up."]],"Start: weight only, so the skydiver accelerates.",{to:0}),
-  M("The skydiver is now falling faster. What has happened to the air resistance?",[["It has increased",""],["It has stayed the same","Look at the upward arrow. Faster means more air particles hit each second."],["It has decreased","The upward arrow is longer than before."],["The weight has decreased instead","Weight does not change during the fall."]],"Speed increases, so air resistance increases.",{to:3,go:"Fall for 3 seconds"}),
+  M("The skydiver is now falling faster. What has happened to the air resistance?",[["It has increased",""],["It has stayed the same","Look at the upward arrow. Faster means more air particles hit each second."],["It has decreased","The upward arrow is longer than before."],["The weight has decreased instead","Weight does not change during the fall."]],"Speed increases, so air resistance increases.",{to:3}),
   M("So what has happened to the resultant force downwards?",[["It is smaller",""],["It is bigger","Resultant force is weight take away air resistance. The air resistance is now bigger."],["It is the same as the weight","That was only true before there was any air resistance."],["It now points upwards","The weight is still bigger than the air resistance."]],"Resultant force is weight minus air resistance, so it gets smaller.",{to:3}),
-  M("What is the skydiver doing now?",[["Still speeding up, but less quickly",""],["Slowing down","A smaller downward force still speeds the skydiver up."],["Speeding up more quickly","A smaller resultant force gives a smaller acceleration."],["Falling at a steady speed","The two arrows are not equal yet."]],"Smaller resultant force, so smaller acceleration.",{to:6,go:"Fall for 3 more seconds"}),
-  M("The arrows are now equal. What is the resultant force?",[["Zero",""],["800 N downwards","800 N is the weight. Take away 800 N of air resistance."],["800 N upwards","That is the air resistance alone."],["1600 N","The forces act in opposite directions, so subtract them."]],"Air resistance equals weight, so the resultant force is zero.",{to:19,go:"Keep falling"}),
+  M("What is the skydiver doing now?",[["Still speeding up, but less quickly",""],["Slowing down","A smaller downward force still speeds the skydiver up."],["Speeding up more quickly","A smaller resultant force gives a smaller acceleration."],["Falling at a steady speed","The two arrows are not equal yet."]],"Smaller resultant force, so smaller acceleration.",{to:6}),
+  M("The arrows are now equal. What is the resultant force?",[["Zero",""],["800 N downwards","800 N is the weight. Take away 800 N of air resistance."],["800 N upwards","That is the air resistance alone."],["1600 N","The forces act in opposite directions, so subtract them."]],"Air resistance equals weight, so the resultant force is zero.",{to:19}),
   M("What happens to the skydiver now?",[["Keeps falling at a constant velocity",""],["Stops in the air","Zero resultant force means no change in velocity, not zero velocity."],["Keeps speeding up","With no resultant force there is no acceleration."],["Starts to slow down","Nothing is pushing harder upwards than the weight pulls down."]],"No acceleration: constant velocity, called terminal velocity.",{to:19})]},
- chute:{from:OPEN,title:"Open the parachute",steps:[
-  M("The parachute opens. Why does the air resistance suddenly increase?",[["The area hitting the air is much bigger",""],["The skydiver gets heavier","Opening a parachute does not add weight."],["The skydiver speeds up","The skydiver is about to slow down."],["Gravity gets weaker","The weight stays at 800 N."]],"Bigger area, so much more air resistance.",{to:21.6,go:"Open the parachute"}),
+ chute:{from:OPEN,end:END,go:"Open the parachute",look:"Watch the upward arrow, then the velocity.",title:"Open the parachute",steps:[
+  M("The parachute opens. Why does the air resistance suddenly increase?",[["The area hitting the air is much bigger",""],["The skydiver gets heavier","Opening a parachute does not add weight."],["The skydiver speeds up","The skydiver is about to slow down."],["Gravity gets weaker","The weight stays at 800 N."]],"Bigger area, so much more air resistance.",{to:21.6}),
   M("Which way is the resultant force now?",[["Upwards",""],["Downwards","The upward arrow is longer than the weight."],["There is none","The two arrows are not the same length."],["Sideways","Both forces act up or down."]],"Air resistance is bigger than weight: resultant force upwards.",{to:21.6}),
   M("Which way is the skydiver moving at this moment?",[["Downwards, and slowing down",""],["Upwards","An upward force on something moving down slows it. It does not go back up."],["Downwards, and speeding up","The resultant force points the opposite way to the motion."],["Not moving","The velocity is still well above zero."]],"Still falling, but decelerating.",{to:21.6}),
-  M("Later, the skydiver falls steadily at 6 m/s. How big is the air resistance now?",[["800 N, equal to the weight",""],["Much more than 800 N","Then there would still be a resultant force, and the velocity would still change."],["Less than 800 N","Then the skydiver would speed up again."],["Zero","The air is still being pushed out of the way."]],"New, lower terminal velocity: air resistance equals weight, 800 N again.",{to:END,go:"Keep falling"})]}};
+  M("Later, the skydiver falls steadily at 6 m/s. How big is the air resistance now?",[["800 N, equal to the weight",""],["Much more than 800 N","Then there would still be a resultant force, and the velocity would still change."],["Less than 800 N","Then the skydiver would speed up again."],["Zero","The air is still being pushed out of the way."]],"New, lower terminal velocity: air resistance equals weight, 800 N again.",{to:END})]}};
 
 const EXPLAIN=[{title:"Why is there a terminal velocity? (6 marks)",steps:[
  M("Build the answer in order. What comes first?",[["At first the weight is the main force, so the skydiver accelerates",""],["The resultant force is zero","This happens at the end, not at the start."],["Gravity becomes weaker","Gravity does not change during the fall."],["The parachute opens","The question is about the fall before any parachute opens."]],"1. At first weight is the only large force, so the skydiver accelerates."),
@@ -210,7 +210,7 @@ const PREDICT=M("Predict: how will the velocity change after jumping?",[["Goes u
 const S={mode:"fall",t:0,target:0,running:false};
 const at={},fallAt={};
 const stage=()=>at[S.mode]||(at[S.mode]={item:0,step:0,fb:null,misses:0});
-const fall=()=>fallAt[S.mode]||(fallAt[S.mode]={guess:null,step:0,fb:null,misses:0});
+const fall=()=>fallAt[S.mode]||(fallAt[S.mode]={guess:null,seen:false,asking:false,step:0,fb:null,misses:0});
 let raf=0,last=0;
 
 /* ---------- picture: the skydiver stays put while the clouds rush past; the graph draws beside it ---------- */
@@ -247,24 +247,24 @@ function question(st,w){let q=`<p class="q">${st.ask}</p>`;
  if(st.opts)q+=`<div class="choices one">${order(st).map(i=>`<button type="button" class="btn" data-pick="${i}">${st.opts[i][0]}</button>`).join("")}</div>`;
  else q+=`<div class="enter"><label class="sr-only" for="wn">Your answer in ${st.unit}</label><input id="wn" type="text" inputmode="decimal" autocomplete="off"><span>${st.unit}</span><button type="button" class="btn primary" data-check="1">Check</button></div>`;
  return q+(w.misses>1?`<button type="button" class="btn" data-reveal="1">Show this step</button>`:"");}
-const nextStage=()=>{const i=MODES.findIndex(m=>m[0]===S.mode);return i<MODES.length-1?`<button type="button" class="btn primary" data-mode="${MODES[i+1][0]}">Next stage</button>`:"";};
+const nextStage=()=>{const i=MODES.findIndex(m=>m[0]===S.mode);return i<MODES.length-1?`<button type="button" class="btn primary" data-mode="${MODES[i+1][0]}">Next</button>`:"";};
 function steps(){const list=LISTS[S.mode],w=stage(),it=list[w.item],st=it.steps[w.step];
  const lines=it.steps.slice(0,w.step).map(s=>`<li>${s.line}</li>`).join("");
  const nav=`<div class="row nav">${w.item?`<button type="button" class="btn" data-item="-1">Previous</button>`:""}${!st?`<button type="button" class="btn" data-redo="1">Try again</button>`:""}${w.item<list.length-1?`<button type="button" class="btn${st?"":" primary"}" data-item="1">${st?"Skip":"Next part"}</button>`:!st?nextStage():""}</div>`;
  return `<div class="task"><p class="n">${INTRO[S.mode]} · ${w.item+1} of ${list.length}</p><h2 id="wh" tabindex="-1">${it.title}</h2></div>${it.graph?figure:""}<div class="task">${lines?`<ul class="done-list">${lines}</ul>`:""}${fbox(w)}${st?question(st,w):""}${nav}</div>`;}
-/* a fall: run to the next moment, then ask about it */
+/* a fall: predict, watch the whole fall without a stop, then answer questions with the picture set to each moment */
+const when=t=>t===0?"the start":`${t%1?"about ":""}${Math.round(t)} seconds`;
 function falling(){const F=FALLS[S.mode],w=fall(),st=F.steps[w.step];
  let h=`<div class="task"><p class="n">${S.mode==="fall"?"Fall 1":"Fall 2"}</p><h2 id="wh" tabindex="-1">${F.title}</h2></div>${figure}`;
  if(S.mode==="fall"&&w.guess===null)return h+`<div class="task">${question(PREDICT,w)}</div>`;
- const line=w.step?`<ul class="done-list"><li>${F.steps[w.step-1].line}</li></ul>`:"";
- const waiting=st&&S.t<st.to-.001;
- let body;
- if(waiting)body=`<button type="button" class="btn primary" data-go="1"${S.running?" disabled":""}>${S.running?"Falling…":st.go}</button>`;
- else if(st)body=question(st,w);
- else{const lines=F.steps.map(s=>`<li>${s.line}</li>`).join("");
-  const guess=S.mode==="fall"?`<p>Your prediction: ${PREDICT.opts[w.guess][0].toLowerCase()}. ${w.guess===0?"✓":"✗ Look at the shape of the line."}</p>`:"";
-  return h+`<div class="task">${fbox(w)}<ul class="done-list">${lines}</ul>${guess}<div class="row nav"><button type="button" class="btn" data-again="1">Start again</button>${nextStage()}</div></div>`;}
- return h+`<div class="task">${fbox(w)||line}${body}</div>`;}
+ const again=`<button type="button" class="btn" data-go="1"${S.running?" disabled":""}>${S.running?"Falling…":"Watch again"}</button>`;
+ const guess=S.mode==="fall"?`<p>Your prediction: ${PREDICT.opts[w.guess][0].toLowerCase()}. ${w.guess===0?"✓":"✗ Look at the shape of the line."}</p>`:"";
+ if(!w.seen)return h+`<div class="task"><p>${F.look}</p><button type="button" class="btn primary" data-go="1"${S.running?" disabled":""}>${S.running?"Falling…":F.go}</button></div>`;
+ if(!w.asking)return h+`<div class="task">${guess}<p>Next: ${F.steps.length} questions. The picture goes back to the moment each one asks about.</p><div class="row nav">${again}<button type="button" class="btn primary" data-ask="1"${S.running?" disabled":""}>Next</button></div></div>`;
+ if(st){const line=w.step?`<ul class="done-list"><li>${F.steps[w.step-1].line}</li></ul>`:"";
+  return h+`<div class="task"><p class="n">Question ${w.step+1} of ${F.steps.length} · the picture shows ${when(st.to)}</p>${fbox(w)||line}${S.running?"":question(st,w)}<div class="row nav">${again}</div></div>`;}
+ const lines=F.steps.map(s=>`<li>${s.line}</li>`).join("");
+ return h+`<div class="task">${fbox(w)}<ul class="done-list">${lines}</ul>${guess}<div class="row nav">${again}<button type="button" class="btn" data-again="1">Reset</button>${nextStage()}</div></div>`;}
 function draw(){$("modes").innerHTML=MODES.map(([k,l],i)=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}"><span aria-hidden="true">${i+1}</span>${l}</button>`).join("");
  const el=$("work");el.innerHTML=FALLS[S.mode]?falling():steps();drawPic();if(window.narajosFractions)window.narajosFractions(el);}
 /* puts the picture at the top of the screen, then moves down only as far as needed to reach the buttons */
@@ -276,26 +276,27 @@ const keep=q=>{const n=document.querySelector(q);if(n)n.focus({preventScroll:tru
 function step(dt){if(!S.running)return;S.t=Math.min(S.target,S.t+dt*2);if(S.t>=S.target)arrive();else drawPic();}
 function loop(n){if(!S.running){raf=0;return;}if(last)step(Math.min(.05,(n-last)/1000));last=n;raf=S.running?requestAnimationFrame(loop):0;}
 function halt(){S.running=false;cancelAnimationFrame(raf);raf=0;}
-function arrive(){halt();S.t=S.target;draw();const p=state(S.t);say(`Velocity ${Math.round(p.v)} metres per second. Air resistance ${Math.round(p.drag/10)*10} newtons, weight ${W} newtons.`);keep(".choices button");fit();}
-function release(){const st=FALLS[S.mode].steps[fall().step];if(S.running||!st)return;S.target=st.to;S.running=true;last=0;fall().fb=null;draw();fit();
+function arrive(){halt();S.t=S.target;const w=fall(),p=state(S.t),first=!w.seen;w.seen=true;say(`Velocity ${Math.round(p.v)} metres per second. Air resistance ${Math.round(p.drag/10)*10} newtons, weight ${W} newtons.`);if(!first)place();draw();keep(first?"[data-ask]":".choices button, .nav button");fit();}
+function release(){const F=FALLS[S.mode];if(S.running)return;S.t=F.from;S.target=F.end;S.running=true;last=0;fall().fb=null;draw();fit();
  if(matchMedia("(prefers-reduced-motion: reduce)").matches){arrive();return;}
  raf=requestAnimationFrame(loop);}
 /* where the fall has got to for the step on screen */
-function place(){if(!FALLS[S.mode])return;const F=FALLS[S.mode],w=fall();S.t=w.step?F.steps[w.step-1].to:F.from;}
+function place(){if(!FALLS[S.mode])return;const F=FALLS[S.mode],w=fall(),st=F.steps[w.step];S.t=!w.seen?F.from:w.asking&&st?st.to:F.end;}
 
 /* ---------- answers ---------- */
 const current=()=>{if(FALLS[S.mode]){const w=fall(),F=FALLS[S.mode];return{w,st:S.mode==="fall"&&w.guess===null?PREDICT:F.steps[w.step]};}const w=stage();return{w,st:LISTS[S.mode][w.item].steps[w.step]};};
 function answer(ok,text){const{w}=current();if(ok){w.fb={ok:true};w.step++;w.misses=0;}else{w.fb={ok:false,text};w.misses++;}
- draw();say(ok?"Correct.":"Not yet. "+text);keep("#wfb");fit();}
+ place();draw();say(ok?"Correct.":"Not yet. "+text);keep("#wfb");fit();}
 function check(){const{st}=current(),raw=$("wn").value.trim().replace(",",".").replace("−","-");if(!raw||isNaN(+raw)){$("wn").focus();return;}
  const v=+raw,ok=Math.abs(v-st.ans)<(st.tol||.005);answer(ok,ok?"":st.fb(v));}
 
 document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.mode){halt();S.mode=d.mode;place();if(FALLS[S.mode])fall().fb=null;else stage().fb=null;draw();keep(`#modes [data-mode="${d.mode}"]`);$("modes").scrollIntoView({block:"start"});}
  else if(d.go){release();}
+ else if(d.ask){fall().asking=true;place();draw();keep(".choices button");fit();}
  else if(d.pick){const{w,st}=current();if(S.mode==="fall"&&w.guess===null){w.guess=+d.pick;draw();say("Prediction saved.");keep(".choices button");fit();}else{const o=st.opts[+d.pick];answer(!o[1],o[1]);}}
  else if(d.check){check();}
- else if(d.reveal){const{w}=current();w.step++;w.misses=0;w.fb=null;draw();keep("[data-go], #wn, .choices button, #wh, .nav button");fit();}
+ else if(d.reveal){const{w}=current();w.step++;w.misses=0;w.fb=null;place();draw();keep("[data-go], #wn, .choices button, #wh, .nav button");fit();}
  else if(d.item){const w=stage();w.item+=+d.item;w.step=0;w.misses=0;w.fb=null;draw();keep("#wh");fit();}
  else if(d.redo){const w=stage();w.step=0;w.misses=0;w.fb=null;draw();keep("#wh");fit();}
  else if(d.again){delete fallAt[S.mode];place();draw();keep("#wh");$("work").scrollIntoView({block:"start"});}});
