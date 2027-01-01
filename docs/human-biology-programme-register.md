@@ -35,6 +35,8 @@ The table combines the complete live route inventory with targeted production re
 | F174 | [#1897](https://github.com/mnarajos/Narajos-site/pull/1897) 1.2.processing, 2.1.2 · [#1902](https://github.com/mnarajos/Narajos-site/pull/1902) 1.1, 4.2.1, 4.2.2.biomarkers |
 | F175 | [#1933](https://github.com/mnarajos/Narajos-site/pull/1933) 3.4.fertilityplan |
 
+**Coursework route comparison, 1 January.** Checked the visible Revise links in all 88 coursework lessons on production and on the combined branches against main `6b0220cd8`. The 23 numbered lessons listed above still lead to whole-area practice on production. Two F174 overview lessons also change destination: `a3` opens a 12-question absorption and metabolism set with #1897, and `a4` opens a 10-question nutrition assessment and monitoring set with #1902. These two overview links are additional to the numbered-lesson count. The other 63 destinations match.
+
 **F173 release #1904, reference intervals.** After the successful production build for `9bdeca8e7`, the [reference-interval lesson](https://narajos.com/human-biology/#catchup/f173/1.3) opened its own 11-question Revise session. The numerical age-specific upper-limit question and the written sampling-time question appeared through that link. Reload restored both observed queues in order. This verifies the route and samples two of its objectives.
 
 **F171 release verification.** The protozoa and worms lessons each opened 11 questions and selected `f171-toxo-evidence` and `var-f171-hydatid-scan` respectively. The causation lesson selected `var3-f171-koch-limit` in ten. Each queue restored in order after reload. This confirms selectable practice for rows 1.3.2-r09, 1.3.2-r11 and 2.1-r04.
