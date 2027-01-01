@@ -38,15 +38,17 @@
       "a4-engineering": "It changes the patient's own insulin genes in the cells of the pancreas",
       "a4-editing": "It can only change bacterial DNA and cannot be used in human cells"
   };
-  // Single choice: options are [text, feedback]; the correct option has empty feedback.
+  // A third value of true marks feedback reviewed for display before a retry.
   const S = (id, section, level, support, source, cras, stem, options, explain, hintCue) => {
     if (LONGER[id]) options = options.map((o, i) => i === 1 ? [LONGER[id], o[1]] : o);
     let shift = 0;
     for (const ch of id) shift = (shift + ch.charCodeAt(0)) % options.length;
     const list = options.map((_, i) => options[(i + shift) % options.length]);
     const correct = list.findIndex(o => !o[1]);
+    const retryOptions = list.flatMap((option, index) => option[2] === true ? [index] : []);
     K.questions.push(Object.assign(base(id, section, level, support, source, cras), {
       type: "single", stem, options: list.map(o => o[0]), optionFeedback: list.map(o => o[1] || null),
+      ...(retryOptions.length ? {safeOptionFeedback: retryOptions} : {}),
       correct, model: list[correct][0], explain, misconception: list.find(o => o[1])[1], hintCue
     }));
   };
@@ -57,9 +59,9 @@
   S("a1-allele", "1.2", "core", "recognise", "f172/a1#gene", "C:M R:M A:M S:L",
     "Which observation shows that a person carries two different alleles of a gene?",
     [["The two copies of the gene differ at one DNA base.", ""],
-     ["The two copies of the gene came from different parents.", "Both parents can pass on the same allele. Parentage alone does not show a sequence difference."],
-     ["One cell makes more of the gene’s protein than another.", "Cells can make different amounts of a protein even when they carry the same alleles."],
-     ["A chromosome has two copies of the gene after DNA replication.", "Replication usually copies the same sequence. Counting copies does not tell you whether their sequences differ."]],
+     ["The two copies of the gene came from different parents.", "Both parents can pass on the same allele. Different parental origins alone do not establish different alleles.", true],
+     ["One cell makes more of the gene’s protein than another.", "Cells can make different amounts of a protein even when they carry the same alleles.", true],
+     ["A chromosome has two copies of the gene after DNA replication.", "Replication usually copies the same sequence. Counting copies does not establish which alleles are present.", true]],
     "A difference in the DNA sequence of the same gene distinguishes one allele from another.",
     "Which observation compares the DNA sequences themselves?");
   S("a1-homologous", "1.2", "core", "recognise", "f172/a1#gene", "C:M R:M A:M S:L",
