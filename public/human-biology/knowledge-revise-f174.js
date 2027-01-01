@@ -816,7 +816,7 @@
   const growthVisits = {src: "/human-biology/f174-growth-three-visits.svg", width: 300, height: 246,
     alt: "Girls’ weight-for-age chart. At 6, 9 and 12 months the child weighs 8, 8.5 and 8.5 kg. Reference weights at these ages are 6.4, 7.3 and 7.9 kg for the 15th percentile, 7.3, 8.2 and 8.9 kg for the 50th, and 8.3, 9.3 and 10.2 kg for the 85th."};
   X("growth-read", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {
-    catchup: "4.2.1", type: "number", figure: growthVisits, stem: "Use the chart to read the child’s weight at the middle visit. Give your answer in kilograms.",
+    catchup: "4.2.1", type: "number", figure: {...growthVisits, alt: "Weight in kilograms is marked at whole numbers. At six months the first dot is on the 8 kg line. The dots at nine and twelve months are halfway between the 8 and 9 kg lines."}, stem: "Use the chart to read the child’s weight at the middle visit. Give your answer in kilograms.",
     correct: 8.5, tolerance: 0, answerUnit: "kg", model: "8.5 kg",
     explain: "At nine months the black dot is halfway between 8 and 9 kg, so the weight is 8.5 kg.", misconception: "The reference lines describe the distribution. The dots mark this child’s measurements.", hintCue: "Find the visit on the age axis before reading the weight axis." });
   X("growth-change", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {

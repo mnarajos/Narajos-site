@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 246" role="img" aria-labelledby="title desc">
-<title id="title">Weight-for-age reference with three fictional visits</title><desc id="desc">Three WHO reference curves. The dots for one fictional child are 8 kilograms at six months, 8.5 at nine months and 8.5 at twelve months.</desc>
+<title id="title">Weight-for-age reference with three fictional visits</title><desc id="desc">Three WHO reference curves. At six months the first dot is on the 8 kg line. The dots at nine and twelve months are halfway between the 8 and 9 kg lines.</desc>
 <rect width="300" height="246" fill="#fff"/>
 <g font-family="system-ui,sans-serif" font-size="14" fill="#182732"><text x="8" y="19">Weight (kg)</text><circle cx="169" cy="14" r="4" fill="#17191b"/><text x="180" y="19">Child’s visits</text>
 <path d="M39 195 H245" stroke="#d7dee3"/><text x="31" y="200" text-anchor="end">6</text>
