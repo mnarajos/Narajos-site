@@ -521,12 +521,12 @@ var additions=[
 {
  id:"var3-f171-booster-written",unit:"f171",area:3,section:"3.2.2",type:"written",level:"apply",
  register:"3.2.2-r06",cras:"Complexity: link a second dose to the memory response.",
- stem:"Some vaccines need a booster dose. Explain why a booster improves protection.",
- markPoints:["The first dose produces memory cells.","A booster dose makes the memory cells respond quickly.","More antibodies and more memory cells are made, so protection is stronger or lasts longer."],
- model:"The first dose produces memory cells. A booster makes them respond quickly, so more antibodies and more memory cells are made, which gives stronger and longer protection.",
- explain:"The second exposure acts like a secondary response, which is quicker and larger than the first.",
- misconception:"A booster does not restart the process; it builds on memory cells that are already there.",
- hintCue:"What does the immune system keep after the first dose?"
+ stem:"A person receives a booster after their first vaccine dose. Explain how a booster can improve protection.",
+ markPoints:["After the first dose, some lymphocytes that recognise the antigen remain as memory cells.","When they encounter the antigen again, the matching memory cells respond more quickly.","More antibody-producing cells can form quickly, raising the level of specific antibodies and improving protection."],
+ model:"The first dose leaves memory cells that recognise the antigen. On exposure again, matching memory B cells divide and can form antibody-producing cells. Specific antibody levels can rise more quickly, improving protection.",
+ explain:"Link the first dose to what remains in the body, then explain what can change after a second exposure.",
+ misconception:"A stronger response can reduce the risk of illness. It does not guarantee lifelong protection.",
+ hintCue:"What remains after the first response, and how does it affect the next response?"
 },
 
 /* ---------- F171 4.2 Monitoring ---------- */
