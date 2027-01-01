@@ -561,7 +561,7 @@ function practiceLabel(unit,id,topic){
  return (unit==="f171"&&labels[id])||"Practise "+topic.replace(/\S+/g,function(w){return /[A-Z].*[A-Z]/.test(w)?w:w.toLowerCase();});
 }
 // Lessons that open a simulation. Bacteria and antibiotics: F170 4.1.3 and 4.1.4 (sampling, aseptic technique, bacterial growth) and F171 2.1 (treating disease). F173 2.1 calibration opens the cheek cell page; F173 a3 opens the A-level chromatography (Rf) page. Cell fractionation: F170 1.1.2 and F173 3.4 (centrifugation).
-var BACTERIA_SIM="/human-biology/bacteria-antibiotics/",FRACTION_SIM="/teaching/simulations/cell-fractionation/?course=hb";
+var BACTERIA_SIM="/human-biology/bacteria-antibiotics/",FRACTION_SIM="/teaching/simulations/cell-fractionation/?course=hb&mode=guided";   /* a lesson link opens the simulation in Guided (see /assets/sim-modes.js) */
 var simulationLessons={"f170/4.1.3":BACTERIA_SIM,"f170/4.1.4":BACTERIA_SIM,"f171/a2":BACTERIA_SIM,"f170/1.1.2":FRACTION_SIM,"f173/3.4.centrifugation":FRACTION_SIM,"f173/2.1.calibration":"/human-biology/cheek-cells/","f173/a3":"/alevel/chromatography/"};
 function simulationLink(unit,id){
  if(!simulationLessons[unit+"/"+id])return "";
@@ -584,6 +584,11 @@ function relatedLinks(unit,id,origin,practice,label,back){
  const primary=activities+(exactLessonPractice?(resume||practiceLink):resume+build+(!resume&&!build?practiceLink:""));
  let further=exactLessonPractice?build+(resume?practiceLink:""):(build||resume?practiceLink:"");
  if(transplantTopic)further+='<a href="#challenge/f170/p-phys-treatment-types">Classify surgery, transplantation and artificial support</a>';
+ const focused=unit==="f170"&&window.KeystoneHumanProgressions?.tissueRoutes?.[id];
+ if(focused?.sectionRevise){
+  const activity="revise/f170/"+id+"?from="+origin;
+  if(!sameQuestionSet(activity,back))further+='<a href="#'+esc(activity)+'">'+esc(focused.title)+'</a>';
+ }
  const other=lessonFor(unit,id)?.further || [];
  for(const [route,title] of other){
   const href=route.startsWith("challenge/")?route+"?from="+origin:route;
@@ -945,7 +950,7 @@ const recapFigureMap = {
  "f170/4.1.2/2": [nutritionRecap("f170-fungal-disease-examples", "Selected examples show aspergillosis affecting lungs, Candida-associated thrush affecting the mouth, and tinea pedis affecting foot skin, often caused by dermatophytes such as Trichophyton.", "Use these as examples of sites, not diagnostic signs or the only sites affected. Tinea names an infection, not a fungal genus.", 465)],
  "f171/1.2.1.renal/1": [["f171/1.2.1.renal", "explainDiagrams", 1]],
  "f171/1.2.1.renal/2": [["f171/1.2.1.renal", "explainDiagrams", 2]],
- "f170/4.1.2/0": [nutritionRecap("f170-fungal-hyphae", "A branching network of hyphae extends through a substrate. An enlarged hypha has a chitin-containing wall and cross-walls called septa, which occur in some fungi.", "Follow one hypha into the branching mycelium. The enlarged wall and septa are simplified; septal pores and scale are omitted.", 390)],
+ "f170/4.1.2/0": [nutritionRecap("f170-fungal-hyphae", "A branching network of hyphae extends through a substrate. An enlarged section of a hypha shows two cross-walls (septa). Each has a central pore.", "Follow one hypha into the branching mycelium. The enlarged section shows one type of hypha. Each septum shown has a pore connecting the compartments on either side.", 390)],
  "f170/4.1.2/1": [nutritionRecap("f170-fungal-digestion", "A hypha releases enzymes outside the cell; large food molecules are broken into smaller soluble products, which are absorbed. Saprotrophs use non-living material, while parasites obtain resources from living hosts.", "Follow enzyme release, extracellular breakdown and absorption. The two nutritional sources are examples; the model is not to scale.", 425)],
  "f171/1.2.1.hodgkin/1": [["f171/1.2.1.hodgkin", "explainDiagrams", 1]],
  "f171/1.2.1.pkd/1": [["f171/1.2.1.pkd", "modelDiagrams", 1]],
@@ -1146,7 +1151,9 @@ function lessonRevision(unit,id,origin,scope){
  if(tissue){
   // Both Learn return links keep the original step of an unfinished set.
   const base="revise/f170/"+id,back=questionReturn(origin);
-  return {href:back?.split("?")[0]===base?back:base+"?from="+origin,title:tissue.title};
+  if(back?.split("?")[0]===base)return {href:back,title:tissue.title};
+  if(tissue.sectionRevise)return {href:"challenge/f170/"+id+"?from="+origin};
+  return {href:base+"?from="+origin,title:tissue.title};
  }
  if(window.KeystoneHumanChallenge?.canReviseLesson(unit,id,scope))return {href:"challenge/"+unit+"/"+scope+"?from="+origin};
  return {};

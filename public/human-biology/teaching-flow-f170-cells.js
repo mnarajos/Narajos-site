@@ -76,7 +76,7 @@
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "lumen", heading: "Start at the lumen", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "ask", id: "path", q: path },
-      { type: "input", key: "compare", heading: "Matching structure to movement", table: true, afterTable: () => flat(lesson.comparisonFigures, [0, 1, 2, 3, 4]) },
+      { type: "input", key: "compare", heading: "Matching structure to movement", paragraphs: ["Motile cilia on cells lining the trachea beat together. The cells stay in the lining while mucus travels towards the throat. A sperm cell has a flagellum. Its beating propels the whole cell through fluid."], table: true, afterTable: () => flat(lesson.comparisonFigures, [0, 1, 2, 3, 4]) },
       { type: "set", id: "match", heading: "Use the structure to predict", reteachInput: "compare", qs: set1 },
       { type: "input", key: "worked", heading: "A worked example in the proximal tubule", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },

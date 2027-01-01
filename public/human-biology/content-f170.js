@@ -97,20 +97,6 @@ window.KeystoneHumanData={
               "explain": "Maintain and multiply the cells in conditions that keep them undifferentiated, then change the conditions to induce differentiation. Growth of the undifferentiated population and directing differentiation are distinct stages."
             },
             {
-              "id": "1.1.1-09",
-              "q": "A stem cell has remained quiescent for years. What can local signals change when replacement cells are needed?",
-              "a": "They can activate the stem cell to divide, giving rise to cells that self-renew or differentiate.",
-              "aliases": [],
-              "explain": "A quiescent cell is alive but not actively dividing; it is not necessarily dead or permanently inactive."
-            },
-            {
-              "id": "1.1.1-10",
-              "q": "Name two adult tissues containing stem cells and identify a cell type each can replace.",
-              "a": "For example, bone marrow stem cells replace blood cells, and intestinal stem cells replace cells of the intestinal lining.",
-              "aliases": [],
-              "explain": "Skin stem cells renewing the epidermis are another example. Accept other accurate tissue and replacement-cell pairings."
-            },
-            {
               "id": "1.1.1-11",
               "q": "Define a cell.",
               "a": "The basic structural and functional unit of living organisms.",
@@ -607,13 +593,6 @@ window.KeystoneHumanData={
               "explain": "Between the basal surface of the epithelium and the connective tissue. The basement membrane is a thin non-cellular layer underneath the epithelial sheet. It helps anchor the cells to the supporting tissue."
             },
             {
-              "id": "1.2.2-07",
-              "q": "An epithelial sheet detaches unusually easily from the tissue beneath it. Its cells can still divide. Explain why cell division alone may not restore a stable lining.",
-              "a": "Replacement cells also need support and attachment. A damaged basement membrane or impaired attachment could prevent a stable sheet, so the support or attachment may also need to be restored.",
-              "aliases": [],
-              "explain": "The basement membrane helps anchor the epithelial sheet; it does not produce replacement cells by dividing. Easy detachment alone does not establish which component is affected."
-            },
-            {
               "id": "1.2.2-08",
               "q": "Name one part of the body where simple cuboidal epithelium absorbs or secretes substances.",
               "a": "Kidney tubules",
@@ -675,13 +654,13 @@ window.KeystoneHumanData={
             },
             {
               "id": "1.2.3-03",
-              "q": "Major limitation of an organoid compared with a whole organ",
-              "a": "It lacks some whole-organ interactions",
+              "q": "An organoid is a small model grown from cells. It lacks some of the interactions found in what?",
+              "a": "Whole organ",
               "aliases": [
-                "Incomplete organ interactions",
-                "Lacks full circulation and immune interactions"
+                "A whole organ",
+                "The whole organ"
               ],
-              "explain": ""
+              "explain": "Because it lacks some whole-organ interactions, results from an organoid may not match what happens in the body."
             },
             {
               "id": "1.2.3-04",
@@ -733,13 +712,6 @@ window.KeystoneHumanData={
               "explain": "Temperature and pH. Cells need appropriate conditions for their type. Depending on the culture, suitable oxygen or carbon dioxide levels and nutrient supply are also valid examples."
             },
             {
-              "id": "1.2.3-09",
-              "q": "How can a stem-cell culture supply specialised human cells for research?",
-              "a": "Stem cells can multiply and be encouraged to differentiate into specialised cell types.",
-              "aliases": [],
-              "explain": "Differentiation produces cells with specialised features. The cell types obtainable depend on the stem cells and conditions used."
-            },
-            {
               "id": "1.2.3-10",
               "q": "Cells in an organoid arrange themselves into structures. What is this ability called?",
               "a": "Self-organisation",
@@ -752,13 +724,6 @@ window.KeystoneHumanData={
                 "Self organization"
               ],
               "explain": "Its cells organise themselves into structures that reproduce selected features of a tissue or organ. Three-dimensional shape alone does not establish that a model reproduces organised tissue features. Organoids vary."
-            },
-            {
-              "id": "1.2.3-11",
-              "q": "Give one possible advantage of a human cell culture over an animal model, and one limitation when predicting patient outcomes.",
-              "a": "Human cells can provide relevant evidence about human-cell responses and may reduce animal use; a culture omits some whole-body interactions.",
-              "aliases": [],
-              "explain": "An animal model can show interactions in a living body but may respond differently from humans. Neither model alone establishes patient outcomes."
             },
             {
               "id": "1.2.3-12",
@@ -775,17 +740,15 @@ window.KeystoneHumanData={
             },
             {
               "id": "1.2.3-13",
-              "q": "Name two research uses of stem-cell cultures or their specialised descendants.",
-              "a": "Study cell development, model disease mechanisms or test cellular responses to candidate substances: any two.",
-              "aliases": [],
-              "explain": "A cultured model can provide evidence about cells or selected tissue features. It does not by itself establish what will happen in a patient."
-            },
-            {
-              "id": "1.2.3-14",
-              "q": "A treated cell culture grows more slowly than an untreated culture. The treated culture was also kept at a different temperature. Explain why the result does not establish that the treatment caused the difference, and suggest an improvement.",
-              "a": "Temperature could also affect growth, so it is an alternative explanation. Keep temperature and other relevant conditions the same and vary the treatment.",
-              "aliases": [],
-              "explain": "A fair comparison controls other relevant conditions. A difference in growth is an observation; its cause needs evidence."
+              "q": "Stem cell cultures can be used to test the effects of possible new what on human cells?",
+              "a": "Medicines",
+              "aliases": [
+                "Medicine",
+                "Drugs",
+                "Drug",
+                "Medication"
+              ],
+              "explain": "Cultures can also be used to study how cells develop and how a disease changes them. A result in cells does not show what will happen in a patient."
             }
           ],
           "scenario": {
@@ -852,13 +815,6 @@ window.KeystoneHumanData={
               "explain": "To improve comparability."
             },
             {
-              "id": "2.1.1-05",
-              "q": "Give one measurement a physiologist could make for a health or care team and explain how it could be used.",
-              "a": "They could measure lung function or record the heart's electrical activity, then share the result to support assessment or monitor change.",
-              "aliases": [],
-              "explain": "Name a relevant measurement and its use. Other suitable examples include heart rate or blood pressure. A result contributes evidence to the team; it does not by itself explain every possible cause."
-            },
-            {
               "id": "2.1.1-06",
               "q": "Which professional assesses a person's response to activity to help plan suitable exercise?",
               "a": "Exercise physiologist",
@@ -877,20 +833,6 @@ window.KeystoneHumanData={
                 "Exercise physiologist"
               ],
               "explain": "They could compare an athlete's response to a standard activity over time and discuss training adjustments with the athlete and coach. Heart-rate response or recovery after exercise are possible measures. Explain both the measurement and how it informs training; responses differ between people."
-            },
-            {
-              "id": "2.1.1-08",
-              "q": "A wellbeing clinic and a sports team both measure heart rate during activity. Suggest a different purpose for each.",
-              "a": "The clinic could use it to help plan suitable activity for wellbeing; the sports team could use it to review training or performance.",
-              "aliases": [],
-              "explain": "The measurement can be similar while the immediate purpose differs. Other sensible examples that distinguish health support from training support are valid; the settings can also overlap."
-            },
-            {
-              "id": "2.1.1-09",
-              "q": "A person's lung-function results fall over several visits. What could a physiologist contribute, and why do the results alone not establish the cause?",
-              "a": "The physiologist could compare and share the results with the care team to support monitoring. Different causes may affect lung function, so further information is needed to identify why it fell.",
-              "aliases": [],
-              "explain": "A trend is evidence of a change, not proof of its cause. Consider whether the tests were comparable as well as what other information the team needs."
             }
           ],
           "scenario": {
@@ -1825,7 +1767,7 @@ window.KeystoneHumanData={
               "aliases": [
                 "Endoparasitic"
               ],
-              "explain": "The first is an ectoparasite obtaining resources from a living host; the second is a saprotroph using non-living organic material. Distinguish both the source of nutrients and the relationship with a living host. External digestion occurs in both; it does not make every fungus a parasite."
+              "explain": "An endoparasite lives inside its host. An ectoparasite lives on the host’s surface."
             }
           ],
           "scenario": {
@@ -2026,10 +1968,15 @@ window.KeystoneHumanData={
             },
             {
               "id": "4.1.5-09",
-              "q": "A virus and a bacterium are drawn the same width, but at different scales. What information is needed to compare their actual sizes?",
-              "a": "Use stated actual dimensions or scale information for both drawings; displayed widths alone are insufficient.",
-              "aliases": [],
-              "explain": "Images at different scales can make objects of different actual sizes look the same width."
+              "q": "Two drawings of microorganisms are the same width. What must each drawing show before you can compare their actual sizes?",
+              "a": "Scale",
+              "aliases": [
+                "The scale",
+                "Scale bar",
+                "A scale bar",
+                "Magnification"
+              ],
+              "explain": "Drawings at different scales can make objects of different actual sizes look the same width."
             },
             {
               "id": "4.1.5-10",
@@ -2186,13 +2133,6 @@ window.KeystoneHumanData={
                 "Live microorganisms"
               ],
               "explain": "Live microorganisms may survive and remain or grow for a time, changing the abundance or groups detected. Effects vary with the product and person; increased variety or a lasting change is not guaranteed."
-            },
-            {
-              "id": "4.2-12",
-              "q": "Why does a measured increase in one gut bacterial group not by itself show that a product improved health?",
-              "a": "A change in abundance is not a measured health benefit; an appropriate health outcome and comparison are needed.",
-              "aliases": [],
-              "explain": "Also avoid assuming that a result for one product applies to all probiotics or all people."
             }
           ],
           "scenario": {

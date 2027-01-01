@@ -80,7 +80,7 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
 /* Page-specific: the apparatus, graph, results and questions */
 .sim-utility-nav{margin:0 0 .6rem;line-height:1.9}
 .pick{display:grid;gap:.5rem;grid-template-columns:repeat(2,minmax(0,1fr));max-width:30rem;margin:0 0 .8rem}
-#modes{gap:0;max-width:44rem;grid-template-columns:repeat(6,auto);justify-content:space-between;margin:.2rem 0 1rem;border-bottom:1px solid var(--line)}
+#modes{gap:0;max-width:44rem;grid-template-columns:repeat(4,auto);justify-content:space-between;margin:.2rem 0 1rem;border-bottom:1px solid var(--line)}
 #modes button{min-height:52px;padding:.3rem .1rem;line-height:1.2;background:none;border:0;border-bottom:4px solid transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.875rem;cursor:pointer}
 #modes button span{display:block;font-size:.875rem;font-weight:400}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.4rem 0 .6rem}.enter{display:flex;align-items:center;gap:.5rem;margin:.4rem 0 .6rem;flex-wrap:wrap}.enter input{font:inherit;width:6rem;min-height:44px;padding:.4rem .6rem;border:2px solid var(--muted);border-radius:10px;background:var(--card);color:var(--ink)}
@@ -125,11 +125,19 @@ figcaption{font-size:.9rem;color:#4f5057;padding:.1rem .3rem .2rem}
 #rig{width:100%}.pic #rig text{font-size:13px}.pt{stroke:#1d5fa8;stroke-width:2.5;fill:none}
 .res{border-collapse:collapse;width:100%;max-width:30rem;margin:0 0 1rem;background:var(--card);font-variant-numeric:tabular-nums}.res th,.res td{border:1px solid var(--line);padding:.3rem .6rem;text-align:right}
 .row.nav{margin-top:.6rem}
+#modes[data-n="2"]{grid-template-columns:repeat(2,auto);justify-content:start;column-gap:2rem}
+/* leaves a guided question unanswered: quiet, so it does not read as one of the answers */
+.skip{display:block;min-height:44px;margin:.2rem 0 0 auto;padding:.4rem .2rem;border:0;background:none;color:var(--muted);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.15em;cursor:pointer}
+.picks+.q{margin-top:.5rem}
+/* Explore on a wide screen: the masses and Release the trolley sit beside the rig, so the model and its buttons are on screen together */
+@media(min-width:900px){.xgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem;align-items:start}.xgrid .pic{max-width:none;margin:0}.xgrid .task{margin-top:0}}
 </style>
+<link rel="stylesheet" href="/assets/sim-modes.css">
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
 <script defer src="/assets/coloured-overlay.js"></script>
 <script src="/assets/fractions.js"></script>
+<script src="/assets/sim-modes.js"></script>
 </head>
 <body data-tc="p5"><a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -141,8 +149,8 @@ figcaption{font-size:.9rem;color:#4f5057;padding:.1rem .3rem .2rem}
 <main id="main" class="wrap" tabindex="-1">
   <nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/gcse/#subtopic-p5-accelrp">← Practical lesson</a> · <a href="/teaching/simulations/">All simulations</a></nav>
   <h1>Acceleration practical</h1>
-  <p class="lead">Set up the trolley, take your own results, then answer what the exam asks.</p>
-  <div class="pick" id="modes" role="group" aria-label="What to do"></div>
+  <div id="sim-modes"></div>
+  <div class="pick" id="modes" role="group" aria-label="Parts" hidden></div>
   <p class="sr-only" id="say" role="status" aria-live="polite"></p>
   <div id="work"></div>
   <p class="spec" style="margin-top:1.4rem">A model: the runway is tilted to make up for friction, and g is 9.8 N/kg. The trolley with its empty holder has a mass of 0.50 kg. Each of the five masses is 100 g.</p>
@@ -208,7 +216,12 @@ const REPEATS=[{title:"Three readings at the same force",runs:1,steps:[
 
 const LISTS={setup:SETUP,repeat:REPEATS,method:METHOD,exam:EXAM};
 const INTRO={setup:"Set up",repeat:"Repeats",method:"Write the method",exam:"Exam checks"};
-const MODES=[["setup","Set up"],["force","Force"],["mass","Mass"],["repeat","Repeats"],["method","Method"],["exam","Exam"]];
+/* The parts of each mode (see sim-modes.js). Explore is the apparatus with nothing to answer. Guided is the two investigations:
+   predict, take the results, then two questions. Practice is the four sets of questions. */
+const PARTS={explore:[],guided:[["force","Force"],["mass","Mass"]],practice:[["setup","Set up"],["repeat","Repeats"],["method","Method"],["exam","Exam"]]};
+const NOW={explore:"Choose the masses. Press Release the trolley. Read the acceleration on the data logger.",
+ guided:"Do Force, then Mass. Each time: predict, take 5 results, then answer 2 questions. You can skip a question.",
+ practice:"Choose a set of questions. Answer the questions in order."};
 
 /* the two investigations */
 const RUNS={
@@ -222,7 +235,11 @@ const RUNS={
    M("Look at 1.0 kg and 2.0 kg. What is the relationship?",[["Acceleration is inversely proportional to mass",""],["Acceleration is directly proportional to mass","The acceleration goes down as the mass goes up."],["Negative correlation only","Say more: if the mass doubles, the acceleration halves."],["There is no relationship","The points fall in a clear pattern."]],"Acceleration is inversely proportional to mass.")]}};
 const CHOICE={force:0,mass:1};               /* index of the right prediction */
 
-const S={mode:"setup",pos:0,running:false,t:0,reps:0};
+/* way: explore, guided or practice. mode: the part on screen. was: the part each mode was last on. */
+const S={way:"explore",mode:"force",pos:0,running:false,t:0,reps:0},was={guided:"force",practice:"setup"};
+/* Explore: any number of masses on the holder with any extra mass on the trolley. runs are the results taken, in order. */
+const X={hang:1,extra:0,runs:[],shown:false};
+const xf=()=>W1*X.hang,xm=()=>TOTAL+X.extra,xa=()=>xf()/xm();
 const at={},run={};
 const stage=()=>at[S.mode]||(at[S.mode]={item:0,step:0,fb:null,misses:0});
 const inv=()=>run[S.mode]||(run[S.mode]={guess:null,sel:0,done:[],step:0,fb:null,misses:0});
@@ -244,6 +261,8 @@ function apparatus(hang,extra,pos,drop,reading){
  s+=`<rect x="70" y="108" width="190" height="42" rx="6" fill="#1f2937"/><text x="165" y="124" text-anchor="middle" style="fill:#c7f9cc;font-size:11px">data logger: acceleration</text><text x="165" y="143" text-anchor="middle" style="fill:#c7f9cc;font-size:17px;font-weight:700">${reading}</text>`;
  return s;}
 function drawRig(){const el=$("rig");if(!el)return;
+ if(S.way==="explore"){const q=S.running?Math.min(1,.5*xa()*S.t*S.t/DIST):X.shown&&S.pos?1:0;el.innerHTML=apparatus(X.hang,X.extra,q,q,S.running?"timing…":X.shown?two(xa())+" m/s²":"–");
+  el.setAttribute("aria-label",`Trolley apparatus. ${X.hang} of the 5 masses on the holder, force ${two(xf())} newtons. Total mass ${two(xm())} kilograms.`);return;}
  const R=RUNS[S.mode];
  if(repeating()){const n=S.reps,q=S.running?Math.min(1,.5*REPEAT[n]*S.t*S.t/DIST):n&&S.pos?1:0;el.innerHTML=apparatus(3,0,q,q,S.running?"timing…":n?two(REPEAT[n-1])+" m/s²":"–");el.setAttribute("aria-label","Trolley apparatus with three masses on the holder.");return;}
  if(!R){el.innerHTML=apparatus(2,0,0,0,"–");el.setAttribute("aria-label","A trolley on a runway with masses on it. A string runs from the trolley over a pulley to a holder with masses. The trolley passes two light gates, A and B, joined to a data logger.");return;}
@@ -269,11 +288,13 @@ function drawGraph(){const el=$("gr");if(!el)return;const R=RUNS[S.mode],w=inv()
 const fbox=w=>w.fb?`<div class="fb ${w.fb.ok?"good":"bad"}" id="wfb" tabindex="-1"><p><b>${w.fb.ok?"Correct.":"Not yet."}</b> ${w.fb.text||""}</p></div>`:"";
 /* answers are shown in a different order from the one they are written in */
 const order=st=>{const n=st.opts.length,k=st.ask.length%n;return st.opts.map((_,i)=>(i+k)%n);};
-function question(st,w){let q=`<p class="q">${st.ask}</p>`;
+/* skip: the words on the button that leaves a guided question unanswered. Practice has Show this step after two wrong answers. */
+function question(st,w,skip){let q=`<p class="q">${st.ask}</p>`;
  if(st.opts)q+=`<div class="choices one">${order(st).map(i=>`<button type="button" class="btn" data-pick="${i}">${st.opts[i][0]}</button>`).join("")}</div>`;
  else q+=`<div class="enter"><label class="sr-only" for="wn">Your answer in ${st.unit}</label><input id="wn" type="text" inputmode="decimal" autocomplete="off"><span>${st.unit}</span><button type="button" class="btn primary" data-check="1">Check</button></div>`;
- return q+(w.misses>1?`<button type="button" class="btn" data-reveal="1">Show this step</button>`:"");}
-const nextStage=()=>{const i=MODES.findIndex(m=>m[0]===S.mode);return i<MODES.length-1?`<button type="button" class="btn primary" data-mode="${MODES[i+1][0]}">Next stage</button>`:"";};
+ return q+(skip?`<button type="button" class="skip" data-skip="1">${skip}</button>`:w.misses>1?`<button type="button" class="btn" data-reveal="1">Show this step</button>`:"");}
+/* the filled button at the end of a part: the next part of this mode, or Practice after the last investigation */
+const nextStage=()=>{const L=PARTS[S.way],i=L.findIndex(m=>m[0]===S.mode);return i<L.length-1?`<button type="button" class="btn primary" data-mode="${L[i+1][0]}">Next: ${L[i+1][1]}</button>`:S.way==="guided"?`<button type="button" class="btn primary" data-way="practice">Go to Practice</button>`:"";};
 /* the other group's graph: the line appears once the student has chosen how to draw it */
 function plot(step){const X=v=>46+300*v/5,Y=v=>190-180*v/5;let g="";
  for(let v=0;v<=5;v++)g+=`<path class="major" d="M${X(v)} ${Y(5)}V${Y(0)}M${X(0)} ${Y(v)}H${X(5)}"/><text x="${X(v)}" y="${Y(0)+17}" text-anchor="middle">${v}</text><text x="${X(0)-7}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
@@ -287,34 +308,51 @@ function steps(){const list=LISTS[S.mode],w=stage(),it=list[w.item],st=it.steps[
  const rig=`<figure class="pic"><svg id="rig" viewBox="0 0 360 172" role="img"></svg></figure>`,waiting=it.runs&&S.reps<REPEAT.length;
  const readings=it.runs&&S.reps?`<table class="res"><caption class="sr-only">Repeat readings with 3 masses on the holder</caption><thead><tr><th scope="col">Run</th><th scope="col">Acceleration (m/s²)</th></tr></thead><tbody>${REPEAT.slice(0,S.reps).map((a,i)=>`<tr><td>${i+1}</td><td>${two(a)}</td></tr>`).join("")}</tbody></table>`:"";
  const act=waiting?`<p class="q">Force 2.94 N (3 masses). Release the trolley three times without changing anything.</p><button type="button" class="btn primary" data-go="1"${S.running?" disabled":""}>Release the trolley (run ${S.reps+1} of 3)</button>`:st?question(st,w):"";
- return `<div class="task"><p class="n">${INTRO[S.mode]} · ${w.item+1} of ${list.length}</p><h2 id="wh" tabindex="-1">${it.title}</h2></div>${it.pic||it.runs?rig:""}${it.plot?plot(w.step):""}${readings}<div class="task">${lines?`<ul class="done-list">${lines}</ul>`:""}${fbox(w)}${act}${nav}</div>`;}
+ const label=st&&!waiting?`<p class="n">Question ${w.step+1} of ${it.steps.length}</p>`:"";
+ return `<div class="task">${list.length>1?`<p class="n">${INTRO[S.mode]} · part ${w.item+1} of ${list.length}</p>`:""}<h2 id="wh" tabindex="-1">${it.title}</h2></div>${it.pic||it.runs?rig:""}${it.plot?plot(w.step):""}${readings}<div class="task">${lines?`<ul class="done-list">${lines}</ul>`:""}${fbox(w)}${label}${act}${nav}</div>`;}
 function investigation(){const R=RUNS[S.mode],w=inv();
  let h=`<div class="task"><p class="n">${S.mode==="force"?"Investigation 1":"Investigation 2"}</p><h2 id="wh" tabindex="-1">${R.title}</h2></div>`;
- if(w.guess===null)return h+`<figure class="pic"><svg id="rig" viewBox="0 0 360 172" role="img"></svg></figure><div class="task">${question(R.predict,w)}</div>`;
+ if(w.guess===null)return h+`<figure class="pic"><svg id="rig" viewBox="0 0 360 172" role="img"></svg></figure><div class="task">${question(R.predict,w,"Skip the prediction")}</div>`;
  const all=w.done.length===R.set.length,st=all?R.ask[w.step]:null;
  h+=`<figure class="pic"><svg id="rig" viewBox="0 0 360 172" role="img"></svg></figure>`;
  if(!all)h+=`<div class="task run"><p class="q" id="picklabel">${R.pick}</p><div class="picks" role="group" aria-labelledby="picklabel">${R.set.map((c,i)=>`<button type="button" class="btn" data-sel="${i}" aria-pressed="${i===w.sel}" aria-label="${c.name}${w.done.includes(i)?", done":""}"${S.running?" disabled":""}>${c.label}${w.done.includes(i)?" ✓":""}</button>`).join("")}</div><button type="button" class="btn primary" data-go="1"${S.running?" disabled":""}>Release the trolley</button><p class="n">${w.done.length} of ${R.set.length} results</p></div>`;
  h+=`<figure class="pic"><figcaption>Acceleration against ${S.mode==="force"?"force":"total mass"}.</figcaption><svg id="gr" role="img"></svg></figure>`;
  if(all){const lines=R.ask.slice(0,w.step).map(s=>`<li>${s.line}</li>`).join("");
-  const guess=`Your prediction: ${R.predict.opts[w.guess][0].toLowerCase()}. ${w.guess===CHOICE[S.mode]?"✓":"✗ Compare two of your points."}`;
-  h+=`<div class="task">${lines?`<ul class="done-list">${lines}</ul>`:""}${fbox(w)}${st?question(st,w):`<p>${guess}</p>`}<div class="row nav"><button type="button" class="btn" data-again="1">Start again</button>${st?"":nextStage()}</div></div>`;}
+  const guess=w.guess<0?"":`<p>Your prediction: ${R.predict.opts[w.guess][0].toLowerCase()}. ${w.guess===CHOICE[S.mode]?"✓":"✗ Compare two of your points."}</p>`;
+  h+=`<div class="task">${lines?`<ul class="done-list">${lines}</ul>`:""}${fbox(w)}${st?`<p class="n">Question ${w.step+1} of ${R.ask.length}</p>`+question(st,w,"Skip this question"):guess}<div class="row nav"><button type="button" class="btn" data-again="1">Start again</button>${st?"":nextStage()}</div></div>`;}
  h+=`<table class="res"><caption class="sr-only">Results</caption><thead><tr><th scope="col">${S.mode==="force"?"Force (N)":"Total mass (kg)"}</th><th scope="col">Acceleration (m/s²)</th></tr></thead><tbody>${[...w.done].sort((a,b)=>a-b).map(i=>`<tr><td>${two(R.set[i][R.x])}</td><td>${two(R.set[i].a)}</td></tr>`).join("")}</tbody></table>`;
  return h;}
-function draw(){$("modes").innerHTML=MODES.map(([k,l],i)=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}"><span aria-hidden="true">${i+1}</span>${l}</button>`).join("");
- const el=$("work");el.innerHTML=RUNS[S.mode]?investigation():steps();drawRig();drawGraph();if(window.narajosFractions)window.narajosFractions(el);}
+/* Explore: nothing to answer. Choose the masses, release the trolley, and the results build up in a table. */
+function exploring(){const pick=(k,v,l,name)=>`<button type="button" class="btn" data-x="${k}" data-v="${v}" aria-pressed="${X[k]===v}" aria-label="${name}"${S.running?" disabled":""}>${l}</button>`;
+ let h=`<h2 class="sr-only" id="wh" tabindex="-1">The model</h2><div class="xgrid"><figure class="pic"><svg id="rig" viewBox="0 0 360 172" role="img"></svg></figure><div>`;
+ h+=`<div class="task run" id="xctl"><p class="q" id="xhl">Masses on the holder</p><div class="picks" role="group" aria-labelledby="xhl">${FORCE.map(c=>pick("hang",c.n,c.label,c.name)).join("")}</div>`;
+ h+=`<p class="q" id="xel">Extra mass on the trolley (kg)</p><div class="picks" role="group" aria-labelledby="xel">${MASS.map(c=>pick("extra",c.extra,c.label,c.name)).join("")}</div>`;
+ h+=`<button type="button" class="btn primary" data-go="1"${S.running?" disabled":""}>Release the trolley</button><p class="n">Force ${two(xf())} N. Total mass ${two(xm())} kg.</p></div>`;
+ if(X.runs.length)h+=`<table class="res"><caption class="sr-only">Your results</caption><thead><tr><th scope="col">Force (N)</th><th scope="col">Total mass (kg)</th><th scope="col">Acceleration (m/s²)</th></tr></thead><tbody>${X.runs.map(r=>`<tr><td>${two(r.f)}</td><td>${two(r.m)}</td><td>${two(r.a)}</td></tr>`).join("")}</tbody></table><div class="row nav"><button type="button" class="btn" data-x="clear">Clear the results</button></div>`;
+ return h+`</div></div>`;}
+function draw(){const L=PARTS[S.way],tabs=$("modes");tabs.hidden=!L.length;tabs.dataset.n=L.length;tabs.setAttribute("aria-label",S.way==="guided"?"Investigations":"Sets of questions");
+ tabs.innerHTML=L.map(([k,l],i)=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}"><span aria-hidden="true">${i+1}</span>${l}</button>`).join("");
+ const el=$("work");el.innerHTML=S.way==="explore"?exploring():RUNS[S.mode]?investigation():steps();drawRig();drawGraph();if(window.narajosFractions)window.narajosFractions(el);}
 /* puts the top of what matters at the top of the screen, then moves down only as far as needed to reach the buttons */
-function place(){const work=$("work"),g=work.querySelector("#gr"),from=!RUNS[S.mode]||!work.querySelector("#rig")?work:g&&!work.querySelector(".task.run")?g.parentNode:work.querySelector("#rig").parentNode;from.scrollIntoView({block:"start"});
+function place(){const work=$("work");
+ if(S.way==="explore"){/* the reading appears on the rig, so the rig and the button must both be on screen; move no further than that needs */
+  const r=work.querySelector("#rig"),b=work.querySelector("[data-go]");if(!r||!b)return;
+  const top=r.getBoundingClientRect().top-8;if(top<0){scrollBy(0,top);return;}
+  const over=b.getBoundingClientRect().bottom-innerHeight+8;if(over>0)scrollBy(0,Math.min(over,top));return;}
+ const g=work.querySelector("#gr"),from=!RUNS[S.mode]||!work.querySelector("#rig")?work:g&&!work.querySelector(".task.run")?g.parentNode:work.querySelector("#rig").parentNode;from.scrollIntoView({block:"start"});
  const need=work.querySelector(S.mode==="repeat"?".enter, .choices, [data-go]":".enter, .choices");if(need){const over=need.getBoundingClientRect().bottom-innerHeight+8;if(over>0)scrollBy(0,over);}}
 /* the shared fractions script turns equations into stacked fractions just after the page changes, which makes the page taller, so place the screen again once it has done so */
 function fit(){place();Promise.resolve().then(place);}
 const keep=q=>{const n=document.querySelector(q);if(n)n.focus({preventScroll:true});};
 
 /* ---------- running the trolley ---------- */
-const need=()=>Math.sqrt(2*DIST/(S.mode==="repeat"?REPEAT[S.reps]:RUNS[S.mode].set[inv().sel].a));
+const need=()=>Math.sqrt(2*DIST/(S.way==="explore"?xa():S.mode==="repeat"?REPEAT[S.reps]:RUNS[S.mode].set[inv().sel].a));
 function step(dt){if(!S.running)return;S.t+=dt;if(S.t>=need())land();else drawRig();}
 function loop(n){if(!S.running){raf=0;return;}if(last)step(Math.min(.05,(n-last)/1000));last=n;raf=S.running?requestAnimationFrame(loop):0;}
 function halt(){S.running=false;cancelAnimationFrame(raf);raf=0;}
-function land(){halt();if(S.mode==="repeat"){S.pos=1;S.reps++;draw();say(`Reading ${S.reps}: ${two(REPEAT[S.reps-1])} metres per second squared.`);fit();keep("[data-go], .choices button");return;}const w=inv(),R=RUNS[S.mode],c=R.set[w.sel];if(!w.done.includes(w.sel))w.done.push(w.sel);S.pos=1;
+function land(){halt();
+ if(S.way==="explore"){const r={f:xf(),m:xm(),a:xa()};if(!X.runs.some(o=>o.f===r.f&&o.m===r.m))X.runs.push(r);X.shown=true;S.pos=1;draw();say(`Acceleration ${two(r.a)} metres per second squared. Force ${two(r.f)} newtons, total mass ${two(r.m)} kilograms.`);keep("#xctl [data-go]");return;}
+ if(S.mode==="repeat"){S.pos=1;S.reps++;draw();say(`Reading ${S.reps}: ${two(REPEAT[S.reps-1])} metres per second squared.`);fit();keep("[data-go], .choices button");return;}const w=inv(),R=RUNS[S.mode],c=R.set[w.sel];if(!w.done.includes(w.sel))w.done.push(w.sel);S.pos=1;
  const next=R.set.findIndex((_,i)=>!w.done.includes(i)),shown=w.sel;
  draw();say(`Acceleration ${two(c.a)} metres per second squared. ${w.done.length} of ${R.set.length} results.`);
  if(next<0){S.pos=1;w.sel=shown;drawRig();fit();}else keep(`[data-sel="${next}"]`);}
@@ -329,10 +367,16 @@ function answer(ok,text){const{w}=current();if(ok){w.fb={ok:true};w.step++;w.mis
 function check(){const{st}=current(),raw=$("wn").value.trim().replace(",",".").replace("−","-");if(!raw||isNaN(+raw)){$("wn").focus();return;}
  const v=+raw,ok=Math.abs(v-st.ans)<(st.tol||.005);answer(ok,ok?"":st.fb(v));}
 
+/* the three modes: each goes back to the part it was last on. Leaving stops a trolley that is moving. */
+function way(next,start){halt();S.pos=0;S.way=next;if(was[next]){S.mode=was[next];if(!RUNS[S.mode])stage().fb=null;}draw();if(!start&&next!=="explore")keep("#wh");}
 document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
- if(d.mode){halt();S.mode=d.mode;S.pos=0;if(!RUNS[S.mode])stage().fb=null;draw();keep(`#modes [data-mode="${d.mode}"]`);$("modes").scrollIntoView({block:"start"});}
+ if(d.mode){halt();S.mode=was[S.way]=d.mode;S.pos=0;if(!RUNS[S.mode])stage().fb=null;draw();keep(`#modes [data-mode="${d.mode}"]`);$("modes").scrollIntoView({block:"start"});}
+ else if(d.way){MODE.set(d.way);$("sim-modes").scrollIntoView({block:"start"});}
+ else if(d.x==="clear"){X.runs=[];X.shown=false;S.pos=0;draw();keep("#xctl [data-go]");}
+ else if(d.x){X[d.x]=+d.v;X.shown=false;S.pos=0;draw();keep(`[data-x="${d.x}"][data-v="${d.v}"]`);}
+ else if(d.skip){const{w,st}=current();if(w.guess===null)w.guess=-1;else{w.step++;w.misses=0;}w.fb=null;draw();keep('[data-sel="0"], .choices button, .nav .btn');fit();}
  else if(d.sel){inv().sel=+d.sel;S.pos=0;draw();keep(`[data-sel="${d.sel}"]`);}
- else if(d.go){release();}
+ else if(d.go){release();if(S.way==="explore")fit();}
  else if(d.pick){const{w,st}=current();if(RUNS[S.mode]&&w.guess===null){w.guess=+d.pick;draw();say("Prediction saved. Release the trolley.");keep('[data-sel="0"]');fit();}else{const o=st.opts[+d.pick];answer(!o[1],o[1]);}}
  else if(d.check){check();}
  else if(d.reveal){const{w}=current();w.step++;w.misses=0;w.fb=null;draw();keep("#wn, .choices button, #wh, .nav button");fit();}
@@ -341,8 +385,8 @@ document.querySelector("main").addEventListener("click",e=>{const b=e.target.clo
  else if(d.again){delete run[S.mode];S.pos=0;draw();keep("#wh");$("work").scrollIntoView({block:"start"});}});
 $("work").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="wn"){e.preventDefault();check();}});
 let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{drawRig();drawGraph();},120);});
-window.__trolley={S,step,halt,FORCE,MASS,RUNS,LISTS,run,at};
-draw();
+window.__trolley={S,X,step,halt,FORCE,MASS,RUNS,LISTS,PARTS,run,at};
+const MODE=simModes({now:NOW,change:way});
 })();
 </script>
 </body>

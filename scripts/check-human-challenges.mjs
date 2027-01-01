@@ -115,12 +115,25 @@ for(const unit of ["f170","f171","f172","f173","f174","f175","f176","f177"]){
   assert(main.innerHTML.includes('href="#'+topic+'"')&&main.innerHTML.includes("Return to lesson"));
   assert(state.queue.every(id=>{
    const q=db.questions.find(q=>q.id===id);
-   return q&&q.unit===unit&&(/^lesson-.+-revise$/.test(scope)?q.catchup===scope.slice(7,-7)&&q.level!=="stretch":scope.startsWith("a")?q.area===+scope.slice(1):q.id===scope||q.section===scope||q.catchup?.startsWith(scope+"."));
+   return q&&q.unit===unit&&(/^lesson-.+-revise$/.test(scope)?q.catchup===scope.slice(7,-7)&&q.level!=="stretch":scope.startsWith("a")?q.area===+scope.slice(1):q.id===scope||q.section===scope||(unit==="f170"&&q.catchup===scope)||q.catchup?.startsWith(scope+"."));
   }),topic);
   app.pause();app.route(href,h=>{main.innerHTML=h;});
   assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-topic-"+unit+"/"+scope)).queue,state.queue);
   app.discard();
  }
+}
+// Isolate a lesson scope so a random ten-question draw cannot hide a missing exact match.
+{
+ const gametes=db.questions.find(q=>q.id==="f170-gamete-contributions");
+ const lesson=gametes.catchup;
+ assert.equal(lesson,"3.3.1");
+ assert.equal(gametes.section,"1.1.1");
+ try {
+  gametes.catchup="99.1";
+  app.route("challenge/f170/99.1?from=catchup/f170/99.1",html=>{main.innerHTML=html;});
+  const session=JSON.parse(data.get("narajos-human-challenge-v2-session-topic-f170/99.1"));
+  assert.deepEqual(session.queue,[gametes.id],"An exact lesson mapping must work across specification sections");
+ } finally { gametes.catchup=lesson;app.discard(); }
 }
 /* F171: a topic page lists lessons in the order of the specification, so no heading is repeated. Older questions open the lesson that teaches them. */
 {
@@ -851,7 +864,19 @@ for(const point of ladders.points){
  assert.equal(first.point,point.id);
  assert.deepEqual(first.queue.slice(0,2),[point.foundation,point.diagnostic]);
  assert(point.core.includes(first.queue[2]));assert.equal(first.queue.at(-1),point.challenge);assert(first.queue.length<=15,"Revise sets stay at 15 questions or fewer");
- assert(first.queue.every(id=>db.questions.find(q=>q.id===id).section===point.section));
+ if(point.relatedQuestions){
+  const groups=new Set();
+  for(const id of point.relatedQuestions){
+   const question=db.questions.find(q=>q.id===id);
+   assert(question && question.unit===point.unit && !question.retired, "Each selected question must be available in this unit: "+id);
+   groups.add(question.family||id);
+  }
+  const extras=first.queue.slice(3,-1);
+  assert(extras.every(id=>point.relatedQuestions.includes(id)));
+  assert.equal(extras.length,groups.size,"One item per selected family");
+ }else{
+  assert(first.queue.every(id=>db.questions.find(q=>q.id===id).section===point.section));
+ }
  app.pause();app.route(r,h=>main.innerHTML=h);
  assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")).queue,first.queue,"Resume must preserve this sequence's selected variant");
  app.discard();app.route(r,h=>main.innerHTML=h);

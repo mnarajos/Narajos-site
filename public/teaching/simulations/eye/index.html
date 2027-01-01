@@ -115,10 +115,12 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
 .opt{flex-wrap:wrap}.opt .otext{flex:1 1 0;min-width:0}.opt .mark{flex:1 0 100%;padding-left:2.05rem}
 @media(min-width:860px){.pics{grid-template-columns:1fr 1fr}}
 </style>
+<link rel="stylesheet" href="/assets/sim-modes.css">
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
 <script defer src="/assets/coloured-overlay.js"></script>
-<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-help.js"></script><script src="/assets/sim-questions.js"></script>
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-modes.js"></script>
+<script src="/assets/sim-help.js"></script><script src="/assets/sim-questions.js"></script>
 </head>
 <body data-tc="b5"><a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -130,6 +132,8 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
 <main id="main" class="wrap" tabindex="-1">
   <nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/gcse/#subtopic-b5-eye">← The eye lesson</a> · <a href="/teaching/simulations/">All simulations</a></nav>
   <h1>The eye</h1>
+  <div id="sim-modes"></div>
+  <div id="model-box">
   <h2 class="sr-only" id="model">The model</h2>
   <div class="pick" id="modes" role="group" aria-label="What to look at"></div>
   <div id="ctl"></div>
@@ -139,9 +143,10 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
     <figure class="pic" id="f3"><svg id="v3" role="img"></svg></figure>
     <figure class="pic"><svg id="v2" role="img"></svg></figure>
   </div>
-  <details class="more" id="ask"><summary>Questions</summary>
+  </div>
+  <div id="ask" hidden>
   <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
-  <section aria-label="Questions" id="tasks"></section></details>
+  <section aria-label="Questions" id="tasks"></section></div>
   <p class="spec" style="margin-top:1.4rem">A model: not to scale, and the changes are larger than in a real eye. In a real accommodation reflex, the pupils also get smaller and the eyes turn inwards for a near object.</p>
 </main>
 <div id="live" class="sr-only" role="status" aria-live="polite"></div>
@@ -312,7 +317,7 @@ function tick(n){const A=S.anim;if(!A)return;A.t+=A.last?Math.min(50,n-A.last)/A
  draw();raf=requestAnimationFrame(tick);}
 function stop(){cancelAnimationFrame(raf);if(S.anim)S.anim.parts.forEach(p=>{S[p.k]=p.to;});S.anim=null;}
 document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.act,v=b.dataset.v;
- if(a==="mode"){stop();S.mode=v;render(`[data-act="mode"][data-v="${v}"]`);}else if(PLAN[a]||a==="eye"){if(b.closest("#ctl"))change(a,v);}});
+ if(a==="mode"){stop();S.mode=v;render(`[data-act="mode"][data-v="${v}"]`);if(WAY==="guided")Q.guide(v);}else if(PLAN[a]||a==="eye"){if(b.closest("#ctl"))change(a,v);}});
 const fit=()=>{const w=document.querySelector(".pics").clientWidth,two=getComputedStyle(document.querySelector(".pics")).gridTemplateColumns.split(" ").length>1;if(!$("f3").hidden)W3=$("f3").clientWidth-13;W2=$("v2").parentNode.clientWidth-13;return w+(two?.5:0);};
 let lastW=0;new ResizeObserver(()=>{const w=fit();if(w!==lastW){lastW=w;if(!S.anim)draw();}}).observe(document.querySelector(".pics"));
 fit();
@@ -320,17 +325,17 @@ window.__eye={S,G,LIST,render};
 /* ---------- questions ---------- */
 const O=(t,fb)=>({t,fb,ok:!fb});
 const TASKS=[
-{id:"c1",area:"core",type:"control",short:"The largest pupil",q:"Set the model so that the pupil is as large as possible. Then press Check.",
+{id:"c1",area:"core",g:"light",type:"control",short:"The largest pupil",q:"Set the model so that the pupil is as large as possible. Then press Check.",
  check:()=>S.anim?"Wait for the pupil to stop changing.":S.light==="dim"?"":"The pupil is small at the moment.",why:"In dim light, the pupil gets larger, so more light reaches the retina.",
  hint:"When would the eye need to let in more light?",answer:()=>"<p>Choose Light reflex, then press Dim light.</p>"},
-{id:"c2",area:"core",type:"mcq",short:"The iris in bright light",q:"What happens in the iris in bright light?",opts:[O("The circular muscles of the iris contract, and the radial muscles of the iris relax"),O("The circular muscles of the iris relax, and the radial muscles of the iris contract","This makes the pupil larger, which happens in dim light."),O("The circular muscles of the iris and the radial muscles of the iris all contract","The two sets work in opposite ways. When one contracts, the other relaxes."),O("The ciliary muscles contract, and the iris muscles relax","The ciliary muscles change the shape of the lens, not the size of the pupil.")],
+{id:"c2",area:"core",g:"light",type:"mcq",short:"The iris in bright light",q:"What happens in the iris in bright light?",opts:[O("The circular muscles of the iris contract, and the radial muscles of the iris relax"),O("The circular muscles of the iris relax, and the radial muscles of the iris contract","This makes the pupil larger, which happens in dim light."),O("The circular muscles of the iris and the radial muscles of the iris all contract","The two sets work in opposite ways. When one contracts, the other relaxes."),O("The ciliary muscles contract, and the iris muscles relax","The ciliary muscles change the shape of the lens, not the size of the pupil.")],
  why:"The circular muscles of the iris form rings around the pupil. When these muscles contract, the pupil gets smaller, so less light enters the eye.",hint:"Press Dim light, then Bright light. Which set of muscles looks thicker and darker in bright light?"},
 {id:"c3",area:"core",type:"mcq",short:"Why the pupil gets smaller",q:"Why is it useful for the pupil to get smaller in bright light?",opts:[O("Less light enters the eye, so the retina is not damaged"),O("Less light enters the eye, so the lens can get thinner","The shape of the lens depends on how far away the object is."),O("More light enters the eye, so the image is brighter","A smaller pupil lets in less light."),O("Light is refracted more, so the image is focused","The pupil is a hole. The cornea and the lens refract light.")],
  why:"Too much light can damage the receptor cells in the retina. A smaller pupil lets in less light.",hint:"Which part at the back of the eye has receptor cells?"},
-{id:"c4",area:"core",type:"control",short:"The thickest lens",q:"Set the model so that the lens is as thick as possible. Then press Check.",
+{id:"c4",area:"core",g:"acc",type:"control",short:"The thickest lens",q:"Set the model so that the lens is as thick as possible. Then press Check.",
  check:()=>S.anim?"Wait for the lens to stop changing.":S.dist==="near"?"":"The lens is thin at the moment.",why:"To focus on a near object, the lens gets thicker and refracts light rays strongly.",
  hint:"Rays from which kind of object spread out, and so need to be refracted the most?",answer:()=>"<p>Choose Accommodation reflex, then press Near object.</p>"},
-{id:"c5",area:"core",type:"mcq",short:"Focusing on a near object",q:"Which list gives the steps for focusing on a near object in the right order?",opts:[O("Ciliary muscles contract → suspensory ligaments become loose → lens becomes thick"),O("Ciliary muscles contract → suspensory ligaments become taut → lens becomes thick","When the ciliary muscles contract, the ring gets narrower. Does that pull the ligaments, or let them go loose?"),O("Ciliary muscles relax → suspensory ligaments become loose → lens becomes thick","Look at the ciliary muscles when you press Near. They get thicker."),O("Suspensory ligaments contract → ciliary muscles relax → lens becomes thick","Ligaments cannot contract. Only muscles can.")],
+{id:"c5",area:"core",g:"acc",type:"mcq",short:"Focusing on a near object",q:"Which list gives the steps for focusing on a near object in the right order?",opts:[O("Ciliary muscles contract → suspensory ligaments become loose → lens becomes thick"),O("Ciliary muscles contract → suspensory ligaments become taut → lens becomes thick","When the ciliary muscles contract, the ring gets narrower. Does that pull the ligaments, or let them go loose?"),O("Ciliary muscles relax → suspensory ligaments become loose → lens becomes thick","Look at the ciliary muscles when you press Near. They get thicker."),O("Suspensory ligaments contract → ciliary muscles relax → lens becomes thick","Ligaments cannot contract. Only muscles can.")],
  why:"The thicker lens refracts the light rays strongly, so they meet on the retina.",hint:"Choose Accommodation reflex, then press Near object. Watch the three steps light up in order."},
 {id:"c6",area:"core",type:"mcq",short:"Focusing on a distant object",q:"Why is the lens thin when the eye focuses on a distant object?",opts:[O("The suspensory ligaments are taut, so they pull the lens thin"),O("The suspensory ligaments are loose, so the lens can spread out thin","A lens gets thicker when the ligaments are loose."),O("The ciliary muscles contract, so they squeeze the lens thin","The ciliary muscles relax. They do not touch the lens."),O("The lens has muscles inside it, and they contract to make it thin","The lens has no muscles. The ciliary muscles around it change its shape.")],
  why:"The ciliary muscles relax, so the ring gets wider and makes the ligaments taut. The thin lens refracts light only slightly.",hint:"What joins the lens to the ring of muscle? Is it loose or taut?"},
@@ -351,7 +356,7 @@ const TASKS=[
 {id:"a4",area:"apply",type:"written",short:"Looking up from a phone",q:"A student looks up from her phone to read the number on a distant bus. Explain how her eyes change to focus on the bus. (4 marks)",
  pts:["The ciliary muscles relax.","The suspensory ligaments become taut (they are pulled tight).","The lens is pulled thin.","The lens refracts the light rays only slightly, so they are focused on the retina."],
  model:"The ciliary muscles relax. The suspensory ligaments become taut, and the ligaments pull the lens thin. The thin lens refracts the light rays only slightly, so they are focused on the retina.",hint:"Name three parts in order, and say what happens to each. Then say what this does to the light."},
-{id:"a5",area:"apply",type:"mcq",short:"Myopia",q:"A student has myopia. Without glasses, where does light from a distant object focus, and what does she see?",opts:[O("In front of the retina, so distant objects look blurred"),O("Behind the retina, so distant objects look blurred","In myopia, the light meets too soon, often because the eyeball is too long."),O("In front of the retina, so near objects look blurred","Rays from a near object are still spreading out, so they meet further back and near objects can be clear."),O("On the retina, but the pupil is too small to see clearly","Myopia is a problem with focusing, not with the size of the pupil.")],
+{id:"a5",area:"apply",g:"sight",type:"mcq",short:"Myopia",q:"A student has myopia. Without glasses, where does light from a distant object focus, and what does she see?",opts:[O("In front of the retina, so distant objects look blurred"),O("Behind the retina, so distant objects look blurred","In myopia, the light meets too soon, often because the eyeball is too long."),O("In front of the retina, so near objects look blurred","Rays from a near object are still spreading out, so they meet further back and near objects can be clear."),O("On the retina, but the pupil is too small to see clearly","Myopia is a problem with focusing, not with the size of the pupil.")],
  why:"The eyeball is often too long, or the lens refracts the light too strongly. The light meets before it reaches the retina.",hint:"Choose Myopia and hyperopia, then Myopia. Where do the rays cross?"},
 {id:"a6",area:"apply",type:"mcq",short:"Glasses for hyperopia",q:"Which lens is used in glasses for hyperopia, and why?",opts:[O("Convex, because it bends the light inwards before it enters the eye"),O("Convex, because it spreads the light out before it enters the eye","A convex lens brings light rays together."),O("Concave, because it spreads the light out before it enters the eye","That would make the light focus even further behind the retina."),O("Concave, because it bends the light inwards before it enters the eye","A concave lens spreads light rays out.")],
  why:"In hyperopia, light from a near object would focus behind the retina. A convex lens starts to bring the rays together, so that they focus on the retina.",hint:"The rays need to meet sooner. Which shape of lens brings rays together?"}
@@ -373,8 +378,17 @@ a3:["Taking away one set of muscles",["Work out what the muscles do normally.","
 a5:["Where the rays meet",["To see clearly, rays from one point must meet on the retina.","If the eyeball is too short, the retina is too close, and the rays have not met yet.","Near objects are then the hardest to see, because their rays need the most bending."],"That is hyperopia. Myopia is the opposite."],
 a6:["What glasses do",["Glasses bend the light before it reaches the eye.","In myopia, the rays meet too soon.","A concave lens spreads them out a little first, so they meet further back."],"In hyperopia, the rays need the opposite help."],
 a4:["Planning the answer",["Use the order: ciliary muscles, suspensory ligaments, lens, light.","For a near object, that gives: contract, become loose, become thick, refracted strongly.","Say “ciliary muscles”, not “iris muscles”."],"The bus is distant, so change each step."]};
-const Q=simQuestions({tasks:TASKS,teach:TEACH,key:"nj-eye-v1"});
-Object.assign(window.__eye,{TASKS,TEACH,get saved(){return Q.saved;}});
+/* The three modes (see sim-modes.js). Explore: the model only. Guided: one or two questions for the view of the eye on screen, between
+   the view buttons and the controls, so the question is read before the model is used. Practice: the three sets of questions, above the model. */
+const VIEWS=Object.keys(MODES),NOW={explore:"Choose a view. Press the buttons under it and watch the eye change.",
+ guided:"Read the question. Use the model under it to answer. You can skip a question.",
+ practice:"Answer the questions. The model is under the questions."};
+let WAY="explore";
+const Q=simQuestions({tasks:TASKS,teach:TEACH,key:"nj-eye-v1",after:()=>{const next=VIEWS[VIEWS.indexOf(S.mode)+1];
+ return next?["Next: "+MODES[next],()=>{stop();S.mode=next;render(`[data-act="mode"][data-v="${next}"]`);Q.guide(next);$("modes").scrollIntoView({block:"start"});}]:["Go to Practice",()=>{MODE.set("practice");$("sim-modes").scrollIntoView({block:"start"});}];}});
+function way(m){WAY=m;const ask=$("ask");ask.hidden=m==="explore";if(m==="practice"){$("model-box").before(ask);Q.guide(null);}else{$("ctl").before(ask);if(m==="guided")Q.guide(S.mode);}}
+const MODE=simModes({now:NOW,change:way});
+Object.assign(window.__eye,{TASKS,TEACH,Q,get saved(){return Q.saved;}});
 
 render();fit();draw();
 })();
