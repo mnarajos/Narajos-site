@@ -1,5 +1,5 @@
 {
-  "status": "unapproved-draft-no-ids",
+  "status": "unapproved-draft-proposed-ids",
   "course": "ocr-biology-a-h420",
   "scope": "OCR Biology A Module 3 transport",
   "notes": [
@@ -7,7 +7,8 @@
     "Existing aliases and senses must be checked again against latest main and open work before allocating an ID.",
     "H420/03 June 2025 Q1(c) describes pathways and co-transport in phloem loading; it does not itself establish every wider root-specific detail.",
     "All 18 exact terms were also checked against every row of the source workbook, including unapproved rows.",
-    "The four ECG terms were also checked across all sheets and rows of the source workbook; no matching bradycardia, tachycardia, ectopic or fibrillation text was found. Check latest main and open work again before assigning IDs."
+    "The four ECG terms were also checked across all sheets and rows of the source workbook; no matching bradycardia, tachycardia, ectopic or fibrillation text was found. Check latest main and open work again before assigning IDs.",
+    "SCI-1877–1897 are provisionally reserved for the 21 named candidates below after checking current main and open dictionary workbooks. These are proposals only: no workbook row, published dictionary entry or owner approval has been created. Mass flow hypothesis remains unassigned pending sense review."
   ],
   "possibleExistingSenses": [
     {
@@ -40,7 +41,8 @@
       "sources": [
         "OCR H420 specification 3.1.2(i)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1877"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
@@ -50,7 +52,8 @@
       "sources": [
         "OCR H420 specification 3.1.2(i)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1878"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
@@ -60,7 +63,8 @@
       "sources": [
         "OCR H420 specification 3.1.2(i)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1879"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
@@ -70,7 +74,8 @@
       "sources": [
         "OCR H420 specification 3.1.2(i)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1880"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
@@ -80,7 +85,8 @@
       "sources": [
         "OCR H420 specification 3.1.2(i)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1881"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
@@ -90,7 +96,8 @@
       "sources": [
         "OCR H420 specification 3.1.2(i)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1882"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
@@ -101,7 +108,8 @@
         "OCR H420/01 June 2025 Q20(c–d), https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf",
         "OCR H420 specification 3.1.2(g)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1883"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/haemo/vocabulary.js",
@@ -109,9 +117,11 @@
       "term": "Positive cooperativity",
       "definition": "Binding at one site makes it easier for the same substance to bind at another site.",
       "sources": [
-        "OCR H420 specification 3.1.2(j)"
+        "OCR H420 specification 3.1.2(j)",
+        "OCR H420/01 June 2025 Q21(b), https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "OCR Q21(b) credits positive cooperativity and describes one oxygen molecule binding to haemoglobin, making further oxygen binding easier; independent review needed.",
+      "proposedEntryId": "SCI-1884"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
@@ -121,7 +131,8 @@
       "sources": [
         "OCR H420 specification 3.1.3(e)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1885"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
@@ -131,7 +142,8 @@
       "sources": [
         "OCR H420 specification 3.1.3(e)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1886"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
@@ -141,7 +153,8 @@
       "sources": [
         "OCR H420 specification 3.1.3(b,f)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1887"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
@@ -152,7 +165,8 @@
         "OCR H420/03 June 2025 Q1(c), https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
         "OCR H420 specification 3.1.3(b,f)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1888"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
@@ -173,7 +187,8 @@
         "OCR H420/03 June 2025 Q1(c), https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
         "OCR H420 specification 3.1.3(b,f)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1889"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
@@ -184,7 +199,8 @@
         "OCR H420/03 June 2025 Q1(c), https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
         "OCR H420 specification 3.1.3(d)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1890"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
@@ -195,7 +211,8 @@
         "OCR H420/03 June 2025 Q1(c), https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
         "OCR H420 specification 3.1.3(d)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1891"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
@@ -206,7 +223,8 @@
         "OCR H420/03 June 2025 Q1(c), https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
         "OCR H420 specification 3.1.3(d)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1892"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
@@ -216,7 +234,8 @@
       "sources": [
         "OCR H420 specification 3.1.3(d)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1893"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
@@ -227,7 +246,8 @@
         "OCR H420 specification 3.1.2(h)",
         "OCR H420/01 June 2025 Q20(e): https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1894"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
@@ -237,7 +257,8 @@
       "sources": [
         "OCR H420 specification 3.1.2(h)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1895"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
@@ -248,7 +269,8 @@
         "OCR H420 specification 3.1.2(h)",
         "OCR H420/01 June 2025 Q20(e): https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1896"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
@@ -259,7 +281,8 @@
         "OCR H420 specification 3.1.2(h)",
         "OCR H420/01 June 2025 Q20(e): https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1897"
     }
   ]
 }
