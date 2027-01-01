@@ -5,7 +5,8 @@
   "notes": [
     "Definitions are taken from the hidden OCR lesson drafts, not yet approved dictionary rows.",
     "Existing aliases and senses must be checked again against latest main and open work before allocating an ID.",
-    "H420/03 June 2025 Q1(c) describes pathways and co-transport in phloem loading; it does not itself establish every wider root-specific detail."
+    "H420/03 June 2025 Q1(c) describes pathways and co-transport in phloem loading; it does not itself establish every wider root-specific detail.",
+    "All 18 exact terms were also checked against every row of the source workbook, including unapproved rows."
   ],
   "possibleExistingSenses": [
     {
@@ -22,6 +23,11 @@
       "term": "oxygen affinity",
       "id": "SCI-1436",
       "note": "Affinity: compare scope and wording."
+    },
+    {
+      "term": "mass flow hypothesis",
+      "id": "SCI-1439",
+      "note": "Existing mass flow entry defines movement down a pressure difference; compare the phenomenon with the hypothesis before deciding whether a separate sense is needed."
     }
   ],
   "entries": [
@@ -155,7 +161,7 @@
       "sources": [
         "OCR H420 specification 3.1.3(b,f)"
       ],
-      "review": "independent science review needed; no dictionary ID allocated"
+      "review": "compare existing SCI-1439 mass flow before deciding whether a separate sense is needed; no dictionary ID allocated"
     },
     {
       "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
