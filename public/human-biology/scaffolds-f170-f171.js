@@ -161,6 +161,7 @@ window.KeystoneHumanScaffolds={
  "f171-pkd-physiology-v3":{"frame": ["Cysts replace functioning kidney tissue, so the kidneys … less well.", "This means that … could build up in the body because …"]},
  "f171-malaria-anaemia-v2":{"frame": ["Malaria destroys … so there are fewer …", "Haemoglobin carries …, so less … reaches the tissues."]},
  "f171-heat-data-sources":{"frame":["For the clinical measurement, use …","For intake, use …","For the district, use …"],"hints":["Consider which source can report what happened before the appointment."]},
+ "f171-monitoring-faulty-reading":{"frame":["For the resting mean I would use … because …","I would record … and check the estimate by …"],"hints":["Look at the patient’s position when each reading was taken."]},
  "f171-heat-report-finding":{"frame":["In the cooler week the proportion was …","In the hotter week it was …","For these visits the figures show …"],"hints":["Express both counts per hundred visits before comparing them."]},
  "f171-diary-comparison":{"frame":["The lower recorded volume could reflect …","For a fair comparison, the records would need …"],"hints":["Which part of Tuesday is unknown?"]},
  "f171-wearable-records-v3":{"frame": ["A benefit is that readings are taken … so …", "A limitation is that the data may be … because …"]},

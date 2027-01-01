@@ -37,7 +37,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HSW4-r01 | Choose measurement equipment and interpret uncertainty | Analyse/evaluate | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
+| HSW4-r01 | Choose measurement equipment and interpret uncertainty | Analyse/evaluate | [F173 planning terms](https://narajos.com/human-biology/#catchup/f173/4.2.skills); [F170 uncertainty](https://narajos.com/human-biology/#catchup/f170/1.1.2.uncertainty) | Select a thermometer by its display step; compare a stated absolute uncertainty with the measured quantity | `f173-r-skills-resolution`, `lp-f170-percent-syringe`, `lp-f170-temperature-change` | Balance increments and syringe volume | Students justify an instrument choice and calculate the effect of stated uncertainties. Practical handling remains centre-led. | Verified | Medium | Maintain |
 | HSW4-r02 | Use safe practical principles in a centre-led setting | Knowledge | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
 
 ## HSW5
@@ -161,7 +161,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M1.2-r01 | Distinguish and calculate mean, median and mode | Calculate/interpret | [f171/4.2.1.averages](https://narajos.com/human-biology/#catchup/f171/4.2.1.averages) | one data set with all three averages | `lp-f171-average-words`, `lp-f171-median-find`, `lp-f171-mode-find`, `lp-f171-average-choose`, `lp-f171-missing-pulse`; `skills:averages` | table of three averages | All three averages, an even number of values, and the effect of one very large value are taught and practised (24 December 2026). Teacher review of breadth still needed. | Practised | Medium | Review |
+| M1.2-r01 | Distinguish and calculate mean, median and mode | Calculate/interpret | [f171/4.2.1.averages](https://narajos.com/human-biology/#catchup/f171/4.2.1.averages) | one data set with all three averages | `lp-f171-average-words`, `lp-f171-median-find`, `lp-f171-mode-find`, `lp-f171-average-choose`, `lp-f171-missing-pulse`, `f171-monitoring-faulty-reading`; `skills:averages` | table of three averages | All three averages, an even number of values, and the effect of one very large value are taught and practised (24 December 2026). Teacher review of breadth still needed. | Practised | Medium | Review |
 
 ## M1.3
 
@@ -233,7 +233,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M2.3-r01 | Substitute values with compatible units | Knowledge | — | — | `skills:magnification` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| M2.3-r01 | Substitute values with compatible units | Calculate/interpret | [F170 physiological measurements](https://narajos.com/human-biology/#catchup/f170/2.2.3) | Convert volume per breath to litres and multiply by breaths per minute | `lp-f170-breathing-trace-ventilation`, `phys-ventilation`; `skills:ventilation` | Breathing trace and volume measurements | Pupils interpret the trace and calculate the volume moved per minute. F173 and F174 contexts remain to be verified separately. | Verified | Medium | Review unit contexts |
 
 ## M2.4
 
@@ -241,7 +241,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M2.4-r01 | Solve an equation for an unknown biological quantity | Calculate/interpret | — | — | `skills:magnification` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| M2.4-r01 | Solve an equation for an unknown biological quantity | Calculate/interpret | [F170 physiological measurements](https://narajos.com/human-biology/#catchup/f170/2.2.3) | Divide minute ventilation by tidal volume to find breathing rate | `f170-breathing-rate-from-volume`; `skills:ventilation` | Timed volume and mean volume per breath | The lesson question requires the rate for a full minute from a shorter recording. The generated family also asks for the unknown volume per breath. | Verified | Medium | Review F174 applications |
 
 ## M2.5
 
@@ -289,7 +289,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M3.5-r01 | Find a rate from a graph | Knowledge | — | — | `skills:rate` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| M3.5-r01 | Calculate a rate of change from a linear graph | Calculate/interpret | [F170 diffusion](https://narajos.com/human-biology/#catchup/f170/1.1.4.linegraph); [F171 blood urea](https://narajos.com/human-biology/#catchup/f171/2.2.lines) | Select two points on the diffusion line and divide the change in concentration by elapsed time | `lp-f171-urea-slope` (independent numerical response); `skills:rate` (additional interval practice) | Labelled straight line and equivalent data table in Revise | The F171 lesson question requires reading the line and reporting a rate. The generated antibody-response task uses a straight segment of a graph with a changing gradient. Transfer to each named unit context remains to be reviewed. | Verified | Medium | Review unit contexts |
 
 ## M3.6
 
@@ -313,7 +313,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M4.2-r01 | Calculate circumference, area and related surface quantities | Calculate/interpret | [f170/1.1.2.units](https://narajos.com/human-biology/#catchup/f170/1.1.2.units) | worked volume, surface area and surface area to volume ratio of a round cell; volume and surface area of a block | `sa-f170-sphere-volume`, `sa-f170-surface-ratio`, `lp-f170-cylinder-volume`, `lp-f170-block-volume`, `lp-f170-block-ratio`, `sa-f171-cell-ratio`, `sa-f171-clear-zone-area` | — | The volume and surface area of a sphere, the ratio of the two, and the area of a circle are taught and practised (24 December 2026). The volume of a cylinder is practised with a given formula. Rectangular blocks were added on 25 December 2026. | Practised | Medium | Review |
+| M4.2-r01 | Calculate circumference, area and related surface quantities | Calculate/interpret | [f170/1.1.2.units](https://narajos.com/human-biology/#catchup/f170/1.1.2.units) | worked volume, surface area and surface area to volume ratio of a round cell; volume and surface area of a block | `sa-f170-sphere-volume`, `sa-f170-surface-ratio`, `lp-f170-cylinder-volume`, `lp-f170-block-volume`, `lp-f170-block-ratio`, `sa-f171-cell-ratio`, `sa-f171-clear-zone-area`, `f170-vessel-section-area` | — | The volume and surface area of a sphere, the ratio of the two, and the area of a circle are taught and practised (24 December 2026). The volume of a cylinder is practised with a given formula. Rectangular blocks were added on 25 December 2026. | Practised | Medium | Review |
 
 ## E
 

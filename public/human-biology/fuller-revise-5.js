@@ -300,7 +300,7 @@ w("f170-living-liver","2.1.4.artificial","apply","A girl needs a new liver. Her 
 sort("f170-uncertainty-smaller","1.1.2.uncertainty","core","Does each change make the percentage uncertainty smaller or larger?",["Smaller","Larger"],
  [["Measure a larger image with the same ruler",0],["Use an instrument that measures smaller lengths",0],["Measure a smaller image with the same ruler",1],["Use a ruler with lines at every 5 mm",1]],
  "Smaller: a larger image, a more precise instrument. Larger: a smaller image, a less precise ruler.","The percentage depends on the uncertainty and on the size of the measurement.","Repeating a reading does not change the smallest measurement of the instrument.","Is the uncertainty a larger or a smaller part of the measurement?"),
-n("f170-percent-syringe","1.1.2.uncertainty","apply","A syringe measures to the nearest 0.5 cm³. A nurse measures 20 cm³ of medicine. Calculate the percentage uncertainty.",2.5,"%",
+n("f170-percent-syringe","1.1.2.uncertainty","apply","A nurse measures 20 cm³ of liquid with a syringe. The stated uncertainty of this measurement is ±0.5 cm³. Calculate the percentage uncertainty.",2.5,"%",
  "0.5 divided by 20 is 0.025. Multiply by 100% to get 2.5%.",[[0.025,"Multiply by 100% to change this into a percentage."],[40,"This divides 20 by 0.5. The uncertainty goes on the top."],[10,"This multiplies the two numbers. Divide the uncertainty by the measurement."]],
  "For a smaller dose with the same syringe, the percentage would be larger.","Which number is the uncertainty?"),
 /* ---------- 3.1.1 Which gland makes each hormone? ---------- */

@@ -2291,6 +2291,40 @@ additions.push({
   misconception: "A larger count can represent a smaller share when the number of visits increases.",
   hintCue: "Which total belongs with each count?"
 });
+additions.push({
+  id: "f170-vessel-section-area", unit: "f170", area: 1, section: "1.1.2", catchup: "1.1.2.units",
+  type: "number", level: "apply", tariff: 3, listTitle: "The area of a vessel lumen", listGroup: "calculate",
+  stem: "A section through a blood vessel shows a circular lumen with a diameter of 0.60 mm. Calculate the area of the lumen to 2 significant figures. Use area = πr² and π = 3.14.",
+  correct: 0.28, tolerance: 0, answerUnit: "mm²", model: "0.28 mm²",
+  working: ["Radius = 0.60 ÷ 2 = 0.30 mm", "Area = 3.14 × 0.30² = 0.2826 mm²", "To 2 significant figures, the area is 0.28 mm²."],
+  explain: "The radius runs from the centre to the edge of the lumen. Halve the diameter before squaring. The answer is an area, so its unit is mm².",
+  numberFeedback: [[1.1, "This uses the full diameter in place of the radius."], [0.2826, "Your area is correct. Round the result to the precision requested."]],
+  safeNumberFeedback: [0, 1], misconception: "Using the diameter as r gives four times the area.", hintCue: "Which distance does r represent?"
+}, {
+  id: "f171-monitoring-faulty-reading", unit: "f171", area: 4, section: "4.1", catchup: "4.1.goodpractice",
+  type: "written", level: "apply", tariff: 3, listTitle: "Reporting a resting pulse", listGroup: "case",
+  tariffNote: "One mark each for documenting the conditions, selecting comparable readings and checking the estimate.",
+  stem: "A nurse records pulse rates of 72 and 75 beats per minute while a patient is resting, and 90 just after the patient stands up. Explain how the nurse should use these readings to report the patient’s mean resting pulse.",
+  markPoints: ["Keep all three readings and label the conditions for each.", "Use only the resting readings in the resting mean because the conditions changed for the third reading.", "Repeat at rest under the original conditions to check the estimate."],
+  markNotes: [
+    {accept: ["Record 90 separately as a reading taken just after standing."], notEnough: ["Erase the highest reading."]},
+    {accept: ["Report 73.5 beats per minute as the mean of the two resting measurements."], notEnough: ["Average all three because more readings always improve a mean."]},
+    {accept: ["Allow the patient to rest again before checking the pulse in the same position."], notEnough: ["Take another reading without specifying the conditions."]}
+  ],
+  model: "Keep the 90 reading and label it as taken after standing. For the resting mean, use 72 and 75 because both were measured at rest. Their mean is 73.5 beats per minute. Check it by repeating the measurement after the patient rests in the original position.",
+  explain: "The patient’s position changed. The higher reading can be a valid measurement under that condition.",
+  misconception: "An unusual value alone does not show that the instrument is faulty.", hintCue: "Which readings answer the nurse’s question?"
+});
+additions.push({
+  id: "f170-breathing-rate-from-volume", unit: "f170", area: 2, section: "2.2.3", catchup: "2.2.3",
+  type: "number", level: "apply", tariff: 3, listTitle: "Breathing rate from air volume", listGroup: "calculate",
+  stem: "A person breathes out 4.8 L of air in 40 seconds. Their mean tidal volume is 400 mL. Calculate their breathing rate in breaths per minute.",
+  correct: 18, tolerance: 0, answerUnit: "breaths per minute", model: "18 breaths per minute",
+  working: ["400 mL = 0.4 L per breath", "4.8 ÷ 0.4 = 12 breaths in 40 seconds", "12 × 60 ÷ 40 = 18 breaths per minute"],
+  explain: "Alternatively, convert the total to 7.2 L per minute first. Dividing by 0.4 L per breath then gives the breathing rate.",
+  numberFeedback: [[12, "This is the number of breaths during the recording. How long was the recording?"], [7.2, "This is a volume of air per minute. Use the volume of one breath as well."]],
+  safeNumberFeedback: [0, 1], misconception: "Tidal volume is the air moved by one breath.", hintCue: "Use the same volume unit for both measurements."
+});
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
 })();
