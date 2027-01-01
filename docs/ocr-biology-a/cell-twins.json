@@ -4128,6 +4128,30 @@
       "aqa": "0d91c63e6aa3083ab572901114043dba3cc1b58f099f2a4570831863d30e9c8b",
       "ocr": "df2bc1084dbd42cbd05eb81838843a56170c0aac18defc0ac30916da08cbca58",
       "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "c4637948ca8e14097e902c466b3c17f6c207c88a7fdd565ac727e442ef3a4136",
+      "ocr": "0733a3168f0c4f57550a77a4b8fc2470364f7c0b145e45bb0e436933c320822d",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "0e49d743edc20dde19d45f6cb74635c3f06de8bd04341ce9711861110d5b654d",
+      "ocr": "a698b815907279211a1812e4e44e00795832c3f24b602ed1303d359e7c2d351c",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "e26d9bb9b992741038ecbdc0fa2fa6fa4265ed5b943ffbd35e02179191e5d9e0",
+      "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
+      "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
     }
   ]
 }

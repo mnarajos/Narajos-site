@@ -30,7 +30,7 @@ const pages = [
   ["A-level Osmosis Learn step: cells", "/alevel/#theory-a2-osmosis?route=learn&task=learn-cells", ["osmosis-red-blood-cells-ks5", "osmosis-plant-cells-ks5"]],
   ["A-level Osmosis answers", "/alevel/#catchup-a2-osmchain", ["osmosis-plant-cells-ks5"], "Follow the osmosis chain"],
   ["A-level Active transport and co-transport", "/alevel/#catchup-a2-active", ["membrane-cotransport-ileum"], "Glucose absorption in the ileum"],
-  ["A-level How the carrier works", "/alevel/#catchup-a2-active", ["membrane-active-transport"], "Against the concentration gradient, using a carrier protein and ATP", ["Start step by step", "Next step", "Next step"]],
+  ["A-level How the carrier works", "/alevel/#catchup-a2-active", ["membrane-active-transport"], "Against the concentration gradient, using a carrier protein and ATP"] ,
   ["A-level Neurones and the resting potential", "/alevel/#catchup-a6-resting", ["axon-resting-potential", "membrane-sodium-potassium-pump"], "Maintaining the resting potential"],
   ["A-level Action potentials", "/alevel/#catchup-a6-actionpot", ["axon-voltage-gated-channels", "axon-action-potential-propagation"], "An action potential over time"],
   ["A-level Speed of conduction", "/alevel/#catchup-a6-speed", ["axon-conduction-side-by-side", "axon-myelin-insulation"], "Conduction along a myelinated axon"],
