@@ -1760,6 +1760,34 @@
         "public/alevel/independent-practice/heart-dissection-evidence/index.html",
         "public/alevel/independent-practice/heart-dissection-evidence/marking.js"
       ]
+    },
+    {
+      "id": "module3-cardiac-coordination",
+      "aqaConcept": "heartrate",
+      "aqaTopic": "a6",
+      "aqaLearnSource": "public/alevel/catchup-cardiac-figures.js",
+      "ocr": "public/ocr-biology-a/module3/cardiac-coordination/",
+      "snapshot": "data/ocr-biology-a/module3/heartrate-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/cardiac-coordination/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/cardiac-coordination/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/heartrate-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/cardiac-coordination/revise/index.html",
+        "public/ocr-biology-a/module3/cardiac-coordination/revise/questions.js",
+        "public/ocr-biology-a/module3/cardiac-coordination/learn.js",
+        "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+        "public/ocr-biology-a/module3/cardiac-coordination/trial.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic6.js",
+        "public/alevel/catchup-cardiac-figures.js",
+        "public/alevel/vocabulary-topics-5-8.js",
+        "public/alevel/exam-notes-data.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/lesson-hub.js",
+        "public/teaching/simulations/cardiac-cycle/index.html"
+      ]
     }
   ],
   "exceptions": [

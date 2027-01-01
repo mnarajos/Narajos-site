@@ -930,6 +930,8 @@ jobs:
           node scripts/check-ocr-heart-browser.mjs
           node scripts/check-ocr-heart-revise.mjs
           node scripts/check-ocr-heart-practice.mjs
+          node scripts/check-ocr-cardiac-coordination-browser.mjs
+          node scripts/check-ocr-cardiac-coordination-revise.mjs
 
   ocr-cell-division:
     needs: scope
