@@ -2561,6 +2561,36 @@ window.ALevelCardLessons = {
     }
    },
    {
+    "title": "From diagrams to evidence",
+    "text": [
+     "Real cells do not appear in a fixed order in a microscope field. Look for how the chromosomes are arranged and whether the chromatids have separated."
+    ],
+    "html": "<figure class=\"fig\"><svg viewBox=\"0 0 340 140\" role=\"img\" aria-label=\"Four cells, A to D, at different stages of mitosis. A: X-shaped chromosomes lined up down the middle of the cell, attached to spindle fibres from both poles. B: the cell is pinching in the middle, with a new nucleus forming in each half. C: X-shaped chromosomes scattered inside a nucleus whose envelope is breaking down. D: V-shaped chromatids being pulled towards opposite ends of the cell.\" focusable=\"false\"><circle class=\"f-cyto\" cx=\"50\" cy=\"70\" r=\"34\"></circle><line class=\"f-thin\" x1=\"22\" y1=\"70\" x2=\"50\" y2=\"52\"></line><line class=\"f-thin\" x1=\"78\" y1=\"70\" x2=\"50\" y2=\"52\"></line><path class=\"f-ink\" style=\"stroke-width:3\" d=\"M45 47L55 57M55 47L45 57\"></path><line class=\"f-thin\" x1=\"22\" y1=\"70\" x2=\"50\" y2=\"64\"></line><line class=\"f-thin\" x1=\"78\" y1=\"70\" x2=\"50\" y2=\"64\"></line><path class=\"f-ink\" style=\"stroke-width:3\" d=\"M45 59L55 69M55 59L45 69\"></path><line class=\"f-thin\" x1=\"22\" y1=\"70\" x2=\"50\" y2=\"76\"></line><line class=\"f-thin\" x1=\"78\" y1=\"70\" x2=\"50\" y2=\"76\"></line><path class=\"f-ink\" style=\"stroke-width:3\" d=\"M45 71L55 81M55 71L45 81\"></path><line class=\"f-thin\" x1=\"22\" y1=\"70\" x2=\"50\" y2=\"88\"></line><line class=\"f-thin\" x1=\"78\" y1=\"70\" x2=\"50\" y2=\"88\"></line><path class=\"f-ink\" style=\"stroke-width:3\" d=\"M45 83L55 93M55 83L45 93\"></path><path class=\"f-cyto\" d=\"M130 40Q172 40 172 70Q172 100 130 100Q128 86 128 70Q128 54 130 40ZM130 40Q88 40 88 70Q88 100 130 100Q132 86 132 70Q132 54 130 40Z\"></path><circle cx=\"108\" cy=\"70\" r=\"14\" style=\"fill:none;stroke:var(--ink);stroke-dasharray:3 2\"></circle><circle cx=\"152\" cy=\"70\" r=\"14\" style=\"fill:none;stroke:var(--ink);stroke-dasharray:3 2\"></circle><path class=\"f-ink\" style=\"fill:none\" d=\"M102 66q4-6 8 0t8 0M100 76q4-6 8 0t8 0M146 66q4-6 8 0t8 0M144 76q4-6 8 0t8 0\"></path><circle class=\"f-cyto\" cx=\"210\" cy=\"70\" r=\"34\"></circle><circle cx=\"210\" cy=\"70\" r=\"22\" style=\"fill:none;stroke:var(--ink);stroke-dasharray:4 3\"></circle><path class=\"f-ink\" style=\"stroke-width:3\" d=\"M195 57L205 67M205 57L195 67\"></path><path class=\"f-ink\" style=\"stroke-width:3\" d=\"M213 53L223 63M223 53L213 63\"></path><path class=\"f-ink\" style=\"stroke-width:3\" d=\"M199 75L209 85M209 75L199 85\"></path><path class=\"f-ink\" style=\"stroke-width:3\" d=\"M215 73L225 83M225 73L215 83\"></path><ellipse class=\"f-cyto\" cx=\"290\" cy=\"70\" rx=\"40\" ry=\"32\"></ellipse><line class=\"f-thin\" x1=\"254\" y1=\"70\" x2=\"272\" y2=\"50\"></line><line class=\"f-thin\" x1=\"326\" y1=\"70\" x2=\"308\" y2=\"50\"></line><path class=\"f-ink\" style=\"fill:none;stroke-width:3\" d=\"M280 46L272 50L280 54\"></path><path class=\"f-ink\" style=\"fill:none;stroke-width:3\" d=\"M300 46L308 50L300 54\"></path><line class=\"f-thin\" x1=\"254\" y1=\"70\" x2=\"272\" y2=\"63\"></line><line class=\"f-thin\" x1=\"326\" y1=\"70\" x2=\"308\" y2=\"63\"></line><path class=\"f-ink\" style=\"fill:none;stroke-width:3\" d=\"M280 59L272 63L280 67\"></path><path class=\"f-ink\" style=\"fill:none;stroke-width:3\" d=\"M300 59L308 63L300 67\"></path><line class=\"f-thin\" x1=\"254\" y1=\"70\" x2=\"272\" y2=\"76\"></line><line class=\"f-thin\" x1=\"326\" y1=\"70\" x2=\"308\" y2=\"76\"></line><path class=\"f-ink\" style=\"fill:none;stroke-width:3\" d=\"M280 72L272 76L280 80\"></path><path class=\"f-ink\" style=\"fill:none;stroke-width:3\" d=\"M300 72L308 76L300 80\"></path><line class=\"f-thin\" x1=\"254\" y1=\"70\" x2=\"272\" y2=\"89\"></line><line class=\"f-thin\" x1=\"326\" y1=\"70\" x2=\"308\" y2=\"89\"></line><path class=\"f-ink\" style=\"fill:none;stroke-width:3\" d=\"M280 85L272 89L280 93\"></path><path class=\"f-ink\" style=\"fill:none;stroke-width:3\" d=\"M300 85L308 89L300 93\"></path><text style=\"font-size:15.7px\" class=\"f-txt\" x=\"50\" y=\"128\" text-anchor=\"middle\">A</text><text style=\"font-size:15.7px\" class=\"f-txt\" x=\"130\" y=\"128\" text-anchor=\"middle\">B</text><text style=\"font-size:15.7px\" class=\"f-txt\" x=\"210\" y=\"128\" text-anchor=\"middle\">C</text><text style=\"font-size:15.7px\" class=\"f-txt\" x=\"290\" y=\"128\" text-anchor=\"middle\">D</text></svg></figure><p><a href=\"#practical-2\">Explore RP2: root-tip squash and mitotic index</a></p>",
+    "question": {
+     "ask": "Look at the diagram. Which cell is in anaphase?",
+     "hint": "Compare the arrangement of the chromatids in each cell.",
+     "why": "In anaphase the sister chromatids are pulled to opposite poles, so they look V-shaped as the spindle fibres shorten.",
+     "options": [
+      {
+       "text": "Cell A",
+       "why": "In cell A the chromosomes are lined up on the equator: metaphase."
+      },
+      {
+       "text": "Cell B",
+       "why": "In cell B new nuclei are forming: telophase."
+      },
+      {
+       "text": "Cell C",
+       "why": "In cell C the chromosomes are condensing inside a nucleus: prophase."
+      },
+      {
+       "text": "Cell D",
+       "right": true
+      }
+     ]
+    }
+   },
+   {
     "title": "Tumours and cancer treatment",
     "text": [
      "Mitosis is a controlled process. Uncontrolled cell division can lead to tumours and cancers. Many cancer treatments work by controlling the rate of cell division."
@@ -2781,6 +2811,7 @@ window.ALevelCardLessons = {
    },
    {
     "title": "Effects on cells",
+    "animations": ["osmosis-red-blood-cells-ks5","osmosis-plant-cells-ks5"],
     "text": [
      "In a solution with a higher water potential, an animal cell takes in water and may burst. In a lower one, it loses water and shrinks. Plant cells do not burst: the cell wall stops them."
     ],
@@ -3017,6 +3048,7 @@ window.ALevelCardLessons = {
    },
    {
     "title": "Plant cells",
+    "animations": ["osmosis-plant-cells-ks5"],
     "text": [
      "In a solution with a lower water potential, a plant cell loses water and becomes flaccid, then plasmolysed as the membrane pulls away from the cell wall. In a solution with a higher water potential it gains water and becomes turgid. The cell wall stops it bursting."
     ],
