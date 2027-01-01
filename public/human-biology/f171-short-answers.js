@@ -21,6 +21,16 @@ written("select-controls", "5.2", "apply", 3, "case", "Choosing controls for a s
  "Controls should represent the population that supplied the cases. Their earlier exposure is something to measure after selection.",
  "A control in a case-control study can have the exposure being investigated.",
  "Which workers have no chance of entering the control group under this rule?");
+written("cf-two-findings", "1.2.1.oxygen", "apply", 4, "case", "Two findings in cystic fibrosis",
+ "A teenager with cystic fibrosis has repeated chest infections and oily stools. Explain how the same change in mucus can contribute to both findings.",
+ [["Thick mucus is harder to clear from the airways.", ["sticky mucus remains in the airways"], ["the lungs are damaged"]],
+  ["Bacteria can remain and multiply in the retained mucus, increasing the risk of chest infection.", ["trapped microbes are less easily cleared, making infections more likely"], ["the mucus itself causes infection"]],
+  ["Thick mucus may block pancreatic ducts, so less lipase reaches the small intestine.", ["fewer pancreatic digestive enzymes reach the gut"], ["the pancreas stops making enzymes"]],
+  ["Less fat is digested, so more fat passes out in the stools.", ["less fat is broken down for absorption and more is lost in faeces"], ["digestion changes"]]],
+ "Credit linked explanations for the airway and digestive findings. Naming a symptom alone does not explain it.",
+ "Thick mucus is difficult to clear from the airways. Bacteria can remain there and multiply, increasing the risk of infection. In the pancreas, thick mucus can obstruct ducts. Less lipase reaches the small intestine, so more fat remains undigested and passes out in the stools.",
+ "In the airways, mucus clearance helps remove microbes. In the digestive system, the duct carries enzymes to the food.",
+ "A blocked pancreatic duct can prevent enzymes reaching the gut even when the pancreas makes them.", "For each finding, think about what would normally be carried away or delivered.");
 written("terms", "1.1", "core", 2, "outline", "Two medical terms", "State what is meant by a medical sign and by a medical syndrome.",
  [["Sign: something about a disease that another person can see or measure.", ["a finding from an examination or a test, such as a rash or a high temperature"], ["something that the patient feels"]],
   ["Syndrome: a group of signs and symptoms that occur together.", ["a set of signs and symptoms"], ["a disease", "several diseases"]]],

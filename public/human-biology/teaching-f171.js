@@ -604,7 +604,7 @@
     "Damaged glomerular barriers can let protein enter urine. Enlarging cysts can damage working kidney tissue, reducing its capacity to remove waste. These results describe different aspects of kidney function.");
   comparison("oxygen", "Cystic fibrosis, sickle cell anaemia and iron-deficiency anaemia",
     "Oxygen must reach the alveoli, bind to haemoglobin in red cells and be carried through vessels to tissues.",
-    ["Inherited CFTR variants in cystic fibrosis can produce thick secretions. Mucus can obstruct airways and impair clearance, contributing to cough and recurrent chest infections. Blocked pancreatic ducts may reduce delivery of digestive enzymes.",
+    ["Inherited CFTR variants in cystic fibrosis can produce thick secretions. Mucus can obstruct airways and impair clearance, contributing to cough and recurrent chest infections. Pancreatic ducts normally carry digestive enzymes to the small intestine. Thick mucus can block these ducts. Less fat is then digested, so more fat can pass out in the stools.",
      "In sickle cell disease an inherited haemoglobin variant can make red cells rigid and sickle-shaped. Cells may break down early, causing anaemia, and can obstruct small vessels, causing painful episodes.",
      "In iron-deficiency anaemia too little available iron limits haemoglobin production. Blood then carries less oxygen per unit volume; fatigue, breathlessness and pallor may occur."],
     "Fatigue may restrict exercise. Repeated respiratory treatment or unpredictable pain may disrupt education, employment and family plans, with differing needs for healthcare.",

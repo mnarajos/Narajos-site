@@ -311,6 +311,7 @@ window.KeystoneHumanScaffolds={
  "lp-f170-plane-scan-choice":{"frame": ["A vertical section cuts …, so it shows …", "A transverse section shows only …"], "hints": ["How are the three parts arranged?", "How many levels does each section show?"]},
  "lp-f170-later-balanced":{"frame": ["An advantage for Priya is …, because …", "A disadvantage is …, because …"], "hints": ["Use her job or her sister.", "What happens to the follicles with age?"]},
  "lp-f170-sensor-check":{"frame": ["The sensor measures …", "When glucose falls quickly, …", "So her blood glucose …"], "hints": ["Which fluid does the sensor measure?", "Does this fluid change at the same time as the blood?"]},
+ "sa-f171-cf-two-findings":{"frame":["In the airways, …","This makes infection more likely because …","In the pancreatic ducts, …","The stools contain more fat because …"],"hints":["Trace one route at a time. Where does each route lead?"]},
  "lp-f171-cf-daily":{"frame": ["Leah often has …, so …", "Her exercises …, so …"], "hints": ["What does she miss when she is ill?", "What could she do with this hour?"]},
  "lp-f171-office-measures":{"frame": ["The infected person breathes out …", "Opening the windows …", "So the others …"], "hints": ["How does the virus leave the infected person?", "What does fresh air do to the particles?"]},
  "lp-f171-mask-farm":{"frame": ["Bird droppings can contain …", "Cleaning …", "A mask …"], "hints": ["Which fungus lives in bird droppings?", "How does it enter the lungs?"]},
