@@ -155,7 +155,7 @@ export const gcseLearnTextB1 = {
    ["Getting ready to divide", "Before a cell can divide, it needs to grow. It makes more sub-cellular structures, such as ribosomes and mitochondria, so that each new cell has enough of them. The DNA replicates. This makes two copies of each chromosome."],
    ["Mitosis", "In mitosis, one set of chromosomes is pulled to each end of the cell. Then the nucleus divides. The photo below shows three human cells during mitosis and the start of the next stage. The chromosomes are blue."],
    ["Two identical cells", "In the last stage, the cytoplasm and the cell membrane divide. This makes two cells. Each cell has a full set of chromosomes, with the same genes as the original cell. So the two cells are genetically identical."],
-   ["Why mitosis is important", "Mitosis makes new cells, so multicellular organisms can grow and develop. It also replaces cells that are damaged or worn out, so tissues are repaired. Some organisms use mitosis for asexual reproduction."]
+   ["Why mitosis is important", "Mitosis makes new cells, so multicellular organisms can grow and develop. It also replaces cells that are damaged or worn out, so tissues are repaired. Some organisms use mitosis for asexual reproduction. The photo below shows garlic cloves set up to grow roots."]
   ],
   watch: "The DNA is copied before mitosis starts, not during mitosis. When you describe the new cells, write that they are ‘genetically identical’.",
   take: [

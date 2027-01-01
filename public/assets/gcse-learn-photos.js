@@ -603,15 +603,24 @@ export const gcseLearnPhotos = {
   "p6-emprops": [
     {after: 1, animation: "own-spoon-in-glass-filling-with-water"},
     {after: 1, id: "spoon-empty-and-full-glass", title: "Air in the glass, then water",
-    note: "The dashed line carries on along the handle. Left: with air in the glass, light passes through the thin glass wall and the handle hardly seems to move. Right: with water in the glass, light goes from water, through glass, into air. It changes direction, mostly where it leaves the glass for the air, so the handle below the water seems to be somewhere else."}
+    note: "The yellow lines follow one edge of the handle. Left: with air in the glass, there is only a very small step where light passes through the glass. Right: with water in the glass, light goes from water, through glass, into air. It changes direction, mostly where it leaves the glass for the air, so the handle below the water seems to be somewhere else."}
+  ],
+  "p6-lenses": [
+    {after: 0, id: "straw-wider-under-water", title: "Water in a beaker acting as a lens",
+    note: "Seen from the front, the straw looks wider below the water. The beaker is round, so the water in it is thicker in the middle than at the sides. It acts like a convex lens and makes the straw look wider."},
+    ...[].concat(gcseLearnFigures["p6-lenses"])
   ],
   "b6-geneng": [
     {after: 1, build: insulinGeneTransfer},
     {after: 2, id: "human-insulin-vial", title: "Human insulin made by bacteria",
     note: "A bottle of human insulin for injection. The human insulin gene was put into bacteria, and the bacteria make the insulin. The label is in Czech."}
   ],
-  "b7-chains2": {after: 0, id: "quadrat-counting-on-grass", title: "Counting in a quadrat",
+  "b7-chains2": [
+    {after: 0, id: "quadrat-counting-on-grass", title: "Counting in a quadrat",
     note: "The frame is a quadrat. You count the chosen organism inside it, then repeat this in other places. The small squares help you to keep track of what you have counted."},
+    {after: 2, id: "light-and-temperature-meter", title: "Measuring the conditions",
+    note: "This meter measures light intensity and temperature. Along a transect, you can take a reading at each quadrat and compare it with the organisms that you find there."}
+  ],
   "c9-greenhouse": {after: 1, id: "rice-terraces-in-valley", title: "Rice fields",
     note: "Rice is often grown in flooded fields. Microorganisms in the wet soil make methane, which is a greenhouse gas."},
   "c10-resources": {after: 1, id: "ewes-with-and-without-fleece", title: "Wool is a renewable resource",
@@ -641,7 +650,9 @@ export const gcseLearnPhotos = {
   "b1-mitosis": [
     {after: 0, build: cellCycleThree},
     {after: 2, id: "mitosis-three-stages", title: "Three human cells",
-      note: "The chromosomes are blue. In the first cell, mitosis has begun. In the second cell, one set of chromosomes is being pulled to each end. The third cell has two separate sets, and the cell is starting to divide."}
+      note: "The chromosomes are blue. In the first cell, mitosis has begun. In the second cell, one set of chromosomes is being pulled to each end. The third cell has two separate sets, and the cell is starting to divide."},
+    {after: 4, id: "garlic-cloves-on-water-tubes", title: "Growing roots from garlic",
+      note: "Each clove rests on a test tube of water. Roots can grow from the base of a clove. New cells for the roots are made by mitosis."}
   ],
   "b4-photo": [
     {after: 1, id: "oxalis-leaves-spread-out", title: "Leaves that absorb light",
@@ -699,8 +710,12 @@ export const gcseLearnPhotos = {
     {after: 4, id: "lorry-in-wind-tunnel", title: "Testing the shape of a lorry",
     note: "Air is blown towards the lorry, and the white smoke shows how the air moves. It flows smoothly over the curved roof, so there is less air resistance. The engine wastes less energy, so the lorry uses less fuel."}
   ],
-  "p2-power": {after: 0, id: "toaster-elements-glowing", title: "Inside a toaster",
+  "p2-power": [
+    {after: 0, id: "toaster-elements-glowing", title: "Inside a toaster",
     note: "A current heats the metal strips until they glow. Energy is transferred from the mains to the thermal store of the strips, and then to the bread."},
+    {after: 1, id: "microscope-power-label", title: "A label on a microscope",
+    note: "The label reads DC 7.5 V and 1000 mA. Change 1000 mA into 1.0 A, then use these values to work out the power."}
+  ],
   "p3-density": [
     {after: 3, build: statesDensity},
     {after: 4, id: "density-equipment-and-objects", title: "Equipment for measuring density",
