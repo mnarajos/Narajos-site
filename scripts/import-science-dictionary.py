@@ -27,6 +27,7 @@ aliases.update({'SCI-1607': ['lymphocytes'], 'SCI-1646': ['womb'], 'SCI-1639': [
 aliases.update({'SCI-1666': ['nanometres', 'nanometer', 'nanometers', 'nm'], 'SCI-1667': ['maximum theoretical yield'], 'SCI-1774': ['cross-link', 'cross-links', 'crosslink'], 'SCI-1665': ['coarse particles', 'PM10'], 'SCI-0569': ['nanoparticles'], 'SCI-1689': ['iodide'], 'SCI-1675': ['hydrogen fuel cell'], 'SCI-1692': ['flame spectroscopy'], 'SCI-1669': ['gas molar volume'], 'SCI-1668': ['concentration in mol/dm³'], 'SCI-1687': ['chloride'], 'SCI-1688': ['bromide'], 'SCI-1672': ['pipette'], 'SCI-1673': ['end point', 'endpoint'], 'SCI-1690': ['sulfate'], 'SCI-1664': ['fine particles', 'PM2.5'], 'SCI-0985': ['actual yield'], 'SCI-1769': ['concordant', 'concordant titres'], 'SCI-1691': ['carbonate']})
 aliases.update({'SCI-1717': ['fulcrum'], 'SCI-1724': ['ultrasonic waves'], 'SCI-1727': ['S wave', 'secondary wave'], 'SCI-1722': ['air pressure'], 'SCI-1726': ['P wave', 'primary wave'], 'SCI-1737': ['perfect black body'], 'SCI-1716': ['moment', 'turning moment']})
 aliases.update({'SCI-0680': ['platelets'], 'SCI-1259': ['stem cells'], 'SCI-1757': ['heart valves'], 'SCI-1334': ['lysosomes'], 'SCI-1756': ['cilia'], 'SCI-1766': ['Geiger-Muller tube', 'Geiger Muller tube'], 'SCI-1767': ['microwaves'], 'SCI-0983': ['X-rays']})
+aliases.update({'SCI-1529': ['Saprophytic', 'saprophytic nutrition']})
 links = {'SCI-0253':[{'label':'Learn about diffusion', 'href':'/gcse/#lesson-b1-diffusion', 'course':'gcse'}],
          'SCI-1177':[{'label':'Learn about osmosis', 'href':'/science-catch-up/lesson/?topic=osmosis', 'course':'gcse'}],
          'SCI-0323':[{'label':'Learn about enzymes', 'href':'/science-catch-up/lesson/?topic=enzymes', 'course':'gcse'}]}
@@ -35,6 +36,13 @@ expected = ['Word', 'Sense / context', 'Student-friendly definition', 'Disciplin
 if list(rows[0]) != expected: sys.exit('Unexpected workbook columns; review before importing.')
 approved = json.loads(approvals.read_text())
 if not isinstance(approved, dict): sys.exit('Approvals must map IDs to reviewed row hashes.')
+ocr_tags = json.loads((root / 'data/science-dictionary/ocr-biology-a.json').read_text())
+if not isinstance(ocr_tags, dict) or ocr_tags.get('course') != 'ocr-biology-a-h420' or not isinstance(ocr_tags.get('entries'), list):
+    sys.exit('Invalid OCR Biology A course tags.')
+ocr_ids = ocr_tags['entries']
+if any(not isinstance(ident, str) for ident in ocr_ids) or len(set(ocr_ids)) != len(ocr_ids):
+    sys.exit('OCR Biology A course tags must be unique entry IDs.')
+if set(ocr_ids) - set(approved): sys.exit('OCR Biology A course tags must refer to approved entries.')
 seen = set(); entries = []; issues = []
 for row in rows[1:]:
     term, sense, definition, subject, *rest = row
@@ -46,6 +54,7 @@ for row in rows[1:]:
     if ident in approved and approved[ident] != digest: sys.exit(f'Approval hash does not match source row: {ident}')
     if any(flag not in (None, '', '✓', 'Y9') for flag in flags): sys.exit(f'Invalid course flag: {ident}')
     courses = [course for course, flag in zip(columns, flags) if flag in ('✓', 'Y9')]
+    if ident in ocr_ids: courses.append(ocr_tags['course'])
     if not courses: issues.append(f'{ident}: no course')
     if ident in approved:
         if not courses: sys.exit(f'Approved entry has no course: {ident}')

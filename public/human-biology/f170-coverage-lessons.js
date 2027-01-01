@@ -56,8 +56,8 @@
           "Blood is a tissue: red cells, white cells and platelets carried in plasma."],
       s: [
         ["i", "connective", "Bone and cartilage: special connective tissues", [
-          "Connective tissue holds the body together. All connective tissue has cells, and the cells sit in a material called the matrix. The matrix contains fibres, such as collagen and elastin.",
-          "Bone and cartilage have these same three parts, so they are connective tissues. They are special types because each has its own cells and its own kind of matrix. The table compares them.",
+          "The material around the cells in connective tissue is called the matrix. In bone and cartilage, the matrix contains fibres such as collagen.",
+          "Both tissues have cells in a matrix. Their cells and the properties of their matrices differ.",
           "In an exam, name the cells, the matrix or the fibres. A function, such as ‘bone is strong’, does not say why the tissue is special."],
           null, { caption: "Bone and cartilage compared", head: ["Feature", "Bone", "Cartilage"], rows: [
             ["Cells", "Osteocytes", "Chondrocytes"],
@@ -65,9 +65,9 @@
             ["Fibres", "Collagen", "Collagen, and elastin in some types"]] }],
         ["c", "bone-special", "Which statement explains why bone is a type of connective tissue?", "It has cells in a matrix that contains fibres.",
           [["It is strong and it supports the body.", "These are functions. The question is about what the tissue is made of."], ["It contracts to pull on tendons.", "Muscle contracts. Bone does not."], ["It has a sheet of cells on a basement membrane.", "This describes epithelial tissue."]],
-          "All connective tissue has cells, a matrix and fibres. Bone has osteocytes in a matrix with collagen fibres, hardened by calcium.", "Look for the three parts that every connective tissue has."],
+          "Bone contains osteocytes in a matrix. Collagen fibres give the matrix tensile strength and calcium salts make it hard.", "What surrounds the osteocytes?"],
         ["i", "nervous", "Nervous tissue", [
-          "A cell is the smallest unit that can carry out the processes of life. A tissue is a group of similar cells that work together. Nervous tissue is made of neurones (nerve cells), which carry electrical impulses, and supporting cells that protect and insulate them.",
+          "A cell is the smallest unit that can carry out the processes of life. A tissue contains cells that work together to carry out a function. Nervous tissue is made of neurones (nerve cells), which carry electrical impulses, and supporting cells that protect and insulate them.",
           "A sensory neurone carries impulses from a receptor towards the central nervous system (the brain and spinal cord). A relay neurone lies inside the central nervous system and links neurones together. A motor neurone carries impulses from the central nervous system to an effector, which is a muscle or a gland."],
           [F(hb + "reflex-pathway.svg", 300, 330, "A withdrawal reflex arc. A flame is the stimulus below a fingertip, where a receptor sits at the end of a sensory neurone. The sensory neurone runs to the spinal cord, where it meets a relay neurone at a synapse. The relay neurone meets a motor neurone at a second synapse, and the motor neurone runs out to a muscle, the effector. Each neurone and its name share a colour.", "Sensory, relay and motor neurones in a withdrawal reflex.")]],
         ["c", "motor", "Which neurone carries impulses from the spinal cord to a muscle?", "A motor neurone.",
@@ -84,7 +84,7 @@
           [["It has many short dendrites.", "Dendrites receive impulses from other neurones. They are short."], ["It has a receptor at one end.", "Receptors pass impulses to sensory neurones."], ["Its whole length is in the CNS.", "That describes a relay neurone."]],
           "The axon of a motor neurone is long, so it can reach a muscle that is far from the spinal cord.", "How far is it from the spinal cord to the foot?"],
         ["i", "blood", "Blood as a tissue", [
-          "Blood is a special form of tissue. In most tissues the cells stay in place. In blood they are carried in a watery liquid, the plasma. Red blood cells carry oxygen. White blood cells defend the body against infection. Platelets help blood to clot.",
+          "Blood is a connective tissue with a liquid matrix called plasma. Red blood cells carry most of the oxygen. White blood cells defend against infection. Platelets are cell fragments that help blood clot.",
           "Plasma is mostly water. It carries dissolved molecules and ions, such as glucose, amino acids, urea, hormones, antibodies and mineral ions."]],
         ["c", "plasma", "Which part of blood carries dissolved glucose, hormones and ions?", "The plasma.",
           [["The platelets.", "Platelets help blood to clot."], ["The red blood cells.", "Red blood cells carry oxygen."], ["The white blood cells.", "White blood cells defend against infection."]],

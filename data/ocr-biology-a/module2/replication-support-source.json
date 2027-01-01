@@ -1,0 +1,34 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "files": {
+    "public/alevel/replication-evidence/learning.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/replication-support/alevel/replication-evidence/learning.js",
+      "sha256": "32f88571fecfc9ba95c8c1c8a3ece77a993c1d02392164f54b554221747d3a47"
+    },
+    "public/alevel/independent-practice/replication-evidence/index.html": {
+      "copy": "data/ocr-biology-a/module2/source-code/replication-support/alevel/independent-practice/replication-evidence/index.html",
+      "sha256": "20d969ec20bc5a1a52b2f68948e0566a73a7bf2d0b60e461f74b690ca44e3c4b"
+    },
+    "public/alevel/independent-practice/replication-evidence/marking.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/replication-support/alevel/independent-practice/replication-evidence/marking.js",
+      "sha256": "6f36f827532cccd5aa19134b36b85524d2cdd3657d4303555b7f8856518421ec"
+    },
+    "public/assets/independent-practice.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/replication-support/assets/independent-practice.js",
+      "sha256": "b5461b100a01741e00d2a44337db08d2982c1cb317e6c18855b0a4d31c6f9d6a"
+    },
+    "public/assets/independent-practice.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/replication-support/assets/independent-practice.css",
+      "sha256": "207e8ea5f6ed8215e607fd9f7ea0194ba07088b4effe6f055be0bdaf051e59a9"
+    },
+    "public/assets/learning-feedback.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/replication-support/assets/learning-feedback.js",
+      "sha256": "fb65644fb4cb92701ca77f8fc552ba3217ecbe6452de25e53e21f33ccda610a7"
+    },
+    "public/assets/learning-feedback.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/replication-support/assets/learning-feedback.css",
+      "sha256": "5a6030e7ae52256376ed91020859f4a39780c1bc123b08b60cd31e8c2d6d8013"
+    }
+  }
+}

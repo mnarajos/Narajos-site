@@ -1,0 +1,440 @@
+// Checks the shared Independent Practice component and the pages that use it.
+//  1. Data: every problem set gives sensible numbers, the antimicrobial
+//     answers are recalculated here from the plate values, and every mark
+//     point is complete, with no unfilled {placeholder}.
+//  2. Browser: start panel, default and chosen problem sets, values in the
+//     tables and figure, questions opening in order, tick-box marking points,
+//     Reject, Accept and Ignore opening their meanings without ticking a point,
+//     model answers, saved progress, next steps, print layout,
+//     accessibility and no overflow at 320 px.
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { readFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+import axe from 'axe-core';
+import { servePublic } from './browser-test-site.mjs';
+
+const PAGES = [{path: '/ocr-biology-a/module2/active/practice/', dir: 'public/ocr-biology-a/module2/active/practice/'}];
+async function loadConfig(page) {
+  const sandbox = { window: {} };
+  vm.runInNewContext(await readFile(page.dir + 'marking.js', 'utf8'), sandbox);
+  return sandbox.window.NARAJOS_IP;
+}
+const fill = (text, values) => String(text).replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
+const plain = html => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+
+// ---------- 1. data ----------
+// Owner rule, 24 December 2026: no graph drawing in Independent Practice, and nothing that needs a printed copy.
+for (const page of PAGES) {
+  const html = await readFile(page.dir + 'index.html', 'utf8'), asked = html.replace(/<details[\s\S]*?<\/details>/g, '').replace(/<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
+  assert.doesNotMatch(await readFile(page.dir + 'marking.js', 'utf8'), /graph paper/i, `${page.path}: no graph paper needed`);
+  assert.doesNotMatch(asked, /\b(plot|draw|sketch)\b[^.]*\b(graph|curves?|axes)\b|\bprint(ed)? (out|copy|sheet)\b/i, `${page.path}: nothing to plot or print`);
+}
+
+for (const page of PAGES) {
+  const cfg = await loadConfig(page);
+  const html = await readFile(page.dir + 'index.html', 'utf8');
+  assert.ok(cfg && cfg.id && cfg.questions.length, `${page.dir}: config`);
+  assert.deepEqual([...cfg.questions].map(q => q.n), [...cfg.questions].map((_, i) => i + 1), 'questions run in order');
+  // The page shows the same parts and marks as the mark scheme.
+  const shown = [...html.matchAll(/<h3>Q(\w+) <span class="ip-marks">\((\d) marks?\)/g)].map(m => `${m[1]}:${m[2]}`);
+  assert.deepEqual(shown, [...cfg.questions].flatMap(q => [...q.parts].map(p => `${p.id}:${p.marks}`)), `${cfg.id}: parts and marks match the page`);
+  for (const set of cfg.problemSets || [null]) {
+    const values = cfg.derive ? cfg.derive(set) : {};
+    for (const [k, v] of Object.entries(values)) {
+      assert.equal(typeof v, 'string', `${cfg.id} ${set} ${k} is text`);
+      assert.ok(!/NaN|Infinity|e[+-]/.test(v), `${cfg.id} ${set} ${k} = ${v}`);
+    }
+    for (const q of cfg.questions) {
+      assert.ok(q.model && q.model.length, `${cfg.id} Q${q.n}: every question has a model answer`);
+      const wording = [...q.model];
+      for (const p of q.parts) {
+        assert.ok(p.points.length >= p.marks, `${cfg.id} Q${p.id}: enough points for the marks`);
+        if (p.points.length > p.marks) assert.ok(p.any, `${cfg.id} Q${p.id}: says how many points count`);
+        for (const raw of p.points) {
+          const pt = typeof raw === 'string' ? { short: raw } : raw;
+          assert.ok(!/\s\/\s/.test(pt.short), `${cfg.id} Q${p.id}: "or", not "/", between alternatives`);
+          assert.ok(pt.short.length <= 130, `${cfg.id} Q${p.id}: a short phrase ("${pt.short}")`);
+          wording.push(pt.short, pt.small || '');
+        }
+        if (p.note) wording.push(p.note);
+        if (p.learn) assert.match(p.learn.href, /^\/ocr-biology-a\//);
+      }
+      for (const line of wording) {
+        const filled = fill(line, values);
+        assert.ok(!/\{\w+\}/.test(filled), `${cfg.id} ${set} Q${q.n}: unfilled value in "${filled}"`);
+      }
+    }
+    if (cfg.id === 'alevel/antimicrobial-evidence') {
+      const n = k => Number(values[k]), sf3 = x => Number(x.toPrecision(3));
+      const pen = [1, 2, 3, 4, 5].map(i => n('P' + i)), str = [1, 2, 3, 4, 5].map(i => n('S' + i));
+      const mean = a => a.reduce((t, v) => t + v, 0) / a.length;
+      const sd = a => Math.sqrt(a.reduce((t, v) => t + (v - mean(a)) ** 2, 0) / (a.length - 1));
+      const area = d => 3.142 * (d / 2) ** 2;
+      assert.ok(n('P') === pen[0] && n('S') === str[0] && n('S') > 6, `${set}: Table 1 is plate 1, and both zones are wider than the disc`);
+      assert.equal(n('areaP'), sf3(area(pen[0]))); assert.equal(n('areaS'), sf3(area(str[0])));
+      assert.equal(n('factor'), sf3(area(pen[0]) / area(str[0])));
+      assert.equal(n('factor'), sf3(n('areaP') / n('areaS')), `${set}: rounded areas give the same factor`);
+      assert.equal(n('meanP'), sf3(mean(pen))); assert.equal(n('meanS'), sf3(mean(str)));
+      assert.equal(values.sdP, sd(pen).toFixed(1)); assert.equal(values.sdS, sd(str).toFixed(1));
+      for (const [lo, hi, m, s] of [['loP', 'hiP', 'meanP', 'sdP'], ['loS', 'hiS', 'meanS', 'sdS']]) {
+        assert.equal(values[lo], (n(m) - 2 * n(s)).toFixed(1)); assert.equal(values[hi], (n(m) + 2 * n(s)).toFixed(1));
+      }
+      assert.ok(n('hiS') > n('loP'), `${set}: the ranges overlap`);
+      const t = (mean(pen) - mean(str)) / Math.sqrt(sd(pen) ** 2 / 5 + sd(str) ** 2 / 5);
+      assert.ok(t < 2.306, `${set}: a t-test agrees that the difference is not significant`);
+      assert.ok(str[1] > pen[1] && pen[3] === str[3] && [0, 2, 4].every(i => pen[i] > str[i]), `${set}: plates 2 and 4 fit the Q6 mark points`);
+      assert.notEqual(values.diamP, values.areaP);
+    }
+    if (set === 'A') {
+      // Without JavaScript the page shows set A and a plain review: keep it in step with marking.js.
+      for (const m of html.matchAll(/data-ip-v="(\w+)">([^<]*)</g)) assert.equal(m[2], values[m[1]], `${cfg.id} page value ${m[1]}`);
+      const review = plain(html);
+      for (const q of cfg.questions) for (const p of q.parts) if (p.ask) assert.ok(review.includes(p.ask), `${cfg.id}: no-JavaScript review explains how to read Q${p.id}`);
+      for (const q of cfg.questions) for (const p of q.parts) for (const pt of p.points) { const short = fill(pt.short || pt, values).replace(/__/g, ''); assert.ok(review.includes(short), `${cfg.id}: no-JavaScript review has "${short}"`); }
+    }
+    if (cfg.id === 'alevel/gene-control') {
+      const n = k => Number(values[k]), close = (a, b) => Math.abs(a - b) < 1e-9;
+      assert.ok(close((n('m1') - n('m0')) / n('m0') * 100, n('inc')), `${set}: a whole-number percentage increase`);
+      assert.ok(close((n('r0') - n('r1')) / n('r0') * 100, n('dec')), `${set}: a whole-number percentage decrease`);
+      assert.ok(n('mT') < n('m1') / 3 && n('mT') > n('m0'), `${set}: drug T blocks most, not all, of the effect of oestrogen`);
+      assert.notEqual(values.wrongInc, values.inc); assert.notEqual(values.wrongDec, values.dec);
+    }
+    if (cfg.id === 'alevel/plant-transport-evidence') {
+      const n = k => Number(values[k]), sf3 = x => Number(x.toPrecision(3));
+      assert.equal(n('vStill'), sf3(3.142 * 0.25 * n('dStill')));
+      assert.equal(n('vFan'), sf3(3.142 * 0.25 * n('dFan')));
+      assert.equal(n('rate'), sf3(3.142 * 0.25 * n('dFan') / 5));
+      // Rounding the volume first must give the same rate, so either route gets the mark.
+      assert.equal(sf3(n('vFan') / 5), n('rate'), `${set}: rate is the same from the rounded volume`);
+      assert.ok(n('dFan') > n('dStill'));
+      // An evaluation needs a point from each side for full marks.
+      const q6 = cfg.questions[5].parts[0];
+      assert.deepEqual(JSON.parse(JSON.stringify(q6.needs.point)), [[0, 1], [2, 3]]);
+    }
+    if (cfg.id === 'alevel/lung-function') {
+      // Recalculated here from the values the page shows.
+      const n = k => Number(values[k]), sf3 = x => Number(x.toPrecision(3));
+      assert.equal(n('pvr'), +(n('tv') * n('br')).toFixed(1));
+      assert.equal(n('tvEx'), +(n('pvrEx') / n('brEx')).toFixed(1));
+      const close = (a, b) => Math.abs(a - b) < 1e-9;
+      assert.ok(close(n('pvrEx') / n('brEx'), n('tvEx')), `${set}: the tidal volume is exact`);
+      assert.ok(close((n('pvrEx') - n('pvr')) / n('pvr') * 100, n('inc')), `${set}: a whole-number percentage increase`);
+      assert.equal(n('dec'), sf3((n('hF') - n('pF')) / n('hF') * 100));
+      assert.equal(n('pP'), sf3(n('pF') / n('pV') * 100)); assert.equal(n('qP'), sf3(n('qF') / n('qV') * 100)); assert.equal(n('hP'), sf3(n('hF') / n('hV') * 100));
+      // The data must support the answer: Q has the low FVC and a near-normal percentage; P has a low percentage.
+      assert.ok(n('qV') < 0.75 * n('hV') && Math.abs(n('qP') - n('hP')) < 3 && n('pP') < 50 && n('pV') > 0.9 * n('hV'), `${set}: P fits asthma and Q fits fibrosis`);
+      assert.notEqual(values.wrongInc, values.inc);
+      assert.notEqual(values.wrongDec, values.dec);
+      // With 3000 adults a test would find a significant difference even where mean ± 2 SD overlaps,
+      // so the page gives no standard deviations for a learner to reach the wrong conclusion from.
+      assert.ok(!/standard deviation/i.test(html + JSON.stringify(cfg.questions)), 'lungs Q5: no standard deviations with so large a sample');
+    }
+    if (cfg.id === 'alevel/haemoglobin-evidence') {
+      const n = k => Number(values[k]), fall = (s, p) => n(s + p) - n(s + '3');
+      assert.equal(n('cVol'), fall('c', 10) * 2); assert.equal(n('dVol'), fall('d', 10) * 2);
+      assert.equal(n('cFallLow'), fall('c', 5)); assert.equal(n('dFallLow'), fall('d', 5));
+      assert.equal(n('perMin'), n('cVol') * 5);
+      assert.equal(n('flow'), Number((n('perMin') / n('dVol')).toPrecision(2)));
+      assert.notEqual(values.flow, values.flow3);
+      // The data must support the answers: D has the higher affinity throughout, but always releases less.
+      assert.ok([10, 5, 3].every(p => n('d' + p) > n('c' + p)) && fall('c', 10) > fall('d', 10) && fall('c', 5) > fall('d', 5), `${set}: D loads more and releases less`);
+      assert.ok([1, 2, 3].every(i => n('w' + i) - n('b' + i) === n('gap')), `${set}: the same gradient at each position`);
+    }
+    if (cfg.id === 'alevel/lipid-evidence') {
+      const n = k => Number(values[k]);
+      assert.ok(Math.abs((n('small') - n('large')) / n('large') * 100 - n('inc')) < 1e-9, `${set}: a whole-number percentage increase`);
+      assert.equal(n('dec'), 100 - n('zOut'));
+      assert.ok(n('zIn') > 100 && n('zOut') < 50, `${set}: with Z, label builds up inside the cells and less is released`);
+      assert.notEqual(values.dec, values.zOut); assert.notEqual(values.inc, values.wrongInc);
+    }
+    if (cfg.id === 'alevel/probe-screening') {
+      const n = k => Number(values[k]), pair = { A: 'T', T: 'A', C: 'G', G: 'C' };
+      assert.equal(values.probe, [...values.target].map(b => pair[b]).join('')); assert.equal(values.probeRev, [...values.probe].reverse().join(''));
+      assert.ok(new Set([values.target, values.probe, values.probeRev]).size === 3, `${set}: the two directions can be told apart`);
+      assert.ok(n('rPos') > 2 && n('rX') > 2 && n('rNeg') < 2 && n('rY') < 2, `${set}: readings fit the 2.0 unit threshold`);
+      assert.equal(n('tp') + n('fn') + n('fp') + n('tn'), n('total'));
+      assert.ok(Math.abs(n('fn') / (n('tp') + n('fn')) * 100 - n('missed')) < 1e-9 && Math.abs(n('tp') / (n('tp') + n('fp')) * 100 - n('right')) < 1e-9, `${set}: whole-number percentages`);
+      assert.equal(n('right') + n('wrongCalls'), 100);
+      assert.notEqual(values.missed, values.wrongMissed); assert.notEqual(values.right, values.wrongRight);
+    }
+    if (cfg.id === 'alevel/stem-cell-evidence') {
+      const n = k => Number(values[k]);
+      assert.equal(n('aPct'), n('aN') * 100 / n('aAll')); assert.equal(n('bPct'), n('bN') * 100 / n('bAll'));
+      assert.ok(n('aPct') > n('bPct') && n('bN') > n('aN') && n('bAll') > n('aAll'), `${set}: B has more cells with N, but A has the higher percentage`);
+      const meaning = { totipotent: /placenta$/, pluripotent: /not the cells of the placenta$/, multipotent: /^Several/, unipotent: /^Heart muscle cells only$/ };
+      const types = ['P', 'Q', 'R', 'S'].map(k => values['type' + k]); assert.equal(new Set(types).size, 4);
+      types.forEach((t, i) => assert.match(values['forms' + 'PQRS'[i]], meaning[t]));
+    }
+    if (cfg.id === 'alevel/fingerprint-evidence') {
+      const list = k => values[k].split(', '), two = k => { const a = list(k); return a.length === 1 ? [a[0], a[0]] : a; };
+      const sizes = (site, locus) => new Set([1, 2, 3].flatMap(i => list(site + i + locus))).size;
+      assert.ok(['p', 'q', 'r'].every(l => sizes('f', l) === 2 && sizes('w', l) === 3), `${set}: Wood has three lengths at each locus and Fen has two`);
+      assert.equal(list('f3p').length, 1);
+      const copies = [1, 2, 3].flatMap(i => two('f' + i + 'p')).filter(x => x === values.ask).length;
+      assert.equal(values.copies, String(copies)); assert.equal(values.freq, (copies / 6).toFixed(2)); assert.notEqual(Number(values.freq), Number(values.wrongFreq));
+      for (const l of ['p', 'q', 'r']) {
+        assert.ok(list('f1' + l).includes(values[l + 'Egg']) && !list('f1' + l).includes(values[l + 'High']), `${set}: only the pollen can supply the high length at ${l}`);
+        assert.ok(list('w1' + l).includes(values[l + 'High']) && list('w2' + l).includes(values[l + 'High']), `${set}: both Wood plants fit at ${l}`);
+      }
+      const lane = [0, 1, 2, 3].map(i => [Number(values['len' + i]), Number(values['dist' + i])]);
+      const between = lane.findIndex(([, d]) => d < Number(values.moved));
+      assert.deepEqual([values.below, values.above], [String(lane[between - 1][0]), String(lane[between][0])]);
+    }
+    if (cfg.id === 'alevel/heart-dissection-evidence') {
+      const n = k => Number(values[k]), mean = s => (n(s + 1) + n(s + 2) + n(s + 3)) / 3;
+      assert.ok(n('at1') > n('ve1') && n('ao1') > n('ve1'), `${set}: filling at time 1`);
+      assert.ok(n('ve2') > n('at2') && n('ao2') > n('ve2'), `${set}: both valves closed at time 2`);
+      assert.ok(n('ve3') > n('ao3') && n('ve3') > n('at3'), `${set}: ejection at time 3`);
+      assert.equal(n('lMean'), mean('l')); assert.equal(n('rMean'), mean('r')); assert.equal(n('ratio'), mean('l') / mean('r'));
+    }
+    if (cfg.id === 'alevel/adh-evidence') {
+      const n = k => Number(values[k].replace('−', '-'));
+      for (const k of ['A', 'B', 'C']) assert.equal(n('gap' + k), -100 - n('out' + k));
+      assert.equal(n('pct'), Math.round((n('rateB') - n('rateC')) / n('rateB') * 100)); assert.equal(n('drop').toFixed(1), (n('rateB') - n('rateC')).toFixed(1));
+      // Rate rises with channel proteins at one gradient, and with the gradient at one number of channel proteins.
+      assert.equal(n('gapA'), n('gapB')); assert.ok(Math.abs(n('rateB') / n('rateA') - n('chB') / n('chA')) < 1e-9, `${set}: A and B`);
+      assert.equal(n('chB'), n('chC')); assert.ok(Math.abs(n('rateB') / n('rateC') - n('gapB') / n('gapC')) < 1e-9, `${set}: B and C`);
+      assert.ok(n('chZ') > n('chA') && n('chZ') < n('chB'), `${set}: Z has a small response`);
+      assert.notEqual(values.pct, values.wrongPct);
+    }
+    if (cfg.id === 'alevel/glucose-evidence') {
+      const n = k => Number(values[k]);
+      for (const g of ['c', 'y']) assert.equal(values[g + 'Pct'], ((n(g + '30') - n(g + '120')) / n(g + '30') * 100).toFixed(1));
+      assert.equal(n('c0'), n('y0')); assert.ok(n('cPct') > n('yPct'), `${set}: glucose falls less in group Y`);
+      assert.ok(n('t2') > 3 * n('t3') && n('t4') > 3 * n('t3') && n('t3') > n('t1'), `${set}: Z acts before cAMP`);
+      const step = n('abs0') - n('abs2');
+      for (const c of [2, 4, 6]) assert.ok(Math.abs(n('abs' + c) - n('abs' + (c + 2)) - step) < 1e-9 && step > 0, `${set}: absorbance falls in a straight line`);
+      assert.equal(n('urine'), n('dilute') * (n('water') + 1)); assert.ok(n('dilute') < 8, `${set}: inside the calibration range`);
+    }
+    if (cfg.id === 'alevel/auxin-evidence') {
+      const n = k => Number(values[k]), all = k => [0, 1, 2, 3, 4].map(i => n(k + i));
+      assert.ok(all('root').every((x, i, a) => !i || x < a[i - 1]), `${set}: IAA inhibits roots`);
+      const sh = all('shoot'); assert.ok(sh[1] > sh[0] && sh[2] > sh[1] && sh[3] < sh[2] && sh[4] < sh[0], `${set}: shoots peak at 0.04`);
+      assert.ok(Math.abs((n('root0') - n('root2')) / n('root0') * 100 - n('pct')) < 1e-9, `${set}: whole-number percentage`);
+      assert.equal(n('pct') + n('wrongPct'), 100); assert.notEqual(values.pct, values.wrongPct);
+    }
+    if (cfg.id === 'alevel/muscle-fibre-evidence') {
+      const n = k => Number(values[k]);
+      for (const f of ['p', 'q']) assert.ok(Math.abs((n(f + '0') - n(f + '60')) / n(f + '0') * 100 - n(f + 'Pct')) < 1e-9, `${set}: a whole-number percentage decrease`);
+      assert.ok(n('pPct') < n('qPct') && n('pMito') > n('qMito') && n('p0') < n('q0'), `${set}: P fits a slow fibre and Q a fast fibre`);
+      assert.equal(n('pcr') + n('pcrDrop'), 100); assert.equal(n('atp') + n('atpDrop'), 100); assert.notEqual(values.pcr, values.pcrDrop);
+      assert.ok(n('atpDrop') < 6 && n('pcrDrop') > 50, `${set}: ATP stays almost constant while phosphocreatine falls`);
+    }
+    if (cfg.id === 'alevel/neural-evidence') {
+      const n = k => Number(values[k].replace('−', '-'));
+      assert.equal(n('one') + 70, n('change')); assert.equal(n('two') + 70, 2 * n('change'));
+      assert.ok(n('two') < -55 && -70 + 3 * n('change') >= -55, `${set}: two stimuli stay below threshold and three reach it`);
+    }
+    if (cfg.id === 'alevel/fractionation-evidence') {
+      const n = k => Number(values[k].replace(/\s/g, ''));
+      assert.ok(n('o2') > 5 * n('o1') && n('o2') > 5 * n('o3'), `${set}: pellet 2 is clearly the mitochondrial one`);
+      assert.equal(n('imageUm'), n('image') * 1000); assert.equal(n('real'), n('imageUm') / n('mag'));
+      assert.equal(n('division'), 100 / n('eye')); assert.equal(n('length'), n('cell') * n('division'));
+    }
+    if (cfg.id === 'alevel/hiv-evidence') {
+      const n = k => Number(values[k]);
+      assert.ok(n('rna') > 90 && n('dna') < 40 && n('virus') < n('dna') && n('virus') > 0, `${set}: entry continues, viral DNA and new viruses fall`);
+    }
+    if (cfg.id === 'alevel/diversity-evidence') {
+      const n = k => Number(values[k]), index = s => { const a = [1, 2, 3, 4, 5].map(i => n(s + i)), t = a.reduce((x, v) => x + v, 0); return { t, a, d: t * (t - 1) / a.reduce((x, v) => x + v * (v - 1), 0) }; };
+      const c = index('c'), d = index('d');
+      assert.equal(n('cTotal'), c.t); assert.equal(n('dTotal'), d.t); assert.equal(values.cIndex, c.d.toFixed(2)); assert.equal(values.dIndex, d.d.toFixed(2));
+      assert.ok(c.a.filter(v => v > 0).length === 5 && d.a.filter(v => v > 0).length === 3 && d.d > c.d, `${set}: more species at C, higher index at D`);
+      assert.equal(n('pct'), (n('v1') - n('v0')) * 100 / n('v0'));
+    }
+    if (cfg.id === 'alevel/gene-expression-evidence') {
+      const n = k => Number(values[k]);
+      assert.equal(values.or, (n('ov') / n('oa')).toFixed(2)); assert.equal(values.mr, (n('mv') / n('ma')).toFixed(2));
+      assert.ok(n('mr') < n('or'), `${set}: the mutant is less active per unit of protein`);
+    }
+    if (cfg.id === 'alevel/nutrient-cycles') {
+      const n = k => Number(values[k]);
+      assert.equal(n('pct'), Math.round((n('na') - n('nw')) / n('na') * 100));
+    }
+    if (cfg.id === 'alevel/productivity-evidence') {
+      const n = k => Number(values[k].replace(/\s/g, ''));
+      assert.equal(n('rp'), n('gpp') - n('npp')); assert.equal(n('fu'), n('i') - n('r') - n('n'));
+      assert.equal(n('pct'), Math.round(n('n') / n('npp') * 100)); assert.equal(n('gain'), Math.round((n('small') - n('big')) / n('big') * 100));
+    }
+    if (cfg.id === 'alevel/enzyme-rate-evidence') {
+      const n = k => Number(values[k]);
+      for (const i of [1, 2, 3]) assert.equal(values['r' + i], (1 / n('t' + i)).toPrecision(3), `${set}: 1 / time to three significant figures`);
+      assert.ok(Math.abs(n('rate') - n('ty') / n('tx')) < 1e-9, `${set}: the gradient of the tangent`);
+    }
+    if (cfg.id === 'alevel/polymer-evidence') {
+      const n = k => Number(values[k]);
+      assert.equal(n('corr'), (100 - n('x15')) - (100 - n('b15')), `${set}: loss due to the enzymes`);
+      assert.equal(n('per'), (100 - n('x5')) / 5);
+      assert.ok(n('x5') > n('x10') && n('x10') > n('x15') && n('x5') - n('x10') < 100 - n('x5'), `${set}: the loss slows`);
+      assert.equal(n('water') + 1, { Four: 4, Ten: 10, Six: 6 }[values.n], `${set}: one fewer water than monomers`);
+    }
+    if (cfg.id === 'alevel/replication-evidence') {
+      const n = k => Number(values[k]), generations = { three: 3, four: 4, five: 5 }[values.gens];
+      assert.equal(n('inter'), 200 / 2 ** generations, `${set}: two molecules keep an original strand`);
+      assert.equal(n('inter') + n('heavy'), 100);
+      assert.equal(n('g'), (100 - 2 * n('a')) / 2, `${set}: base pairing`);
+    }
+    if (cfg.id === 'alevel/immunity-evidence') {
+      const n = k => Number(values[k]);
+      assert.equal(n('times'), n('second') / n('first')); assert.ok(Number.isInteger(n('times')) && n('times') > 1, `${set}: a whole number of times`);
+    }
+    if (cfg.id === 'alevel/receptor-evidence') {
+      const n = k => Number(values[k]);
+      assert.ok(n('genLow') < n('thr') && n('genMed') > n('thr') && n('genHigh') > n('genMed'), `${set}: only low pressure stays below threshold`);
+      assert.ok(n('apLow') === 0 && n('apMed') > 0 && n('apHigh') > n('apMed'), `${set}: higher pressure gives more frequent action potentials`);
+      assert.equal(n('rise'), n('hr1') - n('hr0')); assert.ok(Math.abs(n('rise') / n('hr0') * 100 - n('pct')) < 1e-9, `${set}: a whole-number percentage increase`);
+      assert.notEqual(values.pct, values.wrongPct);
+    }
+    if (cfg.id === 'alevel/population-evidence') {
+      const n = k => Number(values[k].replace('−', '-')), near = (a, b) => Math.abs(a - b) < 1e-9;
+      assert.equal(n('b0') + n('b1') + n('b2'), 50); assert.equal(n('a0') + n('a1') + n('a2'), 50);
+      const freq = g => (2 * n(g + '0') + n(g + '1')) / 100, p = freq('a');
+      assert.ok(near(freq('b'), n('p0')) && near(p, n('p5')) && near(1 - p, n('q5')), `${set}: allele frequencies match the genotypes`);
+      assert.ok(near(2 * p * (1 - p), n('het')) && Math.round(100 * p * (1 - p)) === n('exp'), `${set}: expected heterozygous plants`);
+      assert.ok(n('obs') === n('a1') && n('exp') - n('obs') >= 5, `${set}: observed and expected numbers clearly differ`);
+      assert.ok(near(n('change1'), p - freq('b')) && Math.abs(n('change2')) <= 0.01 && n('change3') <= -0.1 && freq('b') + n('change3') > 0, `${set}: selection, little change, and drift`);
+      assert.notEqual(values.wrongP, values.p0);
+    }
+    if (cfg.id === 'alevel/transect-evidence') {
+      const n = k => Number(values[k].replace(/\s/g, '')), mean = k => [0, 1, 2, 3].reduce((t, i) => t + n(k + i), 0) / 4;
+      for (const i of [1, 2, 3]) assert.ok(n('c' + i) > n('c' + (i - 1)) && n('f' + i) < n('f' + (i - 1)), `${set}: cover rises as the soil becomes less compacted`);
+      assert.ok(Math.abs((n('c2') - n('c0')) / n('c0') * 100 - n('inc')) < 1e-9, `${set}: a whole-number percentage increase`);
+      assert.ok(Math.abs(n('count') / (20 * 0.25) * n('field') - n('total')) < 1e-6 && n('total') === 4 * n('wrongTotal'), `${set}: estimate for the field`);
+      assert.equal(mean('w'), n('meanW')); assert.equal(mean('o'), n('meanO'));
+      const v = k => [0, 1, 2, 3].reduce((t, i) => t + (n(k + i) - mean(k)) ** 2, 0) / 3;
+      assert.ok((mean('w') - mean('o')) / Math.sqrt((v('w') + v('o')) / 4) > 2.447, `${set}: a t-test agrees that the means differ`);
+    }
+    if (cfg.id === 'alevel/recombinant-dna') {
+      const n = k => Number(values[k]), total = n('start') * 2 ** n('cycles');
+      const [mantissa, exponent] = total.toExponential(2).split('e+');
+      const sup = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+      assert.equal(values.total, `${mantissa} × 10${[...exponent].map(d => sup[d]).join('')}`);
+      assert.equal(values.plain.replace(/\u202f/g, ''), String(total)); assert.equal(values.powVal.replace(/\u202f/g, ''), String(2 ** n('cycles')));
+      assert.equal(n('colG') + n('colN'), n('colT')); assert.equal(n('pct'), +(n('colN') / n('colT') * 100).toFixed(1));
+      assert.notEqual(values.wrongPct, values.pct);
+    }
+  }
+  if (cfg.problemSets) assert.equal(new Set([...cfg.problemSets].map(s => JSON.stringify(cfg.derive(s)))).size, cfg.problemSets.length, `${cfg.id}: problem sets differ`);
+}
+
+// ---------- 2. browser ----------
+const { server, base } = await servePublic();
+let browser;
+const quiet = page => page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, r => r.abort());
+const openScheme = q => q.getByRole('button', { name: /^I've written my answers?$/ }).click();
+const pointsOf = p => [...p.points].map(pt => (typeof pt === 'string' ? { short: pt } : pt));
+
+// Opens one question's marking points and ticks all of them (`all`) or none.
+async function markQuestion(page, q, values, all) {
+  const box = page.locator(`#q${q.n}`);
+  await openScheme(box);
+  const labels = box.locator('.model-points-check label');
+  const shown = (await labels.locator(':scope > span').allTextContents()).map(t => t.trim());
+  assert.deepEqual(shown, [...q.parts].flatMap(p => [...pointsOf(p)].map(pt => fill(pt.short, values).replace(/\*\*|__/g, ''))), `Q${q.n}: the points are shown as written`);
+  assert.deepEqual(await box.locator('.model-points-group').allTextContents(), [...q.parts].map(p => `Q${p.id} · ${p.marks} mark${p.marks > 1 ? 's' : ''}${p.any ? ' · ' + p.any : ''}`));
+  // The small lines and notes are shown as written, and every Reject, Accept or Ignore in them opens its meaning.
+  const small = [...q.parts].flatMap(p => [...pointsOf(p).map(pt => pt.small), p.note]).filter(Boolean).map(t => fill(t, values));
+  assert.deepEqual(await box.locator('.ip-small, .ip-part-note').allTextContents(), small, `Q${q.n}: the small lines are shown as written`);
+  const words = small.flatMap(t => t.match(/\b(?:Accept|Reject|Ignore)\b/g) || []), terms = box.locator('.ip-term');
+  assert.deepEqual(await terms.allTextContents(), words, `Q${q.n}: each mark-scheme word can be tapped`);
+  if (words.length) {
+    const word = terms.first(), meaning = page.locator('#' + await word.getAttribute('aria-controls'));
+    const ticked = () => labels.locator('input:checked').count(), before = await ticked();
+    assert.equal(await word.getAttribute('aria-expanded'), 'false'); assert.equal(await meaning.isVisible(), false);
+    await word.click();
+    assert.equal(await word.getAttribute('aria-expanded'), 'true');
+    assert.match(await meaning.innerText(), new RegExp(`^${words[0]}: .+\\.$`));
+    assert.equal(await ticked(), before, `Q${q.n}: opening a meaning does not tick a point`);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, `Q${q.n}: no overflow with a meaning open`);
+    await word.press('Enter');
+    assert.equal(await meaning.isVisible(), false, `Q${q.n}: the keyboard closes the meaning`);
+  }
+  if (all) for (const tick of await labels.locator('input').all()) await tick.check();
+  assert.equal(await box.locator('.ip-summary strong').innerText(), q.parts.map(p => `Q${p.id}: ${all ? p.marks : 0}/${p.marks}`).join(', '));
+  assert.equal(await box.locator('.ip-ask').count(), q.parts.filter(p => p.ask).length, `Q${q.n}: how to read the longer parts`);
+  assert.equal(await box.locator('.model-answer li').count(), q.model.length, `Q${q.n}: model answer follows the points`);
+}
+
+try {
+  browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
+  for (const width of [1280, 320]) for (const def of PAGES) {
+    const cfg = await loadConfig(def), qs = cfg.questions;
+    const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    const page = await context.newPage(), errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await quiet(page);
+    const set = cfg.problemSets ? 'C' : null, values = cfg.derive ? cfg.derive(set) : {};
+    await page.goto(base + def.path + (set ? `?set=${set}` : ''));
+    const startText = await page.locator('.ip-start').innerText();
+    assert.match(startText, /You need:/);
+    assert.match(startText, /Do now: write the title and date/);
+    if (cfg.printExtras !== false) {
+      assert.equal(await page.locator('.ip-title-line').innerText(), `${cfg.title}${set ? ', problem set ' + set : ''}`, 'students write the date themselves');
+    } else {
+      assert.match(await page.locator('.ip-title-line').innerText(), new RegExp(`^${cfg.title}${set ? ', problem set ' + set : ''} · \\d\\d/\\d\\d/\\d\\d$`));
+    }
+    assert.equal(await page.locator('.ip-legacy:visible').count(), 0, 'no-JavaScript instructions hidden');
+    assert.equal(await page.locator('details.answer').count(), 0, 'no-JavaScript reviews replaced');
+    for (const cell of await page.locator('[data-ip-v]').all()) assert.equal(await cell.textContent(), values[await cell.getAttribute('data-ip-v')], 'the page shows the chosen set');
+    if (cfg.id === 'alevel/antimicrobial-evidence') {
+      assert.equal(await page.locator('#plate-p').getAttribute('r'), String(Number(values.P) * 2), 'the figure is redrawn to scale');
+      assert.equal(await page.locator('#plate-s-mm').textContent(), values.S + ' mm');
+    }
+    assert.equal(await page.locator('.ip-q:visible').count(), 1, 'only the first question is open');
+    const stops = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('.practice-card')].filter(c => c.querySelector('.ip-q'));
+      return cards.length - 1 + (cards[0].querySelectorAll('.ip-q').length > 1 ? 1 : 0);
+    });
+    assert.equal(await page.locator('.ip-lock-note').count(), stops, 'each shut section says when it unlocks');
+    for (const note of await page.locator('.ip-lock-note').all()) assert.match(await note.innerText(), /nlocks after you have marked Q\d+\.$/);
+    assert.equal(await page.locator('.ip-lock-note svg.ip-padlock').count(), stops, 'with a padlock');
+
+    const audit = async stage => {
+      if (width !== 320) return;
+      await page.addScriptTag({ content: axe.source });
+      const bad = await page.evaluate(async () => (await window.axe.run(document.querySelector('#main'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })).violations.filter(v => ['critical', 'serious'].includes(v.impact)).map(v => v.id + ': ' + v.nodes[0].html));
+      assert.deepEqual(bad, [], `${def.path} ${stage}`);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, `${def.path} overflow, ${stage}`);
+    };
+    await audit('start');
+
+    // Print shows every question and no controls or marking points.
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('.ip-q:visible').count(), qs.length, 'every question prints');
+    assert.equal(await page.locator('.ip-review:visible, #main button:visible').count(), 0, 'no controls in print');
+    await page.emulateMedia({ media: 'screen' });
+
+    // The marking-colour reminder goes away when tapped, and stays away.
+    const first = page.locator('#q1');
+    await openScheme(first);
+    const pen = first.getByRole('button', { name: 'Switch to a different colour for marking' });
+    await pen.click(); assert.equal(await pen.count(), 0);
+    assert.equal(await first.getByRole('button').filter({ hasText: /^(I got that|I didn't get that|Change)$/ }).count(), 0, 'points are tick boxes');
+    await first.locator('.model-points-check input').first().check();
+    if (await first.locator('.ip-term').count()) await first.locator('.ip-term').first().click();
+    await audit('marking');
+    await page.reload();
+    assert.equal(await first.locator('.model-points-check input').first().isChecked(), true, 'ticks are kept after a reload');
+    assert.equal(await pen.count(), 0);
+    await page.evaluate(() => { localStorage.clear(); }); await page.reload();
+
+    for (const [i, q] of qs.entries()) {
+      await markQuestion(page, q, values, false);
+      await page.locator(`#q${q.n}`).getByRole('button', { name: qs[i + 1] ? `Continue to Q${qs[i + 1].n}` : 'Finish', exact: true }).click();
+      if (qs[i + 1]) assert.equal(await page.locator(`#q${qs[i + 1].n}`).isVisible(), true, 'the next question opens');
+      if (i === 0) { await page.reload(); assert.equal(await page.locator('#q2').isVisible(), true, 'progress kept after a reload'); }
+    }
+    const end = page.locator('#ip-end'), total = qs.reduce((t, q) => t + q.parts.reduce((a, p) => a + p.marks, 0), 0);
+    assert.match(await end.innerText(), new RegExp(`0/${total}[\\s\\S]*Go over these next`));
+    for (const href of await end.locator('.ip-next a').evaluateAll(a => a.map(x => x.getAttribute('href')))) assert.match(href, /^\/ocr-biology-a\//);
+    await audit('end');
+    // A tick after finishing updates the total straight away.
+    await first.locator('.model-points-check input').first().check();
+    assert.match(await end.innerText(), new RegExp(`1/${total}`));
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+
+  console.log('OCR co-transport practice passed all questions and accessibility checks.');
+} finally { await browser?.close(); server.close(); }

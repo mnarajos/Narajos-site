@@ -1,0 +1,980 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.5",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "active",
+    "title": "Active transport and co-transport",
+    "spec": "3.2.3",
+    "needs": [
+      "diffusion"
+    ],
+    "key": [
+      "<b>Active transport</b> moves substances against their concentration gradient, using <b>carrier proteins</b> and energy from the hydrolysis of <b>ATP</b>.",
+      "<b>Co-transport</b>: a carrier protein moves two substances together. The movement of one down its gradient drives the other against its gradient.",
+      "Absorption of glucose in the ileum: the sodium–potassium pump uses ATP directly to move sodium ions out of epithelial cells, keeping their sodium concentration low. Sodium ions move into the cell down their electrochemical gradient through a co-transporter, carrying glucose with them. The co-transporter does not use ATP directly. Glucose then moves into the blood by facilitated diffusion.",
+      "Cells adapted for rapid transport have <b>microvilli</b> (larger surface area), many <b>carrier proteins</b> and many <b>mitochondria</b>."
+    ],
+    "gate": "Co-transport is the standard example of indirect active transport; it reappears in topic 3 (absorption in the ileum).",
+    "st": 2,
+    "qs": []
+  },
+  "teachingFamily": {
+    "id": "a2active",
+    "title": "Active transport and co-transport",
+    "topics": [
+      "a2"
+    ],
+    "papers": [
+      "p1",
+      "p3"
+    ],
+    "principle": "Active transport moves substances against their concentration gradient using carrier proteins and ATP. In co-transport, sodium ions moving down their gradient carry glucose into the cell against its gradient.",
+    "figureFamily": "act",
+    "keyFigure": 2,
+    "stepFigures": [
+      null,
+      0,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "stepHeadings": [
+      "",
+      "Active transport",
+      "How the carrier works",
+      "Co-transport",
+      "Step 1: the sodium pump",
+      "Step 2: the co-transporter",
+      "Step 3: into the blood",
+      "ATP is used indirectly"
+    ],
+    "model": [
+      "",
+      "Active transport moves molecules or ions against their concentration gradient: from low to high concentration. It uses carrier proteins and energy from the hydrolysis of ATP.",
+      "The molecule binds to the carrier protein. ATP is hydrolysed, and the carrier changes shape, releasing the molecule on the other side of the membrane.",
+      "In co-transport, one carrier protein moves two substances together. One moves down its concentration gradient, and this pulls the other against its gradient.",
+      "In the ileum, the sodium–potassium pump on the blood side of the epithelial cell uses ATP to pump Na⁺ out into the blood. This keeps the Na⁺ concentration inside the cell low.",
+      "Na⁺ diffuses from the lumen into the cell through a co-transporter, down its concentration gradient. It brings glucose with it, so glucose builds up in the cell.",
+      "Glucose is now more concentrated in the cell than in the blood. It moves into the blood by facilitated diffusion through a carrier protein.",
+      "The co-transporter does not use ATP. ATP is used by the sodium–potassium pump to make the Na⁺ gradient, so co-transport depends on ATP indirectly."
+    ],
+    "checks": [
+      {
+        "label": "Prior learning check",
+        "kind": "choice",
+        "prompt": "In facilitated diffusion, which way do molecules move?",
+        "options": [
+          [
+            "Down their concentration gradient",
+            ""
+          ],
+          [
+            "Against their concentration gradient",
+            "That needs energy: active transport."
+          ],
+          [
+            "Only through the phospholipid bilayer",
+            "Facilitated diffusion uses channel or carrier proteins."
+          ]
+        ],
+        "answer": 0,
+        "why": "From high to low concentration, through channel or carrier proteins, with no ATP.",
+        "hints": [
+          "Is energy from ATP used?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which is needed for active transport but not for facilitated diffusion?",
+        "options": [
+          [
+            "A carrier protein",
+            "Facilitated diffusion can also use carrier proteins."
+          ],
+          [
+            "ATP",
+            ""
+          ],
+          [
+            "A concentration gradient",
+            "Facilitated diffusion relies on a concentration gradient too."
+          ]
+        ],
+        "answer": 1,
+        "why": "Only active transport uses energy from ATP.",
+        "hints": [
+          "Which process needs an energy input to move particles against their gradient?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "What makes the carrier protein change shape?",
+        "options": [
+          [
+            "Hydrolysis of ATP",
+            ""
+          ],
+          [
+            "Water moving by osmosis",
+            "Osmosis is water movement; it does not drive the carrier."
+          ],
+          [
+            "The molecule diffusing through",
+            "The molecule moves against its gradient, so it cannot diffuse."
+          ],
+          [
+            "A change in the pH of the cytoplasm",
+            "In active transport the carrier protein changes shape when ATP is hydrolysed, not because of pH."
+          ]
+        ],
+        "answer": 0,
+        "why": "Energy from ATP hydrolysis changes the shape of the carrier.",
+        "hints": [
+          "What reaction transfers energy from the cell’s immediate energy source to the carrier?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "In co-transport, what drives glucose against its concentration gradient?",
+        "options": [
+          [
+            "ATP binding to the co-transporter",
+            "The co-transporter does not use ATP directly."
+          ],
+          [
+            "Sodium ions moving down their concentration gradient",
+            ""
+          ],
+          [
+            "Glucose diffusing into the cell",
+            "Glucose is moving against its gradient, so this is not diffusion."
+          ],
+          [
+            "Water moving by osmosis",
+            "Osmosis moves water, not glucose. The sodium ion gradient drives glucose uptake."
+          ]
+        ],
+        "answer": 1,
+        "why": "Sodium ions moving down their gradient carry glucose with them.",
+        "hints": [
+          "Which substance moves down its gradient?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Where is the Na⁺ concentration lowest?",
+        "options": [
+          [
+            "In the lumen of the ileum",
+            "The lumen has a high Na⁺ concentration."
+          ],
+          [
+            "Inside the epithelial cell",
+            ""
+          ],
+          [
+            "In the blood",
+            "The pump moves Na⁺ into the blood."
+          ],
+          [
+            "In the tissue fluid next to the blood",
+            "Tissue fluid has a high Na⁺ concentration. The lowest concentration is inside the epithelial cell."
+          ]
+        ],
+        "answer": 1,
+        "why": "The pump keeps Na⁺ low inside the epithelial cell.",
+        "hints": [
+          "Which way does the pump move Na⁺?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Why does Na⁺ move from the lumen into the cell?",
+        "options": [
+          [
+            "It is pumped in using ATP",
+            "The pump moves Na⁺ out of the cell, not in."
+          ],
+          [
+            "It diffuses down its concentration gradient",
+            ""
+          ],
+          [
+            "It moves by osmosis",
+            "Osmosis is the movement of water."
+          ],
+          [
+            "It crosses the phospholipid bilayer by simple diffusion",
+            "Na⁺ is an ion and cannot cross the phospholipid bilayer. It enters through the co-transporter protein."
+          ]
+        ],
+        "answer": 1,
+        "why": "Na⁺ is high in the lumen and low in the cell, so it diffuses in through the co-transporter.",
+        "hints": [
+          "Compare the Na⁺ concentration in the lumen and in the cell."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "How does glucose leave the epithelial cell into the blood?",
+        "options": [
+          [
+            "Facilitated diffusion",
+            ""
+          ],
+          [
+            "Co-transport with Na⁺",
+            "Co-transport happens on the lumen side."
+          ],
+          [
+            "Active transport using ATP",
+            "Glucose is moving down its gradient here, so no ATP is needed."
+          ]
+        ],
+        "answer": 0,
+        "why": "Glucose moves down its gradient into the blood by facilitated diffusion.",
+        "hints": [
+          "Is glucose moving up or down its gradient here?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "A poison stops the sodium–potassium pump. What happens to glucose absorption?",
+        "options": [
+          [
+            "It falls",
+            ""
+          ],
+          [
+            "It rises",
+            "Without the pump, Na⁺ builds up in the cell and the gradient is lost."
+          ],
+          [
+            "It stays the same",
+            "Co-transport needs the Na⁺ gradient that the pump makes."
+          ]
+        ],
+        "answer": 0,
+        "why": "No pump, no Na⁺ gradient, so the co-transporter stops bringing glucose in.",
+        "hints": [
+          "What happens to the Na⁺ gradient if Na⁺ is no longer moved out of the cell?"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "guided": true,
+        "prompt": "Which process moves an ion from a low to a high concentration?",
+        "options": [
+          "Active transport",
+          "Facilitated diffusion",
+          "Osmosis"
+        ],
+        "answer": 0,
+        "hints": [
+          "Is movement from low to high concentration with or against the gradient, and what does that imply about energy?"
+        ],
+        "why": "Only active transport moves substances against a concentration gradient."
+      },
+      {
+        "kind": "choice",
+        "prompt": "Put the order right. Which happens first in glucose absorption by an ileum cell?",
+        "options": [
+          "Na⁺ is pumped out of the cell into the blood",
+          "Glucose diffuses into the blood",
+          "Na⁺ and glucose enter through the co-transporter"
+        ],
+        "answer": 0,
+        "hints": [
+          "The gradient must exist before anything can move down it."
+        ],
+        "why": "The pump first makes the Na⁺ gradient; then co-transport; then glucose diffuses into the blood."
+      },
+      {
+        "kind": "choice",
+        "prompt": "Ileum epithelial cells have many mitochondria. Why?",
+        "options": [
+          "To release ATP for the sodium–potassium pump",
+          "To make glucose for the blood",
+          "To provide energy for facilitated diffusion"
+        ],
+        "answer": 0,
+        "hints": [
+          "What maintains the sodium gradient needed for absorption, and where does its energy come from?"
+        ],
+        "why": "Respiration in mitochondria makes the ATP used by the sodium–potassium pump."
+      },
+      {
+        "kind": "writing",
+        "prompt": "Explain how glucose is absorbed from the lumen of the ileum into the blood.",
+        "hints": [
+          "Start with the sodium–potassium pump, then the co-transporter, then the blood side."
+        ],
+        "points": [
+          "Na⁺ is actively transported out of the epithelial cell into the blood by the sodium–potassium pump, using ATP.",
+          "This keeps the Na⁺ concentration in the cell lower than in the lumen.",
+          "Na⁺ diffuses into the cell down its gradient through a co-transporter, bringing glucose with it against its gradient.",
+          "Glucose moves from the cell into the blood by facilitated diffusion."
+        ]
+      }
+    ],
+    "catchup": "a2-active",
+    "misconception": "Saying co-transport uses ATP directly, or that glucose is pumped into the blood.",
+    "specification": "3.2.3",
+    "schemaVersion": 1
+  },
+  "stepPhotos": {},
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: compared with diffusion, what extra does active transport need?",
+      "opts": [
+        "Energy from respiration",
+        "A higher temperature",
+        "Light",
+        "A cell wall"
+      ],
+      "a": 0,
+      "why": "Active transport moves substances against a concentration gradient, so it needs energy from respiration.",
+      "hintPrompt": "Compare the direction of net movement with the concentration gradient. Could random particle movement alone sustain that direction?",
+      "nomnem": true
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each statement: active transport, facilitated diffusion, or both?",
+      "cats": [
+        "Active transport only",
+        "Facilitated diffusion only",
+        "Both"
+      ],
+      "items": [
+        [
+          "Uses ATP",
+          0
+        ],
+        [
+          "Moves substances against a concentration gradient",
+          0
+        ],
+        [
+          "Is a passive process",
+          1
+        ],
+        [
+          "Uses carrier proteins",
+          2
+        ],
+        [
+          "Involves specific proteins in the membrane",
+          2
+        ]
+      ],
+      "why": "Both can use specific carrier proteins. Active transport requires an energy input to move substances against a gradient; facilitated diffusion follows a gradient without using ATP directly.",
+      "hintPrompt": "Judge each statement for the two processes separately before choosing “Both”. Protein involvement alone does not establish how the movement is powered.",
+      "nomnem": true
+    },
+    {
+      "t": "order",
+      "tier": "F",
+      "q": "Put these steps in order to describe how glucose is absorbed from the ileum.",
+      "items": [
+        "Sodium ions are actively transported out of the epithelial cell into the blood",
+        "The sodium ion concentration in the epithelial cell becomes lower than in the lumen",
+        "Sodium ions diffuse into the cell through a co-transporter protein",
+        "Glucose is carried into the cell with them, against its concentration gradient",
+        "Glucose moves into the blood by facilitated diffusion"
+      ],
+      "why": "The sodium gradient made by active transport drives glucose uptake. This is co-transport.",
+      "hintPrompt": "Trace which side of the cell sodium is on. Which gradient must exist before it can drive uptake? Distinguish glucose entering the cell from glucose leaving it.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Why do cells that carry out active transport have many mitochondria?",
+      "opts": [
+        "To release energy in respiration, producing ATP for active transport",
+        "To make and insert the carrier proteins that are needed for active transport",
+        "To increase the surface area of the membrane",
+        "To store the substances that are being transported"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Proteins are made by ribosomes.",
+        "Microvilli increase surface area.",
+        "Mitochondria are not storage organelles."
+      ],
+      "why": "Active transport uses ATP. Mitochondria release energy in aerobic respiration to produce ATP.",
+      "hintPrompt": "Link the cell’s transport workload to what mitochondria supply. Why would a greater transport demand change the cell’s requirements?",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Cyanide inhibits aerobic respiration in ileum epithelial cells. As ATP supply falls and the sodium gradient becomes harder to maintain, what happens to glucose absorption by co-transport?",
+      "opts": [
+        "It increases",
+        "It decreases",
+        "It stays the same"
+      ],
+      "a": 1,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Less ATP for the sodium pump, so the sodium gradient progressively weakens",
+        "Glucose then has to move into the cell by simple diffusion instead, which is much slower",
+        "Cyanide denatures the glucose so the glucose cannot bind to the co-transporter",
+        "More ATP is made, so the sodium pump works faster"
+      ],
+      "a2": 0,
+      "why": "Less ATP from aerobic respiration can reduce sodium pumping. The sodium electrochemical gradient then progressively weakens, reducing glucose co-transport; ATP and the gradient do not disappear instantly.",
+      "fixed": true,
+      "hintPrompt": "What maintains the sodium gradient, and how does co-transport depend on that gradient?",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "A question asks: “Explain why the absorption of glucose by co-transport is an example of active transport.” (2 marks) Which answer would score more marks?",
+      "cards": [
+        "Glucose moves against its concentration gradient. This depends on the sodium gradient, which is made by active transport using ATP.",
+        "Glucose is co-transported with sodium ions by a carrier protein that uses ATP directly, so it is active transport."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 0,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "B says the co-transporter uses ATP directly",
+        "B does not mention sodium ions",
+        "A mentions a concentration gradient, which is the only mark",
+        "A is longer, so it has more marks"
+      ],
+      "a2": 0,
+      "why": "ATP is used by the sodium–potassium pump, which creates the sodium gradient. Glucose then moves against its gradient.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about active transport.",
+      "text": "Active transport moves substances {against} a concentration gradient. It uses {carrier} proteins and energy from the {hydrolysis} of ATP. Cells in the ileum have {microvilli}, which increase the surface area.",
+      "extra": [
+        "down",
+        "condensation"
+      ],
+      "why": "Against the gradient, carrier proteins, ATP hydrolysis. Microvilli increase surface area for absorption.",
+      "hintPrompt": "Connect the movement direction, protein action, ATP reaction and cell-surface adaptation. Which term fits each role?",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Which is the odd one out? Think about where the energy for the movement comes from.",
+      "opts": [
+        "Active transport",
+        "Simple diffusion",
+        "Facilitated diffusion",
+        "Osmosis"
+      ],
+      "a": 0,
+      "q2": "Why is it the odd one out?",
+      "opts2": [
+        "It is the only one that uses ATP",
+        "It is the only one that uses carrier proteins",
+        "It is the only one that happens in plant cells",
+        "It is the only one involving a membrane"
+      ],
+      "a2": 0,
+      "why": "Diffusion, facilitated diffusion and osmosis are all passive. Active transport is the only one that needs ATP.",
+      "hintPrompt": "For each process, compare net movement with its gradient. Then consider whether maintaining that movement requires a separate energy source.",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "F",
+      "q": "Explain the role of ATP in active transport.",
+      "marks": [
+        "ATP is hydrolysed to ADP and inorganic phosphate",
+        "ATP hydrolysis releases energy that drives carrier action",
+        "In pumps such as the sodium–potassium pump, phosphate is transferred to the protein during its cycle",
+        "Changes in the carrier’s shape move the bound substance across the membrane",
+        "This allows movement against the substance’s concentration gradient"
+      ],
+      "hintPrompt": "Link what happens to ATP to how a carrier moves its bound substance. Explain why that movement needs an energy source.",
+      "noAnswerHints": true,
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "An AQA question describes the ‘brush border’ of an ileum epithelial cell. What is it?",
+      "opts": [
+        "The microvilli on the cell membrane",
+        "The villi of the ileum wall itself",
+        "The lacteal inside each villus",
+        "The tight junctions between cells"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Villi are folds of the whole wall, made of many cells.",
+        "Lacteals are lymph vessels.",
+        "Tight junctions join cells together."
+      ],
+      "why": "‘Brush border’ is another name for the microvilli. AQA has accepted it in one mark scheme, but write ‘microvilli’ in your answers.",
+      "hintPrompt": "Compare the scale of one cell’s surface with that of the whole ileum wall."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about absorption. Tap the word that is wrong.",
+      "text": "Sodium ions are actively transported out of the epithelial cell into the blood. Glucose then enters the cell by co-transport with sodium ions, moving down its own concentration gradient.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "down"
+        ]
+      ],
+      "why": "Glucose moves against its own concentration gradient. The sodium ions move down theirs, and this drives the co-transport.",
+      "hintPrompt": "Track sodium and glucose separately. Must both substances move in the same direction relative to their own concentration gradients?",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "The drug ouabain stops the sodium–potassium pump working. Why does it reduce the absorption of glucose in the ileum?",
+      "opts": [
+        "The sodium ion gradient into the epithelial cells is not maintained",
+        "ATP is no longer made, so the glucose carrier proteins stop working",
+        "Glucose carrier proteins are denatured when the drug binds to them",
+        "Glucose can then only be absorbed by osmosis, which is slower"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The drug stops a pump that uses ATP; the drug does not stop ATP being made.",
+        "The drug acts on the sodium–potassium pump, not on the co-transport protein.",
+        "Osmosis is the movement of water, not glucose."
+      ],
+      "why": "Co-transport depends on a low sodium ion concentration inside the cell. Without the pump, the sodium gradient progressively weakens, reducing the driving force for glucose uptake.",
+      "hintPrompt": "Trace the pump’s effect on ion concentrations before considering how glucose enters. Which gradient provides the driving force?"
+    },
+    {
+      "t": "sort",
+      "tier": "H",
+      "q": "Sort each type of transport: does it depend on ATP, directly or indirectly?",
+      "cats": [
+        "Needs ATP",
+        "Does not need ATP"
+      ],
+      "items": [
+        [
+          "Active transport",
+          0
+        ],
+        [
+          "Facilitated diffusion",
+          1
+        ],
+        [
+          "Simple diffusion",
+          1
+        ],
+        [
+          "Osmosis",
+          1
+        ],
+        [
+          "Co-transport of glucose in the ileum",
+          0
+        ]
+      ],
+      "why": "Diffusion, facilitated diffusion and osmosis are passive. Co-transport depends on the sodium–potassium pump, which uses ATP.",
+      "hintPrompt": "For each process, consider what drives movement and whether maintaining that movement depends on an ATP-driven pump.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A cell is treated with a poison that stops ATP being made. Which process is most directly affected as the ATP supply falls?",
+      "opts": [
+        "Active transport of ions",
+        "Facilitated diffusion of glucose",
+        "Osmosis"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "It is the only one that uses energy from the hydrolysis of ATP",
+        "It is the only one that uses carrier or channel proteins in the membrane",
+        "It is the only one of these that moves substances into the cell",
+        "It is the only one that needs a concentration gradient"
+      ],
+      "a2": 0,
+      "why": "Facilitated diffusion uses proteins but no ATP. Only active transport needs ATP directly.",
+      "nocue": true,
+      "hintPrompt": "Compare what drives each movement. Could it continue down an existing gradient without a new energy input?",
+      "nomnem": true
+    }
+  ],
+  "photoQuestions": [
+    {
+      "t": "mcq",
+      "tier": "H",
+      "fig": "photo:ileum-villi-and-microvilli",
+      "q": "Picture A shows villi in the ileum. Picture B shows the epithelial cells that cover a villus. Microvilli cover the surface of each cell. In untreated coeliac disease, the villi become much flatter and many microvilli are lost.\nHow does this affect the absorption of glucose?",
+      "opts": [
+        "The smaller surface area has fewer co-transport proteins, so absorption is slower",
+        "The diffusion pathway is shorter, so glucose is absorbed faster by co-transport",
+        "Fewer sodium ions enter the cells, so glucose is absorbed by osmosis instead",
+        "The epithelial cells release less amylase, so no glucose can enter the cells"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Flatter villi do not make each cell thinner. Co-transport depends on the number of co-transport proteins.",
+        "Osmosis is the movement of water. Glucose enters these cells by co-transport with sodium ions.",
+        "Amylase hydrolyses starch. It does not transport glucose into cells."
+      ],
+      "hint": "What do villi and microvilli increase? What is in the membrane of the microvilli?",
+      "why": "Villi and microvilli give a large surface area. With fewer microvilli, there is less membrane and there are fewer co-transport proteins, so glucose is absorbed more slowly."
+    }
+  ],
+  "photos": {
+    "ileum-villi-and-microvilli": {
+      "src": "/assets/micrographs/ileum-villi-and-microvilli.webp",
+      "w": 960,
+      "h": 1544,
+      "alt": "Two electron micrographs. A: many long villi stand close together. B: the tops of three cells side by side. Thin, parallel microvilli cover the top of each cell, and many small, dark mitochondria lie below. Labels mark one cell, the microvilli and a mitochondrion.",
+      "credit": [
+        [
+          "A: Inner surface of ileum",
+          "https://wellcomecollection.org/works/rmkkq4qs"
+        ],
+        [
+          "Giorgio Gabella, Wellcome Collection"
+        ],
+        [
+          "CC BY 4.0",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ],
+        [
+          "B: Gut",
+          "https://wellcomecollection.org/works/khrr6mne"
+        ],
+        [
+          "Kevin Mackenzie, University of Aberdeen, Wellcome Collection"
+        ],
+        [
+          "CC BY 4.0",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ],
+        [
+          "cropped, labels added, converted to WebP"
+        ]
+      ]
+    }
+  },
+  "challenge": {
+    "type": "linked-passage",
+    "concept": {
+      "id": "pass2",
+      "title": "Read the passage: cholera and oral rehydration",
+      "spec": "3.2",
+      "needs": [
+        "osmosis",
+        "active"
+      ],
+      "key": [
+        "<b>Read the whole passage once</b>, then go back to the lines each question names.",
+        "‘<b>Use information from the passage</b>’ means use what the lines say; ‘<b>…and your own knowledge</b>’ means add A-level biology the passage does not give.",
+        "This passage tests osmosis, active transport, and co-transport, in a context you may not have studied."
+      ],
+      "gate": "The passage stays at the top of each question: tap its title to open or close it.",
+      "passage": {
+        "title": "Cholera and oral rehydration",
+        "lines": [
+          "Cholera is caused by a bacterium that releases a toxin in the small intestine.",
+          "The toxin causes the epithelial cells to transport chloride ions into the lumen.",
+          "This makes the water potential of the contents of the lumen more negative,",
+          "so water moves out of the cells into the lumen by osmosis, causing severe diarrhoea.",
+          "A person with cholera can lose several litres of water in a day.",
+          "Oral rehydration solution is a drink of water, glucose, and sodium chloride.",
+          "In the cells lining the ileum, sodium ions are actively transported into the blood,",
+          "keeping the sodium ion concentration inside the cells low.",
+          "Sodium ions and glucose then enter the cells together through a co-transporter protein.",
+          "The water potential inside the cells becomes more negative, so water follows by osmosis.",
+          "The solution must not contain too much glucose: a very concentrated drink can make diarrhoea worse.",
+          "Oral rehydration solution has saved millions of lives. It is cheap and needs no hospital equipment."
+        ]
+      },
+      "st": 5,
+      "qs": []
+    },
+    "questions": [
+      {
+        "t": "mcq",
+        "tier": "F",
+        "warm": true,
+        "prerequisiteOnly": true,
+        "q": "From GCSE: which process moves water across a partially permeable membrane?",
+        "opts": [
+          "Osmosis",
+          "Active transport",
+          "Respiration",
+          "Evaporation"
+        ],
+        "a": 0,
+        "why": "Osmosis is the movement of water across a partially permeable membrane.",
+        "hintPrompt": "Distinguish water crossing a membrane from solutes moving through a transport protein.",
+        "nomnem": true
+      },
+      {
+        "t": "mcq",
+        "tier": "F",
+        "q": "Lines 2–4: in which direction does water move in a person with cholera?",
+        "opts": [
+          "Out of the epithelial cells into the lumen",
+          "From the lumen into the epithelial cells",
+          "From the blood straight into the bacteria",
+          "Out of the lumen into the blood capillaries"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Line 4 says water moves out of the cells into the lumen.",
+          "The bacteria are not mentioned as taking up water.",
+          "That is the normal direction; the toxin reverses it."
+        ],
+        "why": "Chloride ions in the lumen make its water potential more negative, so water moves out of the cells by osmosis.",
+        "hintPrompt": "Use lines 2–4 to identify the compartments on each side of the membrane. Which side gains the dissolved ions?",
+        "nomnem": true
+      },
+      {
+        "t": "mcq",
+        "tier": "F",
+        "q": "Line 7: what does ‘actively transported’ tell you about how sodium ions move into the blood?",
+        "opts": [
+          "They move against a concentration gradient, using ATP",
+          "They move down a concentration gradient, by diffusion",
+          "They move through channel proteins and need no energy",
+          "They move with water, by osmosis, into the capillaries"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Diffusion is passive and goes down the gradient.",
+          "Channel proteins are used in facilitated diffusion, which is passive.",
+          "Osmosis is the movement of water, not ions."
+        ],
+        "why": "Active transport uses ATP and carrier proteins to move substances against a concentration gradient.",
+        "hintPrompt": "Separate the direction of movement relative to a concentration gradient from the protein involved and the source of energy.",
+        "nomnem": true
+      },
+      {
+        "t": "two",
+        "tier": "H",
+        "q": "Lines 7–9: what happens to glucose uptake by the cells if the sodium–potassium pumps stop working?",
+        "opts": [
+          "It decreases",
+          "It increases",
+          "It stays the same"
+        ],
+        "a": 0,
+        "q2": "Which is the best reason?",
+        "opts2": [
+          "The sodium ion gradient is lost, so less co-transport happens",
+          "More sodium ions in the cell push more glucose into it",
+          "Glucose enters by simple diffusion, so it is not affected",
+          "Glucose is pumped directly by the sodium–potassium pump"
+        ],
+        "a2": 0,
+        "why": "Co-transport depends on sodium ions diffusing into the cell down their gradient. The pump keeps that gradient.",
+        "hintPrompt": "Track the sodium gradient before considering glucose. Which later movement depends on that gradient being maintained?",
+        "nomnem": true
+      },
+      {
+        "t": "num",
+        "tier": "F",
+        "q": "One dm³ of a rehydration solution contains 13.5 g of glucose. Calculate the mass of glucose in a 250 cm³ cup. Give your answer to 2 decimal places.",
+        "a": 3.38,
+        "unit": "g",
+        "why": "1 dm³ = 1000 cm³. 13.5 × ⟦250|1000⟧ = 3.375 g = 3.38 g to 2 decimal places.",
+        "tol": 0.006,
+        "alt": "p2mass",
+        "hintPrompt": "Put both volumes in the same unit, then find the cup’s fraction of 1 dm³. Take that fraction of the stated mass and round only at the end.",
+        "nomnem": true
+      },
+      {
+        "t": "num",
+        "tier": "F",
+        "q": "One dm³ of a rehydration solution contains 2.6 g of sodium chloride. Calculate the mass of sodium chloride in a 300 cm³ cup.",
+        "a": 0.78,
+        "unit": "g",
+        "why": "1 dm³ = 1000 cm³. 2.6 × ⟦300|1000⟧ = 0.78 g.",
+        "alt": "p2mass",
+        "hintPrompt": "Put both volumes in the same unit, then find the cup’s fraction of 1 dm³. Take that fraction of the stated mass.",
+        "nomnem": true
+      },
+      {
+        "t": "mcq",
+        "tier": "H",
+        "q": "Line 11: suggest why a very concentrated glucose drink can make diarrhoea worse.",
+        "opts": [
+          "The lumen’s water potential becomes more negative, so more water leaves the cells",
+          "Glucose is toxic to the epithelial cells, so they die and leak water into the gut",
+          "Glucose feeds the cholera bacteria, so they reproduce and release more toxin",
+          "Too much glucose denatures the co-transporter proteins in the cell membranes"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Glucose is not toxic to the cells.",
+          "The passage gives a reason linked to water, not to the bacteria.",
+          "Glucose does not denature proteins."
+        ],
+        "why": "Not all of the glucose can be absorbed. What stays in the lumen makes its water potential more negative, so water moves out of the cells by osmosis.",
+        "hintPrompt": "Compare the water potentials of the drink and the cells. How could extra dissolved glucose change that comparison?",
+        "nomnem": true
+      },
+      {
+        "t": "mcq",
+        "tier": "H",
+        "q": "Lines 6–10: why does drinking water alone rehydrate a person with cholera less well than the solution?",
+        "opts": [
+          "Without glucose and sodium, co-transport cannot make the cells’ water potential more negative",
+          "Water alone cannot pass through the cell-surface membranes of the epithelial cells lining the ileum",
+          "Water alone washes the cholera toxin out of the small intestine more slowly than the solution does",
+          "Water alone has a more negative water potential, so it stays in the lumen"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Water can cross membranes, by osmosis.",
+          "The passage does not say the solution removes the toxin.",
+          "Pure water has the least negative water potential possible: zero."
+        ],
+        "why": "The solution works because co-transported glucose and sodium ions make the water potential inside the cells more negative, so water follows them by osmosis.",
+        "hintPrompt": "Distinguish supplying water from helping its uptake. Which coupled process in lines 7–10 would not get all its inputs from water alone?",
+        "nomnem": true
+      },
+      {
+        "t": "mcq",
+        "tier": "H",
+        "q": "A sports drink contains glucose and sodium, but five times as much glucose as the rehydration solution. A website says it would work just as well for cholera. Which is the best evaluation?",
+        "opts": [
+          "Line 11 suggests it could make diarrhoea worse, as so much glucose is not absorbed",
+          "It contains glucose and sodium, so it must work in exactly the same way as the solution",
+          "More glucose means more co-transport, so more water is absorbed and it would work even better",
+          "No evaluation is possible, because sports drinks have never been tested"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "The amount matters as well as the ingredients (line 11).",
+          "The co-transporters can only absorb so much; the rest stays in the lumen.",
+          "The passage gives evidence that can be used: line 11."
+        ],
+        "why": "Use the passage: too much glucose makes the water potential of the lumen more negative, so more water could be lost.",
+        "hintPrompt": "Identify which difference between the drinks could affect water movement. Is sharing two ingredients enough to establish equal effects?",
+        "nomnem": true
+      },
+      {
+        "t": "short",
+        "tier": "H",
+        "q": "Use information from the passage and your own knowledge to explain how oral rehydration solution helps a person with cholera.",
+        "marks": [
+          "Sodium ions are actively transported out of the epithelial cells into the blood",
+          "Sodium ions and glucose enter the cells together by co-transport",
+          "The water potential inside the cells becomes more negative",
+          "Water is absorbed by osmosis, replacing water lost in diarrhoea"
+        ],
+        "hintPrompt": "Build a chain from sodium transport to glucose entry and water uptake. Which links are given in the passage, and which must you explain?",
+        "nomnem": true,
+        "noAnswerHints": true
+      },
+      {
+        "t": "order",
+        "tier": "F",
+        "q": "Lines 1–4: put these events in order to explain how cholera causes diarrhoea.",
+        "items": [
+          "The bacterium releases a toxin",
+          "Epithelial cells transport chloride ions into the lumen",
+          "The water potential of the lumen contents becomes more negative",
+          "Water moves out of the cells into the lumen by osmosis"
+        ],
+        "why": "The toxin causes ion movement first. The ions change the water potential, and water then follows by osmosis.",
+        "hintPrompt": "Decide which event causes ions to move, and which event happens only because the ions have moved.",
+        "nomnem": true
+      }
+    ],
+    "takeHome": [
+      "Read the whole passage once, then return to the lines each question names.",
+      "'Use information from the passage' means use what the lines say; 'and your own knowledge' means add A-level biology the passage does not give.",
+      "This passage tests osmosis, active transport and co-transport in a context you may not have studied."
+    ]
+  },
+  "examNotes": [
+    [
+      "Facilitated diffusion is passive. The sodium–potassium pump uses ATP directly; sodium–glucose co-transport depends indirectly on ATP through the sodium gradient. Channel proteins and carrier proteins are different.",
+      "Active transport moves"
+    ]
+  ],
+  "examTraps": [
+    {
+      "exam": "Describe how ions are moved across a cell-surface membrane by active transport.",
+      "marks": 2,
+      "pupil": "Ions move from a lower to a higher concentration through channel proteins, using ATP.",
+      "ask": "Which change is needed?",
+      "opts": [
+        "Change ‘ATP’ to ‘kinetic energy’",
+        "Change ‘channel’ to ‘carrier’",
+        "Change ‘lower to a higher’ to ‘higher to a lower’",
+        "Change ‘ions’ to ‘water molecules’"
+      ],
+      "a": 1,
+      "fb": [
+        "Active transport uses energy from the hydrolysis of ATP.",
+        null,
+        "Active transport moves substances against the concentration gradient.",
+        "Water moves by osmosis, not by active transport."
+      ],
+      "hint": "Which type of protein changes shape when ATP is hydrolysed?",
+      "why": "Channel proteins allow only facilitated diffusion. Active transport always needs a carrier protein.",
+      "write": "Ions are moved against the concentration gradient by carrier proteins, using ATP.",
+      "from": "AQA report and mark scheme, June 2024, Paper 1: ‘channel protein’ was rejected for active transport."
+    }
+  ],
+  "takeHome": [
+    "Active transport moves a substance against its concentration gradient using carrier proteins and ATP.",
+    "In co-transport, sodium ions moving down their gradient carry glucose into the cell against its gradient.",
+    "Active transport uses ATP and a carrier protein to move a substance against its concentration gradient."
+  ],
+  "figures": {},
+  "attachments": {
+    "public/alevel/catchup-guided-figures.js": "6341e7631b3a0a3cd567c6bb8c0a48c44da6f8359a11a9a37db0c65a552e3273",
+    "public/assets/micrographs/ileum-villi-and-microvilli.webp": "2560b6cb58277b1f81f86b5a4bb30be24080b58c4439d92c468f6d49461718c7"
+  }
+}

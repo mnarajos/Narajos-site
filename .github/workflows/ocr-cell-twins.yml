@@ -1,0 +1,180 @@
+name: OCR cell twin check
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+permissions:
+  contents: read
+jobs:
+  twins:
+    name: OCR cell twins
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test the twin gate
+        run: node scripts/check-ocr-cell-twins-test.mjs
+      - name: Verify the unreviewed source snapshots
+        run: node scripts/check-ocr-cell-source-snapshots.mjs
+      - name: Verify Module 2 original lesson copies
+        run: node scripts/ocr-module2-source-copy.mjs --verify
+      - name: Verify copied biological-molecule source
+        run: |
+          node scripts/ocr-molecules-source-copy.mjs --verify
+          node scripts/ocr-molecules-expansion-copy.mjs --verify
+          node scripts/ocr-module4-phagocytosis-source-copy.mjs --verify
+          node scripts/ocr-module5-6-source-copies.mjs --verify
+          node scripts/check-ocr-module5-6-working-copies.mjs
+          node scripts/build-ocr-module5-6-lessons.mjs --verify
+          node scripts/check-ocr-phagocytosis-working-copy.mjs
+          node scripts/build-ocr-module4-phagocytosis.mjs --verify
+          node scripts/ocr-diversity-support-source-copy.mjs --verify
+          node scripts/ocr-diversity-lessons-source-copy.mjs --verify
+          node scripts/ocr-gene-expression-lessons-source-copy.mjs --verify
+          node scripts/ocr-gene-expression-support-source-copy.mjs --verify
+          node scripts/build-ocr-gene-expression-pilot.mjs --verify
+          node scripts/build-ocr-gene-expression-practice.mjs --verify
+          node scripts/build-ocr-gene-expression-vocabulary.mjs --verify
+          node scripts/check-ocr-gene-expression-working-copy.mjs
+          node scripts/build-ocr-stem-cell-evidence-pilot.mjs --verify
+          node scripts/build-ocr-stem-cell-evidence-practice.mjs --verify
+          node scripts/build-ocr-stem-cells-vocabulary.mjs --verify
+          node scripts/check-ocr-stem-cells-working-copy.mjs
+          node scripts/ocr-specialised-gcse-source-copy.mjs --verify
+          node scripts/ocr-chromatography-lesson-source-copy.mjs --verify
+          node scripts/ocr-chromatography-support-source-copy.mjs --verify
+          node scripts/build-ocr-chromatography-pilot.mjs --verify
+          node scripts/build-ocr-chromatography-practice.mjs --verify
+          node scripts/build-ocr-chromatography-simulation.mjs --verify
+          node scripts/check-ocr-chromatography-model.mjs
+          node scripts/build-ocr-chromatography-vocabulary.mjs --verify
+          node scripts/check-ocr-specialised-working-copy.mjs
+          node scripts/ocr-glucose-calibration-source-copy.mjs --verify
+          node scripts/build-ocr-glucose-calibration.mjs --verify
+          node scripts/ocr-enzyme-support-source-copy.mjs --verify
+          node scripts/build-ocr-enzyme-simulations.mjs --verify
+          node scripts/build-ocr-enzyme-evidence-pilot.mjs --verify
+          node scripts/build-ocr-enzyme-evidence-practice.mjs --verify
+          node scripts/ocr-replication-support-source-copy.mjs --verify
+          node scripts/check-ocr-monomers-working-copy.mjs
+          node scripts/check-ocr-sugars-working-copy.mjs
+          node scripts/check-ocr-polysaccharides-working-copy.mjs
+          node scripts/check-ocr-lipids-working-copy.mjs
+          node scripts/check-ocr-nucleic-working-copy.mjs
+          node scripts/check-ocr-atp-working-copy.mjs
+          node scripts/check-ocr-tests-working-copy.mjs
+          node scripts/check-ocr-mitosis-working-copy.mjs
+          node scripts/check-ocr-mitindex-working-copy.mjs
+          node scripts/check-ocr-meiosis-working-copy.mjs
+          node scripts/check-ocr-meiosis-variation-working-copy.mjs
+          node scripts/check-ocr-proteins-working-copy.mjs
+          node scripts/ocr-protein-figures-source-copy.mjs --verify
+          node scripts/ocr-enzyme-figures-source-copy.mjs --verify
+          node scripts/ocr-enzyme-factors-figures-source-copy.mjs --verify
+          node scripts/ocr-water-lesson-support-source-copy.mjs --verify
+          node scripts/build-ocr-water-thermal-pilot.mjs --verify
+          node scripts/build-ocr-water-vocabulary.mjs --verify
+          node scripts/build-ocr-replication-evidence-pilot.mjs --verify
+          node scripts/build-ocr-replication-evidence-practice.mjs --verify
+          node scripts/build-ocr-replication-vocabulary.mjs --verify
+          node scripts/check-ocr-replication-working-copy.mjs
+          node scripts/check-ocr-source-exam-notes.mjs
+          node scripts/check-ocr-source-exam-traps.mjs
+          node scripts/check-ocr-module2-term-bank.mjs
+          node scripts/check-ocr-flashcard-content.mjs
+          node scripts/check-ocr-ventilation-content.mjs
+          node scripts/check-ocr-dictionary-tags.mjs
+          node scripts/build-ocr-module2-vocabulary-inventory.mjs --verify
+          node scripts/check-ocr-water-lesson-working-copy.mjs
+          node scripts/build-ocr-enzyme-factors-vocabulary.mjs --verify
+          node scripts/check-ocr-enzyme-factors-working-copy.mjs
+          node scripts/check-ocr-enzyme-rate-generator.mjs
+          node scripts/build-ocr-enzymes-vocabulary.mjs --verify
+          node scripts/check-ocr-enzymes-working-copy.mjs
+          node scripts/check-ocr-meiosis-variation-generator.mjs
+          node scripts/check-ocr-mitindex-generator.mjs
+          node scripts/ocr-mitosis-figures-source-copy.mjs --verify
+          node scripts/build-ocr-root-tip-simulation.mjs --verify
+          node scripts/check-ocr-root-tip-model.mjs
+          node scripts/build-ocr-mitosis-practical-pilot.mjs --verify
+          node scripts/check-ocr-tests-generator.mjs
+          node scripts/check-ocr-nucleic-generator.mjs
+          node scripts/build-ocr-monomers-vocabulary.mjs --verify
+          node scripts/build-ocr-sugars-vocabulary.mjs --verify
+          node scripts/build-ocr-polysaccharides-vocabulary.mjs --verify
+          node scripts/build-ocr-lipids-vocabulary.mjs --verify
+          node scripts/build-ocr-nucleic-vocabulary.mjs --verify
+          node scripts/build-ocr-atp-vocabulary.mjs --verify
+          node scripts/build-ocr-tests-vocabulary.mjs --verify
+          node scripts/build-ocr-mitosis-vocabulary.mjs --verify
+          node scripts/build-ocr-mitindex-vocabulary.mjs --verify
+          node scripts/build-ocr-meiosis-vocabulary.mjs --verify
+          node scripts/build-ocr-meiosis-variation-vocabulary.mjs --verify
+          node scripts/build-ocr-proteins-vocabulary.mjs --verify
+          node scripts/build-ocr-polymer-pilot.mjs --verify
+          node scripts/build-ocr-polymer-practice.mjs --verify
+      - name: Verify copied co-transport independent practice
+        run: |
+          node scripts/ocr-cotransport-source-copy.mjs --verify
+          node scripts/build-ocr-cotransport-practice.mjs --verify
+      - name: Verify copied beetroot practical support
+        run: |
+          node scripts/ocr-beetroot-source-copy.mjs --verify
+          node scripts/build-ocr-beetroot-simulation.mjs --verify
+          node scripts/build-ocr-beetroot-practical-pilot.mjs --verify
+      - name: Verify copied root-tip support
+        run: |
+          node scripts/ocr-root-tip-source-copy.mjs --verify
+          node scripts/ocr-mitosis-support-copy.mjs --verify
+      - name: Verify copied model-cell source lesson
+        run: |
+          node scripts/ocr-model-cell-source-copy.mjs --verify
+          node scripts/build-ocr-model-cell-lesson.mjs --verify
+      - name: Check diffusion working-copy completeness
+        run: node scripts/check-ocr-diffusion-working-copy.mjs
+      - name: Check active transport working-copy completeness
+        run: node scripts/check-ocr-active-working-copy.mjs
+      - name: Check osmosis working-copy completeness
+        run: |
+          node scripts/check-ocr-osmosis-working-copy.mjs
+          node scripts/ocr-osmosis-support-copy.mjs --verify
+          node scripts/ocr-water-practical-source-copy.mjs --verify
+          node scripts/build-ocr-water-simulation.mjs --verify
+          node scripts/build-ocr-water-practical-pilot.mjs --verify
+          node scripts/check-ocr-osmosis-generator.mjs
+          node scripts/build-ocr-osmosis-vocabulary.mjs --verify
+      - name: Verify OCR active transport word help
+        run: node scripts/build-ocr-active-vocabulary.mjs --verify
+      - name: Verify OCR diffusion word help
+        run: node scripts/build-ocr-diffusion-vocabulary.mjs --verify
+      - name: Verify OCR membrane word help
+        run: node scripts/build-ocr-membrane-vocabulary.mjs --verify
+      - name: Check the membrane copy review
+        run: node scripts/check-ocr-membrane-review.mjs
+      - name: Check the OCR microscopy Challenge
+        run: node scripts/check-ocr-microscopy-challenge.mjs
+      - name: Check the OCR cell Challenges
+        run: node scripts/check-ocr-cell-challenges.mjs
+      - name: Check OCR cell exam tips
+        run: node scripts/check-ocr-cell-exam-tips.mjs
+      - name: Check the original magnification generator
+        run: node scripts/check-ocr-magnification-generator.mjs
+      - name: Verify OCR cell word help
+        run: node scripts/build-ocr-cell-vocabulary.mjs --verify
+      - name: Verify generated OCR cells Revise
+        run: node scripts/build-ocr-cells-revise.mjs --verify
+      - name: Check the OCR maths skills page matches the shared practice engine
+        run: node scripts/build-ocr-maths-skills.mjs --verify
+      - name: Check the microscopy Revise review
+        run: node scripts/check-ocr-micro-revise-review.mjs
+      - name: Check the eukaryotic Revise review
+        run: node scripts/check-ocr-euk-revise-review.mjs
+      - name: Check the prokaryotic Revise review
+        run: node scripts/check-ocr-prok-revise-review.mjs
+      - name: Compare both lesson twins with the PR base
+        env:
+          TWIN_BASE: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/check-ocr-cell-twins.mjs

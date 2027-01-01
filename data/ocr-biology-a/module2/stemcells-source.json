@@ -1,0 +1,538 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.6(h–j)",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "stemcells",
+    "learnRoutes": true,
+    "title": "Totipotency and stem cells",
+    "spec": "3.8.2.1",
+    "needs": [],
+    "key": [
+      "<b>Totipotent</b> cells can divide and produce any type of body cell. As cells specialise, they express different sets of genes. DNA is transcribed into RNA and mRNA is translated into polypeptides. The resulting proteins help give specialised cells their structures and functions.",
+      "For example, a developing red blood cell makes haemoglobin as it specialises. Detecting haemoglobin shows that a characteristic protein is present. Evidence that it binds oxygen is a separate check of function.",
+      "Totipotent cells occur only for a limited time in early mammalian embryos.",
+      "<b>Pluripotent</b> cells are found in embryos. <b>Multipotent</b> and <b>unipotent</b> cells are found in mature mammals and can divide to form a limited number of different cell types.",
+      "Unipotent cells in the heart can form cardiomyocytes.",
+      "<b>Induced pluripotent stem cells (iPS cells)</b> can be produced from adult somatic cells using appropriate protein transcription factors.",
+      "Pluripotent stem cells can divide in unlimited numbers and could be used to treat human disorders.",
+      "To <b>evaluate</b> a stem cell treatment, give benefits and risks, then any ethical issue with its reason. Collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells are made from the patient’s own body cells, so no embryo is destroyed and rejection is less likely. Any dividing stem cells could divide uncontrollably and form a tumour."
+    ],
+    "gate": "All the body cells have the same genes. Specialisation depends on which genes are expressed – the rest of this topic explains how.",
+    "st": 1,
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: what is special about a stem cell?",
+      "opts": [
+        "It can differentiate into other types of cell",
+        "It can only produce cells of the same type",
+        "It has a larger nucleus than other cells",
+        "It has a different number of chromosomes from other body cells"
+      ],
+      "a": 0,
+      "why": "Stem cells are undifferentiated: they can divide and differentiate into other cell types."
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each type of stem cell to what it can become.",
+      "pairs": [
+        [
+          "Totipotent",
+          "Any type of cell, including the placenta"
+        ],
+        [
+          "Pluripotent",
+          "Almost any type of cell in the body"
+        ],
+        [
+          "Multipotent",
+          "A limited number of related cell types"
+        ],
+        [
+          "Unipotent",
+          "Only one type of cell"
+        ]
+      ],
+      "why": "Toti- = all; pluri- = many; multi- = several; uni- = one."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Why do specialised cells contain the same genes but have different functions?",
+      "opts": [
+        "Each type of cell expresses only some of its genes",
+        "Each type of cell loses the genes it does not need",
+        "Each type of cell has mutations in different genes",
+        "Each type of cell has a different number of chromosomes"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The genes are still there; they are not expressed.",
+        "Specialisation is not caused by mutation.",
+        "Body cells of one organism have the same chromosome number."
+      ],
+      "why": "During development, cells translate only part of their DNA."
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each source by the type of stem cell it gives.",
+      "cats": [
+        "Totipotent",
+        "Pluripotent",
+        "Multipotent or unipotent"
+      ],
+      "items": [
+        [
+          "A zygote",
+          0
+        ],
+        [
+          "Cells from the inner part of an early embryo",
+          1
+        ],
+        [
+          "Bone marrow in an adult",
+          2
+        ],
+        [
+          "Cells in the heart that form cardiomyocytes",
+          2
+        ],
+        [
+          "The first few cells after a zygote divides",
+          0
+        ]
+      ],
+      "why": "Totipotent cells exist for only a short time in early embryos."
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about iPS cells.",
+      "text": "Induced pluripotent stem cells are made from adult {somatic} cells. Genes are switched on by adding appropriate protein {transcription factors}. The cells can then divide in {unlimited} numbers.",
+      "extra": [
+        "sex",
+        "antibodies",
+        "limited"
+      ],
+      "why": "iPS cells avoid destroying embryos, and cells from the patient are less likely to be rejected."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which cells could be used to treat a patient whose bone marrow makes too few blood cells?",
+      "opts": [
+        "Multipotent stem cells from a donor’s bone marrow",
+        "Unipotent stem cells from the heart",
+        "Specialised red blood cells, which can divide",
+        "Gametes, which can form any cell"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Unipotent heart cells only form cardiomyocytes.",
+        "Red blood cells have no nucleus and cannot divide.",
+        "Gametes are haploid and are not stem cells."
+      ],
+      "why": "Bone marrow transplants use multipotent stem cells that form the different blood cells."
+    },
+    {
+      "t": "sort",
+      "teaching": false,
+      "tier": "H",
+      "q": "Sort each statement about using embryonic stem cells: an argument for, or against?",
+      "cats": [
+        "For",
+        "Against"
+      ],
+      "items": [
+        [
+          "They can divide in unlimited numbers",
+          0
+        ],
+        [
+          "The embryo is destroyed",
+          1
+        ],
+        [
+          "They could replace damaged tissue",
+          0
+        ],
+        [
+          "They may form tumours if their division is not controlled",
+          1
+        ],
+        [
+          "They are pluripotent, so they can form many types of cell",
+          0
+        ]
+      ],
+      "why": "Evaluation questions need both sides. iPS cells avoid the destruction of embryos."
+    },
+    {
+      "t": "mcq",
+      "teaching": false,
+      "tier": "H",
+      "q": "A plant scientist takes a small piece of tissue from a carrot root and grows it into a whole carrot plant. What does this show?",
+      "opts": [
+        "Some cells in mature plants are totipotent",
+        "Carrot root cells have more genes than leaf cells",
+        "Specialised plant cells cannot express new genes",
+        "Carrot cells have been made pluripotent by mutation"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "All the cells have the same genes.",
+        "The cells did express new genes to form leaves and stems.",
+        "No mutation is needed."
+      ],
+      "why": "Many mature plant tissues keep totipotent cells, which is why plants can be grown by tissue culture."
+    },
+    {
+      "t": "tick",
+      "tier": "F",
+      "q": "Tick every type of stem cell that each statement describes.",
+      "cols": [
+        "Totipotent",
+        "Pluripotent",
+        "Unipotent"
+      ],
+      "rows": [
+        [
+          "Found in early mammalian embryos",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Can develop into a whole organism",
+          [
+            0
+          ]
+        ],
+        [
+          "Can divide",
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          "Can form only one type of cell",
+          [
+            2
+          ]
+        ],
+        [
+          "Induced stem cells are this type",
+          [
+            1
+          ]
+        ],
+        [
+          "Example: cardiomyocytes are made from these",
+          [
+            2
+          ]
+        ]
+      ],
+      "why": "Totipotent cells (first few divisions of an embryo) can become any cell; pluripotent cells (embryos, induced stem cells) can become almost any cell; unipotent cells, such as those that form cardiomyocytes, make one type. All stem cells can divide."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Mature heart muscle cells rarely divide. Suggest how stem cells could be used to repair damaged heart tissue, and give one risk of this treatment.",
+      "marks": [
+        "Stem cells are undifferentiated and can divide by mitosis",
+        "They are pluripotent or multipotent, so can become heart muscle cells",
+        "Differentiation happens when specific genes are expressed (switched on)",
+        "The new cells could replace the damaged heart muscle cells",
+        "A risk: donor cells may be rejected by the immune system, or uncontrolled division could form a tumour"
+      ],
+      "why": "Using the patient’s own cells, such as iPS cells, reduces the risk of rejection."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Doctors could treat a patient with embryonic stem cells, or with induced pluripotent stem cells (iPS cells) made from the patient’s own skin cells. Give two advantages of using iPS cells, and one risk that both treatments share.",
+      "marks": [
+        "No embryo is destroyed, so this ethical objection is avoided",
+        "The cells are the patient’s own, so rejection is less likely",
+        "Shared risk: the cells may divide uncontrollably and form a tumour"
+      ],
+      "why": "Give the reason with an ethical point: say what the objection is, not only that there is one."
+    }
+  ],
+  "photoQuestions": [
+    {
+      "t": "mcq",
+      "tier": "H",
+      "fig": "photo:neurons-from-embryonic-stem-cells",
+      "q": "The photograph shows nerve cells, stained green, that were grown from human embryonic stem cells. The nuclei are blue. Scientists hope to use cells like these to replace nerve cells that have died.\nWhich is a risk of this treatment?",
+      "opts": [
+        "Some of the cells may divide uncontrollably and form a tumour",
+        "Some of the cells may turn into gametes and form a new embryo",
+        "The new cells may have no DNA, because they are specialised",
+        "The new cells may be totipotent, so they form only nerve cells"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The cells are placed in body tissue. They do not form gametes or an embryo there.",
+        "Specialised cells still have all of their DNA. Only some of the genes are expressed.",
+        "Totipotent cells can form any type of cell. These cells have specialised as nerve cells."
+      ],
+      "hint": "What can stem cells do many times? What happens if this is not controlled?",
+      "why": "Embryonic stem cells divide many times. If some unspecialised cells are left in the sample, their division may not be controlled, and a tumour may form. The immune system may also attack the cells."
+    }
+  ],
+  "photos": {
+    "neurons-from-embryonic-stem-cells": {
+      "src": "/assets/catchup-photos/neurons-from-embryonic-stem-cells.webp",
+      "w": 640,
+      "h": 478,
+      "alt": "Fluorescence micrograph on a black background. Many long, thin green threads branch and cross each other. Small round blue dots, the cell nuclei, are scattered between them.",
+      "credit": [
+        [
+          "Wellcome Collection",
+          "https://wellcomecollection.org/works/wzqvaqqu"
+        ],
+        [
+          "Steven Pollard"
+        ],
+        [
+          "CC BY 4.0",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ],
+        [
+          "resized and converted to WebP"
+        ]
+      ]
+    }
+  },
+  "challenge": null,
+  "examNotes": [],
+  "examTraps": [
+    {
+      "exam": "A patient has a disease that causes faulty blood cells. Explain how a transplant of bone marrow stem cells can treat the disease.",
+      "marks": 3,
+      "pupil": "The stem cells differentiate into healthy blood cells, so there are fewer faulty blood cells.",
+      "ask": "Which addition gains the third mark?",
+      "opts": [
+        "The stem cells are totipotent",
+        "The stem cells repair the DNA in the faulty cells",
+        "The stem cells turn faulty cells into healthy cells",
+        "The stem cells divide, so the supply continues"
+      ],
+      "a": 3,
+      "fb": [
+        "Bone marrow stem cells are multipotent, not totipotent.",
+        "Transplanted cells do not repair other cells.",
+        "Stem cells form new blood cells. They do not change the faulty ones.",
+        null
+      ],
+      "hint": "Blood cells do not live for long. How can one transplant keep working?",
+      "why": "Differentiation alone would use up the stem cells. They must also divide.",
+      "write": "The stem cells divide and differentiate into healthy blood cells, so fewer faulty blood cells are produced.",
+      "from": "AQA reports, June 2019 and November 2021, Paper 2: few students said that the stem cells divide."
+    }
+  ],
+  "takeHome": [
+    "Totipotent cells can divide and produce any type of body cell; they occur only for a limited time in early mammalian embryos, and during development cells specialise as different sets of genes are expressed. Ribosomes translate mRNA, not DNA.",
+    "Pluripotent cells are found in embryos; multipotent and unipotent cells are found in mature mammals and form a limited number of cell types (for example unipotent cells in the heart form cardiomyocytes).",
+    "Induced pluripotent stem cells (iPS cells) can be made from adult somatic cells using protein transcription factors, and pluripotent stem cells can divide in unlimited numbers and could be used to treat human disorders.",
+    "An ethical issue needs its reason: collecting embryonic stem cells destroys the embryo, which some people believe is a potential life. iPS cells avoid this."
+  ],
+  "vocabulary": [
+    {
+      "topics": [
+        2,
+        8
+      ],
+      "prerequisites": [
+        "a2-euk"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/8-Control-of-Gene-Expression/Definitions.pdf",
+        "https://www.genome.gov/genetics-glossary",
+        "https://stemcells.nih.gov/info/basics/stc-basics"
+      ],
+      "catchup": "#catchup-a8-stemcells",
+      "id": "stem-cell",
+      "term": "Stem cell",
+      "variants": [
+        "stem cells"
+      ],
+      "meaning": "A cell that can make more cells like itself and produce cells that develop into specialised types."
+    },
+    {
+      "topics": [
+        2,
+        8
+      ],
+      "prerequisites": [
+        "a2-euk"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/8-Control-of-Gene-Expression/Definitions.pdf",
+        "https://www.genome.gov/genetics-glossary",
+        "https://stemcells.nih.gov/info/basics/stc-basics"
+      ],
+      "catchup": "#catchup-a8-stemcells",
+      "id": "differentiation",
+      "term": "Cell differentiation",
+      "variants": [
+        "differentiate",
+        "differentiates",
+        "differentiation",
+        "cell specialisation",
+        "cell specialization"
+      ],
+      "meaning": "The process by which an unspecialised cell develops specialised structures and functions.",
+      "here": "Cells with the same DNA can develop differently because they use different genes.",
+      "match": {
+        "cue": "\\b(?:cells?|stem|develop\\w*|embryos?|tissues?|pluripotent|multipotent|totipotent)\\b"
+      }
+    },
+    {
+      "topics": [
+        8
+      ],
+      "prerequisites": [
+        "a2-euk"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/8-Control-of-Gene-Expression/Definitions.pdf",
+        "https://www.genome.gov/genetics-glossary",
+        "https://stemcells.nih.gov/info/basics/stc-basics"
+      ],
+      "catchup": "#catchup-a8-stemcells",
+      "id": "totipotent",
+      "term": "Totipotent",
+      "variants": [
+        "totipotency"
+      ],
+      "meaning": "Able to give rise to all cell types needed for a whole organism, including supporting tissues such as the placenta in mammals."
+    },
+    {
+      "topics": [
+        8
+      ],
+      "prerequisites": [
+        "a2-euk"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/8-Control-of-Gene-Expression/Definitions.pdf",
+        "https://www.genome.gov/genetics-glossary",
+        "https://stemcells.nih.gov/info/basics/stc-basics"
+      ],
+      "catchup": "#catchup-a8-stemcells",
+      "id": "pluripotent",
+      "term": "Pluripotent",
+      "variants": [
+        "pluripotency"
+      ],
+      "meaning": "Able to give rise to all the main cell types of the body.",
+      "here": "Pluripotent cells cannot by themselves produce all the supporting tissues, such as the placenta."
+    },
+    {
+      "topics": [
+        8
+      ],
+      "prerequisites": [
+        "a2-euk"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/8-Control-of-Gene-Expression/Definitions.pdf",
+        "https://www.genome.gov/genetics-glossary",
+        "https://stemcells.nih.gov/info/basics/stc-basics"
+      ],
+      "catchup": "#catchup-a8-stemcells",
+      "id": "multipotent",
+      "term": "Multipotent",
+      "variants": [
+        "multipotency"
+      ],
+      "meaning": "Able to produce several related types of specialised cell.",
+      "example": "A blood stem cell can make several types of blood cell."
+    },
+    {
+      "topics": [
+        8
+      ],
+      "prerequisites": [
+        "a2-euk"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/8-Control-of-Gene-Expression/Definitions.pdf",
+        "https://www.genome.gov/genetics-glossary",
+        "https://stemcells.nih.gov/info/basics/stc-basics"
+      ],
+      "catchup": "#catchup-a8-stemcells",
+      "id": "unipotent",
+      "term": "Unipotent",
+      "variants": [
+        "unipotency"
+      ],
+      "meaning": "Able to produce one type of specialised cell."
+    },
+    {
+      "topics": [
+        8
+      ],
+      "prerequisites": [
+        "a2-euk"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/8-Control-of-Gene-Expression/Definitions.pdf",
+        "https://www.genome.gov/genetics-glossary",
+        "https://stemcells.nih.gov/info/basics/stc-basics"
+      ],
+      "catchup": "#catchup-a8-stemcells",
+      "id": "ips-cell",
+      "term": "Induced pluripotent stem cell",
+      "variants": [
+        "induced pluripotent stem cells",
+        "iPS cell",
+        "iPS cells",
+        "iPSC",
+        "iPSCs"
+      ],
+      "meaning": "A specialised cell that has been changed so it can again give rise to many types of body cell."
+    }
+  ],
+  "sourceManifest": "data/ocr-biology-a/module2/diversity-support-source.json"
+}
