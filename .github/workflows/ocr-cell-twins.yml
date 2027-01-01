@@ -174,6 +174,39 @@ jobs:
         run: node scripts/check-ocr-euk-revise-review.mjs
       - name: Check the prokaryotic Revise review
         run: node scripts/check-ocr-prok-revise-review.mjs
+      - name: Check Module 3 exchange lesson content
+        run: |
+          node scripts/ocr-module3-exchange-batch-source-copy.mjs --verify
+          node scripts/check-ocr-lungs-content.mjs
+          node scripts/check-ocr-fish-content.mjs
+          node scripts/check-ocr-insects-content.mjs
+          node scripts/check-ocr-dissect-content.mjs
+          node scripts/ocr-module3-animal-source-copy.mjs --verify
+          node scripts/ocr-module3-heartrate-source-copy.mjs --verify
+          node scripts/check-ocr-circulation-content.mjs
+          node scripts/check-ocr-vessels-content.mjs
+          node scripts/check-ocr-heart-content.mjs
+          node scripts/check-ocr-module3-heartrate-review.mjs
+          node scripts/check-ocr-cardiac-coordination-content.mjs
+          node scripts/check-ocr-module3-haemoglobin-review.mjs
+          node scripts/check-ocr-module3-haemoglobin-learn-draft.mjs
+          node scripts/check-ocr-haemo-content.mjs
+          node scripts/check-ocr-bohr-content.mjs
+          node scripts/check-ocr-module3-carbon-dioxide-draft.mjs
+          node scripts/check-ocr-module3-carbon-dioxide-review.mjs
+          node scripts/check-ocr-carbon-dioxide-transport-content.mjs
+          node scripts/ocr-module3-plant-source-copy.mjs --verify
+          node scripts/check-ocr-module3-plant-review.mjs
+          node scripts/check-ocr-module3-root-pathways.mjs
+          node scripts/check-ocr-module3-xylem-learn-draft.mjs
+          node scripts/check-ocr-xylem-content.mjs
+          node scripts/check-ocr-module3-phloem-loading.mjs
+          node scripts/check-ocr-module3-phloem-learn-draft.mjs
+          node scripts/check-ocr-phloem-content.mjs
+          node scripts/check-ocr-module3-named-plants.mjs
+          node scripts/check-ocr-module3-leafgas-learn-draft.mjs
+          node scripts/check-ocr-leafgas-content.mjs
+          node scripts/check-ocr-plant-extra-content.mjs
       - name: Compare both lesson twins with the PR base
         env:
           TWIN_BASE: ${{ github.event.pull_request.base.sha }}
