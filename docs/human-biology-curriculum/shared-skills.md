@@ -289,7 +289,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M3.5-r01 | Find a rate from a graph | Knowledge | — | — | `skills:rate` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| M3.5-r01 | Calculate a rate of change from a linear graph | Calculate/interpret | [F170 diffusion](https://narajos.com/human-biology/#catchup/f170/1.1.4.linegraph); [F171 blood urea](https://narajos.com/human-biology/#catchup/f171/2.2.lines) | Select two points on the diffusion line and divide the change in concentration by elapsed time | `lp-f171-urea-slope` (independent numerical response); `skills:rate` (additional interval practice) | Labelled straight line and equivalent data table in Revise | The F171 lesson question requires reading the line and reporting a rate. The generated antibody-response task uses a straight segment of a graph with a changing gradient. Transfer to each named unit context remains to be reviewed. | Verified | Medium | Review unit contexts |
 
 ## M3.6
 

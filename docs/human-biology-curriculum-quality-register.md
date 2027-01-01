@@ -24,8 +24,8 @@ Priority reflects the examined units first, together with specific high-value tr
 | [F175](human-biology-curriculum/f175.md) | 61 | 8 | 3 | 46 | 0 | 0 | 2 | 0 | 2 |
 | [F176](human-biology-curriculum/f176.md) | 60 | 3 | 2 | 0 | 0 | 0 | 16 | 38 | 1 |
 | [F177](human-biology-curriculum/f177.md) | 46 | 7 | 1 | 2 | 0 | 0 | 3 | 32 | 1 |
-| [Shared skills](human-biology-curriculum/shared-skills.md) | 49 | 3 | 1 | 12 | 1 | 0 | 13 | 19 | 0 |
-| **All rows** | **823** | **130** | **60** | **449** | **9** | **0** | **72** | **89** | **14** |
+| [Shared skills](human-biology-curriculum/shared-skills.md) | 49 | 4 | 1 | 12 | 1 | 0 | 12 | 19 | 0 |
+| **All rows** | **823** | **131** | **60** | **449** | **9** | **0** | **71** | **89** | **14** |
 
 [Batch 23 foundations audit, scientific evidence and outstanding applications](human-biology-curriculum/batch-23.md).
 
