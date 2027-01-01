@@ -122,7 +122,7 @@
       ] },
     { k: "f171/3.2.2.classes", p: false, t: "How do subunit, toxoid and viral vector vaccines work, and why are boosters given?",
       g: "Distinguish the vaccine types, give an advantage and a disadvantage of each, and explain priming, boosting and herd immunity.",
-      h: ["Subunit: chosen antigens only (protein, polysaccharide or conjugate). Toxoid: a toxin made harmless.", "Vaccines that are not live cannot cause the disease. The first dose primes; a booster activates memory cells.", "Herd immunity: when most people are immune, a disease spreads less, so people who are not vaccinated are protected too."],
+      h: ["Subunit: chosen antigens only (protein, polysaccharide or conjugate). Toxoid: a toxin made harmless.", "Vaccines that are not live cannot cause the disease. The first dose primes; a booster activates memory cells.", "When enough people are immune, an infection can spread less easily. This lowers the risk of exposure for people who are not vaccinated (herd immunity)."],
       s: [
         ["i", "types", "Vaccines that contain part of a pathogen", [
           "A subunit vaccine contains chosen antigens, not whole organisms. The subunit may be a protein, a polysaccharide (a sugar chain from the coat of a bacterium) or a conjugate. In a conjugate vaccine, a polysaccharide is joined to a protein, so the immune system responds more strongly, especially in young children.",
@@ -133,7 +133,7 @@
           "A toxoid is a toxin made harmless, so antibodies form against the toxin.", "The name contains the word toxin."],
         ["i", "compare", "Advantages, disadvantages and boosters", [
           "A live attenuated vaccine contains a weakened pathogen that can still multiply a little. The immune system meets all of its antigens, so T cells and B cells both respond strongly, and memory cells form. Immunity is strong and long-lasting, but these vaccines are unsuitable for people with weak immune systems. Inactivated, subunit and toxoid vaccines cannot cause the disease, so they are safer for these people, but the response is weaker and booster doses are needed. mRNA and viral vector vaccines can be designed quickly, though some need very cold storage.",
-          "The first dose primes the immune system: memory cells are made. A booster is a later dose that activates these memory cells, so more antibodies are made, more quickly, and immunity lasts longer."]],
+          "After the first dose, some B cells specific to the antigen become memory cells. A booster exposes them to the antigen again. They can multiply and produce antibody-secreting cells more quickly. Protection can last longer, but its duration varies."]],
         ["c", "weak", "Why is a subunit vaccine suitable for a person with a weak immune system?", "It cannot cause the disease.",
           [["It contains a live pathogen.", "A subunit vaccine has no whole pathogen."], ["It needs no immune response.", "Every vaccine works through an immune response."], ["It never needs a booster.", "Subunit vaccines often need boosters."]],
           "A subunit vaccine contains only chosen antigens, so it cannot cause an infection.", "What is in a subunit vaccine?"],

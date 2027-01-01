@@ -3,6 +3,7 @@
   const evidence = `<p>In this simulated study, the same 60 living cells are tracked as they develop. At the start, none has detectable muscle protein M. Later, 36 contain M and 24 do not. Of the 36 with M, 21 shorten when stimulated. None of the 24 without M shortens.</p>`;
   const tasks = {
     'challenge-expression': {
+      teaching: "<ul><li>Genes contain information used to make polypeptides.</li><li>A DNA sequence and the amount of a protein are different measurements. Ribosomes use mRNA when making a polypeptide.</li></ul>",
       route: 'challenge', title: 'Explain the new protein', kind: 'written', intro: evidence,
       prompt: 'Explain how M can appear in a cell without a change in its DNA base sequence.',
       hints: ['Separate the information in DNA from which genes are used and what ribosomes translate.'],
@@ -11,6 +12,7 @@
       next: 'challenge-function'
     },
     'challenge-function': {
+      teaching: "<ul><li>A percentage compares a count with the relevant group. For example, four out of ten is 40%.</li><li>A marker describes a measurable feature; a functional test measures something a cell does.</li></ul>",
       route: 'challenge', title: 'Use two kinds of evidence', kind: 'written', intro: evidence,
       prompt: 'Calculate the percentage of cells containing M that shortened. Explain why the claim “every cell containing M functions like a muscle cell” is too strong.',
       hints: ['Only cells containing M belong in the denominator. What did the other cells in that group do?'],
@@ -19,6 +21,7 @@
       next: 'challenge-potency'
     },
     'challenge-potency': {
+      teaching: "<ul><li>Potency describes the range of cell types a cell can give rise to.</li><li>Distinguish an observed outcome from a broader claim about all possible outcomes.</li></ul>",
       route: 'challenge', title: 'Judge the claim about potency', kind: 'written', intro: evidence,
       prompt: 'A student concludes that the starting cells were pluripotent. What does the evidence support, and what observation would give stronger evidence about the range of possible cell types?',
       hints: ['How many different specialised cell types do the observations support? What does pluripotent mean?'],

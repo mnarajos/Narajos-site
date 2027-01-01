@@ -1,12 +1,19 @@
 # Cambridge OCR AAQ Human Biology: exam evidence and resource decisions
 
-Reviewed 21 November 2026 for H049/H149. This distinguishes published assessment design, sample-paper evidence and our teaching inferences.
+Initial public-source review on 21 November 2026 for H049/H149. Centre-supplied materials were added in December. The access inventory was rechecked on 1 January 2027.
 
 ## Sources and limits
 
 The primary evidence reviewed is the [specification v8, October 2026](https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf), the [F170 sample QP and MS v3](https://www.ocr.org.uk/Images/697850-fundamentals-of-human-biology.pdf), the [F171 sample QP and MS v2](https://www.ocr.org.uk/Images/697856-health-and-disease.pdf), the [annotated F170 assessment guide](https://www.ocr.org.uk/Images/722892-fundamentals-of-human-biology-annotated-.pdf), the [annotated F171 guide](https://www.ocr.org.uk/Images/722893-health-and-disease-annotated-.pdf) and the [general assessment guide](https://www.ocr.org.uk/Images/711477-understanding-the-assessment-examined-and-moderated.pdf).
 
-The public qualification assessment page currently provides sample materials. No publicly accessible F170/F171 examiner report was located in this review. OCR directs centres to [Teach Cambridge for recent papers and mark schemes](https://support.ocr.org.uk/hc/en-gb/articles/33534183222546-Where-can-I-find-past-exam-papers-for-the-examined-units) and [recent examiner reports](https://support.ocr.org.uk/hc/en-gb/articles/16999740884370-Where-can-I-access-the-most-recent-past-papers-mark-schemes-and-examiner-reports). Those secure materials were not inspected. This is not a claim that reports do not exist. Neither a common-error frequency table nor predictions of frequently examined topics can be justified from the reviewed samples.
+The November review used public sample materials. The centre subsequently supplied materials from **three unit sittings across two examination series** for internal calibration. The coordinator reopened the attachments and verified readable PDF text for the following material.
+
+| Unit | Live question papers, mark schemes and examiners’ reports | Other assessment evidence available |
+| --- | --- | --- |
+| F170 | January and June 2026, all three document types for each sitting | Sample paper and scheme, annotated sample guide, practice paper and scheme, candidate style answers and June 2026 candidate exemplars |
+| F171 | June 2026, all three document types, including the original and corrected versions of the paper | Sample paper and scheme, annotated sample guide, practice paper and scheme and candidate style answers |
+
+The shared guide to examined and moderated assessment is also readable. Across these categories there are 20 distinct supplied PDFs. The two versions of the F171 paper are one sitting. Use the post-exam correction when calibrating interpretation of the time axis on page 14. The register uses these materials to judge reasoning, response precision and the reading of visual evidence. Topic frequency cannot be estimated reliably from these sittings. The per-lesson examples and calibration decisions are recorded below.
 
 ## What the exams demand
 
