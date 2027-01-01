@@ -838,7 +838,7 @@ var reviewed={
  "f174-r-a3-glucagon":["Insulin","Glycogen","Leptin"],
  "f174-r-a4-athlete":["The player must ","BMI is only calc","Muscle has no ma"],
  "f174-r-a4-biosensor":["It works on any ","It stores glucos","It turns glucose"],
- "f174-r-a4-cgm":["Finger-prick tes","The monitor meas","Exercise raises "],
+ "f174-r-a4-cgm":["The difference shows","The monitor records","Glucose in tissue fluid fell"],
  "f174-r-a4-endoscopy":["A blood glucose ","A growth chart","An endoscopy"],
  "f174-r-a4-mri":["CT cannot image ","MRI takes a biop","MRI uses more X-"],
  "f174-r-a1-lipid":["Triglyceride, th","Glycogen","Collagen"],

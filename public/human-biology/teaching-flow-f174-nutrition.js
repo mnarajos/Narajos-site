@@ -183,6 +183,7 @@
     const k = kit.begin("f174/a4");
     if (!k) return;
     const { lesson, mc, fig } = k;
+    lesson.practice = false;
     const guided = [].concat(lesson.guided)[0];
     const apply = lesson.apply;
     apply.reteach = "Say what BMI shows and what it does not. Then say what the record estimates and what the blood test measures, and name one reason that does not need different intakes.";
@@ -201,7 +202,7 @@
         [["40 kg/m²", "That divides the mass by the height without squaring it."],
          ["160 kg/m²", "That multiplies the mass by the height."],
          ["78 kg/m²", "That subtracts the height from the mass."]],
-        "BMI is mass in kilograms divided by height in metres squared: ⟦80|2⟧.00² = 20 kg/m².",
+        "BMI is mass in kilograms divided by height in metres squared: ⟦80|2.00 × 2.00⟧ = 20 kg/m².",
         ["Square the height first, then divide."], "Go back to the paragraph on BMI."),
       mc("limit", "Interpret", "Two fictional adults have the same BMI and very different muscle mass. What does this show?", 2,
         "BMI cannot partition mass into muscle and fat.",
@@ -254,7 +255,7 @@
 
     finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "bmi", heading: "What BMI shows and what it does not", review: [1], paragraphs: [lesson.explain[0], lesson.model[0]], figures: () => flat(lesson.explainDiagrams, [0]) },
+      { type: "input", key: "bmi", heading: "What BMI shows and what it does not", review: [1], paragraphs: [lesson.explain[0], "An adult weighs 64 kg and is 160 cm tall. Convert the height to metres: 160 ÷ 100 = 1.60 m. Square the height: 1.60 × 1.60 = 2.56 m². BMI = ⟦64|2.56⟧ = 25 kg/m².", lesson.model[0], "An adult BMI chart gives a reference range for comparing a person’s mass relative to their height. Two readings can fall in the same range even if BMI has changed. Compare the readings themselves to follow change over time."], figures: () => flat(lesson.explainDiagrams, [0]) },
       { type: "set", id: "bmi", heading: "Use BMI with care", reteachInput: "bmi", qs: bmi },
       { type: "input", key: "records", table: true, heading: "Dietary records and biomarkers", paragraphs: [lesson.explain[1]], figures: () => fig(lesson.explainDiagrams, 1) },
       { type: "set", id: "records", heading: "Match the evidence to the question", reteachInput: "records", qs: records },

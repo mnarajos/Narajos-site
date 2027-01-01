@@ -13,7 +13,11 @@
   const base = (id, section, level, support, source, cras) => ({
     ...(id === "a3-salt-limit" ? {catchup: "3.3.3.saltwater"} : {}),
     id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
+    ...(id === "a1-protein" ? {catchup: "1.1"} : {}),
+    ...(["a4-bmi", "a4-bmi-reference", "a4-athlete", "a4-biosensor", "a4-cgm", "a4-endoscopy", "a4-mri"].includes(id) ? {catchup: "a4"} : {}),
+    ...(id === "a4-percentile" ? {catchup: "4.2.1"} : {}),
     ...(id === "a2-pku" ? {catchup: "2.2.3"} : {}),
+    ...(source.startsWith("f174/4.2.2.biomarkers#") ? {catchup: "4.2.2.biomarkers"} : {}),
     ...(["a4-sort", "a4-obesity"].includes(id) || source.startsWith("f174/4.3.1.management#") ? {catchup: "4.3.1.management"} : {}),
     ...(["a3-glycogen", "a3-bile"].includes(id) || source.startsWith("f174/3.2.2.liverjobs#") ? {catchup: "3.2.2.liverjobs"} : {}),
     samAligned: false, knowledgeOnly: true
@@ -29,7 +33,6 @@
       "a3-deamination": "They are stored as extra protein in the liver for later use",
       "a3-leptin": "Leptin causes hunger, so high leptin explains why they are hungry",
       "a4-biosensor": "It turns glucose into insulin so the meter can measure it",
-      "a4-cgm": "Finger-prick tests always read too low compared with blood",
       "a4-mri": "MRI uses more X-rays than CT to give sharper images"
   };
   // Single choice: options are [text, feedback]; the correct option has empty feedback.
@@ -268,8 +271,8 @@
      ["Minerals are needed in larger amounts than all nutrients", "Minerals are needed in small amounts too."],
      ["Vitamins are only found in meat", "Vitamins are found in many foods, including fruit and vegetables."]],
     "Vitamins are organic compounds; minerals such as iron and calcium are inorganic elements.", "Which is a single element?");
-  X("a1-energy", "3.1.1", "apply", "produce", "f174/a1#macro", "C:M R:M A:L S:M", {
-    type: "number", stem: "A snack contains 12 g of carbohydrate and 4 g of fat. Using 17 kJ/g for carbohydrate and 37 kJ/g for fat, calculate the energy in kJ.",
+  X("a1-energy", "3.1.1", "apply", "produce", "f174/1.1#amounts", "C:M R:M A:L S:M", {
+    catchup: "1.1", type: "number", stem: "A snack contains 12 g of carbohydrate and 4 g of fat. Using 17 kJ/g for carbohydrate and 37 kJ/g for fat, calculate the energy in kJ.",
     correct: 352, tolerance: 0, answerUnit: "kJ", model: "352 kJ",
     explain: "12 × 17 = 204 kJ and 4 × 37 = 148 kJ, giving 352 kJ.",
     misconception: "Using one energy value for both nutrients gives the wrong total.",
@@ -637,11 +640,17 @@
     "hintCue": "Who is missing from the group of reviewers?"
   });
   X("a4-bmi", "4.2.1", "warmup", "produce", "f174/a4#bmi", "C:L R:M A:L S:L", {
-    type: "number", stem: "Calculate the BMI of an adult with mass 81 kg and height 1.8 m. Give your answer to 1 decimal place.",
-    correct: 25, tolerance: 0.05, answerUnit: "kg/m²", model: "25.0 kg/m²",
-    explain: "BMI = ⟦mass in kg|(height in m)²⟧. 1.8² = 3.24, so BMI = ⟦81|3.24⟧ = 25.0.",
-    misconception: "Dividing by 1.8 instead of 1.8² gives 45.",
+    type: "number", stem: "An adult is 180 cm tall, weighs 81 kg and has a waist circumference of 85 cm. Calculate BMI to 1 decimal place.",
+    correct: 25, tolerance: 0, answerUnit: "kg/m²", model: "25.0 kg/m²",
+    explain: "Use height and mass. Convert 180 cm to 1.8 m, then square the height. BMI = ⟦81|1.8 × 1.8⟧ = 25.0 kg/m².",
+    misconception: "Waist circumference is a separate measurement. Dividing by 1.8 without squaring it gives 45.",
     hintCue: "Square the height first." });
+  X("a4-bmi-reference", "4.2.1", "apply", "produce", "f174/a4#bmi", "C:M R:M A:M S:M", {
+    type: "written", stem: "An adult’s BMI readings six months apart are 19 and 23 kg/m². The chart places both in its 18.5–24.9 band. Explain what the chart comparison and the two readings each show.",
+    markPoints: ["Both readings fall in the same reference band for adults.", "BMI increased over the six months even though the band stayed the same."],
+    markNotes: [{accept:["both values are within the stated interval"],notEnough:["both values are average"]},{accept:["mass relative to height rose by 4 kg/m²"],notEnough:["the adult gained 4 kg of fat"]}],
+    model: "The chart puts both readings in the same adult reference band. The second BMI is 4 kg/m² higher than the first. Comparing the values reveals a change that the band alone would hide.",
+    explain: "Use the chart for the reference comparison and the earlier reading for the change over time.", misconception: "BMI measures mass relative to height. A change in BMI does not tell us how much fat changed.", hintCue: "What is the comparison point in each case?" });
   S("a4-athlete", "4.2.1", "core", "recognise", "f174/a4#bmi", "C:M R:M A:M S:L",
     "A rugby player has a BMI of 31 but little body fat. Why?",
     [["BMI cannot tell muscle mass from fat mass", ""],
@@ -656,13 +665,19 @@
      ["It works on any sugar equally", "Glucose oxidase does not react equally with every sugar."],
      ["It stores glucose for later", "It is used to measure glucose, not store it."]],
     "The enzyme's specificity means the electrical signal depends on glucose concentration.", "What makes the reading specific?");
-  S("a4-cgm", "4.2.3", "apply", "produce", "f174/a4#monitoring", "C:H R:M A:H S:M",
-    "A continuous monitor reads normal while a finger-prick test, taken just after exercise, reads low. Which explanation fits?",
-    [["The monitor reads tissue fluid, which lags behind blood glucose", ""],
-     ["Finger-prick tests always read too low", "The difference is explained by timing, not a fixed error."],
-     ["The monitor measures insulin, not glucose", "A continuous monitor measures glucose, not insulin."],
-     ["Exercise raises blood glucose", "Exercise can change blood glucose; a rise would not explain the low finger-prick reading described."]],
-    "Glucose in tissue fluid follows blood glucose after a delay, so rapid changes show first in blood.", "Where does each device measure?");
+  S("a4-cgm", "4.2.3", "apply", "recognise", "f174/a4#monitoring", "C:M R:M A:L S:L",
+    "After exercise, finger-prick readings fall from 6.0 to 4.5 mmol/L. At the second reading a continuous glucose monitor shows 5.2 mmol/L. Which explanation fits this pattern?",
+    [["Glucose in tissue fluid may still be catching up with the fall in blood glucose", ""],
+     ["The difference shows a fixed calibration error", "A fixed offset would need evidence from repeated paired readings under stable conditions."],
+     ["The monitor records the average glucose concentration since exercise began", "It estimates glucose in tissue fluid at intervals. It does not average all readings since exercise began."],
+     ["Glucose in tissue fluid fell before glucose in the blood", "An earlier fall in tissue fluid would tend to give a lower monitor reading during the fall."]],
+    "Glucose moves between blood and tissue fluid. During a fall, the tissue-fluid reading can remain higher for a time. One pair of readings cannot establish the cause of the difference.", "Which fluid does each device sample?");
+  X("a4-lining-evidence", "4.1.2", "apply", "produce", "f174/a4#imaging", "C:M R:L A:L S:M", {
+    catchup: "a4", type: "written", stem: "A clinician needs to see the surface of the stomach lining and collect cells from a changed area. Compare what endoscopy and an ultrasound scan alone can provide.",
+    markPoints: ["Endoscopy gives a direct view of the lining so the clinician can select an area for a biopsy.", "Ultrasound uses sound waves to form an image. The scan alone does not collect a sample for examining the cells."],
+    markNotes: [{accept:["a camera guides sampling of the visible patch"],notEnough:["endoscopy looks inside"]},{accept:["an ultrasound image provides structural information but no tissue specimen"],notEnough:["ultrasound is safe"]}],
+    model: "With endoscopy the clinician can see the patch and take a small tissue sample from it. Ultrasound can image structures using sound waves, but the scan alone supplies no cells to examine.",
+    explain: "Link each method to the evidence the clinician needs.", misconception: "Seeing a change on an image does not show what its cells look like under a microscope.", hintCue: "Which evidence needs a piece of tissue?" });
   S("a4-endoscopy", "4.1.2", "core", "recognise", "f174/a4#imaging", "C:M R:H A:M S:L",
     "Which investigation shows bone best?",
     [["An X-ray", ""],
@@ -684,6 +699,12 @@
     explain: "Management targets the cause: missing insulin, or missing nutrients.",
     misconception: "Type 1 diabetes is not treated by diet alone because insulin is missing.",
     hintCue: "What is missing in each condition?" });
+  X("a4-record-omission", "4.1.1", "apply", "transfer", "f174/a4#records", "C:M R:M A:M S:M", {
+    catchup: "a4", type: "written", stem: "A food diary lists every meal but leaves out snacks eaten on the way home. Explain how this affects the daily energy estimate and what information would improve it.",
+    markPoints: ["The missing snacks contributed energy, so summing the recorded meals underestimates intake.", "Record what each snack was and how much was eaten to estimate its energy contribution."],
+    markNotes: [{accept:["Actual intake exceeds the recorded intake by the energy in the snacks."],notEnough:["The diary is inaccurate. Identify the missing intake."]},{accept:["Record the product and portion, or the energy shown on the packet and the fraction eaten."],notEnough:["Count the snacks. A count alone gives neither the foods nor their portion sizes."]}],
+    model: "The snacks contributed energy to actual intake. The diary therefore underestimates the daily total. Record the type and portion of each snack so its energy can be included.",
+    explain: "The omission changes the estimate. It does not change how much energy the person consumed.", misconception: "A low recorded total proves that actual intake was low.", hintCue: "Which energy is included in the person's intake but missing from the sum?" });
   X("a4-written", "4.2.2", "stretch", "transfer", "f174/a4#records", "C:H R:M A:H S:H", {
     type: "written", stem: "A patient's food diary suggests a good iron intake, but a blood test shows low iron. Explain two possible reasons for this.",
     markPoints: ["The diary may not record what was actually eaten.", "Iron may be poorly absorbed, for example because of coeliac disease.", "Iron may be lost, for example through bleeding.", "Sampling or measurement conditions may affect the blood result."],
@@ -700,6 +721,149 @@
      ["Glycogen", "Glycogen is a carbohydrate store in liver and muscle."],
      ["Collagen", "Collagen is a structural protein in skin and tendons."]],
     "Phospholipids form the bilayer of cell membranes.", "Which lipid has a phosphate group?");
+  X("glucose-sketch", "1.1", "apply", "produce", "f174/1.1#glucose", "C:M R:L A:M S:M", {
+    catchup: "1.1", type: "written", stem: "Draw the alpha-glucose ring on paper. Label its ring oxygen, external carbon group and hydroxyl groups. Describe one feature you checked.",
+    markPoints: ["Five carbons and one oxygen form the ring.", "The external CH₂OH and four ring OH groups occupy the correct positions."],
+    markNotes: [{"accept": ["O occupies one ring corner"], "notEnough": ["oxygen anywhere"]}, {"accept": ["OH directions are equivalent when the drawing is rotated"], "notEnough": ["four OH labels without bonds"]}],
+    model: "With O at the upper right, CH₂OH points up from the carbon to its left. From the carbon to its right, clockwise, the OH groups point down, down, up and down. An equivalent rotated drawing is valid.", explain: "Five carbons and one oxygen form the ring. The external CH₂OH and four ring OH groups occupy the correct positions.",
+    misconception: "Counting six carbons in the ring leaves an extra carbon when you add CH₂OH.", hintCue: "Start with the ring framework." });
+  X("amino-sketch", "1.1", "apply", "produce", "f174/1.1#amino", "C:M R:L A:M S:M", {
+    catchup: "1.1", type: "written", stem: "Draw a general amino acid on paper using R for the side chain. Describe the groups attached through nitrogen and carbon.",
+    markPoints: ["The central carbon has four bonds, to H, R, the amino group and the carboxyl group.", "The amino group attaches through N and the carboxyl group through C."],
+    markNotes: [{"accept": ["H₂N–CH(R)–COOH"], "notEnough": ["a list of four groups without their bonds"]}, {"accept": ["NH₃⁺ and COO⁻ correctly attached in the charged form"], "notEnough": ["COOH attached through oxygen"]}],
+    model: "One condensed drawing is H₂N–CH(R)–COOH. Check each bond around the central carbon. Equivalent orientations and correctly charged forms are valid.", explain: "The central carbon has four bonds, to H, R, the amino group and the carboxyl group. The amino group attaches through N and the carboxyl group through C.",
+    misconception: "Attaching COOH through an oxygen changes the connectivity.", hintCue: "Trace each bond away from the central carbon." });
+  X("starch-elements", "1.1", "apply", "produce", "f174/1.1#glucose", "C:M R:L A:L S:M", {
+    catchup: "1.1", type: "written", stem: "Describe the elemental composition of starch. Explain why finding the same elements in an unknown substance would be insufficient to identify it as starch.",
+    markPoints: ["Carbon, hydrogen and oxygen are present.", "Element names alone do not show whether glucose units are joined into long chains."],
+    markNotes: [
+      {accept: ["C, H and O in any order"], notEnough: ["glucose, which is a molecule"]},
+      {accept: ["glucose also contains these elements but is a single sugar", "other molecules can contain the same elements arranged differently"], notEnough: ["the test is unreliable"]}
+    ],
+    model: "Starch contains carbon, hydrogen and oxygen. A glucose molecule also contains all three. The list of elements cannot show whether many glucose units are joined into a starch chain.",
+    explain: "Distinguish what atoms are present from how they are joined.",
+    misconception: "Glucose is a building unit of starch. It is not a chemical element.",
+    hintCue: "Compare one glucose molecule with a chain of glucose units." });
+  X("glucose-formula", "1.1", "core", "produce", "f174/1.1#glucose", "C:L R:L A:L S:L", {
+    catchup: "1.1", type: "short", stem: "In the six-membered ring form of glucose, how many carbon atoms lie outside the ring?", accepted: ["1", "one", "1 carbon", "one carbon", "1 carbon atom", "one carbon atom"],
+    model: "1", explain: "Five carbons and one oxygen form the six-membered ring. The carbon in CH₂OH lies outside it.",
+    misconception: "The ring oxygen occupies a corner but does not count as a carbon.", hintCue: "Count carbon atoms separately from ring corners." });
+  X("amino-side", "1.1", "apply", "produce", "f174/1.1#amino", "C:M R:L A:M S:M", {
+    catchup: "1.1", type: "written", stem: "A drawing shows H₂N–CH₂–COOH. Explain how it fits the general amino acid structure even though no letter R appears.",
+    markPoints: ["The side chain in this molecule is hydrogen.", "Its central carbon still has an amino group, a carboxyl group and two hydrogen atoms."],
+    markNotes: [{"accept": ["R is H in glycine"], "notEnough": ["glycine has no side chain at all"]}, {"accept": ["both H atoms are on the central carbon"], "notEnough": ["two hydrogens somewhere in the molecule"]}],
+    model: "This is glycine. Replacing R with H gives a second hydrogen on the central carbon while retaining the amino and carboxyl groups.", explain: "The side chain in this molecule is hydrogen. Its central carbon still has an amino group, a carboxyl group and two hydrogen atoms.",
+    misconception: "R represents the variable group, so a particular amino acid need not contain the written letter R.", hintCue: "Account for both hydrogens on the middle carbon." });
+  X("protein-rebuild", "1.1", "apply", "produce", "f174/1.1#amino", "C:M R:L A:M S:M", {
+    catchup: "1.1", type: "written", stem: "Explain how protein in lentils supplies material for making human collagen.",
+    markPoints: ["Digestion breaks dietary protein into amino acids.", "Cells can join absorbed amino acids in the sequence needed for collagen."],
+    markNotes: [{"accept": ["protein is hydrolysed to amino acids"], "notEnough": ["protein gets smaller"]}, {"accept": ["cells assemble amino acids into collagen"], "notEnough": ["lentil protein becomes collagen intact"]}],
+    model: "Amino acids released by digestion are absorbed. Human cells use them as building blocks for collagen.", explain: "Digestion breaks dietary protein into amino acids. Cells can join absorbed amino acids in the sequence needed for collagen.",
+    misconception: "Eating a protein does not move that intact protein into a tendon.", hintCue: "Which units can cells reuse?" });
+  X("starch-unit", "1.1", "core", "produce", "f174/1.1#glucose", "C:L R:L A:L S:L", {
+    catchup: "1.1", type: "short", stem: "Name the sugar released when starch in rice is fully digested.", accepted: ["glucose", "d-glucose"],
+    model: "glucose", explain: "Starch consists of linked glucose units. Cells can use absorbed glucose in respiration.",
+    misconception: "Maltose can form during digestion and still needs breaking down.", hintCue: "Distinguish the chain from its individual units." });
+  X("essential-amino", "1.1", "apply", "produce", "f174/1.1#amino", "C:M R:L A:M S:M", {
+    catchup: "1.1", type: "written", stem: "Two amino acids are both needed for growth. Explain why only one might be essential in the diet.",
+    markPoints: ["Cells can make enough of a non-essential amino acid.", "An essential amino acid must be supplied in the diet because the body cannot make enough."],
+    markNotes: [{"accept": ["the body synthesises sufficient quantities of one"], "notEnough": ["one is unnecessary"]}, {"accept": ["the other must be obtained from food"], "notEnough": ["one comes from plants"]}],
+    model: "Both can be needed for protein synthesis. Essential describes the need for a dietary supply.", explain: "Cells can make enough of a non-essential amino acid. An essential amino acid must be supplied in the diet because the body cannot make enough.",
+    misconception: "Non-essential does not mean that proteins can always be made without that amino acid.", hintCue: "Consider where each amino acid comes from." });
+  X("equal-mass-energy", "3.1.1", "apply", "produce", "f174/1.1#amounts", "C:M R:L A:L S:M", {
+    catchup: "1.1", type: "written", stem: "Three portions each contain 5 g of a different nutrient: fat, protein or carbohydrate. Compare the energy supplied by the portions and explain your comparison.",
+    markPoints: ["The fat supplies the most energy. The protein and carbohydrate supply about the same amount.", "The masses are equal, but fat supplies about 37 kJ per gram compared with about 17 kJ per gram for both protein and carbohydrate."],
+    markNotes: [{accept:["about 185 kJ from fat and about 85 kJ from each of the others"],notEnough:["fat has more calories"]},{accept:["each gram of fat supplies just over twice the energy of a gram of either of the others"],notEnough:["they all weigh 5 g"]}],
+    model: "Fat supplies about 185 kJ. Protein and carbohydrate each supply about 85 kJ. All three masses are equal, so the difference comes from the energy per gram: about 37 kJ for fat and 17 kJ for the other two.",
+    explain: "A comparison using relative amounts is enough. Numerical working is another way to show the same relationship.",
+    misconception: "Protein can supply energy as well as providing amino acids for growth and repair.", hintCue: "Which two nutrients have similar energy values per gram?" });
+  X("meal-energy-protein", "1.1", "apply", "produce", "f174/1.1#amounts", "C:M R:L A:M S:M", {
+    catchup: "1.1", type: "written",
+    stem: "A meal is changed by removing some beans and adding enough oil to keep its energy content the same. Explain how the change affects the supply of building materials for growth.",
+    markPoints: ["Removing beans reduces the protein available for digestion to amino acids.", "The added oil replaces energy but does not replace those amino acids for making new body proteins."],
+    markNotes: [
+      {accept: ["less dietary protein supplies fewer amino acids"], notEnough: ["beans are healthy"]},
+      {accept: ["the body needs amino acids for growth even if energy intake stays the same"], notEnough: ["the person will definitely stop growing"]}
+    ],
+    model: "The meal supplies less protein from beans, so digestion releases fewer amino acids. Oil supplies energy as fat. It cannot replace those amino acids for building new proteins.",
+    explain: "The question concerns the change to one meal. The rest of the diet also contributes to growth.",
+    misconception: "Equal energy content does not guarantee an equal supply of amino acids.",
+    hintCue: "Which products of digestion do cells use to build proteins?" });
+  X("triglyceride-food", "1.1", "apply", "produce", "f174/1.1#lipids", "C:M R:L A:L S:L", {
+    catchup: "1.1", type: "written",
+    stem: "Describe a triglyceride molecule and give one example of a food rich in triglycerides.",
+    markPoints: ["One glycerol molecule is joined to three fatty acids.", "A suitable lipid-rich food is identified."],
+    markNotes: [
+      {accept: ["a glycerol backbone bonded to three fatty acid chains"], notEnough: ["three glycerol molecules and one fatty acid"]},
+      {accept: ["a food such as olive oil, butter, nuts or seeds"], notEnough: ["a food described only as high in energy"]}
+    ],
+    model: "A triglyceride has three fatty acids attached to one glycerol. Sunflower oil is one food rich in triglycerides.",
+    explain: "Count the fatty acids attached to a single glycerol. Other lipid-rich foods are valid.",
+    misconception: "Glucose units build starch. A triglyceride contains glycerol and fatty acids.",
+    hintCue: "Recall the backbone and what attaches to it." });
+  X("source-pair", "1.1", "apply", "produce", "f174/1.1#glucose", "C:M R:L A:M S:M", {
+    catchup: "1.1", type: "written", stem: "Describe a food source and a building unit for each nutrient: starch and protein.",
+    markPoints: ["A valid starchy source is paired with glucose.", "A valid protein source is paired with amino acids."],
+    markNotes: [{"accept": ["rice or bread, with glucose as the starch unit"], "notEnough": ["potato with no building unit"]}, {"accept": ["lentils or fish, with amino acids as the protein units"], "notEnough": ["eggs with no building unit"]}],
+    model: "Potatoes contain starch built from glucose. Eggs contain proteins built from amino acids. Other correctly paired examples are valid.", explain: "A valid starchy source is paired with glucose. A valid protein source is paired with amino acids.",
+    misconception: "Many foods contain more than one nutrient. Identify the nutrient you mean in each example.", hintCue: "Pair each food with its nutrient before naming the unit." });
+  X("amino-evidence", "1.1", "core", "produce", "f174/1.1#amino", "C:L R:L A:L S:L", {
+    catchup: "1.1", type: "short", stem: "Name the element in an amino group that distinguishes an amino acid from glucose.", accepted: ["nitrogen", "N"],
+    model: "nitrogen", explain: "NH₂ contains nitrogen. Glucose contains only carbon, hydrogen and oxygen.",
+    misconception: "Oxygen is present in both structures.", hintCue: "Compare the elements in each structure." });
+
+  // F174 §4.2.1: selected WHO reference values and new fictional visits.
+  const growthVisits = {src: "/human-biology/f174-growth-three-visits.svg", width: 300, height: 246,
+    alt: "Girls’ weight-for-age chart. At 6, 9 and 12 months the child weighs 8, 8.5 and 8.5 kg. Reference weights at these ages are 6.4, 7.3 and 7.9 kg for the 15th percentile, 7.3, 8.2 and 8.9 kg for the 50th, and 8.3, 9.3 and 10.2 kg for the 85th."};
+  X("growth-read", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "number", figure: {...growthVisits, alt: "Weight in kilograms is marked at whole numbers. At six months the first dot is on the 8 kg line. The dots at nine and twelve months are halfway between the 8 and 9 kg lines."}, stem: "Use the chart to read the child’s weight at the middle visit. Give your answer in kilograms.",
+    correct: 8.5, tolerance: 0, answerUnit: "kg", model: "8.5 kg",
+    explain: "At nine months the black dot is halfway between 8 and 9 kg, so the weight is 8.5 kg.", misconception: "The reference lines describe the distribution. The dots mark this child’s measurements.", hintCue: "Find the visit on the age axis before reading the weight axis." });
+  X("growth-change", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "number", figure: growthVisits, stem: "Use the chart to calculate the child’s weight gain from six to twelve months, in grams.",
+    correct: 500, tolerance: 0, answerUnit: "g", model: "500 g",
+    explain: "The weight increased from 8 to 8.5 kg. The difference of 0.5 kg is 500 g.", misconception: "The final weight is not the weight gained.", hintCue: "Find the difference in kilograms first." });
+  X("growth-expected", "4.2.1", "apply", "produce", "f174/4.2.1#axes", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "number", stem: "At a given age, about how many of 200 children from the reference population would you expect to weigh at or below the 15th percentile?",
+    correct: 30, tolerance: 0, answerUnit: "children", model: "30 children",
+    explain: "15% of 200 = 0.15 × 200 = 30 children.", misconception: "A percentile describes a proportion, not a fixed number of children in every group.", hintCue: "What proportion of the reference group lies at or below this point?" });
+  X("growth-shift", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "written", figure: growthVisits, stem: "Between the last two visits the child’s weight was unchanged. Use the curves to explain why her position relative to the median changed.",
+    markPoints: ["At nine months the child is above the median curve; at twelve months she is below it.", "The median weight rises with age over this interval while the child’s weight stays at 8.5 kg."],
+    markNotes: [{accept: ["first above, then below the 50th percentile"], notEnough: ["her weight fell"]}, {accept: ["the reference median increased"], notEnough: ["the axes changed"]}],
+    model: "At nine months the median is below 8.5 kg. By twelve months it is above 8.5 kg. The reference changed with age while the child’s measured weight stayed the same.", explain: "At nine months the child is above the median curve; at twelve months she is below it.", misconception: "Falling relative to a centile curve need not mean losing weight.",
+    hintCue: "Compare each dot with the solid 50th percentile curve." });
+  X("growth-choice", "4.2.1", "apply", "produce", "f174/4.2.1#axes", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "written", stem: "A record gives a girl’s length in centimetres at nine months. Justify a suitable reference chart and explain why weight-for-age is unsuitable.",
+    markPoints: ["The record gives length while the weight chart requires a mass in kilograms.", "Use a length-for-age chart appropriate for her age and sex."],
+    markNotes: [{accept: ["length is not mass"], notEnough: ["the number is too big"]}, {accept: ["girls’ length-for-age reference"], notEnough: ["any girls’ chart"]}],
+    model: "Plot the length on a girls’ length-for-age chart for this age. Centimetres measure a different quantity from the kilograms on a weight chart.", explain: "The record gives length while the weight chart requires a mass in kilograms.", misconception: "A chart for the right age and sex can still have the wrong measurement axis.",
+    hintCue: "Which quantity would go on the vertical axis?" });
+  X("growth-cause", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "written", stem: "A child’s weight crosses a centile curve downwards. Explain why the chart alone cannot establish the cause. Describe one further piece of evidence that would help assess whether low energy intake contributed.",
+    markPoints: ["The chart records growth relative to a reference and does not measure dietary intake.", "A feeding history covering the same period gives evidence about intake, such as smaller portions or fewer feeds."],
+    markNotes: [{accept: ["weight pattern rather than intake"], notEnough: ["the dot is lower"]}, {accept: ["a food record showing what the child actually consumed", "a caregiver reports that the child took less milk during an illness"], notEnough: ["another weight without information about intake", "an illness without evidence of a change in feeding"]}],
+    model: "The chart shows how weight changed relative to the reference. It does not record what the child ate. A feeding history could help assess whether her intake changed during that period.", explain: "The chart records growth relative to a reference and does not measure dietary intake.", misconception: "Repeat weighing can help confirm the growth pattern. It cannot show how much the child ate.",
+    hintCue: "What information about food intake was actually measured?" });
+  X("growth-age-error", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "written", stem: "A weight measured at nine months was plotted at twelve months. The reference curves rise between those ages. Explain how this could affect the apparent centile.",
+    markPoints: ["The weight was compared with the reference for older children.", "The same weight can lie on a lower centile at the older age. Correct the age before interpreting the point."],
+    markNotes: [{accept: ["compared with older children"], notEnough: ["the scale is broken"]}, {accept: ["the plotted position may be lower relative to the reference"], notEnough: ["the child lost weight"]}],
+    model: "The point is too far right, so the weight is compared with the reference for older children. It appears on a lower centile than it would at nine months. Correcting the age moves the point left without changing the measured weight.", explain: "The weight was compared with the reference for older children.", misconception: "A plotting error can change the comparison without changing the child’s actual mass.",
+    hintCue: "Which coordinate is wrong?" });
+  X("growth-same-end", "4.2.1", "apply", "produce", "f174/4.2.1#worked", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "written", stem: "Two girls weigh 8.5 kg at twelve months. One has gained 1.2 kg since six months and the other has gained 0.5 kg. Interpret the shared final weight in light of the different gains.",
+    markPoints: ["They are at the same weight-for-age position on the same reference at twelve months.", "Their earlier weights and gains differ, so the final point cannot describe each growth trajectory."],
+    markNotes: [{accept: ["same age and weight gives the same plotted point"], notEnough: ["they grew equally fast"]}, {accept: ["different changes over time"], notEnough: ["same point means identical histories"]}],
+    model: "The girls can share a final centile while having reached it along different paths. Use serial measurements to compare their growth.", explain: "They are at the same weight-for-age position on the same reference at twelve months.", misconception: "Equal current weights do not imply equal growth rates.",
+    hintCue: "Which part of the record is missing from the final dot?" });
+  X("growth-single", "4.2.1", "apply", "produce", "f174/4.2.1#axes", "C:M R:M A:M S:M", {
+    catchup: "4.2.1", type: "written", stem: "A child’s only recorded weight lies near the 50th percentile. Explain one valid conclusion and one claim that would need more evidence.",
+    markPoints: ["The weight is near the median of the relevant age and sex reference group.", "One point cannot establish steady growth, nutritional adequacy or a cause. A supported example is sufficient."],
+    markNotes: [{accept: ["about half the reference group weighs less"], notEnough: ["the child is average in every respect"]}, {accept: ["cannot infer the earlier growth pattern"], notEnough: ["the child must have a balanced diet"]}],
+    model: "The child weighs about as much as the reference median at that age. Earlier weights would be needed to say whether growth has been steady.", explain: "The weight is near the median of the relevant age and sex reference group.", misconception: "A median weight cannot establish that all nutritional needs are met.",
+    hintCue: "What requires more than one visit?" });
+
   S("a4-percentile", "4.2.1", "core", "recognise", "f174/a4#monitoring", "C:M R:M A:M S:L",
     "A girl's height is on the 75th percentile. What does this mean?",
     [["She is taller than about 75% of girls of her age", ""],
@@ -954,14 +1118,94 @@
     "Which information would a dietitian collect with a food diary?",
     [["What a person eats and drinks each day", ""], ["The detailed structure of the person's liver", "A scan or biopsy shows liver structure."], ["The person's blood group", "Blood typing finds the blood group."], ["The pressure in the arteries", "A cuff measures blood pressure."]],
     "A food diary records dietary information over time.", "What is written in a food diary?");
+  X("marker-glucose", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#markers", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A clinic wants to know whether a person’s blood glucose is low during a brief episode of dizziness. Explain which glucose measurement answers that question.",
+    markPoints: ["Measure blood glucose during the episode.", "HbA1c reflects a longer period and can miss a brief low."],
+    markNotes: [{"accept": ["A contemporaneous blood glucose reading."], "notEnough": ["Measure glucose several days later."]}, {"accept": ["An average cannot establish the level during the episode."], "notEnough": ["HbA1c never changes."]}],
+    model: "A blood glucose reading during the episode measures the level at the time of interest. HbA1c reflects recent months and cannot establish a brief low.",
+    explain: "Match the time covered by the test to the time in the question.",
+    misconception: "Dizziness by itself does not establish low glucose.",
+    hintCue: "Is the clinic asking about a moment or a longer period?"
+  });
+  X("marker-lipids", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#markers", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "After a change in diet, a second blood test gives a lower triglyceride result. Assess the claim that blood cholesterol must also have fallen.",
+    markPoints: ["Triglycerides and cholesterol are different lipids.", "The direction of change in cholesterol is unknown because only the triglyceride results are given."],
+    markNotes: [{"accept": ["The test reported only triglycerides."], "notEnough": ["Both are fats."]}, {"accept": ["Cholesterol could have stayed the same or risen while triglycerides fell.", "Compare cholesterol results from both occasions to find out."], "notEnough": ["Assume both change by the same amount."]}],
+    model: "The result shows a change in triglycerides. It cannot establish the trend in cholesterol without cholesterol measurements from both occasions.",
+    explain: "Use the name of the lipid measured to judge what the result can show.",
+    misconception: "A lipid measurement does not stand for every lipid.",
+    hintCue: "Which measurement is missing?"
+  });
+  X("marker-meal", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#markers", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A first triglyceride sample was collected fasting. The second was collected two hours after a meal and gave a higher result. Assess whether this shows a lasting rise.",
+    markPoints: ["A recent meal may affect triglycerides.", "Compare repeat measurements under similar conditions before concluding the rise persists."],
+    markNotes: [{"accept": ["The samples were collected under different conditions."], "notEnough": ["Eating makes every blood test invalid."]}, {"accept": ["Use the same preparation requested by the laboratory for the comparison."], "notEnough": ["Two readings always prove a trend."]}],
+    model: "The higher value may reflect the different sampling conditions. Comparable repeat measurements would provide stronger evidence of a lasting rise.",
+    explain: "Separate a short-term influence from a sustained change.",
+    misconception: "Some lipid tests can use non-fasting samples. Comparability matters here.",
+    hintCue: "What differed apart from the date?"
+  });
+  X("marker-vitamin", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#markers", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A laboratory flags a blood vitamin B12 result below its reference interval. Assess the claim that this proves the person eats too little B12.",
+    markPoints: ["The result supports a low circulating B12 level.", "Reduced absorption is another possible explanation."],
+    markNotes: [{"accept": ["The measured value is low relative to the laboratory interval."], "notEnough": ["The diet must lack all vitamins."]}, {"accept": ["Dietary and other evidence is needed to distinguish intake from absorption."], "notEnough": ["Low intake is impossible."]}],
+    model: "The blood result supports a low B12 level. Both low intake and reduced absorption could contribute, so the test alone does not establish dietary intake.",
+    explain: "Separate the measured substance from an explanation for its level.",
+    misconception: "A blood concentration is not a food intake record.",
+    hintCue: "How might a vitamin fail to reach the blood despite adequate intake?"
+  });
+  X("marker-electrolyte", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#markers", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A laboratory gives a blood potassium reference interval of 3.5–5.0 mmol/L. Two samples from the same person give 3.2 and then 3.8 mmol/L. Interpret the change using this interval.",
+    markPoints: ["The first value is below the laboratory interval.", "The second value is within the interval."],
+    markNotes: [{"accept": ["3.2 is below 3.5 mmol/L."], "notEnough": ["Both results are low."]}, {"accept": ["The concentration increased into the stated interval."], "notEnough": ["This proves the cause has been corrected."]}],
+    model: "Potassium increased from below the interval to within it. These two results describe a change in blood concentration but do not explain its cause.",
+    explain: "Use the interval for the specified electrolyte and sample.",
+    misconception: "An in-range value does not identify why a previous value was low.",
+    hintCue: "Compare each value to both ends of the interval."
+  });
+  X("marker-hormone", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#samples", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A hormone varies over the day. Saliva was collected at 08:00 on Monday and 20:00 on Friday. Explain how to improve a comparison intended to show a change across the week.",
+    markPoints: ["Collect samples at a comparable time on each day.", "Time of day could explain a difference between the original results."],
+    markNotes: [{"accept": ["Use the same time and collection method on both days."], "notEnough": ["Collect a larger tube only on Friday."]}, {"accept": ["Matching time reduces variation due to the daily hormone pattern."], "notEnough": ["All hormones are constant throughout the day."]}],
+    model: "Sample at the same time using the same method. A difference between morning and evening may reflect the daily hormone pattern rather than a change across the week.",
+    explain: "Control a sampling condition known to influence the biomarker.",
+    misconception: "Ease of collection does not remove time-of-day effects.",
+    hintCue: "Which two time scales are mixed together?"
+  });
+  X("marker-urine", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#samples", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "Two urine samples contain different concentrations of the same dissolved substance. The person drank much more water before the second sample. Explain why the lower second concentration does not establish a fall in blood concentration.",
+    markPoints: ["More dilute urine can give a lower concentration of the substance.", "The measurements are from urine and do not directly measure concentration in blood."],
+    markNotes: [{"accept": ["More water per amount of solute can lower the urine concentration."], "notEnough": ["Water destroys the substance."]}, {"accept": ["A blood measurement is needed to test the claim about blood."], "notEnough": ["Urine is always unreliable."]}],
+    model: "A more dilute urine sample can give a lower concentration. Neither sample directly measured blood, so this comparison cannot establish a fall in blood concentration.",
+    explain: "Identify both the specimen and what can change its concentration.",
+    misconception: "A concentration in one body fluid cannot simply be copied to another.",
+    hintCue: "Which fluid was actually measured?"
+  });
+  X("marker-tissue", "4.2.2", "apply", "transfer", "f174/4.2.2.biomarkers#samples", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A team needs to see whether the villi in a person’s small intestine are shortened. Justify using a tissue sample for this question and describe one disadvantage.",
+    markPoints: ["A biopsy preserves tissue structure for examination.", "One disadvantage is the risk or discomfort of obtaining tissue. Another is that the sample represents only a small part of the lining."],
+    markNotes: [{"accept": ["The villi themselves can be examined under a microscope."], "notEnough": ["It measures blood vitamin levels."]}, {"accept": ["The procedure can cause discomfort or bleeding.", "A small biopsy may miss a change elsewhere in the lining."], "notEnough": ["It always damages the whole intestine."]}],
+    model: "A sample of intestinal lining lets the team examine the villi directly. Taking the biopsy is invasive, so the benefit of seeing the tissue must justify the procedure.",
+    explain: "Give one disadvantage. A well-explained sampling limitation is as valid as a risk to the patient.",
+    misconception: "A low nutrient level alone does not show villus shape.",
+    hintCue: "What feature must the sample preserve?"
+  });
   S("a4-hba1c", "4.2.2", "core", "produce", "f174/4.2.2.biomarkers#markers", "C:M R:M A:M S:M",
     "What does an HbA1c result show?",
     [["Average blood glucose over recent months", ""], ["Blood glucose at that moment only", "A single glucose reading shows that."], ["The amount of insulin in the blood that day", "HbA1c is haemoglobin with glucose attached."], ["The level of cholesterol in blood", "Cholesterol is measured separately."]],
     "Glucose attaches to haemoglobin over the life of red cells, so HbA1c reflects the average.", "Does HbA1c show a moment or an average?");
   S("a4-saliva-sample", "4.2.2", "core", "produce", "f174/4.2.2.biomarkers#samples", "C:M R:M A:M S:M",
     "What is one advantage of a saliva sample for measuring a hormone?",
-    [["It is easy and painless to collect", ""], ["It contains the highest hormone levels", "Hormone levels in saliva are low."], ["It never varies through the day", "Levels vary through the day."], ["It shows the lining of the gut", "A biopsy shows the gut lining."]],
-    "Saliva can be collected without a needle, though levels are low and vary.", "Think about collecting the sample.");
+    [["It is easy and painless to collect", ""], ["It contains the highest hormone levels", "Ease of collection does not depend on saliva having the highest concentration."], ["It never varies through the day", "Levels vary through the day."], ["It shows the lining of the gut", "A biopsy shows the gut lining."]],
+    "Saliva can be collected without a needle. For hormones with a daily pattern, sampling time matters.", "Think about collecting the sample.");
   X("manage-deficiency", "4.3.1", "apply", "transfer", "f174/4.3.1.management#treat", "C:M R:M A:M S:M", {
     type:"written",stem:"A person gets enough energy from food but poorly absorbs iron. Explain why simply increasing the energy intake may leave the deficiency unchanged.",
     markPoints:["Energy intake does not measure the amount of iron absorbed.", "Management needs to address the iron deficiency and its cause."],
