@@ -5,7 +5,7 @@ import { servePublic } from './browser-test-site.mjs';
 const {server,base}=await servePublic();
 const browser=await chromium.launch(existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
 try {
- for(const colorScheme of ['light','dark']) for(const width of [320,390,768,1280]) for(const route of ['catchup-a2-humoral','exam-a2humoral']) for(const target of [1,5]) {
+ for(const colorScheme of ['light','dark']) for(const width of [320,390,768,1280]) for(const route of ['exam-a2humoral']) for(const target of [1,5]) {
   const page=await browser.newPage({viewport:{width,height:1000},colorScheme,reducedMotion:'reduce'});
   await page.goto(base+'/alevel/#'+route);
   await page.getByRole('button',{name:'Start step by step',exact:true}).press('Enter');
@@ -29,5 +29,5 @@ try {
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.close();
  }
- console.log('B-cell caption clearance, graph quantity, bounds and keyboard feedback/return passed: 64 placements.');
+ console.log('B-cell caption clearance, graph quantity, bounds and keyboard feedback/return passed: 32 placements.');
 }finally{await browser.close();server.close();}

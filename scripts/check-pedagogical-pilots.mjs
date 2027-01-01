@@ -26,29 +26,18 @@ try {
       }
     }
     await page.goto(base + '/alevel/#catchup-a2-mitosis');
-    await page.getByText('Jump to', {exact: true}).click();
-    await page.getByRole('button', {name: 'From diagrams to evidence'}).focus();
-    await page.keyboard.press('Enter');
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'pilot-evidence');
-    await page.getByRole('button', {name: 'Back to lesson contents'}).click();
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'pilot-contents');
-    const prediction = page.getByText('How will replication change the number of chromatids', {exact: false});
-    const replicationFigure = page.locator('figure').filter({hasText: 'A chromosome before and after DNA replication'});
-    assert(await prediction.evaluate((el, figure) => !!(el.compareDocumentPosition(figure) & Node.DOCUMENT_POSITION_FOLLOWING), await replicationFigure.elementHandle()));
-    const answer = page.locator('details').filter({hasText: 'Replication produces two sister chromatids'});
-    assert(!(await answer.evaluate(el => el.open)));
-    await answer.locator('summary').focus();
-    await page.keyboard.press('Enter');
-    assert(await answer.getByText('Replication produces two sister chromatids', {exact: false}).isVisible());
-    const mitosisCheck = page.locator('[data-pilot-check="mitosis"]');
-    assert(await mitosisCheck.getByText('Look at the diagram. Which cell is in anaphase?').isVisible());
-    assert(!(await mitosisCheck.getByText('In anaphase the sister chromatids', {exact: false}).isVisible()));
-    await mitosisCheck.getByLabel('Cell A').check();
-    await mitosisCheck.getByRole('button', {name: 'Check', exact: true}).click();
-    assert(await mitosisCheck.getByText('In cell A the chromosomes are lined up', {exact: false}).isVisible());
-    await mitosisCheck.getByLabel('Cell D').check();
-    await mitosisCheck.getByRole('button', {name: 'Check', exact: true}).click();
-    assert(await mitosisCheck.getByText('In anaphase the sister chromatids', {exact: false}).isVisible());
+    // Mitosis is a question-card lesson: the evidence question keeps its diagram and feedback.
+    const card = page.getByRole('group', {name: 'Look at the diagram. Which cell is in anaphase?'});
+    await card.waitFor();
+    assert(await page.getByRole('img', {name: /Four cells, A to D/}).isVisible());
+    assert(!(await page.getByText('In anaphase the sister chromatids are pulled', {exact: false}).first().isVisible()));
+    const check = page.locator('.ocr-check, .al-check, .check-card, section, div').filter({has: card}).filter({has: page.getByRole('button', {name: 'Check', exact: true})}).last();
+    await card.getByText('Cell A', {exact: true}).click();
+    await check.getByRole('button', {name: 'Check', exact: true}).click();
+    assert(await page.getByText('In cell A the chromosomes are lined up', {exact: false}).isVisible());
+    await card.getByText('Cell D', {exact: true}).click();
+    await check.getByRole('button', {name: /^(Check|Try again)$/}).click();
+    assert(await page.getByText('In anaphase the sister chromatids are pulled', {exact: false}).first().isVisible());
     await page.getByRole('link', {name: 'Explore RP2: root-tip squash and mitotic index'}).click();
     await page.waitForURL('**/#practical-2');
     await page.locator('#mitosis-pilot').waitFor({state: 'visible'});
