@@ -34,7 +34,7 @@ tripleMore("tp-impulse",[
  ["HT","A 200 g trolley at 0.60 m/s hits a stationary 300 g trolley. They stick together. Calculate their velocity.","0.24 m/s","0.40 m/s – leaving out the mass of the first trolley.","0.200 × 0.60 = 0.12 kg m/s. Total mass = 0.200 + 0.300 = 0.500 kg. 0.12 ÷ 0.500 = 0.24 m/s."]
 ]);
 tripleMore("tp-sound",[
- ["F","Sound travels at 340 m/s in air. Calculate the wavelength of a 20 kHz sound, in m.","0.017 m","17 m – not changing kHz to Hz.","20 kHz = 20 000 Hz. 340 ÷ 20 000 = 0.017 m."]
+ ["HT","Sound travels at 340 m/s in air. Calculate the wavelength of a 20 kHz sound, in m.","0.017 m","17 m – not changing kHz to Hz.","20 kHz = 20 000 Hz. 340 ÷ 20 000 = 0.017 m."]
 ]);
 tripleMore("tp-detect",[
  ["HT","An ultrasound echo returns after 0.080 ms. Ultrasound travels at 1500 m/s in the body. Calculate the depth of the boundary, in cm.","6.0 cm","12 cm – not halving.","0.080 ms = 0.000080 s. 1500 × 0.000080 = 0.12 m there and back. 0.12 ÷ 2 = 0.060 m = 6.0 cm."],

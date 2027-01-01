@@ -178,10 +178,10 @@
   {key:"Sound waves make the eardrum vibrate. This only works from 20 Hz to 20 kHz.",vis:steps("Sound wave in air","The eardrum vibrates","Other parts of the ear vibrate","We sense sound: 20 Hz to 20 kHz"),say:"Trace the vibration: air, eardrum, inner parts.",slip:"Pupils say the limit is about loudness. It is about frequency."},[
   ["R","short",1,"HT","What is the range of normal human hearing?","20 Hz to 20 kHz","20 Hz to 20 Hz, or missing the k."],
   ["R","short",1,"HT","Which part of the ear do sound waves cause to vibrate first?","The eardrum"],
-  ["R","short",2,"F","What type of wave is a sound wave in air?","Longitudinal","Transverse."],
+  ["R","short",2,"HT","What type of wave is a sound wave in air?","Longitudinal","Transverse."],
   ["C","short",3,"HT","Why can humans not hear a sound of 30 kHz?","Parts of the ear only vibrate over a limited range of frequencies; 30 kHz is above that range","“It is too quiet.”"],
   ["C","short",2,"HT","Why can sound not travel through space?","There are no particles to vibrate"],
-  ["A","calc",3,"F","Sound with a frequency of 500 Hz travels at 1500 m/s in water. Calculate its wavelength.","3.0 m","750 000 – multiplying.","1500 ÷ 500 = 3.0 m."],
+  ["A","calc",3,"HT","Sound with a frequency of 500 Hz travels at 1500 m/s in water. Calculate its wavelength.","3.0 m","750 000 – multiplying.","1500 ÷ 500 = 3.0 m."],
   ["A","short",3,"HT","Sound passes from air into water and speeds up. What happens to its frequency and its wavelength?","The frequency stays the same; the wavelength increases","Saying that the frequency changes."]
  ]);
  add("tp-detect","waves","Waves for detection",["tp-sound","wv3"],
@@ -275,7 +275,7 @@
   ["C","short",3,"HT","Why does a transformer not work with d.c.?","The magnetic field in the core does not change; so no potential difference is induced in the secondary coil"],
   ["C","calc",2,"HT","A transformer has 1000 primary turns and 50 secondary turns. The primary p.d. is 230 V. Calculate the secondary p.d.","11.5 V","4600 V – turning the ratio upside down.","50 ÷ 1000 × 230 = 11.5 V."],
   ["A","calc",3,"HT","A 100% efficient transformer has Vp = 230 V, Ip = 0.50 A and Vs = 11.5 V. Calculate the current in the secondary coil.","10 A","0.025 A – using the same ratio as for p.d.","230 × 0.50 = 115 W. 115 ÷ 11.5 = 10 A."],
-  ["A","short",3,"F","Why is electricity sent through the National Grid at a high potential difference?","The current is lower for the same power; so less energy is wasted by heating the cables"]
+  ["A","short",3,"HT","Why is electricity sent through the National Grid at a high potential difference?","The current is lower for the same power; so less energy is wasted by heating the cables"]
  ]);
 
  // ---------- Space physics ----------
