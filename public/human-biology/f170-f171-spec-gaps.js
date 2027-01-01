@@ -211,18 +211,18 @@
     goal: "Describe how oestrogen and progesterone support a pregnancy and how hormone changes help to start birth.",
     practice: "3.3.2", revision: 1,
     explain: [
-      "After fertilisation, the embryo implants in the uterine lining. Progesterone, with oestrogen, keeps the lining in place, so it is not shed and there is no period. High levels of both hormones also stop FSH and LH being released, so no new follicle develops and no second egg is released.",
+      "After fertilisation, the embryo implants in the uterine lining. Progesterone, with oestrogen, keeps the lining in place, so it is not shed and there is no period. High levels of both hormones suppress FSH and LH release. A new follicle does not mature for ovulation, and there is no LH surge to trigger the release of another egg.",
       "Near the end of pregnancy the balance of hormones changes. Oestrogen rises compared with progesterone, which makes the muscle of the uterus more able to contract. A hormone from the pituitary gland called oxytocin, which is not one of the five hormones named in the specification, then stimulates strong contractions that push the baby out."
     ],
     takeHome: [
       "In pregnancy, progesterone with oestrogen keeps the uterine lining in place, so there is no period.",
-      "High oestrogen and progesterone stop FSH and LH being released, so no new egg develops.",
+      "High oestrogen and progesterone suppress FSH and LH release, preventing another ovulation.",
       "Near birth, oestrogen rises compared with progesterone, so the uterus muscle contracts more easily."
     ]
   }, kit => [
     {type: "input", key: "pregnancy", heading: "Which hormones keep a pregnancy going?", paragraphs: [
       "Before pregnancy, progesterone from the corpus luteum keeps the uterine lining in place for a short time. If no embryo implants, progesterone falls and the lining is shed in a period.",
-      "If an embryo implants, progesterone and oestrogen stay high. They keep the lining in place, so there is no period. They also stop FSH and LH being released, so no new follicle develops."
+      "If an embryo implants, progesterone and oestrogen stay high. They keep the lining in place, so there is no period. They also suppress FSH and LH release, so a new follicle does not mature for ovulation."
     ]},
     {type: "ask", id: "no-period", q: kit.choice("no-period", "Explain", "Why does a pregnant woman not have a period?", 0, [
       ["Progesterone stays high and keeps the lining in place.", ""],

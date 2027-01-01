@@ -297,11 +297,11 @@ s("f170-low-testosterone","3.3.1.variation","apply","A young man’s testes rele
 
 /* ---------- 3.3.2 Hormones in pregnancy and at birth ---------- */
 sort("f170-pregnancy-birth","3.3.2.pregnancy","core","Sort each change: does it happen during pregnancy, or near the time of birth?",["During pregnancy","Near the time of birth"],
- [["Progesterone keeps the lining of the uterus in place",0],["FSH and LH are not released, so no new egg develops",0],["Oestrogen rises compared with progesterone",1],["The muscle of the uterus contracts strongly",1]],
- "During pregnancy: progesterone keeps the lining in place, FSH and LH are not released. Near the time of birth: oestrogen rises compared with progesterone, the uterus contracts strongly.",
+ [["Progesterone keeps the lining of the uterus in place",0],["FSH and LH stay low, so another ovulation does not occur",0],["Oestrogen rises compared with progesterone",1],["The muscle of the uterus contracts strongly",1]],
+ "During pregnancy: progesterone keeps the lining in place, FSH and LH stay low. Near the time of birth: oestrogen rises compared with progesterone, the uterus contracts strongly.",
  "During pregnancy, the lining must stay in place. At birth, the muscle must push the baby out.","The uterus should not contract strongly until the time of birth.","Which changes keep the baby in the uterus? Which ones push it out?"),
 s("f170-progesterone-drug","3.3.2.pregnancy","apply","A doctor gives progesterone to a woman in early pregnancy, because her own level is low. What does the progesterone do?","It helps to keep the lining of the uterus in place.",
- [["It makes the muscle of the uterus contract strongly.","This would push the baby out too early. Oxytocin causes strong contractions at birth."],["It makes her ovary release another egg.","High progesterone stops the release of FSH and LH, so no egg is released."],["It turns the lining of the uterus into the placenta.","Progesterone does not do this. It keeps the lining in place."]],
+ [["It makes the muscle of the uterus contract strongly.","This would push the baby out too early. Oxytocin causes strong contractions at birth."],["It makes her ovary release another egg.","High progesterone and oestrogen suppress FSH and LH release, preventing another ovulation."],["It turns the lining of the uterus into the placenta.","Progesterone does not do this. It keeps the lining in place."]],
  "It helps to keep the lining of the uterus in place.","If progesterone falls, the lining breaks down. Then the embryo cannot stay in the uterus.","A fall in progesterone causes a period. In pregnancy, the level must stay high.","What happens to the lining when progesterone falls at the end of a cycle?"),
 
 /* ---------- 3.3.3 Pregnancy in later life ---------- */

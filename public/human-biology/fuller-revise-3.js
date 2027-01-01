@@ -283,8 +283,8 @@ s("f170-early-birth-drug","3.3.2.pregnancy","apply","A woman may give birth too 
  "It makes the uterus less likely to contract.","Birth starts when oestrogen rises compared with progesterone. More progesterone delays this change.","Think about the balance of the two hormones, not about one of them alone.","Which change in the two hormones helps the uterus to contract?"),
 w("f170-pregnant-no-egg","3.3.2.pregnancy","apply","Explain why a pregnant woman does not release another egg.",
  [["Progesterone and oestrogen stay high in pregnancy.",["the levels of these hormones are high"],["her hormones change (without which ones)"]],
-  ["They stop the release of FSH and LH.",["they inhibit FSH and LH"],["they stop other hormones (without names)"]],
-  ["Without FSH no follicle grows, and without a surge of LH there is no ovulation.",["no new egg matures or is released"],["she has no eggs"]]],
- "In pregnancy, progesterone and oestrogen stay high. They stop the release of FSH and LH. Without FSH no new follicle grows, and without a surge of LH there is no ovulation.","Name the hormones at each step.","Her ovaries still contain follicles. They do not develop during the pregnancy.","Which two hormones are high? Which two do they stop?")
+  ["They suppress the release of FSH and LH.",["they inhibit FSH and LH"],["they stop other hormones (without names)"]],
+  ["With low FSH a new follicle does not mature for ovulation, and without a surge of LH there is no ovulation.",["no new egg matures or is released"],["she has no eggs"]]],
+ "In pregnancy, progesterone and oestrogen stay high. They suppress the release of FSH and LH. With low FSH a new follicle does not mature for ovulation, and without a surge of LH there is no ovulation.","Name the hormones at each step.","Her ovaries still contain follicles. Low FSH prevents another follicle from maturing for ovulation.","Which two hormones are high? Which two do they stop?")
 ]);
 })();

@@ -353,7 +353,7 @@ window.KeystoneHumanScaffolds={
  "lp-f170-sweat-sketch":{"frame": ["… is on the x-axis and … is on the y-axis.", "The line …", "Then the line …"], "hints": ["Time always goes on the same axis.", "What does a steady rate look like?"]},
  "lp-f170-old-man-cold":{"frame": ["Cold hands show only …", "Confusion …", "Hypothermia means …"], "hints": ["Can skin be cold when the core is normal?", "At what core temperature does hypothermia start?"]},
  "lp-f170-variation-answer":{"frame": ["Before birth, hormones …", "The hormone levels, or …, were …", "So …"], "hints": ["What do hormones control before birth?", "What could be different from usual?"]},
- "lp-f170-pregnant-no-egg":{"frame": ["In pregnancy, … and … stay high.", "They stop the release of …", "So …"], "hints": ["Which two hormones keep the lining in place?", "Which hormones make a follicle grow and cause ovulation?"]},
+ "lp-f170-pregnant-no-egg":{"frame": ["In pregnancy, … and … stay high.", "They reduce the release of …", "So …"], "hints": ["Which two hormones keep the lining in place?", "Which hormones make a follicle grow and cause ovulation?"]},
  "lp-f171-aaa-screening":{"frame": ["An aneurysm often has no …, so …", "The scan shows …", "Doctors can …"], "hints": ["How would a man know that he has an aneurysm?", "What is the danger if nobody finds it?"]},
  "lp-f171-hernia-advice":{"frame": ["Ben …, so …", "He may also …, because …"], "hints": ["Think about the day after a bad night.", "Think about meals with other people."]},
  "lp-f171-hiatus-evening":{"frame": ["After a large meal, her stomach …", "The hernia makes the barrier …", "When she lies flat, …"], "hints": ["What is in a full stomach?", "Which way can acid move when she lies flat?"]},
