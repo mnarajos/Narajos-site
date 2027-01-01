@@ -1,3 +1,4 @@
+import {buttonWords} from './ocr-button-words.mjs';
 import assert from 'node:assert/strict';import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 const base='data/ocr-biology-a/module2/source-code/enzyme-support/alevel/enzyme-rate/';
 for(const suffix of ['', 'colorimeter/']){
@@ -28,6 +29,6 @@ for(const suffix of ['', 'colorimeter/']){
   replace("The initial rate is the rate at the very start, when the casein concentration is known and highest, before it falls.","The initial rate describes the start, before the casein concentration falls.");
   replace("The tangent correctly shows the rate at the start, before denaturation.","In this model, the tangent shows the rate at the start, before simulated loss of activity.");
  }
- const dir='public/ocr-biology-a/module2/enzymes/practical/'+suffix,path=dir+'index.html';if(process.argv.includes('--verify'))assert.equal(readFileSync(path,'utf8'),html,`${path} is stale`);else{mkdirSync(dir,{recursive:true});writeFileSync(path,html);}
+ const dir='public/ocr-biology-a/module2/enzymes/practical/'+suffix,path=dir+'index.html';if(process.argv.includes('--verify'))assert.equal(readFileSync(path,'utf8'),buttonWords(html),`${path} is stale`);else{mkdirSync(dir,{recursive:true});writeFileSync(path,buttonWords(html));}
 }
 console.log(`Original enzyme-rate and colorimeter simulations ${process.argv.includes('--verify')?'verified':'copied'} with OCR working routes, example attribution and separate storage.`);

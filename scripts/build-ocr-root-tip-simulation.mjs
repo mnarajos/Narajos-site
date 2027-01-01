@@ -1,3 +1,4 @@
+import {buttonWords} from './ocr-button-words.mjs';
 import assert from 'node:assert/strict';import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 let html=readFileSync('data/ocr-biology-a/module2/source-code/root-tip-mitosis.html','utf8');
 const rep=(a,b)=>{assert(html.includes(a),`Missing source anchor: ${a}`);html=html.replace(a,b);};
@@ -39,4 +40,4 @@ rep('The root cap at the very tip divides fastest of all","Root cap cells do not
 rep('More fields make the estimate for that root more precise.','More fields can make the estimate for that root more precise.');
 rep('Several fields give a more representative count for one root','Several fairly chosen fields can give a more representative count for one root');
 rep('Counting several fields of each root makes its mitotic index more representative, as long as fields are chosen without looking for dividing cells.','Counting several fairly chosen fields can make a root’s mitotic index more representative.');
-const out='public/ocr-biology-a/module2/mitosis/root-tip/index.html';if(process.argv.includes('--verify')){assert.equal(readFileSync(out,'utf8'),html);console.log('OCR root-tip simulation matches copied source and declared adaptations.');}else{mkdirSync('public/ocr-biology-a/module2/mitosis/root-tip/',{recursive:true});writeFileSync(out,html);console.log('Generated hidden OCR root-tip simulation.');}
+const out='public/ocr-biology-a/module2/mitosis/root-tip/index.html';if(process.argv.includes('--verify')){assert.equal(readFileSync(out,'utf8'),buttonWords(html));console.log('OCR root-tip simulation matches copied source and declared adaptations.');}else{mkdirSync('public/ocr-biology-a/module2/mitosis/root-tip/',{recursive:true});writeFileSync(out,buttonWords(html));console.log('Generated hidden OCR root-tip simulation.');}
