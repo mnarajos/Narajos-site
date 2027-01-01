@@ -8,7 +8,8 @@
     "H420/03 June 2025 Q1(c) describes pathways and co-transport in phloem loading; it does not itself establish every wider root-specific detail.",
     "All 18 exact terms were also checked against every row of the source workbook, including unapproved rows.",
     "The four ECG terms were also checked across all sheets and rows of the source workbook; no matching bradycardia, tachycardia, ectopic or fibrillation text was found. Check latest main and open work again before assigning IDs.",
-    "SCI-1877–1898 are provisionally reserved for the 22 named candidates below after checking current main and open dictionary workbooks. These are proposals only: no workbook row, published dictionary entry or owner approval has been created. The phloem mass-flow hypothesis is recorded separately from the general mass-flow process after source comparison."
+    "SCI-1877–1898 are provisionally reserved for the 22 named candidates below after checking current main and open dictionary workbooks. These are proposals only: no workbook row, published dictionary entry or owner approval has been created. The phloem mass-flow hypothesis is recorded separately from the general mass-flow process after source comparison.",
+    "A later glossary inventory found apex (heart) was missing from the proposals. SCI-1899 is provisionally reserved after checking current main and open dictionary workbooks; it is not allocated, imported or approved."
   ],
   "possibleExistingSenses": [
     {
@@ -292,6 +293,18 @@
       ],
       "review": "independent science review needed; no dictionary ID allocated",
       "proposedEntryId": "SCI-1897"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "apex",
+      "term": "Apex (heart)",
+      "definition": "The pointed lower end of the heart.",
+      "sources": [
+        "OCR H420/01 June 2025 Q20(d) uses apex when describing ventricular contraction; it does not define the term: https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf",
+        "OpenStax Anatomy and Physiology 2e 19.1: https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated",
+      "proposedEntryId": "SCI-1899"
     }
   ]
 }
