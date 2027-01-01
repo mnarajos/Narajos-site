@@ -21614,7 +21614,7 @@
     {
       "id": "SCI-1502",
       "term": "Lymphatic system",
-      "sense": "OCR Cambridge Advanced National Human Biology",
+      "sense": "General",
       "definition": "The system that returns excess interstitial fluid towards the bloodstream.",
       "subject": "Biology",
       "courses": [
@@ -22204,7 +22204,7 @@
     {
       "id": "SCI-1541",
       "term": "atrium",
-      "sense": "OCR Cambridge Advanced National Human Biology",
+      "sense": "heart",
       "definition": "A heart chamber that receives blood and passes it to a ventricle.",
       "subject": "Biology",
       "courses": [
