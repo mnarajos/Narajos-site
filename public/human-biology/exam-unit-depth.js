@@ -356,11 +356,11 @@ C("f171-cell-therapy-example", "f171", 2, "2.1", "2.1.transplants", "core",
  "Organ, cell and gene therapies act at different levels.", "Which option gives the patient new cells?");
 W("f171-therapy-levels-explain", "f171", 2, "2.1", "2.1.transplants", "apply",
  "Describe the difference between an organ transplant, cell therapy and gene therapy.",
- [["Organ transplant: a failing organ is replaced with a donor organ.", ["replaces a whole organ"], ["a new organ"]],
+ [["Organ transplant: a donor organ takes over the function of a failing organ.", ["replaces a whole organ"], ["a new organ"]],
   ["Cell therapy: healthy cells are given to replace faulty cells (for example bone marrow stem cells).", ["replaces faulty cells", "bone marrow transplant"], ["new cells"]],
-  ["Gene therapy: a working copy of a gene is delivered into the patient's cells.", ["supplies a working gene", "delivered by a harmless virus"], ["fixes the DNA"]]],
- "An organ transplant replaces a failing organ with a donor organ. Cell therapy gives healthy cells to replace faulty ones, as in a bone marrow transplant. Gene therapy delivers a working copy of a gene into the patient's own cells.",
- "The three work at different levels: organ, cell and gene.", "Gene therapy does not replace the patient's cells; it gives them a working gene.", "What is replaced or added in each?");
+  ["Gene therapy: a working copy of a gene is delivered into the patient's cells.", ["supplies a working copy", "changes a faulty gene in the patient’s cells"], ["fixes the DNA", "names a carrier without explaining the change"]]],
+ "In an organ transplant, a donor organ takes over the function of a failing organ. Cell therapy gives healthy cells to replace faulty ones, as in a bone marrow transplant. Gene therapy delivers a working copy of a gene into the patient's own cells.",
+ "The three work at different levels: organ, cell and gene.", "Adding a working copy can help cells make a protein even if the original faulty copy is still present.", "What is replaced or added in each?");
 W("f171-therapy-choice-case", "f171", 2, "2.1", "2.1.transplants", "stretch",
  "A single faulty gene stops a child's white blood cells working, so infections are frequent.\n\nTwo treatments are possible: a bone marrow transplant from a matched donor, or gene therapy on the child's own bone marrow cells.\n\nCompare the two treatments for this child.",
  [["Bone marrow transplant: donor stem cells make working white blood cells.", ["new stem cells make healthy white cells"], ["new cells help"]],

@@ -326,11 +326,11 @@ var additions=[
  id:"var3-f171-intervention-match",unit:"f171",area:2,section:"2.1",type:"match",level:"core",
  register:"2.1-r09",
  stem:"Match each type of treatment to what it does.",
- pairs:[["Drug treatment","Uses a chemical to act on a body process or a pathogen"],["Gene therapy","Replaces or changes a faulty gene"],["Cell therapy","Gives a patient new or modified cells"],["Organ transplant","Replaces a whole organ with a donor organ"]],
- model:"Drug → acts on a process or pathogen; gene therapy → changes a faulty gene; cell therapy → gives new cells; transplant → replaces a whole organ.",
+ pairs:[["Drug treatment","Uses a chemical to act on a body process or a pathogen"],["Gene therapy","Adds a working copy of a gene or changes a gene in the patient’s cells"],["Cell therapy","Gives a patient new or modified cells"],["Organ transplant","Provides a donor organ to take over the function of a failing organ"]],
+ model:"A drug acts on a process or pathogen. Gene therapy changes a gene or supplies a working copy. Cell therapy supplies cells. An organ transplant supplies a donor organ.",
  explain:"Treatments work at different levels: molecules, genes, cells and organs.",
- misconception:"Cell therapy is not the same as a transplant. It gives cells, not a whole organ.",
- hintCue:"Which treatment changes a gene, and which gives whole organs?"
+ misconception:"A bone marrow transplant is an example of cell therapy. The transplanted stem cells can make new blood cells.",
+ hintCue:"What does the patient receive in each example?"
 },
 {
  id:"f171-monitoring-timescales",unit:"f171",area:4,section:"4.2.1",catchup:"4.2.1",type:"written",level:"apply",
