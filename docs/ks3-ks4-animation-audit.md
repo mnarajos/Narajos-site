@@ -83,6 +83,7 @@ Layout is stacked: the animation sits directly above the still diagram, and no s
 | `axon-action-potential-propagation` (added 31 December 2026) | A-level "Action potentials" (Key ideas, first chunk, after `axon-voltage-gated-channels`) | "An action potential over time" |
 | `axon-conduction-side-by-side` (added 31 December 2026) | A-level "Speed of conduction and the refractory period" (Key ideas, after the numbered explanation) | "Conduction along a myelinated axon" |
 | `axon-myelin-insulation` (added 31 December 2026) | A-level "Speed of conduction and the refractory period" (Key ideas, after the numbered explanation) | "Conduction along a myelinated axon" |
+| `axon-refractory-period` (added 1 January 2027) | A-level "Speed of conduction and the refractory period" (Key ideas, second chunk) | "The refractory region and impulse direction" |
 | `lipid-structures-in-water` (added 31 December 2026) | A-level "Triglycerides and phospholipids" (Key ideas, second chunk) | "Phospholipids in water" |
 | `lipid-digestion-micelle-formation` (added 31 December 2026) | A-level "Digestion" (Key ideas, second chunk) | "Lipid and protein digestion" |
 | `micelle-lipid-absorption` (added 31 December 2026) | A-level "Absorption in the ileum" (Key ideas, first chunk, after `membrane-cotransport-ileum`) | "Sodium–glucose co-transport" and "Micelles deliver lipid products" |

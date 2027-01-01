@@ -9,9 +9,9 @@
   const lesson = window.KeystoneHumanLessons?.['f170/1.2.1'];
   if (!lesson) return;
   const figure = (file,height,alt,caption) => ({src:'/human-biology/'+file+'.svg',width:280,height,compact:true,alt,caption});
-  const levels = figure('f170-levels-organisation',500,
-    'A cardiac muscle cell contributes to cardiac muscle tissue. The heart contains several tissues; the heart and blood vessels contribute to the circulatory system.',
-    'Follow the cell to its tissue, organ and system. The heart is represented by a symbol; many cells and several tissue types contribute to the organ.');
+  const levels = figure('f170-levels-organisation',686,
+    'Four drawings joined by arrows. A single branched cardiac muscle cell with a nucleus; many of these cells joined as cardiac muscle tissue; the heart, an organ, with its large blood vessels; and the circulatory system, an organ system, with the heart and blood vessels running through the whole body.',
+    'Follow the arrows from one cell to the whole system. Many cardiac muscle cells make up the tissue. The heart also contains other tissues. The heart and the blood vessels together make up the circulatory system.');
   const damage = figure('f170-ventricle-damage',460,
     'A cross-section shows a ventricular muscle wall around a cavity. In a second schematic a hatched region represents damaged muscle. Contraction generates pressure; damaged muscle may reduce blood ejected per beat and, at the same heart rate, per minute.',
     'Compare the muscle walls. A damaged region may reduce ejection per beat; if heart rate and other factors are held constant, less per beat means less per minute. These drawings are not measurements.');

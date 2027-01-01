@@ -34,6 +34,7 @@ const pages = [
   ["A-level Neurones and the resting potential", "/alevel/#catchup-a6-resting", ["axon-resting-potential", "membrane-sodium-potassium-pump"], "Maintaining the resting potential"],
   ["A-level Action potentials", "/alevel/#catchup-a6-actionpot", ["axon-voltage-gated-channels", "axon-action-potential-propagation"], "An action potential over time"],
   ["A-level Speed of conduction", "/alevel/#catchup-a6-speed", ["axon-conduction-side-by-side", "axon-myelin-insulation"], "Conduction along a myelinated axon"],
+  ["A-level Refractory period", "/alevel/#catchup-a6-speed", ["axon-refractory-period"], "The refractory region and impulse direction"],
   ["A-level Synaptic transmission", "/alevel/#catchup-a6-synapse", ["synapse-calcium-channels"], "Calcium triggers transmitter release"],
   ["A-level Absorption in the ileum", "/alevel/#catchup-a3-absorption", ["membrane-cotransport-ileum", "micelle-lipid-absorption"], "Sodium–glucose co-transport"],
   ["A-level Absorption into a lacteal", "/alevel/#catchup-a3-absorption", ["lipid-absorption-lacteal"], "Lipid absorption into a lacteal"],

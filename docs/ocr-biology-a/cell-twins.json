@@ -1568,6 +1568,30 @@
   ],
   "exceptions": [
     {
+      "id": "module2-osmosis",
+      "aqa": "bad37ec2a34d1d2ab332595b2b4e22dd746560643da5fa239dcc525c7bc3ee98",
+      "ocr": "1bdb9c562bd15c936c644c226abb484c337cbc5fe21b8a233d7133b01063ae88",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "09d093bd835bcd4ce73978ebd7f5b3cbef2a7194c9dcb4e77cc6d2b30d7ac201",
+      "ocr": "674a62007f2bca775b318afe494b7a800a14c4125d18f4ddc60d79e8eb04acec",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "c829355635985212db5629ac6c367b7fff0141174efadb73a77ef82943ae8691",
+      "ocr": "3c8ae8cc8b6ddb4cc2682abe8b1e6a4d0dc5e5ae2498960547e60996ee50f676",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "bf22a47b8b1193948e48147a7c197c14ea35a63bab3577f133a0b75e166282c0",
+      "ocr": "6c8fe5318a9e5a923c89d8e7ea0bf56bdf70487131fed6e0f3a93ee573c22540",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
       "id": "microscopy",
       "aqa": "3fd917221ba35fafd8b608190b25d00172a77509133977791e1ab08b2ffbf48e",
       "ocr": "4eb316c90208e1e46d6b6f3057cce2c5d5aea5584c637d96ba29c141be997b4a",
@@ -4172,142 +4196,226 @@
       "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
     },
     {
-      "id": "microscopy",
-      "aqa": "73591ffbfdfc1d4d8522e31fc0bc161af03fd14c922c63c8d7090e98c6b2c619",
-      "ocr": "eb39f57b94e0033b2e07cbddaa39563d38bdd0b82b701acaf79819bd50abc882",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
-    },
-    {
       "id": "eukaryotic",
-      "aqa": "652709a219091f246377e8dc04cd5c03afc377e8566ea02ab82957e3ed6f288e",
+      "aqa": "40198a657198570c12b05cbcaf86d49e2cff062ad91856bdcc72601acd83dc50",
       "ocr": "98732c431a52432049d9cb8208d38f971510635ef5b9bbb809b23d7d0fc924d6",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "prokaryotic",
-      "aqa": "b73d3b274a9b3f574a3942256644114f0ecf87a9a3c7b7c13cd6a0dca6eb1271",
+      "aqa": "d657a37a2fdf28638befedada48200855e127122c3d37e3e996801062f3f103a",
       "ocr": "61238ac28fbc9e36570f6e7943ce14ffa6f9985001720901780ad342c53ac00f",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "b7c3ce3ba6553f79fca125fbe7c3c4077c2d96c09a24398f9a1270bef67b29be",
+      "ocr": "e0753df20d563d3977faaeaa5be4e7a3937c675995e7ac402d1fcb9feeb59d0b",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "dd2ebaa6b70cfcf75ce8269e8920e970ef7c36a4aacbffc6df56eafc6726fa81",
+      "ocr": "424c5d4c8762ed096eda16fc253eab7086ac6b9009d594186441d094e454cdc6",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-active",
+      "aqa": "55b4a989f7275118bfdc5c6a2827d940f853503d76f81f599095393ec8131507",
+      "ocr": "c3f81979fa118fe3969ba3afca6bb9f0df746ee10ca215b515d8087cf67c672f",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-monomers",
-      "aqa": "e35525903f3bac449d6b6f0e3283472a6504470ebc683596cb45386e7193e40b",
+      "aqa": "1be3349c4446384cd046d8fd8276b7839c7acf47ba19c8f7706fbaa068c5a553",
       "ocr": "262935f02030d3a642b177c821454ea25d39eb720fd5cd5a33f848fb2f69b2d7",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-sugars",
-      "aqa": "8232a86935282bcb28750d5414d5ee859626f4fff3209367d9ce0ee8a857ef32",
+      "aqa": "90a1f046170f77ad6fbd610003f56bac7d990c7403b6de25f9b03fed3698ad99",
       "ocr": "716cf86cd9fed25d52b9e69159acbfb919598314eb7d328b0ee5ad2bc89e7296",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-polysaccharides",
-      "aqa": "e95704a1fbf1eaa666da3bcfae6dfd0450c63ea14d8988ddaa22e8fe415816b3",
+      "aqa": "b4612c9575fcee72c53e186e94a2db36d8fd708ebaf2fe3f7a9a2f5f6abf28ab",
       "ocr": "81b1a1e11af92cdf90ec44cbd40d7feb96d0fe35760b3ea7e69950522f1e95b9",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-lipids",
-      "aqa": "1c529fb2fb4b235d6c49720a2a65457546ecd2f519635ddcddda40cdcb9b98f5",
+      "aqa": "14b8392e62e73d9da09bc2701c210bb01e546710802177026e50bde3cf1f5b31",
       "ocr": "1cf2d90c844d03789bc291f0e729e123017119827bc48112e5a64b6bfd3e1511",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-nucleic",
-      "aqa": "97ce82d565b3621016e495adc8d9b4b820e9c7de2976fcdf52f565e4877d8dc2",
+      "aqa": "dd6dc36d93dde0a29e7a3a1ae9b68d29e509ee2d68e0c7c9531417ec0cb62efa",
       "ocr": "608c3abc5c51a443d27f406565ac35ed1cef13a09d1f658085491c1153ee9c47",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-atp",
-      "aqa": "3df8714c001bd7426d299df9d635d107c373a1fbe55ec21d9a0cfb384731a8c7",
+      "aqa": "21f112be07e28c17cdbbe93ce7baeadb959497768aef40b04c2b1f5ad5c6a518",
       "ocr": "3908670aa486b2eba952968550c19a388b181bdc19b9b35503c2da3b13ffc01d",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-tests",
-      "aqa": "a9ebdaf7cdc409e9ae843c61960c0102e16051a9e6969ee30d878d8b0b66d534",
+      "aqa": "3a8f0d5fbd32337987dc80b0f4868fb2ca6853d1c52585ea0aed1a63b13e17ff",
       "ocr": "2fd0f1303c8034e78912d94944bba678c43fe7320838a572b53d689ce8f6f29c",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-mitosis",
-      "aqa": "ba3ba4ca5cc32b8c9769bdf7cba762994fb6bceabfd78658919047fb04e723fb",
+      "aqa": "b024347486e30b82693e5347c26fd4dbaa6c5f7285f3cac455a266e8be1280a7",
       "ocr": "4c7c776c8ba2afebb8b381c4fd5a3d2f43d64b109768063cf23f568583556105",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-meiosis",
-      "aqa": "9e6fbcb1c23d78325f2e7e996d05071efe0f311c88414918ea48a46289f2ae11",
+      "aqa": "be4f6f773f4275853c3de4817f6d589628de33d19e2a2f4c7ce1dac5956e6daf",
       "ocr": "9fe52226be42f93a19d5af39b4f186d3c536cf69ecbf6167411bb93f7103f0c6",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-meiosis-variation",
-      "aqa": "6cc127b2250b1c0f0730d963d9c8d0dc064b35264a85928743ff086cb1b53664",
+      "aqa": "b89192f94904066b9b21e1853ddd805cea6d287b92ca8ad3a445519a18448ee9",
       "ocr": "0fe209a2e4b337e8ee1fda714b51334d0d296ed389d4100377db7e20f344d04e",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-proteins",
-      "aqa": "88b67e0cab52174a3d5a9277a199446725fca2e8f7c7328b4247ab9a1156bcea",
+      "aqa": "0ee37a88fb06bb793e34e40271fdd3395260182e060be18f80abba7f20b4a741",
       "ocr": "1cc696439558ec44933ae602c13d05e785e2f1cbac047d57d70594f7ee64bf49",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-enzymes",
-      "aqa": "e1af7a8b4ca823ad5c167f75243bf53f4a5be7eeeedbebd02d2948ebc2aaf0bc",
+      "aqa": "7c48fba46299574d6dff305ccc0808cc92ed8d27f810688829e4bd44368b39f0",
       "ocr": "2d9469c2c563b7380430b6d0f040506eb888e87fa6fc6b798c39a5eecc1daa03",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-enzyme-factors",
-      "aqa": "1f099b1985c1d72cb3d4ad39f5bc2d9938b065e4e96d196c98d0ed7af80c8c0e",
+      "aqa": "e141d6e15059ea00aa5598f99389279dfa0f9117f900725738a955de19c33a61",
       "ocr": "5725540f77ec407b6e2fa206e1e771462a551cf542f19c1f70738dbadc5c45b5",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-enzyme-inhibitors",
-      "aqa": "f4618ee450f43f07f53bc99e33609370e00c2b93e16980982d30342847130ec1",
+      "aqa": "9f4012ab02fb5618f45c4c73d0ca187eaea175fd018d7bae1511ba6e75cebf88",
       "ocr": "60617a14a3e97b50de754272d91a3268bf38ca1d8b3d53028e1ae2c4eab3df27",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-water",
-      "aqa": "196adc11bfa4587aea8df2f1c05abcee3b4005854b1660a7b5144ed19738b96c",
+      "aqa": "e83bc78387d18fcac713089e3cadd36ac4c286b3e232c63369226875b0521aca",
       "ocr": "ecbdcb409927a9e6c557c72f33ee6dc976a164765ef3e0fa4e2118490eb47a4e",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
       "id": "module2-replication",
-      "aqa": "94fcfc4a1176d702ca21a355d4299103823bc75472bd8b23407a7ea173526f0e",
+      "aqa": "fee8229e0ff8b5646a22ba71014d2668f596102df53f0ca69ffc74b8abb57669",
       "ocr": "2c67979092b6e25ca30742c95c326e57990bebe46cc4ea1736f606a6e59d9099",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
-      "id": "module2-gene-code",
-      "aqa": "907ac5ab33462ed20499a9e550957fa3d200aa6509c6b0e2fbe1b7d5e50bf03f",
-      "ocr": "674a62007f2bca775b318afe494b7a800a14c4125d18f4ddc60d79e8eb04acec",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "id": "module2-chromatography",
+      "aqa": "a44991e85c7feb4b341637b453e8db751f77eec6895b8a466a71c2a9d2fc70f4",
+      "ocr": "84ba7ea0f36b1eed95658b9d0c2af9d14b33cf7ce1ffd855f3d3d4bace7ac915",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
-      "id": "module2-gene-transcription",
-      "aqa": "74fb557bae156dd2cc0fc58ad5c353ace053f06e29bae056900f19493b8656c0",
-      "ocr": "3c8ae8cc8b6ddb4cc2682abe8b1e6a4d0dc5e5ae2498960547e60996ee50f676",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "id": "module3-ventilation",
+      "aqa": "349042b314a901b4e48ca6f39895b3dded58719b420141c33b76b6b27138c180",
+      "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
-      "id": "module2-gene-translation",
-      "aqa": "12908f10ac50d7627fdab1f62cb7a92ed0dafa4158d5f2bf9b0c05b20d8a2bec",
-      "ocr": "6c8fe5318a9e5a923c89d8e7ea0bf56bdf70487131fed6e0f3a93ee573c22540",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "id": "module3-spirometry",
+      "aqa": "d5979bb46f61ffc03e19bce21659d1beec5cdcb115e9e78c80d386c6dedbf304",
+      "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "2cc79cc25bbe87213c3bacc08ef5a394d54641c8fc765d3c0490fc98a8a7107f",
+      "ocr": "eb39f57b94e0033b2e07cbddaa39563d38bdd0b82b701acaf79819bd50abc882",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "0b13b4f792c904c0c88e8f00415f2c8e10a3bedce658e21f1657e7f716b057a5",
+      "ocr": "e0753df20d563d3977faaeaa5be4e7a3937c675995e7ac402d1fcb9feeb59d0b",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "06b7836092de310968d22abfb0b56ca1109e7553ced4dd7aeb4b4adf17929835",
+      "ocr": "4c7c776c8ba2afebb8b381c4fd5a3d2f43d64b109768063cf23f568583556105",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-mitindex",
+      "aqa": "1b1c15b36e47d3660ce3a2cf8122b67551041f6c3ffb6475ffce3a33c120fa3b",
+      "ocr": "72ea25d50341d5ef86d4de6e3caca1b8d580a60c15e8643bcabcd8de9232dc7e",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "9d536b346c64ed0641d01b2dd68c0e172bd6b6337c3f5bdb73bf8dbf46268ae8",
+      "ocr": "1cc696439558ec44933ae602c13d05e785e2f1cbac047d57d70594f7ee64bf49",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "01da2b1bf510c2e5ec9ba8f7ddb9ca67a64b3777a739cf39ce7951c82d1e6d0c",
+      "ocr": "2d9469c2c563b7380430b6d0f040506eb888e87fa6fc6b798c39a5eecc1daa03",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "fa162b046535826e1b64fdf8e947a234c50d75c75ab1a5d56c4b55ad67a792b3",
+      "ocr": "5725540f77ec407b6e2fa206e1e771462a551cf542f19c1f70738dbadc5c45b5",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "701190a1fb025993bc1a7043919d3733da578431cf5b6c366c9219be2b0211bf",
+      "ocr": "60617a14a3e97b50de754272d91a3268bf38ca1d8b3d53028e1ae2c4eab3df27",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "4e1c2b0d9434b74db43abcf27b8ad4377293d86749eef9e96953812678512c64",
+      "ocr": "ecbdcb409927a9e6c557c72f33ee6dc976a164765ef3e0fa4e2118490eb47a4e",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "0e6d57ea5d345a52913c347916d804a81570d71d99d7951d0b3913d668e63385",
+      "ocr": "2c67979092b6e25ca30742c95c326e57990bebe46cc4ea1736f606a6e59d9099",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     },
     {
       "id": "module2-stem-cells",
-      "aqa": "72fe82ef4ca6176d9517444a834b286c03697bf8c1944b27a70bc40b1c7cd2f8",
+      "aqa": "5cb6549a9ac5f0e5d5ef5691dd28e110b812e39fe853048864564df777b593b0",
       "ocr": "d2eff8dbd8341010cadd91a754ed391339cb1614619893800af0a958983262f7",
-      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "18c1887e3391218f50486e6afb1e50ecb5b7d28d809130d1de8b04223ea7c6e2",
+      "ocr": "456c7bb4dc0b3759c9ed5bc4c84aa86a321010aa1bdcb711aa5da9846bbb7d75",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "5fe488ded525286d50d0c17ca1be56481c1013001d6154c4a16851b606ab0bd3",
+      "ocr": "b5f99fc5f2fa8fcd320cf42d266f7ce6c45f102e5c3853887f5d2306cc36e8a3",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     }
   ]
 }
