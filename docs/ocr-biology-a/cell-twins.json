@@ -1873,7 +1873,8 @@
         "public/ocr-biology-a/module3/xylem/vocabulary.js",
         "public/ocr-biology-a/module3/xylem/trial.js",
         "public/ocr-biology-a/module3/xylem/practice/index.html",
-        "public/ocr-biology-a/module3/xylem/practice/marking.js"
+        "public/ocr-biology-a/module3/xylem/practice/marking.js",
+        "public/ocr-biology-a/module3/xylem/revise/photos.js"
       ],
       "sources": [
         "public/alevel/catchup-transport-figures.js",
@@ -1908,7 +1909,8 @@
         "public/ocr-biology-a/module3/phloem/vocabulary.js",
         "public/ocr-biology-a/module3/phloem/trial.js",
         "public/ocr-biology-a/module3/xylem/practice/index.html",
-        "public/ocr-biology-a/module3/xylem/practice/marking.js"
+        "public/ocr-biology-a/module3/xylem/practice/marking.js",
+        "public/ocr-biology-a/module3/phloem/revise/photos.js"
       ],
       "sources": [
         "public/alevel/catchup-phloem-loading.js",
