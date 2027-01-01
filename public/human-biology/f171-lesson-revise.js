@@ -173,6 +173,15 @@ w("f171-retinal-outcome","2.2","apply","After treatment for wet macular degenera
  "A stable score can be clinically valuable even when the person still has difficulty seeing.",
  "Which groups belong in the numerator?"),
 
+w("f171-retinal-plans","2.2","apply","Sal has early diabetic retinopathy. Jo has wet macular degeneration with leaking blood vessels.\n\nCompare how their care teams could protect their sight. State one shared aim and explain one action for each person.",
+ [["Both plans aim to preserve sight or limit further sight loss.",["both aim to maintain vision for everyday activities"],["both have an eye disease"]],
+  ["For Sal, repeat eye checks can detect worsening before she notices a change.",["managing blood glucose can reduce the risk of further damage to retinal vessels"],["check her eyes without saying why"]],
+  ["For Jo, anti-VEGF injections can reduce leakage from abnormal vessels.",["injections can slow the growth of abnormal vessels in wet macular degeneration"],["give medicine without explaining what it targets"]]],
+ "Both teams aim to preserve sight. Sal can have regular eye checks to detect worsening retinal damage. Jo may be offered anti-VEGF injections to reduce leakage from abnormal vessels.",
+ "Link each action to the change it monitors or treats. Other appropriate actions with a clear reason can earn credit.",
+ "The treatment decision depends on the changes in the eye. Injections can also be appropriate for some people with diabetic retinopathy.",
+ "What could change over time in Sal’s eyes? What is already happening in Jo’s?"),
+
 /* ---------- 3.2.1 Cancer and clinical immunology ---------- */
 s("f171-immunodeficiency-cancer","3.2.1.cancer","core","Why does an immunodeficiency increase the risk of some cancers?","Fewer abnormal cells are found and destroyed.",
  [["Pathogens change into new cancer cells.","Cancer cells are the body’s own cells. They are not pathogens."],["The body makes too many antibodies.","In many immunodeficiencies, the body makes too few antibodies."],["The person’s cells cannot divide.","Cancer cells divide without control."]],
