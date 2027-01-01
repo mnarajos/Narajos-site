@@ -96,7 +96,17 @@
   .phasebar{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
     border-radius:11px;padding:8px 13px}
   .phasebar .ph{font-size:15px;font-weight:800}
-  .phasebar .clock{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:700}
+  /* The three phases keep their places and the current one is filled in, so nothing jumps as the heart moves on. */
+  .phase-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+  .phase-steps span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:4px;
+    border:2px solid var(--line);border-radius:9px;font-size:14px;font-weight:800;line-height:1.2;color:var(--muted)}
+  .phase-steps span[aria-current]{background:#111e2b;border-color:#111e2b;color:#fff}
+  body[data-scene="mech"] .phasebar{flex-wrap:wrap}
+  body[data-scene="mech"] .phasebar .ph{order:2;font-size:13px}
+  body[data-scene="mech"] .phasebar .sound{order:3;font-size:13px;min-height:1.7em}
+  .phasebar .sound.on{background:#0b63c4;color:#fff;border-radius:99px;padding:1px 10px}
+  body[data-scene="mech"]:not([data-level="3"]) .phasebar .ph{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  body:not([data-scene="mech"]) .phase-steps{display:none}
   .phasebar .sound{margin-left:auto;font-weight:800;font-size:15px;opacity:0;transition:opacity .1s}
   .phasebar .sound.on{opacity:1}
 
@@ -108,7 +118,7 @@
     body[data-scene="elec"] .status{min-height:140px}   /* one short message here; room for the longest, so nothing moves */
     body[data-scene="mech"][data-level="1"] .chips{min-height:0}
     body[data-scene="mech"][data-level="1"] .status{min-height:150px}
-    .phasebar{min-height:58px} .phasebar .clock{min-width:12ch} }
+    .phasebar{min-height:58px} }
   @media(max-width:359px){ body[data-scene="mech"][data-level="1"] .status{min-height:178px} }   /* the longest message wraps further here */
   /* Level 1 (Observe): the readouts are redrawn while the heart runs, so hide the later-level ones here */
   body[data-level="1"] .chips .lvl2, body[data-level="1"] .status .lvl2{display:none}
@@ -317,8 +327,8 @@
     </div>
 
     <div class="phasebar">
+      <div class="phase-steps" id="phase-steps"><span>Atrial systole</span><span>Ventricular systole</span><span>Diastole</span></div>
       <span class="ph" id="phase-name">—</span>
-      <span class="clock" id="phase-clock"></span>
       <span class="sound" id="sound-flash"></span>
     </div>
 
@@ -914,6 +924,7 @@ function paintGraphMech(w,h,zoom){
   S.gmap={L:L*zoom,R:R*zoom,w:w*zoom};        // screen units, so click-to-scrub matches the axes
   drawGraphCursor(w,L,R,T,vBot,pxX,pyP,pyV);
 }
+const SOUND_BLUE="#0b63c4";
 function paintGraphStill(w,h){
   const L=44,R=NarajosGraphSeries.labelMargin(gx,CARDIAC_TRACES.map(series=>series.label)),T=14,Bpv=0.60;              // pressure area on top 60%
   const pTop=T,pBot=T+(h-T-26)*Bpv, vTop=pBot+16,vBot=h-26;
@@ -968,19 +979,24 @@ function paintGraphStill(w,h){
     VEVENTS.forEach(([ph,lab,snd],i)=>{
       const top = (i%2===0);                 // alternate rows
       const ly = top ? T+2 : T+22;
-      gx.strokeStyle=snd?"#111e2b":"#b0c0cf";gx.lineWidth=snd?1.2:0.9;
+      gx.strokeStyle=snd?SOUND_BLUE:"#b0c0cf";gx.lineWidth=snd?1.2:0.9;
       gx.beginPath();gx.moveTo(pxX(ph),T);gx.lineTo(pxX(ph),vBot);gx.stroke();
       gx.font="700 8.5px system-ui,sans-serif";gx.textAlign="center";gx.textBaseline="top";
       if(phoneScreen.matches) return;        // phones: lettering goes on after all the lines, below
       gx.fillStyle="#39485a";gx.fillText(lab,pxX(ph),ly);
-      if(snd){gx.fillStyle="#111e2b";gx.fillText(snd,pxX(ph),ly+10);}
     });
     if(phoneScreen.matches) VEVENTS.forEach(([ph,lab,snd],i)=>{
       const ly=(i%2===0)?T+2:T+22;           // a white edge keeps each word clear of the dashed lines
       gx.setLineDash([]);gx.strokeStyle="#fff";gx.lineWidth=3;gx.lineJoin="round";
-      for(const [word,y,col] of [[lab,ly,"#39485a"],[snd,ly+10,"#111e2b"]]){
-        if(!word) continue;
-        gx.strokeText(word,pxX(ph),y);gx.fillStyle=col;gx.fillText(word,pxX(ph),y); }
+      gx.strokeText(lab,pxX(ph),ly);gx.fillStyle="#39485a";gx.fillText(lab,pxX(ph),ly);
+    });
+    // heart sounds are what is heard, not a pressure or a valve: their own colour and shape, above the plot
+    gx.setLineDash([]);gx.font="800 9px system-ui,sans-serif";gx.textAlign="center";gx.textBaseline="middle";
+    VEVENTS.forEach(([ph,lab,snd])=>{
+      if(!snd) return;
+      gx.fillStyle=SOUND_BLUE;gx.beginPath();
+      if(gx.roundRect)gx.roundRect(pxX(ph)-11,0.5,22,13,6.5);else gx.rect(pxX(ph)-11,0.5,22,13);
+      gx.fill();gx.fillStyle="#fff";gx.fillText(snd,pxX(ph),7.5);
     });
     gx.setLineDash([]);
   }
@@ -1266,8 +1282,9 @@ function setHTML(el,html){ if(el.__html!==html){el.__html=html;el.innerHTML=html
 function updatePanels(){
   const m=model(S.phi), cp=corePhaseOf(S.phi);
   document.getElementById("phase-name").textContent = S.scene==="mech" ? mechPhaseLabel() : elecPhaseName();
-  document.getElementById("phase-clock").textContent =
-    (S.phi*(60/S.hr)*1000|0)+" ms / "+(60/S.hr*1000|0)+" ms";
+  [...document.getElementById("phase-steps").children].forEach((el,i)=>{
+    if(CORE[i]===cp) el.setAttribute("aria-current","step"); else el.removeAttribute("aria-current");
+  });
 
   const chips=document.getElementById("chips");
   if(S.scene==="mech"){
@@ -1324,10 +1341,14 @@ function elecCoach(){const p=((S.phi%1)+1)%1,q=qOnset();
 function elecPhaseNameShort(){return elecPhaseName();}
 
 /* ---------- loop ---------- */
-let last=performance.now(), lastPanels=0;
+let last=performance.now(), lastPanels=0, holdUntil=0, shownState="";
+/* The full cycle waits once in each phase, part way through, so the phase, the valves and the arrows can be read together. */
+const HOLD_MS=1500;
+const holdPoints=()=>[CROSS.avClose*0.6,(CROSS.slOpen+CROSS.slClose)/2,(CROSS.avOpen+1)/2];
 function frame(now){
   if(document.body.classList.contains("reading")){ last=now; requestAnimationFrame(frame); return; }   // the heart is off screen
   const dt=Math.min(0.1,(now-last)/1000); last=now;   // a stall must not leap the heart forward
+  if(!S.running)holdUntil=0;
   if(S.running){
     if(S.focus!=null && CORE[S.focus]){       // play just one phase, slowly, on a loop
       const ph=CORE[S.focus], span=Math.min(ph.b,1)-ph.a, secs=3.2;
@@ -1337,7 +1358,12 @@ function frame(now){
       detectSounds();
     } else {
       const cyclesPerSec = (S.hr/60) * S.speed;
-      S.phi=(S.phi+dt*cyclesPerSec)%1;
+      if(now>=holdUntil){
+        let next=S.phi+dt*cyclesPerSec;
+        const hold=S.scene==="mech" && holdPoints().find(h=>S.phi<h && next>=h);
+        if(hold){ next=hold; holdUntil=now+HOLD_MS; }
+        S.phi=next%1;
+      }
       if(S.scene==="elec" && S.block){ S.ventPhi=(S.ventPhi+dt*(38/60)*S.speed)%1; }
       else S.ventPhi=S.phi;
       detectSounds();
@@ -1352,7 +1378,9 @@ function frame(now){
     updateWhoosh(Math.min(1,dVol/260));
   } else updateWhoosh(0);
   // ten readout updates a second is plenty while playing, and saves laying the page out every frame
-  if(!S.running || now-lastPanels>=100 || now<lastPanels){ lastPanels=now; updatePanels(); }
+  // and at once when the phase or a valve changes, so the words never trail the picture
+  const m=model(S.phi), state=corePhaseOf(S.phi).n+m.avOpen+m.slOpen;
+  if(!S.running || state!==shownState || now-lastPanels>=100 || now<lastPanels){ shownState=state; lastPanels=now; updatePanels(); }
   requestAnimationFrame(frame);
 }
 function detectSounds(){
