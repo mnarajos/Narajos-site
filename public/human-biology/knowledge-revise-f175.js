@@ -78,9 +78,9 @@
   X("a1-cycle-order", "1.1", "core", "complete", "f175/a1#cycle", "C:M R:M A:M S:M", {
     type: "order", stem: "Put these events in one menstrual cycle in order.",
     items: ["FSH stimulates a follicle to grow", "Oestrogen thickens the uterine lining", "An LH surge triggers ovulation", "The corpus luteum releases progesterone"],
-    model: "FSH → oestrogen → LH surge → progesterone",
+    model: "Follicle growth → rebuilding of the uterine lining → ovulation → progesterone release by the corpus luteum",
     explain: "The follicle grows and releases oestrogen before the LH surge; the corpus luteum forms after ovulation.",
-    misconception: "Progesterone comes after ovulation, from the corpus luteum.",
+    misconception: "Hormones can be present at the same time. These events are ordered by their main effects during the cycle.",
     hintCue: "Which structure forms only after ovulation?" });
   S("a1-acrosome", "1.2", "core", "recognise", "f175/a1#fusion", "C:M R:M A:M S:L",
     "What does the acrosome of a sperm release?",
@@ -1075,7 +1075,7 @@
   // Routes and meeting
   C("g-sperm-path", "1.2", "warmup", RO, "Which tube carries sperm away from the epididymis?",
     "Vas deferens",
-    [["Oviduct", "The oviduct is in the female reproductive system."], ["Ureter", "A ureter carries urine from a kidney."], ["Fallopian tube", "This is another name for the oviduct."]],
+    [["Oviduct", "The oviduct is in the female reproductive system."], ["Ureter", "A ureter carries urine from a kidney."], ["Urethra", "Semen enters the urethra later in its route."]],
     "Sperm travel from the epididymis along the vas deferens.", "Think about the male route.");
   C("g-exit", "1.2", "core", RO, "Through which tube does semen leave the body?",
     "Urethra",
@@ -1118,7 +1118,7 @@
     "The follicle stays in the ovary and forms the corpus luteum.", "It stays in the ovary.");
   C("h-oestrogen", "1.1", "core", CY, "Which hormone from the growing follicle helps rebuild the uterine lining?",
     "Oestrogen",
-    [["LH", "LH triggers ovulation."], ["FSH", "FSH supports follicle growth."], ["Progesterone from the testes", "The lining is rebuilt by oestrogen from the follicle."]],
+    [["LH", "LH triggers ovulation."], ["FSH", "FSH supports follicle growth."], ["Progesterone", "After ovulation, progesterone from the corpus luteum helps maintain the lining. Oestrogen from the growing follicle helps rebuild it earlier in the cycle."]],
     "Oestrogen helps rebuild the lining after menstruation.", "The follicle releases it before ovulation.");
   C("h-day-one", "1.1", "warmup", CY, "What is day 1 of the menstrual cycle?",
     "The first day of bleeding",
