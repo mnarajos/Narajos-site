@@ -145,6 +145,12 @@ s("f171-barn-dust","1.3.1.fungi","apply","A man sweeps old bird droppings out of
  "He breathed in spores from the dust.","Histoplasma is a fungus. Its spores can be in soil or dust that contains bird or bat droppings.","The droppings do not cause the disease. The fungus in them does.","What did he put into the air when he swept?"),
 
 /* ---------- 2.1 Dietary programmes ---------- */
+w("f171-diet-weight-trend","2.1.diet","apply","Jo has COPD. She lost 3 kg in six weeks, reaching 55 kg. She started higher-energy meals to prevent further loss. Her mass stays at 55 kg for six weeks. Breathlessness persists. Explain whether the programme met its aim.",
+ [["Her mass stayed at 55 kg after falling by 3 kg, consistent with meeting the aim over those six weeks.",["she stopped losing weight after the meals were introduced"],["she regained 3 kg"]],
+  ["Breathlessness can persist because meeting her energy needs does not repair the lung damage.",["the meals aimed to prevent weight loss, so continued breathlessness does not by itself show failure"],["the diet cured her COPD"]]],
+ "Jo stopped losing weight over the six weeks, which is consistent with the aim of the meals. Her breathlessness does not show that the programme failed. Extra dietary energy can help maintain her mass while the underlying lung damage remains.",
+ "Compare the two periods and judge the outcome the meals were intended to change. The weight record alone cannot establish that the meals caused the change.",
+ "Stopping further loss and regaining lost mass are different outcomes.","What was the aim? Which finding measures it directly?"),
 match("f171-diet-reasons","2.1.diet","core","Match each condition to the reason for a dietary programme.",[["Iron-deficiency anaemia","To replace a missing nutrient"],["Type 2 diabetes","To keep blood glucose steady"],["COPD with weight loss","To give more energy for breathing"],["An operation in six weeks","To prepare the body for surgery"]],
  "A dietary programme always has a reason. The reason depends on the patient.","A dietary programme is not only for people who want to lose weight.","What does each patient need: a nutrient, steady glucose, more energy or preparation?"),
 s("f171-diet-not-working","2.1.diet","apply","A dietitian gives a man with type 2 diabetes a meal plan. After three months, his blood glucose is still high. Which reason could explain this?","He could not afford the food in the plan.",

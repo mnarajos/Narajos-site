@@ -355,6 +355,7 @@ window.KeystoneHumanScaffolds={
  "lp-f170-pregnant-no-egg":{"frame": ["In pregnancy, … and … stay high.", "They stop the release of …", "So …"], "hints": ["Which two hormones keep the lining in place?", "Which hormones make a follicle grow and cause ovulation?"]},
  "lp-f171-aaa-screening":{"frame": ["An aneurysm often has no …, so …", "The scan shows …", "Doctors can …"], "hints": ["How would a man know that he has an aneurysm?", "What is the danger if nobody finds it?"]},
  "lp-f171-hernia-advice":{"frame": ["Ben …, so …", "He may also …, because …"], "hints": ["Think about the day after a bad night.", "Think about meals with other people."]},
+ "lp-f171-diet-weight-trend":{"frame":["Before the programme, Jo’s mass …","During the programme …","Breathlessness can persist because …"],"hints":["Compare her mass over the two six-week periods.","Which change were the meals intended to bring about?"]},
  "lp-f171-hiatus-evening":{"frame": ["After a large meal, her stomach …", "The hernia makes the barrier …", "When she lies flat, …"], "hints": ["What is in a full stomach?", "Which way can acid move when she lies flat?"]},
  "lp-f171-why-biopsy":{"frame": ["These findings can also be caused by …", "In a biopsy, …", "This shows …"], "hints": ["Which other illness makes a node swell?", "Who examines the sample, and what does this person look for?"]},
  "lp-f171-parkinsons-daily":{"frame": ["His hands shake, so …", "He is slow to start walking, so …"], "hints": ["Which tasks need steady hands?", "When does a person need to move quickly?"]},

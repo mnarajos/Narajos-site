@@ -253,7 +253,7 @@
     practice: "a2", revision: 1,
     explain: [
       "A dietary programme is a planned change to what a person eats or drinks. A clinician introduces one for a reason: to manage a condition, to replace a nutrient the body lacks, to reduce the risk of the condition getting worse, or to prepare for another treatment such as surgery.",
-      "For example, a person with type 2 diabetes may follow a programme that helps keep blood glucose steady. A person with iron-deficiency anaemia may be asked to eat more iron-rich foods. A person with COPD uses more energy to breathe, so high-energy meals can prevent weight loss and keep the breathing muscles strong. A programme supports other treatment. It does not by itself cure the cause of a disease, and it works only if the person can follow it."
+      "For example, a person with type 2 diabetes may follow a programme that helps keep blood glucose steady. A person with iron-deficiency anaemia may be asked to eat more iron-rich foods. Some people with COPD use more energy to breathe. If someone is losing weight, higher-energy meals can help them meet their energy needs. A programme supports other treatment. It does not by itself cure the cause of a disease, and it works only if the person can follow it."
     ],
     takeHome: [
       "A dietary programme is introduced to manage a condition, replace a missing nutrient, reduce risk or prepare for treatment.",
@@ -265,8 +265,9 @@
       "A dietary programme is a planned change to what a person eats or drinks. A clinician introduces one for a reason: to manage a condition, to replace a nutrient the body lacks, to reduce the risk of the condition getting worse, or to prepare for another treatment such as surgery."
     ]},
     {type: "input", key: "limits", heading: "What can a dietary programme not do?", paragraphs: [
-      "For example, a person with type 2 diabetes may follow a programme that helps keep blood glucose steady. A person with iron-deficiency anaemia may be asked to eat more iron-rich foods. A person with COPD uses more energy to breathe, so high-energy meals can prevent weight loss and keep the breathing muscles strong.",
-      "A programme supports other treatment. It does not by itself cure the cause of a disease, and it works only if the person can follow it."
+      "For example, a person with type 2 diabetes may follow a programme that helps keep blood glucose steady. A person with iron-deficiency anaemia may be asked to eat more iron-rich foods. Some people with COPD use more energy to breathe. If someone is losing weight, higher-energy meals can help them meet their energy needs.",
+      "A programme supports other treatment. Its benefit depends on whether the person can follow it.",
+      "Judge progress against the aim. For example, if a person starts iron tablets and an iron-rich diet together, a rise in haemoglobin supports improvement but cannot tell us how much each change contributed."
     ]},
     {type: "ask", id: "role", q: kit.choice("role", "Interpret", "A clinic gives a dietary programme to a person with iron-deficiency anaemia. Which statement best describes its role?", 0, [
       ["It helps replace a lacking nutrient, alongside other treatment.", ""],
