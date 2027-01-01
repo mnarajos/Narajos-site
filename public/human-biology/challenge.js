@@ -1397,7 +1397,15 @@ function route(r,renderer){
   var relatedScope=(byId[scope]?.unit===unit||ladders?.get(scope)?.unit===unit)&&(window.KeystoneHumanLessons?.[unit+"/"+source[2]]?.further||[]).some(function(item){return item[0]==="challenge/"+unit+"/"+scope;});
   var buildScope=window.KeystoneHumanCatchup?.practiceScope(unit,source[2])===scope;
   var reproductionTransfer=unit==="f175"&&source[2]==="a1"&&scope==="f175-transport";
-  if(source[1]!==unit||(!lessonScope&&!relatedScope&&!buildScope&&!reproductionTransfer)||!filter(unit,scope).length)return intro(unit);
+  if(source[1]!==unit||!filter(unit,scope).length)return intro(unit);
+  if(!lessonScope&&!relatedScope&&!buildScope&&!reproductionTransfer){
+   // A lesson can gain its own Revise set while an earlier area session is still in progress.
+   var previous=/^a[1-5]$/.test(scope)&&restore(topicKey(unit,scope));
+   if(!previous||!previous.topicContext||previous.unit!==unit||previous.scope!==scope||previous.route!==r||previous.returnTo!==origin)return intro(unit);
+   session=previous;
+   if(pausedSession===previous)pausedSession=null;
+   return drawQuestion();
+  }
  }
  var learning=scopedLearning(scope);
  if(learning&&(!studyArea(unit,learning[1])||!filter(unit,scope).length)){
