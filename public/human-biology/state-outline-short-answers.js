@@ -15,11 +15,11 @@ var written = window.KeystoneShortAnswerKit("f170").written;
 /* ---------- 1.1.2 Observing cells and organelles ---------- */
 written("so-tem-sem", "1.1.2", "core", 2, "outline", "TEM and SEM",
  "Outline two differences between a transmission electron microscope (TEM) and a scanning electron microscope (SEM).",
- [["In a TEM, electrons pass through a thin section. In an SEM, electrons bounce off the surface.", ["a TEM needs a very thin specimen, but an SEM does not"], ["they use electrons"]],
+ [["In TEM, electrons pass through a thin section. In SEM, a beam scans the surface and the detector collects electrons from it.", ["a TEM needs a very thin specimen, but an SEM does not"], ["they use electrons"]],
   ["A TEM image is flat (2D) and shows the inside of a cell. An SEM image looks 3D and shows the surface.", ["TEM shows organelles inside the cell, but SEM shows the outside"], ["the images look different"]],
-  ["A TEM has a higher resolution than an SEM.", ["a TEM shows smaller detail", "a TEM can magnify more"], ["a TEM is better"]]],
+  ["TEM typically resolves finer detail than SEM.", ["a TEM can distinguish two points closer together"], ["a TEM can magnify more", "a TEM is better"]]],
  "any two of these differences.",
- "In a TEM, electrons pass through a thin section, and the image shows the inside of the cell. In an SEM, electrons bounce off the surface, and the image looks 3D.",
+ "In TEM, electrons pass through a thin section to show internal detail. In SEM, a beam scans the surface. Electrons detected from the surface produce an image that shows its shape.",
  "A difference needs both sides. Say something about the TEM and something about the SEM.",
  "Both are electron microscopes, so ‘it uses electrons’ is not a difference.", "Where do the electrons go in each microscope? What does each image show?");
 written("so-haemocytometer", "1.1.2.counting", "core", 2, "outline", "Counting cells in two ways",
