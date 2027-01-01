@@ -41,6 +41,13 @@ window.OcrLessonLinks = {
   "/ocr-biology-a/module3/fish/": [["practice","/ocr-biology-a/module3/fish/practice/","Independent practice"],["challenge","/ocr-biology-a/module3/fish/#challenge","Challenge"]],
   "/ocr-biology-a/module3/insects/": [["challenge","/ocr-biology-a/module3/insects/#challenge","Challenge"]],
   "/ocr-biology-a/module3/dissect/": [["challenge","/ocr-biology-a/module3/dissect/#challenge","Challenge"]],
+  "/ocr-biology-a/module3/circulation/": [["challenge","/ocr-biology-a/module3/circulation/#challenge","Challenge"]],
+  "/ocr-biology-a/module3/vessels/": [["challenge","/ocr-biology-a/module3/vessels/#challenge","Challenge"]],
+  "/ocr-biology-a/module3/heart/": [["practice","/ocr-biology-a/module3/heart/practice/","Independent practice"],["challenge","/ocr-biology-a/module3/heart/#challenge","Challenge"]],
+  "/ocr-biology-a/module3/cardiac-coordination/": [["challenge","/ocr-biology-a/module3/cardiac-coordination/#challenge","Challenge"]],
+  "/ocr-biology-a/module3/haemo/": [["practice","/ocr-biology-a/module3/fish/practice/","Independent practice"],["challenge","/ocr-biology-a/module3/haemo/#challenge","Challenge"]],
+  "/ocr-biology-a/module3/bohr/": [["practice","/ocr-biology-a/module3/fish/practice/","Independent practice"],["challenge","/ocr-biology-a/module3/bohr/#challenge","Challenge"]],
+  "/ocr-biology-a/module3/carbon-dioxide-transport/": [["challenge","/ocr-biology-a/module3/carbon-dioxide-transport/#challenge","Challenge"]],
   "/ocr-biology-a/module4/phagocytosis/": [["video","/ocr-biology-a/module4/phagocytosis/","Video in this lesson"],["challenge","/ocr-biology-a/module4/phagocytosis/#challenge","Challenge"]],
   "/ocr-biology-a/module5/homeostasis/": [["challenge","/ocr-biology-a/module5/homeostasis/#challenge","Challenge"]],
   "/ocr-biology-a/module6/biomass/": [["challenge","/ocr-biology-a/module6/biomass/#challenge","Challenge"]]
