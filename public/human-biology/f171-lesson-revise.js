@@ -42,6 +42,15 @@ sort("f171-aorta-or-pressure","1.2.1.aorta","core","What does each result tell a
  "The width of the aorta: the ultrasound scan, 4.2 cm, the increase of 3 mm. The pressure of the blood: the reading from a cuff, 148/92 mmHg.",
  "A scan shows the size of the aorta. A cuff measures the pressure in an artery.","A high pressure does not prove that there is an aneurysm. A wide aorta does not prove that the pressure is high.","Look at the units. Which unit is used for length, and which one for pressure?"),
 
+/* ---------- 1.2.2 Obesity and hypertension risk ---------- */
+w("f171-flow-pressure-compare","1.2.2.causes","apply","Two people need more blood flow to supply extra tissue. Their hearts pump the same extra volume each minute. Jo’s small arteries widen more than Sam’s. Explain whose arterial pressure is more likely to rise if other factors are equal.",
+ [["Sam’s small arteries offer more resistance to the extra flow because they widen less.",["Jo’s vessels widen more, so blood flows through them more easily"],["Sam has smaller arteries (no link to resistance or ease of flow)"]],
+  ["A greater pressure difference is needed to drive the same extra flow against that resistance.",["Jo can accommodate the extra flow with a smaller rise in arterial pressure"],["Both pressures must rise equally because both hearts pump more blood"]]],
+ "Sam’s pressure is more likely to rise. Sam’s small arteries widen less, so they offer more resistance. Moving the same extra volume of blood through them each minute therefore needs a greater pressure difference.",
+ "Compare how easily blood can flow through the two sets of vessels.",
+ "Both hearts increase their output equally. The difference is how much the small arteries widen.",
+ "Which change differs between Jo and Sam?"),
+
 /* ---------- 1.2.1 Crohn's disease and hiatus hernia ---------- */
 s("f171-crohns-where","1.2.1.digestive","core","Where does Crohn’s disease cause inflammation?","In the lining of the gut.",
  [["In the lining of the joints.","This happens in rheumatoid arthritis."],["In the filters of the kidneys.","This happens in nephritis."],["In the airways of the lungs.","This happens in asthma."]],
