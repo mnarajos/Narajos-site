@@ -626,7 +626,7 @@ window.ALevelTeachingFamilies = {
     figureFamily: "hiv",
     keyFigure: 0,
     stepFigures: [null, 0, 1, null, null, null, 2, 2, null],
-    stepPhotos: {4: "lateral-flow"},
+    stepPhotos: {4: ["lateral-flow", "dupilumab-pen"]},
     stepHeadings: [
       "",
       "The structure of HIV",
