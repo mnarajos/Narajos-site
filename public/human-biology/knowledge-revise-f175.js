@@ -12,6 +12,7 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f175-r-" + id, unit: "f175", area: Number(section[0]), section, level, support, source, cras,
+    ...(source.startsWith("f175/3.4.fertilityplan#") ? {catchup: "3.4.fertilityplan"} : {}),
     ...(id === "a2-pe" ? {catchup: "2.4"} : {}),
     ...(id === "a4-clomiphene" ? {catchup: "4.1.treatments"} : {}),
     ...(source.startsWith("f175/3.2.images#") ? {catchup: "3.2.images"} : {}),
@@ -261,6 +262,58 @@
      ["A lack of the hormone FSH", "FSH is a hormone; a hormone deficiency is not what the term endometriosis describes."],
      ["Implantation in an oviduct", "That is an ectopic pregnancy."]],
     "Endometrium-like tissue outside the uterus can cause pain and scarring that reduce fertility.", "Endo-metrium refers to which lining?");
+  X("a3-semen-reference", "3.2", "apply", "transfer", "f175/a3#semen-report", "C:M R:M A:M S:M", {
+    type: "written", stem: "A sample has 52 million sperm (lower reference 39 million), 36% moving forwards (30%) and 2% typically shaped (4%). Explain why describing the whole sample as within reference limits is misleading.",
+    markPoints: ["Total count and progressive motility both exceed their lower reference values.", "Only 2% have typical shape, below the 4% reference. The other two results do not measure shape."],
+    markNotes: [{accept:["52 exceeds 39 million and 36% exceeds 30%."],notEnough:["There are enough sperm. Also check movement."]},{accept:["The proportion with typical morphology is below the reference."],notEnough:["Only 2% are malformed. The figure is for typical shape."]}],
+    model: "Count and forward movement are above their lower references. Typical shape is below its reference, at 2% compared with 4%. A high count cannot establish that morphology is within range.",
+    explain: "Compare like with like. Each value describes a different feature of the same sample.", misconception: "The percentage with typical shape is the percentage with abnormal shape.", hintCue: "Which result uses the 4% reference?" });
+  X("a3-medicine-count", "3.2", "apply", "transfer", "f175/a3#semen-report", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A man has a low sperm count after chemotherapy. Explain how the treatment could have contributed and why this result alone cannot establish the cause.",
+    markPoints: ["Some chemotherapy medicines can damage dividing cells that develop into sperm, reducing sperm production.", "The count could already have been low before treatment. A single later count cannot establish a treatment effect."],
+    markNotes: [
+      {accept: ["Damage to sperm-forming cells means fewer sperm mature."], notEnough: ["The medicine affects fertility. Identify the step it could disrupt."]},
+      {accept: ["Another cause of low sperm production could give the same result."], notEnough: ["Treatment came first. Timing alone does not establish causation."]}
+    ],
+    model: "Some chemotherapy medicines can damage sperm-forming cells in the testes. Fewer sperm may mature. Without a count from before treatment, the clinic cannot tell whether this man’s count fell during treatment.",
+    explain: "A biological mechanism makes an explanation plausible. The result still needs to distinguish it from other possible causes.",
+    misconception: "Any low count after chemotherapy proves that the treatment caused it.",
+    hintCue: "What do you know about his sperm production before treatment?"
+  });
+  X("a3-pregnancy-history", "3.2", "apply", "transfer", "f175/a3.investigations#investigations", "C:M R:M A:L S:M", {
+    type: "written", catchup: "a3.investigations",
+    stem: "A patient has had a child and later a miscarriage. They now have difficulty conceiving. Explain what the earlier pregnancies tell the clinic and why they cannot establish the cause of the current difficulty.",
+    markPoints: ["Conception occurred on both occasions, including the pregnancy that ended in miscarriage.", "Fertility can change over time. Earlier pregnancies do not show whether ovulation, sperm production or gamete transport is affected now."],
+    markNotes: [
+      {accept: ["A miscarriage means a pregnancy began and was subsequently lost."], notEnough: ["Only the birth shows conception. Consider what a miscarriage is."]},
+      {accept: ["The history alone cannot identify a current cause in either partner."], notEnough: ["The miscarriage caused infertility. The order of events alone cannot establish that."]}
+    ],
+    model: "Both pregnancies show that conception occurred at the time. The miscarriage records a later loss. Neither outcome tells the clinic whether sperm and oocyte can meet now or what might have changed.",
+    explain: "Separate becoming pregnant from maintaining a pregnancy, and past fertility from current fertility.",
+    misconception: "A previous birth rules out later difficulty conceiving.", hintCue: "What had already happened before the miscarriage?"
+  });
+  X("a3-progesterone-dates", "3.2", "apply", "transfer", "f175/a3#progesterone-timing", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two patients have low progesterone on cycle day 23. Their next periods begin on days 30 and 40 respectively. Compare how useful these samples are for assessing whether ovulation occurred.",
+    markPoints: ["The first sample was taken seven days before the next period, close to the usual time for assessing the progesterone rise after ovulation.", "The second was taken 17 days before the next period. It may have missed the rise, so a low value is less informative."],
+    markNotes: [{accept:["The first result is more informative because of its timing."],notEnough:["Both were taken on day 23. Relate that day to the next period."]},{accept:["Ovulation may still have occurred later in the second cycle."],notEnough:["Neither patient ovulated. A single low reading cannot establish that."]}],
+    model: "The first sample was taken seven days before the next period, when raised progesterone would usually be expected after ovulation. The second was taken 17 days before the next period and could precede that rise. Its low value tells us less about whether ovulation occurred.",
+    explain: "Count back from the next period in each record. A single low result is stronger or weaker evidence depending on when the sample was taken.", misconception: "The same cycle day always samples the same phase.", hintCue: "How far was each sample from the start of the next period?" });
+  X("a3-gonadal-function", "3.2", "core", "produce", "f175/a3#male-hormones", "C:L R:M A:L S:L", {
+    type: "short", catchup: "a3.investigations",
+    stem: "Which medical term describes reduced function of the ovaries or testes resulting in too little sex hormone production?",
+    accepted: ["hypogonadism", "gonadal insufficiency", "gonadal hypofunction"],
+    model: "Hypogonadism",
+    explain: "Hypogonadism can involve too little testosterone production by the testes or too little oestrogen production by the ovaries.",
+    misconception: "A low sperm count describes a semen finding. It does not establish a hormone disorder.",
+    hintCue: "Recall the condition named in the hormone-profile example."
+  });
+  X("a3-lh-response", "3.2", "apply", "transfer", "f175/a3#male-hormones", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two men have low testosterone. Arun also has low LH, while Ben has high LH. Explain why reduced stimulation of the testes fits one profile better than the other.",
+    markPoints: ["Arun has low LH, so the testes receive less stimulation to produce testosterone.", "Ben has high LH but low testosterone despite this stimulation, suggesting a reduced testicular response."],
+    markNotes: [{accept:["Too little LH could explain low testosterone in Arun."],notEnough:["Hormone levels are abnormal. Identify the direction of change."]},{accept:["High stimulation with low output is consistent with impaired testosterone production."],notEnough:["This proves that the testes are permanently damaged. The cause is still uncertain."]}],
+    model: "Arun’s low LH could leave the testes under-stimulated. Ben has a strong LH signal, yet testosterone is low. A reduced testicular response fits Ben better. Neither profile identifies the exact cause.",
+    explain: "Persistently low testosterone can be a feature of hypogonadism. Comparing LH with testosterone helps distinguish too little stimulation from a poor response to stimulation.", misconception: "Low testosterone always means low LH.", hintCue: "Which hormone is the signal and which is the expected response?" });
   S("a3-semen", "3.3", "core", "recognise", "f175/a3#causes", "C:M R:M A:M S:L",
     "Which investigation checks male fertility?",
     [["Semen analysis of sperm number, movement and shape", ""],
@@ -276,12 +329,12 @@
      ["They replace the need for any investigation", "History guides investigations; it does not replace them."]],
     "Lifestyle factors affect fertility and can be improved, so they are part of the history.", "Which factors can a person change?");
   S("a3-blocked", "3.2", "apply", "produce", "f175/a3#blocked", "C:M R:M A:M S:M",
-    "A woman had a pelvic infection years ago and now cannot conceive, although she ovulates. Which cause fits best?",
+    "A patient ovulates and has a history of pelvic inflammatory disease. Which possible effect of that disease could make conception less likely?",
     [["Scarred, blocked oviducts", ""],
      ["Anovulation", "She ovulates, so anovulation is ruled out."],
-     ["Low sperm count", "A semen analysis would be needed to assess sperm count; the woman's history does not measure it."],
+     ["Low sperm count", "Her infection history gives no information about her partner’s sperm count. A semen analysis can assess it."],
      ["Pre-eclampsia", "That occurs in pregnancy."]],
-    "Infection can scar the oviducts, so gametes cannot meet even though ovulation happens.", "What can infection damage?");
+    "Scarring can block an oviduct and prevent sperm reaching an oocyte on that side. A history of infection alone does not establish a blockage.", "What can infection damage?");
   S("a3-several", "3.3", "apply", "produce", "f175/a3#causes", "C:H R:M A:H S:M",
     "A couple's semen analysis is normal. Why does the clinic still investigate further?",
     [["Infertility can arise at other steps, such as ovulation or the oviducts", ""],
@@ -742,6 +795,96 @@
     "What does an integrated care board (ICB) do for maternity care?",
     [["Plans and funds local services", ""], ["Writes national research guidance", "NICE writes national guidance."], ["Carries out each woman's scans", "Sonographers carry out scans."], ["Delivers babies on the ward", "Midwives and obstetricians deliver babies."]],
     "ICBs arrange NHS services for their area.", "Is its role local or national?");
+  X("roles-gp", "3.4", "core", "produce", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
+    type: "short",
+    stem: "In UK primary care, which type of doctor usually takes the first fertility history and can refer a patient to a specialist?",
+    accepted: ["GP", "a GP", "general practitioner", "family doctor", "general practice doctor"],
+    model: "A general practitioner (GP).",
+    explain: "The GP reviews the history and can arrange an initial assessment or referral.",
+    misconception: "An embryologist works in the laboratory.",
+    hintCue: "Give the primary-care role."
+  });
+  X("roles-referral", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A GP refers a patient after taking a fertility history. Explain what the referral allows the specialist to do and why the referral alone cannot establish a cause.",
+    markPoints: ["The specialist can review the findings and arrange relevant investigations.", "Referral indicates a need for assessment; it supplies no test result identifying a cause."],
+    markNotes: [{"accept": ["interpret earlier findings or investigate further"], "notEnough": ["saying only that another appointment is booked"]}, {"accept": ["history may suggest a possibility without confirming it"], "notEnough": ["assuming that referral proves blocked oviducts"]}],
+    model: "A specialist can decide which investigations would answer the outstanding questions. A referral records the need for that assessment; by itself it does not show which cause, if any, is present.",
+    explain: "Separate the purpose of referral from evidence for a diagnosis.",
+    misconception: "Referral does not itself mean that treatment is required.",
+    hintCue: "Which new evidence has the referral supplied?"
+  });
+  X("roles-sample", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "An embryologist reports the number of sperm moving in a sample. Compare the embryologist’s contribution with the fertility specialist’s use of the result.",
+    markPoints: ["The laboratory determines and reports the sample finding.", "The specialist interprets it alongside the history and other findings when discussing options."],
+    markNotes: [{"accept": ["examines the sample or records motility"], "notEnough": ["only naming the laboratory"]}, {"accept": ["considers what the result means in context"], "notEnough": ["claiming the number alone selects a treatment"]}],
+    model: "The embryologist provides evidence about sperm movement in that sample. The specialist considers how it fits the other evidence and discusses its implications with the patient.",
+    explain: "Distinguish measuring a property from making a clinical interpretation.",
+    misconception: "A sample measurement cannot establish every possible reason for difficulty conceiving.",
+    hintCue: "Who produces the observation, and who uses it in context?"
+  });
+  X("roles-test-limit", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "An investigation shows that both oviducts are open. Assess the claim that this result also proves ovulation occurred in that cycle.",
+    markPoints: ["The result is evidence about the passage through the oviducts.", "Whether an oocyte was released is a different question requiring evidence of ovulation."],
+    markNotes: [{"accept": ["addresses tubal patency"], "notEnough": ["saying only that the result is normal"]}, {"accept": ["a timed hormone measurement could provide separate evidence"], "notEnough": ["assuming an open tube proves the ovary released an egg"]}],
+    model: "An open oviduct provides a possible route for an oocyte. It does not show that an ovary released one. Evidence about ovulation must come from an investigation of ovarian activity.",
+    explain: "Match the measurement to the biological question it can answer.",
+    misconception: "Showing a route is available does not show an event occurred.",
+    hintCue: "What structure did the investigation examine?"
+  });
+  X("roles-support", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A patient understands the test result but feels unable to discuss their anxiety with their partner. Explain how a counsellor could help while preserving the patient’s choice.",
+    markPoints: ["The counsellor can listen and help the patient explore feelings or ways of communicating.", "The patient retains the decision about what to share and whether to proceed."],
+    markNotes: [{"accept": ["provides a confidential space to discuss concerns"], "notEnough": ["promising a successful pregnancy"]}, {"accept": ["supports the patient to reach their own decision"], "notEnough": ["choosing the treatment for the patient"]}],
+    model: "The counsellor can explore what worries the patient and help them think about how to talk about it. Decisions about sharing information and proceeding remain with the patient.",
+    explain: "Link emotional support to the concern in the question.",
+    misconception: "The counsellor need not order a new investigation to address anxiety.",
+    hintCue: "Who decides what the patient shares?"
+  });
+  X("roles-consent", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#parts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A patient can repeat the name of an investigation but thinks it guarantees a pregnancy. Explain what the professional needs to clarify before seeking consent.",
+    markPoints: ["The investigation can provide information about fertility but cannot guarantee a pregnancy.", "The patient needs to understand this distinction to make a voluntary decision."],
+    markNotes: [{"accept": ["a test can inform care without guaranteeing an outcome"], "notEnough": ["repeating the test name more slowly"]}, {"accept": ["invite the patient to explain their understanding or ask questions"], "notEnough": ["assuming agreement because the name was recalled"]}],
+    model: "Explain what the test can reveal and that it cannot guarantee pregnancy. Invite the patient to describe what they expect, answer questions and allow them to decide.",
+    explain: "Understanding the purpose matters more than repeating a technical term.",
+    misconception: "A signed form alone does not correct a misunderstanding.",
+    hintCue: "Which expectation is inaccurate?"
+  });
+  X("roles-burden", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A patient would need time away from work for another fertility investigation. Discuss one potential benefit and one limitation of undergoing the investigation.",
+    markPoints: ["The result may narrow possible causes or inform a later decision.", "Time away from work is a practical burden. Another valid limitation is that the result may leave the cause uncertain."],
+    markNotes: [{"accept": ["could help determine whether another test is useful"], "notEnough": ["promising a diagnosis or cure"]}, {"accept": ["time away from work or an associated loss of income", "the result may not identify the cause"], "notEnough": ["stating it costs money without explaining whose cost"]}],
+    model: "The result may help narrow the cause and avoid an unhelpful next step. The visit takes time away from work, and useful information is possible rather than guaranteed.",
+    explain: "Tie the possible benefit to information and the burden to this patient.",
+    misconception: "An investigation is not a treatment outcome.",
+    hintCue: "What might be learned, and what does attending require?"
+  });
+  X("roles-effects", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A patient reports discomfort after egg collection and worries while awaiting a result. Classify the two effects and explain why laboratory results alone cannot describe both.",
+    markPoints: ["Discomfort is physical; worry is psychological.", "A laboratory measurement does not capture the patient’s experience; ask the patient about symptoms and feelings."],
+    markNotes: [{"accept": ["bodily discomfort and emotional distress"], "notEnough": ["describing both as physical side effects"]}, {"accept": ["listen to the patient’s account as well as reviewing results"], "notEnough": ["assuming a favourable laboratory result rules out distress"]}],
+    model: "Discomfort is a physical effect and worry is a psychological effect. Laboratory findings concern the sample. The patient’s account adds information about how treatment affected them.",
+    explain: "Classify what the patient reports before deciding what evidence is needed.",
+    misconception: "A normal laboratory result cannot establish that the patient felt well.",
+    hintCue: "Who can report the experience directly?"
+  });
+
+  X("roles-history", "3.4", "apply", "transfer", "f175/3.4.fertilityplan#parts", "C:M R:M A:M S:M", {
+    type: "written",
+    stem: "A patient’s cycles range from 28 to 40 days. A blood test on day 21 shows low progesterone. Explain why this result alone cannot show that ovulation failed.",
+    markPoints: ["Ovulation can occur later in a longer cycle, so day 21 may be too early to detect the usual rise in progesterone.", "A low value before that rise is compatible with ovulation later in the cycle."],
+    markNotes: [{accept:["ovulation may occur earlier or later than predicted"],notEnough:["the patient has irregular cycles without explaining the effect on timing"]},{accept:["the patient might still ovulate after the sample was taken", "this result cannot distinguish late ovulation from anovulation"],notEnough:["assuming the result proves infertility"]}],
+    model: "Progesterone normally rises after ovulation. In a longer cycle, ovulation can occur later, so the day 21 sample may precede that rise. The low value is consistent with either late ovulation or no ovulation.",
+    explain: "Use the history to ask whether the test actually sampled the intended stage.",
+    misconception: "A fixed calendar date does not guarantee a fixed biological stage.",
+    hintCue: "What determines when the hormone result is informative?"
+  });
   S("a3-counsellor", "3.4", "core", "produce", "f175/3.4.fertilityplan#people", "C:M R:M A:M S:M",
     "A couple feel very anxious during fertility treatment. Which role in the plan addresses this most directly?",
     [["A counsellor", ""], ["An embryologist", "An embryologist works with embryos."], ["A sonographer", "A sonographer produces scans."], ["A phlebotomist", "A phlebotomist takes blood samples."]],
