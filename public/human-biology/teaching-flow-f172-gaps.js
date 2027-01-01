@@ -155,7 +155,8 @@
   // ------------------------------------------------------------ a3 testing and counselling
   add("f172/a3", mc => [
     input("kinds", "Choosing a genetic test", [
-      "Molecular tests look at DNA, either one variant or larger regions. Chromosome tests, such as a karyotype, look for changes in chromosome number or structure. Expression and biochemical tests measure the product of a gene, such as an enzyme's activity.",
+      "A cheek swab can collect cells for a molecular test of a particular DNA sequence. A blood sample can provide white blood cells for a karyotype, which shows chromosome number and large changes in chromosome structure.",
+      "To find out how active a gene is in a tissue, an expression test can measure the amount of its messenger RNA (mRNA) in a sample from that tissue. To find out how well an enzyme works, a biochemical test can measure its activity in a suitable sample. The amount of mRNA alone cannot tell you how well the enzyme works.",
       "Tests also differ in purpose. A diagnostic test confirms or rules out a condition in someone with signs. A predictive test looks for a variant in a healthy person before any signs appear. Ancestry tests estimate where a person's ancestors came from and are not health tests."
     ]),
     ask("choose-test", mc("choose-test", "Apply", "A doctor suspects a child has an extra chromosome. Which test fits best?", 0,
@@ -167,7 +168,9 @@
       ["Which test looks at whole chromosomes?"], "Read the paragraph on kinds of test.")),
     input("timing", "Testing before birth and in newborns", [
       "In pregnancy, a screening test estimates the chance that a fetus has a condition. It does not give a definite answer. A diagnostic test, such as testing cells from around the fetus, can confirm or rule out the condition but may carry a small risk.",
-      "Newborn screening, such as the heel-prick test, looks for selected conditions where early treatment prevents harm. Phenylketonuria (PKU) is one example: a special diet started early prevents damage. In preimplantation testing, embryos made by IVF are tested before one is chosen for transfer to the uterus."
+      "Newborn screening, such as the heel-prick test, looks for selected conditions where early treatment prevents harm. Phenylketonuria (PKU) is one example: a special diet started early prevents damage.",
+      "In IVF, eggs are collected and fertilised in a laboratory. Cells from an embryo can be tested for a known inherited condition before transfer to the uterus. The result can guide the choice of embryo and reduce the chance of passing on that condition.",
+      "Testing is an extra step during IVF. There may be no suitable embryo to transfer. Even if one is transferred, it may not implant. A test for one condition cannot rule out unrelated conditions."
     ]),
     ask("screen", mc("screen", "Interpret", "A prenatal screening result shows a higher chance of a chromosomal condition. What should happen next?", 3,
       "Offer a diagnostic test to confirm or rule it out.",
@@ -179,6 +182,10 @@
     input("privacy", "Results, relatives and data", [
       "Because variants are inherited, one person's result can carry information about relatives. Results are confidential and are shared only with consent. Some results are uncertain: a variant may be found whose effect is not yet known.",
       "Stored genetic data raise further questions. Databases can help research or identify people, but they raise concerns about privacy and about discrimination, for example by employers or insurers. Most variants change risk rather than making a condition certain."
+    ]),
+    input("database", "What can a DNA database match show?", [
+        "A match compares the DNA markers recorded for two samples. If only a few markers can be read, several people may fit the partial profile. A sample mix-up can also link the right profile to the wrong person. Check the sample record and seek independent evidence before identifying anyone.",
+        "A research database can be searched again for a different purpose. Repeated searches to track people raise surveillance concerns. Limit searches to agreed purposes and record who accesses the data. Restricting access also reduces the risk of employers using genetic information to treat applicants unfairly."
     ]),
     ask("sister-risk", mc("sister-risk", "Evaluate", "A woman tests positive for a variant that raises cancer risk. Which statement about her sister is justified?", 1,
       "Her sister may also carry it, and could choose to be tested.",

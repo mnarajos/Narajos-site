@@ -5,10 +5,11 @@
   const lesson = {
     title: "How can inheritance help map a human gene?",
     goal: "Use inherited combinations to infer which marker is more closely linked to a gene, and explain the limit of the inference.",
-    practice: "a1", revision: 1,
+    practice: false, revision: 1,
     explain: [
       "A marker is an identifiable DNA sequence at a known position. Its variants can act as signposts when a family passes chromosomes from one generation to the next.",
-      "Suppose one copy of a chromosome carries gene allele A with marker variant M, and the other copy carries a with m. In meiosis, matching chromosomes pair. Crossing over exchanges corresponding lengths of DNA between two non-sister chromatids. If an exchange falls between the gene and marker, a gamete can carry A with m or a with M. These are new combinations of existing variants."
+      "Suppose one copy of a chromosome carries gene allele A with marker variant M, and the other copy carries a with m. Before meiosis, each chromosome is copied. The two homologous chromosomes then pair.",
+      "In one crossover, a chromatid from each homologue exchanges a corresponding section with the other. If the exchange falls between the gene and marker, the two participating chromatids carry A with m and a with M. The other two keep A with M and a with m. A gamete receives one of these combinations."
     ],
     takeHome: [
       "Markers help researchers track which stretches of chromosome are inherited together.",
@@ -29,7 +30,7 @@
     {type: "input", key: "markers", heading: "What can a family pass on together?", paragraphs: lesson.explain},
     {type: "input", key: "comparison", heading: "How does a changed combination locate a region?", table: true, paragraphs: [
       "Researchers compare inheritances in which they can tell which combination a parent passed on. Here each marker was traceable 80 times. P changed combination with the gene in ⟦4|80⟧ = 5% of those inheritances. For Q the figure is ⟦16|80⟧ = 20%.",
-      "P stayed with the gene more often. For nearby positions on a chromosome, a smaller proportion of changed combinations suggests the positions are closer. Researchers can use the known position of P to narrow the region worth examining. The percentages do not give an exact distance in DNA bases."
+      "P stayed with the gene more often. For nearby positions on a chromosome, a smaller proportion of changed combinations suggests the positions are closer. Researchers can use the known position of P to narrow the region worth examining. The percentages do not give an exact distance in DNA bases. A small family sample might contain no changed combinations even at distinct positions if exchanges between them are rare."
     ]},
     {type: "ask", id: "new-combination", q: kit.choice("new-combination","Explain","In the example, a parent has A with M and a with m. Why could a gamete carry A with m?",1,[
       ["A new copy of the chromosome kept the original pair together.","Copying A with M preserves that combination."],

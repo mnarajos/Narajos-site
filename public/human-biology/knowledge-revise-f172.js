@@ -12,6 +12,7 @@
   if (!K) return;
   const base = (id, section, level, support, source, cras) => ({
     id: "f172-r-" + id, unit: "f172", area: Number(section[0]), section, level, support, source, cras,
+    ...(["a2-disorder-class", "a2-xlinked-dominant"].includes(id) ? {catchup: "2.3.1.pedigrees"} : {}),
     ...(source.startsWith("f172/2.1.2.chisquare#") ? {catchup: "2.1.2.chisquare"} : {}),
     ...(source.startsWith("f172/2.1.1.incomplete#") ? {catchup: "2.1.1.incomplete"} : {}),
     ...(source.startsWith("f172/2.2.1.genemutations#") ? {catchup: "2.2.1.genemutations"} : {}),
@@ -37,15 +38,17 @@
       "a4-engineering": "It changes the patient's own insulin genes in the cells of the pancreas",
       "a4-editing": "It can only change bacterial DNA and cannot be used in human cells"
   };
-  // Single choice: options are [text, feedback]; the correct option has empty feedback.
+  // A third value of true marks feedback reviewed for display before a retry.
   const S = (id, section, level, support, source, cras, stem, options, explain, hintCue) => {
     if (LONGER[id]) options = options.map((o, i) => i === 1 ? [LONGER[id], o[1]] : o);
     let shift = 0;
     for (const ch of id) shift = (shift + ch.charCodeAt(0)) % options.length;
     const list = options.map((_, i) => options[(i + shift) % options.length]);
     const correct = list.findIndex(o => !o[1]);
+    const retryOptions = list.flatMap((option, index) => option[2] === true ? [index] : []);
     K.questions.push(Object.assign(base(id, section, level, support, source, cras), {
       type: "single", stem, options: list.map(o => o[0]), optionFeedback: list.map(o => o[1] || null),
+      ...(retryOptions.length ? {safeOptionFeedback: retryOptions} : {}),
       correct, model: list[correct][0], explain, misconception: list.find(o => o[1])[1], hintCue
     }));
   };
@@ -61,6 +64,14 @@
      ["A protein made by a gene", "A protein is a gene product made from amino acids; it is not itself a gene."]],
     "Alleles are different versions of the same gene, found at the same position on homologous chromosomes.",
     "Think about R and r on the two chromosomes.");
+  S("a1-allele-evidence", "1.2", "core", "recognise", "f172/a1#gene", "C:M R:M A:M S:L",
+    "Which observation shows that a person carries two different alleles of a gene?",
+    [["The two copies of the gene differ at one DNA base.", ""],
+     ["The two copies of the gene came from different parents.", "Both parents can pass on the same allele. Different parental origins alone do not establish different alleles.", true],
+     ["One cell makes more of the gene’s protein than another.", "Cells can make different amounts of a protein even when they carry the same alleles.", true],
+     ["A chromosome has two copies of the gene after DNA replication.", "Replication usually copies the same sequence. Counting copies does not establish which alleles are present.", true]],
+    "A difference in the DNA sequence of the same gene distinguishes one allele from another.",
+    "Which observation compares the DNA sequences themselves?");
   S("a1-homologous", "1.2", "core", "recognise", "f172/a1#gene", "C:M R:M A:M S:L",
     "Which statement about a pair of homologous chromosomes is correct?",
     [["They carry the same genes in the same positions, but may carry different alleles", ""],
@@ -273,6 +284,112 @@
      ["A change only in chromosome shape", "An extra copy is not merely a change to a chromosome’s shape."]],
     "An extra chromosome 21 (trisomy 21) is a change in chromosome number, as in Down syndrome.",
     "Count the copies.");
+  // F172 §1.3.1: interpret co-inheritance using fictional family records.
+  X("mapping-marker", "1.3.1", "core", "produce", "f172/1.3.1#markers", "C:L R:M A:L S:L", {
+    catchup: "1.3.1", type: "short", stem: "What is the term for an identifiable DNA sequence at a known position that can be tracked through a family?",
+    accepted: ["genetic marker","DNA marker","marker","molecular marker"], model: "genetic marker", explain: "A genetic marker provides a known position against which inheritance can be compared.",
+    misconception: "A marker need not be the gene responsible for a trait.", hintCue: "Think of an identifiable position." });
+  X("mapping-exchange", "1.3.1", "core", "produce", "f172/1.3.1#markers", "C:L R:M A:L S:L", {
+    catchup: "1.3.1", type: "short", stem: "Name the meiotic process in which non-sister chromatids of homologous chromosomes exchange corresponding sections.",
+    accepted: ["crossing over","crossing-over","crossover","cross over","homologous recombination"], model: "crossing over", explain: "Crossing over can separate a marker from the gene allele it previously accompanied.",
+    misconception: "Independent assortment involves the distribution of chromosomes, not an exchange of corresponding sections.", hintCue: "Which process exchanges parts of chromatids?" });
+  X("mapping-traceable", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "number", stem: "Of 100 family records, 80 reveal which combination was inherited. Six of those 80 contain a changed combination. What percentage of traceable inheritances changed?",
+    correct: 7.5, tolerance: 0, answerUnit: "%", model: "7.5%",
+    explain: "6 ÷ 80 × 100% = 7.5%. The other 20 records cannot be classified.", misconception: "Using all 100 records treats unknown combinations as unchanged.", hintCue: "Which records have a known outcome?" });
+  X("mapping-unchanged", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "number", stem: "In 120 traceable inheritances, a marker stayed with the same gene allele 108 times. What percentage showed a changed combination?",
+    correct: 10, tolerance: 0, answerUnit: "%", model: "10%",
+    explain: "120 − 108 = 12 changed combinations. 12 ÷ 120 × 100% = 10%.", misconception: "108 ÷ 120 gives the percentage that stayed together.", hintCue: "Which outcome does the question ask for?" });
+  X("mapping-estimate", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "number", stem: "A marker changed combination in 8% of a large group of traceable inheritances. At the same rate, how many changed combinations would you expect among another 150?",
+    correct: 12, tolerance: 0, answerUnit: "inheritances", model: "12 inheritances",
+    explain: "0.08 × 150 = 12 expected changes. The actual count may differ.", misconception: "Eight percent means eight per hundred, not eight in every group.", hintCue: "Scale the proportion to the new group size." });
+  X("mapping-pair", "1.3.1", "apply", "produce", "f172/1.3.1#markers", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "written", stem: "One chromosome of a homologous pair carries T with R. The other carries t with r. A gamete contains T with r. Explain how this combination can form without a mutation.",
+    markPoints: ["Crossing over can occur between the gene and marker on non-sister chromatids of homologous chromosomes.", "Exchange between the positions brings existing T and r variants onto the same chromatid."],
+    markNotes: [{accept: ["exchange between gene and marker"], notEnough: ["chromosomes simply duplicate"]}, {accept: ["a new combination of existing variants"], notEnough: ["a new allele must form"]}],
+    model: "During meiosis, two non-sister chromatids can cross over between the gene and marker. This places T and r on the same chromatid. A gamete can inherit that combination without either allele changing.", explain: "Exchange between the positions brings existing T and r variants onto the same chromatid.", misconception: "Crossing over elsewhere on the chromosome need not separate these two positions.",
+    hintCue: "Where must an exchange occur to separate the original pair?" });
+  X("mapping-compare", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "written", stem: "Marker U separated from a gene allele in 4 of 20 inheritances. Marker V stayed with the allele in 91 of 100. Justify which marker appears closer to the gene.",
+    markPoints: ["Compare the same outcome for both markers: 20% and 9% separated, or 80% and 91% stayed together.", "V stayed with the allele more often, supporting closer linkage in these records."],
+    markNotes: [{accept: ["4/20 exceeds 9/100, or 16/20 is less than 91/100"], notEnough: ["4 is less than 91: these counts describe different outcomes"]}, {accept: ["V separated less often, supporting closer linkage"], notEnough: ["V must cause the trait"]}],
+    model: "V appears closer. For U, 4 out of 20 separated (20%). For V, 9 out of 100 separated (9%). A marker closer to the gene is less likely to be separated from it by crossing over.",
+    explain: "You can also compare the proportions that stayed together: 80% for U and 91% for V.",
+    misconception: "U’s count records separation. V’s count records staying together. Choose the same outcome before comparing proportions.",
+    hintCue: "For each marker, how often did the original combination stay together?" });
+  X("mapping-causal", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "written", stem: "A marker is usually inherited with a condition. Explain how the marker could help locate the gene even if it has no effect on health.",
+    markPoints: ["The marker has a known position and can be inherited alongside a nearby gene.", "Frequent co-inheritance points to a region but does not demonstrate that the marker alters biological function."],
+    markNotes: [{accept: ["its position identifies a chromosome region"], notEnough: ["it cures the condition"]}, {accept: ["the nearby gene could cause the trait"], notEnough: ["the marker must be harmful"]}],
+    model: "The marker’s position is known. If the marker and the condition are usually inherited together, the gene involved may lie nearby. This helps locate the gene even if the marker itself has no effect on health.", explain: "Frequent co-inheritance points to a region but does not demonstrate that the marker alters biological function.", misconception: "Co-inheritance is evidence about position, not proof of a causal effect.",
+    hintCue: "Which fact about the marker is already known?" });
+  X("mapping-distance", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "written", stem: "A marker changed combination in 5% of the records. A student reports that it lies five DNA bases from the gene. Explain the error.",
+    markPoints: ["Five percent describes an observed proportion of inheritances, not a physical length.", "The data can indicate relative linkage but do not give a distance in bases."],
+    markNotes: [{accept: ["a fraction of recorded combinations"], notEnough: ["five crossing overs in each meiosis"]}, {accept: ["relative position only, not an exact base count"], notEnough: ["percent and bases are equivalent"]}],
+    model: "Five out of every hundred traceable inheritances showed separation in this sample. That frequency cannot be read as five bases of DNA.", explain: "The data can indicate relative linkage but do not give a distance in bases.", misconception: "A percentage has no unit of DNA length.",
+    hintCue: "What was counted to obtain the percentage?" });
+  X("mapping-none", "1.3.1", "apply", "produce", "f172/1.3.1#comparison", "C:M R:M A:M S:M", {
+    catchup: "1.3.1", type: "written", stem: "In a small family sample, no changed combinations were recorded for a marker and a gene. Assess whether this establishes that the marker and gene occupy the same position.",
+    markPoints: ["A small sample can miss a separation that occurs infrequently.", "The result is consistent with close linkage, but additional records could reveal changed combinations."],
+    markNotes: [{accept: ["an uncommon exchange may be absent by chance"], notEnough: ["the result is impossible"]}, {accept: ["close but distinct positions remain possible"], notEnough: ["the marker and gene must be identical"]}],
+    model: "No separation was observed in these records. A rare exchange between distinct nearby positions could have been missed.", explain: "The result is consistent with close linkage, but additional records could reveal changed combinations.", misconception: "Zero observed events does not establish zero probability.",
+    hintCue: "Could a rare event fail to appear in a small sample?" });
+
+  // F172 §2.3.3: family evidence and observed group risk.
+  X("complex-polygenic", "2.3.3", "core", "produce", "f172/2.3.3#inheritance", "C:L R:M A:L S:L", {
+    catchup: "2.3.3", type: "short", stem: "Which term describes inheritance in which variants at many genes contribute to a trait?",
+    accepted: ["polygenic","polygenic inheritance","polygenicity"], model: "polygenic", explain: "Polygenic inheritance involves more than one gene.",
+    misconception: "Having several alleles at one gene is a different idea.", hintCue: "What does the prefix for ‘many’ suggest?" });
+  X("complex-tendency", "2.3.3", "core", "produce", "f172/2.3.3#inheritance", "C:L R:M A:L S:L", {
+    catchup: "2.3.3", type: "short", stem: "Name the inherited tendency that increases a person’s chance of developing a condition.",
+    accepted: ["genetic predisposition","inherited predisposition","genetic susceptibility","inherited susceptibility","predisposition"], model: "genetic predisposition", explain: "A genetic predisposition changes the probability of developing a condition.",
+    misconception: "Inheriting a tendency does not mean the condition will develop.", hintCue: "The term describes susceptibility." });
+  X("complex-proportion", "2.3.3", "apply", "produce", "f172/2.3.3#groups", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "number", stem: "Of 160 people initially without type 2 diabetes, 24 developed it during eight years of follow-up. Everyone was followed for all eight years. What percentage developed the condition?",
+    correct: 15, tolerance: 0, answerUnit: "%", model: "15%",
+    explain: "24 ÷ 160 × 100% = 15% over eight years.", misconception: "Use everyone at risk at the start as the denominator.", hintCue: "Which group could develop the condition during follow-up?" });
+  X("complex-relative", "2.3.3", "apply", "produce", "f172/2.3.3#groups", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "number", stem: "Over the same period, 12 of 60 people with a family history developed a condition, compared with 15 of 150 without a family history. How many times as high was the observed risk in the first group?",
+    correct: 2, tolerance: 0, answerUnit: "times", model: "2 times",
+    explain: "12 ÷ 60 = 20%, while 15 ÷ 150 = 10%. The ratio is 20 ÷ 10 = 2.", misconception: "Comparing the case counts alone would overlook the different group sizes.", hintCue: "Find a risk for each group before comparing them." });
+  X("complex-difference", "2.3.3", "apply", "produce", "f172/2.3.3#groups", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "number", stem: "Over five years the observed risk was 14% in one group and 9% in another. What was the difference in percentage points?",
+    correct: 5, tolerance: 0, answerUnit: "percentage points", model: "5 percentage points",
+    explain: "14 − 9 = 5 percentage points.", misconception: "A percentage-point difference uses subtraction. A risk ratio uses division.", hintCue: "Which comparison asks for the gap between two percentages?" });
+  X("complex-pedigree", "2.3.3", "apply", "produce", "f172/2.3.3#family", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "written", stem: "Type 2 diabetes occurs in three successive generations. Explain why this observation alone does not establish dominant single-gene inheritance.",
+    markPoints: ["Many variants can contribute to susceptibility to type 2 diabetes.", "Relatives can share exposures as well as variants, so cases can cluster without one dominant allele."],
+    markNotes: [{accept: ["polygenic condition"], notEnough: ["it skips generations"]}, {accept: ["shared exposures may also contribute"], notEnough: ["all family disorders are dominant"]}],
+    model: "Affected people in successive generations show family clustering. Several genes and shared environments can produce that pattern without dominant inheritance at one gene.", explain: "Relatives can share exposures as well as variants, so cases can cluster without one dominant allele.", misconception: "A pattern that resembles dominant inheritance does not establish its mechanism.",
+    hintCue: "What else can make relatives resemble each other?" });
+  X("complex-siblings", "2.3.3", "apply", "produce", "f172/2.3.3#family", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "written", stem: "Two siblings grow up together. Only one develops a complex condition. Explain one inherited reason and one environmental reason their outcomes could differ.",
+    markPoints: ["Siblings can inherit different combinations of risk variants.", "They can have different exposures or activity patterns even while sharing a home."],
+    markNotes: [{accept: ["different combinations of risk alleles"], notEnough: ["one inherited the disease gene"]}, {accept: ["different diets or opportunities for activity"], notEnough: ["the environment matters"]}],
+    model: "Each sibling can inherit a different combination of variants and have different environmental exposures. Both can affect the chance of developing the condition.", explain: "They can have different exposures or activity patterns even while sharing a home.", misconception: "Sharing parents does not mean siblings inherit identical combinations of alleles.",
+    hintCue: "Which influences can vary within one household?" });
+  X("complex-activity", "2.3.3", "apply", "produce", "f172/2.3.3#family", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "written", stem: "Explain how regular physical activity could reduce the risk of type 2 diabetes in someone with an inherited predisposition.",
+    markPoints: ["Physical activity can improve the response of body cells to insulin.", "This can help regulate blood glucose even though the inherited risk variants remain."],
+    markNotes: [{accept: ["cells respond better to insulin"], notEnough: ["exercise is healthy"]}, {accept: ["improved blood glucose regulation"], notEnough: ["the risk alleles disappear"]}],
+    model: "Activity can improve insulin sensitivity and help control blood glucose. It can reduce risk without changing the alleles inherited from the parents.", explain: "This can help regulate blood glucose even though the inherited risk variants remain.", misconception: "A reduced risk does not guarantee prevention.",
+    hintCue: "What can change in body cells without their inherited alleles changing?" });
+  X("complex-association", "2.3.3", "apply", "produce", "f172/2.3.3#groups", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "written", stem: "A study finds more cases of a complex condition in families with a history of it. Researchers recorded family history but no information about diet or activity. Explain what limits their interpretation of the family pattern.",
+    markPoints: ["Family history captures both shared genetic and environmental influences.", "Without measuring other influences, the study cannot attribute the difference specifically to genes."],
+    markNotes: [{accept: ["shared environment as well as genes"], notEnough: ["the study is biased"]}, {accept: ["diet or activity may contribute to the difference"], notEnough: ["family history proves genetic causation"]}],
+    model: "The association could reflect inherited variants, shared exposures or both. The records cannot separate their contributions.", explain: "Without measuring other influences, the study cannot attribute the difference specifically to genes.", misconception: "A family association alone is insufficient evidence of a purely inherited cause.",
+    hintCue: "What could relatives share besides variants?" });
+  X("complex-individual", "2.3.3", "apply", "produce", "f172/2.3.3#groups", "C:M R:M A:M S:M", {
+    catchup: "2.3.3", type: "written", stem: "In a fictional group with a family history, 20% developed a condition over six years. A participant says that staying unaffected for six years means they have no inherited susceptibility. Assess that conclusion.",
+    markPoints: ["Most members of that group stayed unaffected during the study, even though some could carry risk variants.", "The six-year group result cannot determine one participant’s genotype or lifetime outcome."],
+    markNotes: [{accept: ["susceptibility can exist without disease"], notEnough: ["the chance is zero"]}, {accept: ["six years is not a lifetime prediction"], notEnough: ["everyone eventually develops it"]}],
+    model: "Remaining unaffected during the study is compatible with carrying risk variants. The figure describes the group over six years and does not establish this person’s genotype or future health.", explain: "The six-year group result cannot determine one participant’s genotype or lifetime outcome.", misconception: "A person can carry risk variants without developing the condition.",
+    hintCue: "Which facts about this individual did the study actually measure?" });
+
   X("a2-polygenic", "2.3.3", "stretch", "transfer", "f172/a2#mutation", "C:H R:M A:H S:H", {
     type: "written", stem: "A family pedigree for type 2 diabetes does not fit a simple dominant or recessive pattern. Explain why.",
     markPoints: ["Type 2 diabetes is influenced by many genes, each with a small effect (polygenic).", "Environmental factors such as diet and activity also affect whether it develops.", "So relatives share some risk alleles, but the condition does not follow single-gene ratios."],
@@ -337,6 +454,13 @@
      ["It tells parents which conditions their other children have", "It tests the newborn only."]],
     "For conditions such as PKU, early diet changes can prevent damage, so finding them early matters.",
     "Why does timing matter?");
+  X("embryo-result-limit", "3.2.3", "apply", "transfer", "f172/a3#timing", "C:M R:L A:M S:M", {
+    type: "written", stem: "An IVF clinic tests an embryo for a condition that runs in a family. The result indicates that the embryo is unaffected. Explain how the result could guide transfer and why it cannot guarantee a live birth.",
+    markPoints: ["The result can help the family and clinic choose an embryo less likely to develop the condition tested for.", "After transfer, the embryo must still implant and continue developing before a live birth can occur."],
+    markNotes: [{accept:["the finding can inform selection for this particular inherited condition"],notEnough:["the test cured the embryo"]},{accept:["a transferred embryo may not implant, or the pregnancy may not continue"],notEnough:["it might not work, without saying which later step is uncertain"]}],
+    model: "The result can guide the choice of an embryo with a low risk of the family’s condition. Testing occurs before transfer. A transferred embryo still needs to implant and develop, so the result cannot establish that a baby will be born.",
+    explain: "A genetic finding and the outcome of a future pregnancy answer different questions.",
+    misconception: "Testing provides information about the embryo. It does not change its inherited variants.", hintCue: "What still has to happen after the embryo is transferred?" });
   S("a3-pgd", "3.2.3", "apply", "produce", "f172/a3#timing", "C:H R:H A:H S:M",
     "In preimplantation testing, what is tested?",
     [["Cells from embryos made by IVF, before one is transferred to the uterus", ""],
@@ -345,6 +469,18 @@
      ["Sperm cells from the father, tested before they fertilise an oocyte", "A sperm cell alone has not yet formed an embryo."]],
     "Embryos are produced by IVF, a few cells are tested, and an embryo without the variant can be chosen for transfer.",
     "When is the embryo tested?");
+  X("a3-partial-match", "3.3.2", "apply", "transfer", "f172/a3#database", "C:M R:M A:M S:M", {
+    type: "written", stem: "Only four markers could be read from a sample. One database profile matches all four. Explain why this result alone cannot establish who supplied the sample.",
+    markPoints: ["Other people may share the four marker results.", "The database search compares only those markers and the profiles it contains. A possible source may be absent."],
+    markNotes: [{accept:["People can match at these four markers and differ at others."],notEnough:["DNA is unreliable. Identify what limits this comparison."]},{accept:["The actual source could share these markers and have no profile in the database."],notEnough:["There was only one match. This refers only to the searched records."]}],
+    model: "The four markers are consistent with the listed person. Someone outside the database could have the same four results. More markers or independent evidence would help distinguish the possible sources.",
+    explain: "A unique match within the searched records does not rule out people outside them.", misconception: "A DNA database contains a profile for everyone.", hintCue: "Who was included in the comparison?" });
+  X("a3-database-search", "3.3.2", "apply", "transfer", "f172/a3#database", "C:M R:M A:M S:M", {
+    type: "written", stem: "Volunteers agreed to store DNA profiles for a health study. A transport company asks to use them to identify travellers. Explain the surveillance concern and one safeguard that addresses it.",
+    markPoints: ["People could be identified or tracked for a purpose outside the agreed study.", "Restrict access or searches to the approved health study, or require a separate consent decision for the proposed use."],
+    markNotes: [{accept:["Repeated searches could reveal where a volunteer has travelled."],notEnough:["The data are private. Explain what the company could learn."]},{accept:["Deny the company access to the research profiles."],notEnough:["Store the data carefully. Specify a measure that limits this use."]}],
+    model: "Matching profiles could identify volunteers as they travel. They agreed to health research. Restrict database searches to that purpose and refuse the company's request.",
+    explain: "Consider what people agreed to and who can run a search. A secure database can still be misused by someone with access.", misconception: "Agreement to DNA storage covers every later search.", hintCue: "Compare the purpose of the original study with the proposed search." });
   X("a3-insurance", "3.3.2", "stretch", "transfer", "f172/a3#privacy", "C:H R:M A:H S:H", {
     type: "written", stem: "An employer asks to see applicants' genetic test results. Evaluate whether this would be justified.",
     markPoints: ["Genetic results are confidential and sharing them needs consent.", "Most variants change risk, not certainty, so a result does not predict future health or ability to work.", "Using results could lead to discrimination against people who are, and may stay, healthy."],
@@ -791,6 +927,52 @@
     "Which mutation could be passed to a child?",
     [["One in a sperm cell", ""], ["One in a skin cell", "Skin cells are body cells."], ["One in a lung cell", "Lung cells are body cells."], ["One in a muscle cell", "Muscle cells are body cells."]],
     "Only mutations in gametes, or the cells that make them, can be inherited.", "Which cells pass DNA to a child?");
+  X("pedigree-recessive-test", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M", {
+    catchup: "2.3.1.pedigrees", type: "written", stem: "Two unaffected parents have an affected daughter. Compare how autosomal recessive and X-linked recessive inheritance fit this family. Assume XX/XY inheritance, full expression and no new mutation.",
+    markPoints: ["Autosomal recessive inheritance fits if each parent passes on a recessive allele.", "X-linked recessive inheritance does not fit because the unaffected father gives the daughter an X with the usual allele."],
+    markNotes: [{accept:["Both unaffected parents can be carriers of an autosomal allele."],notEnough:["The mother is a carrier, without accounting for the father."]},{accept:["An affected daughter under this X-linked recessive model would need a condition allele from her father too."],notEnough:["Girls cannot have X-linked recessive conditions."]}],
+    model: "Two carriers of an autosomal recessive allele could each pass it to their daughter. Under the X-linked recessive model, her unaffected father gives her a usual X. She cannot have two recessive copies in this family.",
+    explain: "Test both models against the same parent–child relationship.", misconception: "The father’s phenotype matters to this inference. Being female alone does not exclude an X-linked recessive condition.", hintCue: "What allele could this father pass under each model?" });
+  X("pedigree-generation", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#classes", "C:M R:M A:L S:M", {
+    catchup: "2.3.1.pedigrees", type: "written", stem: "A child has three copies of chromosome 21. A student wants to calculate the chance for a sibling using a cross between two carriers of a recessive allele. Explain why this cross is unsuitable.",
+    markPoints: ["The child has a change in chromosome number.", "The proposed cross follows two alleles at a single gene and does not model an extra chromosome."],
+    markNotes: [{accept:["This is a chromosomal disorder."],notEnough:["It is genetic."]},{accept:["A one-gene carrier cross cannot give a recurrence probability for this chromosome finding."],notEnough:["It is always inherited from a carrier parent."]}],
+    model: "Three copies of chromosome 21 is a chromosome-number change. A recessive carrier cross follows alleles of one gene. Its probabilities cannot be used to calculate the sibling’s chance from this finding.",
+    explain: "Choose a model that represents the genetic change described.", misconception: "Genetic conditions do not all follow a single-gene inheritance ratio.", hintCue: "What is counted in the finding, and what is tracked in the cross?" });
+  X("pedigree-dominant-mother", "2.3.1", "apply", "produce", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M", {
+    catchup: "2.3.1.pedigrees", type: "written", stem: "An affected mother has one copy of an X-linked dominant allele. The father is unaffected. Compare the chance of inheriting the allele for a daughter and for a son.",
+    markPoints: ["Each has a one-in-two chance of inheriting the allele.", "A child of either sex receives one of the mother’s two X chromosomes."],
+    markNotes: [{accept:["The probability is 50% for each."],notEnough:["Half her children will definitely be affected."]},{accept:["Eggs can carry either the usual X or the X carrying the condition allele."],notEnough:["All daughters receive the condition allele from an affected parent."]}],
+    model: "The chance is one half for a daughter and one half for a son. Both receive one maternal X, and only one of the mother’s two X chromosomes carries the condition allele.",
+    explain: "The parent carrying the allele matters. A mother can pass an X chromosome to a child of either sex.", misconception: "The all-daughters pattern concerns transmission from an affected father.", hintCue: "Trace the maternal X for each child." });
+  X("pedigree-carrier", "2.3.1", "core", "produce", "f172/2.3.1.pedigrees#xlinked", "C:L R:M A:L S:L", {
+    catchup: "2.3.1.pedigrees", type: "short", stem: "An unaffected person has one usual allele and one recessive condition allele. Identify the genetic term for this person.",
+    accepted: ["carrier", "a carrier", "unaffected carrier", "heterozygous carrier", "heterozygote", "a heterozygote", "unaffected heterozygote"], model: "Carrier",
+    explain: "For a single-gene recessive condition, a carrier has the condition allele and a usual allele at that locus.", misconception: "An unaffected person can still pass on a recessive allele.", hintCue: "Give the genetic term for the person." });
+  X("pedigree-sons", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:L S:M", {
+    catchup: "2.3.1.pedigrees", type: "number", stem: "A mother carries an X-linked recessive allele. The father is unaffected. Their first two sons are unaffected. Under the simple XX/XY model, calculate the percentage chance that their next son inherits the condition allele.",
+    correct: 50, tolerance: 0, answerUnit: "%", model: "50%",
+    explain: "A son receives his X from his mother. One of her two X chromosomes carries the allele, so the chance for each son is 1 ÷ 2 × 100% = 50%.",
+    misconception: "The question already specifies a son. There is no need to multiply by the chance of having a son.", hintCue: "Which of the mother’s two X chromosomes could this son inherit?" });
+  X("pedigree-daughter", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M", {
+    catchup: "2.3.1.pedigrees", type: "written", stem: "Assume this condition is X-linked recessive, with full expression and no new mutation. Use the pedigree to work out which two alleles the daughter inherited. Explain how each parent’s phenotype supports your answer.",
+    figure: {src:"/human-biology/f172-family-a.svg",width:400,height:204,alt:"An unaffected father and an affected mother have an affected son and an unaffected daughter."},
+    markPoints: ["The affected mother has the recessive allele on both X chromosomes and must pass one to her daughter.", "The unaffected father passes his usual X to his daughter, so she has one copy of each allele."],
+    markNotes: [{accept:["Every egg from this mother carries the condition allele."],notEnough:["Her brother is affected."]},{accept:["The daughter is heterozygous because her paternal X carries the usual allele.", "A correctly labelled X-linked genotype showing the usual allele from her unaffected father."],notEnough:["An open symbol always means no condition allele."]}],
+    model: "The affected mother passes an X carrying the recessive allele to every child. The daughter also receives the usual X from her unaffected father. She is therefore an unaffected carrier.",
+    explain: "Trace one X from each parent to the daughter.", misconception: "An open symbol shows an unaffected phenotype. It does not reveal both alleles.", hintCue: "Which X chromosomes can the affected mother pass on?" });
+  X("pedigree-father-son", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M", {
+    catchup: "2.3.1.pedigrees", type: "written", stem: "A father and his son both have the same X-linked recessive condition. Explain why their shared phenotype does not mean the father passed the condition allele to his son. Assume no new mutation.",
+    markPoints: ["Under the XX/XY model the son inherits his father’s Y chromosome.", "The son’s X chromosome carrying the condition allele comes from his mother."],
+    markNotes: [{accept:["The father does not transmit his X to his son."],notEnough:["It skips generations."]},{accept:["His mother passed on an X chromosome carrying the allele, whether or not she is affected."],notEnough:["It must be on the Y chromosome."]}],
+    model: "The son gets a Y chromosome from his father. His X chromosome, including the recessive allele, comes from his mother. Both males can therefore be affected without father-to-son transmission of that X.",
+    explain: "Similar phenotypes do not establish a particular transmission route.", misconception: "A condition seen in two males need not be Y-linked.", hintCue: "Trace the son’s two sex chromosomes separately." });
+  X("pedigree-small-family", "2.3.1", "apply", "transfer", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M", {
+    catchup: "2.3.1.pedigrees", type: "written", stem: "An affected father and unaffected mother have one affected daughter and one unaffected son. Assess the claim that these observations prove X-linked dominant inheritance. Assume full expression and no new mutation.",
+    markPoints: ["X-linked dominant inheritance fits because the father passes his X to the daughter and his Y to the son.", "Autosomal dominant inheritance could also fit: a heterozygous father could pass the condition allele to the daughter and the usual allele to the son."],
+    markNotes: [{accept:["The affected daughter and unaffected son are both consistent with the paternal X being involved."],notEnough:["Only daughters can inherit a dominant allele."]},{accept:["Another valid inheritance model explained using these two children."],notEnough:["There are only two children, without explaining an alternative."]}],
+    model: "The children fit an X-linked dominant model. They also fit an autosomal dominant model if a heterozygous father passed different alleles to the two children. These observations alone do not distinguish the models.",
+    explain: "To assess a claim of proof, test whether an alternative can account for every observation.", misconception: "An autosomal allele can appear in only one sex in a small family by chance.", hintCue: "Could an autosomal allele have gone to just one of these children?" });
   S("a2-disorder-class", "2.3.1", "core", "produce", "f172/2.3.1.pedigrees#classes", "C:M R:M A:M S:M",
     "Which is a complex disorder, involving several genes and the environment?",
     [["Type 2 diabetes", ""], ["Cystic fibrosis", "Cystic fibrosis is caused by a single gene."], ["Down syndrome", "Down syndrome is chromosomal."], ["Huntington's disease", "Huntington's disease is caused by a single gene."]],
@@ -809,6 +991,12 @@
     "A mutation changes one amino acid in an enzyme. How could this change the phenotype?",
     [["The enzyme's shape and action change", ""], ["The gene is copied into every other cell type", "A mutation is not copied into unrelated cells."], ["The cell gains an extra chromosome", "One changed amino acid does not add a chromosome."], ["The amino acid becomes a DNA base", "Amino acids are not turned into bases."]],
     "A different amino acid can change the protein's shape and how it works, which can change a characteristic.", "What decides how well an enzyme works?");
+  X("a3-expression-or-activity", "3.1.2", "apply", "transfer", "f172/a3#kinds", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two tissue samples contain similar amounts of mRNA for an enzyme. A student concludes that the enzyme works equally well in both. Assess this conclusion and describe a test that could check it.",
+    markPoints: ["The expression result compares mRNA amounts. It does not establish equal enzyme activity.", "A biochemical test could compare the enzyme activity in equivalent amounts of each tissue under the same conditions."],
+    markNotes: [{accept:["similar transcript levels do not show that the proteins function equally well"],notEnough:["the tissues are similar"]},{accept:["compare product formed in the same time by equivalent samples"],notEnough:["repeat the mRNA measurement"]}],
+    model: "The expression test shows similar amounts of the enzyme’s mRNA. It does not measure what the enzyme does. A biochemical test could compare how much product equivalent samples form in the same time under the same conditions.",
+    explain: "Select the measurement that answers the question about function.", misconception: "An expression result alone cannot establish enzyme activity.", hintCue: "Which result measures a transcript, and which would measure the enzyme’s action?" });
   X("acquired-mutagen-term", "2.2.2", "core", "produce", "f172/2.2.2.acquired#causes", "C:M R:M A:M S:M", {
     type: "short",
     stem: "What term describes an agent that increases the rate of mutation?",
@@ -1168,6 +1356,32 @@
     "Its chromosomes can be seen separately",
     [["Its chromosomes have stopped existing", "Chromosomes remain present during cell division; they do not disappear."], ["It has no nucleus and no DNA", "It must contain DNA."], ["Its genes have all changed", "Division does not change the genes."]],
     "Chromosomes can be seen separately only in a dividing cell.", "When are chromosomes visible?");
+  X("chromosome-groups", "2.3.2", "apply", "transfer", "f172/a2#chromosomes", "C:M R:M A:M S:M", {
+    type: "written", stem: "The diagram shows the sex chromosomes from one cell. The cell also contains 44 autosomes. Interpret the diagram to give the karyotype and the condition associated with it.",
+    figure: {src: "/human-biology/f172-sex-chromosome-groups.svg", width: 300, height: 168,
+      alt: "In the group labelled X there are two separate chromosome symbols. In the group labelled Y there is one. The autosomes are omitted."},
+    markPoints: ["Two X chromosomes and one Y give XXY. With 44 autosomes the karyotype is 47,XXY.", "This chromosome pattern is associated with Klinefelter syndrome."],
+    markNotes: [{accept:["47 chromosomes including two X chromosomes and one Y"],notEnough:["47 with no sex chromosome pattern"]},{accept:["Klinefelter syndrome"],notEnough:["Down syndrome because there are 47 chromosomes"]}],
+    model: "The X group has two chromosomes and the Y group has one. Adding these three to 44 gives 47,XXY, the karyotype associated with Klinefelter syndrome.",
+    explain: "Identify which group has an extra chromosome. A total of 47 alone does not identify the condition.", misconception: "Trisomy 21 would require an extra chromosome in group 21.", hintCue: "Read each labelled group before adding the autosomes." });
+  X("karyotype-report", "2.3.2", "apply", "transfer", "f172/a2#chromosomes", "C:M R:M A:M S:M", {
+    type: "written", stem: "A report describes this cell as 47,XY with an extra whole chromosome 21. Assess the report using the chromosome 21 group (third from the left on the bottom row) and the sex chromosomes (far right).",
+    figure: {src: "/assets/catchup-photos/human-male-chromosomes-in-pairs.webp", width: 960, height: 835,
+      alt: "Banded chromosomes in four rows. Groups 1 to 22 each contain two chromosomes. At the bottom right, one long chromosome is labelled X and one short chromosome is labelled Y.",
+      source: "https://wellcomecollection.org/works/zd7rdetc", credit: "Wessex Reg. Genetics Centre, Wellcome Collection",
+      licence: "https://creativecommons.org/licenses/by/4.0/", licenceName: "CC BY 4.0", adaptation: "Cropped, printed title removed, resized and converted to WebP."},
+    markPoints: ["The X and Y chromosomes support the XY part of the report.", "Group 21 contains two chromosomes. There is no third copy there; the 22 pairs of autosomes plus X and Y give 46,XY."],
+    markNotes: [{accept:["one X and one Y are visible"],notEnough:["there are two sex chromosomes"]},{accept:["the pair at 21 contradicts the reported extra chromosome 21"],notEnough:["the chromosomes look fine"]}],
+    model: "There is one X and one Y, as the report says. Group 21 contains two chromosomes. The extra whole chromosome claimed in the report would appear as a third copy. The 22 numbered pairs and the two sex chromosomes give 46,XY.",
+    explain: "Check the copy number in the named group as well as the sex chromosomes.", misconception: "Correctly identifying XY cannot establish the number of chromosome 21 copies.", hintCue: "Which part of the report does each group allow you to check?" });
+  X("chromosome-band-evidence", "2.3.2", "apply", "transfer", "f172/a2#chromosomes", "C:M R:M A:M S:M", {
+    type: "written", stem: "The cell has 46 chromosomes. Compare the two band patterns and explain why the chromosome count alone would miss the change.",
+    figure: {src: "/human-biology/f172-chromosome-band-comparison.svg", width: 340, height: 166,
+      alt: "Both chromosome outlines have the same left end, constriction and first five dark bands. The reference extends farther to the right with two more dark bands."},
+    markPoints: ["The shorter chromosome shares the first bands but lacks the end segment bearing the last two bands of the reference.", "Both chromosomes are present. A segment can be missing from one chromosome while the cell still has 46 chromosomes."],
+    markNotes: [{accept:["the right-hand end with two bands is absent from the lower chromosome"],notEnough:["the chromosomes look different"]},{accept:["the count measures whole chromosomes, not the amount of DNA within each one"],notEnough:["46 proves all the genetic material is present"]}],
+    model: "The bands match up to the right-hand end, where two reference bands are absent from the shorter chromosome. This is a change in structure. Both members of the pair are still counted.",
+    explain: "The pair shows where a segment is absent. Finding out whether it moved to another chromosome would require more evidence.", misconception: "Counting whole chromosomes cannot reveal every change within them.", hintCue: "Compare the bands from left to right. What does the total of 46 count?" });
   X("u-trisomy", "2.3.2", "apply", "produce", "f172/a2#chromosomes", "C:M R:M A:M S:M", {
     type: "number", stem: "A gamete with two copies of chromosome 21 joins a gamete with one copy. How many copies of chromosome 21 does the fertilised egg have?",
     correct: 3, tolerance: 0, answerUnit: "", model: "3",

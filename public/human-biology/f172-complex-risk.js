@@ -5,7 +5,7 @@
   const lesson = {
     title: "Why can a condition run in families without a simple inheritance pattern?",
     goal: "Explain genetic predisposition and interpret evidence about risk for a group.",
-    practice: "a2", revision: 1,
+    practice: false, revision: 1,
     explain: [
       "In a single-gene pedigree, a dominant or recessive model can help you predict which relatives may inherit a particular allele. For a complex condition such as type 2 diabetes, variants at many genes contribute to risk. This is called polygenic inheritance.",
       "Genetic predisposition means an inherited tendency that increases the chance of developing a condition. Relatives share some variants and may also share aspects of their environment, such as access to food or opportunities for physical activity. They can have different outcomes even within one family."
@@ -29,6 +29,10 @@
       ["Both may carry risk variants, and the combination of influences can differ.", ""],
       ["Having an affected parent gives each brother a one-in-two chance of developing it.", "That prediction would require a specific single-gene model and parental genotypes."]
     ], "A shared family history does not fix the combination of variants or exposures for either brother.", ["Think about the difference between a tendency and a certain outcome."], "Revisit the example of the two sisters.")},
+    {type: "input", key: "groups", heading: "How can groups of different sizes be compared?", paragraphs: [
+      "In a fictional study, 8 of 40 people in one group and 6 of 60 in another developed a condition during the same period. Everyone started without the condition and completed follow-up.",
+      "Compare proportions: 8 ÷ 40 = 20% and 6 ÷ 60 = 10%. The first group had twice the observed risk. The difference was 10 percentage points. Neither calculation explains what caused the difference."
+    ]},
     {type: "ask", id: "risk-comparison", heading: "Try it yourself", q: window.KeystoneHumanTeaching.written(
       "In a fictional study, all participants start without type 2 diabetes and are followed for ten years. It develops in 18 of 100 people with an affected parent and 12 of 200 people without an affected parent. Compare the risks. A student says the difference must be inherited and anyone in the first group will eventually develop diabetes. Evaluate both claims.",
       ["Compare the two proportions using their own denominators.", "Explain why the study cannot separate inherited variants from shared environments.", "Distinguish the observed group risk from a prediction for one person."],

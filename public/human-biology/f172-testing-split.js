@@ -21,7 +21,7 @@
       "Read the section on testing before birth and in newborns.")));
   L["f172/a3.counselling"] = lesson("Explain how genetic counselling, consent and confidentiality support a person having a test.",
     ["A counsellor gives information and support. The person decides what to do.", "Genetic results are confidential and are shared only with consent.", "Stored genetic data raise concerns about privacy and discrimination."],
-    take(["input:consent", "set:consent", "input:privacy", "ask:sister-risk", "ask:apply"]));
+    take(["input:consent", "set:consent", "input:privacy", "ask:sister-risk", "input:database", "ask:apply"]));
   base.goal = "Explain what one genetic test result shows and what it does not.";
   base.takeHome = ["Some genetic tests look for selected variants. Others survey larger regions.", "Finding a variant does not always show what effect it will have on health.", "Not detecting one variant does not rule out others that were not tested."];
   base.flow = take(["ask:pre", "input:tests", "set:tests", "input:worked", "set:recap"]).concat(write("result-write",
@@ -32,7 +32,7 @@
     "Read the section on a test for one variant."));
 
   // Each short lesson's Revise set holds only the questions on what it teaches.
-  const HOME = {"tests": "a3", "worked": "a3", "kinds": "a3.types", "timing": "a3.types", "consent": "a3.counselling", "privacy": "a3.counselling"};
+  const HOME = {"tests": "a3", "worked": "a3", "kinds": "a3.types", "timing": "a3.types", "consent": "a3.counselling", "privacy": "a3.counselling", "database": "a3.counselling"};
   const OLDER = {"ls-f172-a3-challenge": "a3.counselling"};
   const taught = new Set();
   (window.KeystoneHumanChallenges?.questions || []).forEach(q => {
