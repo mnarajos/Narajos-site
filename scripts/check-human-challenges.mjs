@@ -918,6 +918,7 @@ load("human-biology/nea-coverage-lessons.js");
 load("human-biology/teaching-flow-f171-evidence.js");
 load("human-biology/teaching-flow-f172-genetics.js");
 load("human-biology/teaching-flow-f172-gaps.js");
+load("human-biology/f172-testing-split.js");
 load("human-biology/f172-fundamentals-split.js");
 load("human-biology/f172-copying-and-expression.js");
 load("human-biology/f172-genetics-gaps.js");

@@ -178,7 +178,8 @@
       ["Which kind of test gives a definite answer?"], "Read the paragraph on testing before birth.")),
     input("privacy", "Results, relatives and data", [
       "Because variants are inherited, one person's result can carry information about relatives. Results are confidential and are shared only with consent. Some results are uncertain: a variant may be found whose effect is not yet known.",
-      "Stored genetic data raise further questions. Databases can help research or identify people, but they raise concerns about privacy and about discrimination, for example by employers or insurers. Most variants change risk rather than making a condition certain."
+      "Stored genetic data raise further questions. Databases can help research or identify people, but they raise concerns about privacy and about discrimination, for example by employers or insurers. Most variants change risk rather than making a condition certain.",
+      "A database can also link an accurate result to the wrong person. For example, two similar names might be confused when a result is entered. Check the original sample identifier against the patient record before using the result to advise the patient or their relatives."
     ]),
     ask("sister-risk", mc("sister-risk", "Evaluate", "A woman tests positive for a variant that raises cancer risk. Which statement about her sister is justified?", 1,
       "Her sister may also carry it, and could choose to be tested.",
