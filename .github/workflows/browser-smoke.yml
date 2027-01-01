@@ -923,6 +923,13 @@ jobs:
           node scripts/check-ocr-insects-revise.mjs
           node scripts/check-ocr-dissect-browser.mjs
           node scripts/check-ocr-dissect-revise.mjs
+          node scripts/check-ocr-circulation-browser.mjs
+          node scripts/check-ocr-circulation-revise.mjs
+          node scripts/check-ocr-vessels-browser.mjs
+          node scripts/check-ocr-vessels-revise.mjs
+          node scripts/check-ocr-heart-browser.mjs
+          node scripts/check-ocr-heart-revise.mjs
+          node scripts/check-ocr-heart-practice.mjs
 
   ocr-cell-division:
     needs: scope

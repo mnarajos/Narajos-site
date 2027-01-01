@@ -180,6 +180,9 @@ jobs:
           node scripts/check-ocr-fish-content.mjs
           node scripts/check-ocr-insects-content.mjs
           node scripts/check-ocr-dissect-content.mjs
+          node scripts/check-ocr-circulation-content.mjs
+          node scripts/check-ocr-vessels-content.mjs
+          node scripts/check-ocr-heart-content.mjs
       - name: Compare both lesson twins with the PR base
         env:
           TWIN_BASE: ${{ github.event.pull_request.base.sha }}
