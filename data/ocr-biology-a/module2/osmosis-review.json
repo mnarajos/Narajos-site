@@ -1,0 +1,1301 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "course": "OCR Biology A H420",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "scope": "OCR H420 v4.1 2.1.5(e): osmosis in terms of water potential, effects on plant and animal cells and investigations.",
+  "concept": {
+    "id": "osmosis",
+    "title": "Osmosis and water potential",
+    "spec": "OCR H420 2.1.5(e)",
+    "needs": [
+      "diffusion"
+    ],
+    "key": [
+      "<b>Water potential</b> (ψ) is a measure of the tendency of water to move. It is measured in kPa.",
+      "At atmospheric pressure, pure water has a water potential of <b>0 kPa</b>. Adding solutes makes the water potential more negative.",
+      "<b>Osmosis</b> is the net movement of water from a higher water potential to a lower water potential, across a partially permeable membrane.",
+      "Investigate water potential using a dilution series and plant tissue. A graph can identify the solution concentration at which there is no net change in mass; a suitable calibration relates concentration to water potential."
+    ],
+    "gate": "Water potential helps explain water uptake, movement in plants and osmoregulation.",
+    "st": 2,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "hintPrompt": "Focus on what crosses the partially permeable membrane. Dissolved substances can affect the direction without being the substance that moves.",
+      "tier": "F",
+      "warm": true,
+      "prerequisiteOnly": true,
+      "q": "Recall: which substance moves in osmosis?",
+      "opts": [
+        "Water",
+        "Glucose",
+        "Salt",
+        "Oxygen"
+      ],
+      "a": 0,
+      "why": "Osmosis is the movement of water through a partially permeable membrane.",
+      "fb": [
+        null,
+        "Glucose is a solute that can cross membranes; its movement is not osmosis.",
+        "Salt contains ions that can cross membranes; their movement is not osmosis.",
+        "Oxygen can move across membranes by diffusion; that movement is not osmosis."
+      ]
+    },
+    {
+      "t": "mcq",
+      "hintPrompt": "Compare the amounts of dissolved solute on the two sides. Which side has more water available to move across the membrane?",
+      "tier": "F",
+      "q": "At the same pressure, in which direction is there net water movement by osmosis?",
+      "opts": [
+        "From where there is more free water to where there is less free water",
+        "From where there is less free water to where there is more free water",
+        "From a dilute solution to pure water",
+        "Only into cells, never out of them"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That is the wrong way round.",
+        "Pure water has the most free water, so water moves out of the pure water, not into the pure water.",
+        "Water can move in or out of cells, depending on the water potential."
+      ],
+      "why": "At the same pressure, net water movement is from a higher to a lower water potential; adding solute lowers water potential."
+    },
+    {
+      "t": "mcq",
+      "hintPrompt": "Check three features: the substance moving, its net direction relative to water potential, and the kind of membrane involved.",
+      "tier": "F",
+      "q": "Now in exam wording. What is osmosis?",
+      "opts": [
+        "The net movement of water from a higher water potential to a lower water potential across a partially permeable membrane",
+        "The net movement of water from a lower water potential to a higher water potential across a partially permeable membrane",
+        "The net movement of solute from a higher concentration to a lower concentration across a membrane",
+        "The movement of water across a membrane using ATP"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That is the wrong direction.",
+        "Osmosis is about water, not solute.",
+        "Osmosis is passive and does not use ATP."
+      ],
+      "why": "Net water movement is from higher to lower water potential, across a partially permeable membrane."
+    },
+    {
+      "t": "mcq",
+      "hintPrompt": "How does adding dissolved sucrose affect water potential at the same pressure? Rank the four samples before choosing the highest.",
+      "alt": "a2-osmosis-b1",
+      "tier": "F",
+      "fixed": true,
+      "q": "At the same atmospheric pressure, which of these has the highest water potential?",
+      "opts": [
+        "A 1.0 mol dm⁻³ sucrose solution",
+        "A 0.5 mol dm⁻³ sucrose solution",
+        "A 0.1 mol dm⁻³ sucrose solution",
+        "Pure water"
+      ],
+      "a": 3,
+      "fb": [
+        "This has the most solute, so it has the lowest (most negative) water potential.",
+        "Any solute makes the water potential more negative than 0 kPa.",
+        "This is close, but any solute makes water potential negative.",
+        null
+      ],
+      "why": "At atmospheric pressure pure water has a water potential of 0 kPa. Each sucrose solution has a lower water potential."
+    },
+    {
+      "t": "two",
+      "hintPrompt": "Compare the two signed water potentials: which is higher? Then apply the direction of net water movement by osmosis.",
+      "tier": "F",
+      "q": "Two cells are next to each other. Cell X has a water potential of −300 kPa. Cell Y has a water potential of −500 kPa. What is the initial net movement of water?",
+      "opts": [
+        "From X to Y",
+        "From Y to X",
+        "There is no net movement",
+        "No individual water molecules move"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "−300 kPa is the less negative water potential",
+        "−500 kPa is a bigger number, so it is the less negative water potential",
+        "Both are negative, so water cannot move",
+        "Water always moves towards the cell with the less negative water potential, which here is cell Y"
+      ],
+      "a2": 0,
+      "why": "Initially, −300 kPa is a higher water potential than −500 kPa, so net movement is X to Y.",
+      "fixed": true,
+      "alt": "r2-a2-osmosis",
+      "altv": 0
+    },
+    {
+      "t": "two",
+      "hintPrompt": "Compare the water potential of pure water with that of cytoplasm. Then consider which cell structures can limit expansion.",
+      "tier": "F",
+      "q": "A healthy red blood cell is placed in pure water. What can happen if enough water enters?",
+      "opts": [
+        "It can burst",
+        "It shrinks",
+        "It stays the same",
+        "It forms a rigid cell wall"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Water enters by osmosis, and the cell has no wall to resist swelling",
+        "Water leaves by osmosis, because the cell has a less negative water potential",
+        "The cell-surface membrane stops water moving into the cell",
+        "Pure water has no solutes, so there is no osmosis at all"
+      ],
+      "a2": 0,
+      "why": "Water enters by osmosis. The cell has no cell wall, so it can burst if enough water enters.",
+      "fixed": true
+    },
+    {
+      "t": "num",
+      "hintPrompt": "What mass change indicates no net water movement? Find that level on the vertical axis, then read the corresponding sucrose concentration.",
+      "tier": "F",
+      "q": "Look at the graph. What is the concentration of sucrose that has the same water potential as the potato tissue?",
+      "wordHelp": {
+        "incidental": [
+          "sucrose"
+        ],
+        "targets": [
+          "water-potential"
+        ]
+      },
+      "a": 0.3,
+      "unit": "mol dm⁻³",
+      "why": "Read where the line crosses 0% change: 0.3 mol dm⁻³. At this concentration there is no net movement of water.",
+      "fig": "wpConcentrationGraph",
+      "tol": 0.03,
+      "alt": "fx3"
+    },
+    {
+      "t": "num",
+      "hintPrompt": "Find what fraction of the mass-change interval takes you to zero. Apply that fraction to the concentration interval, using the stated straight-line assumption.",
+      "nomnem": true,
+      "tier": "F",
+      "q": "In an experiment with carrot tissue, the percentage change in mass was +4% in 0.2 mol dm⁻³ sucrose and −4% in 0.3 mol dm⁻³ sucrose. Assuming a straight line between these points, what concentration of sucrose has the same water potential as the carrot tissue?",
+      "a": 0.25,
+      "unit": "mol dm⁻³",
+      "why": "No change in mass is half-way between +4% and −4%: half-way between 0.2 and 0.3 = 0.25 mol dm⁻³.",
+      "tol": 0.01,
+      "alt": "fx3"
+    },
+    {
+      "t": "gen",
+      "tier": "F",
+      "g": "pct"
+    },
+    {
+      "t": "two",
+      "hintPrompt": "Imagine two pieces of tissue gaining the same mass but beginning at different masses. Would that represent the same relative change?",
+      "tier": "F",
+      "q": "Why do students calculate the percentage change in mass, rather than just the change in mass?",
+      "opts": [
+        "Starting masses differ",
+        "It makes the numbers bigger",
+        "Water potential is measured as a percentage",
+        "Only percentages can be measured"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Percentage change lets results be compared fairly when starting masses differ",
+        "Percentage change removes the need to repeat the experiment at each concentration",
+        "Mass cannot be measured accurately in grams",
+        "Only percentages can be plotted on a graph"
+      ],
+      "a2": 0,
+      "why": "The same mass change can be a different proportion of each starting mass. Percentage change makes relative changes easier to compare.",
+      "fixed": true
+    },
+    {
+      "t": "cloze",
+      "hintPrompt": "Recall the reference value for pure water at atmospheric pressure. Then consider the effect of dissolving a substance and the membrane property needed for osmosis.",
+      "tier": "F",
+      "q": "Complete the sentences about water potential.",
+      "text": "At atmospheric pressure, pure water has a water potential of {zero} kPa. Adding a/an {solute} makes the water potential more {negative}. Water moves by osmosis across a partially {permeable} membrane.",
+      "extra": [
+        "positive",
+        "solvent"
+      ],
+      "why": "Pure water = 0 kPa. Solutes lower ψ. Osmosis needs a partially permeable membrane."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Original practice: two explanations are compared against these points: water leaves the potato cells by osmosis and the solution has a lower water potential. Which answer includes more correct points?",
+      "cards": [
+        "The solution had a more negative water potential than the potato cells. So water left the cells by osmosis.",
+        "The potato cells had a more negative water potential than the solution. So water left the cells by osmosis."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same",
+        "Neither answer mentions water movement"
+      ],
+      "fixed": true,
+      "a": 0,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "B has the water potentials the wrong way round for water leaving",
+        "B does not mention osmosis",
+        "Both say water left by osmosis, so the second mark decides nothing",
+        "A is about the solution, but the question is about the cells"
+      ],
+      "a2": 0,
+      "why": "Water leaves the cells, so the water must be moving to a more negative water potential – the solution.",
+      "hint": "Compare both answers with the stated points and direction of water movement."
+    },
+    {
+      "t": "num",
+      "hintPrompt": "A loss is a negative percentage change. Find the requested mass change on the vertical axis, locate the plotted point, then read its water potential on the horizontal axis.",
+      "nomnem": true,
+      "tier": "F",
+      "q": "The graph shows the percentage change in mass of potato cylinders in solutions of different water potential. Which plotted point shows a loss of 10%? Give the solution’s water potential.",
+      "a": -600,
+      "unit": "kPa",
+      "why": "Find the measured point at −10% on the y-axis and read down to −600 kPa on the x-axis.",
+      "fig": "wpGraph",
+      "tol": 20
+    },
+    {
+      "t": "pick",
+      "hintPrompt": "Does the stated water-potential comparison predict water leaving the cell? Check whether the comparison and the direction agree.",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about osmosis. Tap the word that is wrong.",
+      "text": "Water leaves the cell by osmosis, because the solution outside the cell has a less negative water potential than the cytoplasm.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "less"
+        ]
+      ],
+      "why": "Water moves from a less negative to a more negative water potential. Water leaves a cell when the solution outside has a more negative water potential."
+    },
+    {
+      "t": "two",
+      "hintPrompt": "Compare the water potentials on the two sides of the membrane. Distinguish movement of individual water molecules from the overall balance of movement.",
+      "tier": "H",
+      "q": "A plant cell with a water potential of −400 kPa is placed in a solution with a water potential of −400 kPa. What happens?",
+      "opts": [
+        "No net movement of water",
+        "Net movement of water into the cell",
+        "Net movement of water out of the cell"
+      ],
+      "setOk": true,
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "There is no water potential gradient between the two",
+        "Water always moves into a cell that has a cell wall",
+        "The cell has a higher concentration of solutes than the solution",
+        "Water molecules stop moving when the water potentials are equal"
+      ],
+      "a2": 0,
+      "why": "With no water potential gradient there is no net movement. Water molecules still move both ways, at equal rates.",
+      "alt": "r2-a2-osmosis",
+      "altv": 0
+    },
+    {
+      "t": "mcq",
+      "hintPrompt": "Sketch the low- and high-concentration ends first. Compare solution and tissue water potentials at each end, then link water movement to the sign of the mass change.",
+      "nomnem": true,
+      "tier": "F",
+      "q": "Potato cylinders are left in a range of sucrose concentrations that includes solutions both below and above the concentration with the same water potential as the tissue. Which graph could show the percentage change in mass?",
+      "ax": [
+        "Sucrose concentration",
+        "% change in mass"
+      ],
+      "opts": [
+        "Starts positive, falls and becomes negative",
+        "Starts negative, rises and becomes positive",
+        "Falls but stays positive",
+        "Falls but stays negative"
+      ],
+      "graphs": [
+        "m_fall",
+        "m_rise",
+        "m_pos",
+        "m_neg"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Across the stated range, the solution becomes more concentrated and the trend changes from mass gain to mass loss.",
+        "In very concentrated solutions the water potential of the solution is more negative than the cells, so they lose water and mass.",
+        "In dilute solutions water enters the cells by osmosis, so the mass increases at first."
+      ],
+      "why": "In dilute solutions water enters by osmosis (mass increases); in concentrated solutions water leaves (mass decreases). The graph crosses zero where the water potentials are equal."
+    },
+    {
+      "t": "mcq",
+      "hintPrompt": "Order the two signed water potentials first. Then use the direction of net water movement by osmosis to choose the arrow.",
+      "tier": "F",
+      "q": "Cell A has a water potential of −300 kPa. Cell B, next to it, has a water potential of −500 kPa. What is the initial net movement of water by osmosis?",
+      "opts": [
+        "From A to B",
+        "From B to A",
+        "There is no net movement",
+        "Equally in both directions"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Water moves towards the more negative water potential, which is B.",
+        "The water potentials are different, so there is net movement.",
+        "There is net movement, from the less negative to the more negative water potential."
+      ],
+      "why": "Water moves from a less negative to a more negative water potential: from A (−300 kPa) to B (−500 kPa).",
+      "seq": "wpdir",
+      "alt": "r2-a2-osmosis",
+      "altv": 1
+    },
+    {
+      "t": "mcq",
+      "hintPrompt": "Use your comparison of the two water potentials to judge the explanations. Does each explanation predict the direction you chose?",
+      "tier": "F",
+      "q": "Which reason explains that direction?",
+      "opts": [
+        "Water moves from a less negative to a more negative water potential",
+        "Water moves into the cell that already contains more water",
+        "Water moves from a more negative to a less negative water potential",
+        "Water moves towards the larger of the two cells"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Water potential, not the amount of water, decides the direction.",
+        "This is the wrong way round.",
+        "Cell size does not decide the direction of osmosis."
+      ],
+      "why": "Osmosis is the net movement of water from higher to lower water potential across a partially permeable membrane.",
+      "seq": "wpdir",
+      "alt": "r2-a2-osmosis",
+      "altv": 1
+    },
+    {
+      "t": "mcq",
+      "hintPrompt": "Compare the water potentials inside and outside the cell. Then consider how a plant cell wall affects any change in volume.",
+      "tier": "H",
+      "q": "A plant cell with an intact wall has a water potential of −700 kPa and is placed in a solution of −400 kPa. What is its initial response?",
+      "opts": [
+        "It gains water by osmosis and may become more turgid",
+        "It loses water by osmosis and its cytoplasm shrinks",
+        "It bursts, because the water keeps entering",
+        "Nothing, because the cell wall stops water entering"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The cell is more negative than the solution, so water enters, not leaves.",
+        "The intact cell wall resists expansion and helps prevent bursting.",
+        "Water crosses the cell wall freely; the wall only resists expansion."
+      ],
+      "why": "Initially, net water movement is from −400 kPa into the cell at −700 kPa. The intact wall resists expansion, and the cell may become more turgid.",
+      "seq": "wpdir",
+      "alt": "r2-a2-osmosis",
+      "altv": 1
+    },
+    {
+      "t": "mcq",
+      "hintPrompt": "What would the balance weigh besides the tissue if solution remained on its surface? Consider how that affects the final mass and calculated change.",
+      "tier": "F",
+      "q": "In a plant-tissue investigation, a student forgets to blot the potato cylinders and some solution remains on their surfaces before final weighing. What is the effect?",
+      "opts": [
+        "The final masses are too high, so the calculated changes are too high",
+        "The final masses are too low, so losses are overestimated",
+        "There is no effect, because the water soon evaporates",
+        "Only the cylinders in distilled water are affected"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Surface solution adds mass, so readings are too high, not too low.",
+        "Some solution stays on the surface and is weighed.",
+        "Surface solution can remain on cylinders from any solution."
+      ],
+      "why": "Blot each cylinder consistently so the measured change reflects the tissue rather than solution left on its surface."
+    },
+    {
+      "t": "mcq",
+      "hintPrompt": "What does zero mass change tell you about the tissue and solution? Consider where extra measurements would most help locate that condition.",
+      "tier": "H",
+      "q": "In a plant-tissue investigation, a calibration relates sucrose concentration to water potential. How could the student improve the estimate of tissue water potential?",
+      "opts": [
+        "Add more concentrations near where the line crosses zero",
+        "Use larger potato cylinders in every one of the solutions",
+        "Leave the cylinders in the solutions for a shorter time",
+        "Use distilled water in every tube instead of sucrose"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Adding concentrations near the crossing locates the intercept more directly than changing cylinder size.",
+        "A shorter time can give a smaller mass change, making it harder to measure.",
+        "Without a range of concentrations there is no line to read from."
+      ],
+      "why": "Extra concentrations near zero mass change can help locate the intercept; the calibration relates that concentration to water potential."
+    },
+    {
+      "t": "mcq",
+      "hintPrompt": "How representative might a single cylinder be? Consider which change addresses variation between cylinders at the same concentration.",
+      "tier": "F",
+      "q": "In a plant-tissue investigation, a student uses one potato cylinder for each concentration. What is the best improvement?",
+      "opts": [
+        "Use three or more cylinders per concentration and find a mean % change",
+        "Use larger potato cylinders so that the change in mass is easier to measure",
+        "Leave the cylinders in the solutions for a shorter time to save time",
+        "Use a balance that reads to 1 g so the masses are easier to record"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Larger cylinders do not deal with variation between cylinders.",
+        "A shorter time can give a smaller mass change, making it harder to measure.",
+        "A balance reading to 1 g has poorer resolution, not better."
+      ],
+      "why": "Cylinders vary. Several per concentration show the variation and give a mean less affected by one unusual cylinder."
+    },
+    {
+      "t": "order",
+      "hintPrompt": "Compare how increasing sucrose concentration affects water potential. Check each neighbouring pair against the requested highest-to-lowest direction.",
+      "tier": "F",
+      "alt": "a2-osmosis-b1",
+      "q": "At atmospheric pressure, put these in order from the highest water potential to the lowest.",
+      "items": [
+        "Pure water",
+        "0.1 mol dm⁻³ sucrose solution",
+        "0.5 mol dm⁻³ sucrose solution",
+        "1.0 mol dm⁻³ sucrose solution"
+      ],
+      "why": "At atmospheric pressure pure water has the highest water potential, 0 kPa. Increasing sucrose concentration makes water potential more negative."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "In a plant-tissue investigation, a potato cylinder has a mass of 2.50 g at the start and 2.20 g at the end. Calculate the percentage change in mass. Use a minus sign for a loss.",
+      "a": -12,
+      "unit": "%",
+      "why": "Percentage change = ⟦change in mass|initial mass⟧ × 100%. Change = 2.20 − 2.50 = −0.30 g. Percentage change = ⟦−0.30|2.50⟧ × 100% = −12%. Using percentage change lets you compare cylinders that started with different masses.",
+      "hintPrompt": "Use the starting mass as the reference. Is the final mass larger or smaller, and what sign should that change have?",
+      "methodHint": "Use percentage change = (final mass − initial mass) ÷ initial mass × 100. Keep a negative sign when the mass decreases.",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "hintPrompt": "What observation would indicate equal water potentials in tissue and solution? Use that to decide what to look for in the results before converting concentration to water potential.",
+      "noAnswerHints": true,
+      "tier": "H",
+      "q": "In a plant-tissue investigation, a calibration relates sucrose concentration to water potential. Assuming mass change reflects net water movement, explain how the student can estimate the water potential of the potato tissue.",
+      "marks": [
+        "Plot percentage change in mass against concentration of sucrose solution",
+        "Draw a line or curve of best fit",
+        "Read off the concentration where the line crosses zero percentage change in mass",
+        "At this concentration there is no net movement of water by osmosis",
+        "So the water potential of that solution equals the water potential of the potato tissue",
+        "Convert this concentration to a water potential using a table or calibration graph"
+      ],
+      "why": "The zero-change concentration estimates the solution at which tissue and solution water potentials are equal; use the given calibration to convert it to water potential."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "A practice question requires the direction of osmosis to be described using water potential. A student writes: “Water moves by osmosis from a high concentration of water to a low concentration of water.” Does the response meet that requirement?",
+      "opts": [
+        "Meets the requirement",
+        "Does not meet it"
+      ],
+      "setOk": true,
+      "a": 1,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "It describes concentration rather than comparing water potentials",
+        "It is correct, because osmosis is a type of diffusion of water",
+        "It needs to say that osmosis uses ATP from respiration",
+        "It should say water moves from low to high concentration"
+      ],
+      "a2": 0,
+      "why": "This response does not meet the stated requirement. Describe the direction as higher to lower water potential. A full definition of osmosis also specifies a partially permeable membrane.",
+      "nomnem": true,
+      "hintPrompt": "Identify exactly what the stated requirement asks for. Then check the student’s sentence against it, rather than judging only whether the wording sounds familiar."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "A student must transfer 2 mL of solution with finer resolution than a measuring cylinder marked in 1 mL divisions. Which equipment is suitable?",
+      "opts": [
+        "A graduated pipette with 0.1 mL divisions",
+        "A measuring cylinder marked in 1 mL divisions",
+        "A thermometer marked in 1 °C divisions",
+        "A balance that reads to 0.01 g"
+      ],
+      "a": 0,
+      "why": "A graduated pipette with 0.1 mL divisions has finer volume resolution than the stated cylinder. Name the type of pipette when specifying the equipment.",
+      "hintPrompt": "Choose an instrument that transfers liquid and compare the sizes of its volume divisions."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "All measured percentage mass changes are positive and decrease along a straight-line trend. A question asks for the zero-change concentration just beyond the measured range. Assuming the trend continues, how could it be estimated?",
+      "opts": [
+        "Extend an appropriate best-fit line to zero mass change, recognising the estimate is uncertain",
+        "Use the highest measured concentration without considering the trend",
+        "Assume the mass change becomes negative at every higher concentration",
+        "Divide the highest mass change by the lowest mass change"
+      ],
+      "a": 0,
+      "why": "Extending the line beyond the measured data is extrapolation. It can give an estimate when the stated trend is assumed to continue, but it is less certain than an estimate within the measured range.",
+      "hintPrompt": "Consider how the graph could reach zero beyond the measured data, and what assumption that requires."
+    },
+    {
+      "t": "num",
+      "tier": "H",
+      "q": "Comparable tissue samples gain 4% mass in 0.40 mol dm⁻³ sucrose and 2% in 0.50 mol dm⁻³. Assuming this straight-line trend continues, estimate the zero-change concentration.",
+      "a": 0.6,
+      "unit": "mol dm⁻³",
+      "tol": 0.01,
+      "why": "The change falls by 2 percentage points for each 0.10 mol dm⁻³. Extending the trend from +2% at 0.50 gives 0% at 0.60 mol dm⁻³. This is an extrapolated estimate.",
+      "hintPrompt": "Find how much the mass change falls for each 0.10 mol dm⁻³ increase, then extend the stated trend to zero."
+    }
+  ],
+  "pilot": {
+    "practicalId": "theory-a2-osmosis",
+    "pageHeadingId": "osmosis-theory-heading",
+    "topicHref": "#topic-a2",
+    "storagePrefix": "narajos.osmosis-theory.pilot.v1.",
+    "tasks": {
+      "learn-compare": {
+        "route": "learn",
+        "title": "Compare water potentials",
+        "intro": "<div class=\"osm-explanation\"><div><p class=\"osm-eyebrow\">Key idea and worked example</p><p>Water potential describes the tendency of water to move. At atmospheric pressure, pure water has a water potential of 0 kPa. Of two negative values, the one closer to zero is higher.</p><p>Across a partially permeable membrane, water moves in both directions. If the water potentials differ, net movement by osmosis is from the higher water potential to the lower one.</p><p>For example, −200 kPa is higher than −600 kPa because −200 is closer to zero.</p></div><figure class=\"kc-visual\"><div class=\"kc-visual-heading\"><strong>Comparing water potentials</strong></div><div class=\"kc-visual-art kc-visual-art-compact\"><svg viewBox=\"0 0 300 290\" role=\"img\" aria-label=\"A number line from minus 600 to zero kilopascals places minus 200 to the right of minus 600. Minus 200 is higher because it is closer to zero.\" xmlns=\"http://www.w3.org/2000/svg\" style=\"font:16px system-ui,sans-serif;fill:#233e4c;max-width:320px;margin:auto\"><text x=\"150\" y=\"30\" text-anchor=\"middle\">Water potential / kPa</text><path d=\"M30 108h240m-8-6 8 6-8 6M48 97v22m135-22v22m67-22v22\" stroke=\"#344958\" stroke-width=\"3\" fill=\"none\"/><text x=\"48\" y=\"147\" text-anchor=\"middle\">−600</text><text x=\"183\" y=\"147\" text-anchor=\"middle\">−200</text><text x=\"250\" y=\"147\" text-anchor=\"middle\">0</text><path d=\"M57 180h83m-8-6 8 6-8 6\" stroke=\"#32776d\" stroke-width=\"3\" fill=\"none\"/><text x=\"150\" y=\"220\" text-anchor=\"middle\">Increasing water potential</text><text x=\"150\" y=\"252\" text-anchor=\"middle\">−200 kPa is higher than −600 kPa</text></svg></div><figcaption>Read towards zero to find the higher water potential. Keep the negative sign when comparing values.</figcaption></figure></div>",
+        "prompt": "Which of these two water potentials is higher?",
+        "kind": "choice",
+        "choices": [
+          [
+            "high",
+            "−150 kPa"
+          ],
+          [
+            "low",
+            "−650 kPa"
+          ],
+          [
+            "equal",
+            "They are equal"
+          ]
+        ],
+        "answer": "high",
+        "hints": [
+          "On a number line, which water potential is closer to zero?"
+        ],
+        "correct": "Correct. −150 kPa is higher because it is closer to zero than −650 kPa.",
+        "retry": "Keep the minus signs and compare which value is closer to zero. Try again.",
+        "model": "−150 kPa is higher than −650 kPa: it is closer to zero on the number line.",
+        "next": "learn-movement"
+      },
+      "learn-movement": {
+        "route": "learn",
+        "title": "Predict net movement",
+        "intro": "<lesson-animation resource=\"osmosis-utube-ks5\"></lesson-animation><div class=\"osm-explanation\"><div><p>Compare the water potential on each side of the partially permeable membrane. Water can cross in both directions; the larger overall movement is the net movement.</p><p><strong>Worked example:</strong> If the solution is at −200 kPa and the cell is at −600 kPa, the solution has the higher water potential and water moves net into the cell.</p></div><figure class=\"kc-visual\"><div class=\"kc-visual-heading\"><strong>Net water movement across a membrane</strong></div><div class=\"kc-visual-art kc-visual-art-compact\"><svg viewBox=\"0 0 300 290\" role=\"img\" aria-label=\"A cell at minus 600 kilopascals is surrounded by solution at minus 200 kilopascals. Water crosses the partially permeable membrane in both directions, but net movement is into the cell, from higher to lower water potential.\" xmlns=\"http://www.w3.org/2000/svg\" style=\"font:16px system-ui,sans-serif;fill:#233e4c;max-width:320px;margin:auto\"><text x=\"150\" y=\"25\" text-anchor=\"middle\">Solution · −200 kPa</text><text x=\"150\" y=\"46\" text-anchor=\"middle\">Higher water potential</text><ellipse cx=\"150\" cy=\"155\" rx=\"103\" ry=\"66\" fill=\"#e4f1ee\" stroke=\"#32776d\" stroke-width=\"3\"/><text x=\"150\" y=\"150\" text-anchor=\"middle\">Cell · −600 kPa</text><text x=\"150\" y=\"173\" text-anchor=\"middle\">Lower water potential</text><path d=\"M84.0 62.0Q77.6 65.7 84.0 69.4Q90.4 73.1 84.0 76.8Q77.6 80.4 84.0 84.1Q90.4 87.8 84.0 91.5Q77.6 95.2 84.0 98.9Q90.4 102.6 84.0 106.2Q77.6 109.9 84.0 113.6Q90.4 117.3 84.0 121.0\" fill=\"none\" stroke=\"#1f6fb5\" stroke-width=\"2.6\"/><path d=\"M84.0 130.0L78.5 121.0L89.5 121.0Z\" fill=\"#1f6fb5\"/><path d=\"M104.0 62.0Q97.6 65.7 104.0 69.4Q110.4 73.1 104.0 76.8Q97.6 80.4 104.0 84.1Q110.4 87.8 104.0 91.5Q97.6 95.2 104.0 98.9Q110.4 102.6 104.0 106.2Q97.6 109.9 104.0 113.6Q110.4 117.3 104.0 121.0\" fill=\"none\" stroke=\"#1f6fb5\" stroke-width=\"2.6\"/><path d=\"M104.0 130.0L98.5 121.0L109.5 121.0Z\" fill=\"#1f6fb5\"/><path d=\"M124.0 62.0Q117.6 65.7 124.0 69.4Q130.4 73.1 124.0 76.8Q117.6 80.4 124.0 84.1Q130.4 87.8 124.0 91.5Q117.6 95.2 124.0 98.9Q130.4 102.6 124.0 106.2Q117.6 109.9 124.0 113.6Q130.4 117.3 124.0 121.0\" fill=\"none\" stroke=\"#1f6fb5\" stroke-width=\"2.6\"/><path d=\"M124.0 130.0L118.5 121.0L129.5 121.0Z\" fill=\"#1f6fb5\"/><path d=\"M204.0 128.0Q210.4 124.4 204.0 120.9Q197.6 117.3 204.0 113.8Q210.4 110.2 204.0 106.6Q197.6 103.1 204.0 99.5Q210.4 95.9 204.0 92.4Q197.6 88.8 204.0 85.2Q210.4 81.7 204.0 78.1Q197.6 74.6 204.0 71.0\" fill=\"none\" stroke=\"#1f6fb5\" stroke-width=\"2.6\"/><path d=\"M204.0 62.0L209.5 71.0L198.5 71.0Z\" fill=\"#1f6fb5\"/><text x=\"150\" y=\"246\" text-anchor=\"middle\">Partially permeable membrane</text><path d=\"M150 230v-9\" stroke=\"#344958\" stroke-width=\"2\"/><text x=\"150\" y=\"274\" text-anchor=\"middle\">Net movement into cell</text></svg></div><figcaption>Compare the solution and cell values: water crosses both ways, but net movement is into the cell. There are more arrows into the cell than out.</figcaption></figure></div>",
+        "prompt": "A cell is initially at −350 kPa and the surrounding solution is at −800 kPa. What is the initial net direction of water movement?",
+        "kind": "choice",
+        "choices": [
+          [
+            "out",
+            "Out of the cell into the solution"
+          ],
+          [
+            "in",
+            "Into the cell from the solution"
+          ],
+          [
+            "none",
+            "There is no net movement"
+          ]
+        ],
+        "answer": "out",
+        "hints": [
+          "Which side has the higher water potential, including the minus signs?"
+        ],
+        "correct": "Correct. −350 kPa is higher than −800 kPa, so water moves net from the cell into the solution across its partially permeable membrane.",
+        "retry": "Compare the signed values, then trace net movement from higher to lower water potential.",
+        "model": "Water moves net out of the cell: −350 kPa is higher than −800 kPa, and water crosses the partially permeable membrane.",
+        "next": "learn-cells"
+      },
+      "learn-cells": {
+        "route": "learn",
+        "title": "Connect movement to cells",
+        "intro": "<p>When a cell gains water, its volume and internal pressure can change. A plant cell's wall resists expansion, so the cell can become more turgid. A red blood cell has no cell wall and can burst if enough water enters.</p><p>These consequences depend on the initial conditions and how the water potentials change; a wall does not stop water crossing the cell membrane.</p><lesson-animation resource=\"osmosis-red-blood-cells-ks5\"></lesson-animation><lesson-animation resource=\"osmosis-plant-cells-ks5\"></lesson-animation>",
+        "prompt": "A plant cell and a red blood cell each start at −600 kPa in a solution at −200 kPa. Which statement best describes their initial response?",
+        "kind": "choice",
+        "choices": [
+          [
+            "gain",
+            "Both gain water overall; the plant cell may become more turgid, while the red blood cell may burst"
+          ],
+          [
+            "wall",
+            "The plant cell cannot take in water because its wall blocks osmosis"
+          ],
+          [
+            "reverse",
+            "Both initially lose water because −600 kPa is higher than −200 kPa"
+          ],
+          [
+            "opposite",
+            "The plant cell initially gains water, while the red blood cell initially loses water"
+          ]
+        ],
+        "answer": "gain",
+        "hints": [
+          "First compare the water potentials. Then consider what a cell wall changes when the cell expands."
+        ],
+        "correct": "Correct. The solution initially has the higher water potential, so both cells gain water overall. The plant cell wall resists expansion; a red blood cell has no wall and may burst.",
+        "retry": "Compare −200 and −600 kPa, then separate the direction of water movement from the effect of a cell wall.",
+        "model": "Water initially enters both cells. The plant cell wall resists expansion and can increase turgor; the red blood cell lacks a wall and may burst if enough water enters.",
+        "next": "learn-apply"
+      },
+      "learn-apply": {
+        "route": "learn",
+        "title": "Apply the idea to a new membrane",
+        "intro": "<p>Two solutions are separated by a membrane that water can cross. Each solution is initially at −550 kPa. Assume the solutes cannot cross the membrane.</p>",
+        "prompt": "What is the initial net movement of water?",
+        "kind": "choice",
+        "choices": [
+          [
+            "balanced",
+            "Water crosses both ways, with no net movement"
+          ],
+          [
+            "stops",
+            "All movement of water across the membrane stops"
+          ],
+          [
+            "oneway",
+            "Water moves only from the left solution to the right"
+          ],
+          [
+            "rightleft",
+            "Water moves only from the right solution to the left"
+          ]
+        ],
+        "answer": "balanced",
+        "hints": [
+          "Compare the water potentials on the two sides, then distinguish individual movement from net movement."
+        ],
+        "correct": "Correct. Equal water potentials mean no net water movement, although individual water molecules still cross in both directions.",
+        "retry": "Equal water potentials do not mean that individual water molecules stop moving. Try again.",
+        "model": "Water crosses both ways. With equal water potentials there is no net movement between the solutions.",
+        "next": "revise-direction"
+      },
+      "revise-direction": {
+        "route": "revise",
+        "title": "Retrieve the direction",
+        "intro": "<p>A plant cell is initially at −700 kPa in a surrounding solution at −400 kPa.</p>",
+        "prompt": "What is the initial net direction of water movement?",
+        "kind": "choice",
+        "choices": [
+          [
+            "in",
+            "Into the cell"
+          ],
+          [
+            "out",
+            "Out of the cell"
+          ],
+          [
+            "none",
+            "No net movement"
+          ]
+        ],
+        "answer": "in",
+        "hints": [
+          "Compare the signed water potentials on the two sides of the membrane."
+        ],
+        "correct": "Correct. −400 kPa is higher than −700 kPa, so water moves net into the cell.",
+        "retry": "The value nearer zero is higher. Trace net movement towards the lower water potential.",
+        "model": "Water initially moves net into the cell because the surrounding solution has the higher water potential.",
+        "next": "revise-explain"
+      },
+      "revise-explain": {
+        "route": "revise",
+        "title": "Explain a mass gain",
+        "intro": "<p>A tissue sample initially at −700 kPa is placed in a solution at −250 kPa. Its mass increases after soaking.</p>",
+        "prompt": "Explain the initial water movement and how it relates to the change in mass. Write your explanation, then review it against the criteria.",
+        "kind": "written",
+        "hints": [
+          "Compare the initial water potentials, name the membrane and link net movement to mass."
+        ],
+        "criteria": "Identify the solution as having the higher initial water potential; describe net movement into cells across partially permeable membranes by osmosis; link water uptake to increased mass.",
+        "model": "The solution initially has the higher water potential. Water moves net into cells across partially permeable membranes by osmosis, increasing the tissue's mass.",
+        "next": "challenge-highest"
+      },
+      "challenge-highest": {
+        "route": "challenge",
+        "title": "Which is highest?",
+        "intro": "<p>Three solutions are kept at atmospheric pressure.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Water potentials of three solutions\"><table><caption>Water potential of three solutions</caption><thead><tr><th scope=\"col\">Solution</th><th scope=\"col\">Water potential / kPa</th></tr></thead><tbody><tr><th scope=\"row\">Pure water</th><td>0</td></tr><tr><th scope=\"row\">0.2 mol dm⁻³ sucrose</th><td>−540</td></tr><tr><th scope=\"row\">0.5 mol dm⁻³ sucrose</th><td>−1450</td></tr></tbody></table></div>",
+        "prompt": "Which solution has the highest water potential?",
+        "kind": "choice",
+        "choices": [
+          [
+            "water",
+            "Pure water"
+          ],
+          [
+            "low",
+            "0.2 mol dm⁻³ sucrose"
+          ],
+          [
+            "high",
+            "0.5 mol dm⁻³ sucrose"
+          ],
+          [
+            "same",
+            "They are all the same"
+          ]
+        ],
+        "answer": "water",
+        "hints": [
+          "Of two negative numbers, the one closer to zero is higher."
+        ],
+        "correct": "At atmospheric pressure, pure water is at 0 kPa, the highest value in this table. Both sucrose solutions have lower water potentials.",
+        "retry": "−1450 is lower than −540: it is further below zero.",
+        "model": "Pure water (0 kPa).",
+        "next": "challenge-blood"
+      },
+      "challenge-blood": {
+        "route": "challenge",
+        "title": "Red blood cells in water",
+        "intro": "<p>Red blood cells are placed in pure water. After a few minutes many of them have burst.</p>",
+        "prompt": "Which explanation is correct?",
+        "kind": "choice",
+        "choices": [
+          [
+            "osmosis",
+            "Water entered by osmosis, from a higher water potential outside to a lower water potential inside, and there is no cell wall"
+          ],
+          [
+            "active",
+            "Water was actively transported into the cells"
+          ],
+          [
+            "solute",
+            "Solutes moved into the cells by osmosis"
+          ],
+          [
+            "out",
+            "Water left the cells by osmosis, so they collapsed"
+          ]
+        ],
+        "answer": "osmosis",
+        "hints": [
+          "Compare the water potential of pure water with that of the cytoplasm."
+        ],
+        "correct": "Water moved by osmosis from the higher water potential outside to the lower water potential inside. Red blood cells lack a cell wall and can burst if enough water enters.",
+        "retry": "Osmosis is the movement of water, not solutes, and it is passive.",
+        "model": "Water entered by osmosis from higher to lower water potential; with no cell wall, the cells burst.",
+        "next": "challenge-drip"
+      },
+      "challenge-drip": {
+        "route": "challenge",
+        "title": "A hospital drip",
+        "intro": "<p>An intravenous fluid has a water potential close to that of blood plasma. Consider its effect on red blood cells compared with pure water.</p>",
+        "prompt": "Why does this fluid cause less change in red blood cell volume than pure water?",
+        "kind": "choice",
+        "choices": [
+          [
+            "equal",
+            "Its water potential is close to that of the plasma, so it causes much less net movement of water into or out of red blood cells than pure water"
+          ],
+          [
+            "higher",
+            "It has a higher water potential than blood, so water enters the cells"
+          ],
+          [
+            "salt",
+            "The cells need sodium ions to carry out osmosis"
+          ],
+          [
+            "energy",
+            "It provides energy for the cells"
+          ]
+        ],
+        "answer": "equal",
+        "hints": [
+          "What would pure water do to red blood cells?"
+        ],
+        "correct": "A fluid close to plasma in water potential causes little change in the gradient across the red blood cell membrane. Pure water would lower the solute concentration outside the cells, favouring net water entry.",
+        "retry": "Pure water has a higher water potential than blood and would make cells burst.",
+        "model": "The fluid is close to plasma in water potential, so it causes much less net movement than pure water would.",
+        "next": "challenge-percent"
+      },
+      "challenge-percent": {
+        "route": "challenge",
+        "title": "Percentage change in mass",
+        "intro": "<p>In a plant-tissue investigation, a potato cylinder of mass 2.50 g was left in 0.6 mol dm⁻³ sucrose solution. Its final mass was 2.30 g.</p>",
+        "prompt": "Calculate the percentage change in mass. Enter a signed number.",
+        "unitLabel": "%",
+        "kind": "number",
+        "signed": true,
+        "answer": -8,
+        "tolerance": 0.05,
+        "hints": [
+          "(final − initial) ÷ initial × 100. A loss is negative."
+        ],
+        "correct": "⟦2.30 − 2.50|2.50⟧ × 100% = −8.0%.",
+        "retry": "Subtract the initial mass from the final mass first; a loss gives a negative value.",
+        "model": "−8.0%.",
+        "next": "challenge-curve"
+      },
+      "challenge-curve": {
+        "route": "challenge",
+        "title": "Find the no-change point",
+        "intro": "<p>The graph shows the change in mass of potato cylinders after 24 hours in sucrose solutions of different concentrations. There was one potato cylinder at each concentration.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"osm-curve-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"osm-curve-fig-t\">Graph of the change in mass of potato cylinders after 24 hours against sucrose concentration. The changes at 0.0, 0.2, 0.4 and 0.6 mol dm⁻³ are +12, +5, −2 and −8 per cent.</title><path d=\"M58 14V182\" stroke=\"#e3e7e6\"/><path d=\"M95.66666666666667 14V182\" stroke=\"#e3e7e6\"/><path d=\"M133.33333333333334 14V182\" stroke=\"#e3e7e6\"/><path d=\"M171 14V182\" stroke=\"#e3e7e6\"/><path d=\"M208.66666666666669 14V182\" stroke=\"#e3e7e6\"/><path d=\"M246.33333333333334 14V182\" stroke=\"#e3e7e6\"/><path d=\"M284 14V182\" stroke=\"#e3e7e6\"/><path d=\"M58 182H284\" stroke=\"#e3e7e6\"/><path d=\"M58 148.4H284\" stroke=\"#e3e7e6\"/><path d=\"M58 114.8H284\" stroke=\"#e3e7e6\"/><path d=\"M58 81.2H284\" stroke=\"#e3e7e6\"/><path d=\"M58 47.599999999999994H284\" stroke=\"#e3e7e6\"/><path d=\"M58 14H284\" stroke=\"#e3e7e6\"/><text x=\"58\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.0</text><text x=\"95.66666666666667\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.1</text><text x=\"133.33333333333334\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.2</text><text x=\"171\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.3</text><text x=\"208.66666666666669\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.4</text><text x=\"246.33333333333334\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.5</text><text x=\"284\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.6</text><text x=\"52\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">−10</text><text x=\"52\" y=\"152.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">−5</text><text x=\"52\" y=\"118.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">0</text><text x=\"52\" y=\"85.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">+5</text><text x=\"52\" y=\"51.599999999999994\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">+10</text><text x=\"52\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">+15</text><path d=\"M58 14V182H284\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><path d=\"M58 114.8H284\" stroke=\"#000\" stroke-width=\"1.2\"/><text x=\"171\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Sucrose concentration / mol dm⁻³</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Change in mass / %</text><path d=\"M58.0 34.2L133.3 81.2L208.7 128.2L284.0 168.6\" stroke=\"#c8553d\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"58.0\" cy=\"34.2\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"133.3\" cy=\"81.2\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"208.7\" cy=\"128.2\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"284.0\" cy=\"168.6\" r=\"2.6\" fill=\"#c8553d\"/></svg></div><figcaption>Simulated data.</figcaption></figure>",
+        "prompt": "Assume the change is linear between 0.2 and 0.4 mol dm⁻³. Estimate the sucrose concentration that would give no change in mass. Give your answer to two decimal places.",
+        "unitLabel": "mol dm⁻³",
+        "kind": "number",
+        "answer": 0.34,
+        "tolerance": 0.02,
+        "hints": [
+          "Find where the line crosses zero. Or calculate: between 0.2 and 0.4 the change falls by 7 percentage points. How far along must it go to fall by 5?"
+        ],
+        "correct": "0.2 + 0.2 × ⟦5|7⟧ = 0.34 mol dm⁻³.",
+        "retry": "The change is +5 at 0.2 and −2 at 0.4. Find the fraction of the gap needed to reach 0.",
+        "model": "0.34 mol dm⁻³ (0.2 + 0.2 × 5/7).",
+        "next": "challenge-explain"
+      },
+      "challenge-explain": {
+        "route": "challenge",
+        "title": "Explain the results",
+        "intro": "<p>The graph shows the change in mass of potato cylinders after 24 hours in sucrose solutions of different concentrations. There was one potato cylinder at each concentration.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"osm-explain-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"osm-explain-fig-t\">Graph of the change in mass of potato cylinders after 24 hours against sucrose concentration. The changes at 0.0, 0.2, 0.4 and 0.6 mol dm⁻³ are +12, +5, −2 and −8 per cent.</title><path d=\"M58 14V182\" stroke=\"#e3e7e6\"/><path d=\"M95.66666666666667 14V182\" stroke=\"#e3e7e6\"/><path d=\"M133.33333333333334 14V182\" stroke=\"#e3e7e6\"/><path d=\"M171 14V182\" stroke=\"#e3e7e6\"/><path d=\"M208.66666666666669 14V182\" stroke=\"#e3e7e6\"/><path d=\"M246.33333333333334 14V182\" stroke=\"#e3e7e6\"/><path d=\"M284 14V182\" stroke=\"#e3e7e6\"/><path d=\"M58 182H284\" stroke=\"#e3e7e6\"/><path d=\"M58 148.4H284\" stroke=\"#e3e7e6\"/><path d=\"M58 114.8H284\" stroke=\"#e3e7e6\"/><path d=\"M58 81.2H284\" stroke=\"#e3e7e6\"/><path d=\"M58 47.599999999999994H284\" stroke=\"#e3e7e6\"/><path d=\"M58 14H284\" stroke=\"#e3e7e6\"/><text x=\"58\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.0</text><text x=\"95.66666666666667\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.1</text><text x=\"133.33333333333334\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.2</text><text x=\"171\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.3</text><text x=\"208.66666666666669\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.4</text><text x=\"246.33333333333334\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.5</text><text x=\"284\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.6</text><text x=\"52\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">−10</text><text x=\"52\" y=\"152.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">−5</text><text x=\"52\" y=\"118.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">0</text><text x=\"52\" y=\"85.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">+5</text><text x=\"52\" y=\"51.599999999999994\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">+10</text><text x=\"52\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">+15</text><path d=\"M58 14V182H284\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><path d=\"M58 114.8H284\" stroke=\"#000\" stroke-width=\"1.2\"/><text x=\"171\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Sucrose concentration / mol dm⁻³</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Change in mass / %</text><path d=\"M58.0 34.2L133.3 81.2L208.7 128.2L284.0 168.6\" stroke=\"#c8553d\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"58.0\" cy=\"34.2\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"133.3\" cy=\"81.2\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"208.7\" cy=\"128.2\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"284.0\" cy=\"168.6\" r=\"2.6\" fill=\"#c8553d\"/></svg></div><figcaption>Simulated data.</figcaption></figure>",
+        "prompt": "Explain why the potato gained mass in pure water but lost mass in 0.6 mol dm⁻³ sucrose. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Compare the water potential of the potato cells with each solution."
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>In pure water, the water potential outside is higher than inside the potato cells, so water enters by osmosis and mass increases.</li><li>In 0.6 mol dm⁻³ sucrose, the water potential outside is lower than inside the cells, so water leaves by osmosis and mass decreases.</li><li>Osmosis is across a partially permeable (cell-surface) membrane.</li></ul>",
+        "model": "In pure water the water potential outside is higher than in the potato cells, so water enters by osmosis across the partially permeable membrane and mass increases. In 0.6 mol dm⁻³ sucrose the water potential outside is lower, so water leaves by osmosis and mass decreases.",
+        "next": "challenge-blot"
+      },
+      "challenge-blot": {
+        "route": "challenge",
+        "title": "Before weighing",
+        "intro": "<p>After removing each cylinder from its solution, the student blotted it gently with paper towel before weighing.</p>",
+        "prompt": "Why?",
+        "kind": "choice",
+        "choices": [
+          [
+            "surface",
+            "To remove surface solution that would otherwise contribute to the measured mass"
+          ],
+          [
+            "dry",
+            "To dry out the tissue so all cylinders have the same water content"
+          ],
+          [
+            "sugar",
+            "To remove sucrose that had entered the cells"
+          ],
+          [
+            "stop",
+            "To stop osmosis by sealing the surface"
+          ]
+        ],
+        "answer": "surface",
+        "hints": [
+          "What would liquid on the outside add to the mass?"
+        ],
+        "correct": "Surface solution would add to the measured mass. Blotting consistently helps reduce that source of measurement error.",
+        "retry": "Blotting removes liquid on the outside only.",
+        "model": "Remove surface solution so it contributes less to the measured mass; blot consistently across samples.",
+        "next": "challenge-evaluate"
+      },
+      "challenge-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the conclusion",
+        "intro": "<p>The graph shows the change in mass of potato cylinders after 24 hours in sucrose solutions of different concentrations. There was one potato cylinder at each concentration.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"osm-evaluate-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"osm-evaluate-fig-t\">Graph of the change in mass of potato cylinders after 24 hours against sucrose concentration. The changes at 0.0, 0.2, 0.4 and 0.6 mol dm⁻³ are +12, +5, −2 and −8 per cent.</title><path d=\"M58 14V182\" stroke=\"#e3e7e6\"/><path d=\"M95.66666666666667 14V182\" stroke=\"#e3e7e6\"/><path d=\"M133.33333333333334 14V182\" stroke=\"#e3e7e6\"/><path d=\"M171 14V182\" stroke=\"#e3e7e6\"/><path d=\"M208.66666666666669 14V182\" stroke=\"#e3e7e6\"/><path d=\"M246.33333333333334 14V182\" stroke=\"#e3e7e6\"/><path d=\"M284 14V182\" stroke=\"#e3e7e6\"/><path d=\"M58 182H284\" stroke=\"#e3e7e6\"/><path d=\"M58 148.4H284\" stroke=\"#e3e7e6\"/><path d=\"M58 114.8H284\" stroke=\"#e3e7e6\"/><path d=\"M58 81.2H284\" stroke=\"#e3e7e6\"/><path d=\"M58 47.599999999999994H284\" stroke=\"#e3e7e6\"/><path d=\"M58 14H284\" stroke=\"#e3e7e6\"/><text x=\"58\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.0</text><text x=\"95.66666666666667\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.1</text><text x=\"133.33333333333334\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.2</text><text x=\"171\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.3</text><text x=\"208.66666666666669\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.4</text><text x=\"246.33333333333334\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.5</text><text x=\"284\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0.6</text><text x=\"52\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">−10</text><text x=\"52\" y=\"152.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">−5</text><text x=\"52\" y=\"118.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">0</text><text x=\"52\" y=\"85.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">+5</text><text x=\"52\" y=\"51.599999999999994\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">+10</text><text x=\"52\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">+15</text><path d=\"M58 14V182H284\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><path d=\"M58 114.8H284\" stroke=\"#000\" stroke-width=\"1.2\"/><text x=\"171\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Sucrose concentration / mol dm⁻³</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Change in mass / %</text><path d=\"M58.0 34.2L133.3 81.2L208.7 128.2L284.0 168.6\" stroke=\"#c8553d\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"58.0\" cy=\"34.2\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"133.3\" cy=\"81.2\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"208.7\" cy=\"128.2\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"284.0\" cy=\"168.6\" r=\"2.6\" fill=\"#c8553d\"/></svg></div><figcaption>Simulated data.</figcaption></figure><p>The student concludes: “The water potential of this potato is equal to that of 0.34 mol dm⁻³ sucrose solution.”</p>",
+        "prompt": "Evaluate this conclusion. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "How was 0.34 found? How many concentrations and repeats were there?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>For: 0.34 mol dm⁻³ is the estimated zero-mass-change point. If mass changes mainly reflect water movement, this is consistent with similar initial water potentials.</li><li>Against: assumes a straight line between 0.2 and 0.4; more concentrations in this range would give a better estimate.</li><li>Against: one cylinder per concentration / no repeats, so an anomalous result could not be identified.</li><li>Against: may apply only to this potato / tissue; simulated results.</li></ul><p>Any three, including at least one point for and one against.</p>",
+        "model": "Assuming mass change mainly reflects water movement, the zero-change estimate is consistent with the potato tissue and solution having similar initial water potentials. The estimate of 0.34 mol dm⁻³ assumes a straight line between the two tested concentrations. Closely spaced concentrations and replicate cylinders would help assess the uncertainty. These simulated results do not establish exact equality or a value for other potatoes.",
+        "next": "challenge-animal-investigation"
+      },
+      "challenge-animal-investigation": {
+        "route": "challenge",
+        "title": "Plan an animal-cell investigation",
+        "intro": "<p>A laboratory has prepared equal samples of red blood cells and a range of solutions with known water potentials. The effect of the solutions can be investigated by measuring the proportion of cells that remain intact after the same time.</p><p>This is a planning exercise. No animal-cell classroom practical is provided here.</p>",
+        "prompt": "Plan how to investigate how solution water potential affects the proportion of intact red blood cells. Explain how you would make the comparison fair and improve confidence in the result.",
+        "kind": "written",
+        "hints": [
+          "Identify the variable changed and the measurement, then consider controlled conditions and repeats."
+        ],
+        "criteria": "<p>Compare solutions with different known water potentials. Use the same initial cell suspension and equal volumes, time and temperature. Count intact cells in the same volume using a consistent method. Estimate the proportion remaining intact as the sample count divided by the count in a matched control in a solution that keeps the cells intact. Repeat each condition and compare means and variation. Explain how net osmosis can change cell volume and, if enough water enters, cause cells to burst.</p>",
+        "model": "Mix equal volumes of the same prepared cell suspension with equal volumes of solutions of different known water potentials. Keep temperature and exposure time the same. Count intact cells in the same volume using a consistent method. Estimate the proportion remaining intact by dividing each sample count by the count in a matched control in a solution that keeps the cells intact. Repeat each condition and compare the means and variation. Water can enter cells in a solution with a higher water potential; if enough enters, cells can burst. The results would show the effect for this preparation and these conditions.",
+        "next": null
+      }
+    },
+    "previousTask": {
+      "learn-movement": "learn-compare",
+      "learn-cells": "learn-movement",
+      "learn-apply": "learn-cells",
+      "revise-explain": "revise-direction",
+      "challenge-blood": "challenge-highest",
+      "challenge-drip": "challenge-blood",
+      "challenge-percent": "challenge-drip",
+      "challenge-curve": "challenge-percent",
+      "challenge-explain": "challenge-curve",
+      "challenge-blot": "challenge-explain",
+      "challenge-evaluate": "challenge-blot",
+      "challenge-animal-investigation": "challenge-evaluate"
+    },
+    "routeInfo": {
+      "learn": {
+        "title": "Learn",
+        "description": "Build understanding of osmosis and water potential.",
+        "first": "learn-compare"
+      },
+      "revise": {
+        "title": "Revise",
+        "description": "Retrieve and apply water-potential reasoning.",
+        "first": "revise-direction"
+      },
+      "challenge": {
+        "title": "Challenge",
+        "description": "Apply this lesson to unfamiliar contexts and data.",
+        "first": "challenge-highest"
+      }
+    },
+    "modeMatches": {
+      "learn-movement": {
+        "revise": "revise-direction"
+      },
+      "revise-direction": {
+        "learn": "learn-movement"
+      }
+    },
+    "hintTerms": {
+      "learn-compare": [
+        "water-potential",
+        "water potential"
+      ]
+    },
+    "wordHelpTargets": {
+      "learn-compare": [
+        "water-potential"
+      ],
+      "learn-movement": [
+        "osmosis",
+        "water-potential"
+      ],
+      "learn-apply": [
+        "osmosis",
+        "water-potential"
+      ]
+    },
+    "incidentalTerms": [
+      "osmosis",
+      "water-potential",
+      "solute",
+      "turgor-pressure"
+    ],
+    "targetedTeaching": "<p>Water potential describes the tendency of water to move. At atmospheric pressure, pure water has a water potential of 0 kPa. Of two negative values, the one closer to zero is higher.</p><p>Across a partially permeable membrane, water moves in both directions. If the water potentials differ, net movement by osmosis is from the higher water potential to the lower one.</p>"
+  },
+  "takeHome": [
+    "Water moves by osmosis from higher to lower water potential across a partially permeable membrane.",
+    "Osmosis describes the net movement of water; water molecules move both ways."
+  ],
+  "sourceExamTraps": [
+    {
+      "exam": "A bag made from a partially permeable membrane contained sugar solution. It was placed in a beaker of water, and the volume of the solution increased. Explain why.",
+      "marks": 3,
+      "pupil": "The sugar is more concentrated in the bag, so water moves in by osmosis.",
+      "ask": "Which rewrite gains the most credit?",
+      "opts": [
+        "The solution has a more negative water potential, so water moves into the bag across the partially permeable membrane",
+        "The solution has a lower concentration of water, so water diffuses into the bag down its concentration gradient",
+        "The solution has a less negative water potential, so water moves into the bag by osmosis",
+        "The sugar moves out of the bag by osmosis, so water moves in to replace it"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Use water potential, not the concentration of water.",
+        "Adding sugar makes the water potential more negative, not less.",
+        "Osmosis is the movement of water only."
+      ],
+      "hint": "Which term must every A-level answer about osmosis include? Which side has the more negative value?",
+      "why": "A-level answers explain osmosis with water potential, and say what the water moves across.",
+      "write": "The solution has a lower (more negative) water potential than the water. Water moves in by osmosis across the partially permeable membrane, so the volume increases.",
+      "from": "AQA report, June 2024, Paper 1: about 12% of students gained full marks. Many wrote about concentration, not water potential."
+    }
+  ],
+  "remaining": [
+    "Wider scientific and owner review of the lesson and linked material remains open.",
+    "The original animal-cell investigation planning activity complements the copied plant-cell practical; confirm an appropriate real centre-approved animal-cell practical and source."
+  ],
+  "changes": [
+    "Copied the complete AQA source and all 26 topic-question positions and 14 pilot tasks before adaptation.",
+    "Removed the AQA practical number and distinguished the zero-change solution concentration from water potential; full OCR and scientific review is still needed.",
+    "Qualified the initial direction, cell-wall effects and graph-calibration assumptions; made the original comparison an explicitly described practice rubric.",
+    "Kept complete three-way direction choices; added plausible fourth alternatives to the other copied pilot choices and prepared an original OCR-evidenced directional-language exam tip.",
+    "Removed the overgeneralisation that all solute particles are too large to cross a partially permeable membrane.",
+    "Clarified sample range, net movement, atmospheric pressure and experimental assumptions in the copied osmosis questions.",
+    "Reviewed the Learn summary: use higher and lower water potential without implying all water potentials are negative, and removed AQA-specific topic numbering from the course link."
+  ],
+  "examTrap": {
+    "exam": "A partially permeable bag contains a sucrose solution and is placed in pure water. Initially the water potential inside the bag is lower than outside. Explain the initial movement of water.",
+    "marks": 1,
+    "ask": "Which explanation gives the initial net direction?",
+    "opts": [
+      "Net water movement is into the bag, from higher to lower water potential, across the partially permeable membrane",
+      "Net water movement is out of the bag, from lower to higher water potential",
+      "Sucrose moves into the bag by osmosis, using ATP",
+      "Water only moves into the bag because all movement out stops"
+    ],
+    "a": 0,
+    "fb": [
+      null,
+      "The initial water potential is higher outside, so net water movement is into the bag.",
+      "Osmosis is net water movement and does not directly use ATP.",
+      "Water molecules move both ways; osmosis describes the net movement."
+    ],
+    "hint": "Compare the stated water potentials, then consider what the water crosses.",
+    "why": "Initially, net water movement is from higher to lower water potential across the partially permeable membrane.",
+    "write": "Water initially moves into the bag by osmosis, down its water potential gradient across the partially permeable membrane.",
+    "from": "Original practice informed by OCR H420/01 June 2024 Q18(d), which includes water moving down a water-potential gradient in a kidney context. This bag is a different context and the original single-mark allocation is not OCR’s six-mark allocation. https://www.ocr.org.uk/Images/726817-mark-scheme-biological-processes.pdf"
+  },
+  "questionEvidence": [
+    {
+      "sourceIndex": 1,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 2,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 3,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420/02 June 2019 Q16(a)(i) credits net water movement across a partially permeable membrane down a water-potential gradient. Wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 4,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 5,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open. OCR H420/02 June 2019 Q16(a)(i–ii) credits net water movement down a water-potential gradient and water entry contributing to turgor."
+    },
+    {
+      "sourceIndex": 6,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 7,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 8,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 9,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 10,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420/02 June 2019 Q16(c)(i) credits comparing pieces with different starting masses. Wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 11,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 12,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 13,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 14,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 15,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open. OCR H420/02 June 2019 Q16(a)(i–ii) credits net water movement down a water-potential gradient and water entry contributing to turgor."
+    },
+    {
+      "sourceIndex": 16,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 17,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 18,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 19,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open. OCR H420/02 June 2019 Q16(a)(i–ii) credits net water movement down a water-potential gradient and water entry contributing to turgor."
+    },
+    {
+      "sourceIndex": 20,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420/02 June 2019 Q16(c)(ii) credits inadequate drying and its effect on measured mass. Wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 21,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open. Extra observations near the intercept can improve an estimate; the question does not guarantee greater precision."
+    },
+    {
+      "sourceIndex": 22,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 23,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 24,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 25,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "sourceIndex": 26,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked question and answer against OCR H420 v4.1 2.1.5(e), water-potential science and the copied AQA source; wider scientific review remains open."
+    },
+    {
+      "position": 27,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Original practice informed by OCR H420/03 June 2025 Q5(a), which credits a specified graduated, volumetric or micropipette rather than an unqualified pipette."
+    },
+    {
+      "position": 28,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Original practice informed by OCR H420/03 June 2025 Q5(d), whose mark scheme credits extending a straight line to estimate the zero-change intercept."
+    },
+    {
+      "position": 29,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Original numerical practice informed by OCR H420/03 June 2025 Q5(d); the illustrative values are not copied from that paper."
+    }
+  ],
+  "pilotTaskEvidence": [
+    {
+      "id": "learn-compare",
+      "status": "individual-task-reviewed",
+      "evidence": "Reviewed copied task against OCR H420 2.1.5(e) water-potential and cell-response context; numerical and simulated graph assumptions checked."
+    },
+    {
+      "id": "learn-movement",
+      "status": "individual-task-reviewed",
+      "evidence": "Reviewed copied task against OCR H420 2.1.5(e) water-potential and cell-response context; numerical and simulated graph assumptions checked."
+    },
+    {
+      "id": "learn-cells",
+      "status": "individual-task-reviewed",
+      "evidence": "Reviewed copied task against OCR H420 2.1.5(e) water-potential and cell-response context; numerical and simulated graph assumptions checked."
+    },
+    {
+      "id": "learn-apply",
+      "status": "individual-task-reviewed",
+      "evidence": "Reviewed copied task against OCR H420 2.1.5(e) water-potential and cell-response context; numerical and simulated graph assumptions checked."
+    },
+    {
+      "id": "revise-direction",
+      "status": "individual-task-reviewed",
+      "evidence": "Reviewed copied task against OCR H420 2.1.5(e) water-potential and cell-response context; numerical and simulated graph assumptions checked."
+    },
+    {
+      "id": "revise-explain",
+      "status": "individual-task-reviewed",
+      "evidence": "Reviewed copied task against OCR H420 2.1.5(e) water-potential and cell-response context; numerical and simulated graph assumptions checked."
+    },
+    {
+      "id": "challenge-highest",
+      "status": "individual-task-reviewed",
+      "evidence": "Reviewed copied task against OCR H420 2.1.5(e) water-potential and cell-response context; numerical and simulated graph assumptions checked."
+    },
+    {
+      "id": "challenge-blood",
+      "status": "individual-task-reviewed",
+      "evidence": "Reviewed copied task against OCR H420 2.1.5(e) water-potential and cell-response context; numerical and simulated graph assumptions checked."
+    },
+    {
+      "id": "challenge-drip",
+      "status": "individual-task-reviewed",
+      "evidence": "Reviewed copied task against OCR H420 2.1.5(e) water-potential and cell-response context; numerical and simulated graph assumptions checked."
+    },
+    {
+      "id": "challenge-percent",
+      "status": "individual-task-reviewed",
+      "evidence": "Reviewed copied task against OCR H420 2.1.5(e) water-potential and cell-response context; numerical and simulated graph assumptions checked."
+    },
+    {
+      "id": "challenge-curve",
+      "status": "individual-task-reviewed",
+      "evidence": "Reviewed copied task against OCR H420 2.1.5(e) water-potential and cell-response context; numerical and simulated graph assumptions checked."
+    },
+    {
+      "id": "challenge-explain",
+      "status": "individual-task-reviewed",
+      "evidence": "Reviewed copied task against OCR H420 2.1.5(e) water-potential and cell-response context; numerical and simulated graph assumptions checked."
+    },
+    {
+      "id": "challenge-blot",
+      "status": "individual-task-reviewed",
+      "evidence": "Reviewed copied task against OCR H420 2.1.5(e) water-potential and cell-response context; numerical and simulated graph assumptions checked."
+    },
+    {
+      "id": "challenge-evaluate",
+      "status": "individual-task-reviewed",
+      "evidence": "Reviewed copied task against OCR H420 2.1.5(e) water-potential and cell-response context; numerical and simulated graph assumptions checked."
+    },
+    {
+      "id": "challenge-animal-investigation",
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Original planning exercise for OCR H420 v4.1 2.1.5(e)(ii); it does not claim to replace a real centre-approved practical."
+    }
+  ]
+}

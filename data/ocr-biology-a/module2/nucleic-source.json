@@ -1,0 +1,964 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.3(a,b,d)",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "nucleic",
+    "title": "Structure of DNA and RNA",
+    "spec": "3.1.5.1",
+    "needs": [
+      "monopoly"
+    ],
+    "key": [
+      "DNA stores genetic information, while RNA has several roles in gene expression and protein synthesis. Ribosomes contain ribosomal RNA alongside proteins.",
+      "A nucleotide is made of a <b>pentose sugar</b>, a <b>nitrogen-containing organic base</b> and a <b>phosphate group</b>.",
+      "DNA: deoxyribose and the bases adenine, cytosine, guanine, and thymine. RNA: ribose and the bases adenine, cytosine, guanine, and uracil.",
+      "Nucleotides become connected by <b>phosphodiester bonds</b> during condensation. DNA usually consists of two antiparallel polynucleotide strands in a double helix; complementary bases pair by hydrogen bonding (A–T and C–G). RNA is typically single-stranded and shorter than DNA."
+    ],
+    "gate": "Base pairing underpins replication, protein synthesis (topic 4) and gene expression (topic 8).",
+    "st": 1,
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "prerequisiteOnly": true,
+      "q": "From GCSE: what shape is a DNA molecule?",
+      "opts": [
+        "A double helix",
+        "A single straight chain",
+        "A ring of amino acids",
+        "A flat sheet"
+      ],
+      "a": 0,
+      "why": "DNA is made of two strands wound into a double helix.",
+      "hintPrompt": "Think about how the two strands are arranged in three dimensions, rather than the shape of a single building unit.",
+      "nomnem": true
+    },
+    {
+      "t": "tap",
+      "tier": "F",
+      "mode": "label",
+      "fig": "nucleotide",
+      "q": "Label this nucleotide.",
+      "pts": [
+        [
+          110,
+          35
+        ],
+        [
+          125,
+          215
+        ],
+        [
+          275,
+          215
+        ]
+      ],
+      "labels": [
+        "phosphate group",
+        "pentose sugar",
+        "organic base"
+      ],
+      "why": "A nucleotide = phosphate group + pentose sugar + nitrogen-containing organic base. The sugar is in the middle.",
+      "extra": [
+        "amino acid"
+      ],
+      "hintPrompt": "Compare the three components by their shapes and how they connect. Use the whole nucleotide to distinguish a component from the links between components.",
+      "nomnem": true
+    },
+    {
+      "t": "tap",
+      "tier": "F",
+      "mode": "spot",
+      "fig": "dnaLadder",
+      "q": "Tap a phosphodiester bond.",
+      "pts": [
+        [
+          51,
+          100
+        ],
+        [
+          170,
+          120
+        ],
+        [
+          123,
+          250
+        ],
+        [
+          270,
+          250
+        ]
+      ],
+      "names": [
+        "Bond between a phosphate and a sugar on the left strand",
+        "Dashed lines between G and C",
+        "The base C at the bottom left",
+        "The sugar at the bottom right"
+      ],
+      "a": 0,
+      "why": "Phosphodiester bonds link the phosphate of one nucleotide to the sugar of the next, forming the sugar–phosphate backbone.",
+      "tip": "Tap one of the circles on the diagram.",
+      "need": "Tap a circle on the diagram first.",
+      "hintPrompt": "Think about the role of this bond in DNA. Compare connections along a strand with connections between the two strands before choosing a target.",
+      "nomnem": true
+    },
+    {
+      "t": "tap",
+      "tier": "F",
+      "mode": "spot",
+      "fig": "dnaLadder",
+      "q": "Tap the hydrogen bonds between a pair of bases.",
+      "pts": [
+        [
+          51,
+          100
+        ],
+        [
+          170,
+          120
+        ],
+        [
+          123,
+          250
+        ],
+        [
+          270,
+          250
+        ]
+      ],
+      "names": [
+        "Bond between a phosphate and a sugar on the left strand",
+        "Dashed lines between G and C",
+        "The base C at the bottom left",
+        "The sugar at the bottom right"
+      ],
+      "a": 1,
+      "why": "Complementary bases are held together by hydrogen bonds: two between A and T, three between G and C.",
+      "tip": "Tap one of the circles on the diagram.",
+      "need": "Tap a circle on the diagram first.",
+      "hintPrompt": "Think about the role of this bond in DNA. Compare connections along a strand with connections between the two strands before choosing a target.",
+      "nomnem": true
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each feature: DNA only, RNA only, or both?",
+      "cats": [
+        "DNA only",
+        "RNA only",
+        "Both"
+      ],
+      "items": [
+        [
+          "Deoxyribose",
+          0
+        ],
+        [
+          "Uracil",
+          1
+        ],
+        [
+          "Thymine",
+          0
+        ],
+        [
+          "Ribose",
+          1
+        ],
+        [
+          "Phosphodiester bonds",
+          2
+        ],
+        [
+          "Adenine",
+          2
+        ],
+        [
+          "Double helix",
+          0
+        ]
+      ],
+      "why": "DNA: deoxyribose, thymine, double helix. RNA: ribose, uracil, single short chain. Both: phosphodiester bonds and A, C, G.",
+      "alt": "a1-nucleic-4",
+      "hintPrompt": "Compare one feature at a time: the sugar, the bases, the way nucleotides join, or the number of strands. A shared feature belongs in both groups.",
+      "nomnem": true
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about nucleic acids.",
+      "text": "A nucleotide contains a pentose sugar, a/an {phosphate} group and an organic base. Nucleotides join by {condensation} reactions to form {phosphodiester} bonds. In DNA, the two strands are held together by {hydrogen} bonds between complementary bases.",
+      "extra": [
+        "peptide",
+        "hydrolysis"
+      ],
+      "why": "Spec wording: phosphodiester bonds by condensation; hydrogen bonds between specific complementary base pairs.",
+      "hintPrompt": "Use each sentence to distinguish a building component, a joining reaction, a link within a strand and a link between strands.",
+      "nomnem": true
+    },
+    {
+      "t": "gen",
+      "tier": "F",
+      "g": "basefreq"
+    },
+    {
+      "t": "gen",
+      "tier": "H",
+      "g": "basefreq",
+      "h": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Which base is the odd one out?",
+      "opts": [
+        "uracil",
+        "adenine",
+        "cytosine",
+        "guanine"
+      ],
+      "a": 0,
+      "q2": "Why is it the odd one out?",
+      "opts2": [
+        "It is the only one that is found in RNA but not in DNA",
+        "It is the only base that forms hydrogen bonds with another base",
+        "It is the only one of the four that contains nitrogen",
+        "It is the only base found in RNA molecules"
+      ],
+      "a2": 0,
+      "why": "Uracil replaces thymine in RNA. Adenine, cytosine and guanine are in both DNA and RNA.",
+      "hintPrompt": "Choose one chemical feature to compare across all four bases, then use that same feature to justify which differs.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "DNA with a higher proportion of G–C pairs needs a higher temperature to separate its strands. Why?",
+      "opts": [
+        "G–C pairs are joined by three hydrogen bonds, not two, so more energy is needed",
+        "G–C pairs are joined by strong phosphodiester bonds instead of hydrogen bonds",
+        "G and C are heavier bases, so the strands move more slowly and need more heat",
+        "Uracil replaces thymine in G–C rich DNA, and uracil pairs more strongly"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Phosphodiester bonds are in the backbone, not between bases.",
+        "Mass is not the reason; bonding is.",
+        "Uracil is not found in DNA."
+      ],
+      "why": "More hydrogen bonds between strands = more energy needed to separate them.",
+      "hintPrompt": "Compare the interactions associated with one base pair of each type. How would that difference affect the energy needed to separate the strands?",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Why did many scientists doubt that DNA carried genetic information?",
+      "opts": [
+        "Its structure seemed too simple",
+        "It is found in bacteria but not in plants or animals",
+        "It is too large to fit inside the nucleus",
+        "It is broken down quickly by enzymes in the cell, so it cannot last"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "DNA is found in all living cells.",
+        "DNA is coiled and packed into the nucleus.",
+        "DNA is a stable molecule."
+      ],
+      "why": "Proteins, with 20 amino acids, seemed more likely to carry complex information than DNA, with 4 bases.",
+      "hintPrompt": "Compare the variety of building units available in DNA and proteins. Why might that have influenced early ideas about storing complex information?",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "F",
+      "q": "Describe the structure of a DNA molecule.",
+      "marks": [
+        "A polymer of nucleotides (a polynucleotide)",
+        "Each nucleotide has deoxyribose, a phosphate group and an organic base",
+        "Nucleotides are joined by phosphodiester bonds",
+        "Two strands form a double helix",
+        "held together by hydrogen bonds between complementary bases: A with T, C with G"
+      ],
+      "hintPrompt": "Build your description from the repeating unit to a strand, then explain how the strands are arranged and connected.",
+      "nomnem": true,
+      "noAnswerHints": true
+    },
+    {
+      "t": "pairs",
+      "tier": "F",
+      "q": "Match each term to its description.",
+      "pairs": [
+        [
+          "Phosphodiester bond",
+          "Joins the nucleotides in a polynucleotide"
+        ],
+        [
+          "Hydrogen bonds",
+          "Hold the two strands of DNA together"
+        ],
+        [
+          "Deoxyribose",
+          "Pentose sugar in a DNA nucleotide"
+        ],
+        [
+          "Ribose",
+          "Pentose sugar in an RNA nucleotide"
+        ],
+        [
+          "Uracil",
+          "Base found in RNA in place of thymine"
+        ]
+      ],
+      "decoys": [
+        "Hexose sugar in a DNA nucleotide"
+      ],
+      "why": "Both sugars are pentoses (five carbons). Phosphodiester bonds form the sugar–phosphate backbone; hydrogen bonds between complementary bases hold the two DNA strands together.",
+      "hintPrompt": "Separate terms naming sugars, bases and bonds. For each bond description, distinguish joining a strand from connecting the two strands.",
+      "nomnem": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about DNA. Tap the word that is wrong.",
+      "text": "The two polynucleotide strands of DNA are held together by phosphodiester bonds between complementary base pairs.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "phosphodiester"
+        ]
+      ],
+      "why": "Hydrogen bonds hold the two strands together. Phosphodiester bonds join the nucleotides within each strand.",
+      "hintPrompt": "Separate the connections within one strand from those between the strands. Which part of the statement confuses those two roles?",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Some viruses contain single-stranded DNA. In one virus, 25% of the bases are adenine and 33% are thymine. Why is this still consistent with the base-pairing rule?",
+      "opts": [
+        "There is no second strand, so the bases are not paired",
+        "Viruses use a different rule for pairing their bases",
+        "In viruses, adenine pairs with uracil, not thymine",
+        "The percentages must have been measured incorrectly"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The genetic code and base pairing are the same in viruses.",
+        "Uracil is found in RNA, and this virus contains DNA.",
+        "Use the information in the question before doubting the data."
+      ],
+      "why": "A = T and C = G only apply to double-stranded DNA, where every base is paired. Read the question: this DNA is single-stranded.",
+      "hintPrompt": "Check the structural condition needed for paired-base proportions to be equal. Does the molecule described satisfy that condition?",
+      "nomnem": true
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Tap where each feature goes: DNA only, both, or RNA only.",
+      "venn": [
+        "DNA",
+        "RNA"
+      ],
+      "cats": [
+        "DNA only",
+        "Both",
+        "RNA only"
+      ],
+      "items": [
+        [
+          "Deoxyribose",
+          0
+        ],
+        [
+          "Thymine",
+          0
+        ],
+        [
+          "Two polynucleotide strands",
+          0
+        ],
+        [
+          "Phosphodiester bonds",
+          1
+        ],
+        [
+          "Adenine",
+          1
+        ],
+        [
+          "Ribose",
+          2
+        ],
+        [
+          "Uracil",
+          2
+        ]
+      ],
+      "why": "Both are polynucleotides joined by phosphodiester bonds and both contain adenine. DNA has deoxyribose, thymine, and two strands; RNA has ribose and uracil and is a single, shorter strand.",
+      "alt": "a1-nucleic-4",
+      "hintPrompt": "Compare one feature at a time: the sugar, the bases, the way nucleotides join, or the number of strands. A shared feature belongs in the overlap.",
+      "nomnem": true
+    },
+    {
+      "t": "match",
+      "tier": "H",
+      "q": "Match each bond to the molecules it joins.",
+      "pairs": [
+        [
+          "Glycosidic bond",
+          "Two monosaccharides"
+        ],
+        [
+          "Ester bond",
+          "Glycerol and a fatty acid"
+        ],
+        [
+          "Peptide bond",
+          "Two amino acids"
+        ],
+        [
+          "Phosphodiester bond",
+          "Two nucleotides in a strand"
+        ]
+      ],
+      "why": "Naming the wrong bond is one of the most common ways to lose a mark in Topic 1."
+    },
+    {
+      "t": "match",
+      "tier": "H",
+      "q": "Match each bond to the two things it joins.",
+      "pairs": [
+        [
+          "Ester bond",
+          "Glycerol and a fatty acid"
+        ],
+        [
+          "Glycosidic bond",
+          "Two monosaccharides"
+        ],
+        [
+          "Peptide bond",
+          "Two amino acids"
+        ],
+        [
+          "Phosphodiester bond",
+          "The phosphate of one nucleotide and the sugar of the next"
+        ],
+        [
+          "Hydrogen bonds (in DNA)",
+          "Complementary bases on the two strands"
+        ]
+      ],
+      "why": "Examiners penalise naming the right bond in the wrong place – for example calling the bond in a triglyceride glycosidic, or confusing the backbone with the bonds between bases."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Heating DNA to 95 °C separates the two strands, but each strand stays in one piece. Which explanation fits?",
+      "opts": [
+        "Hydrogen bonds between complementary bases break; phosphodiester bonds do not",
+        "Phosphodiester bonds between the nucleotides break, so the two strands separate"
+      ],
+      "a": 0,
+      "q2": "What makes it the right explanation?",
+      "opts2": [
+        "Hydrogen bonds hold the strands together; phosphodiester bonds hold each strand",
+        "Phosphodiester bonds are weaker than hydrogen bonds, so they break first",
+        "Each strand is held together by hydrogen bonds between its neighbouring bases"
+      ],
+      "a2": 0,
+      "why": "Phosphodiester bonds form each strand’s sugar–phosphate backbone. Hydrogen bonds between bases hold the two strands together.",
+      "fit": true,
+      "nomnem": true
+    }
+  ],
+  "photoQuestions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fig": "photo:dna-double-helix-model",
+      "q": "The computer model shows part of a DNA molecule. The two strands twist round each other. Purple shows phosphorus atoms and blue shows nitrogen atoms. The purple atoms are on the outside and most of the blue atoms are in the middle.\nWhy are the blue nitrogen atoms in the middle?",
+      "opts": [
+        "They are in the bases, which pair between the two strands",
+        "They are in the phosphate groups, which join the two strands",
+        "They are in the deoxyribose, which forms the backbone",
+        "They are in the amino acids, which are coded for by DNA"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Phosphate groups contain phosphorus. They are part of the sugar–phosphate backbone on the outside.",
+        "Deoxyribose is a sugar. It contains carbon, hydrogen and oxygen, but no nitrogen.",
+        "DNA is made of nucleotides. It does not contain amino acids."
+      ],
+      "hint": "Which part of a nucleotide contains nitrogen?",
+      "why": "The bases contain nitrogen. Complementary bases are joined by hydrogen bonds in the middle of the molecule. The sugar–phosphate backbone of each strand is on the outside."
+    }
+  ],
+  "photos": {
+    "dna-double-helix-model": {
+      "src": "/assets/catchup-photos/dna-double-helix-model.webp",
+      "w": 640,
+      "h": 495,
+      "alt": "A computer model of a short piece of DNA lying sideways on a black background, made of many round balls packed tightly together in white, red, blue and purple. The two strands twist around each other along the length of the model.",
+      "credit": [
+        [
+          "DNA double helix, Wellcome Collection",
+          "https://wellcomecollection.org/works/xqjw3c8q"
+        ],
+        [
+          "Peter Artymiuk"
+        ],
+        [
+          "CC BY 4.0",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ],
+        [
+          "resized and converted to WebP"
+        ]
+      ]
+    }
+  },
+  "challenge": {
+    "teaching": "<p>A nucleotide has a pentose sugar, a nitrogen-containing organic base and a phosphate group. DNA has deoxyribose and the bases A, C, G and T; RNA has ribose and A, C, G and U. Nucleotides are joined by phosphodiester bonds in condensation reactions. DNA has two antiparallel strands in a double helix, with A–T and C–G pairs held by hydrogen bonds. RNA is usually single-stranded and shorter.</p>",
+    "tasks": {
+      "nu-rna": {
+        "route": "challenge",
+        "title": "DNA or RNA?",
+        "intro": "<p>A sample of a nucleic acid from a virus contains the bases adenine, cytosine, guanine and uracil, and the sugar ribose.</p>",
+        "prompt": "What is the nucleic acid?",
+        "kind": "choice",
+        "choices": [
+          [
+            "rna",
+            "RNA"
+          ],
+          [
+            "dna",
+            "DNA"
+          ],
+          [
+            "both",
+            "Both DNA and RNA"
+          ],
+          [
+            "protein",
+            "A protein"
+          ]
+        ],
+        "answer": "rna",
+        "hints": [
+          "Which nucleic acid has uracil and ribose?"
+        ],
+        "correct": "Uracil and ribose are found in RNA, not DNA.",
+        "retry": "DNA contains thymine and deoxyribose.",
+        "model": "RNA.",
+        "next": "nu-parts"
+      },
+      "nu-parts": {
+        "route": "challenge",
+        "title": "Parts of a nucleotide",
+        "intro": "<p>A DNA nucleotide is hydrolysed completely.</p>",
+        "prompt": "Which three components are produced?",
+        "kind": "choice",
+        "choices": [
+          [
+            "right",
+            "Deoxyribose, a phosphate group and a nitrogen-containing base"
+          ],
+          [
+            "ribose",
+            "Ribose, a phosphate group and uracil"
+          ],
+          [
+            "amino",
+            "An amino acid, a phosphate group and a base"
+          ],
+          [
+            "glyc",
+            "Glycerol, a phosphate group and a base"
+          ]
+        ],
+        "answer": "right",
+        "hints": [
+          "DNA contains deoxyribose."
+        ],
+        "correct": "A DNA nucleotide is deoxyribose, a phosphate group and an organic base.",
+        "retry": "Ribose and uracil are found in RNA.",
+        "model": "Deoxyribose, phosphate, base.",
+        "next": "nu-chargaff"
+      },
+      "nu-chargaff": {
+        "route": "challenge",
+        "title": "Use base pairing",
+        "intro": "<p>In a sample of double-stranded DNA from a bacterium, 18% of the bases are adenine.</p>",
+        "prompt": "What percentage of the bases are guanine?",
+        "kind": "number",
+        "answer": 32,
+        "tolerance": 0,
+        "unitLabel": "%",
+        "hints": [
+          "A pairs with T; C pairs with G."
+        ],
+        "correct": "T = 18%, so A + T = 36%. C + G = 64%, and C = G, so G = 32%.",
+        "retry": "Adenine equals thymine. The rest is cytosine and guanine in equal amounts.",
+        "model": "32%.",
+        "next": "nu-strand"
+      },
+      "nu-strand": {
+        "route": "challenge",
+        "title": "Complementary strand",
+        "intro": "<p>One DNA strand has the sequence 5′–ATGCCTA–3′.</p>",
+        "prompt": "Which is the complementary strand, written from left to right in the same alignment?",
+        "kind": "choice",
+        "choices": [
+          [
+            "right",
+            "3′–TACGGAT–5′"
+          ],
+          [
+            "same",
+            "3′–ATGCCTA–5′"
+          ],
+          [
+            "rna",
+            "3′–UACGGAU–5′"
+          ],
+          [
+            "wrongdir",
+            "5′–TACGGAT–3′"
+          ]
+        ],
+        "answer": "right",
+        "hints": [
+          "Pair A–T and C–G; the strands are antiparallel."
+        ],
+        "correct": "A–T, T–A, G–C, C–G … gives TACGGAT, running 3′ to 5′ because the strands are antiparallel.",
+        "retry": "DNA contains T, not U; check the direction labels.",
+        "model": "3′–TACGGAT–5′.",
+        "next": "nu-bonds"
+      },
+      "nu-bonds": {
+        "route": "challenge",
+        "title": "Hydrogen bonds",
+        "intro": "<p>A–T pairs are held by two hydrogen bonds and C–G pairs by three. A DNA molecule of 100 base pairs contains 30 A–T pairs.</p>",
+        "prompt": "How many hydrogen bonds hold the two strands together?",
+        "kind": "number",
+        "answer": 270,
+        "tolerance": 0,
+        "unitLabel": "bonds",
+        "hints": [
+          "70 pairs are C–G."
+        ],
+        "correct": "30 × 2 + 70 × 3 = 60 + 210 = 270 hydrogen bonds.",
+        "retry": "Find the number of C–G pairs first.",
+        "model": "270.",
+        "next": "nu-stable"
+      },
+      "nu-stable": {
+        "route": "challenge",
+        "title": "Explain the structure",
+        "intro": "<p>DNA can store genetic information for a very long time.</p>",
+        "prompt": "Explain how the structure of DNA makes it suited to storing information. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Think about the bonds, the double helix and the base sequence."
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Sugar-phosphate backbone with (strong covalent) phosphodiester bonds makes it stable.</li><li>Double helix / the bases are inside, protected.</li><li>The sequence of bases carries information / complementary base pairing allows accurate copying.</li><li>It is a very long molecule, so stores a lot of information.</li></ul><p>Any three.</p>",
+        "model": "The phosphodiester bonds in the sugar-phosphate backbone make DNA stable, and the bases are protected inside the double helix. Information is carried in the sequence of bases, and complementary base pairing allows it to be copied accurately. The molecule is very long, so it stores a lot of information.",
+        "next": "nu-evaluate"
+      },
+      "nu-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the claim",
+        "intro": "<p>Scientists measured the bases in a nucleic acid from a virus.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Bases in a viral nucleic acid\"><table><caption>Percentage of each base</caption><thead><tr><th scope=\"col\">Base</th><th scope=\"col\">Percentage</th></tr></thead><tbody><tr><th scope=\"row\">Adenine</th><td>24</td></tr><tr><th scope=\"row\">Uracil</th><td>33</td></tr><tr><th scope=\"row\">Guanine</th><td>23</td></tr><tr><th scope=\"row\">Cytosine</th><td>20</td></tr></tbody></table></div>",
+        "prompt": "A student says: “This virus has double-stranded RNA.” Evaluate this claim. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "In a double-stranded molecule, which percentages would be equal?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Uracil is present (and no thymine), so it is RNA.</li><li>If double-stranded, A would equal U and G would equal C.</li><li>A (24%) ≠ U (33%) and G (23%) ≠ C (20%), so it is probably single-stranded; the claim is not supported.</li></ul>",
+        "model": "Uracil shows it is RNA. But in a double-stranded molecule complementary bases would be in equal amounts: A would equal U and G would equal C. Here A is 24% and U 33%, and G is 23% and C 20%, so it is probably single-stranded. The claim is not supported.",
+        "next": null
+      }
+    },
+    "ids": [
+      "nu-rna",
+      "nu-parts",
+      "nu-chargaff",
+      "nu-strand",
+      "nu-bonds",
+      "nu-stable",
+      "nu-evaluate"
+    ],
+    "previousTask": {
+      "nu-parts": "nu-rna",
+      "nu-chargaff": "nu-parts",
+      "nu-strand": "nu-chargaff",
+      "nu-bonds": "nu-strand",
+      "nu-stable": "nu-bonds",
+      "nu-evaluate": "nu-stable"
+    }
+  },
+  "examNotes": [
+    [
+      "Name the right bond: glycosidic (carbohydrates), ester (lipids), peptide (proteins), phosphodiester (nucleotides in a strand) and hydrogen (between DNA strands, and in protein shape).",
+      "phosphodiester bonds during"
+    ]
+  ],
+  "examTraps": [
+    {
+      "exam": "Give two structural differences between a DNA molecule and a tRNA molecule.",
+      "marks": 2,
+      "pupil": "DNA has T, but tRNA has U. DNA is a helix, but tRNA is not.",
+      "ask": "How many marks does this answer gain?",
+      "opts": [
+        "0 marks",
+        "1 mark for the bases",
+        "1 mark for the helix",
+        "2 marks"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "AQA ignores the letters T and U. The bases must be named.",
+        "tRNA also has helical regions. The answer must say that DNA is a double helix.",
+        "Neither difference is written in enough detail."
+      ],
+      "hint": "Would an examiner accept single letters for the bases? Is ‘a helix’ precise enough?",
+      "why": "At A-level the bases must be named in full, and ‘helix’ must be ‘double helix’.",
+      "write": "DNA contains thymine, whereas tRNA contains uracil. DNA is a double helix, whereas tRNA is a clover-leaf shape.",
+      "from": "AQA report and mark scheme, June 2022, Paper 1: T and U were ignored, and ‘helix’ needed ‘double’.",
+      "fixed": true
+    }
+  ],
+  "takeHome": [
+    "DNA stores genetic information; RNA has several roles in gene expression and protein synthesis. A nucleotide is a pentose sugar, a nitrogen-containing base and a phosphate group.",
+    "DNA has deoxyribose and the bases A, C, G and T; RNA has ribose and the bases A, C, G and U.",
+    "Nucleotides join by phosphodiester bonds. DNA is usually two antiparallel strands in a double helix, with complementary bases paired by hydrogen bonds (A–T, C–G); RNA is typically single-stranded and shorter.",
+    "Complementary base pairs are held by hydrogen bonds, A with T and C with G."
+  ],
+  "vocabulary": [
+    {
+      "id": "dna",
+      "term": "DNA",
+      "meaning": "The molecule that stores genetic information in the order of its bases.",
+      "topics": [
+        1,
+        2,
+        4,
+        7,
+        8
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
+        "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
+      ],
+      "catchup": "#catchup-a1-nucleic",
+      "variants": [
+        "deoxyribonucleic acid"
+      ]
+    },
+    {
+      "id": "rna",
+      "term": "RNA",
+      "meaning": "A nucleic acid made from nucleotides containing ribose, usually with a single polynucleotide strand.",
+      "topics": [
+        1,
+        4,
+        8
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
+        "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
+      ],
+      "catchup": "#catchup-a1-nucleic",
+      "variants": [
+        "ribonucleic acid"
+      ],
+      "here": "Different forms of RNA have different jobs in cells."
+    },
+    {
+      "id": "nucleotide",
+      "term": "Nucleotide",
+      "meaning": "A molecule made of a pentose sugar, a nitrogen-containing base and a phosphate group; the building block of DNA and RNA.",
+      "topics": [
+        1,
+        4,
+        8
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
+        "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
+      ],
+      "catchup": "#catchup-a1-nucleic",
+      "variants": [
+        "nucleotides"
+      ]
+    },
+    {
+      "id": "nitrogenous-base",
+      "term": "Nitrogenous base",
+      "meaning": "The part of a nucleotide that can pair with a matching base on another DNA or RNA strand.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
+        "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
+      ],
+      "catchup": "#catchup-a1-nucleic",
+      "variants": [
+        "nitrogenous bases",
+        "organic base",
+        "organic bases",
+        "nitrogen-containing base"
+      ],
+      "synonyms": [
+        "DNA base",
+        "RNA base"
+      ]
+    },
+    {
+      "id": "phosphodiester-bond",
+      "term": "Phosphodiester bond",
+      "meaning": "A covalent bond that forms between the phosphate group of one nucleotide and the pentose of another in a condensation reaction.",
+      "topics": [
+        1,
+        4,
+        8
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
+        "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
+      ],
+      "catchup": "#catchup-a1-nucleic",
+      "variants": [
+        "phosphodiester bonds"
+      ]
+    },
+    {
+      "id": "antiparallel",
+      "term": "Antiparallel",
+      "meaning": "Side by side and running in opposite directions.",
+      "topics": [
+        1
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
+        "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
+      ],
+      "catchup": "#catchup-a1-nucleic",
+      "here": "One strand of the DNA double helix runs 5′ to 3′ while the other runs 3′ to 5′."
+    },
+    {
+      "id": "complementary-base-pairing",
+      "term": "Complementary base pairing",
+      "meaning": "The specific pairing of bases between two polynucleotide strands: adenine with thymine (uracil in RNA) and cytosine with guanine.",
+      "topics": [
+        1,
+        4,
+        8
+      ],
+      "prerequisites": [
+        "monopoly"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/1-Biological-Molecules/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/3-5-nucleic-acids",
+        "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
+      ],
+      "catchup": "#catchup-a1-nucleic",
+      "variants": [
+        "complementary base pairs",
+        "complementary bases"
+      ]
+    }
+  ],
+  "inlineFigureNames": [
+    "nucleotide",
+    "dnaLadder"
+  ],
+  "generatorNames": [
+    "basefreq"
+  ],
+  "sourceFileHashes": {
+    "public/alevel/index.html": "206e4e4d38a369adecafe045024f93a890c354edade505d685f73fea981b017d",
+    "public/alevel/questions/a1.js": "19d7876a226f77c40af7508f08d982bb615a129f31d60d5b0a4d92218f4172f8",
+    "public/alevel/lesson-challenges/engine.js": "e5b09577c058662e9dba767f78ac2e740468dd58b58a286651cd72e67b9eaafc",
+    "public/alevel/lesson-challenges/topic1.js": "b4c2e954129116b4eb906cbd7f5141246df2ca3d89a1fbf914c2c293a81afaa3",
+    "public/alevel/photo-questions.js": "4b3529bfeac70a183dbf451ce7c8447499fc3fe48c911ce542f26415f6f4a2a0",
+    "public/alevel/lesson-photos.js": "69815e3c3300c71ad4aa90c2a3c33d9500ee0addc5aa05f1e54f292aaffb52cf",
+    "public/alevel/take-home-data-1.js": "4f233c5290defe45dfd40b3d2d4237fc3672b95e22ad8782b6b6021617d14019",
+    "public/alevel/exam-notes-data.js": "866ff409769cb814759d69c9ec13a8c4e9c34ec1503595f443f0ce9c0958465d",
+    "public/alevel/exam-traps-data.js": "5a565137d12cd75f458a63458a29054aad5f8ccdd7d3964d6e420954a79a168e",
+    "public/alevel/vocabulary-topics-1-4.js": "b8d9d939628451013238c6cc3a2b6dc6cb98a73bcee04c5c4edd24d78af5ee1f",
+    "public/alevel/exam-skills.js": "4fdde53dca57cf40ea5904d4c41640b64ce6852e2c9f6256861779e85c1c38c9",
+    "public/alevel/catchup-figures.js": "435227df7796e4d4578cb04e4a1f166293f3812236d0538f9de7d2d22838cf66",
+    "public/alevel/catchup-molecules-figures.js": "67ae7c87aaa96ab191850b481aebf2dd3957bc75899cca848776438803efb0f7",
+    "public/alevel/catchup-biomolecule-extra-figures.js": "3be40f322e20a3f2cc532e94dd34744beef429d922bfef4b3b77802798b19dbe",
+    "public/alevel/catchup-nucleic-comparison.js": "927e6ae0a055bc462f50cd8dd038a72e02b3c671785ffd39cc8b7e9902902461",
+    "public/alevel/catchup-lipid-storage.js": "e30ae37df4d991c51e55156b554cef2d18d2fd5491bf477d41e2a0f66e53b985",
+    "public/alevel/catchup-glucose-standards.js": "2175b0ed8f20173c3675e05f58d52affd87b86baf6ccd58e52fb4db70f4a7e44",
+    "public/assets/catchup-visuals.js": "8ca566ee08471966d21ba72e4d54bf74b9980f2a2e1905828e0567a90bf8b0b5",
+    "public/alevel/lesson-animations.js": "0d9d10a057729c7b5623c4e2b1597644c36d99a1f9ddf789a72a492a8d16ffc4",
+    "public/assets/lesson-animation.js": "3920ae296c64e9f18540c3d4be9749bc07052e98627bcdc3895f89e6051fa8c7",
+    "public/assets/catchup-photos/dna-double-helix-model.webp": "6d5e7c77a20547fd90aee37b37d68c75911d18ef1686ee60f81dcc3aaada9458"
+  }
+}

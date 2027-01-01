@@ -22,9 +22,9 @@
  const consent=figure('f172-genetic-consent',390,
   'A person and clinician discuss the test purpose, choices and implications before a decision. A protected report is linked by a dashed line to relatives who may find the information relevant; results are not automatically shared.',
   'Follow the discussion to an informed decision. Genetic information can matter to relatives, but confidentiality and how information is shared require careful consideration.');
- const methods=figure('f172-gene-therapy-methods',385,
-  'A functional gene copy is delivered to a target cell in one example. A separate example changes an existing DNA sequence with an editing tool. An editing tool also needs delivery; neither process guarantees a treatment outcome.',
-  'Compare adding a copy with changing an existing sequence. Editing tools also need a way into target cells; neither step guarantees a successful outcome.');
+ const methods=figure('f172-crispr',362,
+  'A guide molecule bound to an enzyme finds a chosen DNA sequence. The enzyme cuts both strands. The cell repairs the cut, leaving a changed section.',
+  'Editing changes DNA that is already in the cell. 1: the guide molecule leads the enzyme to the chosen sequence. 2: the enzyme cuts the DNA. 3: the cell repairs the cut. The editing tool also has to be delivered into the cell, and success is not guaranteed.');
  const somatic=figure('f172-somatic-target',315,
   'A treated body cell is shown beside a person. Egg and sperm symbols are separate because gametes are not the target in this somatic example.',
   'Locate the somatic target. This example treats body cells rather than gametes, so it does not routinely alter inheritance.');

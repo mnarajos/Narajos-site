@@ -23,9 +23,9 @@ function flashcardReturn(scope){
  return scope.startsWith("f171")?["flashcards/f171","F171 flashcards"]:["flashcards","Flashcards"];
 }
 const f171Decks=window.KeystoneF171Recall||[];
-const f171Cards=f171Decks.flatMap(([sectionId,sectionTitle,items])=>items.map(([q,a,aliases],index)=>{
+const f171Cards=f171Decks.flatMap(([sectionId,sectionTitle,items])=>items.map(([q,a,aliases,explain],index)=>{
  const id="f171-"+sectionId+"-"+(index+1);
- const card={id,sectionId,sectionTitle,q,a,aliases:aliases||[]};
+ const card={id,sectionId,sectionTitle,q,a,aliases:aliases||[],explain:explain||""};
  byCard[id]=card;
  return card;
 }));

@@ -89,13 +89,13 @@
       goal: "Plan a variation investigation in a defined group and say what limits a comparison with national statistics.",
       revision: 1, practice: "a1",
       explain: [
-        "A variation investigation measures one feature in a defined group, such as a year group. Every person is measured in the same way, so the results can be compared. A continuous feature such as height is summarised with a mean and spread. A discrete feature such as blood group is summarised as counts or percentages.",
-        "National statistics give a reference for comparison. The comparison is limited if the group differs from the national group in age, sex, ethnicity or environment, such as diet, because each of these can change the values."
+        "A variation investigation measures one feature in a defined group, such as a year group. Every person is measured in the same way, so the results can be compared. A continuous feature such as height is summarised with a mean and spread. Categories such as blood groups are summarised as counts or percentages.",
+        "A national survey gives a reference. Check who was measured, how people were selected and whether the same method was used. Differences in age, sex or childhood nutrition may matter when comparing height."
       ],
       takeHome: [
         "Define the group, measure everyone in the same way, and summarise with a mean and spread or with percentages.",
         "National statistics are a reference, not a perfect match.",
-        "Age, sex, ethnicity and environment can all change a feature such as height."
+        "A difference between group averages does not establish its cause."
       ]
     };
     L[key] = lesson;
@@ -109,9 +109,15 @@
         ["The groups may differ in age, sex or ethnicity.", ""],
         ["National data cannot be used to compare small groups.", "National data can be used, but the groups must be compared with care."],
         ["Height is not affected by diet or any other environment.", "Environment such as diet can affect height."]
-      , ["The class measured height in centimetres, not metres.", "Units can be converted, so they do not limit the comparison."]], "A comparison is only as fair as the match between the groups. Age, sex, ethnicity and environment can each change the values.", ["How alike are the two groups?"], "Revisit the paragraph on limits of comparison.") },
+      , ["The class measured height in centimetres, not metres.", "Units can be converted, so they do not limit the comparison."]], "A comparison is only as fair as the match between the groups. Check who is represented and which differences could affect the measurement.", ["How alike are the two groups?"], "Revisit the paragraph on limits of comparison.") },
+      { type: "input", key: "group-percentages", heading: "How do unequal sample sizes affect the comparison?", paragraphs: [
+        "For example, suppose 12 of 40 volunteers and 80 of 400 survey participants have blood group A. Divide each count by its own group total: 30% of volunteers and 20% of survey participants. These are invented figures. The difference is ten percentage points."
+      ] },
+      { type: "input", key: "group-differences", heading: "What can a group difference establish?", paragraphs: [
+        "If a survey groups people by self-reported ethnicity, a difference between group means describes the samples. Those labels alone cannot distinguish inherited influences from differences in living conditions or sampling."
+      ] },
       { type: "ask", id: "fairer", heading: "Try it yourself", q: T.written(
-        "A Year 13 class wants a fairer comparison of its mean height with national figures. Suggest two changes to the plan.",
+        "A Year 13 class wants a fairer comparison of its mean height with national figures. Describe two changes that would improve the comparison.",
         ["Use national data for the same age and sex.", "Measure every student in the same way, for example with the same equipment and shoes off.", "Ethnicity and environment can still differ, so the comparison keeps some limits."],
         "Use national data for the same age and sex, and measure everyone in the same way. Differences in ethnicity and environment can still limit the comparison.",
         ["Which national group is most like the class? How can the measuring be made consistent?"]) }

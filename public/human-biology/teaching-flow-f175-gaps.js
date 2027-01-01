@@ -92,10 +92,10 @@
       "Screening gives a chance. CVS or amniocentesis can confirm, and the parents decide whether to have them.",
       ["Does screening give a definite answer?"], "Read the paragraph on screening.")),
     input("complications", "Complications in pregnancy", [
-      "In an ectopic pregnancy the embryo implants outside the uterine cavity, usually in an oviduct. A growing tubal pregnancy can cause serious internal bleeding. Ultrasound and clinical assessment help locate an early pregnancy.",
-      "During pregnancy, placental hormones reduce sensitivity to insulin. Gestational diabetes develops if insulin production cannot compensate sufficiently. Blood glucose testing helps identify it.",
+      "In an ectopic pregnancy the embryo implants outside the uterine cavity, usually in an oviduct. A growing tubal pregnancy can cause serious internal bleeding. A scan showing an embryo within an oviduct identifies a tubal pregnancy. An empty uterus on a very early scan is less informative because the pregnancy may still be too small to see.",
+      "During pregnancy, placental hormones reduce sensitivity to insulin. Gestational diabetes develops if insulin production cannot compensate sufficiently. A glucose tolerance test measures blood glucose before and after a glucose drink. Each result is compared with the threshold for that sampling time.",
       "New high blood pressure after 20 weeks can prompt assessment for pre-eclampsia. Protein in the urine is one important finding. Other evidence of effects on maternal organs or the placenta can also support the diagnosis.",
-      "Twins and other multiple pregnancies need closer monitoring. Babies born before 37 completed weeks are premature and may need support with breathing, feeding or temperature."
+      "In a multiple pregnancy, scans track each baby’s growth. A combined weight can rise even if one baby’s growth slows. Babies born before 37 completed weeks are premature. Their lungs may still be immature, and limited fat under the skin can make it harder to stay warm. Some need support with breathing, feeding or temperature."
     ]),
     ask("x-pe", mc("x-pe", "Link", "Why are a pregnant woman's blood pressure and urine checked at routine face-to-face antenatal visits?", 0,
       "To look for signs of pre-eclampsia.",

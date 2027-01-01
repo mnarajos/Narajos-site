@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 206" role="img" aria-labelledby="title desc">
+  <title id="title">Spirometer volume reading over time</title>
+  <desc id="desc">The trace is at 1.0 litres at 0, 4, 8 and 12 seconds. Peaks of 1.4 litres lie halfway between these times.</desc>
+  <rect width="360" height="206" fill="white"/>
+  <g font-family="sans-serif" font-size="16" fill="#203442">
+    <text x="9" y="21">Spirometer reading (L)</text>
+    <g text-anchor="end"><text x="39" y="50">1.4</text><text x="39" y="97">1.2</text><text x="39" y="144">1.0</text></g>
+    <g text-anchor="middle"><text x="50" y="174">0</text><text x="146" y="174">4</text><text x="242" y="174">8</text><text x="338" y="174">12</text><text x="194" y="198">Time (s)</text></g>
+  </g>
+  <path d="M50 45H338 M50 92H338 M50 139H338 M146 45V153 M242 45V153 M338 45V153" fill="none" stroke="#a0acb3" stroke-dasharray="3 4"/>
+  <path d="M50 32V153H344 M50 153v5 M146 153v5 M242 153v5 M338 153v5" fill="none" stroke="#354b56" stroke-width="1.5"/>
+  <path d="M50 139 C70 139 78 45 98 45 S126 139 146 139 S174 45 194 45 S222 139 242 139 S270 45 290 45 S318 139 338 139" fill="none" stroke="#006574" stroke-width="3"/>
+</svg>
