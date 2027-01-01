@@ -284,6 +284,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 .sline{flex:0 0 1rem;height:2px;background:var(--line)}.sline.done{background:var(--acc)}
 .spd{margin-left:auto;display:inline-flex;align-items:center;gap:.25rem;border:1.6px solid var(--acc);color:var(--acc);border-radius:999px;padding:.4rem .7rem;font:700 .95rem system-ui,sans-serif;background:var(--card);cursor:pointer}
 .spd.icon{margin-left:.3rem;padding:.4rem .5rem}
+@media (max-width:480px){.stepper{flex-wrap:wrap}}
 .cap1{margin:.3rem 0 0;font-size:1.02rem;min-height:1.5em}
 svg.inl{width:20px;height:20px;display:inline!important;max-width:none!important;margin:0!important;vertical-align:-5px}
 .ptabs .chip svg.inl{width:20px!important;height:20px!important;vertical-align:-4px;margin-right:.3rem}
@@ -537,7 +538,7 @@ function stepperHTML(){const S=sc_();let h=`<div class="stepper" role="group" ar
   h+=(i>(S.paper?0:1)?`<span class="sline${cr.step>=i?" done":""}"></span>`:"")+`<button type="button" class="stp${done?" done":""}${cur?" cur":""}${cr.anim&&cr.step===i?" watch":""}${skip?" skip":""}" data-step="${i}" title="${lab}" aria-label="${lab}${done?" (done)":""}"${cur?"":' tabindex="-1"'}>${I(st[0])}</button>`;});
  if(sp().roll&&cr.W&&cr.step>=2&&cr.step<5)h+=`<button type="button" class="spd icon" id="bump" title="Bump the bench" aria-label="Bump the bench">${I("bump",18)}</button>`;
  h+=`<button type="button" class="spd" id="spd" aria-label="Speed: times ${cr.speed}. Change speed">${I("ff",18)}×${cr.speed}</button>`;
- h+=`<button type="button" class="spd icon" id="cnew" aria-label="Start again" title="Start again">${I("reset",18)}</button></div>`;
+ h+=`<button type="button" class="spd" id="cnew">Reset</button></div>`;
  h+=`<p class="cap1" id="cap1" aria-live="polite">${capText()}</p>`;
  if(cr.step===5&&cr.reps.length<S.reps)h+=`<div class="row"><button type="button" class="btn primary" id="nextrep">${S.swap?`${I("swap",20)}&nbsp;Next repeat: swap the damp side`:"Next repeat"}</button></div>`;
  return h+`<div id="resbox">${resHTML()}</div>`;}
@@ -607,7 +608,7 @@ function trTable(){const nD=TRK.dry.length,cell=(v,k)=>`<td${tr.sel===k?' class=
  return`<div class="scroll"><table class="dt tdist"><caption>Distance moved in each 10 s period / mm</caption><tr><th>Dry</th>${TRK.dry.map((v,k)=>cell(v,k)).join("")}${"<td></td>".repeat(0)}</tr>`+
   `<tr><th>Damp</th>${TRK.damp.slice(0,8).map((v,k)=>cell(v,k+nD)).join("")}</tr><tr><th></th>${TRK.damp.slice(8).map((v,k)=>cell(v,k+nD+8)).join("")}</tr></table></div>`;}
 function trLeg(){return`<p class="tleg"><span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" class="tstop"/></svg> stopped moving</span><span><svg viewBox="0 0 30 14" width="30" height="14" aria-hidden="true"><path d="M2 7 h26 M2 1 v12 M28 1 v12" class="ttick"/></svg> distance moved in 10 s</span></p>`;}
-function trCtl(){return trLeg()+`<div class="row trctl"><button type="button" class="btn" id="trplay">${I("play",18)}&nbsp;${tr.t>=TP.T?"Watch it again":tr.play?"Pause":"Play"}</button><span class="spec">Tap a section of the track to see its length.</span></div>`;}
+function trCtl(){return trLeg()+`<div class="row trctl"><button type="button" class="btn" id="trplay"${tr.t>=TP.T?' aria-label="Replay" title="Replay" style="min-width:44px;min-height:44px"':""}>${tr.t>=TP.T?'<svg class="replay-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M4 4v6h6"/><path d="M5.5 15a7.5 7.5 0 1 0 1.5-8L4 10"/></svg>':I("play",18)+"&nbsp;"+(tr.play?"Pause":"Play")}</button><span class="spec">Tap a section of the track to see its length.</span></div>`;}
 function keySVG(){return`<svg id="key" viewBox="0 0 520 84" role="img" aria-label="Three species drawn to the same scale: P. laevis about 18 mm, A. vulgare about 13 mm, P. pruinosus about 10 mm.">`+
  [[36,"Ll0",1,"P. laevis","dairy cow"],[214,"Lv0",.97,"A. vulgare","magic potion"],[370,"Lp0",.97,"P. pruinosus","orange dalmatian"]].map(([x,id,k,n,m])=>`<use href="#${id}" transform="translate(${x},30) scale(${(3.2/SC*k).toFixed(3)})"/><text class="lab-t" x="${x+62}" y="28">${n}</text><text class="lab-s" x="${x+62}" y="42">${m}</text>`).join("")+
  `<path d="M20 74 h32 M20 69 v10 M52 69 v10" class="sbar"/><text class="lab-s" x="58" y="78">10 mm</text></svg>`;}
@@ -765,7 +766,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
-   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div>${afterRow(t)}</div>`;}
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try again</button></div>${afterRow(t)}</div>`;}
   return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${NarajosOptionOrder.order(t.opts.map(o=>o.t),()=>shuffled(t.opts.length,hash(t.id))).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
