@@ -189,6 +189,11 @@ for(const section of map){
 for(const section of ["3.1","3.2.1","3.2.2"]){
  assert(db.questions.filter(q=>q.unit==="f171"&&q.section===section).length>=3,"F171 immunology topic needs several question checks: "+section);
 }
+// Full option texts take precedence when one is the prefix of another.
+for(const [id,texts] of [["f172-r-t-repair",["Meiosis I","Meiosis II"]],["f173-r-a2-blood-group-o",["Group A","Group AB"]]]){
+ const q=db.questions.find(q=>q.id===id);assert(q,id+" missing from question bank");
+ for(const text of texts){const i=q.options.indexOf(text);assert(i>=0&&i!==q.correct,id+" missing wrong option "+text);assert(q.safeOptionFeedback.includes(i),id+" did not release exact option "+text);}
+}
 // The page address only opens ids made of these characters.
 for(const q of db.questions)assert.match(q.id,/^[A-Za-z0-9.-]+$/,q.id+": id cannot be opened by direct link");
 for(const q of db.questions){
@@ -203,7 +208,8 @@ for(const q of db.questions){
   assert(q.options.length===choices&&q.reasons.length===choices&&q.correct>=0&&q.correct<q.options.length&&q.reasonCorrect>=0&&q.reasonCorrect<q.reasons.length,"Two-stage reasoning needs a valid answer in both steps: "+q.id);
  }
  for(const start of (db.reviewedFeedback||{})[q.id]||[]){
-  const hits=q.options.flatMap((o,i)=>o.startsWith(start)?[i]:[]);
+  const exact=q.options.flatMap((o,i)=>o===start?[i]:[]);
+  const hits=exact.length?exact:q.options.flatMap((o,i)=>o.startsWith(start)?[i]:[]);
   assert(hits.length===1&&hits[0]!==q.correct&&q.optionFeedback[hits[0]],q.id+' reviewed feedback entry "'+start+'" must match one wrong option that has feedback. If you reworded the option, reread its feedback and update the entry in option-feedback.js.');
  }
  if(q.warmup)assert(q.level==="warmup"&&q.type==="single","Warm-up should be a low-load single-answer question");
