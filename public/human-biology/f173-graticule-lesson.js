@@ -27,10 +27,15 @@
   );
   kit.finish([
     {type: "input", key: "scales", heading: "Which scale gives a known length?", paragraphs: lesson.explain},
-    {type: "input", key: "worked", heading: "From aligned marks to a cell width", paragraphs: [
-      "At one objective, eyepiece unit marks 5 and 25 line up with stage micrometer marks 2 and 8. Each stage micrometer division is 10 µm. The known span is (8 − 2) × 10 = 60 µm. That length covers 25 − 5 = 20 eyepiece units. As a ratio, eyepiece units : µm = 20 : 60. Divide both sides by 20 to get 1 : 3, so one eyepiece unit = 3 µm.",
-      "Replace the stage micrometer with the specimen, keeping the same objective. A cell extending from eyepiece mark 10 to mark 17 covers seven eyepiece units. Its width is 7 × 3 = 21 µm."
-    ]},
+    {type: "input", key: "worked", heading: "From aligned marks to a cell width",
+      figures: [{src: "/human-biology/f173-graticule-worked.svg", width: 320, height: 174, compact: true,
+        alt: "Dashed guides join eyepiece mark 5 to stage mark 2 and eyepiece mark 25 to stage mark 8. Each stage division is 10 µm.",
+        caption: "Follow the two dashed guides. The distance between them is the same on both scales."}],
+      paragraphs: [
+        "On the stage scale, marks 2 to 8 span six divisions. Each is 10 µm, so the known length is 60 µm.",
+        "On the eyepiece scale, the same length spans 25 − 5 = 20 units. The ratio of eyepiece units to µm is 20 : 60, or 1 : 3. One eyepiece unit represents 3 µm at this objective.",
+        "Replace the stage micrometer with the specimen. Keep the objective unchanged. A cell extending from eyepiece mark 10 to mark 17 spans seven units, so it is 7 × 3 = 21 µm wide."
+      ]},
     {type: "ask", id: "intervals", q: kit.choice("intervals", "Measure", "Using that same objective, a cell extends from eyepiece mark 4 to mark 12. What is its width?", 1, [
       ["36 µm", "Twelve is the end reading. Subtract the start reading before converting."],
       ["24 µm", ""],
