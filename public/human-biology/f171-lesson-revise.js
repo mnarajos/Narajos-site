@@ -177,6 +177,17 @@ w("f171-cancer-escape","3.2.1.cancer","apply","The immune system can destroy som
  "The cancer cell comes from the body’s own cells, so it can look like a normal cell. The immune system does not recognise it as abnormal, so it does not destroy it. The cell continues to divide and can form a tumour.",
  "Write about recognition first, and then about what the cell does.","A cancer cell is not a pathogen that enters the body. It is one of the body’s own cells.","How does the immune system tell ‘self’ from ‘non-self’? Which one is a cancer cell?"),
 
+/* Screening results and follow-up in two programmes. */
+w("f171-breast-screen-recall","4.2.1","apply","A woman with no breast symptoms is invited back after a screening mammogram. Explain why she was screened and why the invitation alone cannot tell her whether she has cancer.",
+ [["Screening can pick up changes before symptoms appear.",["her age group is offered checks for early changes"],["she already has symptoms"]],
+  ["A change on the image can have more than one cause, so further assessment is needed.",["a benign change can also lead to recall"],["the invitation confirms cancer"]]],
+ "Screening can detect breast changes before a person notices symptoms. A mammogram can show an area that needs a closer look. A benign change can also look unusual, so the cause needs further assessment.",
+ "Link the purpose of screening to what the image can show.","A recall is an invitation for assessment, not a diagnosis.","What can an image show before the cause of a change is known?"),
+w("f171-cervical-screen-meaning","4.2.1","apply","A cervical screening report says high-risk HPV was detected. A patient thinks this means cancer cells were found. Explain what the result shows and why the sample is checked for cell changes.",
+ [["The test detected a type of HPV linked to an increased risk of cervical cancer.",["the virus was detected, not cancer cells"],["high-risk means cancer is present"]],
+  ["Checking the cells can identify abnormal changes before cancer develops.",["cell examination can show whether changes need follow-up"],["the HPV result proves cells are abnormal"]]],
+ "The result shows that high-risk HPV is present. It does not show whether the cervical cells have changed. Examining the cells can pick up abnormal changes that may need follow-up before cancer develops.",
+ "Distinguish evidence of infection from evidence about the cells.","An infection can be present without abnormal cell changes.","Which part of the report describes the virus?"),
 /* ---------- 4.2.1 Growth charts ---------- */
 n("f171-percentile-number","4.2.1.growth","apply","A boy’s weight is on the 85th percentile. In a group of 200 boys of the same age, how many are likely to weigh less than he does?",170,"boys",
  "On the 85th percentile, 85 in every 100 boys weigh less. In a group of 200 this is twice as many.",[[85,"This is the number in a group of 100 boys. How many boys are in this group?"],[30,"This is the number who weigh more than he does."],[15,"This is the number in every 100 who weigh more."]],
