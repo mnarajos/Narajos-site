@@ -103,7 +103,7 @@ window.OcrLearn = {
       "title": "Veins and venules",
       "text": [
         "Venules collect blood from capillaries and join to form veins.",
-        "<b>Veins</b>: thin walls, wide lumen, valves to stop backflow; blood is at low pressure."
+        "<b>Veins</b>: thin walls, wide lumen, valves to stop backflow; blood is at low pressure. Their walls have an endothelial lining and thinner layers of smooth muscle and elastic tissue than arteries."
       ],
       "question": {
         "ask": "What is a function of valves in veins?",
