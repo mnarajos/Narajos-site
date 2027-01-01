@@ -10,7 +10,7 @@ const lessons = ['cells', 'module2'].flatMap(folder => readdirSync('public/ocr-b
   const context = { window: {} };
   vm.runInNewContext(readFileSync('public/ocr-biology-a/' + folder + '/' + name + '/learn.js', 'utf8'), context);
   const data = context.window.OcrLearn;
-  return { name, path: folder + '/' + name, data, questions: [...data.sections.map(section => section.question).filter(Boolean), ...(data.more || [])] };
+  return { name, path: folder + '/' + name, data, questions: data.sections.flatMap(section => [section.question, ...(section.also || [])]).filter(Boolean) };
 }));
 assert.equal(lessons.length, 32, 'Every Module 2 lesson has question cards.');
 for (const { name, data } of lessons) {
@@ -43,7 +43,7 @@ try {
     const cards = page.locator('.ocr-check');
     await cards.first().waitFor();
     assert.equal(await cards.count(), questions.length);
-    if (data.more) await page.locator('.ocr-more > summary').click();
+    assert.equal(await page.locator('.ocr-section details').filter({has: page.locator('.ocr-check')}).count(), 0, name + ': no question is hidden in a disclosure');
     assert.equal(await page.locator('#take-home').count(), 1);
     await page.waitForFunction(() => {
       const messages = document.querySelector('#take-home').closest('section'), back = document.querySelector('.ocr-return');

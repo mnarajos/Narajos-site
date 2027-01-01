@@ -73,7 +73,19 @@ window.OcrLearn = {
      "250": "Multiply by 1000, not 100.",
      "0.0025": "Going to a smaller unit, multiply by 1000."
     }
-   }
+   },
+   "also": [
+    {
+     "ask": "Convert 0.4 µm into nm.",
+     "hint": "nm is the smaller unit, so multiply by 1000.",
+     "why": "0.4 × 1000 = 400 nm.",
+     "number": 400,
+     "unit": "nm",
+     "wrong": {
+      "0.0004": "Going to a smaller unit, multiply by 1000."
+     }
+    }
+   ]
   },
   {
    "title": "Resolution",
@@ -103,7 +115,30 @@ window.OcrLearn = {
       "why": "Electron microscopes use electromagnets, not glass lenses. Resolution depends on wavelength."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "Why can a light microscope not show ribosomes?",
+     "hint": "Compare a ribosome’s size with the smallest detail the instrument can resolve.",
+     "why": "Ribosomes are about 20 nm, far below the light microscope's resolution of about 200 nm.",
+     "options": [
+      {
+       "text": "Ribosomes are smaller than the resolution of a light microscope",
+       "right": true
+      },
+      {
+       "text": "Ribosomes are not stained"
+      },
+      {
+       "text": "Light microscopes cannot magnify above × 10"
+      },
+      {
+       "text": "Ribosomes are only found in dead cells",
+       "why": "Ribosomes are found in living cells."
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "TEM and SEM",
@@ -137,7 +172,29 @@ window.OcrLearn = {
       "why": "TEM gives 2D images of thin sections; SEM shows surfaces."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "A researcher needs to examine the internal membranes of a cell in a thin section. Which image is most suitable?",
+     "hint": "Which method transmits electrons through a thin section?",
+     "why": "A TEM image of a thin section shows internal ultrastructure.",
+     "options": [
+      {
+       "text": "A transmission electron micrograph",
+       "right": true
+      },
+      {
+       "text": "A scanning electron micrograph of the surface"
+      },
+      {
+       "text": "An ordinary photograph of the intact specimen"
+      },
+      {
+       "text": "An unaided view of the intact specimen"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Put it together",
@@ -171,7 +228,25 @@ window.OcrLearn = {
      "0.5": "Convert 25 mm to µm (25 000 µm) before dividing.",
      "0.002": "Magnification = ⟦image|actual⟧, not actual ÷ image."
     }
-   }
+   },
+   "also": [
+    {
+     "ask": "A chloroplast is 5 µm long. It is shown at × 4000. How long is the image in mm?",
+     "hint": "image size = actual size × magnification. Then convert µm to mm.",
+     "why": "5 × 4000 = 20 000 µm = 20 mm.",
+     "number": 20,
+     "unit": "mm",
+     "wrong": {
+      "20000": "That is in µm. Divide by 1000 for mm."
+     }
+    },
+    {
+     "ask": "An image is 24 mm long and the actual object is 40 µm long. What is the magnification? Enter the number only.",
+     "hint": "Convert 24 mm to µm before dividing image size by actual size.",
+     "why": "24 mm is 24,000 µm; 24,000 ÷ 40 = 600.",
+     "number": 600
+    }
+   ]
   },
   {
    "title": "Prepare and examine cells",
@@ -246,122 +321,6 @@ window.OcrLearn = {
      }
     ]
    }
-  }
- ],
- "more": [
-  {
-   "ask": "Convert 0.4 µm into nm.",
-   "hint": "nm is the smaller unit, so multiply by 1000.",
-   "why": "0.4 × 1000 = 400 nm.",
-   "number": 400,
-   "unit": "nm",
-   "wrong": {
-    "0.0004": "Going to a smaller unit, multiply by 1000."
-   }
-  },
-  {
-   "ask": "A chloroplast is 5 µm long. It is shown at × 4000. How long is the image in mm?",
-   "hint": "image size = actual size × magnification. Then convert µm to mm.",
-   "why": "5 × 4000 = 20 000 µm = 20 mm.",
-   "number": 20,
-   "unit": "mm",
-   "wrong": {
-    "20000": "That is in µm. Divide by 1000 for mm."
-   }
-  },
-  {
-   "ask": "Why can a light microscope not show ribosomes?",
-   "hint": "Compare a ribosome’s size with the smallest detail the instrument can resolve.",
-   "why": "Ribosomes are about 20 nm, far below the light microscope's resolution of about 200 nm.",
-   "options": [
-    {
-     "text": "Ribosomes are smaller than the resolution of a light microscope",
-     "right": true
-    },
-    {
-     "text": "Ribosomes are not stained"
-    },
-    {
-     "text": "Light microscopes cannot magnify above × 10"
-    },
-    {
-     "text": "Ribosomes are only found in dead cells",
-     "why": "Ribosomes are found in living cells."
-    }
-   ]
-  },
-  {
-   "ask": "Why might a stain help when observing a nearly transparent specimen?",
-   "hint": "Think about how easily structures can be distinguished from their surroundings.",
-   "why": "A stain increases contrast so structures are easier to see.",
-   "options": [
-    {
-     "text": "It increases contrast between structures",
-     "right": true
-    },
-    {
-     "text": "It increases the actual size of the cells"
-    },
-    {
-     "text": "It changes the microscope's resolving power"
-    },
-    {
-     "text": "It brings every depth of the specimen into focus"
-    }
-   ]
-  },
-  {
-   "ask": "At a different objective, 40 graticule divisions align with 100 µm. A cell spans 12 divisions. What is its length in µm?",
-   "hint": "First find the actual length of one graticule division, then multiply by 12.",
-   "why": "100 ÷ 40 = 2.5 µm per division; 12 × 2.5 = 30 µm.",
-   "number": 30,
-   "unit": "µm"
-  },
-  {
-   "ask": "An image is 24 mm long and the actual object is 40 µm long. What is the magnification? Enter the number only.",
-   "hint": "Convert 24 mm to µm before dividing image size by actual size.",
-   "why": "24 mm is 24,000 µm; 24,000 ÷ 40 = 600.",
-   "number": 600
-  },
-  {
-   "ask": "A researcher needs to examine the internal membranes of a cell in a thin section. Which image is most suitable?",
-   "hint": "Which method transmits electrons through a thin section?",
-   "why": "A TEM image of a thin section shows internal ultrastructure.",
-   "options": [
-    {
-     "text": "A transmission electron micrograph",
-     "right": true
-    },
-    {
-     "text": "A scanning electron micrograph of the surface"
-    },
-    {
-     "text": "An ordinary photograph of the intact specimen"
-    },
-    {
-     "text": "An unaided view of the intact specimen"
-    }
-   ]
-  },
-  {
-   "ask": "Which observation can this image support directly?",
-   "hint": "What part of the cells does scanning electron microscopy show?",
-   "why": "The image shows differently shaped cell surfaces; it does not show the nucleus inside each cell.",
-   "options": [
-    {
-     "text": "The cells have differently shaped surfaces",
-     "right": true
-    },
-    {
-     "text": "Every cell shown has a nucleus"
-    },
-    {
-     "text": "The cells were alive in the microscope"
-    },
-    {
-     "text": "The cell colours were observed without later processing"
-    }
-   ]
   }
  ]
 };
