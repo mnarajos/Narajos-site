@@ -4716,6 +4716,24 @@
       "aqa": "d5979bb46f61ffc03e19bce21659d1beec5cdcb115e9e78c80d386c6dedbf304",
       "ocr": "c7a37c61c9b29b84cd1fbf63fa6ccd266b8839dc2b0bd3d880d982c4fa6c6b45",
       "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "56e13f3c33e4794a715d206be182f3e49a3c0a21571f41c27a8cede26d32297b",
+      "ocr": "18c806cbc84a8658bcd3405eb45b413b1604cacd380d6f238cb2af6572e1dd1d",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "0a1008ce500e1fc16294247f6ea144dd92c90237714a2a2e75b288f961e5004c",
+      "ocr": "c7a37c61c9b29b84cd1fbf63fa6ccd266b8839dc2b0bd3d880d982c4fa6c6b45",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "ec7d7c521fe4d12b572406724b237ba58edd773b0a9e8786cf69895eb2ee33cd",
+      "ocr": "c7a37c61c9b29b84cd1fbf63fa6ccd266b8839dc2b0bd3d880d982c4fa6c6b45",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
     }
   ]
 }
