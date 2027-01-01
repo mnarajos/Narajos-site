@@ -10,7 +10,7 @@ assert.equal(practicalChallenge.tasks.length,7);
 const ctx={window:{}};for(const f of ['lesson.js','learn.js','exam-tips.js'])vm.runInNewContext(readFileSync(base+f,'utf8'),ctx);
 const plain=x=>JSON.parse(JSON.stringify(x)),copy=plain(ctx.window.OcrXylemCopy),learn=plain(ctx.window.OcrLearn);
 assert.equal(copy.challenge.ids.length,7);assert.deepEqual(copy.additional.ids,['challenge-xy-change']);
-const tasks={...copy.challenge.tasks,...copy.additional.tasks};for(const id of review.challenge.ids)tasks[id].next=review.challenge.tasks[id].next;assert.deepEqual(tasks,review.challenge.tasks);
+const tasks=structuredClone({...copy.challenge.tasks,...copy.additional.tasks});for(const id of review.challenge.ids){assert(typeof tasks[id].teaching==='string' && tasks[id].teaching.trim(),`${id}: question-specific reteach`);delete tasks[id].teaching;tasks[id].next=review.challenge.tasks[id].next;}assert.deepEqual(tasks,review.challenge.tasks);assert.equal(new Set(Object.values({...copy.challenge.tasks,...copy.additional.tasks}).map(task=>task.teaching)).size,8);
 const expected=structuredClone(draft);delete expected.status;delete expected.sourceReview;delete expected.rootSource;delete expected.specification;delete expected.reviewNotes;
 assert.deepEqual(learn.sections.shift(),need.learn);
 learn.takeHome.shift();
@@ -18,7 +18,7 @@ const added=learn.sections.splice(8);assert.equal(added.length,5);
 for(const section of added)delete section.drawing;
 assert.deepEqual(added,practical.learnDraft);
 assert.equal(copy.practical.ids.length,7);
-for(let i=0;i<7;i++){const task=copy.practical.tasks[copy.practical.ids[i]],source=practicalChallenge.tasks[i];assert.equal(task.prompt,source.prompt);assert.equal(task.model,source.model);for(const point of source.criteria)assert(task.criteria.includes(point));}
+assert.equal(new Set(Object.values(copy.practical.tasks).map(task=>task.teaching)).size,7);for(let i=0;i<7;i++){const task=copy.practical.tasks[copy.practical.ids[i]],source=practicalChallenge.tasks[i];assert(typeof task.teaching==='string' && task.teaching.trim(),`${copy.practical.ids[i]}: question-specific reteach`);assert.equal(task.prompt,source.prompt);assert.equal(task.model,source.model);for(const point of source.criteria)assert(task.criteria.includes(point));}
 learn.takeHome.pop();
 for(const s of learn.sections){delete s.photo;if(s.drawing){delete s.drawing;s.sourceFigure='root-pathways';}else if(s.figure){s.sourceFigure={'Water loss changes water potential':'water-potential','Cohesion in the xylem':'cohesion','Air conditions and water-vapour loss':'transpiration-air','A bubble potometer measures uptake':'potometer'}[s.figure];delete s.figure;}}
 assert.deepEqual(learn,expected);

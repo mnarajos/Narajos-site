@@ -20,6 +20,7 @@ window.OcrPhloemCopy = {
     "tasks": {
       "challenge-ph-source": {
         "route": "challenge",
+        "teaching": "<p>A plant organ can supply or receive transported substances. Its role may change as the plant develops.</p>",
         "title": "Source or sink?",
         "intro": "<p>In spring, a stored potato tuber sprouts. Its starch is hydrolysed and the sugars are transported to the growing shoots.</p>",
         "prompt": "In spring, what are the tuber and the growing shoots?",
@@ -53,6 +54,7 @@ window.OcrPhloemCopy = {
       },
       "challenge-ph-stylet": {
         "route": "challenge",
+        "teaching": "<p>A pressure difference can drive fluid through an opening. Interpret a measurement in the conditions in which it was made.</p>",
         "title": "An aphid’s stylet",
         "intro": "<p>An aphid feeds by pushing its narrow mouthpart, a stylet, into one phloem sieve tube. If the aphid is removed and its stylet is cut, sap keeps flowing out of the stylet without any suction.</p>",
         "prompt": "What does this show about the contents of the sieve tube?",
@@ -86,6 +88,7 @@ window.OcrPhloemCopy = {
       },
       "challenge-ph-speed": {
         "route": "challenge",
+        "teaching": "<p>Speed relates distance travelled to elapsed time. Convert measurements to consistent units before comparing them.</p>",
         "title": "How fast?",
         "intro": "<p>A leaf was given carbon dioxide containing radioactive carbon, ¹⁴C. Detectors on the stem below recorded when the peak of radioactivity passed two points.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Simulated arrival of radioactivity in the stem below a labelled leaf\"><table><caption>Simulated arrival of radioactivity in the stem below a labelled leaf</caption><thead><tr><th scope=\"col\">Point</th><th scope=\"col\">Distance from leaf / cm</th><th scope=\"col\">Time of peak</th></tr></thead><tbody><tr><th scope=\"row\">A</th><td>10</td><td>10:00</td></tr><tr><th scope=\"row\">B</th><td>70</td><td>10:45</td></tr></tbody></table></div>",
         "prompt": "Calculate the mean speed of the peak between A and B in cm h⁻¹.",
@@ -103,6 +106,7 @@ window.OcrPhloemCopy = {
       },
       "challenge-ph-massflow": {
         "route": "challenge",
+        "teaching": "<p>Phloem transports dissolved substances between plant organs. Water can cross partially permeable membranes by osmosis.</p>",
         "title": "Explain mass flow",
         "intro": "<p>Sap in the sieve tubes moves from the labelled leaf towards the roots.</p>",
         "prompt": "Use the mass flow hypothesis to explain how sap moves from a source to a sink. (4 marks)",
@@ -116,6 +120,7 @@ window.OcrPhloemCopy = {
       },
       "challenge-ph-ring": {
         "route": "challenge",
+        "teaching": "<p>Bark contains different tissues. Removing a ring can interrupt transport pathways.</p>",
         "title": "A ringed tree",
         "intro": "<p>A ring of bark, including the phloem, was removed all the way round a tree trunk. The xylem was left intact. The diagram shows the trunk after some weeks.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 250\" role=\"img\" aria-labelledby=\"pt-ring-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"pt-ring-fig-t\">Diagram of a tree. The crown of leaves is at the top. A band of bark has been removed all the way round the trunk, leaving pale wood. The trunk is swollen just above the band and normal below it, with roots at the base.</title><ellipse cx=\"90\" cy=\"46\" rx=\"62\" ry=\"38\" fill=\"#cfe3c4\" stroke=\"#6b8f5e\" stroke-width=\"1.6\"/><path d=\"M78 84V126Q78 136 70 142Q64 150 78 158V178H102V158Q116 150 110 142Q102 136 102 126V84Z\" fill=\"#c9a679\" stroke=\"#8a6d3b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M78 158H102V172H78Z\" fill=\"#ecdcb8\" stroke=\"#8a6d3b\" stroke-width=\"1.4\"/><path d=\"M78 178L62 214M90 178V218M102 178L118 214\" stroke=\"#8a6d3b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M114 142L168 112\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"172\" y=\"117\" font-size=\"14\" fill=\"#000\">Swelling</text><path d=\"M104 165L168 165\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"172\" y=\"161\" font-size=\"14\" fill=\"#000\">Ring of bark and</text><text x=\"172\" y=\"177\" font-size=\"14\" fill=\"#000\">phloem removed</text><path d=\"M130 40L168 40\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"172\" y=\"45\" font-size=\"14\" fill=\"#000\">Leaves</text><path d=\"M112 212L168 212\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"172\" y=\"217\" font-size=\"14\" fill=\"#000\">Roots</text></svg></div></figure>",
         "prompt": "Which explanation fits the swelling?",
@@ -149,6 +154,7 @@ window.OcrPhloemCopy = {
       },
       "challenge-ph-label": {
         "route": "challenge",
+        "teaching": "<p>An isotope can become incorporated into more than one type of molecule. Identifying a molecule requires evidence beyond the identity of one atom.</p>",
         "title": "What does the label show?",
         "intro": "<p>Radioactivity from the ¹⁴C supplied to the leaf was detected in sap collected from an aphid stylet. A student says this proves the sap contains labelled sucrose.</p>",
         "prompt": "Explain why this conclusion is not justified, and suggest how it could be tested. (2 marks)",
@@ -162,6 +168,7 @@ window.OcrPhloemCopy = {
       },
       "challenge-ph-evaluate": {
         "route": "challenge",
+        "teaching": "<p>An observation may be consistent with several explanations. Compare the evidence with each step of a proposed model.</p>",
         "title": "Evaluate the claim",
         "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Simulated arrival of radioactivity in the stem below a labelled leaf\"><table><caption>Simulated arrival of radioactivity in the stem below a labelled leaf</caption><thead><tr><th scope=\"col\">Point</th><th scope=\"col\">Distance from leaf / cm</th><th scope=\"col\">Time of peak</th></tr></thead><tbody><tr><th scope=\"row\">A</th><td>10</td><td>10:00</td></tr><tr><th scope=\"row\">B</th><td>70</td><td>10:45</td></tr></tbody></table></div><p>A student claims: “Sap flowing out of a cut stylet proves the mass flow hypothesis.”</p>",
         "prompt": "Evaluate this claim. (3 marks)",
