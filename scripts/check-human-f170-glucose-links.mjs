@@ -17,8 +17,11 @@ async function openPair(page,section,scope,origin,label){
   assert.equal(await routes.getByText('Learn',{exact:true}).getAttribute('aria-current'),'page');
   const revise=routes.getByRole('link',{name:/Revise/i});
   assert.equal(await revise.innerText(),'Revise');
-  assert.match(await revise.getAttribute('aria-label'),label,`${section} identifies its objective accessibly`);
-  await revise.focus(); await page.keyboard.press('Enter');
+  const focused=section==='3.1.2';
+  if(focused)assert.equal(await revise.getAttribute('href'), '#challenge/f170/'+section+'?from='+origin);
+  else assert.match(await revise.getAttribute('aria-label'),label,`${section} identifies its objective accessibly`);
+  const activity=focused?page.getByRole('link',{name:label}).filter({visible:true}):revise;
+  await activity.focus(); await page.keyboard.press('Enter');
   await page.locator('.k-question-view').waitFor();
   const state=await saved(page,scope);
   assert.equal(state.returnTo,origin,'Revise keeps its original Learn step');

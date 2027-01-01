@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 228" role="img" aria-labelledby="t d">
+<title id="t">Model of a cell surface membrane</title><desc id="d">The two rows of heads face water, with tails between them. A points to a small ring-shaped molecule between tails. B crosses both rows. C sits on B on the cytoplasmic surface. D points to a different embedded protein bearing a branched chain outside. Bracket E spans both rows.</desc>
+<rect width="380" height="228" fill="#fff"/>
+<g font-family="sans-serif" font-size="15" fill="#263843"><text x="12" y="22">Outside the cell</text><text x="12" y="218">Cytoplasm</text></g>
+<defs><g id="lipid"><path d="M-2 4l-2 14 2 10 M2 4l3 14-1 10" stroke="#626b56" stroke-width="2" fill="none"/><circle r="5.7" fill="#e8ce8e" stroke="#604c29" stroke-width="1.4"/></g></defs>
+<use href="#lipid" transform="translate(31 87)"/>
+<use href="#lipid" transform="translate(31 146) rotate(180)"/>
+<use href="#lipid" transform="translate(45 87)"/>
+<use href="#lipid" transform="translate(45 146) rotate(180)"/>
+<use href="#lipid" transform="translate(59 87)"/>
+<use href="#lipid" transform="translate(59 146) rotate(180)"/>
+<use href="#lipid" transform="translate(73 87)"/>
+<use href="#lipid" transform="translate(73 146) rotate(180)"/>
+<use href="#lipid" transform="translate(87 146) rotate(180)"/>
+<use href="#lipid" transform="translate(101 87)"/>
+<use href="#lipid" transform="translate(101 146) rotate(180)"/>
+<use href="#lipid" transform="translate(115 87)"/>
+<use href="#lipid" transform="translate(115 146) rotate(180)"/>
+<use href="#lipid" transform="translate(129 87)"/>
+<use href="#lipid" transform="translate(129 146) rotate(180)"/>
+<use href="#lipid" transform="translate(143 87)"/>
+<use href="#lipid" transform="translate(143 146) rotate(180)"/>
+<use href="#lipid" transform="translate(171 87)"/>
+<use href="#lipid" transform="translate(171 146) rotate(180)"/>
+<use href="#lipid" transform="translate(185 87)"/>
+<use href="#lipid" transform="translate(185 146) rotate(180)"/>
+<use href="#lipid" transform="translate(199 87)"/>
+<use href="#lipid" transform="translate(199 146) rotate(180)"/>
+<use href="#lipid" transform="translate(213 87)"/>
+<use href="#lipid" transform="translate(213 146) rotate(180)"/>
+<use href="#lipid" transform="translate(227 87)"/>
+<use href="#lipid" transform="translate(227 146) rotate(180)"/>
+<use href="#lipid" transform="translate(241 87)"/>
+<use href="#lipid" transform="translate(241 146) rotate(180)"/>
+<use href="#lipid" transform="translate(255 87)"/>
+<use href="#lipid" transform="translate(255 146) rotate(180)"/>
+<use href="#lipid" transform="translate(269 146) rotate(180)"/>
+<use href="#lipid" transform="translate(283 146) rotate(180)"/>
+<use href="#lipid" transform="translate(297 87)"/>
+<use href="#lipid" transform="translate(297 146) rotate(180)"/>
+<use href="#lipid" transform="translate(311 87)"/>
+<use href="#lipid" transform="translate(311 146) rotate(180)"/>
+<use href="#lipid" transform="translate(325 87)"/>
+<use href="#lipid" transform="translate(325 146) rotate(180)"/>
+<use href="#lipid" transform="translate(339 87)"/>
+<use href="#lipid" transform="translate(339 146) rotate(180)"/>
+<g stroke="#374955" stroke-width="2">
+<path d="M141 86Q141 73 154 75Q173 71 172 91L168 114L174 144Q175 162 159 163Q141 163 143 149L147 116Z" fill="#93bacb"/>
+<ellipse cx="158" cy="169" rx="20" ry="9" fill="#c49cbc"/>
+<path d="M253 91Q250 68 268 67Q290 65 290 86L283 110Q268 122 259 105Z" fill="#93bacb"/>
+<path d="M268 68l-1-12 9-10-1-9 M267 56l-12-7-4-8" fill="none" stroke="#386551" stroke-width="3"/>
+<g fill="#b6d5b4"><circle cx="275" cy="35" r="4"/><circle cx="250" cy="39" r="4"/></g></g>
+<g fill="#e8b687" stroke="#77451e" stroke-width="1.3">
+<path d="M85 92l5-3 5 3v6l-5 3-5-3z M85 98l5 3v6l-5 3-5-3v-6z M85 110l5-3 5 3v6l-5 3-5-3z M90 119l5-3 4 4-2 5-6-1z"/>
+<path d="M90 89v-5m7 41 1 6" fill="none"/></g>
+<g stroke="#253540" stroke-width="1.7" fill="none"><path d="M69 57l16 36 M156 46v29 M190 192l-18-17 M307 57l-23 16 M350 81h7v71h-7"/></g>
+<g fill="#152832" font-family="sans-serif" font-weight="bold" font-size="17"><text x="58" y="53">A</text><text x="150" y="41">B</text><text x="190" y="205">C</text><text x="308" y="55">D</text><text x="361" y="123">E</text></g></svg>

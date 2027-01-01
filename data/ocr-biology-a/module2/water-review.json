@@ -1,0 +1,594 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "concept": {
+    "id": "water",
+    "title": "Water and inorganic ions",
+    "spec": "OCR H420 2.1.2(a,p)",
+    "needs": [
+      "monopoly"
+    ],
+    "key": [
+      "Water is a <b>metabolite</b> in many metabolic reactions, including condensation and hydrolysis, and an important <b>solvent</b> in which metabolic reactions occur.",
+      "Water has a relatively high <b>heat capacity</b>, buffering changes in temperature, and a relatively large <b>latent heat of vaporisation</b>, providing a cooling effect with little water loss. When sweat evaporates, energy is transferred from the skin. At the same air temperature and air speed, higher humidity generally slows evaporation.",
+      "Strong <b>cohesion</b> between water molecules supports columns of water in the tube-like transport cells of plants and produces surface tension where water meets air. These properties come from hydrogen bonds between polar water molecules.",
+      "Inorganic ions: <b>hydrogen ions</b> affect pH; <b>iron ions</b> are a component of haemoglobin; <b>sodium ions</b> are used in the co-transport of glucose and amino acids; <b>phosphate ions</b> are components of DNA and ATP.",
+      "Water is a <b>habitat</b> as well as a solvent, transport medium and coolant; its properties support prokaryotic and eukaryotic organisms.",
+      "OCR names these ions: calcium Ca²⁺, sodium Na⁺, potassium K⁺, hydrogen H⁺, ammonium NH₄⁺, nitrate NO₃⁻, hydrogencarbonate HCO₃⁻, chloride Cl⁻, phosphate PO₄³⁻ and hydroxide OH⁻.",
+      "Examples of ion roles: calcium ions are needed for neurotransmitter release at synapses; potassium ions help establish membrane potentials; nitrate ions supply nitrogen for plant amino acid synthesis; hydrogencarbonate ions transport carbon dioxide in the blood; chloride ions act as a cofactor for amylase.",
+      "Water molecules are <b>polar</b>: the oxygen has a partial negative charge and the hydrogens have partial positive charges. A hydrogen bond can form between a partially positive hydrogen on one water molecule and the partially negative oxygen of another.",
+      "Aquatic organisms, such as cyanobacteria and fish, live in water; its high heat capacity helps buffer changes in the temperature of their habitat.",
+      "<b>Ammonium ions</b> can provide nitrogen for amino-acid synthesis in plants. <b>Hydroxide ions</b> react with hydrogen ions and contribute to the acid–base balance of solutions.",
+      "Ice is less dense than liquid water, so it floats. A layer of ice on a lake can insulate the liquid water beneath, helping aquatic organisms survive cold conditions."
+    ],
+    "gate": "Water’s properties and inorganic ions recur throughout OCR Biology A, including transport, gas exchange and absorption.",
+    "st": 1,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "Which of these makes up most of the mass of a typical living cell?",
+      "opts": [
+        "Water",
+        "Protein",
+        "DNA",
+        "Fat"
+      ],
+      "a": 0,
+      "why": "Most of a typical cell is water, which is why its properties matter in biology.",
+      "fb": [
+        null,
+        "Proteins perform many functions but make up less of a typical cell’s mass.",
+        "DNA carries genetic information and makes up a small part of a typical cell’s mass.",
+        "Lipids are cell components but usually make up less of a cell’s mass."
+      ]
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each property of water to why it is important.",
+      "pairs": [
+        [
+          "Relatively high heat capacity",
+          "Buffers changes in temperature"
+        ],
+        [
+          "Large latent heat of vaporisation",
+          "Cooling effect with little loss of water"
+        ],
+        [
+          "Strong cohesion",
+          "Supports columns of water in xylem"
+        ],
+        [
+          "Important solvent",
+          "Metabolic reactions occur in solution"
+        ]
+      ],
+      "why": "Water can buffer temperature changes, cool through evaporation, form cohesive columns and act as a solvent."
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each inorganic ion to its role.",
+      "pairs": [
+        [
+          "Hydrogen ions (H^+)",
+          "Determine pH"
+        ],
+        [
+          "Iron ions (Fe^2+)",
+          "Component of haemoglobin"
+        ],
+        [
+          "Sodium ions (Na^+)",
+          "Co-transport of glucose and amino acids"
+        ],
+        [
+          "Phosphate ions",
+          "Component of DNA and ATP"
+        ]
+      ],
+      "why": "Hydrogen ions affect pH, iron is part of haemoglobin, sodium ions are used in co-transport and phosphate is part of DNA and ATP."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Why does sweating cool the body with little loss of water?",
+      "opts": [
+        "Water has a high latent heat of vaporisation",
+        "Water has a low heat capacity, so it heats up quickly",
+        "Water molecules repel each other, so they leave the skin easily and carry away heat",
+        "Sweat contains ions that absorb heat"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Water has a relatively high heat capacity.",
+        "Water molecules attract each other by hydrogen bonds.",
+        "The cooling comes from evaporation of water."
+      ],
+      "why": "A lot of energy is needed to evaporate water, so the evaporation of a small volume gives a large cooling effect."
+    },
+    {
+      "t": "mcq",
+      "alt": "a1-water-b1",
+      "tier": "F",
+      "q": "Why do water molecules show strong cohesion?",
+      "opts": [
+        "Hydrogen bonds form between polar water molecules",
+        "Covalent bonds form between neighbouring water molecules",
+        "Ionic bonds form between water molecules",
+        "Water molecules have no charge, so they attract each other"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Covalent bonds are inside each molecule, not between molecules.",
+        "Water is not ionic.",
+        "Water molecules are polar: slightly negative O, slightly positive H."
+      ],
+      "why": "Hydrogen bonds between water molecules give cohesion, surface tension and a high heat capacity."
+    },
+    {
+      "t": "pick",
+      "tier": "F",
+      "q": "Read the text about water.",
+      "text": "Water is a metabolite in condensation and hydrolysis reactions. It is also an important solvent in which metabolic reactions occur. Hydrogen bonds between water molecules give strong cohesion, which supports columns of water in plants and produces surface tension.",
+      "asks": [
+        [
+          "Tap the word for a substance that takes part in metabolic reactions.",
+          "metabolite"
+        ],
+        [
+          "Tap the word for a liquid that other substances dissolve in.",
+          "solvent"
+        ],
+        [
+          "Tap the word for water molecules sticking to each other.",
+          "cohesion"
+        ]
+      ],
+      "why": "A metabolite takes part in a metabolic reaction; a solvent dissolves substances; cohesion is attraction between water molecules."
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about water and ions.",
+      "text": "Water has a relatively high {heat} capacity, so it buffers changes in temperature. {Cohesion} between water molecules produces surface tension. Iron ions are a component of {haemoglobin}. {Phosphate} ions are components of DNA and ATP.",
+      "extra": [
+        "chlorophyll",
+        "Sodium"
+      ],
+      "why": "Water’s heat capacity helps buffer temperature changes; cohesion produces surface tension. Iron is part of haemoglobin, and phosphate is part of DNA and ATP."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Two students explain how a property of water helps organisms living in a pond. Which answer is more accurate?",
+      "cards": [
+        "Water has a relatively high heat capacity, so a lot of energy is needed to change its temperature. This helps buffer changes in the pond temperature.",
+        "Water has a high latent heat of vaporisation, so a lot of energy is needed to change it into a gas. This means the pond does not freeze in winter."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "setOk": true,
+      "fixed": true,
+      "a": 0,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "B links the wrong property to not freezing",
+        "B does not name a property of water",
+        "A mentions energy, and energy is always sufficient by itself",
+        "B is longer, so it has more points"
+      ],
+      "a2": 0,
+      "why": "Latent heat of vaporisation is about evaporation (for example, cooling by sweating). A high heat capacity helps buffer changes in the pond temperature.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "How does sodium help glucose enter intestinal cells by co-transport?",
+      "opts": [
+        "The sodium gradient drives glucose uptake",
+        "Sodium ions hydrolyse disaccharides into glucose",
+        "Sodium ions form part of the glucose molecule",
+        "Sodium ions lower the pH so that glucose dissolves"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Hydrolysis is done by enzymes such as maltase.",
+        "Glucose contains only C, H and O.",
+        "Hydrogen ions, not sodium ions, determine pH."
+      ],
+      "why": "Sodium ions move with glucose through a co-transporter. The sodium gradient is maintained by an ATP-driven pump."
+    },
+    {
+      "t": "short",
+      "tier": "F",
+      "q": "Explain how the properties of water make it important for living organisms.",
+      "marks": [
+        "It is a metabolite in condensation and hydrolysis reactions",
+        "It is a solvent, so metabolic reactions can occur in solution",
+        "High heat capacity buffers changes in temperature",
+        "Large latent heat of vaporisation gives cooling with little loss of water",
+        "Cohesion supports columns of water in plants and produces surface tension"
+      ]
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about water. Tap the word that is wrong.",
+      "text": "Sweating cools the body effectively because water has a low latent heat of vaporisation.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "low"
+        ]
+      ],
+      "why": "Water has a large latent heat of vaporisation, so evaporating a small volume of sweat removes a lot of heat."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Iron ions are a component of haemoglobin. Why might a diet that is low in iron make a person feel tired?",
+      "opts": [
+        "Less haemoglobin, so less oxygen is carried for aerobic respiration",
+        "Less ATP is made, because iron ions are a component of ATP",
+        "Less water is absorbed, because iron ions control osmosis in the gut",
+        "Less glucose is absorbed, because iron ions are used in co-transport"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Phosphate ions, not iron ions, are a component of ATP.",
+        "This question concerns iron’s role in haemoglobin. Osmotic water movement depends on water potential.",
+        "Sodium ions are used in the co-transport of glucose."
+      ],
+      "why": "A low iron intake can reduce haemoglobin production and oxygen transport, limiting aerobic respiration and ATP supply."
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "alt": "a1-water-b1",
+      "q": "Sort each statement by the property of water that best explains it.",
+      "cats": [
+        "Cohesion",
+        "High specific heat capacity",
+        "Good solvent",
+        "Large latent heat of vaporisation"
+      ],
+      "items": [
+        [
+          "Water is pulled up the xylem as a continuous column",
+          0
+        ],
+        [
+          "A pond changes temperature only slowly",
+          1
+        ],
+        [
+          "Ions and glucose are transported dissolved in blood plasma",
+          2
+        ],
+        [
+          "Sweat evaporating from the skin cools the body",
+          3
+        ],
+        [
+          "Small insects can walk on the surface of a pond",
+          0
+        ],
+        [
+          "Many metabolic reactions take place in the cytoplasm, where substances dissolve",
+          2
+        ]
+      ],
+      "why": "Hydrogen bonds between water molecules give cohesion and surface tension. Water’s high specific heat capacity buffers changes in temperature. Its polarity makes it a good solvent. Its large latent heat of vaporisation means evaporation has a cooling effect."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which formula represents an ammonium ion?",
+      "opts": [
+        "NH₄⁺",
+        "NO₃⁻",
+        "OH⁻",
+        "HCO₃⁻"
+      ],
+      "a": 0,
+      "why": "NH₄⁺ is ammonium. NO₃⁻ is nitrate, OH⁻ is hydroxide and HCO₃⁻ is hydrogencarbonate.",
+      "hint": "Ammonium contains nitrogen and four hydrogen atoms and has a positive charge."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which pair gives the symbols for sodium ions and phosphate ions, in that order?",
+      "opts": [
+        "Na⁺ and PO₄³⁻",
+        "K⁺ and PO₄³⁻",
+        "Na⁺ and NO₃⁻",
+        "Ca²⁺ and HCO₃⁻"
+      ],
+      "a": 0,
+      "why": "Sodium ions are Na⁺ and phosphate ions are PO₄³⁻.",
+      "hintPrompt": "Check the element or group of atoms and the charge on the ion."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which symbol represents nitrate?",
+      "opts": [
+        "NO₃⁻",
+        "NH₄⁺",
+        "HCO₃⁻",
+        "PO₄³⁻"
+      ],
+      "a": 0,
+      "why": "Nitrate is NO₃⁻; it supplies nitrogen for plant amino acid synthesis.",
+      "hintPrompt": "Check the element or group of atoms and the charge on the ion."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which symbol represents hydrogencarbonate?",
+      "opts": [
+        "HCO₃⁻",
+        "CO₂",
+        "Cl⁻",
+        "OH⁻"
+      ],
+      "a": 0,
+      "why": "Hydrogencarbonate is HCO₃⁻ and helps transport carbon dioxide in the blood.",
+      "hintPrompt": "Check the element or group of atoms and the charge on the ion."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which symbol represents calcium ions?",
+      "opts": [
+        "Ca²⁺",
+        "K⁺",
+        "Na⁺",
+        "H⁺"
+      ],
+      "a": 0,
+      "why": "Calcium ions are Ca²⁺.",
+      "hintPrompt": "Check the element or group of atoms and the charge on the ion."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which pair gives the symbols for potassium ions and chloride ions, in that order?",
+      "opts": [
+        "K⁺ and Cl⁻",
+        "Ca²⁺ and Cl⁻",
+        "K⁺ and OH⁻",
+        "Na⁺ and PO₄³⁻"
+      ],
+      "a": 0,
+      "why": "Potassium is K⁺ and chloride is Cl⁻.",
+      "hintPrompt": "Check the element or group of atoms and the charge on the ion."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which pair gives the symbols for hydrogen ions and hydroxide ions, in that order?",
+      "opts": [
+        "H⁺ and OH⁻",
+        "H⁺ and HCO₃⁻",
+        "Na⁺ and OH⁻",
+        "NH₄⁺ and PO₄³⁻"
+      ],
+      "a": 0,
+      "why": "Hydrogen ions are H⁺ and hydroxide ions are OH⁻.",
+      "hintPrompt": "Check the element or group of atoms and the charge on the ion."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Where can a hydrogen bond form between two water molecules?",
+      "opts": [
+        "Between a partially positive hydrogen of one and a partially negative oxygen of another",
+        "Between two partially positive hydrogens",
+        "Between two partially negative oxygens",
+        "Between carbon atoms on the two molecules"
+      ],
+      "a": 0,
+      "why": "The partially positive hydrogen of one water molecule is attracted to the partially negative oxygen of another.",
+      "hintPrompt": "Link the polarity and properties of water to its role."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "How can water help buffer temperature changes in an aquatic habitat?",
+      "opts": [
+        "It has a high specific heat capacity",
+        "It has no polar bonds",
+        "It cannot absorb energy",
+        "It always stays at 0 °C"
+      ],
+      "a": 0,
+      "why": "Water has a high specific heat capacity, so a relatively large energy transfer is needed for a given temperature change.",
+      "hintPrompt": "Link the polarity and properties of water to its role."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which organisms can use water as a solvent in their cells?",
+      "opts": [
+        "Both prokaryotes and eukaryotes",
+        "Only prokaryotes",
+        "Only eukaryotes",
+        "Neither prokaryotes nor eukaryotes"
+      ],
+      "a": 0,
+      "why": "Water acts as a solvent in both prokaryotic and eukaryotic cells.",
+      "hintPrompt": "Link the polarity and properties of water to its role."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which is a biological use of ammonium ions?",
+      "opts": [
+        "They can supply nitrogen for amino-acid synthesis in plants",
+        "They form the phospholipid bilayer on their own",
+        "They are the oxygen-binding group in haemoglobin",
+        "They directly replace DNA in chromosomes"
+      ],
+      "a": 0,
+      "why": "Plants can use ammonium ions as a nitrogen source for amino-acid synthesis.",
+      "hintPrompt": "Which element does ammonium contain that is needed to make amino acids?"
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "How can floating ice help organisms in a lake during cold weather?",
+      "opts": [
+        "It forms a layer that can insulate liquid water beneath",
+        "It makes ice denser than the water beneath",
+        "It stops all movement of water molecules",
+        "It supplies oxygen by releasing it from water molecules"
+      ],
+      "a": 0,
+      "why": "Ice is less dense than liquid water and floats. The ice layer can reduce heat loss from the water beneath, helping it remain liquid.",
+      "hintPrompt": "Think about the position of ice and its effect on heat transfer."
+    }
+  ],
+  "photos": {},
+  "questionEvidence": [
+    {
+      "position": 1,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 2,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained. OCR H420/01 June 2022 Q17 credits cohesion, a polar solvent and water as a reaction medium."
+    },
+    {
+      "position": 3,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 4,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Copied from the complete AQA lesson Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 5,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Copied from the complete AQA lesson Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained. OCR H420/01 June 2022 Q17 credits hydrogen bonds, cohesion and surface tension. OCR H420/02 June 2025 Q1–2 examiner report identifies water hydrogen bonding and confusion between cohesion and adhesion."
+    },
+    {
+      "position": 6,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained. OCR H420/02 June 2025 Q1–2 examiner report identifies water hydrogen bonding and confusion between cohesion and adhesion."
+    },
+    {
+      "position": 7,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Adapted the copied AQA feedback for OCR H420 v4.1 2.1.2(a,p), avoiding a claim that the AQA ion list is OCR’s complete named list. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 8,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Copied from the complete AQA lesson Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 9,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Copied from the complete AQA lesson Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 10,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Copied from the complete AQA lesson Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained. OCR H420/01 June 2022 Q17 credits cohesion, a polar solvent and water as a reaction medium."
+    },
+    {
+      "position": 11,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Copied from the complete AQA lesson Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 12,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(a,p) and 3.1.2: narrowed the copied osmotic feedback; full lesson review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 13,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(a): qualified the copied cytoplasm example because not every metabolic reaction occurs in solution in the cytoplasm. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained. OCR H420/01 June 2022 Q17 credits cohesion, surface tension, transport of dissolved substances and a reaction medium. OCR H420/02 June 2025 Q1–2 examiner report identifies water hydrogen bonding and confusion between cohesion and adhesion."
+    },
+    {
+      "position": 14,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Original OCR ion-symbol practice; H420 v4.1 2.1.2(p). Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 15,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 16,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 17,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 18,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 19,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 20,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(p); individual scientific and wording review remains open. Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 21,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(a). Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained. OCR H420/01 June 2022 Q17 credits partial charges and hydrogen bonding between water molecules. OCR H420/02 June 2025 Q1–2 examiner report identifies water hydrogen bonding and confusion between cohesion and adhesion."
+    },
+    {
+      "position": 22,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(a). Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 23,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.2(a). Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained. OCR H420/01 June 2022 Q17 includes the cytosol of prokaryotic and eukaryotic cells as a water context."
+    },
+    {
+      "position": 24,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Original OCR-specific practice; OCR H420 v4.1 2.1.2(p). Initial question-and-answer check against OCR H420 v4.1 2.1.2(a,p); the AQA source is retained."
+    },
+    {
+      "position": 25,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Original example for OCR Biology A H420 specification v4.1 2.1.2(a), water properties and aquatic habitats; background: OpenStax Biology 2e, 2.2 Water. OCR H420/01 June 2022 Q17 credits ice being less dense and insulating the water below."
+    }
+  ]
+}
