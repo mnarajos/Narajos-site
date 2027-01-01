@@ -2232,20 +2232,22 @@
     {
       "course": "f170",
       "id": "1.1.1-02",
-      "q": "Why do mature human erythrocytes lack a nucleus?",
-      "a": "It leaves more internal space for haemoglobin",
-      "entry": "SCI-0758",
-      "definition": "The most common cell found in blood, which uses haemoglobin to transport oxygen around the body.",
-      "result": "agrees"
+      "q": "Mature human red blood cells have no nucleus. This leaves more space for which protein?",
+      "a": "Haemoglobin",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.1.1-03",
-      "q": "Where do adult blood-forming stem cells occur?",
+      "q": "Which soft tissue inside some bones contains adult blood-forming stem cells?",
       "a": "Bone marrow",
-      "entry": "SCI-0869",
-      "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
-      "result": "agrees"
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -2261,56 +2263,42 @@
     {
       "course": "f170",
       "id": "1.1.1-05",
-      "q": "What two abilities distinguish a stem cell from most fully specialised cells?",
-      "a": "It can self-renew and give rise to specialised cells through differentiation.",
-      "entry": "SCI-0869",
-      "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
-      "result": "agrees"
+      "q": "A stem cell can form specialised cells. What word describes its ability to make more stem cells?",
+      "a": "Self-renewal",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.1.1-06",
-      "q": "After skin damage, local signals activate quiescent stem cells. How can their descendants support repair and maintain the stem-cell supply?",
-      "a": "Some descendants differentiate to replace skin cells; others remain stem cells through self-renewal.",
-      "entry": "SCI-0869",
-      "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
-      "result": "agrees"
+      "q": "After skin damage, stem cells that have been inactive are switched on. What word describes a stem cell in this inactive state?",
+      "a": "Quiescent",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.1.1-07",
-      "q": "How does the potential of an embryonic stem cell compare with a blood-forming adult stem cell?",
-      "a": "An embryonic stem cell is pluripotent and can form many body cell types; a blood-forming adult stem cell normally produces a more restricted range of blood cells.",
-      "entry": "SCI-0869",
-      "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
-      "result": "agrees"
+      "q": "What word describes an embryonic stem cell that can form many types of body cell?",
+      "a": "Pluripotent",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.1.1-08",
-      "q": "How can a laboratory increase a population of pluripotent stem cells before producing a specialised cell type?",
-      "a": "Maintain and multiply the cells in conditions that keep them undifferentiated, then change the conditions to induce differentiation.",
-      "entry": "SCI-0869",
-      "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
-      "result": "agrees"
-    },
-    {
-      "course": "f170",
-      "id": "1.1.1-09",
-      "q": "A stem cell has remained quiescent for years. What can local signals change when replacement cells are needed?",
-      "a": "They can activate the stem cell to divide, giving rise to cells that self-renew or differentiate.",
-      "entry": "SCI-0869",
-      "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
-      "result": "agrees"
-    },
-    {
-      "course": "f170",
-      "id": "1.1.1-10",
-      "q": "Name two adult tissues containing stem cells and identify a cell type each can replace.",
-      "a": "For example, bone marrow stem cells replace blood cells, and intestinal stem cells replace cells of the intestinal lining.",
-      "entry": "SCI-0869",
-      "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
-      "result": "agrees"
+      "q": "Stem cells have been multiplied in culture. What is the name of the process that then turns them into a specialised cell type?",
+      "a": "Differentiation",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -2361,30 +2349,32 @@
     {
       "course": "f170",
       "id": "1.1.2-06",
-      "q": "How do the objective lens and eyepiece each contribute to a microscope image?",
-      "a": "The objective forms an enlarged image of the specimen; the eyepiece magnifies that image further.",
-      "entry": "SCI-0546",
-      "definition": "An instrument that makes small objects appear larger so their details can be seen.",
-      "result": "agrees"
+      "q": "In a light microscope, which lens magnifies the image made by the objective lens?",
+      "a": "Eyepiece lens",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.1.2-07",
-      "q": "A specimen is nearly sharp after selecting a higher-power objective. Which focus control is suitable, and why?",
-      "a": "Fine focus: it makes small adjustments to sharpen the image without a large movement towards the slide.",
+      "q": "A specimen is nearly in focus under a high-power objective. Which focus control should be used?",
+      "a": "Fine focus",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "An instrument-control choice and justification, not a standalone named term answer."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.1.2-08",
-      "q": "Why begin with a low-power objective when searching for cells on a slide?",
-      "a": "It usually gives a wider field of view, making the cells easier to locate and centre.",
-      "entry": "SCI-0546",
-      "definition": "An instrument that makes small objects appear larger so their details can be seen.",
-      "result": "agrees"
+      "q": "A low-power objective makes cells easier to find. What name is given to the circular area you can see?",
+      "a": "Field of view",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -2442,51 +2432,52 @@
     {
       "course": "f170",
       "id": "1.1.3-05",
-      "q": "A cell makes new membranes and exports enzymes. How do smooth and rough ER contribute differently?",
-      "a": "Smooth ER makes lipids for membranes. Ribosomes on rough ER make proteins such as enzymes for secretion.",
+      "q": "Which organelle makes lipids for new membranes?",
+      "a": "Smooth endoplasmic reticulum",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Compares two organelle functions rather than asking for a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.1.3-06",
-      "q": "How do folds of the mitochondrial inner membrane support ATP production?",
-      "a": "Cristae provide a large surface area for aerobic ATP production.",
+      "q": "What are the folds of the mitochondrial inner membrane called?",
+      "a": "Cristae",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains how cristae support ATP production rather than asking for their name."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.1.3-07",
-      "q": "How can a change in nuclear gene expression affect mitochondria?",
-      "a": "Many mitochondrial proteins are encoded by nuclear genes, made on cytoplasmic ribosomes and imported into mitochondria.",
-      "entry": "SCI-0388",
-      "definition": "A section of DNA that codes for a functional product, such as a protein or RNA.",
-      "result": "agrees"
+      "q": "Many mitochondrial proteins are coded for in the nucleus. On which structures in the cytoplasm are they made?",
+      "a": "Ribosomes",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.1.3-08",
-      "q": "How do Golgi apparatus and lysosomes work together in intracellular digestion?",
-      "a": "The Golgi sorts hydrolytic enzymes for delivery to lysosomes, where they break down material.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Explains cooperation between Golgi and lysosomes, not a term answer."
+      "q": "Which organelle contains hydrolytic enzymes that break down material inside a cell?",
+      "a": "Lysosome",
+      "entry": "SCI-1334",
+      "definition": "A membrane-enclosed structure containing enzymes that break down substances inside a cell.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the term this reworded card asks for."
     },
     {
       "course": "f170",
       "id": "1.1.3-09",
-      "q": "A cell exports a protein. Vesicle transport needs ATP. If ATP supply falls, what could happen to secretion, even if the protein is still made?",
-      "a": "Vesicle transport may slow, so less protein reaches the cell surface for release.",
+      "q": "A cell exports a protein. What name is given to the small membrane sacs that carry it to the cell surface?",
+      "a": "Vesicles",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Predicts an effect of low ATP on secretion rather than naming a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -2502,7 +2493,7 @@
     {
       "course": "f170",
       "id": "1.1.4-02",
-      "q": "Passive transport down a gradient through membrane proteins",
+      "q": "What is passive transport down a concentration gradient through membrane proteins called?",
       "a": "Facilitated diffusion",
       "entry": "SCI-0992",
       "definition": "Net movement of a substance down its concentration gradient through a membrane protein.",
@@ -2575,61 +2566,62 @@
     {
       "course": "f170",
       "id": "1.1.5-05",
-      "q": "Which DNA bases pair with each other?",
-      "a": "Adenine pairs with thymine; cytosine pairs with guanine.",
+      "q": "In DNA, which base pairs with adenine?",
+      "a": "Thymine",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Lists complementary DNA base pairs rather than naming one term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.1.5-06",
-      "q": "What three components make up a DNA nucleotide?",
-      "a": "A deoxyribose sugar, a phosphate group and a base.",
+      "q": "Name the sugar in a DNA nucleotide.",
+      "a": "Deoxyribose",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Lists the three components of a nucleotide, not a single term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.1.5-07",
-      "q": "Why does the order of bases on one DNA strand determine the bases opposite it?",
-      "a": "Each base has a complementary partner: A pairs with T and C pairs with G.",
+      "q": "A pairs with T, and C pairs with G. What name is given to this rule of base pairing?",
+      "a": "Complementary base pairing",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains complementary base pairing, rather than asking for a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.1.5-08",
-      "q": "How does complementary base pairing help genetic information pass to new cells?",
-      "a": "Each original strand acts as a template for a new complementary strand, helping copy the DNA before cell division.",
+      "q": "When DNA is copied, each original strand acts as what for the new strand?",
+      "a": "Template",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains the role of base pairing in DNA copying rather than naming a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.1.5-09",
-      "q": "Distinguish a gene from a genome.",
-      "a": "A gene is a DNA sequence with information for a functional product; a genome is the complete set of an organism's DNA.",
-      "entry": "SCI-0388",
-      "definition": "A section of DNA that codes for a functional product, such as a protein or RNA.",
-      "result": "agrees"
+      "q": "What is the name for the complete set of an organism's DNA?",
+      "a": "Genome",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.1.5-10",
-      "q": "Give one benefit of the Human Genome Project for research or healthcare.",
-      "a": "Its reference sequence helps researchers investigate genes associated with conditions, which can support the development of tests or treatments.",
+      "q": "Which international project produced a reference sequence of human DNA?",
+      "a": "Human Genome Project",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Gives a potential benefit of genome research, not a standalone term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -2682,7 +2674,7 @@
     {
       "course": "f170",
       "id": "1.2.2-01",
-      "q": "Thin epithelial tissue suitable for rapid diffusion",
+      "q": "Which epithelium is a thin layer of flat cells, suited to rapid diffusion?",
       "a": "Squamous epithelium",
       "entry": "SCI-0854",
       "definition": "A thin layer of flattened cells that forms a surface suited to rapid exchange.",
@@ -2733,42 +2725,32 @@
     {
       "course": "f170",
       "id": "1.2.2-06",
-      "q": "Where is the basement membrane in relation to an epithelium and its underlying connective tissue?",
-      "a": "Between the basal surface of the epithelium and the connective tissue",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Gives the location of the basement membrane rather than naming it."
-    },
-    {
-      "course": "f170",
-      "id": "1.2.2-07",
-      "q": "An epithelial sheet detaches unusually easily from the tissue beneath it. Its cells can still divide. Explain why cell division alone may not restore a stable lining.",
-      "a": "Replacement cells also need support and attachment. A damaged basement membrane or impaired attachment could prevent a stable sheet, so the support or attachment may also need to be restored.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Explains why epithelial repair can require attachment and support, not a term."
+      "q": "Which tissue lies beneath the basement membrane of an epithelium?",
+      "a": "Connective tissue",
+      "entry": "SCI-0199",
+      "definition": "Tissue that supports, binds or separates structures, often with material between its cells.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the term this reworded card asks for."
     },
     {
       "course": "f170",
       "id": "1.2.2-08",
-      "q": "Name one site where simple cuboidal epithelial cells contribute to absorption or secretion.",
-      "a": "Kidney tubules, such as the proximal tubule",
+      "q": "Name one part of the body where simple cuboidal epithelium absorbs or secretes substances.",
+      "a": "Kidney tubules",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Gives an example location for epithelium rather than asking for a key term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.2.2-09",
-      "q": "Describe the arrangement and shape of cells in simple cuboidal epithelium as seen in a section.",
-      "a": "One layer of cells that are roughly as tall as they are wide",
+      "q": "Which tissue is a single layer of cells that are about as tall as they are wide?",
+      "a": "Simple cuboidal epithelium",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Describes epithelial cell shape and arrangement rather than naming the tissue."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -2784,7 +2766,7 @@
     {
       "course": "f170",
       "id": "1.2.3-02",
-      "q": "Term for maintaining cells or tissues outside the body under laboratory conditions",
+      "q": "Which Latin term describes cells maintained outside the body in laboratory conditions?",
       "a": "In vitro",
       "entry": "SCI-1486",
       "definition": "Work carried out outside a living body, under controlled laboratory conditions.",
@@ -2795,119 +2777,92 @@
     {
       "course": "f170",
       "id": "1.2.3-03",
-      "q": "Major limitation of an organoid compared with a whole organ",
-      "a": "It lacks some whole-organ interactions",
+      "q": "An organoid is a small model grown from cells. It lacks some of the interactions found in what?",
+      "a": "Whole organ",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "States a limitation of an organoid rather than naming a concept."
+      "reason": "Recall of one course term in a reworded card."
     },
     {
       "course": "f170",
       "id": "1.2.3-04",
-      "q": "A benefit of human tissue cultures for drug research",
-      "a": "They provide human-relevant test material",
+      "q": "Using human tissue cultures in drug research can reduce the use of what?",
+      "a": "Animals",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "States a benefit of human tissue cultures rather than naming a concept."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.2.3-05",
-      "q": "How can a primary human cell culture be started from a tissue sample?",
-      "a": "Place small tissue pieces or cells separated from the sample in a suitable vessel with nutrient medium.",
+      "q": "A culture is started with cells taken directly from a tissue sample. What type of culture is this?",
+      "a": "Primary cell culture",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Describes a procedure for starting a culture, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.2.3-06",
-      "q": "Why is culture medium replaced when maintaining suitable cells in vitro?",
-      "a": "Fresh medium replenishes nutrients and helps remove accumulated waste products.",
+      "q": "What is the liquid that supplies nutrients to cells in culture called?",
+      "a": "Culture medium",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains why culture medium is replaced rather than asking for a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.2.3-07",
-      "q": "Why is aseptic handling important when maintaining a human tissue culture?",
-      "a": "It reduces contamination by unwanted microorganisms that could damage the culture or affect results.",
-      "entry": "SCI-0065",
-      "definition": "Methods used to prevent unwanted microorganisms contaminating materials or samples.",
-      "result": "agrees"
+      "q": "If unwanted microorganisms get into a tissue culture, what word describes the culture?",
+      "a": "Contaminated",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.2.3-08",
-      "q": "Name two environmental conditions that must be suitable for a human cell culture.",
-      "a": "Temperature and pH",
+      "q": "Besides temperature, which measure of acidity must be suitable for a human cell culture?",
+      "a": "pH",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Lists two culture conditions rather than asking for a single term."
-    },
-    {
-      "course": "f170",
-      "id": "1.2.3-09",
-      "q": "How can a stem-cell culture supply specialised human cells for research?",
-      "a": "Stem cells can multiply and be encouraged to differentiate into specialised cell types.",
-      "entry": "SCI-0869",
-      "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
-      "result": "agrees"
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.2.3-10",
-      "q": "Besides being three-dimensional, what feature helps distinguish an organoid from an arbitrary clump of cells?",
-      "a": "Its cells organise themselves into structures that reproduce selected features of a tissue or organ.",
+      "q": "Cells in an organoid arrange themselves into structures. What is this ability called?",
+      "a": "Self-organisation",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Describes an organoid feature rather than asking for its name."
-    },
-    {
-      "course": "f170",
-      "id": "1.2.3-11",
-      "q": "Give one possible advantage of a human cell culture over an animal model, and one limitation when predicting patient outcomes.",
-      "a": "Human cells can provide relevant evidence about human-cell responses and may reduce animal use; a culture omits some whole-body interactions.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Compares a culture's advantage and limitation, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.2.3-12",
-      "q": "Why might cells that can multiply in culture be moved to a fresh vessel?",
-      "a": "To provide more space and suitable fresh medium for continued growth.",
+      "q": "Cells are moved to a fresh vessel so that they have space to keep growing. What is this called?",
+      "a": "Subculturing",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains why cultured cells are transferred, not a term answer."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "1.2.3-13",
-      "q": "Name two research uses of stem-cell cultures or their specialised descendants.",
-      "a": "Study cell development, model disease mechanisms or test cellular responses to candidate substances: any two.",
-      "entry": "SCI-0869",
-      "definition": "An undifferentiated cell that can divide and develop into specialised cell types.",
-      "result": "agrees"
-    },
-    {
-      "course": "f170",
-      "id": "1.2.3-14",
-      "q": "A treated cell culture grows more slowly than an untreated culture. The treated culture was also kept at a different temperature. Explain why the result does not establish that the treatment caused the difference, and suggest an improvement.",
-      "a": "Temperature could also affect growth, so it is an alternative explanation. Keep temperature and other relevant conditions the same and vary the treatment.",
+      "q": "Stem cell cultures can be used to test the effects of possible new what on human cells?",
+      "a": "Medicines",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains a confounding variable and improvement in a culture experiment."
+      "reason": "Recall of one course term in a reworded card."
     },
     {
       "course": "f170",
@@ -2934,7 +2889,7 @@
     {
       "course": "f170",
       "id": "2.1.1-03",
-      "q": "Profession that investigates the functions of body systems",
+      "q": "Which professional investigates how the systems of the body function?",
       "a": "Physiologist",
       "entry": "SCI-1489",
       "definition": "A professional who investigates the functions of body systems.",
@@ -2945,61 +2900,32 @@
     {
       "course": "f170",
       "id": "2.1.1-04",
-      "q": "Why repeat a physiological measurement under standard conditions?",
-      "a": "To improve comparability",
+      "q": "Measurements are taken under standard conditions so that repeat results can be fairly what?",
+      "a": "Compared",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Gives the purpose of standardising measurements, not a term."
-    },
-    {
-      "course": "f170",
-      "id": "2.1.1-05",
-      "q": "Give one measurement a physiologist could make for a health or care team and explain how it could be used.",
-      "a": "They could measure lung function or record the heart's electrical activity, then share the result to support assessment or monitor change.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Gives an example measurement and how it supports care, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "2.1.1-06",
-      "q": "How could an exercise physiologist contribute to a general wellbeing clinic?",
-      "a": "They could assess a person's fitness or response to activity and use this, with the person's circumstances, to help plan suitable physical activity.",
+      "q": "Which professional assesses a person's response to activity to help plan suitable exercise?",
+      "a": "Exercise physiologist",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains a physiologist's possible contribution to a clinic rather than naming a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "2.1.1-07",
-      "q": "How might a sports physiologist use measurements to support training?",
-      "a": "They could compare an athlete's response to a standard activity over time and discuss training adjustments with the athlete and coach.",
+      "q": "Which professional compares an athlete's response to a standard activity over time to guide training?",
+      "a": "Sports physiologist",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains how physiological measurements can support training, not a term."
-    },
-    {
-      "course": "f170",
-      "id": "2.1.1-08",
-      "q": "A wellbeing clinic and a sports team both measure heart rate during activity. Suggest a different purpose for each.",
-      "a": "The clinic could use it to help plan suitable activity for wellbeing; the sports team could use it to review training or performance.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Compares uses of heart-rate measurements in two settings, not a term."
-    },
-    {
-      "course": "f170",
-      "id": "2.1.1-09",
-      "q": "A person's lung-function results fall over several visits. What could a physiologist contribute, and why do the results alone not establish the cause?",
-      "a": "The physiologist could compare and share the results with the care team to support monitoring. Different causes may affect lung function, so further information is needed to identify why it fell.",
-      "entry": "SCI-0560",
-      "definition": "Repeatedly measuring health information to assess change or response to treatment.",
-      "result": "agrees"
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -3037,7 +2963,7 @@
     {
       "course": "f170",
       "id": "2.1.2-04",
-      "q": "Organ with both endocrine and exocrine functions",
+      "q": "Which organ releases insulin into the blood and digestive enzymes into a duct?",
       "a": "Pancreas",
       "entry": "SCI-1492",
       "definition": "An organ that releases digestive enzymes and hormones, including insulin.",
@@ -3059,22 +2985,22 @@
     {
       "course": "f170",
       "id": "2.1.2-06",
-      "q": "What does the AV node do before the signal reaches the ventricles?",
-      "a": "It briefly delays conduction, helping the atria contract before the ventricles.",
+      "q": "Which structure briefly delays the electrical signal before it reaches the ventricles?",
+      "a": "AV node",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains the AV node's timing role rather than asking for its name."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "2.1.2-07",
-      "q": "Name the conducting pathway from the AV node into ventricular muscle.",
-      "a": "Bundle of His, then Purkinje fibres",
+      "q": "Which bundle carries the electrical signal from the AV node down the septum?",
+      "a": "Bundle of His",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Lists a two-part cardiac conduction pathway, not one dictionary answer."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -3090,22 +3016,22 @@
     {
       "course": "f170",
       "id": "2.1.2-09",
-      "q": "Compare sympathetic and parasympathetic effects on heart rate.",
-      "a": "Sympathetic activity tends to increase heart rate; parasympathetic activity tends to decrease it.",
+      "q": "Which branch of the autonomic nervous system tends to slow the heart rate?",
+      "a": "Parasympathetic",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Compares two autonomic effects on heart rate rather than naming a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "2.1.2-10",
-      "q": "The atria receive an electrical signal, but it cannot travel through the bundle of His. Explain how atrial and ventricular activation may differ.",
-      "a": "The atria can still be activated, but their usual signal cannot reach the ventricular fibres through that pathway; normal ventricular timing may be disrupted.",
+      "q": "Which fibres spread the electrical signal through the walls of the ventricles?",
+      "a": "Purkinje fibres",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains a consequence of interrupted cardiac conduction, not a term answer."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -3132,7 +3058,7 @@
     {
       "course": "f170",
       "id": "2.1.3-03",
-      "q": "Scanning method used to assess bone mineral density",
+      "q": "Which X-ray scan measures bone mineral density?",
       "a": "DEXA",
       "entry": "SCI-1495",
       "definition": "Dual-energy X-ray absorptiometry, a scan used to assess bone mineral density.",
@@ -3174,17 +3100,17 @@
     {
       "course": "f170",
       "id": "2.1.4-03",
-      "q": "One major limitation of mechanical organ support",
-      "a": "Risk of infection or thrombosis",
+      "q": "One risk of mechanical organ support is a blood clot forming inside a vessel. What is the medical term for this?",
+      "a": "Thrombosis",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Lists possible mechanical-support risks rather than naming a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "2.1.4-04",
-      "q": "Surgery repairing a native organ rather than replacing it",
+      "q": "What is surgery that repairs a person's own organ, rather than replacing it, called?",
       "a": "Corrective surgery",
       "entry": "SCI-1498",
       "definition": "Surgery repairing a native organ rather than replacing it.",
@@ -3228,7 +3154,7 @@
     {
       "course": "f170",
       "id": "2.2.1-04",
-      "q": "System coordinating movements through muscles and skeleton",
+      "q": "Which single name is given to the organ system made of the muscles and skeleton?",
       "a": "Musculoskeletal system",
       "entry": "SCI-1501",
       "definition": "The body system coordinating movements through muscles and skeleton.",
@@ -3301,7 +3227,7 @@
     {
       "course": "f170",
       "id": "2.2.3-03",
-      "q": "Test measuring maximal forced expiratory airflow",
+      "q": "What is the maximum rate at which a person can force air out of the lungs called?",
       "a": "Peak expiratory flow",
       "entry": "SCI-1506",
       "definition": "A measure of maximal forced expiratory airflow.",
@@ -3332,7 +3258,7 @@
     {
       "course": "f170",
       "id": "3.1.1-02",
-      "q": "Hormone that increases water reabsorption by kidneys",
+      "q": "Which hormone increases water reabsorption by the kidneys?",
       "a": "ADH",
       "entry": "SCI-0023",
       "definition": "A hormone that increases water reabsorption by the kidneys.",
@@ -3396,12 +3322,12 @@
     {
       "course": "f170",
       "id": "3.1.2-04",
-      "q": "Purpose of fasting before an oral glucose tolerance test",
-      "a": "To standardise baseline glucose",
+      "q": "Before an oral glucose tolerance test, what must a person do so that their starting glucose level is a fair baseline?",
+      "a": "Fast",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "States why a glucose tolerance test uses fasting, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -3452,7 +3378,7 @@
     {
       "course": "f170",
       "id": "3.2.2-01",
-      "q": "Brain region important in coordinating movement",
+      "q": "Which region at the back of the brain is important in coordinating movement?",
       "a": "Cerebellum",
       "entry": "SCI-1511",
       "definition": "A part of the brain towards the lower back of the head that coordinates movement and balance.",
@@ -3538,7 +3464,7 @@
     {
       "course": "f170",
       "id": "3.3.2-01",
-      "q": "Pituitary hormone associated with ovulation",
+      "q": "Which pituitary hormone surges to trigger ovulation?",
       "a": "Luteinising hormone",
       "entry": "SCI-1517",
       "definition": "A pituitary hormone that triggers ovulation and supports testosterone production in the testes.",
@@ -3549,7 +3475,7 @@
     {
       "course": "f170",
       "id": "3.3.2-02",
-      "q": "Pituitary hormone supporting ovarian follicle development",
+      "q": "Which pituitary hormone stimulates ovarian follicles to develop?",
       "a": "Follicle-stimulating hormone",
       "entry": "SCI-1518",
       "definition": "A pituitary hormone that supports ovarian follicle development and sperm production.",
@@ -3560,7 +3486,7 @@
     {
       "course": "f170",
       "id": "3.3.2-03",
-      "q": "Hormone important in maintaining the uterine lining during pregnancy",
+      "q": "Which hormone is important for maintaining the uterine lining during pregnancy?",
       "a": "Progesterone",
       "entry": "SCI-0713",
       "definition": "A hormone that helps maintain the uterine lining after ovulation.",
@@ -3604,7 +3530,7 @@
     {
       "course": "f170",
       "id": "3.3.3-03",
-      "q": "Therapy sometimes used to relieve menopausal symptoms",
+      "q": "Which therapy, supplying oestrogen, can relieve menopausal symptoms?",
       "a": "Hormone replacement therapy",
       "entry": "SCI-1522",
       "definition": "Treatment that supplies hormones to relieve symptoms of the menopause.",
@@ -3615,12 +3541,12 @@
     {
       "course": "f170",
       "id": "3.3.3-04",
-      "q": "One factor that increases with maternal age and can affect pregnancy outcomes",
-      "a": "Risk of chromosomal abnormalities",
+      "q": "Down's syndrome becomes more likely with maternal age. Which general type of abnormality is it?",
+      "a": "Chromosomal",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "States a pregnancy risk associated with maternal age, not a named term definition."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -3713,58 +3639,58 @@
     {
       "course": "f170",
       "id": "4.1.2-05",
-      "q": "Give one role of fungal cytoplasm and explain how cell contents help maintain shape.",
-      "a": "Many reactions occur in the cytoplasm. Water in the cell contents exerts pressure against the supporting wall, helping maintain shape.",
+      "q": "What name is given to the pressure of water in a cell pushing against its cell wall?",
+      "a": "Turgor pressure",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains fungal cytoplasm and pressure roles rather than naming a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "4.1.2-06",
-      "q": "Give two functions of the chitin-containing fungal cell wall.",
-      "a": "It helps support the cell's shape and protects it.",
+      "q": "Which structure around a fungal cell contains chitin and gives support and protection?",
+      "a": "Cell wall",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "States two functions of a fungal cell wall rather than naming it."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "4.1.2-07",
-      "q": "What is a fungal septum, and what can pass through its pore?",
-      "a": "It is a cross-wall in a hypha; molecules and ions can pass through an open pore.",
+      "q": "What is the cross-wall in a fungal hypha called?",
+      "a": "Septum",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains a septum and its pore rather than asking for its name."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "4.1.2-08",
-      "q": "How can closing a septal pore help when a hyphal compartment is damaged?",
-      "a": "It can help isolate the damaged compartment from its neighbours.",
+      "q": "What is the opening in a fungal septum, which can close if a compartment is damaged, called?",
+      "a": "Septal pore",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains the effect of closing a fungal pore rather than naming a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "4.1.2-09",
-      "q": "What are two roles of fungal spores?",
-      "a": "Reproduction and dispersal",
+      "q": "Which structures do fungi release to reproduce and spread to new places?",
+      "a": "Spores",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Lists functions of fungal spores rather than naming a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "4.1.2-10",
-      "q": "What term describes obtaining nutrients from non-living organic material?",
-      "a": "Saprotrophic nutrition",
+      "q": "Some fungi feed on dead matter, not on a living host. What word describes them?",
+      "a": "Saprophytic",
       "entry": "SCI-1529",
       "definition": "Obtaining nutrients from non-living organic material.",
       "result": "agrees",
@@ -3774,12 +3700,12 @@
     {
       "course": "f170",
       "id": "4.1.2-11",
-      "q": "How do ectoparasitic and endoparasitic lifestyles differ?",
-      "a": "An ectoparasite lives on the host's outside; an endoparasite lives inside the host.",
+      "q": "What word describes a parasite that lives on the outside of its host?",
+      "a": "Ectoparasite",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Compares two parasitic lifestyles rather than asking for a single term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -3806,12 +3732,12 @@
     {
       "course": "f170",
       "id": "4.1.2-14",
-      "q": "A fungus obtains nutrients from a living foot-skin surface. Another feeds on shed dead skin in the environment. Compare their nutritional relationships.",
-      "a": "The first is an ectoparasite obtaining resources from a living host; the second is a saprotroph using non-living organic material.",
+      "q": "What word describes a parasite that lives inside its host?",
+      "a": "Endoparasite",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Compares the nutrient relationships in two examples, not a term answer."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -3836,12 +3762,12 @@
     {
       "course": "f170",
       "id": "4.1.3-03",
-      "q": "One major limitation of environmental bacterial sampling",
-      "a": "Risk of contamination",
+      "q": "An environmental bacteria sample picks up unwanted microbes from elsewhere. What is this problem called?",
+      "a": "Contamination",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "States a possible sampling limitation rather than a named technical term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -3932,72 +3858,72 @@
     {
       "course": "f170",
       "id": "4.1.5-04",
-      "q": "Why do viruses rely on host cells for reproduction?",
-      "a": "They lack independent protein synthesis machinery",
+      "q": "A virus must get inside what in order to reproduce?",
+      "a": "Host cell",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains viral dependence on a host rather than naming a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "4.1.5-05",
-      "q": "How do the sizes of most viruses compare with bacteria?",
-      "a": "Most viruses are smaller than bacteria, although the size ranges can overlap.",
+      "q": "Compared with bacteria, how would you describe the size of most viruses?",
+      "a": "Smaller",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Compares bacterial and viral sizes rather than naming a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "4.1.5-06",
-      "q": "How can glycoprotein spikes help some viruses infect a host cell?",
-      "a": "They can bind suitable molecules on the host-cell surface, helping the virus attach.",
+      "q": "Which structures on the outside of some viruses bind to molecules on a host cell?",
+      "a": "Glycoprotein spikes",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains the attachment role of viral spikes rather than naming a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "4.1.5-07",
-      "q": "In a tailed bacteriophage, how do tail structures help infection?",
-      "a": "They can attach to a suitable bacterial cell and help deliver the viral genome into it.",
+      "q": "Which part of a bacteriophage can attach to a bacterium and help deliver viral DNA into it?",
+      "a": "Tail",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains a bacteriophage tail's role rather than naming a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "4.1.5-08",
-      "q": "Why can viral genetic information not by itself make capsid protein in an empty test tube?",
-      "a": "Making protein also needs suitable protein-synthesis machinery, including ribosomes and materials.",
+      "q": "Viruses use the host cell's ribosomes to make what?",
+      "a": "Proteins",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains why genetic material alone cannot synthesise protein, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "4.1.5-09",
-      "q": "A virus and a bacterium are drawn the same width, but at different scales. What information is needed to compare their actual sizes?",
-      "a": "Use stated actual dimensions or scale information for both drawings; displayed widths alone are insufficient.",
+      "q": "Two drawings of microorganisms are the same width. What must each drawing show before you can compare their actual sizes?",
+      "a": "Scale",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "States the scale information needed to compare diagrams, not a term."
+      "reason": "Recall of one course term in a reworded card."
     },
     {
       "course": "f170",
       "id": "4.1.5-10",
-      "q": "What is the role of a viral capsid?",
-      "a": "It encloses and helps protect the viral genetic material.",
+      "q": "A capsid surrounds and protects which part of a virus?",
+      "a": "Genetic material",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Describes a capsid's role rather than asking for the term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -4045,12 +3971,12 @@
     {
       "course": "f170",
       "id": "4.2-04",
-      "q": "Potential benefit of some gut bacteria",
-      "a": "Vitamin production",
+      "q": "Which type of nutrient, needed in small amounts, can some gut bacteria make for the body?",
+      "a": "Vitamins",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "States a possible benefit of intestinal bacteria rather than a distinct dictionary term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
@@ -4066,82 +3992,72 @@
     {
       "course": "f170",
       "id": "4.2-06",
-      "q": "How can competition by resident microbes make it harder for a pathogen to establish?",
-      "a": "Residents use space or nutrients that the pathogen could otherwise use.",
+      "q": "Resident microbes use up space and nutrients that a pathogen could use. What is this effect called?",
+      "a": "Competition",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains competition between resident microbes and a pathogen, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "4.2-07",
-      "q": "Besides competition, how can some resident bacteria limit a susceptible pathogen?",
-      "a": "They produce substances that inhibit or kill it.",
+      "q": "Besides competing for resources, some resident bacteria release substances that do what to pathogens?",
+      "a": "Inhibit or kill them",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains one way bacteria can inhibit a pathogen, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "4.2-08",
-      "q": "Give one way the microbiota can interact with the immune system.",
-      "a": "It can help the development or responses of the immune system.",
+      "q": "Which body system, which defends against pathogens, can gut bacteria help to develop?",
+      "a": "Immune system",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Describes an immune-system interaction rather than naming a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "4.2-09",
       "q": "Name one vitamin made by some intestinal bacteria.",
-      "a": "Vitamin K; some bacteria also make B vitamins such as folate.",
+      "a": "Vitamin K",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Gives vitamin examples rather than asking for a term to define."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "4.2-10",
-      "q": "How does faecal microbiota transplantation differ from using a probiotic product?",
-      "a": "FMT transfers a screened donor microbial community; a probiotic contains live microorganisms intended to provide a health benefit.",
+      "q": "What is it called when gut microbes from a screened donor are transferred to a patient?",
+      "a": "Faecal microbiota transplantation",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Compares microbiota transplantation with probiotics rather than asking for one term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f170",
       "id": "4.2-11",
-      "q": "How could a probiotic food change the gut microbial community?",
-      "a": "Live microorganisms may survive and remain or grow for a time, changing the abundance or groups detected.",
+      "q": "What word describes the microorganisms that a probiotic food must contain?",
+      "a": "Live",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Predicts a possible effect of a probiotic on microbes, not a term."
-    },
-    {
-      "course": "f170",
-      "id": "4.2-12",
-      "q": "Why does a measured increase in one gut bacterial group not by itself show that a product improved health?",
-      "a": "A change in abundance is not a measured health benefit; an appropriate health outcome and comparison are needed.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Explains why a microbial count alone does not establish a health benefit, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-2.1-1",
-      "q": "What is the purpose of immobilising a fracture?",
-      "a": "To limit movement and maintain alignment while the bone heals.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Explains why a fracture is immobilised rather than asking for a term."
+      "q": "What is the term for holding a fracture still while the bone heals?",
+      "a": "Immobilisation",
+      "entry": "SCI-0443",
+      "definition": "Restricting movement of an injured part to protect it while it heals.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the term this reworded card asks for."
     },
     {
       "course": "f171",
@@ -4155,63 +4071,68 @@
     {
       "course": "f171",
       "id": "f171-2.1-3",
-      "q": "Give one advantage of the fibreglass shell of a cast.",
-      "a": "It is generally lighter or more durable than plaster.",
-      "entry": "SCI-0125",
-      "definition": "A firm support, often plaster or fibreglass, that holds an injured body part in position.",
-      "result": "agrees"
+      "q": "Which lighter, modern material can be used for a cast instead of plaster?",
+      "a": "Fibreglass",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-2.1-4",
-      "q": "What makes chemotherapy for cancer a systemic treatment?",
-      "a": "The drug can travel around the body in the circulation and act at multiple sites.",
-      "entry": "SCI-0153",
-      "definition": "Treatment using medicines that kill or inhibit cells, especially in cancer treatment.",
-      "result": "agrees"
+      "q": "A drug travels around the body and acts at many sites. What word describes this type of treatment?",
+      "a": "Systemic",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-2.1-5",
-      "q": "Why can chemotherapy affect some healthy tissues?",
-      "a": "Some drugs targeting dividing cells also affect healthy tissues with rapidly dividing cells.",
-      "entry": "SCI-0153",
-      "definition": "Treatment using medicines that kill or inhibit cells, especially in cancer treatment.",
-      "result": "agrees"
+      "q": "Some chemotherapy drugs harm healthy tissues because these tissues have cells that are doing what rapidly?",
+      "a": "Dividing",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-2.1-6",
-      "q": "What is the purpose of a control disc without antibiotic in an inhibition-zone test?",
-      "a": "To check whether the disc or its solvent contributes to the inhibition.",
-      "entry": "SCI-0573",
-      "definition": "A comparison expected not to produce the effect being tested, used to detect contamination or other unwanted causes.",
-      "result": "agrees"
+      "q": "In an antibiotic disc test, what is a disc without any antibiotic called?",
+      "a": "Control disc",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-2.1-7",
-      "q": "A suspected pathogen is linked to a disease but cannot be grown in pure culture. Explain why this challenges one of Koch's postulates and whether it rules out the organism as a cause.",
-      "a": "One postulate requires the organism to be isolated and grown in pure culture. If this is not possible, that postulate cannot be fulfilled in the usual way. This alone does not rule out a causal role: other evidence is needed to investigate the link.",
+      "q": "Whose postulates include growing a suspected pathogen in pure culture?",
+      "a": "Koch's postulates",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Applies a Koch postulate and considers its limits, rather than naming a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-2.1-8",
-      "q": "Two bacteria are in contact. One passes a copy of DNA carrying an antibiotic-resistance gene to the other. Explain how this differs from antibiotic selection of resistant bacteria.",
-      "a": "Gene transfer can give a recipient bacterium genetic material carrying resistance. Selection occurs when an antibiotic kills or inhibits susceptible bacteria while resistant bacteria are more likely to survive and multiply. Transfer can spread a gene; selection changes which bacteria reproduce under the antibiotic.",
-      "entry": "SCI-0060",
-      "definition": "The ability of microorganisms to survive a treatment that would previously have inhibited or killed them.",
-      "result": "agrees"
+      "q": "An antibiotic kills susceptible bacteria, so resistant ones survive and multiply. What is this process called?",
+      "a": "Selection",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-2.3-1",
-      "q": "What is the immediate purpose of screening?",
-      "a": "To identify people who may need further investigation before symptoms become apparent.",
+      "q": "What is testing people without symptoms to find those who may need further investigation called?",
+      "a": "Screening",
       "entry": "SCI-0816",
       "definition": "Testing people without known symptoms to identify those more likely to have a condition.",
       "result": "agrees"
@@ -4219,8 +4140,8 @@
     {
       "course": "f171",
       "id": "f171-2.3-2",
-      "q": "What is a false positive screening result?",
-      "a": "A positive result in someone who does not have the condition being screened for.",
+      "q": "A screening test is positive, but the person does not have the condition. What is this result called?",
+      "a": "False positive",
       "entry": "SCI-0351",
       "definition": "A positive test result when the condition being tested for is not present.",
       "result": "agrees"
@@ -4228,8 +4149,8 @@
     {
       "course": "f171",
       "id": "f171-2.3-3",
-      "q": "What is a false negative screening result?",
-      "a": "A negative result in someone who does have the condition being screened for.",
+      "q": "A screening test is negative, but the person does have the condition. What is this result called?",
+      "a": "False negative",
       "entry": "SCI-0350",
       "definition": "A negative test result when the condition being tested for is present.",
       "result": "agrees"
@@ -4237,65 +4158,48 @@
     {
       "course": "f171",
       "id": "f171-2.3-4",
-      "q": "Why can a vaccination given before exposure reduce risk?",
-      "a": "It primes the immune response, so it can respond more rapidly on later exposure.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Explains how vaccination prepares a later immune response, not a term."
+      "q": "What protects people by preparing the immune response before exposure to a pathogen?",
+      "a": "Vaccination",
+      "entry": "SCI-0947",
+      "definition": "Giving a vaccine to prepare the immune system to respond to a pathogen.",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the term this reworded card asks for."
     },
     {
       "course": "f171",
       "id": "f171-2.3-5",
-      "q": "What is the immediate aim of reducing exposure to a disease risk factor?",
-      "a": "To reduce the probability of developing the disease.",
-      "entry": "SCI-0804",
-      "definition": "A characteristic or exposure linked to a higher chance of a disease occurring.",
-      "result": "agrees"
+      "q": "Reducing exposure to a risk factor aims to lower what about developing the disease?",
+      "a": "Probability",
+      "entry": "SCI-0709",
+      "definition": "A measure of how likely an event is, from 0 (impossible) to 1 (certain).",
+      "result": "agrees",
+      "reason": "The Human Biology entry covers the term this reworded card asks for."
     },
     {
       "course": "f171",
       "id": "f171-2.3-6",
-      "q": "Why should a positive screen be followed by diagnostic assessment?",
-      "a": "Screening can give false positives, so follow-up helps establish whether the condition is present.",
-      "entry": "SCI-0816",
-      "definition": "Testing people without known symptoms to identify those more likely to have a condition.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
-      "id": "f171-2.3-7",
-      "q": "At a routine baby review, a parent wants to discuss feeding and asks about vaccinations. Explain how the visit can support the family as well as check development.",
-      "a": "The clinician can listen to the parent's concerns, discuss feeding and give information about vaccinations. The visit can also check growth and development and arrange further assessment if needed. Other relevant concerns can be discussed too.",
+      "q": "After a positive screening result, which kind of assessment checks whether the condition is present?",
+      "a": "Diagnostic",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains the purposes of a routine baby review rather than naming a term."
-    },
-    {
-      "course": "f171",
-      "id": "f171-2.3-8",
-      "q": "A person wants a meal plan but cannot buy one of its suggested foods. Explain how counselling could help make the plan practical.",
-      "a": "The professional can listen to the person's circumstances and discuss an affordable alternative that fits their needs and preferences. They can agree a realistic plan and review it later. Other suitable practical adaptations are possible.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Explains how counselling can adapt a meal plan, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-2.3-9",
-      "q": "One person has a confirmed peanut allergy; another has a confirmed lactose intolerance. Explain the difference in mechanism and why abdominal discomfort alone would not distinguish them.",
-      "a": "A food allergy involves an immune response; reduced lactase activity can leave lactose undigested in lactose intolerance, without an allergic immune response. Abdominal discomfort can occur for more than one reason, so the symptom alone does not identify either mechanism. A clinician uses the history and suitable assessment to investigate.",
-      "entry": "SCI-0036",
-      "definition": "An excessive or harmful immune response to a usually harmless substance.",
-      "result": "agrees"
+      "q": "A person lacks enough of which enzyme if they have lactose intolerance?",
+      "a": "Lactase",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-4.2.2-1",
-      "q": "What is the purpose of measuring the same health variable over time?",
-      "a": "To detect a trend or change, for example in disease progression or response to treatment.",
+      "q": "What is checking the same health measurement repeatedly over time, to detect changes, called?",
+      "a": "Monitoring",
       "entry": "SCI-0560",
       "definition": "Repeatedly measuring health information to assess change or response to treatment.",
       "result": "agrees"
@@ -4303,107 +4207,88 @@
     {
       "course": "f171",
       "id": "f171-4.2.2-2",
-      "q": "Why use the same measurement procedure at each monitoring visit?",
-      "a": "So differences in the readings are less likely to be caused by differences in technique.",
-      "entry": "SCI-0560",
-      "definition": "Repeatedly measuring health information to assess change or response to treatment.",
-      "result": "agrees"
+      "q": "Using the same measurement procedure at each visit means differences are less likely to be caused by differences in what?",
+      "a": "Technique",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-4.2.2-3",
-      "q": "Why is an unreported home measurement different from a normal result?",
-      "a": "The value is unknown, so it cannot establish that the person's health is stable.",
-      "entry": "SCI-0560",
-      "definition": "Repeatedly measuring health information to assess change or response to treatment.",
-      "result": "agrees"
+      "q": "A home reading is never reported, so we cannot say it was normal. What word describes its value?",
+      "a": "Unknown",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-4.2.2-4",
-      "q": "Two identical readings are both above the true value. What does this illustrate?",
-      "a": "A measurement can be repeatable while still being inaccurate.",
-      "entry": "SCI-0781",
-      "definition": "Describes results that agree closely when the same person repeats the same procedure with the same apparatus.",
-      "result": "agrees"
+      "q": "Two identical readings are both far from the true value. What word says they are not close to the true value?",
+      "a": "Inaccurate",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-4.2.2-5",
-      "q": "At two arthritis visits, Jo’s DAS28 falls. What does that suggest, and what would you ask before concluding Jo can use their hands more easily?",
-      "a": "The score suggests lower rheumatoid arthritis activity. Ask whether a task such as fastening buttons has become easier. The score alone does not establish that change in everyday function.",
+      "q": "Which score is used to measure rheumatoid arthritis disease activity in 28 joints?",
+      "a": "DAS28",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Interprets an arthritis score and its limitation, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-4.2.2-6",
-      "q": "A Parkinson’s clinic records a higher UPDRS motor score, indicating greater difficulty. Why repeat the same section at a similar time after medication?",
-      "a": "The same section measures the same movement features. Medication timing can affect movement, so comparable timing helps distinguish a persistent change from a temporary difference in treatment effect.",
+      "q": "Which rating scale records movement difficulty in Parkinson's disease?",
+      "a": "UPDRS",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains comparable Parkinson's measurements and medication timing, not a term."
-    },
-    {
-      "course": "f171",
-      "id": "f171-4.2.2-7",
-      "q": "A glucose sensor stopped recording overnight. A morning urine glucose strip is negative. Can the clinic conclude glucose stayed stable overnight? Explain.",
-      "a": "The sensor left a gap. The strip tests one urine sample and cannot reconstruct overnight glucose levels. A complete record on a later night could show that night's pattern, but the missed night remains unknown.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Explains the limits of a urine test when sensor data are missing, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-4.2.2-8",
-      "q": "Ren is a child with diagnosed nephrotic syndrome, which can cause protein to leak into urine. A kidney clinic asks their carer to check urine protein at home between laboratory tests. Why might a reagent strip help, and what does one result leave uncertain?",
-      "a": "A strip gives a quick indication for that urine sample and can be repeated at home. One result cannot show what happened between samples or establish the cause of protein in the urine. The clinic can consider the pattern alongside laboratory results.",
+      "q": "Which quick home test can show whether protein is present in a urine sample?",
+      "a": "Reagent strip",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains the use and limits of a home urine strip, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-4.2.2-9",
-      "q": "Lee wants fewer night-time interruptions. A continuous glucose sensor has no usable data on two nights. Finger-prick tests would be taken at bedtime and overnight. Which plan would you discuss, and what remains unknown?",
-      "a": "A sensor can record between checks without waking Lee, but the missing nights remain unknown. Lee and the clinic could investigate the gaps and agree a backup. Finger-prick tests describe glucose at the sampling times. A different choice can be justified if it addresses Lee's priority and the missing information.",
+      "q": "Which device records glucose levels between finger-prick checks, including overnight?",
+      "a": "Continuous glucose sensor",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Discusses glucose monitoring choices and missing data, not a term."
-    },
-    {
-      "course": "f171",
-      "id": "f171-4.2.2-10",
-      "q": "A clinic assesses Ari's rheumatoid arthritis using DAS28 at appointments. Ari can record morning stiffness daily at home. What can each contribute, and what is a limitation of the diary alone?",
-      "a": "The diary can show day-to-day changes in a reported symptom between visits. DAS28 summarises disease activity using several measures at an assessment. The diary alone does not provide the clinical examination and other information needed for the score. The clinic can consider both when planning follow-up.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Compares a symptom diary with an arthritis score, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-1.1-1",
-      "q": "How does a clinical sign differ from a symptom?",
-      "a": "A sign can be observed or measured. A symptom is experienced and reported.",
-      "entry": "SCI-0832",
-      "definition": "A change that a clinician can observe or measure, such as a rash or raised temperature.",
-      "result": "agrees",
-      "otherEntries": [
-        "SCI-0893"
-      ]
+      "q": "Define a medical symptom.",
+      "a": "A change in health that the patient experiences and reports.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
     },
     {
       "course": "f171",
       "id": "f171-1.1-2",
-      "q": "What does a risk factor tell you about disease?",
-      "a": "It is associated with a higher chance of disease, rather than determining who develops it.",
+      "q": "What is a characteristic that is associated with a higher chance of disease called?",
+      "a": "Risk factor",
       "entry": "SCI-0804",
       "definition": "A characteristic or exposure linked to a higher chance of a disease occurring.",
       "result": "fixed",
@@ -4413,57 +4298,48 @@
     {
       "course": "f171",
       "id": "f171-1.1-3",
-      "q": "What distinguishes an infectious cause from an inherited cause?",
-      "a": "An infectious cause involves a transmissible agent. An inherited cause involves genetic variation passed between generations.",
-      "entry": "SCI-0461",
-      "definition": "The passing of genetic information from parents to offspring.",
-      "result": "agrees"
+      "q": "What word describes a disease caused by a transmissible agent?",
+      "a": "Infectious",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-1.1-4",
-      "q": "What aspects of well-being appear in the WHO definition of health?",
-      "a": "Physical, mental and social well-being. The definition describes complete well-being, not merely the absence of disease or infirmity.",
-      "entry": "SCI-0424",
-      "definition": "A person's physical, mental and social wellbeing, not simply the absence of disease.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
-      "id": "f171-1.1-5",
-      "q": "A person with a long-term condition has improved mobility but says they feel isolated. Why is mobility alone insufficient to describe their health?",
-      "a": "Mobility gives evidence about physical function. The person's reported isolation is relevant to social and mental well-being. A broader picture needs the person's experience as well as physical measures.",
-      "entry": "SCI-0424",
-      "definition": "A person's physical, mental and social wellbeing, not simply the absence of disease.",
-      "result": "agrees"
+      "q": "Give the World Health Organization definition of health.",
+      "a": "A state of complete physical, mental and social well-being, and not merely the absence of disease or infirmity.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
     },
     {
       "course": "f171",
       "id": "f171-1.1-6",
-      "q": "How do the terms disease, disorder, condition and syndrome relate?",
-      "a": "Disease and disorder are often used interchangeably for impaired structure or function. Condition is a broad term for a state of health. A syndrome is a group of signs and symptoms that occur together; its cause is not necessarily established.",
-      "entry": "SCI-0896",
-      "definition": "A recognised group of signs and symptoms that tend to occur together.",
-      "result": "agrees",
-      "otherEntries": [
-        "SCI-0260",
-        "SCI-0258"
-      ]
+      "q": "Define a medical syndrome.",
+      "a": "A group of signs and symptoms that occur together.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
     },
     {
       "course": "f171",
       "id": "f171-1.2.2-1",
-      "q": "Why can loss of alveolar walls impair oxygen exchange?",
-      "a": "It reduces the surface area available for diffusion.",
-      "entry": "SCI-0253",
-      "definition": "The net movement of particles from higher to lower concentration due to their random motion.",
-      "result": "agrees"
+      "q": "Losing alveolar walls reduces which feature of the lungs that is needed for diffusion?",
+      "a": "Surface area",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-1.2.2-2",
-      "q": "How can damaged airway cilia affect mucus clearance?",
-      "a": "Reduced ciliary movement allows more mucus to accumulate in the airways.",
+      "q": "Which tiny hair-like structures move mucus out of the airways?",
+      "a": "Cilia",
       "entry": "SCI-0162",
       "definition": "A layer of cells with tiny moving hair-like structures that help move material along a surface.",
       "result": "agrees"
@@ -4471,58 +4347,47 @@
     {
       "course": "f171",
       "id": "f171-1.2.2-3",
-      "q": "What does loss of elastic recoil do to expiration in emphysema?",
-      "a": "It reduces the pressure driving air out and can contribute to airway collapse.",
+      "q": "What property of healthy lung tissue, lost in emphysema, helps push air out?",
+      "a": "Elastic recoil",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains the breathing effect of lost elastic recoil, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-2.2-1",
-      "q": "What can supportive treatment achieve when the underlying disease persists?",
-      "a": "It can relieve symptoms, improve function or support quality of life.",
-      "entry": "SCI-0889",
-      "definition": "Care that maintains function, relieves symptoms or improves quality of life alongside other treatment.",
-      "result": "agrees"
+      "q": "What type of treatment relieves symptoms and improves quality of life without curing the disease?",
+      "a": "Supportive treatment",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-2.2-2",
-      "q": "What is the difference between a treatment with curative intent and a supportive treatment?",
-      "a": "Curative intent aims to resolve the condition. Supportive treatment aims to relieve its effects.",
+      "q": "What word describes treatment that aims to remove or resolve a disease completely?",
+      "a": "Curative",
       "entry": "SCI-0227",
       "definition": "Treatment intended to remove the cause of a condition or achieve recovery.",
-      "result": "agrees",
-      "otherEntries": [
-        "SCI-0889"
-      ]
-    },
-    {
-      "course": "f171",
-      "id": "f171-2.2-3",
-      "q": "Why can better walking after Parkinson's treatment be a benefit without showing that disease progression slowed?",
-      "a": "Walking measures function. Disease progression is a different outcome.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Distinguishes functional improvement from disease progression, not a term."
-    },
-    {
-      "course": "f171",
-      "id": "f171-2.2-4",
-      "q": "Why can dialysis help a person with kidney failure without curing polycystic kidney disease?",
-      "a": "Dialysis removes some wastes and excess fluid from the blood, replacing part of kidney function. It does not remove the cysts or restore the diseased kidneys.",
-      "entry": "SCI-0250",
-      "definition": "Treatment that removes wastes and excess fluid from blood when kidneys cannot do so adequately.",
       "result": "agrees"
     },
     {
       "course": "f171",
-      "id": "f171-2.2-5",
-      "q": "A fictional person with polycystic kidney disease has kidney failure. After dialysis, a blood waste result falls and they report less nausea. They miss a weekly activity because travel and treatment take time. On paper, explain the benefits and limitations of management in this case.",
-      "a": "Dialysis can remove some waste and excess fluid. The lower blood waste result and reduced nausea are encouraging outcomes, but their timing alone does not prove what caused each change. The result concerns the measured substance and times; it does not show that the kidneys have recovered or that the cysts have gone. Less nausea can benefit the person, while travel and treatment can restrict participation. A care team can discuss these trade-offs and review the plan with the person. Other justified priorities may be valid.",
+      "id": "f171-2.2-3",
+      "q": "Treatment helps a person with Parkinson’s disease to walk better. This does not show that what has slowed down?",
+      "a": "Disease progression",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Recall of one course term in a reworded card."
+    },
+    {
+      "course": "f171",
+      "id": "f171-2.2-4",
+      "q": "Which treatment removes some wastes and excess fluid from the blood when the kidneys have failed?",
+      "a": "Dialysis",
       "entry": "SCI-0250",
       "definition": "Treatment that removes wastes and excess fluid from blood when kidneys cannot do so adequately.",
       "result": "agrees"
@@ -4530,50 +4395,38 @@
     {
       "course": "f171",
       "id": "f171-2.2-6",
-      "q": "A fictional person has difficulty fastening clothes and also reports difficulty swallowing. Explain how two different therapy roles could help, and why their plan should be individual.",
-      "a": "An occupational therapist can explore the dressing task and suggest practice or adapted equipment. A speech and language therapist can assess swallowing and help plan suitable support. The team should consider the person's goals and assessment; needs and professional roles can overlap, so other justified support may also help.",
-      "entry": "SCI-0606",
-      "definition": "Support that helps people perform everyday activities as independently and safely as possible.",
-      "result": "agrees",
-      "otherEntries": [
-        "SCI-0851"
-      ]
+      "q": "Which therapist can assess difficulty with swallowing?",
+      "a": "Speech and language therapist",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-2.2-7",
-      "q": "A person receiving treatment for a serious illness also asks for help with pain and anxiety. Explain how palliative care could support them alongside the other treatment.",
-      "a": "Palliative care can help manage pain and distress and support quality of life, including emotional or practical needs. It may be provided alongside disease-directed treatment; the team can agree priorities with the person and review them as needs change.",
+      "q": "What kind of care manages pain and distress in serious illness, to support quality of life?",
+      "a": "Palliative care",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains palliative care in an individual case rather than asking for its name."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-2.2-8",
-      "q": "A person with Crohn's disease has no symptoms after treatment. Explain why this could be remission without showing that the condition has been cured.",
-      "a": "Remission is a period when symptoms are reduced or absent. Crohn's disease can flare again, so being symptom-free now does not by itself show that the condition has been cured. Management and review can continue.",
+      "q": "What is a period when the symptoms of a long-term disease are reduced or absent called?",
+      "a": "Remission",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Applies remission to a Crohn's example rather than asking for a term."
-    },
-    {
-      "course": "f171",
-      "id": "f171-2.2-9",
-      "q": "A person with a hiatus hernia has reflux after large late meals. Explain how a meal-timing change and an acid-reducing medicine could address different aspects of the problem, and give one limit of these measures.",
-      "a": "Smaller meals and avoiding food close to bedtime may reduce reflux for some people. An acid-reducing medicine reduces the acidity of stomach contents. Neither measure by itself shows that the anatomical hernia has been corrected, and a clinician can review persistent symptoms. Other suitable, justified measures may be valid.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Compares reflux-management options and their limits, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-3.1-1",
-      "q": "What is an antigen?",
-      "a": "A feature or substance specifically recognised by the immune system.",
+      "q": "What is a feature or substance that the immune system specifically recognises called?",
+      "a": "Antigen",
       "entry": "SCI-0058",
       "definition": "A molecule recognised by the immune system that can trigger a specific immune response.",
       "result": "agrees"
@@ -4590,76 +4443,62 @@
     {
       "course": "f171",
       "id": "f171-3.1-3",
-      "q": "What makes an antibody bind a particular antigen?",
-      "a": "Its binding site is complementary to a feature of the antigen.",
-      "entry": "SCI-1179",
-      "definition": "A protein secreted by plasma cells, which develop from B cells. It binds specifically to an antigen.",
-      "result": "agrees"
+      "q": "What word describes the shapes of an antibody's binding site and its antigen, which fit each other?",
+      "a": "Complementary",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-3.1-4",
-      "q": "What is one role of helper T cells in many antibody responses?",
-      "a": "They provide signals that help activate appropriate B lymphocytes.",
+      "q": "Which T cells send signals that help to activate B lymphocytes?",
+      "a": "Helper T cells",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "States a helper T-cell role rather than asking for a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-3.1-5",
-      "q": "How does a cytotoxic T cell differ from an antibody-secreting plasma cell?",
-      "a": "A cytotoxic T cell can kill infected host cells. A plasma cell secretes antibodies.",
-      "entry": "SCI-0677",
-      "definition": "An activated B lymphocyte that produces large amounts of antibody.",
-      "result": "agrees",
-      "reason": "Plasma cell matches; no separate cytotoxic T-cell entry was found."
+      "q": "Which T cells can kill infected host cells?",
+      "a": "Cytotoxic T cells",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-3.1-6",
-      "q": "How do airway mucus and cilia help prevent infection?",
-      "a": "Mucus traps material including microbes. Cilia move the mucus towards the throat, helping remove trapped material from the airways.",
-      "entry": "SCI-0162",
-      "definition": "A layer of cells with tiny moving hair-like structures that help move material along a surface.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
-      "id": "f171-3.1-7",
-      "q": "A fictional patient has impaired airway cilia. Why might mucus build up, and how could neutrophils or macrophages help if microbes enter tissue?",
-      "a": "Impaired cilia move mucus less effectively, so trapped material can accumulate. Neutrophils and macrophages can engulf and digest microbes that enter tissue; the cilia problem does not itself prove an infection.",
-      "entry": "SCI-0659",
-      "definition": "The process in which certain white blood cells (phagocytes) engulf and digest particles or pathogens.",
-      "result": "agrees"
+      "q": "What sticky substance in the airways traps microbes?",
+      "a": "Mucus",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-3.1-8",
-      "q": "Compare roles of mast cells, basophils and phagocytes in inflammation.",
-      "a": "Mast cells and basophils can release inflammatory mediators. Mast-cell histamine can increase local blood flow and vessel permeability. Neutrophils and macrophages can engulf and digest microbes; they can also release mediators. These roles can work together.",
-      "entry": "SCI-0457",
-      "definition": "A protective response to injury or infection involving changes in blood flow and immune-cell activity.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
-      "id": "f171-3.1-9",
-      "q": "In a simplified IgG molecule, a change alters both antigen-binding sites but leaves the constant region unchanged. Explain one likely effect on antigen binding and one conclusion that does not follow.",
-      "a": "If the altered sites are no longer complementary to that antigen, binding may be reduced or prevented. This alone does not establish that the unchanged constant region cannot interact with other immune components. The actual effect depends on the change.",
-      "entry": "SCI-1179",
-      "definition": "A protein secreted by plasma cells, which develop from B cells. It binds specifically to an antigen.",
-      "result": "agrees"
+      "q": "Which chemical released by mast cells increases blood flow and blood vessel permeability?",
+      "a": "Histamine",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-3.2.1-1",
-      "q": "How does immunodeficiency differ from autoimmunity?",
-      "a": "Immunodeficiency weakens defence. Autoimmunity involves immune responses directed against self tissues.",
-      "entry": "SCI-0073",
-      "definition": "An immune response mistakenly directed against the body's own molecules or tissues.",
-      "result": "agrees"
+      "q": "What is meant by autoimmunity?",
+      "a": "An immune response directed against the body’s own cells or tissues.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
     },
     {
       "course": "f171",
@@ -4674,189 +4513,107 @@
     {
       "course": "f171",
       "id": "f171-3.2.1-3",
-      "q": "Why can suppressing graft rejection increase infection risk?",
-      "a": "Lower immune activity can also weaken responses to pathogens.",
-      "entry": "SCI-0446",
-      "definition": "A reduction in immune activity.",
-      "result": "agrees"
+      "q": "What word describes drugs that lower immune activity to reduce graft rejection?",
+      "a": "Immunosuppressant",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-3.2.2-1",
-      "q": "What is the purpose of a vaccine booster?",
-      "a": "To renew or strengthen an immune response when further protection is needed.",
+      "q": "What is a later vaccine dose that strengthens the immune response called?",
+      "a": "Booster",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains the purpose of a vaccine booster rather than asking for the name."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-3.2.2-2",
-      "q": "What does a toxoid vaccine contain?",
-      "a": "An inactivated toxin that retains recognisable antigenic features.",
+      "q": "Which type of vaccine contains an inactivated toxin?",
+      "a": "Toxoid vaccine",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Describes toxoid vaccine contents rather than asking for the term."
-    },
-    {
-      "course": "f171",
-      "id": "f171-4.2.1-1",
-      "q": "How does the purpose of screening differ from diagnostic assessment?",
-      "a": "Screening flags people who may need assessment. Diagnostic assessment investigates whether the condition is present.",
-      "entry": "SCI-0816",
-      "definition": "Testing people without known symptoms to identify those more likely to have a condition.",
-      "result": "agrees",
-      "otherEntries": [
-        "SCI-0249"
-      ]
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-4.2.1-2",
-      "q": "Which group is the denominator for the proportion of positive screens that were false positives?",
-      "a": "Everyone who screened positive.",
-      "entry": "SCI-0351",
-      "definition": "A positive test result when the condition being tested for is not present.",
-      "result": "agrees"
+      "q": "To find the proportion of positive screens that were false positives, what group do you divide by?",
+      "a": "Everyone who screened positive",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-4.2.1-3",
-      "q": "What does repeatability tell you about a set of readings?",
-      "a": "How closely the readings agree under the same measurement conditions.",
+      "q": "What word describes how closely repeated readings agree under the same conditions?",
+      "a": "Repeatability",
       "entry": "SCI-0780",
       "definition": "How closely measurements agree when the same person uses the same method and apparatus under the same conditions.",
       "result": "agrees"
     },
     {
       "course": "f171",
-      "id": "f171-4.2.1-4",
-      "q": "A factory finds declining hearing in workers exposed to loud machinery. Why review noise controls as well as arranging individual follow-up?",
-      "a": "Follow-up assesses each worker’s hearing. Several changes among exposed workers give reason to check whether controls protect the group. The pattern alone cannot establish the cause of each hearing change.",
-      "entry": "SCI-0212",
-      "definition": "An action taken to reduce the risk from a hazard.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
-      "id": "f171-4.2.1-5",
-      "q": "A child’s height is within the usual range today. Why might a clinic still review their growth record?",
-      "a": "Earlier heights show how the child has grown over time. A sustained change from their previous growth pattern can warrant assessment even when the latest height is within the usual range.",
-      "entry": "SCI-0560",
-      "definition": "Repeatedly measuring health information to assess change or response to treatment.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
       "id": "f171-4.2.1-6",
-      "q": "An older man feels well but accepts an AAA screening invitation. A scan finds a small aneurysm. Why do later scans serve a different purpose?",
-      "a": "The invitation targets a group at higher risk of an asymptomatic aneurysm. Once an aneurysm is known, repeat scans track its diameter. Enlargement can prompt a review of follow-up or treatment.",
-      "entry": "SCI-0816",
-      "definition": "Testing people without known symptoms to identify those more likely to have a condition.",
-      "result": "agrees",
-      "otherEntries": [
-        "SCI-0560"
-      ]
-    },
-    {
-      "course": "f171",
-      "id": "f171-4.2.1-7",
-      "q": "In a fictional ward, a patient's oxygen saturation falls on a checked monitor during an acute illness. Why follow the readings closely?",
-      "a": "Repeated observations can show whether the person's condition changes rapidly and prompt timely assessment. The saturation reading alone does not establish the cause of the fall.",
-      "entry": "SCI-0560",
-      "definition": "Repeatedly measuring health information to assess change or response to treatment.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
-      "id": "f171-4.2.1-8",
-      "q": "A person with diabetes records high evening glucose estimates over several days. How could the diabetes clinic use this pattern?",
-      "a": "The clinic can compare the pattern with meal, activity and treatment information, review the management plan and arrange follow-up. The timing of the readings alone does not establish the cause.",
-      "entry": "SCI-0523",
-      "definition": "A plan of treatments and support to control a condition, its symptoms or complications.",
-      "result": "agrees"
+      "q": "An abdominal aortic aneurysm is found by screening. Which measurement of it do later scans follow?",
+      "a": "Diameter",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-4.2.1-9",
-      "q": "A worker's significant lead exposure requires medical surveillance by an appointed doctor. A different role has a contractual fitness check. Why might these checks have different purposes?",
-      "a": "The statutory surveillance checks for effects of lead and fitness for continued exposure. The contractual check can assess fitness for the specified role. Actual duties depend on the applicable law and contract.",
+      "q": "What is the legally required health checking of workers exposed to hazards such as lead called?",
+      "a": "Medical surveillance",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Compares two occupational checks and their purposes, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-4.2.1-10",
-      "q": "A service invites eligible people for breast screening or cervical screening. Why are eligibility and follow-up important?",
-      "a": "Breast cancer becomes more common with age, while a cervix is needed for cervical screening. Programmes use eligibility criteria including age. Mammography looks for breast changes and cervical screening checks for high-risk HPV. An abnormal result can lead to further assessment without establishing cancer.",
-      "entry": "SCI-0816",
-      "definition": "Testing people without known symptoms to identify those more likely to have a condition.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
-      "id": "f171-4.2.1-11",
-      "q": "After an operation, a fictional patient with rheumatoid arthritis has repeated blood pressure checks. At later clinic visits, the team compares DAS28 scores and the patient reports difficulty dressing. On paper, explain how the monitoring purposes and limitations differ across the two stages.",
-      "a": "Repeated blood pressure checks during recovery can reveal a rapid change and prompt assessment, but do not alone establish its cause. Later, comparable DAS28 scores help track joint disease activity, while the patient's report adds evidence about daily function. A score alone does not establish how easily the person dresses. Chronic care can continue during the admission; monitoring is adjusted to need.",
-      "entry": "SCI-0560",
-      "definition": "Repeatedly measuring health information to assess change or response to treatment.",
-      "result": "agrees"
+      "q": "Which imaging method is used to screen for breast cancer?",
+      "a": "Mammography",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-5.1.1-1",
-      "q": "Name one health-data source gathered by professionals, one contributed by a patient and one wider environmental source.",
-      "a": "Examples include a clinical record or disease registry; a wearable or food diary; and an air-pollution monitoring station. Other suitable examples are valid.",
-      "entry": "SCI-0231",
-      "definition": "Information collected or recorded, including measurements and observations.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
-      "id": "f171-5.1.1-2",
-      "q": "A wearable sends pulse estimates to an app. It was not worn on two days. What can the record show, and what can it not establish?",
-      "a": "Recorded days can show a pattern in the device's estimates. The missing days remain unknown, and the estimates alone do not establish a diagnosis. Device accuracy, wear and privacy also matter.",
-      "entry": "SCI-0231",
-      "definition": "Information collected or recorded, including measurements and observations.",
-      "result": "agrees"
-    },
-    {
-      "course": "f171",
-      "id": "f171-5.1.1-3",
-      "q": "A service compares paper records with electronic records. Give one benefit and one limitation of each.",
-      "a": "Paper can work without power but can be difficult to search or read. Electronic records can support authorised searching and sharing, but outages, access controls and inconsistent entries can limit them. Other justified comparisons are valid.",
+      "q": "A food diary is health data contributed by whom?",
+      "a": "Patient",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Compares paper and electronic records rather than asking for a term."
-    },
-    {
-      "course": "f171",
-      "id": "f171-5.1.1-4",
-      "q": "A fictional district records higher pollution and more asthma admissions in the same month. Why compare these sources, and what remains uncertain?",
-      "a": "The comparison can reveal a pattern worth public-health investigation. Other factors may also vary and the association alone cannot show that pollution caused an individual admission. Further comparable data and analysis are needed.",
-      "entry": "SCI-0131",
-      "definition": "A relationship where a change in one factor actually produces a change in another.",
-      "result": "agrees"
+      "reason": "Recall of one course term in a reworded card."
     },
     {
       "course": "f171",
       "id": "f171-5.2-1",
-      "q": "What makes a variable a confounder in an observational comparison?",
-      "a": "It is related to both the exposure and the outcome and may explain part of their association.",
-      "entry": "SCI-0198",
-      "definition": "A factor linked to both the exposure and outcome that can distort an observed association.",
-      "result": "agrees"
+      "q": "What is a variable called when it is linked to both the exposure and the outcome in a study?",
+      "a": "Confounder",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-5.2-2",
-      "q": "What can random allocation reduce when comparing treatments?",
-      "a": "Systematic differences between groups at the start, including differences due to selection.",
+      "q": "What method of putting people into treatment groups reduces differences between the groups at the start?",
+      "a": "Random allocation",
       "entry": "SCI-0736",
       "definition": "Assigning participants to study groups by chance to reduce selection bias.",
       "result": "agrees"
@@ -4864,71 +4621,62 @@
     {
       "course": "f171",
       "id": "f171-5.2-3",
-      "q": "Why does very short follow-up limit a safety claim?",
-      "a": "Late harms may occur after the observation period.",
+      "q": "A study follows people for only a very short time. What kind of harms might it miss?",
+      "a": "Late harms",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Explains the limits of a short safety follow-up, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-5.2-4",
-      "q": "What does an association establish about cause?",
-      "a": "It establishes a relationship in the observed data. Further evidence is needed to infer causation.",
-      "entry": "SCI-0131",
-      "definition": "A relationship where a change in one factor actually produces a change in another.",
-      "result": "agrees"
+      "q": "Data show a relationship between two variables, but not that one causes the other. What is this relationship called?",
+      "a": "Association",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-5.1.2-1",
-      "q": "Name the six stages of the process of analytics in order, and say what happens at each stage.",
-      "a": "Data collection: raw data are gathered. Interpretation: people work out what the raw data mean. Reporting: the data are set out clearly, for example in a table. Extraction: the data that are needed are taken out. Transformation: the data are cleaned and put into the same format. Analysis: patterns are found.",
+      "q": "In the process of analytics, at which stage are the data cleaned and put into the same format?",
+      "a": "Transformation",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Lists and explains six analytics stages rather than asking for one term."
+      "reason": "Recall of one course term in a reworded card."
     },
     {
       "course": "f171",
       "id": "f171-5.1.2-2",
-      "q": "Two clinics record the same measurement in different units; some values are blank. What should happen before the values are combined?",
-      "a": "Check the source units and convert valid measurements to a consistent unit. Flag blank values as missing and document how they are handled; do not turn them into zero.",
+      "q": "A blank value in a data set should not be recorded as zero. What should it be flagged as?",
+      "a": "Missing",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Describes cleaning inconsistent and missing data, not a term answer."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-5.1.2-3",
-      "q": "How do descriptive, diagnostic, predictive and prescriptive analytics differ?",
-      "a": "Descriptive analytics summarise what happened; diagnostic analytics investigate possible reasons; predictive analytics estimate what may happen; prescriptive analytics suggest actions. The results do not guarantee a cause or future outcome.",
+      "q": "Which type of analytics estimates what may happen in future?",
+      "a": "Predictive analytics",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Compares four analytics types rather than asking for one term."
-    },
-    {
-      "course": "f171",
-      "id": "f171-5.1.2-4",
-      "q": "A fictional clinic has 40 appointment records: 20 confirmed attended, 10 confirmed did not attend and 10 have missing status. Report a finding and a limitation.",
-      "a": "20 of 40 records, or 50%, are confirmed as attended. Ten records have unknown status, so the actual attendance proportion could be higher; they must not all be counted as non-attendance. This summary does not establish why people attended or missed appointments.",
-      "entry": null,
-      "definition": null,
-      "result": "no-entry",
-      "reason": "Calculates and qualifies an attendance finding, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "f171",
       "id": "f171-5.1.2-5",
-      "q": "A respiratory service counts last winter's referrals, investigates whether referral numbers were associated with cold weather, estimates next winter's referrals and suggests a staffing plan. Identify the four kinds of analytics in that order. What is one limit of the investigation?",
-      "a": "Counting past referrals is descriptive; investigating the association is diagnostic; estimating future referrals is predictive; suggesting a staffing plan is prescriptive. An association with cold weather does not by itself prove that cold caused the referrals; other factors could contribute. The forecast is uncertain too.",
+      "q": "Which type of analytics suggests what action to take?",
+      "a": "Prescriptive analytics",
       "entry": null,
       "definition": null,
       "result": "no-entry",
-      "reason": "Applies four analytics types and explains limits of inference, not a term."
+      "reason": "Reworded card: the dictionary has no entry for this answer yet."
     },
     {
       "course": "alevel-biology",
@@ -13150,6 +12898,176 @@
       "definition": "The use of materials to reduce the rate of thermal energy transfer.",
       "result": "fixed",
       "reason": "The dictionary defines thermal insulation; the card asks about a practical investigation."
+    },
+    {
+      "course": "f170",
+      "id": "1.1.1-11",
+      "q": "Define a cell.",
+      "a": "The basic structural and functional unit of living organisms.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f170",
+      "id": "1.2.1-05",
+      "q": "Define a tissue.",
+      "a": "A group of similar cells working together to carry out a particular function.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f170",
+      "id": "2.2.1-05",
+      "q": "Define an organ system.",
+      "a": "A group of organs working together to carry out a particular function.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f170",
+      "id": "3.1.1-05",
+      "q": "Define homeostasis.",
+      "a": "The maintenance of a relatively constant internal environment, despite changes inside or outside the body.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.1-7",
+      "q": "Define physical health.",
+      "a": "How well the body and its systems function.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.1-8",
+      "q": "Define mental health.",
+      "a": "A person’s emotional and psychological well-being, including how they think, feel and cope.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.1-9",
+      "q": "Define social health.",
+      "a": "The ability to form relationships and take part in society.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.1-10",
+      "q": "Define a disease.",
+      "a": "A condition that impairs the normal structure or function of the body or mind.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.1-11",
+      "q": "Define a medical disorder.",
+      "a": "A disruption to the normal function of the body or mind. The terms disease and disorder are often used interchangeably.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.1-12",
+      "q": "Define a medical sign.",
+      "a": "Evidence of disease that another person can observe or measure.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.1-13",
+      "q": "Define a medical condition.",
+      "a": "A broad term for a particular state of health, including diseases and disorders.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-1.2.2-4",
+      "q": "What is meant by polypharmacy?",
+      "a": "The use of several medicines by one person at the same time.",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Definition card the specification asks students to reproduce; reviewed as a definition, not a single term."
+    },
+    {
+      "course": "f171",
+      "id": "f171-5.1.2-6",
+      "q": "In the process of analytics, what is the first stage, in which raw data are gathered?",
+      "a": "Data collection",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Names one stage of the process of analytics."
+    },
+    {
+      "course": "f171",
+      "id": "f171-5.1.2-7",
+      "q": "In the process of analytics, at which stage do people work out what the raw data mean?",
+      "a": "Interpretation",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Names one stage of the process of analytics."
+    },
+    {
+      "course": "f171",
+      "id": "f171-5.1.2-8",
+      "q": "In the process of analytics, at which stage are the data set out clearly, for example in a table?",
+      "a": "Reporting",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Names one stage of the process of analytics."
+    },
+    {
+      "course": "f171",
+      "id": "f171-5.1.2-9",
+      "q": "In the process of analytics, at which stage are the data that are needed taken out?",
+      "a": "Extraction",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Names one stage of the process of analytics."
+    },
+    {
+      "course": "f171",
+      "id": "f171-5.1.2-10",
+      "q": "In the process of analytics, what is the last stage, in which patterns are found?",
+      "a": "Analysis",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "Names one stage of the process of analytics."
     }
   ]
 }

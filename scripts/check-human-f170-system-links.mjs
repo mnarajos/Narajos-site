@@ -22,8 +22,11 @@ async function openPair(page, item) {
   assert.equal(await nav.getByText('Learn', {exact:true}).getAttribute('aria-current'), 'page');
   const link = nav.getByRole('link', {name:/Revise/i});
   assert.equal(await link.innerText(), 'Revise');
-  assert.match(await link.getAttribute('aria-label'), item.label, `${item.section} names the selected objective accessibly`);
-  await link.focus(); await page.keyboard.press('Enter');
+  const focused=['2.2.1','2.2.3'].includes(item.section);
+  if(focused)assert.equal(await link.getAttribute('href'), '#challenge/f170/'+item.section+'?from='+item.origin);
+  else assert.match(await link.getAttribute('aria-label'), item.label, `${item.section} names the selected objective accessibly`);
+  const activity=focused?page.getByRole('link',{name:item.label}).filter({visible:true}):link;
+  await activity.focus(); await page.keyboard.press('Enter');
   await page.locator('.k-question-view').waitFor();
   const state = await saved(page,item.scope);
   assert.equal(state.returnTo,item.origin,'opening Revise preserves the Learn step');
@@ -31,6 +34,12 @@ async function openPair(page, item) {
   if(item.section==='2.2.1') assert.deepEqual(state.queue,['p-phys-tissue-order-diagnostic'],'hierarchy practice is an exact singleton');
   if(item.section==='2.2.2') {
     const p=await page.evaluate(id=>window.KeystoneHumanProgressions.get(id),item.scope);
+    const allowed=new Set([p.foundation,p.diagnostic,...p.core,p.challenge,
+      'rx-hs-pulmonary','lp-f170-alveoli-features','lp-f170-alveolus-difference','lp-f170-thin-alveolus',
+      'lp-f170-exercise-flow','rx-ex-stroke','rx-ex-calc','phys-ventilation','phys-ventilation-v2','phys-ventilation-v3']);
+    assert(state.queue.every(id=>allowed.has(id)),'every oxygen-delivery question addresses the lesson');
+    assert.equal(state.queue.length,12);
+    assert.equal(state.queue.filter(id=>/^phys-ventilation(?:-v[23])?$/.test(id)).length,1,'one ventilation calculation per opening');
     assert.equal(state.queue[0],p.foundation); assert.equal(state.queue[1],p.diagnostic); assert.equal(state.queue.at(-1),p.challenge);
   }
   if(item.section==='2.2.3') {
@@ -42,6 +51,30 @@ async function openPair(page, item) {
 }
 
 try {
+  for(const section of ['2.2.1','2.2.3','3.1.2','3.3.1']){
+    const page=await browser.newPage({viewport:{width:390,height:844}});
+    try{
+      await page.goto(root+'#catchup/f170/'+section);
+      const revise=page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Revise',exact:true});
+      await revise.press('Enter');
+      await page.locator('.k-question-view').waitFor();
+      const storage='narajos-human-challenge-v2-session-topic-f170/'+section;
+      const read=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),storage);
+      const session=await read();
+      assert.equal(session.scope,section);
+      assert.equal(session.returnTo,'catchup/f170/'+section);
+      assert.equal(session.queue.length,10);
+      if(section==='2.2.3'){
+        const respiratory=await page.evaluate(ids=>{
+          const allowed=window.KeystoneHumanProgressions.tissueRoutes['2.2.3'].reviseQuestions;
+          return ids.every(id=>allowed.includes(id)||allowed.includes(window.KeystoneHumanChallenges.questions.find(q=>q.id===id)?.family));
+        },session.queue);
+        assert(respiratory,'the breathing lesson opens only respiratory measurements and interpretations');
+      }
+      await page.reload();await page.locator('.k-question-view').waitFor();
+      assert.deepEqual((await read()).queue,session.queue);
+    }finally{await page.close();}
+  }
   for(const item of cases){
     for(const returnPath of ['grouped','dedicated']){
       const page=await browser.newPage({viewport:{width:390,height:844}});

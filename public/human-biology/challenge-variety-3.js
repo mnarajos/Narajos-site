@@ -12,6 +12,27 @@ var bank=window.KeystoneHumanChallenges;
 if(!bank||!Array.isArray(bank.questions))return;
 var additions=[
 
+/* F171 fungal disease: what a clinical record can establish. */
+{
+ id:"f171-vaginal-findings",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.fungi",type:"written",level:"apply",
+ register:"1.3.2-r06",tariff:3,listGroup:"sentences",listTitle:"Interpreting a clinic record",tariffNote:"Credit each classification with its reason and a justified limit.",
+ stem:"A patient describes vaginal itching. A clinician sees a thick white discharge and records possible candidiasis. Explain which finding is a symptom, which is a sign and why the diagnosis is still uncertain.",
+ markPoints:["Itching is a symptom because the patient experiences and reports it.","The discharge is a sign here because the clinician observes it.","These findings are consistent with candidiasis but can have other causes."],
+ markNotes:[{accept:["The itching is felt by the patient."],notEnough:["Itching is severe. Severity does not make it a symptom."]},{accept:["The clinician can see the discharge during examination."],notEnough:["It is a sign because it is white. Say how it was recorded."]},{accept:["Other conditions could produce similar findings."],notEnough:["Two findings confirm thrush. Both could have another explanation."]}],
+ model:"The patient feels the itching, so it is a symptom. The clinician observes the discharge, so it is a sign. Both fit candidiasis, but neither is specific to it.",
+ explain:"Read who reported or observed each finding. The same discharge could instead appear in the history as a patient-reported symptom.",
+ misconception:"A characteristic finding alone confirms its cause.",hintCue:"Who supplied each piece of evidence?"
+},
+{
+ id:"f171-chest-record",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.fungi",type:"written",level:"apply",
+ register:"1.3.2-r07",tariff:3,listGroup:"sentences",listTitle:"Judging a conclusion about chest symptoms",tariffNote:"Credit the interpretation of each finding and the reason the conclusion is too strong.",
+ stem:"A patient reports chest pain. A nurse measures a temperature of 38.4 °C. A student says these findings establish histoplasmosis. Explain what each finding shows and whether the conclusion follows.",
+ markPoints:["Chest pain is a symptom reported by the patient.","The measured raised temperature is an observable sign.","Both can occur in histoplasmosis and in other illnesses, so they cannot establish the cause."],
+ markNotes:[{accept:["The patient can describe the pain they feel."],notEnough:["Chest pain is always visible to the nurse. Visible distress does not measure the pain."]},{accept:["The thermometer provides objective evidence of fever."],notEnough:["The patient feels hot. The case gives an actual measurement."]},{accept:["Another chest infection could also cause pain and fever."],notEnough:["The student must be wrong about the illness. The evidence leaves the cause open."]}],
+ model:"Chest pain is a symptom the patient experiences. The measured fever is a sign. Both are compatible with histoplasmosis, but other illnesses can also cause chest pain and fever, so the student's conclusion is too certain.",
+ explain:"An objective measurement can confirm a fever without establishing which illness caused it.",
+ misconception:"Measuring one finding objectively makes the diagnosis certain.",hintCue:"What does the thermometer actually establish?"
+},
 /* ---------- F170 1.2 Tissues ---------- */
 {
  id:"var3-f170-levels-sort",unit:"f170",area:1,section:"1.2.1",type:"sort",level:"core",
@@ -259,7 +280,7 @@ var additions=[
  hintCue:"Which part controls breathing without you thinking about it?"
 },
 {
- id:"var3-f170-csf-written",unit:"f170",area:3,section:"3.2.2",type:"written",level:"apply",
+ id:"var3-f170-csf-written",unit:"f170",area:3,section:"3.2.2",catchup:"3.2.2.cord",type:"written",level:"apply",
  register:"3.2.2-r04, r05",cras:"Complexity: link a structure's role to a reason for testing.",
  stem:"Outline one function of cerebrospinal fluid and one reason a doctor might take a sample of it.",
  markPoints:["Function: it cushions the brain and spinal cord, or supplies nutrients and removes waste.","Reason: to test for infection such as meningitis, or for bleeding around the brain."],
@@ -354,14 +375,14 @@ var additions=[
  hintCue:"Divide the part by the whole, then multiply by 100."
 },
 {
- id:"var3-f171-koch-limit",unit:"f171",area:2,section:"2.1",type:"written",level:"stretch",
- register:"2.1-r04",cras:"Abstractness and Strategy: judge what evidence can and cannot show about a cause.",
- stem:"A bacterium is found in a patient with a disease. Explain why this alone does not prove the bacterium causes the disease.",
- markPoints:["The bacterium might be harmless or present in healthy people too.","To show it causes the disease it should be found in every case and grown in pure culture.","It should then cause the disease when given to a healthy host and be recovered from that host."],
- model:"The bacterium might be harmless or also be found in healthy people. To show it causes the disease, it must be found in every case, grown in pure culture, cause the disease in a healthy host and be recovered again.",
- explain:"Finding an organism is correlation. Koch's postulates set out steps that show it causes the disease, but they have limits, for example some pathogens cannot be grown in culture.",
- misconception:"Finding a microbe in a patient does not prove it is the cause of the illness.",
- hintCue:"Could the same bacterium be present in people who are not ill?"
+ id:"var3-f171-koch-limit",unit:"f171",area:2,section:"2.1",type:"written",level:"apply",
+ register:"2.1-r04",tariff:3,listGroup:"sentences",listTitle:"Interpreting a finding in healthy people",tariffNote:"One mark for each part of the interpretation.",
+ stem:"A historical report describes the same bacterium in people with a disease and in healthy volunteers. Explain how the healthy volunteers’ results limit what can be concluded about the cause.",
+ markPoints:["Healthy volunteers can carry the bacterium without showing the disease.","Its presence alone therefore cannot distinguish illness from healthy carriage.","It could still contribute to illness in some people; the report alone leaves that question open."],
+ model:"Some healthy people carried the bacterium. Its presence in a patient therefore cannot by itself establish that it caused their illness. The finding also leaves open a role in people who do become ill.",
+ explain:"Healthy carriage limits a strict reading of Koch’s postulates. This observation alone neither confirms nor rules out a causal role.",
+ misconception:"Finding the bacterium in someone healthy does not show that it can never contribute to illness.",
+ hintCue:"What differs between the two groups despite the shared finding?"
 },
 
 /* ---------- F171 2.2 Management ---------- */
@@ -442,17 +463,39 @@ var additions=[
  hintCue:"Is the immune system too weak, too strong against something harmless, or attacking the body?"
 },
 {
- id:"var3-f171-dysfunction-evidence-best",unit:"f171",area:3,section:"3.2.1",type:"best",level:"stretch",
- register:"3.2.1-r07",cras:"Resources and Strategy: choose the category from limited evidence.",
- stem:"A patient has frequent severe infections, a normal allergy test and no joint or tissue damage. Which category fits best, and why?",
+ id:"var3-f171-dysfunction-evidence-best",unit:"f171",area:3,section:"3.2.1",catchup:"3.2.1",type:"best",level:"apply",
+ stepLegends:["Choose the condition to investigate","Choose the reason"],
+ register:"3.2.1-r07",cras:"Interpret a pattern in a clinical history and select the reason it supports further investigation.",
+ stem:"A patient has repeatedly needed hospital treatment for unusually severe infections. A skin-prick test for grass pollen was negative. Which immune condition does the infection history give most reason to investigate, and why?",
  options:["Immunodeficiency","Allergy","Autoimmune disease","A healthy immune response"],
  correct:0,
- reasons:["Frequent severe infections suggest that the immune response is too weak","An allergy is a response to a harmless substance, and the allergy test is normal","Autoimmune disease always causes infections, which are the main sign","A healthy immune response normally causes severe infections"],
+ reasons:["The repeated severe infections suggest the body may have difficulty clearing pathogens.","The pollen test shows the patient has a weak response to pathogens.","Repeated illness suggests the immune system is attacking the patient’s own tissues.","Needing treatment shows that the immune response is working normally."],
  reasonCorrect:0,
- model:"Immunodeficiency, because frequent severe infections suggest the immune response is too weak.",
- explain:"The evidence points to a weak response: infections are common and severe, with no sign of allergy or attack on the body's own tissue.",
- misconception:"A normal test result is evidence too: it helps to rule out a category.",
- hintCue:"Which type of problem would make infections more common?"
+ model:"Immunodeficiency. Repeated unusually severe infections can be a sign of reduced immune defence.",
+ explain:"The pattern warrants investigation. It cannot establish a diagnosis on its own. The skin-prick test concerns one allergen and does not measure the ability to clear an infection.",
+ misconception:"A negative test for grass pollen cannot exclude every allergy. An autoimmune condition involves a response against the body’s own tissues.",
+ hintCue:"Which observation tells you about the response to infections?"
+},
+{
+ id:"f171-immune-target-comparison",unit:"f171",area:3,section:"3.2.1",catchup:"3.2.1",type:"written",level:"apply",
+ register:"3.2.1-r07",tariff:3,listGroup:"sentences",listTitle:"Comparing the evidence for two immune responses",tariffNote:"Credit each target linked to its case and the limitation of swelling alone.",
+ stem:"Maya’s nose swells after exposure to grass pollen. Dan’s joints are swollen, and tests show an immune response against his joint tissue. Compare the likely immune responses. Explain why swelling alone cannot distinguish them.",
+ markPoints:["Maya’s pattern suggests an allergy to a usually harmless external substance, grass pollen.","Dan’s immune response targets his own joint tissue, supporting autoimmunity.","Inflammation can cause swelling in either case, so swelling does not identify the target."],
+ markNotes:[{accept:["Maya may react to pollen as an allergen"],notEnough:["Maya has swelling"]},{accept:["Dan’s own tissue is the target of the immune response"],notEnough:["Dan has an allergy to his joints"]},{accept:["the trigger or target helps distinguish the responses because both can cause inflammation"],notEnough:["one affects the nose and one affects a joint"]}],
+ model:"Maya’s reaction after pollen exposure suggests an allergy to an external substance. Dan’s response targets his own joint tissue, which supports autoimmunity. Both responses can cause inflammation and swelling, so the swelling itself cannot tell us what the immune system targeted.",
+ explain:"Link each interpretation to the evidence about the target. The same outward sign can have different causes.",
+ misconception:"Swelling at different body sites does not by itself establish which immune response occurred.",
+ hintCue:"What evidence in each record points to the target of the response?"
+},
+{
+ id:"f171-airway-mediator", unit:"f171", area:3, section:"3.2.1", catchup:"3.2.1", type:"written", level:"apply",
+ register:"3.2.1-r03", tariff:2, listGroup:"sentences", listTitle:"Explaining swelling in the airway", tariffNote:"Credit a named mediator and its linked effect on fluid movement.",
+ stem:"During an allergic asthma attack, fluid collects in the airway lining. Identify one substance released by mast cells and explain how it can cause this swelling.",
+ markPoints:["Mast cells release histamine.", "Nearby small blood vessels become more permeable, so more fluid enters the airway tissue."],
+ markNotes:[{accept:["another named mast-cell mediator that can increase vascular permeability, such as a cysteinyl leukotriene"],notEnough:["chemicals"]},{accept:["fluid leaks from blood vessels into the lining, causing swelling"],notEnough:["airway muscles contract"]}],
+ model:"Mast cells release histamine. It increases the permeability of small blood vessels, so fluid moves from the blood into the airway lining and the lining swells.",
+ explain:"Link the substance you name to fluid movement into the tissue.", misconception:"Muscle contraction also narrows an airway, but it does not explain a build-up of tissue fluid.",
+ hintCue:"Where could fluid in the lining have come from?"
 },
 {
  id:"var3-f171-asthma-immune-order",unit:"f171",area:3,section:"3.2.1",type:"order",level:"apply",
@@ -478,12 +521,12 @@ var additions=[
 {
  id:"var3-f171-booster-written",unit:"f171",area:3,section:"3.2.2",type:"written",level:"apply",
  register:"3.2.2-r06",cras:"Complexity: link a second dose to the memory response.",
- stem:"Some vaccines need a booster dose. Explain why a booster improves protection.",
- markPoints:["The first dose produces memory cells.","A booster dose makes the memory cells respond quickly.","More antibodies and more memory cells are made, so protection is stronger or lasts longer."],
- model:"The first dose produces memory cells. A booster makes them respond quickly, so more antibodies and more memory cells are made, which gives stronger and longer protection.",
- explain:"The second exposure acts like a secondary response, which is quicker and larger than the first.",
- misconception:"A booster does not restart the process; it builds on memory cells that are already there.",
- hintCue:"What does the immune system keep after the first dose?"
+ stem:"A person receives a booster after their first vaccine dose. Explain how a booster can improve protection.",
+ markPoints:["After the first dose, some lymphocytes that recognise the antigen remain as memory cells.","When they encounter the antigen again, the matching memory cells respond more quickly.","More antibody-producing cells can form quickly, raising the level of specific antibodies and improving protection."],
+ model:"The first dose leaves memory cells that recognise the antigen. On exposure again, matching memory B cells divide and can form antibody-producing cells. Specific antibody levels can rise more quickly, improving protection.",
+ explain:"Link the first dose to what remains in the body, then explain what can change after a second exposure.",
+ misconception:"A stronger response can reduce the risk of illness. It does not guarantee lifelong protection.",
+ hintCue:"What remains after the first response, and how does it affect the next response?"
 },
 
 /* ---------- F171 4.2 Monitoring ---------- */
@@ -501,8 +544,8 @@ var additions=[
  id:"var3-f171-screening-match",unit:"f171",area:4,section:"4.2.1",type:"match",level:"core",
  register:"4.2.1-r05",
  stem:"Match each screening programme to how it targets people.",
- pairs:[["Abdominal aortic aneurysm screening","Offered to older men, who are most at risk"],["Breast screening","Offered to women in the older age groups at higher risk, using mammograms"],["Cervical screening","Offered to women, using a sample of cells from the cervix"]],
- model:"AAA screening → older men; breast screening → older women, mammograms; cervical screening → women, sample of cells.",
+ pairs:[["Abdominal aortic aneurysm screening","Offered to older men, who are most at risk"],["Breast screening","Offered to women in the older age groups at higher risk, using mammograms"],["Cervical screening","Offered to eligible people with a cervix, using a sample to check for high-risk HPV"]],
+ model:"AAA screening → older men; breast screening → older women, mammograms; cervical screening → eligible people with a cervix, check for high-risk HPV.",
  explain:"Programmes target the groups with the highest risk, so more cases are found for each person screened.",
  misconception:"A screening test does not diagnose a disease. A positive result needs follow-up tests.",
  hintCue:"Which programme uses a mammogram?"

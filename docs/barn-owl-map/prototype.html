@@ -8,8 +8,8 @@
 <meta name="claude:search" content="A prototype of a barn owl conservation game played on a map of 25 squares. The player places meadows of rough grass and nest boxes on the map, runs ten years, and sees whether the pairs of owls reach a goal. Plain shapes in dusk colours, with two rounds. An ecology teaching game, also called the barn owl map prototype.">
 <style>
 /* Plan: a test of one idea, that the map can be the game board. Plain shapes only. One card for each round: goal or verdict, the map, the pieces, then the record of the ten years. */
-:root{--bg:#faf9f6;--surface:#fff;--ink:#24323e;--muted:#51606b;--line:#d5d9d4;--accent:#1f6b4a;--accent-ink:#fff;--owl:#96590f;--good:#1c7046;--warn:#8a5200;--soft:#eef1ea;--field:#d9dfc6;--far:#c4c2b4;--meadow:#9ccb78;--tuft:#2f6a2c;--water:#3f7fb5;--build:#6b4a32}
-@media (prefers-color-scheme:dark){:root{--bg:#141C20;--surface:#1D282D;--ink:#EAF0EE;--muted:#A6B6B8;--line:#34444A;--accent:#6FC39A;--accent-ink:#0F1A16;--owl:#E2AE66;--good:#7AD3A4;--warn:#F0B45C;--soft:#25343A;--field:#36453a;--far:#262c2b;--meadow:#4c7a3a;--tuft:#a9d48a;--water:#7db4e0;--build:#c9a27e}}
+:root{--bg:#faf9f6;--surface:#fff;--ink:#24323e;--muted:#51606b;--line:#d5d9d4;--accent:#1f6b4a;--accent-ink:#fff;--owl:#96590f;--good:#1c7046;--warn:#8a5200;--soft:#eef1ea;--field:#d9dfc6;--far:#c4c2b4;--meadow:#9ccb78;--tuft:#2f6a2c;--water:#3f7fb5;--build:#6b4a32;--vole:#5d3f2d;--house:#a8502f;--old:#7b8791}
+@media (prefers-color-scheme:dark){:root{--bg:#141C20;--surface:#1D282D;--ink:#EAF0EE;--muted:#A6B6B8;--line:#34444A;--accent:#6FC39A;--accent-ink:#0F1A16;--owl:#E2AE66;--good:#7AD3A4;--warn:#F0B45C;--soft:#25343A;--field:#36453a;--far:#262c2b;--meadow:#4c7a3a;--tuft:#a9d48a;--water:#7db4e0;--build:#c9a27e;--vole:#c39a7a;--house:#e39a78;--old:#8fa0a6}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:660px;margin:0 auto;padding:12px 16px 32px;display:flex;flex-direction:column;gap:14px}
@@ -20,7 +20,7 @@ button{font:inherit;color:inherit}
 .note{color:var(--muted);font-size:.875rem}
 .btn{min-height:48px;padding:0 16px;border-radius:.55rem;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--accent)}
-.sym{width:1.25em;height:1.25em;vertical-align:-.25em;flex:none}
+.sym{width:1.25em;height:1.25em;vertical-align:-.25em;flex:none}.sym.wide{width:1.875em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -28,22 +28,20 @@ button{font:inherit;color:inherit}
 <main>
 
 <style>
-header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}header h1{flex:1 1 100%}header .rounds{margin-left:auto}
-.tag{color:var(--warn);font-size:.875rem;font-weight:700}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}header h1{flex:1 1 auto}header .rounds{margin:10px 2px 0;align-items:center;color:var(--muted);font-size:.875rem}.snd{margin-left:auto;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:.55rem;cursor:pointer}.snd svg{width:24px;height:24px}.snd[aria-pressed="true"]{color:var(--muted)}.cell .n.lone{bottom:auto;top:23px;font-size:.6875rem;font-weight:600;padding:0 4px;color:var(--warn)}.ytab .va{font-size:1rem;font-weight:700;line-height:1;color:var(--muted)}.runbar:empty{display:none}.maphead .warnline{color:var(--warn)}.cell.can{box-shadow:inset 0 0 0 3px var(--accent)}.job{display:block;margin-top:.35rem}.more .note{margin:.4rem 0} /* one row: the name of the game and its rounds */
 .rounds{display:flex;gap:8px}
 .rounds button{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);background:var(--surface);border-radius:.55rem;cursor:pointer}
 .rounds button[aria-current="step"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
 </style>
 <header>
-  <h1>Barn owls: the map as the game</h1>
-  <p class="tag">Prototype in plain shapes</p>
-  <nav class="rounds" id="rounds" aria-label="Rounds"></nav>
+  <h1>Barn owls of Hugglescote</h1>
+  <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Mute sound"></button>
 </header>
 <p id="say" class="sr-only" role="status"></p>
 
 <style>
 .card{background:var(--surface);border:1px solid var(--line);border-radius:.875rem;padding:14px;display:flex;flex-direction:column;gap:10px}
-.goalrow,.vline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.goalrow,.vline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.goalrow{gap:4px 18px}.gpart{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
 .slots{display:inline-flex;gap:2px;align-items:center}.slots svg{width:36px;height:24px}
 .verdict{border:2px solid var(--line);border-radius:.55rem;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
 .verdict.yes{border-color:var(--good)}.verdict.no{border-color:var(--warn)}
@@ -54,26 +52,28 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}header h1{fle
 .board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:.55rem;overflow:hidden}
 .cell{position:relative;aspect-ratio:1;min-width:0;padding:0;border:0;background:var(--field);cursor:pointer;display:block}
 .cell.far{background-color:var(--far);background-image:repeating-linear-gradient(135deg,transparent 0 7px,rgba(0,0,0,.16) 7px 9px)}
-.cell svg{position:absolute;inset:0;width:100%;height:100%}
-.cell .n{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);font-size:.875rem;font-weight:700;line-height:1.2;padding:0 5px;border-radius:999px;background:var(--surface);color:var(--ink)}
+.cell>svg{position:absolute;inset:0;width:100%;height:100%}
+.cell .n{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);font-size:.875rem;font-weight:700;line-height:1.2;padding:0 5px 0 3px;border-radius:999px;background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;gap:1px;white-space:nowrap}.cell .n .sym{width:15px;height:15px;color:var(--good)}.cell .gone{color:var(--warn)}
 .cell[aria-disabled="true"]{cursor:default}
 
 .river{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ybadge{position:absolute;left:8px;top:8px;margin:0;padding:1px 10px;border-radius:999px;background:#17232A;color:#fff;font-weight:700;pointer-events:none;display:flex;align-items:center;gap:6px}.ybadge .sym{width:16px;height:16px;color:#fff}
-.maphint{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);margin:0;padding:8px 14px;border-radius:12px;background:var(--surface);color:var(--ink);border:2px solid var(--accent);font-weight:700;text-align:center;width:max-content;max-width:88%;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+/* The instruction and the pieces left are one strip joined to the top of the map (owner, 31 December 2026). It never covers a square and it stays while pieces are placed. */
+.maphead{margin:0;padding:6px 10px;border:2px solid var(--accent);border-bottom:0;border-radius:.55rem .55rem 0 0;background:var(--surface);font-size:.9375rem;font-weight:700;line-height:1.4}
+.maphead>span{display:block}.maphead .pips{vertical-align:-2px;margin-left:2px;gap:3px}.maphead .pips svg{height:14px}
+.maphead+.board{border-top-left-radius:0;border-top-right-radius:0}
 .legend{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.875rem;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:5px}
 .legend .scale{display:block;margin-left:auto;margin-right:2px;width:calc(20% - 2.4px);text-align:center;font-weight:700;line-height:1.25;border:2px solid var(--muted);border-top:0;border-radius:0 0 3px 3px}
 .legend i{display:inline-block;width:16px;height:16px;border-radius:3px;border:1px solid var(--line)}
 .legend .far{background-color:var(--far);background-image:repeating-linear-gradient(135deg,transparent 0 4px,rgba(0,0,0,.2) 4px 6px)}
-.pcap{font-weight:700}
-.events{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.9375rem}.events .note{flex:1 1 100%;margin:0}.events span{display:inline-flex;align-items:center;gap:4px}.events:empty{display:none}
-.events .gain .sym{color:var(--good)}.events .loss .sym{color:var(--warn)}
-/* the pieces */
-.tray{display:flex;flex-direction:column;gap:6px}
-.tools{display:flex;gap:6px}
-.tools button{flex:1;min-height:52px;padding:4px 8px;border:1px solid var(--line);background:var(--surface);border-radius:.55rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700}
-.tools button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.tools svg{width:28px;height:28px;flex:none}.tools small{display:block;font-size:.875rem;font-weight:400;line-height:1.15}.tools span{text-align:left;line-height:1.15}
+.pcap{font-weight:700}.pcap:empty{display:none}
+/* the reading moment: a small picture between the round's opening words */
+.chain{display:flex;align-items:flex-end;justify-content:center;gap:8px;padding:6px 0}.ci{display:inline-flex;flex-direction:column;align-items:center;gap:2px;font-size:.875rem;font-weight:700;text-align:center}
+.ci svg{width:72px;height:auto}.chain .ca{width:26px;height:14px;flex:none;color:var(--muted);margin-bottom:30px}
+details.about p{color:var(--muted);font-size:.875rem}
+.events{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.875rem}.events span{display:inline-flex;align-items:center;gap:4px}.events:empty{display:none}
+.events .sym{width:1.5em;height:1.5em}.events .sym.wide{width:2.25em}.events .gain .sym{color:var(--good)}.events .loss .sym{color:var(--warn)}
+/* the pieces left, drawn inside the instruction */
 .pips{letter-spacing:2px;display:inline-flex;gap:4px;vertical-align:-4px}.pips svg{width:auto;height:20px}.pips svg.used{opacity:.22;filter:grayscale(1)}
 .legend svg.lg{width:20px;height:17px;flex:none}
 .pmsg{color:var(--warn);font-weight:700}.pmsg:empty{display:none}
@@ -81,19 +81,22 @@ html{scroll-padding-bottom:84px}
 .runbar{position:sticky;bottom:0;z-index:2;display:flex;gap:8px;padding:8px 0;margin-bottom:-6px;background:var(--surface);border-top:1px solid var(--line)}.runbar .btn{flex:1 1 auto;padding:0 10px;white-space:nowrap}
 /* the record */
 .record{display:flex;flex-direction:column;gap:8px}.record:empty{display:none}
-.playing .record{opacity:.45;filter:blur(1.2px)} /* one place to look at a time: while the years play, the map is sharp and the record waits */
-#card{overflow-anchor:none}.filming .tray,.filming .legend{display:none}.stepping .pcap{min-height:3.25rem}.stepping .events{min-height:9.6rem;align-content:flex-start}
+#card{overflow-anchor:none}.filming .legend,.filming details.about{display:none}main:has(#card.filming){min-height:calc(100vh + 420px)} /* room to bring the goal to the top of the screen while the years run, however short the page is */.stepping .pcap{min-height:3.25rem}.stepping .events{min-height:4.5rem;align-content:flex-start} /* room for the longest year at each width (measured over 13,000 different years), so the graph below keeps its place */
+@media (min-width:540px){.stepping .events{min-height:2.9rem}}
+@media (max-width:388px){.stepping .events{min-height:6.05rem}}
+@media (max-width:358px){.stepping .pcap{min-height:4.8rem}.stepping .events{min-height:7.35rem}}
 table{border-collapse:collapse}
 .ytab{width:100%;table-layout:fixed;font-size:.875rem;line-height:1.2;font-variant-numeric:tabular-nums}
 .ytab th,.ytab td{border:0;padding:3px 0;vertical-align:bottom;text-align:center;font-weight:400}
 .ytab thead{display:table-footer-group}.ytab th[scope="row"]{width:3.6rem;text-align:left;font-weight:700;position:relative}.ytab .now{background-color:var(--soft)}
-.ytab .prow th,.ytab .prow td{padding-bottom:0;border-bottom:1px solid var(--line)}
-.ytab .prow td{background-image:linear-gradient(to top,transparent var(--goal),var(--good) var(--goal),var(--good) calc(var(--goal) + 2px),transparent calc(var(--goal) + 2px))}
-.ytab .gl{position:absolute;left:0;bottom:calc(var(--goal) - 8px);font-weight:400;color:var(--muted)}
-.ytab .stk{display:flex;flex-direction:column-reverse;align-items:center;gap:1px;height:calc(var(--pm) * 13px + 22px)}
-.ytab .stk svg{width:22px;max-width:100%;height:12px;flex:none}.ytab .stk b{line-height:1.15}
-.ytab .vb{display:inline-block;width:12px;background:var(--muted);border-radius:1.5px 1.5px 0 0;vertical-align:bottom}.ytab .v1{height:5px}.ytab .v2{height:10px}.ytab .v3{height:15px}
-.ytab .vrow td{height:26px;padding-top:6px}.ytab .wrow td{height:24px;vertical-align:middle}.ytab .wrow th{vertical-align:middle}.ytab .sym{width:15px;height:15px;vertical-align:middle}
+.ytab .prow th,.ytab .prow td{padding:0}
+.ytab .prow th{vertical-align:bottom;line-height:22px}.ytab .gl{position:absolute;left:0;bottom:calc(16.5px + var(--goal));font-weight:700;color:var(--good);white-space:nowrap;line-height:1.2}
+/* Both lines are borders, one piece for each column: a border is the same thickness in every column on every screen, which a line painted as a background was not. */
+.ytab .stk{position:relative;z-index:0;display:flex;flex-direction:column-reverse;align-items:center;gap:1px;height:calc(var(--pm) * 13px + 8px);box-sizing:border-box;border-bottom:2px solid var(--ink)} /* the base line */
+.ytab .stk::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:var(--goal);border-top:2px solid var(--good)} /* the goal line, behind any pair above it */
+.ytab .stk svg{width:22px;max-width:100%;height:12px;flex:none}.ytab .prow b{display:block;height:22px;line-height:22px}
+.ytab .vst{display:flex;flex-direction:column-reverse;align-items:center;gap:1px;color:var(--muted)}.ytab .vm{width:16px;height:9px;display:block}
+.ytab .vrow td{height:38px;padding:5px 0 3px;vertical-align:bottom}.ytab .vrow th{vertical-align:bottom}.ytab .wrow td{height:24px;vertical-align:middle}.ytab .wrow th{vertical-align:middle}.ytab .sym{width:15px;height:15px;vertical-align:middle}
 .ytab .yrow th.now{font-weight:700}
 .key{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.875rem;color:var(--muted)}.key span{display:inline-flex;align-items:center;gap:4px}.key svg{width:16px;height:16px;flex:none}.key svg.pk{width:22px;height:12px}
 details summary{cursor:pointer;color:var(--accent);font-weight:700;padding:10px 0}
@@ -103,40 +106,19 @@ details ul{margin:0;padding-left:20px}details li{margin:4px 0}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 <section class="card" id="card" aria-live="off"></section>
+<nav class="rounds" id="rounds" aria-label="Rounds"></nav>
 
 <details>
-  <summary>Words</summary>
+  <summary>What this model shows and leaves out</summary>
   <ul>
-    <li><strong>Field vole:</strong> a small mammal, like a mouse with a short tail, that lives in long grass. In this game, voles stand for all the small mammals that barn owls eat: voles, shrews and mice.</li>
-    <li><strong>Rough grass:</strong> long grass that grows in clumps and is not mown or grazed.</li>
-    <li><strong>Meadow:</strong> in this game, 20 hectares of rough grass, a fifth of a square.</li>
-    <li><strong>Hectare (ha):</strong> an area of land equal to a square 100 m by 100 m.</li>
-    <li><strong>Pair:</strong> a male and a female that nest together.</li>
-    <li><strong>Nest box:</strong> a wooden box put up for birds to nest in.</li>
-  </ul>
-</details>
-<details>
-  <summary>What this prototype is for</summary>
-  <p>It tests one idea from the review of the barn owl game: that the map can be the game board. On the website now, a student chooses amounts with buttons. Here a student places pieces on the map, and the map marks the squares that are too far from every nest.</p>
-  <ul>
-    <li>The calculation is the website's, with its road switched off. The land and the way of choosing are different.</li>
-    <li>Each square is 1 km across, which is 100 hectares. A meadow is 20 hectares of rough grass, a fifth of a square, and it is drawn that size. Every square also starts with 1 hectare of rough grass, which is not drawn.</li>
-    <li>In this model, only rough grass within 2 km of a nest feeds the pair there. The 2 km comes from the Barn Owl Trust's figure for the rough grass needed within 2 km of a nest site. It is the model's rule, not a limit on how far a real owl can fly.</li>
+    <li>This is a prototype in plain shapes. It tests one idea: that the map can be the game board.</li>
+    <li>Each square is 1 km across. A meadow is 20 hectares of rough grass, a fifth of a square, and it is drawn that size.</li>
+    <li>In this model a pair is fed only by rough grass within 2 km of its nest. The 2 km comes from the Barn Owl Trust's figure for the rough grass needed near a nest site. Real owls can fly further.</li>
+    <li>In this model each barn or nest box holds one pair. A real pair uses one or two nest sites and a few other places to roost.</li>
+    <li>Voles stand for all the small mammals that barn owls eat: voles, shrews and mice.</li>
     <li>You see one typical ten years: of 100 runs with different luck, the one nearest the middle.</li>
-    <li>The first ten years of each round wait for you: each year stays on the screen until you press Next year. After that, the ten years play at one year a second. Play and Skip are always there.</li>
-    <li>After a run, "With no meadows" or "With no nest boxes" gives the result for the same land with none of your pieces, so you can see what your pieces changed.</li>
-    <li>The shapes are plain on purpose. The artwork is a separate trial.</li>
+    <li>In round 3, houses on a crop field change almost nothing in this model. Real houses bring traffic too. A wildflower strip adds no voles here; in life it holds a few.</li>
     <li>The places of the barns are made up. Real nest sites are never shown, because barn owls are protected from disturbance at the nest.</li>
-  </ul>
-</details>
-<details>
-  <summary>What to look for when trying it</summary>
-  <ul>
-    <li>Is it clear what to do without reading the first line?</li>
-    <li>When you press Next year, can you say what happened in that year before you press again?</li>
-    <li>Does placing a piece on the map feel better than choosing an amount with a button?</li>
-    <li>After a miss, can you say why the owls did not reach the goal?</li>
-    <li>Round 2: can you say why nest boxes beside the barns do worse than nest boxes by the far meadows?</li>
   </ul>
 </details>
 
@@ -207,32 +189,52 @@ function typicalRun(rough, sites, start){ // 100 runs with different luck; the o
   const typ = [...runs].sort((a, b) => Math.abs(a.last - mL) - Math.abs(b.last - mL) || Math.abs(a.avg - mA) - Math.abs(b.avg - mA) || a.seed - b.seed)[0];
   return {typ, runs}; }
 window.__model = {runOnce, chanceEnv, typicalRun, RANGE, BARNS, idx};
+window.__calls = () => calls;
+window.__film = {end(){ const f = film; if (!f) return; filmStop(); document.getElementById("card").classList.remove("playing"); f.done(); }}; // for the check scripts only: jump to the verdict
 
 /* ============================== the game ============================== */
 const MEADOW = 20; // hectares of rough grass in one meadow
 // The land of the game: both barns side by side in the south-west corner, so most of the map is too far from a nest until a nest box goes up.
 const LAND = [idx(4,0), idx(4,1)];
 const ROUNDS = [
- {key:"food", title:"Round 1: food", brief:"Barn owls eat field voles. A field vole is like a mouse with a short tail, and it lives in rough grass. With too few voles, one pair here will probably be lost.", pieces:4, tools:["meadow"], goal:2, fixed:[],
-  goalText:"2 pairs after 10 years"},
- {key:"homes", title:"Round 2: homes", brief:"Both barns are full. The four meadows at the top right are too far from them, so no owl hunts there.", pieces:3, tools:["box"], goal:4, fixed:[idx(3,0), idx(3,2), idx(0,3), idx(0,4), idx(1,4), idx(1,3)],
-  goalText:"4 pairs after 10 years"}
+ {key:"food", title:"Round 1: food", brief:"Barn owls in England mainly eat rodents called field voles, which live in tall, rough grass. Barn owl populations in England are often limited by food availability.",
+  limit:"Farmers here grow crops and keep cattle. They can spare 4 meadows.", pieces:4, tools:["meadow"], goal:2, fixed:[],
+  start:"2 breeding pairs", goalText:"still 2 pairs after 10 years",
+  job:"plant the 4 meadows where the owls can use them.", done:"All 4 meadows are planted.", again:["Try again: move a meadow.", "Tap a meadow to pick it up."]},
+ {key:"homes", title:"Round 2: homes", brief:"Both barns are full. Barn owls do not defend a territory, so more pairs can nest here, even close together.",
+  limit:"Volunteers have made 3 nest boxes.", pieces:3, tools:["box"], goal:4, fixed:[idx(3,0), idx(3,2), idx(0,3), idx(0,4), idx(1,4), idx(1,3)],
+  start:"2 breeding pairs", goalText:"4 pairs after 10 years",
+  job:"put up the 3 nest boxes where more pairs can live.", done:"All 3 nest boxes are up.", again:["Try again: move a nest box.", "Tap a nest box to pick it up."]},
+ {key:"people", title:"Round 3: people", brief:"People need this land too. The village is growing, and the farm is sowing a strip of wildflowers for bees and butterflies.",
+  limit:"The village needs 2 fields of new houses, joined to the village. The farm has 1 wildflower strip to sow.", pieces:3, tools:["house", "strip"], count:{house:2, strip:1}, goal:5,
+  fixed:[idx(3,0), idx(3,2), idx(0,3), idx(0,4), idx(1,4), idx(1,3)], boxes:[idx(1,2), idx(0,2), idx(2,4)], village:[idx(3,1)], all:true,
+  start:"5 breeding pairs", goalText:"still 5 pairs after 10 years",
+  job:"fit them in without losing a pair of owls.", done:"Houses and wildflowers are in place.", again:["Try again: move a piece.", "Tap a piece to pick it up."]}
 ];
+const BIRD = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(1.06)"><path d="M0.4 6.4 L3.6 6.2 C4.6 3 6.6 0.9 9.6 0.4 C8.9 2.6 8.9 4.2 9.3 5.4 C9.9 4.3 11 3.7 12.1 3.9 C13.4 4.1 14.1 5.2 13.9 6.4 L15.2 7 L13.8 7.5 C13.2 8.9 11.6 9.8 9.4 9.9 C7 10 5 9.3 3.8 8.2 L1.2 9.2 Z" fill="currentColor"/></g>`; // a bird in flight, seen from the side
+const PATCH = (x) => `<path d="M${x} 18.2h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M${x + 2} 17.6c0-2.6-.6-4-1.4-5.2M${x + 5} 17.6c0-3.2 .1-4.8 .5-6.6M${x + 8} 17.6c0-2.6 .7-4 1.5-5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`; // a patch of ground with grass
 const SYM = {
   snow:`<path d="M10 2V18M3.1 6L16.9 14M16.9 6L3.1 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
   rain:`<path d="M10 2.5C13 7 15.5 9.5 15.5 12.5A5.5 5.5 0 0 1 4.5 12.5C4.5 9.5 7 7 10 2.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`,
-  chick:`<circle cx="10" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7.8" cy="10" r="1.1" fill="currentColor"/><circle cx="12.2" cy="10" r="1.1" fill="currentColor"/><path d="M9 12.5L10 14L11 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
-  arrive:`<path d="M2 10H12M8.5 6L12.5 10L8.5 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 3V17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
-  leave:`<path d="M3.5 3V17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.5 10H17.5M14 6L18 10L14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
-  lost:`<circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.4 14.6L14.6 5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
-  noplace:`<rect x="4" y="4" width="12" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 7.5L12.5 12.5M12.5 7.5L7.5 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+  // What happens to owls is drawn as a picture of the thing, in the page's own line style.
+  // chick: a chick's head, seen from the side, in a broken eggshell
+  chick:`<path fill-rule="evenodd" d="M9.2 2.1a4.1 4.1 0 1 0 0 8.2a4.1 4.1 0 1 0 0-8.2ZM10.5 4.3a1.05 1.05 0 1 0 0 2.1a1.05 1.05 0 1 0 0-2.1Z" fill="currentColor"/><path d="M13 4.9L16.6 6.4L13 7.9Z" fill="currentColor" stroke="currentColor" stroke-width=".8" stroke-linejoin="round"/><path d="M2.8 12.7L5.2 10.1L7.6 13.1L10 10.4L12.4 13.1L14.8 10.1L17.2 12.7C17.2 16.7 14.3 19.1 10 19.1C5.7 19.1 2.8 16.7 2.8 12.7Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>`,
+  // arrive: a bird coming down to a patch of grass (30 wide)
+  arrive:BIRD(0.6, 1.6, 14) + PATCH(19.4),
+  // lost: an owl's face with crosses for eyes
+  lost:`<circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 7.4L8.8 10.2M8.8 7.4L6 10.2M11.2 7.4L14 10.2M14 7.4L11.2 10.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 12.6L10 14.2L11 12.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>`,
+  // leave: a bird going up and away from a patch of grass (30 wide)
+  leave:PATCH(0.6) + BIRD(13, 5.6, -16),
+  // noplace: a nest box struck through
+  noplace:`<rect x="5" y="3" width="10" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="7.5" r="1.8" fill="currentColor"/><path d="M10 12V19" stroke="currentColor" stroke-width="2"/><path d="M2.5 16.5L17.5 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`,
   grass:`<path d="M5 19C5 12 3 8 2 5M10 19C10 10 10 6 11 2M15 19C15 12 17 9 18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
   box:`<rect x="5" y="3" width="10" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="7.5" r="2" fill="currentColor"/><path d="M10 12V19" stroke="currentColor" stroke-width="2"/>`,
   far:`<circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><path d="M10 6V11M10 14V14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
   yes:`<path d="M4 10.5L8.5 15L16 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
   no:`<path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>`
 };
-const sym = (k) => `<svg class="sym" viewBox="0 0 20 20" aria-hidden="true">${SYM[k]}</svg>`;
+const WIDE = {arrive:30, leave:30}; // these two pictures hold a bird and the ground, so they are one and a half times as wide
+const sym = (k) => `<svg class="sym${WIDE[k] ? " wide" : ""}" viewBox="0 0 ${WIDE[k] || 20} 20" aria-hidden="true">${SYM[k]}</svg>`;
 function owlFace(x, y, r){ const k = r / 10;
   return `<g transform="translate(${x},${y}) scale(${k})"><ellipse cx="0" cy="0" rx="11" ry="10" fill="#C98F45"/><path d="M0,-6 C-3.5,-10 -10,-8 -9,-1 C-8.5,4 -3.5,6 0,9 C3.5,6 8.5,4 9,-1 C10,-8 3.5,-10 0,-6 Z" fill="#FFF9EE"/><circle cx="-3.6" cy="-1.5" r="1.7" fill="#14100E"/><circle cx="3.6" cy="-1.5" r="1.7" fill="#14100E"/><path d="M0,0 L-1,3 L0,5 L1,3 Z" fill="#E2C2A4"/></g>`; }
 // One face is one owl. A pair is always drawn as two faces, on the map and in the goal, the verdict and the record.
@@ -247,51 +249,104 @@ function say(t){ $("say").textContent = ""; setTimeout(() => { $("say").textCont
 const reducedMotion = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 const scrollMode = () => reducedMotion() ? "auto" : "smooth";
 
-let G = {round:0, tool:["meadow", "box"], boards:[{m:[], b:[]}, {m:[], b:[]}], ran:{}, miss:{}, seen:{}, note:"", at:0};
+let G = {round:0, sound:true, warn:"", last:{}, boards:ROUNDS.map(() => ({m:[], b:[], h:[], w:[]})), ran:{}, miss:{}, seen:{}, read:{}, note:"", at:0}; // read: the round's opening words have been read and Begin pressed
 let film = null;
 const R0 = () => ROUNDS[G.round], B0 = () => G.boards[G.round];
-const meadowsOf = (i) => ROUNDS[i].fixed.concat(G.boards[i].m), sitesOf = (i) => LAND.concat(G.boards[i].b);
-const roughOf = (i, bare) => { const r = Array(N * N).fill(1); for (const c of bare ? ROUNDS[i].fixed : meadowsOf(i)) r[c] += MEADOW; return r; }; // bare: without the meadows the player planted
+const LISTS = {meadow:"m", box:"b", house:"h", strip:"w"}; // where each kind of piece is kept on a board
+const cnt = (rd, t) => rd.count ? rd.count[t] : rd.pieces;
+const toolOf = (i) => ROUNDS[i].tools.find((t) => G.boards[i][LISTS[t]].length < cnt(ROUNDS[i], t)) || null; // the piece to place next: a round's kinds of piece are placed in order
+const boxesOf = (i) => (ROUNDS[i].boxes || []).concat(G.boards[i].b), sitesOf = (i) => LAND.concat(boxesOf(i));
+const startOf = (i) => ROUNDS[i].all ? LAND.concat(ROUNDS[i].boxes || []) : LAND; // the nests that hold a pair when the round starts
+const meadowsOf = (i) => ROUNDS[i].fixed.concat(G.boards[i].m).filter((c) => !G.boards[i].h.includes(c) && !G.boards[i].w.includes(c)); // houses or wildflowers on a meadow take its rough grass
+const roughOf = (i, bare) => { const r = Array(N * N).fill(1); for (const c of bare ? ROUNDS[i].fixed : meadowsOf(i)) r[c] += MEADOW; if (!bare) for (const c of G.boards[i].h) r[c] = 0; return r; }; // bare: without the player's pieces
+const nextTo = (c, list) => list.some((d) => Math.abs(Math.floor(c / N) - Math.floor(d / N)) + Math.abs(c % N - d % N) === 1);
+function pruneHouses(i){ const bd = G.boards[i], keep = []; let grew = true; // houses must stay joined to the village
+  while (grew) { grew = false; for (const c of bd.h) if (!keep.includes(c) && nextTo(c, ROUNDS[i].village.concat(keep))) { keep.push(c); grew = true; } }
+  bd.h = bd.h.filter((c) => keep.includes(c)); }
 const reachOf = (sites) => { const n = Array(N * N).fill(0); for (const s of sites) for (const c of RANGE[s]) n[c]++; return n; };
-const used = (i) => G.boards[i].m.length + G.boards[i].b.length;
+const used = (i) => { const b = G.boards[i]; return b.m.length + b.b.length + b.h.length + b.w.length; };
 const memo = new Map();
-function result(i){ const key = i + "|" + [...G.boards[i].m].sort() + "|" + [...G.boards[i].b].sort();
-  if (!memo.has(key)) { const t = typicalRun(roughOf(i), sitesOf(i), LAND); memo.set(key, {run:t.typ, met:t.typ.last >= ROUNDS[i].goal, wins:t.runs.filter((r) => r.last >= ROUNDS[i].goal).length}); }
+function result(i){ const b = G.boards[i], key = i + "|" + [b.m, b.b, b.h, b.w].map((l) => [...l].sort()).join("|");
+  if (!memo.has(key)) { const t = typicalRun(roughOf(i), sitesOf(i), startOf(i)); memo.set(key, {run:t.typ, met:t.typ.last >= ROUNDS[i].goal, wins:t.runs.filter((r) => r.last >= ROUNDS[i].goal).length}); }
   return memo.get(key); }
 function without(i){ const key = "none|" + i; // the same land with none of the player's pieces
-  if (!memo.has(key)) memo.set(key, typicalRun(roughOf(i, true), LAND.slice(), LAND).typ.last); return memo.get(key); }
-function heldBack(i){ // what would help most, in the prototype's simple terms
+  if (!memo.has(key)) memo.set(key, typicalRun(roughOf(i, true), LAND.concat(ROUNDS[i].boxes || []), startOf(i)).typ.last); return memo.get(key); }
+const boardKey = (i) => { const b = G.boards[i]; return [b.m, b.b, b.h, b.w].map((l) => [...l].sort()).join("|"); };
+const REACH = "Owls hunt up to 2 km from their nest: 2 squares.";
+function heldBack(i){ // why the goal was missed, in the prototype's simple terms: a symbol and a sentence
+  if (ROUNDS[i].key === "people") { const gone = ROUNDS[i].fixed.length - meadowsOf(i).length;
+    return gone ? ["grass", `${gone === 1 ? "A meadow has" : gone + " meadows have"} gone under houses or wildflowers. ${gone === 1 ? "Its" : "Their"} voles went too.`] : ["grass", "There may be too little food for this many pairs."]; }
   const reach = reachOf(sitesOf(i)), wasted = meadowsOf(i).filter((c) => !reach[c]).length, lonely = G.boards[i].b.filter((s) => !meadowsOf(i).some((c) => RANGE[s].includes(c))).length;
-  if (ROUNDS[i].goal > 2 && G.boards[i].b.length < ROUNDS[i].goal - 2) return ["box", "there are too few places to nest. Both barns are full."];
-  if (lonely) return ["far", `${lonely === 1 ? "a nest box has" : lonely + " nest boxes have"} no meadow within 2 km.`];
-  if (wasted) return ["far", `${wasted === 1 ? "a meadow is" : wasted + " meadows are"} too far from any nest.`];
-  return ["grass", "there may be too little food for this many pairs."]; }
+  if (ROUNDS[i].goal > 2 && G.boards[i].b.length < ROUNDS[i].goal - 2) return ["box", "There are too few places to nest. Both barns are full."];
+  if (lonely) return ["far", `${lonely === 1 ? "A nest box has" : lonely + " nest boxes have"} no meadow within 2 km. ${REACH}`];
+  if (wasted) return ["far", `${wasted === 1 ? "A meadow is" : wasted + " meadows are"} too far from any nest. ${REACH}`];
+  return ["grass", "There may be too little food for this many pairs."]; }
+function whyMet(i){ const rd = ROUNDS[i], bd = G.boards[i]; // why the goal was met
+  if (rd.key === "people") return "Nothing the owls need was taken. Their rough grass and their nest sites are still there.";
+  if (rd.key === "homes") { const k = bd.b.filter((s) => meadowsOf(i).some((c) => RANGE[s].includes(c))).length;
+    return `${k === bd.b.length ? "Every nest box has" : k + " of your " + bd.b.length + " nest boxes have"} a meadow within 2 km, so new pairs could settle and feed.`; }
+  const reach = reachOf(sitesOf(i)), ok = bd.m.filter((c) => reach[c]).length;
+  return `${ok === bd.m.length ? "Every meadow is" : ok + " of your " + bd.m.length + " meadows are"} within 2 km of a nest, so the owls can hunt its voles.`; }
 
 /* ---- drawing the map ---- */
+const lostMark = (x, y, r) => { const k = r / 7; return `<g transform="translate(${x} ${y}) scale(${k.toFixed(2)})" class="gone"><circle r="7" fill="var(--surface)" stroke="currentColor" stroke-width="1.7"/><path d="M-4 -2.6L-1.2 .2M-1.2 -2.6L-4 .2M1.2 -2.6L4 .2M4 -2.6L1.2 .2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M-1 2.6L0 4.2L1 2.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></g>`; };
 function cellHTML(c, v){ // v: what this square shows now
-  const barn = LAND.includes(c), box = v.boxes.includes(c), meadow = v.meadows.includes(c), far = !v.reach[c];
+  const barn = LAND.includes(c), box = v.boxes.includes(c), meadow = v.meadows.includes(c), old = v.village.includes(c), house = v.houses.includes(c), strip = v.strips.includes(c), can = !!(v.can && v.can.includes(c)), far = v.show && !v.reach[c]; // v.show: this round has been run once, so the map may say what is in reach
   let s = `<svg viewBox="0 0 68 68" aria-hidden="true">`;
   if (meadow) { s += `<rect x="0" y="54.4" width="68" height="13.6" fill="var(--meadow)"/>`; // 20 hectares in a square of 100: a fifth of the square
     for (const [x, h] of [[7, 9], [17, 12], [28, 8], [39, 11], [50, 9], [60, 12]]) s += `<path d="M${x},67 q-3,-${h * 0.6} -4,-${h} M${x},67 q0,-${h * 0.7} 1,-${h + 2} M${x},67 q3,-${h * 0.6} 5,-${h - 1}" fill="none" stroke="var(--tuft)" stroke-width="1.6" stroke-linecap="round"/>`;
     for (let k = 0; k < (v.voles === undefined ? 2 : v.voles); k++) s += `<ellipse cx="${13 + k * 21}" cy="57" rx="6.8" ry="4.1" fill="#5d3f2d"/><circle cx="${18.8 + k * 21}" cy="54.6" r="2.3" fill="#5d3f2d"/><circle cx="${19.6 + k * 21}" cy="54.2" r=".7" fill="#fff"/>`; }
+  const homes = (xs, col) => xs.map(([x, y]) => `<path d="M${x},${y + 15} V${y + 6} L${x + 8},${y} L${x + 16},${y + 6} V${y + 15} Z" fill="${col}"/><rect x="${x + 6}" y="${y + 9}" width="4" height="6" fill="var(--surface)"/>`).join("");
+  if (old) s += homes([[5, 22], [26, 14], [47, 22], [16, 44], [38, 44]], "var(--old)");
+  if (house) s += homes([[8, 18], [44, 18], [26, 38]], "var(--house)");
+  if (strip) { s += `<rect x="0" y="54.4" width="68" height="13.6" fill="var(--field)" stroke="var(--tuft)" stroke-width=".8"/>`;
+    [[6, "#c2478f"], [15, "#e0a800"], [24, "#6a74d8"], [33, "#c2478f"], [42, "#e0a800"], [51, "#6a74d8"], [60, "#c2478f"]].forEach(([x, col], k) => { s += `<path d="M${x},67 V${59 + k % 2}" stroke="var(--tuft)" stroke-width="1.2"/><circle cx="${x}" cy="${58 + k % 2}" r="2.6" fill="${col}"/>`; }); }
   if (barn) s += `<path d="M17,44 V27 L34,15 L51,27 V44 Z" fill="var(--build)"/><rect x="29" y="31" width="10" height="13" fill="#1B1512"/>`;
   if (box) s += `<rect x="32.2" y="34" width="3.6" height="14" fill="var(--build)"/><rect x="24" y="17" width="20" height="18" rx="2" fill="var(--build)"/><circle cx="34" cy="26" r="4.6" fill="#1B1512"/>`;
   const n = v.at ? (v.at.get(c) || 0) : barn ? 2 : 0;
-  const gone = v.lost ? Math.min(v.lost.get(c) || 0, 2 - n) : 0, slots = n + gone; // an owl lost this year stays as a dashed outline for that year
-  if (barn || box) for (let k = 0; k < slots; k++) { const x = slots === 2 ? 24 + k * 20 : 34; s += k < n ? owlMark(x, 9.5, 8.4) : `<ellipse cx="${x}" cy="9.5" rx="9.2" ry="8.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>`; }
+  const gone = v.lost ? Math.min(v.lost.get(c) || 0, 2 - n) : 0, slots = n + gone; // an owl that died this year stays for that year as the same face with crosses that stands for "died" in the list under the map
+  if (barn || box) for (let k = 0; k < slots; k++) { const x = slots === 2 ? 24 + k * 20 : 34; s += k < n ? owlMark(x, 9.5, 8.4) : lostMark(x, 9.5, 8.4); }
   s += `</svg>`;
   const chicks = v.fled ? (v.fled.get(c) || 0) : 0;
-  if (chicks) s += `<span class="n" aria-hidden="true">+${chicks}</span>`;
-  const what = (barn ? "Barn" : box ? "Nest box" : "") + (barn || box ? `, ${n === 2 ? "a pair of owls" : n === 1 ? "one owl" : "empty"}. ` : "") + (meadow ? "Meadow. " : barn || box ? "" : "Field. ") + (far ? "Too far from any nest." : `Within 2 km of ${v.reach[c]} ${v.reach[c] === 1 ? "nest" : "nests"}.`);
-  return `<button type="button" class="cell${meadow ? " meadow" : ""}${far ? " far" : ""}" data-cell="${c}" tabindex="${c === G.at ? 0 : -1}" ${film ? `aria-disabled="true"` : ""} aria-label="Row ${Math.floor(c / N) + 1}, column ${c % N + 1}. ${what}">${s}</button>`; }
-function boardHTML(v){ let h = `<div class="board${v.weather ? " " + v.weather : ""}" id="board" role="group" aria-label="The land around Hugglescote, 5 km by 5 km. Use the arrow keys to move between its 25 squares.${film ? "" : ` Press a square to ${G.tool[G.round] === "box" ? "put up a nest box" : "plant a meadow"} there.`}">`;
+  if (chicks) s += `<span class="n" aria-hidden="true">${sym("chick")}+${chicks}</span>`;
+  if ((barn || box) && n === 1) s += `<span class="n lone" aria-hidden="true">no mate</span>`; // one owl is not half a pair: it is an owl without a mate
+  const what = (barn ? "Barn" : box ? "Nest box" : "") + (barn || box ? `, ${n === 2 ? "a pair of owls" : n === 1 ? "one owl with no mate" : "empty"}. ` : "") + (old ? "The village. " : house ? "New houses. " : strip ? "Wildflower strip. " : meadow ? "Meadow. " : barn || box ? "" : "Field. ") + (!v.show ? "" : far ? "Too far from any nest." : `Within 2 km of ${v.reach[c]} ${v.reach[c] === 1 ? "nest" : "nests"}.`);
+  return `<button type="button" class="cell${meadow ? " meadow" : ""}${far ? " far" : ""}${can ? " can" : ""}" data-cell="${c}" tabindex="${c === G.at ? 0 : -1}" aria-label="Row ${Math.floor(c / N) + 1}, column ${c % N + 1}. ${what}${can ? " Houses can go here." : ""}">${s}</button>`; }
+function boardHTML(v){ let h = (v.head ? `<p class="maphead" id="points">${v.head}</p>` : "") + `<div class="board${v.weather ? " " + v.weather : ""}" id="board" role="group" aria-label="The land around Hugglescote, 5 km by 5 km. Use the arrow keys to move between its 25 squares.${film ? " Press a square to pause or go on." : ` Press a square to ${({box:"put up a nest box", meadow:"plant a meadow", house:"build houses", strip:"sow the wildflower strip"})[toolOf(G.round)] || "take its piece back"} there.`}">`;
   for (let c = 0; c < N * N; c++) h += cellHTML(c, v);
-  return h + `</div>` + (v.badge ? `<p class="ybadge" id="pbadge">${v.badge}</p>` : "") + (v.hint ? `<p class="maphint" aria-hidden="true">${v.hint}</p>` : ""); }
-const HINT = {meadow:"Tap a square to plant a meadow", box:"Tap a square to put up a nest box"};
+  return h + `</div>` + (v.badge ? `<p class="ybadge" id="pbadge">${v.badge}</p>` : ""); }
+const HINT = {meadow:"Tap a square to plant a meadow", box:"Tap a square to put up a nest box", house:"Tap a marked square to build houses", strip:"Tap a square to sow the wildflower strip"};
+function canPlace(i, c, tool){ const rd = ROUNDS[i], bd = G.boards[i], nest = LAND.includes(c) || boxesOf(i).includes(c); // may this piece go on this square?
+  if (Object.values(LISTS).some((k) => bd[k].includes(c))) return false;
+  if (tool === "box") return !nest;
+  if (tool === "meadow") return !rd.fixed.includes(c);
+  if (nest || rd.village.includes(c)) return false;
+  return tool !== "house" || nextTo(c, rd.village.concat(bd.h)); }
 const PICON = {meadow:`<svg viewBox="0 0 34 20"><rect x="0" y="5" width="34" height="15" rx="3" fill="var(--meadow)"/><path d="M5,19 q-2,-5 -3,-8 M5,19 q0,-6 1,-10 M5,19 q2,-5 4,-7 M28,19 q-2,-5 -3,-8 M28,19 q0,-6 1,-10 M28,19 q2,-5 4,-7" fill="none" stroke="var(--tuft)" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="16" cy="13.5" rx="6" ry="3.7" fill="#5d3f2d"/><circle cx="21.2" cy="11.4" r="2.1" fill="#5d3f2d"/></svg>`,
   box:`<svg viewBox="0 0 20 20"><rect x="8.6" y="11" width="2.8" height="9" fill="var(--build)"/><rect x="3" y="1" width="14" height="12" rx="1.5" fill="var(--build)"/><circle cx="10" cy="7" r="3.2" fill="#1B1512"/></svg>`};
-const PIECE = {meadow:["Meadows left", "meadow"], box:["Nest boxes left", "nest box"]};
-const idleView = (extra) => Object.assign({meadows:meadowsOf(G.round), boxes:G.boards[G.round].b, reach:reachOf(sitesOf(G.round))}, extra);
+PICON.house = `<svg viewBox="0 0 20 20"><path d="M2,19 V9 L10,2 L18,9 V19 Z" fill="var(--house)"/><rect x="8" y="12" width="4" height="7" fill="var(--surface)"/></svg>`;
+PICON.strip = `<svg viewBox="0 0 34 20"><rect x="0" y="9" width="34" height="11" rx="3" fill="var(--field)" stroke="var(--tuft)" stroke-width=".8"/><circle cx="6" cy="9" r="3" fill="#c2478f"/><circle cx="17" cy="8" r="3" fill="#e0a800"/><circle cx="28" cy="9" r="3" fill="#6a74d8"/></svg>`;
+const PIECE = {meadow:["meadow", "meadows"], box:["nest box", "nest boxes"], house:["field of houses", "fields of houses"], strip:["wildflower strip", "wildflower strips"]};
+const ARROW = `<svg class="ca" viewBox="0 0 26 14" aria-hidden="true"><path d="M2 7H22M17 2.5L22.5 7L17 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const PICTURE = { // round 1: the food chain, with each arrow pointing from the food to the animal that eats it. Round 2: the piece.
+  food:`<p class="chain" role="img" aria-label="Food chain: rough grass is eaten by field voles, and field voles are eaten by barn owls.">
+    <span class="ci"><svg viewBox="0 0 44 30" aria-hidden="true"><rect x="2" y="20" width="40" height="9" rx="2" fill="var(--meadow)"/><path d="M8,28 q-3,-9 -5,-13 M8,28 q0,-11 1,-17 M8,28 q3,-8 6,-11 M21,28 q-3,-10 -5,-15 M21,28 q0,-13 1,-20 M21,28 q3,-9 6,-13 M34,28 q-3,-9 -5,-13 M34,28 q0,-11 1,-17 M34,28 q3,-8 6,-11" fill="none" stroke="var(--tuft)" stroke-width="1.8" stroke-linecap="round"/></svg><span>rough grass</span></span>${ARROW}
+    <span class="ci"><svg viewBox="0 0 44 30" aria-hidden="true"><ellipse cx="19" cy="19" rx="14" ry="8.4" fill="var(--vole)"/><circle cx="31.5" cy="14.5" r="5.2" fill="var(--vole)"/><circle cx="28.6" cy="9.8" r="2.4" fill="var(--vole)"/><circle cx="33.4" cy="13.6" r="1.2" fill="#fff"/><path d="M5.5,21 q-4,1 -4.5,-3" fill="none" stroke="var(--vole)" stroke-width="1.6" stroke-linecap="round"/></svg><span>field vole</span></span>${ARROW}
+    <span class="ci"><svg viewBox="0 0 44 30" aria-hidden="true">${owlMark(22, 15, 12.5)}</svg><span>barn owl</span></span></p>`,
+  people:`<p class="chain" role="img" aria-label="The pieces of this round: new houses, and a wildflower strip."><span class="ci">${PICON.house.replace("<svg ", '<svg aria-hidden="true" ')}<span>new houses</span></span><span class="ci">${PICON.strip.replace("<svg ", '<svg aria-hidden="true" ')}<span>wildflower strip</span></span></p>`,
+  homes:`<p class="chain" role="img" aria-label="A nest box: room for one more pair of barn owls."><span class="ci"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="19.6" y="27" width="4.8" height="17" fill="var(--build)"/><rect x="9" y="3" width="26" height="25" rx="3" fill="var(--build)"/><circle cx="22" cy="15" r="6.4" fill="#1B1512"/></svg><span>nest box: room for one more pair</span></span></p>`};
+function headHTML(i){ const rd = ROUNDS[i], t = toolOf(i); // the coach: what to do now, and nothing else
+  const two = (a, b) => `<span>${a}</span><span>${b}</span>`;
+  if (film) return two(`<span id="pbadge">${film.badge}</span>`, film.paused ? "Paused. Tap the map to go on." : "Tap the map to pause."); // while the years pass: the year and its pairs, and the one thing that can be done
+  let lines;
+  if (G.ran[rd.key]) lines = result(i).met ? ["Goal met.", i < ROUNDS.length - 1 ? "Press “Next round”." : "That is the last round so far."] : rd.again;
+  else if (!t) lines = [rd.done, "Now press “10 years later”."];
+  else { const n = cnt(rd, t), left = n - G.boards[i][LISTS[t]].length, [one, many] = PIECE[t];
+    const pips = `<span class="pips" aria-hidden="true">${Array.from({length:n}, (_, k) => PICON[t].replace("<svg ", `<svg class="${k < left ? "" : "used"}" `)).join("")}</span>`;
+    lines = [`${HINT[t]}.`, `You have ${left} ${left === 1 ? one : many} left. ${pips}`]; }
+  return G.warn ? `<span class="warnline">${G.warn}</span><span>${lines[0]}</span>` : two(lines[0], lines[1]); }
+const idleView = (extra) => Object.assign({meadows:meadowsOf(G.round), boxes:boxesOf(G.round), village:ROUNDS[G.round].village || [], houses:G.boards[G.round].h, strips:G.boards[G.round].w, reach:reachOf(sitesOf(G.round)), show:!!G.seen[ROUNDS[G.round].key],
+  can:!film && !G.ran[ROUNDS[G.round].key] && toolOf(G.round) === "house" ? [...Array(N * N).keys()].filter((c) => canPlace(G.round, c, "house")) : []}, extra);
 
 /* ---- the record of the ten years ---- */
 const EV = [["chick", "chicks", (n) => n === 1 ? "chick" : "chicks", true], ["arrive", "arrived", () => "arrived", true], ["lost", "died", () => "died over winter", false], ["leave", "left", () => "moved away", false], ["noplace", "noPlace", () => "found no nest site with enough food", false]];
@@ -302,104 +357,143 @@ const sumOf = (a) => a.reduce((x, y) => x + y, 0);
 const totalEvents = (run) => ({chicks:sumOf(run.chicks), arrived:sumOf(run.arrived), died:sumOf(run.died), left:sumOf(run.left), noPlace:sumOf(run.noPlace)});
 const voleLevel = (v) => v > 2 ? 3 : v < 0.5 ? 1 : 2;
 const voleWords = (v) => ["few voles", "an average number of voles", "many voles"][voleLevel(v) - 1];
-function yearLine(run, env, y){ const e = env[y]; return `Year ${y + 1}: ${voleWords(e.v)}${e.w === "ordinary" ? "" : `, then a ${e.w} winter`}. ${pairWord(run.pairs[y])}.`; }
+function yearLine(run, env, y){ const e = env[y]; return `Year ${y + 1}: ${voleChange(env, y) > 0 ? "more voles than the year before" : "fewer voles than the year before"}${e.w === "ordinary" ? "" : `, then a ${e.w} winter`}. ${pairWord(run.pairs[y])}.`; }
+const CYC = [1.0, 3.2, 1.0, 0.32];
+function voleChange(env, y){ const v = env[y].v, prev = y ? env[y - 1].v : v === 1 ? (env[1].v > 1 ? 0.32 : 3.2) : 1; return v > prev ? 1 : -1; } // year 1 is compared with the year before the ten began, which the four-year cycle gives
+const VOLE = `<svg class="vm" viewBox="0 0 16 9" aria-hidden="true"><ellipse cx="6.6" cy="5.4" rx="5.8" ry="3.4" fill="currentColor"/><circle cx="12.6" cy="4.1" r="2.5" fill="currentColor"/><circle cx="10.4" cy="1.9" r="1.2" fill="currentColor"/></svg>`;
+/* The graph of the ten years. One column for each year. Each pair is one mark, stacked up from a base line, with the number of pairs written under the stack,
+   and the goal is a line with its number written on it: a stack that touches the line has met the goal. Under the years, the voles of each year are drawn as one, two or three voles (few, average, many),
+   and a row for the winter appears only if there was a hard or a wet one. It is a table, so a screen reader reads it by year. */
 function yearTable(run, now, phase, goal){ const env = chanceEnv(run.seed), full = phase ? now : now - 1, pm = clamp(Math.max(...run.pairs, goal), 4, 8), ys = [...Array(10).keys()];
-  const td = (y, inner) => `<td${y === now ? ` class="now"` : ""}>${inner}</td>`;
-  return `<table class="ytab" style="--pm:${pm};--goal:${goal * 13 - 1}px" aria-label="Pairs of owls after each year. The line marks the goal: ${goal} pairs.">
+  const td = (y, inner) => `<td${y === now ? ` class="now"` : ""}>${inner}</td>`, winters = ys.some((y) => env[y].w !== "ordinary"); // the row is there from the first year, so the graph keeps its shape as the years go by
+  return `<table class="ytab" style="--pm:${pm};--goal:${goal * 13}px" aria-label="Pairs of owls after each year. The line marks the goal: ${goal} pairs.">
     <thead><tr class="yrow"><th scope="row">Year</th>${ys.map((y) => `<th scope="col"${y === now ? ` class="now"` : ""}>${y + 1}</th>`).join("")}</tr></thead><tbody>
-    <tr class="prow"><th scope="row"><span class="gl">goal</span>Pairs</th>${ys.map((y) => { const p = run.pairs[y];
-      return td(y, y > full ? "" : `<span class="stk"><span class="sr-only">${p}</span>${`<svg viewBox="0 0 22 12" aria-hidden="true">${pairMark(11, 6, 5.6)}</svg>`.repeat(p)}${!p || y === now ? `<b aria-hidden="true">${p}</b>` : ""}</span>`); }).join("")}</tr>
-    <tr class="vrow"><th scope="row">Voles</th>${ys.map((y) => { const lv = voleLevel(env[y].v); return td(y, y > now ? "" : `<i class="vb v${lv}"></i><span class="sr-only">${["few", "average", "many"][lv - 1]}</span>`); }).join("")}</tr>
-    <tr class="wrow"><th scope="row">Winter</th>${ys.map((y) => td(y, y > full || env[y].w === "ordinary" ? "" : sym(env[y].w === "hard" ? "snow" : "rain") + `<span class="sr-only">${env[y].w}</span>`)).join("")}</tr></tbody></table>`; }
-function keyHTML(run, upto){ const w = chanceEnv(run.seed).slice(0, upto + 1).map((e) => e.w);
-  return `<p class="key"><span><svg class="pk" viewBox="0 0 22 12" aria-hidden="true">${pairMark(11, 6, 5.6)}</svg>1 pair</span><span><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="9" width="4" height="5" rx="1" fill="currentColor"/><rect x="8" y="1" width="4" height="13" rx="1" fill="currentColor"/></svg>few or many voles</span>` +
-    (w.includes("hard") ? `<span>${sym("snow")}hard winter: snow hides the voles</span>` : "") + (w.includes("wet") ? `<span>${sym("rain")}wet winter: owls cannot hunt well in rain</span>` : "") + `</p>`; }
-function recordHTML(i, R, playing){ const head = `<h3>The ten years, year by year</h3>`;
+    <tr class="prow"><th scope="row"><span class="gl">Goal: ${goal}</span>Pairs</th>${ys.map((y) => { const p = run.pairs[y];
+      return td(y, y > full ? `<span class="stk"></span><b></b>` : `<span class="stk">${`<svg viewBox="0 0 22 12" aria-hidden="true">${pairMark(11, 6, 5.6)}</svg>`.repeat(p)}</span><b>${p}</b>`); }).join("")}</tr>
+    <tr class="vrow"><th scope="row">Voles</th>${ys.map((y) => { const up = voleChange(env, y) > 0; return td(y, y > now ? "" : `<span class="va" aria-hidden="true">${up ? "↑" : "↓"}</span><span class="sr-only">${up ? "more than the year before" : "fewer than the year before"}</span>`); }).join("")}</tr>` +
+    (winters ? `<tr class="wrow"><th scope="row">Winter</th>${ys.map((y) => td(y, y > full || env[y].w === "ordinary" ? "" : sym(env[y].w === "hard" ? "snow" : "rain") + `<span class="sr-only">${env[y].w}</span>`)).join("")}</tr>` : "") + `</tbody></table>`; }
+function keyHTML(run, upto){ const w = chanceEnv(run.seed).slice(0, upto + 1).map((e) => e.w); // words only for what the graph cannot say by itself
+  const k = (w.includes("hard") ? `<span>${sym("snow")}hard winter: snow hides the voles</span>` : "") + (w.includes("wet") ? `<span>${sym("rain")}wet winter: owls cannot hunt well in rain</span>` : "");
+  return k ? `<p class="key">${k}</p>` : ""; }
+function recordHTML(i, R, playing){ const head = `<h3>Pairs of owls, year by year</h3>`;
   if (playing) return head + `<div id="pchart"></div>`;
   return head + `<div id="pchart">${yearTable(R.run, 9, 1, ROUNDS[i].goal) + keyHTML(R.run, 9)}</div><div class="row"><button type="button" class="btn ghost" id="fwatch">${reducedMotion() ? "Step through the ten years" : "Watch again"}</button></div>` +
-    `<details><summary>What happened to the owls</summary><p class="events">${eventsHTML(totalEvents(R.run))}</p><p class="note">The land started with 4 owls and ended with ${R.run.owls[9]}. Most young barn owls leave the place where they hatched in their first autumn. In this model, half of the young that survive settle outside this land.</p></details>`; }
+    `<details class="more"><summary>More about these ten years</summary><p class="note">This is one typical ten years: of 100 runs with different luck, the one nearest the middle. This land ended with ${pairWord(ROUNDS[i].goal)} or more in ${R.wins} of the 100 (${R.wins}%).</p><p class="events">${eventsHTML(totalEvents(R.run))}</p><p class="note">The land started with ${startOf(i).length * 2} owls and ended with ${R.run.owls[9]}. Most young barn owls leave the place where they hatched in their first autumn. In this model, half of the young that survive settle outside this land.</p></details>`; }
 
 /* ---- one round ---- */
-const TOOL = {meadow:["grass", "<span>Meadow<small>20 ha</small></span>"], box:["box", "<span>Nest box</span>"]};
 function goalHTML(i, R){ const rd = ROUNDS[i];
-  if (!R) return `<p class="goalrow"><strong>Goal:</strong><span>${rd.goalText}</span>${film ? "" : slotsHTML(2, rd.goal)}</p>`;
-  const held = !R.met && (G.miss[rd.key] || 0) >= 2 ? heldBack(i) : null;
-  return `<div class="verdict ${R.met ? "yes" : "no"}" id="verdict" tabindex="-1"><p class="vline">${sym(R.met ? "yes" : "no")}<strong>${R.met ? "Goal met" : "Not yet"}</strong><span>${pairWord(R.run.last)} after 10 years</span>${slotsHTML(R.run.last, rd.goal)}</p><p class="note">Goal: ${pairWord(rd.goal)}.${used(i) ? ` With no ${rd.tools[0] === "box" ? "nest boxes" : "meadows"}: ${pairWord(without(i))}.` : ""}</p>` +
-    `<details class="sure"><summary>How sure is this?</summary><p class="note">This is one typical ten years. Luck changes the result. This board ended with ${pairWord(rd.goal)} or more in ${R.wins} of 100 runs (${R.wins}%).</p></details>` +
-    (held ? `<p class="held">${sym(held[0])}<span><strong>Check:</strong> ${held[1]}</span></p>` : "") +
-    (R.met ? `<div class="row">${i < ROUNDS.length - 1 ? `<button type="button" class="btn" data-round="${i + 1}">Next round</button>` : `<span class="note">That is the end of the prototype. The road, chance and poison would be the next rounds.</span>`}</div>` : "") + `</div>`; }
-function barHTML(){ if (film) { const next = `<button type="button" class="btn${film.paused ? "" : " ghost"}" id="fnext">${film.paused && film.y >= 9 ? "See the result" : "Next year"}</button>`, play = `<button type="button" class="btn ghost" id="fpause"${film.paused ? ` aria-label="Play the rest of the ten years"` : ""}>${film.paused ? "Play" : "Pause"}</button>`;
-    return (film.paused ? next + play : play + next) + `<button type="button" class="btn ghost" id="fskip" aria-label="Skip to the end of the ten years">Skip</button>`; }
-  const done = G.ran[R0().key] && result(G.round).met, notYet = !G.ran[R0().key] && !used(G.round); // the solid button is the next thing to do: first the map, then Run, then Next round
-  return `<button type="button" class="btn${done || notYet ? " ghost" : ""}" id="run">Run 10 years</button>`; }
+  // What there is now comes first, with its pairs drawn; then the goal. While the years run only the goal is kept.
+  if (!R) return `<p class="goalrow">${film ? "" : `<span class="gpart"><strong>Start:</strong>${slotsHTML(startOf(i).length, startOf(i).length)}<span>${rd.start}</span></span>`}<span class="gpart"><strong>Goal:</strong><span>${rd.goalText}</span></span></p>`;
+  const held = R.met ? null : heldBack(i);
+  return `<div class="verdict ${R.met ? "yes" : "no"}" id="verdict" tabindex="-1"><p class="vline">${sym(R.met ? "yes" : "no")}<strong>${R.met ? "Goal met" : "Not yet"}</strong><span>${pairWord(R.run.last)} after 10 years</span>${slotsHTML(R.run.last, rd.goal)}</p>` +
+    `<p class="held">${held ? sym(held[0]) : ""}<span><strong>Why:</strong> ${held ? held[1] : whyMet(i)}</span></p>` +
+    `<p class="note">Goal: ${pairWord(rd.goal)}. With no ${({food:"meadows", homes:"nest boxes", people:"new houses or wildflowers"})[rd.key]}: ${pairWord(without(i))}.</p>` +
+    (R.met && i === ROUNDS.length - 1 ? `<p class="note">That is the end of the prototype. The road, chance and poison would be the next rounds.</p>` : "") + `</div>`; }
+function barHTML(){ const i = G.round, rd = ROUNDS[i]; if (film) return ""; // while the years pass there is nothing to press
+  if (G.ran[rd.key]) return result(i).met && i < ROUNDS.length - 1 ? `<button type="button" class="btn" id="next" data-round="${i + 1}">Next round</button>` : ""; // after a miss the same land would give the same result, so there is no button until a piece moves
+  return toolOf(i) ? "" : `<button type="button" class="btn" id="run">10 years later</button>`; }
+const roundTitle = (i) => ROUNDS[i].title.replace(":", ` of ${ROUNDS.length}:`);
 function render(){ filmStop(); $("card").classList.remove("playing", "stepping", "filming");
-  const i = G.round, rd = ROUNDS[i], R = G.ran[rd.key] ? result(i) : null, left = rd.pieces - used(i), tool = G.tool[i];
-  $("rounds").innerHTML = ROUNDS.map((r, k) => `<button type="button" data-round="${k}" ${k === i ? `aria-current="step"` : ""}>${k + 1}<span class="sr-only">: ${r.title}</span></button>`).join("");
-  let h = `<h2 id="title" tabindex="-1">${rd.title}</h2><p>${rd.brief}</p><div id="pgoalbox">${goalHTML(i, R)}</div>`;
-  const placed = used(i), one = rd.tools.length === 1, t0 = rd.tools[0];
-  h += `<div class="boardwrap" id="boardwrap">${boardHTML(idleView(Object.assign(R ? {at:R.run.at[9]} : {}, {hint:placed ? "" : HINT[tool]})))}</div>`;
-  h += `<p class="legend"><span><svg class="lg" viewBox="14 12 40 34" aria-hidden="true"><path d="M17,44 V27 L34,15 L51,27 V44 Z" fill="var(--build)"/><rect x="29" y="31" width="10" height="13" fill="#1B1512"/></svg>${rd.tools.includes("box") ? `<svg class="lg" viewBox="0 0 20 20" aria-hidden="true"><rect x="8.6" y="11" width="2.8" height="9" fill="var(--build)"/><rect x="3" y="1" width="14" height="12" rx="1.5" fill="var(--build)"/><circle cx="10" cy="7" r="3.2" fill="#1B1512"/></svg>barn, nest box: places to nest` : "barn: a place to nest"}</span><span><i class="far"></i>too far: over 2 km from any nest</span><span class="scale" aria-hidden="true">1 km</span></p>`;
-  h += `<p class="pcap" id="pcap">${R ? "The land after a typical 10 years." : G.note || "Now: a pair of owls in each barn."}</p><div class="events" id="pev"></div>`;
-  h += `<div class="tray"><p id="points"><strong>${one ? PIECE[t0][0] : "Pieces left"}:</strong> <span class="pips" aria-hidden="true">` +
-    (one ? Array.from({length:rd.pieces}, (_, k) => PICON[t0].replace("<svg ", `<svg class="${k < left ? "" : "used"}" `)).join("") : "●".repeat(left) + "○".repeat(rd.pieces - left)) + `</span> ${left} of ${rd.pieces}</p>` +
-    (one ? "" : `<div class="tools" role="group" aria-label="Piece to place">` + rd.tools.map((t) => `<button type="button" data-tool="${t}" aria-pressed="${t === tool}"><svg viewBox="0 0 20 20" aria-hidden="true">${SYM[TOOL[t][0]]}</svg>${TOOL[t][1]}</button>`).join("") + `</div>`) +
-    (placed ? `<p class="note">Tap a ${one ? PIECE[t0][1] : "piece"} again to take it back.</p>` : "") + `<p class="pmsg" id="pmsg" role="status"></p></div>`;
+  const i = G.round, rd = ROUNDS[i], R = G.ran[rd.key] ? result(i) : null;
+  $("rounds").innerHTML = `<span>Round</span>` + ROUNDS.map((r, k) => `<button type="button" data-round="${k}" ${k === i ? `aria-current="step"` : ""}>${k + 1}<span class="sr-only">: ${r.title}</span></button>`).join("");
+  if (!G.read[rd.key]) { // the reading moment: the round's opening words, a picture, and Begin
+    $("card").innerHTML = `<h2 id="title" tabindex="-1">${roundTitle(i)}</h2><p>${rd.brief}</p>${PICTURE[rd.key]}<p>${rd.limit} <strong class="job">Your job: ${rd.job}</strong></p><div class="runbar" id="runbar"><button type="button" class="btn" id="begin">Begin</button></div>`; return; }
+  let h = `<h2 id="title" tabindex="-1">${roundTitle(i)}</h2><div id="pgoalbox">${goalHTML(i, R)}</div>`;
+  const seen = !!G.seen[rd.key];
+  h += `<div class="boardwrap" id="boardwrap">${boardHTML(idleView(Object.assign(R ? {at:R.run.at[9]} : {}, {head:headHTML(i)})))}</div>`;
+  const housePic = (col) => `<svg class="lg" viewBox="0 0 20 20" aria-hidden="true"><path d="M2,19 V9 L10,2 L18,9 V19 Z" fill="${col}"/><rect x="8" y="12" width="4" height="7" fill="var(--surface)"/></svg>`;
+  const barnPic = `<svg class="lg" viewBox="14 12 40 34" aria-hidden="true"><path d="M17,44 V27 L34,15 L51,27 V44 Z" fill="var(--build)"/><rect x="29" y="31" width="10" height="13" fill="#1B1512"/></svg>`, boxPic = `<svg class="lg" viewBox="0 0 20 20" aria-hidden="true"><rect x="8.6" y="11" width="2.8" height="9" fill="var(--build)"/><rect x="3" y="1" width="14" height="12" rx="1.5" fill="var(--build)"/><circle cx="10" cy="7" r="3.2" fill="#1B1512"/></svg>`;
+  h += `<p class="legend"><span>${barnPic}barn: a pair nests here</span>${rd.tools.includes("box") ? `<span>${boxPic}nest box: room for one more pair</span>` : ""}${rd.boxes ? `<span>${boxPic}nest box: a pair nests here</span>` : ""}${rd.village ? `<span>${housePic("var(--old)")}the village</span>` : ""}${seen && reachOf(sitesOf(i)).some((n) => !n) ? `<span><i class="far"></i>too far: over 2 km from any nest</span>` : ""}<span class="scale" aria-hidden="true">1 km</span></p>`;
+  h += `<p class="pcap" id="pcap">${R ? "The land after 10 years." : G.note || ""}</p><div class="events" id="pev"></div><p class="pmsg" id="pmsg" role="status"></p>`;
   h += `<div class="record" id="record">${R ? recordHTML(i, R) : ""}</div><div class="runbar" id="runbar"></div>`;
   $("card").innerHTML = h; $("runbar").innerHTML = barHTML(); }
 
 /* ---- the ten years on the map: summer, then winter. One place to look: the map. ---- */
+const YEAR_MS = 1500; // each year is held for a second and a half
+let AC = null;
+function audio(){ try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); return AC; } catch (e) { return null; } } // no sound is not an error
+function noiseCall(o){ const ac = audio(); if (!ac) return; // filtered noise, steady or fluttering: the page's stand-in for a barn owl's screaming, purring and hissing calls. Made here, not recorded.
+  const t = ac.currentTime + 0.05 + (o.at || 0), buf = ac.createBuffer(1, Math.floor(ac.sampleRate * o.len), ac.sampleRate), d = buf.getChannelData(0);
+  for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1;
+  const src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = buf;
+  bp.type = "bandpass"; bp.Q.value = o.q; bp.frequency.setValueAtTime(o.f0, t); bp.frequency.linearRampToValueAtTime(o.f1, t + o.len);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(o.gain, t + o.rise); g.gain.setValueAtTime(o.gain, t + o.len - o.fall); g.gain.linearRampToValueAtTime(0, t + o.len);
+  src.connect(bp); bp.connect(g);
+  if (o.flutter) { const lfo = ac.createOscillator(), depth = ac.createGain(), trem = ac.createGain(); lfo.frequency.value = o.flutter; depth.gain.value = o.depth; trem.gain.value = 1 - o.depth;
+    lfo.connect(depth); depth.connect(trem.gain); g.connect(trem); trem.connect(ac.destination); lfo.start(t); lfo.stop(t + o.len); }
+  else g.connect(ac.destination);
+  src.start(t); src.stop(t + o.len); }
+function chirpCall(){ const ac = audio(); if (!ac) return; // six short falling squeaks: the page's stand-in for a barn owl's chirrups and twitters
+  const t0 = ac.currentTime + 0.05, out = ac.createGain(); out.gain.value = 0.1; out.connect(ac.destination);
+  for (let k = 0; k < 6; k++) { const t = t0 + k * 0.1 + (k > 2 ? 0.02 * (k - 2) : 0), f = 3300 + 500 * Math.sin(k * 1.9), o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), g2 = ac.createGain();
+    o.frequency.setValueAtTime(f * 1.12, t); o.frequency.exponentialRampToValueAtTime(f * 0.86, t + 0.07); o2.frequency.setValueAtTime(f * 2.24, t); o2.frequency.exponentialRampToValueAtTime(f * 1.72, t + 0.07); g2.gain.value = 0.25;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 0.008); g.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(out); o.start(t); o2.start(t); o.stop(t + 0.09); o2.stop(t + 0.09); } }
+const CALLS = {chirrup:chirpCall,
+  purr:() => noiseCall({len:0.8, f0:1700, f1:2100, q:2.2, gain:0.16, rise:0.15, fall:0.3, flutter:24, depth:0.4}),
+  snore:() => { for (const at of [0, 0.7]) noiseCall({at, len:0.5, f0:4200, f1:4600, q:0.9, gain:0.1, rise:0.12, fall:0.2, flutter:32, depth:0.3}); },
+  screech:() => noiseCall({len:1.2, f0:2400, f1:3300, q:1.6, gain:0.14, rise:0.15, fall:0.3})};
+let calls = 0;
+function owlCall(){ calls++; if (G.sound) CALLS.chirrup(); } // heard when the land gains a pair
+const SND = {on:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  off:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`};
+function sndDraw(){ const b = $("snd"); b.innerHTML = G.sound ? SND.on : SND.off; b.setAttribute("aria-pressed", String(!G.sound)); } // the usual speaker: pressed means muted
+function filmToggle(){ const f = film; if (!f) return; clearTimeout(f.t);
+  if (reducedMotion()) { f.paused = true; filmStep(); if (film) say(`${$("pcap").textContent} ${eventsText(yearEvents(f.run, f.y))}.`); return; } // with motion reduced, each tap is one year
+  f.paused = !f.paused; filmDraw(); if (!f.paused) f.t = setTimeout(() => { if (film === f) filmStep(); }, YEAR_MS);
+  say(f.paused ? `Paused. ${$("pcap").textContent} ${eventsText(yearEvents(f.run, f.y))}.` : "Playing."); }
 function filmStop(){ if (film) { clearTimeout(film.t); film = null; } }
 function filmDraw(){ const f = film, y = f.y, e = f.env[y], bad = e.w !== "ordinary"; f.phase = 1; // one picture for each year: the land at the year's end
-  const at = f.run.at[y], prev = y ? f.run.at[y - 1] : new Map(LAND.map((s) => [s, 2])), lost = new Map();
+  const at = f.run.at[y], prev = y ? f.run.at[y - 1] : new Map(startOf(G.round).map((s) => [s, 2])), lost = new Map();
   if (f.paused) for (const [s, n] of prev) { const d = n - (at.get(s) || 0); if (d > 0) lost.set(s, d); }
   const badge = `Year ${y + 1}: ${pairWord(f.run.pairs[y])}` + (bad ? ` ${sym(e.w === "hard" ? "snow" : "rain")}${e.w} winter` : "");
   // Stepped: this year's chicks, lost owls and voles are shown and stay until the next tap. Played: only the owls change.
-  $("boardwrap").innerHTML = boardHTML(idleView({at, lost, fled:f.paused ? f.run.fled[y] : null, voles:f.paused ? voleLevel(e.v) : 2, badge}));
+  $("boardwrap").innerHTML = boardHTML(idleView({at, lost, fled:f.paused ? f.run.fled[y] : null, voles:f.paused ? voleLevel(e.v) : 2, head:(f.badge = badge, headHTML(G.round))}));
   $("pchart").innerHTML = yearTable(f.run, y, 1, R0().goal) + keyHTML(f.run, y);
   $("pcap").textContent = f.paused ? yearLine(f.run, f.env, y) : "An owl face is one owl. Two at a nest are a pair.";
-  const fl = f.run.fled[y], ch = fl ? [...fl.values()].filter((n) => n > 0) : [], tips = []; // explain only the marks that are on the map this year
-  if (ch.length) tips.push(`+${ch[0]} under a nest: ${ch[0] === 1 ? "1 chick" : ch[0] + " chicks"} raised there.`);
-  if (lost.size) tips.push("Dashed outline: an owl lost from that nest.");
-  $("pev").innerHTML = f.paused ? (eventsHTML(yearEvents(f.run, y)) || `<span>No owls gained or lost this year.</span>`) + (tips.length ? `<p class="note">${tips.join(" ")}</p>` : "") : "";
+  $("pev").innerHTML = f.paused ? eventsHTML(yearEvents(f.run, y)) || `<span>No owls gained or lost this year.</span>` : ""; // the chick and the face with crosses on the map are the same pictures as in this list
   $("card").classList.toggle("playing", !f.paused); $("card").classList.toggle("stepping", !!f.paused); $("card").classList.add("filming"); }
 function filmStep(){ const f = film; if (!f) return; clearTimeout(f.t); f.y++;
   if (f.y > 9) { filmStop(); $("card").classList.remove("playing"); return f.done(); }
-  filmDraw(); if (!f.paused) f.t = setTimeout(() => { if (film === f) filmStep(); }, 1000); }
+  if (f.run.pairs[f.y] > (f.y ? f.run.pairs[f.y - 1] : startOf(G.round).length)) owlCall(); // a pair gained: the softer call
+  filmDraw(); if (!f.paused) f.t = setTimeout(() => { if (film === f) filmStep(); }, YEAR_MS); }
 function filmStart(R, done, paused){ filmStop(); film = {run:R.run, env:chanceEnv(R.run.seed), y:-1, phase:1, paused:!!paused, done};
   $("pgoalbox").innerHTML = goalHTML(G.round, null); $("record").innerHTML = recordHTML(G.round, R, true); $("pmsg").textContent = ""; filmStep(); $("runbar").innerHTML = barHTML();
-  const fb = $(paused ? "fnext" : "fpause"); if (fb) fb.focus({preventScroll:true});
-  say(paused ? `${$("pcap").textContent} ${eventsText(yearEvents(R.run, 0))}. Press Next year to go on.` : "The ten years are playing. Pause, Next year and Skip are at the bottom of the round.");
+  const fb = document.querySelector(`[data-cell="${G.at}"]`); if (fb) fb.focus({preventScroll:true});
+  say(paused ? `${$("pcap").textContent} ${eventsText(yearEvents(R.run, 0))}. Press a square of the map for the next year.` : "The ten years are playing. Press a square of the map to pause.");
   $("pgoalbox").scrollIntoView({block:"start", behavior:scrollMode()}); }
-function run(){ if (film) return; const i = G.round, rd = ROUNDS[i], R = result(i);
-  G.ran[rd.key] = true; if (!R.met) G.miss[rd.key] = (G.miss[rd.key] || 0) + 1;
+function run(){ if (film) return; const i = G.round, rd = ROUNDS[i]; if (toolOf(i)) return; // every piece goes on the map first
+  const R = result(i); audio(); // the press that starts the years also lets the page make sound
+  G.ran[rd.key] = true; G.last[rd.key] = boardKey(i); G.warn = ""; if (!R.met) G.miss[rd.key] = (G.miss[rd.key] || 0) + 1;
   const first = !G.seen[rd.key]; G.note = "";
-  const finish = () => { G.seen[rd.key] = true; render(); const v = $("verdict"); if (v) v.focus({preventScroll:true}); $("pgoalbox").scrollIntoView({block:"start", behavior:"auto"}); say(`${R.met ? "Goal met" : "Not yet"}. ${pairWord(R.run.last)} after 10 years.`); };
-  if (!first && reducedMotion()) return finish();
-  filmStart(R, finish, first); } // the first ten years of a round are stepped, a year for each tap; later ones play
+  const finish = () => { G.seen[rd.key] = true; render(); const v = $("verdict"); if (v) v.focus({preventScroll:true}); $("pgoalbox").scrollIntoView({block:"start", behavior:"auto"}); say(`${R.met ? "Goal met" : "Not yet"}. ${pairWord(R.run.last)} after 10 years. ${R.met ? whyMet(i) : heldBack(i)[1]} ${headHTML(i).replace(/<[^>]+>/g, " ")}`); };
+  if (reducedMotion()) return finish();
+  filmStart(R, finish, false); } // one press, and the ten years play by themselves
 
 document.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.round !== undefined) { G.round = +b.dataset.round; G.note = ""; render(); $("title").focus({preventScroll:true}); $("card").scrollIntoView({block:"start"}); return; }
-  if (b.dataset.tool) { G.tool[G.round] = b.dataset.tool; render(); const again = document.querySelector(`[data-tool="${b.dataset.tool}"]`); if (again) again.focus({preventScroll:true}); return; }
-  if (b.dataset.cell !== undefined) { G.at = +b.dataset.cell; if (film) return; const c = +b.dataset.cell, i = G.round, rd = ROUNDS[i], bd = G.boards[i], tool = G.tool[i], barn = LAND.includes(c), msg = (t) => { $("pmsg").textContent = t; };
-    const list = tool === "meadow" ? bd.m : bd.b, top = b.getBoundingClientRect().top;
-    if (list.includes(c)) list.splice(list.indexOf(c), 1);                               // take the piece back
-    else if (tool === "box" && barn) return msg("A barn is already a place to nest.");
+  if (b.dataset.round !== undefined) { G.round = +b.dataset.round; G.note = ""; G.warn = ""; render(); $("title").focus({preventScroll:true}); $("card").scrollIntoView({block:"start"}); return; }
+  if (b.dataset.cell !== undefined) { G.at = +b.dataset.cell; if (film) return filmToggle(); const c = +b.dataset.cell, i = G.round, rd = ROUNDS[i], bd = G.boards[i], tool = toolOf(i), barn = LAND.includes(c), nest = barn || boxesOf(i).includes(c), msg = (t) => { G.warn = t; $("points").innerHTML = headHTML(i); say(t); }; // a tap that cannot be done is answered in the coach lines, where the eye already is
+    const mine = Object.values(LISTS).map((k) => bd[k]).find((l) => l.includes(c)), top = b.getBoundingClientRect().top, land = tool === "house" || tool === "strip";
+    if (mine) { mine.splice(mine.indexOf(c), 1); if (rd.village) pruneHouses(i); G.note = ""; }  // take the piece back
+    else if (!tool) return msg(`No pieces left. Tap a ${rd.tools.length > 1 ? "piece" : PIECE[rd.tools[0]][0]} to pick it up.`);
+    else if (tool === "box" && nest) return msg(barn ? "A barn is already a place to nest." : "A nest box is already here.");
     else if (tool === "meadow" && rd.fixed.includes(c)) return msg("That meadow is already in place.");
-    else if (used(i) >= rd.pieces) return msg("No pieces left. Tap a placed piece to take it back.");
-    else { list.push(c);
-      if (tool === "meadow") G.note = reachOf(sitesOf(i))[c] ? "In reach: owls can hunt these voles." : "Too far: no owl can hunt here.";
+    else if (land && nest) return msg("Owls nest here. Choose another square.");
+    else if (land && rd.village.includes(c)) return msg("The village is already here.");
+    else if (tool === "house" && !nextTo(c, rd.village.concat(bd.h))) return msg("New houses must join the village.");
+    else { const wasMeadow = meadowsOf(i).includes(c); bd[LISTS[tool]].push(c);
+      if (!G.seen[rd.key]) G.note = "";                                                  // before the first ten years the game does not say what a piece does: that is for the student to find out
+      else if (tool === "meadow") G.note = reachOf(sitesOf(i))[c] ? "In reach: owls can hunt these voles." : "Too far: no owl can hunt here.";
+      else if (tool === "house") G.note = wasMeadow ? "Houses on a meadow: its rough grass is gone." : "Houses on a crop field.";
+      else if (tool === "strip") G.note = wasMeadow ? "Wildflowers over a meadow: its rough grass is gone." : "Wildflowers on a crop field.";
       else { const k = meadowsOf(i).filter((m) => RANGE[c].includes(m)).length; G.note = k ? `Nest box up: ${k === 1 ? "1 meadow" : k + " meadows"} in reach.` : "Nest box up, but no meadow is in reach."; } }
-    if (!list.includes(c)) G.note = "";
-    delete G.ran[rd.key]; render(); const again = document.querySelector(`[data-cell="${c}"]`); if (again) { again.focus({preventScroll:true}); window.scrollBy(0, again.getBoundingClientRect().top - top); }
-    say(`${G.note} Left to place: ${rd.pieces - used(i)} of ${rd.pieces}.`); return; }
+    G.warn = ""; if (!toolOf(i) && boardKey(i) === G.last[rd.key]) G.ran[rd.key] = true; else delete G.ran[rd.key]; // the same land as the last run shows that run's result again
+    render(); const again = document.querySelector(`[data-cell="${c}"]`); if (again) { again.focus({preventScroll:true}); window.scrollBy(0, again.getBoundingClientRect().top - top); }
+    say(`${G.note} ${headHTML(i).replace(/<[^>]+>/g, " ")}`); return; }
+  if (b.id === "begin") { G.read[R0().key] = true; render(); $("title").focus({preventScroll:true}); $("card").scrollIntoView({block:"start"}); return; }
   if (b.id === "run") return run();
   if (b.id === "fwatch") return filmStart(result(G.round), () => { render(); const w = $("fwatch"); if (w) w.focus({preventScroll:true}); }, reducedMotion());
-  if (b.id === "fskip") { const f = film; filmStop(); $("card").classList.remove("playing"); if (f) f.done(); return; }
-  if (b.id === "fnext") { if (!film) return; clearTimeout(film.t); film.paused = true; filmStep();
-    if (film) { $("runbar").innerHTML = barHTML(); $("fnext").focus({preventScroll:true}); say(`${$("pcap").textContent} ${eventsText(yearEvents(film.run, film.y))}.`); } return; }
-  if (b.id === "fpause") { if (!film) return; clearTimeout(film.t); film.paused = !film.paused;
-    if (film.paused) { filmDraw(); say(`Paused. ${$("pcap").textContent} ${eventsText(yearEvents(film.run, film.y))}.`); } else { filmDraw(); const f = film; f.t = setTimeout(() => { if (film === f) filmStep(); }, 1000); }
-    if (film) { $("runbar").innerHTML = barHTML(); $("fpause").focus({preventScroll:true}); } return; }
+  if (b.id === "snd") { G.sound = !G.sound; sndDraw(); if (G.sound) CALLS.chirrup(); say(G.sound ? "Sound on." : "Sound muted."); return; }
 });
 document.addEventListener("keydown", (e) => { const b = e.target.closest && e.target.closest(".cell"); if (!b) return; // the map is one Tab stop
   const c = +b.dataset.cell, row = Math.floor(c / N), col = c % N;
@@ -407,7 +501,7 @@ document.addEventListener("keydown", (e) => { const b = e.target.closest && e.ta
   if (to === undefined) return; e.preventDefault(); if (to === c) return;
   G.at = to; b.tabIndex = -1; const next = document.querySelector(`[data-cell="${to}"]`); next.tabIndex = 0; next.focus(); });
 function start(saved){ if (saved && saved.boards && saved.boards.length === ROUNDS.length) G = Object.assign(G, saved);
-  render(); if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => JSON.parse(JSON.stringify(G))); }
+  G.warn = ""; G.last = G.last || {}; sndDraw(); render(); if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => JSON.parse(JSON.stringify(G))); }
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
 </script>
 </body>
