@@ -584,6 +584,11 @@ function relatedLinks(unit,id,origin,practice,label,back){
  const primary=activities+(exactLessonPractice?(resume||practiceLink):resume+build+(!resume&&!build?practiceLink:""));
  let further=exactLessonPractice?build+(resume?practiceLink:""):(build||resume?practiceLink:"");
  if(transplantTopic)further+='<a href="#challenge/f170/p-phys-treatment-types">Classify surgery, transplantation and artificial support</a>';
+ const focused=unit==="f170"&&window.KeystoneHumanProgressions?.tissueRoutes?.[id];
+ if(focused?.sectionRevise){
+  const activity="revise/f170/"+id+"?from="+origin;
+  if(!sameQuestionSet(activity,back))further+='<a href="#'+esc(activity)+'">'+esc(focused.title)+'</a>';
+ }
  const other=lessonFor(unit,id)?.further || [];
  for(const [route,title] of other){
   const href=route.startsWith("challenge/")?route+"?from="+origin:route;
@@ -1146,7 +1151,9 @@ function lessonRevision(unit,id,origin,scope){
  if(tissue){
   // Both Learn return links keep the original step of an unfinished set.
   const base="revise/f170/"+id,back=questionReturn(origin);
-  return {href:back?.split("?")[0]===base?back:base+"?from="+origin,title:tissue.title};
+  if(back?.split("?")[0]===base)return {href:back,title:tissue.title};
+  if(tissue.sectionRevise)return {href:"challenge/f170/"+id+"?from="+origin};
+  return {href:base+"?from="+origin,title:tissue.title};
  }
  if(window.KeystoneHumanChallenge?.canReviseLesson(unit,id,scope))return {href:"challenge/"+unit+"/"+scope+"?from="+origin};
  return {};
