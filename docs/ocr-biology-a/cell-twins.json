@@ -4152,6 +4152,30 @@
       "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
       "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
       "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "d14775fd74fdadc25aecf2cee2f45c327f49662338859dfc13bd0ccb34ada8fa",
+      "ocr": "2dda46b2635c53115a4d7efff9f752d9440afc47357504a0460b77e0a72d642a",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "024b874ffd4e2473da189c3684bf0991f31f72198352cbfc5b8ef5f9d0221faf",
+      "ocr": "ea8c2db749c9f8c4e2164654c5d16e7a0855b9c886b7c4a66b74f99844b3fca7",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "b379513ce5f0f329754b573ad291643e60243eef0ffa7b453b0ab57968a8347c",
+      "ocr": "bfb262bb0ea6fd56e361c60c95a1c31378ddfe543eb279a61fecdb2120c32689",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "f74427db0eab0ce5ced86cbb8bc8bfb1395cc4809fd68cd2f0bbbf763d85969f",
+      "ocr": "91200cf9b8b9f54b148fb010c9351b1307fa9bb8412b2133025ba5e7a55028bc",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
     }
   ]
 }
