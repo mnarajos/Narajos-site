@@ -553,10 +553,10 @@ var notes={
  [["cushions the brain and spinal cord", "supplies nutrients", "removes waste products"],["it is a fluid around the brain"]],
  [["to test for meningitis or another infection", "to look for bleeding around the brain"],["to check the brain"]]],
 "var3-f171-chemo-written":[
- [["chemotherapy drugs damage cells that are dividing quickly", "they interfere with cell division"],["chemotherapy kills cells"]],
+ [["cytotoxic drugs can damage DNA", "they interfere with cell division"],["chemotherapy kills cells"]],
  [["cancer cells divide fast, so they are affected"],["it kills the cancer (with no reason)"]],
- [["hair follicle cells divide rapidly", "cells lining the gut also divide quickly"],["healthy cells are damaged too"]],
- [["damage to hair follicle cells causes hair loss", "damage to gut lining cells causes nausea"],["side effects happen"]]],
+ [["damage to rapidly dividing hair follicle cells disrupts hair production"],["healthy cells are damaged too"]],
+ [["irritation of the gut can send signals that make the patient feel sick", "damage to the gut lining can contribute to nausea", "some drugs act on brain pathways that trigger nausea"],["side effects happen"]]],
 "var3-f171-koch-limit":[
  [["Healthy carriage is possible."], ["All carriers must be ill."]],
  [["The same observation in both groups is insufficient evidence of the cause."], ["Finding it in one patient proves the cause."]],

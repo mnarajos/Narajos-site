@@ -315,22 +315,22 @@ var additions=[
 {
  id:"var3-f171-chemo-written",unit:"f171",area:2,section:"2.1",type:"written",level:"apply",
  register:"2.1-r06",cras:"Complexity: link how a treatment works to its side effects.",
- stem:"Chemotherapy can cause hair loss and nausea. Explain why.",
- markPoints:["Chemotherapy drugs target cells that divide rapidly.","Cancer cells divide rapidly, so they are damaged.","Some healthy cells also divide rapidly, such as hair follicle cells and cells lining the gut.","Damage to these cells causes hair loss and nausea."],
- model:"Chemotherapy drugs target rapidly dividing cells, so they damage cancer cells. Hair follicle cells and gut lining cells also divide rapidly, so they are damaged too, causing hair loss and nausea.",
- explain:"The drugs cannot tell cancer cells from healthy cells that divide quickly.",
- misconception:"Hair loss is a side effect on healthy cells, not a sign the treatment has failed.",
- hintCue:"What do cancer cells and hair follicle cells have in common?"
+ stem:"A patient has hair loss and nausea during cytotoxic chemotherapy. Explain how treatment that damages dividing cells can cause these side effects.",
+ markPoints:["Cytotoxic drugs can disrupt cell division or damage DNA.","This can kill cancer cells as they divide.","Healthy cells in hair follicles also divide rapidly. Damage to them can interrupt hair growth and cause hair loss.","Effects on the gut can trigger signals that cause nausea. Some drugs can also act on the brain to cause nausea."],
+ model:"Cytotoxic drugs can damage dividing cancer cells. They can also damage dividing cells in hair follicles, interrupting hair growth. Effects on the gut can trigger signals to the brain that make the patient feel sick.",
+ explain:"One sound explanation for nausea is enough. Its cause and severity depend on the drug and the patient.",
+ misconception:"Side effects show that healthy tissues can be affected. They do not tell you how well the tumour is responding.",
+ hintCue:"Which healthy cells have to divide to keep hair growing?"
 },
 {
  id:"var3-f171-intervention-match",unit:"f171",area:2,section:"2.1",type:"match",level:"core",
  register:"2.1-r09",
  stem:"Match each type of treatment to what it does.",
- pairs:[["Drug treatment","Uses a chemical to act on a body process or a pathogen"],["Gene therapy","Replaces or changes a faulty gene"],["Cell therapy","Gives a patient new or modified cells"],["Organ transplant","Replaces a whole organ with a donor organ"]],
- model:"Drug → acts on a process or pathogen; gene therapy → changes a faulty gene; cell therapy → gives new cells; transplant → replaces a whole organ.",
+ pairs:[["Drug treatment","Uses a chemical to act on a body process or a pathogen"],["Gene therapy","Adds a working copy of a gene or changes a gene in the patient’s cells"],["Cell therapy","Gives a patient new or modified cells"],["Organ transplant","Provides a donor organ to take over the function of a failing organ"]],
+ model:"A drug acts on a process or pathogen. Gene therapy changes a gene or supplies a working copy. Cell therapy supplies cells. An organ transplant supplies a donor organ.",
  explain:"Treatments work at different levels: molecules, genes, cells and organs.",
- misconception:"Cell therapy is not the same as a transplant. It gives cells, not a whole organ.",
- hintCue:"Which treatment changes a gene, and which gives whole organs?"
+ misconception:"A bone marrow transplant is an example of cell therapy. The transplanted stem cells can make new blood cells.",
+ hintCue:"What does the patient receive in each example?"
 },
 {
  id:"f171-monitoring-timescales",unit:"f171",area:4,section:"4.2.1",catchup:"4.2.1",type:"written",level:"apply",
