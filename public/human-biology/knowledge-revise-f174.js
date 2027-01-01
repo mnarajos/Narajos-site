@@ -731,7 +731,7 @@
     misconception: "Glucose is a building unit of starch. It is not a chemical element.",
     hintCue: "Compare one glucose molecule with a chain of glucose units." });
   X("glucose-formula", "1.1", "core", "produce", "f174/1.1#glucose", "C:L R:L A:L S:L", {
-    catchup: "1.1", type: "short", stem: "In ring glucose, how many of the six carbon atoms lie outside the ring?", accepted: ["1", "one", "1 carbon", "one carbon"],
+    catchup: "1.1", type: "short", stem: "In the six-membered ring form of glucose, how many carbon atoms lie outside the ring?", accepted: ["1", "one", "1 carbon", "one carbon", "1 carbon atom", "one carbon atom"],
     model: "1", explain: "Five carbons and one oxygen form the six-membered ring. The carbon in CH₂OH lies outside it.",
     misconception: "The ring oxygen occupies a corner but does not count as a carbon.", hintCue: "Count carbon atoms separately from ring corners." });
   X("amino-side", "1.1", "apply", "produce", "f174/1.1#amino", "C:M R:L A:M S:M", {
