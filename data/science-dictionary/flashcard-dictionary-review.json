@@ -709,7 +709,7 @@
       "course": "gcse",
       "id": "c1-006",
       "q": "Define isotope",
-      "a": "Atoms of the same element with different numbers of neutrons",
+      "a": "Atoms of the same element with the same number of protons but different numbers of neutrons",
       "entry": "SCI-0481",
       "definition": "Atoms of the same element with the same number of protons but different numbers of neutrons.",
       "result": "agrees"
@@ -1314,7 +1314,7 @@
       "course": "gcse",
       "id": "c8-002",
       "q": "What is a formulation?",
-      "a": "A mixture made with components in carefully measured proportions",
+      "a": "A mixture that has been designed as a useful product",
       "entry": "SCI-0367",
       "definition": "A useful mixture designed with specific components in measured proportions.",
       "result": "agrees"
@@ -13068,6 +13068,89 @@
       "definition": null,
       "result": "no-entry",
       "reason": "Names one stage of the process of analytics."
+    },
+    {
+      "course": "gcse",
+      "id": "b2-011",
+      "q": "What is a double circulatory system?",
+      "a": "One side of the heart pumps blood to the lungs and the other side pumps blood to the rest of the body",
+      "entry": "SCI-1133",
+      "definition": "A circulation with two circuits. The right ventricle pumps blood to the lungs, and the left ventricle pumps blood to the rest of the body.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-043",
+      "q": "What is a dominant allele?",
+      "a": "An allele that is expressed even if only one copy is present. Saying it is ‘stronger’ does not score",
+      "entry": "SCI-1216",
+      "definition": "A dominant allele is always expressed, even if only one copy is present.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "b6-044",
+      "q": "What is the genome of an organism?",
+      "a": "All the genetic material of the organism. ‘All the chromosomes’ does not score",
+      "entry": "SCI-0393",
+      "definition": "All of the genetic material (DNA) that an organism has in its cells, including all its genes.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c4-025",
+      "q": "What is a strong acid?",
+      "a": "An acid that is completely ionised in aqueous solution",
+      "entry": "SCI-0881",
+      "definition": "An acid that splits up (ionises) completely when it dissolves in water.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "c5-022",
+      "q": "What is an exothermic reaction?",
+      "a": "A reaction that transfers energy to the surroundings. ‘Transfers energy’ on its own does not score",
+      "entry": "SCI-0343",
+      "definition": "Describes a reaction that transfers energy to the surroundings, usually heating them.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p1-015",
+      "q": "In physics, what is a system?",
+      "a": "An object or a group of objects that interact",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for this exact term; wording taken from AQA mark schemes."
+    },
+    {
+      "course": "gcse",
+      "id": "p1-016",
+      "q": "What is a renewable energy resource?",
+      "a": "An energy resource that is replenished as it is used",
+      "entry": "SCI-0777",
+      "definition": "An energy source replenished naturally quickly enough to be used repeatedly.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p5-031",
+      "q": "What is a vector quantity?",
+      "a": "A quantity that has both magnitude and direction",
+      "entry": "SCI-1239",
+      "definition": "A quantity that has both size and direction, such as force, velocity or displacement.",
+      "result": "agrees"
+    },
+    {
+      "course": "gcse",
+      "id": "p5-032",
+      "q": "What is elastic deformation?",
+      "a": "The object returns to its original shape when the force is removed",
+      "entry": null,
+      "definition": null,
+      "result": "no-entry",
+      "reason": "No GCSE dictionary entry for this exact term; wording taken from AQA mark schemes."
     }
   ]
 }
