@@ -26,8 +26,8 @@
       [["most variants raise risk but do not mean the person will become ill", "a result cannot predict ability to work"], ["the test might be wrong"]],
       [["people could be refused jobs because of their genes (discrimination)"], ["it is unfair"]]],
     "f172-r-a4-germline": [
-      [["editing an embryo changes gametes too, so children would not inherit the disorder"], ["it cures it"]],
-      [["off-target or unintended edits would also be passed on"], ["it is risky"]],
+      [["a corrected variant could be passed on through a gamete, reducing the risk of disease"], ["it cures it"]],
+      [["an unintended change could also be passed on"], ["it is risky"]],
       [["future generations cannot consent", "could be used for non-medical changes (designer babies)"], ["it is unethical (with no reason)"]]],
     "f173-r-a1-written": [
       [["bacteria multiply at room temperature, so the count rises"], ["the sample goes off"]],

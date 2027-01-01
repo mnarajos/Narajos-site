@@ -372,6 +372,13 @@
     markNotes: [{"accept": ["only body cells were treated"], "notEnough": ["the patient is healthier"]}, {"accept": ["the sperm or eggs still carry the original combination of alleles"], "notEnough": ["children never inherit the condition"]}],
     model: "The treatment changed liver cells. A child inherits alleles through a sperm and an egg. The treatment did not change either type of gamete, so it did not reduce the chance of passing on the allele.",
     explain: "Trace inheritance through the cells that contribute genetic material to a child.", misconception: "Relief of symptoms does not itself change inheritance.", hintCue: "Which cells supply a child’s alleles?" });
+  X("future-consent", "4.2.2", "apply", "produce", "f172/a4#crispr", "C:M R:L A:M S:M", {
+    catchup: "a4.engineering", type: "written", stem: "A family supports a proposed embryo edit to reduce the risk of an inherited disorder. Explain why the family’s agreement does not settle the question of consent for future generations.",
+    markPoints: ["If an unintended change is passed on through a gamete, it could affect a descendant’s health.", "That descendant cannot take part in the present decision or agree to that risk."],
+    markNotes: [{accept:["a future child could inherit an unwanted change"],notEnough:["every descendant will be affected"]},{accept:["the family's decision cannot express the wishes of a future person"],notEnough:["it is unethical"]}],
+    model: "A descendant could inherit an unintended change even though the family hopes to prevent disease. The family can express its own wishes, but the descendant has no opportunity to weigh that risk or agree to it.",
+    explain: "Link the biological possibility of inheritance to the person whose consent is at issue.",
+    misconception: "A possible benefit does not resolve the issue of who can consent.", hintCue: "Who might be affected but cannot take part in this decision?" });
   X("insulin-product", "4.2.1", "apply", "transfer", "f172/a4#engineering", "C:M R:L A:M S:M", {
     catchup: "a4.engineering", type: "written", stem: "A patient receives insulin made by genetically modified bacteria. Explain why the insulin injection is a protein treatment for the patient, although genetic engineering was used to make it.",
     markPoints: ["The bacteria were genetically changed so they could produce insulin.", "The patient receives the insulin protein. Their cells do not receive a change to their genes from the injection."],
@@ -435,9 +442,9 @@
     "Is every edit exactly where it was intended?");
   X("a4-germline", "4.2.2", "stretch", "transfer", "f172/a4#delivery", "C:H R:M A:H S:H", {
     type: "written", stem: "Compare editing an embryo with somatic gene therapy for an inherited disorder. Evaluate one benefit and two concerns of editing the embryo.",
-    markPoints: ["Embryo editing could change every cell, including gametes, so the change could be inherited and prevent the disorder in later generations.", "Unintended edits would also be inherited and could cause harm that is hard to predict.", "Future generations cannot consent, and there are concerns about non-medical uses."],
-    model: "Embryo editing could prevent inheritance, but off-target changes would be passed on and future generations cannot consent.",
-    explain: "The key difference is inheritance: germline changes pass to children, somatic ones do not.",
+    markPoints: ["If the edit corrects the disease-causing variant, it could reduce the risk of the disorder. A later generation could inherit the change through an egg or sperm.", "Unintended changes could also be passed on and could cause harm that is hard to predict.", "Future generations cannot consent, and there are concerns about non-medical uses."],
+    model: "An embryo edit could reduce the risk of disease. Unlike a change confined to somatic cells, an unintended change in the germline could also be inherited. Future generations cannot consent to that risk.",
+    explain: "Changes confined to treated body cells are not inherited. A germline change can be passed on.",
     misconception: "Somatic therapy does not routinely alter inheritance.",
     hintCue: "Which change can be passed to children, and why does that matter?" });
 
