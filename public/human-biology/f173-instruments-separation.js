@@ -42,12 +42,12 @@
 
   build("f173/3.4.centrifugation", "How does centrifugation separate blood and cell parts?",
     "Explain how spinning separates a mixture by size and density, and how differential centrifugation separates cell parts.",
-    ["A centrifuge spins tubes very fast. Larger and denser particles move to the bottom first and form a pellet. The liquid left above is the supernatant. Spun blood separates into red cells at the bottom, a thin layer of white cells and platelets, and plasma on top.",
-     "Differential centrifugation separates the parts of broken-open cells in steps. The first, slow spin gives a pellet of nuclei, the largest parts. The supernatant is poured off and spun faster to collect mitochondria, then faster still for much smaller parts. Samples are kept cold, in a solution with the same water concentration as the cells, so that the parts are not damaged."],
+    ["How readily a particle settles depends on its size and its density relative to the liquid. Spinning speeds up the separation. In blood collected with an anticoagulant, red cells pack at the bottom. White cells and platelets form a narrow middle band. Plasma stays above them and still contains dissolved substances such as glucose.",
+     "In a mixture of broken-open cells, larger parts such as nuclei settle relatively readily. The material collected at the bottom is the pellet. The liquid above it is the supernatant. A first spin gives a pellet rich in nuclei. Transferring the supernatant and spinning it faster can give a second pellet rich in mitochondria. Each fraction can still contain other material. Keeping the sample cold slows breakdown. A solution with a similar water potential helps limit damage from water moving into or out of the organelles."],
     ["Centrifugation separates by size and density.", "Differential centrifugation: spin, pour off the supernatant, spin faster.", "It separates groups of parts, not perfectly pure ones."],
     (kit, e) => [
-      { type: "input", key: "spin", heading: "Spinning a mixture", paragraphs: [e[0]] },
-      choice(kit, "top-layer", "Blood is spun in a centrifuge. What is found in the top layer?", "Plasma, which is least dense.",
+      { type: "input", key: "spin", heading: "Spinning a mixture", paragraphs: [e[0], "On a volume scale, the packed red-cell volume divided by total sample volume gives the red-cell fraction. For example, 1.8 mL in a 4.0 mL sample is 1.8 ÷ 4.0 × 100% = 45%. Count only the bottom layer in the numerator."] },
+      choice(kit, "top-layer", "Blood containing an anticoagulant is spun. What is found in the top layer?", "Plasma, which is least dense.",
         [["Red cells, which are most dense.", "Red cells are dense, so they collect at the bottom."], ["White cells and platelets only.", "These form the thin middle layer."], ["Glucose crystals that have settled.", "Glucose stays dissolved in the plasma."]],
         "The least dense part, plasma, stays on top.", "Which part of blood is a liquid?", "Revisit spinning a mixture."),
       { type: "input", key: "steps", heading: "Separating cell parts in steps", paragraphs: [e[1]], photos: () => [fig("diagram-bank/differential-centrifugation-three-spins.svg", 360, 248,
@@ -56,30 +56,30 @@
       choice(kit, "mito-step", "How are mitochondria collected after the nuclei have formed a pellet?", "Spin the supernatant again, faster.",
         [["Spin the pellet again, more slowly.", "The pellet holds the nuclei; the mitochondria are still in the liquid."], ["Add water and leave the tube to stand.", "Water would damage the parts, and standing does not separate them well."], ["Heat the supernatant until it boils.", "Boiling would destroy the mitochondria."]],
         "Mitochondria are smaller than nuclei, so they need a faster spin of the liquid left above.", "Where are the mitochondria after the first spin?", "Revisit the three spins."),
-      written("centrifuge-written", "Explain why mitochondria are not in the first pellet but are in the second.",
-        ["Mitochondria are smaller (and less dense) than nuclei.", "The first spin is too slow to bring them down, so they stay in the supernatant.", "The faster second spin of the supernatant brings them down."],
-        "Mitochondria are smaller than nuclei, so the slow first spin leaves them in the supernatant. Spinning the supernatant faster gives enough force to bring them down as a pellet.", "Compare the sizes of nuclei and mitochondria.")
+      written("centrifuge-written", "Explain why a later pellet can be richer in mitochondria than the first.",
+        ["Mitochondria are smaller than nuclei and generally settle less readily under these conditions.", "Many mitochondria remain in the supernatant after the first spin.", "The faster second spin of the supernatant brings them down."],
+        "The first pellet is enriched in nuclei. Many smaller mitochondria remain suspended. A faster spin of that supernatant can concentrate mitochondria in the next pellet.", "Compare the sizes of nuclei and mitochondria.")
     ]);
 
   build("f173/3.4.flowcytometry", "How does flow cytometry identify and count cells?",
     "Explain how flow cytometry measures single cells and interpret a simple scatter plot.",
-    ["In flow cytometry, cells flow in single file through a laser beam. Detectors record the light scattered by each cell. Light scattered forwards shows the cell's size. Light scattered to the side shows how much is inside it, such as granules. Antibodies carrying fluorescent (glowing) labels can be added to mark one type of cell.",
-     "Thousands of cells are measured each second and each is plotted as a dot. Dots that cluster together are likely to be the same type of cell. It is used to count white blood cells, for example CD4 cells in a person with HIV, and to help identify types of leukaemia. It is fast and counts many cells, but the machine is expensive, cells must be separate in a liquid and trained staff are needed."],
-    ["Cells pass a laser one at a time.", "Forward scatter shows size; side scatter shows inside detail; fluorescence shows labelled cells.", "Clusters of dots are counted as cell groups."],
+    ["In flow cytometry, cells flow in single file through a laser beam. Detectors record the light scattered by each cell. Forward scatter gives an indication of cell size. Side scatter gives an indication of internal complexity, such as granularity. A fluorescent antibody can reveal which cells carry the particular marker it binds to.",
+     "Thousands of cells are measured each second and each is plotted as a dot. Nearby dots have similar measurements. Different cell types can overlap on a scatter plot. A suitable marker can help distinguish them. It is used to count white blood cells, for example CD4 cells in a person with HIV, and to help identify types of leukaemia. It is fast and counts many cells, but the machine is expensive, cells must be separate in a liquid and trained staff are needed."],
+    ["Cells pass a laser one at a time.", "Use forward scatter to compare size and side scatter to compare internal complexity. Fluorescence provides separate evidence about a marker.", "Clusters of dots are counted as cell groups."],
     (kit, e) => [
       { type: "input", key: "principle", heading: "One cell at a time", paragraphs: [e[0]], photos: () => [fig("diagram-bank/flow-cytometry-laser.svg", 360, 300,
         "Cells pass one at a time through a narrow stream. A laser hits each cell. Detectors record light that shows size, inside detail and fluorescence from labels.",
         "Each cell is measured as it crosses the laser beam.")] },
-      choice(kit, "label-use", "Why are fluorescent antibodies added before flow cytometry?", "To mark one particular type of cell.",
+      choice(kit, "label-use", "Why are fluorescent antibodies added before flow cytometry?", "To detect a particular marker on cells.",
         [["To make all the cells the same size.", "Antibodies do not change cell size."], ["To break the cells into small parts.", "The cells need to stay whole to be measured."], ["To stop the cells passing the laser.", "The cells must pass the laser to be measured."]],
-        "Each antibody binds a particular molecule on some cells, so only those cells glow.", "What does an antibody bind to?", "Revisit one cell at a time."),
-      { type: "input", key: "plot", heading: "Reading a scatter plot", paragraphs: [e[1]], photos: () => [fig("contributed-photos/flow-cytometry-scatter-worked-example.webp", 720, 640,
+        "A signal above the background can indicate that the labelled antibody has bound its target. More than one cell type may carry that target.", "What does an antibody bind to?", "Revisit one cell at a time."),
+      { type: "input", key: "plot", heading: "Reading a scatter plot", paragraphs: [e[1], "Suppose 40 of 200 single cells carry a marker. The positive fraction is 40 ÷ 200, or 20%. To find the number per millilitre, you also need the total cell concentration. At 500 cells per millilitre, 20% corresponds to 100 marker-positive cells per millilitre."], photos: () => [fig("contributed-photos/flow-cytometry-scatter-worked-example.webp", 720, 640,
         "A scatter plot of side scatter against forward scatter with three clusters of dots. X is low on both axes, Y is in the middle and Z is high on both.",
         "Invented teaching data: three groups of white blood cells, X, Y and Z.")] },
       choice(kit, "largest-group", "On this plot, which group has the largest cells with the most inside detail?", "Group Z, high on both axes.",
         [["Group X, which is densest.", "A dense cluster means many similar cells, not large ones."], ["Group Y, in the middle.", "Y has middle values on both axes."]],
         "Forward scatter shows size and side scatter shows inside detail, so Z is highest on both.", "Which axis shows size?", "Revisit the plot."),
-      written("flow-written", "Give one advantage of flow cytometry over counting cells with a light microscope, and one disadvantage.",
+      written("flow-written", "Compare flow cytometry with counting cells using a light microscope. Include one advantage and one disadvantage of flow cytometry.",
         ["Advantage: measures many thousands of cells quickly, or can identify cell types using labels.", "Disadvantage: expensive, needs trained staff, or cells must be separated in a liquid."],
         "Flow cytometry measures thousands of cells each second, so the count is fast and based on many more cells. However, the machine is much more expensive and needs trained staff.", "Think about speed and cost.")
     ]);
@@ -87,7 +87,7 @@
   build("f173/3.4.hplc", "How does HPLC separate and measure substances?",
     "Explain how HPLC separates a mixture and interpret retention times and peaks.",
     ["High pressure liquid chromatography (HPLC) pumps a liquid carrying the sample through a column packed with very fine solid particles. Substances that are held more strongly by the solid move more slowly. Each leaves the column at a different time, and a detector records a peak.",
-     "The time taken to come out is the retention time. It helps to identify a substance when compared with a known standard run in the same conditions. A larger peak area means more of the substance. HPLC is used, for example, to measure HbA1c (haemoglobin with glucose attached) and drugs in blood. It separates well and is sensitive, but it is costly and two substances with the same retention time cannot be told apart by time alone."],
+     "The time taken to come out is the retention time. It helps to identify a substance when compared with a known standard run in the same conditions. For equal sample volumes run under the same conditions, a larger peak area for the same substance indicates a higher concentration. Compare the whole area under the peak. A narrow peak can be tall but have a small area. HPLC is used, for example, to measure HbA1c (haemoglobin with glucose attached) and drugs in blood. It separates well and is sensitive, but it is costly and two substances with the same retention time cannot be told apart by time alone."],
     ["Stronger hold on the solid means a longer retention time.", "Compare retention time with a standard to identify; compare peak area to find amount.", "High resolution, but costly; matching times are evidence, not proof."],
     (kit, e) => [
       { type: "input", key: "column", heading: "Through the column", paragraphs: [e[0]] },
@@ -98,17 +98,17 @@
         [["R, which has the tallest peak.", "Peak size relates to amount, not to how strongly it is held."], ["P, which is the first to come out.", "Coming out first means it was held least."], ["Q, which has the smallest peak.", "Peak size relates to amount, not to how strongly it is held."]],
         "The longer a substance takes to come out, the more strongly it was held.", "Which axis shows how long it took?", "Revisit retention time."),
       choice(kit, "identify", "A drug standard gives a peak at 5.8 minutes. The patient sample has a peak R at 5.8 minutes. What can be said?", "R may be the drug, under the same conditions.",
-        [["R is certainly the drug and nothing else.", "Another substance could have the same retention time."], ["R cannot be the drug, as it is too tall.", "Height shows amount, which does not rule out identity."], ["R has nothing to do with the standard.", "The matching retention time is evidence that links them."]],
+        [["R is certainly the drug and nothing else.", "Another substance could have the same retention time."], ["R cannot be the drug, as it is too tall.", "Peak height alone does not identify a substance. Compare retention times."], ["R has nothing to do with the standard.", "The matching retention time is evidence that links them."]],
         "A matching retention time supports identification but does not prove it.", "Could two substances take the same time?", "Revisit retention time."),
       written("hplc-written", "Explain how HPLC could show whether a patient has more of a substance in a second blood sample than in the first.",
         ["Run both samples under the same conditions.", "Find the peak with the same retention time as the standard.", "Compare the peak areas: a larger area means more of the substance."],
-        "Run both samples in the same conditions and find the peak whose retention time matches a standard. Compare the areas of that peak: a larger area in the second sample means there is more of the substance.", "What part of a peak relates to amount?")
+        "Inject equal sample volumes under the same conditions and find the peak whose retention time matches a standard. Compare the areas of that peak: a larger area in the second sample means there is more of the substance.", "What part of a peak relates to amount?")
     ]);
 
   build("f173/3.4.electrophoresis", "What can electrophoresis separate?",
     "Explain how electrophoresis separates DNA, proteins, cells and ions, and the role of PCR with DNA.",
-    ["In electrophoresis, a voltage is applied across a gel or a liquid. Charged particles move towards the oppositely charged electrode, and they move at different speeds. DNA is negatively charged, so it moves towards the positive electrode. In a gel, short pieces pass through more easily and travel further than long ones. A ladder of known lengths is run alongside to estimate size.",
-     "When there is very little DNA, the polymerase chain reaction (PCR) first makes many copies of the section wanted. Proteins separate by their charge and size, which can show an abnormal protein in blood. Ions and other small charged particles separate in a very fine tube. Whole cells can also be separated by the charge on their surface. Gel electrophoresis is fairly cheap, but similar sizes may not separate clearly."],
+    ["In electrophoresis, a voltage is applied across a gel or a liquid. Charged particles move towards the oppositely charged electrode, and they move at different speeds. DNA is negatively charged, so it moves towards the positive electrode. In a gel, short pieces pass through more easily and travel further than long ones. A ladder of known lengths is run alongside to estimate size. A sample band level with a 500-base-pair ladder band is approximately 500 base pairs long.",
+     "When there is very little DNA, the polymerase chain reaction (PCR) first makes many copies of the section wanted. For proteins that keep their natural charge, migration depends on charge as well as size. A DNA ladder cannot give a reliable size for those proteins. Ions and other small charged particles separate in a very fine tube. Whole cells can also be separated by the charge on their surface. Gel electrophoresis is fairly cheap, but similar sizes may not separate clearly."],
     ["Charged particles move towards the opposite charge.", "In a DNA gel, shorter pieces travel further.", "PCR copies DNA before electrophoresis when there is little of it."],
     (kit, e) => [
       { type: "input", key: "gel", heading: "Separating DNA in a gel", paragraphs: [e[0]], photos: () => [fig("diagram-bank/dna-gel-four-lanes.svg", 360, 330,
@@ -116,7 +116,7 @@
         "A ladder of known lengths and three samples.")] },
       choice(kit, "same-pattern", "Which two samples on this gel have the same band pattern?", "A and C, with bands level.",
         [["A and B, with two bands each.", "The number matches, but the positions do not."], ["B and C, with two bands each.", "Their bands are at different distances."]],
-        "Bands at the same distance are pieces of the same length.", "Look at how far the bands travelled.", "Revisit the gel."),
+        "Bands at the same distance suggest similar fragment lengths. They do not show the order of the bases.", "Look at how far the bands travelled.", "Revisit the gel."),
       { type: "input", key: "other", heading: "PCR, proteins, ions and cells", paragraphs: [e[1]] },
       choice(kit, "why-pcr", "Why is PCR used before electrophoresis of a very small DNA sample?", "To make enough DNA to be seen.",
         [["To give the DNA a positive charge.", "DNA stays negatively charged."], ["To separate the DNA pieces by size.", "The gel does the separating; PCR makes copies."], ["To cut the DNA into shorter pieces.", "PCR copies DNA; enzymes that cut DNA are a different tool."]],

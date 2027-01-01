@@ -16,6 +16,11 @@
     ...(source.startsWith("f173/3.5.2.colorimetry#") ? {catchup: "3.5.2.colorimetry"} : {}),
     ...(source.startsWith("f173/3.5.3.biosensors#") ? {catchup: "3.5.3.biosensors"} : {}),
     ...(id === "a3-strip" || source.startsWith("f173/3.1.strips#") ? {catchup: "3.1.strips"} : {}),
+    ...(id === "a3-centrifuge" ? {catchup: "3.4.centrifugation"} : {}),
+    ...(id === "a3-hplc" ? {catchup: "3.4.hplc"} : {}),
+    ...(id === "a3-flow" ? {catchup: "3.4.flowcytometry"} : {}),
+    ...(source.startsWith("f173/3.4.blots#") ? {catchup: "3.4.blots"} : {}),
+    ...(source.startsWith("f173/3.4.electrophoresis#") ? {catchup: "3.4.electrophoresis"} : {}),
     ...(["a1-refpop", "a1-within", "a1-confound"].includes(id) ? {catchup: "1.3"} : {}),
     ...(section === "2.4" ? {catchup: "2.4.microbiology"} : {}),
     ...(source.startsWith("f173/4.3.recording#") ? {catchup: "4.3.recording"} : {}),
@@ -87,14 +92,14 @@
   S("a1-delay", "1.2", "apply", "produce", "f173/a1#samples", "C:M R:M A:M S:M",
     "Two glucose samples come from the same patient at the same time. One is tested at once and one after a long delay without fluoride. Which result is expected?",
     [["The delayed sample shows lower glucose", ""],
-     ["The delayed sample shows higher glucose", "Cells in the tube use glucose, so it falls rather than rises."],
+     ["The delayed sample shows higher glucose", "Cells in the sample continue to use glucose after collection."],
      ["Both give exactly the same result", "Glucose is used by the cells during the delay."],
      ["The delayed sample shows no glucose at all", "Glucose falls with time but does not usually reach zero."]],
     "Without fluoride, cells keep respiring and use glucose, so the delayed sample reads lower.", "What do the cells in the tube keep doing?");
   S("a1-potassium", "1.2", "apply", "produce", "f173/a1#samples", "C:H R:M A:M S:M",
     "A blood sample was shaken hard and many red cells burst. Which result is most likely to be falsely high?",
     [["Potassium", ""],
-     ["Glucose", "Burst red cells do not add glucose; glucose tends to fall with delay."],
+     ["Glucose", "Glucose is not the result normally raised by red-cell haemolysis; cell metabolism can lower its measured level."],
      ["White cell count", "Bursting red cells does not increase the number of white cells."],
      ["Platelet count", "Red-cell damage does not add platelets."]],
     "Red cells contain a lot of potassium. When they burst, it enters the plasma and raises the measured level.", "What do red cells contain a lot of?");
@@ -139,7 +144,7 @@
   S("a1-refpop", "1.3", "core", "recognise", "f173/a1#reference", "C:M R:M A:M S:L",
     "Why is a reference range calculated from many healthy people rather than one?",
     [["Values vary between healthy people", ""],
-     ["One person gives a more accurate range", "A single person cannot show the spread of healthy values."],
+     ["One person gives a more accurate range", "One measurement cannot establish a reliable population range."],
      ["Healthy people all have the same value", "Values differ between healthy people, which is why a range is needed."],
      ["The range must include people with the disease", "A reference range describes healthy people."]],
     "Healthy people differ, so many are measured to find the spread of typical values.", "Do healthy people all have the same value?");
@@ -245,7 +250,7 @@
     "A full blood count shows haemoglobin below the reference range. Which symptom would this most likely help explain?",
     [["Tiredness, because less oxygen is carried", ""],
      ["Fever, because white cells are high", "The result concerns haemoglobin, not white cells."],
-     ["Easy bruising, because platelets are high", "High platelets do not cause bruising, and the result is about haemoglobin."],
+     ["Easy bruising, because platelets are high", "Bruising may be linked to abnormal platelet function or low platelet numbers; this result reports haemoglobin instead."],
      ["High blood glucose", "Glucose is measured separately by clinical chemistry."]],
     "Haemoglobin carries oxygen, so a low level reduces oxygen delivery and can cause tiredness.", "What does haemoglobin do?");
   S("a2-elisa", "2.5", "apply", "produce", "f173/2.5.immunoassays#results", "C:H R:H A:H S:M",
@@ -259,7 +264,7 @@
     "Why are used culture plates sterilised before disposal?",
     [["To kill microorganisms so they cannot infect people or spread", ""],
      ["To make the plates reusable for the next patient", "Plates are disposed of, not reused."],
-     ["To improve the growth of colonies", "Sterilising kills microorganisms."],
+     ["To improve the growth of colonies", "A used plate is going to be disposed of; preparing colonies for further growth is not the aim."],
      ["To remove the patient's name", "Labels are not the reason for sterilising."]],
     "Cultures may contain large numbers of pathogens, so they are sterilised to protect staff and others.", "What could be on the plates?");
 
@@ -281,8 +286,8 @@
   S("a3-strip", "3.1", "apply", "produce", "f173/a3#tests", "C:M R:M A:M S:M",
     "A urine reagent strip shows glucose. Why is a laboratory blood test still done?",
     [["To assess blood glucose control after a positive urine screen", ""],
-     ["Strips can never detect glucose", "Strips can detect glucose. They are a screen."],
-     ["Urine glucose proves diabetes on its own, so no other test is needed", "A screen result needs confirming before diagnosis."],
+     ["Strips can never detect glucose", "A urine reagent strip can detect glucose; the result is not automatically wrong."],
+     ["Urine glucose proves diabetes on its own, so no other test is needed", "Urine glucose alone is insufficient to establish a diagnosis."],
      ["The strip changes colour at random, so it cannot be relied on at all", "Strips react to the analyte, but they are less precise."]],
     "The strip detected glucose in urine. An appropriate blood test provides different evidence about blood glucose control.", "How precise is a strip?");
   X("a3-rf", "3.4", "apply", "produce", "f173/a3#worked", "C:M R:M A:M S:M", {
@@ -323,9 +328,9 @@
   S("a3-benedict-negative", "3.3.1", "core", "produce", "f173/3.3.1.tests#sugars", "C:M R:M A:M S:M",
     "A urine sample is heated with Benedict's reagent and stays blue. Which conclusion is correct?",
     [["No reducing sugar was detected at the sensitivity of this test", ""],
-     ["There is definitely no sugar of any kind in the urine", "The test only detects reducing sugars, and only above a certain concentration."],
+     ["There is definitely no sugar of any kind in the urine", "A negative result for one category of sugar does not rule out every kind."],
      ["The reagent has turned positive for protein", "Biuret detects protein; Benedict's does not."],
-     ["The sample must be starch, so it needs iodine", "A blue result does not identify starch. It means no reducing sugar was detected."]],
+     ["The sample must be starch, so it needs iodine", "A blue Benedict's result does not by itself identify starch."]],
     "Benedict's turns from blue to green, yellow, orange or brick-red as reducing sugar increases. Blue means none detected, not none present.", "What does the test detect, and how sensitive is it?");
   S("a3-fehling-aldehyde", "3.3.1", "core", "recognise", "f173/3.3.1.tests#sugars", "C:M R:M A:M S:L",
     "Fehling's test on a sample gives a brick-red precipitate. What does this show?",
@@ -338,9 +343,58 @@
     "A sample is shaken with ethanol, then water is added. A cloudy white layer forms. A Sudan III test on another portion would show what?",
     [["Red-stained lipid droplets", ""],
      ["A blue-black colour", "Blue-black is iodine with starch."],
-     ["No stain, because Sudan III detects sugars", "Sudan III is a fat-soluble stain for lipids, not sugars."],
+     ["No stain, because Sudan III detects sugars", "Sudan III is a fat-soluble dye; it is not used to detect sugars."],
      ["A purple solution", "Purple is the biuret test for protein."]],
     "A cloudy emulsion shows lipid. Sudan III dissolves in lipid and stains it red, so both tests point to the same compound.", "What does Sudan III dissolve in?");
+  X("blot-dna", "3.4", "core", "produce", "f173/3.4.blots#which", "C:L R:L A:L S:L", {
+    type: "short", stem: "Which blot detects fragments containing a particular DNA sequence?",
+    accepted: ["Southern", "Southern blot", "Southern blotting"], model: "Southern blot",
+    explain: "A complementary probe detects the DNA sequence.", misconception: "A Northern blot detects RNA.", hintCue: "Which blot tests the gene itself?" });
+  X("blot-antibody", "3.4", "core", "produce", "f173/3.4.blots#which", "C:L R:L A:L S:L", {
+    type: "short", stem: "What type of recognition molecule binds the target protein on a Western blot?",
+    accepted: ["antibody", "antibodies", "primary antibody", "specific antibody", "labelled antibody", "labeled antibody"], model: "An antibody",
+    explain: "An antibody recognises part of the protein. The detected signal marks its position.", misconception: "Base pairing is used to recognise nucleic acid sequences.", hintCue: "What can bind a specific antigen?" });
+  X("blot-stage", "3.4", "core", "complete", "f173/3.4.blots#which", "C:M R:M A:L S:L", {
+    type: "order", stem: "Order these stages to show how a blot reveals a particular molecule in a mixture.",
+    items: ["Separate the molecules in a gel", "Transfer the separated pattern onto a membrane", "Allow a detector to bind its target", "Record the signal from the bound detector"],
+    model: "Separate → transfer → bind → record.", explain: "Transfer preserves the band positions so the signal can be linked to a separated band.",
+    misconception: "Transfer alone does not identify the target.", hintCue: "When is the band pattern established?" });
+  X("blot-probe", "3.4", "core", "produce", "f173/3.4.blots#which", "C:M R:L A:M S:L", {
+    type: "written", stem: "Explain how a labelled nucleic acid probe picks out one sequence among many on a membrane.",
+    markPoints: ["The probe binds by complementary base pairing.", "Its label gives a detectable signal where the probe has bound."],
+    markNotes: [{accept:["matching complementary bases"],notEnough:["it sticks"]},{accept:["the label reveals the position"],notEnough:["the membrane makes a copy"]}],
+    model: "Bases in the probe pair with complementary bases in the target sequence. The label makes the position of the bound probe detectable.",
+    explain: "Complementarity accounts for binding. The label accounts for detection.", misconception: "The label itself does not select the sequence.", hintCue: "What determines which sequence binds?" });
+  X("blot-comigration", "3.4", "apply", "transfer", "f173/3.4.blots#which", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two proteins migrate the same distance in a gel. Explain how a Western blot could show whether one particular protein is present there.",
+    markPoints: ["Band position alone cannot distinguish the two proteins.", "An antibody specific to the protein can give a signal at that position after transfer."],
+    markNotes: [{accept:["similar migration need not mean identical protein"],notEnough:["there is one band"]},{accept:["target-specific antibody binding on the membrane"],notEnough:["compare the band heights again"]}],
+    model: "Either protein could account for a band at that position. After transfer, an antibody that recognises the target can reveal whether the target contributes to that band.",
+    explain: "The antibody adds evidence about identity to the separation evidence.", misconception: "A visible band can contain more than one protein.", hintCue: "What information does an antibody add?" });
+  X("blot-transcript", "3.4", "apply", "transfer", "f173/3.4.blots#which", "C:M R:M A:M S:M", {
+    type: "written", stem: "Both samples contain a gene. Only sample B gives a Northern blot signal for its RNA. Describe what this result shows about B and what it leaves uncertain about A.",
+    markPoints: ["The target RNA was detected in B.", "RNA in A might be absent or below the detection limit."],
+    markNotes: [{accept:["there is evidence of transcription in B"],notEnough:["only B has the gene"]},{accept:["failure to detect RNA is not proof of zero RNA"],notEnough:["A definitely never transcribed the gene"]}],
+    model: "The target transcript was detected in B. No transcript was detected in A, but an amount below the detection limit could give that result.",
+    explain: "Both samples already have evidence for the DNA.", misconception: "Silence on an RNA blot does not show that the DNA is missing.", hintCue: "What molecule made the signal?" });
+  X("blot-function", "3.4", "apply", "transfer", "f173/3.4.blots#which", "C:M R:M A:M S:M", {
+    type: "written", stem: "An antibody detects an enzyme on a Western blot. Explain why this result alone cannot show that the enzyme catalyses its reaction.",
+    markPoints: ["The antibody detected the enzyme protein.", "The blot did not measure substrate conversion or product formation."],
+    markNotes: [{accept:["presence of the target protein"],notEnough:["a band is visible without saying what it represents"]},{accept:["a separate activity measurement is needed"],notEnough:["repeat the same blot"]}],
+    model: "The signal supports the presence of the enzyme protein. To establish activity, evidence is needed that it catalyses substrate conversion. Antibody binding does not measure that.",
+    explain: "Amount of protein and enzyme activity answer different questions.", misconception: "Detection does not establish function.", hintCue: "What change would give evidence of catalysis?" });
+  X("blot-amplification", "3.4", "apply", "transfer", "f173/3.4.blots#why-pcr", "C:M R:M A:M S:M", {
+    type: "written", stem: "A student says PCR and a Southern blot do the same job because both involve a particular DNA sequence. Compare their purposes.",
+    markPoints: ["PCR increases the number of copies of a target DNA region.", "A Southern blot detects fragments containing the sequence on a membrane."],
+    markNotes: [{accept:["amplifies the chosen DNA"],notEnough:["makes a signal"]},{accept:["a probe locates the target after separation and transfer"],notEnough:["copies the target again"]}],
+    model: "PCR makes more copies of a region. A Southern blot reveals which separated fragments contain the target sequence. Detecting a sequence on the blot does not copy it.",
+    explain: "Both methods can be selective, but their outputs differ.", misconception: "A more visible signal need not mean new DNA was made.", hintCue: "Which method changes the number of copies?" });
+  X("blot-control", "3.4", "apply", "transfer", "f173/3.4.blots#which", "C:M R:M A:M S:M", {
+    type: "written", stem: "A reference known to contain the protein gives no Western blot signal. The test sample also gives no signal. Explain why the sample result is inconclusive.",
+    markPoints: ["The known reference failed to produce its expected signal.", "A problem with detection could also explain the sample result, even if the protein is present."],
+    markNotes: [{accept:["the positive control failed"],notEnough:["both lanes agree"]},{accept:["the sample should be reassessed with a working control"],notEnough:["both must lack the protein"]}],
+    model: "The reference should have shown a band. Because the test failed to detect known protein, the missing sample band cannot establish that the protein is absent.",
+    explain: "A known positive reference checks that detection is working.", misconception: "Agreement between two blank lanes is uninformative if one should be positive.", hintCue: "What was expected in the reference lane?" });
   S("a3-blot-choice", "3.4", "apply", "produce", "f173/3.4.blots#which", "C:H R:M A:H S:M",
     "A laboratory wants to know whether a gene is being transcribed in liver cells. Which blot detects the molecule that shows this?",
     [["Northern blot, which detects RNA", ""],
@@ -635,7 +689,7 @@
     "A sample is acidified with dilute nitric acid and silver nitrate is added. A white precipitate forms. Which ion fits?",
     [["Chloride, which forms silver chloride", ""],
      ["Iodide, which forms silver iodide", "Silver iodide is pale yellow."],
-     ["Sulfate, which forms silver sulfate", "Sulfate is tested with barium chloride."],
+     ["Sulfate, which forms silver sulfate", "Sulfate is usually tested using acidified barium reagent."],
      ["Carbonate, which forms silver carbonate", "Acid removes carbonate before silver nitrate is added."]],
     "Silver chloride is white. Silver iodide is pale yellow. Acid is added first to remove carbonate.", "Which silver halide is white?");
   S("a3-anion-sulfate", "3.2.1", "core", "produce", "f173/3.2.1.anions#others", "C:M R:M A:M S:M",
@@ -689,7 +743,7 @@
   S("a3-strip-protein", "3.1", "core", "produce", "f173/3.1.strips#meaning", "C:M R:M A:M S:M",
     "A urine strip shows protein but no glucose. Which statement is the best reading of this result?",
     [["It flags possible kidney damage that needs follow-up", ""],
-     ["It proves the person has diabetes mellitus", "Glucose, not protein, is the strip marker linked to diabetes."],
+     ["It proves the person has diabetes mellitus", "A protein result on a strip cannot on its own show that a person has diabetes."],
      ["It shows the person has a urinary tract infection", "Leukocytes and nitrite are the strip markers linked to infection."],
      ["It shows the strip was read at the wrong time", "Nothing in the result suggests a timing error."]],
     "Protein in urine can point to kidney damage, but a strip is only a screen, so further tests confirm the cause.", "What can protein in urine point to?");
@@ -740,8 +794,8 @@
   S("a3-serial-dilution", "3.5.2", "apply", "produce", "f173/3.5.2.colorimetry#curve", "C:M R:M A:H S:M",
     "5 cm\u00b3 of an 80 mmol/dm\u00b3 solution is mixed with 5 cm\u00b3 of water. Then 5 cm\u00b3 of that is mixed with another 5 cm\u00b3 of water. What is the final concentration?",
     [["20 mmol/dm\u00b3, halved twice", ""],
-     ["40 mmol/dm\u00b3, halved once", "There are two dilution steps, so it is halved twice."],
-     ["10 mmol/dm\u00b3, divided by eight", "Each step halves it; two steps divide by four, not eight."],
+     ["40 mmol/dm\u00b3, halved once", "The second dilution must also be taken into account."],
+     ["10 mmol/dm\u00b3, divided by eight", "Dividing by eight assumes more dilution steps than the two described."],
      ["80 mmol/dm\u00b3, unchanged", "Adding water lowers the concentration."]],
     "Each step doubles the total volume, so the concentration is halved: 80 to 40 to 20 mmol/dm\u00b3.", "How much does each step halve it?");
 
@@ -834,18 +888,310 @@
     "What is one disadvantage of ICP-MS for routine diagnosis?",
     [["It is expensive and needs trained staff", ""], ["It can only measure one element", "ICP-MS measures many elements in one run."], ["It cannot detect very small amounts", "It is very sensitive."], ["It works only on gas samples", "Liquid samples are used."]],
     "ICP-MS is powerful but costly to buy and run.", "Think about cost.");
+  X("spin-liquid", "3.4", "core", "produce", "f173/3.4.centrifugation#steps", "C:L R:M A:L S:L", {
+    catchup: "3.4.centrifugation", type: "short", stem: "What is the general laboratory term for the liquid above a pellet after centrifugation?",
+    accepted: ["supernatant", "the supernatant", "supernatant fluid", "supernatant liquid"], model: "Supernatant",
+    explain: "The pellet is the settled material. The supernatant can still contain dissolved substances and suspended particles.", misconception: "Plasma names a blood component; the question asks for the general term.", hintCue: "Which term describes the part above the sediment?" });
+  X("spin-plasma", "3.4", "core", "produce", "f173/3.4.centrifugation#spin", "C:L R:M A:L S:L", {
+    catchup: "3.4.centrifugation", type: "short", stem: "A blood tube contains an anticoagulant. What is the name of the upper fluid layer after the cells have settled during centrifugation?",
+    accepted: ["plasma", "blood plasma"], model: "Plasma",
+    explain: "The blood was kept from clotting. Its upper layer is plasma.", misconception: "Serum is the fluid obtained after blood has clotted.", hintCue: "Recall the liquid component of circulating blood." });
+  X("spin-middle", "3.4", "core", "produce", "f173/3.4.centrifugation#spin", "C:M R:M A:L S:L", {
+    catchup: "3.4.centrifugation", type: "written", stem: "Describe where white blood cells collect in a centrifuged sample of anticoagulated blood and which other blood component collects with them.",
+    markPoints: ["White cells concentrate in the narrow band between the red cells and plasma.", "Platelets also concentrate in this band."],
+    markNotes: [{accept:["the buffy coat above the packed red cells"],notEnough:["at the bottom"]},{accept:["thrombocytes"],notEnough:["plasma"]}],
+    model: "White blood cells and platelets concentrate in the thin band just above the packed red cells, below the plasma.", explain: "Use the neighbouring layers to locate the band.", misconception: "The thin band contains more than one type of blood component.", hintCue: "Which layer lies between the red cells and plasma?" });
+  X("spin-volume", "3.4", "apply", "transfer", "f173/3.4.centrifugation#spin", "C:M R:M A:M S:M", {
+    catchup: "3.4.centrifugation", type: "number", stem: "The scale shows anticoagulated blood after centrifugation. Calculate the percentage of the sample occupied by packed red cells.",
+    figure: {src:"/human-biology/f173-separated-blood-column.svg",width:320,height:238,alt:"Volume scale in mL. The bottom layer extends from zero to 2 mL. A narrow middle band lies just above it. The top layer ends at 5 mL."},
+    correct: 40, tolerance: 0, answerUnit: "%", model: "40%",
+    explain: "The bottom layer occupies 2 mL of the 5 mL sample. The percentage is 2 ÷ 5 × 100% = 40%.", misconception: "Use the total sample as the denominator, including all three layers.", hintCue: "Read both volumes from the same scale." });
+  X("spin-glucose", "3.4", "apply", "transfer", "f173/3.4.centrifugation#spin", "C:M R:M A:L S:M", {
+    catchup: "3.4.centrifugation", type: "written", stem: "A student expects the upper layer of a centrifuged blood sample to contain no glucose because most cells have settled. Explain the error.",
+    markPoints: ["Glucose is dissolved in the plasma.", "Settling the cells separates them from the liquid but does not remove its dissolved glucose."],
+    markNotes: [{accept:["glucose is present in the fluid between the cells"],notEnough:["blood carries glucose"]},{accept:["a clear layer can contain dissolved substances"],notEnough:["all glucose is in the pellet"]}],
+    model: "Glucose can be dissolved in plasma. Spinning separates the suspended cells, so the plasma above them still contains glucose.", explain: "Distinguish a suspended cell from a dissolved molecule.", misconception: "A clear sample need not be chemically pure.", hintCue: "Which part of blood carries dissolved nutrients?" });
+  X("spin-fraction", "3.4", "apply", "transfer", "f173/3.4.centrifugation#steps", "C:M R:M A:M S:M", {
+    catchup: "3.4.centrifugation", type: "written", stem: "A first spin of broken-open cells produces a pellet rich in nuclei. Explain which fraction should be retained to obtain a later pellet rich in mitochondria.",
+    markPoints: ["The supernatant should be retained because many mitochondria remain suspended after the first spin.", "A faster spin of that supernatant can sediment the mitochondria."],
+    markNotes: [{accept:["keep the liquid above the nuclear pellet because smaller organelles remain there"],notEnough:["keep the pellet because it contains organelles"]},{accept:["spin the retained liquid again at a higher speed"],notEnough:["spin the nuclear pellet again"]}],
+    model: "Retain the liquid above the first pellet. Many mitochondria are still in it. A faster spin of this fraction can collect mitochondria in a second pellet.", explain: "Follow the material you want through the separation.", misconception: "The first pellet and the second pellet come from different steps.", hintCue: "Where are the particles that have yet to settle?" });
+  X("spin-remix", "3.4", "apply", "transfer", "f173/3.4.centrifugation#steps", "C:M R:M A:L S:M", {
+    catchup: "3.4.centrifugation", type: "written", stem: "Some of the first pellet is accidentally transferred with the supernatant. Explain how this could affect the contents of the second pellet.",
+    markPoints: ["The transferred material can include nuclei from the first pellet.", "These nuclei can settle again alongside mitochondria during the second spin."],
+    markNotes: [{accept:["the liquid now contains material that was already separated out"],notEnough:["there is a mistake"]},{accept:["the next pellet may contain more nuclear material than intended"],notEnough:["it will contain only nuclei"]}],
+    model: "Nuclei carried across with the liquid can settle again. The second pellet may therefore contain nuclear material as well as mitochondria.", explain: "Track the misplaced material into the next fraction.", misconception: "A faster spin cannot undo transfer of the wrong material.", hintCue: "What was concentrated in the first pellet?" });
+  X("spin-purity", "3.4", "apply", "transfer", "f173/3.4.centrifugation#steps", "C:M R:M A:M S:M", {
+    catchup: "3.4.centrifugation", type: "written", stem: "A microscope field from a pellet contains many mitochondria and a few other cell fragments. Assess the claim that the pellet contains only mitochondria.",
+    markPoints: ["The other visible fragments contradict the claim of purity.", "The field supports the presence of many mitochondria, but does not establish the exact composition of the whole pellet."],
+    markNotes: [{accept:["at least two kinds of material are visible"],notEnough:["there are lots of mitochondria"]},{accept:["the field may not represent all parts of the pellet"],notEnough:["none of the material is mitochondrial"]}],
+    model: "The field contains mitochondria, but the other fragments show that this pellet is mixed. A single field does not give the proportion of mitochondria throughout the pellet.", explain: "Use the direct evidence first, then state the limit of the observation.", misconception: "Finding the intended organelle does not establish purity.", hintCue: "Which observation is enough to rule out the word ‘only’?" });
+  X("spin-choice", "3.4", "apply", "transfer", "f173/3.4.centrifugation#spin", "C:M R:M A:L S:M", {
+    catchup: "3.4.centrifugation", type: "written", stem: "A laboratory needs a plasma sample and a result for its glucose concentration. Explain which of these two aims centrifuging anticoagulated blood can achieve on its own.",
+    markPoints: ["Centrifugation separates the cells so the plasma layer can be collected.", "The separation does not measure glucose concentration; a further measurement is needed."],
+    markNotes: [{accept:["it prepares plasma for a later test"],notEnough:["it makes glucose"]},{accept:["the height of the plasma layer gives volume, not glucose concentration"],notEnough:["a taller layer always means more concentrated glucose"]}],
+    model: "Spinning allows the plasma layer to be collected separately from the cells. Its volume does not tell the laboratory how much glucose is dissolved per unit volume. That needs a separate test.", explain: "Separate preparing the specimen from measuring a substance in it.", misconception: "A visible layer is not a concentration reading.", hintCue: "Which result can you read from the tube?" });
   S("a3-centrifuge", "3.4", "core", "produce", "f173/3.4.centrifugation#steps", "C:M R:M A:M S:M",
-    "In differential centrifugation, what is in the first, low speed pellet?",
+    "A mixture of broken-open cells is spun gently. Which organelles would you expect to concentrate in the first pellet?",
     [["Mainly nuclei, the largest parts", ""], ["Mainly ribosomes, the smallest", "The smallest parts need the fastest spins."], ["Only water and dissolved ions", "Dissolved substances stay in the liquid."], ["Mainly mitochondria alone", "Mitochondria need a faster spin."]],
-    "The largest, densest parts come down first.", "Which parts are largest?");
+    "Nuclei are large and settle relatively readily in this mixture. The first pellet can contain other material.", "Which parts are largest?");
+  X("flow-side", "3.4", "core", "produce", "f173/3.4.flowcytometry#principle", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "short",
+    stem: "Name the scatter signal most closely associated with internal granularity in a cell.",
+    accepted: ["side scatter", "side-scattered light", "side scattered light", "SSC", "side light scatter"],
+    model: "Side scatter",
+    explain: "Granules and other internal structures influence light scattered to the side.",
+    misconception: "Forward scatter is more closely related to size.",
+    hintCue: "Think of the detector position relative to the laser beam."
+  });
+  X("flow-cluster", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#plot", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "written",
+    stem: "Compare the positions of groups P and Q on both axes. Interpret what their positions suggest about the cells.",
+    figure: {"src": "/human-biology/f173-flow-sample-groups.svg", "width": 344, "height": 224, "alt": "Forward scatter increases rightwards and side scatter increases upwards. Groups P and Q span similar horizontal positions. Group P lies above Q."},
+    markPoints: ["The groups overlap horizontally, suggesting broadly similar sizes.", "P lies higher, suggesting greater internal complexity."],
+    markNotes: [{"accept": ["Their forward scatter covers much the same range."], "notEnough": ["They are exactly the same size."]}, {"accept": ["P has more side scatter, consistent with greater granularity."], "notEnough": ["P contains more cells."]}],
+    model: "The similar forward scatter suggests comparable sizes. P shows higher side scatter, consistent with greater internal complexity.",
+    explain: "Read each axis separately before giving the biological interpretation.",
+    misconception: "Vertical position is a scatter measurement, not a count.",
+    hintCue: "Which coordinate differs most?"
+  });
+  X("flow-overlap", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#plot", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "written",
+    stem: "Two cell types overlap on a forward-scatter versus side-scatter plot. Explain how a fluorescent antibody could help distinguish them if only one type carries its target.",
+    markPoints: ["The antibody binds the target on the cells that carry it.", "Fluorescence separates marker-positive events from the others even when scatter is similar."],
+    markNotes: [{"accept": ["Labelled antibody binds selectively to the marker."], "notEnough": ["The antibody makes cells larger."]}, {"accept": ["The detector measures a separate signal from the label."], "notEnough": ["The two groups must move apart on the scatter axes."]}],
+    model: "The antibody binds its marker on one type. Fluorescence provides another measurement even when the two types scatter light similarly.",
+    explain: "Select a marker that addresses what scatter alone cannot distinguish.",
+    misconception: "Scatter and fluorescence are separate measurements.",
+    hintCue: "Which signal comes from the label?"
+  });
+  X("flow-double", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#principle", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "written",
+    stem: "Two attached cells pass the laser together and are recorded as one event. Explain the effect on the event count and its interpretation.",
+    markPoints: ["Two cells contribute one event.", "The combined signal may be mistaken for that of a single cell."],
+    markNotes: [{"accept": ["The number of recorded events is lower than the cell count in this example."], "notEnough": ["The machine records two normal cells."]}, {"accept": ["A stronger signal may come from a pair rather than a larger individual cell."], "notEnough": ["The signal is necessarily exactly doubled."]}],
+    model: "The pair contributes one event. A signal produced by two cells could then be interpreted as a property of one cell.",
+    explain: "Interpreting each dot as one cell depends on measuring cells individually.",
+    misconception: "One event need not always represent one cell.",
+    hintCue: "What does the instrument actually record?"
+  });
+  X("flow-fraction", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#plot", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "number",
+    stem: "A sample gives 1,200 single-cell events. Of these, 180 are positive for marker M. Calculate the percentage of measured cells positive for M.",
+    correct: 15,
+    tolerance: 0,
+    answerUnit: "%",
+    model: "15%",
+    explain: "180 ÷ 1,200 × 100% = 15%. The denominator includes all measured cells.",
+    misconception: "Dividing by the negative cells gives a ratio of positives to negatives instead.",
+    hintCue: "Which count represents the whole sample?"
+  });
+  X("flow-denominator", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#plot", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "written",
+    stem: "Sample A has 90 marker-positive cells among 300 measured. Sample B has 120 among 600. Compare their marker-positive proportions.",
+    markPoints: ["A is 30% positive.", "B is 20% positive, so the proportion is higher in A."],
+    markNotes: [{"accept": ["90 in 300 is three tenths."], "notEnough": ["A has fewer positives."]}, {"accept": ["One fifth in B is below three tenths in A."], "notEnough": ["B is higher because 120 exceeds 90."]}],
+    model: "A is 90 ÷ 300 = 30% positive. B is 120 ÷ 600 = 20%, so the higher proportion is in A.",
+    explain: "Different totals require comparison using a common denominator.",
+    misconception: "A higher event count can coincide with a lower proportion.",
+    hintCue: "How many positive events would each have per hundred?"
+  });
+  X("flow-shared", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#principle", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "written",
+    stem: "A blood sample contains two cell types that both carry marker M. Assess the claim that every M-positive event belongs to the first type.",
+    markPoints: ["Either type can bind the antibody.", "A distinguishing marker or other independent evidence is needed."],
+    markNotes: [{"accept": ["The marker is shared."], "notEnough": ["The brighter cell must be the first type."]}, {"accept": ["An antibody to a marker unique to one of these two types could separate them."], "notEnough": ["Measuring more M-positive events proves their identity."]}],
+    model: "Both types can be M-positive. Another marker that distinguishes the types would be needed to identify the first type among those events.",
+    explain: "Judge a marker by which candidate cells can carry it.",
+    misconception: "Detecting a marker is not always a unique identification.",
+    hintCue: "What do the two possible cell types share?"
+  });
+  X("flow-tissue", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#principle", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "written",
+    stem: "A team wants to locate abnormal cells within intact layers of a tissue. Explain one limitation of using flow cytometry for that aim.",
+    markPoints: ["Flow cytometry normally measures cells separated in suspension.", "Separation loses the original spatial relationships."],
+    markNotes: [{"accept": ["Cells pass through the beam individually."], "notEnough": ["The laser cannot detect cells."]}, {"accept": ["The measurement cannot locate the cell within its original layer."], "notEnough": ["No information about individual cells is obtained."]}],
+    model: "To run the tissue cells through the instrument they are separated. Their signals may identify a group, but do not show its original location within the tissue.",
+    explain: "Choose a technique that preserves the feature being investigated.",
+    misconception: "Many single-cell measurements do not reconstruct tissue architecture.",
+    hintCue: "What is lost when the cells are separated?"
+  });
+  X("flow-frequency", "3.4", "apply", "transfer", "f173/3.4.flowcytometry#plot", "C:M R:M A:M S:M", {
+    catchup: "3.4.flowcytometry",
+    type: "written",
+    stem: "A marker-positive group falls from 20% of measured white cells to 10%. Assess whether its number per millilitre must have fallen.",
+    markPoints: ["The values are proportions of measured white cells.", "The white-cell concentration or a count per known volume is needed."],
+    markNotes: [{"accept": ["The denominator may have changed between samples."], "notEnough": ["Ten percentage points means ten cells."]}, {"accept": ["If the total concentration doubled, the marker-positive concentration could stay the same."], "notEnough": ["A smaller percentage always means fewer per millilitre."]}],
+    model: "The group makes up a smaller fraction. Without the total white-cell concentration, its number per millilitre cannot be determined.",
+    explain: "A fraction and a concentration answer different questions.",
+    misconception: "A percentage has no volume denominator.",
+    hintCue: "What measurement would turn the fraction into a count per millilitre?"
+  });
   S("a3-flow", "3.4", "core", "produce", "f173/3.4.flowcytometry#principle", "C:M R:M A:M S:M",
-    "In flow cytometry, what does forward scatter show?",
-    [["The size of each cell", ""], ["The DNA sequence of each cell", "Scatter gives no sequence."], ["The pH inside each cell", "Scatter does not measure pH."], ["The age of the patient", "A cell measurement does not give this."]],
+    "In flow cytometry, which property does forward scatter help estimate?",
+    [["Cell size", ""], ["The DNA sequence of each cell", "Scatter gives no sequence."], ["The pH inside each cell", "Scatter does not measure pH."], ["The age of the patient", "A cell measurement does not give this."]],
     "Light scattered forwards relates to cell size.", "What property affects how light passes round a cell?");
+  X("hplc-interval", "3.4", "core", "produce", "f173/3.4.hplc#trace", "C:L R:M A:L S:L", {
+    catchup: "3.4.hplc",
+    type: "short",
+    stem: "What term describes the time from sample injection until a substance reaches its peak signal at the detector?",
+    accepted: ["retention time", "the retention time"],
+    model: "Retention time",
+    explain: "Read the time at the peak along the horizontal axis.",
+    misconception: "Peak area measures the detector response over the peak.",
+    hintCue: "Name the time recorded for the substance."
+  });
+  X("hplc-column", "3.4", "apply", "transfer", "f173/3.4.hplc#column", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "written",
+    stem: "Two substances travel through the same HPLC column. Explain why the substance held more strongly by the column usually gives the later peak.",
+    markPoints: ["It spends more time held by the stationary material.", "It reaches the detector later."],
+    markNotes: [{"accept": ["It spends less time moving with the liquid."], "notEnough": ["It is heavier."]}, {"accept": ["It has a longer retention time."], "notEnough": ["Its peak is larger."]}],
+    model: "The more strongly held substance spends less time travelling with the liquid, so it takes longer to reach the detector.",
+    explain: "Link the interaction in the column to the time on the trace.",
+    misconception: "A large peak does not mean strong retention.",
+    hintCue: "Which phase carries the substance along?"
+  });
+  X("hplc-standard", "3.4", "apply", "transfer", "f173/3.4.hplc#trace", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "written",
+    stem: "A standard peaks at 5 minutes under the same conditions as the sample shown. Assess the evidence that the sample contains that substance.",
+    figure: {src: "/human-biology/f173-hplc-sample-trace.svg", width: 360, height: 194, alt: "Sample trace with detector signal against time. Peak P is centred at 3 minutes and peak Q at 5 minutes."},
+    markPoints: ["Peak Q at 5 minutes matches the standard", "A different substance might also leave at that time."],
+    markNotes: [{"accept": ["The later peak has the expected retention time."], "notEnough": ["The sample has two peaks."]}, {"accept": ["Retention time alone cannot confirm identity."], "notEnough": ["The later peak must be the standard."]}],
+    model: "Peak Q at 5 minutes matches the standard, so the substance may be present. Another substance could produce a peak at the same time.",
+    explain: "Identify the matching observation and the limit of that evidence.",
+    misconception: "A time match is not a unique chemical identification.",
+    hintCue: "Could anything else give that peak?"
+  });
+  X("hplc-shape", "3.4", "apply", "transfer", "f173/3.4.hplc#trace", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "written",
+    stem: "For equal injections of the same substance, peak A is taller than peak B. Both have the same area. Assess the claim that sample A has the higher concentration. The detector responds proportionally in both runs.",
+    markPoints: ["The areas are equal.", "The evidence supports equal concentrations."],
+    markNotes: [{"accept": ["The total detector responses are the same."], "notEnough": ["A is taller."]}, {"accept": ["A narrower peak can be taller without containing more."], "notEnough": ["Sample A must be stronger."]}],
+    model: "The equal areas support equal concentrations. A taller, narrower peak need not have a larger area.",
+    explain: "Base this comparison on the signal across the whole peak.",
+    misconception: "Height alone can mislead when widths differ.",
+    hintCue: "Which measurement combines width and height?"
+  });
+  X("hplc-volume", "3.4", "apply", "transfer", "f173/3.4.hplc#trace", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "written",
+    stem: "Sample B gives twice the peak area of sample A for the same substance. Twice as much liquid was injected for B. Explain why this does not establish a higher concentration in B.",
+    markPoints: ["A larger injection can contain more substance at the same concentration.", "Compare equal injection volumes or account for their difference."],
+    markNotes: [{"accept": ["Doubling the volume at fixed concentration doubles the amount injected."], "notEnough": ["B contains more."]}, {"accept": ["Compare area per unit volume under matching conditions."], "notEnough": ["Use the taller peak."]}],
+    model: "Twice the liquid can deliver twice the amount even at equal concentrations. Compare equal volumes under the same conditions.",
+    explain: "Separate amount injected from amount per unit volume.",
+    misconception: "A doubled response need not mean a doubled concentration.",
+    hintCue: "What else changed between runs?"
+  });
+  X("hplc-calibration", "3.4", "apply", "transfer", "f173/3.4.hplc#trace", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "number",
+    stem: "A 6 mg/L standard has peak area 90 units. A sample gives area 60 for the same substance. Equal volumes were injected and area is directly proportional to concentration. Calculate the sample concentration.",
+    correct: 4,
+    tolerance: 0,
+    answerUnit: "mg/L",
+    model: "4 mg/L",
+    explain: "The sample gives 60 ÷ 90 of the standard response. Its concentration is 6 × 60 ÷ 90 = 4 mg/L.",
+    misconception: "A smaller area than the standard requires a smaller concentration.",
+    hintCue: "What fraction of the standard response did the sample give?"
+  });
+  X("hplc-conditions", "3.4", "apply", "transfer", "f173/3.4.hplc#trace", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "written",
+    stem: "A reference was run on one column and the sample on a different type of column. Their peaks appeared at different times. Explain why this alone cannot exclude the reference substance.",
+    markPoints: ["Different columns can retain the same substance differently.", "Compare with the reference under the sample conditions."],
+    markNotes: [{"accept": ["Its interaction with the stationary material can change."], "notEnough": ["The machine is expensive."]}, {"accept": ["Run the reference on the same column with the same method."], "notEnough": ["Compare the peak heights."]}],
+    model: "Changing columns can change how long the substance is retained. Repeat the reference run under the sample conditions before interpreting the time difference.",
+    explain: "A comparison needs a reference measured by the same method.",
+    misconception: "A retention time is not fixed across all methods.",
+    hintCue: "What changed besides the sample?"
+  });
+  X("hplc-overlap", "3.4", "apply", "transfer", "f173/3.4.hplc#trace", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "written",
+    stem: "Two known substances give a single overlapping peak when run together. Assess whether its area can give the separate amount of each substance.",
+    markPoints: ["Both substances can contribute to the response.", "The area alone cannot separate their contributions."],
+    markNotes: [{"accept": ["Their signals overlap."], "notEnough": ["There is one substance."]}, {"accept": ["They would need to be resolved or measured independently."], "notEnough": ["Divide the area in half."]}],
+    model: "The peak can include signal from both substances. Its area alone cannot tell how much came from each.",
+    explain: "One recorded peak need not represent a single substance.",
+    misconception: "Equal contributions cannot be assumed.",
+    hintCue: "What contributes to the recorded signal?"
+  });
+  X("hplc-choose", "3.4", "apply", "transfer", "f173/3.4.hplc#column", "C:M R:M A:M S:M", {
+    catchup: "3.4.hplc",
+    type: "written",
+    stem: "A laboratory needs to measure two dissolved drugs that its HPLC method separates. Explain one reason to choose HPLC and one practical limitation.",
+    markPoints: ["Separate peaks can be compared with suitable drug standards.", "The equipment is costly."],
+    markNotes: [{"accept": ["A suitable calibration allows each separated drug to be measured."], "notEnough": ["HPLC is accurate."]}, {"accept": ["The method requires trained staff."], "notEnough": ["It cannot measure dissolved substances."]}],
+    model: "The column separates the drugs so each peak can be measured against its own standard. The equipment is expensive.",
+    explain: "Connect the benefit to the two substances in this sample.",
+    misconception: "Separation alone does not give a concentration without a reference or calibration.",
+    hintCue: "What can the laboratory do with two resolved peaks?"
+  });
   S("a3-hplc", "3.4", "core", "produce", "f173/3.4.hplc#trace", "C:M R:M A:M S:M",
-    "What does a larger peak area on an HPLC trace suggest?",
+    "Two equal sample volumes are run under the same conditions. What does a larger peak area for the same substance suggest?",
     [["More of that substance", ""], ["A longer retention time", "Retention time is read along the horizontal axis."], ["A stronger hold on the column", "How strongly it is held affects time, not area."], ["A different substance", "Identity is judged from retention time against a standard."]],
     "Peak area relates to the amount of substance.", "What does a bigger signal mean?");
+  X("gel-reference", "3.4", "core", "produce", "f173/3.4.electrophoresis#gel", "C:L R:L A:L S:L", {
+    type: "short", stem: "What is the reference mixture of known DNA fragment lengths run alongside sample lanes called?",
+    accepted: ["ladder", "DNA ladder", "size ladder", "DNA size ladder", "molecular weight marker", "size marker", "DNA size marker", "molecular size marker"], model: "DNA ladder (size marker)",
+    explain: "Compare the position of a sample band with bands of known fragment length.", misconception: "The wells hold the samples; they do not give a fragment length.", hintCue: "What is the reference lane called?" });
+  X("gel-shortest", "3.4", "apply", "transfer", "f173/3.4.electrophoresis#gel", "C:M R:M A:M S:M", {
+    type: "written", stem: "Compare sample lanes A and B. Explain which contains the shortest visible DNA fragment, using the wells as your reference.",
+    figure: {src:"/assets/diagram-bank/dna-gel-four-lanes.svg",width:360,height:330,alt:"Wells are at the top. From top to bottom, the ladder has four bands. A has bands level with the first and third, B with the second and fourth, and C with the first and third."},
+    markPoints: ["Lane B has a band farther from its well than either band in lane A.", "Shorter DNA fragments move more easily through the gel and travel farther during the same run."],
+    markNotes: [{accept:["the lowest B band is farthest from the start"],notEnough:["B has two bands"]},{accept:["the gel slows longer DNA more"],notEnough:["short DNA has a positive charge"]}],
+    model: "Lane B contains the shortest visible fragment. Its lowest band travelled farthest from its well. Shorter DNA fragments pass through the gel mesh more easily.",
+    explain: "Compare distances from the wells, not the number of bands.", misconception: "Two lanes with two bands need not contain the same fragment lengths.", hintCue: "Which sample band ended farthest from the wells?" });
+  X("gel-size", "3.4", "apply", "transfer", "f173/3.4.electrophoresis#gel", "C:M R:M A:L S:M", {
+    type: "number", stem: "On one DNA gel, ladder fragments of 900, 600 and 300 base pairs travel 12, 20 and 33 mm respectively. A sample band travels 20 mm. Estimate its length in base pairs.",
+    correct:600,tolerance:0,answerUnit:"base pairs",model:"600 base pairs",
+    explain:"Compare bands from the same run. The 600-base-pair reference travelled the same 20 mm.",misconception:"Distance in millimetres is not fragment length in base pairs.",hintCue:"Find the reference with the same travel distance." });
+  X("gel-resolution", "3.4", "apply", "transfer", "f173/3.4.electrophoresis#gel", "C:M R:M A:M S:M", {
+    type:"written",stem:"A mixture contains two fragments of very similar length but shows one broad band. Explain how both fragments could be present.",
+    markPoints:["Similar lengths can migrate similar distances.", "If the bands overlap, the gel cannot resolve them separately."],
+    markNotes:[{accept:["similar mobility through the gel"],notEnough:["both are DNA"]},{accept:["two signals can appear as one band"],notEnough:["one fragment must have disappeared"]}],
+    model:"The fragments move nearly the same distance. Their bands can overlap, so a single visible band may contain both lengths.",
+    explain:"Resolution limits how small a difference the method can distinguish.",misconception:"One visible band does not guarantee one molecular species.",hintCue:"What if two bands occupy almost the same position?" });
+  X("gel-sequence-limit", "3.4", "apply", "transfer", "f173/3.4.electrophoresis#gel", "C:M R:M A:M S:M", {
+    type:"written",stem:"Two DNA bands align on a size-separating gel. Explain whether this establishes that the fragments have the same base sequence.",
+    markPoints:["The alignment supports similar fragment lengths.", "Different base sequences can have the same number of base pairs."],
+    markNotes:[{accept:["similar sizes within the resolution of the gel"],notEnough:["the bands look identical"]},{accept:["base order can differ at the same length"],notEnough:["they contain the same bases without considering order"]}],
+    model:"The bands are consistent with fragments of similar length. Two fragments can have the same length but a different order of bases, so alignment alone cannot establish identical sequences.",
+    explain:"Size separation does not read base order.",misconception:"Matching positions are evidence about migration, not sequence identity.",hintCue:"What property does this gel separate?" });
+  X("electro-ions", "3.4", "apply", "transfer", "f173/3.4.electrophoresis#other", "C:M R:M A:M S:M", {
+    type:"written",stem:"A positive ion and a negative ion are free to move in still liquid between two electrodes. Describe the direction each moves when a voltage is applied.",
+    markPoints:["The positive ion moves towards the negative electrode.", "The negative ion moves towards the positive electrode."],
+    markNotes:[{accept:["cation towards the cathode"],notEnough:["both move towards the positive electrode"]},{accept:["anion towards the anode"],notEnough:["charge only affects speed"]}],
+    model:"The positive ion moves towards the negative electrode. The negative ion moves towards the positive electrode. Opposite charges attract.",
+    explain:"DNA is one negatively charged example; other particles can have the opposite charge.",misconception:"Electrophoresis does not move every particle in the same direction.",hintCue:"Which electrode attracts each charge?" });
+  X("electro-cell", "3.4", "apply", "transfer", "f173/3.4.electrophoresis#other", "C:M R:M A:M S:M", {
+    type:"written",stem:"Two groups of whole cells have similar diameters but different surface charges. Explain why they could move differently during electrophoresis.",
+    markPoints:["An electric field acts on the charged cell surfaces.", "Different surface charges can give different migration speeds or directions despite similar cell size."],
+    markNotes:[{accept:["the cells carry net surface charge"],notEnough:["the cells contain DNA"]},{accept:["their electrical mobilities can differ"],notEnough:["the heavier cells settle first"]}],
+    model:"The electric field acts on the cell surfaces. Differences in surface charge can change migration even when the cells have similar diameters.",
+    explain:"Here the moving objects are intact cells.",misconception:"Settling under gravity is a different process.",hintCue:"Which part of an intact cell interacts with the surrounding liquid?" });
+  X("electro-protein", "3.4", "apply", "transfer", "f173/3.4.electrophoresis#other", "C:M R:M A:M S:M", {
+    type:"written",stem:"Two proteins of the same size carry different net charges under the test conditions. Explain why a DNA size ladder alone cannot predict where each protein will finish.",
+    markPoints:["Protein migration under these conditions depends on charge as well as size.", "A DNA ladder relates the migration of DNA fragments to their lengths, not the migration of those proteins."],
+    markNotes:[{accept:["the proteins need not move alike even at the same size"],notEnough:["they both contain amino acids"]},{accept:["suitable protein references would be needed for comparison"],notEnough:["use a longer DNA ladder"]}],
+    model:"The proteins can move differently because their charges differ. The DNA ladder gives reference positions for DNA fragments. It does not calibrate protein migration under these conditions.",
+    explain:"A useful reference must fit both the material and the separation method.",misconception:"Size is not the only influence on the migration of these proteins.",hintCue:"Which property differs between the proteins?" });
+  X("electro-target-copy", "3.4", "core", "produce", "f173/3.4.electrophoresis#other", "C:L R:L A:L S:L", {
+    type:"short",stem:"Which technique makes many copies of a chosen DNA region before electrophoresis when there is very little starting material?",
+    accepted:["PCR","polymerase chain reaction","the polymerase chain reaction"],model:"Polymerase chain reaction (PCR)",
+    explain:"PCR increases the amount of target DNA available to detect. Electrophoresis separates fragments.",misconception:"A gel separates existing DNA without copying it.",hintCue:"What does the abbreviation for this copying technique stand for?" });
   S("a3-electro", "3.4", "core", "produce", "f173/3.4.electrophoresis#gel", "C:M R:M A:M S:M",
     "Which way does DNA move during electrophoresis, and why?",
     [["To the positive end, as DNA is negative", ""], ["To the negative end, as DNA is positive", "DNA carries a negative charge."], ["Upwards, as DNA is very light", "The voltage, not weight, moves it."], ["Nowhere, as DNA has no charge", "DNA is charged, so it moves."]],
@@ -903,7 +1249,7 @@
     "The transducer converts a chemical change into a measurable signal.", "What is produced for the display?");
   S("a3-transmission", "3.5.2", "core", "produce", "f173/3.5.2.colorimetry#cuvette", "C:M R:M A:M S:M",
     "A colorimeter shows 80 %T. What percentage of the light does not pass through?",
-    [["20%, absorbed or scattered", ""], ["80%, absorbed by the sample", "80% is the light that passes through."], ["100%, as nothing is seen", "Most of the light passes."], ["8%, a tenth of the reading", "Subtract the reading from 100%."]],
+    [["20%, absorbed or scattered", ""], ["80%, absorbed by the sample", "80% is the light that passes through."], ["100%, as nothing is seen", "Most of the light passes."], ["8%, a tenth of the reading", "This calculation takes a tenth of the reading rather than finding the remainder."]],
     "100% minus 80% is 20%.", "What is left after the transmitted light?");
 
   // ---- Specification coverage questions, added 22 Dec
@@ -1197,7 +1543,7 @@
   // ---- General investigation skills (4.2, 4.3, 5.1), with examples unrelated to the assessed task; added 22 Dec
   S("a1-null-hypothesis", "4.2.1", "core", "produce", "f173/4.2.skills#hypothesis", "C:M R:M A:M S:M",
     "A student predicts that caffeine raises heart rate. What is the null hypothesis?",
-    [["Caffeine makes no difference to heart rate", ""], ["Caffeine raises the heart rate", "That is the hypothesis itself."], ["Caffeine might affect the body", "That is too vague to test."], ["Heart rate is measured in beats", "That is not a prediction."]],
+    [["Caffeine makes no difference to heart rate", ""], ["Caffeine raises the heart rate", "This repeats the student's prediction rather than setting up a null hypothesis."], ["Caffeine might affect the body", "That is too vague to test."], ["Heart rate is measured in beats", "That is not a prediction."]],
     "A null hypothesis states that there is no difference or no effect.", "Which statement predicts no effect?");
   S("a1-support-not-proof", "4.2.1", "core", "produce", "f173/4.2.skills#hypothesis", "C:M R:M A:M S:M",
     "A result agrees with a student's hypothesis. Which wording is best?",
@@ -1205,11 +1551,11 @@
     "Evidence supports a hypothesis. More evidence increases confidence.", "Can one test prove something?");
   S("a1-contamination-false", "4.2.3", "core", "produce", "f173/4.2.skills#method", "C:M R:M A:M S:M",
     "A pipette used for a glucose solution is reused for a water sample. What could this cause?",
-    [["A false positive result for glucose", ""], ["A false negative result for glucose", "Carried-over glucose makes a positive more likely."], ["A more accurate result for glucose", "Contamination makes the result less accurate."], ["No effect on the result at all", "Carried-over glucose would be detected."]],
+    [["A false positive result for glucose", ""], ["A false negative result for glucose", "The contamination adds glucose to the water sample; it does not remove glucose from it."], ["A more accurate result for glucose", "Contamination makes the result less accurate."], ["No effect on the result at all", "A reused pipette can carry material from its previous sample."]],
     "Glucose carried over on the pipette would be detected in the water sample.", "What is left on the pipette?");
   S("a1-hazard-risk", "4.2.4", "core", "produce", "f173/4.2.skills#method", "C:M R:M A:M S:M",
     "Which statement names a hazard?",
-    [["Hydrochloric acid is an irritant", ""], ["Acid may splash on the skin", "That describes a risk."], ["Wear gloves and eye protection", "That is a control measure."], ["Rinse the skin with water", "That is an emergency measure."]],
+    [["Hydrochloric acid is an irritant", ""], ["Acid may splash on the skin", "A possible exposure describes a risk; a hazard is a property capable of causing harm."], ["Wear gloves and eye protection", "Gloves and eye protection are control measures used to reduce exposure."], ["Rinse the skin with water", "Rinsing is an emergency measure used after exposure; it does not name a harmful property."]],
     "A hazard is the thing that could cause harm.", "Which statement names the harmful thing?");
   S("a1-hazard-symbol", "4.2.4", "core", "produce", "f173/4.2.skills#method", "C:M R:M A:M S:M",
     "A bottle carries a hazard symbol showing a flame. What does it mean?",
@@ -1445,7 +1791,7 @@
     "Two continuous variables are shown on a line graph.", "Are both variables continuous?");
   S("a1-anomaly-treat", "5.1.2", "core", "produce", "f173/5.1.errors#errors", "C:M R:M A:M S:M",
     "The cuvette was visibly dirty for the 0.67 reading only. The other absorbances were 0.41, 0.42 and 0.40. Which readings should be averaged?",
-    [["Leave out 0.67 and average the rest", ""], ["Average all four readings", "0.67 does not fit and would distort the mean."], ["Use 0.67, as it is the largest", "The largest reading is not the best one."], ["Change 0.67 to 0.41 first", "Readings are never changed."]],
+    [["Leave out 0.67 and average the rest", ""], ["Average all four readings", "One reading is much further from the others; consider whether it should be included."], ["Use 0.67, as it is the largest", "The largest reading is not the best one."], ["Change 0.67 to 0.41 first", "Readings are never changed."]],
     "Record the contaminated reading and the reason for excluding it. Use the three clean-cuvette readings for the mean.", "Which readings were made under comparable conditions?");
   S("a1-valid-repeatable", "5.3", "core", "produce", "f173/5.1.errors#terms", "C:M R:M A:M S:M",
     "Three repeats give almost the same value, but the balance was not zeroed. How are the results described?",
