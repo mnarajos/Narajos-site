@@ -5,12 +5,15 @@ const draft=JSON.parse(readFileSync(data+'xylem-learn-draft.json','utf8'));
 const roots=JSON.parse(readFileSync(data+'root-pathways-draft.json','utf8'));
 const practical=JSON.parse(readFileSync(data+'plant-sections-practical-draft.json','utf8'));
 const practicalChallenge=JSON.parse(readFileSync(data+'plant-practical-challenge-draft.json','utf8'));
+const need=JSON.parse(readFileSync(data+'plant-transport-need-draft.json','utf8'));
 assert.equal(practicalChallenge.tasks.length,7);
 const ctx={window:{}};for(const f of ['lesson.js','learn.js','exam-tips.js'])vm.runInNewContext(readFileSync(base+f,'utf8'),ctx);
 const plain=x=>JSON.parse(JSON.stringify(x)),copy=plain(ctx.window.OcrXylemCopy),learn=plain(ctx.window.OcrLearn);
 assert.equal(copy.challenge.ids.length,7);assert.deepEqual(copy.additional.ids,['challenge-xy-change']);
 const tasks={...copy.challenge.tasks,...copy.additional.tasks};for(const id of review.challenge.ids)tasks[id].next=review.challenge.tasks[id].next;assert.deepEqual(tasks,review.challenge.tasks);
 const expected=structuredClone(draft);delete expected.status;delete expected.sourceReview;delete expected.rootSource;delete expected.specification;delete expected.reviewNotes;
+assert.deepEqual(learn.sections.shift(),need.learn);
+learn.takeHome.shift();
 const added=learn.sections.splice(8);assert.equal(added.length,5);
 for(const section of added)delete section.drawing;
 assert.deepEqual(added,practical.learnDraft);
@@ -20,8 +23,8 @@ learn.takeHome.pop();
 for(const s of learn.sections){delete s.photo;if(s.drawing){delete s.drawing;s.sourceFigure='root-pathways';}else if(s.figure){s.sourceFigure={'Water loss changes water potential':'water-potential','Cohesion in the xylem':'cohesion','Air conditions and water-vapour loss':'transpiration-air','A bubble potometer measures uptake':'potometer'}[s.figure];delete s.figure;}}
 assert.deepEqual(learn,expected);
 let topic,bank;const q={window:{ALevelAddQuestions:(t,x)=>{topic=t;bank=x;}}};vm.runInNewContext(readFileSync(base+'revise/questions.js','utf8'),q);
-assert.equal(topic,'a3');assert.deepEqual(plain(bank.xylem.slice(0,24)),[...review.revise,...roots.questions]);assert.equal(bank.xylem.length,29);for(let i=0;i<5;i++){const q=bank.xylem[24+i],source=practical.learnDraft[i].question;assert.equal(q.q,source.ask);assert.deepEqual(plain(q.opts),source.options.map(o=>o.text));assert.equal(q.a,source.options.findIndex(o=>o.right));}
+assert.equal(topic,'a3');assert.deepEqual(plain(bank.xylem.slice(0,24)),[...review.revise,...roots.questions]);assert.equal(bank.xylem.length,30);assert.deepEqual(plain(bank.xylem[29]),need.question);for(let i=0;i<5;i++){const q=bank.xylem[24+i],source=practical.learnDraft[i].question;assert.equal(q.q,source.ask);assert.deepEqual(plain(q.opts),source.options.map(o=>o.text));assert.equal(q.a,source.options.findIndex(o=>o.right));}
 assert.deepEqual(plain(ctx.window.OcrExamTraps['module3-xylem']),review.examTraps);
 assert.match(readFileSync(base+'index.html','utf8'),/noindex/);
 const practice=readFileSync(base+'practice/index.html','utf8'),mark=readFileSync(base+'practice/marking.js','utf8');assert.match(practice,/OCR Biology A/);assert.doesNotMatch(practice,/AQA/);assert.match(mark,/Water moves from the xylem into leaf cells, creating tension/);
-console.log('Xylem: copied source, eight preserved tasks, 29 Revise questions, 13 Learn cards, seven practical tasks and copied practice checked.');
+console.log('Xylem: copied source, eight preserved tasks, 30 Revise questions, 14 Learn cards, seven practical tasks and copied practice checked.');

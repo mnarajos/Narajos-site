@@ -5,6 +5,7 @@ window.OcrLearn = {
     "model": "Water crosses roots by apoplast and symplast pathways. Evaporation from leaves creates tension that pulls a continuous water column through xylem."
   },
   "takeHome": [
+    "Large multicellular plants need long-distance transport because many cells are far from their surfaces.",
     "Xylem transports water and mineral ions through dead, hollow, lignified vessels with no end walls.",
     "Evaporation and loss through stomata lower mesophyll water potential; water enters from xylem, creating tension that pulls water up.",
     "Hydrogen bonds hold water molecules together (cohesion); water also sticks to vessel walls (adhesion).",
@@ -13,6 +14,35 @@ window.OcrLearn = {
     "In a typical herbaceous dicot, xylem and phloem have characteristic positions in root, stem and leaf sections. Examine and draw stained sections in practical work."
   ],
   "sections": [
+    {
+      "title": "Why do plants need transport?",
+      "text": [
+        "Large multicellular plants generally have a smaller surface area to volume ratio than small organisms, and many cells are far from the surfaces. Xylem and phloem move substances over long distances; the needs of tissues also depend on metabolic activity."
+      ],
+      "question": {
+        "ask": "Why do large multicellular plants need transport tissues?",
+        "hint": "Think about the distance between some cells and the surfaces.",
+        "why": "A smaller surface area to volume ratio and longer distances make diffusion alone insufficient for many tissues.",
+        "options": [
+          {
+            "text": "Some cells are far from surfaces, so diffusion alone is too slow.",
+            "right": true
+          },
+          {
+            "text": "Every cell touches the soil or air directly.",
+            "why": "Many cells are deep inside the plant."
+          },
+          {
+            "text": "Diffusion cannot happen in living cells.",
+            "why": "Diffusion can happen in living cells, but may be too slow over long distances."
+          },
+          {
+            "text": "Phloem supplies sunlight to roots.",
+            "why": "Phloem transports dissolved organic substances, not sunlight."
+          }
+        ]
+      }
+    },
     {
       "title": "Xylem vessels",
       "text": [

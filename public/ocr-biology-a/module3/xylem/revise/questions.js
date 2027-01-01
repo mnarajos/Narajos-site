@@ -542,6 +542,25 @@ window.ALevelAddQuestions("a3",{
         "Guard cells control stomatal openings; they are not xylem."
       ],
       "why": "Xylem is nearer the upper surface of a typical leaf."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Why do large multicellular plants need transport tissues?",
+      "opts": [
+        "Some cells are far from surfaces, so diffusion alone is too slow.",
+        "Every cell touches the soil or air directly.",
+        "Diffusion cannot happen in living cells.",
+        "Phloem supplies sunlight to roots."
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Many cells are deep inside the plant.",
+        "Diffusion can happen in living cells, but may be too slow over long distances.",
+        "Phloem transports dissolved organic substances, not sunlight."
+      ],
+      "why": "A smaller surface area to volume ratio and longer distances make diffusion alone insufficient for many tissues."
     }
   ]
 });

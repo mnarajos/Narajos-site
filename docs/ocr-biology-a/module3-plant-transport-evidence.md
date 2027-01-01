@@ -29,3 +29,5 @@ The xylem teaching and copied revision items distinguish evaporation from mesoph
 OCR H420/03 June 2025 Q1(c) [examiner report](https://www.ocr.org.uk/Images/752104-examiners-report-unified-biology.pdf) says “active transport of sucrose” was not credited in that question; active loading includes proton transport and subsequent H⁺/sucrose co-transport. OCR Revise, exam-tip and practice wording therefore says active loading. The original AQA source remains pinned.
 
 OCR H420/03 June 2025 Q1(a) [examiner report](https://www.ocr.org.uk/Images/752104-examiners-report-unified-biology.pdf) distinguishes phloem tissue from a sieve-tube element or companion cell. The OCR Learn and Revise draft makes that distinction explicit.
+
+OCR H420 3.1.3(a) also requires the need for transport in multicellular plants, including size, metabolic activity and surface area to volume ratio. The xylem Learn and Revise draft now makes that need explicit.

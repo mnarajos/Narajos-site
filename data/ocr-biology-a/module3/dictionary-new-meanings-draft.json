@@ -6,7 +6,8 @@
     "Definitions are taken from the hidden OCR lesson drafts, not yet approved dictionary rows.",
     "Existing aliases and senses must be checked again against latest main and open work before allocating an ID.",
     "H420/03 June 2025 Q1(c) describes pathways and co-transport in phloem loading; it does not itself establish every wider root-specific detail.",
-    "All 18 exact terms were also checked against every row of the source workbook, including unapproved rows."
+    "All 18 exact terms were also checked against every row of the source workbook, including unapproved rows.",
+    "The four ECG meanings were added after the initial 18-term workbook audit; check all existing senses before assigning IDs."
   ],
   "possibleExistingSenses": [
     {
@@ -214,6 +215,49 @@
       "definition": "A band in endodermal cell walls that blocks the apoplast pathway.",
       "sources": [
         "OCR H420 specification 3.1.3(d)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "bradycardia",
+      "term": "Bradycardia",
+      "definition": "A slower than normal heart rate.",
+      "sources": [
+        "OCR H420 specification 3.1.2(h)",
+        "OCR H420/01 June 2025 Q20(e): https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "tachycardia",
+      "term": "Tachycardia",
+      "definition": "A faster than normal heart rate.",
+      "sources": [
+        "OCR H420 specification 3.1.2(h)"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "ectopic",
+      "term": "Ectopic heartbeat",
+      "definition": "A heartbeat that starts outside the sinoatrial node.",
+      "sources": [
+        "OCR H420 specification 3.1.2(h)",
+        "OCR H420/01 June 2025 Q20(e): https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf"
+      ],
+      "review": "independent science review needed; no dictionary ID allocated"
+    },
+    {
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "atrial-fibrillation",
+      "term": "Atrial fibrillation",
+      "definition": "Rapid, uncoordinated electrical activity in the atria.",
+      "sources": [
+        "OCR H420 specification 3.1.2(h)",
+        "OCR H420/01 June 2025 Q20(e): https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf"
       ],
       "review": "independent science review needed; no dictionary ID allocated"
     }

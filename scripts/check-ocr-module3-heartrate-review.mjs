@@ -30,12 +30,12 @@ for (const q of review.ocrAdditions) {
   assert.equal(q.fb[q.a], null);
   assert(q.fb.every((line, i) => i === q.a || typeof line === 'string' && line.length > 0));
 }
-assert.equal(review.ocrAdditions.length, 3);
-assert.equal(review.learnDraft.sections.length, 6);
+assert.equal(review.ocrAdditions.length, 7);
+assert.equal(review.learnDraft.sections.length, 10);
 for (const section of review.learnDraft.sections) {
   assert.equal(section.question.options.length, 4);
   assert.equal(section.question.options.filter(option => option.right).length, 1);
   assert(section.question.options.every(option => option.right || option.why));
 }
 
-console.log('Cardiac-coordination review retains all 12 copied Revise questions, seven Challenge tasks and five vocabulary entries; three OCR ECG additions checked.');
+console.log('Cardiac-coordination review retains all 12 copied Revise questions, seven Challenge tasks and five vocabulary entries; seven OCR ECG additions checked.');

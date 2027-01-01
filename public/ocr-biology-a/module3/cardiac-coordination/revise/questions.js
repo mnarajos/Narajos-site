@@ -319,6 +319,82 @@ window.ALevelAddQuestions("a6",{
         "Blood flow is a mechanical event, rather than the electrical event shown by this wave."
       ],
       "why": "The T wave represents ventricular repolarisation."
+    },
+    {
+      "t": "mcq",
+      "q": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+      "fig": "photo:ecg-bradycardia",
+      "opts": [
+        "Bradycardia",
+        "Tachycardia",
+        "Ectopic heartbeat",
+        "Atrial fibrillation"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Tachycardia describes a faster heart rate.",
+        "An ectopic heartbeat is an extra or early beat arising outside the sinoatrial node.",
+        "Atrial fibrillation involves uncoordinated atrial activity."
+      ],
+      "why": "Bradycardia describes a slower heart rate."
+    },
+    {
+      "t": "mcq",
+      "q": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+      "fig": "photo:ecg-tachycardia",
+      "opts": [
+        "Tachycardia",
+        "Bradycardia",
+        "Ectopic heartbeat",
+        "Atrial fibrillation"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Bradycardia describes a slower heart rate.",
+        "An ectopic heartbeat is an extra or early beat arising outside the sinoatrial node.",
+        "Atrial fibrillation involves uncoordinated atrial activity."
+      ],
+      "why": "Tachycardia describes a faster heart rate."
+    },
+    {
+      "t": "mcq",
+      "q": "Which term could describe the unexpected beat in the observed trace?",
+      "fig": "photo:ecg-ectopic",
+      "opts": [
+        "Ectopic heartbeat",
+        "Bradycardia",
+        "Tachycardia",
+        "Atrial fibrillation"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Bradycardia describes a slower heart rate.",
+        "Tachycardia describes a faster heart rate.",
+        "Atrial fibrillation involves uncoordinated atrial activity."
+      ],
+      "why": "An ectopic heartbeat can occur earlier than expected."
+    },
+    {
+      "t": "mcq",
+      "q": "Which condition could the observed trace suggest?",
+      "fig": "photo:ecg-atrial-fibrillation",
+      "opts": [
+        "Atrial fibrillation",
+        "Bradycardia",
+        "Tachycardia",
+        "One ectopic heartbeat"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Bradycardia describes a slower heart rate.",
+        "Tachycardia describes a faster heart rate.",
+        "A single ectopic beat can interrupt an otherwise regular pattern."
+      ],
+      "why": "Absent distinct P waves with irregular QRS intervals can suggest atrial fibrillation."
     }
   ]
 });

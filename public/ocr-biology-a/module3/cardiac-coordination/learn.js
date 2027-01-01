@@ -8,7 +8,8 @@ window.OcrLearn = {
     "Cardiac muscle is myogenic: its contraction starts without nervous stimulation.",
     "The SAN starts excitation; the AVN delays it before it reaches the ventricles.",
     "The wave travels through the bundle of His and Purkyne tissue, so the ventricles contract from the apex upwards.",
-    "The P wave represents atrial depolarisation, the QRS complex ventricular depolarisation and the T wave ventricular repolarisation."
+    "The P wave represents atrial depolarisation, the QRS complex ventricular depolarisation and the T wave ventricular repolarisation.",
+    "At the same ECG time scale, wider QRS spacing can indicate bradycardia; closer spacing can indicate tachycardia. An early beat can be ectopic; irregular intervals and absent distinct P waves can suggest atrial fibrillation."
   ],
   "sections": [
     {
@@ -190,6 +191,138 @@ window.OcrLearn = {
             "why": "A valve is a structure, not part of an ECG trace."
           }
         ]
+      }
+    },
+    {
+      "title": "A slower rate",
+      "text": [
+        "Bradycardia is a slower than normal heart rate. On traces recorded over the same duration, QRS complexes are farther apart."
+      ],
+      "question": {
+        "ask": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+        "hint": "Compare the observed trace with the reference over the same duration.",
+        "why": "Bradycardia describes a slower heart rate.",
+        "options": [
+          {
+            "text": "Bradycardia",
+            "right": true
+          },
+          {
+            "text": "Tachycardia",
+            "why": "Tachycardia describes a faster heart rate."
+          },
+          {
+            "text": "Ectopic heartbeat",
+            "why": "An ectopic heartbeat is an extra or early beat arising outside the sinoatrial node."
+          },
+          {
+            "text": "Atrial fibrillation",
+            "why": "Atrial fibrillation involves uncoordinated atrial activity."
+          }
+        ]
+      },
+      "drawing": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 184\" role=\"img\" aria-labelledby=\"bradycardia-title bradycardia-desc\"><title id=\"bradycardia-title\">Illustrative ECG comparison</title><desc id=\"bradycardia-desc\">In the observed trace the QRS peaks are farther apart than in the reference trace. Both traces cover the same duration; the reference is typical at rest.</desc><rect width=\"360\" height=\"184\" fill=\"white\"/><text x=\"20\" y=\"20\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#193029\">Reference (typical resting trace)</text><path d=\"M 20 65 L 38 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 108 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 178 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 248 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 340 65\" fill=\"none\" stroke=\"#205c4e\" stroke-width=\"2\"/><text x=\"20\" y=\"97\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#193029\">Observed</text><path d=\"M 20 140 L 68 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 218 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 340 140\" fill=\"none\" stroke=\"#205c4e\" stroke-width=\"2\"/><text x=\"180\" y=\"178\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#193029\">Same duration in each trace →</text></svg>",
+        "caption": "Illustrative traces covering the same duration; not clinical recordings."
+      }
+    },
+    {
+      "title": "A faster rate",
+      "text": [
+        "Tachycardia is a faster than normal heart rate. On traces recorded over the same duration, QRS complexes are closer together."
+      ],
+      "question": {
+        "ask": "Compare the traces over the same duration. Which term describes the observed heart rate?",
+        "hint": "Compare the observed trace with the reference over the same duration.",
+        "why": "Tachycardia describes a faster heart rate.",
+        "options": [
+          {
+            "text": "Tachycardia",
+            "right": true
+          },
+          {
+            "text": "Bradycardia",
+            "why": "Bradycardia describes a slower heart rate."
+          },
+          {
+            "text": "Ectopic heartbeat",
+            "why": "An ectopic heartbeat is an extra or early beat arising outside the sinoatrial node."
+          },
+          {
+            "text": "Atrial fibrillation",
+            "why": "Atrial fibrillation involves uncoordinated atrial activity."
+          }
+        ]
+      },
+      "drawing": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 184\" role=\"img\" aria-labelledby=\"tachycardia-title tachycardia-desc\"><title id=\"tachycardia-title\">Illustrative ECG comparison</title><desc id=\"tachycardia-desc\">In the observed trace the QRS peaks are closer together than in the reference trace. Both traces cover the same duration; the reference is typical at rest.</desc><rect width=\"360\" height=\"184\" fill=\"white\"/><text x=\"20\" y=\"20\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#193029\">Reference (typical resting trace)</text><path d=\"M 20 65 L 38 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 108 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 178 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 248 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 340 65\" fill=\"none\" stroke=\"#205c4e\" stroke-width=\"2\"/><text x=\"20\" y=\"97\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#193029\">Observed</text><path d=\"M 20 140 L 23 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 73 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 123 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 173 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 223 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 273 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 340 140\" fill=\"none\" stroke=\"#205c4e\" stroke-width=\"2\"/><text x=\"180\" y=\"178\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#193029\">Same duration in each trace →</text></svg>",
+        "caption": "Illustrative traces covering the same duration; not clinical recordings."
+      }
+    },
+    {
+      "title": "An early beat",
+      "text": [
+        "An ectopic heartbeat starts outside the sinoatrial node and may appear earlier than expected in a regular pattern."
+      ],
+      "question": {
+        "ask": "Which term could describe the unexpected beat in the observed trace?",
+        "hint": "Compare the observed trace with the reference over the same duration.",
+        "why": "An ectopic heartbeat can occur earlier than expected.",
+        "options": [
+          {
+            "text": "Ectopic heartbeat",
+            "right": true
+          },
+          {
+            "text": "Bradycardia",
+            "why": "Bradycardia describes a slower heart rate."
+          },
+          {
+            "text": "Tachycardia",
+            "why": "Tachycardia describes a faster heart rate."
+          },
+          {
+            "text": "Atrial fibrillation",
+            "why": "Atrial fibrillation involves uncoordinated atrial activity."
+          }
+        ]
+      },
+      "drawing": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 184\" role=\"img\" aria-labelledby=\"ectopic-title ectopic-desc\"><title id=\"ectopic-title\">Illustrative ECG comparison</title><desc id=\"ectopic-desc\">In the observed trace one QRS complex appears earlier than expected from the preceding regular pattern. Both traces cover the same duration; the reference is typical at rest.</desc><rect width=\"360\" height=\"184\" fill=\"white\"/><text x=\"20\" y=\"20\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#193029\">Reference (typical resting trace)</text><path d=\"M 20 65 L 38 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 108 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 178 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 248 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 340 65\" fill=\"none\" stroke=\"#205c4e\" stroke-width=\"2\"/><text x=\"20\" y=\"97\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#193029\">Observed</text><path d=\"M 20 140 L 38 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 108 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 153 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 223 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 293 140 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 340 140\" fill=\"none\" stroke=\"#205c4e\" stroke-width=\"2\"/><text x=\"180\" y=\"178\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#193029\">Same duration in each trace →</text></svg>",
+        "caption": "Illustrative traces covering the same duration; not clinical recordings."
+      }
+    },
+    {
+      "title": "Atrial fibrillation",
+      "text": [
+        "Fibrillation is rapid, uncoordinated electrical activity. In atrial fibrillation, distinct P waves may be absent and the QRS intervals can be irregular."
+      ],
+      "question": {
+        "ask": "Which condition could the observed trace suggest?",
+        "hint": "Compare the observed trace with the reference over the same duration.",
+        "why": "Absent distinct P waves with irregular QRS intervals can suggest atrial fibrillation.",
+        "options": [
+          {
+            "text": "Atrial fibrillation",
+            "right": true
+          },
+          {
+            "text": "Bradycardia",
+            "why": "Bradycardia describes a slower heart rate."
+          },
+          {
+            "text": "Tachycardia",
+            "why": "Tachycardia describes a faster heart rate."
+          },
+          {
+            "text": "One ectopic heartbeat",
+            "why": "A single ectopic beat can interrupt an otherwise regular pattern."
+          }
+        ]
+      },
+      "drawing": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 184\" role=\"img\" aria-labelledby=\"atrial_fibrillation-title atrial_fibrillation-desc\"><title id=\"atrial_fibrillation-title\">Illustrative ECG comparison</title><desc id=\"atrial_fibrillation-desc\">In the observed trace there are no distinct P waves and the QRS intervals are irregular. Both traces cover the same duration; the reference is typical at rest.</desc><rect width=\"360\" height=\"184\" fill=\"white\"/><text x=\"20\" y=\"20\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#193029\">Reference (typical resting trace)</text><path d=\"M 20 65 L 38 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 108 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 178 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 248 65 q 4 -14 8 0 l 3 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 340 65\" fill=\"none\" stroke=\"#205c4e\" stroke-width=\"2\"/><text x=\"20\" y=\"97\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#193029\">Observed</text><path d=\"M 20 140 L 38 140 l 11 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 98 140 l 11 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 188 140 l 11 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 253 140 l 11 0 l 4 0 l 3 4 l 4 -25 l 4 29 l 3 -8 l 3 0 q 5 -14 10 0 L 340 140\" fill=\"none\" stroke=\"#205c4e\" stroke-width=\"2\"/><text x=\"180\" y=\"178\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" fill=\"#193029\">Same duration in each trace →</text></svg>",
+        "caption": "Illustrative traces covering the same duration; not clinical recordings."
       }
     }
   ]

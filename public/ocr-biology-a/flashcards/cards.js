@@ -1750,6 +1750,30 @@ window.OcrFlashcards = {
         "Specialised heart muscle fibres that conduct the wave of electrical activity through the ventricles.",
         "purkyne tissue",
         []
+      ],
+      [
+        "A slower than normal heart rate.",
+        "bradycardia",
+        []
+      ],
+      [
+        "A faster than normal heart rate.",
+        "tachycardia",
+        []
+      ],
+      [
+        "A heartbeat that starts outside the sinoatrial node.",
+        "ectopic heartbeat",
+        [
+          "ectopic beat"
+        ]
+      ],
+      [
+        "Rapid, uncoordinated electrical activity in the atria.",
+        "atrial fibrillation",
+        [
+          "fibrillation"
+        ]
       ]
     ],
     "haemoglobin-and-bohr": [
@@ -2472,7 +2496,15 @@ window.OcrFlashcards = {
           ]
         ]
       ],
-      "reject": []
+      "reject": [
+        [
+          "bradycardia",
+          [
+            "brachycardia"
+          ],
+          "OCR H420/01 June 2025 Q20(e)(i)"
+        ]
+      ]
     },
     "strict": [
       "glycogen",
