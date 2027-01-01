@@ -323,6 +323,8 @@
       { type: "set", id: "ribosomes", heading: "Read a ribosome measurement", reteachInput: "ribosomes", qs: set1 },
       { type: "input", key: "routing", heading: "Rough ER, smooth ER, the Golgi and lysosomes", paragraphs: [lesson.explain[2]], figures: () => fig(lesson.explainDiagrams, 2) },
       { type: "set", id: "routing", heading: "Trace the route", reteachInput: "routing", qs: set2 },
+      { type: "input", key: "micrograph", heading: "Find the parts in a micrograph", paragraphs: ["The drawing shows the same part of a pancreas cell as the micrograph. The nucleolus is the dark region inside the nucleus. Rough ER is the stack of thin membranes around it, with ribosomes as dots."],
+        photos: [photoQuestion.photo], afterTable: [{ src: "/human-biology/f170-nucleus-rough-er.svg", width: 320, height: 228, alt: "Drawing of part of a pancreas cell. Labels point to the nucleus, the nucleolus and rough ER." }] },
       { type: "input", key: "worked", heading: "Reading evidence about where a process takes place", paragraphs: [lesson.model[0], lesson.model[1]], table: true, figures: () => flat(lesson.modelDiagrams, [0, 1]),
         afterTable: [] },
       { type: "input", key: "second", heading: "Work through a second result", paragraphs: [

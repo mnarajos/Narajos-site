@@ -74,6 +74,8 @@ Pilot lessons: Prokaryotic cells and viruses, Genetic diversity and natural sele
 - [June 2023 Paper 1 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74021-WRE-JUN23.PDF): three features of all viruses, "resistance gene" and "immunity" in a natural selection answer.
 - [June 2023 Paper 2 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-WRE-JUN23.PDF): isolation not linked to altitude. [November 2020 Paper 3 report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2020/november/AQA-74023-WRE-NOV20.PDF): the main idea of sympatric speciation, and genetic drift. June 2024 Paper 3 mark scheme, question 05.3: genetic drift.
 
+Owner's decision, 1 January 2027: on question-card Learn lessons, the errors behind the exam traps are shown as open Exam guidance boxes beside the text they concern, with no button. The practice questions are on the lesson's question page. The box wording restates the traps and uses no new source.
+
 ### Paper 1 topics (added later on 22 December 2026)
 
 48 more lessons in Topics 1 to 4. The owner's rule: examiners' reports set the level of difficulty. Each trap names its series on the page. Errors come from the 7402/1 reports, and credit was checked in the mark schemes:
