@@ -661,6 +661,8 @@ const photos = {
     "A person wearing a full-face snorkel mask and a life jacket floats with head and shoulders above clear water, beside a rock face."],
   "snorkeller-reflected-under-water-surface": ["", "", "author", 1280, 960,
     "An underwater view of a person snorkelling in a life jacket. The underside of the water surface above shows a wavy reflection of the person."],
+  "spoon-empty-and-full-glass": ["", "", "author", 1216, 720,
+    "Two close-up photographs of a spoon handle in a glass, each with a dashed line carrying on along the top of the handle and a circle around the place to look. On the left the glass holds air and the handle follows the line. On the right the glass holds water and the handle below the water line is to one side of the line."],
   "dupilumab-prefilled-syringe": ["", "", "author", 1280, 356,
     "A hand holds a pre-filled syringe inside a white plastic case with a green cap marked with an arrow. It is labelled Dupixent 300 mg injection, dupilumab, and has a small viewing window."],
   "dupilumab-medicine-box": ["", "", "author", 1180, 630,

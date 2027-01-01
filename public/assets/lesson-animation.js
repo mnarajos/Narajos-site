@@ -52,6 +52,13 @@
       caption: "Fallow deer in autumn, their breeding season. A stag with broad antlers stands among other deer. Behaviour before mating helps animals find a mate of their own species.",
       description: "A meadow in autumn. A fallow deer stag with broad, flat antlers stands among several other deer, some of them grazing, filmed over about fifteen seconds."
     },
+    "own-spoon-in-glass-filling-with-water": {
+      own: true, file: "/assets/own-photos/video-bank/own-spoon-in-glass-filling-with-water.mp4", poster: "/assets/own-photos/video-bank/own-spoon-in-glass-filling-with-water-poster.webp",
+      width: 720, height: 1280,
+      title: "A spoon in a glass as water is poured in",
+      caption: "At first there is only air in the glass and the handle looks almost straight. As water is poured in, the part seen through the water seems to move. Light from that part changes direction as it leaves the water and glass and goes into the air.",
+      description: "A metal spoon leans in a clear, empty glass on a kitchen worktop. A thin stream of water fills the glass. As the water rises, the handle appears broken at the water line and the bowl of the spoon is seen through the water."
+    },
     "own-drone-hovering-and-descending": {
       own: true, file: "/assets/own-photos/video-bank/own-drone-hovering-and-descending.mp4", poster: "/assets/own-photos/video-bank/own-drone-hovering-and-descending-poster.webp",
       width: 720, height: 1280,
