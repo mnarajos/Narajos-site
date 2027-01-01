@@ -13,27 +13,29 @@ The table combines the complete live route inventory with targeted production re
 | F170 | 77 | 10–15 | — |
 | F171 | 54 | 10–14 | — |
 | F172 | 24 | 10–13 | 3 |
-| F173 | 29 | 10–11 | 14 |
+| F173 | 29 | 10–11 | 9 |
 | F174 | 16 | 10–13 | 5 |
 | F175 | 19 | 10–13 | 1 |
 
 | Priority | Owner | Next decision and evidence required |
 | --- | --- | --- |
 | 1 | Coordinator with F170 and F171 owners | Check independent objectives and visual interpretation. After #1884, the five previously short F170 routes each opened ten questions on production. The four engine sessions recovered in order. The standalone membrane page exposed ten distinct numbered prompts. F171 #1892 is live. |
-| 2 | F172–F175 owners, coordinator for shared files | Verify the 23 remaining whole-area links after the reviewed batches land. F173 accounts for 14. For each release, follow the numbered lesson’s Revise link, check the session size, and sample an objective specific to that lesson. |
-| 3 | F170 and F171 owners | Verify the two cell-division questions in [#1947](https://github.com/mnarajos/Narajos-site/pull/1947) from their released lessons. Review unfamiliar-image and independent explanation gaps row by row, including rows with a selectable item. |
+| 2 | F172–F175 owners, coordinator for shared files | Verify the 18 remaining whole-area links after their batches land. F173 accounts for nine. For each release, follow the numbered lesson’s Revise link, check the session size, and sample an objective specific to that lesson. |
+| 3 | F170 and F171 owners | Review unfamiliar-image and independent explanation gaps row by row. The released cell-division and meiosis lessons now expose written questions on mature red blood cells and DNA molecule counts. [Production checks](https://github.com/mnarajos/Narajos-site/pull/2005#issuecomment-8279245901). |
 | 4 | Coordinator | Review requested Commons originals for visible identifying evidence at phone width, record attribution and licence, and retain image-transfer gaps until the question works on the live route. |
 
 **Production check against main `0e74733d`.** Chromium followed all 219 visible Learn-to-Revise links. The 218 engine sessions contained distinct question IDs, and the standalone membrane page exposed ten numbered prompts. The table reports the observed session ranges. Counts measure access and volume. The unit ledgers track independent objectives.
 
-**Remaining coursework release dependencies.** Each of the 23 numbered lessons below opened whole-area practice on production. Each reviewed branch links the lesson to its own Revise set. The coordinator will verify that change on production after release.
+**Remaining coursework release dependencies.** A production recheck of all 23 previously flagged lesson links found that the five F173 separation and analysis lessons in [#1926](https://github.com/mnarajos/Narajos-site/pull/1926) now open ten lesson-specific questions each. These cover blots, centrifugation, electrophoresis, flow cytometry and HPLC. The 18 lessons below still open whole-area practice. Follow each link again after its listed batch lands.
 
 | Unit owner | Reviewed batch and lesson IDs |
 | --- | --- |
 | F172 | [#1901](https://github.com/mnarajos/Narajos-site/pull/1901) 1.3.1, 2.3.1.pedigrees, 2.3.3 |
-| F173 | [#1893](https://github.com/mnarajos/Narajos-site/pull/1893) 2.1.calibration, 3.1.strips, 3.5.2.colorimetry, 3.5.3.biosensors · [#1898](https://github.com/mnarajos/Narajos-site/pull/1898) 2.1.count, 2.1.mounts · [#1905](https://github.com/mnarajos/Narajos-site/pull/1905) 1.1.2, 2.2.1 · [#1926](https://github.com/mnarajos/Narajos-site/pull/1926) 3.4.blots, 3.4.centrifugation, 3.4.electrophoresis, 3.4.flowcytometry, 3.4.hplc · [#1936](https://github.com/mnarajos/Narajos-site/pull/1936) 3.3.1.tests |
+| F173 | [#1893](https://github.com/mnarajos/Narajos-site/pull/1893) 2.1.calibration, 3.1.strips, 3.5.2.colorimetry, 3.5.3.biosensors · [#1898](https://github.com/mnarajos/Narajos-site/pull/1898) 2.1.count, 2.1.mounts · [#1905](https://github.com/mnarajos/Narajos-site/pull/1905) 1.1.2, 2.2.1 · [#1936](https://github.com/mnarajos/Narajos-site/pull/1936) 3.3.1.tests |
 | F174 | [#1897](https://github.com/mnarajos/Narajos-site/pull/1897) 1.2.processing, 2.1.2 · [#1902](https://github.com/mnarajos/Narajos-site/pull/1902) 1.1, 4.2.1, 4.2.2.biomarkers |
 | F175 | [#1933](https://github.com/mnarajos/Narajos-site/pull/1933) 3.4.fertilityplan |
+
+**Other production checks.** F171 Parkinson’s treatment opened 11 questions and vaccine classes opened ten. Each included its intended written explanation and restored a draft. The F170 septum-and-pore diagram fitted both tested widths. [Checks at 320 and 1280 pixels](https://github.com/mnarajos/Narajos-site/pull/2005#issuecomment-8279312650). The four revised F170 examiner-feedback panels also passed production checks. [Panel checks and assessment source record](https://github.com/mnarajos/Narajos-site/pull/2005#issuecomment-8279375890).
 
 **F171 release #2010, screening results.** Production served all three changed scripts from main `922c9152c`. The [screening and monitoring lesson](https://narajos.com/human-biology/#catchup/f171/4.2.1) opened ten Revise questions at each width. The 320-pixel session included the breast-screening recall item. The 1280-pixel session included the high-risk HPV result. Both written items also opened individually at both widths. Reload restored their drafts, and self-review displayed two marking notes and the relevant model for each. These cases support rows 4.2.1-r05 and r06.
 
