@@ -73,7 +73,7 @@ function create(ctx){
   var b=ctx.back();
   ctx.render('<p class="crumb"><a href="'+b.href+'">← '+esc(b.label)+'</a></p><h1>Using the periodic table</h1><p class="lead">The table is laid out like the one in your exam.</p>'+
    '<ol class="pg-levels">'+LV.map(function(l,i){var s=store.best[i]||{stars:0};
-    return '<li><button type="button" class="pg-level'+(i===nx?" next":"")+'" data-lv="'+i+'"><span class="pg-num">'+(i+1)+'</span><span class="pg-lt"><b>'+esc(l.name)+'</b><span>'+esc(l.d)+'</span>'+(s.score?'<span class="pg-best">Your best: '+s.score+'</span>':'')+(l.top?'<span class="pg-top-score">'+(beat(i,s.score)?"You beat "+WHO+"!":WHO+": "+l.top)+'</span>':'')+'</span><span class="pg-ls">'+starRow(s.stars,beat(i,s.score))+'</span></button></li>';}).join("")+'</ol>'+
+    return '<li><button type="button" class="pg-level'+(i===nx?" next":"")+'" data-lv="'+i+'"><span class="pg-num">'+(i+1)+'</span><span class="pg-lt"><b>'+esc(l.name)+'</b><span>'+esc(l.d)+'</span>'+(s.score?'<span class="pg-best">Your best: '+s.score+'</span>':'')+(l.top?'<span class="pg-top-score">'+(beat(i,s.score)?"You beat "+WHO+"!":WHO+"’s top score: "+l.top)+'</span>':'')+'</span><span class="pg-ls">'+starRow(s.stars,beat(i,s.score))+'</span></button></li>';}).join("")+'</ol>'+
    '<p class="pg-how">You have <b>'+ROUND+' seconds</b>. How many can you get right first time?<br>A wrong answer takes '+PENALTY+' seconds off.<br>Beat '+WHO+'’s score to turn your stars <b class="pg-blue">blue</b>.</p>'+
    '<label class="pg-clockopt"><input type="checkbox" id="pg-clock"'+(store.clock?" checked":"")+'> Play against the clock</label>',focus);
   Array.prototype.forEach.call(document.querySelectorAll(".pg-level"),function(x){x.addEventListener("click",function(){intro(+x.dataset.lv);});});
@@ -155,7 +155,7 @@ function create(ctx){
    '<h1>'+(timed?(won?"You beat "+WHO+"!":st===3?"You cooked!":st===2?"Nice work!":"Time’s up!"):"Round finished")+'</h1>'+(timed?'<p class="pg-big">'+starRow(st,won)+'</p>':'')+
    '<p class="pg-score"><b>'+n+'</b> '+(timed?'right in '+ROUND+' seconds':'right first time')+'</p>'+
    (timed?'<p>'+(old.score&&!best?'Your best is '+old.score+'. ':'')+(more?more+' more for '+["one star","two stars","three stars"][st]+'.':'')+'</p>':'')+
-   (timed&&l.top&&!won?'<p>'+WHO+' got <b>'+l.top+'</b>. Get '+(l.top+1)+' to turn your stars blue.</p>':'')+
+   (timed&&l.top&&!won?'<p>'+WHO+'’s top score: <b>'+l.top+'</b>. Get '+(l.top+1)+' to turn your stars blue.</p>':'')+
    (missed.length?'<h2>Look at these again</h2><ul class="pg-miss">'+missed.map(function(z){var e=PTZ[z],g=ptGroup(e);return '<li>'+ptTile(e,true)+'<span>'+(z===1?"On its own":g===null?"Transition metal":"Group "+g)+'</span></li>';}).join("")+'</ul>':'')+
    '<div class="endbtns pg-end">'+(go?(nxt?'<button type="button" class="btn primary big" id="pg-next">Next: '+esc(LV[i+1].name)+'</button>':'<a class="btn primary big" href="#practice-ions">Next: Formulae of ionic compounds</a>')+'<button type="button" class="btn" id="pg-again">'+(timed?"Beat my score":"Play again")+'</button>':'<button type="button" class="btn primary big" id="pg-again">'+(timed?"Beat my score":"Play again")+'</button>')+'<button type="button" class="btn" id="pg-home">All levels</button></div>');
   var n=$("#pg-next");if(n)n.addEventListener("click",function(){intro(i+1);});

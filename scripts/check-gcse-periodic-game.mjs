@@ -84,10 +84,10 @@ try{
  const round=async count=>{let last=null;for(let i=0;i<count;i++){const q=await right(page);assert.notEqual(q.z,last);last=q.z;}await timeUp(page);};
  // Three stars sit just under the teacher's score; equalling it is not enough for blue.
  await again(page);await round(26);
- assert.equal(await page.locator('h1').innerText(),'You cooked!');assert.equal(await page.locator('.pg-big .pg-stars.blue').count(),0);assert.match(await page.locator('main').innerText(),/Dr Narajos got 26\. Get 27 to turn your stars blue\./);
+ assert.equal(await page.locator('h1').innerText(),'You cooked!');assert.equal(await page.locator('.pg-big .pg-stars.blue').count(),0);assert.match(await page.locator('main').innerText(),/Dr Narajos’s top score: 26\. Get 27 to turn your stars blue\./);
  await again(page);await round(27);
  assert.equal(await page.locator('h1').innerText(),'You beat Dr Narajos!');assert.equal(await page.locator('.pg-big .pg-stars.blue .on').count(),3);
- await page.locator('#pg-home').click();assert.match(await page.locator('.pg-level').first().innerText(),/You beat Dr Narajos!/);assert.equal(await page.locator('.pg-level .pg-stars.blue').count(),1);assert.match(await page.locator('.pg-level').nth(1).innerText(),/Dr Narajos: 14/);
+ await page.locator('#pg-home').click();assert.match(await page.locator('.pg-level').first().innerText(),/You beat Dr Narajos!/);assert.equal(await page.locator('.pg-level .pg-stars.blue').count(),1);assert.match(await page.locator('.pg-level').nth(1).innerText(),/Dr Narajos’s top score: 14/);
  for(let i=1;i<7;i++){await page.locator('.pg-level, .pg-end').first().waitFor();await page.goto(url.replace('#practice-ptread','#practice'));await page.goto(url);await start(page,i);for(let k=0;k<10;k++)await right(page);await timeUp(page);assert.match(await page.locator('.pg-score').innerText(),/^10 right in 67 seconds$/,'level '+(i+1));}
  await page.locator('.pg-end .primary').click();await page.waitForURL(/#practice-ions$/);
  await page.goto(url);assert.match(await page.locator('.pg-level').nth(1).innerText(),/Your best: 10/);
