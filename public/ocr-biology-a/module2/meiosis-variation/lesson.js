@@ -57,6 +57,7 @@ window.OcrMeiosisVariationCopy = {
         "correct": "Chromatids exchange sections at a chiasma (plural chiasmata).",
         "retry": "A centromere joins sister chromatids.",
         "model": "A chiasma.",
+        "teaching": "<ul><li>Homologous chromosomes carry the same genes at corresponding loci, though their alleles can differ.</li><li>During meiosis I, homologues pair and their chromatids can exchange corresponding sections.</li></ul>",
         "next": "mv-2n"
       },
       "mv-2n": {
@@ -74,6 +75,7 @@ window.OcrMeiosisVariationCopy = {
         "correct": "2⁴ = 16.",
         "retry": "Use 2 to the power of the number of pairs.",
         "model": "16.",
+        "teaching": "<ul><li>For each chromosome pair, a gamete receives one chromosome from the pair.</li><li>If three pairs assort independently, there are two choices for each pair: two multiplied by two multiplied by two gives eight combinations.</li></ul>",
         "next": "mv-zygote"
       },
       "mv-zygote": {
@@ -91,6 +93,7 @@ window.OcrMeiosisVariationCopy = {
         "correct": "(2⁴)² = 16² = 256.",
         "retry": "Square the number for one gamete.",
         "model": "256.",
+        "teaching": "<ul><li>Count the possible gamete types from each parent, then multiply the two counts to combine independent choices.</li><li>For example, four possible gametes from each parent give 16 possible pairings.</li></ul>",
         "next": "mv-explain"
       },
       "mv-explain": {
@@ -104,6 +107,7 @@ window.OcrMeiosisVariationCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Homologous chromosomes pair in meiosis I.</li><li>Chromatids break and rejoin at a chiasma between the two loci, exchanging sections.</li><li>One chromatid now carries A and b, which goes into a gamete.</li></ul>",
         "model": "In meiosis I the homologous chromosomes pair up. Non-sister chromatids cross over at a chiasma between the A/a and B/b loci and exchange sections, so one chromatid carries A with b. This chromatid ends up in a gamete.",
+        "teaching": "<ul><li>Homologous chromosomes have corresponding gene loci but can carry different alleles at those loci.</li><li>Use the positions of the two loci to reason about which sections would have to change partners.</li></ul>",
         "next": "mv-human"
       },
       "mv-human": {
@@ -137,6 +141,7 @@ window.OcrMeiosisVariationCopy = {
         "correct": "2²³ ≈ 8.4 million combinations.",
         "retry": "Use the formula 2ⁿ.",
         "model": "2²³.",
+        "teaching": "<ul><li>For independent choices, multiply the number of possibilities at each stage.</li><li>For example, two independent pairs with two choices each give four possible combinations.</li></ul>",
         "next": "mv-why"
       },
       "mv-why": {
@@ -150,6 +155,7 @@ window.OcrMeiosisVariationCopy = {
         ],
         "criteria": "<p>Review points:</p><ul><li>Meiosis can produce different combinations of alleles / genetic variation.</li><li>If the environment changes, some individuals may have characteristics that help them survive and reproduce.</li></ul>",
         "model": "Meiosis can produce gametes with different combinations of alleles, contributing to variation among offspring. If the environment changes, for example through a new disease, variation may mean some individuals have alleles that help them survive and reproduce, so the population may be less likely to die out.",
+        "teaching": "<ul><li>Genetic variation means that individuals in a population can carry different alleles.</li><li>Environmental conditions can affect which characteristics help individuals survive and reproduce.</li></ul>",
         "next": "mv-evaluate"
       },
       "mv-evaluate": {
@@ -163,6 +169,7 @@ window.OcrMeiosisVariationCopy = {
         ],
         "criteria": "<p>Consider:</p><ul><li>The calculation models independent segregation and random fertilisation, treating chromosome origins as distinct.</li><li>Crossing over and mutation can create additional allele combinations.</li><li>Different origin combinations need not all be genetically different if homologous chromosomes have the same alleles.</li></ul>",
         "model": "The calculation models possible chromosome-origin combinations from independent segregation and fertilisation. It does not count additional allele combinations that crossing over or mutation can produce. It also assumes distinct chromosome origins correspond to distinct genetic outcomes; that need not hold when homologues carry the same alleles. It is therefore not a complete count of genetically different zygotes.",
+        "teaching": "<ul><li>A model depends on assumptions about what is counted and which processes are included.</li><li>Distinguish the origin of a chromosome from the particular alleles it carries.</li></ul>",
         "next": null
       }
     },

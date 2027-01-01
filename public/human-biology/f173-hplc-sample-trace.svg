@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 194" role="img" aria-labelledby="title desc">
+  <title id="title">Sample chromatogram</title>
+  <desc id="desc">Detector signal against retention time. Peak P is centred at 3 minutes and peak Q at 5 minutes.</desc>
+  <rect width="360" height="194" fill="#fff"/>
+  <g fill="#172b39" font-family="sans-serif" font-size="15">
+    <text x="12" y="22">Detector signal (arbitrary units)</text>
+    <text x="177" y="184" text-anchor="middle">Retention time (minutes)</text>
+    <g text-anchor="middle">
+      <text x="30" y="159">0</text><text x="80" y="159">1</text><text x="130" y="159">2</text>
+      <text x="180" y="159">3</text><text x="230" y="159">4</text><text x="280" y="159">5</text><text x="330" y="159">6</text>
+      <text x="180" y="48">P</text><text x="280" y="76">Q</text>
+    </g>
+  </g>
+  <path d="M30 34V135H338 M30 135v5 M80 135v5 M130 135v5 M180 135v5 M230 135v5 M280 135v5 M330 135v5" fill="none" stroke="#475463" stroke-width="1.5"/>
+  <path d="M30 132H155 C170 132 172 56 180 56 S190 132 207 132 H252 C268 132 271 83 280 83 S292 132 312 132 H335" fill="none" stroke="#005e74" stroke-width="3"/>
+</svg>

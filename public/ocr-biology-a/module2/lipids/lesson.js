@@ -59,6 +59,7 @@ window.OcrLipidsCopy = {
         "correct": "An ester bond forms by condensation between glycerol and each fatty acid.",
         "retry": "Glycosidic bonds join sugars.",
         "model": "Ester bond.",
+        "teaching": "<ul><li>A triglyceride contains glycerol joined to fatty acids.</li><li>Biological molecules have different linkages: for example, amino acids are joined by peptide bonds.</li></ul>",
         "next": "li-water"
       },
       "li-water": {
@@ -76,6 +77,7 @@ window.OcrLipidsCopy = {
         "correct": "Three ester bonds form, each by condensation, so three water molecules are released.",
         "retry": "Count the ester bonds.",
         "model": "3.",
+        "teaching": "<ul><li>A condensation reaction releases a water molecule when a link forms.</li><li>For example, forming two links by condensation releases two water molecules.</li></ul>",
         "next": "li-unsat"
       },
       "li-unsat": {
@@ -109,6 +111,7 @@ window.OcrLipidsCopy = {
         "correct": "A C=C double bond makes oleic acid unsaturated; stearic acid has none, so it is saturated.",
         "retry": "Saturated fatty acids have only single C–C bonds.",
         "model": "Oleic unsaturated; stearic saturated.",
+        "teaching": "<ul><li>Fatty acid chains can have carbon–carbon double bonds.</li><li>For example, a chain with no C=C bonds is saturated; one with two C=C bonds is polyunsaturated.</li></ul>",
         "next": "li-membrane"
       },
       "li-membrane": {
@@ -122,6 +125,7 @@ window.OcrLipidsCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>The phosphate head is hydrophilic / attracted to water.</li><li>The fatty acid tails are hydrophobic / repelled by water.</li><li>So the heads face the water on both sides and the tails point inwards, away from water.</li></ul>",
         "model": "Each phospholipid has a hydrophilic phosphate head and two hydrophobic fatty acid tails. In water, the heads face the water on each side while the tails point inwards, away from the water, forming a bilayer.",
+        "teaching": "<ul><li>Water interacts readily with polar or charged groups but not with non-polar hydrocarbon chains.</li><li>Some molecules have regions with different affinities for water. Consider how each region would behave in water.</li></ul>",
         "next": "li-energy"
       },
       "li-energy": {
@@ -139,6 +143,7 @@ window.OcrLipidsCopy = {
         "correct": "30 × 39 = 1,170 kJ; Mass of carbohydrate needed: ⟦1,170|17⟧ = 68.8 g. Extra mass: 68.8 − 30 = 38.8 g. That is about 39 g more.",
         "retry": "Find the energy first, then the mass of carbohydrate, then the difference.",
         "model": "About 39 g more.",
+        "teaching": "<ul><li>To compare fuels, multiply mass by energy released per gram, then divide the energy needed by the other fuel’s energy per gram.</li><li>For example, 2 g at 9 kJ per gram gives 18 kJ; at 6 kJ per gram, 3 g would be needed.</li></ul>",
         "next": "li-why"
       },
       "li-why": {
@@ -152,6 +157,7 @@ window.OcrLipidsCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Many C–H bonds, so oxidation releases a lot of energy per gram / less mass to carry.</li><li>Insoluble, so they do not affect water potential / osmosis in cells.</li></ul>",
         "model": "Triglycerides have many C–H bonds, so oxidising them releases more energy per gram than carbohydrate, meaning less mass to carry. They are insoluble, so they do not affect the water potential of cells.",
+        "teaching": "<ul><li>Energy density is the energy released per gram when a substance is oxidised.</li><li>Also consider whether a store dissolves in the cell and how dissolved substances can affect water movement.</li></ul>",
         "next": "li-evaluate"
       },
       "li-evaluate": {
@@ -165,6 +171,7 @@ window.OcrLipidsCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Olive spread has less saturated (14 vs 52 g) and more unsaturated fat (45 vs 28 g).</li><li>The table shows composition only; it does not measure health effects.</li><li>Other factors (total energy, amount eaten, other nutrients) are not shown; “proves” is too strong.</li></ul><p>Any three.</p>",
         "model": "The olive spread has much less saturated fat (14 compared with 52 g per 100 g) and more unsaturated fat. But the table only shows composition, not any health outcome, and does not show total energy or how much is eaten. It does not prove the spread is healthier.",
+        "teaching": "<ul><li>Observational evidence can describe a pattern without establishing what caused it.</li><li>A fair evaluation considers the amount eaten and other relevant evidence as well as one feature of the food.</li></ul>",
         "next": null
       }
     },

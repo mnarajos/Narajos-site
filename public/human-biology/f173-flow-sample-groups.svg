@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 224" role="img" aria-labelledby="title desc">
+  <title id="title">Two cell groups in a flow cytometry sample</title>
+  <desc id="desc">P and Q cover similar horizontal positions. P lies higher than Q on the vertical axis. Axes increase away from the origin.</desc>
+  <rect width="344" height="224" fill="white"/>
+  <g fill="none" stroke="#344758" stroke-width="2"><path d="M45 27V173H322 M41 33l4-7 4 7 M316 169l7 4-7 4"/></g>
+  <g fill="#182c3d" font-family="sans-serif" font-size="16">
+    <text x="185" y="208" text-anchor="middle">Forward scatter</text><text transform="translate(23 107) rotate(-90)" text-anchor="middle">Side scatter</text>
+    <text x="230" y="64">P</text><text x="230" y="139">Q</text>
+  </g>
+  <g fill="#006576">
+    <circle cx="160" cy="54" r="3.3"/>
+    <circle cx="169" cy="64" r="3.3"/>
+    <circle cx="175" cy="48" r="3.3"/>
+    <circle cx="181" cy="58" r="3.3"/>
+    <circle cx="186" cy="69" r="3.3"/>
+    <circle cx="191" cy="52" r="3.3"/>
+    <circle cx="197" cy="61" r="3.3"/>
+    <circle cx="204" cy="49" r="3.3"/>
+    <circle cx="211" cy="57" r="3.3"/>
+    <circle cx="158" cy="131" r="3.3"/>
+    <circle cx="166" cy="138" r="3.3"/>
+    <circle cx="173" cy="123" r="3.3"/>
+    <circle cx="180" cy="134" r="3.3"/>
+    <circle cx="186" cy="142" r="3.3"/>
+    <circle cx="193" cy="126" r="3.3"/>
+    <circle cx="199" cy="136" r="3.3"/>
+    <circle cx="205" cy="121" r="3.3"/>
+    <circle cx="211" cy="130" r="3.3"/>
+  </g>
+</svg>

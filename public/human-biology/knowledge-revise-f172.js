@@ -56,16 +56,16 @@
   S("a1-allele", "1.2", "warmup", "recognise", "f172/a1#gene", "C:L R:M A:L S:L",
     "What is an allele?",
     [["A version of a gene", ""],
-     ["A whole chromosome", "A chromosome carries many genes. An allele is one version of a single gene."],
-     ["A pair of homologous chromosomes", "Homologous chromosomes carry the same genes. The alleles are the versions on them."],
-     ["A protein made by a gene", "A protein is a gene product. An allele is a version of the DNA sequence."]],
+     ["A whole chromosome", "A chromosome carries many genes and is much larger than a single gene."],
+     ["A pair of homologous chromosomes", "Homologous chromosomes carry many genes; they are not a form of a single gene."],
+     ["A protein made by a gene", "A protein is a gene product made from amino acids; it is not itself a gene."]],
     "Alleles are different versions of the same gene, found at the same position on homologous chromosomes.",
     "Think about R and r on the two chromosomes.");
   S("a1-homologous", "1.2", "core", "recognise", "f172/a1#gene", "C:M R:M A:M S:L",
     "Which statement about a pair of homologous chromosomes is correct?",
     [["They carry the same genes in the same positions, but may carry different alleles", ""],
-     ["They always carry identical alleles at every gene", "They can carry different alleles, such as R on one and r on the other."],
-     ["They carry different genes in different positions along their length", "Homologous chromosomes carry the same genes at corresponding positions."],
+     ["They always carry identical alleles at every gene", "The word ‘always’ is too strong; homologous chromosomes are not necessarily identical."],
+     ["They carry different genes in different positions along their length", "A difference in gene position would mean the chromosomes were not homologous."],
      ["They are the two sister chromatids that form when one chromosome replicates", "Sister chromatids are copies made by replication. Homologous chromosomes come from different parents."]],
     "Homologous chromosomes match gene for gene, but the allele of each gene can differ between them.",
     "Compare 'same gene' with 'same allele'.");
@@ -80,7 +80,7 @@
     "A cell with alleles R and r divides by mitosis. Which alleles does each daughter nucleus receive?",
     [["Both R and r", ""],
      ["Only R or only r", "That describes a gamete from meiosis. In mitosis homologous chromosomes do not separate."],
-     ["Two copies of R and no r", "Each daughter receives one chromatid of each chromosome, so both alleles."],
+     ["Two copies of R and no r", "Losing one of the two named alleles would not preserve this parent cell’s chromosome set."],
      ["Neither, because alleles are lost in mitosis", "Mitosis keeps the full set of chromosomes and alleles."]],
     "In mitosis sister chromatids separate, so each daughter nucleus gets one copy of both homologous chromosomes, and so both alleles.",
     "Do the homologous chromosomes separate from each other in mitosis?");
@@ -96,7 +96,7 @@
     [["TACG", ""],
      ["ATGC", "The complementary strand pairs each base with its partner, so it is not identical."],
      ["UACG", "Uracil is found in RNA, not DNA."],
-     ["GCAT", "A pairs with T and G pairs with C, base by base in order."]],
+     ["GCAT", "This sequence does not pair with each base in the order shown."]],
     "A pairs with T and C pairs with G, so ATGC pairs with TACG.",
     "Pair each base in turn.");
   X("a1-transcription", "1.1", "core", "complete", "f172/a1#dna", "C:L R:H A:M S:L", {
@@ -117,8 +117,8 @@
     "Identical twins have the same alleles but one is noticeably heavier than the other. What does this show?",
     [["Environment can contribute to phenotype as well as genotype", ""],
      ["The twins must have different genotypes", "Identical twins share the same alleles."],
-     ["Body mass is controlled only by one gene", "Many genes and the environment both contribute to body mass."],
-     ["Genotype has no effect on body mass", "The shared genotype still contributes. The difference comes from environment."]],
+     ["Body mass is controlled only by one gene", "Body mass is influenced by more than one gene."],
+     ["Genotype has no effect on body mass", "A shared genetic background can still influence body mass."]],
     "Same genotype with different phenotype points to environmental effects, such as diet and activity.",
     "What is the same, and what differs?");
   X("a1-crossing", "1.3.1", "stretch", "transfer", "f172/a1#variation", "C:H R:M A:H S:H", {
@@ -134,7 +134,7 @@
     "A person's genotype is Rr. What does Rr describe?",
     [["The alleles the person carries for this gene", ""],
      ["The person's observable characteristic", "That is the phenotype."],
-     ["Two different genes found on the same chromosome", "R and r are two alleles of one gene."],
+     ["Two different genes found on the same chromosome", "The two letters refer to the same gene, not two separate genes."],
      ["A person who has two recessive alleles for this gene", "rr would be two recessive alleles. Rr is heterozygous."]],
     "Genotype names the alleles. Rr is heterozygous: one dominant and one recessive allele.",
     "Genotype or phenotype?");
@@ -209,13 +209,13 @@
     [["They are codominant, so both are expressed", ""],
      ["A is dominant to B", "If A were dominant, the person would be group A."],
      ["B is recessive to A", "Both antigens are present, so neither allele is hidden."],
-     ["The person must have three alleles", "Each person has two alleles of this gene."]],
+     ["The person must have three alleles", "Three alleles would be more than the usual number carried at this gene in a diploid cell."]],
     "With codominance both alleles are expressed in the phenotype, so both A and B antigens are present.",
     "Are both antigens present or only one?");
   S("a2-sexlinked", "2.1.1", "apply", "produce", "f172/a2#patterns", "C:H R:H A:M S:M",
     "Red–green colour blindness is X-linked recessive. Why is it more common in males?",
     [["Males have one X chromosome, so one recessive allele is expressed", ""],
-     ["Males have two X chromosomes", "Males are XY, with a single X."],
+     ["Males have two X chromosomes", "Two X chromosomes are not the usual male sex-chromosome pattern."],
      ["The allele is carried on the Y chromosome", "It is X-linked, so it is on the X chromosome."],
      ["Females cannot inherit the allele", "Females can inherit it and are usually carriers."]],
     "A male has no second X to carry a dominant allele, so a single recessive allele produces the condition.",
@@ -254,15 +254,15 @@
     [["Substitution", ""],
      ["Deletion", "No base is lost. The number of bases is the same."],
      ["Duplication", "No section is repeated."],
-     ["Inversion", "A section is not reversed. One base has changed."]],
+     ["Inversion", "The altered sequence is not simply the original sequence in reverse order."]],
     "One base is replaced by another (G to T), which is a substitution.",
     "Count the bases before and after.");
   S("a2-frameshift", "2.2.1", "apply", "produce", "f172/a2#mutation", "C:H R:H A:H S:M",
     "Gene A has one base inserted near its start. Gene B has one base substituted near its start. Which protein is likely to be more changed, and why?",
     [["Gene A's, because the insertion shifts every later codon", ""],
      ["Gene B's, because a substitution always changes every amino acid", "A substitution changes one codon at most, so few amino acids change."],
-     ["Neither, because single-base changes never affect proteins", "Single-base changes can change a protein, especially an insertion that shifts the frame."],
-     ["Both equally, because each changes one base", "Each changes one base, but only the insertion shifts every later codon."]],
+     ["Neither, because single-base changes never affect proteins", "A single-base change can alter a protein; it is not always harmless."],
+     ["Both equally, because each changes one base", "The number of bases affected alone does not determine how much the protein changes."]],
     "Bases are read in threes. An inserted base shifts every later codon, so many amino acids change. A substitution changes one codon at most.",
     "How are bases read on the way to amino acids?");
   S("a2-chromosome", "2.3.2", "core", "recognise", "f172/a2#mutation", "C:M R:H A:M S:L",
@@ -270,7 +270,7 @@
     [["A change in chromosome number", ""],
      ["A substitution in one gene", "A substitution changes one base, not a whole chromosome."],
      ["An X-linked recessive allele", "Chromosome 21 is an autosome."],
-     ["A change only in chromosome shape", "There is an extra whole chromosome, so the number has changed."]],
+     ["A change only in chromosome shape", "An extra copy is not merely a change to a chromosome’s shape."]],
     "An extra chromosome 21 (trisomy 21) is a change in chromosome number, as in Down syndrome.",
     "Count the copies.");
   X("a2-polygenic", "2.3.3", "stretch", "transfer", "f172/a2#mutation", "C:H R:M A:H S:H", {
@@ -316,15 +316,15 @@
   S("a3-family", "3.3.1", "apply", "produce", "f172/a3#privacy", "C:M R:H A:H S:M",
     "Why can a person's genetic result raise issues for their relatives?",
     [["Relatives may share the same variant", ""],
-     ["Relatives' results are always identical to the person's", "Relatives share some but not all alleles."],
-     ["Results are automatically sent to all relatives", "Results are confidential and shared only with consent."],
-     ["Genetic variants cannot be inherited", "Many variants are inherited, so relatives may carry them."]],
+     ["Relatives' results are always identical to the person's", "Being related does not mean that two people have identical genetic results."],
+     ["Results are automatically sent to all relatives", "Genetic test results are confidential; they are not automatically sent to relatives."],
+     ["Genetic variants cannot be inherited", "Some genetic variants pass from parents to children, so they are not all non-inheritable."]],
     "Because variants are inherited, one person's result can carry information about relatives' risk, which raises consent and privacy questions.",
     "Who else could carry the same allele?");
   S("a3-screen", "3.2.2", "core", "recognise", "f172/a3#timing", "C:M R:H A:M S:L",
     "What is the difference between a prenatal screening test and a diagnostic test?",
     [["Screening estimates risk; a diagnostic test confirms whether a condition is present", ""],
-     ["Screening gives a definite diagnosis", "Screening estimates likelihood. Diagnosis needs a further test."],
+     ["Screening gives a definite diagnosis", "A screening result is not by itself a definite diagnosis."],
      ["Diagnostic tests can only be done after the baby has been born", "Diagnostic tests can be done before birth."],
      ["They are the same test, and the names are used for different groups of people", "They have different purposes and accuracy."]],
     "Screening identifies higher chance. A diagnostic test gives a definite answer, often with more risk or cost.",
@@ -341,8 +341,8 @@
     "In preimplantation testing, what is tested?",
     [["Cells from embryos made by IVF, before one is transferred to the uterus", ""],
      ["The fetus during pregnancy", "That is prenatal testing."],
-     ["The parents' blood, to see which alleles they carry, and nothing else", "The embryos themselves are tested."],
-     ["Sperm cells from the father, tested before they fertilise an oocyte", "Testing is done on early embryos."]],
+     ["The parents' blood, to see which alleles they carry, and nothing else", "Parental blood can show carrier status; it does not test the cells made during IVF."],
+     ["Sperm cells from the father, tested before they fertilise an oocyte", "A sperm cell alone has not yet formed an embryo."]],
     "Embryos are produced by IVF, a few cells are tested, and an embryo without the variant can be chosen for transfer.",
     "When is the embryo tested?");
   X("a3-insurance", "3.3.2", "stretch", "transfer", "f172/a3#privacy", "C:H R:M A:H S:H", {
@@ -357,17 +357,17 @@
   S("a4-aim", "4.1", "warmup", "recognise", "f172/a4#methods", "C:L R:M A:M S:L",
     "What is the general aim of gene therapy?",
     [["To alter gene activity in target cells to treat a disorder", ""],
-     ["To replace every gene in the body", "Therapy targets particular cells and genes."],
+     ["To replace every gene in the body", "Replacing every gene in every cell goes far beyond a treatment aimed at a particular disorder."],
      ["To change a person's blood group", "This is not the aim of gene therapy."],
-     ["To prevent all infections", "Gene therapy treats disorders by changing gene activity."]],
+     ["To prevent all infections", "Gene therapy does not prevent all infections; infection prevention depends on other measures."]],
     "Gene therapy aims to change gene activity in target cells, by adding a copy, changing expression or editing DNA.",
     "What does the therapy change, and where?");
   S("a4-somatic", "4.1", "core", "recognise", "f172/a4#worked", "C:M R:M A:H S:L",
     "Why does somatic gene therapy not usually change what a person passes to their children?",
     [["It treats body cells, not the cells that form gametes", ""],
-     ["It changes every cell in the body", "It reaches treated target cells only."],
-     ["It always uses germline cells", "Germline therapy would target gametes or embryos."],
-     ["Children never inherit genes", "Children inherit alleles through gametes."]],
+     ["It changes every cell in the body", "Only cells exposed to the treatment are directly altered."],
+     ["It always uses germline cells", "Germline refers to reproductive cells or early embryos; this option says the treatment always uses them."],
+     ["Children never inherit genes", "Children inherit genetic information from their parents."]],
     "Somatic treatment affects treated body cells, so the alleles in gametes are not routinely altered.",
     "Which cells pass alleles to children?");
   X("a4-protein", "4.1", "core", "complete", "f172/a4#worked", "C:M R:M A:M S:M", {
@@ -380,7 +380,7 @@
   S("a4-delivery", "4.1", "apply", "produce", "f172/a4#methods", "C:M R:M A:H S:M",
     "A therapy reaches only 5% of target cells. Why might symptoms barely improve?",
     [["Too few cells make enough of the protein to restore function", ""],
-     ["The gene copy must be faulty", "The gene may work. Too few cells received it."],
+     ["The gene copy must be faulty", "A working gene is not guaranteed to relieve symptoms in every situation."],
      ["Therapies work only in 100% of cells", "Partial delivery can help if enough cells respond."],
      ["The patient's genotype has changed in every cell", "Only treated cells are changed."]],
     "Delivery and the proportion of target cells reached affect the outcome.",
@@ -388,7 +388,7 @@
   S("a4-exvivo", "4.1", "apply", "produce", "f172/a4#delivery", "C:M R:H A:H S:M",
     "A clinic must check that cells have taken up a new gene before the patient receives them. Which approach allows this?",
     [["Ex vivo: cells are treated outside the body and checked first", ""],
-     ["In vivo: the gene is delivered to cells inside the body", "Cells treated inside the body cannot be checked before treatment."],
+     ["In vivo: the gene is delivered to cells inside the body", "In vivo means delivery into the patient's body; the check is requested before the patient receives the cells."],
      ["Germline editing of an embryo, so every cell in the person carries the change", "The patient is already born, and germline editing would not let the clinic check the patient's cells first."],
      ["Engineering bacteria to make the protein, which is then injected as a drug", "That makes a product in bacteria and does not change the patient's cells."]],
     "Treating cells outside the body lets the cells be checked before return. In vivo delivery treats cells inside the body.",
@@ -396,8 +396,8 @@
   S("a4-engineering", "4.2.1", "core", "recognise", "f172/a4#engineering", "C:M R:H A:M S:L",
     "Bacteria are given the human insulin gene to make insulin. How does this differ from gene therapy?",
     [["It uses an engineered organism to make a product, not to treat a person's cells", ""],
-     ["It changes the patient's own insulin genes", "The gene is put into bacteria, not the patient."],
-     ["It is the same as gene therapy, because a human gene is moved into cells in both", "Gene therapy alters a person's cells."],
+     ["It changes the patient's own insulin genes", "The insulin gene described enters bacterial cells, not pancreatic cells."],
+     ["It is the same as gene therapy, because a human gene is moved into cells in both", "Moving a human gene into cells does not make every procedure gene therapy."],
      ["It changes human gametes so that the change is passed to children", "Only bacteria are changed."]],
     "Genetic engineering can produce useful products in other organisms. Gene therapy changes gene activity in the patient's own cells.",
     "Whose cells are changed?");
@@ -469,7 +469,7 @@
   S("a1-variants-evolution", "1.3.1", "core", "produce", "f172/1.3.1.evolution#source", "C:M R:M A:M S:M",
     "Why do gene variants and recombination matter for evolution?",
     [["They produce genetic variation that natural selection can act on", ""],
-     ["They make all offspring identical to their parents", "Recombination and variants increase differences between individuals."],
+     ["They make all offspring identical to their parents", "Identical offspring would not account for new combinations of inherited material."],
      ["They change an individual's genes to suit the environment", "Variants arise by chance, not because they are needed."],
      ["They stop harmful alleles from being passed on", "Harmful alleles can still be inherited; selection changes how common they are."]],
     "Variants and recombination create differences between individuals. If some differences affect survival or reproduction, allele frequencies can change over generations.", "What does natural selection need to work on?");
@@ -695,11 +695,11 @@
     explain: "Use the parents’ genotypes to predict the counts before interpreting the test.", misconception: "A significant result shows a discrepancy with the prediction. It cannot identify its cause.", hintCue: "Which gametes could come from each parent?" });
   S("a2-chi-expected", "2.1.2", "core", "produce", "f172/2.1.2.chisquare#expected", "C:M R:M A:M S:M",
     "A 9:3:3:1 cross gives 480 offspring. How many are expected in the group with 1 part?",
-    [["30 offspring", ""], ["90 offspring", "90 is the number for a group with 3 parts."], ["48 offspring", "There are 16 parts, not 10."], ["1 offspring", "1 is the number of parts."]],
+    [["30 offspring", ""], ["90 offspring", "90 is the number for a group with 3 parts."], ["48 offspring", "Ten is not the sum of the parts in the stated ratio."], ["1 offspring", "1 is the number of parts."]],
     "480 \u00f7 16 = 30 for one part.", "How many parts are there altogether?");
   S("a2-chi-conclude", "2.1.2", "core", "produce", "f172/2.1.2.chisquare#test", "C:M R:M A:M S:M",
     "A chi-squared value is 3.1 and the critical value at p = 0.05 is 7.82. What is the conclusion?",
-    [["No significant difference from the ratio", ""], ["The ratio has been proved wrong", "A value below the critical value does not reject the ratio."], ["The difference is highly significant", "3.1 is well below 7.82."], ["The counts were recorded wrongly", "The test says nothing about recording errors."]],
+    [["No significant difference from the ratio", ""], ["The ratio has been proved wrong", "A statistical test does not prove a ratio wrong merely by being calculated."], ["The difference is highly significant", "3.1 is well below 7.82."], ["The counts were recorded wrongly", "The test says nothing about recording errors."]],
     "3.1 is below 7.82, so chance can explain the difference.", "Is the value above or below the critical value?");
   X("mut-loss", "2.2.1", "core", "produce", "f172/2.2.1.genemutations#types", "C:M R:M A:M S:M", {
     type: "short",
@@ -785,7 +785,7 @@
     "The section CGC has been repeated.", "What has happened to CGC?");
   S("a2-mutation-frameshift", "2.2.1", "core", "produce", "f172/2.2.1.genemutations#effects", "C:M R:M A:M S:M",
     "Why can deleting one base change many amino acids?",
-    [["Every later triplet is read differently", ""], ["Every later base is destroyed", "Later bases remain, but they are grouped differently."], ["The cell stops reading the gene forever", "One deletion does not stop all reading."], ["The amino acids become DNA bases", "Amino acids are not turned into bases."]],
+    [["Every later triplet is read differently", ""], ["Every later base is destroyed", "The later bases have not all been destroyed."], ["The cell stops reading the gene forever", "One deletion does not stop all reading."], ["The amino acids become DNA bases", "Amino acids are not turned into bases."]],
     "The triplets after the deletion shift along by one base.", "How are bases grouped?");
   S("a2-acquired-cell", "2.2.2", "core", "produce", "f172/2.2.2.acquired#kinds", "C:M R:M A:M S:M",
     "Which mutation could be passed to a child?",
@@ -797,7 +797,7 @@
     "Type 2 diabetes is affected by many genes and by lifestyle.", "Which one depends partly on lifestyle?");
   S("a2-xlinked-dominant", "2.3.1", "core", "produce", "f172/2.3.1.pedigrees#xlinked", "C:M R:M A:M S:M",
     "A man with an X-linked dominant condition and an unaffected woman have children. Who is expected to be affected?",
-    [["All daughters and no sons", ""], ["All sons and no daughters", "Sons receive his Y, not his X."], ["Every child of either sex", "Sons do not receive the affected X."], ["No children at all", "Daughters receive the affected X."]],
+    [["All daughters and no sons", ""], ["All sons and no daughters", "The claim puts the father's X-linked allele on the chromosome he passes to sons."], ["Every child of either sex", "A father does not pass the same sex chromosome to every child."], ["No children at all", "A child can inherit a sex-linked allele from a parent who carries it."]],
     "Daughters receive the father's X and sons receive his Y.", "Which chromosome does a son get from his father?");
 
   // ---- Specification coverage questions, added 22 Dec
@@ -918,11 +918,11 @@
     "A gene is a region of DNA that has a functional product.", "What is it made of, and what does it do?");
   C("g-allele-gene", "1.2", "core", G, "A person has R on one chromosome and r on its partner. How many genes and how many alleles does this show?",
     "One gene and two alleles",
-    [["Two genes and one allele", "R and r are two versions, not two genes."], ["Two genes and two alleles", "Both letters are at the same position, so they are one gene."], ["One gene and one allele", "R and r are different versions."]],
+    [["Two genes and one allele", "R and r are versions of the same gene, not two genes."], ["Two genes and two alleles", "The letters are at the same position on the chromosome pair, not at two different gene positions."], ["One gene and one allele", "The two letters are different versions, not one identical version."]],
     "R and r are two versions of one gene.", "Are R and r in the same position?");
   C("g-position", "1.2", "core", G, "Where would you find the other allele of a gene carried on one chromosome?",
     "At the same position on the partner chromosome",
-    [["At any position on any other chromosome", "Genes sit in corresponding positions."], ["At the other end of the same chromosome", "The partner is a separate chromosome."], ["In the mRNA that leaves the nucleus", "mRNA is a copy of a gene, not the second allele."]],
+    [["At any position on any other chromosome", "An allele is not placed arbitrarily in the genome."], ["At the other end of the same chromosome", "Different positions on one chromosome are not the same locus."], ["In the mRNA that leaves the nucleus", "mRNA is a copy of a gene, not the second allele."]],
     "Homologous chromosomes carry the same genes in corresponding positions.", "Think about a homologous pair.");
   X("g-pairs", "1.2", "core", "complete", G, "C:M R:M A:M S:L", {
     type: "short", stem: "Name the two chromosomes of a pair that carry the same genes in the same positions.",
@@ -945,7 +945,7 @@
     "DNA replication copies each chromosome into a pair of sister chromatids.", "Replication makes a copy.");
   C("m-first", "1.2", "core", MEI, "What separates in meiosis I?",
     "Homologous chromosomes",
-    [["Sister chromatids", "Sister chromatids separate in meiosis II."], ["The two strands of each DNA molecule", "DNA strands separate during replication."], ["The bases in each gene", "Whole chromosomes move apart."]],
+    [["Sister chromatids", "Sister chromatids separate in meiosis II."], ["The two strands of each DNA molecule", "DNA strands separate during replication."], ["The bases in each gene", "Individual bases remain within DNA; they are not the units separated at this stage."]],
     "Meiosis I moves homologous chromosomes apart.", "Think about the first division.");
   C("m-second", "1.2", "core", MEI, "What separates in meiosis II?",
     "Sister chromatids",
@@ -953,7 +953,7 @@
     "Meiosis II separates the sister chromatids.", "What is still joined after meiosis I?");
   C("m-cross", "1.3.1", "core", VAR, "What is crossing over?",
     "Homologous chromosomes exchanging sections",
-    [["Sister chromatids moving to opposite ends", "That is separation."], ["Two gametes joining together", "That is fertilisation."], ["One chromosome being copied", "That is replication."]],
+    [["Sister chromatids moving to opposite ends", "This describes chromatids moving apart during cell division."], ["Two gametes joining together", "That is fertilisation."], ["One chromosome being copied", "That is replication."]],
     "In meiosis I homologous chromosomes pair up and can exchange sections.", "It happens while the pair is together.");
   X("m-independent", "1.3.1", "core", "complete", VAR, "C:M R:M A:M S:M", {
     type: "short", stem: "Each homologous pair separates without depending on the other pairs. Name this process.",
@@ -988,7 +988,7 @@
     explain: "Mitosis keeps the full chromosome number.", misconception: "23 is the number after meiosis.", hintCue: "Mitosis does not halve the number." });
   C("t-pairing", "1.2", "core", MIT, "Which happens to homologous chromosomes in mitosis?",
     "They do not pair up and separate from each other",
-    [["They exchange sections and then separate", "That describes meiosis I."], ["One of each pair is destroyed", "Both are kept."], ["They fuse to form one longer chromosome", "They stay separate."]],
+    [["They exchange sections and then separate", "That describes meiosis I."], ["One of each pair is destroyed", "Both are kept."], ["They fuse to form one longer chromosome", "Fusion would join two chromosomes end to end, which is not part of normal mitosis."]],
     "Each daughter nucleus receives both chromosomes of the pair.", "Compare with meiosis I.");
   C("t-repair", "1.2", "apply", MIT, "A cut in the skin heals as new skin cells are made. Which division makes them?",
     "Mitosis",
@@ -1024,7 +1024,7 @@
     "RNA uses uracil (U) where DNA has thymine.", "Its letter is U.");
   C("d-translate", "1.1", "core", DNA, "What happens during translation?",
     "A ribosome reads mRNA and joins amino acids",
-    [["A gene is copied into mRNA in the nucleus", "That is transcription."], ["DNA is copied before a cell divides", "That is replication."], ["A ribosome reads DNA and joins bases", "Ribosomes read mRNA and join amino acids."]],
+    [["A gene is copied into mRNA in the nucleus", "That is transcription."], ["DNA is copied before a cell divides", "That is replication."], ["A ribosome reads DNA and joins bases", "Nuclear DNA remains in the nucleus; ribosomes do not join DNA bases to make proteins."]],
     "Translation makes a polypeptide using the mRNA.", "It happens at a ribosome.");
   X("d-triplet", "1.1", "apply", "produce", DNA, "C:M R:M A:L S:M", {
     type: "number", stem: "A translated stretch of mRNA contains 12 bases in complete codons. None is a stop codon. How many amino acids does this stretch specify?",
@@ -1048,11 +1048,11 @@
     explain: "18 ÷ 3 gives six codons. Five specify amino acids and the sixth ends translation.", misconception: "Counting the stop signal as an amino acid gives six instead of five.", hintCue: "What does the final codon contribute?" });
   C("d-telomere", "1.1", "core", TEL, "What is a telomere?",
     "Repeated DNA with proteins at a chromosome end",
-    [["A gene that codes for a digestive enzyme", "Telomeres are protective repeats at the ends."], ["The point where two genes are copied", "A telomere is at the end of a chromosome."], ["A ribosome attached to a chromosome", "Ribosomes are not part of chromosomes."]],
+    [["A gene that codes for a digestive enzyme", "A digestive-enzyme gene codes for a protein; it does not describe a protective chromosome structure."], ["The point where two genes are copied", "Copying genes is a process; this option does not describe the protective structure asked for."], ["A ribosome attached to a chromosome", "Ribosomes are not part of chromosomes."]],
     "Telomeres protect the ends of chromosomes.", "Where on the chromosome is it?");
   C("d-shorten", "1.1", "apply", TEL, "What may a cell do if its telomeres become too short to protect the chromosome ends?",
     "Stop dividing",
-    [["Divide much faster", "Very short telomeres limit division."], ["Grow a new chromosome", "Cells do not make new chromosomes this way."], ["Change A to pair with G", "Base pairing does not change."]],
+    [["Divide much faster", "This option claims faster division, which is not a consequence of losing chromosome-end protection."], ["Grow a new chromosome", "Cells do not make new chromosomes this way."], ["Change A to pair with G", "Base pairing does not change."]],
     "Very short telomeres can stop a cell dividing.", "Think about what the ends protect.");
 
   C("d-template", "1.1", "apply", DNA, "Why can each strand of DNA act as a template when DNA is copied?",
@@ -1126,7 +1126,7 @@
     "Phenotype is what can be observed.", "Think of what you could see or measure.");
   C("p-carrier", "2.1.1", "core", "f172/a2#genotype", "R is dominant. What does it mean to say a person with Rr is a carrier?",
     "They can pass on r but show the dominant phenotype",
-    [["They show the recessive phenotype themselves", "One R gives the dominant phenotype."], ["They can only pass the R allele to a child", "Half of their gametes carry r."], ["They have two copies of the recessive allele", "That is rr."]],
+    [["They show the recessive phenotype themselves", "One R gives the dominant phenotype."], ["They can only pass the R allele to a child", "A heterozygous person can pass different alleles to different offspring."], ["They have two copies of the recessive allele", "That is rr."]],
     "A carrier has one recessive allele and does not show it.", "Look at both letters.");
   X("p-dominant", "2.1.1", "apply", "produce", "f172/a2#square", "C:M R:M A:L S:M", {
     type: "number", stem: "Two parents are both Rr. What percentage of offspring are expected to show the dominant phenotype?",
@@ -1136,7 +1136,7 @@
   // Codominance, sex linkage and pedigrees
   C("c-codom", "2.1.1", "warmup", "f172/a2#patterns", "What happens in a heterozygote when two alleles are codominant?",
     "Both alleles are expressed",
-    [["Neither allele is expressed", "Both show their effect."], ["Only one allele is expressed", "That is dominance."], ["The alleles mix into a new gene", "The alleles stay separate."]],
+    [["Neither allele is expressed", "Codominance does not mean that all effects are absent."], ["Only one allele is expressed", "Complete dominance masks one allele's effect; it is not the meaning of codominance."], ["The alleles mix into a new gene", "The alleles stay separate."]],
     "Codominant alleles are both expressed.", "Think of blood group AB.");
   C("c-xfemale", "2.1.1", "core", "f172/a2#patterns", "A female has one copy of a recessive X-linked allele. What is she usually?",
     "An unaffected carrier",
@@ -1148,7 +1148,7 @@
     "A dominant allele shows in everyone who inherits it in this simple model.", "Does it skip a generation?");
   C("c-skip", "2.3.1", "apply", "f172/a2#pedigree", "Two unaffected parents have an affected child. There is no new mutation. What must the parents be, for an autosomal recessive condition?",
     "Both carriers",
-    [["Both affected", "The parents are unaffected."], ["One affected and one unaffected", "Neither parent is affected."], ["Both without the allele", "The child needs one recessive allele from each."]],
+    [["Both affected", "The parents are unaffected."], ["One affected and one unaffected", "Neither parent is affected."], ["Both without the allele", "A child cannot inherit an allele from parents who both lack it when no new mutation occurs."]],
     "Each parent passes one recessive allele to the child.", "Where did the child's two alleles come from?");
 
   // Mutations and chromosome changes
@@ -1166,7 +1166,7 @@
     "A karyotype arranges one cell's chromosomes so they can be counted and compared.", "It is a picture of chromosomes.");
   C("u-dividing", "2.3.2", "core", "f172/a2#chromosomes", "Why is a dividing cell used to make a karyotype?",
     "Its chromosomes can be seen separately",
-    [["Its chromosomes have stopped existing", "They are at their most visible."], ["It has no nucleus and no DNA", "It must contain DNA."], ["Its genes have all changed", "Division does not change the genes."]],
+    [["Its chromosomes have stopped existing", "Chromosomes remain present during cell division; they do not disappear."], ["It has no nucleus and no DNA", "It must contain DNA."], ["Its genes have all changed", "Division does not change the genes."]],
     "Chromosomes can be seen separately only in a dividing cell.", "When are chromosomes visible?");
   X("u-trisomy", "2.3.2", "apply", "produce", "f172/a2#chromosomes", "C:M R:M A:M S:M", {
     type: "number", stem: "A gamete with two copies of chromosome 21 joins a gamete with one copy. How many copies of chromosome 21 does the fertilised egg have?",
@@ -1185,11 +1185,11 @@
   const GT = "f172/a3#tests", GK = "f172/a3#kinds", GTM = "f172/a3#timing", GC = "f172/a3#consent", GP = "f172/a3#privacy";
   C("t3-gt-variant", "3.1.2", "warmup", GT, "What is a genetic variant?",
     "A difference in the DNA sequence",
-    [["A type of white blood cell", "A variant is a difference in DNA."], ["A test carried out on a urine sample", "A variant is what a test may look for."], ["A medicine used to treat a disorder", "A variant is not a treatment."]],
+    [["A type of white blood cell", "A white blood cell is a cell; the term refers to genetic information."], ["A test carried out on a urine sample", "A variant is what a test may look for."], ["A medicine used to treat a disorder", "A medicine is a treatment, not genetic information."]],
     "A variant is a difference in the DNA sequence.", "Think about DNA.");
   C("t3-gt-wider", "3.1.2", "core", GT, "Which test checks more of the DNA?",
     "A test surveying a large region",
-    [["A test for one selected variant only", "One variant is a single place."], ["A test for one change in one base", "One base is a very small part."], ["Both tests always check the same DNA", "Tests differ in how much they cover."]],
+    [["A test for one selected variant only", "One variant is a single place."], ["A test for one change in one base", "One base is a very small part."], ["Both tests always check the same DNA", "Tests can cover different amounts of DNA."]],
     "A test that surveys a larger region checks more of the DNA.", "One test is targeted.");
   C("t3-gt-effect", "3.1.2", "core", GT, "A test finds a variant. What may still be unknown?",
     "What effect it will have on health",
@@ -1201,7 +1201,7 @@
     "The test reports only on what it looked for.", "What was looked for?");
   C("t3-gt-other", "3.1.2", "apply", GT, "A test for variant A is negative. What does it show about variant B, which was not tested?",
     "Nothing, as it was not tested",
-    [["Variant B is also absent from the sample", "It was not looked for."], ["Variant B is certainly present instead", "A negative result for A does not show this."], ["Variant B has turned into variant A", "One variant does not turn into another in a test."]],
+    [["Variant B is also absent from the sample", "A result for variant A cannot establish that B is absent."], ["Variant B is certainly present instead", "A negative result for A does not show this."], ["Variant B has turned into variant A", "One variant does not turn into another in a test."]],
     "A result applies only to what was tested.", "Was B checked?");
   C("t3-gt-new", "3.1.2", "apply", GT, "A test finds a variant whose effect has not been studied. What is the safest conclusion?",
     "Its effect is not yet known",
@@ -1225,7 +1225,7 @@
     "A diagnostic test confirms or rules out a condition.", "Diagnosis means finding out.");
   C("t3-gk-ancestry", "3.2.1", "core", GK, "What does an ancestry test estimate?",
     "Where a person's ancestors came from",
-    [["Whether a person has a condition at present", "Ancestry tests are not health tests."], ["How many years a person is likely to live", "A genetic ancestry test does not estimate this."], ["How many chromosomes a future child will have", "It does not look at a future child."]],
+    [["Whether a person has a condition at present", "A current diagnosis needs clinical evidence; an ancestry estimate does not provide it."], ["How many years a person is likely to live", "An ancestry estimate does not predict a person’s lifespan."], ["How many chromosomes a future child will have", "It does not look at a future child."]],
     "Ancestry tests estimate where ancestors came from.", "The word ancestry means family origins.");
   C("t3-gk-low", "3.2.2", "apply", GTM, "A screening result shows a low chance of a condition. What does this mean?",
     "It is unlikely but not ruled out",
@@ -1233,7 +1233,7 @@
     "Screening estimates a chance, so a low chance is not certainty.", "Screening gives a chance.");
   C("t3-gk-dna", "3.1.2", "core", GK, "Which type of test looks at the DNA itself?",
     "A molecular test",
-    [["An enzyme activity test", "That measures a gene product."], ["A blood pressure test", "That is not a genetic test."], ["A lung volume test", "That is not a genetic test."]],
+    [["An enzyme activity test", "That measures a gene product."], ["A blood pressure test", "Blood pressure is a measure of force in arteries, not a DNA test."], ["A lung volume test", "Lung volume measures how much air the lungs hold, not DNA."]],
     "Molecular tests look at DNA.", "DNA is a molecule.");
   C("t3-gc-consent", "3.3.1", "warmup", GC, "What is informed consent?",
     "Agreeing to a test after understanding it",
@@ -1245,11 +1245,11 @@
     "The person decides what to do.", "Whose test is it?");
   C("t3-gc-private", "3.3.1", "core", GP, "What does confidentiality mean for a genetic result?",
     "It is shared only with consent",
-    [["It is sent to all of the relatives", "Relatives are not told automatically."], ["It is published in a public database", "That would not be confidential."], ["It is given to the person's employer", "An employer has no right to it."]],
+    [["It is sent to all of the relatives", "Relatives are not told automatically."], ["It is published in a public database", "That would not be confidential."], ["It is given to the person's employer", "An employer is not automatically entitled to someone’s genetic result."]],
     "Confidential results are shared only with consent.", "Think about who may see it.");
   C("t3-gc-family", "3.1.1", "core", GC, "How might a counsellor assess the chance of inheriting a condition?",
     "Using family history and a family tree",
-    [["Using the person's blood pressure and pulse rate", "These do not show inheritance."], ["Using the person's height and mass on one day", "These do not show inheritance."], ["Using a test of how much air the lungs can hold", "This does not show inheritance."]],
+    [["Using the person's blood pressure and pulse rate", "Blood pressure and pulse describe current measurements, not family inheritance."], ["Using the person's height and mass on one day", "Height and mass alone do not show the pattern of inheritance."], ["Using a test of how much air the lungs can hold", "Lung volume measures breathing, not family inheritance."]],
     "Family history and family trees help to assess risk.", "Inheritance runs in families.");
   C("t3-gc-before", "3.1.1", "apply", GC, "Why might someone want counselling before a genetic test?",
     "To decide whether to have it",
@@ -1265,7 +1265,7 @@
     "Stored genetic data raise concerns about privacy.", "Who might see the data?");
   C("t3-gc-employer", "3.3.2", "apply", GP, "Why might people worry about employers seeing their genetic results?",
     "They could be treated unfairly",
-    [["Their DNA could be changed by it", "Seeing a result does not change DNA."], ["They would then lose some of their genes", "Genes are not lost."], ["Their relatives' alleles would change", "Alleles do not change because a result is seen."]],
+    [["Their DNA could be changed by it", "Seeing a result does not change DNA."], ["They would then lose some of their genes", "Seeing a result does not remove genes."], ["Their relatives' alleles would change", "Alleles do not change because a result is seen."]],
     "This could lead to discrimination.", "Think about job decisions.");
 
   // ------------------------------------------------ Gene therapy, split into three lessons (31 Dec)
@@ -1283,7 +1283,7 @@
     "The changed immune cells recognise diseased cells, such as cancer cells.", "What does the immune system usually do?");
   C("t4-reach", "4.1", "apply", "f172/a4#worked", "A gene enters many target cells, but none of them uses it. What is the likely result?",
     "No new protein is made",
-    [["Much more protein is made", "The gene must be used to make protein."], ["The gene leaves in the gametes", "This is not what the evidence shows."], ["The cells turn into bacteria", "A new gene does not change a human cell into a bacterium."]],
+    [["Much more protein is made", "The gene must be used to make protein."], ["The gene leaves in the gametes", "The scenario gives no evidence that the gene entered cells that make gametes."], ["The cells turn into bacteria", "A new gene does not change a human cell into a bacterium."]],
     "A gene must be expressed before its protein is made.", "What does expression mean?");
   C("t4-target", "4.1", "core", "f172/a4#worked", "What are the target cells in gene therapy?",
     "The cells that the treatment aims to change",
@@ -1291,15 +1291,15 @@
     "The target cells are the ones the treatment aims to change.", "What is a target?");
   C("t4-vector", "4.1", "warmup", "f172/a4#vectors", "What does a vector do in gene therapy?",
     "Carries a gene into cells",
-    [["Cuts DNA into two pieces", "An enzyme does this in CRISPR."], ["Kills all of the target cells", "The target cells are needed."], ["Tests a patient's blood group", "This is not part of gene therapy."]],
+    [["Cuts DNA into two pieces", "An enzyme does this in CRISPR."], ["Kills all of the target cells", "The target cells are needed."], ["Tests a patient's blood group", "Blood grouping identifies blood group; it does not describe the use of a vector."]],
     "A vector carries a gene into cells.", "Think of something that carries.");
   C("t4-virus", "4.1", "core", "f172/a4#vectors", "Why are viruses useful as vectors?",
     "They naturally enter cells",
-    [["They are larger than human cells", "Viruses are much smaller than cells."], ["They can never be recognised", "The immune system can recognise them."], ["They make their own oxygen", "Viruses do not do this."]],
+    [["They are larger than human cells", "Viruses are much smaller than cells."], ["They can never be recognised", "The immune system can recognise them."], ["They make their own oxygen", "Viruses have no metabolism of their own and do not make oxygen."]],
     "Viruses naturally enter cells and deliver genetic material.", "What does a virus do when it infects?");
   C("t4-safe", "4.1", "core", "f172/a4#vectors", "Why is a virus changed before it is used as a vector?",
     "So that it does not cause disease",
-    [["So that it can no longer enter cells", "It must be able to enter cells."], ["So that it grows as large as a cell", "The size is not the reason."], ["So that it no longer carries genes", "It must carry the gene."]],
+    [["So that it can no longer enter cells", "It must be able to enter cells."], ["So that it grows as large as a cell", "Viruses are much smaller than cells; increasing their size is not the purpose."], ["So that it no longer carries genes", "It must carry the gene."]],
     "The virus must carry the gene without making the patient ill.", "What do viruses often cause?");
   C("t4-insitu", "4.1", "core", "f172/a4#delivery", "What happens in in situ gene therapy?",
     "The gene is put into the affected tissue",
@@ -1307,7 +1307,7 @@
     "In situ therapy puts the gene directly into the affected tissue.", "In situ means in its place.");
   C("t4-germ", "4.1", "core", "f172/a4#germline", "Which cells would be changed in germline editing?",
     "Eggs, sperm or embryos",
-    [["Skin, liver or nerve cells", "These are body (somatic) cells."], ["Red blood cells and platelets", "These are not germline cells."], ["Muscle, bone and fat cells", "These are body (somatic) cells."]],
+    [["Skin, liver or nerve cells", "These are body (somatic) cells."], ["Red blood cells and platelets", "Mature red blood cells transport oxygen and platelets help clotting; neither is a germline cell."], ["Muscle, bone and fat cells", "These are body (somatic) cells."]],
     "Germline cells can pass changes on to children.", "Which cells pass on genes?");
   C("t4-somatic", "4.1", "apply", "f172/a4#germline", "A patient's liver cells receive a new gene. What will her children inherit?",
     "None of the new gene copies",
@@ -1315,15 +1315,15 @@
     "Liver cells are somatic, so the change is not inherited.", "Do liver cells make gametes?");
   C("t4-ge", "4.2", "warmup", "f172/a4#engineering", "What is genetic engineering?",
     "Moving a gene into another organism",
-    [["Looking at chromosomes with a microscope", "That is a way to study chromosomes."], ["Breeding two animals without any new genes", "This does not move a chosen gene."], ["Measuring the amount of glucose in blood", "This is a blood test."]],
+    [["Looking at chromosomes with a microscope", "Microscopy can show chromosomes, but looking at them does not change an organism’s genes."], ["Breeding two animals without any new genes", "This does not move a chosen gene."], ["Measuring the amount of glucose in blood", "This is a blood test."]],
     "Genetic engineering can move a gene into another organism to make a product.", "What is moved?");
   C("t4-insulin", "4.2", "core", "f172/a4#engineering", "Why are bacteria given the human insulin gene?",
     "To make human insulin",
-    [["To cure the bacteria", "The bacteria do not have diabetes."], ["To make human cells", "Bacteria do not become human cells."], ["To make antibiotics", "The insulin gene codes for insulin."]],
+    [["To cure the bacteria", "The bacteria do not have diabetes."], ["To make human cells", "Bacteria do not become human cells."], ["To make antibiotics", "Some bacteria produce antibiotics, but that is not the purpose of adding this gene."]],
     "The bacteria use the gene to make human insulin, which is used as a medicine.", "What does the gene code for?");
   C("t4-compare", "4.2", "apply", "f172/a4#engineering", "Which statement describes gene therapy rather than making a product in bacteria?",
     "The patient's own cells are changed",
-    [["The bacteria are grown in a large tank", "This describes making a product."], ["The product is collected and purified", "This describes making a product."], ["The human gene is put into bacteria", "This describes making a product."]],
+    [["The bacteria are grown in a large tank", "A large tank can be used to grow bacteria for production."], ["The product is collected and purified", "Collection and purification are steps in producing a product from bacteria."], ["The human gene is put into bacteria", "Bacteria can be engineered to make a product, such as insulin."]],
     "Gene therapy changes gene activity in the patient's own cells.", "Whose cells change?");
   C("t4-cut", "4.2", "core", "f172/a4#crispr", "In CRISPR, what does the enzyme do?",
     "Cuts DNA at a chosen place",
@@ -1331,11 +1331,11 @@
     "An enzyme cuts the DNA at the chosen sequence.", "A tool for editing must first do this.");
   C("t4-repair", "4.2", "core", "f172/a4#crispr", "After CRISPR cuts the DNA, what can change the gene?",
     "The cell repairing the cut",
-    [["The cell losing its nucleus", "This does not happen in CRISPR."], ["The guide leaving the body", "The change happens at the cut."], ["The virus making new cells", "Viruses do not make cells."]],
+    [["The cell losing its nucleus", "The nucleus contains the cell’s DNA; losing it does not explain how the cut is changed."], ["The guide leaving the body", "The guide directs the editing enzyme; leaving the body does not explain the change."], ["The virus making new cells", "Viruses do not make cells."]],
     "The cell repairs the cut, and this can change the gene.", "What happens to a break in DNA?");
   C("t4-offtarget", "4.2", "core", "f172/a4#crispr", "What is an off-target effect?",
     "A cut at the wrong place in the DNA",
-    [["A cut at the chosen place in the DNA", "This is the intended cut."], ["A treatment that has no effect at all", "The word describes a change somewhere else."], ["A result that has not been written down", "This is not about results."]],
+    [["A cut at the chosen place in the DNA", "This is the intended cut."], ["A treatment that has no effect at all", "The word describes a change somewhere else."], ["A result that has not been written down", "An unrecorded result concerns documentation, not where the edit happens."]],
     "The enzyme can cut DNA at a place that was not chosen.", "Off-target means away from the target.");
   C("t4-consent", "4.2", "apply", "f172/a4#crispr", "Why does editing embryos raise ethical concerns?",
     "Future generations cannot consent",
