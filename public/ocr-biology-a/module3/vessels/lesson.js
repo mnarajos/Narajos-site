@@ -50,7 +50,8 @@ window.OcrVesselsCopy = {
         "correct": "Veins have thin walls, wide lumens and valves to stop backflow at low pressure.",
         "retry": "Arteries have thick, muscular, elastic walls.",
         "model": "A vein.",
-        "next": "ve2-elastic"
+        "next": "ve2-elastic",
+        "teaching": "<ul><li>Vessel types differ in wall structure, lumen size and the pressure of blood they carry.</li><li>Use the combination of features rather than relying on one feature alone.</li></ul>"
       },
       "ve2-elastic": {
         "route": "challenge",
@@ -63,7 +64,8 @@ window.OcrVesselsCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Elastic tissue stretches during ventricular systole and recoils during diastole.</li><li>Recoil keeps the pressure high / pushes blood on, smoothing the flow.</li></ul>",
         "model": "When the ventricle contracts, the elastic tissue in the aorta stretches. As the ventricle relaxes, it recoils, pushing blood on and keeping the pressure high, so flow is smoother.",
-        "next": "ve2-pressure"
+        "next": "ve2-pressure",
+        "teaching": "<ul><li>Elastic material can store energy when stretched and release it as it recoils.</li><li>Consider how changes in the vessel wall affect blood when the heart relaxes.</li></ul>"
       },
       "ve2-pressure": {
         "route": "challenge",
@@ -75,12 +77,13 @@ window.OcrVesselsCopy = {
         "tolerance": 0.001,
         "unitLabel": "kPa",
         "hints": [
-          "4.3 − 3.3."
+          "The two effects act in opposite directions."
         ],
         "correct": "4.3 − 3.3 = 1.0 kPa outwards, so tissue fluid forms.",
         "retry": "Subtract the inward value from the outward value.",
         "model": "1.0 kPa.",
-        "next": "ve2-protein"
+        "next": "ve2-protein",
+        "teaching": "<ul><li>When two effects act in opposite directions, compare their magnitudes by subtraction.</li><li>For example, 5 kPa outwards opposed by 2 kPa inwards gives 3 kPa net outwards.</li></ul>"
       },
       "ve2-protein": {
         "route": "challenge",
@@ -113,7 +116,8 @@ window.OcrVesselsCopy = {
         "correct": "Only water and small solutes are forced out; plasma proteins are too large and stay in the blood.",
         "retry": "Think about molecule size.",
         "model": "Proteins are too large to leave.",
-        "next": "ve2-oedema"
+        "next": "ve2-oedema",
+        "teaching": "<ul><li>Capillary walls allow some substances to pass between blood and tissue fluid.</li><li>Consider how molecular size affects movement through the wall.</li></ul>"
       },
       "ve2-oedema": {
         "route": "challenge",
@@ -126,7 +130,8 @@ window.OcrVesselsCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Higher hydrostatic pressure at the arteriole end forces more fluid out.</li><li>Hydrostatic pressure at the venule end is also higher, so less water returns by osmosis.</li><li>The lymphatic system cannot remove the extra fluid fast enough, so it accumulates.</li></ul>",
         "model": "High blood pressure raises hydrostatic pressure in capillaries, forcing more fluid out at the arteriole end and allowing less to return by osmosis at the venule end. The lymphatic system cannot remove the excess fast enough, so tissue fluid builds up.",
-        "next": "ve2-flow"
+        "next": "ve2-flow",
+        "teaching": "<ul><li>Tissue fluid volume depends on movement out of capillaries, return to the blood and drainage into lymph vessels.</li><li>Consider how a change in pressure could alter the balance between these movements.</li></ul>"
       },
       "ve2-flow": {
         "route": "challenge",
@@ -159,7 +164,8 @@ window.OcrVesselsCopy = {
         "correct": "Relaxation widens the arterioles, increasing blood flow to the muscles.",
         "retry": "Contraction narrows the lumen.",
         "model": "More blood flows to the muscles.",
-        "next": "ve2-evaluate"
+        "next": "ve2-evaluate",
+        "teaching": "<ul><li>The lumen is the space through which blood flows.</li><li>Changes in the diameter of a vessel affect resistance to flow.</li></ul>"
       },
       "ve2-evaluate": {
         "route": "challenge",
@@ -172,7 +178,8 @@ window.OcrVesselsCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>For: it explains why fluid leaves at higher hydrostatic pressure and why plasma proteins draw water back.</li><li>Against: not all fluid is reabsorbed; the excess is returned by the lymphatic system, which the model omits.</li><li>It is simplified: pressures vary between capillaries and over time / not every capillary reabsorbs at its venule end.</li></ul><p>Any three.</p>",
         "model": "The model explains why fluid leaves where hydrostatic pressure is high and why plasma proteins draw water back. But not all the fluid returns this way: the excess is returned by the lymphatic system, which the model leaves out, and pressures vary between capillaries, so it is a simplification.",
-        "next": null
+        "next": null,
+        "teaching": "<ul><li>A model can describe a useful general pattern while omitting variation between tissues.</li><li>Consider the roles of pressure differences and lymphatic drainage when judging its limitations.</li></ul>"
       }
     },
     "ids": [

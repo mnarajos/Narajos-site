@@ -49,7 +49,8 @@ window.OcrCirculationCopy = {
         "correct": "The pulmonary artery carries deoxygenated blood from the right ventricle to the lungs.",
         "retry": "The pulmonary vein returns blood to the heart.",
         "model": "Pulmonary artery.",
-        "next": "ci-route"
+        "next": "ci-route",
+        "teaching": "<ul><li>Blood vessels are named according to the direction blood travels in relation to the heart.</li><li>Some vessels connect the heart and lungs; others connect the heart and the rest of the body.</li></ul>"
       },
       "ci-route": {
         "route": "challenge",
@@ -82,7 +83,8 @@ window.OcrCirculationCopy = {
         "correct": "Blood goes through the right side to the lungs, back to the left side, then out of the aorta to the renal artery.",
         "retry": "The renal artery carries blood to the kidney.",
         "model": "Through the lungs, then aorta → renal artery.",
-        "next": "ci-count"
+        "next": "ci-count",
+        "teaching": "<ul><li>A circulation is a connected route through the heart, blood vessels and organs.</li><li>Track where blood goes after it returns to the heart before selecting the route to another organ.</li></ul>"
       },
       "ci-count": {
         "route": "challenge",
@@ -99,7 +101,8 @@ window.OcrCirculationCopy = {
         "correct": "Twice: once for the pulmonary circuit and once for the systemic circuit.",
         "retry": "It goes to the lungs and back before reaching the body.",
         "model": "2.",
-        "next": "ci-why"
+        "next": "ci-why",
+        "teaching": "<ul><li>Trace a complete circuit from the starting organ back to that organ.</li><li>Count each arrival at the heart during the circuit, rather than counting the organs visited.</li></ul>"
       },
       "ci-why": {
         "route": "challenge",
@@ -112,7 +115,8 @@ window.OcrCirculationCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Blood loses pressure passing through the lung capillaries.</li><li>Returning to the heart lets it be pumped to the body at high pressure, so oxygen is delivered quickly to tissues with a high metabolic rate.</li></ul>",
         "model": "Blood loses pressure going through the lung capillaries. In a double circulation it returns to the heart to be pumped again, so it reaches the body at high pressure and delivers oxygen quickly, which mammals need for their high metabolic rate.",
-        "next": "ci-hole"
+        "next": "ci-hole",
+        "teaching": "<ul><li>Blood pressure changes as blood passes through vessels and capillaries.</li><li>Consider how another pump in a circuit could affect delivery to organs.</li></ul>"
       },
       "ci-hole": {
         "route": "challenge",
@@ -145,7 +149,8 @@ window.OcrCirculationCopy = {
         "correct": "Blood flows from the higher-pressure left ventricle to the right ventricle.",
         "retry": "Which side has the higher pressure?",
         "model": "Left to right.",
-        "next": "ci-coronary"
+        "next": "ci-coronary",
+        "teaching": "<ul><li>Pressure measures force per unit area in a fluid.</li><li>Comparing pressure in connected chambers can help predict the direction of movement.</li></ul>"
       },
       "ci-coronary": {
         "route": "challenge",
@@ -158,7 +163,8 @@ window.OcrCirculationCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Coronary arteries supply heart muscle with oxygenated blood.</li><li>A blockage reduces oxygen supply, so aerobic respiration falls and affected muscle cells can die.</li></ul>",
         "model": "Coronary arteries supply heart muscle with oxygenated blood. A blockage reduces oxygen delivery, so aerobic respiration falls. Affected muscle cells can die: a myocardial infarction.",
-        "next": "ci-evaluate"
+        "next": "ci-evaluate",
+        "teaching": "<ul><li>Cardiac muscle needs oxygen for aerobic respiration, which releases energy for contraction.</li><li>An interruption to blood supply can damage living tissue.</li></ul>"
       },
       "ci-evaluate": {
         "route": "challenge",
@@ -171,7 +177,8 @@ window.OcrCirculationCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>For: kidney blood flow falls (1,100 to 600).</li><li>Against: brain blood flow stays the same (750), so not every other organ gets less.</li><li>Only three organs shown / simulated / one person, so “every organ” cannot be supported.</li></ul><p>Any three.</p>",
         "model": "Kidney blood flow does fall, from 1,100 to 600 cm³ per minute. But brain blood flow stays at 750, so not every other organ gets less, and only three organs are shown. The conclusion is not supported.",
-        "next": null
+        "next": null,
+        "teaching": "<ul><li>A claim about every item must be checked against each relevant part of the data.</li><li>Distinguish an increase, a decrease and no change when comparing values.</li></ul>"
       }
     },
     "ids": [

@@ -50,7 +50,8 @@ window.OcrHaemoCopy = {
         "correct": "At a given partial pressure such as 3 kPa, fetal haemoglobin is more saturated: its curve is to the left, so it has a higher affinity.",
         "retry": "Compare saturations at a low partial pressure such as 3 kPa.",
         "model": "Fetal haemoglobin.",
-        "next": "challenge-shape"
+        "next": "challenge-shape",
+        "teaching": "<ul><li>Affinity describes how readily haemoglobin binds oxygen.</li><li>Choose one partial pressure and compare how saturated each haemoglobin is there.</li></ul>"
       },
       "challenge-shape": {
         "route": "challenge",
@@ -83,7 +84,8 @@ window.OcrHaemoCopy = {
         "correct": "Binding of the first oxygen changes the quaternary structure, increasing the affinity of the remaining binding sites.",
         "retry": "Think about how binding one oxygen affects the next.",
         "model": "Cooperative binding: the shape changes after the first oxygen binds.",
-        "next": "challenge-fetal-unload"
+        "next": "challenge-fetal-unload",
+        "teaching": "<ul><li>A haemoglobin molecule has four haem groups, and binding at one can affect the others.</li><li>Think about what happens to the protein’s shape as oxygen binds.</li></ul>"
       },
       "challenge-fetal-unload": {
         "route": "challenge",
@@ -100,7 +102,8 @@ window.OcrHaemoCopy = {
         "correct": "The fall in saturation is 97 − 40 = 57 percentage points.",
         "retry": "Use the adult column.",
         "model": "57 percentage points.",
-        "next": "challenge-placenta"
+        "next": "challenge-placenta",
+        "teaching": "<ul><li>A change in percentage points is one percentage subtracted from another.</li><li>For example, a fall from 80% to 30% is 50 percentage points.</li></ul>"
       },
       "challenge-placenta": {
         "route": "challenge",
@@ -113,7 +116,8 @@ window.OcrHaemoCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>The partial pressure of oxygen at the placenta is low (e.g. 3 kPa).</li><li>At this partial pressure, adult haemoglobin unloads oxygen / has a low saturation (40%).</li><li>Fetal haemoglobin loads readily at low partial pressure. Oxygen diffuses from maternal to fetal blood down a partial-pressure gradient.</li></ul>",
         "model": "At the placenta the partial pressure of oxygen is low. Here the mother’s haemoglobin unloads oxygen (40% saturated at 3 kPa), and oxygen diffuses from maternal to fetal blood down its partial-pressure gradient. The higher affinity of fetal haemoglobin helps it load at low partial pressure.",
-        "next": "challenge-carry"
+        "next": "challenge-carry",
+        "teaching": "<ul><li>Oxygen diffuses from a higher to a lower partial pressure.</li><li>Compare the two haemoglobins at the same low partial pressure, then decide which one gains oxygen.</li></ul>"
       },
       "challenge-carry": {
         "route": "challenge",
@@ -125,12 +129,13 @@ window.OcrHaemoCopy = {
         "tolerance": 0.05,
         "unitLabel": "cm³",
         "hints": [
-          "15 × 1.34 gives the volume when fully saturated."
+          "Find the volume if fully saturated, then allow for the percentage saturation."
         ],
         "correct": "15 × 1.34 × 0.97 = 19.5 cm³.",
         "retry": "Find the fully saturated volume, then multiply by 0.97.",
         "model": "19.5 cm³.",
-        "next": "challenge-llama"
+        "next": "challenge-llama",
+        "teaching": "<ul><li>Work out the most the sample could carry, then allow for how saturated it is.</li><li>For example, if the most is 10 cm³ and saturation is 80%, the volume carried is 8 cm³.</li></ul>"
       },
       "challenge-llama": {
         "route": "challenge",
@@ -163,7 +168,8 @@ window.OcrHaemoCopy = {
         "correct": "Higher affinity means llama haemoglobin loads oxygen well even when the partial pressure in the lungs is low.",
         "retry": "Higher affinity helps loading, not unloading.",
         "model": "It loads oxygen readily at low partial pressure.",
-        "next": "challenge-fetal-evaluate"
+        "next": "challenge-fetal-evaluate",
+        "teaching": "<ul><li>A curve’s position shows how readily haemoglobin binds oxygen.</li><li>Think about where oxygen must be loaded and how much oxygen is available there.</li></ul>"
       },
       "challenge-fetal-evaluate": {
         "route": "challenge",
@@ -176,7 +182,8 @@ window.OcrHaemoCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Fetal haemoglobin loads more at low partial pressure (62% vs 40% at 3 kPa), which suits the placenta.</li><li>For the stated 12 to 2 kPa comparison, fetal saturation falls 64 points and adult saturation falls 79 points.</li><li>With equal capacity and blood flow, adult haemoglobin releases more oxygen to tissues in this comparison. The result depends on the stated conditions.</li></ul><p>Any three, including at least one point for and one against.</p>",
         "model": "Fetal haemoglobin is better at loading oxygen at low partial pressure (62% compared with 40% at 3 kPa), which suits the placenta. Between 12 and 2 kPa, the fetal saturation falls 64 points and the adult saturation falls 79 points. Under the stated assumptions, the adult sample releases more oxygen to tissues. Which is better depends on the conditions.",
-        "next": null
+        "next": null,
+        "teaching": "<ul><li>A useful haemoglobin has to load oxygen in one place and release it in another.</li><li>Compare the change in saturation between the two places for each type.</li></ul>"
       }
     },
     "ids": [

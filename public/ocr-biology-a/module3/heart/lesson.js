@@ -49,7 +49,8 @@ window.OcrHeartCopy = {
         "correct": "Higher pressure in the ventricle pushes the atrioventricular valve shut, stopping backflow into the atrium.",
         "retry": "Valves close when pressure in front is higher.",
         "model": "It closes.",
-        "next": "he-read"
+        "next": "he-read",
+        "teaching": "<ul><li>Valves help maintain one-way flow through the heart.</li><li>They respond to pressure differences on their two sides as the cardiac cycle progresses.</li></ul>"
       },
       "he-read": {
         "route": "challenge",
@@ -82,7 +83,8 @@ window.OcrHeartCopy = {
         "correct": "The left ventricle line is above the aorta line from about 0.19 s to 0.39 s, so the semi-lunar valve is open then.",
         "retry": "Find where the left ventricle line is above the aorta line.",
         "model": "About 0.19 s to 0.39 s.",
-        "next": "he-output"
+        "next": "he-output",
+        "teaching": "<ul><li>To compare two curves, identify which line is higher at each point in time.</li><li>The points where the curves cross mark changes in their relative pressures.</li></ul>"
       },
       "he-output": {
         "route": "challenge",
@@ -94,12 +96,13 @@ window.OcrHeartCopy = {
         "tolerance": 0.001,
         "unitLabel": "dm³ min⁻¹",
         "hints": [
-          "50 × 100 cm³, then ÷ 1,000."
+          "Multiply the volume per beat by the beats per minute, then change to dm³."
         ],
         "correct": "50 × 100 = 5,000 cm³ = 5 dm³ per minute.",
         "retry": "Multiply, then convert cm³ to dm³.",
         "model": "5 dm³ min⁻¹.",
-        "next": "he-rate"
+        "next": "he-rate",
+        "teaching": "<ul><li>Cardiac output combines the volume pumped per beat with the number of beats per minute.</li><li>Convert cubic centimetres to cubic decimetres using 1 dm³ = 1,000 cm³.</li></ul>"
       },
       "he-rate": {
         "route": "challenge",
@@ -111,12 +114,13 @@ window.OcrHeartCopy = {
         "tolerance": 0,
         "unitLabel": "beats per minute",
         "hints": [
-          "⟦60|0.8⟧."
+          "How many of these cycles fit into one minute?"
         ],
         "correct": "⟦60|0.8⟧ = 75 beats per minute.",
         "retry": "How many 0.8 s cycles fit in 60 s?",
         "model": "75 beats per minute.",
-        "next": "he-backflow"
+        "next": "he-backflow",
+        "teaching": "<ul><li>One minute contains 60 seconds.</li><li>For a cycle lasting 2 seconds, there are 30 cycles in one minute.</li></ul>"
       },
       "he-backflow": {
         "route": "challenge",
@@ -129,7 +133,8 @@ window.OcrHeartCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>Atrium pressure is higher than ventricle pressure, so the atrioventricular valve is open and the ventricle fills.</li><li>Aorta pressure (about 11.6 kPa) is much higher than ventricle pressure, so the semi-lunar valve is closed.</li><li>So blood cannot flow back from the aorta into the ventricle.</li></ul>",
         "model": "At 0.50 s, atrium pressure (about 0.8 kPa) is higher than ventricle pressure (about 0.5 kPa), so the atrioventricular valve is open and blood fills the ventricle. Aorta pressure (about 11.6 kPa) is much higher than ventricle pressure, so the semi-lunar valve is closed and blood cannot flow back.",
-        "next": "he-wall"
+        "next": "he-wall",
+        "teaching": "<ul><li>Valves respond to pressure differences and restrict flow in one direction.</li><li>Read all relevant pressures at the same time point, then compare neighbouring regions.</li></ul>"
       },
       "he-wall": {
         "route": "challenge",
@@ -162,7 +167,8 @@ window.OcrHeartCopy = {
         "correct": "The left ventricle generates higher pressure to pump blood through the whole systemic circulation.",
         "retry": "Both ventricles pump the same volume per beat.",
         "model": "Higher pressure for the systemic circulation.",
-        "next": "he-evaluate"
+        "next": "he-evaluate",
+        "teaching": "<ul><li>Muscle contraction generates pressure that moves blood through a circuit.</li><li>Compare the destinations and pressure requirements of the two sides of the heart.</li></ul>"
       },
       "he-evaluate": {
         "route": "challenge",
@@ -175,7 +181,8 @@ window.OcrHeartCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>A: 50 × 100 = 5,000 cm³ (5.0 dm³) per minute.</li><li>B: 75 × 70 = 5,250 cm³ (5.25 dm³) per minute, so B does pump slightly more.</li><li>But the reason is not heart rate alone; cardiac output depends on stroke volume too, and the difference is small / single readings.</li></ul><p>Any three.</p>",
         "model": "A pumps 50 × 100 = 5,000 cm³ per minute and B pumps 75 × 70 = 5,250 cm³ per minute, so B does pump slightly more. But this is not simply because B’s heart beats faster: cardiac output also depends on stroke volume, which is larger in A. The difference is small and these are single readings.",
-        "next": null
+        "next": null,
+        "teaching": "<ul><li>A volume pumped per minute depends on both volume per beat and beats per minute.</li><li>Evaluate the claim by calculating a comparable value for each person.</li></ul>"
       }
     },
     "ids": [

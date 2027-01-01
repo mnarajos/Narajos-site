@@ -412,7 +412,8 @@
             "correct": "At a given partial pressure such as 3 kPa, fetal haemoglobin is more saturated: its curve is to the left, so it has a higher affinity.",
             "retry": "Compare saturations at a low partial pressure such as 3 kPa.",
             "model": "Fetal haemoglobin.",
-            "next": "challenge-shape"
+            "next": "challenge-shape",
+            "teaching": "<ul><li>Affinity describes how readily haemoglobin binds oxygen.</li><li>Choose one partial pressure and compare how saturated each haemoglobin is there.</li></ul>"
           },
           "challenge-shape": {
             "route": "challenge",
@@ -445,7 +446,8 @@
             "correct": "Binding of the first oxygen changes the quaternary structure, increasing the affinity of the remaining binding sites.",
             "retry": "Think about how binding one oxygen affects the next.",
             "model": "Cooperative binding: the shape changes after the first oxygen binds.",
-            "next": "challenge-fetal-unload"
+            "next": "challenge-fetal-unload",
+            "teaching": "<ul><li>A haemoglobin molecule has four haem groups, and binding at one can affect the others.</li><li>Think about what happens to the protein’s shape as oxygen binds.</li></ul>"
           },
           "challenge-fetal-unload": {
             "route": "challenge",
@@ -462,7 +464,8 @@
             "correct": "The fall in saturation is 97 − 40 = 57 percentage points.",
             "retry": "Use the adult column.",
             "model": "57 percentage points.",
-            "next": "challenge-placenta"
+            "next": "challenge-placenta",
+            "teaching": "<ul><li>A change in percentage points is one percentage subtracted from another.</li><li>For example, a fall from 80% to 30% is 50 percentage points.</li></ul>"
           },
           "challenge-placenta": {
             "route": "challenge",
@@ -475,7 +478,8 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>The partial pressure of oxygen at the placenta is low (e.g. 3 kPa).</li><li>At this partial pressure, adult haemoglobin unloads oxygen / has a low saturation (40%).</li><li>Fetal haemoglobin loads readily at low partial pressure. Oxygen diffuses from maternal to fetal blood down a partial-pressure gradient.</li></ul>",
             "model": "At the placenta the partial pressure of oxygen is low. Here the mother’s haemoglobin unloads oxygen (40% saturated at 3 kPa), and oxygen diffuses from maternal to fetal blood down its partial-pressure gradient. The higher affinity of fetal haemoglobin helps it load at low partial pressure.",
-            "next": "challenge-carry"
+            "next": "challenge-carry",
+            "teaching": "<ul><li>Oxygen diffuses from a higher to a lower partial pressure.</li><li>Compare the two haemoglobins at the same low partial pressure, then decide which one gains oxygen.</li></ul>"
           },
           "challenge-carry": {
             "route": "challenge",
@@ -487,12 +491,13 @@
             "tolerance": 0.05,
             "unitLabel": "cm³",
             "hints": [
-              "15 × 1.34 gives the volume when fully saturated."
+              "Find the volume if fully saturated, then allow for the percentage saturation."
             ],
             "correct": "15 × 1.34 × 0.97 = 19.5 cm³.",
             "retry": "Find the fully saturated volume, then multiply by 0.97.",
             "model": "19.5 cm³.",
-            "next": "challenge-llama"
+            "next": "challenge-llama",
+            "teaching": "<ul><li>Work out the most the sample could carry, then allow for how saturated it is.</li><li>For example, if the most is 10 cm³ and saturation is 80%, the volume carried is 8 cm³.</li></ul>"
           },
           "challenge-llama": {
             "route": "challenge",
@@ -525,7 +530,8 @@
             "correct": "Higher affinity means llama haemoglobin loads oxygen well even when the partial pressure in the lungs is low.",
             "retry": "Higher affinity helps loading, not unloading.",
             "model": "It loads oxygen readily at low partial pressure.",
-            "next": "challenge-fetal-evaluate"
+            "next": "challenge-fetal-evaluate",
+            "teaching": "<ul><li>A curve’s position shows how readily haemoglobin binds oxygen.</li><li>Think about where oxygen must be loaded and how much oxygen is available there.</li></ul>"
           },
           "challenge-fetal-evaluate": {
             "route": "challenge",
@@ -538,7 +544,8 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Fetal haemoglobin loads more at low partial pressure (62% vs 40% at 3 kPa), which suits the placenta.</li><li>For the stated 12 to 2 kPa comparison, fetal saturation falls 64 points and adult saturation falls 79 points.</li><li>With equal capacity and blood flow, adult haemoglobin releases more oxygen to tissues in this comparison. The result depends on the stated conditions.</li></ul><p>Any three, including at least one point for and one against.</p>",
             "model": "Fetal haemoglobin is better at loading oxygen at low partial pressure (62% compared with 40% at 3 kPa), which suits the placenta. Between 12 and 2 kPa, the fetal saturation falls 64 points and the adult saturation falls 79 points. Under the stated assumptions, the adult sample releases more oxygen to tissues. Which is better depends on the conditions.",
-            "next": null
+            "next": null,
+            "teaching": "<ul><li>A useful haemoglobin has to load oxygen in one place and release it in another.</li><li>Compare the change in saturation between the two places for each type.</li></ul>"
           }
         },
         "ids": [
@@ -1283,7 +1290,8 @@
             "correct": "Curve H is to the right of curve L: at the same partial pressure, haemoglobin is less saturated, so its affinity is lower.",
             "retry": "At 4 kPa, which curve shows the lower saturation?",
             "model": "To the right: lower affinity.",
-            "next": "challenge-bohr-why"
+            "next": "challenge-bohr-why",
+            "teaching": "<ul><li>Compare the two curves at the same partial pressure.</li><li>A shift along the horizontal axis tells you about affinity.</li></ul>"
           },
           "challenge-bohr-why": {
             "route": "challenge",
@@ -1316,7 +1324,8 @@
             "correct": "Dissolved carbon dioxide forms carbonic acid; the lower pH changes haemoglobin’s tertiary/quaternary structure so oxygen is released more easily.",
             "retry": "Think about pH.",
             "model": "Lower pH changes haemoglobin’s shape.",
-            "next": "challenge-bohr-unload"
+            "next": "challenge-bohr-unload",
+            "teaching": "<ul><li>Dissolved carbon dioxide changes the conditions around haemoglobin.</li><li>A change in conditions can alter a protein’s shape and how it binds.</li></ul>"
           },
           "challenge-bohr-unload": {
             "route": "challenge",
@@ -1333,7 +1342,8 @@
             "correct": "97 − 25 = 72 percentage points. Without the Bohr effect it would be 97 − 40 = 57.",
             "retry": "Haemoglobin loads at low CO₂ in the lungs and unloads at high CO₂ in muscle.",
             "model": "72 percentage points.",
-            "next": "challenge-bohr-explain"
+            "next": "challenge-bohr-explain",
+            "teaching": "<ul><li>Read each place from the row for its partial pressure and the column for its carbon dioxide level.</li><li>Then find the difference between the two values.</li></ul>"
           },
           "challenge-bohr-explain": {
             "route": "challenge",
@@ -1346,7 +1356,8 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>More (aerobic) respiration in exercising muscle produces more carbon dioxide.</li><li>Higher carbon dioxide lowers the affinity of haemoglobin / shifts the curve to the right.</li><li>So more oxygen is unloaded to the muscle (for respiration).</li></ul>",
             "model": "Exercising muscle respires faster and produces more carbon dioxide. This lowers haemoglobin’s affinity for oxygen, shifting the curve to the right, so more oxygen is unloaded to the muscle cells for respiration.",
-            "next": "challenge-bohr-lungs"
+            "next": "challenge-bohr-lungs",
+            "teaching": "<ul><li>Active tissue changes the concentration of a gas in the blood.</li><li>Link that change to affinity, then to how much oxygen the tissue receives.</li></ul>"
           },
           "challenge-bohr-lungs": {
             "route": "challenge",
@@ -1379,7 +1390,8 @@
             "correct": "With low carbon dioxide, haemoglobin has a higher affinity, so it becomes highly saturated as it passes through the lungs.",
             "retry": "Low carbon dioxide means the curve is further left.",
             "model": "Higher affinity, so oxygen loads readily.",
-            "next": "challenge-bohr-mouse"
+            "next": "challenge-bohr-mouse",
+            "teaching": "<ul><li>The lungs are where haemoglobin loads oxygen.</li><li>Consider which curve applies there and what it means for affinity.</li></ul>"
           },
           "challenge-bohr-mouse": {
             "route": "challenge",
@@ -1412,7 +1424,8 @@
             "correct": "Lower affinity means oxygen is unloaded more readily, supplying the high rate of respiration.",
             "retry": "Lower affinity helps unloading.",
             "model": "It unloads oxygen more readily.",
-            "next": "challenge-bohr-evaluate"
+            "next": "challenge-bohr-evaluate",
+            "teaching": "<ul><li>A curve to the right means haemoglobin holds oxygen less tightly.</li><li>Think about what a fast-respiring tissue needs from the blood.</li></ul>"
           },
           "challenge-bohr-evaluate": {
             "route": "challenge",
@@ -1425,7 +1438,8 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>True that at the same partial pressure, haemoglobin is less saturated at high carbon dioxide.</li><li>But in the lungs carbon dioxide is low, and even at high CO₂ the difference at 12 kPa is small (97% vs 93%).</li><li>At 3 kPa, high CO₂ gives 25% compared with 40%, so 15 percentage points more oxygen is unloaded where it is needed / the effect increases delivery to respiring tissue.</li></ul><p>Any three.</p>",
             "model": "It is true that haemoglobin is less saturated at high carbon dioxide. But loading happens in the lungs, where carbon dioxide is low, and even at 12 kPa the difference is small (97% compared with 93%). In respiring muscle, saturation falls to 25% instead of 40%, so 15 percentage points more oxygen is unloaded where it is needed. The effect is an advantage.",
-            "next": null
+            "next": null,
+            "teaching": "<ul><li>An effect can be unhelpful in one place and helpful in another.</li><li>Compare the size of the change in the lungs with the size of the change in muscle.</li></ul>"
           }
         },
         "ids": [

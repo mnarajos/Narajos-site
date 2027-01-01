@@ -51,7 +51,8 @@ window.OcrCarbonCopy = {
         "correct": "24 ÷ 6 = 4, so the rate is four times greater.",
         "retry": "Compare the rates by division.",
         "model": "Four times.",
-        "next": "cd-ion"
+        "next": "cd-ion",
+        "teaching": "<ul><li>A rate compares how much product forms in the same time.</li><li>To find how many times greater one value is, divide it by the other.</li></ul>"
       },
       "cd-ion": {
         "route": "challenge",
@@ -84,7 +85,8 @@ window.OcrCarbonCopy = {
         "correct": "Chloride enters as hydrogencarbonate leaves.",
         "retry": "Follow the movement of chloride in the tissue capillary.",
         "model": "Chloride enters the red blood cell.",
-        "next": "cd-balance"
+        "next": "cd-balance",
+        "teaching": "<ul><li>Ions cross the red blood cell membrane through transport proteins.</li><li>When one negative ion leaves, think about what could replace its charge.</li></ul>"
       },
       "cd-balance": {
         "route": "challenge",
@@ -97,7 +99,8 @@ window.OcrCarbonCopy = {
         ],
         "criteria": "<p>Check your answer includes:</p><ul><li>One negatively charged ion leaves while another enters.</li><li>The exchange does not produce a net movement of negative charge.</li></ul>",
         "model": "A negatively charged hydrogencarbonate ion leaves as a negatively charged chloride ion enters, so the exchange does not produce a net movement of negative charge.",
-        "next": "cd-buffer"
+        "next": "cd-buffer",
+        "teaching": "<ul><li>Every ion carries a charge, and movement of ions moves that charge.</li><li>Compare the charge leaving with the charge entering.</li></ul>"
       },
       "cd-buffer": {
         "route": "challenge",
@@ -110,7 +113,8 @@ window.OcrCarbonCopy = {
         ],
         "criteria": "<p>Check your answer includes:</p><ul><li>Hydrogen ions bind to haemoglobin, forming haemoglobinic acid.</li><li>This helps limit changes in blood pH.</li></ul>",
         "model": "Hydrogen ions bind to haemoglobin, forming haemoglobinic acid. This helps limit changes in blood pH.",
-        "next": "cd-lungs"
+        "next": "cd-lungs",
+        "teaching": "<ul><li>A build-up of hydrogen ions lowers pH.</li><li>Consider which protein inside a red blood cell can take them up.</li></ul>"
       },
       "cd-lungs": {
         "route": "challenge",
@@ -143,7 +147,8 @@ window.OcrCarbonCopy = {
         "correct": "Hydrogencarbonate re-enters red cells while chloride leaves.",
         "retry": "Compare both ion directions with those in tissues.",
         "model": "Hydrogencarbonate enters and chloride leaves.",
-        "next": "cd-globin"
+        "next": "cd-globin",
+        "teaching": "<ul><li>In the lungs, carbon dioxide leaves the blood.</li><li>The movements that happen in respiring tissues run the other way.</li></ul>"
       },
       "cd-globin": {
         "route": "challenge",
@@ -176,7 +181,8 @@ window.OcrCarbonCopy = {
         "correct": "Carbon dioxide binds to the globin part to form carbaminohaemoglobin.",
         "retry": "Distinguish the protein from its haem groups.",
         "model": "The globin part.",
-        "next": "cd-evaluate"
+        "next": "cd-evaluate",
+        "teaching": "<ul><li>Haemoglobin has a protein part and haem groups.</li><li>Oxygen and carbon dioxide do not use the same binding sites.</li></ul>"
       },
       "cd-evaluate": {
         "route": "challenge",
@@ -189,7 +195,8 @@ window.OcrCarbonCopy = {
         ],
         "criteria": "<p>Check your answer includes:</p><ul><li>Some carbon dioxide binds directly to haemoglobin.</li><li>Much is carried as hydrogencarbonate ions in plasma.</li><li>Some is dissolved in plasma.</li></ul>",
         "model": "Some carbon dioxide binds directly to haemoglobin, but much is carried as hydrogencarbonate ions in plasma and some is dissolved in plasma. Therefore the claim is incorrect.",
-        "next": null
+        "next": null,
+        "teaching": "<ul><li>A claim using “all” is wrong if there is any other route.</li><li>List the ways a substance can be carried before judging the claim.</li></ul>"
       }
     },
     "ids": [

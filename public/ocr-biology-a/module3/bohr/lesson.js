@@ -50,7 +50,8 @@ window.OcrBohrCopy = {
         "correct": "Curve H is to the right of curve L: at the same partial pressure, haemoglobin is less saturated, so its affinity is lower.",
         "retry": "At 4 kPa, which curve shows the lower saturation?",
         "model": "To the right: lower affinity.",
-        "next": "challenge-bohr-why"
+        "next": "challenge-bohr-why",
+        "teaching": "<ul><li>Compare the two curves at the same partial pressure.</li><li>A shift along the horizontal axis tells you about affinity.</li></ul>"
       },
       "challenge-bohr-why": {
         "route": "challenge",
@@ -83,7 +84,8 @@ window.OcrBohrCopy = {
         "correct": "Dissolved carbon dioxide forms carbonic acid; the lower pH changes haemoglobin’s tertiary/quaternary structure so oxygen is released more easily.",
         "retry": "Think about pH.",
         "model": "Lower pH changes haemoglobin’s shape.",
-        "next": "challenge-bohr-unload"
+        "next": "challenge-bohr-unload",
+        "teaching": "<ul><li>Dissolved carbon dioxide changes the conditions around haemoglobin.</li><li>A change in conditions can alter a protein’s shape and how it binds.</li></ul>"
       },
       "challenge-bohr-unload": {
         "route": "challenge",
@@ -100,7 +102,8 @@ window.OcrBohrCopy = {
         "correct": "97 − 25 = 72 percentage points. Without the Bohr effect it would be 97 − 40 = 57.",
         "retry": "Haemoglobin loads at low CO₂ in the lungs and unloads at high CO₂ in muscle.",
         "model": "72 percentage points.",
-        "next": "challenge-bohr-explain"
+        "next": "challenge-bohr-explain",
+        "teaching": "<ul><li>Read each place from the row for its partial pressure and the column for its carbon dioxide level.</li><li>Then find the difference between the two values.</li></ul>"
       },
       "challenge-bohr-explain": {
         "route": "challenge",
@@ -113,7 +116,8 @@ window.OcrBohrCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>More (aerobic) respiration in exercising muscle produces more carbon dioxide.</li><li>Higher carbon dioxide lowers the affinity of haemoglobin / shifts the curve to the right.</li><li>So more oxygen is unloaded to the muscle (for respiration).</li></ul>",
         "model": "Exercising muscle respires faster and produces more carbon dioxide. This lowers haemoglobin’s affinity for oxygen, shifting the curve to the right, so more oxygen is unloaded to the muscle cells for respiration.",
-        "next": "challenge-bohr-lungs"
+        "next": "challenge-bohr-lungs",
+        "teaching": "<ul><li>Active tissue changes the concentration of a gas in the blood.</li><li>Link that change to affinity, then to how much oxygen the tissue receives.</li></ul>"
       },
       "challenge-bohr-lungs": {
         "route": "challenge",
@@ -146,7 +150,8 @@ window.OcrBohrCopy = {
         "correct": "With low carbon dioxide, haemoglobin has a higher affinity, so it becomes highly saturated as it passes through the lungs.",
         "retry": "Low carbon dioxide means the curve is further left.",
         "model": "Higher affinity, so oxygen loads readily.",
-        "next": "challenge-bohr-mouse"
+        "next": "challenge-bohr-mouse",
+        "teaching": "<ul><li>The lungs are where haemoglobin loads oxygen.</li><li>Consider which curve applies there and what it means for affinity.</li></ul>"
       },
       "challenge-bohr-mouse": {
         "route": "challenge",
@@ -179,7 +184,8 @@ window.OcrBohrCopy = {
         "correct": "Lower affinity means oxygen is unloaded more readily, supplying the high rate of respiration.",
         "retry": "Lower affinity helps unloading.",
         "model": "It unloads oxygen more readily.",
-        "next": "challenge-bohr-evaluate"
+        "next": "challenge-bohr-evaluate",
+        "teaching": "<ul><li>A curve to the right means haemoglobin holds oxygen less tightly.</li><li>Think about what a fast-respiring tissue needs from the blood.</li></ul>"
       },
       "challenge-bohr-evaluate": {
         "route": "challenge",
@@ -192,7 +198,8 @@ window.OcrBohrCopy = {
         ],
         "criteria": "<p>Mark points:</p><ul><li>True that at the same partial pressure, haemoglobin is less saturated at high carbon dioxide.</li><li>But in the lungs carbon dioxide is low, and even at high CO₂ the difference at 12 kPa is small (97% vs 93%).</li><li>At 3 kPa, high CO₂ gives 25% compared with 40%, so 15 percentage points more oxygen is unloaded where it is needed / the effect increases delivery to respiring tissue.</li></ul><p>Any three.</p>",
         "model": "It is true that haemoglobin is less saturated at high carbon dioxide. But loading happens in the lungs, where carbon dioxide is low, and even at 12 kPa the difference is small (97% compared with 93%). In respiring muscle, saturation falls to 25% instead of 40%, so 15 percentage points more oxygen is unloaded where it is needed. The effect is an advantage.",
-        "next": null
+        "next": null,
+        "teaching": "<ul><li>An effect can be unhelpful in one place and helpful in another.</li><li>Compare the size of the change in the lungs with the size of the change in muscle.</li></ul>"
       }
     },
     "ids": [
