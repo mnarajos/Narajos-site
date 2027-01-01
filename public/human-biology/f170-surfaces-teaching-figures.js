@@ -22,9 +22,9 @@
   const liver = figure('f170-hepatocyte-features', 262,
     'A simplified hepatocyte with labels for rough ER (membranes with dots for ribosomes), smooth ER (tubes with no ribosomes), the nucleus and glycogen granules. A wavy arrow labelled protein runs from the rough ER out across the cell membrane.',
     'Locate rough and smooth ER and the stored glycogen. Rough ER makes proteins for secretion; smooth ER processes lipids and drugs; glycogen stores glucose. The route for protein secretion is simplified; the Golgi and vesicles are omitted.');
-  const stomach = figure('f170-gastric-mucus', 355,
-    'In a gastric surface mucous cell, vesicles fuse at the exposed surface and release mucus. The mucus layer retains bicarbonate and helps protect cells from acid and enzymes in the lumen.',
-    'Follow the vesicle to the exposed cell surface. Mucus retains bicarbonate, helping protect the lining from stomach acid and digestive enzymes.');
+  const stomach = figure('f170-gastric-mucus', 338,
+    'Two tall surface mucous cells of the stomach lining, each with a nucleus near its base and vesicles of mucus near its top. One vesicle has fused with the cell surface and is releasing mucus. A mucus layer containing bicarbonate lies between the cells and the acid and enzymes in the stomach lumen.',
+    'Follow a vesicle to the cell surface, where it releases mucus. The mucus layer holds bicarbonate and protects the lining from stomach acid and digestive enzymes.');
   const cilia = figure('f170-cilia-movement', 330,
     'Cilia on the tracheal lining move mucus and trapped particles towards the throat. Cilia in the oviduct help move an oocyte towards the uterus.',
     'Follow the arrows along each lining. Oviduct muscle contractions also help move the oocyte; the views are simplified.');
