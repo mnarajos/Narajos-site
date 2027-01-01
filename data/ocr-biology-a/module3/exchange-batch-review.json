@@ -1821,7 +1821,7 @@
         }
       },
       "challenge": {
-        "teaching": "<p>Single-celled organisms exchange gases across their cell-surface membrane (large surface area to volume ratio, short distance). Insects use a tracheal system: air enters through spiracles, travels along tracheae into tracheoles that reach the cells, and oxygen diffuses into the cells. Abdominal pumping ventilates the tracheae. In flight, lactate in muscles lowers water potential, so water leaves the tracheoles by osmosis and air moves further in. A waxy cuticle, closable spiracles and hairs reduce water loss.</p>",
+        "teaching": "<p>Single-celled organisms exchange gases across their cell-surface membrane (large surface area to volume ratio, short distance). Insects use a tracheal system: air enters through spiracles, travels along tracheae into tracheoles that reach the cells, and oxygen diffuses into the cells. Abdominal pumping ventilates the tracheae. In a model of intense flight, lactate in muscles lowers water potential, so water leaves the tracheoles by osmosis and air moves further in. A waxy cuticle, closable spiracles and hairs reduce water loss.</p>",
         "tasks": {
           "in-path": {
             "route": "challenge",
