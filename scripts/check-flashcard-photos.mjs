@@ -12,7 +12,7 @@ const courses = {
   gcse: { decks: ctx.window.KeystoneGcseDecks, rules: { alts: gcse.ALTS, strict: gcse.STRICT, twins: gcse.TWINS, hintAuto: gcse.FHINT_AUTO, flip: gcse.FLIP } },
   alevel: { decks: words.CARDS, rules: { alts: words.ALTS, strict: words.STRICT, twins: words.TWINS, hintAuto: words.FHINT_AUTO } },
   human: { board: "OCR", rules: { alts: human.ALTS, strict: human.STRICT, twins: human.TWINS, hintAuto: human.FHINT_AUTO, flip: human.FLIP },
-    decks: Object.fromEntries(ctx.window.KeystoneHumanData.areas.flatMap(a => a.sections).map(s => [s.id, s.cards.map(c => [c.q, c.a, c.aliases])]).concat(ctx.window.KeystoneF171Recall.map(d => ["f171-" + d[0], d[2]]))) }
+    decks: Object.fromEntries(ctx.window.KeystoneHumanData.areas.flatMap(a => a.sections).map(s => [s.id, s.cards.map(c => [c.q, c.a, c.aliases])]).concat(ctx.window.KeystoneF171Recall.map(d => ["f171-" + d[0], d[2].filter(Boolean)]))) }
 };
 const plain = text => String(text).toLowerCase(), used = new Set(); let total = 0;
 for (const [course, { decks, rules, board = "AQA" }] of Object.entries(courses)) {
