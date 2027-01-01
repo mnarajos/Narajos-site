@@ -139,6 +139,15 @@ s("f171-undetectable","1.3.1.viruses","apply","A woman with HIV takes her medici
  [["He cannot catch HIV, because she is now cured.","The virus is still in some of her cells, so she must continue to take the medicine."],["He could still catch HIV if they share a cup.","HIV does not spread in saliva."],["He is now immune to HIV and needs no protection.","Her medicine does not change his immune system."]],
  "She does not pass on HIV to him through sex.","The medicine keeps the amount of virus very low. If she stops, it can rise again.","‘Undetectable’ does not mean ‘cured’.","What does the medicine do to the amount of virus in the blood?"),
 
+w("f171-early-findings","1.3.1.viruses","apply","A patient reports a sore throat. A nurse measures a temperature of 38.4 °C. The patient asks whether this means they have HIV.\n\nIdentify the sign and the symptom. Explain what these findings can tell the nurse about possible early HIV infection.",
+ [["The measured raised temperature is a sign.",["fever is observed with a thermometer"],["the patient says they feel hot"]],
+  ["The reported sore throat is a symptom.",["the throat pain is experienced by the patient"],["the nurse observed inflammation"]],
+  ["Both can occur in early HIV infection, but other illnesses can cause them too. An HIV test is needed to establish HIV status.",["the findings are compatible with HIV but cannot identify it because they are non-specific"],["the findings prove HIV","these findings rule out HIV"]]],
+ "The raised temperature is a sign because it was measured. The sore throat is a symptom because the patient describes how it feels. Either finding can occur in early HIV infection or in other illnesses. They cannot establish HIV status.",
+ "Use the way each finding was recorded to classify it. Then explain whether either finding identifies a particular infection.",
+ "A measured sign can be real and still have several possible causes.",
+ "Which finding could the nurse record without asking how the patient feels?"),
+
 /* ---------- 1.3.1 Thrush and histoplasmosis ---------- */
 s("f171-barn-dust","1.3.1.fungi","apply","A man sweeps old bird droppings out of a barn. Two weeks later he has a cough and a fever. Tests show histoplasmosis. How did he get it?","He breathed in spores from the dust.",
  [["Yeast that lives on his skin moved into his lungs.","This describes Candida. Histoplasma comes from the environment."],["He caught it from another person who has it.","Histoplasmosis does not normally spread from person to person."],["A tick in the barn bit him and passed it on.","Ticks can carry the bacterium that causes Lyme disease."]],
