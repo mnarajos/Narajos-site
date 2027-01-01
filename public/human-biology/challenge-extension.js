@@ -2315,6 +2315,16 @@ additions.push({
   explain: "The patient’s position changed. The higher reading can be a valid measurement under that condition.",
   misconception: "An unusual value alone does not show that the instrument is faulty.", hintCue: "Which readings answer the nurse’s question?"
 });
+additions.push({
+  id: "f170-breathing-rate-from-volume", unit: "f170", area: 2, section: "2.2.3", catchup: "2.2.3",
+  type: "number", level: "apply", tariff: 3, listTitle: "Breathing rate from air volume", listGroup: "calculate",
+  stem: "A person breathes out 4.8 L of air in 40 seconds. Their mean tidal volume is 400 mL. Calculate their breathing rate in breaths per minute.",
+  correct: 18, tolerance: 0, answerUnit: "breaths per minute", model: "18 breaths per minute",
+  working: ["400 mL = 0.4 L per breath", "4.8 ÷ 0.4 = 12 breaths in 40 seconds", "12 × 60 ÷ 40 = 18 breaths per minute"],
+  explain: "Alternatively, convert the total to 7.2 L per minute first. Dividing by 0.4 L per breath then gives the breathing rate.",
+  numberFeedback: [[12, "This is the number of breaths during the recording. How long was the recording?"], [7.2, "This is a volume of air per minute. Use the volume of one breath as well."]],
+  safeNumberFeedback: [0, 1], misconception: "Tidal volume is the air moved by one breath.", hintCue: "Use the same volume unit for both measurements."
+});
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
 })();

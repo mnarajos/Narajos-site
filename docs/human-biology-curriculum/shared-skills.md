@@ -37,7 +37,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HSW4-r01 | Choose measurement equipment and interpret uncertainty | Analyse/evaluate | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
+| HSW4-r01 | Choose measurement equipment and interpret uncertainty | Analyse/evaluate | [F173 planning terms](https://narajos.com/human-biology/#catchup/f173/4.2.skills); [F170 uncertainty](https://narajos.com/human-biology/#catchup/f170/1.1.2.uncertainty) | Select a thermometer by its display step; compare a stated absolute uncertainty with the measured quantity | `f173-r-skills-resolution`, `lp-f170-percent-syringe`, `lp-f170-temperature-change` | Balance increments and syringe volume | Students justify an instrument choice and calculate the effect of stated uncertainties. Practical handling remains centre-led. | Verified | Medium | Maintain |
 | HSW4-r02 | Use safe practical principles in a centre-led setting | Knowledge | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
 
 ## HSW5
@@ -233,7 +233,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M2.3-r01 | Substitute values with compatible units | Knowledge | — | — | `skills:magnification` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| M2.3-r01 | Substitute values with compatible units | Calculate/interpret | [F170 physiological measurements](https://narajos.com/human-biology/#catchup/f170/2.2.3) | Convert volume per breath to litres and multiply by breaths per minute | `lp-f170-breathing-trace-ventilation`, `phys-ventilation`; `skills:ventilation` | Breathing trace and volume measurements | Pupils interpret the trace and calculate the volume moved per minute. F173 and F174 contexts remain to be verified separately. | Verified | Medium | Review unit contexts |
 
 ## M2.4
 
@@ -241,7 +241,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M2.4-r01 | Solve an equation for an unknown biological quantity | Calculate/interpret | — | — | `skills:magnification` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| M2.4-r01 | Solve an equation for an unknown biological quantity | Calculate/interpret | [F170 physiological measurements](https://narajos.com/human-biology/#catchup/f170/2.2.3) | Divide minute ventilation by tidal volume to find breathing rate | `f170-breathing-rate-from-volume`; `skills:ventilation` | Timed volume and mean volume per breath | The lesson question requires the rate for a full minute from a shorter recording. The generated family also asks for the unknown volume per breath. | Verified | Medium | Review F174 applications |
 
 ## M2.5
 
