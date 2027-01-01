@@ -186,7 +186,25 @@
   body.reading .stage, body.reading aside.panel, body.reading .level-group, body.reading #btn-ecg{display:none}
   /* The modes (sim-modes.js): Explore is the model, Practice is the questions. The switch sits in the header. Explore offers the
      two views of the model. Practice offers the two sets of questions (OCR); with one set (AQA) there is nothing to choose. */
-  body[data-sim-mode="explore"] .tab:is([data-scene="ask"],[data-scene="read"]),body[data-sim-mode="practice"] .tab:is([data-scene="mech"],[data-scene="elec"]){display:none}
+  body:is([data-sim-mode="explore"],[data-sim-mode="guided"]) .tab:is([data-scene="ask"],[data-scene="read"]),body[data-sim-mode="practice"] .tab:is([data-scene="mech"],[data-scene="elec"]){display:none}
+  /* Guided: the model with only the controls that its checks use. The question sits under them (#guide-box). The lines that explain
+     what the model is doing are hidden here, because they answer the checks. */
+  #guide-box{display:none}
+  body[data-sim-mode="guided"] #guide-box{display:block;padding:0;overflow:visible}
+  body[data-sim-mode="guided"] #guide-box .task{margin:0}
+  body[data-sim-mode="guided"] :is(.level-group,#btn-ecg,.explore-only,#hint,#status),body[data-sim-mode="guided"][data-scene="mech"] #cycle-ctrl{display:none!important}
+  @media(min-width:1001px){ body[data-sim-mode="guided"] .panel{width:410px} }
+  /* On a phone the heart stays in view above the question, and the graph follows the question. */
+  @media(max-width:1000px){
+    body[data-sim-mode="guided"] :is(.stage,.viz){display:contents}
+    body[data-sim-mode="guided"] main>*,body[data-sim-mode="guided"] .stage>*,body[data-sim-mode="guided"] .viz>*{margin-inline:12px}
+    body[data-sim-mode="guided"] main{gap:9px;padding-top:9px}
+    body[data-sim-mode="guided"] .heartbox{order:1;position:sticky;top:0;z-index:6;height:280px}
+    body[data-sim-mode="guided"] .btn-row{order:2} body[data-sim-mode="guided"] .phasebar{order:3}
+    body[data-sim-mode="guided"] .panel{order:4;margin-inline:0;overflow:visible;flex:none}
+    body[data-sim-mode="guided"] .graphbox{order:5} body[data-sim-mode="guided"] .chips{order:6;margin-bottom:12px}
+    body[data-sim-mode="guided"] #guide-box :is(#qh,#fb,.rt-box,.hint){scroll-margin-top:300px}
+  }
   /* wide enough for the line that says what to do to sit beside the switch, so the header is no taller than it was */
   body header>#sim-modes{flex-basis:30rem}   /* body: to come before the shared stylesheet, which is loaded after this one */
   .read{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;padding:12px;overflow-y:auto;align-items:start;
@@ -317,13 +335,13 @@
       <button class="act ghost" id="btn-step" title="Advance one small step while paused">⏭ Step</button>
     </div>
 
-    <div class="ctrl">
+    <div class="ctrl" id="cycle-ctrl">
       <div class="head"><label for="s-cycle">Position in the cycle</label><span class="read" id="r-cycle" aria-hidden="true">0%</span></div>
       <input type="range" id="s-cycle" min="0" max="100" value="0" step="1" aria-describedby="cycle-keys">
       <div class="sub" id="cycle-keys">Use the arrow keys to move one step at a time. Moving the slider pauses the model.</div>
     </div>
 
-    <div class="ctrl">
+    <div class="ctrl explore-only">
       <div class="head"><label for="s-hr">Heart rate</label><span class="read" id="r-hr">75 bpm</span></div>
       <input type="range" id="s-hr" min="40" max="180" value="75" step="1">
       <div class="sub">Sets the length of one cycle. Cardiac output = stroke volume × heart rate.</div>
@@ -355,9 +373,11 @@
       <div class="sub lvl3 aqa-only" style="font-size:11px;color:var(--muted)">With the AVN blocked, the impulse can't reach the ventricles. They fall back on a slow escape rhythm, so the atria and ventricles beat independently.</div>
     </div>
 
+    <section class="read" id="guide-box" aria-label="Short checks"></section>
+
     <div class="legend" id="legend"></div>
 
-    <details class="more" id="more">
+    <details class="more explore-only" id="more">
       <summary>Display, sound, and speed</summary>
     <div class="ctrl">
       <div class="head"><label for="s-speed">Playback speed</label><span class="read" id="r-speed">0.5×</span></div>
@@ -397,7 +417,7 @@
       <p><b>Depolarisation:</b> the electrical change in heart muscle just before it contracts. <b>Repolarisation:</b> the change back again.</p>
       <p><b>Apex:</b> the pointed lower end of the heart.</p>
     </details>
-    <details class="notes">
+    <details class="notes explore-only">
       <summary>The science behind the model</summary>
       <div id="notes-mech" class="scene-mech" style="display:block">
         <p><b>Valves follow pressure.</b> A valve opens when the pressure behind it is greater than the pressure in front, and closes when the pressure in front is greater. A crossing of the pressure lines on either side of a valve marks its opening or closing.</p>
@@ -842,7 +862,7 @@ function drawMechOverlay(m){
     valveBadge(hx,bx,254-2*step,m.slOpen); heartLabel(hx,bx,254-3*step,"semi-lunar valves",8,"right");
   }
   if(S.pressOnHeart){
-    heartLabel(hx,354,172,Math.round(m.pa)+" mmHg",11);
+    heartLabel(hx,354,192,Math.round(m.pa)+" mmHg",11);
     heartLabel(hx,344,340,Math.round(m.pv)+" mmHg",12);
     heartLabel(hx,300,90,Math.round(m.pao)+" mmHg",11);
   }
@@ -1562,6 +1582,57 @@ function bootAsk(){
   SETS.ask={tasks:TASKS,teach:{p1:V,p2:V,p3:V,p4:V,p5:RATE,p6:OUT,q1:V,q2:V,q3:OUT,r1:PC,r2:V,r3:V,r4:V},key:"nj-cardiac-pressure-v1",changed:drawRead};
 }
 
+/* ---------- Guided: short checks beside the model ----------
+   Two for each view. The wording follows AQA and OCR mark schemes: compare the two pressures by name; say "impulse"; the AVN delays it.
+   at: sets the picture to the moment that the question is about, once, when the question opens. */
+function bootGuide(){
+  const TASKS=[
+    {id:"g1",g:"mech",gn:1,type:"mcq",short:"The semi-lunar valves are open while blood leaves the ventricles",
+      at:()=>seekCycle(0),
+      q:"Press <b>Ventricular systole</b> and watch the valves. Which valves are open while blood flows out of the ventricles?",
+      opts:[{t:"Only the semi-lunar valves",ok:true},{t:"Only the atrioventricular valves",fb:"These valves are between the atria and the ventricles. Watch the valves that the blood goes through as it leaves the heart."},
+        {t:"Both pairs of valves",fb:"Look at the valves between the atria and the ventricles while blood is leaving. Are they open or shut?"},
+        {t:"Neither pair of valves",fb:"All the valves are shut for a moment at the start, but no blood leaves then. Look again when blood starts to flow."}],
+      hint:"Each valve on the left side of the heart is marked OPEN or SHUT.",
+      why:"The semi-lunar valves are open, so blood flows into the aorta and the pulmonary artery. The atrioventricular valves are shut, which prevents blood from flowing back into the atria."},
+    {id:"g2",g:"mech",gn:2,type:"mcq",short:"The atrioventricular valves open when atrial pressure is higher than ventricular pressure",
+      at:()=>{seekCycle(CROSS.avOpen+.045);S.pressOnHeart=true;},
+      q:"The model is paused just after the atrioventricular valves open. Compare the pressures in the left atrium (LA) and the left ventricle (LV). Why did the valve between them open?",
+      opts:[{t:"Pressure in the atrium became higher than pressure in the ventricle",ok:true},
+        {t:"Pressure in the ventricle became higher than pressure in the atrium",fb:"Read the two pressures again. Which is higher now that the valve is open?"},
+        {t:"Pressure in the atrium became equal to pressure in the aorta",fb:"This valve is between the atrium and the ventricle. The pressure in the aorta does not open it."},
+        {t:"Muscle in the valve contracted and pulled the valve open",fb:"Valves have no muscle of their own to open them. A difference in pressure opens them."}],
+      hint:"Blood pushes a valve open from the side where the pressure is higher.",
+      why:"The ventricle has relaxed, so its pressure has fallen below the pressure in the atrium. The higher pressure in the atrium pushes the valve open, and blood flows into the ventricle."},
+    {id:"g3",g:"elec",gn:1,type:"mcq",short:"The impulse passes down the bundle of His, then up through the ventricle walls",
+      at:()=>seekCycle(0),
+      q:"Move <b>Position in the cycle</b> slowly from 0% to 30%. Which route does the impulse take through the ventricles?",
+      opts:[{t:"Down the bundle of His, then up through the ventricle walls",ok:true},
+        {t:"Down the ventricle walls, then up through the bundle of His",fb:"Watch the middle of the heart first. Which way does the impulse move there?"},
+        {t:"Straight from the atria into the top of the ventricle walls",fb:"Non-conducting tissue separates the atria from the ventricles. Watch where the impulse goes after the AVN."},
+        {t:"Straight from the SAN to the lowest point of the ventricles",fb:"The impulse spreads across the atria and reaches the AVN first. Watch where it goes after that."}],
+      hint:"Use the key to find the bundle of His and the Purkyne tissue. Which one lights up first?",
+      why:"The bundle of His carries the impulse down to the apex, the lowest point of the heart. The Purkyne tissue then carries it up through the ventricle walls, so the ventricles contract from the apex upwards."},
+    {id:"g4",g:"elec",gn:2,type:"mcq",short:"The AVN delays the impulse, so the ventricles contract after the atria",
+      at:()=>seekCycle(0),
+      q:"Move <b>Position in the cycle</b> slowly from 0% to 30% again. Why do the ventricles not contract at the same time as the atria?",
+      opts:[{t:"The AVN delays the impulse before it reaches the ventricles",ok:true},
+        {t:"The SAN sends a second impulse, which starts the ventricles",fb:"The SAN sends one impulse for each heartbeat. Follow that impulse from the atria to the ventricles."},
+        {t:"The Purkyne tissue delays the impulse in the ventricle walls",fb:"The Purkyne tissue carries the impulse quickly. Look for the place where the impulse waits."},
+        {t:"The bundle of His starts its own impulse after the atria empty",fb:"The bundle of His carries an impulse that started in the SAN. Look at what happens just before it gets there."}],
+      hint:"Find the point where the slider moves but the impulse does not.",
+      why:"The atrioventricular node (AVN) delays the impulse. The atria finish contracting and empty their blood into the ventricles before the ventricles contract."}
+  ];
+  const V=SETS.ask.teach.p1, ROUTE=["The route of the impulse",["The sinoatrial node (SAN) sends an impulse across the atria, and the atria contract.","Non-conducting tissue stops the impulse from passing straight to the ventricles.","The atrioventricular node (AVN) delays the impulse, then passes it on.","The bundle of His carries the impulse down to the apex.","The Purkyne tissue carries it up through the ventricle walls, and the ventricles contract from the apex upwards."],"The delay is at the AVN."];
+  SETS.guide={tasks:TASKS,teach:{g1:V,g2:V,g3:ROUTE,g4:ROUTE},key:"nj-cardiac-guided-v1",changed:moment,
+    after:()=>BOARD==="ocr"&&S.scene==="mech"?["Next: Electrical conduction",()=>{setScene("elec");document.getElementById("qh").focus();}]:["Go to Practice",()=>{asked=BOARD==="ocr"?"read":"ask";MODE.set("practice");}]};
+}
+let momentOf=null;                      /* the guided question that the picture was last set for */
+function moment(){
+  const q=READ_Q&&READ_Q.guided?READ_Q.cur():null; if(!q||q.id===momentOf) return;
+  momentOf=q.id; S.pressOnHeart=document.getElementById("t-press").checked; q.at();
+}
+
 /* On a narrow screen the page is one column. The buttons and the message go straight under the heart, so a student can press
    Start and see what it does without scrolling. On a wide screen they go back to their usual places. */
 (function(){
@@ -1571,11 +1642,20 @@ function bootAsk(){
 })();
 
 /* ---------- wiring ---------- */
-/* The modes (see sim-modes.js). Explore: the two views of the model. Practice: the questions, each with its own trace or graph.
-   There are no guided questions yet: the questions here are written for their own figures, not for the moving model. */
-const NOW={explore:"Use the model. Nothing asks for an answer.",practice:"Answer the questions. Each question has its own graph or trace."};
-let MODE=null,asked="ask";              /* asked: the set of questions that Practice goes back to */
-function way(m){setScene(m==="practice"?asked:S.scene);}
+/* The modes (see sim-modes.js). Explore: the two views of the model. Guided: the same two views, at the first level of detail, each
+   with two short checks. Practice: the question sets, each question with its own trace or graph. */
+const NOW={explore:"Use the model. Nothing asks for an answer.",guided:"Do what the question says on the model, then answer it. You can skip a question.",practice:"Answer the questions. Each question has its own graph or trace."};
+let MODE=null,asked="ask",levelBefore=0,ecgBefore=false;   /* asked: the set of questions that Practice goes back to; levelBefore and ecgBefore: what Explore goes back to */
+const inGuided=()=>document.body.dataset.simMode==="guided";
+function way(m){
+  const guided=m==="guided";
+  document.getElementById(guided?"guide-box":"read-panel").append(document.querySelector(".read-q"));
+  if(guided){ levelBefore=S.level; ecgBefore=S.ecg; setECG(false); setRunning(false); updateWhoosh(0);
+    if(S.block){ S.block=false; document.getElementById("e-block").checked=false; }
+    const d=document.getElementById("e-avn"); d.value=40; d.dispatchEvent(new Event("input")); setLevel(1); }
+  else if(levelBefore){ setLevel(levelBefore); levelBefore=0; setECG(ecgBefore); S.pressOnHeart=document.getElementById("t-press").checked; }
+  setScene(m==="practice"?asked:S.scene);
+}
 function setScene(sc){
   const read=sc==="read"||sc==="ask";if(read)asked=sc;
   document.getElementById("read-panel").hidden=!read; document.body.classList.toggle("reading",read);
@@ -1591,7 +1671,8 @@ function setScene(sc){
     : "SAN = sinoatrial node and AVN = atrioventricular node. The impulse starts at the SAN, is delayed at the AVN, then spreads through the bundle of His and the Purkyne tissue. Electrical events come just before the contractions they cause.";
   buildLegend();applyLevel();sizeCanvas();
   // OCR 3.1.2(h) requires ECG traces: in view with the conduction model, out of the way of the pressure graph
-  if(BOARD==="ocr" && S.ecgChosen===undefined && S.ecg!==(sc==="elec")) setECG(sc==="elec");
+  if(!inGuided() && BOARD==="ocr" && S.ecgChosen===undefined && S.ecg!==(sc==="elec")) setECG(sc==="elec");
+  if(inGuided()){ momentOf=null; mountSet("guide"); READ_Q.guide(sc); sizeCanvas(); }
 }
 function setECG(on){
   S.ecg=!!on;document.body.dataset.ecg=String(S.ecg);
@@ -1731,9 +1812,9 @@ function boot(){
     document.title="The Cardiac Cycle — OCR A-level Biology A";
   }
   computeModel();sizeCanvas();buildLegend();setScene("mech");setLevel(1);
-  bootAsk(); if(BOARD==="ocr") bootRead();
+  bootAsk(); bootGuide(); if(BOARD==="ocr") bootRead();
   window.addEventListener("resize",drawRead);
-  MODE=simModes({modes:["explore","practice"],now:NOW,change:way});
+  MODE=simModes({now:NOW,change:way});
   /* earlier addresses: ?view=questions and ?view=ecg opened the questions, which are now Practice */
   const view=new URLSearchParams(location.search).get("view");
   if(view==="ecg"&&BOARD==="ocr"){asked="read";MODE.set("practice");setScene("read");} else if(view==="questions"){asked="ask";MODE.set("practice");setScene("ask");} else if(view==="conduction"&&MODE.mode!=="practice") setScene("elec");

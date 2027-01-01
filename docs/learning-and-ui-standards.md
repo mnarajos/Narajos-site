@@ -169,7 +169,7 @@ Consistent across courses: route meanings, honest control and progress semantics
 7. A guided check is not repeated in Practice: it moves, and the Practice sets keep the rest.
 8. After the last guided check the filled button names where it goes: "Next: " and the next view of the model, or "Go to Practice".
 
-**Pages with two modes.** If a page's questions are written for their own still figures and not for the moving model, it has Explore and Practice only, until guided checks are written for it (cardiac cycle and enzyme inhibition on 31 December 2026). A page with no questions has no switch.
+**Pages with two modes.** If a page's questions are written for their own still figures and not for the moving model, it has Explore and Practice only, until guided checks are written for it. Cardiac cycle and enzyme inhibition were the two such pages on 31 December 2026; their guided checks were written for the owner's approval on 1 January 2027, and their lesson links are changed to Guided in a later step. A page with no questions has no switch.
 
 **Not a route.** The modes are ways of using one simulation. They are not learning routes and do not replace Learn, Revise and Challenge.
 

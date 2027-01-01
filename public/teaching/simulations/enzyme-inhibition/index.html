@@ -183,6 +183,23 @@
   /* The modes (sim-modes.js): Explore is the model, Practice is the questions. The switch sits in the header. The view buttons
      are for the model, so Practice does not show them; with one view of the model (AQA) there is nothing to choose. */
   body[data-sim-mode="practice"] header .tabs,body[data-board="aqa"] header .tabs{display:none}
+  /* Guided: the model with only the controls that its checks use. The question sits under them (#guide-box). The line that explains
+     what the model is doing is hidden here, because it answers the checks. */
+  #guide-box{display:none}
+  body[data-sim-mode="guided"] #guide-box{display:block;padding:0;overflow:visible;--acc:var(--accent-deep);--acc-soft:#eaf3fc;--tc:var(--accent)}
+  body[data-sim-mode="guided"] #guide-box .task{margin:0}
+  body[data-sim-mode="guided"] :is(header .tabs,.level-group,.explore-only,.nonrev,.status,#hint){display:none!important}
+  #topped{display:none} body[data-sim-mode="guided"] #topped{display:block}
+  @media(min-width:1001px){ body[data-sim-mode="guided"] .panel{width:410px} }
+  /* On a phone the model stays in view above the question. */
+  @media(max-width:1000px){
+    body[data-sim-mode="guided"] .stage{display:contents}
+    body[data-sim-mode="guided"] main{gap:9px;padding-top:9px}
+    body[data-sim-mode="guided"] .stage>*{margin-inline:12px}
+    body[data-sim-mode="guided"] .chamber-wrap{order:1;position:sticky;top:0;z-index:6;flex:none;height:250px;min-height:0}
+    body[data-sim-mode="guided"] .btn-row{order:2} body[data-sim-mode="guided"] .panel{order:3;overflow:visible;flex:none} body[data-sim-mode="guided"] .chips{order:4;margin-bottom:12px}
+    body[data-sim-mode="guided"] #guide-box :is(#qh,#fb,.rt-box,.hint){scroll-margin-top:270px}
+  }
   @media(min-width:1001px){ #ask-canvas{height:300px} }
   @media(max-width:1000px){ #ask-canvas{height:170px}
     #ask-panel.sliding #qh,#ask-panel.sliding #fb,#ask-panel.sliding .rt-box,#ask-panel.sliding .hint{scroll-margin-top:330px} }
@@ -304,10 +321,11 @@
     <div class="ctrl">
       <div class="head"><label for="s-sub"><span class="sw" style="background:var(--sub)"></span>Substrate concentration</label><span class="read" id="r-sub">20</span></div>
       <input type="range" id="s-sub" min="0" max="50" value="20" step="1">
-      <div class="sub">Fixed chamber volume, so this is a true concentration. Raising it is the key test for telling the two inhibitors apart.</div>
+      <div class="sub" id="topped">In Guided, substrate is replaced as it is used, so its concentration stays the same.</div>
+      <div class="sub explore-only">Fixed chamber volume, so this is a true concentration. Raising it is the key test for telling the two inhibitors apart.</div>
     </div>
 
-    <div class="ctrl">
+    <div class="ctrl explore-only">
       <div class="head"><label for="s-enz">Enzyme concentration</label><span class="read" id="r-enz">4</span></div>
       <input type="range" id="s-enz" min="1" max="8" value="4" step="1">
       <div class="sub">More enzyme means more active sites, so V<sub>max</sub> rises.</div>
@@ -320,7 +338,7 @@
         <button data-k="comp" aria-pressed="false"><canvas></canvas>Competitive</button>
         <button data-k="non" aria-pressed="false"><canvas></canvas>Non-competitive</button>
       </div>
-      <div class="sub" style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.4">
+      <div class="sub explore-only" style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.4">
         Watch where each one binds, then try raising the substrate concentration with each in turn.
       </div>
     </div>
@@ -353,6 +371,8 @@
     </div>
 
     <label class="optrow" style="font-size:13px;color:var(--ink)"><input type="checkbox" id="t-labels"> Show labels on molecules</label>
+
+    <section class="read" id="guide-box" aria-label="Short checks"></section>
 
     <div class="legend" id="legend"></div>
 
@@ -671,6 +691,8 @@ function step(){
   }
   S.products=S.products.filter(p=>p.life>0);
   syncEnzymes();syncInhibitors();
+
+  if(inGuided())fillSubstrate();       // Guided compares rates, so the substrate concentration stays as the slider sets it
 
   /* readout rate: the model above, evaluated at the substrate still present */
   const freeS=S.mols.filter(m=>m.kind==="sub").length;
@@ -1362,6 +1384,34 @@ function drawAsk(){
   cv.width=box.width*d;cv.height=box.height*d;c.setTransform(d,0,0,d,0,0);c.fillStyle="#fff";c.fillRect(0,0,box.width,box.height);
   if(own) own.draw(c,box.width,box.height); else if(graph) figGraph(c,box.width,box.height,graph,slide?sc:null); else figEnzyme(c,box.width,box.height,t.fig);
 }
+/* Guided: three short checks beside the model. The wording follows AQA and OCR mark schemes: an inhibitor binds temporarily; compare the
+   rates, not "overcomes"; the active site is no longer complementary to the substrate. */
+const GUIDE_TASKS=[
+  {id:"g1",g:true,gn:1,type:"mcq",short:"A reversible competitive inhibitor leaves the active site and can bind again",
+    q:"Press <b>Competitive</b>, then <b>Start</b>. Watch one competitive inhibitor bind to an enzyme. What happens to the inhibitor next?",
+    opts:[{t:"It leaves the active site and can bind again",ok:true},
+      {t:"It is broken down in the active site to make product",fb:"Only the substrate is changed into product. Watch one inhibitor for a little longer."},
+      {t:"It stays in the active site and never leaves",fb:"Keep watching the same enzyme. This inhibitor binds for only a short time."},
+      {t:"It moves from the active site to the allosteric site",fb:"Use the key. Which molecule fits the allosteric site, and is it the same shape as this inhibitor?"}],
+    hint:"Choose one enzyme with an inhibitor in its active site. Keep watching that enzyme.",
+    why:"This inhibitor binds to the active site for a short time, then leaves unchanged. While it is there, substrate cannot bind, so fewer enzyme–substrate complexes form."},
+  {id:"g2",g:true,gn:2,type:"mcq",fixed:true,short:"Extra substrate raises the rate more with a competitive inhibitor",
+    q:"Test each inhibitor on its own. Each time, move <b>Substrate concentration</b> from 20 to 50 and watch the rate. With which inhibitor does the rate rise more?",
+    opts:[{t:"Competitive",ok:true},
+      {t:"Non-competitive",fb:"Check that only one inhibitor is on. Read the rate at 20, then at 50, for each inhibitor."},
+      {t:"The rise is the same with both",fb:"Read the rate at 20, then at 50, for each inhibitor. Compare how much it changes."},
+      {t:"The rate does not rise with either",fb:"Wait a few seconds after you move the slider. Then read the rate again."}],
+    hint:"The rate is at the top of the model. Turn off the first inhibitor before you test the second.",
+    why:"With more substrate, an active site is more likely to be filled by substrate than by a competitive inhibitor. The rate gets closer to the rate without an inhibitor. With the non-competitive inhibitor, the rate stays much lower."},
+  {id:"g3",g:true,gn:3,type:"mcq",short:"With a non-competitive inhibitor bound, the active site is not complementary to the substrate",
+    q:"Turn on only <b>Non-competitive</b> and watch an enzyme with this inhibitor bound. Why does extra substrate not help this enzyme to work?",
+    opts:[{t:"Its active site has changed shape, so it is not complementary to the substrate",ok:true},
+      {t:"Its active site is filled by the inhibitor, so there is no space for the substrate",fb:"Look at where this inhibitor is bound. Is it in the active site?"},
+      {t:"Its active site has been denatured, so it can never bind to the substrate again",fb:"An inhibitor does not denature an enzyme. Watch what happens when the inhibitor leaves."},
+      {t:"Its active site is the right shape, but the inhibitor is bound to the substrate",fb:"Use the key to find the inhibitor. Is it attached to the enzyme or to the substrate?"}],
+    hint:"Find the inhibitor on the enzyme. Then look at the active site on the opposite side.",
+    why:"The inhibitor binds to the allosteric site. This changes the tertiary structure of the enzyme, so the active site changes shape and is no longer complementary to the substrate. Extra substrate still cannot bind, so no enzyme–substrate complex forms."}
+];
 const ASK_TASKS=[
   {id:"c1",area:"core",type:"mcq",fig:"comp",short:"A competitive inhibitor binds to the active site",
     q:"Look at where this inhibitor is bound. How does it reduce the rate of reaction?",
@@ -1463,8 +1513,9 @@ const ASK_TASKS=[
 function bootAsk(){
   const TWO=["Two types of inhibitor",["Competitive: similar shape to the substrate. It binds to the active site and stops substrate binding.","Non-competitive: binds to the allosteric site, a site away from the active site. The tertiary structure changes, so the active site is no longer complementary to the substrate.","With both types, fewer enzyme–substrate complexes form, so the rate is lower."],"Neither type denatures the enzyme.",true];
   const GRAPH=["Telling the two types apart on a graph",["Go to the right-hand end of the graph, where the substrate concentration is high.","Compare the curve with the inhibitor and the curve without it.","If the curves are close together, extra substrate has overcome the inhibitor. It is competitive.","If the curve with the inhibitor levels off much lower, extra substrate has not overcome it. It is non-competitive."],"A lower rate at low substrate concentration does not tell you the type."];
+  const GRAPH_MODEL=["Why extra substrate matters",["A competitive inhibitor and the substrate bind to the same site. With more substrate, the substrate is more likely to get there first.","The rate then gets closer to the rate without the inhibitor.","A non-competitive inhibitor binds to a different site, so it does not compete with the substrate.","Extra substrate cannot stop it binding, so the rate stays lower."],"Ask whether the two molecules compete for the same site."];
   const PERCENT=["Percentage decrease",["Find the starting value and the new value. Suppose a rate falls from 0.50 to 0.40.","Decrease = 0.50 − 0.40 = 0.10.","Divide the decrease by the starting value: 0.10 ÷ 0.50 = 0.20.","Multiply by 100%: 0.20 × 100% = 20%."],"Divide by the starting value, not the new value."];
-  const teach={c1:TWO,c2:TWO,c3:TWO,c4:TWO,c5:GRAPH,c6:GRAPH,f1:GRAPH,f2:GRAPH,f3:PERCENT,a1:TWO,a2:TWO,a3:TWO,a4:TWO};
+  const teach={g1:TWO,g2:GRAPH_MODEL,g3:TWO,c1:TWO,c2:TWO,c3:TWO,c4:TWO,c5:GRAPH,c6:GRAPH,f1:GRAPH,f2:GRAPH,f3:PERCENT,a1:TWO,a2:TWO,a3:TWO,a4:TWO};
   if(BOARD==="ocr"){
     const PATH=["End-product inhibition",["Suppose a pathway changes P to Q, and then Q to R. R is the end product.","When there is a lot of R, it binds to the enzyme that changes P to Q.","Less Q is made, so less R is made.","When the cell uses R, less R is bound to that enzyme. The pathway speeds up again."],"The end product inhibits an enzyme earlier in its own pathway."];
     const STAY=["Where it binds, and whether it leaves",["Competitive or non-competitive tells you where the inhibitor binds.","Reversible or non-reversible tells you whether it can leave.","A non-reversible inhibitor forms strong covalent bonds and stays bound."],"An inhibitor can be described in both ways, for example “a non-reversible, non-competitive inhibitor”.",true];
@@ -1473,7 +1524,7 @@ function bootAsk(){
     const FIT=["Two models of enzyme action",["Lock and key: the active site always has the right shape for the substrate. Nothing changes shape.","Induced fit: the active site is close to the right shape. It changes shape slightly as the substrate binds."],"In both models, only a substrate with a complementary shape can bind.",true];
     Object.assign(teach,{o1:PATH,o5:PATH,o2:STAY,o3:HELP,o8:HELP,o7:FIT,o4:HELP,o6:Q10});
   }
-  ASK=simQuestions({tasks:BOARD==="ocr"?ASK_TASKS.concat(OCR_TASKS):ASK_TASKS,teach,key:BOARD==="ocr"?"nj-enzyme-inhibition-ocr-v1":"nj-enzyme-inhibition-v1",changed:drawAsk});
+  ASK=simQuestions({tasks:GUIDE_TASKS.concat(ASK_TASKS,BOARD==="ocr"?OCR_TASKS:[]),after:()=>["Go to Practice",()=>MODE.set("practice")],teach,key:BOARD==="ocr"?"nj-enzyme-inhibition-ocr-v1":"nj-enzyme-inhibition-v1",changed:drawAsk});
   document.getElementById("ask-sub").addEventListener("input",drawAsk);
   window.addEventListener("resize",drawAsk);
 }
@@ -1482,11 +1533,24 @@ function setRunning(on){
   document.getElementById("run-ic").textContent=on?"⏸":"▶";
   document.getElementById("run-tx").textContent=on?"Pause":"Start";
 }
-/* The modes (see sim-modes.js). Explore: the model. Practice: the questions, each with its own figure. There are no guided
-   questions yet: the questions here are written for their own figures, not for the moving model. */
-const NOW={explore:"Use the model. Nothing asks for an answer.",practice:"Answer the questions. Each question has its own figure."};
-let MODE=null,shown="model";            /* shown: the view of the model that Explore goes back to */
-function way(m){setView(m==="practice"?"ask":shown);}
+/* The modes (see sim-modes.js). Explore: the model. Guided: the model at the first level of detail and its usual temperature and pH,
+   with three short checks. Practice: the question sets, each question with its own figure. */
+const NOW={explore:"Use the model. Nothing asks for an answer.",guided:"Do what the question says on the model, then answer it. You can skip a question.",practice:"Answer the questions. Each question has its own figure."};
+let MODE=null,shown="model",levelBefore=0;   /* shown: the view of the model that Explore goes back to; levelBefore: its level of detail */
+function inGuided(){return document.body.dataset.simMode==="guided";}
+function way(m,start){
+  const guided=m==="guided";
+  document.querySelector(guided?"#guide-box":"#ask-panel").append(document.querySelector(".read-q"));
+  if(guided){
+    levelBefore=S.level;
+    const usual={"s-enz":4,"s-temp":37,"s-ph":7,"s-comp":0,"s-non":0,"s-sub":20};
+    for(const id in usual){const e=document.getElementById(id);if(+e.value!==usual[id]){e.value=usual[id];e.dispatchEvent(new Event("input"));}}
+    document.querySelector('[data-rev="1"]').click();
+    setLevel(1);setRunning(false);resetRun();
+  }else if(levelBefore){setLevel(levelBefore);levelBefore=0;}
+  ASK.guide(guided?true:null);
+  setView(m==="practice"?"ask":guided?"model":shown);
+}
 function setView(v){
   if(v!=="ask")shown=v;
   document.body.dataset.view=v;
@@ -1589,7 +1653,7 @@ function boot(){
   sizeCanvas();buildLegend();syncInhToggles();setLevel(1);resetRun();bootAsk();if(BOARD==="ocr")bootPath();
   document.querySelectorAll(".board-seg a").forEach(a=>{ if(a.dataset.board===BOARD) a.setAttribute("aria-current","true"); });
   if(BOARD==="ocr") document.title="Enzyme Inhibition — OCR A-level Biology A";
-  MODE=simModes({modes:["explore","practice"],now:NOW,change:way});
+  MODE=simModes({now:NOW,change:way});
   /* earlier addresses: ?view=questions opened the questions, which are now Practice */
   if(new URLSearchParams(location.search).get("view")==="questions") MODE.set("practice");
   if(BOARD==="ocr"&&new URLSearchParams(location.search).get("view")==="pathway"&&MODE.mode!=="practice") setView("path");
