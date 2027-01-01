@@ -171,6 +171,17 @@ Consistent across courses: route meanings, honest control and progress semantics
 
 **Pages with two modes.** If a page's questions are written for their own still figures and not for the moving model, it has Explore and Practice only, until guided checks are written for it (cardiac cycle and enzyme inhibition on 31 December 2026). A page with no questions has no switch.
 
+**Trial: a simulation with no questions after the prediction** (owner decisions, 1 January 2027; Falling and parachutes only). The owner's reasons: a student often meets a simulation when the idea is new, so it is not the place to be tested; questions come later, after time to take the idea in, in Revise or a Milestone. And a simulation should work like a good game: the student can see what to do without reading much. On the trial page:
+
+- **Guided comes first** and is what a plain address opens, because it is the first look. Explore is named in the address (`?mode=explore`).
+- **Guided** is predict, watch, explain. One prediction (it can be skipped), which says which part of the run it is about. Each part of the run plays whole. Then what happened is shown one moment at a time, with Back and Next: each step is a different moment, and the picture shows it. Nothing is marked after the prediction.
+- **Explore** is one big button at a time (Jump, then Open parachute, then Jump again), with an aim the student can see (a safe landing speed, marked on the graph, in the shortest time). The run has an end the student watches (the landing). "More controls" adds the other variables between runs. Nothing is marked.
+- **The picture and the graph are separate boxes.** Each force has its name and size beside its arrow, with no arrow sign in the words, and the resultant force is worked out under the picture.
+- **Less to read.** No line of instructions under the switch, and no notes that a student does not need.
+- There is no Practice mode. The page ends with plain links to the lesson's questions in Revise, and an old `?mode=practice` address opens the page.
+
+Status: a trial held for the owner's review. Rules 1 to 8 above still describe the other converted simulations. Do not convert another page, or remove its questions, until the owner has accepted the trial.
+
 **Not a route.** The modes are ways of using one simulation. They are not learning routes and do not replace Learn, Revise and Challenge.
 
 **Checks.** `scripts/check-simulation-modes.mjs` checks the switch on every page that has it: Explore asks nothing, each mode's line, the address, the keyboard and 320 px. Each simulation's own check covers what its modes hold.

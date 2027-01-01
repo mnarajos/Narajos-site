@@ -55,6 +55,10 @@ Procedural and operational text stays accessible on every course, however hard t
 - Revise asks questions that differ from the questions in Learn: first retrieval, then application in a new context. Each lesson has at least three Revise questions.
 - Do not test a term or idea in a question, hint or diagram exercise unless the lesson teaches it. Practice that uses later ideas goes in an optional "Going further" section.
 
+### Triple-only content
+
+Owner decision, 1 January 2027. GCSE content that only Triple Science students study is marked **Triple only**, with the "Triple only" tag from the [course skin standard](course-skin-standard.md). Do not write "physics only", "biology only" or "chemistry only" to students: they do not know what it means.
+
 ### "Do it again" controls
 
 Owner decision, 1 January 2027. One word or symbol for each job, on every course.

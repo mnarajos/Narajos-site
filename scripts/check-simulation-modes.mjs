@@ -11,8 +11,12 @@ import { servePublic } from './browser-test-site.mjs';
 const ROOT = '/teaching/simulations/';
 // [page, the rest of its address, the modes it has]. Two pages have no guided questions yet, so they have two modes.
 const ALL = ['explore', 'guided', 'practice'], TWO = ['explore', 'practice'];
+// Falling and parachutes is the trial of a simulation with no question sets (owner decision, 1 January 2027): Guided comes first and
+// is what a plain address opens, and the questions are in Revise. Its modes are checked in check-falling-parachutes-simulation.mjs;
+// here only its lesson links are checked, which still open Guided.
+const TRIAL = ['falling-and-parachutes'];
 const PAGES = [
-  ['falling-and-parachutes', '', ALL], ['acceleration-practical', '', ALL], ['motion-graphs', '', ALL], ['eye', '', ALL],
+  ['acceleration-practical', '', ALL], ['motion-graphs', '', ALL], ['eye', '', ALL],
   ['cell-fractionation', '', ALL], ['cell-fractionation', 'course=hb', ALL],
   ['gene-control', '', ALL], ['lac-operon', '', ALL], ['mitosis-apoptosis', '', ALL],
   ['gene-technologies', '', ALL], ['gene-technologies', 'tab=gel', ALL], ['gene-expression-mutation', '', ALL], ['gene-expression-mutation', 'tab=cancer', ALL],
@@ -68,7 +72,7 @@ try {
       }
 
       // ---- the address opens the mode it names; a mode the page does not have opens Explore
-      for (const [asked, want] of [['practice', 'practice'], ['guided', modes.includes('guided') ? 'guided' : 'explore'], ['teacher', 'explore']]) {
+      for (const [asked, want] of [['practice', modes.includes('practice') ? 'practice' : 'explore'], ['guided', modes.includes('guided') ? 'guided' : 'explore'], ['teacher', 'explore']]) {
         await page.goto(site.base + address(name, rest, asked)); await page.locator('#sim-modes button').first().waitFor();
         assert.deepEqual(await pressed(page), [want], `${where}: ?mode=${asked} opens ${want}`);
         assert.ok((await now()).startsWith(NAME[want][0] + ': '));
@@ -88,7 +92,7 @@ try {
   }
 
   // ---- the ways in: the list of simulations opens Explore, and a lesson opens Guided where the page has it
-  const guided = new Set(PAGES.filter(p => p[2].includes('guided')).map(p => p[0]));
+  const guided = new Set([...PAGES.filter(p => p[2].includes('guided')).map(p => p[0]), ...TRIAL]);
   const list = readFileSync(new URL('../public/teaching/simulations/index.html', import.meta.url), 'utf8');
   assert.doesNotMatch(list, /[?&]mode=/, 'the list of simulations opens every simulation in Explore');
   let lessonLinks = 0;
