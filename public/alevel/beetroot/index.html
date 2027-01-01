@@ -280,7 +280,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
           <div class="actions">
             <button class="btn primary" id="call" type="button">Run experiment</button>
             <button class="btn" id="skip-run" type="button" hidden>Skip to results</button>
-            <button class="btn" id="replay" type="button" hidden>Replay method</button>
+            <button class="btn" id="replay" type="button" hidden aria-label="Replay method" title="Replay method" style="min-width:44px;min-height:44px"><svg class="replay-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M4 4v6h6"/><path d="M5.5 15a7.5 7.5 0 1 0 1.5-8L4 10"/></svg></button>
           </div>
         </section>
         <figure class="bench fig" id="bench">
@@ -327,7 +327,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
           <span><svg viewBox="-12 -7 24 14" aria-hidden="true"><circle r="2.6" class="z-eth"/></svg>Ethanol</span>
         </div>
         <p class="tally" id="ztally"></p>
-        <div class="row"><button class="btn small" id="zreset" type="button">Restart</button></div>
+        <div class="row"><button class="btn small" id="zreset" type="button" aria-label="Replay" title="Replay" style="min-width:44px;min-height:44px"><svg class="replay-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M4 4v6h6"/><path d="M5.5 15a7.5 7.5 0 1 0 1.5-8L4 10"/></svg></button></div>
         <p class="spec"><b>Schematic.</b> Sizes and numbers are not to scale. In beetroot the pigment is in the vacuole, so it must also cross the tonoplast (the membrane around the vacuole), which can also be damaged. Follow the full path: vacuole → tonoplast → cytoplasm → cell-surface membrane → surrounding solution. Each lane magnifies a single bilayer. The gaps illustrate possible disruption. Absorbance cannot identify which barrier changed first or prove that proteins denatured.</p>
       </div>
     </div>
