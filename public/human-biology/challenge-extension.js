@@ -2293,7 +2293,7 @@ additions.push({
 });
 additions.push({
   id: "f170-vessel-section-area", unit: "f170", area: 1, section: "1.1.2", catchup: "1.1.2.units",
-  type: "number", level: "apply", tariff: 3, listTitle: "The area of a vessel lumen",
+  type: "number", level: "apply", tariff: 3, listTitle: "The area of a vessel lumen", listGroup: "calculate",
   stem: "A section through a blood vessel shows a circular lumen with a diameter of 0.60 mm. Calculate the area of the lumen to 2 significant figures. Use area = πr² and π = 3.14.",
   correct: 0.28, tolerance: 0, answerUnit: "mm²", model: "0.28 mm²",
   working: ["Radius = 0.60 ÷ 2 = 0.30 mm", "Area = 3.14 × 0.30² = 0.2826 mm²", "To 2 significant figures, the area is 0.28 mm²."],
@@ -2302,7 +2302,8 @@ additions.push({
   safeNumberFeedback: [0, 1], misconception: "Using the diameter as r gives four times the area.", hintCue: "Which distance does r represent?"
 }, {
   id: "f171-monitoring-faulty-reading", unit: "f171", area: 4, section: "4.1", catchup: "4.1.goodpractice",
-  type: "written", level: "apply", tariff: 3, listTitle: "Reporting a resting pulse",
+  type: "written", level: "apply", tariff: 3, listTitle: "Reporting a resting pulse", listGroup: "case",
+  tariffNote: "One mark each for documenting the conditions, selecting comparable readings and checking the estimate.",
   stem: "A nurse records pulse rates of 72 and 75 beats per minute while a patient is resting, and 90 just after the patient stands up. Explain how the nurse should use these readings to report the patient’s mean resting pulse.",
   markPoints: ["Keep all three readings and label the conditions for each.", "Use only the resting readings in the resting mean because the conditions changed for the third reading.", "Repeat at rest under the original conditions to check the estimate."],
   markNotes: [
