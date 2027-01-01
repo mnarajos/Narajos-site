@@ -60,6 +60,14 @@ Verification (QA-01): the focused real-question check reaches both Hint stages f
 
 Disposition: merged in PR #1230 at `5579c0cef9ae119c524e82fe98c2d1f38e13fe22`. The required Guidance, site validation, glossary-link and current-main browser workflows passed, including the A-level hint-interactions check for all five Topic 2 calculation cases. Public `/alevel/questions/a2.js` was checked after propagation and matches merged main at SHA `7c84a9196a59cce603cfee40a77751d2111be20d5766ca050f9d5f28182d9c1c`; both new records and the earlier 24/200 record expose the authored prompt and method. This closes only these two fixed siblings; generated applications and other variants remain unreviewed.
 
+### Source-first Topic2 follow-up: generated magnification (`amag`)
+
+Current main `56054e0f13115e64d7ec6a78e00d642c6ecedcea` was checked against the register and open-PR ownership. The `amag` generator is used by two Topic 2 entries (one foundation and one higher-demand); its four distinct branches (image-to-magnification, magnification-to-real-size in µm, magnification-to-real-size in nm, and scale-bar magnification) inherited the generic numeric first prompt and a shared method cue. The fixed `c2mag` variants are already closed in PR #1218; this batch changes only the shared `amag` descriptor and records the four generated applications sampled here.
+
+Add concise authored prompts that make the branch-specific decision explicit: align units before dividing, invert the magnification relationship when real size is unknown, convert to the requested nm unit, or distinguish image length from represented real length for a scale bar. Keep the numerical values, answer explanations, units, shared engine, and question selection unchanged; set `nomnem:true` so an unrelated automatic memory cue cannot replace the method.
+
+Verification (QA-01): `check-alevel-topic2-amag-hints.mjs` samples all four distinct generator branches and reaches both Hint stages at 320/1280. It retains a wrong numeric draft through Hint and Reteach return, keeps Help/answer feedback concealed until the expected point, completes the generated answer by keyboard, and checks mobile reflow. Exhaustive random draws, ordinary progression selection, other generated Topic 2 families (`mitidx`, `pct`, `units`), physical devices and manual assistive technology remain unreviewed.
+
 ## Evidence rules
 
 The current coordination summary and latest release checkpoints govern disposition; earlier family rows and pending-check notes retain head-specific evidence/history. Historical family findings are head-specific: the exact-pair Hint rung was removed by #723 on16 December. This resolves that shared disclosure without implying all matching variants have been reviewed.
