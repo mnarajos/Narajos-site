@@ -34,7 +34,7 @@ try {
       if (kind === 'choice') await page.locator('input[name="step-answer"][value="'+choiceAnswer+'"]').check();
       else await page.locator('input[name=number]').fill('1000');
       await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
-      assert.match(await page.locator('.al-step-check [role=status]').innerText(), /correct|well done|great|excellent|nice|brilliant|good|right/i);
+      assert.match(await page.locator('.al-step-check [role=status]').innerText(), /correct|well done|great|excellent|nice|brilliant|good|right|spot on|academic weapon/i);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2));
       await page.close();
     }

@@ -21,9 +21,9 @@
   // The first line is used wherever a question has no number of its own, so it
   // stays plain.
   const coursePraise = {
-    "course-ks3": ["Correct!", "Nailed it!", "Boom!", "Smashed it!", "Spot on!", "You got it!"],
-    "course-gcse": ["Correct!", "You cooked!", "Nailed it!", "Spot on!", "That’s the one!", "Well done!"],
-    "course-alevel": ["Correct!", "Nicely done!", "That’s right!", "Spot on!", "Well done!"],
+    "course-ks3": ["Correct!", "Nailed it!", "W answer!", "Smashed it!", "+67 aura!", "Spot on!", "You got it!"],
+    "course-gcse": ["Correct!", "You cooked!", "Locked in!", "Spot on!", "Light work.", "That’s the one!", "Well done!"],
+    "course-alevel": ["Correct!", "Nicely done!", "That’s right!", "Spot on!", "Academic weapon.", "Well done!"],
     "course-human-biology": ["That’s right."]
   };
   function praiseList() {
@@ -40,6 +40,22 @@
     return praise[Math.abs(index % praise.length)];
   }
 
+  // An occasional ironic sign-off under a finished lesson, activity or set in
+  // Key Stage 3 and GCSE (owner decision, 1 January 2027). Never on a wrong
+  // answer or a low score. It is drawn by CSS, so the heading's text is unchanged.
+  const signOffs = {
+    "course-ks3": ["Big up yourself!", "Aura farmed."],
+    "course-gcse": ["Say less, you’ve got this.", "Big up yourself!", "Aura farmed."]
+  };
+  const finished = ["Activity complete", "Lesson complete", "Set complete"];
+  function signOff(text) {
+    const classes = root.document?.body?.classList;
+    const course = Object.keys(signOffs).find((name) => classes?.contains(name));
+    if (!course || !finished.includes(text) || Math.random() >= 1 / 3) return "";
+    const lines = signOffs[course];
+    return ` data-sign-off="${lines[Math.floor(Math.random() * lines.length)]}"`;
+  }
+
   // End-of-lesson celebration: a decorative band above the heading. The course
   // skin decides what moves (confetti, a helix or a pulse line); see
   // learning-feedback.css. It plays once and is still under reduced motion.
@@ -52,12 +68,14 @@
 
   function markup(kind, { key, animate = false, label } = {}) {
     if (kind !== "correct" && !Object.hasOwn(labels, kind)) return "";
-    const text = String(label ?? (kind === "correct" ? praiseFor(key) : labels[kind]))
+    const words = String(label ?? (kind === "correct" ? praiseFor(key) : labels[kind]));
+    const extra = kind === "complete" ? signOff(words) : "";
+    const text = words
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const mark = `<g class="learning-feedback__mark">${disc}${kind === "complete" ? star : tick}</g>`;
     const icon = mark + accents + (kind === "correct" ? "" : glints);
     const band = kind === "complete" && animate ? celebration : "";
-    return `<span class="learning-feedback" data-learning-feedback="${kind}"${animate ? " data-feedback-animate" : ""}>${band}<svg class="learning-feedback__icon" viewBox="0 0 32 26" aria-hidden="true" focusable="false">${icon}</svg>${text}</span>`;
+    return `<span class="learning-feedback" data-learning-feedback="${kind}"${extra}${animate ? " data-feedback-animate" : ""}>${band}<svg class="learning-feedback__icon" viewBox="0 0 32 26" aria-hidden="true" focusable="false">${icon}</svg>${text}</span>`;
   }
 
   root.KeystoneFeedback = { markup };
