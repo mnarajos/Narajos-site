@@ -3652,6 +3652,18 @@
       "aqa": "6258605d2e5b5fb2245c03128a8fe6eb96b984d0b2b0af9440e9ddd588f325d1",
       "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
       "reason": "OCR course release: labels, titles and course links changed; ventilation follows OCR 3.1.1 wording. AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "4a7ea83079ba13bea7de70e4aa6ab9a1bc3c21dd0053493a9ce18895752600c1",
+      "ocr": "470872364799e02f2eb621c2127f6c2ef1cf91a8d0e689d66ce352f9b6c5c291",
+      "reason": "OCR adds question-specific Reteach; AQA Reteach is being reviewed separately under issue 1974."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "6258605d2e5b5fb2245c03128a8fe6eb96b984d0b2b0af9440e9ddd588f325d1",
+      "ocr": "470872364799e02f2eb621c2127f6c2ef1cf91a8d0e689d66ce352f9b6c5c291",
+      "reason": "OCR adds question-specific Reteach; AQA Reteach is being reviewed separately under issue 1974."
     }
   ]
 }

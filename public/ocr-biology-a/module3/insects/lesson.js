@@ -20,6 +20,7 @@ window.OcrInsectsCopy = {
     "tasks": {
       "in-path": {
         "route": "challenge",
+        "teaching": "<p>Insects have a network of branching air tubes. Some of these tubes have thin walls close to cells.</p>",
         "title": "Follow the air",
         "intro": "<figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 200\" role=\"img\" aria-labelledby=\"in-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"in-fig-t\">Diagram of part of an insect tracheal system. An opening in the body wall, the spiracle, leads into a wide trachea. The trachea branches into narrower tubes and then into many fine tracheoles that end among muscle cells.</title><g transform=\"scale(0.857)\"><path d=\"M20 60H330V170H20Z\" fill=\"#f4ecd8\" stroke=\"#b39c6e\" stroke-width=\"3.5\"/><rect x=\"16\" y=\"104\" width=\"8\" height=\"18\" rx=\"3\" fill=\"#fff\" stroke=\"#8c6d46\" stroke-width=\"2.4\"/><path d=\"M24 113H110\" stroke=\"#8fa9c4\" stroke-width=\"9\" fill=\"none\"/><path d=\"M110 113L170 82M110 113L170 113M110 113L170 144\" stroke=\"#8fa9c4\" stroke-width=\"4.6\" fill=\"none\"/><path d=\"M170 82L215 70M170 82L215 92M170 113L215 104M170 113L215 122M170 144L215 136M170 144L215 156\" stroke=\"#8fa9c4\" stroke-width=\"2\" fill=\"none\"/><rect x=\"215\" y=\"66\" width=\"86\" height=\"94\" rx=\"8\" fill=\"#e7b5ad\" stroke=\"#c96f63\" stroke-width=\"2.4\"/></g><text x=\"4\" y=\"22\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">spiracle</text><text x=\"84\" y=\"22\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">trachea</text><text x=\"156\" y=\"22\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">tracheole</text><path d=\"M26 28L17 89\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M94 28L62 93\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M172 28L167 65\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"17\" y=\"190\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">body wall</text><text x=\"283\" y=\"190\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">muscle cells</text><path d=\"M50 147L50 174\" stroke=\"#000\" stroke-width=\"1.1\"/><path d=\"M235 138L235 174\" stroke=\"#000\" stroke-width=\"1.1\"/></svg></div><figcaption>Simplified. Not to scale.</figcaption></figure><p>Oxygen travels from the air to a flight muscle cell in a locust.</p>",
         "prompt": "Which is the correct route?",
@@ -53,6 +54,7 @@ window.OcrInsectsCopy = {
       },
       "in-amoeba": {
         "route": "challenge",
+        "teaching": "<p>As an organism gets larger, its volume generally increases faster than its surface area. Diffusion must supply the cell as quickly as it uses oxygen.</p>",
         "title": "A single-celled organism",
         "intro": "<p>An amoeba has no lungs or gills.</p>",
         "prompt": "Why can it get enough oxygen by diffusion across its cell-surface membrane?",
@@ -86,6 +88,7 @@ window.OcrInsectsCopy = {
       },
       "in-spiracle": {
         "route": "challenge",
+        "teaching": "<p>A percentage change compares a change with the starting amount. Keep units consistent and round only at the end.</p>",
         "title": "Spiracles and water loss",
         "intro": "<p>Scientists measured water loss from insects with spiracles held open or closed (simulated).</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Water loss from insects\"><table><caption>Water lost / mg per hour</caption><thead><tr><th scope=\"col\">Spiracles</th><th scope=\"col\">Water loss</th></tr></thead><tbody><tr><th scope=\"row\">Open</th><td>1.8</td></tr><tr><th scope=\"row\">Closed</th><td>0.6</td></tr></tbody></table></div>",
         "prompt": "Calculate the percentage decrease in water loss when the spiracles are closed. Give your answer to the nearest whole number.",
@@ -103,6 +106,7 @@ window.OcrInsectsCopy = {
       },
       "in-flight": {
         "route": "challenge",
+        "teaching": "<p>Osmosis is the net movement of water across a partially permeable membrane from higher to lower water potential. Gases can diffuse through both air and water.</p>",
         "title": "During flight",
         "intro": "<p>In a model of intense flight, lactate builds up in the flight muscles and the ends of the tracheoles contain less water than at rest.</p>",
         "prompt": "Explain why less water in the tracheoles helps the insect during flight. (3 marks)",
@@ -116,6 +120,7 @@ window.OcrInsectsCopy = {
       },
       "in-trade": {
         "route": "challenge",
+        "teaching": "<p>Gas exchange and water loss can both occur at openings in the body surface. An adaptation may affect more than one process.</p>",
         "title": "A trade-off",
         "intro": "<p>Insects need oxygen but must also conserve water.</p>",
         "prompt": "Which feature reduces water loss but also reduces gas exchange?",
@@ -149,6 +154,7 @@ window.OcrInsectsCopy = {
       },
       "in-hairs": {
         "route": "challenge",
+        "teaching": "<p>Diffusion depends on a concentration difference between two regions. Air close to an exchange surface can affect that gradient.</p>",
         "title": "Hairs around spiracles",
         "intro": "<p>Desert beetles have dense hairs around their spiracles.</p>",
         "prompt": "Explain how the hairs reduce water loss. (2 marks)",
@@ -162,6 +168,7 @@ window.OcrInsectsCopy = {
       },
       "in-evaluate": {
         "route": "challenge",
+        "teaching": "<p>Measurements can show patterns without measuring every possible cause. Separate what was observed from what is inferred.</p>",
         "title": "Evaluate the claim",
         "intro": "<p>The graph shows the CO₂ released by a resting cockroach over 30 minutes in a simulated study.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"in-co2-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"in-co2-fig-t\">Graph of carbon dioxide released by a resting cockroach over 30 minutes. The rate stays near zero, with a sharp burst up to 3 units about every 5 minutes, at 2, 7, 12, 17, 22 and 27 minutes.</title><path d=\"M75 14V182\" stroke=\"#e3e7e6\"/><path d=\"M109.83333333333333 14V182\" stroke=\"#e3e7e6\"/><path d=\"M144.66666666666666 14V182\" stroke=\"#e3e7e6\"/><path d=\"M179.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M214.33333333333331 14V182\" stroke=\"#e3e7e6\"/><path d=\"M249.16666666666669 14V182\" stroke=\"#e3e7e6\"/><path d=\"M284 14V182\" stroke=\"#e3e7e6\"/><path d=\"M75 182H284\" stroke=\"#e3e7e6\"/><path d=\"M75 158H284\" stroke=\"#e3e7e6\"/><path d=\"M75 134H284\" stroke=\"#e3e7e6\"/><path d=\"M75 110H284\" stroke=\"#e3e7e6\"/><path d=\"M75 86H284\" stroke=\"#e3e7e6\"/><path d=\"M75 62H284\" stroke=\"#e3e7e6\"/><path d=\"M75 38H284\" stroke=\"#e3e7e6\"/><path d=\"M75 14H284\" stroke=\"#e3e7e6\"/><text x=\"75\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><text x=\"109.83333333333333\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">5</text><text x=\"144.66666666666666\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">10</text><text x=\"179.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">15</text><text x=\"214.33333333333331\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">20</text><text x=\"249.16666666666669\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">25</text><text x=\"284\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">30</text><text x=\"69\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">0.0</text><text x=\"69\" y=\"162\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">0.5</text><text x=\"69\" y=\"138\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">1.0</text><text x=\"69\" y=\"114\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">1.5</text><text x=\"69\" y=\"90\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">2.0</text><text x=\"69\" y=\"66\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">2.5</text><text x=\"69\" y=\"42\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">3.0</text><text x=\"69\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">3.5</text><path d=\"M75 14V182H284\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><text x=\"179.5\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Time / minutes</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">CO₂ released / arbitrary</text><text transform=\"translate(31 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">units</text><path d=\"M75.0 177.2L84.8 177.2L88.9 38.0L93.1 177.2L119.6 177.2L123.8 38.0L127.9 177.2L154.4 177.2L158.6 38.0L162.8 177.2L189.3 177.2L193.4 38.0L197.6 177.2L224.1 177.2L228.3 38.0L232.4 177.2L258.9 177.2L263.1 38.0L267.3 177.2L284.0 177.2\" stroke=\"#3b6fb6\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/></svg></div><figcaption>Simulated data.</figcaption></figure>",
         "prompt": "A student says: “This proves that the cockroach exchanges gases only once every 5 minutes, when its spiracles open.” Evaluate this statement. (3 marks)",
