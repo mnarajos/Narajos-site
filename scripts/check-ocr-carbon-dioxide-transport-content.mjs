@@ -10,7 +10,7 @@ assert.deepEqual(copy.concept,review.concept);const retainedChallenge=structured
 delete learn.big;for(const s of learn.sections)delete s.drawing;
 assert.deepEqual(learn,{takeHome:draft.takeHome,sections:draft.sections});
 let topic,bank;const q={window:{ALevelAddQuestions:(t,x)=>{topic=t;bank=x;}}};vm.runInNewContext(readFileSync(base+'revise/questions.js','utf8'),q);
-assert.equal(topic,'a3');assert.deepEqual(plain(bank['carbon-dioxide-transport']),review.revise);assert.equal(review.revise.length,10);
+assert.equal(topic,'a3');assert.deepEqual(plain(bank['carbontransport']),review.revise);assert.equal(review.revise.length,10);
 assert.equal(ctx.window.OcrExamTraps['module3-carbon-dioxide-transport'].length,1);
 const index=readFileSync(base+'index.html','utf8');assert.match(index,/noindex/);assert.match(index,/data-exam-traps/);
 console.log('Carbon-dioxide lesson: six Learn cards, 10 Revise questions, seven Challenge tasks and an exam tip checked.');
