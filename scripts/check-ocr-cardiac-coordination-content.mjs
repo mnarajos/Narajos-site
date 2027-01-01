@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const base='public/ocr-biology-a/module3/cardiac-coordination/';
+const review=JSON.parse(readFileSync('data/ocr-biology-a/module3/heartrate-review.json','utf8'));
+const context={window:{}};
+for (const file of ['lesson.js','learn.js','exam-tips.js']) vm.runInNewContext(readFileSync(base+file,'utf8'),context);
+const plain=value=>JSON.parse(JSON.stringify(value));
+assert.deepEqual(plain(context.window.OcrCardiacCopy.challenge),review.lesson.challenge,'Seven copied Challenge tasks must be retained');
+const learn=plain(context.window.OcrLearn);
+assert.equal(learn.sections.length,6);
+for (const section of learn.sections) {delete section.figure;delete section.drawing;assert.equal(section.question.options.length,4);assert.equal(section.question.options.filter(option=>option.right).length,1);}
+assert.deepEqual(learn,review.learnDraft,'Learn draft must match the reviewed teaching');
+let topic,questions;const bank={window:{ALevelAddQuestions:(t,q)=>{topic=t;questions=q;}}};vm.runInNewContext(readFileSync(base+'revise/questions.js','utf8'),bank);
+assert.equal(topic,'a6');assert.deepEqual(plain(questions.heartrate),[...review.lesson.revise,...review.ocrAdditions]);
+assert.deepEqual(plain(context.window.OcrExamTraps['module3-cardiac-coordination']),review.lesson.examTraps);
+const index=readFileSync(base+'index.html','utf8'),revise=readFileSync(base+'revise/index.html','utf8');
+assert.match(index,/noindex/);assert.match(index,/catchup-cardiac-figures\.js/);assert.match(revise,/window\.ocrId="heartrate"/);
+assert(!revise.includes('practicalAction+=\'<p><a href="/teaching/simulations/cardiac-cycle/"'));
+console.log('Cardiac coordination: copied source, seven Challenge tasks, 15 Revise questions and six Learn cards checked.');
