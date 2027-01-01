@@ -6,7 +6,7 @@
  var header=document.querySelector(".topbar .topbar-inner");
  if(!header)return;
  // Key Stage 3 pages carry a slim course bar like the other courses: home, course name and
- // dictionary. The Learning Tools and Teaching Tools menus stay on the site's own pages.
+ // dictionary. The Learning and Teaching menus stay on the site's own pages.
  // The Years 7 to 11 lesson pages and the year lists (Science by year) carry the same bar.
  // The keystone logo and course name lead to the course front, as in the GCSE, A-level and
  // Human Biology apps.
@@ -55,7 +55,7 @@
  nav.className="site-nav";
  nav.setAttribute("aria-label","Main navigation");
  nav.innerHTML=`
-  <details><summary>Learning Tools</summary>
+  <details><summary>Learning</summary>
    <div class="site-dropdown">
     <div class="site-dropdown-group" role="group" aria-labelledby="nav-courses">
      <p id="nav-courses">Courses</p>
@@ -71,7 +71,7 @@
     </div>
    </div>
   </details>
-  <details class="teacher-menu"><summary>Teaching Tools</summary>
+  <details class="teacher-menu"><summary>Teaching</summary>
    <div class="site-dropdown"><a href="/teacher/">Retrieval questions</a><a href="/teaching/focused-writing/">Science writing practice</a></div></details>`;
  header.append(nav);
 

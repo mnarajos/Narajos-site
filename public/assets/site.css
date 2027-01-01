@@ -221,6 +221,8 @@ body:has(> .topbar) > .footer .footer-inner > p { margin: 0; }
 @media(min-width:731px) {
   .topbar .topbar-inner { flex-direction: row; align-items: center; gap: 1rem; }
   .topbar .site-nav { width: auto; gap: clamp(.4rem, 1.5vw, 1.25rem); }
+  /* The menus sit at the right-hand end, so their lists open leftwards. */
+  .topbar .site-nav .site-dropdown { left: auto; right: 0; }
 }
 @media(max-width:730px) {
   /* One line on phones: logo, then the two menus (owner request, 1 January 2027). */
@@ -234,11 +236,6 @@ body:has(> .topbar) > .footer .footer-inner > p { margin: 0; }
   .topbar .site-nav details { position: static; }
   .topbar .site-nav .site-dropdown { left: auto; right: 16px; top: 100%; }
   .topbar .topbar-inner { position: relative; }
-}
-/* On the narrowest phones the logo alone stands for the name. */
-@media(max-width:374px) {
-  .topbar .narajos-home { width: 44px; padding-inline: 0; }
-  .topbar .narajos-home span { display: none; }
 }
 
 .site-dropdown a small { display: block; color: #4b646b; font-size: .825rem; font-weight: 550; }
