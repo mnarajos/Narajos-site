@@ -31,24 +31,38 @@
 .course-photos figcaption{margin-top:.5rem;display:grid;gap:.15rem}.course-photos strong{display:flex;align-items:center;gap:.35rem}
 .course-swatch{width:.9rem;height:.9rem;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgb(128 128 128 / .5)}
 .photo-credit{font-size:.9rem}.photo-credit a{text-decoration:underline dotted;text-decoration-thickness:1px}
+
+.faq{border-bottom:1px solid var(--line)}
+.faq>summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.4rem 0;list-style:none}
+.faq>summary::-webkit-details-marker{display:none}
+.faq>summary::after{content:"+";font-size:1.4rem;font-weight:400;line-height:1}
+.faq[open]>summary::after{content:"\2212"}
+.faq-answer{padding-bottom:.6rem}
 </style>
 </head><body class="refine-v2 refine-pages about-page"><a class="skip" href="#main">Skip to main content</a>
 <header class="topbar"><div class="wrap topbar-inner">
 <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a><noscript><a href="/science-catch-up/">Browse by year</a> · <a href="/teaching/simulations/">Models and simulations</a> · <a href="/teaching/#teaching-tools">Teaching Tools</a></noscript></div></header>
 <main id="main">
-<section class="page-hero"><div class="wrap content-text"><div class="breadcrumb"><a href="/">Narajos</a><span aria-hidden="true">/</span>About</div><h1>About</h1><p class="lead">Science resources designed to support learning through clear explanations, structured practice and feedback.</p></div></section>
+<section class="page-hero"><div class="wrap content-text"><div class="breadcrumb"><a href="/">Narajos</a><span aria-hidden="true">/</span>About</div><h1>About</h1><p class="lead">Free science resources I made so pupils can catch up, practise and revise.</p></div></section>
 <section class="section-sm"><div class="wrap content-text">
-<h2 id="about-the-resources">About the resources</h2>
-<p>I created Narajos as an extension of my classroom teaching resources so pupils can catch up, practise and revise. The site supports Key Stage 3 Science and the following qualifications.</p>
+<h2>About me</h2>
+<p>I’m a science educator with an MSc in Learning and Teaching from the University of Oxford, where I studied how pupils engage with feedback.</p>
 <ul>
+<li><a href="https://my.chartered.college/impact_article/feedback-is-not-a-gift/">Feedback is not a gift</a> — Impact, Chartered College of Teaching (2024).</li>
+<li><a href="https://www.sagepub.com/shop/buy-a-book/teaching-hacks-fixing-everyday-classroom-issues-with-metacognition-1-285877">Solving the Problem of Feedback</a> — Chapter 7 in <em>Teaching Hacks: Fixing Everyday Classroom Issues with Metacognition</em>, Nathan Burns (SAGE, 2024).</li>
+</ul>
+<p><a href="/teaching-for-lasting-learning/">Teaching and learning</a>: how I work, in a few questions.</p>
+<h2>Frequently asked questions</h2>
+<details class="faq"><summary>Which courses are covered?</summary><div class="faq-answer"><p>Key Stage 3 Science and:</p><ul>
 <li><a href="/gcse/">AQA GCSE Combined Science: Trilogy (8464)</a></li>
 <li><a href="/alevel/">AQA AS Biology (7401) and A-level Biology (7402)</a></li>
 <li><a href="/ocr-biology-a/">OCR A-level Biology A (H420)</a>: Module 2 is complete and other lessons are being added</li>
 <li><a href="/human-biology/">Cambridge OCR Level 3 Cambridge Advanced National (AAQ) in Human Biology (H049 Certificate and H149 Extended Certificate)</a></li>
-</ul>
-<p>Narajos is independent. The site and its resources are not produced or endorsed by AQA or Cambridge OCR.</p>
-<h2 id="course-colours">Where the course colours come from</h2>
-<p>Each course takes its colours from one of my own photographs.</p>
+</ul></div></details>
+<details class="faq"><summary>Can I use it in my classroom?</summary><div class="faq-answer"><p>Yes. The original Narajos resources are free for personal study and classroom teaching, but must not be sold or commercially redistributed without written permission. See the <a href="/terms/">Terms of Use</a>.</p></div></details>
+<details class="faq"><summary>Does it replace a teacher?</summary><div class="faq-answer"><p>No. It is designed to complement classroom teaching.</p></div></details>
+<details class="faq"><summary>What ideas shape the resources?</summary><div class="faq-answer"><p>Rosenshine’s principles of instruction, cognitive load theory, formative assessment and retrieval practice. Adam Boxer and Rosalind Walker’s Shed Loads of Practice (SLOP) shaped the emphasis on plenty of carefully sequenced practice.</p></div></details>
+<details class="faq" id="course-colours"><summary>Where do the course colours come from?</summary><div class="faq-answer"><p>Each course takes its colours from one of my own photographs.</p>
 <div class="course-photos">
 <figure><img src="/assets/own-photos/colour-turtle.webp" width="800" height="500" loading="lazy" alt="A sea turtle seen from above in green water"><figcaption><strong><span class="course-swatch" style="background:#2c6958" aria-hidden="true"></span><span class="course-swatch" style="background:#8a5a00" aria-hidden="true"></span>AQA A-level Biology</strong><span>A sea turtle swimming over a reef.</span></figcaption></figure>
 <figure><img src="/assets/own-photos/colour-pink-flower.webp" width="800" height="500" loading="lazy" alt="A pink flower with dark spots and yellow stamens"><figcaption><strong><span class="course-swatch" style="background:#8a205f" aria-hidden="true"></span><span class="course-swatch" style="background:#6b4f00" aria-hidden="true"></span>OCR A-level Biology A</strong><span>A pink flower with yellow stamens.</span></figcaption></figure>
@@ -58,26 +72,11 @@
 <figure><img src="/assets/own-photos/colour-sunset-bay.webp" width="800" height="500" loading="lazy" alt="An orange sunset under dark cloud over a bay with islands"><figcaption><strong><span class="course-swatch" style="background:#3f6182" aria-hidden="true"></span><span class="course-swatch" style="background:#a63f17" aria-hidden="true"></span>Human Biology</strong><span>Sunset over a bay, Coron, Palawan, Philippines.</span></figcaption></figure>
 <figure><img src="/assets/own-photos/colour-sea-urchins.webp" width="800" height="500" loading="lazy" alt="A dish heaped with orange-brown sea urchins"><figcaption><strong><span class="course-swatch" style="background:#984f09" aria-hidden="true"></span><span class="course-swatch" style="background:#6a2c10" aria-hidden="true"></span>KS3 Science</strong><span>Sea urchins in a green dish.</span></figcaption></figure>
 </div>
-<p class="photo-credit">All seven are the <a href="/terms/">author’s own photographs</a>.</p>
-<h2>About me</h2>
-<p>I’m a science educator with an MSc in Learning and Teaching from the University of Oxford. My dissertation looked at pupils’ engagement with assessment and feedback, particularly whole-class feedback to support metacognition and self-regulated learning. It led to two publications:</p>
-<ul>
-<li><a href="https://my.chartered.college/impact_article/feedback-is-not-a-gift/">Feedback is not a gift</a> — Impact, Chartered College of Teaching (2024).</li>
-<li><a href="https://www.sagepub.com/shop/buy-a-book/teaching-hacks-fixing-everyday-classroom-issues-with-metacognition-1-285877">Solving the Problem of Feedback</a> — Chapter 7 in <em>Teaching Hacks: Fixing Everyday Classroom Issues with Metacognition</em>, Nathan Burns (SAGE, 2024).</li>
-</ul>
-<h2>Educational philosophy</h2>
-<p>Good teaching begins with clear explanations, carefully structured practice, and an understanding of how students learn. These resources are designed to complement classroom teaching, not replace it. They aim to:</p>
-<ul>
-<li>build secure knowledge through worked examples, carefully sequenced questions, retrieval practice and feedback;</li>
-<li>stay accessible to novices while letting confident learners apply, connect and extend their understanding;</li>
-<li>give support where it is needed, then fade it towards independent practice and more demanding questions.</li>
-</ul>
-<p><a href="/teaching-for-lasting-learning/">Teaching and learning</a> — read more about the principles behind these resources.</p>
-<h2>Influences</h2>
-<p>Rosenshine’s principles of instruction, cognitive load theory, formative assessment and retrieval practice shape the modelling, scaffolding, questioning and feedback in the activities. Adam Boxer and Rosalind Walker’s work on Shed Loads of Practice (SLOP) shaped the emphasis on large amounts of carefully sequenced practice.</p>
-<aside class="support-callout" aria-labelledby="about-support-development-heading"><h2 id="about-support-development-heading">Support the development of these resources</h2><p>These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><a href="/support/">Support on Ko-fi</a></aside>
+<p class="photo-credit">All seven are the <a href="/terms/">author’s own photographs</a>.</p></div></details>
+<p style="margin-top:1rem">Narajos is independent. The site and its resources are not produced or endorsed by AQA or Cambridge OCR.</p>
 <h2 id="feedback">Feedback and suggestions</h2>
-<p>These resources are continually improved. Please report errors and send suggestions or requests for resources to <a href="mailto:support@narajos.com">support@narajos.com</a>.</p>
+<p>Spotted a mistake, or want a resource? Email <a href="mailto:support@narajos.com">support@narajos.com</a>.</p>
+<aside class="support-callout" aria-labelledby="about-support-development-heading"><h2 id="about-support-development-heading">Support the development of these resources</h2><p>These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><a href="/support/">Support on Ko-fi</a></aside>
 </div></section></main>
 <footer class="footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 </body></html>
