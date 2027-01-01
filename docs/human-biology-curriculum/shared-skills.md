@@ -201,7 +201,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M1.7-r01 | Explain representative sampling | Explain/apply | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
+| M1.7-r01 | Explain representative sampling | Explain/apply | [F172 comparing a class with national data](https://narajos.com/human-biology/#catchup/f172/1.3.2.nationaldata) | Comparing sixth-form students with adults illustrates why the population matters. | `f172-r-population-sampling` (written, lesson Revise) | — | Students explain why recruiting more people from one athletics club still excludes non-members. Both live viewport checks found this question in a ten-question queue that survived reload. | Practised | Medium | Check independent selection of a representative sample in the F170, F171 and F173 contexts OCR lists. |
 
 ## M1.8
 
