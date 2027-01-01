@@ -286,7 +286,11 @@ export const gcseLearnPhotos = {
   "p4-decay": [
     {after: 1, id: "geiger-counter-on-tree-chernobyl", title: "Measuring a count rate",
       note: "This detector uses a Geiger–Müller tube. It reads 2518 CPS, which means 2518 counts per second. The tree is near Chernobyl, where a nuclear reactor exploded in 1986."},
-    {after: 3, build: penetrationThree}
+    {after: 3, build: penetrationThree},
+    {after: 1, id: "school-geiger-counter", title: "A Geiger–Müller counter",
+      note: "This counter has a Geiger–Müller tube inside its black case. The radiation goes in at the end of the tube."},
+    {after: 3, id: "radiation-absorber-set", title: "Testing penetrating power",
+      note: "These thin sheets are absorbers made of paper and aluminium, with space for lead. Place one between a source and a detector, then compare the count rate."}
   ],
   "p4-equations": [
     {after: 0, id: "smoke-detector-americium-241", title: "Americium-241 in a smoke detector",
@@ -413,7 +417,9 @@ export const gcseLearnPhotos = {
   "b3-pathogens": [
     {after: 1, build: pathogenDamage},
     {after: 3, id: "washing-hands-tippy-tap", title: "Washing hands to remove pathogens",
-    note: "A tippy tap in Zimbabwe. It lets people wash their hands with only a little water in a place without running water."}
+    note: "A tippy tap in Zimbabwe. It lets people wash their hands with only a little water in a place without running water."},
+    {after: 2, id: "full-face-respirator", title: "A mask with filters",
+      note: "This full face mask has a filter on each side. The filters trap very small particles, so that the wearer breathes in far fewer of them."}
   ],
   "b3-viral": [
     {after: 0, id: "measles-rash-on-skin", title: "The rash of measles",
@@ -754,8 +760,12 @@ export const gcseLearnPhotos = {
     {after: 1, id: "alpine-penny-cress-lead-spoil", title: "A plant growing on mine waste",
       note: "Alpine penny-cress growing on waste from an old lead mine in Derbyshire. It absorbs zinc compounds from the soil, and zinc builds up in its leaves. Phytomining for copper uses plants that absorb copper compounds in the same way."}
   ],
-  "c2-states": {after: 2, id: "melting-ice-at-zero", title: "Ice melting at 0 °C",
+  "c2-states": [
+    {after: 2, id: "melting-ice-at-zero", title: "Ice melting at 0 °C",
     note: "This glass holds solid and liquid water at the same time. The thermometer reads 0 °C, which is the melting point of ice. While the ice melts, energy is used to overcome the forces between the particles."},
+    {after: 2, id: "fogged-glasses-condensation", title: "Fogged glasses",
+      note: "Warm breath escapes from the top of the mask. The water vapour in it condenses on the cooler lenses. Condensing is the change from a gas to a liquid."}
+  ],
   "c4-acidmetal": [{after: 0, id: "magnesium-in-hydrochloric-acid", title: "Magnesium reacting with hydrochloric acid",
     note: "The bubbles are hydrogen gas. They form so quickly that they fill the tube with foam. The other product is a salt, magnesium chloride, which is dissolved in the liquid."},
    {after: 3, id: "iron-and-copper-in-acid", title: "Iron and copper in the same acid",
@@ -1045,6 +1055,11 @@ export const gcseLearnPhotos = {
     {after: 2, id: "peppered-moths-dark-and-pale", title: "Two forms of the peppered moth",
     note: "Two peppered moths found in England in 2025. They are the same species. The dark form first appeared because of a mutation."}
   ],
+  "b1-culture": [
+    {after: 0, id: "antibiotic-disc-ring", title: "A ring of antibiotic discs",
+      note: "Each coloured disc on this ring holds a different antibiotic, shown by its letters. PG is penicillin. The ring is placed on agar covered with bacteria."},
+    ...[].concat(gcseLearnFigures["b1-culture"])
+  ],
   "b1-micro": [
     {after: 0, id: "stained-cells-light-microscope", title: "Cells seen through a light microscope",
     note: "Stained cells seen through a light microscope. A round, darker nucleus can be seen in each cell. A dissecting needle points in from the right."},
@@ -1052,7 +1067,9 @@ export const gcseLearnPhotos = {
     note: "A drop of blue stain on a glass slide, with the bottle of stain behind and a mounted needle in front. The bottle carries hazard symbols, so wear eye protection."},
     {after: 4, id: "microscope-and-slide-on-stage", title: "The microscope and a slide on the stage",
     note: "A: a light microscope. B: a slide with a cover slip resting on the stage under an objective lens."},
-    {after: 4, animation: "own-tardigrade-under-microscope"}
+    {after: 4, animation: "own-tardigrade-under-microscope"},
+    {after: 1, id: "microscope-objective-lenses", title: "Objective lenses",
+      note: "This light microscope has objective lenses marked 4, 10 and 40. Turning to a lens with a higher number gives a larger magnification."}
   ],
   "b1-diff": {after: 1, id: "xylem-cells-thick-red-walls", title: "Specialised plant cells",
     note: "The large cells with thick, red-stained walls and empty centres are xylem cells. Smaller cells beside them have a dark nucleus."},
