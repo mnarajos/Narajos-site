@@ -5,7 +5,7 @@ const {server, base} = await servePublic();
 let browser;
 try {
   browser = await chromium.launch({executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || '/usr/bin/chromium'});
-  for (const width of [320, 1280]) for (const lesson of ['sav']) {
+  for (const width of [320, 1280]) for (const lesson of ['sav', 'insects']) {
     const page = await browser.newPage({viewport: {width, height: 900}}), errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(`${base}/alevel/#challenge-a3-${lesson}`);
