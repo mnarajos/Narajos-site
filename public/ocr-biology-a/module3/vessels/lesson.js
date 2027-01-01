@@ -21,6 +21,7 @@ window.OcrVesselsCopy = {
     "tasks": {
       "ve2-vein": {
         "route": "challenge",
+        "teaching": "<p>Blood vessels differ in wall structure and lumen size. These features relate to the pressure and direction of blood flow.</p>",
         "title": "Identify the vessel",
         "intro": "<p>A blood vessel has a thin wall, a wide lumen and valves.</p>",
         "prompt": "What type of vessel is it?",
@@ -54,6 +55,7 @@ window.OcrVesselsCopy = {
       },
       "ve2-elastic": {
         "route": "challenge",
+        "teaching": "<p>Elastic tissue can stretch and return towards its original shape. The heart produces a pulsatile flow rather than a continuous push.</p>",
         "title": "Elastic tissue",
         "intro": "<p>The aorta stretches when the left ventricle contracts and recoils when it relaxes.</p>",
         "prompt": "Explain how this helps blood flow. (2 marks)",
@@ -67,6 +69,7 @@ window.OcrVesselsCopy = {
       },
       "ve2-pressure": {
         "route": "challenge",
+        "teaching": "<p>Pressures can act in opposite directions. A net value combines their effects and retains the appropriate units.</p>",
         "title": "Net movement of fluid",
         "intro": "<p>At the arteriole end of a capillary, hydrostatic pressure is 4.3 kPa outwards and the effect of plasma proteins (osmosis) draws water in at 3.3 kPa.</p>",
         "prompt": "What is the net pressure forcing fluid out, in kPa?",
@@ -84,6 +87,7 @@ window.OcrVesselsCopy = {
       },
       "ve2-protein": {
         "route": "challenge",
+        "teaching": "<p>A boundary can restrict substances according to their size. Solutes in blood differ in molecular size.</p>",
         "title": "Plasma proteins",
         "intro": "<p>Tissue fluid contains water and small solutes, but much less large plasma protein than blood.</p>",
         "prompt": "Why?",
@@ -117,6 +121,7 @@ window.OcrVesselsCopy = {
       },
       "ve2-oedema": {
         "route": "challenge",
+        "teaching": "<p>Tissue fluid forms by filtration from capillaries. Lymphatic vessels return some tissue fluid to the blood.</p>",
         "title": "Swollen ankles",
         "intro": "<p>A person with high blood pressure develops swollen ankles caused by extra tissue fluid (oedema).</p>",
         "prompt": "Explain why high blood pressure can cause tissue fluid to build up. (3 marks)",
@@ -130,6 +135,7 @@ window.OcrVesselsCopy = {
       },
       "ve2-flow": {
         "route": "challenge",
+        "teaching": "<p>Arterioles contain smooth muscle in their walls. The radius of a vessel affects resistance to blood flow.</p>",
         "title": "Arterioles in exercise",
         "intro": "<p>During exercise, muscle in the walls of arterioles supplying the skeletal muscles relaxes.</p>",
         "prompt": "What is the effect?",
@@ -163,6 +169,7 @@ window.OcrVesselsCopy = {
       },
       "ve2-evaluate": {
         "route": "challenge",
+        "teaching": "<p>A model simplifies a biological system. Evaluate both what it explains and the conditions or processes it leaves out.</p>",
         "title": "Evaluate the model",
         "intro": "<p>A textbook model says tissue fluid forms at the arteriole end of every capillary and is reabsorbed by osmosis at the venule end.</p>",
         "prompt": "Evaluate this model. (3 marks)",
