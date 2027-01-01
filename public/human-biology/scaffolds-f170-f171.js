@@ -2,6 +2,10 @@
  Each entry may add up to two further hints after the question's own first hint, and a sentence frame (start-of-sentence prompts, one per mark point or group, that give the structure but not the biology).
  challenge.js shows them one step at a time: Hint, Another hint, then Sentence starters. Keyed by question id. */
 window.KeystoneHumanScaffolds={
+ "lp-f170-cytokinesis-photo":{"frame":["Inside the central outline I can see …","To count two separate cells I would need evidence that …"],"hints":["Compare the dark material with the boundaries around it."]},
+ "lp-f170-mitosis-photo-evidence":{"frame":["The stage is …","In the cell I can see …","This fits the stage because …"],"hints":["Where are the chromosomes relative to the centre of the cell?"]},
+ "lp-f170-red-cell-cycle":{"frame":["An early erythroblast can …","During maturation …","This means the mature erythrocyte cannot …"],"hints":["Think about what changes in the cell as it matures."]},
+ "lp-f170-meiosis-dna-count":{"frame":["After meiosis I, each chromosome …","That gives … DNA molecules.","In meiosis II …"],"hints":["Which structures stay together at the first division and separate at the second?"]},
  "sa-f171-baby-review":{"frame": ["The health visitor can listen to … and give advice about …", "For vaccinations, they can …", "They can also check …"], "hints": ["Think about the parent’s two questions first."]},
  "sa-f171-meal-plan-cost":{"frame": ["First, the dietitian finds out …", "Together they …", "Later, they …"], "hints": ["Listening comes before changing the plan."]},
  "sa-f171-acid-medicine-hernia":{"frame": ["A smaller, earlier meal means that …", "The medicine reduces …, so …", "Neither measure …"], "hints": ["Think about what is in the stomach when he lies down."]},
@@ -296,7 +300,7 @@ window.KeystoneHumanScaffolds={
  "lp-f171-low-but-steady":{"frame": ["At each visit, Sam is …, so …", "A low percentile …"], "hints": ["Compare his three percentiles.", "Are all small children ill?"]},
  "lp-f171-pkd-daily":{"frame": ["She may …, because …", "Her family may …, because …"], "hints": ["Think about the time that the treatment takes.", "How does she get to the hospital?"]},
  "lp-f171-knee-recovery":{"frame":["The operation changes …","To step up, Ravi also needs …"],"hints":["What changes at the joint?","What supplies the force to step up?"]},
- "lp-f171-exercise-and-medicine":{"frame": ["The classes help her to …", "Exercise does not …", "The medicine …"], "hints": ["What do the classes improve?", "Does exercise remove the disease?"]},
+ "lp-f171-exercise-and-medicine":{"frame": ["The class could …", "The medicine could …", "The observation cannot show …"], "hints": ["What might help her turn more steadily?", "What can change even if Parkinson’s disease is still present?"]},
  "lp-f171-room-changes":{"frame": ["The doctor should …, so that …", "The doctor should also …, so that …"], "hints": ["Think about privacy.", "What does the doctor miss while typing?"]},
  "lp-f171-waiting-room":{"frame": ["I choose Plan …", "It answers the question because …", "It is feasible because …"], "hints": ["Does the question need numbers or opinions?", "What can one nurse do in four weeks?"]},
  "lp-f171-two-risks":{"frame": ["Her immune system destroys fewer …, so …", "It also destroys fewer …, so …"], "hints": ["Explain the infections first.", "What else can the immune system destroy?"]},

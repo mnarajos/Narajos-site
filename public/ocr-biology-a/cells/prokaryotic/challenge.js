@@ -3,6 +3,7 @@ window.OcrCellChallenge = {
   "teaching": "<p>Bacteria are prokaryotes without a membrane-bound nucleus or membrane-bound organelles; their ribosomes are smaller than eukaryotic cytoplasmic ribosomes. Bacterial DNA is usually circular and lies in the cytoplasm. Typical bacterial cell walls contain murein (peptidoglycan); some bacteria have plasmids, a capsule or flagella. Viruses are acellular particles with genetic material inside a capsid.</p>",
   "tasks": {
     "pr-identify": {
+      "teaching": "<ul><li>Cell groups differ in features such as membrane-bound nuclei and the composition of cell walls.</li><li>Use the combination of observations rather than relying on a single size estimate.</li></ul>",
       "route": "challenge",
       "title": "Identify the cell",
       "intro": "<figure class=\"osm-figure lesson-challenge-figure lesson-challenge-photo\" style=\"margin:1rem 0;width:100%;max-width:24rem\"><img src=\"/assets/catchup-photos/e-coli-sem.webp\" width=\"720\" height=\"605\" alt=\"Scanning electron micrograph of a cluster of rod-shaped Escherichia coli cells, coloured, each about 2 micrometres long.\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:6px\"><figcaption style=\"font-size:.8rem\">NIAID. Public domain.</figcaption></figure><p>The scanning electron micrograph shows cells of <i>Escherichia coli</i>. Each cell is about 2 µm long. Each has a murein cell wall, a single loop of DNA in the cytoplasm and small ribosomes.</p>",
@@ -36,6 +37,7 @@ window.OcrCellChallenge = {
       "next": "pr-virus"
     },
     "pr-virus": {
+      "teaching": "<ul><li>A cell has a surface membrane enclosing cytoplasm and genetic material.</li><li>Viruses contain genetic material in a protein coat; some also have an envelope.</li></ul>",
       "route": "challenge",
       "title": "Is a virus a cell?",
       "intro": "<p>Influenza viruses contain RNA, a capsid and attachment proteins, surrounded by an envelope.</p>",
@@ -69,6 +71,7 @@ window.OcrCellChallenge = {
       "next": "pr-size"
     },
     "pr-size": {
+      "teaching": "<ul><li>Express both measurements in the same unit before making a ratio.</li><li>For example, 40 compared with 10 is four times as large.</li></ul>",
       "route": "challenge",
       "title": "Compare sizes",
       "intro": "<p>An <i>E. coli</i> bacterium is about 2 µm long. A human liver cell is about 30 µm across.</p>",
@@ -86,6 +89,7 @@ window.OcrCellChallenge = {
       "next": "pr-penicillin"
     },
     "pr-penicillin": {
+      "teaching": "<ul><li>A treatment can be selective when its target differs between an infectious organism and its host.</li><li>Selective action does not guarantee that a treatment has no unwanted effects.</li></ul>",
       "route": "challenge",
       "title": "Why penicillin works",
       "intro": "<p>Penicillin stops bacteria from making the cross-links in murein.</p>",
@@ -99,6 +103,7 @@ window.OcrCellChallenge = {
       "next": "pr-structures"
     },
     "pr-structures": {
+      "teaching": "<ul><li>DNA can occur in different physical forms inside cells.</li><li>Structures on the cell surface can have different roles, including movement or attachment.</li></ul>",
       "route": "challenge",
       "title": "Plasmids and flagella",
       "intro": "<p>Some bacteria carry a plasmid with a gene for antibiotic resistance. Others have a flagellum.</p>",
@@ -132,6 +137,7 @@ window.OcrCellChallenge = {
       "next": "pr-ribo"
     },
     "pr-ribo": {
+      "teaching": "<ul><li>A molecule may bind more readily to one target than another if their structures differ.</li><li>Ribosomes are involved in protein synthesis. Selectivity does not imply that other cells cannot be affected.</li></ul>",
       "route": "challenge",
       "title": "Ribosome size",
       "intro": "<p>Bacterial cytoplasmic ribosomes are 70S and human cytoplasmic ribosomes are 80S. Tetracycline binds more readily to bacterial ribosomes.</p>",
@@ -145,6 +151,7 @@ window.OcrCellChallenge = {
       "next": "pr-evaluate"
     },
     "pr-evaluate": {
+      "teaching": "<ul><li>Medicines act on particular biological targets.</li><li>When evaluating advice, consider whether the infectious agent has the target and whether use has wider consequences.</li></ul>",
       "route": "challenge",
       "title": "Evaluate the advice",
       "intro": "<p>A patient with a cold, caused by a virus, asks for antibiotics. A friend says: “Antibiotics kill microbes, so they will cure your cold.”</p>",

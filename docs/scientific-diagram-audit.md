@@ -147,6 +147,16 @@ All paths in this table are under `public/assets/ks3-diagrams/`. Cell review: th
 
 The figure is a separate source, now visually identical to the reviewed KS3 ramp illustration. Inspected the worked-example figure at 320, 768 and 1280 px; the two labelled heights and same car are clear, with an equivalent text alternative. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. No source change. See Git history for this review.
 
+## RP1 colorimeter hot comparison, PR #554
+
+**Updated and verified locally.** The fixed 60 °C comparison in steps 7–8 of `public/alevel/enzyme-rate/colorimeter/index.html` asks pupils to compare the initial rate with the endpoint. The tangent annotation ran off the plot and the 40 °C reference label touched the time axis (P1). A dashed line sample identifies the tangent in clear space and the reference label sits above its curve. The curves, plotted values, axes and questions retain their original meaning. Keep static for slope and endpoint comparison.
+
+Exercised both steps through the activity at 320/390/768/1280 px in light and dark. All sixteen placements kept the labels inside the figure and fitted the page. The phone graph still has text as small as 6.37 CSS px. Defer a phone-specific graph layout for separate review. The instrument used in step 2 is recorded below. Manual screen-reader checks remain open.
+
+**Step 2 instrument face, `colSVG()` — Updated and verified, P1 (#554).** In “Zero, then read”, pupils identify which cuvette is in the instrument, set the blank to zero and read the milk sample. The blank, milk and absorbance labels were 6.37 CSS px at a 320 px viewport. They now render at 14.55 px there. In the two opposite system/site theme combinations, contrast between the absorbance label and the casing rose from 1.62–1.67:1 to 6.61–6.81:1. The wider zero indicator accommodates “zeroed”. Keep the still artwork in the existing user-controlled sequence. A GIF would duplicate the available actions.
+
+Compared the lesson before and after at 320, 390, 768 and 1280 px in both system themes. Also exercised the explicit site theme override against each opposite system preference. Checked six displayed states including a premature zero with milk, the uncorrected blank (0.06), the zeroed blank (0.00) and the corrected milk sample (1.85). Verified label bounds and separations, keyboard focus after insertion/zero, incorrect and correct reasoning feedback, and Back/reload recovery. Inspected phone renders in colour and grayscale. The ten-step practical, opening axe/viewport and site checks passed. Hosted CI and production are pending. The 6.37 px finding above still applies to the separate hot-comparison graph.
+
 ## Practical and Human Biology sources reconciled in PR #422
 
 Reviewed against main `2be34a6d`. The entries below describe the illustrations still used in these lessons. The original audit history is retained in `d63834b2`. The cumulative historical inventory is in #485.
@@ -8264,6 +8274,20 @@ After #992 deployed, reconciled the overlapping inventory entries with main on #
 **Reviewed — no change to the denatured enzyme figure.** Revisited the historical #713 source, `enzymeExample(true,false)`, in the current production Enzymes and temperature lesson. The ordinary URL, explicit Year 9 URL and guided query all displayed the standalone hot figure beside the denaturation question at 320 and 1280 px. None rendered the historical Cool/Warm/Heat selector at that location. The unchanged substrate is separated from the changed pocket. The dark leader reaches its sloping edge. All six placements had at least 16.60 px type; inspected the phone render. Count these as one source. The static view suits recognition of the shape change. This does not establish reachability of old cool/warm selector states elsewhere.
 
 **Updated and verified in production.** #1016 merged at `d6055d83fed5282ba85cc08bb3659f8b9743482c`; production build `987cb9fe-f270-4b7a-b55b-da9a69022840` succeeded. Checked the three A-level immunity Learn figures in their recognition, clonal-selection and immune-memory questions at 320/1280 px in light and dark. All twelve had labels at least 14 CSS px and no text or document overflow. Keyboard responses gave correct feedback. Inspected the three phone-dark figures.
+
+### Release evidence for the December diagram queue
+
+| Source group | Main merge | Production evidence |
+| --- | --- | --- |
+| F171 conjugate vaccine | #441, `bd11d455` | The lesson displays the linked components and the carrier-peptide explanation. Checked the diagram and its alternative at 320 and 1280 px in both themes. |
+| Year 9 osmosis | #1150, `a6e15e72` | Checked the inference question and worked example at 320 and 1280 px in both themes. Keyboard submission returned the net water movement feedback. |
+| A-level logarithmic scale targets | #529 including #530, `79a83969` | Resumed the lesson at the fixed question. All four targets were separate at 320 and 1280 px and selecting Point 3 by keyboard returned correct feedback. |
+| Human Biology Challenge evidence | #1152, `f3cb3fa4` | Read the truncated axis and both clinic values in the question. Checked the chromatogram with correct and incorrect responses at 320 and 1280 px across the two themes. |
+| Root-tip drawing and unfamiliar cells | #551 including #568, `6d72a7f5` | The production unfamiliar-cell check passed for all four evidence descriptions and both Apply question variants. The worked-model description remains tracked separately in #569. |
+
+**Deferred — Human Biology graph scales, #1148.** The PR head `eff6b436` conflicts with later work. The separately preserved integration `5105aae5` retains the newer artery art and split F175 lessons. Branch ownership needs reconciliation before delivery. Manual screen-reader checks remain open for the releases above.
+
+Twin-course delivery check, January 2027. The new OCR twin gate found that the AQA practical changes in #554 and #569 needed matching generated OCR copies. Added the same bounded label, contrast and staged-description adaptations to the existing generators, preserving their pinned source snapshots. Both 33-pair twin checks and generator verification pass. The OCR root-tip model and description checks pass. Inspected the OCR phone colorimeter instrument and checked its six states, label clearance, keyboard feedback and recovery at 320/1280 in both themes. Hosted checks and production verification remain pending.
 
 ### RP1 colorimeter graph detail, PR #554
 
