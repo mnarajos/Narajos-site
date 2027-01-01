@@ -9,10 +9,12 @@ const retained=review.revise.slice(0,source.revise.length).map(q=>{const copy=st
 assert.deepEqual(retained,source.revise);
 assert.deepEqual(review.photoQuestions,source.photoQuestions);
 assert.deepEqual(review.challenge.ids,source.challenge.ids);
-for(const id of source.challenge.ids)if(!['fi-read','fi-why','fi-parallel','fi-evaluate'].includes(id))assert.deepEqual(review.challenge.tasks[id],source.challenge.tasks[id],id);
+for(const id of source.challenge.ids)if(!['fi-read','fi-why','fi-parallel','fi-evaluate'].includes(id)){const strip=({teaching,hints,...t})=>t;assert.deepEqual(strip(review.challenge.tasks[id]),strip(source.challenge.tasks[id]),id);}
 assert.match(review.challenge.tasks['fi-evaluate'].model,/Air contains oxygen/);assert.match(review.challenge.tasks['fi-read'].intro,/Oxygen partial pressure \/ kPa/);assert.equal(review.challenge.tasks['fi-read'].answer,1.5);assert.match(review.challenge.tasks['fi-parallel'].correct,/no net diffusion/);
 const c={window:{}};for(const name of ['lesson','learn'])vm.runInNewContext(readFileSync(`public/ocr-biology-a/module3/fish/${name}.js`,'utf8'),c);
 const plain=x=>JSON.parse(JSON.stringify(x));const learn=plain(c.window.OcrLearn),copy=plain(c.window.OcrFishCopy);
 assert.deepEqual(copy.challenge,review.challenge);assert.equal(learn.sections.length,7);assert.equal(learn.takeHome.length,3);
 for(const s of learn.sections){assert.equal(s.question.options.length,4,s.title);assert.equal(s.question.options.filter(o=>o.right).length,1,s.title);assert(s.question.hint&&s.question.why);for(const o of s.question.options)assert(o.right||o.why,s.title);}
 const bank={window:{}};bank.window.ALevelAddQuestions=(t,q)=>{assert.equal(t,'a3');bank.q=q};vm.runInNewContext(readFileSync('public/ocr-biology-a/module3/fish/revise/questions.js','utf8'),bank);assert.equal(bank.q.fish.length,source.revise.length+2+source.photoQuestions.length);assert.doesNotMatch(JSON.stringify(bank.q),/\bAQA\b|past paper|required practical 5/i);console.log('Fish exchange: copied bank, photo and seven challenges; seven Learn cards and two OCR questions verified.');
+
+for(const t of Object.values(review.challenge.tasks))assert(t.teaching&&t.hints?.length,'each Challenge question needs its own Reteach and hint');

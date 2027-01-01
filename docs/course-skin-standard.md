@@ -105,7 +105,7 @@ From 28 December 2026, at the teacher's request, each course takes two colours f
 | | Correct-answer praise | Wrong-answer wording | End of a Revise lesson |
 | --- | --- | --- | --- |
 | KS3 | Informal rotating list, for example "Nailed it!", with a pulsing gold star | "Not quite." | Confetti, spinning rays, pulsing star, bobbing heading |
-| GCSE | Informal rotating list, for example "You cooked!", with a pulsing sparkle | "Not quite." | Lighter confetti, pulsing tick |
+| GCSE | Informal rotating list, for example "You cooked!" or "Locked in!", with a pulsing sparkle; an occasional ironic sign-off at the end of a finished set (owner decision, 1 January 2027; also Key Stage 3) | "Not quite." | Lighter confetti, pulsing tick |
 | A-level | "Nicely done!" with a drawn, gently pulsing tick | "Not quite." | A flowing DNA double helix, pulsing tick |
 | Human Biology | "That's right." with a short pulse trace | "Not quite." | A heartbeat line that draws across |
 

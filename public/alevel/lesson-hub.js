@@ -9,6 +9,8 @@
  /* Independent Practice and required practical for each lesson, where one exists. */
  function sk(id,name){return {id:id,name:name};}
  function ex(id,name){return {href:"#exam-"+id,name:name};}
+ /* A lesson link opens a simulation that has questions in Guided mode (?mode=guided): the model with a few short checks.
+    See /assets/sim-modes.js. The list of simulations opens the same page in Explore. */
  var MUSCLE="/alevel/muscle-contraction/",SYNAPSE="/alevel/synapse/",SUMMATION="/alevel/summation/",GENEX="/teaching/simulations/gene-expression-mutation/?view=",HW_VIDEO={id:"mpm8-pTEmJ4",name:"Hardy–Weinberg"},DI_VIDEO={id:"_1H9S7QixwY",name:"Dihybrid and linkage"};
  /* What the site cannot work out for itself: each maths skill and each topic's own exam skill is matched by hand to
     the lesson that uses it; curated videos get a short title; models count as simulations. */
@@ -53,7 +55,7 @@
   dihybrid:{video:DI_VIDEO,exam:ex("dihybrid","Derive gametes and crosses")},linkage:{video:DI_VIDEO},epistasis:{video:{id:"PnKPj0pkzdU",name:"Epistasis"}},
   mrrc:{skill:sk("mrr","Mark–release–recapture")}
  },a8:{
-  fragments:{skills:[sk("frag","Restriction fragments"),sk("logs","Logarithms")],simulation:"/teaching/simulations/gene-technologies/"},transfac:{exam:ex("regulation","Regulate gene expression"),simulation:GENEX+"tf"},epigen:{simulation:GENEX+"epi"},rnai:{simulation:GENEX+"si"},cancer:{simulation:"/teaching/simulations/gene-expression-mutation/?tab=cancer"},mut8:{simulation:"/teaching/simulations/gene-expression-mutation/"},fingerprint:{simulation:"/teaching/simulations/gene-technologies/?tab=gel"},invivo:{simulation:"/teaching/simulations/gene-technologies/?tab=rec"},probes:{simulation:"/teaching/simulations/gene-technologies/?tab=probe"},
+  fragments:{skills:[sk("frag","Restriction fragments"),sk("logs","Logarithms")],simulation:"/teaching/simulations/gene-technologies/?mode=guided"},transfac:{exam:ex("regulation","Regulate gene expression"),simulation:GENEX+"tf"},epigen:{simulation:GENEX+"epi"},rnai:{simulation:GENEX+"si"},cancer:{simulation:"/teaching/simulations/gene-expression-mutation/?tab=cancer&mode=guided"},mut8:{simulation:"/teaching/simulations/gene-expression-mutation/?mode=guided"},fingerprint:{simulation:"/teaching/simulations/gene-technologies/?tab=gel&mode=guided"},invivo:{simulation:"/teaching/simulations/gene-technologies/?tab=rec&mode=guided"},probes:{simulation:"/teaching/simulations/gene-technologies/?tab=probe&mode=guided"},
   genome:{practice:{href:"/alevel/independent-practice/stem-cell-evidence/#different-proteins",name:"same DNA, different proteins"}}
  },a2:{
   /* video: the Learn page of these lessons opens with a linked video (the learnVideo list in index.html). */
@@ -61,7 +63,7 @@
   phago:{video:{id:"GTbqp5La8ls",name:"Phagocytosis"}},
   cellmed:{video:{id:"VtMguo7P_k0",name:"Cell-mediated response"},practice:IMMUNITY},humoral:{video:{id:"mrCnPEHFCs4",name:"Humoral response"},practice:IMMUNITY},vaccines:{practice:IMMUNITY},
   hiv:{practice:{href:"/alevel/independent-practice/hiv-evidence/",name:"HIV and monoclonal antibodies"}},
-  fract:{simulation:"/teaching/simulations/cell-fractionation/",practice:{href:"/alevel/independent-practice/fractionation-evidence/",name:"cell fractionation and microscopes"}},
+  fract:{simulation:"/teaching/simulations/cell-fractionation/?mode=guided",practice:{href:"/alevel/independent-practice/fractionation-evidence/",name:"cell fractionation and microscopes"}},
   micro:{skill:{id:"magu",name:"Magnification and units"},practice:{href:"/alevel/independent-practice/fractionation-evidence/#microscopes",name:"microscope calculations"}},
   membrane:{practical:4,simulation:"/alevel/beetroot/"},osmosis:{practical:3,simulation:"/alevel/water-potential/",exam:{href:"#exam-osmosis",name:"Water potential and calibration"},skill:{id:"pct",name:"Percentage change in mass"}},mitindex:{video:{"id":"nKRT0zWEEGw","name":"Root-tip squash and mitotic index"},practical:2,simulation:"/alevel/root-tip-mitosis/",skill:{id:"mitidx",name:"Mitotic index"}}
  }};

@@ -157,8 +157,8 @@ export async function checkHumanSequence113(browser, base) {
     assert.equal(await page.getByText(/Question \d+ of \d+/).count(), 0);
     assert.equal(await page.locator("summary", { hasText: "Review the key ideas" }).count(), 0);
     const reading = await page.locator(".hb-seq-input h2").allInnerTexts();
-    assert.deepEqual(reading, ["The nucleus and nucleolus", "Mitochondria", "Rough and smooth ER, and ribosomes", "The Golgi and lysosomes"]);
-    assert.equal(await page.locator(".hb-seq-input img").count(), 5, "every teaching diagram is still shown");
+    assert.deepEqual(reading, ["The nucleus and nucleolus", "Mitochondria", "Find the cristae in a micrograph", "Rough and smooth ER, and ribosomes", "The Golgi and lysosomes"]);
+    assert.equal(await page.locator(".hb-seq-input img").count(), 7, "every teaching diagram is still shown, with the cristae micrograph and drawing");
     const trace = page.locator("[data-hb-seq-set]").filter({ hasText: "trace a secreted enzyme" });
     assert.equal(await trace.locator("[data-hb-seq-card]:not([hidden])").count(), 1);
     assert.equal(await trace.locator("[data-hb-seq-card]").count(), 4, "the Golgi recall and the three traced questions share one frame");

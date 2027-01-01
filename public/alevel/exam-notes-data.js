@@ -6,6 +6,25 @@
 (function () {
   "use strict";
   window.ALevelExamNotes = {
+    "a2-vaccines": [
+      ["To choose between active and passive immunity, compare them: say which acts faster or lasts longer. Saying only that active immunity ‘takes time’ compares nothing.", "In passive immunity, antibodies are given"]
+    ],
+    "a2-fract": [
+      ["The cells have been broken open on purpose, so write that the organelles, not the cells, do not burst or shrivel.", "It is isotonic \\(the same water potential"]
+    ],
+    "a2-hiv": [
+      ["To explain why an antigen is fixed in place for an antibody test, say it is complementary to the antibody being tested for.", "An indirect ELISA tests for an antibody"],
+      ["A wrong structure can cancel a correct one. HIV has RNA, not DNA, and a capsid, not a capsule.", "It has RNA as its genetic material"]
+    ],
+    "a2-diffusion": [
+      ["Write ‘down the concentration gradient’, not ‘along’ it. Name ‘channel or carrier proteins’, not just ‘transport proteins’.", "both passive: they use no ATP"]
+    ],
+    "a2-membrane": [
+      ["In a question about movement through channels, write both points: cholesterol restricts the movement of phospholipids, making the membrane less fluid, and say what that does to the channels.", "Cholesterol restricts the movement of other molecules"]
+    ],
+    "a2-euk": [
+      ["Two functions must be two different points. Adding carbohydrate to lipids is one way of modifying them, so giving both counts only once.", "The Golgi apparatus modifies proteins and lipids"]
+    ],
     "a1-nucleic": [
       ["Name the right bond: glycosidic (carbohydrates), ester (lipids), peptide (proteins), phosphodiester (nucleotides in a strand) and hydrogen (between DNA strands, and in protein shape).", "phosphodiester bonds during"]
     ],
@@ -74,22 +93,24 @@
       ["Develop a suitable range of relevant areas at A-level depth.", "four developed areas beat six"]
     ],
     "a2-prok": [
-      ["Viruses are acellular and non-living. All have genetic material, a capsid and attachment proteins. They are not cells and do not divide.", "Prokaryotic cells are smaller"]
+      ["For a feature of all prokaryotic cells that no eukaryotic cell has, give a cell wall containing murein. Only some bacteria have a capsule, flagella or plasmids.", "cell wall contains murein \\(peptidoglycan\\)"],
+      ["Viruses are acellular and non-living. All have genetic material, a capsid and attachment proteins. They are not cells and do not divide. Do not list DNA or a lipid envelope as features of all viruses: some contain RNA, and only some have an envelope.", "Prokaryotic cells are smaller|Viruses are not cells and are non-living"]
     ],
     "a2-mitosis": [
       ["DNA replicates in interphase, which is part of the cell cycle but not part of mitosis. Mitosis separates sister chromatids, not homologous chromosomes.", "sister chromatids joined"]
     ],
     "a2-micro": [
+      ["To explain why a very small object cannot be seen, say the resolution is too low because light has a long wavelength. More magnification will not help.", "Resolution is the smallest distance apart"],
       ["Magnification is how much bigger the image is. Resolution is how much detail can be seen.", "Magnification = image size"]
     ],
     "a2-active": [
-      ["Facilitated diffusion is passive. The sodium–potassium pump uses ATP directly; sodium–glucose co-transport depends indirectly on ATP through the sodium gradient. Channel proteins and carrier proteins are different.", "Active transport moves"]
+      ["Facilitated diffusion is passive. The sodium–potassium pump uses ATP directly; sodium–glucose co-transport depends indirectly on ATP through the sodium gradient. Channel proteins and carrier proteins are different: active transport always uses carrier proteins.", "Active transport moves"]
     ],
     "a2-humoral": [
-      ["Antibodies bind to antigens. They do not kill, engulf, or digest.", "A B cell with complementary"]
+      ["Antibodies bind to antigens. They do not kill, engulf, or digest.", "agglutination"]
     ],
     "a2-osmosis": [
-      ["Water moves by osmosis, down a water potential gradient. Do not write ‘water concentration’, and do not say that tissue fluid or ions move by osmosis.", "Water moves by osmosis from a higher"]
+      ["Water moves by osmosis, down a water potential gradient. Do not write ‘water concentration’, and do not say that tissue fluid or ions move by osmosis.", "Osmosis is the net movement of water"]
     ],
     "a3-absorption": [
       ["Bile salts emulsify; lipase hydrolyses. Villi are folds of the wall; microvilli are folds of one cell’s membrane.", "micelles"]

@@ -542,6 +542,7 @@
         "correct": "In anaphase the centromeres divide and chromatids are pulled to opposite poles.",
         "retry": "In metaphase the chromosomes are lined up at the equator.",
         "model": "Anaphase.",
+        "teaching": "<ul><li>A replicated chromosome consists of sister chromatids joined at a centromere.</li><li>During mitosis, observe where the chromatids are and whether they remain joined.</li></ul>",
         "next": "mi-order"
       },
       "mi-order": {
@@ -575,6 +576,7 @@
         "correct": "Condense (prophase), line up (metaphase), separate (anaphase), envelopes reform (telophase).",
         "retry": "Start with prophase.",
         "model": "Y, X, Z, W.",
+        "teaching": "<ul><li>Mitosis is a continuous process described in stages.</li><li>Stages can be distinguished by chromosome position and by whether nuclear envelopes are visible.</li></ul>",
         "next": "mi-dna"
       },
       "mi-dna": {
@@ -592,6 +594,7 @@
         "correct": "DNA is replicated in interphase, so at metaphase there is twice as much: 24 pg.",
         "retry": "Each chromosome is two chromatids by metaphase.",
         "model": "24 pg.",
+        "teaching": "<ul><li>DNA is replicated during the S phase of interphase, before mitosis.</li><li>For example, a cell with 5 pg of DNA before replication has 10 pg immediately afterwards.</li></ul>",
         "next": "mi-time"
       },
       "mi-time": {
@@ -609,6 +612,7 @@
         "correct": "Total = 200 cells; ⟦10|200⟧ = 0.05; 0.05 × 20 h = 1 h = 60 minutes.",
         "retry": "Find the fraction in prophase, multiply by 20 hours, then convert to minutes.",
         "model": "60 minutes.",
+        "teaching": "<ul><li>Estimate a stage’s duration by multiplying the fraction of cells in that stage by the total cycle time.</li><li>For example, 6 out of 120 cells over an eight-hour cycle gives 24 minutes. This assumes the sample is representative and the population is in a steady state.</li></ul>",
         "next": "mi-identical"
       },
       "mi-identical": {
@@ -622,6 +626,7 @@
         ],
         "criteria": "<p>Mark points:</p><ul><li>DNA is replicated (semi-conservatively) in interphase, so sister chromatids are identical.</li><li>In anaphase, sister chromatids are separated, one to each pole, so each daughter cell gets one copy of every chromosome.</li></ul>",
         "model": "Each chromosome is copied in interphase, forming two identical sister chromatids. In anaphase the chromatids of each chromosome are pulled to opposite poles, so each new nucleus gets an identical set.",
+        "teaching": "<ul><li>Genes are sections of DNA, and a replicated chromosome contains two sister chromatids.</li><li>Track which DNA is passed to each daughter nucleus when the cell divides.</li></ul>",
         "next": "mi-cancer"
       },
       "mi-cancer": {
@@ -635,6 +640,7 @@
         ],
         "criteria": "<p>Mark points:</p><ul><li>Without spindle fibres, chromosomes cannot line up / chromatids cannot be separated (metaphase / anaphase).</li><li>So mitosis stops and cancer cells cannot divide / the rate of cell division falls.</li></ul>",
         "model": "Spindle fibres attach to chromosomes and pull chromatids apart. Without them, cells cannot complete metaphase and anaphase, so mitosis stops and tumour cells cannot divide.",
+        "teaching": "<ul><li>Spindle fibres are made from microtubules and interact with chromosomes during cell division.</li><li>A treatment that disrupts a process used by dividing cells can affect the rate at which a cell population grows.</li></ul>",
         "next": "mi-evaluate"
       },
       "mi-evaluate": {
@@ -648,6 +654,7 @@
         ],
         "criteria": "<p>Mark points:</p><ul><li>Many rapidly dividing cancer cells can be affected.</li><li>The drug also affects dividing healthy cells, not only cancer cells.</li><li>Hair follicle and bone marrow cells divide often, so effects can include hair loss and fewer blood cells.</li></ul>",
         "model": "Many rapidly dividing cancer cells can be affected. The drug can also affect dividing healthy cells, including cells in hair follicles and bone marrow, causing effects such as hair loss.",
+        "teaching": "<ul><li>Evaluating a treatment includes considering its effects on the intended target and on other tissues.</li><li>Unintended effects can arise when healthy cells share a process with the target cells.</li></ul>",
         "next": null
       }
     },

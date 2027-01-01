@@ -518,6 +518,7 @@
         "correct": "Branching creates more chain ends for enzymes to act on.",
         "retry": "Use the hint to connect structure to function.",
         "model": "Branching creates more chain ends for enzymes to act on.",
+        "teaching": "<ul><li>Enzymes act where they can access their substrate.</li><li>When comparing polymers, consider how their shape affects the number of accessible sites.</li></ul>",
         "next": "ps-bonds"
       },
       "ps-bonds": {
@@ -551,6 +552,7 @@
         "correct": "Hydrogen bonds link adjacent cellulose chains; glycosidic bonds join glucose within a chain.",
         "retry": "Use the hint to connect structure to function.",
         "model": "Hydrogen bonds link adjacent cellulose chains; glycosidic bonds join glucose within a chain.",
+        "teaching": "<ul><li>Atoms can be linked within a molecule, and interactions can also occur between separate molecules.</li><li>Identify whether the question concerns links along one chain or interactions between chains.</li></ul>",
         "next": "ps-starch"
       },
       "ps-starch": {
@@ -584,6 +586,7 @@
         "correct": "Amylose is unbranched and coiled; amylopectin is branched.",
         "retry": "Use the hint to connect structure to function.",
         "model": "Amylose is unbranched and coiled; amylopectin is branched.",
+        "teaching": "<ul><li>Polysaccharides are made from many monosaccharide units.</li><li>When comparing chain diagrams, look for coils and points where one chain divides into two.</li></ul>",
         "next": "ps-water"
       },
       "ps-water": {
@@ -617,6 +620,7 @@
         "correct": "An insoluble store does not substantially lower the cell’s water potential.",
         "retry": "Use the hint to connect structure to function.",
         "model": "An insoluble store does not substantially lower the cell’s water potential.",
+        "teaching": "<ul><li>Water potential depends on the concentration of dissolved substances.</li><li>A substance that does not dissolve does not contribute to the concentration of dissolved solute in the same way.</li></ul>",
         "next": null
       }
     },

@@ -17,9 +17,9 @@ try {
    if(name==='enzyme-rate'){
     await page.locator('#task-c2 input[value="1"]').check();await page.locator('#task-c2 button[data-act=check]').click();
     assert.match(await page.locator('#task-c2').innerText(),/Not quite/);
-    await page.getByRole('button',{name:'Try this one again'}).click();
+    await page.getByRole('button',{name:'Try again'}).click();
     await page.locator('#task-c2 input[value="0"]').check();await page.locator('#task-c2 button[data-act=check]').click();
-    assert.match(await page.locator('#task-c2').innerText(),/Correct|Well done|Excellent|Great/);
+    assert.match(await page.locator('#task-c2').innerText(),/Correct|Well done|Excellent|Great|Nicely done|That’s right|Spot on|Academic weapon/);
    }
    assert.deepEqual(errors,[]);await page.close();
   }
@@ -59,7 +59,7 @@ try {
  for(const title of ['Why the acid','The stain']){
   assert.match(await page.locator('#tasks').innerText(),new RegExp(title));
   await page.locator('#tasks input[value="0"]').check();await page.locator('#tasks button[data-act="check"]').click();
-  assert.match(await page.locator('#tasks').innerText(),/Correct|Well done|Excellent|Great/);
+  assert.match(await page.locator('#tasks').innerText(),/Correct|Well done|Excellent|Great|Nicely done|That’s right|Spot on|Academic weapon/);
   await page.getByRole('button',{name:'Next',exact:true}).first().click();
  }
  assert.match(await page.locator('#tasks').innerText(),/Find a suitable field/);
@@ -128,7 +128,7 @@ try {
  const counts=await page.evaluate(()=>{const fields=window.__rp2.runs[0].fields;return fields.reduce((a,f)=>{for(const [k,v] of Object.entries(f.c))a[k]=(a[k]||0)+v;return a;},{})});
  const total=Object.values(counts).reduce((a,b)=>a+b,0), mit=counts.P+counts.M+counts.A+counts.T;
  await page.locator('#tasks input').first().fill((mit/total).toFixed(2));await page.locator('#tasks button[data-act="num"]').click();
- assert.match(await page.locator('#tasks').innerText(),/Correct|Well done|Excellent|Great/);
+ assert.match(await page.locator('#tasks').innerText(),/Correct|Well done|Excellent|Great|Nicely done|That’s right|Spot on|Academic weapon/);
  await page.locator('#task-c10 [data-act="adv"]').click();
  await page.locator('#task-c11 input[value="0"]').check();await page.locator('#task-c11 [data-act="check"]').click();await page.locator('#task-c11 [data-act="adv"]').click();
  const indexStage=Object.entries(counts).filter(([k])=>k!=='I').sort((a,b)=>b[1]-a[1])[0][1];
@@ -163,13 +163,20 @@ try {
  for(let i=0;i<drawing.labels.length;i++)await page.locator(`#dl-${i}`).selectOption({label:drawing.labels[i]});
  await page.locator(`input[name="ann"][value="${['I','P','M','A','T'].indexOf(drawing.stage)}"]`).check();await page.locator('#task-c17 [data-a="s3"]').click();
  await page.locator('#in-c17-mm').fill('70');await page.locator('#in-c17-mg').fill(String(70000/drawing.real));await page.locator('#in-c17-bar').fill(String(700/drawing.real));await page.locator('#task-c17 [data-a="s4"]').click();
- assert.match(await page.locator('#task-c17').innerText(),/Check your paper drawing/);await page.locator('#task-c17 [data-a="save"]').click();await page.locator('#task-c17 [data-act="adv"]').click();assert.match(await page.locator('#tasks').innerText(),/complete/);
+ assert.match(await page.locator('#task-c17').innerText(),/Check your paper drawing/);
+ for(const [name,stage] of [['Next drawing stage',2],['Previous drawing stage',1]]){
+  const button=page.getByRole('button',{name,exact:true});
+  await button.focus();await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),name);
+  assert.match(await page.locator('#announce').textContent(),new RegExp(`Drawing stage ${stage} of 4`));
+ }
+ await page.locator('#task-c17 [data-a="save"]').click();await page.locator('#task-c17 [data-act="adv"]').click();assert.match(await page.locator('#tasks').innerText(),/complete/);
  await page.reload();assert.match(await page.locator('#tasks').innerText(),/complete/);
  await page.getByRole('button',{name:'Apply',exact:true}).click();
  assert.match(await page.locator('#tasks').innerText(),/Unfamiliar cells/);
  await page.locator('#tasks label').filter({hasText:'Cell C'}).locator('input').check();
  await page.locator('#tasks button[data-act="check"]').click();
- assert.match(await page.locator('#tasks').innerText(),/Correct|Well done|Excellent|Great/);
+ assert.match(await page.locator('#tasks').innerText(),/Correct|Well done|Excellent|Great|Nicely done|That’s right|Spot on|Academic weapon/);
  await page.reload();assert.match(await page.locator('#tasks').innerText(),/Unfamiliar cells/);
  await page.locator('#task-a1 [data-act="adv"]').click();
  for(const id of ['a2','a3']){if(id==='a2'){await page.locator('#in-a2').fill('0.17');await page.locator('#task-a2 [data-act="num"]').click();assert.match(await page.locator('#task-a2').innerText(),/Not quite/);}const answer=await page.evaluate(id=>window.__rp2.SECTIONS.flatMap(s=>s.tasks).find(t=>t.id===id).v[0].ans(),id);await page.locator(`#in-${id}`).fill(id==='a2'?answer.toFixed(2):String(answer));await page.locator(`#task-${id} [data-act="num"]`).click();assert.match(await page.locator(`#task-${id}`).innerText(),/Correct/);await page.locator(`#task-${id} [data-act="adv"]`).click();}
