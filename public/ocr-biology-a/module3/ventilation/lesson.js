@@ -36,6 +36,7 @@ window.OcrVentilationCopy = {
     "tasks": {
       "ve-diaphragm": {
         "route": "challenge",
+        "teaching": "<p>Muscle contraction changes a muscle’s shape. The diaphragm is a sheet of muscle below the lungs.</p>",
         "title": "Breathing in",
         "intro": "<p>A person breathes in at rest.</p>",
         "prompt": "What happens to the diaphragm?",
@@ -69,6 +70,7 @@ window.OcrVentilationCopy = {
       },
       "ve-pressure": {
         "route": "challenge",
+        "teaching": "<p>Air moves in response to pressure differences. Pressure changes when the volume of a closed space changes.</p>",
         "title": "Pressure and air flow",
         "intro": "<p>During inspiration, the volume of the thorax increases.</p>",
         "prompt": "Why does air move into the lungs?",
@@ -102,6 +104,7 @@ window.OcrVentilationCopy = {
       },
       "ve-volume": {
         "route": "challenge",
+        "teaching": "<p>A spirometer trace shows volume against time. Converting units changes the number used to describe a volume, not the volume itself.</p>",
         "title": "Read the spirometer trace",
         "intro": "<p>The graph shows a spirometer trace of a person breathing at rest.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"ve-spiro-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"ve-spiro-fig-t\">Spirometer trace of a person breathing at rest for 20 seconds. Lung volume rises and falls smoothly between 2.4 dm³ at the end of each breath out and 2.9 dm³ at the end of each breath in, with one breath every 5 seconds.</title><path d=\"M58 14V182\" stroke=\"#e3e7e6\"/><path d=\"M114.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M171 14V182\" stroke=\"#e3e7e6\"/><path d=\"M227.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M284 14V182\" stroke=\"#e3e7e6\"/><path d=\"M58 182H284\" stroke=\"#e3e7e6\"/><path d=\"M58 168H284\" stroke=\"#e3e7e6\"/><path d=\"M58 153.99999999999997H284\" stroke=\"#e3e7e6\"/><path d=\"M58 140.00000000000003H284\" stroke=\"#e3e7e6\"/><path d=\"M58 126.00000000000003H284\" stroke=\"#e3e7e6\"/><path d=\"M58 112H284\" stroke=\"#e3e7e6\"/><path d=\"M58 98H284\" stroke=\"#e3e7e6\"/><path d=\"M58 84H284\" stroke=\"#e3e7e6\"/><path d=\"M58 70.00000000000004H284\" stroke=\"#e3e7e6\"/><path d=\"M58 56.00000000000004H284\" stroke=\"#e3e7e6\"/><path d=\"M58 42H284\" stroke=\"#e3e7e6\"/><path d=\"M58 28H284\" stroke=\"#e3e7e6\"/><path d=\"M58 14H284\" stroke=\"#e3e7e6\"/><text x=\"58\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><text x=\"114.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">5</text><text x=\"171\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">10</text><text x=\"227.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">15</text><text x=\"284\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">20</text><text x=\"52\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">2.0</text><text x=\"52\" y=\"157.99999999999997\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">2.2</text><text x=\"52\" y=\"130.00000000000003\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">2.4</text><text x=\"52\" y=\"102\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">2.6</text><text x=\"52\" y=\"74.00000000000004\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">2.8</text><text x=\"52\" y=\"46\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">3.0</text><text x=\"52\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">3.2</text><path d=\"M58 14V182H284\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><text x=\"171\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Time / s</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Lung volume / dm³</text><path d=\"M58.0 126.0L60.8 124.3L63.6 119.3L66.5 111.6L69.3 101.8L72.1 91.0L75.0 80.2L77.8 70.4L80.6 62.7L83.4 57.7L86.3 56.0L89.1 57.7L91.9 62.7L94.7 70.4L97.5 80.2L100.4 91.0L103.2 101.8L106.0 111.6L108.8 119.3L111.7 124.3L114.5 126.0L117.3 124.3L120.2 119.3L123.0 111.6L125.8 101.8L128.6 91.0L131.4 80.2L134.3 70.4L137.1 62.7L139.9 57.7L142.8 56.0L145.6 57.7L148.4 62.7L151.2 70.4L154.1 80.2L156.9 91.0L159.7 101.8L162.5 111.6L165.3 119.3L168.2 124.3L171.0 126.0L173.8 124.3L176.7 119.3L179.5 111.6L182.3 101.8L185.1 91.0L187.9 80.2L190.8 70.4L193.6 62.7L196.4 57.7L199.3 56.0L202.1 57.7L204.9 62.7L207.7 70.4L210.6 80.2L213.4 91.0L216.2 101.8L219.0 111.6L221.8 119.3L224.7 124.3L227.5 126.0L230.3 124.3L233.2 119.3L236.0 111.6L238.8 101.8L241.6 91.0L244.4 80.2L247.3 70.4L250.1 62.7L252.9 57.7L255.8 56.0L258.6 57.7L261.4 62.7L264.2 70.4L267.1 80.2L269.9 91.0L272.7 101.8L275.5 111.6L278.4 119.3L281.2 124.3L284.0 126.0\" stroke=\"#3b6fb6\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/></svg></div><figcaption>Simulated data.</figcaption></figure>",
         "prompt": "Use the graph to find the volume of air breathed in with each breath, in cm³. (1 dm³ = 1,000 cm³)",
@@ -119,6 +122,7 @@ window.OcrVentilationCopy = {
       },
       "ve-forced": {
         "route": "challenge",
+        "teaching": "<p>Ribcage movement involves muscles between the ribs. Some breathing movements require active muscle contraction.</p>",
         "title": "Forced expiration",
         "intro": "<p>A person blows out a candle as hard as they can.</p>",
         "prompt": "Which muscles contract to force air out?",
@@ -152,6 +156,7 @@ window.OcrVentilationCopy = {
       },
       "ve-explain": {
         "route": "challenge",
+        "teaching": "<p>The lungs are surrounded by the thorax. Air movement depends on the pressure difference between the lungs and the atmosphere.</p>",
         "title": "Explain inspiration",
         "intro": "<figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 258\" role=\"img\" aria-labelledby=\"ve-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"ve-fig-t\">Bell jar model of the thorax. A glass tube passes through a stopper in the top of a bell jar and branches into two balloons inside the jar. A rubber sheet closes the bottom of the jar and is being pulled down by a knob.</title><g transform=\"translate(-48 0) scale(0.88)\"><path d=\"M110 40H150V60Q200 70 205 110V230H55V110Q60 70 110 60Z\" fill=\"#eef5f8\" stroke=\"#7ea6b8\" stroke-width=\"3.4\"/><rect x=\"112\" y=\"32\" width=\"36\" height=\"14\" rx=\"3\" fill=\"#b9a27c\"/><path d=\"M127 8V100M133 8V100\" stroke=\"#8a8a8a\" stroke-width=\"2.4\"/><path d=\"M127 100L105 120M133 100L155 120\" stroke=\"#8a8a8a\" stroke-width=\"2.4\"/><ellipse cx=\"96\" cy=\"146\" rx=\"24\" ry=\"30\" fill=\"#f2b8a8\" stroke=\"#c96f63\" stroke-width=\"2.4\"/><ellipse cx=\"164\" cy=\"146\" rx=\"24\" ry=\"30\" fill=\"#f2b8a8\" stroke=\"#c96f63\" stroke-width=\"2.4\"/><path d=\"M55 230Q130 268 205 230\" fill=\"none\" stroke=\"#8c6d46\" stroke-width=\"4.6\"/><path d=\"M130 249V272\" stroke=\"#8c6d46\" stroke-width=\"3.4\"/><circle cx=\"130\" cy=\"276\" r=\"5.5\" fill=\"#8c6d46\"/></g><path d=\"M69.9 12.3L176 12.3\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"182\" y=\"17.3\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">glass tube</text><path d=\"M131.5 105.6L176 54.6\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"182\" y=\"59.6\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">bell jar</text><path d=\"M117.4 128.5L176 103.8\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"182\" y=\"108.8\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">balloon</text><path d=\"M119.2 216.5L176 216.5\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"182\" y=\"221.5\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">rubber sheet</text><path d=\"M70.8 242.9L176 242.9\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"182\" y=\"247.9\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">pulled down</text></svg></div></figure><p>In this model of the thorax, the balloons represent the lungs and the rubber sheet represents the diaphragm.</p>",
         "prompt": "Explain how pulling the rubber sheet down makes the balloons inflate, and link this to inspiration. (3 marks)",
@@ -165,6 +170,7 @@ window.OcrVentilationCopy = {
       },
       "ve-model": {
         "route": "challenge",
+        "teaching": "<p>A model can simplify parts of a real system. Compare each part of the model with the structure it represents.</p>",
         "title": "Limits of the model",
         "intro": "<p>The bell jar model has a rigid glass wall.</p>",
         "prompt": "Which feature of real breathing does the model not show?",
@@ -198,6 +204,7 @@ window.OcrVentilationCopy = {
       },
       "ve-evaluate": {
         "route": "challenge",
+        "teaching": "<p>Elastic tissues can stretch and return towards their original shape. Muscles and elastic tissues have different roles in movement.</p>",
         "title": "Evaluate the claim",
         "intro": "<p>A student says: “When we breathe out, the lungs push the air out using their own muscles.”</p>",
         "prompt": "Evaluate this statement. (3 marks)",
@@ -233,6 +240,7 @@ window.OcrVentilationCopy = {
     "tasks": {
       "ld-term": {
         "route": "challenge",
+        "teaching": "<p>Lung measurements can describe a single breath or a capacity. Both are measured in units of volume.</p>",
         "title": "Name the term",
         "intro": "<p>A person breathes in 0.5 dm³ in each resting breath.</p>",
         "prompt": "What is this volume called?",
@@ -266,6 +274,7 @@ window.OcrVentilationCopy = {
       },
       "ld-rest": {
         "route": "challenge",
+        "teaching": "<p>A rate describes an amount per unit time. Check the units attached to each quantity in the table.</p>",
         "title": "Calculate at rest",
         "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Breathing at rest and in exercise\"><table><caption>Simulated spirometer data</caption><thead><tr><th scope=\"col\">Condition</th><th scope=\"col\">Tidal volume / dm³</th><th scope=\"col\">Breaths per minute</th></tr></thead><tbody><tr><th scope=\"row\">Rest</th><td>0.5</td><td>12</td></tr><tr><th scope=\"row\">Exercise</th><td>2.0</td><td>30</td></tr></tbody></table></div>",
         "prompt": "Calculate the ventilation rate at rest.",
@@ -283,6 +292,7 @@ window.OcrVentilationCopy = {
       },
       "ld-times": {
         "route": "challenge",
+        "teaching": "<p>A ratio compares quantities on the same scale. Division can express the size of one quantity relative to another.</p>",
         "title": "Compare with exercise",
         "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Breathing at rest and in exercise\"><table><caption>Simulated spirometer data</caption><thead><tr><th scope=\"col\">Condition</th><th scope=\"col\">Tidal volume / dm³</th><th scope=\"col\">Breaths per minute</th></tr></thead><tbody><tr><th scope=\"row\">Rest</th><td>0.5</td><td>12</td></tr><tr><th scope=\"row\">Exercise</th><td>2.0</td><td>30</td></tr></tbody></table></div>",
         "prompt": "How many times greater is ventilation rate during exercise than at rest?",
@@ -300,6 +310,7 @@ window.OcrVentilationCopy = {
       },
       "ld-disease": {
         "route": "challenge",
+        "teaching": "<p>An exchange surface separates two regions. Its structure influences the rate at which gases diffuse.</p>",
         "title": "Damaged alveolar walls",
         "intro": "<p>A patient’s alveolar walls have broken down, leaving fewer, larger air spaces. Their lungs also recoil less well.</p>",
         "prompt": "How does this affect gas exchange?",
@@ -333,6 +344,7 @@ window.OcrVentilationCopy = {
       },
       "ld-fibrosis": {
         "route": "challenge",
+        "teaching": "<p>Diffusion rate depends on distance and surface area. Breathing also depends on how easily the thorax and lungs move.</p>",
         "title": "Explain fibrosis",
         "intro": "<p>People with pulmonary fibrosis are often breathless even at rest, and breathe faster.</p>",
         "prompt": "Explain why. (3 marks)",
@@ -346,6 +358,7 @@ window.OcrVentilationCopy = {
       },
       "ld-asthma": {
         "route": "challenge",
+        "teaching": "<p>Percentage change compares a difference with the starting quantity. Use the same units before comparing the values.</p>",
         "title": "Asthma and air flow",
         "intro": "<p>During an asthma attack, the volume a patient can breathe out in the first second falls from 3.6 dm³ to 2.7 dm³.</p>",
         "prompt": "Calculate the percentage decrease.",
@@ -363,6 +376,7 @@ window.OcrVentilationCopy = {
       },
       "ld-evaluate": {
         "route": "challenge",
+        "teaching": "<p>A correlation is a pattern between measured variables. Further evidence may be needed to establish a causal link.</p>",
         "title": "Evaluate the evidence",
         "intro": "<p>A study compared the number of cigarettes smoked per day with the death rate from lung cancer.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Smoking and lung cancer\"><table><caption>Deaths from lung cancer per 100,000 people per year (simulated)</caption><thead><tr><th scope=\"col\">Cigarettes per day</th><th scope=\"col\">Deaths</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>10</td></tr><tr><th scope=\"row\">1–14</th><td>80</td></tr><tr><th scope=\"row\">15–24</th><td>140</td></tr><tr><th scope=\"row\">25 or more</th><td>230</td></tr></tbody></table></div>",
         "prompt": "A student concludes: “Smoking causes lung cancer.” Evaluate this conclusion using only these data. (3 marks)",
