@@ -1569,6 +1569,30 @@
   "exceptions": [
     {
       "id": "module2-osmosis",
+      "aqa": "85689b59bf089d8896716eade0c6f39b62996692ec4574f7aebc3acf7d98270f",
+      "ocr": "34d735968f8594597f731bf6cd7cb19f9f743bceafb94807145b27e14c234ec5",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "418e868bf3828e7db0da771c716e45700cd0c40690b26b23da4924b2d4531275",
+      "ocr": "83b9767bd2174cebbe6ec245d6a2b185845964c292ba489832d08ceac83c2cf7",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "a08848c9f87cb58991b158c6f8aa40266d5b2316dd217113e03e8dba3a286bf6",
+      "ocr": "aed16be9a6c714edbdb04fb8aef28d2d339f9ab2bbb732ca80c3f24f7b8c6c8d",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "7bd2c30db5c2c18d94c0896c6942770def98cfd6e0464099df24487131fb2db7",
+      "ocr": "b1399a7c04a1c3a575150e16665bc17a7af9f7e7e59e80dacb38deb2245097af",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-osmosis",
       "aqa": "bad37ec2a34d1d2ab332595b2b4e22dd746560643da5fa239dcc525c7bc3ee98",
       "ocr": "1bdb9c562bd15c936c644c226abb484c337cbc5fe21b8a233d7133b01063ae88",
       "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
