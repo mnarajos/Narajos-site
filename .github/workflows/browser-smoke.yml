@@ -561,6 +561,8 @@ jobs:
         run: node scripts/check-gcse-b3-routes.mjs
       - name: Test GCSE B4 Learn and Revise routes
         run: node scripts/check-gcse-b4-routes.mjs
+      - name: Check the GCSE periodic table game
+        run: node scripts/check-gcse-periodic-game.mjs
       - name: Check GCSE B5 teaching and return journeys
         run: node scripts/check-gcse-b5-routes.mjs
       - name: Check GCSE C2 and P2 teaching and return journeys
