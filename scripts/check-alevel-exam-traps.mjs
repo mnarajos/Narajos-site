@@ -34,11 +34,16 @@ try {
     const box = page.locator('.exam-traps'), skip = page.getByRole('button', { name: 'Go straight to questions', exact: true });
     await box.waitFor({ state: 'attached' }); 
     // The panel shows at once, or waits behind the lesson's own controls: wait for whichever this lesson has.
-    await page.waitForFunction(() => !document.querySelector('.exam-traps')?.hidden || document.querySelector('.al-contents') ||
+    await page.waitForFunction(() => !document.querySelector('.exam-traps')?.hidden || document.querySelector('.al-contents') || document.querySelector('[data-card-traps]') ||
       [...document.querySelectorAll('button')].some(b => /^(Go straight to questions|Skip the worked example)$/.test(b.textContent)));
     const example = page.getByRole('button', { name: 'Skip the worked example', exact: true });
     const contents = page.locator('.al-contents').getByRole('button', { name: 'Exam traps', exact: true, includeHidden: true });
-    if (await skip.count() || (await box.isHidden() && await contents.count())) {
+    // Question-card lessons keep the panel behind their own Exam traps button.
+    const cardButton = page.locator('[data-card-traps]');
+    if (await cardButton.count()) {
+      assert.equal(await box.isVisible(), false, `${key}: waits until it is asked for`);
+      await cardButton.click();
+    } else if (await skip.count() || (await box.isHidden() && await contents.count())) {
       assert.equal(await box.isVisible(), false, `${key}: waits until the teaching is done`);
       await page.locator('.al-contents > summary').first().click();
       await page.locator('.al-contents').getByRole('button', { name: 'Exam traps', exact: true }).click();
