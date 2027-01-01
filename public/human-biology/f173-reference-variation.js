@@ -5,7 +5,7 @@
   const lesson = {
     title: "Which reference values fit this result?",
     goal: "Choose a suitable comparison and distinguish variation within one person from differences between people.",
-    practice: "a1", revision: 1,
+    practice: false, revision: 1,
     takeHome: [
       "A reference interval describes a specified population measured under specified conditions.",
       "Inter-individual variation is variation between people. Intra-individual variation occurs within one person over time.",
