@@ -9,7 +9,8 @@
     "Exam-trap provenance is retained in the source snapshot but not displayed to students.",
     "OCR-specific pathways, phloem-loading detail, named species, figures, practicals, glossary and independent review remain outstanding.",
     "Phloem teaching and the mass-flow challenge now distinguish the ATP-driven proton pump from H⁺/sucrose co-transport, following OCR H420/01 October 2021 Q20(e). The ringing question asks for a possible explanation rather than identifying the accumulated substance as observed fact.",
-    "Four xylem option sets are marked as deliberate complete comparisons or a five-option multi-select."
+    "Four xylem option sets are marked as deliberate complete comparisons or a five-option multi-select.",
+    "Phloem question 5 has a fourth distractor; three deliberate comparison or multi-select sets are marked as complete."
   ],
   "lessons": [
     {
@@ -817,7 +818,8 @@
           "opts": [
             "Their growth and survival may decline",
             "Their growth must increase",
-            "They are guaranteed to be unaffected"
+            "They are guaranteed to be unaffected",
+            "They immediately die in every case"
           ],
           "a": 0,
           "q2": "Which is the best reason?",
@@ -871,6 +873,7 @@
             "It becomes less negative",
             "It stays the same"
           ],
+          "setOk": true,
           "a": 0,
           "q2": "Which is the best reason?",
           "opts2": [
@@ -895,6 +898,7 @@
             "Labelled sugar appears in the phloem after a leaf absorbs ¹⁴CO₂",
             "Sap flows from a cut aphid stylet without suction"
           ],
+          "setOk": true,
           "a": [
             0,
             1
@@ -970,6 +974,7 @@
             "Answer B",
             "They would score the same"
           ],
+          "setOk": true,
           "fixed": true,
           "a": 1,
           "q2": "What is the best reason?",

@@ -21,7 +21,7 @@
     };
   }
   var xylem = { href: '/ocr-biology-a/module3/xylem/', label: 'Learn: xylem and the cohesion-tension theory' };
-  var phloem = { href: '/ocr-biology-a/#module-3', label: 'Learn: phloem and the mass flow hypothesis' };
+  var phloem = { href: '/ocr-biology-a/module3/phloem/', label: 'Learn: phloem and the mass flow hypothesis' };
 
   window.NARAJOS_IP = {
     id: 'ocr-biology-a/module3/xylem/practice',

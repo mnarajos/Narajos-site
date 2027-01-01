@@ -945,6 +945,8 @@ jobs:
           node scripts/check-ocr-xylem-revise.mjs
           node scripts/check-ocr-xylem-extra.mjs
           node scripts/check-ocr-xylem-practice.mjs
+          node scripts/check-ocr-phloem-browser.mjs
+          node scripts/check-ocr-phloem-revise.mjs
 
   ocr-cell-division:
     needs: scope

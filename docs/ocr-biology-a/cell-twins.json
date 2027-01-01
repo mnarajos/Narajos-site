@@ -1887,6 +1887,38 @@
         "public/alevel/take-home-data-1.js",
         "public/alevel/exam-traps-data.js"
       ]
+    },
+    {
+      "id": "module3-phloem",
+      "aqaConcept": "phloem",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-phloem-loading.js",
+      "ocr": "public/ocr-biology-a/module3/phloem/",
+      "snapshot": "data/ocr-biology-a/module3/plant-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/phloem/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/phloem/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/plant-transport-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/phloem/revise/index.html",
+        "public/ocr-biology-a/module3/phloem/revise/questions.js",
+        "public/ocr-biology-a/module3/phloem/learn.js",
+        "public/ocr-biology-a/module3/phloem/vocabulary.js",
+        "public/ocr-biology-a/module3/phloem/trial.js",
+        "public/ocr-biology-a/module3/xylem/practice/index.html",
+        "public/ocr-biology-a/module3/xylem/practice/marking.js"
+      ],
+      "sources": [
+        "public/alevel/catchup-phloem-loading.js",
+        "public/alevel/catchup-phloem-tracer.js",
+        "public/alevel/catchup-transport-figures.js",
+        "public/alevel/plant-transport/plant-transport.js",
+        "public/alevel/plant-transport/questions.json",
+        "public/alevel/independent-practice/plant-transport-evidence/index.html",
+        "public/alevel/independent-practice/plant-transport-evidence/marking.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-hub.js"
+      ]
     }
   ],
   "exceptions": [

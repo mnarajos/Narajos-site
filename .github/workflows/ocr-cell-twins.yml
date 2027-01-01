@@ -197,6 +197,9 @@ jobs:
           node scripts/check-ocr-module3-root-pathways.mjs
           node scripts/check-ocr-module3-xylem-learn-draft.mjs
           node scripts/check-ocr-xylem-content.mjs
+          node scripts/check-ocr-module3-phloem-loading.mjs
+          node scripts/check-ocr-module3-phloem-learn-draft.mjs
+          node scripts/check-ocr-phloem-content.mjs
       - name: Compare both lesson twins with the PR base
         env:
           TWIN_BASE: ${{ github.event.pull_request.base.sha }}
