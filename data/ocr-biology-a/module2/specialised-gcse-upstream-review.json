@@ -8,8 +8,8 @@
       "reason": "Changes add chemistry questions and homepage sharing; the copied B1 specialised-cell and differentiation concepts are unchanged. Main to 31 December: further question, photo and feedback changes; the specialised-cell and differentiation concepts are byte-identical to the last review. Checked again at 63a1a80e: both concepts are byte-identical. Checked again at 8589f1e2: one line changes how graph axis names show on phones; the copied concepts are byte-identical. Checked on 1 January 2027: only button words changed (Try again; Delete saved work); the copied specialised-cell and differentiation concepts are unchanged."
     },
     "public/gcse/photo-questions.js": {
-      "sha256": "647acf255b591a897b11a87754ad355c70be985fef016bdac6946c281590c33e",
-      "reason": "The B1 root-hair feedback now specifies aerobic respiration. The OCR working copy already uses the broader accurate statement that respiration releases energy from organic molecules; an unrelated thermometer photo also changed. Checked again on 31 December: later changes do not alter the copied specialised-cell or differentiation teaching. Checked on 1 January 2027: the added dupilumab monoclonal antibody material (B3) does not alter the copied specialised-cell or differentiation teaching."
+      "sha256": "31278bf687c0337f99f56340693b01598cdfb61640a4e41d672647a25e941952",
+      "reason": "The B1 root-hair feedback now specifies aerobic respiration. The OCR working copy already uses the broader accurate statement that respiration releases energy from organic molecules; an unrelated thermometer photo also changed. Checked again on 31 December: later changes do not alter the copied specialised-cell or differentiation teaching. Checked on 1 January 2027: the added dupilumab monoclonal antibody material (B3) does not alter the copied specialised-cell or differentiation teaching. Rechecked on 1 January 2027 after the dupilumab photograph was reworded as a pre-filled syringe; no specialised-cell teaching changed."
     },
     "public/assets/gcse-learn-text-b1.js": {
       "sha256": "2ec9cb6e5991bd1f447ea12366cb8a6335b992a6cf927b06dbbcf856f4a5dcb7",
@@ -20,8 +20,8 @@
       "reason": "B1 xylem/phloem feedback now names cells in tubes. The OCR working questions already name xylem vessel elements and phloem sieve-tube elements."
     },
     "public/assets/gcse-learn-photos.js": {
-      "sha256": "7c3241fcd98f82ee7c0bc121e567632d54cd5cce9edb779247dbf1b8bcfa306f",
-      "reason": "Upstream changes add photos for plant responses, cloning, pests, decomposition, food chains and biodiversity; the copied B1 specialised-cell and differentiation photo references are unchanged. Checked again on 31 December: later changes do not alter the copied specialised-cell or differentiation teaching. Mimosa photographs were then added to plant defences only (#1972). Checked on 1 January 2027: the added dupilumab monoclonal antibody material (B3) does not alter the copied specialised-cell or differentiation teaching."
+      "sha256": "c74566dbfdac8798bc5f924b2158c3f38c72745c55e272cc4b393b4af7dd389b",
+      "reason": "Upstream changes add photos for plant responses, cloning, pests, decomposition, food chains and biodiversity; the copied B1 specialised-cell and differentiation photo references are unchanged. Checked again on 31 December: later changes do not alter the copied specialised-cell or differentiation teaching. Mimosa photographs were then added to plant defences only (#1972). Checked on 1 January 2027: the added dupilumab monoclonal antibody material (B3) does not alter the copied specialised-cell or differentiation teaching. Rechecked on 1 January 2027 after the dupilumab photograph was reworded as a pre-filled syringe; no specialised-cell teaching changed."
     },
     "public/assets/gcse-learn-figures.js": {
       "sha256": "b7ed2fb1f3e8f1f71d8b3d3d417b609bb8f57f88ea29fece2be8e2c29138a31e",
