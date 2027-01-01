@@ -40,7 +40,7 @@
         "An experimental study deliberately changes a factor. For example, researchers could allocate patients to two suitable splint designs and compare their grip strength after the same recovery period. This study is both clinical and experimental. Simply recording the splints people already use would be observational."
       ]},
       {type: "input", key: "worked", heading: "Which plan could this team carry out?", paragraphs: [
-        "A team wants to know whether larger strap tabs make a splint easier to fasten. The scientific basis is a testable idea: a larger tab may be easier to grip. Timing the same fastening task with each design directly tests that idea. Counting all hand injuries in town would answer a different question.",
+        "A team wants to know whether larger strap tabs make a splint easier to fasten. The scientific basis is a testable idea: a larger tab may be easier to grip. That gives a measurable prediction: patients should take less time to fasten the larger tab. Compare the time taken for the same task with each design. Counting all hand injuries in town would answer a different question.",
         "The budget pays for two prototype designs. One trained therapist can time short trials during existing visits. A year of home visits would need travel funding and more staff time. The short comparison is feasible, but it cannot show whether either design stays comfortable over months."
       ]},
       {type: "ask", id: "feasible-evidence", q: k.choice("feasible-evidence", "Interpret", "A service counts the missed appointments on each weekday. What additional evidence would best explain patients’ reasons for missing them?", 1, [
