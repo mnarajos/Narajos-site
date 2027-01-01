@@ -10,7 +10,7 @@ window.OcrLearn = {
     "Hydrogen bonds hold water molecules together (cohesion); water also sticks to vessel walls (adhesion).",
     "Transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement; a potometer estimates it from water uptake.",
     "Water crosses root tissues by apoplast and symplast pathways; the Casparian strip blocks the wall route at the endodermis.",
-    "In a typical herbaceous dicot, vascular tissue has characteristic positions in root and stem sections. Examine and draw stained sections in practical work."
+    "In a typical herbaceous dicot, xylem and phloem have characteristic positions in root, stem and leaf sections. Examine and draw stained sections in practical work."
   ],
   "sections": [
     {
@@ -395,6 +395,39 @@ window.OcrLearn = {
             "why": "Clear outlines show the visible boundaries."
           }
         ]
+      }
+    },
+    {
+      "title": "Leaf veins",
+      "text": [
+        "In a typical dicot leaf vein, xylem is nearer the upper surface of the leaf and phloem is nearer the lower surface."
+      ],
+      "question": {
+        "ask": "Where is xylem in a typical dicot leaf vein?",
+        "hint": "Compare its position with the upper surface of the leaf.",
+        "why": "Xylem is nearer the upper surface of a typical leaf.",
+        "options": [
+          {
+            "text": "Nearer the upper leaf surface",
+            "right": true
+          },
+          {
+            "text": "Nearer the lower leaf surface",
+            "why": "Phloem lies nearer the lower surface in a typical leaf vein."
+          },
+          {
+            "text": "Only outside the leaf",
+            "why": "Xylem occurs within the leaf vein."
+          },
+          {
+            "text": "Only in the guard cells",
+            "why": "Guard cells control stomatal openings; they are not xylem."
+          }
+        ]
+      },
+      "drawing": {
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 240\" role=\"img\" aria-labelledby=\"leaf-title leaf-desc\">\n<title id=\"leaf-title\">Typical dicot leaf vein in cross section</title>\n<desc id=\"leaf-desc\">Xylem lies towards the upper leaf surface; phloem lies towards the lower surface.</desc>\n<rect width=\"360\" height=\"240\" fill=\"white\"/>\n<text x=\"180\" y=\"27\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#182b22\">Upper leaf surface</text>\n<path d=\"M30 39H330\" stroke=\"#355447\" stroke-width=\"3\"/>\n<rect x=\"100\" y=\"67\" width=\"160\" height=\"48\" rx=\"8\" fill=\"#d86758\" stroke=\"#173c35\" stroke-width=\"2\"/>\n<text x=\"180\" y=\"97\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#182b22\">Xylem</text>\n<rect x=\"100\" y=\"115\" width=\"160\" height=\"48\" rx=\"8\" fill=\"#6fb18f\" stroke=\"#173c35\" stroke-width=\"2\"/>\n<text x=\"180\" y=\"145\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"17\" fill=\"#182b22\">Phloem</text>\n<path d=\"M30 191H330\" stroke=\"#355447\" stroke-width=\"3\"/>\n<text x=\"180\" y=\"219\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" fill=\"#182b22\">Lower leaf surface</text>\n</svg>",
+        "caption": "Simplified typical dicot leaf vein; arrangements can vary."
       }
     }
   ]

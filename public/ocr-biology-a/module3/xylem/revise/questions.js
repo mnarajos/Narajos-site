@@ -523,6 +523,25 @@ window.ALevelAddQuestions("a3",{
         "Clear outlines show the visible boundaries."
       ],
       "why": "Draw what you actually observe, with clear lines and labels."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Where is xylem in a typical dicot leaf vein?",
+      "opts": [
+        "Nearer the upper leaf surface",
+        "Nearer the lower leaf surface",
+        "Only outside the leaf",
+        "Only in the guard cells"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Phloem lies nearer the lower surface in a typical leaf vein.",
+        "Xylem occurs within the leaf vein.",
+        "Guard cells control stomatal openings; they are not xylem."
+      ],
+      "why": "Xylem is nearer the upper surface of a typical leaf."
     }
   ]
 });

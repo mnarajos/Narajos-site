@@ -6,7 +6,8 @@
     "OCR H420 specification 3.1.3(b) sets the plant tissue distribution and practical work. No specific tissue-position mark point was found in the 16 OCR mark schemes checked; request independent review before publication.",
     "OpenStax Biology 2e section 30.2 describes the ring of bundles in a dicot stem, with xylem towards the inside and phloem towards the outside: https://openstax.org/books/biology-2e/pages/30-2-stems",
     "OpenStax Biology 2e section 30.3 describes root vascular tissue and root cross sections: https://openstax.org/books/biology-2e/pages/30-3-roots",
-    "OpenStax Biology 2e section 30.4 describes leaf vascular bundles: https://openstax.org/books/biology-2e/pages/30-4-leaves"
+    "OpenStax Biology 2e section 30.4 describes leaf vascular bundles: https://openstax.org/books/biology-2e/pages/30-4-leaves",
+    "OpenStax Biology 2e figure 30.27 shows xylem above phloem in a leaf bundle; a typical vein has xylem towards the adaxial (upper) surface and phloem towards the abaxial (lower) surface: https://openstax.org/books/biology-2e/pages/30-4-leaves and https://en.wikipedia.org/wiki/Leaf"
   ],
   "learnDraft": [
     {
@@ -123,6 +124,35 @@
           {
             "text": "Shading instead of tissue outlines",
             "why": "Clear outlines show the visible boundaries."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Leaf veins",
+      "text": [
+        "In a typical dicot leaf vein, xylem is nearer the upper surface of the leaf and phloem is nearer the lower surface."
+      ],
+      "question": {
+        "ask": "Where is xylem in a typical dicot leaf vein?",
+        "hint": "Compare its position with the upper surface of the leaf.",
+        "why": "Xylem is nearer the upper surface of a typical leaf.",
+        "options": [
+          {
+            "text": "Nearer the upper leaf surface",
+            "right": true
+          },
+          {
+            "text": "Nearer the lower leaf surface",
+            "why": "Phloem lies nearer the lower surface in a typical leaf vein."
+          },
+          {
+            "text": "Only outside the leaf",
+            "why": "Xylem occurs within the leaf vein."
+          },
+          {
+            "text": "Only in the guard cells",
+            "why": "Guard cells control stomatal openings; they are not xylem."
           }
         ]
       }
