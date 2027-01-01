@@ -907,6 +907,7 @@ load("human-biology/f170-mitochondrial-origin.js");
 load("human-biology/teaching-flow-f170-systems.js");
 load("human-biology/f170-pregnancy-age.js");
 load("human-biology/f170-stomach-disease.js");
+load("human-biology/f170-core-temperature.js");
 load("human-biology/f170-f171-spec-gaps.js");
 load("human-biology/gap-lesson-kit.js");
 load("human-biology/f170-coverage-lessons.js");
