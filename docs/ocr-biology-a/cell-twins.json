@@ -1776,7 +1776,8 @@
         "public/ocr-biology-a/module3/cardiac-coordination/revise/questions.js",
         "public/ocr-biology-a/module3/cardiac-coordination/learn.js",
         "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
-        "public/ocr-biology-a/module3/cardiac-coordination/trial.js"
+        "public/ocr-biology-a/module3/cardiac-coordination/trial.js",
+        "public/ocr-biology-a/module3/cardiac-coordination/revise/photos.js"
       ],
       "sources": [
         "public/alevel/lesson-challenges/topic6.js",
@@ -1806,7 +1807,8 @@
         "public/ocr-biology-a/module3/haemo/vocabulary.js",
         "public/ocr-biology-a/module3/haemo/trial.js",
         "public/ocr-biology-a/module3/fish/practice/index.html",
-        "public/ocr-biology-a/module3/fish/practice/marking.js"
+        "public/ocr-biology-a/module3/fish/practice/marking.js",
+        "public/ocr-biology-a/module3/haemo/revise/photos.js"
       ],
       "sources": [
         "public/alevel/catchup-exchange-figures.js",
@@ -1839,7 +1841,8 @@
         "public/ocr-biology-a/module3/bohr/trial.js",
         "public/ocr-biology-a/module3/haemo/lesson.js",
         "public/ocr-biology-a/module3/fish/practice/index.html",
-        "public/ocr-biology-a/module3/fish/practice/marking.js"
+        "public/ocr-biology-a/module3/fish/practice/marking.js",
+        "public/ocr-biology-a/module3/bohr/revise/photos.js"
       ],
       "sources": [
         "public/alevel/catchup-exchange-figures.js",
