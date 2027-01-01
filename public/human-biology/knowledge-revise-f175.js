@@ -57,6 +57,24 @@
 
 
   // ------------------------------------------------------------ Area 1 conception and pregnancy
+  X("a1-follicle-release", "1.1", "apply", "produce", "f175/a1#hormones", "C:M R:L A:L S:M", {
+    catchup: "a1.cycle", type: "written", stem: "A follicle matures, but no oocyte is released. Explain how FSH and LH normally contribute to these two events.",
+    markPoints: ["FSH stimulates the follicle to grow and mature.", "A surge in LH triggers ovulation, releasing the oocyte."],
+    markNotes: [{accept:["FSH stimulates follicular development"],notEnough:["FSH makes an egg"]},{accept:["a sharp rise in LH triggers release from the follicle"],notEnough:["LH is involved"]}],
+    model: "FSH stimulates the follicle to mature. Release of the oocyte is a separate event triggered by a surge in LH.",
+    explain: "Link each hormone to its own event.", misconception: "A mature follicle does not show that ovulation has occurred.", hintCue: "Which event has already happened?" });
+  X("a3-transport-meeting", "3.2", "apply", "produce", "f175/a3#blocked", "C:M R:L A:L S:M", {
+    catchup: "a3", type: "written", stem: "Ovulation takes place, but both oviducts are completely blocked between the uterus and the usual site of fertilisation. Explain why sperm entering the uterus cannot fertilise the oocyte.",
+    markPoints: ["Sperm normally travel from the uterus into an oviduct.", "The blockage prevents them from reaching the oocyte, so the gametes cannot meet."],
+    markNotes: [{accept:["sperm need to pass up the fallopian tube"],notEnough:["the sperm swim"]},{accept:["the obstruction separates the gametes"],notEnough:["the ovary cannot release an egg"]}],
+    model: "Sperm must travel up an oviduct to reach the oocyte. Neither tube offers an open route, so the gametes cannot meet even though an oocyte was released.",
+    explain: "Trace the route from the uterus to the usual site of fertilisation.", misconception: "Tubal obstruction can prevent fertilisation even when the ovary releases an oocyte.", hintCue: "Where do the gametes normally meet?" });
+  X("a4-transfer-evidence", "4.1", "apply", "produce", "f175/a4#transfer", "C:M R:L A:L S:M", {
+    catchup: "a4", type: "written", stem: "An IVF record says that an embryo was transferred into the uterus. Explain what this tells you about fertilisation and what still needs to happen for pregnancy to become established.",
+    markPoints: ["Fertilisation has already occurred outside the body, producing the cell that developed into the embryo.", "The transferred embryo still needs to implant in the uterine lining."],
+    markNotes: [{accept:["the sperm and oocyte have already fused in the laboratory"],notEnough:["the sperm are put in the uterus"]},{accept:["the embryo must attach to and embed in the endometrium"],notEnough:["transfer means the embryo has implanted"]}],
+    model: "An embryo was available because fertilisation had already occurred in the laboratory. Transfer places it in the uterus. Pregnancy depends on the embryo implanting in the uterine lining.",
+    explain: "Distinguish an event the record confirms from the next biological step.", misconception: "Placing an embryo in the uterus does not guarantee implantation.", hintCue: "What is being transferred, and where does it need to attach?" });
   X("a1-cycle-order", "1.1", "core", "complete", "f175/a1#cycle", "C:M R:M A:M S:M", {
     type: "order", stem: "Put these events in one menstrual cycle in order.",
     items: ["FSH stimulates a follicle to grow", "Oestrogen thickens the uterine lining", "An LH surge triggers ovulation", "The corpus luteum releases progesterone"],
