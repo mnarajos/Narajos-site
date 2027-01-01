@@ -88,7 +88,7 @@ try {
   const support = page.getByRole("region", { name: "Support the development of these resources" });
   assert.equal(await support.getByRole("link", { name: "Support on Ko-fi" }).getAttribute("href"), "/support/");
   assert.match(await support.locator("p").textContent(), /Contributions are neither requested nor accepted from students\.$/);
-  for (const [name, route] of [["KS3 Science", "/ks3/"], ["Combined Science", "/gcse/?course=combined"], ["Triple Science", "/gcse/?course=triple"], ["AQA A-level Biology", "/alevel/"], ["Cambridge OCR AAQ Human Biology", "/human-biology/"]]) {
+  for (const [name, route] of [["KS3 Science", "/ks3/"], ["Combined Science", "/gcse/?course=combined"], ["Triple Science", "/gcse/?course=triple"], ["AQA A-level Biology", "/alevel/"], ["OCR Biology A", "/ocr-biology-a/"], ["Cambridge OCR AAQ Human Biology", "/human-biology/"]]) {
     const card = page.locator(".home-courses").getByRole("link", { name, exact: true });
     assert.equal(await card.getAttribute("href"), route);
     assert(await card.isVisible(), name + " course entrance is not visible");

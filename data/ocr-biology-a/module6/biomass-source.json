@@ -1,0 +1,631 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR H420 6.3.1(b)",
+  "sourceCommit": "82212994d70af6dc5670a586a6bbc0592d5ba896",
+  "concept": {
+    "id": "biomass",
+    "title": "Biomass and its energy",
+    "spec": "3.5.3",
+    "needs": [],
+    "key": [
+      "Plants make organic compounds from carbon dioxide in the air or water. Some sugars are used as <b>respiratory substrates</b>; some are used to make biological molecules that contribute to plant <b>biomass</b>.",
+      "Biomass can be measured as the <b>mass of carbon</b> or the <b>dry mass</b> of tissue per given area.",
+      "The chemical energy store in dry biomass can be estimated using <b>calorimetry</b>: the sample is burned and the temperature rise of a known mass of water is measured.",
+      "To find dry mass, heat the sample without burning it, then reweigh until the mass stays <b>constant</b>."
+    ],
+    "gate": "Dry mass reduces variation caused by water content and helps compare the energy stored in biological material.",
+    "st": 1,
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: what is biomass?",
+      "opts": [
+        "The mass of living material",
+        "The mass of water in a pond",
+        "The number of organisms in an area",
+        "The mass of rocks and soil"
+      ],
+      "a": 0,
+      "why": "Biomass is the mass of living material in an organism or an area."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Why is dry mass used to measure biomass rather than fresh mass?",
+      "opts": [
+        "Water content varies and does not represent the plant’s organic biomass",
+        "Dry mass is always larger than fresh mass, so it is easier to measure accurately on a balance",
+        "Fresh tissue cannot be weighed",
+        "Drying increases the amount of chemical energy stored in the tissue"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Dry mass is smaller than fresh mass.",
+        "Fresh tissue can be weighed, but the results vary.",
+        "Drying does not add energy."
+      ],
+      "why": "Removing water makes measurements comparable."
+    },
+    {
+      "t": "order",
+      "tier": "F",
+      "q": "Put these steps in order to find the dry mass of a plant sample.",
+      "teaching": "#catchup-a5-biomass",
+      "teachingLabel": "Reteach: dry mass (related)",
+      "items": [
+        "Weigh the sample",
+        "Heat it in an oven at about 80 °C",
+        "Weigh it again",
+        "Repeat heating and weighing",
+        "Stop when the mass stays the same"
+      ],
+      "why": "Repeat heating and weighing until the measured mass no longer changes; this suggests drying is complete to the balance’s resolution."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Why is the sample heated to a constant mass?",
+      "teaching": "#catchup-a5-biomass",
+      "teachingLabel": "Reteach: dry mass (related)",
+      "opts": [
+        "To check that drying is complete to the balance’s resolution",
+        "To burn the sample completely before weighing it",
+        "To kill any bacteria"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "If the mass is still falling, the sample is still losing mass as it dries",
+        "Burning releases the energy that will be measured",
+        "Bacteria growing on the sample would add mass to it",
+        "Constant mass shows the oven is at the right temperature"
+      ],
+      "a2": 0,
+      "why": "A constant measured mass suggests little further water is being lost within the balance’s resolution.",
+      "fixed": true
+    },
+    {
+      "t": "multi",
+      "tier": "F",
+      "q": "Which two are ways of measuring biomass?",
+      "n": 2,
+      "opts": [
+        "Mass of carbon per given area",
+        "Dry mass of tissue per given area",
+        "Number of organisms",
+        "Fresh mass, including water",
+        "Height of the plants"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "why": "Biomass is measured as mass of carbon or dry mass per area."
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about calorimetry.",
+      "text": "In calorimetry, a dry sample is {burned}. The energy released heats a known mass of {water}. The {temperature} rise is used to calculate the {chemical} energy in the sample.",
+      "extra": [
+        "boiled",
+        "kinetic"
+      ],
+      "why": "Burn → heat water → temperature rise → chemical energy."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this about biomass.",
+      "text": "Sugars made by plants in photosynthesis are never used in respiration.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "never"
+        ]
+      ],
+      "why": "Some sugars are respired; some contribute to biomass or are transported for use elsewhere."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A question asks: “Suggest one source of error when using calorimetry to estimate the energy in biomass.” (1 mark) Which answer would score more marks?",
+      "cards": [
+        "Some heat is lost to the surroundings, so the energy is underestimated.",
+        "The sample might not burn completely, so not all its energy is released."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 2,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "Both give a valid source of error",
+        "Neither says ‘repeat the experiment’, so both score zero",
+        "Neither mentions the thermometer, so both lose the mark",
+        "Both are one sentence, so both score the same"
+      ],
+      "a2": 0,
+      "why": "Heat loss to the surroundings and incomplete burning are both valid errors.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Why is the dry mass of a plant a better measure of its biomass than its fresh mass?",
+      "opts": [
+        "The water content of living tissue varies",
+        "Dry tissue contains more chemical energy",
+        "Water has no mass, so it should not be included",
+        "Dry mass can be measured without killing the plant"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Drying does not add energy.",
+        "Water has mass, which is the problem.",
+        "Measuring dry mass usually kills the organism."
+      ],
+      "why": "Fresh mass changes with the amount of water in the tissue. Dry mass excludes water, whose amount varies. Dry material includes organic substances and mineral matter."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "A student measures the height of a plant each week instead of its biomass, because finding the biomass would destroy the plant. State the assumption the student makes and suggest one reason why it may not be true. (2 marks)",
+      "marks": [
+        "Assumes that height is proportional to biomass (or that an increase in height means the same increase in biomass)",
+        "Some of the biomass may be in the roots, flowers, fruits or seeds, not in height",
+        "Or the plant may grow wider (thicker stem, more leaves) rather than taller",
+        "Or the height may increase because of water uptake, not an increase in dry mass"
+      ],
+      "why": "The assumption is that height is proportional to biomass. It may not be, because the new biomass can go into parts that do not add height. Biomass is the mass of living material, and dry mass is one way of measuring it, so the two are not the same thing."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Describe how to find the dry mass of a sample of grass.",
+      "marks": [
+        "Heat the sample in an oven, without burning it, and weigh it",
+        "Repeat the heating and weighing until the mass stays constant"
+      ],
+      "why": "A constant mass shows that all the water has been removed."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "A calorimeter used to burn dry grass has a stirrer and an insulated water jacket. Explain how each makes the energy value more accurate.",
+      "marks": [
+        "The stirrer spreads the heat evenly through the water",
+        "The insulation reduces heat transfer between the water and the surroundings"
+      ],
+      "why": "Take each feature in turn and say what it does to the heat."
+    }
+  ],
+  "photoQuestions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fig": "photo:yogurt-pot-nutrition-label",
+      "q": "The label on this pot gives the chemical energy in 100 g of yogurt in kJ. A scientist wants to estimate the chemical energy store in a dried sample of yogurt.\nWhich method should the scientist use?",
+      "opts": [
+        "Burn a known mass and measure the temperature rise of a known volume of water",
+        "Heat a known mass at a low temperature until its mass stays constant",
+        "Leave a known mass in the air and measure the volume of oxygen it takes up",
+        "Dissolve a known mass in water and measure the absorbance of the solution"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "This method finds the dry mass. It does not give the energy.",
+        "A dried sample does not respire, so it does not take up a useful volume of oxygen.",
+        "Absorbance shows how much light a solution absorbs. It does not give the energy."
+      ],
+      "hint": "Which method transfers the energy in the sample to something that you can measure?",
+      "why": "This method is calorimetry. The energy released when the sample burns heats the water. The scientist uses the mass of water, its specific heat capacity and the temperature rise to calculate the energy."
+    }
+  ],
+  "photos": {
+    "yogurt-pot-nutrition-label": {
+      "src": "/assets/own-photos/yogurt-pot-nutrition-label.webp",
+      "w": 960,
+      "h": 1280,
+      "alt": "A hand holds a pot of natural yogurt with its nutrition table facing forward. The table lists energy, fat, carbohydrate, sugars, fibre, protein and salt, per 100 g and per quarter pot.",
+      "credit": [
+        [
+          "Author’s own photograph",
+          "/terms/"
+        ]
+      ]
+    }
+  },
+  "challenge": {
+    "teaching": "<p>Plants make organic compounds from carbon dioxide; some sugars are respired and some are used to make biological molecules that form biomass. Biomass can be measured as mass of carbon or dry mass of tissue per area. The chemical energy in dry biomass can be estimated by calorimetry: burn a sample and measure the temperature rise of a known mass of water. Energy (J) = mass of water (g) × 4.2 × temperature rise (°C).</p>",
+    "tasks": {
+      "bm-dry": {
+        "route": "challenge",
+        "title": "Why dry mass?",
+        "intro": "<p>An ecologist measures the biomass of grass.</p>",
+        "prompt": "Why is dry mass used rather than fresh mass?",
+        "kind": "choice",
+        "choices": [
+          [
+            "water",
+            "The water content varies, for example with rainfall, so fresh mass is unreliable"
+          ],
+          [
+            "light",
+            "Dry grass is lighter to carry"
+          ],
+          [
+            "energy",
+            "Water contains most of the energy"
+          ],
+          [
+            "fast",
+            "Drying makes the grass grow faster"
+          ]
+        ],
+        "answer": "water",
+        "hints": [
+          "What changes from day to day in fresh plants?"
+        ],
+        "correct": "The amount of water in plants varies, so dry mass is a more accurate measure of biomass.",
+        "retry": "Water contains no chemical energy.",
+        "model": "Water content varies.",
+        "next": "bm-method"
+      },
+      "bm-method": {
+        "route": "challenge",
+        "title": "Drying to constant mass",
+        "intro": "<p>The graph shows the mass of a grass sample dried in an oven at 80 °C and weighed each day.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"bm-dry-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"bm-dry-fig-t\">Graph of the mass of a grass sample dried in an oven, weighed each day. The mass falls from 12.4 g on day 1 to 9.1 g on day 2 and 8.6 g on day 3, then stays at 8.6 g on day 4.</title><path d=\"M58 14V182\" stroke=\"#e3e7e6\"/><path d=\"M103.2 14V182\" stroke=\"#e3e7e6\"/><path d=\"M148.4 14V182\" stroke=\"#e3e7e6\"/><path d=\"M193.6 14V182\" stroke=\"#e3e7e6\"/><path d=\"M238.8 14V182\" stroke=\"#e3e7e6\"/><path d=\"M284 14V182\" stroke=\"#e3e7e6\"/><path d=\"M58 182H284\" stroke=\"#e3e7e6\"/><path d=\"M58 158H284\" stroke=\"#e3e7e6\"/><path d=\"M58 134H284\" stroke=\"#e3e7e6\"/><path d=\"M58 110H284\" stroke=\"#e3e7e6\"/><path d=\"M58 86H284\" stroke=\"#e3e7e6\"/><path d=\"M58 62H284\" stroke=\"#e3e7e6\"/><path d=\"M58 38H284\" stroke=\"#e3e7e6\"/><path d=\"M58 14H284\" stroke=\"#e3e7e6\"/><text x=\"58\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><text x=\"103.2\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">1</text><text x=\"148.4\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">2</text><text x=\"193.6\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">3</text><text x=\"238.8\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">4</text><text x=\"284\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">5</text><text x=\"52\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">0</text><text x=\"52\" y=\"162\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">2</text><text x=\"52\" y=\"138\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">4</text><text x=\"52\" y=\"114\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">6</text><text x=\"52\" y=\"90\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">8</text><text x=\"52\" y=\"66\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">10</text><text x=\"52\" y=\"42\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">12</text><text x=\"52\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">14</text><path d=\"M58 14V182H284\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><text x=\"171\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Time / days</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Mass / g</text><path d=\"M103.2 33.2L148.4 72.8L193.6 78.8L238.8 78.8\" stroke=\"#4d7a1f\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"103.2\" cy=\"33.2\" r=\"2.6\" fill=\"#4d7a1f\"/><circle cx=\"148.4\" cy=\"72.8\" r=\"2.6\" fill=\"#4d7a1f\"/><circle cx=\"193.6\" cy=\"78.8\" r=\"2.6\" fill=\"#4d7a1f\"/><circle cx=\"238.8\" cy=\"78.8\" r=\"2.6\" fill=\"#4d7a1f\"/></svg></div><figcaption>Simulated data.</figcaption></figure>",
+        "prompt": "Why is it heated until the mass stops changing?",
+        "kind": "choice",
+        "choices": [
+          [
+            "all",
+            "To make sure all the water has evaporated"
+          ],
+          [
+            "burn",
+            "To burn the sample"
+          ],
+          [
+            "energy",
+            "To measure the energy"
+          ],
+          [
+            "kill",
+            "Only to kill bacteria"
+          ]
+        ],
+        "answer": "all",
+        "hints": [
+          "What is lost on drying?"
+        ],
+        "correct": "Constant mass shows that all the water has been removed.",
+        "retry": "At 80 °C the sample does not burn.",
+        "model": "All water has gone.",
+        "next": "bm-calc"
+      },
+      "bm-calc": {
+        "route": "challenge",
+        "title": "Calorimetry",
+        "intro": "<p>1.0 g of dry grass is burned under 200 g of water. The temperature rises from 20.0 °C to 38.5 °C. Energy (J) = mass of water × 4.2 × temperature rise.</p>",
+        "prompt": "Calculate the energy in the grass, in kJ per gram. Give your answer to one decimal place.",
+        "kind": "number",
+        "answer": 15.5,
+        "tolerance": 0.05,
+        "unitLabel": "kJ g⁻¹",
+        "hints": [
+          "200 × 4.2 × 18.5 J."
+        ],
+        "correct": "200 × 4.2 × 18.5 = 15,540 J = 15.5 kJ per gram.",
+        "retry": "Find the temperature rise first, then convert J to kJ.",
+        "model": "15.5 kJ g⁻¹.",
+        "next": "bm-under"
+      },
+      "bm-under": {
+        "route": "challenge",
+        "title": "Why an underestimate?",
+        "intro": "<p>Values from a simple calorimeter are usually lower than the true energy content.</p>",
+        "prompt": "Give two reasons why. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "Where else does the heat go?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Heat is lost to the surroundings / air / apparatus rather than the water.</li><li>The sample may not burn completely.</li></ul><p>Any two.</p>",
+        "model": "Some heat is lost to the air and the apparatus instead of heating the water, and the sample may not burn completely, so the measured energy is too low.",
+        "next": "bm-area"
+      },
+      "bm-area": {
+        "route": "challenge",
+        "title": "Biomass per area",
+        "intro": "<p>A 0.25 m² quadrat of grass gave 60 g of dry biomass.</p>",
+        "prompt": "Calculate the dry biomass in g per m².",
+        "kind": "number",
+        "answer": 240,
+        "tolerance": 0,
+        "unitLabel": "g m⁻²",
+        "hints": [
+          "⟦60|0.25⟧."
+        ],
+        "correct": "⟦60|0.25⟧ = 240 g m⁻².",
+        "retry": "Divide by the quadrat area.",
+        "model": "240 g m⁻².",
+        "next": "bm-sugars"
+      },
+      "bm-sugars": {
+        "route": "challenge",
+        "title": "Where does the sugar go?",
+        "intro": "<p>A plant makes sugars by photosynthesis.</p>",
+        "prompt": "Explain why not all the sugar becomes biomass. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "What else are sugars used for?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Some sugars are used as respiratory substrates.</li><li>Their chemical energy is used / carbon is released as CO₂, so they do not add to biomass; only the rest is used to make biological molecules.</li></ul>",
+        "model": "Some of the sugars are respired to provide energy, releasing the carbon as CO₂. Only the remaining sugars are used to make biological molecules such as cellulose, so not all of it becomes biomass.",
+        "next": "bm-evaluate"
+      },
+      "bm-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the method",
+        "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Energy content of two crops\"><table><caption>Energy / kJ per gram of dry mass (one burn each)</caption><thead><tr><th scope=\"col\">Crop</th><th scope=\"col\">Energy</th></tr></thead><tbody><tr><th scope=\"row\">Maize</th><td>15.5</td></tr><tr><th scope=\"row\">Rapeseed</th><td>24.0</td></tr></tbody></table></div>",
+        "prompt": "A farmer concludes: “Rapeseed gives more energy per hectare, so I should grow it as a fuel crop.” Evaluate this conclusion. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "What do the data measure: per gram or per hectare?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Rapeseed has more energy per gram of dry mass (24.0 vs 15.5 kJ).</li><li>The data are per gram, not per hectare; the mass of crop produced per hectare is not given.</li><li>One burn each / simple calorimetry underestimates; costs and yields also matter.</li></ul><p>Any three.</p>",
+        "model": "Rapeseed contains more energy per gram (24.0 compared with 15.5 kJ). But the data are per gram, not per hectare, and maize may produce much more dry mass per hectare. Each value is from one burn with a simple calorimeter, so the conclusion is not supported.",
+        "next": null
+      }
+    },
+    "ids": [
+      "bm-dry",
+      "bm-method",
+      "bm-calc",
+      "bm-under",
+      "bm-area",
+      "bm-sugars",
+      "bm-evaluate"
+    ],
+    "previousTask": {
+      "bm-method": "bm-dry",
+      "bm-calc": "bm-method",
+      "bm-under": "bm-calc",
+      "bm-area": "bm-under",
+      "bm-sugars": "bm-area",
+      "bm-evaluate": "bm-sugars"
+    }
+  },
+  "takeHome": [
+    "Plants make organic compounds from carbon dioxide; some sugars are used as respiratory substrates and some make the biological molecules that form plant biomass.",
+    "Biomass can be measured as the mass of carbon or the dry mass of tissue per given area.",
+    "The chemical energy store in dry biomass can be estimated by calorimetry: burn the sample and measure the temperature rise of a known mass of water; heat loss means it is an estimate."
+  ],
+  "examNotes": [],
+  "examTraps": [
+    {
+      "exam": "Describe how to find the dry mass of a sample of plant tissue.",
+      "marks": 2,
+      "pupil": "Heat the sample in an oven for one hour. Then weigh it.",
+      "ask": "Which addition gains the second mark?",
+      "opts": [
+        "Use a higher temperature, so that the sample burns",
+        "Heat and reweigh the sample until its mass is constant",
+        "Dry the sample with paper towels before heating it",
+        "Leave the sample next to silica gel after weighing it"
+      ],
+      "a": 1,
+      "fb": [
+        "Burning would remove biomass, not only water.",
+        null,
+        "This removes water from the surface only.",
+        "This does not show that all the water has gone."
+      ],
+      "hint": "How would you know that all the water has been removed?",
+      "why": "One weighing cannot show that the sample is dry. The mass stops changing when all the water has gone.",
+      "write": "Heat the sample and weigh it. Repeat until the mass is constant.",
+      "from": "AQA report, November 2020, Paper 2: heating without reweighing until constant did not gain both marks. 36% of students gained both."
+    }
+  ],
+  "vocabulary": [
+    {
+      "topics": [
+        5,
+        7
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/5-Energy-Transfers-In-and-Between-Organisms/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"
+      ],
+      "catchup": "#catchup-a5-biomass",
+      "id": "biomass",
+      "term": "Biomass",
+      "meaning": "The mass of the organic material made by living things, including dead organisms. It can be measured for a whole ecosystem or for one part of it, such as one trophic level.",
+      "here": "Dry mass is often used so that differences in water content do not affect the comparison."
+    },
+    {
+      "topics": [
+        5
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/5-Energy-Transfers-In-and-Between-Organisms/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"
+      ],
+      "catchup": "#catchup-a5-biomass",
+      "id": "calorimetry",
+      "term": "Calorimetry",
+      "variants": [
+        "calorimeter"
+      ],
+      "meaning": "Measuring energy transferred as heat.",
+      "here": "Burning a sample and measuring the rise in water temperature can estimate its chemical energy store."
+    },
+    {
+      "topics": [
+        5
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/5-Energy-Transfers-In-and-Between-Organisms/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"
+      ],
+      "catchup": "#catchup-a5-biomass",
+      "id": "photoautotroph",
+      "term": "Photoautotroph",
+      "variants": [
+        "photoautotrophs",
+        "photoautotrophic"
+      ],
+      "meaning": "An organism that uses light energy to make organic molecules from carbon dioxide.",
+      "example": "Green plants and many algae are photoautotrophs."
+    },
+    {
+      "topics": [
+        5
+      ],
+      "prerequisites": [],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/5-Energy-Transfers-In-and-Between-Organisms/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"
+      ],
+      "catchup": "#catchup-a5-biomass",
+      "id": "trophic-level",
+      "term": "Trophic level",
+      "variants": [
+        "trophic levels"
+      ],
+      "meaning": "An organism's feeding position in a food chain or food web.",
+      "example": "A plant is at the first trophic level and a herbivore that eats it is at the second.",
+      "here": "Trophic levels are counted from the producers."
+    }
+  ],
+  "sourceFiles": {
+    "public/alevel/index.html": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/index.html",
+      "sha256": "719e4816b01dcfa0293c623050dd022d2c8a3abbdfc83ca0eda164768b1ca8a0"
+    },
+    "public/alevel/lesson-hub.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/lesson-hub.js",
+      "sha256": "15e55cffcc9a77413b29854b1fb1df949f1a247694b623f5c74f1a6a9a1689cb"
+    },
+    "public/alevel/teaching-data.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/teaching-data.js",
+      "sha256": "59215d0c862f7e6557bfe92a1d946837549eead2b31e78e8b38f623d7f68b9a3"
+    },
+    "public/alevel/exam-skills.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/exam-skills.js",
+      "sha256": "79c2389218923e092202c5c4c93720ecf982c876eaa73732d1e11f63b1555fcd"
+    },
+    "public/alevel/lesson-challenges/engine.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/lesson-challenges/engine.js",
+      "sha256": "e5b09577c058662e9dba767f78ac2e740468dd58b58a286651cd72e67b9eaafc"
+    },
+    "public/alevel/photo-questions.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/photo-questions.js",
+      "sha256": "4b3529bfeac70a183dbf451ce7c8447499fc3fe48c911ce542f26415f6f4a2a0"
+    },
+    "public/alevel/lesson-photos.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/lesson-photos.js",
+      "sha256": "69815e3c3300c71ad4aa90c2a3c33d9500ee0addc5aa05f1e54f292aaffb52cf"
+    },
+    "public/alevel/take-home-data-1.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/take-home-data-1.js",
+      "sha256": "290ba49994ccf33964ffa4db5276f6e7e247e437950dc7f0c60a3690a656a8ff"
+    },
+    "public/alevel/exam-notes-data.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/exam-notes-data.js",
+      "sha256": "db186b4896975614d614cfce66fea05851a9d567bdb96dc310a70d17abd912db"
+    },
+    "public/alevel/exam-traps-data.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/exam-traps-data.js",
+      "sha256": "5a565137d12cd75f458a63458a29054aad5f8ccdd7d3964d6e420954a79a168e"
+    },
+    "public/alevel/vocabulary-topics-5-8.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/vocabulary-topics-5-8.js",
+      "sha256": "7a56486c4699fc97c7674a243d0e86222d781115ab2a251cfca8015fab70b0b9"
+    },
+    "public/assets/vocabulary-school-data.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/assets/vocabulary-school-data.js",
+      "sha256": "ef2c4d334713b536c89b13be7a01c0a3a1229a5ecda1ddee812c6842d31db593"
+    },
+    "public/assets/vocabulary-courses.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/assets/vocabulary-courses.js",
+      "sha256": "0eea6e9e595722db86ca32b088c0be35bf05351aab6fd0f11e0f8e9ef0871991"
+    },
+    "public/alevel/catchup-figures.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/catchup-figures.js",
+      "sha256": "435227df7796e4d4578cb04e4a1f166293f3812236d0538f9de7d2d22838cf66"
+    },
+    "public/alevel/catchup-response-figures.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/catchup-response-figures.js",
+      "sha256": "3a28327a1a57d94c30a112910b25d081077e5acecff1c5dac200bb95baab1d24"
+    },
+    "public/alevel/catchup-farming-figures.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/catchup-farming-figures.js",
+      "sha256": "670a24eab863826f9f407544aa7883f7d318345a3785753dd22b82aaa867d6aa"
+    },
+    "public/alevel/catchup-homeostasis-purpose.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/catchup-homeostasis-purpose.js",
+      "sha256": "8df4b179ceef3cc8afbd42c0bc6647446eff26cee4057b6ac6ab08eb1e932ef7"
+    },
+    "public/alevel/catchup-enzyme-denaturation.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/catchup-enzyme-denaturation.js",
+      "sha256": "3f537067132aaca0e0f6796ea6ab4b68f89fc77699b49b9a6e954957fae9929b"
+    },
+    "public/alevel/catchup-practicals-figures.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/catchup-practicals-figures.js",
+      "sha256": "63c6230436e944d2c11f9ab5b464b798b534924164bb30cc02d93a59954347b1"
+    },
+    "public/alevel/catchup-metabolism-practicals.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/catchup-metabolism-practicals.js",
+      "sha256": "9e84857ce03d9520f1ddec207d942a173828a5e64207093cd3b7160be6a5413b"
+    },
+    "public/alevel/catchup-regulation-figures.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/catchup-regulation-figures.js",
+      "sha256": "9208ad64943b13f8bd3d4b26e8ad314101f9210e938ce6f2e7d46723561c021c"
+    },
+    "public/alevel/catchup-response-recap-figures.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/catchup-response-recap-figures.js",
+      "sha256": "1afc24e834805949d57a8b45fe365483143286126cea7ecad5c57692ddc63a27"
+    },
+    "public/alevel/questions/a5.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/questions/a5.js",
+      "sha256": "a145932af394862c983f25d3221403d36331a54cd67ef2e53b14d005fd1ddb29"
+    },
+    "public/alevel/lesson-challenges/topic5.js": {
+      "copy": "data/ocr-biology-a/module6/source-code/alevel/lesson-challenges/topic5.js",
+      "sha256": "6e094fca2203b1994ad7e3e609f7a9786dc95b8f7631df1ad82b2c147aeb75f7"
+    },
+    "public/assets/own-photos/yogurt-pot-nutrition-label.webp": {
+      "copy": "data/ocr-biology-a/module6/source-code/assets/own-photos/yogurt-pot-nutrition-label.webp",
+      "sha256": "560c4dc4c123d2380026b0467d1ef35a3876a911ea7f90cb9302fc43e3f366b1"
+    }
+  }
+}

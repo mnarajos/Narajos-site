@@ -1,0 +1,10 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "files": {
+    "public/alevel/catchup-enzyme-denaturation.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-factors-figures/alevel/catchup-enzyme-denaturation.js",
+      "sha256": "3f537067132aaca0e0f6796ea6ab4b68f89fc77699b49b9a6e954957fae9929b"
+    }
+  }
+}

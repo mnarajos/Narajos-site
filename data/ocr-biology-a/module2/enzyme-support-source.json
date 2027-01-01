@@ -1,0 +1,74 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "files": {
+    "public/alevel/enzyme-rate/index.html": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/alevel/enzyme-rate/index.html",
+      "sha256": "ef3e58e732896fcd2f2d4df134672c5526aec1badd1355de6ffb2033edf98fd5"
+    },
+    "public/alevel/enzyme-rate/colorimeter/index.html": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/alevel/enzyme-rate/colorimeter/index.html",
+      "sha256": "2dc398fe18de7b203240794d29e36c99205ba36d6626dc85b05a310060b5fcb1"
+    },
+    "public/alevel/enzyme-rate-evidence/learning.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/alevel/enzyme-rate-evidence/learning.js",
+      "sha256": "9a1b4473cea604d6a2bd19979fbd03f8f4dfc413142616d84350d6ddbaa54a75"
+    },
+    "public/alevel/enzyme-rate-evidence/learning.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/alevel/enzyme-rate-evidence/learning.css",
+      "sha256": "d44da7ce0fcccb944e8571c2936908a264df018b16cae001081c0518261d529c"
+    },
+    "public/alevel/polymer-specificity/learning.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/alevel/polymer-specificity/learning.js",
+      "sha256": "71807e5467eaa57f9a29ae31f0fbd8e6bf51f5f6470cd22958ae2799afff79ec"
+    },
+    "public/alevel/polymer-specificity/learning.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/alevel/polymer-specificity/learning.css",
+      "sha256": "e9d6a47e9a711398cda518ed85607b56cf8e1dad2ef56a24b85bd9e6c205aa5f"
+    },
+    "public/alevel/independent-practice/enzyme-rate-evidence/index.html": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/alevel/independent-practice/enzyme-rate-evidence/index.html",
+      "sha256": "2d26c1248396c093ae98b18edd6c23e52a1cee77d0fae4abd087436356c7e129"
+    },
+    "public/alevel/independent-practice/enzyme-rate-evidence/marking.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/alevel/independent-practice/enzyme-rate-evidence/marking.js",
+      "sha256": "f78aa0fc2d221228d3b0d014aa54e6bf80b7bcc0feb2ac0fd6a165d14f73d137"
+    },
+    "public/alevel/independent-practice/polymer-evidence/index.html": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/alevel/independent-practice/polymer-evidence/index.html",
+      "sha256": "1f27638ac6b0eb3ca697264ab0241acb991909caff1828015583bec38055602b"
+    },
+    "public/alevel/independent-practice/polymer-evidence/marking.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/alevel/independent-practice/polymer-evidence/marking.js",
+      "sha256": "847bc921a6a54b1342589e5f379ea9c9b118435de0590f627a6b8e6b95097be0"
+    },
+    "public/assets/fractions.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/assets/fractions.js",
+      "sha256": "9e15f67a8eab5f2baf369f60e5d5629df2c98a605b592586ed54caa276064f70"
+    },
+    "public/assets/sim-help.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/assets/sim-help.js",
+      "sha256": "5821ea45930928475db9fc165fa7b20a06e047a6f0ab847cbc89fa182b866caf"
+    },
+    "public/assets/sim-help.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/assets/sim-help.css",
+      "sha256": "00af4048bd4343eda78480ff1628fc9462913b721d78839c94727956e36eacfd"
+    },
+    "public/assets/independent-practice.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/assets/independent-practice.js",
+      "sha256": "b5461b100a01741e00d2a44337db08d2982c1cb317e6c18855b0a4d31c6f9d6a"
+    },
+    "public/assets/independent-practice.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/assets/independent-practice.css",
+      "sha256": "207e8ea5f6ed8215e607fd9f7ea0194ba07088b4effe6f055be0bdaf051e59a9"
+    },
+    "public/assets/learning-feedback.js": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/assets/learning-feedback.js",
+      "sha256": "fb65644fb4cb92701ca77f8fc552ba3217ecbe6452de25e53e21f33ccda610a7"
+    },
+    "public/assets/learning-feedback.css": {
+      "copy": "data/ocr-biology-a/module2/source-code/enzyme-support/assets/learning-feedback.css",
+      "sha256": "5a6030e7ae52256376ed91020859f4a39780c1bc123b08b60cd31e8c2d6d8013"
+    }
+  }
+}

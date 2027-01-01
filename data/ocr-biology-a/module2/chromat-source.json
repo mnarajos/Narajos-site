@@ -1,0 +1,598 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.2(s)",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "chromat",
+    "title": "Chromatography of photosynthetic pigments (RP7)",
+    "spec": "3.5.1 · RP7",
+    "needs": [
+      "lightdep"
+    ],
+    "key": [
+      "Required practical 7: use chromatography to investigate the pigments isolated from leaves of different plants, for example leaves from shade-tolerant and shade-intolerant plants.",
+      "Grind the leaves with a solvent (such as propanone) to extract the pigments. Spot the extract repeatedly on a pencil <b>origin line</b>, drying between spots.",
+      "Place the paper in a solvent, with the origin <b>above</b> the solvent level. Remove before the solvent reaches the top and mark the <b>solvent front</b>.",
+      "<b>Rf = distance moved by the pigment ÷ distance moved by the solvent</b>, both measured from the origin. Use the centre of the pigment spot. Compare with reference pigments run under the same conditions to help identify a pigment.",
+      "Different pigments absorb different <b>wavelengths</b> of light, so having several lets a leaf absorb more light for photosynthesis."
+    ],
+    "gate": "Rf is a ratio with no units. Its values range from 0 at the origin to 1 at the solvent front.",
+    "st": 4,
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: what is chromatography used for?",
+      "opts": [
+        "Separating the substances in a mixture",
+        "Measuring the mass of a substance",
+        "Heating a substance evenly",
+        "Sterilising a solution"
+      ],
+      "a": 0,
+      "why": "Chromatography separates a mixture, such as the pigments in a leaf."
+    },
+    {
+      "t": "order",
+      "tier": "F",
+      "q": "Put the steps of the chromatography practical in order.",
+      "teaching": "#practical-7?route=learn&task=learn-setup",
+      "items": [
+        "Grind the leaves with a solvent to extract the pigments",
+        "Draw a pencil origin line on the chromatography paper",
+        "Spot the extract on the origin line several times, drying between spots",
+        "Stand the paper in solvent, with the origin above the solvent level",
+        "Remove the paper and mark the solvent front",
+        "Measure the distances and calculate Rf values"
+      ],
+      "why": "Extract → origin → spot → run → mark the front → calculate Rf."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Look at the chromatogram. Calculate the Rf value of spot C.",
+      "teaching": "#practical-7?route=learn&task=learn-rf",
+      "a": 0.45,
+      "unit": "",
+      "why": "Rf = ⟦distance moved by pigment|distance moved by solvent⟧ = ⟦3.6|8.0⟧ = 0.45.",
+      "fig": "chromFig",
+      "tol": 0.011,
+      "alt": "fx19"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Look at the chromatogram. Calculate the Rf value of spot B.",
+      "teaching": "#practical-7?route=learn&task=learn-rf",
+      "a": 0.7,
+      "unit": "",
+      "why": "Rf = ⟦distance moved by pigment|distance moved by solvent⟧ = ⟦5.6|8.0⟧ = 0.70.",
+      "fig": "chromFig",
+      "tol": 0.011,
+      "alt": "fx19"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Look at the chromatogram. Calculate the Rf value of spot A.",
+      "teaching": "#practical-7?route=learn&task=learn-rf",
+      "a": 0.95,
+      "unit": "",
+      "why": "Rf = ⟦distance moved by pigment|distance moved by solvent⟧ = ⟦7.6|8.0⟧ = 0.95.",
+      "fig": "chromFig",
+      "tol": 0.011,
+      "alt": "fx20"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Look at the chromatogram. Calculate the Rf value of spot D.",
+      "teaching": "#practical-7?route=learn&task=learn-rf",
+      "a": 0.3,
+      "unit": "",
+      "why": "Rf = ⟦distance moved by pigment|distance moved by solvent⟧ = ⟦2.4|8.0⟧ = 0.30.",
+      "fig": "chromFig",
+      "tol": 0.011,
+      "alt": "fx20"
+    },
+    {
+      "t": "gen",
+      "tier": "F",
+      "g": "rf"
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each step to its reason.",
+      "pairs": [
+        [
+          "Draw the origin line in pencil",
+          "Pencil does not dissolve in the solvent"
+        ],
+        [
+          "Keep the origin above the solvent level",
+          "Stops the pigments dissolving straight into the solvent"
+        ],
+        [
+          "Dry between each spot",
+          "Keeps the spot small and concentrated"
+        ],
+        [
+          "Mark the solvent front straight away",
+          "It cannot be seen once the solvent evaporates"
+        ]
+      ],
+      "why": "Each step makes the separation or the measurement more accurate."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Why do pigments in a leaf extract move different distances up the paper?",
+      "opts": [
+        "They distribute differently between the solvent and the stationary phase",
+        "Each is a different colour",
+        "Each was spotted a different number of times"
+      ],
+      "a": 0,
+      "q2": "What helps one pigment travel farther than another?",
+      "opts2": [
+        "It spends a greater proportion of time in the moving solvent",
+        "Darker colours are heavier pigments, so they move a shorter distance up the paper",
+        "Pigments spotted more often move further",
+        "The solvent pushes larger pigments further"
+      ],
+      "a2": 0,
+      "why": "Pigments separate according to how readily they dissolve in the moving solvent and how strongly they interact with the stationary phase.",
+      "fixed": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this method.",
+      "text": "Draw the origin line in ink, then stand the paper in the solvent so that the origin line is below the solvent level.",
+      "asks": [
+        [
+          "Tap the wrong material for drawing the origin line.",
+          "ink"
+        ]
+      ],
+      "why": "Use pencil because ink can dissolve and run. Also keep the origin above the solvent level."
+    },
+    {
+      "t": "sort",
+      "tier": "H",
+      "q": "A student compares pigments in shade-tolerant and shade-intolerant plants. Sort each variable.",
+      "cats": [
+        "Independent variable",
+        "Dependent variable",
+        "Control variable"
+      ],
+      "items": [
+        [
+          "Type of plant (shade-tolerant or not)",
+          0
+        ],
+        [
+          "Rf values and number of pigment spots",
+          1
+        ],
+        [
+          "Type of solvent used",
+          2
+        ],
+        [
+          "Distance the solvent is allowed to run",
+          2
+        ]
+      ],
+      "why": "The type of plant is changed; the pigments are measured; the method must stay the same."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A question asks: “Explain how Rf values can be used to identify the pigments in a leaf extract.” (2 marks) Which answer would score more marks?",
+      "teaching": "#practice-rf",
+      "teachingLabel": "Reteach: Rf calculation (related)",
+      "cards": [
+        "Calculate the Rf value of each spot on the chromatogram and compare it with a table of known Rf values for different pigments.",
+        "Calculate the Rf value of each spot and compare it with the Rf values of references run in the same solvent and on the same kind of paper."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 1,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "B adds ‘in the same solvent’",
+        "A does not calculate Rf values",
+        "A is longer, so it has more points",
+        "A’s answer is enough, because Rf values never change"
+      ],
+      "a2": 0,
+      "why": "Rf values depend on the solvent and stationary phase. Matching values under the same conditions support a possible identification. Different pigments can also migrate together.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Why do the pigments in a leaf extract separate during chromatography?",
+      "opts": [
+        "They differ in solubility in the solvent",
+        "They differ in mass, so heavier pigments sink further down the paper",
+        "They are different colours, so each is carried a different distance",
+        "They are spotted at different points on the origin"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The solvent carries the pigments up the paper; they do not sink, and mass is not what separates them.",
+        "Colour lets you see the pigments; colour does not make them separate.",
+        "All the pigments start from the same spot."
+      ],
+      "why": "A pigment moves further when it spends more time dissolved in the moving solvent and less time interacting with the stationary phase."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "A student lets the solvent cover the origin line at the start. What happens?",
+      "teaching": "#practical-7?route=learn&task=learn-setup",
+      "opts": [
+        "The pigments dissolve into the solvent in the beaker",
+        "The pigments move up the paper faster than normal",
+        "The pigments cannot dissolve, so they stay on the origin",
+        "The solvent front cannot be seen, so Rf is higher"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "They are washed off the paper, not carried up it.",
+        "They would dissolve easily – into the wrong place.",
+        "The solvent front is unaffected."
+      ],
+      "why": "The origin must be above the solvent, so the solvent carries the pigments up the paper."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Required practical 7: why is the starting line drawn in pencil rather than ink?",
+      "teaching": "#practical-7?route=learn&task=learn-setup",
+      "opts": [
+        "Ink would dissolve in the solvent and separate too",
+        "Pencil lines are easier to see under a bright lamp",
+        "Ink would stop the pigments from moving up the paper",
+        "Pencil helps the solvent rise steadily up the paper"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Visibility is not the reason.",
+        "Ink does not block the pigments; it mixes with them.",
+        "Pencil does not affect how the solvent rises."
+      ],
+      "why": "Graphite does not dissolve in the solvent, so the line stays put and does not add extra spots."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Required practical 7: the solvent level is above the starting line when the paper is put in. What happens?",
+      "teaching": "#practical-7?route=learn&task=learn-setup",
+      "opts": [
+        "The pigments dissolve into the solvent in the beaker",
+        "The pigments move further up the paper than before",
+        "The Rf values of all of the pigments increase together",
+        "There is no change at all to the finished chromatogram"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The pigments are washed off the paper, so they do not move up it.",
+        "Rf values cannot be measured if the pigments wash away.",
+        "The spots are lost into the solvent."
+      ],
+      "why": "Keep the solvent below the starting line so the pigments are carried up the paper, not washed off."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "A student has an extract of leaf pigments, chromatography paper and a solvent. Describe how the student should separate the pigments.",
+      "marks": [
+        "Draw an origin line in pencil near the bottom of the paper",
+        "Add a small spot of extract to the line repeatedly, letting it dry each time",
+        "Stand the paper in solvent with the solvent level below the origin line",
+        "Remove the paper before the solvent reaches the top, and mark the solvent front"
+      ],
+      "why": "Each step needs its key detail: pencil, a concentrated spot, solvent below the line, and the solvent front marked."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "The chromatogram shows that one leaf contains several pigments. Suggest how this is an advantage to the plant.",
+      "marks": [
+        "Different pigments absorb different wavelengths of light",
+        "So more light is absorbed for the light-dependent reaction of photosynthesis"
+      ],
+      "why": "Link the pigments to wavelengths of light, then to photosynthesis.",
+      "fig": "chromFig"
+    }
+  ],
+  "photoQuestions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fig": "photo:rp7-leaf-chromatogram",
+      "q": "The photograph shows a chromatogram of three leaf extracts. The extracts were put on the pencil line at the bottom. In the right-hand column, a large pink spot is still on the line.\nWhat does this show about the pigment in the large pink spot?",
+      "opts": [
+        "It is not soluble in this solvent, so its Rf value is 0",
+        "It is not soluble in this solvent, so its Rf value is 1",
+        "It is very soluble in this solvent, so its Rf value is 1",
+        "It is very soluble in this solvent, so its Rf value is 0"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Rf is the distance moved by the pigment divided by the distance moved by the solvent. The pigment did not move.",
+        "A very soluble pigment moves a long way with the solvent. This one did not move.",
+        "A very soluble pigment moves a long way with the solvent. This one did not move."
+      ],
+      "hint": "How far has the large pink spot moved? Put this distance into the equation for Rf.",
+      "why": "The solvent moved up past the spot, but the pigment did not move with it. The distance moved by the pigment is 0, so Rf = 0."
+    }
+  ],
+  "photos": {
+    "rp7-leaf-chromatogram": {
+      "src": "/assets/required-practicals/rp7-leaf-chromatogram.webp",
+      "w": 423,
+      "h": 865,
+      "alt": "A tall white plate with a pencil line near the bottom and three spots on the line. In the left column, there are green and yellow spots high up. In the right column, a large pink spot is on the line, with small yellow spots just above it.",
+      "credit": [
+        [
+          "Figure 2 in this article",
+          "https://doi.org/10.32388/I14RGE.2"
+        ],
+        [
+          "Vishwajit Adiga, Samanyu Chandra P, Varnika Venkatesh Kikkeri, Chinmaya Praveen and Subhadip Senapati"
+        ],
+        [
+          "CC BY 4.0",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ],
+        [
+          "cropped and converted to WebP"
+        ]
+      ]
+    }
+  },
+  "challenge": null,
+  "examNotes": [],
+  "examTraps": [
+    {
+      "exam": "Describe how to separate pigments by chromatography, after the pigments have been spotted on the origin.",
+      "marks": 2,
+      "pupil": "Place the paper in solvent. Put a lid on and leave it for a set time.",
+      "ask": "Which addition gains the most credit?",
+      "opts": [
+        "Use water as the solvent, so that the pigments dissolve",
+        "Keep the solvent below the origin, and remove the paper before the solvent reaches the top",
+        "Keep the solvent above the origin, so that all the pigments are covered",
+        "Leave the paper until the solvent has run off the top"
+      ],
+      "a": 1,
+      "fb": [
+        "Water is rejected. An organic solvent is needed.",
+        null,
+        "The pigments would dissolve into the solvent in the beaker.",
+        "The distance moved by the solvent could not be measured."
+      ],
+      "hint": "Where should the solvent level be, compared with the pigment spots? When should you stop?",
+      "why": "These two details make the method work. A lid and a set time did not gain credit.",
+      "write": "The level of the solvent must be below the origin. Remove the paper before the solvent reaches the top.",
+      "from": "AQA report, June 2019, Paper 2: about 12% of students gained both marks. Water was an unsuitable solvent."
+    },
+    {
+      "exam": "Explain why the origin is drawn in pencil and not in ink.",
+      "marks": 1,
+      "ask": "Which answer gains the mark?",
+      "opts": [
+        "Pencil is easier to rub out after the experiment",
+        "Ink takes longer to dry on the paper",
+        "Ink would dissolve and mix with the pigments",
+        "Ink would dissolve"
+      ],
+      "a": 2,
+      "fb": [
+        "The origin must stay visible, so rubbing out is not the reason.",
+        "The ink could be left to dry. Think about what the solvent does to it.",
+        null,
+        "This is true, but it is not enough. Say what problem this causes."
+      ],
+      "hint": "Two answers are close. Which one gives the consequence?",
+      "why": "‘Ink would dissolve’ is only the first half of the answer. Finish the explanation.",
+      "write": "Ink would dissolve in the solvent and mix with the pigments.",
+      "from": "AQA report, June 2019, Paper 2: about 20% of students gained the mark. Many did not give the consequence."
+    }
+  ],
+  "takeHome": [
+    "Required practical 7: use chromatography to investigate the pigments isolated from leaves of different plants, for example shade-tolerant and shade-intolerant plants.",
+    "Grind leaves with a solvent such as propanone, spot the extract repeatedly on a pencil origin line (drying between spots), stand the paper in solvent with the origin above the solvent, and mark the solvent front before it reaches the top.",
+    "Rf = ⟦distance moved by the pigment|distance moved by the solvent⟧, both from the origin, using the centre of the spot.",
+    "Compare Rf values with reference pigments run under the same conditions to help identify a pigment."
+  ],
+  "vocabulary": [
+    {
+      "topics": [
+        5
+      ],
+      "prerequisites": [
+        "a5-lightdep"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/5-Energy-Transfers-In-and-Between-Organisms/Definitions.pdf",
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/practical-assessment",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF"
+      ],
+      "catchup": "#catchup-a5-chromat",
+      "id": "chromatography",
+      "term": "Chromatography",
+      "variants": [
+        "paper chromatography"
+      ],
+      "meaning": "A way to separate a mixture by letting it travel with a liquid or gas over a material that stays still.",
+      "here": "Different substances move at different rates."
+    },
+    {
+      "topics": [
+        5
+      ],
+      "prerequisites": [
+        "a5-lightdep"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/5-Energy-Transfers-In-and-Between-Organisms/Definitions.pdf",
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/practical-assessment",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF"
+      ],
+      "catchup": "#catchup-a5-chromat",
+      "id": "solvent-front",
+      "term": "Solvent front",
+      "variants": [
+        "solvent fronts"
+      ],
+      "meaning": "The furthest position reached by the solvent during paper chromatography."
+    },
+    {
+      "topics": [
+        5
+      ],
+      "prerequisites": [
+        "a5-lightdep"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/5-Energy-Transfers-In-and-Between-Organisms/Definitions.pdf",
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/practical-assessment",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF"
+      ],
+      "catchup": "#catchup-a5-chromat",
+      "id": "origin-line",
+      "term": "Origin line",
+      "variants": [
+        "pencil line",
+        "baseline"
+      ],
+      "synonyms": [
+        "start line"
+      ],
+      "meaning": "The line where samples are first placed for chromatography.",
+      "here": "Measure how far each spot moved from this line.",
+      "match": {
+        "cue": "\\b(?:chromatography|chromatogram|Rf|solvent|pigments?|spot)\\b"
+      }
+    },
+    {
+      "topics": [
+        5
+      ],
+      "prerequisites": [
+        "a5-lightdep"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/5-Energy-Transfers-In-and-Between-Organisms/Definitions.pdf",
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/practical-assessment",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF"
+      ],
+      "catchup": "#catchup-a5-chromat",
+      "id": "rf-value",
+      "term": "Rf value",
+      "variants": [
+        "Rf",
+        "Rf values",
+        "retention factor"
+      ],
+      "meaning": "The distance a substance moves divided by the distance the solvent front moves, measured from the same starting line.",
+      "here": "The ratio has no units."
+    },
+    {
+      "topics": [
+        5
+      ],
+      "prerequisites": [
+        "a5-lightdep"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/5-Energy-Transfers-In-and-Between-Organisms/Definitions.pdf",
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/practical-assessment",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF"
+      ],
+      "catchup": "#catchup-a5-chromat",
+      "id": "chromatogram",
+      "term": "Chromatogram",
+      "variants": [
+        "chromatograms"
+      ],
+      "meaning": "The pattern of spots or bands produced when chromatography separates a mixture."
+    },
+    {
+      "topics": [
+        5
+      ],
+      "prerequisites": [
+        "a5-lightdep"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/5-Energy-Transfers-In-and-Between-Organisms/Definitions.pdf",
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/practical-assessment",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF"
+      ],
+      "catchup": "#catchup-a5-chromat",
+      "id": "mobile-phase",
+      "term": "Mobile phase",
+      "meaning": "The liquid or gas that moves and carries sample components in chromatography."
+    },
+    {
+      "topics": [
+        5
+      ],
+      "prerequisites": [
+        "a5-lightdep"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/5-Energy-Transfers-In-and-Between-Organisms/Definitions.pdf",
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/practical-assessment",
+        "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF"
+      ],
+      "catchup": "#catchup-a5-chromat",
+      "id": "stationary-phase",
+      "term": "Stationary phase",
+      "meaning": "The material that stays in place during chromatography. It interacts differently with each substance in the sample."
+    }
+  ],
+  "sourceManifest": "data/ocr-biology-a/module2/chromatography-support-source.json"
+}

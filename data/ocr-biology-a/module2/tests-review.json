@@ -1,0 +1,819 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "course": "OCR Biology A H420",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "scope": "OCR H420 specification v4.1 2.1.2(q,r): biochemical tests and colorimetry.",
+  "concept": {
+    "id": "tests",
+    "title": "Biochemical tests",
+    "spec": "OCR H420 2.1.2(q,r)",
+    "needs": [
+      "sugars"
+    ],
+    "key": [
+      "<b>Reducing sugars</b> (all monosaccharides and some disaccharides, such as maltose and lactose): heat with Benedict’s reagent; a coloured precipitate is positive, ranging from green to brick-red depending on concentration and conditions.",
+      "<b>Non-reducing sugars</b> (such as sucrose): if Benedict’s stays blue, heat a new sample with dilute hydrochloric acid, neutralise with sodium hydrogencarbonate, then heat with Benedict’s reagent again.",
+      "<b>Starch</b>: iodine/potassium iodide solution turns from orange to blue-black. <b>Lipids</b>: emulsion test – shake with ethanol, then add water; a white emulsion forms. <b>Proteins</b>: biuret test turns purple.",
+      "A dilution series of glucose and a colorimeter give a <b>calibration curve</b>, used to estimate the concentration of an unknown sample within the validated range. The standards, blank and measurement method must match the sample method.",
+      "<b>Interpret the evidence.</b> Use working positive and negative controls. A negative result means the target was not detected under those conditions, not proof that none is present. Benedict’s detects reducing sugars rather than glucose alone; lactose and its hydrolysis products can all give positive results.",
+      "<b>Reagent test strips</b> can detect particular substances using a colour change. Follow the instructions for the specific strip: a test designed for one substance does not necessarily detect every reducing sugar. Strips are an example alongside the biochemical tests above.",
+      "A <b>biosensor</b> combines a biological component with a detector. For example, some glucose sensors use an enzyme that reacts with glucose; the detector converts a result of the reaction into an electrical signal that can be used to estimate glucose concentration."
+    ],
+    "gate": "Biochemical tests can be combined with data and calibration curves in practical questions.",
+    "st": 4,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: which reagent is used to test for starch?",
+      "opts": [
+        "Iodine solution",
+        "Benedict’s solution",
+        "Biuret reagent",
+        "Ethanol"
+      ],
+      "a": 0,
+      "why": "Iodine solution turns from orange-brown to blue-black with starch.",
+      "hintPrompt": "Recall the reagent used on a leaf at the end of the photosynthesis practical.",
+      "nomnem": true,
+      "fb": [
+        null,
+        "Benedict’s solution tests for reducing sugars.",
+        "Biuret reagent tests for proteins.",
+        "Ethanol is used in the emulsion test for lipids."
+      ]
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each test to the molecule it detects.",
+      "pairs": [
+        [
+          "Heat with Benedict’s reagent",
+          "Reducing sugars"
+        ],
+        [
+          "Iodine/potassium iodide solution",
+          "Starch"
+        ],
+        [
+          "Shake with ethanol, then add water",
+          "Lipids"
+        ],
+        [
+          "Biuret reagent",
+          "Proteins"
+        ]
+      ],
+      "why": "These four tests are named in the specification.",
+      "hintPrompt": "For each procedure, recall what change you would observe and which kind of molecule can cause it. Treat a reagent name and a positive result as different pieces of information.",
+      "nomnem": true
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each sugar: reducing or non-reducing?",
+      "cats": [
+        "Reducing sugar",
+        "Non-reducing sugar"
+      ],
+      "items": [
+        [
+          "Glucose",
+          0
+        ],
+        [
+          "Fructose",
+          0
+        ],
+        [
+          "Galactose",
+          0
+        ],
+        [
+          "Maltose",
+          0
+        ],
+        [
+          "Sucrose",
+          1
+        ]
+      ],
+      "why": "All monosaccharides are reducing sugars. Maltose and lactose are reducing; sucrose is non-reducing.",
+      "hintPrompt": "Judge each sugar from its own test behaviour. Being a disaccharide does not mean that it must give a negative result.",
+      "nomnem": true
+    },
+    {
+      "t": "order",
+      "tier": "F",
+      "q": "Put the steps of the test for a non-reducing sugar in order.",
+      "items": [
+        "Heat a sample with Benedict’s reagent – it stays blue",
+        "Heat a new sample with dilute hydrochloric acid",
+        "Neutralise with sodium hydrogencarbonate",
+        "Heat with Benedict’s reagent – a coloured precipitate forms (for example brick-red)"
+      ],
+      "why": "First check whether reducing sugars are detected. Acid hydrolysis can release reducing monosaccharides from sucrose; neutralising restores the alkaline conditions needed for Benedict’s reagent.",
+      "hintPrompt": "Think about why a fresh portion is used after the first test and whether the conditions left by one treatment are suitable for the next reagent.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In the test for non-reducing sugars, why is the sample heated with dilute hydrochloric acid?",
+      "opts": [
+        "To hydrolyse glycosidic bonds, releasing reducing monosaccharides",
+        "To neutralise the sample before Benedict’s reagent is added",
+        "To turn reducing sugars into non-reducing sugars",
+        "To denature any proteins in the sample that would otherwise affect the result"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The acid is neutralised afterwards with sodium hydrogencarbonate.",
+        "Hydrolysis does the opposite: it releases reducing sugars.",
+        "The acid’s role is to hydrolyse the disaccharide."
+      ],
+      "why": "Sucrose is hydrolysed to glucose and fructose, which are reducing sugars.",
+      "hintPrompt": "Consider what must change in the sugar for a test that was negative to become positive. Distinguish a change to the molecule from a change to the solution's pH.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Why is sodium hydrogencarbonate added before the second Benedict’s test?",
+      "opts": [
+        "Benedict’s reagent does not work in acid",
+        "It hydrolyses sucrose into glucose and fructose",
+        "It is a reducing agent that turns Benedict’s reagent red",
+        "It removes starch from the sample"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Hydrolysis is done by the acid, not the hydrogencarbonate.",
+        "Sodium hydrogencarbonate neutralises the acid but does not reduce copper ions.",
+        "It has no effect on starch."
+      ],
+      "why": "The acid must be neutralised, because Benedict’s reagent needs alkaline conditions.",
+      "hintPrompt": "Look back at what was added in the preceding step. Consider the conditions required for the next reagent to work, rather than assuming that every added chemical changes the sugar.",
+      "nomnem": true
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Glucose is the only reducing sugar in a sample. Treated like the glucose standards, it gives an absorbance of 0.55. Use the calibration curve to find its glucose concentration.",
+      "a": 5,
+      "unit": "mmol dm⁻³",
+      "why": "Read across from 0.55 to the line, then down to 5 mmol dm⁻³.",
+      "fig": "calibGraph",
+      "tol": 0.2,
+      "alt": "fx1",
+      "hintPrompt": "Locate the absorbance on its axis. Trace to the calibration line, then to the concentration axis; read the scale and retain its units.",
+      "nomnem": true
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Glucose is the only reducing sugar in a sample. Treated like the glucose standards, it gives an absorbance of 0.37. Use the calibration curve to find its glucose concentration.",
+      "a": 8,
+      "unit": "mmol dm⁻³",
+      "why": "Read across from 0.37 to the line, then down to 8 mmol dm⁻³.",
+      "fig": "calibGraph",
+      "tol": 0.2,
+      "alt": "fx1",
+      "hintPrompt": "Locate the absorbance on its axis. Trace to the calibration line, then to the concentration axis; read the scale and retain its units.",
+      "nomnem": true
+    },
+    {
+      "t": "gen",
+      "tier": "F",
+      "g": "dil"
+    },
+    {
+      "t": "pick",
+      "tier": "F",
+      "q": "Read the text about food tests.",
+      "text": "To test for lipids, the sample is shaken with ethanol and then water is added. A white emulsion shows that lipid is present. Proteins are detected with biuret reagent, which turns purple. Starch turns iodine solution from orange to blue-black.",
+      "asks": [
+        [
+          "Tap the word for a cloudy mixture of tiny lipid droplets in water.",
+          "emulsion"
+        ],
+        [
+          "Tap the reagent used to test for proteins.",
+          "biuret"
+        ],
+        [
+          "Tap the colour of a positive test for starch.",
+          "blue-black"
+        ]
+      ],
+      "why": "Emulsion test = lipids; biuret = proteins; iodine = starch.",
+      "hintPrompt": "Use the description in the current prompt to find the matching idea in the passage. Decide whether it asks for a term, a reagent or an observation.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A sample contains glucose, sucrose or both at detectable concentrations. A correctly performed Benedict’s test stays blue; a fresh portion tests positive after acid hydrolysis and neutralisation. Which sugar content is supported?",
+      "hintPrompt": "Interpret the initial Benedict’s result before using the hydrolysed sample.",
+      "hint": "Under the stated assumptions, which of the two possible sugars would have been detected before hydrolysis?",
+      "opts": [
+        "Sucrose, with no detectable glucose",
+        "Glucose, but no sucrose",
+        "Both glucose and sucrose",
+        "Neither glucose nor sucrose is detectable"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Hydrolysis released reducing sugars",
+        "The acid itself reduces Benedict’s reagent",
+        "The first test shows a reducing sugar is present; the acid then destroyed the reducing sugar",
+        "Heating twice always gives a positive result"
+      ],
+      "a2": 0,
+      "why": "Under the stated conditions, no glucose was detected initially. Hydrolysis of sucrose releases reducing glucose and fructose, explaining the positive second test. This supports sucrose in this specified glucose/sucrose model; a negative test in a general unknown is not proof of complete absence."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Why is the Benedict’s test described as semi-quantitative?",
+      "opts": [
+        "The colour gives an estimate of the amount of reducing sugar, not an exact value",
+        "It detects only about half of the different reducing sugars present in a sample",
+        "It gives the exact concentration of reducing sugar as a number",
+        "It works for some reducing sugars but not for others, such as sucrose"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The result estimates an amount; sensitivity and test conditions also matter.",
+        "A validated calibration can give a numerical estimate; it does not remove measurement uncertainty.",
+        "Sucrose is non-reducing and is detected after hydrolysis releases reducing sugars."
+      ],
+      "why": "In a controlled qualitative Benedict’s test, colour gives a rough comparison of reducing-sugar amounts. A method-matched calibration and colorimeter can give a numerical estimate within a validated range; it is not an exact measurement without uncertainty.",
+      "hintPrompt": "Ask what a visual colour comparison can tell you about amount. Distinguish that from counting the types of sugar detected.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A solution contains glucose and sucrose at detectable concentrations. A student heats a portion with Benedict’s reagent under suitable conditions, without hydrolysing it first. What is seen?",
+      "opts": [
+        "A coloured precipitate forms",
+        "The solution stays blue",
+        "The solution turns purple",
+        "A blue-black colour appears without a precipitate"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Glucose is a reducing sugar and gives a positive result under these test conditions",
+        "Sucrose stops Benedict’s reagent reacting with other sugars",
+        "Benedict’s reagent only works when one sugar is present",
+        "Both sugars must be hydrolysed before either can react"
+      ],
+      "a2": 0,
+      "why": "Under these conditions, glucose gives a positive Benedict’s result even though sucrose is also present.",
+      "hintPrompt": "Consider what each sugar would do on its own in this test. Does adding another sugar remove the property that makes one component react?",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "A glucose and sucrose solution gives a precipitate with Benedict’s reagent. A fresh equal portion is hydrolysed, neutralised and tested in the same way; more precipitate forms. Assume sucrose hydrolysis is the only change affecting reducing sugars. What best explains the increase?",
+      "opts": [
+        "Hydrolysis produced additional reducing sugars from sucrose",
+        "The acid reacted with the Benedict’s reagent to form extra precipitate",
+        "The first test had not been heated for long enough to finish reacting",
+        "Hydrolysis changed the glucose into a sugar that is more reducing"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Acid is neutralised before the second test, and acid does not form the precipitate.",
+        "Use a fresh equal portion and comparable conditions before attributing the difference to hydrolysis.",
+        "In this model, sucrose is hydrolysed to glucose and fructose."
+      ],
+      "why": "Hydrolysing sucrose releases glucose and fructose, both reducing sugars. Under comparable suitable conditions these can produce more precipitate.",
+      "hintPrompt": "Compare the treated and untreated portions under the same test conditions. Ask what the treatment could make newly detectable, rather than attributing the result to the added reagent itself.",
+      "nomnem": true
+    },
+    {
+      "t": "table",
+      "tier": "F",
+      "q": "Complete the table of biochemical tests. For reducing sugar, use brick-red as one example of a positive result.",
+      "cols": [
+        "Test for",
+        "Reagent",
+        "Positive result"
+      ],
+      "rows": [
+        [
+          "Reducing sugar",
+          "{Benedict’s reagent, heated}",
+          "{Brick-red precipitate}"
+        ],
+        [
+          "Starch",
+          "{Iodine in potassium iodide solution}",
+          "{Blue-black colour}"
+        ],
+        [
+          "Protein",
+          "{Biuret reagent}",
+          "{Purple colour}"
+        ],
+        [
+          "Lipid",
+          "{Ethanol, then water}",
+          "{Milky-white emulsion}"
+        ]
+      ],
+      "extra": [
+        [],
+        [
+          "Acid, then Benedict’s reagent"
+        ],
+        [
+          "Blue colour"
+        ]
+      ],
+      "why": "A positive Benedict’s result can be green, yellow, orange or brick-red; brick-red is an example.",
+      "hintPrompt": "Work across one row at a time: keep the substance being tested, the procedure and the observation separate. Check the sequence wherever a test uses more than one reagent.",
+      "nomnem": true
+    },
+    {
+      "t": "order",
+      "tier": "H",
+      "q": "Put the steps of the test for a non-reducing sugar in order, starting with a negative Benedict’s test.",
+      "items": [
+        "Benedict’s test on the sample stays blue",
+        "Heat a fresh sample with dilute acid",
+        "Neutralise with alkali",
+        "Heat with Benedict’s reagent",
+        "A coloured precipitate forms (for example brick-red)"
+      ],
+      "why": "Students often miss a step. The acid hydrolyses the sugar; the alkali neutralises the acid, because Benedict’s reagent does not work in acid."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "A solution gives a negative result when heated with Benedict’s reagent. Describe how you would test it for a non-reducing sugar, such as sucrose.",
+      "marks": [
+        "Heat a new sample with dilute hydrochloric acid",
+        "Neutralise it, for example with sodium hydrogencarbonate",
+        "Heat it again with Benedict’s reagent",
+        "A coloured precipitate, for example brick-red, indicates reducing sugars formed after hydrolysis, consistent with a non-reducing sugar such as sucrose."
+      ],
+      "why": "Keep the order: acid, neutralise, Benedict’s, result."
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Describe how you would test a food sample for lipids.",
+      "marks": [
+        "Shake the sample with ethanol, then add water",
+        "A white emulsion shows that lipid is present"
+      ],
+      "why": "Give the method and then what you would see."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fig": "photo:benedicts-glucose-series-0-to-10",
+      "q": "The photograph shows six solutions after the Benedict’s test. The glucose concentration increases from tube 0 to tube 10. The colour changes from blue, through green, to olive green.\nAn unknown contains no other reducing sugar and is treated in the same way. Which method gives an instrument-based numerical estimate of its glucose concentration?",
+      "opts": [
+        "Measure its absorbance and read the concentration from a calibration curve",
+        "Compare its colour with the six tubes and choose the tube that is the closest match",
+        "Heat the sample with Benedict’s reagent for longer until the colour stops changing",
+        "Boil the sample with dilute acid and then repeat the Benedict’s test"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Visual comparison gives a rough estimate and depends on judgement; an appropriate calibration and colorimeter can give a numerical estimate.",
+        "A longer time can produce more precipitate, but it does not give a value for the concentration.",
+        "This hydrolyses non-reducing sugars, such as sucrose. It does not measure the concentration of glucose."
+      ],
+      "hint": "Which method gives a number that does not depend on what the student sees?",
+      "why": "A colorimeter measures absorbance. A calibration curve made with standards under the same method gives a numerical concentration estimate within its validated range."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "A reagent strip is designed to detect glucose. What can you conclude about its use?",
+      "opts": [
+        "It is designed to detect glucose; it does not necessarily detect every reducing sugar",
+        "It must detect every reducing sugar because glucose is one",
+        "It identifies every substance in the sample",
+        "It replaces the need to understand Benedict’s test"
+      ],
+      "a": 0,
+      "why": "A test strip detects the substance or substances it is designed for. Benedict’s detects reducing sugars more broadly.",
+      "hintPrompt": "Consider what the manufacturer says the particular strip detects."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "A glucose biosensor uses an enzyme and an electrical detector. What is the detector’s role?",
+      "opts": [
+        "Convert a result of the enzyme reaction into an electrical signal",
+        "Make glucose from amino acids",
+        "Replace the enzyme with Benedict’s reagent",
+        "Turn all substances in the sample into glucose"
+      ],
+      "a": 0,
+      "why": "The biological component reacts with glucose; the detector converts a result of that reaction into a measurable signal.",
+      "hintPrompt": "Which component produces the measurable signal?"
+    }
+  ],
+  "photos": {
+    "benedicts-glucose-series-0-to-10": {
+      "src": "/assets/contributed-photos/benedicts-glucose-series-0-to-10.webp",
+      "w": 750,
+      "h": 620,
+      "alt": "Six test tubes in a wooden rack, numbered 0, 2, 4, 6, 8 and 10 from left to right. The liquids change from bright blue, through blue-green and green, to olive green.",
+      "credit": [
+        [
+          "Mr R Meade, with permission"
+        ]
+      ]
+    }
+  },
+  "challenge": {
+    "teaching": "<p>Reducing sugars: heat with Benedict’s reagent; a coloured precipitate, from green to brick-red, is a positive result. Non-reducing sugars: if Benedict’s stays blue, boil a new sample with dilute hydrochloric acid, neutralise with sodium hydrogencarbonate, then repeat the Benedict’s test. Starch: iodine/potassium iodide turns blue-black. Lipids: emulsion test gives a white emulsion. Proteins: biuret turns purple. A calibration curve from known glucose concentrations estimates an unknown concentration.</p>",
+    "tasks": {
+      "te-iodine": {
+        "route": "challenge",
+        "title": "Which test?",
+        "intro": "<p>A student wants to know whether a potato extract contains starch.</p>",
+        "prompt": "Which reagent and positive result should they use?",
+        "kind": "choice",
+        "choices": [
+          [
+            "iodine",
+            "Iodine/potassium iodide; orange to blue-black"
+          ],
+          [
+            "ben",
+            "Benedict’s reagent; blue to brick red"
+          ],
+          [
+            "biuret",
+            "Biuret reagent; blue to purple"
+          ],
+          [
+            "eth",
+            "Ethanol then water; white emulsion"
+          ]
+        ],
+        "answer": "iodine",
+        "hints": [
+          "Benedict’s detects reducing sugars."
+        ],
+        "correct": "Iodine/potassium iodide turns from orange to blue-black with starch.",
+        "retry": "Which test is specific to starch?",
+        "model": "Iodine/potassium iodide: blue-black.",
+        "next": "te-sucrose"
+      },
+      "te-sucrose": {
+        "route": "challenge",
+        "title": "A non-reducing sugar",
+        "intro": "<p>A solution of table sugar (sucrose) stays blue when heated with Benedict’s reagent.</p>",
+        "prompt": "What should the student do next to test for a non-reducing sugar?",
+        "kind": "choice",
+        "choices": [
+          [
+            "acid",
+            "Boil a new sample with dilute HCl, neutralise with sodium hydrogencarbonate, then heat with Benedict’s"
+          ],
+          [
+            "longer",
+            "Heat the same tube with Benedict’s for longer"
+          ],
+          [
+            "iodine",
+            "Add iodine solution"
+          ],
+          [
+            "biuret",
+            "Add biuret reagent"
+          ]
+        ],
+        "answer": "acid",
+        "hints": [
+          "Sucrose must be hydrolysed into reducing sugars first."
+        ],
+        "correct": "Acid hydrolyses sucrose into glucose and fructose, which are reducing sugars. Neutralising lets Benedict’s work. A positive result after hydrolysis does not identify sucrose specifically.",
+        "retry": "Benedict’s detects reducing sugars directly.",
+        "model": "Hydrolyse with acid, neutralise, then repeat Benedict’s. A positive result is consistent with a non-reducing sugar under these conditions; it does not identify sucrose specifically.",
+        "next": "te-read"
+      },
+      "te-read": {
+        "route": "challenge",
+        "title": "Use the calibration curve",
+        "intro": "<p>A student made glucose solutions of known concentration, heated each with ordinary (qualitative) Benedict’s reagent, which can give a coloured precipitate with reducing sugars. Each tube was mixed and its suspension measured promptly using the same colorimeter procedure. In this simulated example, the more concentrated standards give higher readings; assume the suspension is evenly mixed and the method is valid over this range.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Glucose calibration readings\"><table><caption>Absorbance after Benedict’s test (simulated)</caption><thead><tr><th scope=\"col\">Glucose / mmol dm⁻³</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>0.00</td></tr><tr><th scope=\"row\">2</th><td>0.20</td></tr><tr><th scope=\"row\">4</th><td>0.40</td></tr><tr><th scope=\"row\">6</th><td>0.60</td></tr><tr><th scope=\"row\">8</th><td>0.80</td></tr></tbody></table></div><p>An unknown sample, tested the same way, had an absorbance of 0.46. Glucose was its only reducing sugar.</p>",
+        "prompt": "Estimate the glucose concentration of the unknown sample.",
+        "kind": "number",
+        "answer": 4.6,
+        "tolerance": 0.05,
+        "unitLabel": "mmol dm⁻³",
+        "hints": [
+          "In this table, absorbance rises by 0.10 for each 1 mmol dm⁻³."
+        ],
+        "correct": "The readings are in proportion: ⟦0.46|0.10⟧ = 4.6 mmol dm⁻³, which lies between the 4 and 6 standards. In a quantitative Benedict’s method that measures remaining blue reagent, absorbance falls as glucose concentration rises, so check which reagent a question uses.",
+        "retry": "Find where 0.46 lies between 0.40 and 0.60.",
+        "model": "4.6 mmol dm⁻³.",
+        "next": "te-range"
+      },
+      "te-range": {
+        "route": "challenge",
+        "title": "Outside the range",
+        "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Glucose calibration readings\"><table><caption>Absorbance after Benedict’s test (simulated)</caption><thead><tr><th scope=\"col\">Glucose / mmol dm⁻³</th><th scope=\"col\">Absorbance</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>0.00</td></tr><tr><th scope=\"row\">2</th><td>0.20</td></tr><tr><th scope=\"row\">4</th><td>0.40</td></tr><tr><th scope=\"row\">6</th><td>0.60</td></tr><tr><th scope=\"row\">8</th><td>0.80</td></tr></tbody></table></div><p>A second sample gave an absorbance of 1.30.</p>",
+        "prompt": "Why should the student not report a concentration from this reading?",
+        "kind": "choice",
+        "choices": [
+          [
+            "range",
+            "It is outside the range of the standards, so the curve may not apply; dilute and retest"
+          ],
+          [
+            "zero",
+            "Absorbance above 1 means no glucose"
+          ],
+          [
+            "fine",
+            "It can be calculated as 13 mmol dm⁻³ with confidence"
+          ],
+          [
+            "protein",
+            "It shows the sample contains protein"
+          ]
+        ],
+        "answer": "range",
+        "hints": [
+          "The highest standard was 8 mmol dm⁻³."
+        ],
+        "correct": "Readings beyond the highest standard cannot be relied on; dilute the sample by a known factor so it falls within the range.",
+        "retry": "The calibration was only made between 0 and 8 mmol dm⁻³.",
+        "model": "It is outside the calibrated range.",
+        "next": "te-milk"
+      },
+      "te-milk": {
+        "route": "challenge",
+        "title": "Testing milk",
+        "intro": "<p>A student tests milk. Benedict’s gives a brick-red precipitate; biuret turns purple; the emulsion test gives a white emulsion; iodine stays orange.</p>",
+        "prompt": "Which conclusion is supported?",
+        "kind": "choice",
+        "choices": [
+          [
+            "all",
+            "Milk contains a reducing sugar, protein and lipid, but starch was not detected"
+          ],
+          [
+            "glucose",
+            "Milk contains glucose"
+          ],
+          [
+            "nosugar",
+            "Milk contains no sugar"
+          ],
+          [
+            "starch",
+            "Milk contains starch"
+          ]
+        ],
+        "answer": "all",
+        "hints": [
+          "Benedict’s does not identify which reducing sugar."
+        ],
+        "correct": "Reducing sugar, protein and lipid were detected. Benedict’s does not identify the sugar; ordinary milk commonly contains lactose.",
+        "retry": "A brick-red result shows a reducing sugar, not specifically glucose.",
+        "model": "Reducing sugar, protein and lipid; no starch detected.",
+        "next": "te-control"
+      },
+      "te-control": {
+        "route": "challenge",
+        "title": "Use a control",
+        "intro": "<p>A student tests a sports drink with Benedict’s reagent and gets no colour change. They conclude that it contains no sugar.</p>",
+        "prompt": "Suggest two controls or further tests that would make the conclusion more valid. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "How would they know the reagent worked? Could the drink contain a non-reducing sugar?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Positive control: test a known glucose solution to show the Benedict’s reagent works.</li><li>Test a new sample for non-reducing sugar (acid hydrolysis, neutralise, Benedict’s again).</li><li>Negative control with water to compare colours.</li></ul><p>Any two.</p>",
+        "model": "Test a known glucose solution at the same time to check that the reagent works. Then test a new sample of the drink for non-reducing sugars by boiling with acid, neutralising and repeating Benedict’s, because sucrose would give no colour change at first.",
+        "next": "te-evaluate"
+      },
+      "te-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the conclusion",
+        "intro": "<p>A student’s food sample gives a negative emulsion test. She concludes: “This food contains no fat at all.”</p>",
+        "prompt": "Evaluate her conclusion. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Is a negative result proof of absence?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>A negative result means lipid was not detected under these conditions.</li><li>There may be too little lipid to detect / the test is not very sensitive.</li><li>No positive control was mentioned, so it is not known the test worked; the test is qualitative only.</li></ul><p>Any three.</p>",
+        "model": "A negative result only means lipid was not detected. A small amount might be below the level the test can detect, and without a positive control we do not know the test was done correctly. The emulsion test is qualitative, so “no fat at all” is not justified.",
+        "next": null
+      }
+    },
+    "ids": [
+      "te-iodine",
+      "te-sucrose",
+      "te-read",
+      "te-range",
+      "te-milk",
+      "te-control",
+      "te-evaluate"
+    ],
+    "previousTask": {
+      "te-sucrose": "te-iodine",
+      "te-read": "te-sucrose",
+      "te-range": "te-read",
+      "te-milk": "te-range",
+      "te-control": "te-milk",
+      "te-evaluate": "te-control"
+    }
+  },
+  "takeHome": [
+    "Heat with Benedict’s reagent: a coloured precipitate from green to brick-red indicates reducing sugar.",
+    "If negative, hydrolyse a fresh sample with dilute acid, neutralise, then repeat Benedict’s test for non-reducing sugar.",
+    "Iodine turns blue-black with starch; biuret turns purple with protein; the emulsion test produces a white emulsion with lipids.",
+    "Use glucose standards and a colorimeter to make a calibration curve for estimating an unknown concentration."
+  ],
+  "sourceExamNotes": [],
+  "sourceExamTraps": [
+    {
+      "exam": "Describe how you would show that a solution contains sucrose but no reducing sugar.",
+      "marks": 3,
+      "pupil": "Heat the solution with Benedict’s reagent. It stays blue. Then add acid, heat with Benedict’s reagent again and look for a red precipitate.",
+      "ask": "What must be added to the second part of the method?",
+      "opts": [
+        "Boil the sample with the acid, then neutralise it",
+        "Use twice as much Benedict’s reagent the second time",
+        "Add iodine solution to show that starch is absent",
+        "Add ethanol and water to show that lipid is absent"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The volume is not the problem. Think about what the acid must do, and what must happen to the acid.",
+        "Starch is not part of this question.",
+        "Lipid is not part of this question."
+      ],
+      "hint": "What does the acid do to sucrose, and what conditions does it need? Why would leftover acid be a problem?",
+      "why": "The acid hydrolyses sucrose when it is boiled. Benedict’s reagent does not work in acidic conditions, so the acid must be neutralised.",
+      "write": "Boil a new sample with dilute hydrochloric acid, neutralise with alkali, then heat with Benedict’s reagent. A red precipitate forms.",
+      "from": "AQA report and mark scheme, June 2019, Paper 1: hardly any students mentioned boiling with acid."
+    },
+    {
+      "exam": "A syrup contains sucrose, glucose and fructose. It gives a red precipitate when heated with Benedict’s reagent. Explain this result.",
+      "marks": 1,
+      "ask": "Which answer gains the mark?",
+      "opts": [
+        "Sucrose is a reducing sugar",
+        "Glucose and fructose are reducing sugars",
+        "Benedict’s reagent hydrolyses the sucrose",
+        "All sugars react with Benedict’s reagent"
+      ],
+      "a": 1,
+      "fb": [
+        "Sucrose is a non-reducing sugar.",
+        null,
+        "Benedict’s reagent does not hydrolyse sucrose. Boiling with acid does.",
+        "Non-reducing sugars such as sucrose do not give a red precipitate."
+      ],
+      "hint": "Which of the three sugars can reduce Benedict’s reagent?",
+      "why": "The red precipitate forms because of the glucose and fructose. The sucrose does not stop it forming.",
+      "write": "Glucose and fructose are reducing sugars, so they reduce the Benedict’s reagent.",
+      "from": "AQA report, June 2024, Paper 1: some students explained a positive result by naming sucrose."
+    }
+  ],
+  "remaining": [
+    "Wider scientific review of the copied glucose-calibration simulation and owner review remains open."
+  ],
+  "questionEvidence": [
+    {
+      "position": 1,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 June 2019 Q17(c)(ii) credits purple for protein, a positive reducing-sugar result and a white lipid emulsion."
+    },
+    {
+      "position": 2,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 June 2019 Q17(c)(ii) credits purple for protein, a positive reducing-sugar result and a white lipid emulsion."
+    },
+    {
+      "position": 3,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/02 June 2023 Q18(c)(ii) examiner report identifies glucose and fructose as reducing sugars; OCR H420/03 June 2018 Q2(b) credits hydrolysis of sucrose to reducing sugars."
+    },
+    {
+      "position": 4,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/03 October 2021 Q4(a) and its examiner report require a negative reducing-sugar test before acid hydrolysis and retesting."
+    },
+    {
+      "position": 5,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/03 October 2021 Q4(a) and its examiner report require a negative reducing-sugar test before acid hydrolysis and retesting."
+    },
+    {
+      "position": 6,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+    },
+    {
+      "position": 7,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. Quantitative Benedict’s responds to reducing sugars, so the glucose-only and matched-method assumptions are stated; OCR H420/03 June 2018 Q2(b) credits hydrolysis of sucrose to reducing sugars. OCR H420/02 June 2023 Q18(c)(ii) examiner report identifies glucose and fructose as reducing sugars detectable by Benedict’s."
+    },
+    {
+      "position": 8,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. Quantitative Benedict’s responds to reducing sugars, so the glucose-only and matched-method assumptions are stated; OCR H420/03 June 2018 Q2(b) credits hydrolysis of sucrose to reducing sugars. OCR H420/02 June 2023 Q18(c)(ii) examiner report identifies glucose and fructose as reducing sugars detectable by Benedict’s."
+    },
+    {
+      "position": 9,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+    },
+    {
+      "position": 10,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 June 2019 Q17(c)(ii) credits purple for protein, a positive reducing-sugar result and a white lipid emulsion."
+    },
+    {
+      "position": 11,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/03 October 2021 Q4(a) and its examiner report require a negative reducing-sugar test before acid hydrolysis and retesting."
+    },
+    {
+      "position": 12,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+    },
+    {
+      "position": 13,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open."
+    },
+    {
+      "position": 14,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/02 June 2023 Q18(c)(ii) examiner report identifies glucose and fructose as reducing sugars; OCR H420/03 June 2018 Q2(b) credits hydrolysis of sucrose to reducing sugars."
+    },
+    {
+      "position": 15,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 June 2019 Q17(c)(ii) credits purple for protein, a positive reducing-sugar result and a white lipid emulsion."
+    },
+    {
+      "position": 16,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/03 October 2021 Q4(a) and its examiner report require a negative reducing-sugar test before acid hydrolysis and retesting."
+    },
+    {
+      "position": 17,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/03 October 2021 Q4(a) and its examiner report require a negative reducing-sugar test before acid hydrolysis and retesting."
+    },
+    {
+      "position": 18,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. OCR H420/01 June 2019 Q17(c)(ii) credits purple for protein, a positive reducing-sugar result and a white lipid emulsion."
+    },
+    {
+      "position": 19,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied source, including the practical conditions and stated assumptions; wider review remains open. Benedict’s responds to reducing sugars, so the glucose-only and matched-method assumptions are stated; OCR H420/03 June 2018 Q2(b) credits hydrolysis of sucrose to reducing sugars. OCR H420/02 June 2023 Q18(c)(ii) examiner report identifies glucose and fructose as reducing sugars detectable by Benedict’s."
+    },
+    {
+      "position": 20,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Original practice: OCR Practical Skills Handbook section 1.2.2(f) discusses test strips alongside Benedict’s test. The strip in this question is hypothetical and its target is explicitly stated."
+    },
+    {
+      "position": 21,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Illustrative example of enzyme-based biosensing. This example is not named in OCR H420 v4.1 2.1.2(q–r)."
+    }
+  ],
+  "changes": [
+    "Copied the complete AQA biochemical-tests lesson and separately preserved the calibration investigation.",
+    "Clarified that a positive Benedict’s test can produce a range of precipitate colours, while keeping brick-red as an example.",
+    "Added one plausible distractor to each of two copied questions.",
+    "Adapted copied Challenge feedback to remove the AQA practical number and describe the quantitative Benedict’s measurement explicitly.",
+    "Reviewed test interpretation and feedback: qualified sensitivity, comparable portions, visual Benedict’s results and numerical calibration estimates.",
+    "Added an illustrative reagent-strip example, distinguishing its stated target from the broader Benedict’s test. OCR Practical Skills Handbook 1.2.2(f) mentions test strips alongside competence in Benedict’s.",
+    "Added an illustrative enzyme-based glucose biosensor and original practice, without claiming that a particular sensor is a named OCR requirement."
+  ]
+}

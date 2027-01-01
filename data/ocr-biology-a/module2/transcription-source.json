@@ -1,0 +1,644 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 2.1.3(g)",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "concept": {
+    "id": "transcription",
+    "title": "Transcription and splicing",
+    "spec": "3.4.2",
+    "needs": [
+      "rnas"
+    ],
+    "key": [
+      "In eukaryotic cells, <b>transcription</b> happens in the nucleus. The hydrogen bonds between the two DNA strands break, so the helix unwinds. One strand acts as a <b>template</b>.",
+      "Free RNA nucleotides line up by <b>complementary base pairing</b> (A with U, T with A, C with G, G with C).",
+      "<b>RNA polymerase</b> joins the RNA nucleotides together, forming phosphodiester bonds.",
+      "In <b>prokaryotes</b>, transcription produces mRNA directly. In <b>eukaryotes</b>, it produces <b>pre-mRNA</b>, which is <b>spliced</b> to remove the introns, forming mRNA."
+    ],
+    "gate": "Spot the differences from DNA replication: one template strand, RNA nucleotides, uracil, RNA polymerase.",
+    "st": 2,
+    "qs": []
+  },
+  "revise": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "From GCSE: DNA is too big to leave the nucleus. What carries a copy of a gene’s code to the ribosomes?",
+      "opts": [
+        "A messenger molecule (mRNA)",
+        "A protein",
+        "A whole chromosome",
+        "A glucose molecule"
+      ],
+      "a": 0,
+      "why": "A copy of the gene is made as mRNA, which leaves the nucleus."
+    },
+    {
+      "t": "order",
+      "tier": "F",
+      "q": "Put the steps of transcription and splicing in a eukaryotic cell in order.",
+      "items": [
+        "The hydrogen bonds between the DNA strands break and the helix unwinds",
+        "One strand acts as the template",
+        "Free RNA nucleotides pair with complementary bases on the template",
+        "RNA polymerase joins the nucleotides together",
+        "Pre-mRNA is spliced to remove the introns"
+      ],
+      "why": "Unwind → template → complementary pairing → RNA polymerase → splicing (eukaryotes)."
+    },
+    {
+      "t": "build",
+      "tier": "F",
+      "q": "A DNA template strand reads 3′–TAC AAA CCG–5′. Build the mRNA sequence 5′ → 3′.",
+      "tiles": [
+        "AUG",
+        "UUU",
+        "GGC"
+      ],
+      "extra": [
+        "ATG",
+        "TTT",
+        "GGU"
+      ],
+      "chem": false,
+      "why": "The strands are antiparallel: 3′–TAC AAA CCG–5′ gives 5′–AUG UUU GGC–3′. Pair each base: T→A, A→U, C→G, G→C."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which enzyme joins RNA nucleotides together during transcription?",
+      "opts": [
+        "RNA polymerase",
+        "DNA polymerase",
+        "DNA helicase",
+        "ATP hydrolase"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "DNA polymerase joins DNA nucleotides in replication.",
+        "DNA helicase separates DNA strands in replication.",
+        "ATP hydrolase breaks down ATP."
+      ],
+      "why": "RNA polymerase forms phosphodiester bonds between RNA nucleotides."
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each statement: DNA replication, transcription, or both?",
+      "cats": [
+        "Replication only",
+        "Transcription only",
+        "Both"
+      ],
+      "items": [
+        [
+          "Both strands are used as templates",
+          0
+        ],
+        [
+          "DNA polymerase is used",
+          0
+        ],
+        [
+          "RNA polymerase is used",
+          1
+        ],
+        [
+          "Uracil pairs with adenine",
+          1
+        ],
+        [
+          "Complementary base pairing",
+          2
+        ],
+        [
+          "Hydrogen bonds between DNA strands break",
+          2
+        ]
+      ],
+      "why": "Replication copies the whole molecule; transcription copies one gene into RNA."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Why is pre-mRNA spliced in eukaryotic cells?",
+      "opts": [
+        "To remove introns",
+        "To add extra exons",
+        "To make the mRNA double-stranded"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Introns are non-coding",
+        "Introns are needed to attach the mRNA to the ribosome in the cytoplasm",
+        "Splicing turns uracil into thymine",
+        "Splicing joins the mRNA to the tRNA"
+      ],
+      "a2": 0,
+      "why": "Splicing removes the introns and joins the exons to form mRNA.",
+      "fixed": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fixed": true,
+      "q": "Which statement about prokaryotes is correct?",
+      "opts": [
+        "Transcription produces mRNA directly, with no splicing",
+        "Transcription produces pre-mRNA that is spliced afterwards",
+        "Transcription happens in the nucleus",
+        "Prokaryotes do not carry out transcription"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Prokaryotic genes have no introns, so there is no splicing.",
+        "Prokaryotes have no nucleus.",
+        "Prokaryotes do transcribe their genes."
+      ],
+      "why": "Prokaryotic genes have no introns, so mRNA is made directly."
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about transcription.",
+      "text": "One DNA strand acts as a/an {template}. Free RNA nucleotides line up by {complementary} base pairing. Adenine on DNA pairs with {uracil} on RNA. {RNA polymerase} joins the nucleotides together.",
+      "extra": [
+        "thymine",
+        "DNA polymerase"
+      ],
+      "why": "Template, complementary pairing, uracil, RNA polymerase.",
+      "alt": "r9-a4-transcription",
+      "altv": 0
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this about transcription.",
+      "text": "During transcription, DNA polymerase joins free RNA nucleotides together to form mRNA.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "DNA"
+        ]
+      ],
+      "why": "RNA polymerase is used in transcription."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A gene contains 3 introns. How does the length of its mRNA compare with its pre-mRNA?",
+      "opts": [
+        "It is shorter",
+        "It is longer",
+        "It is the same length"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "The introns are removed during splicing",
+        "Extra exons are added during splicing",
+        "Splicing does not change the number of bases",
+        "mRNA is double-stranded"
+      ],
+      "a2": 0,
+      "why": "Removing introns makes mature mRNA shorter than pre-mRNA.",
+      "fixed": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A question asks: “Describe how mRNA is formed by transcription in a eukaryotic cell.” (4 marks) Which answer would score more marks?",
+      "cards": [
+        "Hydrogen bonds between the bases break and one strand acts as a template. Free DNA nucleotides pair by complementary base pairing, and DNA polymerase joins them together to form a molecule of mRNA.",
+        "Hydrogen bonds break and one DNA strand acts as a template. Free RNA nucleotides pair by complementary base pairing. RNA polymerase joins them, forming pre-mRNA, which is spliced to remove introns."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same"
+      ],
+      "fixed": true,
+      "a": 1,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "A uses DNA nucleotides and DNA polymerase instead of RNA ones",
+        "A does not mention a template",
+        "B mentions splicing out introns, and that is the only mark A misses",
+        "B is shorter, so it has fewer marks"
+      ],
+      "a2": 0,
+      "why": "Transcription uses free RNA nucleotides and RNA polymerase; in eukaryotes, pre-mRNA is spliced.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "cloze",
+      "six": true,
+      "tier": "H",
+      "q": "Describe transcription in a eukaryotic cell.",
+      "text": "The hydrogen bonds between the DNA strands {break|form|are hydrolysed by ATP}, so the helix unwinds.¶One strand acts as a/an {template|primer|codon}.¶Free {RNA|DNA|amino acid} nucleotides line up by complementary base pairing; adenine pairs with {uracil|thymine|guanine}.¶{RNA polymerase|DNA polymerase|DNA helicase} joins the nucleotides. The pre-mRNA is {spliced|translated|replicated} to remove introns.",
+      "why": "Unwind, template, complementary pairing with uracil, RNA polymerase, splicing.",
+      "alt": "r9-a4-transcription",
+      "altv": 1
+    },
+    {
+      "t": "pairs",
+      "tier": "H",
+      "q": "Match each term to its meaning.",
+      "pairs": [
+        [
+          "RNA polymerase",
+          "Joins RNA nucleotides to form pre-mRNA"
+        ],
+        [
+          "Pre-mRNA",
+          "mRNA before splicing, still containing introns"
+        ],
+        [
+          "Splicing",
+          "Removal of introns from pre-mRNA"
+        ],
+        [
+          "Template strand",
+          "DNA strand that RNA nucleotides pair with"
+        ]
+      ],
+      "decoys": [
+        "Removal of exons from pre-mRNA"
+      ],
+      "why": "In eukaryotes, transcription makes pre-mRNA, which is spliced to remove introns. Prokaryotic DNA has no introns, so no splicing is needed."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "A human gene is 3000 base pairs long. The mRNA that is translated from it is 1200 bases long. What explains the difference?",
+      "opts": [
+        "Introns were removed from the pre-mRNA by splicing",
+        "Only one of the two DNA strands is transcribed",
+        "Some of the mRNA was hydrolysed in the cytoplasm",
+        "Each codon in mRNA is shorter than a triplet in DNA"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Transcribing one strand gives the same length in bases as the gene.",
+        "mRNA is hydrolysed after use, not trimmed before use.",
+        "A codon and a DNA triplet are both three bases."
+      ],
+      "why": "In eukaryotes, pre-mRNA contains introns. Splicing removes them and joins the exons."
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "A human gene is put straight into a bacterium. The bacterium makes a protein, but the protein is non-functional. Suggest why.",
+      "opts": [
+        "Bacteria cannot splice out the introns in the human gene",
+        "Bacteria use a different genetic code from humans",
+        "Bacteria have no ribosomes to translate the mRNA",
+        "Bacteria cannot transcribe DNA that is double-stranded"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The genetic code is universal.",
+        "Bacteria have (70S) ribosomes.",
+        "Bacterial DNA is also double-stranded."
+      ],
+      "why": "Prokaryotic DNA has no introns, so prokaryotes do not splice. The introns would be translated, giving the wrong sequence of amino acids."
+    },
+    {
+      "t": "tick",
+      "tier": "H",
+      "q": "Tick every process that each statement describes.",
+      "cols": [
+        "DNA replication",
+        "Transcription",
+        "Translation"
+      ],
+      "rows": [
+        [
+          "Uses DNA as a template",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Uses RNA polymerase",
+          [
+            1
+          ]
+        ],
+        [
+          "Uses DNA polymerase",
+          [
+            0
+          ]
+        ],
+        [
+          "Involves tRNA",
+          [
+            2
+          ]
+        ],
+        [
+          "Forms peptide bonds",
+          [
+            2
+          ]
+        ],
+        [
+          "Complementary base pairing",
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "why": "Replication and transcription use DNA as a template, with DNA polymerase and RNA polymerase respectively. Translation uses tRNA and forms peptide bonds. All three depend on complementary base pairing."
+    },
+    {
+      "t": "sort",
+      "tier": "H",
+      "q": "Sort each statement about DNA and RNA: correct, or a common mistake?",
+      "cats": [
+        "Correct",
+        "Common mistake"
+      ],
+      "items": [
+        [
+          "tRNA is single-stranded",
+          0
+        ],
+        [
+          "tRNA contains thymine",
+          1
+        ],
+        [
+          "DNA polymerase forms phosphodiester bonds",
+          0
+        ],
+        [
+          "DNA polymerase forms hydrogen bonds",
+          1
+        ],
+        [
+          "mRNA carries codons",
+          0
+        ],
+        [
+          "Prokaryotic DNA is single-stranded",
+          1
+        ]
+      ],
+      "why": "All RNA contains uracil, not thymine. Prokaryotic DNA is double-stranded but circular.",
+      "alt": "a4-traps4-2"
+    },
+    {
+      "t": "build",
+      "tier": "H",
+      "q": "A DNA template strand has the triplet T A C. Build the mRNA codon transcribed from it.",
+      "tiles": [
+        "A",
+        "U",
+        "G"
+      ],
+      "extra": [
+        "T",
+        "C"
+      ],
+      "chem": false,
+      "why": "mRNA is complementary to the template strand and has U in place of T: T → A, A → U, C → G."
+    },
+    {
+      "t": "sort",
+      "tier": "H",
+      "q": "Sort each statement about genes and protein synthesis: correct, or a common mistake?",
+      "cats": [
+        "Correct",
+        "Common mistake"
+      ],
+      "items": [
+        [
+          "mRNA contains uracil instead of thymine",
+          0
+        ],
+        [
+          "A codon is three bases on mRNA",
+          0
+        ],
+        [
+          "Eukaryotic DNA is linear and associated with histones",
+          0
+        ],
+        [
+          "mRNA is double-stranded",
+          1
+        ],
+        [
+          "An anticodon is found on mRNA",
+          1
+        ],
+        [
+          "Introns are translated into protein",
+          1
+        ]
+      ],
+      "why": "mRNA is single-stranded and carries codons; anticodons are on tRNA. Introns are removed by splicing before translation.",
+      "alt": "a4-traps4-2"
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Describe how mRNA is formed by transcription in a eukaryotic cell.",
+      "marks": [
+        "Hydrogen bonds between the DNA bases break",
+        "One DNA strand acts as the template",
+        "Free RNA nucleotides line up by complementary base pairing (uracil pairs with adenine)",
+        "RNA polymerase joins adjacent RNA nucleotides by phosphodiester bonds",
+        "Pre-mRNA is spliced to remove introns, forming mRNA"
+      ],
+      "why": "Write RNA nucleotides and RNA polymerase. AQA’s report says RNA polymerase does not form hydrogen bonds or join the bases."
+    }
+  ],
+  "photoQuestions": [],
+  "photos": {},
+  "challenge": null,
+  "examNotes": [
+    [
+      "A base is not the same as a nucleotide. A DNA triplet is transcribed into an mRNA codon.",
+      "Free RNA nucleotides line up"
+    ]
+  ],
+  "examTraps": [
+    {
+      "exam": "Describe how mRNA is formed by transcription in a prokaryotic cell.",
+      "marks": 4,
+      "pupil": "The hydrogen bonds between the DNA strands break. RNA nucleotides pair with complementary bases on the template strand. RNA polymerase forms hydrogen bonds between the RNA nucleotides.",
+      "ask": "Which sentence should replace the last one?",
+      "opts": [
+        "RNA polymerase joins the RNA nucleotides, forming phosphodiester bonds",
+        "RNA polymerase joins the bases, forming phosphodiester bonds",
+        "DNA polymerase joins the RNA nucleotides, forming phosphodiester bonds",
+        "RNA polymerase joins the RNA nucleotides, forming peptide bonds"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Phosphodiester bonds join nucleotides, not bases.",
+        "DNA polymerase acts in DNA replication, not in transcription.",
+        "Peptide bonds join amino acids."
+      ],
+      "hint": "Which bond joins the nucleotides in one strand of RNA?",
+      "why": "Hydrogen bonds form between complementary bases, without the enzyme. RNA polymerase forms the bonds along the mRNA strand.",
+      "write": "RNA polymerase joins adjacent RNA nucleotides, forming phosphodiester bonds.",
+      "from": "AQA report, November 2020, Paper 1: some students said that RNA polymerase forms hydrogen bonds, or bonds between bases."
+    }
+  ],
+  "takeHome": [
+    "In eukaryotes, transcription happens in the nucleus: hydrogen bonds between the DNA strands break, one strand is the template, and free RNA nucleotides pair by complementary base pairing (A with U, T with A, C with G, G with C).",
+    "RNA polymerase joins the RNA nucleotides by phosphodiester bonds.",
+    "In prokaryotes, transcription gives mRNA directly; in eukaryotes it gives pre-mRNA, which is spliced to remove introns, leaving exons joined as mRNA.",
+    "Pre-mRNA is spliced to remove the introns, forming mRNA, before translation."
+  ],
+  "vocabulary": [
+    {
+      "id": "transcription",
+      "term": "Transcription",
+      "meaning": "Making an RNA copy from the base sequence of a DNA strand.",
+      "topics": [
+        4,
+        8
+      ],
+      "prerequisites": [
+        "rnas",
+        "replication"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription",
+        "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
+      ],
+      "catchup": "#catchup-a4-transcription",
+      "variants": [
+        "transcribe",
+        "transcribed",
+        "transcribing"
+      ],
+      "here": "In eukaryotes the first RNA copy of a protein-coding gene is usually edited before it is translated."
+    },
+    {
+      "id": "rna-polymerase",
+      "term": "RNA polymerase",
+      "meaning": "An enzyme that joins RNA nucleotides using a DNA strand as the template.",
+      "topics": [
+        4,
+        8
+      ],
+      "prerequisites": [
+        "rnas",
+        "replication"
+      ],
+      "status": "core",
+      "support": "increased",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription",
+        "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
+      ],
+      "catchup": "#catchup-a4-transcription"
+    },
+    {
+      "id": "intron",
+      "term": "Intron",
+      "meaning": "A non-coding base sequence within a gene. Introns separate the exons.",
+      "topics": [
+        4,
+        8
+      ],
+      "prerequisites": [
+        "rnas",
+        "replication"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription",
+        "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
+      ],
+      "catchup": "#catchup-a4-transcription",
+      "variants": [
+        "introns"
+      ],
+      "here": "It is copied into pre-mRNA, then removed by splicing."
+    },
+    {
+      "id": "exon",
+      "term": "Exon",
+      "meaning": "A base sequence in a gene that codes for a sequence of amino acids.",
+      "topics": [
+        4,
+        8
+      ],
+      "prerequisites": [
+        "rnas",
+        "replication"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription",
+        "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
+      ],
+      "catchup": "#catchup-a4-transcription",
+      "variants": [
+        "exons"
+      ],
+      "here": "Exons can include parts that do not specify amino acids."
+    },
+    {
+      "id": "rna-splicing",
+      "term": "RNA splicing",
+      "meaning": "Removing introns from an RNA copy and joining the remaining sections together.",
+      "topics": [
+        4,
+        8
+      ],
+      "prerequisites": [
+        "rnas",
+        "replication"
+      ],
+      "status": "core",
+      "support": "selective",
+      "sources": [
+        "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+        "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+        "https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription",
+        "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
+      ],
+      "catchup": "#catchup-a4-transcription",
+      "variants": [
+        "splicing",
+        "spliced"
+      ],
+      "match": {
+        "cue": "RNA|intron|exon|transcript"
+      }
+    }
+  ],
+  "sourceManifest": "data/ocr-biology-a/module2/gene-expression-support-source.json"
+}
