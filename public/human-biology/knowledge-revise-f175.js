@@ -63,6 +63,12 @@
     markNotes: [{accept:["FSH stimulates follicular development"],notEnough:["FSH makes an egg"]},{accept:["a sharp rise in LH triggers release from the follicle"],notEnough:["LH is involved"]}],
     model: "FSH stimulates the follicle to mature. Release of the oocyte is a separate event triggered by a surge in LH.",
     explain: "Link each hormone to its own event.", misconception: "A mature follicle does not show that ovulation has occurred.", hintCue: "Which event has already happened?" });
+  X("a1-lining-hormones", "1.1", "apply", "produce", "f175/a1#cycle", "C:M R:L A:L S:L", {
+    catchup: "a1.cycle", type: "written", stem: "After menstruation the uterine lining rebuilds. After ovulation it stays thick. Explain how a different ovarian hormone contributes to each change.",
+    markPoints: ["Oestrogen from the growing follicle stimulates the lining to grow again.", "Progesterone from the corpus luteum helps maintain the lining after ovulation."],
+    markNotes: [{accept:["oestrogen stimulates repair or thickening of the endometrium"],notEnough:["oestrogen is released"]},{accept:["progesterone keeps the lining in place after ovulation"],notEnough:["progesterone comes next"]}],
+    model: "The growing follicle releases oestrogen, which stimulates the lining to rebuild. After ovulation, progesterone from the corpus luteum helps keep the lining thick.",
+    explain: "Match each hormone to its effect on the lining.", misconception: "The LH surge triggers ovulation. Progesterone helps maintain the lining afterwards.", hintCue: "Recall what the follicle releases before and after it becomes the corpus luteum." });
   X("a3-transport-meeting", "3.2", "apply", "produce", "f175/a3#blocked", "C:M R:L A:L S:M", {
     catchup: "a3", type: "written", stem: "Ovulation takes place, but both oviducts are completely blocked between the uterus and the usual site of fertilisation. Explain why sperm entering the uterus cannot fertilise the oocyte.",
     markPoints: ["Sperm normally travel from the uterus into an oviduct.", "The blockage prevents them from reaching the oocyte, so the gametes cannot meet."],
