@@ -173,7 +173,7 @@
           "Many exam questions give you the normal range. Some do not, so learn the values in this table.",
           "The BMI limits are lower for people from some ethnic groups. A normal peak flow depends on age, height and sex, so a patient’s reading is compared with their own best reading."],
           null, { caption: "Normal values for most adults", head: ["Normal value", "Outside this range"], rows: [
-            ["Blood pressure: 90/60 to 120/80 mmHg", "140/90 mmHg or more at a clinic is high. This is hypertension."],
+            ["Blood pressure: 90/60 to 120/80 mmHg", "A clinic reading of 140 mmHg systolic or 90 mmHg diastolic or higher is raised. Repeated measurements, usually at home or with a daytime monitor, help establish whether the pressure stays high."],
             ["BMI: 18.5 to 24.9 kg/m²", "Below 18.5 is underweight. 25 to 29.9 is overweight. 30 or more is obese."],
             ["Oxygen saturation: 95 to 100%", "A lower value means that the blood carries less oxygen."],
             ["Body temperature: about 37 °C", "Below 35 °C is hypothermia. 38 °C or more is a fever."]] }],
