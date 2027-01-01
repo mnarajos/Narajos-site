@@ -5,7 +5,7 @@
   const lesson = {
     title: "What can a cell sample or a tissue section show?",
     goal: "Match the sample to the feature a scientist needs to see and explain how collection can limit the conclusion.",
-    practice: "a2", revision: 1,
+    practice: false, revision: 1,
     explain: [
       "Cytology examines cells. In exfoliative cytology, cells shed from a surface or collected by brushing it can be examined. A cervical brush sample contains surface cells. It may reveal unusual cell shapes, but cannot show the full depth of the tissue.",
       "Intervention cytology obtains cells from a selected site, for example when a clinician takes a fine-needle aspirate from a lump. It can sample cells below a surface. An aspirate can miss the affected part of a lump, and separated cells give limited evidence about how they were arranged."
@@ -30,10 +30,13 @@
     {type: "input", key: "collect", heading: "Which cells enter the sample?", paragraphs: lesson.explain},
     {type: "input", key: "film", heading: "What can you recognise in a blood film?", photos: photos ? [photos.bloodFilm] : [], paragraphs: [
       "Look for the outlines of individual cells. Most are red cells, with a paler centre and no nucleus. The lymphocyte has a conspicuous nucleus. Compare like with like: a nucleus is normal in a lymphocyte and absent from a mature human red cell.",
-      "A stain gives contrast between structures. Crowding or damaged cells can make outlines difficult to interpret. An unusual shape is an observation; deciding what caused it needs additional evidence."
+      "In a school cheek-cell preparation, methylene blue helps the nucleus stand out from the surrounding cytoplasm. Staining changes contrast. Crowding or damaged cells can make outlines difficult to interpret. For example, a long, curved red cell with pointed ends differs from the usual round outline and can suggest sickling. Confirming the cause requires further evidence."
+    ]},
+    {type: "input", key: "disposal", heading: "What happens to used slides?", paragraphs: [
+      "A slide carrying human cells can pose both a contamination risk and a sharps risk. Follow the laboratory’s procedure for contaminated slides and sharps. Other contaminated disposables go into the designated biological waste stream."
     ]},
     {type: "input", key: "biopsy", heading: "When does the arrangement of cells matter?", photos: coeliac ? [coeliac] : [], paragraphs: [
-      "Histopathology examines tissue. Fixation preserves the sample and a thin section allows light through it. Staining increases contrast and mounting supports and protects the section for examination.",
+      "Histopathology examines tissue. Fixation preserves the sample. A thin section transmits more light than a thick one. Fewer layers of cells overlap, so individual cell outlines are easier to see. Staining increases contrast and mounting supports and protects the section for examination.",
       "In the small intestine, the normal lining has projecting villi. To assess whether they have become blunted, trace the surface of an intact, suitably oriented section. Loose cells cannot show the height of a villus. An oblique cut through a projection can also make it appear short."
     ]},
     {type: "ask", id: "missing-architecture", q: kit.choice("missing-architecture","Interpret","A sample contains well-preserved separate cells from the intestinal lining. Which question still needs an intact section?",1,[

@@ -13,6 +13,8 @@
   // General skills from topic areas 4 and 5 (terms, data types, errors) sit with area 1. Writing the assessed investigation and report stays excluded.
   const base = (id, section, level, support, source, cras) => ({
     id: "f173-r-" + id, unit: "f173", area: Number(section[0]) > 3 ? 1 : Number(section[0]), section, level, support, source, cras,
+    ...(["a2-cytology", "a2-prep-order"].includes(id) ? {catchup: "2.2.1"} : {}),
+    ...(["a1-chem", "a1-match", "a1-anaemia"].includes(id) || source.startsWith("f173/1.1.2#") ? {catchup: "1.1.2"} : {}),
     ...(id === "a3-centrifuge" ? {catchup: "3.4.centrifugation"} : {}),
     ...(id === "a3-hplc" ? {catchup: "3.4.hplc"} : {}),
     ...(id === "a3-flow" ? {catchup: "3.4.flowcytometry"} : {}),
@@ -58,6 +60,53 @@
 
 
   // ------------------------------------------------------------ Area 1 biomedical laboratories
+  // F173 1.1.2: choose the discipline from the clinical question.
+  X("discipline-cells", "1.1.2", "core", "produce", "f173/1.1.2#questions", "C:L R:L A:L S:L", {
+    type: "short", stem: "Give the specific term for the study of disease through changes in individual sampled cells.",
+    accepted: ["cytopathology", "cytological pathology", "diagnostic cytology"], model: "Cytopathology",
+    explain: "Cytology is the study of cells. Cytopathology applies this to disease-related changes.", misconception: "Histopathology also examines disease but retains the arrangement of cells in tissue.", hintCue: "Include the disease aspect in the discipline’s name." });
+  X("discipline-boundary", "1.1.2", "apply", "transfer", "f173/1.1.2#questions", "C:M R:M A:M S:M", {
+    type: "written", stem: "A cell sample contains unusual cells. A clinician now needs to know whether the normal boundary between tissue layers has been disrupted. Justify the choice of discipline using the evidence it can provide.",
+    markPoints: ["Histopathology examines a section retaining the tissue arrangement.", "The section can show the position of cells relative to the boundary, which loose cells cannot show."],
+    markNotes: [{accept:["a histopathologist examines tissue"],notEnough:["look at more cells"]},{accept:["see whether the normal boundary is intact"],notEnough:["see greater detail"]}],
+    model: "Histopathology can show where the unusual cells lie within a section. Individual cells provide evidence about appearance but lose their original positions when separated.",
+    explain: "The clinical question concerns the arrangement of cells.", misconception: "Higher magnification cannot restore the original positions of loose cells.", hintCue: "Which sample preserves the layers?" });
+  X("discipline-iron", "1.1.2", "apply", "transfer", "f173/1.1.2#anaemia", "C:M R:M A:M S:M", {
+    type: "written", stem: "Haematology reports low haemoglobin. Clinical chemistry reports low ferritin. Explain how combining the results helps a clinician investigate tiredness.",
+    markPoints: ["Low haemoglobin supports anaemia.", "Low ferritin supports low iron stores as a possible explanation for the anaemia."],
+    markNotes: [{accept:["reduced haemoglobin is evidence of anaemia"],notEnough:["the blood is weak"]},{accept:["the two findings together support iron-deficiency anaemia"],notEnough:["the patient must be eating too little iron"]}],
+    model: "Low haemoglobin supports anaemia. Low ferritin adds evidence that iron stores are depleted. The clinician still needs the history to investigate why iron is low.",
+    explain: "The findings answer different questions about the same patient.", misconception: "Neither value establishes how the iron deficiency arose.", hintCue: "What does each measurement tell you about?" });
+  X("discipline-method-comparison", "1.1.1", "apply", "transfer", "f173/1.1.2#questions", "C:M R:M A:L S:M", {
+    catchup: "1.1.2", type: "written",
+    stem: "A laboratory splits one blood sample and measures haemoglobin by two methods. The results differ. Explain what the comparison can tell the researchers and what evidence would be needed to monitor the patient.",
+    markPoints: ["The difference shows how closely the methods agreed on this sample. Both portions came from the same collection.", "Monitoring change requires comparable measurements from the patient at different times."],
+    markNotes: [{accept:["the methods gave different readings on the same material"],notEnough:["the patient’s haemoglobin fell between the two tests"]},{accept:["compare later blood samples with the earlier result using a consistent method"],notEnough:["measure the original tube again tomorrow"]}],
+    model: "The two readings show a difference between methods on this sample. They cannot show a change in the patient because the blood was collected only once. To monitor the patient, compare results from separate collections over time using a consistent method.",
+    explain: "Look at what changed between the measurements: the method or the time the blood was collected.",
+    misconception: "One disagreement does not establish which method is more accurate overall.", hintCue: "How many times was blood collected from the patient?" });
+  X("discipline-description", "1.1.2", "core", "produce", "f173/1.1.2#anaemia", "C:L R:M A:L S:L", {
+    type: "short", stem: "A blood-film report describes red cells as unusually pale. Which term classifies this finding by the kind of data reported?",
+    accepted: ["qualitative", "qualitative data", "qualitative observation", "qualitative finding", "qualitative result"], model: "Qualitative",
+    explain: "Pale describes appearance. A numerical haemoglobin concentration would be quantitative.", misconception: "Using a microscope does not make every observation numerical.", hintCue: "Does the report give a description or a measurement?" });
+  X("discipline-compatibility", "1.1.2", "apply", "transfer", "f173/1.1.2#questions", "C:M R:M A:M S:M", {
+    type: "written", stem: "Two patients have the same haemoglobin concentration. Explain why this does not establish that the same donor unit would be compatible with both.",
+    markPoints: ["Haemoglobin concentration gives no information about the patients’ blood groups or relevant antibodies.", "Transfusion science assesses compatibility between donor blood and each recipient."],
+    markNotes: [{accept:["haemoglobin level does not identify blood group"],notEnough:["their blood is different"]},{accept:["group and check compatibility for each patient"],notEnough:["repeat the haemoglobin measurement"]}],
+    model: "Haemoglobin concentration measures an amount. People with the same concentration can have different blood groups. Transfusion science checks compatibility for each recipient.",
+    explain: "Choose evidence that answers the compatibility question.", misconception: "A repeat concentration can confirm the measurement but cannot establish compatibility.", hintCue: "What does a haemoglobin measurement leave unknown?" });
+  X("discipline-antibodies", "1.1.2", "apply", "transfer", "f173/1.1.2#questions", "C:M R:M A:M S:M", {
+    type: "written", stem: "Immunology detects an antibody in someone who recently developed joint pain. The antibody can persist for years. Explain why the clinician needs the patient's history.",
+    markPoints: ["The antibody provides evidence of an immune response that may predate the pain.", "The timing and other clinical findings help judge whether the response is relevant to the present symptoms."],
+    markNotes: [{accept:["the antibody may reflect an earlier response"],notEnough:["the test is inaccurate"]},{accept:["compare onset of symptoms with earlier findings"],notEnough:["a positive result proves the cause"]}],
+    model: "The antibody may have been present long before the pain began. The clinician can compare the history, examination and other results before deciding whether the findings are connected.",
+    explain: "Detection of an antibody alone does not date the response.", misconception: "Two findings in the same patient need not have the same cause.", hintCue: "Which event can the laboratory result date?" });
+  X("discipline-virology", "1.1.2", "apply", "produce", "f173/1.1.2#questions", "C:M R:L A:M S:L", {
+    type: "written", stem: "A referral requests specialist interpretation of evidence for a viral infection. Describe the relevant specialism and explain its relationship to medical microbiology.",
+    markPoints: ["Virology specialises in viruses and viral infection.", "Medical microbiology investigates infection more broadly, including infections caused by bacteria."],
+    markNotes: [{accept:["a virologist"],notEnough:["blood testing"]},{accept:["virology focuses on one group of infectious agents within the broader work on infection"],notEnough:["microbiology studies bacteria only"]}],
+    model: "Virology provides the virus-specific expertise. Medical microbiology has a broader remit covering infectious agents, including bacteria.",
+    explain: "The suspected agent determines which specialist expertise is relevant.", misconception: "A referral to virology does not by itself establish a viral diagnosis.", hintCue: "Which term describes the narrower specialism?" });
   S("a1-chem", "1.1.2", "warmup", "recognise", "f173/a1#roles", "C:L R:M A:L S:L",
     "Which laboratory discipline would measure the urea concentration in a blood sample?",
     [["Clinical chemistry", ""],
@@ -100,6 +149,37 @@
      ["White cell count", "Bursting red cells does not increase the number of white cells."],
      ["Platelet count", "Red-cell damage does not add platelets."]],
     "Red cells contain a lot of potassium. When they burst, it enters the plasma and raises the measured level.", "What do red cells contain a lot of?");
+  X("potassium-repeat", "1.2", "apply", "produce", "f173/a1#samples", "C:M R:L A:M S:M", {
+    type: "written",
+    stem: "A blood sample contains damaged red cells. Two measurements of plasma potassium from that tube are equally high. Assess whether their agreement establishes that the patient’s plasma potassium was high before collection.",
+    markPoints: ["Damaged red cells can release potassium into the plasma after collection.", "Both measurements share that change, so agreement cannot establish the level before collection."],
+    markNotes: [
+      {accept: ["potassium from inside red cells can raise the measured plasma concentration"], notEnough: ["the blood was damaged, without explaining how this affects potassium"]},
+      {accept: ["retesting the same tube repeats a possible handling error", "both readings describe the same altered sample, leaving the original value uncertain"], notEnough: ["the patient’s potassium must have been normal"]}
+    ],
+    model: "Potassium released from damaged red cells could raise the concentration in the tube. Both measurements sampled that same plasma. They agree about the tube, but the patient’s original level could have been lower.",
+    explain: "Agreement between repeats tests consistency. It cannot correct a change that happened before either measurement.",
+    misconception: "Repeat measurements can agree even when both are affected by the same handling error.",
+    hintCue: "What happened to the sample before it was measured twice?" });
+  X("sample-record-access", "1.2", "apply", "transfer", "f173/a1#traceability", "C:M R:M A:L S:M", {
+    type: "written", stem: "Only authorised staff can open a blood result. The sample label and the request give different dates of birth. Explain what the access restriction protects and why the result should not yet be assigned to the patient.",
+    markPoints: ["Restricting access helps keep the patient’s health information confidential.", "The conflicting identifiers leave the source of the sample uncertain. The laboratory must resolve the discrepancy before linking the result to the patient."],
+    markNotes: [{accept:["only staff with permission can see the result"],notEnough:["the system is safe"]},{accept:["permission to view the record does not establish who supplied the sample"],notEnough:["choose whichever date seems more likely"]}],
+    model: "The restriction protects confidentiality by limiting who can see the result. It cannot tell staff whose blood was tested. The two dates disagree, so assigning the result now could put it in the wrong patient’s record.",
+    explain: "Access permission answers who may see a record. Matching identifiers helps establish whose result belongs there.",
+    misconception: "A plausible result cannot settle an identity mismatch.", hintCue: "Which question does a permission check answer? Which question is still open?" });
+  X("glucose-seal", "1.2", "apply", "transfer", "f173/a1#samples", "C:M R:L A:L S:M", {
+    type: "written",
+    stem: "A tube of whole blood arrives sealed after a delay. Explain what the seal protects against and why a glucose preservative serves a different purpose.",
+    markPoints: ["The seal helps contain the blood and prevent leakage or exposure during transport.", "Cells can still use glucose inside a sealed tube. A suitable preservative slows that use, helping the result reflect the concentration at collection."],
+    markNotes: [
+      {accept: ["the closed tube reduces the chance of blood spilling onto someone handling it"], notEnough: ["it keeps the sample safe, without identifying a risk"]},
+      {accept: ["slower glycolysis helps limit the fall in glucose after collection"], notEnough: ["the preservative replaces glucose already used"]}
+    ],
+    model: "The seal helps keep blood inside the tube during transport. Cells in the blood can still use glucose, lowering its concentration. A preservative slows this loss. It cannot restore glucose already used.",
+    explain: "A seal limits leakage. A glucose preservative acts on a process inside the sample.",
+    misconception: "An intact seal alone cannot establish that the glucose concentration stayed the same.",
+    hintCue: "What could happen outside the tube, and what could still happen inside it?" });
   // F173 1.3: fictional measurements and limits for independent interpretation.
   X("reference-limit", "1.3", "apply", "produce", "f173/1.3#groups", "C:M R:M A:L S:M", {
     catchup: "1.3", type: "number", stem: "A fictional marker has reference intervals of 12–28 units/L at ages 18–30 and 18–38 at ages 60–75. A 68-year-old has 41 units/L. By how much does this exceed the relevant upper limit?",
@@ -180,7 +260,69 @@
      ["It uses electrons to see inside thin sections", "That describes TEM."],
      ["It shows the surface topography of a specimen coated in a thin metal layer", "That describes SEM."],
      ["It needs no light at all, because it detects heat given off by the cells", "Confocal microscopes use laser light."]],
-    "A pinhole collects light from one plane, so each optical section is sharp and they can be stacked.", "What does the pinhole do?");
+    "The pinhole blocks much of the out-of-focus light. Images from successive depths can be stacked to show the three-dimensional arrangement.", "What does the pinhole do?");
+  X("confocal-depth", "2.1", "apply", "transfer", "f173/a2#fluorescence", "C:M R:M A:L S:M", {
+    type: "written", stem: "A fluorescent dye labels DNA in a cheek cell. One confocal image shows no clear signal at the centre of the cell. An image taken deeper down shows a bright patch there. Explain how both observations can be valid.",
+    markPoints: ["Each optical section mainly records light from a different depth in the same cell.", "Labelled DNA in the deeper layer can produce a bright patch even though no clear signal was detected at that position in the first layer."],
+    markNotes: [{accept:["the pinhole blocks much of the out-of-focus light"],notEnough:["the second image is more magnified"]},{accept:["one dark optical section cannot establish that the whole cell lacks DNA"],notEnough:["DNA appeared when the focus changed"]}],
+    model: "The images show the same position at different depths. The deeper section passes through a region containing labelled DNA. The first section can miss that region even though the DNA was present in the cell all along.",
+    explain: "The dye determines what produces the signal. The focal plane determines which depth contributes most clearly.",
+    misconception: "A dark area in one optical section does not show that the whole cell lacks the labelled molecule.", hintCue: "What changes when the focal plane moves deeper into the cell?" });
+  // F173 2.2.1: sample quality, visual evidence and interpretation.
+  X("cytology-aspirate", "2.2.1", "apply", "produce", "f173/2.2.1#collect", "C:M R:L A:M S:M", {
+    catchup: "2.2.1", type: "written", stem: "A clinician needs cells from inside a lump beneath an intact surface. Justify using surface brushing or fine-needle aspiration for this sample.",
+    markPoints: ["Fine-needle aspiration can collect cells from the selected site below the surface.", "A brushing would mainly collect cells from the overlying surface."],
+    markNotes: [{accept:["target the lump with an aspirate"],notEnough:["a needle is more accurate"]},{accept:["surface cells may not represent the lump"],notEnough:["the brush is smaller"]}],
+    model: "The aspirate can sample cells within the lump. Brushing the intact surface could give well-preserved cells from the wrong location.",
+    explain: "Choose a method that reaches the tissue of interest.", misconception: "A clear image cannot compensate for sampling a different site.", hintCue: "Where would each sample come from?" });
+  X("cytology-negative", "2.2.1", "apply", "transfer", "f173/2.2.1#collect", "C:M R:M A:M S:M", {
+    catchup: "2.2.1", type: "written", stem: "Only normal-looking cells are found in a small aspirate from a lump containing several distinct areas. Explain one limit to the conclusion.",
+    markPoints: ["The finding describes the cells that entered the sample.", "An abnormal area elsewhere in the lump might have been missed."],
+    markNotes: [{accept:["those particular cells look normal"],notEnough:["the whole lump is normal"]},{accept:["sampling one region can miss a local change"],notEnough:["the slide is small"]}],
+    model: "The observed cells look normal, but the needle sampled only part of the lump. The result cannot exclude abnormal cells in another region.",
+    explain: "Representativeness depends on the site sampled.", misconception: "Counting more cells from the same spot need not cover another region.", hintCue: "Which parts of the lump contributed cells?" });
+  X("cytology-fix", "2.2.1", "core", "produce", "f173/2.2.1#biopsy", "C:L R:L A:L S:L", {
+    catchup: "2.2.1", type: "short", stem: "Name the preparation process used to preserve cell structure before a stored tissue sample is examined.",
+    accepted: ["fixation", "fixing", "fixing the tissue", "chemical fixation", "tissue fixation"], model: "Fixation",
+    explain: "Fixation helps preserve cell and tissue structure for later examination.", misconception: "Staining mainly changes contrast.", hintCue: "Which step limits structural change after collection?" });
+  X("cytology-stain", "2.2.1", "apply", "produce", "f173/2.2.1#film", "C:M R:M A:L S:M", {
+    catchup: "2.2.1", type: "written", stem: "After methylene blue is added to a cheek-cell preparation, the nucleus is easier to see at the same magnification. Explain why.",
+    markPoints: ["The nucleus stains more strongly than the surrounding material.", "The difference in contrast makes its outline easier to distinguish."],
+    markNotes: [{accept:["the nucleus appears darker"],notEnough:["the cell is blue"]},{accept:["it stands out from the cytoplasm"],notEnough:["the microscope enlarges it more"]}],
+    model: "The nucleus takes up the stain more strongly than the surrounding cytoplasm. The difference in shade makes its boundary easier to see.",
+    explain: "A change in contrast can improve visibility at a fixed magnification.", misconception: "The stain does not enlarge the nucleus.", hintCue: "Compare the nucleus with the material around it." });
+  X("cytology-mount", "2.2.1", "core", "produce", "f173/2.2.1#biopsy", "C:L R:L A:L S:L", {
+    catchup: "2.2.1", type: "short", stem: "Name the preparation step that supports and protects a stained section on a slide for examination.",
+    accepted: ["mounting", "mounting the section", "mounting the specimen", "mounting the sample", "slide mounting"],
+    model: "Mounting", explain: "The mounted section is supported on the slide and protected for viewing.", misconception: "Fixation preserves structure before viewing.", hintCue: "The section has already been stained." });
+  X("cytology-red-shape", "2.2.1", "apply", "transfer", "f173/2.2.1#film", "C:M R:M A:M S:M", {
+    catchup: "2.2.1", type: "written", stem: "Compare the central red cell with neighbouring red cells. Describe one visible difference and explain what it could indicate.",
+    figure: {src: "/assets/micrographs/hb-sickle-cell-blood-film.webp", width: 600, height: 600,
+      alt: "Blood film. Many cells have rounded outlines and pale centres. A narrow cell near the centre is bent with pointed ends.",
+      credit: "Gregory Kato", source: "https://commons.wikimedia.org/wiki/File:Red_Blood_Cells_in_Sickle_Cell_Disease.jpg",
+      licenceName: "CC BY-SA 4.0", licence: "https://creativecommons.org/licenses/by-sa/4.0/", adaptation: "Resized and converted to WebP."},
+    markPoints: ["The central cell is elongated and curved with pointed ends compared with the rounder neighbouring cells.", "This appearance is consistent with sickling. The image alone cannot establish a diagnosis."],
+    markNotes: [{accept:["narrow and pointed compared with the round red cells"],notEnough:["it looks different"]},{accept:["a sickled red cell is possible"],notEnough:["the image proves a particular genotype"]}],
+    model: "The central cell has a long, curved outline and pointed ends. Most nearby red cells look round. The shape suggests sickling, although the film alone cannot establish its cause.",
+    explain: "Compare cells of the same type and separate the visible change from the interpretation.", misconception: "A cell outline does not reveal a person's genotype.", hintCue: "Trace the outlines of the central cell and two neighbours." });
+  X("cytology-thin-section", "2.2.1", "apply", "produce", "f173/2.2.1#biopsy", "C:M R:L A:L S:L", {
+    catchup: "2.2.1", type: "written", stem: "Two stained sections from the same tissue are viewed with light from below. The thicker section looks darker at the same lamp setting. Explain how cutting a thinner section can help you distinguish individual cells.",
+    markPoints: ["Light passes through less tissue, so more reaches the objective lens.", "Fewer layers of cells lie above one another, so their outlines overlap less."],
+    markNotes: [{accept:["the thinner slice transmits more light"],notEnough:["the lamp gets brighter"]},{accept:["there are fewer superimposed cell profiles"],notEnough:["the cells become larger"]}],
+    model: "In a thinner slice, light passes through less stained tissue before reaching the lens. Fewer cell layers overlap, so neighbouring outlines are easier to distinguish.",
+    explain: "Link thickness to both the light reaching the lens and the cells visible along its path.", misconception: "Cutting a thinner section does not change the magnification.", hintCue: "Trace the light from below the slide to the lens above it." });
+  X("cytology-section-angle", "2.2.1", "apply", "transfer", "f173/2.2.1#biopsy", "C:M R:M A:M S:M", {
+    catchup: "2.2.1", type: "written", stem: "In one intestinal section a villus looks short. The cut might have crossed the villus at an angle. Describe evidence that would strengthen a claim of genuine shortening.",
+    markPoints: ["Examine suitably oriented sections showing the full extent from base to tip.", "Short villi across several well-oriented profiles support a change in the tissue."],
+    markNotes: [{accept:["check sections along the long axis"],notEnough:["increase the magnification"]},{accept:["the finding persists in multiple correctly oriented villi"],notEnough:["one short profile proves damage"]}],
+    model: "Check that the base and tip are visible in the same plane. Repeatedly finding shortened villi in well-oriented sections would make an accidental cut through part of a villus a less likely explanation.",
+    explain: "The plane of a section affects the profile it reveals.", misconception: "Magnifying an oblique cut cannot recover the missing part of the structure.", hintCue: "What would let you see the entire height?" });
+  X("cytology-disposal", "2.2.1", "apply", "produce", "f173/2.2.1#disposal", "C:M R:L A:M S:M", {
+    catchup: "2.2.1", type: "written", stem: "A chipped glass slide carries a human cell sample. Explain why it belongs in the laboratory’s designated contaminated-sharps container.",
+    markPoints: ["The chipped glass could cut someone handling waste.", "The sample could contaminate a wound, so the container must be suitable for contaminated sharps."],
+    markNotes: [{accept:["the rigid container contains sharp glass"],notEnough:["glass can be recycled"]},{accept:["it protects handlers against exposure to biological material"],notEnough:["the cells are definitely infectious"]}],
+    model: "The slide can cut a handler and expose the cut to human material. A designated contaminated-sharps container addresses both hazards during disposal.",
+    explain: "Select the waste stream for both the material and the contamination risk.", misconception: "Ordinary glass recycling does not address the biological hazard.", hintCue: "Consider both the glass and what is on it." });
   S("a2-cytology", "2.2.1", "core", "recognise", "f173/a2#preparing", "C:M R:M A:M S:L",
     "Cells brushed from the surface of the cervix are examined on a slide. What kind of sample is this?",
     [["An exfoliative cytology sample", ""],
