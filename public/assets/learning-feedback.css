@@ -184,5 +184,5 @@ body.course-human-biology .learning-celebration__pulse { display: block; stroke:
 }
 
 /* Occasional sign-off under a finished set; see learning-feedback.js. */
-.learning-feedback[data-sign-off]{flex-wrap:wrap}
-.learning-feedback[data-sign-off]::after{content:attr(data-sign-off);flex-basis:100%;font-size:1rem;font-weight:600}
+
+.learning-feedback[data-sign-off]::after{content:attr(data-sign-off);display:block;margin-top:.25rem;font-size:1rem;font-weight:600}
