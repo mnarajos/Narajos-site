@@ -462,6 +462,7 @@ var systemsShares = {
  "lp-f170-semen-two-men",
  "lp-f170-miscarriage-claim",
  "lp-f170-capsule-enzyme",
+ "lp-f170-cold-heat-balance",
  "lp-f170-old-man-cold",
  "lp-f170-variation-answer",
  "lp-f170-pregnant-no-egg",

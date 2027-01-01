@@ -21,6 +21,16 @@ written("select-controls", "5.2", "apply", 3, "case", "Choosing controls for a s
  "Controls should represent the population that supplied the cases. Their earlier exposure is something to measure after selection.",
  "A control in a case-control study can have the exposure being investigated.",
  "Which workers have no chance of entering the control group under this rule?");
+written("cf-two-findings", "1.2.1.oxygen", "apply", 4, "case", "Two findings in cystic fibrosis",
+ "A teenager with cystic fibrosis has repeated chest infections and oily stools. Explain how the same change in mucus can contribute to both findings.",
+ [["Thick mucus is harder to clear from the airways.", ["sticky mucus remains in the airways"], ["the lungs are damaged"]],
+  ["Bacteria can remain and multiply in the retained mucus, increasing the risk of chest infection.", ["trapped microbes are less easily cleared, making infections more likely"], ["the mucus itself causes infection"]],
+  ["Thick mucus may block pancreatic ducts, so less lipase reaches the small intestine.", ["fewer pancreatic digestive enzymes reach the gut"], ["the pancreas stops making enzymes"]],
+  ["Less fat is digested, so more fat passes out in the stools.", ["less fat is broken down for absorption and more is lost in faeces"], ["digestion changes"]]],
+ "Credit linked explanations for the airway and digestive findings. Naming a symptom alone does not explain it.",
+ "Thick mucus is difficult to clear from the airways. Bacteria can remain there and multiply, increasing the risk of infection. In the pancreas, thick mucus can obstruct ducts. Less lipase reaches the small intestine, so more fat remains undigested and passes out in the stools.",
+ "In the airways, mucus clearance helps remove microbes. In the digestive system, the duct carries enzymes to the food.",
+ "A blocked pancreatic duct can prevent enzymes reaching the gut even when the pancreas makes them.", "For each finding, think about what would normally be carried away or delivered.");
 written("terms", "1.1", "core", 2, "outline", "Two medical terms", "State what is meant by a medical sign and by a medical syndrome.",
  [["Sign: something about a disease that another person can see or measure.", ["a finding from an examination or a test, such as a rash or a high temperature"], ["something that the patient feels"]],
   ["Syndrome: a group of signs and symptoms that occur together.", ["a set of signs and symptoms"], ["a disease", "several diseases"]]],
@@ -132,11 +142,11 @@ written("cream-trial", "5.2.trials", "apply", 4, "case", "Weaknesses of a trial"
   ["The sample is small. Use many more patients.", ["one unusual result has a large effect"], ["there are 24 patients"]],
   ["All of the patients are from one hospital. Use patients from several hospitals.", ["the sample may not represent all patients"], ["they are all the same"]],
   ["The trial is short. Continue it for several months.", ["later effects would be missed"], ["one week is a week"]],
-  ["Patients score their own pain, and people describe pain differently. Measure something as well, such as grip strength.", ["use DAS28"], ["the patients may lie"]]],
+  ["Patients know they are using the new cream. Expectations could affect their pain ratings. Use identical-looking trial creams and keep patients unaware of which one they receive.", ["Mask treatment allocation so expectations are less likely to influence reported pain."], ["Pain scores are useless because patients report them. Pain ratings are relevant to the symptom being studied."]]],
  "two for each weakness: one for the weakness and one for the improvement. You need two weaknesses.",
  "There is no control group, so the patients may feel better because they expect to. The company should give half of the patients a placebo cream. The sample is also small, so one unusual result has a large effect. The company should use many more patients, from several hospitals.",
  "Consent is good practice, so it is not a weakness.", "‘Make it more reliable’ is not an improvement. Say what the company should change.", "Think about the groups, the number of patients, where they are from, and the time.",
- { needPoints: 2, caseNotes: ["24 patients from one hospital agree to take part.", "All of them use the new cream for one week.", "They give their pain a score from 0 to 10, before and after."] });
+ { needPoints: 2, caseNotes: ["24 patients from one hospital agree to take part.", "They all know they are using the new cream for one week.", "They give their pain a score from 0 to 10, before and after."] });
 written("lyme-chart", "1.3.1.bacteria", "apply", 3, "case", "Three points from a bar chart", "The bar chart shows the number of cases of Lyme disease in one region in one year.\n\nIdentify three things that the bar chart shows.",
  [["Most cases are in July to September (141).", ["the peak is in July to September"], ["there are 141 cases (without saying when)"]],
   ["The fewest cases are in January to March (12).", ["cases are low in winter"], ["some months are low"]],

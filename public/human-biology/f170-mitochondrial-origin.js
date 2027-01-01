@@ -37,6 +37,10 @@
       ["Its ribosomes resemble bacterial ribosomes.", ""],
       ["Its membrane controls the movement of substances.", "Many organelles regulate exchange across a membrane. That function alone gives little evidence for bacterial ancestry."]
     ], "The comparison identifies a specific similarity in the machinery for making proteins. That observation contributes evidence alongside the DNA and division patterns.", ["Which observation compares a particular structure with its bacterial counterpart?"], "Revisit the comparison of ribosomes.")},
+    {type: "input", key: "peer-review", heading: "How are claims about ancestry checked?", paragraphs: [
+      "Before a journal publishes a study, other scientists with relevant expertise can examine its methods, results and conclusions. This is peer review.",
+      "Suppose a team claims that finding proteins in mitochondria establishes bacterial ancestry. A reviewer could point out that proteins occur in many cell structures and ask the team to narrow its conclusion. A published claim can still change as new evidence emerges."
+    ]},
     {type: "ask", id: "ancestry", heading: "Try it yourself", q: transfer}
   ]);
 })();

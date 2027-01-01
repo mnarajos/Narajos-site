@@ -17,19 +17,30 @@ Priority reflects the examined units first, together with specific high-value tr
 | Requirements | Rows | Verified | Taught | Practised | Represented | Gap | Review | Unresolved | Centre-only |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [F170](human-biology-curriculum/f170.md) | 230 | 63 | 17 | 145 | 5 | 0 | 0 | 0 | 0 |
-| [F171](human-biology-curriculum/f171.md) | 148 | 33 | 25 | 88 | 2 | 0 | 0 | 0 | 0 |
+| [F171](human-biology-curriculum/f171.md) | 148 | 33 | 24 | 89 | 2 | 0 | 0 | 0 | 0 |
 | [F172](human-biology-curriculum/f172.md) | 67 | 5 | 6 | 53 | 0 | 0 | 3 | 0 | 0 |
 | [F173](human-biology-curriculum/f173.md) | 94 | 5 | 5 | 52 | 1 | 0 | 21 | 0 | 10 |
 | [F174](human-biology-curriculum/f174.md) | 68 | 3 | 0 | 51 | 0 | 0 | 14 | 0 | 0 |
 | [F175](human-biology-curriculum/f175.md) | 61 | 8 | 3 | 46 | 0 | 0 | 2 | 0 | 2 |
 | [F176](human-biology-curriculum/f176.md) | 60 | 3 | 2 | 0 | 0 | 0 | 16 | 38 | 1 |
 | [F177](human-biology-curriculum/f177.md) | 46 | 7 | 1 | 2 | 0 | 0 | 3 | 32 | 1 |
-| [Shared skills](human-biology-curriculum/shared-skills.md) | 49 | 3 | 1 | 12 | 1 | 0 | 13 | 19 | 0 |
-| **All rows** | **823** | **130** | **60** | **449** | **9** | **0** | **72** | **89** | **14** |
+| [Shared skills](human-biology-curriculum/shared-skills.md) | 49 | 11 | 1 | 13 | 1 | 0 | 8 | 15 | 0 |
+| **All rows** | **823** | **138** | **59** | **451** | **9** | **0** | **67** | **85** | **14** |
 
 [Batch 23 foundations audit, scientific evidence and outstanding applications](human-biology-curriculum/batch-23.md).
 
 [Targeted F170/F171 improvements and verification](human-biology-curriculum/targeted-improvements.md).
+
+## Examined-unit Revise session sizes
+
+With main at `bbe0d8fd4`, a fresh Chromium session followed **Revise this lesson** from each of the 46 numbered specification sections on production. Every queue contained distinct question IDs.
+
+| Unit | Sections checked | Released session sizes | Coordinator follow-up |
+| --- | ---: | --- | --- |
+| F170 | 28 | Fourteen sections had 10, one had 12, one had 14 and twelve had 15. | Prioritise rows needing independent application when choosing new items. All section counts met the 10–20 target. |
+| F171 | 18 | Fourteen had 10 and two had 11. Health data (5.1.1) had 6 and analytics (5.1.2) had 7. | [PR #2060](https://github.com/mnarajos/Narajos-site/pull/2060) produced 10 in each on mobile and desktop locally. Repeat the two production checks after release. |
+
+These counts describe one selection per numbered section. Focused lessons have their own routes. The unit ledgers track distinct learning objectives and the evidence for independent transfer separately.
 
 ## Earlier overview of examined units
 

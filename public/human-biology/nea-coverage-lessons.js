@@ -160,6 +160,7 @@
           "A count can only be a whole number, so it is discrete.", "Which is counted, not measured?"],
         ["i", "tables", "Tables and other records", [
           "Record all the data as they are collected, including every repeat, not only the mean. In a results table, put the independent variable in the first column. Put the quantity and its unit in each heading, such as Volume / cm³, and not in the body of the table. For readings from the same instrument on the same setting, record the precision it supports. If it fails to take a reading, mark the entry as missing and note why. A zero means that zero was measured.",
+          "When you convert a reading, convert its smallest measurement step as well. A mass of 1240 mg measured to the nearest 10 mg is 1.24 g to the nearest 0.01 g. There are 1000 mg in 1 g.",
           "Other formats suit other evidence. A labelled drawing or a photograph records what a slide looked like. A spreadsheet helps with calculations and graphs. A datalogger records many readings automatically over time."]],
         ["c", "heading", "Which column heading is written correctly?", "Volume of acid / cm³",
           [["Volume of acid (lots)", "A heading needs a unit, not a description."], ["cm³ only, with no name", "A heading needs the quantity as well as the unit."], ["Volume, with units in rows", "Units go in the heading, not in each row."]],

@@ -8,9 +8,9 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HSW1-r01 | Develop and test predictions and hypotheses | Knowledge | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
+| HSW1-r01 | Develop and test predictions and hypotheses | Explain/apply | [F173 planning terms](https://narajos.com/human-biology/#catchup/f173/4.2.skills); [F171 choosing a method](https://narajos.com/human-biology/#catchup/f171/5.2.method) | Contrast a null hypothesis with a directional prediction; test the splint-tab prediction using fastening time | `f173-r-skills-hypothesis`, `lp-f171-predict-instructions` (written); `f173-r-a1-support-not-proof` (selection) | Two light levels and two formats of appointment instructions | Students construct a null hypothesis, predict a measurable difference and describe a comparison to test it. This is reasoning about a test; practical enactment is centre-led. | Verified | Medium | Maintain |
 | HSW1-r02 | Use a model and evaluate its limitations | Analyse/evaluate | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
-| HSW1-r03 | Understand the purpose of peer review | Knowledge | — | — | `f177-stages` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| HSW1-r03 | Understand the purpose of peer review | Explain | [F170 mitochondrial ancestry](https://narajos.com/human-biology/#catchup/f170/1.1.1.endosymbiosis) | A reviewer challenges an ancestry claim supported only by the presence of proteins | `lp-f170-peer-review` (independent written retrieval) | — | The response identifies who reviews a study and what they examine. Peer review and independent replication serve different purposes. | Verified | Medium | Maintain |
 
 ## HSW2
 
@@ -27,9 +27,9 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HSW3-r01 | Choose an experimental design and fair comparison | Explain/apply | — | — | `skills:variables` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
-| HSW3-r02 | Identify control, independent and dependent variables | Knowledge | — | — | `skills:variables` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
-| HSW3-r03 | Use appropriate representations and technology | Knowledge | — | — | `skills:variables` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| HSW3-r01 | Choose an experimental design and fair comparison | Explain/apply | [F171 study design](https://narajos.com/human-biology/#catchup/f171/5.2); [F171 clinical trials](https://narajos.com/human-biology/#catchup/f171/5.2.trials); [F173 planning terms](https://narajos.com/human-biology/#catchup/f173/4.2.skills) | Choose a design from how groups enter a study; compare treatment and control groups | `f171-hearing-study-design`, `sa-f171-cream-trial`, `f173-r-skills-control` | Hearing records, trial notes and cooling intervals | The hearing question names two candidate designs. The pupil chooses one and explains how the starting groups allow a risk comparison. Trial and cooling questions independently assess fair comparison. | Verified | Medium | Maintain |
+| HSW3-r02 | Identify control, independent and dependent variables | Explain/apply | [F173 planning terms](https://narajos.com/human-biology/#catchup/f173/4.2.skills) | Change temperature, measure enzyme activity and hold other conditions constant | `f173-r-skills-outcome`, `f173-r-skills-control`; `skills:variables` | Glove thickness and fastening time; insulation and cooling time | The lesson queue requires the name of the measured variable and an explanation of a control. The generated skills set separately asks learners to identify the changed variable. | Verified | Medium | Maintain |
+| HSW3-r03 | Use appropriate representations and technology | Explain/apply | [F173 recording data](https://narajos.com/human-biology/#catchup/f173/4.3.recording) | Compare a labelled image, a spreadsheet and a logger by the evidence each preserves | `f173-r-record-trace`, `f173-r-record-image` | Brief changes in temperature; nuclear outlines | Separate written questions require a method and a reason: a sufficiently short sampling interval can capture a brief temperature rise; an image retains shape that a width measurement omits. | Verified | Medium | Maintain |
 
 ## HSW4
 
@@ -46,7 +46,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HSW5-r01 | Use appropriate units and precision in data | Knowledge | — | — | `skills:evidence` candidate | — | Review the candidate against this exact demand. | Review | Medium | Review |
+| HSW5-r01 | Use appropriate units and precision in data | Explain/apply | [F173 recording data](https://narajos.com/human-biology/#catchup/f173/4.3.recording) | A table heading identifies the quantity and unit; the instrument determines recording precision | `f173-r-record-heading` (written), `f173-r-a1-table-precision` (selection), `f173-r-record-mass-precision` (written) | Pupil diameter in millimetres and repeated burette readings | Learners supply a heading, then convert both a balance reading and its display step to report a value at the supported precision. | Verified | Medium | Maintain |
 | HSW5-r02 | Analyse results and make justified inferences | Analyse/evaluate | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
 
 ## HSW6
@@ -55,8 +55,8 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HSW6-r01 | Distinguish repeatability, validity and accuracy | Explain/apply | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
-| HSW6-r02 | Identify limitations and improve methods | Analyse/evaluate | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
+| HSW6-r01 | Distinguish repeatability, validity and accuracy | Explain/apply | [F173 errors and anomalies](https://narajos.com/human-biology/#catchup/f173/5.1.errors) | A balance with an offset gives consistent readings away from its reference | `f173-r-errors-accuracy`, `f173-r-errors-reference`, `f173-r-errors-validity` | Reference-bath readings and a two-condition enzyme comparison | Learners recall accuracy, correct an offset and explain why repeating a confounded comparison cannot isolate concentration. These are knowledge checks for coursework. | Verified | Medium | Review other HSW6 contexts |
+| HSW6-r02 | Identify limitations and improve methods | Analyse/evaluate | [F171 clinical trials](https://narajos.com/human-biology/#catchup/f171/5.2.trials); [F173 errors](https://narajos.com/human-biology/#catchup/f173/5.1.errors) | Identify a trial weakness and pair it with a specific improvement | `sa-f171-cream-trial`, `f173-r-errors-validity`, `f173-r-errors-unexplained` | Fictional trial notes, a comparison with two variables changed, and a laboratory record | The trial asks for two matched improvements. The F173 questions require an explanation of the confound or an evidence-based response to an unexplained reading. | Verified | Medium | Review other HSW6 contexts |
 
 ## HSW7
 
@@ -201,7 +201,7 @@ Part of the [Human Biology curriculum quality register](../human-biology-curricu
 
 | ID | Requirement | Demand | Teaching | Model | Practice | Representation | Misconception or review note | Status | Priority | Action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| M1.7-r01 | Explain representative sampling | Explain/apply | — | — | — | — | No direct resource evidence located. | Unresolved | Medium | Check evidence |
+| M1.7-r01 | Explain representative sampling | Explain/apply | [F172 comparing a class with national data](https://narajos.com/human-biology/#catchup/f172/1.3.2.nationaldata) | Comparing sixth-form students with adults illustrates why the population matters. | `f172-r-population-sampling` (written, lesson Revise) | — | Students explain why recruiting more people from one athletics club still excludes non-members. Both live viewport checks found this question in a ten-question queue that survived reload. | Practised | Medium | Check independent selection of a representative sample in the F170, F171 and F173 contexts OCR lists. |
 
 ## M1.8
 
