@@ -3540,6 +3540,12 @@
       "aqa": "6258605d2e5b5fb2245c03128a8fe6eb96b984d0b2b0af9440e9ddd588f325d1",
       "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
       "reason": "OCR course release: labels, titles and course links changed; ventilation follows OCR 3.1.1 wording. AQA teaching needs no matching change."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "2ef954e232667da3c25a66d8be4a01d570d6347aae2c9c570dbd735d39e16ccc",
+      "ocr": "5babd73d7844cfd07dcf901f5ffb77d1e2b6b12fe26574339a92be10d2c0753d",
+      "reason": "OCR-first question-specific ATP Reteach pilot; the AQA Challenge review is a separately scheduled follow-up in issue 1974."
     }
   ]
 }
