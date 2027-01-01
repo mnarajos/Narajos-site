@@ -4104,6 +4104,30 @@
       "aqa": "a973232daadac6c2466c3e42d42a51f8fb322c5c0f4bf95cabd2225dfad69ec6",
       "ocr": "47412b7af9c20e7d6531ac1b6075f8b8608914a64e4d1141d00b72d91930efac",
       "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "37f0d91c172af5cb40ba10a8ecbcfde9063fa95ad84b5fa948aae5b33818168c",
+      "ocr": "17180f7743623585d4e0bcb01ad82a21e44ad04131adcb83d8bec5150873f1c8",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "0072edce1b1bb01dd2835ee18cf8ab0219bc5040edfc2b06cf0b701ad476197f",
+      "ocr": "9c82c20654785f3896b13666d3c4c4161925d94baab08c8cd8c7ba887946d316",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "cc23f922aed965d49dd118982388d064caa4983cf49b895470f0efea447c8780",
+      "ocr": "5752ab2529d6cfcd321687327c0cf185fa7501710380b6a06f372a515f41a650",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "0d91c63e6aa3083ab572901114043dba3cc1b58f099f2a4570831863d30e9c8b",
+      "ocr": "df2bc1084dbd42cbd05eb81838843a56170c0aac18defc0ac30916da08cbca58",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
     }
   ]
 }
