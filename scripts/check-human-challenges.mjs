@@ -122,6 +122,27 @@ for(const unit of ["f170","f171","f172","f173","f174","f175","f176","f177"]){
   app.discard();
  }
 }
+// An existing area queue can outlive the lesson link that created it.
+{
+ const origin="catchup/f172/a1.expression",route="challenge/f172/a1?from="+origin;
+ const key="narajos-human-challenge-v2-session-topic-f172/a1";
+ const {practiceScope,topicPracticeScope}=companion;
+ try {
+  companion.practiceScope=companion.topicPracticeScope=()=>"a1";
+  app.route(route,html=>{main.innerHTML=html;});
+  const original=JSON.parse(data.get(key));
+  original.index=1;
+  app.pause();
+  data.set(key,JSON.stringify(original));
+  companion.practiceScope=companion.topicPracticeScope=()=>"lesson-a1.expression-revise";
+  app.route(route,html=>{main.innerHTML=html;});
+  assert(main.innerHTML.includes("k-question-view"),"The saved area route should resume after remapping");
+  assert(main.innerHTML.includes('aria-valuenow="1"'),"Resume at the saved position");
+  app.discard();
+  app.route(route,html=>{main.innerHTML=html;});
+  assert(!main.innerHTML.includes("k-question-view"),"An obsolete lesson link cannot start a new area queue");
+ } finally {Object.assign(companion,{practiceScope,topicPracticeScope});app.discard();}
+}
 // Isolate a lesson scope so a random ten-question draw cannot hide a missing exact match.
 {
  const gametes=db.questions.find(q=>q.id==="f170-gamete-contributions");
