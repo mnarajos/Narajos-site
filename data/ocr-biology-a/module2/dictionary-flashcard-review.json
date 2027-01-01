@@ -1,0 +1,1385 @@
+{
+  "status": "working-review-not-for-learner-display",
+  "scope": "OCR Biology A H420 Module 2; evidence review in progress, not the whole course",
+  "integration": "Draft evidence and AQA-card references only. The OCR course engine and independent progress identifiers are pending coordination on issue 1244.",
+  "entries": [
+    {
+      "dictionaryId": "SCI-1101",
+      "term": "ester bond",
+      "aqaDefinition": "A covalent bond formed between a fatty acid and glycerol in a condensation reaction.",
+      "ocrDefinition": "A bond formed between an acid group and an alcohol group, releasing water.",
+      "definitionBasis": "existing OCR lesson wording",
+      "aqaCardId": "a1-11",
+      "clue": "The bond that forms between glycerol and a fatty acid",
+      "answer": "ester bond",
+      "acceptedAlternatives": [
+        "ester"
+      ],
+      "evidence": {
+        "citation": "H420 2.1.2(i)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "Specification names ester bonds between glycerol and fatty acids."
+      },
+      "difference": "AQA defines the lipid example; OCR lesson defines the wider bond between acid and alcohol groups.",
+      "requiresDistinctEntry": true
+    },
+    {
+      "dictionaryId": "SCI-1008",
+      "term": "primary structure",
+      "aqaDefinition": "The sequence of amino acids in a polypeptide joined together by peptide bonds.",
+      "ocrDefinition": "The sequence of amino acids in a polypeptide joined together by peptide bonds.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-14",
+      "clue": "The level of protein structure that is the sequence of amino acids in a polypeptide",
+      "answer": "primary structure",
+      "acceptedAlternatives": [
+        "primary"
+      ],
+      "evidence": {
+        "citation": "H420 2.1.3(f)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "Specification identifies primary structure as amino-acid sequence; the existing definition retains peptide bonds."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-0016",
+      "term": "active site",
+      "aqaDefinition": "The region of an enzyme that binds its substrate during a reaction.",
+      "ocrDefinition": "The region of an enzyme that binds its substrate during a reaction.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-16",
+      "clue": "The region of an enzyme that the substrate binds to",
+      "answer": "active site",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420/01 June 2025 Q17(a)(ii)",
+        "url": "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf",
+        "notes": "OCR credits substrate binding at the active site in its enzyme example.",
+        "questionPaper": "https://www.ocr.org.uk/Images/752364-question-paper-biological-processes.pdf"
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-0997",
+      "term": "competitive inhibitor",
+      "aqaDefinition": "A molecule that competes with the substrate for an enzyme's active site.",
+      "ocrDefinition": "A molecule that competes with the substrate for an enzyme's active site.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-18",
+      "clue": "Type of inhibitor that has a similar shape to the substrate and binds to the active site",
+      "answer": "competitive inhibitor",
+      "acceptedAlternatives": [
+        "competitive"
+      ],
+      "evidence": {
+        "citation": "H420/01 June 2025 Q17(a)(iii)",
+        "url": "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf",
+        "notes": "The question distinguishes competitive inhibition using active-site complementarity and shape.",
+        "questionPaper": "https://www.ocr.org.uk/Images/752364-question-paper-biological-processes.pdf"
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1112",
+      "term": "phosphodiester bond",
+      "aqaDefinition": "A covalent bond that forms between the phosphate group of one nucleotide and the pentose of another in a condensation reaction.",
+      "ocrDefinition": "A covalent bond that forms between the phosphate group of one nucleotide and the pentose of another in a condensation reaction.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-19",
+      "clue": "The bond that joins the nucleotides in a polynucleotide",
+      "answer": "phosphodiester bond",
+      "acceptedAlternatives": [
+        "phosphodiester"
+      ],
+      "evidence": {
+        "citation": "H420 2.1.3(a–b)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "Specification requires polynucleotide formation and phosphodiester bonds; the existing definition retains the owner’s condensation wording. OCR H420/02 October 2021 Q16(a)(ii) identifies both phosphodiester bond and condensation.",
+        "relatedMarkSchemes": [
+          "https://www.ocr.org.uk/Images/667267-mark-scheme-biological-diversity.pdf"
+        ],
+        "relatedQuestionPapers": [
+          "https://www.ocr.org.uk/Images/667263-question-paper-biological-diversity.pdf"
+        ]
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1004",
+      "term": "non-competitive inhibitor",
+      "aqaDefinition": "An inhibitor that binds away from an enzyme's active site and reduces activity.",
+      "ocrDefinition": "An inhibitor that binds away from an enzyme's active site and reduces activity.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-41",
+      "clue": "Type of inhibitor that binds to an enzyme at a site other than the active site",
+      "answer": "non-competitive inhibitor",
+      "acceptedAlternatives": [
+        "noncompetitive inhibitor",
+        "non-competitive",
+        "noncompetitive"
+      ],
+      "evidence": {
+        "citation": "H420/01 June 2025 Q17(a)(ii)",
+        "url": "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf",
+        "notes": "OCR credits inhibitor binding away from the active site with reduced substrate binding.",
+        "questionPaper": "https://www.ocr.org.uk/Images/752364-question-paper-biological-processes.pdf"
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1115",
+      "term": "complementary base pairing",
+      "aqaDefinition": "The specific pairing of bases between two polynucleotide strands: adenine with thymine (uracil in RNA) and cytosine with guanine.",
+      "ocrDefinition": "The specific pairing of bases between two polynucleotide strands: adenine with thymine (uracil in RNA) and cytosine with guanine.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-45",
+      "clue": "The specific pairing of adenine with thymine and cytosine with guanine in DNA, held together by hydrogen bonds",
+      "answer": "complementary base pairing",
+      "acceptedAlternatives": [
+        "complementary base pairs",
+        "complementary base pair",
+        "base pairing"
+      ],
+      "evidence": {
+        "citation": "H420 2.1.3(d)(i)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "Specification names A–T and C–G complementary pairing via hydrogen bonds in DNA."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-0519",
+      "term": "magnification",
+      "aqaDefinition": "How many times larger an image is than the object itself.",
+      "ocrDefinition": "How many times larger an image is than the object itself.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a2-8",
+      "clue": "How many times larger an image is than the real object",
+      "answer": "magnification",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420 2.1.1(e)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "Specification provides magnification as image size divided by real-object size."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-0017",
+      "term": "active transport",
+      "aqaDefinition": "Movement of substances across a membrane against a concentration gradient using energy from respiration.",
+      "ocrDefinition": "Movement of substances against their concentration gradient, using carrier proteins and energy from the hydrolysis of ATP.",
+      "definitionBasis": "existing OCR active-transport lesson and matching OCR mark schemes",
+      "aqaCardId": "a2-17",
+      "clue": "Movement against a concentration gradient, using carrier proteins and ATP",
+      "answer": "active transport",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420 2.1.5(d)(i); H420/03 June 2025 Q1(c); H420/02 June 2017 Q20(b)(ii)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR names ATP as the immediate energy source. The 2025 and 2017 schemes distinguish the pump/carrier and the particular co-transport context. H420/01 November 2020 Q16(b)(i–ii) credits carriers and ATP for active transport and rejects channels for that point.",
+        "relatedMarkSchemes": [
+          "https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
+          "https://www.ocr.org.uk/Images/472456-mark-scheme-biological-diversity.pdf",
+          "https://www.ocr.org.uk/Images/643552-mark-scheme-biological-processes.pdf"
+        ],
+        "relatedQuestionPapers": [
+          "https://www.ocr.org.uk/Images/752366-question-paper-unified-biology.pdf",
+          "https://www.ocr.org.uk/Images/471875-question-paper-biological-diversity.pdf",
+          "https://www.ocr.org.uk/Images/643548-question-paper-biological-processes.pdf"
+        ]
+      },
+      "difference": "AQA names energy from respiration; OCR names carrier proteins and ATP hydrolysis as the immediate energy source.",
+      "requiresDistinctEntry": true
+    },
+    {
+      "dictionaryId": "SCI-0992",
+      "term": "facilitated diffusion",
+      "aqaDefinition": "Net movement of a substance down its concentration gradient through a membrane protein.",
+      "ocrDefinition": "Net movement of a substance down its concentration gradient through a membrane protein.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a2-15",
+      "clue": "Diffusion through channel or carrier proteins, with no ATP used",
+      "answer": "facilitated diffusion",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420/01 November 2020 Q16(b)(i–ii)",
+        "url": "https://www.ocr.org.uk/Images/643552-mark-scheme-biological-processes.pdf",
+        "notes": "OCR credits channels or carriers for facilitated diffusion and credits that it does not require ATP in this question.",
+        "questionPaper": "https://www.ocr.org.uk/Images/643548-question-paper-biological-processes.pdf"
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-0622",
+      "term": "osmosis",
+      "aqaDefinition": "The net movement of water from a higher to a lower water potential across a partially permeable membrane.",
+      "ocrDefinition": "The net movement of water from a higher to a lower water potential across a partially permeable membrane.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a2-16",
+      "clue": "The net movement of water from a higher to a lower water potential across a partially permeable membrane",
+      "answer": "osmosis",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420/02 June 2019 Q16(a)(i)",
+        "url": "https://www.ocr.org.uk/Images/621412-mark-scheme-biological-diversity.pdf",
+        "notes": "OCR credits net movement of water through a partially or selectively permeable membrane down a water-potential gradient; it ignores water concentration.",
+        "questionPaper": "https://www.ocr.org.uk/Images/621236-question-paper-biological-diversity.pdf"
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1001",
+      "term": "glycosidic bond",
+      "aqaDefinition": "The bond formed by a condensation reaction between two monosaccharides.",
+      "ocrDefinition": "The bond formed by a condensation reaction between two monosaccharides.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-5",
+      "clue": "The bond that forms between two monosaccharides",
+      "answer": "glycosidic bond",
+      "acceptedAlternatives": [
+        "glycosidic"
+      ],
+      "evidence": {
+        "citation": "H420/01 June 2024 Q16(a–b)",
+        "url": "https://www.ocr.org.uk/Images/726817-mark-scheme-biological-processes.pdf",
+        "questionPaper": "https://www.ocr.org.uk/Images/726690-question-paper-biological-processes.pdf",
+        "notes": "OCR identifies glycosidic bonds in carbohydrates and credits the bond in the given sugar structure."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1116",
+      "term": "DNA polymerase",
+      "aqaDefinition": "An enzyme that builds a new DNA strand by joining nucleotides in the order set by an existing strand.",
+      "ocrDefinition": "An enzyme that builds a new DNA strand by joining nucleotides in the order set by an existing strand.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-23",
+      "clue": "The enzyme that joins adjacent nucleotides together during DNA replication",
+      "answer": "DNA polymerase",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420/03 June 2023 Q7(b)",
+        "url": "https://www.ocr.org.uk/Images/704032-mark-scheme-unified-biology.pdf",
+        "questionPaper": "https://www.ocr.org.uk/Images/703904-question-paper-unified-biology.pdf",
+        "notes": "OCR credits DNA polymerase joining nucleotides through phosphodiester bonds."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1118",
+      "term": "phosphorylation",
+      "aqaDefinition": "The addition of a phosphate group to a molecule, which often makes it more reactive.",
+      "ocrDefinition": "The addition of a phosphate group to a molecule, which often makes it more reactive.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-25",
+      "clue": "Adding a phosphate group to another compound, often making it more reactive",
+      "answer": "phosphorylation",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420/01 June 2025 Q17(a)(i)",
+        "url": "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf",
+        "questionPaper": "https://www.ocr.org.uk/Images/752364-question-paper-biological-processes.pdf",
+        "notes": "OCR credits phosphorylation in this context and rejects calling the ATP-consuming step substrate-level phosphorylation."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1009",
+      "term": "quaternary structure",
+      "aqaDefinition": "The arrangement of two or more polypeptide subunits in a protein.",
+      "ocrDefinition": "The arrangement of two or more polypeptide subunits in a protein.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-38",
+      "clue": "The level of protein structure in which two or more polypeptides are arranged together",
+      "answer": "quaternary structure",
+      "acceptedAlternatives": [
+        "quaternary"
+      ],
+      "evidence": {
+        "citation": "H420/01 June 2019 Q20(a)(iii)",
+        "url": "https://www.ocr.org.uk/Images/621411-mark-scheme-biological-processes.pdf",
+        "questionPaper": "https://www.ocr.org.uk/Images/621235-question-paper-biological-processes.pdf",
+        "notes": "In comparing haemoglobin with rubredoxin, OCR credits quaternary structure or more than one polypeptide chain."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1113",
+      "term": "deoxyribose",
+      "aqaDefinition": "The pentose sugar in a DNA nucleotide.",
+      "ocrDefinition": "The pentose sugar in a DNA nucleotide.",
+      "definitionBasis": "existing approved dictionary entry",
+      "aqaCardId": "a1-20",
+      "clue": "The pentose sugar in a DNA nucleotide",
+      "answer": "deoxyribose",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "H420/02 October 2021 Q16(a)(i)",
+        "url": "https://www.ocr.org.uk/Images/667267-mark-scheme-biological-diversity.pdf",
+        "questionPaper": "https://www.ocr.org.uk/Images/667263-question-paper-biological-diversity.pdf",
+        "notes": "OCR identifies deoxyribose in a DNA nucleotide; 2.1.3(a) also requires the DNA/RNA pentose distinction."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-0998",
+      "term": "condensation reaction",
+      "aqaDefinition": "A reaction that joins molecules by forming a bond and releases a small molecule. In this course that small molecule is water.",
+      "ocrDefinition": "A reaction that joins molecules by forming a bond and releases a small molecule. In this course that small molecule is water.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-3",
+      "clue": "The type of reaction that joins two molecules, forming a chemical bond and eliminating a molecule of water",
+      "answer": "condensation",
+      "acceptedAlternatives": [
+        "condensation reaction"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(b),(e)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires condensation and glycosidic bond formation; this extract does not explicitly state loss of water."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1095",
+      "term": "sucrose",
+      "aqaDefinition": "A disaccharide made of glucose and fructose.",
+      "ocrDefinition": "A disaccharide made of glucose and fructose.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-6",
+      "clue": "The disaccharide made of glucose and fructose",
+      "answer": "sucrose",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(e)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR lists sucrose as a disaccharide; this outcome does not state its component sugars."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1096",
+      "term": "lactose",
+      "aqaDefinition": "A disaccharide made of glucose and galactose.",
+      "ocrDefinition": "A disaccharide made of glucose and galactose.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-7",
+      "clue": "The disaccharide made of glucose and galactose",
+      "answer": "lactose",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 6.2.3",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR specifies lactose hydrolysis gives glucose and galactose; this passage does not explicitly call lactose a disaccharide."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1097",
+      "term": "maltose",
+      "aqaDefinition": "A disaccharide made of two α-glucose molecules.",
+      "ocrDefinition": "A disaccharide made of two α-glucose molecules.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-8",
+      "clue": "The disaccharide made of two α-glucose molecules",
+      "answer": "maltose",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(e)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR lists maltose as a disaccharide but does not identify its component sugars in this passage."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-0400",
+      "term": "glycogen",
+      "aqaDefinition": "A highly branched storage polysaccharide made of α-glucose in animals, especially in liver and muscle.",
+      "ocrDefinition": "A highly branched storage polysaccharide made of α-glucose in animals, especially in liver and muscle.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-9",
+      "clue": "The highly branched polysaccharide that animals use to store glucose",
+      "answer": "glycogen",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 2.1.2(f–g)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires glycogen structure and function; the full animal-storage and branching clue is not stated in the cited passage."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1099",
+      "term": "cellulose",
+      "aqaDefinition": "A carbohydrate made of long, straight chains of β-glucose. Bundles of these chains strengthen plant cell walls.",
+      "ocrDefinition": "A carbohydrate made of long, straight chains of β-glucose. Bundles of these chains strengthen plant cell walls.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-10",
+      "clue": "The polysaccharide of β-glucose that makes plant cell walls strong",
+      "answer": "cellulose",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 2.1.2(f–g)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires cellulose structure and function; the exact beta-glucose and wall-strength claim needs a direct marking source."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1103",
+      "term": "unsaturated",
+      "aqaDefinition": "Describes a fatty acid with one or more carbon–carbon double bonds in its hydrocarbon chain.",
+      "ocrDefinition": "Describes a fatty acid with one or more carbon–carbon double bonds in its hydrocarbon chain.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-12",
+      "clue": "Describes a fatty acid that has at least one carbon–carbon double bond",
+      "answer": "unsaturated",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(h)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires saturated and unsaturated fatty acid structures; the passage does not define unsaturation."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1005",
+      "term": "peptide bond",
+      "aqaDefinition": "A bond that forms between two amino acids in a condensation reaction.",
+      "ocrDefinition": "A bond that forms between two amino acids in a condensation reaction.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-13",
+      "clue": "The bond that forms between two amino acids in a condensation reaction",
+      "answer": "peptide bond",
+      "acceptedAlternatives": [
+        "peptide"
+      ],
+      "evidence": {
+        "citation": "OCR H420 2.1.2(b,l)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires condensation reactions and peptide-bond formation, but the cited outcomes do not explicitly connect all details of this clue in one statement."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1105",
+      "term": "disulfide bridge",
+      "aqaDefinition": "A strong covalent bond between sulfur atoms in two cysteine side chains that helps stabilise a protein's shape.",
+      "ocrDefinition": "A strong covalent bond between sulfur atoms in two cysteine side chains that helps stabilise a protein's shape.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-15",
+      "clue": "The strong bond that forms between the sulfur atoms of two R groups in a protein",
+      "answer": "disulfide bridge",
+      "acceptedAlternatives": [
+        "disulfide bond",
+        "disulphide bridge"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(m)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires disulfide bonds in protein structure; the passage does not specify which atoms form them."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1108",
+      "term": "induced-fit model",
+      "aqaDefinition": "A model of enzyme action in which the active site changes shape slightly as the substrate binds, so that it fits the substrate more closely.",
+      "ocrDefinition": "A model of enzyme action in which the active site changes shape slightly as the substrate binds, so that it fits the substrate more closely.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-17",
+      "clue": "The model of enzyme action in which the active site changes shape slightly as the substrate binds",
+      "answer": "induced fit",
+      "acceptedAlternatives": [
+        "induced-fit model",
+        "induced fit model"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.4(c)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires induced-fit hypothesis, but the outcome does not describe the active-site shape change."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1114",
+      "term": "uracil",
+      "aqaDefinition": "The base in RNA that pairs with adenine in place of thymine.",
+      "ocrDefinition": "The base in RNA that pairs with adenine in place of thymine.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-21",
+      "clue": "The base found in RNA in place of thymine",
+      "answer": "uracil",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.3(a)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires differences between DNA and RNA nucleotides but the cited outcome does not list uracil."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1011",
+      "term": "semi-conservative replication",
+      "aqaDefinition": "DNA copying in which each daughter DNA molecule contains one parental and one newly made strand.",
+      "ocrDefinition": "DNA copying in which each daughter DNA molecule contains one parental and one newly made strand.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-22",
+      "clue": "Type of DNA replication in which each new molecule has one original strand and one new strand",
+      "answer": "semi-conservative replication",
+      "acceptedAlternatives": [
+        "semi-conservative",
+        "semiconservative"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.3(e)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires semi-conservative DNA replication but does not describe old and new strands in this outcome."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1003",
+      "term": "monosaccharide",
+      "aqaDefinition": "A single sugar unit, such as glucose.",
+      "ocrDefinition": "A single sugar unit, such as glucose.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-26",
+      "clue": "A single sugar unit; the monomer from which carbohydrates are made",
+      "answer": "monosaccharide",
+      "acceptedAlternatives": [
+        "monosaccharides"
+      ],
+      "evidence": {
+        "citation": "OCR H420 2.1.2(d)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR names glucose as a monosaccharide, but the cited wording does not define all carbohydrates in the clue."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1007",
+      "term": "polysaccharide",
+      "aqaDefinition": "A large carbohydrate made of many monosaccharide units joined together.",
+      "ocrDefinition": "A large carbohydrate made of many monosaccharide units joined together.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-27",
+      "clue": "A carbohydrate made of many monosaccharides joined by glycosidic bonds",
+      "answer": "polysaccharide",
+      "acceptedAlternatives": [
+        "polysaccharides"
+      ],
+      "evidence": {
+        "citation": "OCR H420 2.1.2(e–f)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires synthesis of polysaccharides and glycosidic bonds, without spelling out every word in this clue."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1098",
+      "term": "starch",
+      "aqaDefinition": "A storage polysaccharide in plants, made of many α-glucose units.",
+      "ocrDefinition": "A storage polysaccharide in plants, made of many α-glucose units.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-28",
+      "clue": "The polysaccharide of α-glucose that plants use to store glucose",
+      "answer": "starch",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 2.1.2(f–g)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires starch structure and function; the exact alpha-glucose storage clue needs direct evidence."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1100",
+      "term": "isomers",
+      "aqaDefinition": "Molecules with the same molecular formula but different structures, such as α-glucose and β-glucose.",
+      "ocrDefinition": "Molecules with the same molecular formula but different structures, such as α-glucose and β-glucose.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-29",
+      "clue": "Molecules with the same molecular formula but different structures, such as α-glucose and β-glucose",
+      "answer": "isomers",
+      "acceptedAlternatives": [
+        "isomer"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(d)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires structural differences between α- and β-glucose but does not define isomers in this outcome."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1013",
+      "term": "triglyceride",
+      "aqaDefinition": "A lipid formed by the condensation of one glycerol molecule and three fatty acid molecules.",
+      "ocrDefinition": "A lipid formed by the condensation of one glycerol molecule and three fatty acid molecules.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-30",
+      "clue": "The lipid made when glycerol joins to three fatty acids by condensation",
+      "answer": "triglyceride",
+      "acceptedAlternatives": [
+        "triglycerides"
+      ],
+      "evidence": {
+        "citation": "OCR H420 2.1.2(b,h–i)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires condensation and triglyceride formation from glycerol and fatty acids; the cited text does not explicitly state three."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1006",
+      "term": "phospholipid",
+      "aqaDefinition": "A lipid with a phosphate-containing head that interacts with water and tails that mix poorly with water.",
+      "ocrDefinition": "A lipid with a phosphate-containing head that interacts with water and tails that mix poorly with water.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-31",
+      "clue": "A lipid with a phosphate-containing group in place of one fatty acid",
+      "answer": "phospholipid",
+      "acceptedAlternatives": [
+        "phospholipids"
+      ],
+      "evidence": {
+        "citation": "OCR H420 2.1.2(h,j)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires phospholipid structure and function but the precise replacement wording is not established in the cited text."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1102",
+      "term": "saturated",
+      "aqaDefinition": "Describes a fatty acid with no carbon–carbon double bonds in its hydrocarbon chain.",
+      "ocrDefinition": "Describes a fatty acid with no carbon–carbon double bonds in its hydrocarbon chain.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-32",
+      "clue": "Describes a fatty acid with no carbon–carbon double bonds",
+      "answer": "saturated",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(h)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires saturated and unsaturated fatty acid structures; the passage does not define saturation."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-0995",
+      "term": "amino acid",
+      "aqaDefinition": "A small molecule with an amino group and carboxyl group; amino acids build proteins.",
+      "ocrDefinition": "A small molecule with an amino group and carboxyl group; amino acids build proteins.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-33",
+      "clue": "The monomer from which proteins are made",
+      "answer": "amino acid",
+      "acceptedAlternatives": [
+        "amino acids"
+      ],
+      "evidence": {
+        "citation": "OCR 2.1.2(k–l)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires amino acid structure and the synthesis of polypeptides; the excerpt does not explicitly define amino acid as the monomer."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1104",
+      "term": "dipeptide",
+      "aqaDefinition": "Two amino acids joined by a peptide bond, which forms in a condensation reaction.",
+      "ocrDefinition": "Two amino acids joined by a peptide bond, which forms in a condensation reaction.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-34",
+      "clue": "A molecule made of two amino acids joined by a peptide bond",
+      "answer": "dipeptide",
+      "acceptedAlternatives": [
+        "dipeptides"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(k),(l)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires amino acid structure and peptide bond formation in dipeptide synthesis, without defining dipeptide in this extract."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1092",
+      "term": "polypeptide",
+      "aqaDefinition": "A chain of many amino acids joined by peptide bonds. One or more of these chains make up a protein.",
+      "ocrDefinition": "A chain of many amino acids joined by peptide bonds. One or more of these chains make up a protein.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-35",
+      "clue": "A chain of many amino acids joined by peptide bonds",
+      "answer": "polypeptide",
+      "acceptedAlternatives": [
+        "polypeptides"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(k),(l)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires amino acid structure and peptide bonds in polypeptide synthesis, without explicitly defining polypeptide here."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1010",
+      "term": "secondary structure",
+      "aqaDefinition": "Local folding of a polypeptide, such as alpha helices and beta sheets, stabilised by hydrogen bonds.",
+      "ocrDefinition": "Local folding of a polypeptide, such as alpha helices and beta sheets, stabilised by hydrogen bonds.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-36",
+      "clue": "The level of protein structure in which parts of a polypeptide fold into α-helices and β-pleated sheets, held by hydrogen bonds",
+      "answer": "secondary structure",
+      "acceptedAlternatives": [
+        "secondary"
+      ],
+      "evidence": {
+        "citation": "OCR H420 2.1.2(m)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires levels of protein structure and hydrogen bonding but does not give the full helix/sheet clue here."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1107",
+      "term": "enzyme–substrate complex",
+      "aqaDefinition": "The structure formed when a substrate binds to the active site of an enzyme.",
+      "ocrDefinition": "The structure formed when a substrate binds to the active site of an enzyme.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-40",
+      "clue": "The structure formed when a substrate binds to the active site of an enzyme",
+      "answer": "enzyme-substrate complex",
+      "acceptedAlternatives": [
+        "enzyme-substrate complexes",
+        "enzyme substrate complex",
+        "ES complex",
+        "ESC"
+      ],
+      "evidence": {
+        "citation": "OCR 2.1.4(c)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR names the active site and enzyme–substrate complex but does not define the complex in this outcome."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1110",
+      "term": "Benedict's reagent",
+      "aqaDefinition": "A blue reagent that is heated with a sample to test for reducing sugars; a green to brick-red precipitate forms if they are present.",
+      "ocrDefinition": "A blue reagent that is heated with a sample to test for reducing sugars; a green to brick-red precipitate forms if they are present.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-42",
+      "clue": "The reagent heated with a sample to test for reducing sugars, giving a green to brick-red precipitate if they are present",
+      "answer": "Benedict's reagent",
+      "acceptedAlternatives": [
+        "Benedict's solution",
+        "Benedict's",
+        "Benedicts reagent",
+        "Benedicts solution"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(q)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires Benedict’s test for reducing sugars but does not state the colour range here."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1091",
+      "term": "nucleotide",
+      "aqaDefinition": "A molecule made of a pentose sugar, a nitrogen-containing base and a phosphate group; the building block of DNA and RNA.",
+      "ocrDefinition": "A molecule made of a pentose sugar, a nitrogen-containing base and a phosphate group; the building block of DNA and RNA.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-44",
+      "clue": "A monomer of DNA or RNA, made of a pentose sugar, a phosphate group and a nitrogen-containing base",
+      "answer": "nucleotide",
+      "acceptedAlternatives": [
+        "nucleotides"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.3(a),(c)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires nucleotide structure and gives sugar, base and phosphate for ATP/ADP; the outcome does not explicitly list the parts of all nucleotides."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1310",
+      "term": "solvent",
+      "aqaDefinition": "A substance that dissolves another substance. Water is the main solvent in cells.",
+      "ocrDefinition": "A substance that dissolves another substance. Water is the main solvent in cells.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a1-47",
+      "clue": "A liquid in which other substances dissolve; water is an important one in which metabolic reactions occur",
+      "answer": "solvent",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(a)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires water’s role as a solvent, but this outcome does not define solvent."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1182",
+      "term": "mitochondrion",
+      "aqaDefinition": "A cell structure that carries out the later stages of aerobic respiration and supplies most of the cell’s ATP under aerobic conditions.",
+      "ocrDefinition": "A cell structure that carries out the later stages of aerobic respiration and supplies most of the cell’s ATP under aerobic conditions.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a2-1",
+      "clue": "The organelle that is the site of aerobic respiration",
+      "answer": "mitochondrion",
+      "acceptedAlternatives": [
+        "mitochondria"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.1(g), 5.2.2",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires mitochondria and respiration stages, but the cited outcome does not state their location; glycolysis occurs in the cytoplasm."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1332",
+      "term": "rough endoplasmic reticulum",
+      "aqaDefinition": "A network of membranes with ribosomes attached. It helps make and process proteins for membranes or export.",
+      "ocrDefinition": "A network of membranes with ribosomes attached. It helps make and process proteins for membranes or export.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a2-2",
+      "clue": "The organelle with ribosomes on its surface that makes and transports proteins",
+      "answer": "rough endoplasmic reticulum",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.1(g),(i)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires rough ER and organelle interactions in protein production and secretion, but does not describe ribosomes attached to the ER here."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1333",
+      "term": "Golgi apparatus",
+      "aqaDefinition": "A stack of membrane sacs that modifies, sorts and packages molecules such as proteins.",
+      "ocrDefinition": "A stack of membrane sacs that modifies, sorts and packages molecules such as proteins.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a2-3",
+      "clue": "The organelle that modifies proteins and packages them into vesicles",
+      "answer": "Golgi apparatus",
+      "acceptedAlternatives": [
+        "golgi",
+        "golgi body"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.1(g),(i)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires Golgi function and organelle interactions in protein secretion; the outcome does not explicitly describe packaging into vesicles."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1334",
+      "term": "lysosome",
+      "aqaDefinition": "A membrane-enclosed structure containing enzymes that break down substances inside a cell.",
+      "ocrDefinition": "A membrane-enclosed structure containing enzymes that break down substances inside a cell.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a2-4",
+      "clue": "The type of Golgi vesicle that contains hydrolytic enzymes",
+      "answer": "lysosome",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.1(g)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires lysosome structure and function but does not define the lysosome as a Golgi vesicle here."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1190",
+      "term": "plasmid",
+      "aqaDefinition": "A DNA molecule that can be copied independently of a cell’s main chromosome. In bacteria it is usually a small ring.",
+      "ocrDefinition": "A DNA molecule that can be copied independently of a cell’s main chromosome. In bacteria it is usually a small ring.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a2-5",
+      "clue": "A small loop of DNA found in some prokaryotic cells, separate from the main DNA",
+      "answer": "plasmid",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.1(k)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires comparing prokaryotic and eukaryotic cell structures but does not define a plasmid in this outcome."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1186",
+      "term": "resolving power",
+      "aqaDefinition": "How close two points can be while still appearing as separate points in an image.",
+      "ocrDefinition": "How close two points can be while still appearing as separate points in an image.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a2-9",
+      "clue": "The minimum distance apart two objects can be and still be seen as separate",
+      "answer": "resolution",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.1(f)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires the distinction between magnification and resolution but does not define resolution in this outcome."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1431",
+      "term": "S phase",
+      "aqaDefinition": "The stage of the cell cycle in which DNA replicates.",
+      "ocrDefinition": "The stage of the cell cycle in which DNA replicates.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a2-11",
+      "clue": "The stage of the cell cycle in which DNA replicates",
+      "answer": "S phase",
+      "acceptedAlternatives": [
+        "interphase",
+        "synthesis phase",
+        "S phase of interphase",
+        "S phase (interphase)",
+        "synthesis phase of interphase",
+        "S"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.6(a)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires G1, S and G2 stages of interphase but this outcome does not explicitly say DNA replication occurs in S phase."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1432",
+      "term": "anaphase",
+      "aqaDefinition": "The stage of mitosis in which sister chromatids are pulled to opposite poles.",
+      "ocrDefinition": "The stage of mitosis in which sister chromatids are pulled to opposite poles.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a2-12",
+      "clue": "The stage of mitosis in which sister chromatids are pulled to opposite poles",
+      "answer": "anaphase",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.6(c)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires mitotic stages and changes in chromatids, but does not describe anaphase here."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1338",
+      "term": "mitotic index",
+      "aqaDefinition": "The fraction of cells counted that are in mitosis.",
+      "ocrDefinition": "The fraction of cells counted that are in mitosis.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a2-13",
+      "clue": "The number of cells in mitosis divided by the total number of cells",
+      "answer": "mitotic index",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 2.1.6(c–d)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires mitotic stages and stained plant tissue, but does not define mitotic index in these outcomes."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1020",
+      "term": "fluid mosaic model",
+      "aqaDefinition": "A model of cell membranes as a mobile phospholipid bilayer containing proteins and other components.",
+      "ocrDefinition": "A model of cell membranes as a mobile phospholipid bilayer containing proteins and other components.",
+      "definitionBasis": "existing approved dictionary entry; full wording not directly confirmed by this specification extract",
+      "aqaCardId": "a2-14",
+      "clue": "The model of membrane structure in which phospholipids move and proteins are scattered through the bilayer",
+      "answer": "fluid mosaic",
+      "acceptedAlternatives": [
+        "fluid-mosaic model",
+        "fluid mosaic model"
+      ],
+      "evidence": {
+        "citation": "OCR 2.1.5(b)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires the fluid mosaic model, phospholipids and proteins but does not explain their movement in this outcome."
+      },
+      "difference": "No course wording difference identified; the cited extract does not confirm every detail.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1175",
+      "term": "monomer",
+      "aqaDefinition": "A small unit that can join to other units to form a larger molecule.",
+      "ocrDefinition": "A small unit that can join to other units to form a larger molecule.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-1",
+      "clue": "The small, repeating units that join together to make a polymer",
+      "answer": "monomer",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(b)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR names monomers and polymers; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1168",
+      "term": "polymer",
+      "aqaDefinition": "A molecule made from a large number of monomers joined together.",
+      "ocrDefinition": "A molecule made from a large number of monomers joined together.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-2",
+      "clue": "A large molecule made of many monomers joined together",
+      "answer": "polymer",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(b)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR names monomers and polymers; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1002",
+      "term": "hydrolysis",
+      "aqaDefinition": "A reaction in which a molecule of water is used to break a chemical bond.",
+      "ocrDefinition": "A reaction in which a molecule of water is used to break a chemical bond.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-4",
+      "clue": "The type of reaction that breaks a chemical bond between two molecules, using a molecule of water",
+      "answer": "hydrolysis",
+      "acceptedAlternatives": [
+        "hydrolysis reaction"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(b)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires hydrolysis in biological molecules; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1012",
+      "term": "tertiary structure",
+      "aqaDefinition": "The overall three-dimensional folding of a single polypeptide chain.",
+      "ocrDefinition": "The overall three-dimensional folding of a single polypeptide chain.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-37",
+      "clue": "The level of protein structure that is the overall three-dimensional folding of a single polypeptide",
+      "answer": "tertiary structure",
+      "acceptedAlternatives": [
+        "tertiary"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(m)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR names tertiary protein structure; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1106",
+      "term": "activation energy",
+      "aqaDefinition": "The energy needed to start a reaction; enzymes lower the activation energy of the reactions they catalyse.",
+      "ocrDefinition": "The energy needed to start a reaction; enzymes lower the activation energy of the reactions they catalyse.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-39",
+      "clue": "The energy needed to start a reaction, which an enzyme lowers",
+      "answer": "activation energy",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.4(c)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires lowering of activation energy; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1111",
+      "term": "biuret reagent",
+      "aqaDefinition": "The reagent that changes from blue to purple when protein is present.",
+      "ocrDefinition": "The reagent that changes from blue to purple when protein is present.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-43",
+      "clue": "The reagent that changes from blue to purple when protein is present",
+      "answer": "biuret reagent",
+      "acceptedAlternatives": [
+        "biuret",
+        "biuret solution",
+        "biuret test"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(q)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR names the biuret test; the colour change is the existing approved definition."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1119",
+      "term": "metabolite",
+      "aqaDefinition": "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis.",
+      "ocrDefinition": "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-46",
+      "clue": "A substance involved in a metabolic reaction; water is one, as it takes part in condensation and hydrolysis",
+      "answer": "metabolite",
+      "acceptedAlternatives": [
+        "metabolites"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(a–b)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR covers water and condensation and hydrolysis; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1121",
+      "term": "latent heat of vaporisation",
+      "aqaDefinition": "The energy needed to change a liquid into a gas without changing its temperature; water's is large, so evaporation cools a surface.",
+      "ocrDefinition": "The energy needed to change a liquid into a gas without changing its temperature; water's is large, so evaporation cools a surface.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a1-49",
+      "clue": "The large amount of energy needed to change water from a liquid to a gas, which makes evaporation cool a surface",
+      "answer": "latent heat of vaporisation",
+      "acceptedAlternatives": [
+        "latent heat"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(a)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR covers water as a coolant; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1433",
+      "term": "co-transport",
+      "aqaDefinition": "Movement of one substance down its gradient that carries another substance against its gradient.",
+      "ocrDefinition": "Movement of one substance down its gradient that carries another substance against its gradient.",
+      "definitionBasis": "existing approved dictionary entry; OCR lesson wording where present",
+      "aqaCardId": "a2-18",
+      "clue": "Movement of one substance down its gradient that carries another substance against its gradient",
+      "answer": "co-transport",
+      "acceptedAlternatives": [
+        "cotransport"
+      ],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.5(d)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR covers transport across membranes; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1035",
+      "term": "anticodon",
+      "aqaDefinition": "Three bases on tRNA that pair with a complementary mRNA codon.",
+      "ocrDefinition": "Three bases on tRNA that pair with a complementary mRNA codon.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a4-8",
+      "clue": "A sequence of three bases on tRNA, complementary to a codon",
+      "answer": "anticodon",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420/03 June 2025 Q4(a)",
+        "url": "https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
+        "notes": "OCR identifies anticodons on tRNA; the existing OCR lesson definition explains complementary pairing."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1036",
+      "term": "codon",
+      "aqaDefinition": "A sequence of three bases on mRNA that specifies an amino acid or stop signal.",
+      "ocrDefinition": "A sequence of three bases on mRNA that specifies an amino acid or stop signal.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a4-7",
+      "clue": "A sequence of three bases on mRNA that codes for an amino acid",
+      "answer": "codon",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.3(f)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR specifies the triplet genetic code; the existing OCR lesson also identifies stop codons."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1350",
+      "term": "cohesion",
+      "aqaDefinition": "Attraction between particles of the same substance.",
+      "ocrDefinition": "Attraction between particles of the same substance.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a3-21",
+      "clue": "Water molecules sticking to each other by hydrogen bonds",
+      "answer": "cohesion",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.2(a), 3.1.3",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR covers hydrogen bonding and cohesion in water; the lesson definition is the approved dictionary wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1354",
+      "term": "haploid",
+      "aqaDefinition": "Having one complete set of chromosomes.",
+      "ocrDefinition": "Having one complete set of chromosomes.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a4-15",
+      "clue": "Describes a cell that has one set of chromosomes",
+      "answer": "haploid",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.6(f)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires haploid cells in meiosis; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1355",
+      "term": "independent segregation",
+      "aqaDefinition": "The members of each chromosome pair separate independently of the other pairs in meiosis.",
+      "ocrDefinition": "The members of each chromosome pair separate independently of the other pairs in meiosis.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a4-17",
+      "clue": "Homologous pairs lining up and separating randomly in meiosis I",
+      "answer": "independent segregation",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.6(f–g)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR requires independent assortment and the stages of meiosis; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1040",
+      "term": "intron",
+      "aqaDefinition": "A non-coding base sequence within a gene. Introns separate the exons.",
+      "ocrDefinition": "A non-coding base sequence within a gene. Introns separate the exons.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a4-6",
+      "clue": "A non-coding base sequence within a gene, removed from pre-mRNA",
+      "answer": "intron",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420/03 June 2025 Q4(b); specification 6.1.1(b)",
+        "url": "https://www.ocr.org.uk/Images/752493-mark-scheme-unified-biology.pdf",
+        "notes": "OCR credits removal of introns from RNA; the lesson definition identifies their non-coding sequence."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1391",
+      "term": "totipotent",
+      "aqaDefinition": "Able to give rise to all cell types needed for a whole organism, including supporting tissues such as the placenta in mammals.",
+      "ocrDefinition": "Able to give rise to all cell types needed for a whole organism, including supporting tissues such as the placenta in mammals.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a8-2",
+      "clue": "Describes early embryo cells able to give rise to all cell types needed for a whole organism, including supporting tissues such as the placenta",
+      "answer": "totipotent",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420/02 June 2025 Q17(c)(i)",
+        "url": "https://www.ocr.org.uk/Images/752492-mark-scheme-biological-diversity.pdf",
+        "notes": "OCR credits totipotency and ability to differentiate into any cell type; the definition retains extra-embryonic tissues."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    },
+    {
+      "dictionaryId": "SCI-1044",
+      "term": "transcription",
+      "aqaDefinition": "Making an RNA copy from the base sequence of a DNA strand.",
+      "ocrDefinition": "Making an RNA copy from the base sequence of a DNA strand.",
+      "definitionBasis": "existing approved dictionary entry and OCR lesson wording",
+      "aqaCardId": "a4-11",
+      "clue": "The process of making mRNA from a DNA template",
+      "answer": "transcription",
+      "acceptedAlternatives": [],
+      "evidence": {
+        "citation": "OCR H420 specification 2.1.3(g)",
+        "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+        "notes": "OCR names transcription and its role in polypeptide synthesis; the definition is the existing OCR lesson wording."
+      },
+      "difference": "No wording difference identified in the cited context.",
+      "requiresDistinctEntry": false
+    }
+  ]
+}

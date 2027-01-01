@@ -1022,6 +1022,7 @@ window.KeystoneHumanKnowledge={
     },
     {
       "id": "f175-w2",
+      "catchup": "1.3.development",
       "unit": "f175",
       "area": 1,
       "section": "1.3",
@@ -1177,17 +1178,18 @@ window.KeystoneHumanKnowledge={
     },
     {
       "id": "f175-placenta",
+      "catchup": "1.3.development",
       "unit": "f175",
       "area": 1,
       "section": "1.3",
       "type": "multi",
       "level": "apply",
-      "stem": "Which TWO substances usually cross the placenta towards the foetus?",
+      "stem": "Which TWO substances normally have a net movement from maternal blood to fetal blood across the placenta?",
       "options": [
         "Oxygen",
         "Glucose",
-        "Maternal erythrocytes in large numbers",
-        "Bacterial cells as a normal nutrient"
+        "Carbon dioxide",
+        "Urea"
       ],
       "correct": [
         0,

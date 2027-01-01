@@ -1,0 +1,552 @@
+{
+  "status": "review-in-progress-not-for-learner-display",
+  "course": "OCR Biology A H420",
+  "sourceCommit": "31724eb4688b1b2989067345651a523e92edc119",
+  "sourceSnapshot": "data/ocr-biology-a/cells/microscopy-source.json",
+  "notes": "Evidence describes topic scope and selected published marking points; it does not claim each complete original question appears in or is endorsed by OCR. Pending items are not ready to mount.",
+  "items": [
+    {
+      "sourceIndex": 1,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(a): using microscopy to observe cells and cell structures.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "mcq",
+        "tier": "F",
+        "warm": true,
+        "prerequisiteOnly": true,
+        "q": "From GCSE: what is a microscope used for?",
+        "opts": [
+          "To see things that are too small to see by eye",
+          "To measure the mass of cells",
+          "To count the number of organisms in a field",
+          "To make cells grow more quickly"
+        ],
+        "a": 0,
+        "why": "A microscope magnifies small objects, such as cells.",
+        "hintPrompt": "Think about what limits the small structures you can distinguish with the unaided eye.",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 2,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(f): difference between magnification and resolution.",
+      "adaptation": "Clarified that brightness alone is not resolution.",
+      "question": {
+        "t": "mcq",
+        "tier": "F",
+        "q": "In simple words, what does resolution mean?",
+        "opts": [
+          "How close two points can be and still be seen as two separate points",
+          "How many times bigger the image looks than the real object when seen through the lens",
+          "How bright and clear the image looks",
+          "How much of the specimen can be seen at once"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "That is magnification.",
+          "Brightness alone is not resolution: resolution is about distinguishing close points.",
+          "That is the field of view."
+        ],
+        "why": "High resolution means you can tell apart two points that are very close together.",
+        "hintPrompt": "Imagine enlarging one blurred patch until it is bigger. Would that alone reveal whether it contains two nearby objects?",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 3,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(f): difference between magnification and resolution.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "mcq",
+        "tier": "F",
+        "q": "Now in exam wording. What is resolution?",
+        "opts": [
+          "The minimum distance apart that two objects can be in order for them to appear as separate items",
+          "The number of times larger an image is compared with the real size of the object being viewed under the microscope",
+          "The maximum size of an object that can be seen with a microscope",
+          "The wavelength of the radiation used to form an image"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "That is magnification.",
+          "Resolution is about how close objects can be, not how large they are.",
+          "Wavelength affects resolution but is not the definition of resolution."
+        ],
+        "why": "Resolution: the minimum distance apart two objects can be and still be seen as separate.",
+        "hintPrompt": "Separate the idea of making an image larger from finding out whether one blur represents two objects.",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 4,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(a,f): light, TEM and SEM images and relative resolution. The comparison is explicitly conventional and the SEM image described by appearance.",
+      "adaptation": "Qualified the comparison and described SEM images by apparent three-dimensional form.",
+      "question": {
+        "t": "sort",
+        "tier": "F",
+        "q": "In a conventional comparison, sort each statement: optical, transmission electron, or scanning electron microscope?",
+        "cats": [
+          "Optical microscope",
+          "Transmission electron microscope",
+          "Scanning electron microscope"
+        ],
+        "items": [
+          [
+            "Can be used to look at living cells",
+            0
+          ],
+          [
+            "Uses light, so resolution is lowest",
+            0
+          ],
+          [
+            "Electrons pass through a very thin specimen",
+            1
+          ],
+          [
+            "Gives the highest resolution",
+            1
+          ],
+          [
+            "Gives a surface image with a three-dimensional appearance",
+            2
+          ],
+          [
+            "Electrons are scanned across the surface",
+            2
+          ]
+        ],
+        "why": "Optical: light, living cells possible. TEM: electrons through a thin specimen, highest resolution of these instruments, two-dimensional section. SEM: electrons scanned across a surface, producing an image with a three-dimensional appearance.",
+        "alt": "a2-micro-3",
+        "hintPrompt": "For each statement, trace the radiation used and its route through or across the specimen. Then consider preparation and the information in the image.",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 5,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(e): magnification and unit conversion. OCR H420/02 June 2025 Q16(a)(ii) and its examiner report describe dividing image size by magnification and converting mm to µm. The source generator previously passed 300 arithmetic cases; one generated OCR learner-page example at this position passed at phone width.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "gen",
+        "tier": "F",
+        "g": "amag"
+      }
+    },
+    {
+      "sourceIndex": 6,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(f); June 2025 H420/02 Q16(a)(i) credits the difference in resolution and does not credit magnification alone. The question supplies the wavelength fact.",
+      "adaptation": "Supplied the wavelength comparison and changed both choices to apply the OCR resolution requirement. Added a colour misconception as a fourth option.",
+      "question": {
+        "t": "two",
+        "tier": "F",
+        "q": "An electron beam has a shorter wavelength than visible light. How does this affect the resolution of an electron microscope?",
+        "opts": [
+          "It can distinguish points that are closer together",
+          "It can only make an image larger",
+          "It makes the specimen itself smaller",
+          "It always makes the image display natural colours"
+        ],
+        "a": 0,
+        "q2": "Why does higher resolution help when viewing a cell?",
+        "opts2": [
+          "It allows finer details that are close together to be distinguished",
+          "It always produces a coloured image",
+          "It means that no preparation of a specimen is needed",
+          "It makes all structures larger in the real cell"
+        ],
+        "a2": 0,
+        "why": "A shorter wavelength can resolve points that are closer together. Higher resolution allows finer detail to be distinguished; magnification alone enlarges an image.",
+        "fixed": true,
+        "hintPrompt": "Think about two points that are close together. What does resolution tell you about whether they can be distinguished?",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 7,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(a): microscopy and specimen preparation; conventional electron microscopes use prepared specimens in a vacuum.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "pick",
+        "err": true,
+        "tier": "F",
+        "q": "A student wrote this about the transmission electron microscope.",
+        "text": "A transmission electron microscope can be used to view living cells because the beam of electrons passes through a thin section of the specimen.",
+        "asks": [
+          [
+            "Tap the word that is wrong.",
+            "living"
+          ]
+        ],
+        "why": "In this comparison, conventional transmission electron microscopy uses a prepared specimen in a vacuum. The optical microscope can show living cells.",
+        "hintPrompt": "Follow specimen preparation through sectioning and the conditions inside the microscope. Check whether the claimed capability is consistent with those conditions.",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 8,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(b); June 2024 H420/02 Q17(b)(iii) scheme: graticule and stage-micrometer measurement.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "num",
+        "tier": "F",
+        "q": "An eyepiece graticule has been calibrated: one eyepiece unit = 2.5 µm. A cell is 12 eyepiece units long. What is its real length?",
+        "a": 30,
+        "unit": "µm",
+        "why": "Actual length = number of eyepiece units × length of one unit = 12 × 2.5 = 30 µm.",
+        "alt": "a2-micro-7",
+        "hintPrompt": "Each eyepiece unit represents a calibrated length. How can you combine that length per unit with the number of units across the cell? Check that the resulting unit is a length."
+      }
+    },
+    {
+      "sourceIndex": 9,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(e): magnification and unit conversion. OCR H420/02 June 2025 Q16(a)(ii) and its examiner report describe dividing image size by magnification and converting mm to µm. The source generator previously passed 300 arithmetic cases; one generated OCR learner-page example at this position passed at phone width.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "gen",
+        "tier": "H",
+        "g": "amag",
+        "h": true
+      }
+    },
+    {
+      "sourceIndex": 10,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(a,h): interpretation of micrographs. Reframed the source AQA-style mark comparison as an original explanation comparison without asserting an OCR mark allocation.",
+      "adaptation": "Reframed the AQA-style mark comparison as a scientific comparison, made the incorrect explanation unambiguous, and kept the complete three-way choice.",
+      "question": {
+        "t": "two",
+        "tier": "H",
+        "q": "Which explanation best describes why a feature in a transmission electron micrograph might be absent from the living cell?",
+        "cards": [
+          "The specimen was prepared by fixing, staining, and cutting it into thin sections. This preparation can create artefacts, which look like structures but were not in the living cell.",
+          "The specimen is not alive in the microscope, so every feature in the image must also have been present in the living cell."
+        ],
+        "opts": [
+          "Answer A",
+          "Answer B",
+          "Both explanations are equally convincing"
+        ],
+        "setOk": true,
+        "fixed": true,
+        "a": 0,
+        "q2": "What is the best reason?",
+        "opts2": [
+          "A links preparation to artefacts",
+          "B explains how preparation creates a new feature",
+          "B is longer, so it must be more convincing",
+          "B shows that magnification alone creates features"
+        ],
+        "a2": 0,
+        "why": "Artefacts are features produced by fixing, staining, or cutting the specimen.",
+        "hint": "Compare the explanations: which links preparation to a feature introduced into the image?",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 11,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(f); June 2025 H420/02 Q16(a)(i) scheme credits lower resolution and ignores magnification as sole evidence. The examiner report explains that magnification alone cannot exclude a scanning electron microscope.",
+      "adaptation": "Removed a past-paper reference from the learner-facing feedback; the marking evidence is retained in this review.",
+      "question": {
+        "t": "mcq",
+        "tier": "H",
+        "q": "Why can a transmission electron microscope show finer detail than an optical microscope?",
+        "opts": [
+          "It has a higher resolution: it resolves points closer together",
+          "It has a higher magnification, so the image of the cell is larger",
+          "It has a larger resolution limit, so it can resolve more of the cell",
+          "It produces a larger image, so more of the detail can be seen"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Magnification enlarges an image; enlargement alone cannot resolve details that were not resolved.",
+          "Its resolution limit (minimum distance) is smaller, not larger.",
+          "A bigger image without higher resolution is just a bigger blur."
+        ],
+        "why": "Higher resolution means distinguishing points that are closer together. Magnification alone does not show that more detail is resolved.",
+        "hintPrompt": "Distinguish detail present when an image forms from enlargement of that image afterwards. What can enlargement alone change?",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 12,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(f): comparison of microscope resolution. The question supplies numerical values; OCR does not require their recall.",
+      "adaptation": "Marked the two instruments and equal-resolution option as a complete three-way choice.",
+      "question": {
+        "t": "two",
+        "tier": "H",
+        "q": "An optical microscope can resolve two points 200 nm apart. A transmission electron microscope can resolve two points 0.2 nm apart. Which has the higher resolution?",
+        "opts": [
+          "The electron microscope",
+          "The optical microscope",
+          "They are the same"
+        ],
+        "setOk": true,
+        "a": 0,
+        "q2": "Which is the best reason?",
+        "opts2": [
+          "It can distinguish two points that are closer together",
+          "A larger number means points further apart can be resolved",
+          "Its image is larger, because 200 is the bigger number",
+          "Resolution depends only on magnification"
+        ],
+        "a2": 0,
+        "why": "A smaller minimum distance means a higher resolution. Avoid ‘larger resolution’: say ‘higher resolution’ or ‘resolves points closer together’.",
+        "fixed": true,
+        "hintPrompt": "What does the minimum distance between distinguishable points tell you about resolution?"
+      }
+    },
+    {
+      "sourceIndex": 13,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(b,e,f): measurement scales, magnification and resolution. Artefacts are considered when interpreting prepared images.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "pairs",
+        "tier": "H",
+        "q": "Match each term to its meaning.",
+        "pairs": [
+          [
+            "Magnification",
+            "How many times larger the image is than the real object"
+          ],
+          [
+            "Resolution",
+            "Minimum distance apart two objects can be and still be seen as separate"
+          ],
+          [
+            "Artefact",
+            "Structure in an image that was not present in the living cell"
+          ],
+          [
+            "Eyepiece graticule",
+            "Scale in the eyepiece, with no units until it is calibrated"
+          ],
+          [
+            "Stage micrometer",
+            "Slide with an accurate scale, used to calibrate the eyepiece scale"
+          ]
+        ],
+        "decoys": [
+          "Largest image size a microscope can produce"
+        ],
+        "why": "Magnifying an image does not improve its resolution. The graticule is calibrated against the stage micrometer at each magnification.",
+        "hintPrompt": "Distinguish image properties from preparation effects and measurement scales. For the scales, ask which one has a known physical length.",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 14,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(f); June 2025 H420/02 Q16(a)(i): resolution distinguishes nearby detail, rather than enlargement alone.",
+      "adaptation": "Clarified the distinction between contrast and the stated resolution limit.",
+      "question": {
+        "t": "mcq",
+        "tier": "H",
+        "q": "Two organelles are 150 nm apart. They are viewed with an optical microscope that has a resolution of 200 nm. What is seen?",
+        "opts": [
+          "One structure, because they are closer together than 200 nm",
+          "Two structures, once the magnification is made high enough",
+          "Two structures, but blurred because of the stain that is used",
+          "One structure, because optical microscopes cannot show organelles"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Higher magnification makes the image bigger, not more detailed.",
+          "Staining improves contrast but does not change the stated resolution limit.",
+          "Optical microscopes can show larger organelles, such as nuclei."
+        ],
+        "why": "Resolution is the minimum distance apart at which two objects can be seen as separate. Objects closer than that appear as one, at any magnification.",
+        "hintPrompt": "Use the resolution limit as a threshold. Compare the separation with that threshold before thinking about image enlargement.",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 15,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(a,f): comparison of light, TEM and SEM images and resolution. The source statement is explicitly limited to a conventional comparison.",
+      "adaptation": "Qualified the source comparison as conventional.",
+      "question": {
+        "t": "pick",
+        "err": true,
+        "tier": "H",
+        "q": "A student wrote this about microscopes. Tap the word that is wrong.",
+        "text": "In a conventional comparison, the scanning electron microscope scans a beam of electrons across the surface of a specimen. It has a higher resolution than the transmission electron microscope.",
+        "asks": [
+          [
+            "Tap the word that is wrong.",
+            "higher"
+          ]
+        ],
+        "why": "In the conventional microscopes compared here, the scanning electron microscope has lower resolution than the transmission electron microscope, but provides a view of surface structure.",
+        "hintPrompt": "Contrast a surface view with a thin-section view. Check the claimed relative ability to distinguish close points.",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 16,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(a,f): light, TEM and SEM images and relative resolution. SEM produces a surface image with an apparent three-dimensional form.",
+      "adaptation": "Described SEM images by apparent three-dimensional form.",
+      "question": {
+        "t": "tick",
+        "tier": "F",
+        "q": "Tick every microscope that each statement describes.",
+        "cols": [
+          "Optical",
+          "Transmission electron",
+          "Scanning electron"
+        ],
+        "rows": [
+          [
+            "Uses a beam of electrons",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "Can view living specimens",
+            [
+              0
+            ]
+          ],
+          [
+            "Gives a surface image with a three-dimensional appearance",
+            [
+              2
+            ]
+          ],
+          [
+            "Specimen is in a vacuum",
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            "Highest resolution",
+            [
+              1
+            ]
+          ],
+          [
+            "Can show a specimen’s natural colours",
+            [
+              0
+            ]
+          ]
+        ],
+        "why": "Electron microscopes use electron beams in a vacuum with prepared specimens. In this conventional comparison, TEM gives the highest resolution and SEM shows surface structure with a three-dimensional appearance. Optical microscopes can show living specimens and natural colours; colour may be added to electron micrographs afterwards.",
+        "alt": "a2-micro-3",
+        "hintPrompt": "Judge each column independently using the radiation, specimen conditions and image information. A feature may apply to more than one instrument.",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 17,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(b); June 2024 H420/02 Q17(b)(iii) scheme: graticule and stage-micrometer measurement.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "num",
+        "tier": "F",
+        "q": "An eyepiece graticule has been calibrated: one eyepiece unit = 1.5 µm. A cell is 16 eyepiece units long. What is its real length?",
+        "a": 24,
+        "unit": "µm",
+        "why": "Actual length = number of eyepiece units × length of one unit = 16 × 1.5 = 24 µm.",
+        "alt": "a2-micro-7",
+        "hintPrompt": "Each eyepiece unit represents a calibrated length. How can you combine that length per unit with the number of units across the cell? Check that the resulting unit is a length."
+      }
+    },
+    {
+      "sourceIndex": 18,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(e); June 2025 H420/02 Q16(a)(ii) scheme: image size and magnification calculation. The examiner report highlights missed division by magnification and mm-to-µm conversion.",
+      "adaptation": "Retained source wording.",
+      "question": {
+        "t": "num",
+        "tier": "F",
+        "q": "In an electron micrograph, a mitochondrion is 30 mm long. The magnification is ×12 000. Calculate its actual length in µm.",
+        "a": 2.5,
+        "unit": "µm",
+        "why": "Magnification = ⟦image size|actual size⟧, so actual size = ⟦image size|magnification⟧. 30 mm = 30 000 µm. Actual size = ⟦30 000|12 000⟧ = 2.5 µm.",
+        "hintPrompt": "The answer must be in µm, but the image length is in mm. Which value should you convert before using magnification?",
+        "methodHint": "Use actual size = image size ÷ magnification. Convert the image length to µm first, then divide by 12 000.",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 19,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(f): magnification and resolution. Replaced the vague “detail” answer with distinguishing close points.",
+      "adaptation": "Made the resolution option distinguish two close points.",
+      "question": {
+        "t": "mcq",
+        "tier": "H",
+        "q": "What is the difference between magnification and resolution?",
+        "opts": [
+          "Magnification is how much larger the image is; resolution is the ability to distinguish two close points",
+          "Magnification is the detail that can be seen; resolution is how much larger the image is",
+          "Magnification is for optical microscopes; resolution is for electron microscopes",
+          "Magnification and resolution both mean how large the image is"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "These are the wrong way round.",
+          "Both terms apply to every microscope.",
+          "They are different: an image can be large but blurred."
+        ],
+        "why": "Resolution is the minimum distance apart two objects can be and still be seen as separate.",
+        "hintPrompt": "Imagine enlarging a blurred image. Which property changes, and which would require two nearby points to become distinguishable?",
+        "nomnem": true
+      }
+    },
+    {
+      "sourceIndex": 20,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(b): prepare and examine slides for light microscopy. The question now specifies transmitted-light preparation rather than all optical microscopy.",
+      "adaptation": "Specified transmitted-light preparation and explained the benefit without claiming section thickness never affects visible detail.",
+      "question": {
+        "t": "short",
+        "tier": "H",
+        "q": "A tissue section for a transmitted-light microscope is made thin. Explain why.",
+        "marks": [
+          "A thin section has a single layer, or only a few layers, of cells",
+          "So light can pass through it"
+        ],
+        "why": "A thin section lets light through and reduces overlap. It does not increase the microscope’s magnification."
+      }
+    },
+    {
+      "sourceIndex": 21,
+      "status": "science-and-scope-reviewed",
+      "evidence": "OCR H420 v4.1 2.1.1(f,h); June 2025 H420/02 Q16(a)(i) credits lower resolution when identifying an optical image. This question supplies the wavelength comparison and asks pupils to apply resolution.",
+      "adaptation": "Supplied the wavelength comparison and used one self-review point for the OCR-supported resolution explanation, without claiming an extra mark.",
+      "question": {
+        "t": "short",
+        "tier": "H",
+        "q": "Electrons in a transmission electron microscope have a shorter wavelength than visible light. Explain why a transmission electron microscope can show internal mitochondrial details that an optical microscope may not distinguish.",
+        "marks": [
+          "The transmission electron microscope has higher resolution, so can distinguish details that are closer together"
+        ],
+        "why": "The answer is about distinguishing fine detail by higher resolution, not magnification alone."
+      }
+    }
+  ]
+}

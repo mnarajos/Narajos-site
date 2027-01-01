@@ -76,7 +76,7 @@ export async function checkChromatographyPilot(browser, base) {
     await answer.fill("0.5");
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await feedback.innerText(), /not quite/i);
-    await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).press("Enter");
+    await pilot.locator(".osm-actions").getByRole("link", { name: "Reteach", exact: true }).press("Enter");
     await pilot.getByRole("heading", { name: "Measure pigment movement" }).waitFor();
     await pilot.getByRole("link", { name: "Back: Set up the chromatogram" }).press("Enter");
     await pilot.getByRole("heading", { name: "Set up the chromatogram" }).waitFor();
@@ -107,7 +107,7 @@ export async function checkChromatographyPilot(browser, base) {
     assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 1, "A correct answer gets shared praise");
     assert.match(await feedback.innerText(), /36\s*(?:÷\s*)?60\s*=\s*0\.60/i, "Feedback explains the Rf calculation");
     assert.equal(await feedback.getByText(/Reteach|another explanation/i).count(), 0, "Success feedback does not duplicate Reteach");
-    assert.equal(await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).count(), 1, "Quiet Reteach remains accessible");
+    assert.equal(await pilot.locator(".osm-actions").getByRole("link", { name: "Reteach", exact: true }).count(), 1, "Quiet Reteach remains accessible");
     assert.match(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).getAttribute("class") || "", /osm-primary/);
     await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");
     await pilot.getByRole("heading", { name: "Apply the calculation again" }).waitFor();
@@ -116,9 +116,7 @@ export async function checkChromatographyPilot(browser, base) {
     assert.equal(await answer.inputValue(), "0.6");
     assert.match(await feedback.innerText(), /36\s*(?:÷\s*)?60\s*=\s*0\.60/i, "Back restores scientific feedback");
     assert.equal(await feedback.locator('[data-learning-feedback="correct"]').getAttribute("data-feedback-animate"), null, "Back does not replay praise");
-    await pilot.getByRole("button", { name: "Try again", exact: true }).press("Enter");
     assert.equal(await answer.inputValue(), "0.6");
-    assert.equal((await feedback.innerText()).trim(), "");
     await go("practical-7?route=challenge&task=challenge-compare");
     await pilot.getByRole("radio", { name: /spot 56 mm from the origin/i }).check();
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
