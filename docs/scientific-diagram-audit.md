@@ -8946,3 +8946,5 @@ Rules applied: labels are black, lower case and normal weight; label lines are t
 Checked: each figure rendered at phone width and viewed in its lesson page at 390 px, with no sideways scrolling; label text measured in DejaVu Sans to stay inside the frame and clear of other labels; `check-human-catchup` and the other site checks run locally.
 
 Limits: the drawings were made by eye and are schematic. The outline of a person is a simple silhouette. Other crude Human Biology figures noticed in the same review and not changed here include `f170-cholesterol-membrane.svg`, `f170-microbiota-sites.svg`, `f170-age-fertility.svg` and `white-cell-defence.svg`.
+
+Owner feedback on the first versions, the same day: on the membrane figure "outside the cell" and "cytoplasm" are now in italics and appear in both stages, "cholesterol" sits directly under its label line, and a second extrinsic protein is set partly into the inner layer, so the figure does not suggest that extrinsic proteins never enter the bilayer. The malaria chart has a second "bed nets stop bites" between steps 4 and 5.

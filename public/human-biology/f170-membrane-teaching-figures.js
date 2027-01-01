@@ -19,9 +19,9 @@
   const waterActive = figure("f170-water-active", 340,
     "Water crosses a partially permeable membrane both ways, with net movement from higher to lower water potential. A separate ion moves from lower to higher concentration through a transporter using energy.",
     "Compare the two movements: Ψ means water potential. Water crosses both ways, with net movement down its water-potential gradient; the ion goes against its concentration gradient using energy.");
-  const membrane = figure("f170-membrane-labelled", 500,
-    "Two drawings of a section through a cell membrane. First, the phospholipid bilayer: hydrophilic heads face outwards on both sides, hydrophobic tails point inwards, and cholesterol sits among the tails. Second, the same bilayer with an intrinsic protein spanning it, a glycoprotein with a carbohydrate chain on the outside of the cell, and an extrinsic protein attached to the inner surface.",
-    "Start with the bilayer: heads face the water on each side and tails point inwards, with cholesterol among the tails. Then find the proteins: intrinsic proteins sit in the bilayer, and extrinsic proteins are attached at a surface. Structures are not to scale.");
+  const membrane = figure("f170-membrane-labelled", 526,
+    "Two drawings of a section through a cell membrane. First, the phospholipid bilayer: hydrophilic heads face outwards on both sides, hydrophobic tails point inwards, and cholesterol sits among the tails. Second, the same bilayer with an intrinsic protein spanning it, a glycoprotein with a carbohydrate chain on the outside of the cell, and two extrinsic proteins on the inner side: one attached to the surface and one set partly into the inner layer.",
+    "Start with the bilayer: heads face the water on each side and tails point inwards, with cholesterol among the tails. Then find the proteins: intrinsic proteins are embedded in the bilayer and some span it. Extrinsic proteins are at one surface: attached to it or set partly into one layer, never crossing the bilayer. Structures are not to scale.");
   const receptor = figure("f170-receptor-signalling", 300,
     "An external signal binds an accessible site on a membrane-spanning receptor and can trigger a response inside the cell. A separate peripheral protein is attached to the cytoplasmic surface.",
     "Follow the signal to its receptor, then the response arrow into the cell. The inner peripheral protein is a separate example; receptors need not all span the membrane.");
