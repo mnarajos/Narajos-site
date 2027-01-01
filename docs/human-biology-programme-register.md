@@ -8,21 +8,34 @@ The current commission covers F170–F175. Aim for **10–20 questions presented
 
 The table combines the complete live route inventory with targeted production rechecks after each release. Counts describe the first session a student reaches from Learn. A requirement can still have a gap in recall, application or visual interpretation even when a session contains ten questions.
 
-| Unit | Lesson routes | Opening with 10–20 | Opening below 10 |
-| --- | ---: | ---: | --- |
-| F170 | 77 | 77 | — |
-| F171 | 54 | 54 | — |
-| F172 | 24 | 24 | — |
-| F173 | 29 | 29 | — |
-| F174 | 16 | 16 | — |
-| F175 | 19 | 19 | — |
+| Unit | Live lesson routes | Questions in the opening session | Numbered coursework lessons opening whole-area practice |
+| --- | ---: | ---: | ---: |
+| F170 | 77 | 10–15 | — |
+| F171 | 54 | 10–14 | — |
+| F172 | 24 | 10–13 | 3 |
+| F173 | 29 | 10 | 15 |
+| F174 | 16 | 10–13 | 5 |
+| F175 | 19 | 10–13 | 1 |
 
 | Priority | Owner | Next decision and evidence required |
 | --- | --- | --- |
 | 1 | Coordinator with F170 and F171 owners | Check independent objectives and visual interpretation. After #1884, the five previously short F170 routes each opened ten questions on production. The four engine sessions recovered in order. The standalone membrane page exposed ten distinct numbered prompts. F171 #1892 is live. |
-| 2 | F172–F175 owners, coordinator for shared files | All 88 coursework links opened 10–12 distinct questions in the production check following #1937. At that check, 41 numbered lessons opened whole-area practice (F172 8, F173 19, F174 8, F175 6). Verify the narrowed sets as they land, starting with the branches whose reviews and checks are complete. Sample an answer that requires applying knowledge in a new context. |
-| 3 | F170 and F171 owners | Recheck statement evidence after release. On main `af876f53`, 146 of 230 F170 rows cited an item in the linked production Revise pool. Including pending register corrections gives 215 of 230, with partial matches counted. Five additional items were selected in live ten-question sessions for fungal structure and nutrition, population doubling, probiotic evidence and microbiota interventions. The fungal questions leave independent identification of internal features and comparison of lifestyles open. For F171, 145 of 148 rows have a citation matching live practice, including citations on open branches. Verify the remaining three on release of #1943. Some items sample only part of a row. Prioritise missing independent evidence before adding variants. |
+| 2 | F172–F175 owners, coordinator for shared files | Verify the 24 remaining whole-area links after the reviewed batches land. F173 accounts for 15. For each release, follow the numbered lesson’s Revise link, check the session size, and sample an objective specific to that lesson. |
+| 3 | F170 and F171 owners | Recheck statement evidence after release. On main `af876f53`, 146 of 230 F170 rows cited an item in the linked production Revise pool. Including pending register corrections gives 215 of 230, with partial matches counted. Five additional items were selected in live ten-question sessions for fungal structure and nutrition, population doubling, probiotic evidence and microbiota interventions. The fungal questions leave independent identification of internal features and comparison of lifestyles open. For F171, 145 of 148 rows have a citation matching live practice, including citations on open branches. The three outstanding #1943 items were subsequently selected on production and their queues restored after reload (see below). Some items sample only part of a row. Prioritise missing independent evidence before adding variants. |
 | 4 | Coordinator | Review requested Commons originals for visible identifying evidence at phone width, record attribution and licence, and retain image-transfer gaps until the question works on the live route. |
+
+**Production check against main `0e74733d`.** Chromium followed all 219 visible Learn-to-Revise links. The 218 engine sessions contained distinct question IDs, and the standalone membrane page exposed ten numbered prompts. The table reports the observed session ranges. Counts measure access and volume. The unit ledgers track independent objectives.
+
+**Remaining coursework release dependencies.** Each of the 24 numbered lessons below opened whole-area practice on production. Each reviewed branch links the lesson to its own Revise set. The coordinator will verify that change on production after release.
+
+| Unit owner | Reviewed batch and lesson IDs |
+| --- | --- |
+| F172 | [#1901](https://github.com/mnarajos/Narajos-site/pull/1901) 1.3.1, 2.3.1.pedigrees, 2.3.3 |
+| F173 | [#1893](https://github.com/mnarajos/Narajos-site/pull/1893) 2.1.calibration, 3.1.strips, 3.5.2.colorimetry, 3.5.3.biosensors · [#1898](https://github.com/mnarajos/Narajos-site/pull/1898) 2.1.count, 2.1.mounts · [#1904](https://github.com/mnarajos/Narajos-site/pull/1904) 1.3 · [#1905](https://github.com/mnarajos/Narajos-site/pull/1905) 1.1.2, 2.2.1 · [#1926](https://github.com/mnarajos/Narajos-site/pull/1926) 3.4.blots, 3.4.centrifugation, 3.4.electrophoresis, 3.4.flowcytometry, 3.4.hplc · [#1936](https://github.com/mnarajos/Narajos-site/pull/1936) 3.3.1.tests |
+| F174 | [#1897](https://github.com/mnarajos/Narajos-site/pull/1897) 1.2.processing, 2.1.2 · [#1902](https://github.com/mnarajos/Narajos-site/pull/1902) 1.1, 4.2.1, 4.2.2.biomarkers |
+| F175 | [#1933](https://github.com/mnarajos/Narajos-site/pull/1933) 3.4.fertilityplan |
+
+**F171 release verification.** The protozoa and worms lessons each opened 11 questions and selected `f171-toxo-evidence` and `var-f171-hydatid-scan` respectively. The causation lesson selected `var3-f171-koch-limit` in ten. Each queue restored in order after reload. This confirms selectable practice for rows 1.3.2-r09, 1.3.2-r11 and 2.1-r04.
 
 **1 January production checks.** Following Revise from Learn and reloading preserved the ordered question IDs for F172 two-trait inheritance (12), F173 GC–MS and immunoassays (10 each), F174 metabolic rate, nutritional support and salt/water balance (10 each), F175 treatment choices (12), and F171 oxygen transport (11) and tissue disorders (13). Each opened a lesson-specific queue. These checks update the earlier whole-area snapshot. Independently assessed objectives are tracked in the unit ledgers.
 
