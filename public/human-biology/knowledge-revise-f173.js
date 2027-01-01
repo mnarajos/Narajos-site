@@ -18,6 +18,7 @@
     ...(id === "a3-flow" ? {catchup: "3.4.flowcytometry"} : {}),
     ...(source.startsWith("f173/3.4.blots#") ? {catchup: "3.4.blots"} : {}),
     ...(source.startsWith("f173/3.4.electrophoresis#") ? {catchup: "3.4.electrophoresis"} : {}),
+    ...(["a1-refpop", "a1-within", "a1-confound"].includes(id) ? {catchup: "1.3"} : {}),
     ...(section === "2.4" ? {catchup: "2.4.microbiology"} : {}),
     ...(source.startsWith("f173/4.3.recording#") ? {catchup: "4.3.recording"} : {}),
     ...(source.startsWith("f173/4.2.skills#") ? {catchup: "4.2.skills"} : {}),
@@ -34,7 +35,6 @@
   // Longer wording for one wrong option, so the correct answer is not given away by its length.
   const LONGER = {
       "a1-chem": "Histopathology, which looks at stained sections of tissue",
-      "a1-confound": "Haemoglobin cannot be measured accurately in women's blood samples",
       "a2-confocal": "It uses a beam of electrons to see inside thin sections of tissue",
       "a2-elisa": "The patient is negative, because no colour appeared in their sample",
       "a2-asepsis": "To make the plates clean enough to reuse for the next patient's sample",
@@ -100,6 +100,44 @@
      ["White cell count", "Bursting red cells does not increase the number of white cells."],
      ["Platelet count", "Red-cell damage does not add platelets."]],
     "Red cells contain a lot of potassium. When they burst, it enters the plasma and raises the measured level.", "What do red cells contain a lot of?");
+  // F173 1.3: fictional measurements and limits for independent interpretation.
+  X("reference-limit", "1.3", "apply", "produce", "f173/1.3#groups", "C:M R:M A:L S:M", {
+    catchup: "1.3", type: "number", stem: "A fictional marker has reference intervals of 12–28 units/L at ages 18–30 and 18–38 at ages 60–75. A 68-year-old has 41 units/L. By how much does this exceed the relevant upper limit?",
+    correct: 3, tolerance: 0, answerUnit: "units/L", model: "3 units/L", explain: "At age 68, use the 60–75 interval. Its upper limit is 38 units/L, so the difference is 41 − 38 = 3 units/L.",
+    misconception: "Using the younger group's upper limit gives 13 units/L.", hintCue: "Match the age before choosing a limit." });
+  X("reference-outside", "1.3", "apply", "produce", "f173/1.3#variation", "C:M R:M A:L S:M", {
+    catchup: "1.3", type: "number", stem: "An interval covers the middle 95% of healthy reference results. In another 240 healthy people from the same population, about how many results would you expect outside either limit in total?",
+    correct: 12, tolerance: 0, answerUnit: "results", model: "About 12 results", explain: "About 5% fall outside the interval. 240 × 0.05 = 12 across both tails together.",
+    misconception: "Six would be the expected number in just one tail of this central interval.", hintCue: "What proportion lies outside the middle 95%?" });
+  X("reference-between", "1.3", "core", "produce", "f173/1.3#variation", "C:L R:L A:L S:L", {
+    catchup: "1.3", type: "short", stem: "Ten volunteers each provide one morning sample. Name the type of biological variation between their results.",
+    accepted: ["inter-individual variation", "interindividual variation", "inter individual variation", "inter-individual", "interindividual", "between-person variation", "between person variation", "between-individual variation", "between individuals", "variation between individuals", "variation between people", "inter-individual variability", "between-person variability"],
+    model: "Inter-individual (between-person) variation", explain: "Each result comes from a different volunteer. Repeated results from one volunteer could instead show within-person variation.",
+    misconception: "A common collection time does not make the samples come from one person.", hintCue: "How many individuals contributed results?" });
+  X("reference-timing", "1.3", "apply", "transfer", "f173/1.3#variation", "C:M R:M A:M S:M", {
+    catchup: "1.3", type: "written", stem: "A hormone usually falls during the day. A person's afternoon reading after starting treatment is lower than their morning reading before treatment. Explain how to make a fairer comparison.",
+    markPoints: ["Time of day could account for some or all of the decrease.", "Compare measurements taken at the same time of day before and during treatment."],
+    markNotes: [{accept:["a daily rhythm could produce the fall"],notEnough:["there was a change"]},{accept:["compare morning readings at both visits"],notEnough:["use the same person"]}],
+    model: "A fall is expected from morning to afternoon even without treatment. Compare readings collected at matching times at the two stages. That reduces this source of variation.",
+    explain: "Pairing the person controls differences between people. Matching the time addresses variation within that person.", misconception: "A lower second result alone cannot isolate a treatment effect.", hintCue: "What changed alongside treatment?" });
+  X("reference-trend", "1.3", "apply", "transfer", "f173/1.3#groups", "C:M R:M A:M S:M", {
+    catchup: "1.3", type: "written", stem: "A person's marker rises from 18 to 29 units/L under comparable conditions. Both results lie within the fictional reference interval of 15–32 units/L. Interpret the change in relation to the reference interval.",
+    markPoints: ["Both values fall within the population interval.", "The person's measured value increased, but two results cannot establish why."],
+    markNotes: [{accept:["neither reading crosses a reference limit"],notEnough:["there is no change"]},{accept:["an increase of 11 units/L with uncertain cause"],notEnough:["the person definitely has a disorder"]}],
+    model: "The measured value rose by 11 units/L. Both readings are typical of the reference population. Previous or repeat results could help judge whether this change is unusual for this person.",
+    explain: "A population comparison and a comparison with a person's previous result answer different questions.", misconception: "Two values inside the interval can still differ substantially.", hintCue: "Compare the two readings with each other as well as with the limits." });
+  X("reference-missing", "1.3", "apply", "transfer", "f173/1.3#groups", "C:M R:M A:M S:M", {
+    catchup: "1.3", type: "written", stem: "A laboratory gives separate intervals for children under 10 and adults over 20. Explain what extra reference information you need to interpret a 15-year-old's result.",
+    markPoints: ["Neither supplied interval includes age 15.", "An appropriate interval for adolescents measured using the same method is needed."],
+    markNotes: [{accept:["the adolescent is outside both reference groups"],notEnough:["choose the nearer age group"]},{accept:["reference data for a group covering age 15 under comparable conditions"],notEnough:["average the two upper limits"]}],
+    model: "Ask for an interval validated for an age group that includes 15-year-olds using this measurement method. The two supplied intervals do not establish typical values during adolescence.",
+    explain: "Averaging two age groups assumes a pattern that the data do not show.", misconception: "An age between the two groups need not have limits halfway between theirs.", hintCue: "Does either group actually include this patient?" });
+  X("reference-repeat", "1.3", "apply", "transfer", "f173/1.3#variation", "C:M R:M A:M S:M", {
+    catchup: "1.3", type: "written", stem: "A lab measures the same stored sample five times. A student uses the spread to describe day-to-day variation in the patient. Explain the problem and describe a suitable comparison.",
+    markPoints: ["Repeat measurements of one sample cannot show biological changes between days.", "Collect separate samples from the same person on different days under comparable conditions."],
+    markNotes: [{accept:["repeat readings assess measurement variation"],notEnough:["five is too few"]},{accept:["compare fresh samples from the same individual at matched times"],notEnough:["test the stored sample again"]}],
+    model: "The stored sample represents one collection. Its repeated readings can show measurement variation. To investigate day-to-day change, compare fresh samples collected from that person under matched conditions on different days.",
+    explain: "Separate collection occasions are needed to observe variation within a person over time.", misconception: "Repeating a reading is different from repeating a collection.", hintCue: "How many collection occasions are represented?" });
   S("a1-refpop", "1.3", "core", "recognise", "f173/a1#reference", "C:M R:M A:M S:L",
     "Why is a reference range calculated from many healthy people rather than one?",
     [["Values vary between healthy people", ""],
@@ -115,12 +153,18 @@
      ["Reference ranges are only for children", "Ranges exist for all ages."]],
     "Results vary within one person over time as well as between people, so small changes are expected.", "Is one person's value fixed?");
   S("a1-confound", "1.3", "apply", "produce", "f173/a1#reference", "C:H R:H A:H S:M",
-    "A study compares haemoglobin in two groups. One group is mostly men and the other mostly women. Why is the comparison unreliable?",
-    [["Sex affects typical haemoglobin, so it could explain the difference", ""],
-     ["Haemoglobin cannot be measured in women", "It can be measured in everyone."],
-     ["Men and women have identical haemoglobin values, so no difference is possible", "Typical values differ with sex, which is the problem."],
-     ["The groups are too large to compare with a simple average", "The issue is the difference in make-up, not the size."]],
-    "Sex shifts typical haemoglobin, so a difference between the groups may be due to sex and not the factor studied.", "What else differs between the groups?");
+    "A study compares haemoglobin in two diet groups. The groups also differ in their proportions of men and women. Why is a difference in mean haemoglobin hard to interpret?",
+    [["The sex distribution could contribute to the difference attributed to diet", ""],
+     ["Using means removes any effect of the different sex distributions", "A mean still reflects the mix of people contributing to it."],
+     ["A larger sample with the same imbalance would isolate the effect of diet", "A larger sample can retain the same systematic difference between groups."],
+     ["Using the same laboratory method would account for the sex imbalance", "Matching methods helps control measurement differences. It does not match the populations."]],
+    "Sex can affect typical haemoglobin levels. The two means alone cannot separate its contribution from any contribution made by diet.", "Which factors differ between the groups?");
+  X("reference-stress", "1.3", "apply", "transfer", "f173/1.3#variation", "C:M R:M A:M S:M", {
+    catchup: "1.3", type: "written", stem: "Stress and eating can both raise a particular marker. A volunteer is calm before eating and stressed when the higher reading is taken after eating. Explain whether these readings establish an effect of food.",
+    markPoints: ["The change could reflect eating, stress or both.", "Compare before- and after-food readings at comparable stress levels to investigate the food effect."],
+    markNotes: [{accept:["the two influences cannot be separated here"],notEnough:["food raised it"]},{accept:["repeat the comparison with stress held similar"],notEnough:["collect more readings under the same confounded conditions"]}],
+    model: "The rise is consistent with a food effect, but stress changed too. Comparing before- and after-food readings when stress is similar would make the food effect easier to interpret.",
+    explain: "Measurements from the same person can still be affected by two changing conditions.", misconception: "Following the same person does not automatically control their environment.", hintCue: "Which conditions would need to stay comparable?" });
   X("a1-written", "1.2", "stretch", "transfer", "f173/a1#samples", "C:H R:M A:H S:H", {
     type: "written", stem: "A urine sample for a microbiology culture is left at room temperature overnight before testing. Explain why the result may be misleading and what should be done.",
     markPoints: ["Bacteria in the sample multiply at room temperature, so the count rises.", "A high count could suggest an infection that the patient does not have.", "A new sample should be collected and tested promptly or kept cold."],
