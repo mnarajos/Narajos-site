@@ -9,7 +9,7 @@ export const gcseLearnTextB3 = {
   parts: [
    ["Four types of pathogen", "There are four types of pathogen: viruses, bacteria, protists and fungi. Some of them infect people and other animals. Others infect plants. The diseases that they cause can pass from one organism to another."],
    ["How pathogens make you ill", "Bacteria and viruses can reproduce rapidly inside the body. Bacteria may produce poisons called toxins, which damage tissues. Viruses live and reproduce inside cells, and this damages the cells. The diagram below compares them."],
-   ["How pathogens spread", "Some pathogens spread by direct contact, for example when you touch an infected person. Some spread in water, for example in dirty drinking water. Others spread by air. A cough or a sneeze releases droplets, and other people breathe them in."],
+   ["How pathogens spread", "Some pathogens spread by direct contact, for example when you touch an infected person. Some spread in water, for example in dirty drinking water. Others spread by air. A cough or a sneeze releases droplets, and other people breathe them in. The photo below shows a mask with filters."],
    ["Stopping the spread", "Washing your hands, as the photo below shows, removes pathogens before they reach your mouth or another person. Infected people can be isolated so that they do not pass the pathogen on. Vaccination makes people immune, so fewer people can pass the pathogen on. Organisms that carry pathogens, called vectors, can be destroyed."]
   ],
   watch: "The pathogen is the microorganism. The disease is the illness that it causes. Dirty water and mosquitoes can carry a pathogen, but they are not pathogens.",
