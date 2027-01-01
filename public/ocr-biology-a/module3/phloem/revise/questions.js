@@ -241,7 +241,7 @@ window.ALevelAddQuestions("a3",{
       "t": "pick",
       "tier": "F",
       "q": "Read the text about translocation.",
-      "text": "Sucrose is loaded into sieve tubes at the source by active transport. Water enters by osmosis, increasing the hydrostatic pressure. The solution moves by mass flow to the sink.",
+      "text": "Sucrose is actively loaded into sieve tubes at the source. Water enters by osmosis, increasing the hydrostatic pressure. The solution moves by mass flow to the sink.",
       "asks": [
         [
           "Tap the word for where sucrose is loaded.",
@@ -290,7 +290,7 @@ window.ALevelAddQuestions("a3",{
       "six": true,
       "tier": "H",
       "q": "Describe the mass flow hypothesis for translocation.",
-      "text": "At the source, sucrose is loaded into the sieve tubes by {active transport|diffusion|osmosis}.¶This makes the water potential in the sieve tube {more negative|less negative|no different}, so water enters from the {xylem|phloem|stomata} by osmosis.¶This raises the {hydrostatic|atmospheric|osmotic} pressure at the source.¶At the sink, sucrose is {removed|added|made}, so the pressure is lower. The solution moves from {high to low|low to high|equal} pressure.",
+      "text": "At the source, sucrose enters the sieve tubes by {active loading|diffusion|osmosis}.¶This makes the water potential in the sieve tube {more negative|less negative|no different}, so water enters from the {xylem|phloem|stomata} by osmosis.¶This raises the {hydrostatic|atmospheric|osmotic} pressure at the source.¶At the sink, sucrose is {removed|added|made}, so the pressure is lower. The solution moves from {high to low|low to high|equal} pressure.",
       "why": "Active loading → water in → high pressure at source → mass flow → low pressure at sink."
     },
     {
@@ -326,7 +326,7 @@ window.ALevelAddQuestions("a3",{
       "err": true,
       "tier": "H",
       "q": "A student wrote this about translocation. Tap the word that is wrong.",
-      "text": "At the source, sucrose is actively transported into the xylem. This makes the water potential there more negative, so water enters by osmosis.",
+      "text": "At the source, sucrose is actively loaded into the xylem. This makes the water potential there more negative, so water enters by osmosis.",
       "asks": [
         [
           "Tap the word that is wrong.",
@@ -340,7 +340,7 @@ window.ALevelAddQuestions("a3",{
       "tier": "H",
       "q": "Put these in order to explain mass flow in the phloem.",
       "items": [
-        "Sucrose is actively transported into the sieve tubes at the source",
+        "Sucrose is actively loaded into the sieve tubes at the source",
         "The water potential in the sieve tubes becomes more negative",
         "Water enters the sieve tubes from the xylem by osmosis",
         "Hydrostatic pressure rises at the source end",
@@ -377,7 +377,7 @@ window.ALevelAddQuestions("a3",{
           0
         ],
         [
-          "Sucrose is loaded by active transport",
+          "Sucrose is actively loaded at the source",
           1
         ]
       ],
@@ -397,7 +397,7 @@ window.ALevelAddQuestions("a3",{
       "fb": [
         "Diffusion is the movement of individual particles down a concentration gradient, not the flow of the whole solution.",
         null,
-        "Active transport moves sucrose into the sieve tube at the source; it does not move the solution along the tube.",
+        "Sucrose can be actively loaded at the source; this does not move the solution along the tube.",
         "Osmosis brings water into the sieve tube at the source; it does not carry the solution along it."
       ],
       "why": "The sugar solution moves as a whole, by mass flow, from high hydrostatic pressure at the source to lower pressure at the sink.",
@@ -491,6 +491,25 @@ window.ALevelAddQuestions("a3",{
         "Sucrose and water are different substances."
       ],
       "why": "Water enters the phloem by osmosis, increasing hydrostatic pressure at the source."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which is a cell found in phloem tissue?",
+      "opts": [
+        "Phloem",
+        "Sieve-tube element",
+        "Xylem tissue",
+        "Epidermis"
+      ],
+      "a": 1,
+      "fb": [
+        "Phloem is a tissue containing several cell types.",
+        null,
+        "Xylem is a tissue that transports water and mineral ions.",
+        "The epidermis is an outer layer of cells."
+      ],
+      "why": "A sieve-tube element is a cell in phloem tissue."
     }
   ]
 });

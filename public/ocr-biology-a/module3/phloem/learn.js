@@ -15,7 +15,8 @@ window.OcrLearn = {
     {
       "title": "Sources and sinks",
       "text": [
-        "<b>Phloem</b> transports organic substances such as sucrose: <b>translocation</b>. It moves them from <b>sources</b> (where they are made or released, such as leaves) to <b>sinks</b> (where they are used or stored, such as roots, fruits, and growing tips)."
+        "<b>Phloem</b> transports organic substances such as sucrose: <b>translocation</b>. It moves them from <b>sources</b> (where they are made or released, such as leaves) to <b>sinks</b> (where they are used or stored, such as roots, fruits, and growing tips).",
+        "Phloem is a tissue containing sieve-tube elements and companion cells. A sieve-tube element is one cell, not the whole tissue."
       ],
       "question": {
         "ask": "From GCSE: which tissue transports sugars around a plant?",
@@ -154,7 +155,7 @@ window.OcrLearn = {
           },
           {
             "text": "Active transport by the sieve tube elements",
-            "why": "Active transport moves sucrose into the sieve tube at the source; it does not move the solution along the tube."
+            "why": "Sucrose can be actively loaded at the source; this does not move the solution along the tube."
           },
           {
             "text": "Osmosis from the source to the sink cells",

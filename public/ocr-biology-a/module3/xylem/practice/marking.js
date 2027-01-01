@@ -99,14 +99,14 @@
         { id: '4b', marks: 1, learn: phloem, points: ['Xylem was not removed (or is not in the bark), so water still moved up the stem'] }
       ] },
       { n: 5, model: [
-        'At the source, **sucrose is actively transported into the phloem**.',
+        'At the source, **sucrose is actively loaded into the phloem**.',
         'This **lowers the water potential** in the phloem, so **water enters by osmosis** from the xylem.',
         'This **increases the hydrostatic pressure**.',
         'There is **mass flow down a pressure gradient** towards the sink.',
         'At the sink, **sucrose is removed** from the phloem.'
       ], parts: [
         { id: '5', marks: 4, ask: 'Work from the source to the sink. At each step, say what happens to the sucrose, the water or the pressure.', learn: phloem, any: 'any four', points: [
-          { short: 'Sucrose is actively transported into the phloem (sieve tubes) at the source', small: 'Accept: co-transport with H⁺.' },
+          { short: 'Sucrose is actively loaded into the phloem (sieve tubes) at the source', small: 'Accept: co-transport with H⁺.' },
           'This lowers the water potential in the phloem, so water enters by osmosis (from the xylem)',
           'This increases the hydrostatic pressure',
           { short: 'Mass flow down a pressure gradient towards the sink', small: 'Reject: diffusion.' },

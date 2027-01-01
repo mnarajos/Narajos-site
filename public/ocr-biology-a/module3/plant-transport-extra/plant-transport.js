@@ -208,7 +208,7 @@
         intro: `<p>Sap in the sieve tubes moves from the labelled leaf towards the roots.</p>`,
         prompt: "Use the mass flow hypothesis to explain how sap moves from a source to a sink. (4 marks)", kind: "written",
         hints: ["Start at the source: sucrose, then water potential, then water, then pressure."],
-        criteria: marks(["At the source, sucrose is actively transported into the sieve tubes (by companion cells).", "This lowers the water potential, so water enters the sieve tubes from the xylem by osmosis.", "This increases the hydrostatic pressure at the source.", "At the sink, sucrose is removed (used in respiration or stored), so water leaves and pressure is lower; sap flows from high to low pressure."]),
+        criteria: marks(["At the source, sucrose is actively loaded into the sieve tubes.", "This lowers the water potential, so water enters the sieve tubes from the xylem by osmosis.", "This increases the hydrostatic pressure at the source.", "At the sink, sucrose is removed (used in respiration or stored), so water leaves and pressure is lower; sap flows from high to low pressure."]),
         model: "At the source, companion cells actively load sucrose into the sieve tubes. This lowers the water potential, so water enters from the xylem by osmosis, raising the hydrostatic pressure. At the sink, sucrose is removed for respiration or storage, water leaves and the pressure is lower, so sap flows from high to low pressure.", next: "challenge-ph-ring"
       },
       "challenge-ph-ring": {
