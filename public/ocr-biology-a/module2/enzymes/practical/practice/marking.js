@@ -18,8 +18,8 @@
       tx: String(s.tx), ty: String(s.ty), rate: (s.ty / s.tx).toFixed(2) };
   }
   var enzymes = { href: '/ocr-biology-a/module2/enzymes/', label: 'Learn: how enzymes work' };
-  var factors = { href: '/ocr-biology-a/module2/enzyme-factors/', label: 'Learn: enzyme activity · In development' };
-  var inhibitors = { href: '/ocr-biology-a/module2/enzyme-inhibitors/', label: 'Learn: enzyme inhibitors · In development' };
+  var factors = { href: '/ocr-biology-a/module2/enzyme-factors/', label: 'Learn: enzyme activity' };
+  var inhibitors = { href: '/ocr-biology-a/module2/enzyme-inhibitors/', label: 'Learn: enzyme inhibitors' };
   var main = factors;
 
   window.NARAJOS_IP = {

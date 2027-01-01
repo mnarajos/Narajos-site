@@ -25,7 +25,7 @@ assert.deepEqual(Array.from(D.areas,a=>a.number),[1,2,3,4]);
 const sections=D.areas.flatMap(a=>a.sections),cards=sections.flatMap(s=>s.cards);
 assert.equal(sections.length,28,"Expected F170 section coverage");
 assert(cards.length>=112,"F170 flashcard bank unexpectedly reduced");
-const f171Count=window.KeystoneF171Recall.reduce((total,deck)=>total+deck[2].length,0);
+const f171Count=window.KeystoneF171Recall.reduce((total,deck)=>total+deck[2].filter(Boolean).length,0);
 const sectionIds=new Set(),cardIds=new Set();
 for(const a of D.areas)for(const s of a.sections){
  assert(!sectionIds.has(s.id),"Duplicate section id "+s.id);sectionIds.add(s.id);

@@ -17,12 +17,12 @@ window.OcrVentilationCopy = {
   },
   "extraConcept": {
     "id": "lungdata",
-    "title": "Pulmonary ventilation rate and lung disease data",
+    "title": "Spirometer data",
     "spec": "OCR H420 3.1.1(d–e)",
     "needs": [],
     "key": [
       "<b>Tidal volume</b> is the volume of air breathed in or out in each breath at rest. <b>Breathing rate</b> is the number of breaths per minute.",
-      "<b>Pulmonary ventilation rate</b> is the volume of air moved per minute.<br>\nPulmonary ventilation rate = tidal volume × breathing rate (dm³ min⁻¹).",
+      "<b>Ventilation rate</b> is the volume of air moved per minute.<br>\nVentilation rate = tidal volume × breathing rate (dm³ min⁻¹).",
       "A spirometer records lung volume against time.",
       "Lung diseases reduce gas exchange: <b>fibrosis</b> thickens the alveolar walls (longer diffusion distance); <b>emphysema</b> breaks down alveolar walls (smaller surface area, less elastic recoil); <b>asthma</b> narrows the bronchioles (less airflow).",
       "You need to interpret data on risk factors and lung disease. A <b>correlation</b> is not the same as a <b>causal</b> relationship."
@@ -229,7 +229,7 @@ window.OcrVentilationCopy = {
     }
   },
   "spirometryPractice": {
-    "teaching": "<p>Tidal volume is the volume breathed in or out in each breath at rest; breathing rate is breaths per minute. Pulmonary ventilation rate = tidal volume × breathing rate (dm³ min⁻¹). A spirometer records lung volume against time. Fibrosis thickens alveolar walls (longer diffusion distance); emphysema breaks down alveolar walls (smaller surface area, less elastic recoil); asthma narrows bronchioles (less airflow). A correlation does not prove a cause.</p>",
+    "teaching": "<p>Tidal volume is the volume breathed in or out in each breath at rest; breathing rate is breaths per minute. Ventilation rate = tidal volume × breathing rate (dm³ min⁻¹). A spirometer records lung volume against time. Fibrosis thickens alveolar walls (longer diffusion distance); emphysema breaks down alveolar walls (smaller surface area, less elastic recoil); asthma narrows bronchioles (less airflow). A correlation does not prove a cause.</p>",
     "tasks": {
       "ld-term": {
         "route": "challenge",
@@ -244,7 +244,7 @@ window.OcrVentilationCopy = {
           ],
           [
             "pv",
-            "Pulmonary ventilation rate"
+            "Ventilation rate"
           ],
           [
             "rate",
@@ -260,7 +260,7 @@ window.OcrVentilationCopy = {
           "It is the volume per breath at rest."
         ],
         "correct": "The volume per resting breath is the tidal volume.",
-        "retry": "Pulmonary ventilation rate is per minute.",
+        "retry": "Ventilation rate is per minute.",
         "model": "Tidal volume.",
         "next": "ld-rest"
       },
@@ -268,7 +268,7 @@ window.OcrVentilationCopy = {
         "route": "challenge",
         "title": "Calculate at rest",
         "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Breathing at rest and in exercise\"><table><caption>Simulated spirometer data</caption><thead><tr><th scope=\"col\">Condition</th><th scope=\"col\">Tidal volume / dm³</th><th scope=\"col\">Breaths per minute</th></tr></thead><tbody><tr><th scope=\"row\">Rest</th><td>0.5</td><td>12</td></tr><tr><th scope=\"row\">Exercise</th><td>2.0</td><td>30</td></tr></tbody></table></div>",
-        "prompt": "Calculate the pulmonary ventilation rate at rest.",
+        "prompt": "Calculate the ventilation rate at rest.",
         "kind": "number",
         "answer": 6,
         "tolerance": 0.001,
@@ -285,7 +285,7 @@ window.OcrVentilationCopy = {
         "route": "challenge",
         "title": "Compare with exercise",
         "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Breathing at rest and in exercise\"><table><caption>Simulated spirometer data</caption><thead><tr><th scope=\"col\">Condition</th><th scope=\"col\">Tidal volume / dm³</th><th scope=\"col\">Breaths per minute</th></tr></thead><tbody><tr><th scope=\"row\">Rest</th><td>0.5</td><td>12</td></tr><tr><th scope=\"row\">Exercise</th><td>2.0</td><td>30</td></tr></tbody></table></div>",
-        "prompt": "How many times greater is pulmonary ventilation rate during exercise than at rest?",
+        "prompt": "How many times greater is ventilation rate during exercise than at rest?",
         "kind": "number",
         "answer": 10,
         "tolerance": 0.001,
@@ -300,35 +300,35 @@ window.OcrVentilationCopy = {
       },
       "ld-disease": {
         "route": "challenge",
-        "title": "Match the disease",
+        "title": "Damaged alveolar walls",
         "intro": "<p>A patient’s alveolar walls have broken down, leaving fewer, larger air spaces. Their lungs also recoil less well.</p>",
-        "prompt": "Which disease is this, and how does it affect gas exchange?",
+        "prompt": "How does this affect gas exchange?",
         "kind": "choice",
         "choices": [
           [
             "emph",
-            "Emphysema; smaller surface area for gas exchange"
+            "Slower, because the surface area is smaller"
           ],
           [
             "fib",
-            "Fibrosis; longer diffusion distance"
+            "Slower, because the diffusion distance is longer"
           ],
           [
             "asth",
-            "Asthma; narrower bronchioles"
+            "Faster, because the air spaces are larger"
           ],
           [
             "none",
-            "No disease; larger spaces improve gas exchange"
+            "No change, because the lungs still fill with air"
           ]
         ],
         "answer": "emph",
         "hints": [
-          "Which disease breaks down alveolar walls?"
+          "What happens to the total surface area when small spaces join into larger ones?"
         ],
-        "correct": "Emphysema destroys alveolar walls, reducing the surface area and elastic recoil.",
-        "retry": "Fibrosis thickens walls; asthma narrows airways.",
-        "model": "Emphysema; smaller surface area.",
+        "correct": "Fewer, larger air spaces have a smaller total surface area, so less oxygen diffuses into the blood in a given time.",
+        "retry": "The walls have broken down, not thickened. Compare the surface area of many small spaces with a few large ones.",
+        "model": "Slower, because the surface area is smaller.",
         "next": "ld-fibrosis"
       },
       "ld-fibrosis": {

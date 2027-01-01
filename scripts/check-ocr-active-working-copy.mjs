@@ -27,5 +27,5 @@ const context={window:{}};for(const file of ['lesson.js','passage.js','exam-tips
 const lesson=JSON.parse(JSON.stringify(context.window.OcrCellCopy));assert.deepEqual(lesson.family,draft.family);assert.deepEqual(lesson.catchup.key,draft.concept.key);assert.deepEqual(lesson.takeHome,draft.takeHome);
 assert.deepEqual(JSON.parse(JSON.stringify(context.window.OcrActiveChallenge)),draft.challenge);
 assert.deepEqual(JSON.parse(JSON.stringify(context.window.OcrExamTraps['module2-active'][0])),draft.examTrap);
-const html=readFileSync('public/ocr-biology-a/module2/active/index.html','utf8');assert(html.includes('noindex, nofollow')&&html.includes('Revise · In development')&&html.includes('Challenge · In development'));
+const html=readFileSync('public/ocr-biology-a/module2/active/index.html','utf8');assert(html.includes('noindex, nofollow')&&html.includes('Revise')&&html.includes('Challenge'));
 console.log('Active transport working copy retains all 15 source question positions, 11 passage questions, Learn content and source exam trap.');

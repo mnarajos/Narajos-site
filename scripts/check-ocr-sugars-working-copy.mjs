@@ -7,6 +7,8 @@ assert.equal(draft.status,'working-copy-not-for-learner-display');
 assert.equal(draft.sourceCommit,source.sourceCommit);
 assert.deepEqual(draft.questions.slice(0,source.revise.length).map(q=>q.t),source.revise.map(q=>q.t));
 const comparable=structuredClone(draft.challenge);
+for(const task of Object.values(comparable.tasks))delete task.teaching;
+for(const id of draft.challenge.ids)assert(draft.challenge.tasks[id].teaching?.includes("<li>"),`${id} needs task-specific teaching`);
 comparable.teaching=source.challenge.teaching;
 for(const [id,fields] of Object.entries({
   'su-lactose':['hints','correct'],
@@ -27,5 +29,5 @@ vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/sugars/lesson.js',
 const rendered=JSON.parse(JSON.stringify(context.window.OcrSugarsCopy));
 for(const key of ['concept','takeHome','challenge'])assert.deepEqual(rendered[key],draft[key]);
 const html=readFileSync('public/ocr-biology-a/module2/sugars/index.html','utf8');
-assert(html.includes('noindex, nofollow')&&html.includes('Revise · In development'));
+assert(html.includes('noindex, nofollow')&&html.includes('Revise'));
 console.log('Sugars working copy retains all 13 source questions and seven Challenge tasks; scientific review is in progress.');

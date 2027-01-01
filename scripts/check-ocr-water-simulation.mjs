@@ -14,7 +14,7 @@ try {
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(base + '/ocr-biology-a/module2/osmosis/practical/');
   await page.getByRole('heading', { name: 'Water potential of potato tissue' }).waitFor();
-  assert.equal(await page.getAttribute('meta[name="robots"]','content'),'noindex, nofollow');assert.match(await page.locator('main').innerText(),/In development/);await page.evaluate(()=>localStorage.setItem('nj-rp3-v1','{"sentinel":true}'));
+  assert.equal(await page.getAttribute('meta[name="robots"]','content'),'noindex, nofollow');assert.doesNotMatch(await page.locator('main').innerText(),/In development/);await page.evaluate(()=>localStorage.setItem('nj-rp3-v1','{"sentinel":true}'));
   assert.equal(await page.getByRole('link', { name: /Back to the osmosis lesson/ }).getAttribute('href'), '/ocr-biology-a/module2/osmosis/');
   assert.equal(await page.locator('#journey [aria-current="step"]').innerText(),'Predict');
   assert(await page.locator('#call').isDisabled());
@@ -105,7 +105,7 @@ try {
   await bars.getByRole('radio',{name:/At least one cylinder gained mass/}).check();
   await bars.getByRole('button',{name:'Check',exact:true}).press('Enter');
   assert.match(await bars.locator('.fb.bad').innerText(),/does not show the highest or lowest measured value/);
-  await bars.getByRole('button',{name:'Try this one again',exact:true}).press('Enter');
+  await bars.getByRole('button',{name:'Try again',exact:true}).press('Enter');
   await bars.getByRole('radio',{name:/The mean changes sign/}).check();
   await bars.getByRole('button',{name:'Check',exact:true}).press('Enter');
   assert((await bars.locator('.fb.good').innerText()).includes('+0.7% at 0.2 and −0.9% at 0.3'));

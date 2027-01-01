@@ -119,10 +119,12 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
 .more summary::-webkit-details-marker{display:none}.more summary::before{content:"+" / "";font-size:1.3rem;width:1rem;color:var(--acc)}.more[open] summary::before{content:"–" / ""}
 .more[open]{padding-bottom:1rem}
 </style>
+<link rel="stylesheet" href="/assets/sim-modes.css">
 <link rel="stylesheet" href="/assets/site-footer.css">
 <link rel="stylesheet" href="/assets/coloured-overlay.css">
 <script defer src="/assets/coloured-overlay.js"></script>
-<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-help.js"></script><script src="/assets/sim-questions.js"></script>
+<link rel="stylesheet" href="/assets/sim-help.css"><script src="/assets/fractions.js"></script><script src="/assets/sim-modes.js"></script>
+<script src="/assets/sim-help.js"></script><script src="/assets/sim-questions.js"></script>
 </head>
 <body data-tc="a2"><a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -135,14 +137,15 @@ a.skip{position:absolute;left:-999px}a.skip:focus{left:.5rem;top:.5rem;z-index:5
   <nav class="sim-utility-nav" aria-label="Simulation navigation"><a id="back" href="/alevel/#lesson-a2-fract">← Cell fractionation lesson</a> · <a href="/teaching/simulations/">All simulations</a></nav>
   <p class="spec" id="spec">3.2.1.3 · Methods of studying cells</p>
   <h1>Cell fractionation</h1>
+  <div id="sim-modes"></div>
+  <div id="ask" hidden>
+  <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
+  <section aria-label="Questions" id="tasks"></section></div>
   <ol class="steps" id="steps" aria-label="Steps"></ol>
   <div class="bench">
     <figure class="stage"><canvas id="cv" role="img"></canvas></figure>
     <section aria-label="Controls"><p class="say" id="say" role="status" aria-live="polite"></p><div id="ctl"></div></section>
   </div>
-  <details class="more" id="ask"><summary>Questions</summary>
-  <p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p>
-  <section aria-label="Questions" id="tasks"></section></details>
   <p class="spec" style="margin-top:1.4rem">A model: sizes and times are not to scale, and the numbers are simulated. Real pellets are not as pure: each holds some other organelles. The speeds are typical values, not ones to learn. Some parts, such as the Golgi apparatus, are left out.</p>
 </main>
 <footer class="wrap narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-notes"><p>Your answers are saved on this device only.</p></div><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
@@ -430,7 +433,7 @@ function words(){
 const STEPS=[["solution","Solution"],["homog","Homogenise"],["filter","Filter"],["spin","Spin"]];
 const B=(act,label,o={})=>`<button type="button" class="btn${o.go?" primary":""}${o.wide?" wide":""}" data-act="${act}"${o.v!=null?` data-v="${o.v}"`:""}${o.on!=null?` aria-pressed="${o.on}"`:""}${o.off?" disabled":""}${o.name?` aria-label="${o.name}"`:""}>${label}</button>`;
 function controls(){
- const again=`<div class="set">${B("again","↺ Start again")}</div>`;
+ const again=`<div class="set">${B("again","Start again")}</div>`;
  if(S.anim)return`<div class="row">${B("pause",S.anim.pause?"Play":"Pause")}${B("skip","Skip to the end")}</div>`;
  if(S.look){const c=tally(S.look.parts);if(!S.look.parts.length)return`<p>There are no organelles in this sample. Dissolved molecules are too small to see here.</p>${B("back","Back to the tube",{go:1,wide:1})}`;const low=S.sol.buf==="no";
   return`<table class="count"><thead><tr><th scope="col">Number in the sample</th><th scope="col">Intact</th><th scope="col">Damaged</th></tr></thead><tbody>${["N","C","M","L","R","E","Y","F"].filter(t=>c[t]).map(t=>`<tr><th scope="row">${KIND[t].many}</th>${"FEY".includes(t)?"<td colspan=2>"+c[t].ok+" in total</td>":`<td>${c[t].ok}</td><td>${c[t].bad}</td>`}</tr>`).join("")}</tbody></table><p><b>Enzyme activity in the organelles:</b> ${low?"low. Many of the enzymes are denatured.":"normal."}</p>${window.fracCheck&&fracCheck()?`<p>${B("checkit","Check this sample",{go:1,wide:1})}</p>`+B("back","Back to the tube",{wide:1}):B("back","Back to the tube",{go:1,wide:1})}`;}
@@ -493,7 +496,7 @@ function sampleCheck(tissue,kind,least){
  if(me.ok<=all/2)return"Fewer than half of the organelles in this pellet are "+many+".";
  return"";}
 const TASKS=[
-{id:"c1",area:"core",type:"control",al:1,short:"Chloroplasts from leaf",q:"Use the model to obtain a pellet from leaf that is mostly intact chloroplasts. Look at your pellet under the microscope, then check it.",
+{id:"c1",area:"core",g:true,type:"control",al:1,short:"Chloroplasts from leaf",q:"Use the model to obtain a pellet from leaf that is mostly intact chloroplasts. Look at your pellet under the microscope, then check it.",
  check:()=>sampleCheck("leaf","C",15),why:"The low speed removed the nuclei. The next speed brought down the chloroplasts, and left the mitochondria in the supernatant.",
  hint:"Something larger and denser than a chloroplast has to come out of the liquid first. Which part of the tube still holds the chloroplasts after that?",
  answer:()=>"<ol><li>Choose leaf, and a solution that is ice-cold, has the same water potential, and is buffered.</li><li>Homogenise, then filter.</li><li>Spin at 600 g. The nuclei form the pellet.</li><li>Put the supernatant in a clean tube and spin it at 2000 g. This pellet is mostly chloroplasts.</li></ol>"},
@@ -507,7 +510,7 @@ const TASKS=[
  why:"Large, dense organelles move to the bottom of the tube at a low speed. Smaller, less dense ones stay in the supernatant.",hint:"Look at the tube after a spin at 600 g. How do the parts at the bottom differ from the parts still in the liquid?"},
 {id:"c6",area:"core",type:"mcq",hb:1,al:1,short:"Pellet or supernatant",q:"The nuclei have formed a pellet. Which part is spun again to collect the mitochondria?",opts:[O("The supernatant, because the mitochondria are still suspended in it"),O("The supernatant, because it now contains only mitochondria","It also holds smaller parts, such as ribosomes."),O("The pellet, because the mitochondria have sunk into it","Most mitochondria are too small to reach the bottom at a low speed."),O("The pellet, because the nuclei have been removed from it","The nuclei are in the pellet.")],
  why:"Most mitochondria are still in the liquid above the pellet. A faster spin brings them down.",hint:"Mitochondria are smaller than nuclei. Where are they after a slow spin?"},
-{id:"c7",area:"core",type:"control",hb:1,al:1,short:"Mitochondria from liver",q:"Use the model to obtain a pellet from liver that is mostly intact mitochondria. Look at your pellet under the microscope, then check it.",
+{id:"c7",area:"core",g:true,type:"control",hb:1,al:1,short:"Mitochondria from liver",q:"Use the model to obtain a pellet from liver that is mostly intact mitochondria. Look at your pellet under the microscope, then check it.",
  check:()=>sampleCheck("liver","M",40),why:"The low speed removed the nuclei. A high speed then brought down the mitochondria, and left the ribosomes in the supernatant.",
  hint:"Remove the largest organelles first. Then find a speed that brings down mitochondria but leaves ribosomes in the liquid.",
  answer:()=>"<ol>"+(HB?"":"<li>Choose liver.</li>")+"<li>Use a solution that is ice-cold, "+X("has the same water potential, and is buffered","isotonic, and buffered")+".</li><li>Homogenise, then filter.</li><li>Spin at 600 g. The nuclei form the pellet.</li><li>Put the supernatant in a clean tube and spin it at 10 000 g. This pellet is mostly mitochondria.</li></ol>"},
@@ -560,14 +563,22 @@ a2:["Reading a set of pellets",["Go through the speeds one at a time, and name t
 a3:["Percentage recovered: an example",["A filtrate holds 80 intact nuclei. The pellet holds 60 intact nuclei and 5 damaged ones.","Use only the intact ones: 60 out of 80.","60 ÷ 80 × 100% = 75%."],"Damaged organelles are not counted as recovered."],
 a4:["Planning a longer answer",["List the steps in order before you write.","For each step, add a reason: “… so that …” or “… because …”.","Check that you say which part of the tube you keep after each spin."],"The question says describe and explain, so the steps alone are not enough."],
 a5:["What does each spin remove?",["Each spin brings down everything that sinks at that speed or below.","A single spin at 100 000 g would bring down nearly every organelle together.","Spinning in stages removes one group at a time."],"Now think about which group is left in when a stage is missed."]};
+/* The three modes (see sim-modes.js). Explore: the model only. Guided: the questions that are answered by using the model, above it, so the
+   question is read first. Practice: the three sets of questions, above the model. */
+let WAY="explore";
+const NOW={explore:X("Choose a tissue and a solution. Then follow the steps to separate the organelles.","Choose a solution. Then follow the steps to separate the organelles."),   /* the Human Biology course has one tissue */
+ guided:"Read the question. Use the model under it to do what it asks. You can skip a question.",
+ practice:"Answer the questions. The model is under the questions."};
 const Q=simQuestions({tasks:TASKS,teach:TEACH,key:HB?"nj-cellfrac-hb-v1":"nj-cellfrac-v1",numLabel:"Your answer in per cent",
- ready:t=>t.type!=="control"||!!S.look,changed:()=>{if(S.look)render();}});
+ ready:t=>t.type!=="control"||!!S.look,changed:()=>{if(S.look)render();},
+ after:()=>["Go to Practice",()=>{MODE.set("practice");$("sim-modes").scrollIntoView({block:"start"});}]});
 /* Check becomes the filled button once a sample is on screen. */
 window.fracLook=()=>{const b=document.querySelector('#tasks [data-act="check"]'),t=Q.cur();if(b&&t&&t.type==="control")b.classList.toggle("primary",!!S.look);};
-/* The check button beside the model shows only while the questions are open. */
-$("ask").addEventListener("toggle",()=>{if(!S.anim)render();});
-window.fracCheck=doIt=>{const t=Q.cur(),open=$("ask").open&&!!t&&t.type==="control"&&!Q.saved.res[t.id];if(doIt&&open)Q.check();return open;};
-Object.assign(window.__frac,{TASKS,TEACH,get saved(){return Q.saved;}});
+/* The check button beside the model shows only while a task that uses the model is on screen. */
+window.fracCheck=doIt=>{const t=Q.cur(),open=WAY!=="explore"&&!!t&&t.type==="control"&&!Q.saved.res[t.id];if(doIt&&open)Q.check();return open;};
+function way(m){WAY=m;$("ask").hidden=m==="explore";Q.guide(m==="guided"?true:null);if(!S.anim)render();}
+const MODE=simModes({now:NOW,change:way});
+Object.assign(window.__frac,{TASKS,TEACH,Q,get saved(){return Q.saved;}});
 
 render();
 })();

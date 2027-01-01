@@ -213,9 +213,9 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
     <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
   </div>
 </header>
-<main id="main" class="wrap" tabindex="-1"><p><strong>In development</strong></p><p><small style="font-size:1em">Source: AQA practical handbook. This example is not a prescribed OCR method.</small></p>
+<main id="main" class="wrap" tabindex="-1"><p><small style="font-size:1em">Source: AQA practical handbook. This example is not a prescribed OCR method.</small></p>
   <p class="crumb"><a href="/ocr-biology-a/module2/chromatography/">← Back to chromatography lesson</a></p>
-  <p class="spec">OCR Biology A · 2.1.2(s) · In development</p>
+  <p class="spec">OCR Biology A · 2.1.2(s)</p>
   <h1>Chromatography of leaf pigments</h1>
   <p class="lead">Separate leaf pigments, measure an Rf value and explore how the method affects the result.</p>
 
@@ -275,7 +275,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
           <span><svg viewBox="-12 -7 24 14" aria-hidden="true"><circle r="4.5" class="z-stuck-k"/></svg>Ring: stuck to a fibre</span>
         </div>
         <p class="tally" id="ztally"></p>
-        <div class="row"><button class="btn small" id="zreset" type="button">Restart the count</button></div>
+        <div class="row"><button class="btn small" id="zreset" type="button">Reset count</button></div>
         <p class="spec">This is a simplified model of movement with solvent and retention by the paper. The particle timings are illustrative, not measurements of molecular behaviour.</p>
       </div>
     </div>
@@ -677,7 +677,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why||t.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=(ST.rt&&ST.rt[key])||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${(variantHelp[t.id]?.[vi]||t.help)?`<p class="help"><b>Catch-up:</b> ${variantHelp[t.id]?.[vi]||t.help}</p>`:""}</div>`;
-   if(vi+1<t.v.length)return h+`<div class="row"><button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button><button type="button" class="btn" data-act="retry" data-id="${t.id}">Try this one again</button></div>${afterRow(t)}</div>`;}
+   if(vi+1<t.v.length)return h+`<div class="row"><button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button><button type="button" class="btn" data-act="retry" data-id="${t.id}">Try again</button></div>${afterRow(t)}</div>`;}
   return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;

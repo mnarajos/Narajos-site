@@ -540,8 +540,8 @@ var notes={
  [["cultured cells have no blood supply or other organs", "the drug's effect on the whole body cannot be seen"],["it might not work", "it is not real life"]]],
 "var3-f170-skin-blood-flow":[
  [["blood vessels in the skin widen (vasodilation)", "the skin arterioles dilate"],["the blood vessels change (with no mention of the skin or of widening)"]],
- [["more blood flows through the skin", "more blood is close to the surface"],["blood moves faster (with no mention of the skin)"]],
- [["more heat is lost to the surroundings", "more heat is radiated from the skin"],["the person feels cooler"]]],
+ [["increased blood flow carries more heat from the core to the skin", "warm blood reaching the skin raises its temperature"],["blood moves faster (with no mention of the skin)"]],
+ [["heat transfer to the cooler air helps lower core temperature", "heat leaves the body through the skin"],["the person feels cooler"]]],
 "var3-f170-ultrasound-evaluate":[
  [["shows soft tissue such as an unborn baby or the liver", "uses sound, not ionising radiation"],["it takes pictures of the inside of the body"]],
  [["images are poor through bone or gas", "image quality depends on the operator's skill"],["it is not accurate", "it is not good"]]],
@@ -558,9 +558,9 @@ var notes={
  [["hair follicle cells divide rapidly", "cells lining the gut also divide quickly"],["healthy cells are damaged too"]],
  [["damage to hair follicle cells causes hair loss", "damage to gut lining cells causes nausea"],["side effects happen"]]],
 "var3-f171-koch-limit":[
- [["the bacterium might be harmless", "it may also be present in healthy people"],["it might not be the cause"]],
- [["it must be found in every case of the disease", "it must be grown in pure culture"],["it must be tested more"]],
- [["it must cause the same disease in a healthy host", "it must be recovered from that host"],["it must be tested on someone"]]],
+ [["Healthy carriage is possible."], ["All carriers must be ill."]],
+ [["The same observation in both groups is insufficient evidence of the cause."], ["Finding it in one patient proves the cause."]],
+ [["It may still matter in some patients."], ["It must be harmless to everyone."]]],
 "var3-f171-dialysis-management":[
  [["removes waste such as urea and extra water from the blood", "does part of the kidneys' work"],["it helps the kidneys"]],
  [["dialysis replaces part of kidney function without repairing the kidneys", "it does not repair the damaged kidneys"],["dialysis is not a cure"]],
@@ -571,7 +571,7 @@ var notes={
 "var3-f171-booster-written":[
  [["the first dose makes memory cells", "the immune system has already met the antigen"],["the first dose gives some protection"]],
  [["memory cells recognise the antigen again and respond quickly", "a stronger and faster second response"],["the body is reminded"]],
- [["more antibodies are made", "more memory cells are made", "protection is stronger or lasts longer"],["it boosts the immune system"]]],
+ [["matching cells produce more specific antibodies", "antibody levels rise sooner, which can reduce the risk of illness"],["it boosts the immune system"]]],
 "var3-f171-trend-decision":[
  [["the readings fall at each visit, so the treatment may be working", "the trend is downward"],["the pressure changed"]],
  [["the doctor compares the latest reading with the target", "checks whether it is in the healthy range"],["the doctor checks the reading"]],
@@ -597,10 +597,10 @@ var notes={
  [["eating wild watercress shows possible exposure only", "it does not prove infection"],["the watercress caused it"]],
  [["eggs in a faeces sample would confirm it", "a blood test for the infection would help confirm it"],["do more tests"]]],
 "var-f171-hydatid-scan":[
- [["a fluid-filled cyst seen on a scan is a sign that matches cysts formed by tapeworm larvae"],["the scan shows disease"]],
- [["working with sheep and farm dogs increases exposure to tapeworm eggs", "the farmer's work is a possible source"],["he works with animals"]],
- [["cysts grow slowly and may cause no symptoms for years", "feeling well does not rule it out"],["he feels fine so it is not serious"]],
- [["other cysts look similar", "a blood test or further imaging is needed to confirm"],["more tests are needed (with no reason)"]]],
+ [["The scan finding is consistent with a hydatid cyst."], ["The scan proves the diagnosis."]],
+ [["The occupation gives no individual history of contact."], ["All sheep farmers work with dogs."]],
+ [["A person can have a cyst without feeling unwell."], ["Feeling well excludes disease."]],
+ [["Other causes could give the same appearance."], ["Do more tests, without saying why."]]],
 "var-f171-employer-request":[
  [["the receptionist should not give out any health information to the employer"],["say no (with no reason)"]],
  [["staff have a duty of confidentiality", "data protection law covers health data"],["it is against the rules"]],

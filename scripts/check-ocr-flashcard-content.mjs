@@ -51,7 +51,7 @@ for (const item of later.cards) {
     expected = JSON.parse(JSON.stringify(aqa.CARDS[item.sourceCard.slice(0, split)][Number(item.sourceCard.slice(split + 1)) - 1]));
   } else {
     assert.equal(item.kind, 'lesson');
-    expected = [item.ownerClue || lesson.meaning, item.answer, []];
+    expected = [item.ownerClue || lesson.meaning, item.answer, item.acceptedAlternatives || []];
   }
   assert.equal(cards[item.topic].filter(card => JSON.stringify(card) === JSON.stringify(expected)).length, 1, `${item.answer}: unchanged source`);
 }

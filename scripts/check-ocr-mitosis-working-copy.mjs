@@ -7,6 +7,7 @@ assert.equal(draft.status,'working-copy-not-for-learner-display');
 assert.equal(draft.sourceCommit,source.sourceCommit);
 assert.deepEqual(draft.questions.slice(0,source.revise.length).map(q=>q.t),source.revise.map(q=>q.t));
 assert.deepEqual(draft.challenge.ids,source.challenge.ids);
+for(const id of draft.challenge.ids)assert(draft.challenge.tasks[id].teaching?.includes("<li>"),`${id} needs task-specific teaching`);
 const photos=structuredClone(draft.questions.slice(source.revise.length,source.revise.length+source.photoQuestions.length));photos[0].fb=source.photoQuestions[0].fb;photos[0].why=source.photoQuestions[0].why;assert.deepEqual(photos,source.photoQuestions);
 assert.deepEqual(draft.photos,source.photos);
 assert.equal(draft.questionEvidence.length,draft.questions.length);
@@ -17,5 +18,5 @@ vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/mitosis/lesson.js'
 const rendered=JSON.parse(JSON.stringify(context.window.OcrMitosisCopy));
 for(const key of ['concept','takeHome','challenge'])assert.deepEqual(rendered[key],draft[key]);
 const html=readFileSync('public/ocr-biology-a/module2/mitosis/index.html','utf8');
-assert(html.includes('noindex, nofollow')&&html.includes('Revise · In development'));
+assert(html.includes('noindex, nofollow')&&html.includes('Revise'));
 console.log('Mitosis working copy retains all 17 source questions, the photo question and seven Challenge tasks; scientific review is in progress.');

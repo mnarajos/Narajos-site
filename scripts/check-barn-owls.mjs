@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Browser check for the barn owl model (/teaching/simulations/barn-owls/): Play (three warden rounds), Level 1 (what limits a population) and Level 2 (chance).
-// Play: it plays the rounds, checks the verdict, the awards, the year table, the film controls and the rules over every set of choices.
+// Play: it plays the rounds, checks the verdict, the awards, the graph of the ten years, the film controls and the rules over every set of choices.
 // Levels 1 and 2: it walks the steps and the Apply questions, tries a wrong answer, Hint, Reteach and Show answer,
 // checks that the model's results point the way the teaching says, that work is restored after a reload,
 // that every term in a step's word list has a meaning, and that the page fits and passes axe at 320 and 1280 px.
@@ -193,7 +193,7 @@ try {
     await p.close();
   }
 
-  // 7. Play: a new visitor starts here. Little reading, no prediction and no questions. (This part runs with reduced motion, so results appear at once.)
+  // 7. Play: a new visitor starts here. Little reading, no prediction and no questions. (This part runs with reduced motion: nothing plays by itself.)
   {
     const p = await open(undefined, { stay: true });
     const got = () => p.locator('.awchip.got').evaluateAll(all => all.map(x => x.dataset.aw));
@@ -212,10 +212,37 @@ try {
     assert.match(await text(p, '#points'), /Points left:.*4 of 4/s);
     const gap = () => p.evaluate(() => Math.round(document.querySelector('#pside').getBoundingClientRect().top - document.querySelector('#pscene').getBoundingClientRect().bottom));
     assert(await gap() < 60, 'the choices start just under the picture, so a choice is seen to change it');
-    // nothing chosen: a clear verdict, no awards, and no reason given yet
+    // nothing chosen. The first ten years of a round wait for the student: each year stays until Next year is pressed
     await run(p);
+    assert.equal(await p.locator('#verdict').count(), 0, 'the first ten years of a round do not jump to the result');
+    assert.match(await text(p, '#pcap'), /^Year 1: .*1 pair\.$/);
+    assert.match(await text(p, '#pbadge'), /^Year 1: 1 pair$/);
+    assert.match(await text(p, '#pev'), /\+2 chicks.*−3 died over winter/s, 'a stepped year shows what happened in it');
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'fnext', 'focus moves to Next year');
+    assert.deepEqual(await p.locator('#runbar button').allInnerTexts(), ['Next year', 'Play', 'Skip'], 'Next year comes first while the years wait');
+    assert.equal(await p.locator('#fnext').evaluate(b => b.classList.contains('ghost')), false, 'Next year is the main button while the years wait');
+    assert.equal(await p.locator('#fpause').getAttribute('aria-label'), 'Play the rest of the ten years');
+    assert.deepEqual(await p.locator('#pgrid').evaluate(g => [g.classList.contains('stepping'), g.classList.contains('playing')]), [true, false]);
+    // the graph of the ten years is never blurred or faded (owner, 31 December 2026). On a phone it sits under the picture while the years run
+    const sharp = () => p.locator('#pbottom').evaluate(e => { const s = getComputedStyle(e); return [s.filter, s.opacity]; });
+    const under = sel => p.evaluate(q => Math.round(document.querySelector(q).getBoundingClientRect().top - document.querySelector('#pscene').getBoundingClientRect().bottom), sel);
+    const shape = () => p.locator('.ytab').evaluate(t => Math.round(t.getBoundingClientRect().height));
+    assert.deepEqual(await sharp(), ['none', '1'], 'the graph is sharp while the years wait');
+    assert.equal(await text(p, '#pbottom h3'), 'Pairs of owls, year by year');
+    assert(await under('#pbottom') < await under('#pside'), 'while the years run the graph is under the picture, above the choices');
+    const held = await under('#pbottom'), tall = await shape(); // the space between holds the year's line and its gains and losses
+    for (let i = 0; i < 9; i++) { await p.locator('#fnext').click();
+      assert.equal(await under('#pbottom'), held, 'the graph does not jump from year to year');
+      assert.equal(await shape(), tall, 'the graph keeps its shape from year to year'); }
+    assert.match(await text(p, '#pcap'), /^Year 10: .*1 pair\.$/);
+    assert.equal(await p.locator('#fnext').innerText(), 'See the result');
+    await p.locator('#fnext').click();
+    assert(await gap() < await under('#pbottom'), 'after the ten years the choices are under the picture again');
+    // a clear verdict, no awards, and no reason given yet
     assert.match(await text(p, '#verdict'), /Not yet\s*1 pair after 10 years/);
     assert.equal(await p.evaluate(() => document.activeElement.id), 'verdict', 'focus moves to the verdict');
+    assert.match(await p.locator('#verdict details.sure').evaluate(d => d.textContent), /How sure is this\?.*one typical ten years.*3 pairs or more in 0 of 100 runs \(0%\)/s, 'rounds 1 and 2 say how often the choices reach the goal, as a count and a percentage');
+    assert((await p.locator('#verdict details.sure summary').boundingBox()).height >= 44);
     assert.deepEqual(await got(), [], 'no award without the goal');
     await p.locator('#album summary').click();
     assert.match(await text(p, '#album'), /Full house.*Rounds 1, 2 and 3: reach the goal\..*Thrifty warden.*Rounds 1 and 3: reach the goal with points left over\..*Vole meadow.*Rounds 2 and 3: .*Safe crossing.*Round 2: reach the goal with 3 or fewer owls killed on the road\./s);
@@ -232,12 +259,12 @@ try {
     assert.equal(await p.locator('[data-pset="boxes"][data-val="0"]').getAttribute('aria-pressed'), 'true', 'a choice that costs too much is refused');
     assert.equal(await p.locator('#pmsg').isVisible(), true, 'the refusal is shown to everyone');
     assert.match(await text(p, '#pmsg'), /Not enough points/);
-    await run(p);
+    await run(p); // a later run in the same round: with reduced motion its result appears at once
     assert.match(await text(p, '#verdict'), /Not yet\s*2 pairs after 10 years/);
     assert.match(await text(p, '.held'), /Held back by too few places to nest/);
     assert.deepEqual(await got(), []);
     await p.locator('#pcount summary').click();
-    assert.match(await text(p, '#pcount'), /\+83 chicks.*\+13 arrived.*−62 died over winter.*−15 moved away.*−19 found no place to breed.*started with 4 owls and ended with 4/s);
+    assert.match(await text(p, '#pcount'), /\+83 chicks.*\+13 arrived.*−62 died over winter.*−15 moved away.*−19 found no nest site with enough food.*started with 4 owls and ended with 4\. Most young barn owls leave/s);
     assert.equal(await p.locator('.awchip').count(), 0, 'after a miss the result shows no awards; My awards says how to earn them');
     // rough grass and nest boxes together, with a point to spare
     await p.locator('[data-pset="grass"][data-val="100"]').click(); await p.locator('[data-pset="boxes"][data-val="4"]').click();
@@ -245,7 +272,29 @@ try {
     assert.match(await text(p, '#verdict'), /Goal met\s*4 pairs after 10 years/);
     assert.deepEqual(await got(), ['full', 'thrifty']);
     assert.equal(await p.locator('.awchip .pill').count(), 2, 'both awards are new');
-    assert.equal(await p.locator('.ytab .prow td').nth(9).locator('svg').count(), 4, 'the year table stacks one owl face for each pair');
+    assert.equal(await p.locator('.ytab .prow td').nth(9).locator('svg').count(), 4, 'the graph stacks one owl face for each pair');
+    // the graph reads without a key: the goal is written on its line, each stack has its number under it, and the voles are drawn as voles
+    assert.equal(await text(p, '.ytab .gl'), 'Goal: 3', 'the goal is written on its line');
+    const cols = await p.locator('.ytab .prow td').evaluateAll(tds => tds.map(td => { const b = td.querySelector('b'), k = td.querySelector('.stk').getBoundingClientRect();
+      return [td.querySelectorAll('.stk svg').length, +b.textContent, Math.round(b.getBoundingClientRect().top - k.bottom), b.getBoundingClientRect().height]; }));
+    assert.equal(cols.length, 10);
+    assert(cols.every(([faces, n]) => faces === n), 'the number under each stack counts its owl faces');
+    assert(cols.every(([, , below, h]) => below >= 0 && h >= 14), 'each number is written under its stack, clear of the goal line');
+    // the two lines are borders, one piece in each column, so they are the same thickness in every column
+    const line = await p.locator('.ytab .prow td').nth(9).evaluate(td => { const stk = td.querySelector('.stk'), f = [...stk.querySelectorAll('svg')].map(x => x.getBoundingClientRect());
+      const before = getComputedStyle(stk, '::before'), floor = stk.getBoundingClientRect().bottom - parseFloat(getComputedStyle(stk).borderBottomWidth), goal = floor - parseFloat(before.bottom);
+      return { gap: f[2].top - goal, fourth: f[3].bottom - goal }; }); // the faces are stacked from the base line, so f[2] is the third pair and f[3] the fourth; goal is the lower edge of the goal line
+    assert(line.gap >= 0 && line.gap <= 2 && Math.abs(line.fourth) <= 1, 'the goal line runs along the top of the third pair: a stack that reaches it has met the goal');
+    const pieces = await p.locator('.ytab .prow td .stk').evaluateAll(all => all.map(k => { const b = getComputedStyle(k, '::before'); return [getComputedStyle(k).borderBottomWidth, getComputedStyle(k).borderBottomStyle, b.borderTopWidth, b.borderTopStyle, b.bottom].join(' '); }));
+    assert.deepEqual([pieces.length, [...new Set(pieces)]], [10, ['2px solid 2px solid 51px']], 'every column carries the same piece of the base line and of the goal line');
+    const voles = await p.locator('.ytab .vrow td').evaluateAll(tds => tds.map(td => [td.querySelectorAll('.vm').length, td.querySelector('.sr-only').textContent]));
+    assert(voles.every(([n, w]) => ['few', 'average', 'many'][n - 1] === w), 'each vole year is drawn as one, two or three voles, with its word for a screen reader');
+    assert.equal(await p.locator('.ytab .vb').count(), 0, 'no bars to decode');
+    assert.doesNotMatch(await text(p, '#pchart'), /1 pair|few or many/, 'the graph needs no key for pairs or voles');
+    // what happens to owls: six pictures, each different, each with its words beside it
+    const pics = await p.evaluate(() => ['chick', 'arrive', 'lost', 'lorry', 'leave', 'noplace'].map(k => window.__play.sym(k)));
+    assert.equal(new Set(pics).size, 6, 'each thing that happens to an owl has its own picture');
+    assert(pics[1].includes('sym wide') && pics[4].includes('sym wide') && !pics[0].includes('wide'), 'arriving and moving away are each a bird and a patch of ground, so they are wider');
     assert.match(await p.locator('.ytab').getAttribute('aria-label'), /goal: 3 pairs/);
     assert.equal(await p.locator('.ytab thead th[scope="col"]').count(), 10, 'the years are column headers');
     assert(await p.locator('.ytab .yrow').evaluate(r => r.getBoundingClientRect().top > document.querySelector('.ytab .wrow').getBoundingClientRect().top), 'the row of years is drawn at the foot of the table');
@@ -272,7 +321,11 @@ try {
     assert.match(await text(p, '#task-h'), /Round 2/);
     await p.locator('[data-pset="grass"][data-val="100"]').click(); await p.locator('[data-pset="boxes"][data-val="4"]').click(); await p.locator('[data-pset="screened"][data-val="true"]').click();
     await run(p);
+    assert.match(await text(p, '#pcap'), /^Year 1: /, 'the first ten years of round 2 wait as well');
+    await p.locator('#fskip').click();
     assert.match(await text(p, '#verdict'), /Goal met\s*4 pairs after 10 years/);
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'verdict', 'Skip moves focus to the verdict');
+    assert.match(await p.locator('#verdict details.sure').evaluate(d => d.textContent), /3 pairs or more in \d+ of 100 runs \(\d+%\)/);
     assert.deepEqual(await got(), ['full', 'crossing']);
     await p.locator('.awchip[data-aw="meadow"]').click();
     assert.match(await text(p, '#awinfo'), /To earn it: reach the goal with 150 hectares of rough grass/, 'an award not yet earned says how to earn it');
@@ -283,8 +336,9 @@ try {
     // round 3: cut off, and run 20 times
     await p.locator('#steps button[data-step="2"]').click();
     await p.locator('[data-pset="grass"][data-val="100"]').click(); await p.locator('[data-pset="boxes"][data-val="4"]').click(); await p.locator('[data-pset="link"][data-val="true"]').click();
-    await run(p);
+    await run(p); // round 3 shows 20 runs at once, so nothing is stepped
     assert.match(await text(p, '#verdict'), /Goal met\s*3 pairs or more in 17 of 20 runs \(85%\).*No pairs were left in 1 of 20 runs/s);
+    assert.equal(await p.locator('#verdict details.sure').count(), 0, 'round 3 shows its 20 runs instead of the fold');
     assert.equal(await p.locator('.tiles button').count(), 20);
     assert.equal(await p.locator('.tiles button.met').count(), 17);
     assert.equal(await p.locator('.tiles button.none').count(), 1);
@@ -342,6 +396,9 @@ try {
     for (const width of [320, 1280]) for (const colorScheme of ['light', 'dark']) {
       const q = await open({ width, height: 900 }, { colorScheme, stay: true });
       await q.locator('[data-pset="grass"][data-val="100"]').click(); await q.locator('[data-pset="boxes"][data-val="4"]').click(); await run(q);
+      assert.equal(await overflow(q), 0, `Play: no sideways scrolling at ${width}px in the first stepped year`);
+      await scan(q, `Play, first stepped year, ${width}px ${colorScheme}`);
+      await q.locator('#fskip').click();
       await q.locator('.awchip').first().click(); await q.locator('#fwatch').click(); await q.locator('#fnext').click();
       assert.equal(await overflow(q), 0, `Play: no sideways scrolling at ${width}px while stepping`);
       await scan(q, `Play, stepping, ${width}px ${colorScheme}`);
@@ -392,7 +449,7 @@ try {
         for (const r of P.runs(i, Object.assign({}, base, c))) { let owls = 4;
           for (let y = 0; y < 10; y++) { owls += r.chicks[y] + r.arrived[y] - r.died[y] - r.roadYear[y] - r.left[y] - r.noPlace[y]; if (owls !== r.owls[y] || r.owls[y] < 2 * r.pairs[y]) wrong++; } }
       return wrong; });
-    assert.equal(wrong, 0, 'in every year: owls before + chicks + arrived - died - killed on the road - moved away - found no place = owls after');
+    assert.equal(wrong, 0, 'in every year: owls before + chicks + arrived - died - killed on the road - moved away - found no nest site with enough food = owls after');
     await p.close();
   }
 
@@ -496,7 +553,8 @@ try {
     await p.close();
   }
 
-  // 9. Play with motion: the ten years play in the round's own picture, and can be paused, stepped and skipped. Nothing else moves.
+  // 9. Play with motion. The first ten years of a round wait for the student. Later ones play in the round's own picture, one year a second,
+  // and can be paused, stepped and skipped. Nothing else moves.
   {
     const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
     const errors = []; p.on('pageerror', e => errors.push(e.message));
@@ -507,26 +565,42 @@ try {
     assert.equal(await moving(), 0, 'nothing moves while the page waits');
     assert.equal(await p.locator('#motion').count(), 0);
     await p.locator('#run').click();
-    assert.equal(await p.locator('#fpause').isVisible(), true, 'the film controls take the place of Run');
+    assert.equal(await p.locator('#fnext').isVisible(), true, 'the film controls take the place of Run');
     assert.equal(await p.locator('#run').count(), 0);
-    assert.equal(await p.locator('#verdict').count(), 0, 'the verdict waits until the years have played');
-    await p.waitForFunction(() => /^Year 2/.test((document.querySelector('#pbadge') || {}).textContent || ''));
-    // while the years play there is one place to look: the picture, with the year and the pairs written on it
-    assert.match(await p.locator('#pbadge').innerText(), /^Year \d+(: \d pairs?)?$/, 'the year is written on the picture, and the pairs once that year is over');
+    assert.equal(await p.locator('#verdict').count(), 0, 'the verdict waits until the years are over');
+    assert.equal(await year(), 1);
+    await p.waitForTimeout(1500);
+    assert.equal(await year(), 1, 'the first ten years of a round wait for Next year, with motion too');
+    assert.match(await p.locator('#pev').innerText(), /chick|died|moved|arrived|nest site|No owls gained or lost/, 'a waiting year shows what happened in it');
+    assert.equal(await p.locator('#pgrid').evaluate(g => g.classList.contains('playing')), false);
+    await p.locator('#fnext').click();
+    assert.equal(await year(), 2, 'Next year steps one year');
+    // Play: the rest of the years play, one a second, with the year and the pairs written on the picture and the graph gaining a column under it
+    await p.locator('#fpause').click();
+    assert.equal(await p.locator('#fpause').innerText(), 'Pause');
+    assert.deepEqual(await p.locator('#runbar button').allInnerTexts(), ['Pause', 'Next year', 'Skip']);
+    assert.match(await p.locator('#pbadge').innerText(), /^Year 2: \d+ pairs?$/, 'Play holds the year on show before it goes on');
+    const t1 = Date.now();
+    await p.waitForFunction(() => /^Year 4/.test((document.querySelector('#pbadge') || {}).textContent || ''));
+    assert(Date.now() - t1 > 1700, 'each year is held for about a second');
+    assert.match(await p.locator('#pbadge').innerText(), /^Year \d+: \d+ pairs?$/, 'the year and its pairs are written on the picture');
     assert.equal(await p.locator('#pcap').innerText(), 'An owl face marks a nest site used by a pair.', 'the caption does not change while the years play');
+    assert.equal(await p.locator('#pev').innerText(), '', 'nothing has to be read while the years play');
     assert.equal(await p.locator('#pgrid').evaluate(g => g.classList.contains('playing')), true);
-    assert.match(await p.locator('#pbottom').evaluate(e => getComputedStyle(e).filter), /blur/, 'the year table is blurred while the years play');
+    assert.deepEqual(await p.locator('#pbottom').evaluate(e => { const s = getComputedStyle(e); return [s.filter, s.opacity]; }), ['none', '1'], 'the graph is not blurred or faded while the years play');
+    assert(await p.evaluate(() => +document.querySelector('#pbadge').textContent.match(/^Year (\d+)/)[1] === document.querySelectorAll('.ytab .prow td b:not(:empty)').length), 'the graph gains one column for each year played');
+    assert.equal(await p.locator('.ytab .prow td .stk').count(), 10, 'the years still to come keep their piece of the base line and the goal line');
     assert.equal(await p.locator('#pslots, .goalrow .slots').count(), 0, 'the goal row does not change while the years play');
     const bar = await p.locator('#runbar').boundingBox();
     assert(bar.y + bar.height <= 845, 'the film controls stay in view');
     await p.locator('#fpause').click();
     assert.equal(await p.locator('#fpause').innerText(), 'Play');
-    assert.equal(await p.locator('#pbottom').evaluate(e => getComputedStyle(e).filter), 'none', 'a paused year table is sharp');
+    assert.equal(await p.locator('#pbottom').evaluate(e => getComputedStyle(e).filter), 'none', 'a paused graph is sharp');
     const at = await year(), cap = await p.locator('#pcap').innerText();
     assert.match(cap, /pairs?\.$/, 'a paused year is shown whole, with its pairs');
     await p.waitForTimeout(1300);
     assert.equal(await p.locator('#pcap').innerText(), cap, 'paused means paused');
-    assert.match(await p.locator('#pev').innerText(), /chick|died|moved|arrived|place|No owls gained or lost/, 'a paused year shows what happened in it');
+    assert.match(await p.locator('#pev').innerText(), /chick|died|moved|arrived|nest site|No owls gained or lost/, 'a paused year shows what happened in it');
     await p.locator('#fnext').click();
     assert.equal(await year(), at + 1, 'Next year steps one year');
     assert.equal(await p.locator('.ytab .yrow th.now').innerText(), String(at + 1));
@@ -534,11 +608,12 @@ try {
     await p.waitForSelector('#verdict', { timeout: 20000 });
     assert.match(await p.locator('#verdict').innerText(), /Not yet/);
     assert.equal(await p.locator('#run').isVisible(), true);
-    // a whole run of the film, and Skip
+    // a later run in the same round plays by itself: ten years, one a second. Then Skip
     await p.locator('[data-pset="grass"][data-val="100"]').click(); await p.locator('[data-pset="boxes"][data-val="4"]').click();
     const t0 = Date.now(); await p.locator('#run').click();
+    assert.equal(await p.locator('#fpause').innerText(), 'Pause', 'a later run in the same round plays');
     await p.waitForSelector('#verdict', { timeout: 20000 });
-    assert(Date.now() - t0 < 14000, 'the ten years play in about ten seconds');
+    assert(Date.now() - t0 > 9000 && Date.now() - t0 < 14000, 'the ten years play in about ten seconds');
     assert.equal(await moving(), 0, 'nothing moves once the years have played');
     await p.locator('#fwatch').click(); await p.locator('#fskip').click();
     assert.match(await p.locator('#verdict').innerText(), /Goal met/);
@@ -586,7 +661,7 @@ try {
   }
 
   assert.deepEqual(errors, [], 'no page or console errors');
-  console.log('Barn owl model: Play (three rounds, verdicts, awards only with the goal, year table, film controls, rules over every set of choices, an older saved visit), Level 1 (model direction, five steps, Apply, help timing, restore, restart, keyboard), Level 2 (chance, sets of runs, shuffled options, own progress), 320/1280 px light and dark, axe and save warning all passed.');
+  console.log('Barn owl model: Play (three rounds, the first ten years of a round stepped, verdicts, awards only with the goal, the graph of the ten years, film controls, rules over every set of choices, an older saved visit), Level 1 (model direction, five steps, Apply, help timing, restore, restart, keyboard), Level 2 (chance, sets of runs, shuffled options, own progress), 320/1280 px light and dark, axe and save warning all passed.');
 } finally {
   await browser.close();
   await new Promise(resolve => site.server.close(resolve));

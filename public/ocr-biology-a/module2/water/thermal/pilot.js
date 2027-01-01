@@ -11,6 +11,7 @@
 </div>`;
   const tasks = {
     'water-heating': {
+      teaching:"<ul><li>A substance can absorb energy while warming or while changing state.</li><li>Distinguish a temperature change from a change of state before choosing which thermal property is relevant.</li></ul>",
       route:'challenge', title:'Buffer a temperature change', kind:'choice',
       intro:'<p>Equal masses of water and another liquid start at the same temperature. Each absorbs the same amount of energy. Neither evaporates. The water warms by 2 °C and the other liquid by 5 °C.</p>',
       prompt:'Which property accounts for the smaller rise in the water temperature?',
@@ -22,6 +23,7 @@
       next:'water-compare',
     },
     'water-compare': {
+      teaching:"<ul><li>For each object, subtract the final temperature from its starting temperature to find the fall.</li><li>For example, objects cooling from 30 °C to 24 °C and 28 °C fall by 6 °C and 2 °C, a difference of 4 °C.</li></ul>",
       route:'challenge', title:'Compare cooling by evaporation', kind:'number',
       intro:padResults,
       prompt:'How many more degrees did the pad in drier air cool?',
@@ -33,6 +35,7 @@
       next:'water-claim',
     },
     'water-claim': {
+      teaching:"<ul><li>Distinguish the amount of material changing state from the energy transferred per unit mass.</li><li>A comparison without a proposed cause can help estimate the contribution of other processes.</li></ul>",
       route:'challenge', title:'Test an explanation for cooling', kind:'written',
       intro:padResults,
       prompt:'A student says the pad in humid air cooled less because water had a smaller latent heat of vaporisation there. Evaluate the claim and suggest a comparison that would help isolate the effect of evaporation.',

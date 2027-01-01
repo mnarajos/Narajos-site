@@ -16,7 +16,7 @@
       "DNA: deoxyribose and the bases adenine, cytosine, guanine, and thymine. RNA: ribose and the bases adenine, cytosine, guanine, and uracil.",
       "Nucleotides become connected by <b>phosphodiester bonds</b> during condensation. A phosphodiester bond is a covalent bond formed between the phosphate group of one nucleotide and the pentose of another. Hydrolysis uses water to break phosphodiester bonds between nucleotides. DNA usually consists of two antiparallel polynucleotide strands in a double helix; complementary bases pair by hydrogen bonding (A–T and C–G). RNA is typically single-stranded; many RNA molecules are shorter than genomic DNA.",
       "The bases <b>adenine and guanine</b> are purines, with two rings. <b>Cytosine, thymine and uracil</b> are pyrimidines, with one ring.",
-      "In a <b>DNA extraction</b>, detergent disrupts cell membranes, salt can help DNA precipitate, and ethanol is added to precipitate the DNA so it can be spooled onto a glass rod. Protease can break down proteins associated with DNA. Animal cells have no cell walls, so grinding to break cell walls is unnecessary. <a href=\"/ocr-biology-a/module2/nucleic/extraction/\">Practise explaining DNA extraction · In development</a>."
+      "In a <b>DNA extraction</b>, detergent disrupts cell membranes, salt can help DNA precipitate, and ethanol is added to precipitate the DNA so it can be spooled onto a glass rod. Protease can break down proteins associated with DNA. Animal cells have no cell walls, so grinding to break cell walls is unnecessary. <a href=\"/ocr-biology-a/module2/nucleic/extraction/\">Practise explaining DNA extraction</a>."
     ],
     "gate": "Base pairing underpins DNA replication, protein synthesis and gene expression.",
     "st": 1,
@@ -664,6 +664,7 @@
         "correct": "Uracil and ribose are found in RNA, not DNA.",
         "retry": "DNA contains thymine and deoxyribose.",
         "model": "RNA.",
+        "teaching": "<ul><li>DNA nucleotides contain deoxyribose and may contain thymine.</li><li>Nucleic acids can differ in both their sugar and their bases. Compare both observations with what you know.</li></ul>",
         "next": "nu-parts"
       },
       "nu-parts": {
@@ -697,6 +698,7 @@
         "correct": "A DNA nucleotide is deoxyribose, a phosphate group and an organic base.",
         "retry": "Ribose and uracil are found in RNA.",
         "model": "Deoxyribose, phosphate, base.",
+        "teaching": "<ul><li>Nucleotides are the subunits from which nucleic acids are built.</li><li>Hydrolysis uses water to break a covalent bond. The identity of a nucleotide’s sugar depends on the nucleic acid.</li></ul>",
         "next": "nu-chargaff"
       },
       "nu-chargaff": {
@@ -714,6 +716,7 @@
         "correct": "T = 18%, so A + T = 36%. C + G = 64%, and C = G, so G = 32%.",
         "retry": "Adenine equals thymine. The rest is cytosine and guanine in equal amounts.",
         "model": "32%.",
+        "teaching": "<ul><li>All the base percentages in a sample add to 100%.</li><li>For example, if adenine is 15% in fully paired double-stranded DNA, thymine is also 15%, leaving 70% for the other two bases together.</li></ul>",
         "next": "nu-strand"
       },
       "nu-strand": {
@@ -747,6 +750,7 @@
         "correct": "A–T, T–A, G–C, C–G … gives TACGGAT, running 3′ to 5′ because the strands are antiparallel.",
         "retry": "DNA contains T, not U; check the direction labels.",
         "model": "3′–TACGGAT–5′.",
+        "teaching": "<ul><li>Complementary DNA strands run in opposite directions.</li><li>For example, a strand written 5′–AG–3′ aligns with 3′–TC–5′.</li></ul>",
         "next": "nu-bonds"
       },
       "nu-bonds": {
@@ -764,6 +768,7 @@
         "correct": "30 × 2 + 70 × 3 = 60 + 210 = 270 hydrogen bonds.",
         "retry": "Find the number of C–G pairs first.",
         "model": "270.",
+        "teaching": "<ul><li>Multiply the number of each type of pair by the number of bonds in that pair, then add the totals.</li><li>For example, two pairs with two bonds each and one pair with three bonds contribute seven bonds altogether.</li></ul>",
         "next": "nu-stable"
       },
       "nu-stable": {
@@ -777,6 +782,7 @@
         ],
         "criteria": "<p>Mark points:</p><ul><li>Sugar-phosphate backbone with (strong covalent) phosphodiester bonds makes it stable.</li><li>Double helix / the bases are inside, protected.</li><li>The sequence of bases carries information / complementary base pairing allows accurate copying.</li><li>It is a very long molecule, so stores a lot of information.</li></ul><p>Any three.</p>",
         "model": "The phosphodiester bonds in the sugar-phosphate backbone make DNA stable, and the bases are protected inside the double helix. Information is carried in the sequence of bases, and complementary base pairing allows it to be copied accurately. The molecule is very long, so it stores a lot of information.",
+        "teaching": "<ul><li>A code made from four different symbols can represent many messages when their order and number vary.</li><li>Stability and the ability to copy information accurately are different properties to consider when linking structure to function.</li></ul>",
         "next": "nu-evaluate"
       },
       "nu-evaluate": {
@@ -790,6 +796,7 @@
         ],
         "criteria": "<p>Mark points:</p><ul><li>Uracil is present (and no thymine), so it is RNA.</li><li>If double-stranded, A would equal U and G would equal C.</li><li>A (24%) ≠ U (33%) and G (23%) ≠ C (20%), so it is probably single-stranded; the claim is not supported.</li></ul>",
         "model": "Uracil shows it is RNA. But in a double-stranded molecule complementary bases would be in equal amounts: A would equal U and G would equal C. Here A is 24% and U 33%, and G is 23% and C 20%, so it is probably single-stranded. The claim is not supported.",
+        "teaching": "<ul><li>A claim about a double-stranded molecule should be checked against every constraint in the evidence.</li><li>For example, in fully paired double-stranded DNA, 12% adenine would be accompanied by 12% thymine.</li></ul>",
         "next": null
       }
     },

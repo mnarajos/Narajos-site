@@ -23,12 +23,15 @@ function flashcardReturn(scope){
  return scope.startsWith("f171")?["flashcards/f171","F171 flashcards"]:["flashcards","Flashcards"];
 }
 const f171Decks=window.KeystoneF171Recall||[];
-const f171Cards=f171Decks.flatMap(([sectionId,sectionTitle,items])=>items.map(([q,a,aliases],index)=>{
+/* A null row is a retired card: it keeps the later cards’ IDs, which come from their position. */
+const f171Cards=f171Decks.flatMap(([sectionId,sectionTitle,items])=>items.map((row,index)=>{
+ if(!row)return null;
+ const [q,a,aliases,explain]=row;
  const id="f171-"+sectionId+"-"+(index+1);
- const card={id,sectionId,sectionTitle,q,a,aliases:aliases||[]};
+ const card={id,sectionId,sectionTitle,q,a,aliases:aliases||[],explain:explain||""};
  byCard[id]=card;
  return card;
-}));
+}).filter(Boolean));
 /* Both exam units share one review: what is due, new cards from ticked topics, the Secure pile and the reminder. */
 /* Photo cards have their own IDs, so adding one never moves another card. */
 (window.KeystoneFlashPhotos?window.KeystoneFlashPhotos.cards("human"):[]).forEach(function(p){

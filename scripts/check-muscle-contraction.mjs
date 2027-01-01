@@ -72,11 +72,11 @@ try {
  await inhibitor.getByRole('button',{name:'Check',exact:true}).click();
  assert.match(await inhibitor.innerText(),/does not necessarily prevent ACh release/);
  assert.equal(await inhibitor.locator('.fb.bad.new').evaluate(el=>getComputedStyle(el).animationName),'none');
- await inhibitor.getByRole('button',{name:'Try this one again'}).click();
+ await inhibitor.getByRole('button',{name:'Try again'}).click();
  await inhibitor.getByRole('radio',{name:/Ca²⁺ cannot be pumped back/}).check();
  await inhibitor.getByRole('button',{name:'Check',exact:true}).click();
  assert.match(await inhibitor.innerText(),/named target is acetylcholinesterase, not the SR calcium pump/);
- await inhibitor.getByRole('button',{name:'Try this one again'}).click();
+ await inhibitor.getByRole('button',{name:'Try again'}).click();
  await page.setViewportSize({width:320,height:800});
  const correct=inhibitor.getByRole('radio',{name:/ACh is hydrolysed more slowly/});
  await correct.scrollIntoViewIfNeeded();await correct.focus();await page.keyboard.press('Space');
@@ -156,7 +156,7 @@ try {
  await rigorTask.getByRole('radio',{name:/Without ATP, all the heads detach/}).check();
  await rigorTask.getByRole('button',{name:'Check',exact:true}).click();
  assert.equal(await rigorTask.locator('.fb.bad.new').evaluate(el=>getComputedStyle(el).animationName),'nudge');
- await rigorTask.getByRole('button',{name:'Try this one again'}).click();
+ await rigorTask.getByRole('button',{name:'Try again'}).click();
  await rigorTask.getByRole('radio',{name:/Ca²⁺ exposes binding sites so heads attach/}).check();
  await rigorTask.getByRole('button',{name:'Check',exact:true}).click();
  assert.equal(await rigorTask.locator('.fb.good.new').evaluate(el=>getComputedStyle(el).animationName),'pop');
@@ -190,7 +190,7 @@ try {
  await longTask.getByRole('button',{name:'Check',exact:true}).tap();
  assert.match(await longTask.locator('.fb.bad').innerText(),/acetylcholinesterase/);
  assert(await largeFits());assert(await textFits('#task-h2 legend'));assert(await textFits('#task-h2 .fb.bad'));
- await longTask.getByRole('button',{name:'Try this one again'}).tap();
+ await longTask.getByRole('button',{name:'Try again'}).tap();
  const largeCorrect=longTask.getByRole('radio',{name:/ACh is hydrolysed more slowly/});await largeCorrect.focus();await large.keyboard.press('Space');
  const largeCheck=longTask.getByRole('button',{name:'Check',exact:true});await largeCheck.focus();await large.keyboard.press('Enter');
  assert.match(await longTask.locator('.fb.good').innerText(),/prolong depolarisation/);assert(await largeFits());assert(await textFits('#task-h2 .fb.good'));
@@ -219,7 +219,7 @@ try {
   await task.getByRole('radio',{name:/Without ATP, all the heads detach/}).check();
   await task.getByRole('button',{name:'Check',exact:true}).click();
   assert(await task.locator('.fb.bad').isVisible());
-  await task.getByRole('button',{name:'Try this one again'}).click();
+  await task.getByRole('button',{name:'Try again'}).click();
   await task.getByRole('radio',{name:/Ca²⁺ exposes binding sites/}).check();
   await task.getByRole('button',{name:'Check',exact:true}).click();
   assert(await task.locator('.fb.good').isVisible());

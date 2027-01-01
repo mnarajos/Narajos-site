@@ -7,7 +7,7 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What is the relative charge of an electron?","−1",["-1","negative 1","minus 1","minus one","negative one"]],
  ["What does the atomic number tell you?","Number of protons in the nucleus"],
  ["What does the mass number tell you?","Total number of protons and neutrons"],
- ["Define isotope","Atoms of the same element with different numbers of neutrons",[]],
+ ["Define isotope","Atoms of the same element with the same number of protons but different numbers of neutrons",[]],
  ["How are electrons arranged in an atom?","In energy levels or shells around the nucleus"],
  ["Why do elements in the same group have similar chemical properties?","They have the same number of outer-shell electrons"],
  ["Which group of the periodic table contains the noble gases?","Group 0",["group 8","group 18","0","18","group zero","group eighteen"]],
@@ -95,7 +95,8 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["How should solution be added from the burette close to the end point?","Drop by drop",["dropwise","one drop at a time","slowly dropwise"],"F","triple"],
  ["What word describes repeat titres that are close together?","Concordant",["concordant results","concordant titres"],"F","triple"],
  ["Name an indicator suitable for a strong acid–strong alkali titration.","Phenolphthalein",["methyl orange","litmus"],"F","triple"],
- ["Which general pH indicator is unsuitable for identifying a precise titration end point?","Universal indicator",["universal"],"F","triple"]
+ ["Which general pH indicator is unsuitable for identifying a precise titration end point?","Universal indicator",["universal"],"F","triple"],
+ ["What is a strong acid?","An acid that is completely ionised in aqueous solution",[],"H"]
  ],
  c5:[
  ["What happens to the surroundings in an exothermic reaction?","They gain energy and become warmer"],
@@ -118,7 +119,8 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ["What type of cell is supplied continuously with fuel and oxygen?","Fuel cell",["a fuel cell"],"F","triple"],
  ["What happens to the fuel in a fuel cell?","It is oxidised",["oxidised","oxidized","it is oxidized"],"F","triple"],
  ["Give one reason hydrogen fuel cells may be preferred to batteries.","They can operate while fuel and oxygen are supplied",[],"F","triple"],
- ["Give one challenge of using hydrogen fuel cells.","Producing, storing or transporting hydrogen",[],"F","triple"]
+ ["Give one challenge of using hydrogen fuel cells.","Producing, storing or transporting hydrogen",[],"F","triple"],
+ ["What is an exothermic reaction?","A reaction that transfers energy to the surroundings. ‘Transfers energy’ on its own does not score"]
  ],
  c6:[
  ["Define rate of reaction","Change in amount of reactant used or product formed per unit time",[]],
@@ -176,7 +178,7 @@ window.KeystoneGcseDecks=Object.assign(window.KeystoneGcseDecks||{},{
  ],
  c8:[
  ["What is a pure substance in chemistry?","A single element or compound not mixed with another substance",[]],
- ["What is a formulation?","A mixture made with components in carefully measured proportions",[]],
+ ["What is a formulation?","A mixture that has been designed as a useful product",[]],
  ["What is chromatography used for?","Separating dissolved substances in a mixture"],
  ["In paper chromatography, what is the stationary phase?","The paper",["filter paper","chromatography paper"]],
  ["How do you calculate Rf?","Distance travelled by substance ÷ distance travelled by solvent front"],

@@ -18,6 +18,8 @@ assert.match(draft.questions[source.revise.length].q, /no other reducing sugar/i
 assert.match(draft.questions[source.revise.length].q, /treated in the same way/i);
 assert.deepEqual(draft.photos,source.photos);
 const comparable=structuredClone(draft.challenge);
+for(const task of Object.values(comparable.tasks))delete task.teaching;
+for(const id of draft.challenge.ids)assert(draft.challenge.tasks[id].teaching?.includes("<li>"),`${id} needs task-specific teaching`);
 comparable.teaching=source.challenge.teaching;
 for(const field of ['prompt','correct','model','retry'])comparable.tasks['te-sucrose'][field]=source.challenge.tasks['te-sucrose'][field];
 for(const field of ['intro','correct'])comparable.tasks['te-read'][field]=source.challenge.tasks['te-read'][field];
@@ -37,5 +39,5 @@ vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/tests/lesson.js','
 const rendered=JSON.parse(JSON.stringify(context.window.OcrTestsCopy));
 for(const key of ['concept','takeHome','challenge'])assert.deepEqual(rendered[key],draft[key]);
 const html=readFileSync('public/ocr-biology-a/module2/tests/index.html','utf8');
-assert(html.includes('noindex, nofollow')&&html.includes('Revise · In development'));
+assert(html.includes('noindex, nofollow')&&html.includes('Revise'));
 console.log('Biochemical-tests working copy retains all 18 source questions, one photo question and seven Challenge tasks; scientific review is in progress.');

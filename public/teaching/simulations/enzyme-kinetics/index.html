@@ -200,7 +200,7 @@
   .level-options > div{margin:.55rem 0}
   body[data-investigation="gcse"] .panel{gap:10px}
   body[data-investigation="gcse"] .hint-strip,
-  body[data-level="1"] .hint-strip{display:none}   /* Explore: the panel and the message already say this */
+  body[data-level="1"] .hint-strip{display:none}   /* level 1 (Observe; called Explore until 31 December 2026, when Explore became the name of a simulation mode): the panel and the message already say this */
   body[data-investigation="gcse"] .guided-task{padding:.45rem .65rem}
   body[data-investigation="gcse"] .guided-task h2{margin:0}
   body[data-investigation="gcse"] .guided-task a{font-size:.86rem}
@@ -262,7 +262,7 @@
   <div class="level-group">
     <span>Detail</span>
     <div class="level-seg" role="group" aria-label="Complexity level">
-      <button data-level="1" aria-pressed="true">1 · Explore</button>
+      <button data-level="1" aria-pressed="true">1 · Observe</button>
       <button data-level="2" aria-pressed="false">2 · Investigate</button>
       <button data-level="3" aria-pressed="false">3 · Analyse</button>
     </div>
@@ -271,7 +271,7 @@
 
 <div class="run-controls" role="group" aria-label="Simulation controls">
   <button type="button" class="act primary" id="btn-run"><span id="run-ic" aria-hidden="true">▶</span><span id="run-tx">Start</span></button>
-  <button type="button" class="act ghost" id="btn-reset"><span aria-hidden="true">↻</span> Reset</button>
+  <button type="button" class="act ghost" id="btn-reset">Reset</button>
   <button type="button" class="act ghost" id="btn-instructions" aria-haspopup="dialog" hidden>Instructions</button>
   <p id="run-status" class="run-status" role="status"></p>
 </div>
@@ -908,14 +908,14 @@ function coach(dead,free,rate){
     c.className="msg hot";
     ic="⚠";
     msg=(dead===total?"All enzymes have denatured":"Some enzymes have denatured")+denaturationCause(S.enzymes)+
-      ". In this model, restoring the original conditions does not restore those enzymes’ active sites. Restart for a fresh mixture.";
+      ". In this model, restoring the original conditions does not restore those enzymes’ active sites. Press Reset for a fresh mixture.";
   }
   else if(!S.running){msg="Press Start. Watch a substrate slot into a matching active site, get cut, and leave as product.";}
   else if(total===0){msg="There are no enzymes in the mixture. Add some using the steppers on the right.";}
   else if(wrongOnly){c.className="msg hot";ic="🔒";msg="In this model, none of these enzymes has an active site shaped to fit "+d.label.toLowerCase()+", so nothing is digested. Add "+ENZ[matching].name.toLowerCase()+".";}
   else if(S.temp<=14){c.className="msg cold";ic="❄️";msg="It's cold, so molecules move slowly and collide less often. The enzyme is NOT damaged — warm it up and it works again.";}
   else if(fitOf(matching)<0.12){c.className="msg hot";ic="⚗️";msg="The pH is far from the optimum for "+ENZ[matching].name.toLowerCase()+", so its active site is distorted and the substrate can't fit.";}
-  else if(free===0&&bound===0){msg="All the substrate has been used up — the reaction is finished. The enzymes are unharmed and could carry on. Press Restart or add more substrate.";}
+  else if(free===0&&bound===0){msg="All the substrate has been used up — the reaction is finished. The enzymes are unharmed and could carry on. Press Reset or add more substrate.";}
   else if(free===0){msg="Nearly finished — the enzymes are working through the last substrate molecules.";}
   else if(S.counts[matching]>0&&ENZ_KEYS.filter(k=>S.counts[k]>0).length>1){msg="In this model, only "+ENZ[matching].name.toLowerCase()+" of these enzymes fits this substrate. Watch the others bounce off with a red ✗.";}
   else {msg="Reaction running. Change one variable at a time and watch the rate rise then fall as substrate runs out.";}

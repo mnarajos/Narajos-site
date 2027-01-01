@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import vm from 'node:vm';
 const base='data/ocr-biology-a/module2/',source=JSON.parse(readFileSync(base+'monomers-source.json','utf8')),draft=JSON.parse(readFileSync(base+'monomers-review.json','utf8'));
 assert.equal(draft.status,'working-copy-not-for-learner-display');assert.equal(draft.sourceCommit,source.sourceCommit);
-assert.deepEqual(draft.questions.slice(0,source.revise.length+source.photoQuestions.length).map(q=>q.t),[...source.revise,...source.photoQuestions].map(q=>q.t));assert.deepEqual(draft.challenge.ids,source.challenge.ids);
+assert.deepEqual(draft.questions.slice(0,source.revise.length+source.photoQuestions.length).map(q=>q.t),[...source.revise,...source.photoQuestions].map(q=>q.t));assert.deepEqual(draft.challenge.ids,source.challenge.ids);for(const id of draft.challenge.ids)assert(draft.challenge.tasks[id].teaching?.includes("<li>"),`${id} needs task-specific teaching`);
 const context={window:{}};for(const file of ['lesson.js','exam-tips.js'])vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/monomers/'+file,'utf8'),context,{filename:file});
 const copy=JSON.parse(JSON.stringify(context.window.OcrMonomersCopy));assert.deepEqual(copy.concept,draft.concept);assert.deepEqual(copy.takeHome,draft.takeHome);assert.deepEqual(copy.challenge,draft.challenge);
 assert.deepEqual(JSON.parse(JSON.stringify(context.window.OcrExamTraps['module2-monomers'][0])),draft.examTrap);
-const html=readFileSync('public/ocr-biology-a/module2/monomers/index.html','utf8');assert(html.includes('noindex, nofollow')&&html.includes('Revise · In development'));
+const html=readFileSync('public/ocr-biology-a/module2/monomers/index.html','utf8');assert(html.includes('noindex, nofollow')&&html.includes('Revise'));
 assert.deepEqual(draft.photos,source.photos);assert.deepEqual(draft.sourceExamTraps,source.examTraps);assert.equal(draft.questionEvidence.length,draft.questions.length);assert.equal(draft.challengeEvidence.length,draft.challenge.ids.length);assert(draft.remaining.length);
 console.log('Monomers working copy retains all 14 source question positions, seven Challenge tasks and source exam support; review is in progress.');

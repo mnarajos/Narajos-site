@@ -1,3 +1,4 @@
+import {buttonWords} from './ocr-button-words.mjs';
 import assert from 'node:assert/strict';import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 let html=readFileSync('data/ocr-biology-a/module2/source-code/beetroot.html','utf8');const css=readFileSync('data/ocr-biology-a/module2/source-code/beetroot.css','utf8');
 function replace(from,to){assert(html.includes(from),`Missing beetroot-simulation source anchor: ${from}`);html=html.replace(from,to);}
@@ -5,9 +6,9 @@ replace('<head>','<head><meta name="robots" content="noindex, nofollow">');
 html=html.replaceAll('https://narajos.com/alevel/beetroot/','https://narajos.com/ocr-biology-a/module2/membranes/practical/').replaceAll('AQA A-level&nbsp;Biology','OCR Biology A').replaceAll('AQA A-level Biology','OCR Biology A').replaceAll('Narajos Keystone logo with OCR Biology A','Narajos Biology resources').replaceAll('Membrane permeability in beetroot (RP4)','Membrane permeability in beetroot').replaceAll('kst-rp4-v1','narajos.ocr-a.biology.membrane.simulation.v1');
 replace('href="/alevel/" aria-label="OCR Biology A, Narajos Keystone"','href="/ocr-biology-a/module2/membranes/" aria-label="OCR Biology A membrane lesson"');
 replace('<a href="/alevel/#practical-4">← Back to required practical 4</a>','<a href="/ocr-biology-a/module2/membranes/">← Back to the membrane lesson</a>');
-replace('<p class="spec">3.2.3 · Required practical 4</p>','<p class="spec">OCR Biology A · 2.1.5(c) · In development</p>');
+replace('<p class="spec">3.2.3 · Required practical 4</p>','<p class="spec">OCR Biology A · 2.1.5(c)</p>');
 replace('Compare the AQA example','Compare published reference data');
-replace('<a href="/alevel/#catchup-a2-membrane">Review membrane structure and permeability</a> · <a href="/alevel/#practical-4-practice">Independent Practice</a>','<a href="/ocr-biology-a/module2/membranes/">Review membrane structure and permeability</a> · Practical questions: In development');
+replace('<a href="/alevel/#catchup-a2-membrane">Review membrane structure and permeability</a> · <a href="/alevel/#practical-4-practice">Independent Practice</a>','<a href="/ocr-biology-a/module2/membranes/">Review membrane structure and permeability</a>');
 replace('<b>Published and simulated data.</b> Only values labelled','<b>Published and simulated data.</b> The AQA handbook is a credited data source, not an OCR requirement. Only values labelled');
 replace('Damage by ice crystals is not in the AQA specification, but questions may give you the information.','Freezing can be supplied as an unfamiliar application context.');
 replace('return "/alevel/#practical-4?route=challenge"+(["revise-barriers","revise-method","revise-evidence","revise-transfer"].includes(origin)?"&return="+origin:"");','return "/ocr-biology-a/module2/membranes/";');
@@ -33,4 +34,5 @@ replace('Fine steps, but where nothing changes.','This narrow range misses the s
 replace('Temperatures outside that range add little','The first run provides comparison points outside the refined range');
 replace('Readings outside it add little. I would repeat each temperature and use a mean,','The first run provides comparison points outside this range. I would repeat each temperature and use a mean,');
 assert(html.includes('narajos.ocr-a.biology.membrane.simulation.v1'));const dir='public/ocr-biology-a/module2/membranes/practical/',files={[dir+'index.html']:html,[dir+'investigation.css']:css};
+for(const k in files)files[k]=buttonWords(files[k]);
 if(process.argv.includes('--verify')){for(const [path,contents] of Object.entries(files))assert.equal(readFileSync(path,'utf8'),contents,`${path} differs from the adapted copy`);console.log('OCR beetroot simulation matches the copied source and declared adaptations.');}else{mkdirSync(dir,{recursive:true});for(const [path,contents] of Object.entries(files))writeFileSync(path,contents);console.log('Generated hidden OCR beetroot simulation from the complete copied source.');}

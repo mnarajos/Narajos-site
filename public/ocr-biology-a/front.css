@@ -32,6 +32,10 @@ html:root body.ocr-front { --skin-accent: #8a1f5c; background: var(--bg); }
 /* A lesson row opens Learn; the button beside it goes straight to Revise. */
 .ocr-front .course-topic { margin: 1.4rem 0; padding: 0; border: 0; background: none; }
 .ocr-front .course-topic h2 { margin: 0 0 .5rem; color: var(--m); font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; }
+.ocr-waiting { margin: 1.8rem 0 0; }
+.ocr-waiting h2 { margin: 0 0 .3rem; font-size: 1rem; }
+.ocr-waiting ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+.ocr-waiting li { margin: .25rem 0; }
 .ocr-jump { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 .ocr-jump summary { min-height: 48px; padding: .7rem 1rem; color: var(--acc); font-weight: 700; cursor: pointer; }
 .ocr-jump ul { margin: 0; padding: 0 1rem .7rem; list-style: none; }

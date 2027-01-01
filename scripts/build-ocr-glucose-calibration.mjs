@@ -1,3 +1,4 @@
+import {buttonWords} from './ocr-button-words.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 const source='data/ocr-biology-a/module2/source-code/glucose-calibration/alevel/glucose-calibration/';
@@ -7,12 +8,12 @@ const replace=(a,b)=>{assert(html.includes(a),`Missing source anchor: ${a}`);htm
 html=html.replaceAll("https://narajos.com/assets/social/alevel-v1.png", "https://narajos.com/assets/social/keystone-v1.png").replaceAll("Narajos Keystone logo with AQA A-level Biology", "Narajos Keystone logo");
 replace('<head>','<head><meta name="robots" content="noindex, nofollow">');
 html=html.replaceAll('https://narajos.com/alevel/glucose-calibration/','https://narajos.com/ocr-biology-a/module2/tests/calibration/');
-replace('<title>Glucose calibration curve (RP11) – Narajos Keystone</title>','<title>Glucose calibration · OCR Biology A working copy</title>');
+replace('<title>Glucose calibration curve (RP11) – Narajos Keystone</title>','<title>Glucose calibration · OCR Biology A</title>');
 replace('in an interactive RP11 simulation','in an interactive glucose-calibration simulation');
 replace('href="/alevel/" aria-label="AQA A-level Biology, Narajos Keystone"','href="/ocr-biology-a/module2/tests/" aria-label="OCR Biology A biochemical tests"');
 replace('AQA A-level&nbsp;Biology</span></a>','OCR Biology A</span></a>');
 replace('<p class="crumb"><a href="/alevel/#practical-11">← Back to required practical 11</a></p>','<p class="crumb"><a href="/ocr-biology-a/module2/tests/">← Back to biochemical tests</a></p>');
-replace('<p class="spec">3.6.4.2 · Required practical 11</p>','<p class="spec">OCR Biology A · In development</p>');
+replace('<p class="spec">3.6.4.2 · Required practical 11</p>','<p class="spec">OCR Biology A</p>');
 replace('<h1>Glucose calibration curve</h1>','<h1>Glucose calibration curve</h1><p><small style="font-size:1em">Source: AQA handbook. The method and readings are examples, not OCR requirements.</small></p>');
 html=html.replaceAll('/alevel/#catchup-a6-glucal','/ocr-biology-a/module2/tests/').replaceAll('/alevel/#practical-11-practice','/ocr-biology-a/module2/tests/');
 html=html.replaceAll('href="/ocr-biology-a/module2/tests/">Worked practice</a>','href="/ocr-biology-a/module2/tests/">Biochemical tests lesson</a>');
@@ -60,5 +61,6 @@ replace('X has more glucose than that: its reading is higher.','In this example,
 replace("readings show the change caused by glucose.","readings show the change caused by reducing sugars such as glucose.");
 replace('Run the method with patient X, whose urine is very high in glucose. Predict what you can read for X.','In this model, patient X’s urine is very high in glucose. Run the method and predict what you can read.');
 const files={'index.html':html,'investigation.js':readFileSync(source+'investigation.js','utf8'),'investigation.css':readFileSync(source+'investigation.css','utf8')};
+for(const k in files)files[k]=buttonWords(files[k]);
 if(process.argv.includes('--verify')){for(const [name,data] of Object.entries(files))assert.equal(readFileSync(target+name,'utf8'),data,`${name} differs`);console.log('OCR glucose calibration matches the copied source and declared adaptations.');}
 else{mkdirSync(target,{recursive:true});for(const [name,data] of Object.entries(files))writeFileSync(target+name,data);console.log('Generated hidden OCR glucose-calibration working copy.');}

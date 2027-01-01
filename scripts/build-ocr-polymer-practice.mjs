@@ -10,7 +10,7 @@ html=html.replaceAll('href="/alevel/"','href="/ocr-biology-a/module2/polysacchar
 html=rep(html,'Calculate the decrease in M with X after 15 minutes that was due to X.','Calculate the additional decrease in M with X after 15 minutes compared with the buffer-only control.');
 html=rep(html,'So any extra loss with X or Y is due to the enzymes','So extra loss with X or Y can be compared with the buffer-only baseline');
 html=rep(html,'so any extra loss with X or Y is <strong>due to the enzymes</strong>','so extra loss with X or Y can be compared with the <strong>buffer-only baseline</strong>');
-html=rep(html,'<p class="breadcrumb"><a href="/alevel/#topic-a1">← Topic 1: Biological molecules</a></p>','<p class="breadcrumb"><a href="/ocr-biology-a/module2/polysaccharides/">← Polysaccharides</a></p><p><strong>OCR Biology A · In development</strong></p>');
+html=rep(html,'<p class="breadcrumb"><a href="/alevel/#topic-a1">← Topic 1: Biological molecules</a></p>','<p class="breadcrumb"><a href="/ocr-biology-a/module2/polysaccharides/">← Polysaccharides</a></p><p><strong>OCR Biology A</strong></p>');
 const before=html.indexOf('<p class="ip-keep">'),after=html.indexOf('</p>',before);assert(before>=0&&after>before);
 html=html.slice(0,before)+'<p class="ip-keep"><a href="/ocr-biology-a/module2/polysaccharides/polymer/#polymer-polysac?route=challenge">Try Challenge</a></p>'+html.slice(after+4);
 js=rep(js,"id: 'alevel/polymer-evidence'","id: 'ocr-biology-a/polymer-evidence'");

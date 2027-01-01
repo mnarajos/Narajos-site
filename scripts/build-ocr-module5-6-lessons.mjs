@@ -14,7 +14,7 @@ for(const cfg of configs){
  html=replace(html,'/ocr-biology-a/module2/monomers-vocabulary.js',path+'vocabulary.js');
  const addFigures=['catchup-response-figures.js','catchup-farming-figures.js','catchup-enzyme-denaturation.js','catchup-homeostasis-purpose.js','catchup-practicals-figures.js','catchup-metabolism-practicals.js','catchup-regulation-figures.js','catchup-response-recap-figures.js'].map(name=>`<script src="/alevel/${name}"></script>`).join('');
  html=replace(html,'<script src="/alevel/catchup-figures.js"></script>','<script src="/alevel/catchup-figures.js"></script>'+addFigures);
- if(!source.examTraps.length){html=replace(html,'<button type="button" class="btn" data-exam-traps>Exam traps · In development</button>','');html=replace(html,'<script src="exam-tips.js"></script><script src="/assets/exam-traps.js"></script>','');}
+ if(!source.examTraps.length){html=replace(html,'<button type="button" class="btn" data-exam-traps>Exam traps</button>','');html=replace(html,'<script src="exam-tips.js"></script><script src="/assets/exam-traps.js"></script>','');}
  for(const [file,end,tag] of [['lesson-screen.css','</head>','<link rel="stylesheet" href="/ocr-biology-a/lesson-screen.css">'],['lesson-screen.js','</body>','<script src="/ocr-biology-a/lesson-screen.js"></script>']])if(!html.includes(file))html=replace(html,end,tag+end);
  out['index.html']=html;
  let trial=readFileSync('public/ocr-biology-a/module2/monomers/trial.js','utf8').replaceAll('OcrMonomersCopy','OcrLessonCopy').replaceAll('monomers',cfg.slug).replaceAll('monopoly',cfg.id).replaceAll("'a1'",`'${cfg.topic}'`).replaceAll('#lesson-a1-'+cfg.id,`#lesson-${cfg.topic}-${cfg.id}`).replaceAll('module2.'+cfg.slug,`${cfg.module}.${cfg.slug}`);
@@ -43,7 +43,7 @@ for(const cfg of configs){
  revise=replace(revise,'"model-cell":"sav"','"model-cell":"sav",'+JSON.stringify(cfg.slug)+':'+JSON.stringify(cfg.id));
  revise=replace(revise,'window.ocrReturn=window.ocrSlug==="model-cell"?',`window.ocrReturn=window.ocrSlug===${JSON.stringify(cfg.slug)}?${JSON.stringify(path)}:window.ocrSlug==="model-cell"?`);
  revise=replace(revise,'window.ocrTopic=window.ocrSlug==="model-cell"?',`window.ocrTopic=window.ocrSlug===${JSON.stringify(cfg.slug)}?${JSON.stringify(cfg.topic)}:window.ocrSlug==="model-cell"?`);
- revise=replace(revise,'"model-cell":"Surface area to volume (In development)"','"model-cell":"Surface area to volume (In development)",'+JSON.stringify(cfg.slug)+':'+JSON.stringify(cfg.title+' (In development)'));
+ revise=replace(revise,'"model-cell":"Surface area to volume"','"model-cell":"Surface area to volume",'+JSON.stringify(cfg.slug)+':'+JSON.stringify(cfg.title+''));
  revise=replace(revise,'src="/ocr-biology-a/cells/revise/photos.js"',`src="${path}revise/photos.js"`);
  revise=replace(revise,'src="/ocr-biology-a/cells/revise/questions.js"',`src="${path}revise/questions.js"`);
  revise=replace(revise,'src="/ocr-biology-a/module2/model-cell-vocabulary.js"></script>',`src="/ocr-biology-a/module2/model-cell-vocabulary.js"></script><script src="${path}vocabulary.js"></script>`);

@@ -50,6 +50,16 @@ Verification: focused real-question checks reach both Hint stages for all three 
 
 Disposition: merged in PR #1223 at `b765d3a3784b0876eb97aa0e3c93f7c1e1c11064`. Public `/alevel/` was checked after deployment: all three fixed records match the merged authored records at record level. The broad course-skins job was cancelled by the hosted runner after its timeout, but all content-specific, browser, Workers, Guidance, validate, Firefox, WebKit, readability and aggregate Chromium checks passed; no course-skins code was changed here. This closes only these three fixed questions; generated applications and other variants remain unreviewed.
 
+### Source-first Topic2 follow-up: remaining fixed mitotic-index variants
+
+Current-main source `2b80518ef1aaa584acd00a89c9be2ce5ac44dc30` was rescanned after the live calculation batch and open PR ownership was refreshed. PR #967 does not touch the `mitindex` records. Two distinct fixed `a2-mitindex-2` applications (150 cells/30 in mitosis and 200 cells/50 in mitosis) still had no authored prompt and used the generic numeric fallback; generated `mitidx` applications remain separate and unreviewed.
+
+Apply the already-validated mitotic-index method cue to both: identify the selected group, use total cells as the denominator, and keep the result as a unitless proportion unless a percentage is requested. Set `nomnem:true`; answers, counts, alternatives, explanations and the shared hint engine remain unchanged. The existing focused calculation check is extended to these two distinct applications rather than duplicating a generator audit.
+
+Verification (QA-01): the focused real-question check reaches both Hint stages for these two variants at 320/1280, retains wrong numeric drafts through Hint and Reteach, keeps answer feedback concealed, completes 0.2/0.25 by keyboard and checks mobile reflow. Generated `mitidx` routes, earlier numeric variants, ordinary preceding journeys, reload/storage failure, physical devices and manual assistive-technology remain unreviewed.
+
+Disposition: merged in PR #1230 at `5579c0cef9ae119c524e82fe98c2d1f38e13fe22`. The required Guidance, site validation, glossary-link and current-main browser workflows passed, including the A-level hint-interactions check for all five Topic 2 calculation cases. Public `/alevel/questions/a2.js` was checked after propagation and matches merged main at SHA `7c84a9196a59cce603cfee40a77751d2111be20d5766ca050f9d5f28182d9c1c`; both new records and the earlier 24/200 record expose the authored prompt and method. This closes only these two fixed siblings; generated applications and other variants remain unreviewed.
+
 ## Evidence rules
 
 The current coordination summary and latest release checkpoints govern disposition; earlier family rows and pending-check notes retain head-specific evidence/history. Historical family findings are head-specific: the exact-pair Hint rung was removed by #723 on16 December. This resolves that shared disclosure without implying all matching variants have been reviewed.

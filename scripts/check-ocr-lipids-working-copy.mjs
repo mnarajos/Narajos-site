@@ -10,6 +10,8 @@ const photoQuestions=structuredClone(draft.questions.slice(source.revise.length,
 assert.deepEqual(draft.photos,source.photos);
 // The worked calculation is clarified in the OCR copy; retain the source snapshot.
 const comparableChallenge=structuredClone(draft.challenge);
+for(const task of Object.values(comparableChallenge.tasks))delete task.teaching;
+for(const id of draft.challenge.ids)assert(draft.challenge.tasks[id].teaching?.includes("<li>"),`${id} needs task-specific teaching`);
 assert.match(comparableChallenge.tasks['li-energy'].correct,/Extra mass: 68\.8 − 30 = 38\.8 g/);
 comparableChallenge.tasks['li-energy'].correct=source.challenge.tasks['li-energy'].correct;
 assert.deepEqual(comparableChallenge,source.challenge);
@@ -21,5 +23,5 @@ vm.runInNewContext(readFileSync('public/ocr-biology-a/module2/lipids/lesson.js',
 const rendered=JSON.parse(JSON.stringify(context.window.OcrLipidsCopy));
 for(const key of ['concept','takeHome','challenge'])assert.deepEqual(rendered[key],draft[key]);
 const html=readFileSync('public/ocr-biology-a/module2/lipids/index.html','utf8');
-assert(html.includes('noindex, nofollow')&&html.includes('Revise · In development'));
+assert(html.includes('noindex, nofollow')&&html.includes('Revise'));
 console.log('Lipids working copy retains all 18 source questions, one photo question and seven Challenge tasks; scientific review is in progress.');

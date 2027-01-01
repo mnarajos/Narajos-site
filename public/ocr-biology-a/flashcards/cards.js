@@ -1341,12 +1341,11 @@ window.OcrFlashcards = {
     ],
     "exchange-and-ventilation": [
       [
-        "Tidal volume × breathing rate",
-        "pulmonary ventilation rate",
+        "The volume of air breathed per minute.",
+        "ventilation rate",
         [
           "pulmonary ventilation rate"
-        ],
-        3
+        ]
       ],
       [
         "The volume of air breathed in or out in one normal breath",

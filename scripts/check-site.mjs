@@ -210,7 +210,7 @@ for(const [route,label] of [["/ks3/","KS3 Science"],["/human-biology/","Cambridg
  requireTrue(cardText===label,`Homepage course entrance missing: ${label}`);
 }
 // A-level Biology offers the two exam boards as separate course choices.
-for(const [route,label] of [["/alevel/","AQA A-level Biology"],["/ocr-biology-a/","OCR Biology A, in development"]])
+for(const [route,label] of [["/alevel/","AQA A-level Biology"],["/ocr-biology-a/","OCR Biology A"]])
  requireTrue(home.includes(`<a href="${route}" aria-label="${label}">`),`Homepage course entrance missing: ${label}`);
 // GCSE is one card with a button for each course.
 for(const [course,label] of [["combined","Combined"],["triple","Triple"]])
@@ -230,7 +230,7 @@ const simulationDestinations=[
 for(const href of simulationDestinations)requireTrue(simulationCards.filter(card=>card.href===href).length===1,"Missing or duplicate simulation card: "+href);
 requireTrue(simulationCards.every(card=>card.href),"Every simulation card must have a destination");
 requireTrue(new Set(simulationCards.map(card=>card.href)).size===simulationCards.length,"Duplicate simulation catalogue destination");
-requireTrue(/<a\b[^>]*href="\/alevel\/beetroot\/"[^>]*>(?:(?!<\/a>)[\s\S])*?<h3>Membrane permeability in beetroot<\/h3>(?:(?!<\/a>)[\s\S])*?<\/a>/.test(simulated),"Beetroot simulation card title or destination is incorrect");
+requireTrue(/<a\b[^>]*href="\/alevel\/beetroot\/"[^>]*>(?:(?!<\/a>)[\s\S])*?<h[34]>Membrane permeability in beetroot<\/h[34]>(?:(?!<\/a>)[\s\S])*?<\/a>/.test(simulated),"Beetroot simulation card title or destination is incorrect");
 requireTrue(existsSync(path.join(root,"assets/site-nav.js")),"Site nav script missing");
 requireTrue(existsSync(path.join(root,"assets/catchup-visuals.css")),"Catch-up diagram styles missing");
 requireTrue(alevel.includes('src="/assets/catchup-visuals.js"')&&alevel.includes("KeystoneCatchupVisuals.render(t,c.id)"),"A-level catch-up visuals not wired");
