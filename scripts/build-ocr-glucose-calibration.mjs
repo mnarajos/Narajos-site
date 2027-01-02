@@ -1,3 +1,4 @@
+import {currentFooter} from './ocr-current-footer.mjs';
 import {buttonWords} from './ocr-button-words.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
@@ -62,5 +63,6 @@ replace("readings show the change caused by glucose.","readings show the change 
 replace('Run the method with patient X, whose urine is very high in glucose. Predict what you can read for X.','In this model, patient X’s urine is very high in glucose. Run the method and predict what you can read.');
 const files={'index.html':html,'investigation.js':readFileSync(source+'investigation.js','utf8'),'investigation.css':readFileSync(source+'investigation.css','utf8')};
 for(const k in files)files[k]=buttonWords(files[k]);
+for(const name in files)files[name]=currentFooter(files[name]);
 if(process.argv.includes('--verify')){for(const [name,data] of Object.entries(files))assert.equal(readFileSync(target+name,'utf8'),data,`${name} differs`);console.log('OCR glucose calibration matches the copied source and declared adaptations.');}
 else{mkdirSync(target,{recursive:true});for(const [name,data] of Object.entries(files))writeFileSync(target+name,data);console.log('Generated hidden OCR glucose-calibration working copy.');}

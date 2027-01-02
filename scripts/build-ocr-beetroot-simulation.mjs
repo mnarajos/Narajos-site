@@ -1,3 +1,4 @@
+import {currentFooter} from './ocr-current-footer.mjs';
 import {buttonWords} from './ocr-button-words.mjs';
 import assert from 'node:assert/strict';import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 let html=readFileSync('data/ocr-biology-a/module2/source-code/beetroot.html','utf8');const css=readFileSync('data/ocr-biology-a/module2/source-code/beetroot.css','utf8');
@@ -35,4 +36,5 @@ replace('Temperatures outside that range add little','The first run provides com
 replace('Readings outside it add little. I would repeat each temperature and use a mean,','The first run provides comparison points outside this range. I would repeat each temperature and use a mean,');
 assert(html.includes('narajos.ocr-a.biology.membrane.simulation.v1'));const dir='public/ocr-biology-a/module2/membranes/practical/',files={[dir+'index.html']:html,[dir+'investigation.css']:css};
 for(const k in files)files[k]=buttonWords(files[k]);
+for(const name in files)files[name]=currentFooter(files[name]);
 if(process.argv.includes('--verify')){for(const [path,contents] of Object.entries(files))assert.equal(readFileSync(path,'utf8'),contents,`${path} differs from the adapted copy`);console.log('OCR beetroot simulation matches the copied source and declared adaptations.');}else{mkdirSync(dir,{recursive:true});for(const [path,contents] of Object.entries(files))writeFileSync(path,contents);console.log('Generated hidden OCR beetroot simulation from the complete copied source.');}

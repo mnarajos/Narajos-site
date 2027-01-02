@@ -1,3 +1,4 @@
+import {currentFooter} from './ocr-current-footer.mjs';
 import {buttonWords} from './ocr-button-words.mjs';
 import assert from 'node:assert/strict';import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';import {dirname} from 'node:path';
 const manifest=JSON.parse(readFileSync('data/ocr-biology-a/module2/cotransport-practice-source.json','utf8')),from='public/alevel/independent-practice/co-transport/',to='public/ocr-biology-a/module2/active/practice/';const files={};
@@ -23,4 +24,5 @@ for(const [original,info] of Object.entries(manifest.files)){let text=readFileSy
  files[to+rel]=text;
 }
 for(const k in files)files[k]=buttonWords(files[k]);
+for(const name in files)files[name]=currentFooter(files[name]);
 if(process.argv.includes('--verify')){for(const [path,text] of Object.entries(files))assert.equal(readFileSync(path,'utf8'),text,`${path} differs from its adapted copy`);console.log(`OCR co-transport practice: ${Object.keys(files).length} copied files match the declared adaptations.`);}else{for(const [path,text] of Object.entries(files)){mkdirSync(dirname(path),{recursive:true});writeFileSync(path,text);}console.log(`Generated hidden OCR co-transport practice from ${Object.keys(files).length} copied source files.`);}

@@ -983,7 +983,7 @@ try{
   if(!standard)standard=style;else assert.deepEqual(style,standard,"Homepage control style differs: "+path);
   const line=navPage.locator(".site-copyright");
   assert(await line.isVisible(),"Missing copyright: "+path);
-  assert.equal((await line.textContent()).replace(/\s+/g," ").trim(),"© 2026 Narajos /nerr-RA-hoss/",path);
+  assert.equal((await line.textContent()).replace(/\s+/g," ").trim(),"© 2027 Marco F Narajos /nerr-RA-hoss/",path);
   const [baseStyle,name,pronunciation]=await line.evaluate(el=>
    [el,el.querySelector("strong"),el.querySelector("em")].map(node=>{
     const {fontFamily,fontSize,color,fontStyle,fontWeight}=getComputedStyle(node);
