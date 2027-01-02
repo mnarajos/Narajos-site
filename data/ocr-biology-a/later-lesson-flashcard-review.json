@@ -186,6 +186,178 @@
       "answer": "breathing rate",
       "kind": "lesson",
       "evidence": "OCR H420 specification 3.1.1(d–e)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "mammal-trachea",
+      "answer": "trachea",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "cartilage",
+      "answer": "cartilage",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "bronchus",
+      "answer": "bronchus",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "bronchiole",
+      "answer": "bronchiole",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "alveolus",
+      "answer": "alveolus",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.1(c)",
+      "sourceCard": "a3-5"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "epithelium",
+      "answer": "epithelium",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "goblet-cell",
+      "answer": "goblet cell",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "ciliated-epithelium",
+      "answer": "ciliated epithelium",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "cilium",
+      "answer": "cilium",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "smooth-muscle",
+      "answer": "smooth muscle",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "elastic-fibre",
+      "answer": "elastic fibre",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "fish-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "gill-filament",
+      "answer": "gill filament",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "fish-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "gill-lamella",
+      "answer": "gill lamella",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "fish-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "countercurrent-flow",
+      "answer": "countercurrent flow",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "sourceCard": "a3-3"
+    },
+    {
+      "topic": "fish-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "operculum",
+      "answer": "operculum",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "fish-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "buccal-cavity",
+      "answer": "buccal cavity",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "insect-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "spiracle",
+      "answer": "spiracle",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "sourceCard": "a3-2"
+    },
+    {
+      "topic": "insect-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "insect-trachea",
+      "answer": "trachea",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "sourceCard": "a3-1"
+    },
+    {
+      "topic": "insect-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "tracheole",
+      "answer": "tracheole",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "insect-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "tracheal-fluid",
+      "answer": "tracheal fluid",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "insect-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "insect-cuticle",
+      "answer": "insect cuticle",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
     }
   ]
 }

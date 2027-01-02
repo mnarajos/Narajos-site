@@ -25,6 +25,21 @@ window.OcrFlashcards = {
           "id": "exchange-and-ventilation",
           "label": "Ventilation and spirometry",
           "learn": "/ocr-biology-a/module3/ventilation/"
+        },
+        {
+          "id": "mammalian-exchange",
+          "label": "Mammalian exchange surfaces",
+          "learn": "/ocr-biology-a/module3/lungs/"
+        },
+        {
+          "id": "fish-gas-exchange",
+          "label": "Gas exchange in bony fish",
+          "learn": "/ocr-biology-a/module3/fish/"
+        },
+        {
+          "id": "insect-gas-exchange",
+          "label": "Gas exchange in insects",
+          "learn": "/ocr-biology-a/module3/insects/"
         }
       ]
     },
@@ -1378,6 +1393,128 @@ window.OcrFlashcards = {
         "breathing rate",
         []
       ]
+    ],
+    "mammalian-exchange": [
+      [
+        "The main tube leading from the throat towards the lungs.",
+        "trachea",
+        []
+      ],
+      [
+        "A firm, flexible tissue. It supports body parts and can cushion joints.",
+        "cartilage",
+        []
+      ],
+      [
+        "A large airway that branches from the main airway and leads into a lung.",
+        "bronchus",
+        []
+      ],
+      [
+        "A small branching airway inside a lung.",
+        "bronchiole",
+        []
+      ],
+      [
+        "An air sac in the lungs where gas exchange takes place",
+        "alveolus",
+        [
+          "alveoli"
+        ],
+        1
+      ],
+      [
+        "A layer of cells that covers a surface or lines a cavity.",
+        "epithelium",
+        []
+      ],
+      [
+        "A specialised epithelial cell that releases mucus.",
+        "goblet cell",
+        []
+      ],
+      [
+        "A layer of cells with tiny moving hair-like structures that help move material along a surface.",
+        "ciliated epithelium",
+        []
+      ],
+      [
+        "A microscopic hair-like projection on a cell; cilia in the airways move mucus.",
+        "cilium",
+        []
+      ],
+      [
+        "Involuntary muscle found in the walls of organs and tubes.",
+        "smooth muscle",
+        []
+      ],
+      [
+        "A fibre that can stretch and recoil.",
+        "elastic fibre",
+        []
+      ]
+    ],
+    "fish-gas-exchange": [
+      [
+        "One of the thin structures projecting from a fish’s gill arch. It carries smaller exchange surfaces.",
+        "gill filament",
+        []
+      ],
+      [
+        "One of the small, thin plates on a gill filament where gases diffuse between water and blood.",
+        "gill lamella",
+        []
+      ],
+      [
+        "Gill arrangement in which blood and water flow in opposite directions",
+        "countercurrent flow",
+        [
+          "countercurrent",
+          "counter-current flow"
+        ],
+        3
+      ],
+      [
+        "A bony cover over the gills of a fish.",
+        "operculum",
+        []
+      ],
+      [
+        "The mouth cavity of a bony fish; changes in its volume help move water over the gills.",
+        "buccal cavity",
+        []
+      ]
+    ],
+    "insect-gas-exchange": [
+      [
+        "An opening in an insect’s body surface that can open and close",
+        "spiracle",
+        [],
+        3
+      ],
+      [
+        "In an insect, a larger air tube that branches into tracheoles",
+        "trachea",
+        [
+          "tracheae"
+        ],
+        3
+      ],
+      [
+        "A fine branch of an insect’s air tubes. Gases can diffuse between it and nearby cells.",
+        "tracheole",
+        []
+      ],
+      [
+        "Fluid at the ends of some insect tracheoles, across which gases can diffuse.",
+        "tracheal fluid",
+        []
+      ],
+      [
+        "A waxy outer covering of an insect that helps reduce water loss.",
+        "insect cuticle",
+        []
+      ]
     ]
   },
   "rules": {
@@ -1815,6 +1952,12 @@ window.OcrFlashcards = {
           [
             "hypermethylation"
           ]
+        ],
+        [
+          "tracheole",
+          [
+            "tracheoles"
+          ]
         ]
       ],
       "avoid": [
@@ -2102,6 +2245,12 @@ window.OcrFlashcards = {
       [
         "co-transport",
         "co-transporter"
+      ],
+      [
+        "trachea",
+        "tracheae",
+        "tracheole",
+        "tracheoles"
       ]
     ],
     "hintAuto": [
