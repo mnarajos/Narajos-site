@@ -1569,6 +1569,30 @@
   "exceptions": [
     {
       "id": "module2-osmosis",
+      "aqa": "85689b59bf089d8896716eade0c6f39b62996692ec4574f7aebc3acf7d98270f",
+      "ocr": "34d735968f8594597f731bf6cd7cb19f9f743bceafb94807145b27e14c234ec5",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "418e868bf3828e7db0da771c716e45700cd0c40690b26b23da4924b2d4531275",
+      "ocr": "83b9767bd2174cebbe6ec245d6a2b185845964c292ba489832d08ceac83c2cf7",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "a08848c9f87cb58991b158c6f8aa40266d5b2316dd217113e03e8dba3a286bf6",
+      "ocr": "aed16be9a6c714edbdb04fb8aef28d2d339f9ab2bbb732ca80c3f24f7b8c6c8d",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "7bd2c30db5c2c18d94c0896c6942770def98cfd6e0464099df24487131fb2db7",
+      "ocr": "b1399a7c04a1c3a575150e16665bc17a7af9f7e7e59e80dacb38deb2245097af",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-osmosis",
       "aqa": "bad37ec2a34d1d2ab332595b2b4e22dd746560643da5fa239dcc525c7bc3ee98",
       "ocr": "1bdb9c562bd15c936c644c226abb484c337cbc5fe21b8a233d7133b01063ae88",
       "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
@@ -4906,6 +4930,30 @@
     {
       "id": "module2-cell-differentiation",
       "aqa": "0c4fa2fa0d86547949a48b23659fbfe91b2210271043d9961819fc202cb6e220",
+      "ocr": "2e4cdca2fe4125073931eb12e3a7eaf762b7d372568d5935edaafd29f62eaeb0",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "fb88ff94d2b00f33ae74eca5f95f2f756e0d3dae4f132d3b3e2e86f492c065da",
+      "ocr": "42186daf0d4e1f152b146e8e24806b388396855883037527c77b7756d109f656",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "d57366eee4e094e3acd2b8caf4bdd00661a0593647e5050015db4b270ef25f7b",
+      "ocr": "2e4cdca2fe4125073931eb12e3a7eaf762b7d372568d5935edaafd29f62eaeb0",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "79e6fe77f2a3499e95b2bb28cc1014fb89fc6f3432b57fea4a6c352cf4afe50b",
+      "ocr": "42186daf0d4e1f152b146e8e24806b388396855883037527c77b7756d109f656",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "b729e48da4623a292534fa80641b2a8b08168ae03b38636620c5bcdf57de8965",
       "ocr": "2e4cdca2fe4125073931eb12e3a7eaf762b7d372568d5935edaafd29f62eaeb0",
       "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     }

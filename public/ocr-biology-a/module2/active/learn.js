@@ -68,7 +68,29 @@ window.OcrLearn = {
       "why": "Both processes take place across membranes; direct active transport requires an ATP-driven protein."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "Which process moves an ion from a low to a high concentration?",
+     "hint": "Is movement from low to high concentration with or against the gradient, and what does that imply about energy?",
+     "why": "Active transport moves ions against their concentration gradient.",
+     "options": [
+      {
+       "text": "Active transport",
+       "right": true
+      },
+      {
+       "text": "Facilitated diffusion"
+      },
+      {
+       "text": "Osmosis"
+      },
+      {
+       "text": "Diffusion directly through the bilayer"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "How the carrier works",
@@ -186,7 +208,29 @@ window.OcrLearn = {
       "why": "Na⁺ is an ion and cannot cross the phospholipid bilayer. It enters through the co-transporter protein."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "Put the order right. Which happens first in glucose absorption by an ileum cell?",
+     "hint": "The gradient must exist before anything can move down it.",
+     "why": "The pump first makes the Na⁺ gradient; then co-transport; then glucose diffuses into the blood.",
+     "options": [
+      {
+       "text": "Na⁺ is pumped out of the cell into the blood",
+       "right": true
+      },
+      {
+       "text": "Glucose diffuses into the blood"
+      },
+      {
+       "text": "Na⁺ and glucose enter through the co-transporter"
+      },
+      {
+       "text": "Glucose is pumped into the cell directly by ATP"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Step 3: into the blood",
@@ -215,7 +259,19 @@ window.OcrLearn = {
       "why": "Osmosis is the movement of water."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "Explain how glucose is absorbed from the lumen of the ileum into the blood.",
+     "hint": "Start with the sodium–potassium pump, then the co-transporter, then the blood side.",
+     "points": [
+      "Na⁺ is actively transported out of the epithelial cell into the blood by the sodium–potassium pump, using ATP.",
+      "This keeps the Na⁺ concentration in the cell lower than in the lumen.",
+      "Na⁺ diffuses into the cell down its gradient through a co-transporter, bringing glucose with it against its gradient.",
+      "Glucose moves from the cell into the blood by facilitated diffusion."
+     ]
+    }
+   ]
   },
   {
    "title": "ATP is used indirectly",
@@ -244,7 +300,29 @@ window.OcrLearn = {
       "why": "The question describes a weakening gradient, not an immediate reversal."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "Ileum epithelial cells have many mitochondria. Why?",
+     "hint": "What maintains the sodium gradient needed for absorption, and where does its energy come from?",
+     "why": "Respiration in mitochondria makes the ATP used by the sodium–potassium pump.",
+     "options": [
+      {
+       "text": "To provide ATP for the sodium–potassium pump",
+       "right": true
+      },
+      {
+       "text": "To make glucose for the blood"
+      },
+      {
+       "text": "To provide energy for facilitated diffusion"
+      },
+      {
+       "text": "To provide ATP for water to move by osmosis"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Endocytosis",
@@ -302,87 +380,17 @@ window.OcrLearn = {
       "why": "Osmosis describes water movement."
      }
     ]
-   }
-  }
- ],
- "more": [
-  {
-   "ask": "Which process moves an ion from a low to a high concentration?",
-   "hint": "Is movement from low to high concentration with or against the gradient, and what does that imply about energy?",
-   "why": "Active transport moves ions against their concentration gradient.",
-   "options": [
+   },
+   "also": [
     {
-     "text": "Active transport",
-     "right": true
-    },
-    {
-     "text": "Facilitated diffusion"
-    },
-    {
-     "text": "Osmosis"
-    },
-    {
-     "text": "Diffusion directly through the bilayer"
+     "ask": "Compare endocytosis with exocytosis. Include the direction of movement, what the cell-surface membrane does and the role of ATP.",
+     "hint": "Which process forms a vesicle inside the cell? Which uses a vesicle already inside?",
+     "points": [
+      "Endocytosis brings material into the cell in a vesicle formed from the cell-surface membrane.",
+      "Exocytosis releases material as a vesicle fuses with the cell-surface membrane.",
+      "Both processes require energy from ATP."
+     ]
     }
-   ]
-  },
-  {
-   "ask": "Put the order right. Which happens first in glucose absorption by an ileum cell?",
-   "hint": "The gradient must exist before anything can move down it.",
-   "why": "The pump first makes the Na⁺ gradient; then co-transport; then glucose diffuses into the blood.",
-   "options": [
-    {
-     "text": "Na⁺ is pumped out of the cell into the blood",
-     "right": true
-    },
-    {
-     "text": "Glucose diffuses into the blood"
-    },
-    {
-     "text": "Na⁺ and glucose enter through the co-transporter"
-    },
-    {
-     "text": "Glucose is pumped into the cell directly by ATP"
-    }
-   ]
-  },
-  {
-   "ask": "Ileum epithelial cells have many mitochondria. Why?",
-   "hint": "What maintains the sodium gradient needed for absorption, and where does its energy come from?",
-   "why": "Respiration in mitochondria makes the ATP used by the sodium–potassium pump.",
-   "options": [
-    {
-     "text": "To provide ATP for the sodium–potassium pump",
-     "right": true
-    },
-    {
-     "text": "To make glucose for the blood"
-    },
-    {
-     "text": "To provide energy for facilitated diffusion"
-    },
-    {
-     "text": "To provide ATP for water to move by osmosis"
-    }
-   ]
-  },
-  {
-   "ask": "Explain how glucose is absorbed from the lumen of the ileum into the blood.",
-   "hint": "Start with the sodium–potassium pump, then the co-transporter, then the blood side.",
-   "points": [
-    "Na⁺ is actively transported out of the epithelial cell into the blood by the sodium–potassium pump, using ATP.",
-    "This keeps the Na⁺ concentration in the cell lower than in the lumen.",
-    "Na⁺ diffuses into the cell down its gradient through a co-transporter, bringing glucose with it against its gradient.",
-    "Glucose moves from the cell into the blood by facilitated diffusion."
-   ]
-  },
-  {
-   "ask": "Compare endocytosis with exocytosis. Include the direction of movement, what the cell-surface membrane does and the role of ATP.",
-   "hint": "Which process forms a vesicle inside the cell? Which uses a vesicle already inside?",
-   "points": [
-    "Endocytosis brings material into the cell in a vesicle formed from the cell-surface membrane.",
-    "Exocytosis releases material as a vesicle fuses with the cell-surface membrane.",
-    "Both processes require energy from ATP."
    ]
   }
  ]

@@ -41,7 +41,7 @@ export async function checkBrowserZoom(base) {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
     assert(await worked.locator("svg:visible").first().evaluate(svg=>svg.getBoundingClientRect().right<=innerWidth+1));
 
-    await page.goto(base+"/teaching-for-lasting-learning/");
+    await page.goto(base+"/teaching-for-lasting-learning/full/");
     await page.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())));
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),"Teaching article overflows at 200% zoom");
     for(const image of await page.locator(".article-figure img").all())assert(await image.evaluate(img=>img.getBoundingClientRect().width<=innerWidth),"Figure exceeds the zoomed viewport");

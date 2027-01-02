@@ -97,7 +97,30 @@ window.OcrLearn = {
       "why": "Ribosomes make proteins; they do not release energy from respiration."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "Which organelle carries out the later stages of aerobic respiration?",
+     "hint": "Where is ATP made?",
+     "why": "Mitochondria carry out the later stages of aerobic respiration and supply ATP.",
+     "options": [
+      {
+       "text": "Mitochondrion",
+       "right": true
+      },
+      {
+       "text": "Ribosome"
+      },
+      {
+       "text": "Golgi apparatus"
+      },
+      {
+       "text": "Smooth ER",
+       "why": "Smooth ER makes lipids; it does not respire."
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Ribosomes and ER",
@@ -156,7 +179,60 @@ window.OcrLearn = {
       "why": "The protein passes through the rough ER before the Golgi."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "A pancreas cell secretes large amounts of enzyme. Which pair of organelles would it have many of?",
+     "hint": "Enzymes are proteins.",
+     "why": "Ribosomes on rough ER make the enzyme; the Golgi packages it.",
+     "options": [
+      {
+       "text": "Rough ER and Golgi apparatus",
+       "right": true
+      },
+      {
+       "text": "Chloroplasts and vacuoles"
+      },
+      {
+       "text": "Smooth ER and lysosomes"
+      },
+      {
+       "text": "Lysosomes and centrioles",
+       "why": "Lysosomes digest material and centrioles help cell division."
+      }
+     ]
+    },
+    {
+     "ask": "Describe how a protein to be secreted is made and leaves the cell.",
+     "hint": "What carries the instructions out of the nucleus, and which structures make, modify and move the protein?",
+     "points": [
+      "mRNA leaves the nucleus through a nuclear pore.",
+      "The protein is made on ribosomes on the rough ER and processed in the rough ER.",
+      "It is moved in a vesicle to the Golgi apparatus, where it is modified and packaged into vesicles.",
+      "The vesicle fuses with the cell-surface membrane, releasing the protein (exocytosis)."
+     ]
+    },
+    {
+     "ask": "A cell secretes a protein. Which sequence best describes its route after the mRNA reaches a ribosome on rough ER?",
+     "hint": "Where is the protein processed and packaged before secretion?",
+     "why": "Rough ER → transport vesicle → Golgi → secretory vesicle.",
+     "options": [
+      {
+       "text": "Rough ER → transport vesicle → Golgi → secretory vesicle",
+       "right": true
+      },
+      {
+       "text": "Golgi → nucleus → rough ER"
+      },
+      {
+       "text": "Smooth ER → chloroplast → nucleus"
+      },
+      {
+       "text": "Secretory vesicle → Golgi → rough ER"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Cell-surface membrane, cell walls and vacuoles",
@@ -186,7 +262,158 @@ window.OcrLearn = {
       "why": "Keratin is a protein in structures such as hair, not a fungal wall."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "Which structure controls which substances enter and leave a eukaryotic cell?",
+     "hint": "Which structure surrounds every eukaryotic cell?",
+     "why": "The cell-surface membrane surrounds the cell and controls what enters and leaves it.",
+     "options": [
+      {
+       "text": "Cell-surface membrane",
+       "right": true
+      },
+      {
+       "text": "Nuclear envelope"
+      },
+      {
+       "text": "Golgi apparatus"
+      },
+      {
+       "text": "Cell wall",
+       "why": "A cell wall is freely permeable, and animal cells have none."
+      }
+     ]
+    },
+    {
+     "ask": "Which structure controls movement of substances into and out of a plant cell?",
+     "hint": "Which boundary is selectively permeable?",
+     "why": "The plasma membrane controls movement into and out of the cell.",
+     "options": [
+      {
+       "text": "Plasma membrane",
+       "right": true
+      },
+      {
+       "text": "Cell wall alone"
+      },
+      {
+       "text": "Nucleolus"
+      },
+      {
+       "text": "Golgi apparatus"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Read an electron micrograph",
+   "text": [
+    "Use size, shape and internal membranes to identify each labelled structure."
+   ],
+   "photo": {
+    "src": "/assets/micrographs/pancreas-acinar-tem.webp",
+    "width": 960,
+    "height": 720,
+    "alt": "Grey electron micrograph of a pancreatic cell with four lettered markers. A, in the centre: a very large, mottled round structure of pale and dark patches. B, just right of that structure: many thin, closely packed parallel membranes. C, at the lower left: a small oval structure with fine stripes across it. D, at the right edge: a dark, round, solid body. The scale bar in the bottom left corner is 500 nm.",
+    "caption": "Part of one pancreatic cell.",
+    "credit": "Pancreatic acinar cells, transmission electron micrograph. Louisa Howard, Dartmouth Electron Microscope Facility, public domain. Letters added."
+   },
+   "question": {
+    "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled A?",
+    "hint": "Which structure is the largest in the cell and holds the cell's DNA?",
+    "why": "A is the nucleus. It is the largest structure in the cell and contains the DNA.",
+    "options": [
+     {
+      "text": "Mitochondrion",
+      "why": "Mitochondria are much smaller, with a folded inner membrane."
+     },
+     {
+      "text": "Nucleus",
+      "right": true
+     },
+     {
+      "text": "Vesicle",
+      "why": "A vesicle is a small round sac, far smaller than A."
+     },
+     {
+      "text": "Golgi apparatus",
+      "why": "Golgi is a stack of curved membrane sacs, not one large round structure."
+     }
+    ]
+   },
+   "also": [
+    {
+     "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled B?",
+     "hint": "Look for the many thin parallel membranes that fill much of this cell.",
+     "why": "B is endoplasmic reticulum, a network of flattened membrane sacs. In a cell that secretes enzymes, ribosomes on rough ER make the proteins.",
+     "options": [
+      {
+       "text": "Lysosomes and vesicles",
+       "why": "These are rounded sacs, not long parallel membranes."
+      },
+      {
+       "text": "Endoplasmic reticulum",
+       "right": true
+      },
+      {
+       "text": "Cell-surface membrane",
+       "why": "That is a single boundary around the outside of the cell."
+      },
+      {
+       "text": "Mitochondrion",
+       "why": "A mitochondrion is a single oval organelle with an envelope around its folds."
+      }
+     ]
+    },
+    {
+     "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled C?",
+     "hint": "Which organelle has an oval outline and a folded inner membrane?",
+     "why": "C is a mitochondrion. Its inner membrane is folded into cristae. It is the site of aerobic respiration, which makes ATP.",
+     "options": [
+      {
+       "text": "Golgi apparatus",
+       "why": "Golgi has no outer envelope enclosing internal folds."
+      },
+      {
+       "text": "Lysosome",
+       "why": "A lysosome has no folded membranes inside."
+      },
+      {
+       "text": "Mitochondrion",
+       "right": true
+      },
+      {
+       "text": "Nucleus",
+       "why": "The nucleus is far larger than C."
+      }
+     ]
+    },
+    {
+     "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled D?",
+     "hint": "Which membrane-bound sac carries enzyme to the cell surface to be secreted?",
+     "why": "D is a vesicle, a membrane-bound sac. In this cell, vesicles like this hold digestive enzymes until they are secreted.",
+     "options": [
+      {
+       "text": "Vesicle",
+       "right": true
+      },
+      {
+       "text": "Ribosome",
+       "why": "Ribosomes are tiny dots with no membrane."
+      },
+      {
+       "text": "Nucleolus",
+       "why": "The nucleolus is inside the nucleus."
+      },
+      {
+       "text": "Mitochondrion",
+       "why": "A mitochondrion has internal folds, and D looks solid."
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Cells, tissues and organs",
@@ -245,248 +472,15 @@ window.OcrLearn = {
       "why": "Look for the internal network rather than the outer boundary."
      }
     ]
-   }
-  }
- ],
- "more": [
-  {
-   "ask": "Which organelle carries out the later stages of aerobic respiration?",
-   "hint": "Where is ATP made?",
-   "why": "Mitochondria carry out the later stages of aerobic respiration and supply ATP.",
-   "options": [
+   },
+   "also": [
     {
-     "text": "Mitochondrion",
-     "right": true
-    },
-    {
-     "text": "Ribosome"
-    },
-    {
-     "text": "Golgi apparatus"
-    },
-    {
-     "text": "Smooth ER",
-     "why": "Smooth ER makes lipids; it does not respire."
+     "ask": "Explain why a cell that secretes a protein may contain extensive rough ER and Golgi apparatus.",
+     "hint": "Link ribosomes on rough ER with protein synthesis, then explain the role of the Golgi.",
+     "points": [
+      "Identify protein synthesis on ribosomes associated with rough ER, and modification or packaging by the Golgi for transport or secretion."
+     ]
     }
-   ]
-  },
-  {
-   "ask": "Which structure controls which substances enter and leave a eukaryotic cell?",
-   "hint": "Which structure surrounds every eukaryotic cell?",
-   "why": "The cell-surface membrane surrounds the cell and controls what enters and leaves it.",
-   "options": [
-    {
-     "text": "Cell-surface membrane",
-     "right": true
-    },
-    {
-     "text": "Nuclear envelope"
-    },
-    {
-     "text": "Golgi apparatus"
-    },
-    {
-     "text": "Cell wall",
-     "why": "A cell wall is freely permeable, and animal cells have none."
-    }
-   ]
-  },
-  {
-   "ask": "A pancreas cell secretes large amounts of enzyme. Which pair of organelles would it have many of?",
-   "hint": "Enzymes are proteins.",
-   "why": "Ribosomes on rough ER make the enzyme; the Golgi packages it.",
-   "options": [
-    {
-     "text": "Rough ER and Golgi apparatus",
-     "right": true
-    },
-    {
-     "text": "Chloroplasts and vacuoles"
-    },
-    {
-     "text": "Smooth ER and lysosomes"
-    },
-    {
-     "text": "Lysosomes and centrioles",
-     "why": "Lysosomes digest material and centrioles help cell division."
-    }
-   ]
-  },
-  {
-   "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled A?",
-   "hint": "Which structure is the largest in the cell and holds the cell's DNA?",
-   "why": "A is the nucleus. It is the largest structure in the cell and contains the DNA.",
-   "options": [
-    {
-     "text": "Mitochondrion"
-    },
-    {
-     "text": "Nucleus",
-     "right": true
-    },
-    {
-     "text": "Vesicle"
-    },
-    {
-     "text": "Golgi apparatus"
-    }
-   ]
-  },
-  {
-   "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled B?",
-   "hint": "Look for the many thin parallel membranes that fill much of this cell.",
-   "why": "B is endoplasmic reticulum, a network of flattened membrane sacs. In a cell that secretes enzymes, ribosomes on rough ER make the proteins.",
-   "options": [
-    {
-     "text": "Lysosomes and vesicles"
-    },
-    {
-     "text": "Endoplasmic reticulum",
-     "right": true
-    },
-    {
-     "text": "Cell-surface membrane"
-    },
-    {
-     "text": "Mitochondrion"
-    }
-   ]
-  },
-  {
-   "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled C?",
-   "hint": "Which organelle has an oval outline and a folded inner membrane?",
-   "why": "C is a mitochondrion. Its inner membrane is folded into cristae. It is the site of aerobic respiration, which makes ATP.",
-   "options": [
-    {
-     "text": "Golgi apparatus"
-    },
-    {
-     "text": "Lysosome"
-    },
-    {
-     "text": "Mitochondrion",
-     "right": true
-    },
-    {
-     "text": "Nucleus"
-    }
-   ]
-  },
-  {
-   "ask": "In this electron micrograph of a pancreatic cell, which structure is labelled D?",
-   "hint": "Which membrane-bound sac carries enzyme to the cell surface to be secreted?",
-   "why": "D is a vesicle, a membrane-bound sac. In this cell, vesicles like this hold digestive enzymes until they are secreted.",
-   "options": [
-    {
-     "text": "Vesicle",
-     "right": true
-    },
-    {
-     "text": "Ribosome"
-    },
-    {
-     "text": "Nucleolus"
-    },
-    {
-     "text": "Mitochondrion"
-    }
-   ]
-  },
-  {
-   "ask": "Describe how a protein to be secreted is made and leaves the cell.",
-   "hint": "What carries the instructions out of the nucleus, and which structures make, modify and move the protein?",
-   "points": [
-    "mRNA leaves the nucleus through a nuclear pore.",
-    "The protein is made on ribosomes on the rough ER and processed in the rough ER.",
-    "It is moved in a vesicle to the Golgi apparatus, where it is modified and packaged into vesicles.",
-    "The vesicle fuses with the cell-surface membrane, releasing the protein (exocytosis)."
-   ]
-  },
-  {
-   "ask": "A cell secretes a protein. Which sequence best describes its route after the mRNA reaches a ribosome on rough ER?",
-   "hint": "Where is the protein processed and packaged before secretion?",
-   "why": "Rough ER → transport vesicle → Golgi → secretory vesicle.",
-   "options": [
-    {
-     "text": "Rough ER → transport vesicle → Golgi → secretory vesicle",
-     "right": true
-    },
-    {
-     "text": "Golgi → nucleus → rough ER"
-    },
-    {
-     "text": "Smooth ER → chloroplast → nucleus"
-    },
-    {
-     "text": "Secretory vesicle → Golgi → rough ER"
-    }
-   ]
-  },
-  {
-   "ask": "Which structure controls movement of substances into and out of a plant cell?",
-   "hint": "Which boundary is selectively permeable?",
-   "why": "The plasma membrane controls movement into and out of the cell.",
-   "options": [
-    {
-     "text": "Plasma membrane",
-     "right": true
-    },
-    {
-     "text": "Cell wall alone"
-    },
-    {
-     "text": "Nucleolus"
-    },
-    {
-     "text": "Golgi apparatus"
-    }
-   ]
-  },
-  {
-   "ask": "A secretory vesicle moves across a cell towards the plasma membrane. Which structure helps provide a route for this movement?",
-   "hint": "Which network can act as tracks inside the cell?",
-   "why": "The cytoskeleton helps transport vesicles within cells.",
-   "options": [
-    {
-     "text": "Cytoskeleton",
-     "right": true
-    },
-    {
-     "text": "Cell wall"
-    },
-    {
-     "text": "Nucleolus"
-    },
-    {
-     "text": "Chloroplast"
-    }
-   ]
-  },
-  {
-   "ask": "Which labelled structure is the nucleus?",
-   "hint": "Look for a large structure surrounded by an envelope, with varied density inside.",
-   "why": "A is the nucleus.",
-   "options": [
-    {
-     "text": "A",
-     "right": true
-    },
-    {
-     "text": "B"
-    },
-    {
-     "text": "C"
-    },
-    {
-     "text": "D"
-    }
-   ]
-  },
-  {
-   "ask": "Explain why a cell that secretes a protein may contain extensive rough ER and Golgi apparatus.",
-   "hint": "Link ribosomes on rough ER with protein synthesis, then explain the role of the Golgi.",
-   "points": [
-    "Identify protein synthesis on ribosomes associated with rough ER, and modification or packaging by the Golgi for transport or secretion."
    ]
   }
  ]
