@@ -1,0 +1,256 @@
+{
+  "cellmed": {
+    "title": "Cell-mediated immunity",
+    "spec": "4.1.1(f,g,k)",
+    "cards": [
+      {
+        "title": "Lymphocytes and signals",
+        "text": "Lymphocytes have a large nucleus and relatively little cytoplasm. Receptors on their cell-surface membranes bind complementary antigens. T helper cells release interleukins: signalling molecules that stimulate other immune cells.",
+        "question": "What is the role of an interleukin released by a T helper cell?",
+        "options": [
+          "Signalling to other immune cells.",
+          "Binding oxygen for transport.",
+          "Forming the mesh of a clot.",
+          "Breaking down engulfed material."
+        ],
+        "answer": 0,
+        "why": "Interleukins are cell-signalling molecules.",
+        "feedback": [
+          null,
+          "Oxygen transport is a function of haemoglobin, rather than a signal coordinating immune cells.",
+          "The clot mesh is structural; a signalling molecule coordinates the activity of cells.",
+          "Digestion of engulfed material uses hydrolytic enzymes, rather than cell signalling."
+        ]
+      },
+      {
+        "title": "Selection and expansion",
+        "text": "A lymphocyte with a complementary receptor is selected by an antigen. Activation and repeated mitosis produce a clone of cells with the same specificity. T killer cells destroy infected body cells; T memory cells can persist.",
+        "question": "What does clonal expansion of an activated lymphocyte produce?",
+        "options": [
+          "Cells with the same antigen specificity.",
+          "Cells with a receptor for every antigen.",
+          "Only cells with new receptor specificities.",
+          "Cells selected without antigen recognition."
+        ],
+        "answer": 0,
+        "why": "Mitosis produces a clone with the specificity of the selected cell.",
+        "feedback": [
+          null,
+          "A clone retains the selected receptor specificity; it does not cover every antigen.",
+          "Receptor diversity precedes selection; expansion copies a selected cell.",
+          "Selection involves antigen recognition before the selected clone expands."
+        ]
+      },
+      {
+        "title": "Autoimmune disease",
+        "text": "In an autoimmune disease, the immune system attacks the body’s own cells or tissues. Rheumatoid arthritis is an example: an immune response damages joint tissues. Not every form of arthritis is autoimmune.",
+        "question": "Which feature makes rheumatoid arthritis autoimmune?",
+        "options": [
+          "An immune response against the body’s own tissues.",
+          "An immune response against foreign bacterial antigens.",
+          "Reduced movement caused only by mechanical wear.",
+          "A response against an antigen in a vaccine."
+        ],
+        "answer": 0,
+        "why": "Autoimmunity involves a response against self tissues.",
+        "feedback": [
+          null,
+          "A response to foreign bacterial antigens is not, by itself, autoimmunity.",
+          "Mechanical wear can damage joints without an immune attack on self tissues.",
+          "A vaccine introduces foreign antigen; responding to it is not an attack on self tissue."
+        ]
+      }
+    ],
+    "applications": [
+      [
+        "A drug reduces interleukin signalling from helper T cells. Explain why this may reduce both cell-mediated and humoral responses.",
+        "Less stimulation of T killer cells can reduce destruction of infected cells. Less stimulation of B cells can reduce clonal expansion and plasma-cell production.",
+        "Helper T cells coordinate responses by cell signalling. Follow the consequences for each responding cell type."
+      ]
+    ],
+    "terms": {
+      "interleukin": "A cytokine involved in signalling between immune cells.",
+      "clonal expansion": "Repeated division of a selected lymphocyte to produce a clone of cells.",
+      "autoimmune disease": "A disease in which the immune system attacks the body’s own cells or tissues."
+    }
+  },
+  "humoral": {
+    "title": "Antibodies and humoral immunity",
+    "spec": "4.1.1(f,g,h,i)",
+    "cards": [
+      {
+        "title": "Antibody structure",
+        "text": "An antibody is a protein with two heavy and two light polypeptide chains linked by disulfide bonds. Variable regions form specific antigen-binding sites. The constant region can interact with other parts of the immune system.",
+        "question": "Which feature determines the antigen an antibody binds?",
+        "options": [
+          "The shape of its variable region.",
+          "The length of a nearby phagocyte.",
+          "The number of platelets in the blood.",
+          "The concentration of fibrin in a clot."
+        ],
+        "answer": 0,
+        "why": "A complementary variable region enables specific binding.",
+        "feedback": [
+          null,
+          "Phagocyte size does not determine the antibody’s antigen-binding site.",
+          "Platelet abundance affects clotting, not the binding specificity of an antibody.",
+          "Fibrin is involved in clotting, not in shaping an antibody’s binding site."
+        ]
+      },
+      {
+        "title": "Opsonins and agglutinins",
+        "text": "Opsonins coat a pathogen and make binding and uptake by phagocytes easier. Agglutinins bind antigens on different cells or pathogens, cross-linking them into clumps. Antibody binding does not digest a pathogen.",
+        "question": "What distinguishes agglutination from opsonisation?",
+        "options": [
+          "Cross-linking pathogens into clumps.",
+          "Coating a pathogen to aid phagocytosis.",
+          "Digesting a pathogen inside a lysosome.",
+          "Releasing signalling molecules from T cells."
+        ],
+        "answer": 0,
+        "why": "Agglutination involves cross-linking; opsonisation assists phagocyte binding.",
+        "feedback": [
+          null,
+          "Coating to aid uptake describes opsonisation, rather than the formation of clumps.",
+          "Lysosomal digestion follows engulfment; it is not cross-linking by antibodies.",
+          "T-cell signalling coordinates immune cells rather than joining pathogens together."
+        ]
+      },
+      {
+        "title": "Anti-toxins",
+        "text": "Anti-toxin antibodies bind toxins and neutralise them, for example by preventing a toxin binding to its target. Neutralising a toxin is different from killing the bacterium that produced it.",
+        "question": "How can an anti-toxin reduce harm?",
+        "options": [
+          "By binding a toxin and blocking its action.",
+          "By selecting resistant bacteria for survival.",
+          "By forming a fibrin mesh over a wound.",
+          "By digesting all bacteria in the bloodstream."
+        ],
+        "answer": 0,
+        "why": "Binding can prevent a toxin interacting with its target.",
+        "feedback": [
+          null,
+          "Selection for antibiotic resistance does not neutralise a toxin.",
+          "Fibrin seals a wound; it does not bind a toxin specifically.",
+          "Antibodies do not digest bacteria; digestion requires enzymes after engulfment."
+        ]
+      },
+      {
+        "title": "Memory cells",
+        "text": "B memory cells and T memory cells can persist after an initial response. Re-exposure to the same antigen activates specific memory cells. A secondary antibody response is normally faster and greater than a primary response.",
+        "question": "Why does immune memory not guarantee protection against a different antigen?",
+        "options": [
+          "Memory cells retain antigen specificity.",
+          "Memory cells have no cell-surface receptors.",
+          "All memory cells become red blood cells.",
+          "Secondary responses cannot involve lymphocytes."
+        ],
+        "answer": 0,
+        "why": "Memory is specific; an unrelated antigen may require a different selected clone.",
+        "feedback": [
+          null,
+          "Memory lymphocytes have receptors; the issue is which antigen those receptors recognise.",
+          "Memory cells are lymphocytes and do not become red blood cells.",
+          "Secondary responses involve lymphocytes, including the specific memory cells."
+        ]
+      }
+    ],
+    "applications": [
+      [
+        "An antibody binds a bacterial toxin but does not change the bacterial population size. Explain how it could still reduce disease severity.",
+        "Binding can neutralise the toxin and prevent interaction with host-cell targets. Less toxin damage can occur without killing the bacteria.",
+        "Distinguish a pathogen from a substance it releases. An immune response can reduce the effect of that substance."
+      ],
+      [
+        "A mutation alters an antibody’s variable region but leaves the heavy-chain constant region unchanged. Explain a possible effect on its action.",
+        "The antigen-binding site may change shape and bind the original antigen less effectively. Effector interactions associated with the constant region may remain possible, but useful action still depends on binding.",
+        "Protein structure determines binding. Distinguish antigen recognition from interactions with other immune components."
+      ]
+    ],
+    "terms": {
+      "opsonin": "A substance that coats a pathogen and makes it easier for a phagocyte to bind and engulf it.",
+      "agglutinin": "An antibody that cross-links cells or pathogens into clumps.",
+      "anti-toxin": "An antibody that binds and neutralises a toxin."
+    }
+  },
+  "vaccines": {
+    "title": "Immunity and vaccination programmes",
+    "spec": "4.1.1(j,l)",
+    "cards": [
+      {
+        "title": "Four types of immunity",
+        "text": "Active immunity follows the body’s own immune response and can produce memory cells. Passive immunity comes from transferred antibodies. Natural active immunity can follow infection; vaccination produces artificial active immunity. Antibodies across the placenta or in breast milk provide natural passive immunity; injected antivenom provides artificial passive immunity.",
+        "question": "Which example is natural passive immunity?",
+        "options": [
+          "Transfer of antibodies across the placenta.",
+          "A response after catching an infection.",
+          "A response to an injected vaccine.",
+          "Injection of an antibody preparation."
+        ],
+        "answer": 0,
+        "why": "Placental transfer supplies ready-made maternal antibodies without vaccination or antibody injection.",
+        "feedback": [
+          null,
+          "Responding to infection is active: the recipient makes its own response.",
+          "A vaccine deliberately stimulates the recipient’s own response, so this is artificial active immunity.",
+          "Injection of ready-made antibodies is artificial, rather than natural, passive immunity."
+        ]
+      },
+      {
+        "title": "Routine programmes",
+        "text": "Vaccination programmes schedule doses to protect people before exposure. Boosters may be needed to maintain protection. High uptake can reduce transmission and indirectly protect susceptible people, but protection and the coverage needed vary between diseases.",
+        "question": "Why can falling vaccine uptake increase epidemic risk?",
+        "options": [
+          "More susceptible hosts can sustain transmission.",
+          "Fewer susceptible hosts remain available.",
+          "Every vaccine immediately changes the pathogen’s antigens.",
+          "All vaccinated people become infectious carriers."
+        ],
+        "answer": 0,
+        "why": "More susceptible hosts can allow a chain of transmission to continue.",
+        "feedback": [
+          null,
+          "Lower uptake generally leaves more susceptible hosts, rather than fewer.",
+          "Vaccination selects immune responses; it does not immediately alter every pathogen’s antigens.",
+          "Vaccination does not turn all recipients into infectious carriers."
+        ]
+      },
+      {
+        "title": "Changing programmes",
+        "text": "Pathogen antigens can change, so a previous response may bind less effectively. Programmes may also change with disease incidence, evidence of protection, vaccine supply or safety. Cold-chain requirements, costs, access, conflict and public confidence can affect global coverage.",
+        "question": "Which problem most directly concerns vaccine delivery rather than antigen change?",
+        "options": [
+          "Loss of refrigeration during transport.",
+          "A change in a pathogen’s surface proteins.",
+          "A mutation changing an antigen-binding target.",
+          "Spread of a strain with altered antigens."
+        ],
+        "answer": 0,
+        "why": "A cold-chain failure can compromise storage and delivery without changing the pathogen’s antigens.",
+        "feedback": [
+          null,
+          "Altered pathogen surface proteins can change recognition; this is a biological change to the target.",
+          "A changed antigen-binding target concerns recognition, rather than transport conditions.",
+          "A strain with altered antigens presents a recognition problem even if vaccine delivery works."
+        ]
+      }
+    ],
+    "applications": [
+      [
+        "Two districts use the same vaccine. Uptake is lower in a district with unreliable refrigerated transport. Explain one possible link and one other factor that should be investigated.",
+        "A disrupted cold chain can reduce usable vaccine supply and access. Investigate another factor such as clinic access, cost, conflict or confidence before attributing the difference entirely to refrigeration.",
+        "Coverage depends on biological protection and practical delivery. More than one factor can produce an observed difference."
+      ],
+      [
+        "A person needs immediate protection after exposure to a toxin. Compare an injection of specific antibodies with vaccination for speed and duration.",
+        "Transferred antibodies can act immediately but are broken down and do not themselves produce memory. Vaccination takes time to stimulate a response, but can produce memory cells and longer-lasting protection.",
+        "Compare whether a treatment supplies ready-made molecules or stimulates the recipient’s cells. Link this to time and memory."
+      ]
+    ],
+    "terms": {
+      "active immunity": "Protection resulting from the body’s own immune response to an antigen.",
+      "passive immunity": "Protection supplied by antibodies transferred from another source.",
+      "vaccination": "Introducing antigenic material to stimulate an immune response and immune memory."
+    }
+  }
+}

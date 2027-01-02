@@ -1,0 +1,2560 @@
+{
+  "sourceCommit": "f590d740f9cbf1fa76c6b9a5dde64079666db46a",
+  "snapshotNormalisation": "Trailing whitespace only; original SHA-256 retained separately.",
+  "files": {
+    "public/alevel/index.html": {
+      "copy": "data/ocr-biology-a/module4/disease-source-code/index.html",
+      "sha256": "f586d1cf53a997598035f3f5e15c589804d347d6831b7e89f18a666230976f23",
+      "originalSha256": "ef4c44ccb74ba7bf7299abd3c3149293157f3f01a6c2ebac9e3deaf9dcb7cd59"
+    },
+    "public/alevel/teaching-data.js": {
+      "copy": "data/ocr-biology-a/module4/disease-source-code/teaching-data.js",
+      "sha256": "da9dc0dbc719003834794a159e3766a6b6212cd5faeb3d95b0ba7ac583560b8d",
+      "originalSha256": "da9dc0dbc719003834794a159e3766a6b6212cd5faeb3d95b0ba7ac583560b8d"
+    },
+    "public/alevel/questions/a2.js": {
+      "copy": "data/ocr-biology-a/module4/disease-source-code/questions/a2.js",
+      "sha256": "eb21c449477a85d554e04bc34528c36cedb79aa248ffd8248508d1daae24d991",
+      "originalSha256": "eb21c449477a85d554e04bc34528c36cedb79aa248ffd8248508d1daae24d991"
+    },
+    "public/alevel/lesson-challenges/engine.js": {
+      "copy": "data/ocr-biology-a/module4/disease-source-code/lesson-challenges/engine.js",
+      "sha256": "e5b09577c058662e9dba767f78ac2e740468dd58b58a286651cd72e67b9eaafc",
+      "originalSha256": "e5b09577c058662e9dba767f78ac2e740468dd58b58a286651cd72e67b9eaafc"
+    },
+    "public/alevel/lesson-challenges/topic2.js": {
+      "copy": "data/ocr-biology-a/module4/disease-source-code/lesson-challenges/topic2.js",
+      "sha256": "99684bde83b9c6d0b29d87fd2c6a67748ae1e205260816513d41ac4f0f35946b",
+      "originalSha256": "99684bde83b9c6d0b29d87fd2c6a67748ae1e205260816513d41ac4f0f35946b"
+    },
+    "public/alevel/catchup-figures.js": {
+      "copy": "data/ocr-biology-a/module4/disease-source-code/catchup-figures.js",
+      "sha256": "2a5f4721550c45724593264793bebc620f1aaab3358405368d9d781c55c50ce9",
+      "originalSha256": "435227df7796e4d4578cb04e4a1f166293f3812236d0538f9de7d2d22838cf66"
+    },
+    "public/alevel/catchup-immunity-figures.js": {
+      "copy": "data/ocr-biology-a/module4/disease-source-code/catchup-immunity-figures.js",
+      "sha256": "8385373d9a43cfe3ac134d81b78ca8117dc23e183bc3e2a1d4cb1cc60508d0e4",
+      "originalSha256": "8385373d9a43cfe3ac134d81b78ca8117dc23e183bc3e2a1d4cb1cc60508d0e4"
+    },
+    "public/alevel/immunity/learning.js": {
+      "copy": "data/ocr-biology-a/module4/disease-source-code/immunity/learning.js",
+      "sha256": "6248aaef7a77e0328426e97955a4e1fd3cd632a6699f5819a8fa30c4f474523e",
+      "originalSha256": "6248aaef7a77e0328426e97955a4e1fd3cd632a6699f5819a8fa30c4f474523e"
+    },
+    "public/alevel/immunity/learning.css": {
+      "copy": "data/ocr-biology-a/module4/disease-source-code/immunity/learning.css",
+      "sha256": "275135032268046ba216276762b08c9349e311600bf0e1873b20e2731e8a9e9f",
+      "originalSha256": "275135032268046ba216276762b08c9349e311600bf0e1873b20e2731e8a9e9f"
+    },
+    "public/alevel/photo-questions.js": {
+      "copy": "data/ocr-biology-a/module4/disease-source-code/photo-questions.js",
+      "sha256": "ab409609b27797f9f3fd705c3710f31149de7fd634387bb42c73b4e180e09aef",
+      "originalSha256": "ab409609b27797f9f3fd705c3710f31149de7fd634387bb42c73b4e180e09aef"
+    },
+    "public/alevel/take-home-data-1.js": {
+      "copy": "data/ocr-biology-a/module4/disease-source-code/take-home-data-1.js",
+      "sha256": "f29302e7e5459ccaea5b8c8331887c271023473ad16632a5a605c03b6f9680af",
+      "originalSha256": "f29302e7e5459ccaea5b8c8331887c271023473ad16632a5a605c03b6f9680af"
+    },
+    "public/alevel/vocabulary-topics-1-4.js": {
+      "copy": "data/ocr-biology-a/module4/disease-source-code/vocabulary-topics-1-4.js",
+      "sha256": "b8d9d939628451013238c6cc3a2b6dc6cb98a73bcee04c5c4edd24d78af5ee1f",
+      "originalSha256": "b8d9d939628451013238c6cc3a2b6dc6cb98a73bcee04c5c4edd24d78af5ee1f"
+    },
+    "public/alevel/lesson-hub.js": {
+      "copy": "data/ocr-biology-a/module4/disease-source-code/lesson-hub.js",
+      "sha256": "4b8090c2c7423c69761ba33863502a52465e2c73fd2d5a045be5a49b8feba4b4",
+      "originalSha256": "4b8090c2c7423c69761ba33863502a52465e2c73fd2d5a045be5a49b8feba4b4"
+    },
+    "public/alevel/independent-practice/immunity-evidence/index.html": {
+      "copy": "data/ocr-biology-a/module4/disease-source-code/independent-practice/immunity-evidence/index.html",
+      "sha256": "dd518deb4a86901ee5f6e36a1c66f066880854626e1af58a594582a635a5f1a9",
+      "originalSha256": "dd518deb4a86901ee5f6e36a1c66f066880854626e1af58a594582a635a5f1a9"
+    },
+    "public/alevel/independent-practice/immunity-evidence/marking.js": {
+      "copy": "data/ocr-biology-a/module4/disease-source-code/independent-practice/immunity-evidence/marking.js",
+      "sha256": "fd9f8c389e134fd3259602c39e62bd3738d6ea44244d12dd00f37313da45ca31",
+      "originalSha256": "fd9f8c389e134fd3259602c39e62bd3738d6ea44244d12dd00f37313da45ca31"
+    }
+  },
+  "copies": {
+    "cellmed": {
+      "concept": {
+        "id": "cellmed",
+        "title": "T lymphocytes and the cellular response",
+        "spec": "3.2.4",
+        "needs": [
+          "phago"
+        ],
+        "key": [
+          "The response of <b>T lymphocytes</b> to a foreign antigen presented on a body cell is the <b>cellular response</b>.",
+          "After phagocytosis, the phagocyte <b>presents</b> the antigens on its surface (an antigen-presenting cell).",
+          "A <b>helper T cell</b> with a complementary <b>receptor protein</b> binds to the antigen. It is stimulated to divide by mitosis.",
+          "Helper T cells stimulate <b>cytotoxic T cells</b> (which kill infected cells), <b>B cells</b> (which divide and differentiate into plasma cells that secrete antibodies) and phagocytes (which engulf pathogens)."
+        ],
+        "gate": "The helper T cell is the link between phagocytosis and the humoral response; HIV can reduce the number of helper T cells.",
+        "st": 3,
+        "qs": []
+      },
+      "family": {
+        "id": "a2cellmed",
+        "title": "T lymphocytes and the cellular response",
+        "topics": [
+          "a2"
+        ],
+        "papers": [
+          "p1",
+          "p3"
+        ],
+        "principle": "A phagocyte presents antigens. The helper T cell with a complementary receptor binds and divides by mitosis to form a clone. The clone stimulates phagocytes, B cells (which divide and differentiate into plasma cells that secrete antibodies) and cytotoxic T cells.",
+        "figureFamily": "tcell",
+        "keyFigure": 1,
+        "stepFigures": [
+          null,
+          0,
+          1,
+          2,
+          3
+        ],
+        "stepHeadings": [
+          "",
+          "Antigen presentation",
+          "A matching helper T cell",
+          "Clonal expansion",
+          "What the clone does"
+        ],
+        "model": [
+          "",
+          "After a phagocyte engulfs a pathogen, it puts the pathogen's antigens on its own cell-surface membrane. It is now an antigen-presenting cell.",
+          "Each T cell has receptors of one shape. Only the helper T cell with a receptor complementary to the presented antigen binds to it and is activated.",
+          "The activated helper T cell divides by mitosis to make a clone of identical helper T cells, all with the same receptor.",
+          "The cloned helper T cells stimulate phagocytes to engulf more pathogens, and stimulate B cells, which divide and become plasma cells that secrete antibodies. They also activate cytotoxic T cells, which kill infected body cells using perforin."
+        ],
+        "checks": [
+          {
+            "label": "Prior learning check",
+            "kind": "choice",
+            "prompt": "What is an antigen?",
+            "options": [
+              [
+                "A molecule, often a protein, that triggers an immune response",
+                ""
+              ],
+              [
+                "A protein made by B cells to destroy pathogens",
+                "That describes an antibody."
+              ],
+              [
+                "A white blood cell that engulfs pathogens",
+                "That describes a phagocyte."
+              ]
+            ],
+            "answer": 0,
+            "why": "Antigens are molecules, often proteins on cell surfaces, that cause an immune response.",
+            "hints": [
+              "Antigens are found on the surface of cells and pathogens."
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "What does an antigen-presenting cell display?",
+            "options": [
+              [
+                "Antibodies",
+                "Antibodies are made by plasma cells."
+              ],
+              [
+                "The pathogen's antigens",
+                ""
+              ],
+              [
+                "Its own receptor for T cells",
+                "It displays antigens; T cells have the receptors."
+              ]
+            ],
+            "answer": 1,
+            "why": "It displays antigens from the pathogen it engulfed.",
+            "hints": [
+              "What did it take from the pathogen?"
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "Why is only one type of helper T cell activated?",
+            "options": [
+              [
+                "Only its receptor is complementary to the antigen",
+                ""
+              ],
+              [
+                "It is the only T cell in the blood",
+                "There are millions of T cells with different receptors."
+              ],
+              [
+                "It has engulfed the pathogen",
+                "Phagocytes engulf pathogens; T cells do not."
+              ],
+              [
+                "Its receptors change shape to fit every antigen",
+                "Each helper T cell has one receptor shape. Only the cell with a complementary receptor is activated."
+              ]
+            ],
+            "answer": 0,
+            "why": "Binding needs a receptor that is complementary to that antigen.",
+            "hints": [
+              "Think about shape."
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "By which process does the activated T cell divide?",
+            "options": [
+              [
+                "Meiosis",
+                "Meiosis makes gametes. A clone needs identical cells."
+              ],
+              [
+                "Mitosis",
+                ""
+              ],
+              [
+                "Binary fission",
+                "Binary fission is how bacteria divide."
+              ]
+            ],
+            "answer": 1,
+            "why": "Mitosis makes genetically identical cells, so the clone shares the receptor.",
+            "hints": [
+              "The new cells are identical."
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "Which cells kill body cells infected with a virus?",
+            "options": [
+              [
+                "Helper T cells",
+                "Helper T cells stimulate other cells; they do not kill infected cells."
+              ],
+              [
+                "Plasma cells",
+                "Plasma cells secrete antibodies."
+              ],
+              [
+                "Cytotoxic T cells",
+                ""
+              ]
+            ],
+            "answer": 2,
+            "why": "Cytotoxic T cells kill infected cells by making holes in them with perforin.",
+            "hints": [
+              "Compare direct action on infected cells with stimulating other cells or secreting antibodies."
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "kind": "choice",
+            "guided": true,
+            "prompt": "Which cell first presents a pathogen's antigens to helper T cells?",
+            "options": [
+              "A phagocyte",
+              "A plasma cell",
+              "A cytotoxic T cell"
+            ],
+            "answer": 0,
+            "hints": [
+              "Which cell engulfs the pathogen?"
+            ],
+            "why": "A phagocyte engulfs the pathogen and displays its antigens."
+          },
+          {
+            "kind": "choice",
+            "prompt": "Put the cellular response in order. What happens straight after a helper T cell binds a presented antigen?",
+            "options": [
+              "It divides by mitosis to form a clone",
+              "It engulfs the pathogen",
+              "It releases perforin"
+            ],
+            "answer": 0,
+            "hints": [
+              "Consider the role of a helper T cell and how its numbers change after activation."
+            ],
+            "why": "The activated helper T cell undergoes clonal expansion before stimulating other cells."
+          },
+          {
+            "kind": "writing",
+            "prompt": "Describe the role of helper T cells in the cellular response.",
+            "hints": [
+              "How is a helper T cell activated, and what effects can it have on other immune cells?"
+            ],
+            "points": [
+              "A helper T cell with a complementary receptor binds to an antigen on an antigen-presenting cell.",
+              "It is activated and divides by mitosis to form a clone.",
+              "The clone stimulates phagocytes to engulf pathogens.",
+              "It stimulates B cells to divide and secrete antibodies, and activates cytotoxic T cells."
+            ]
+          }
+        ],
+        "catchup": "a2-cellmed",
+        "misconception": "Confusing helper T cells, which stimulate other cells, with cytotoxic T cells, which kill infected cells.",
+        "specification": "3.2.4",
+        "schemaVersion": 1
+      },
+      "pilot": {
+        "tasks": {
+          "learn-recognition": {
+            "route": "learn",
+            "title": "Recognise the antigen",
+            "intro": "<p>A phagocyte can present an antigen from an engulfed pathogen. A helper T cell with a complementary receptor binds to the presented antigen and can be activated.</p><p><strong>Worked example:</strong> an antigen-presenting cell displays antigen P. A helper T cell with a receptor complementary to P can bind and, after activation, divide. It can help stimulate other immune cells; it does not turn into a B cell.</p>",
+            "prompt": "Which cell can bind the displayed antigen using a complementary receptor?",
+            "kind": "choice",
+            "choices": [
+              [
+                "helper",
+                "A matching helper T cell"
+              ],
+              [
+                "red",
+                "A red blood cell carrying haemoglobin"
+              ],
+              [
+                "platelet",
+                "A platelet forming a blood clot"
+              ]
+            ],
+            "answer": "helper",
+            "hints": [
+              "What must match the displayed antigen for a cell to recognise it?"
+            ],
+            "correct": "A helper T cell with a complementary receptor can bind to the presented antigen and be activated.",
+            "retry": "Which cell has a receptor that could match the displayed antigen?",
+            "model": "A matching helper T cell binds using its complementary receptor.",
+            "next": "learn-cyto"
+          },
+          "learn-cyto": {
+            "route": "learn",
+            "title": "What helper T cells stimulate",
+            "intro": "<p>An activated helper T cell divides by mitosis. Its clone stimulates other cells:</p><ul><li><strong>cytotoxic T cells</strong>, which kill body cells infected with a virus;</li><li><strong>B cells</strong>, which divide and form plasma cells that secrete antibodies;</li><li><strong>phagocytes</strong>, which engulf pathogens.</li></ul><p><strong>Worked example:</strong> a virus is inside a body cell, where antibodies cannot reach it. The infected cell presents viral antigen on its surface, so cytotoxic T cells with a complementary receptor can bind to it and kill the cell.</p>",
+            "prompt": "Which cell kills a body cell that is infected with a virus?",
+            "kind": "choice",
+            "choices": [
+              [
+                "cyto",
+                "A cytotoxic T cell"
+              ],
+              [
+                "plasma",
+                "A plasma cell"
+              ],
+              [
+                "helper",
+                "A helper T cell"
+              ],
+              [
+                "memory",
+                "A memory B cell"
+              ]
+            ],
+            "answer": "cyto",
+            "hints": [
+              "Which T cell kills, rather than stimulating other cells?"
+            ],
+            "correct": "Cytotoxic T cells kill infected body cells. Helper T cells stimulate them; plasma cells secrete antibodies.",
+            "retry": "Helper T cells stimulate other cells; they do not kill infected cells themselves.",
+            "model": "A cytotoxic T cell.",
+            "next": "learn-cm-apply"
+          },
+          "learn-cm-apply": {
+            "route": "learn",
+            "title": "Your turn: describe the response",
+            "intro": "<p>A bacterium is engulfed by a phagocyte.</p>",
+            "prompt": "Describe how this leads to the activation of cytotoxic T cells. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "Start with what the phagocyte does with the bacterium’s antigens."
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>The phagocyte presents the antigen on its surface (antigen-presenting cell).</li><li>A helper T cell with a complementary receptor binds to the antigen.</li><li>The helper T cell is stimulated to divide by mitosis and stimulates cytotoxic T cells.</li></ul>",
+            "model": "The phagocyte presents the bacterium’s antigen on its cell-surface membrane. A helper T cell with a complementary receptor binds to it and is stimulated to divide by mitosis. The helper T cells then stimulate cytotoxic T cells.",
+            "next": null
+          },
+          "cm-infected": {
+            "route": "challenge",
+            "title": "Which cell is attacked?",
+            "intro": "<p>Influenza virus infects epithelial cells lining the airways. An infected cell displays viral antigens on its cell-surface membrane. Uninfected cells nearby do not.</p>",
+            "prompt": "Why does a cytotoxic T cell kill an infected epithelial cell but not an uninfected one?",
+            "kind": "choice",
+            "choices": [
+              [
+                "antigen",
+                "Only the infected cell displays a viral antigen complementary to the T cell’s receptor"
+              ],
+              [
+                "noantigen",
+                "Uninfected cells have no antigens on their surface"
+              ],
+              [
+                "engulf",
+                "The T cell has engulfed the virus, so it recognises the infected cell"
+              ],
+              [
+                "antibody",
+                "Antibodies on uninfected cells block the T cell"
+              ]
+            ],
+            "answer": "antigen",
+            "hints": [
+              "What does the infected cell display that the uninfected cell does not?"
+            ],
+            "correct": "The receptor on the cytotoxic T cell is complementary to the viral antigen, which only infected cells display. Uninfected cells still have their own (self) antigens.",
+            "retry": "All body cells have antigens on their surface. Which antigen is only on the infected cell?",
+            "model": "Only the infected cell displays a viral (non-self) antigen complementary to the T cell’s receptor.",
+            "next": "cm-divide"
+          },
+          "cm-divide": {
+            "route": "challenge",
+            "title": "After binding",
+            "intro": "<p>A phagocyte engulfs influenza virus and presents its antigens. A helper T cell with a complementary receptor protein binds to the presented antigen.</p>",
+            "prompt": "What happens to this helper T cell next?",
+            "kind": "choice",
+            "choices": [
+              [
+                "mitosis",
+                "It divides by mitosis to form many helper T cells with the same receptor"
+              ],
+              [
+                "bcell",
+                "It differentiates into a B cell"
+              ],
+              [
+                "antibody",
+                "It secretes antibodies against the virus"
+              ],
+              [
+                "engulf",
+                "It engulfs the antigen-presenting cell"
+              ]
+            ],
+            "answer": "mitosis",
+            "hints": [
+              "How does one selected cell become many cells with the same receptor?"
+            ],
+            "correct": "The helper T cell is stimulated to divide by mitosis, forming a clone with the same complementary receptor.",
+            "retry": "T cells do not secrete antibodies or become B cells. How does one cell become many identical cells?",
+            "model": "It is stimulated to divide by mitosis, forming many helper T cells with the same receptor.",
+            "next": "cm-rounds"
+          },
+          "cm-rounds": {
+            "route": "challenge",
+            "title": "How many divisions?",
+            "intro": "<p>Researchers counted helper T cells specific to one influenza antigen in a sample of blood. The results are simulated.</p><div class=\"immunity-table-scroll\" role=\"region\" tabindex=\"0\" aria-label=\"Helper T cells specific to one influenza antigen\"><table class=\"immunity-table\"><caption>Helper T cells specific to one influenza antigen</caption><thead><tr><th scope=\"col\">Day after infection</th><th scope=\"col\">Cells per µL of blood</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>50</td></tr><tr><th scope=\"row\">7</th><td>3200</td></tr></tbody></table></div>",
+            "prompt": "Assume every cell divided into two at the same rate and no cells died. How many rounds of mitosis took place between day 0 and day 7?",
+            "kind": "number",
+            "answer": 6,
+            "tolerance": 0,
+            "hints": [
+              "How many times larger is 3200 than 50? Then: how many doublings give that factor?"
+            ],
+            "correct": "⟦3200|50⟧ = 64, and 2⁶ = 64, so there were 6 rounds of mitosis.",
+            "retry": "Work out the factor of increase first, then the power of 2 that gives it.",
+            "model": "6: ⟦3200|50⟧ = 64 = 2⁶.",
+            "next": "cm-explain"
+          },
+          "cm-explain": {
+            "route": "challenge",
+            "title": "Explain the increase",
+            "intro": "<p>The number of helper T cells specific to this influenza antigen rose only after the virus entered the body.</p>",
+            "prompt": "Explain why. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "Start with the phagocyte. Then: which helper T cells bind, and what do they do?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>A phagocyte engulfs the virus and presents its antigens / becomes an antigen-presenting cell.</li><li>Only helper T cells with a receptor complementary to the antigen bind (are selected).</li><li>These helper T cells are stimulated to divide by mitosis (forming a clone).</li></ul><p>Ignore “T cells make antibodies”.</p>",
+            "model": "A phagocyte engulfs the virus and presents its antigens on its surface. Only helper T cells with a receptor complementary to this antigen bind to it. They are stimulated to divide by mitosis, so their number increases.",
+            "next": "cm-score"
+          },
+          "cm-score": {
+            "route": "challenge",
+            "title": "Which answer scores more?",
+            "intro": "<p>Two students described the role of helper T cells.</p><p><strong>Answer 1:</strong> “Helper T cells make antibodies that destroy the virus.”</p><p><strong>Answer 2:</strong> “Helper T cells stimulate cytotoxic T cells, which kill infected cells, and stimulate B cells to divide into plasma cells that secrete antibodies.”</p>",
+            "prompt": "Which is the best judgement?",
+            "kind": "choice",
+            "choices": [
+              [
+                "two",
+                "Answer 2 scores more, because helper T cells do not make antibodies; they stimulate other cells"
+              ],
+              [
+                "one",
+                "Answer 1 scores more, because antibodies are what destroy the virus"
+              ],
+              [
+                "same",
+                "They score the same, because both link T cells to antibodies"
+              ],
+              [
+                "neither",
+                "Neither scores, because only cytotoxic T cells respond to viruses"
+              ]
+            ],
+            "answer": "two",
+            "hints": [
+              "Which cells secrete antibodies?"
+            ],
+            "correct": "Plasma cells secrete antibodies. Helper T cells stimulate cytotoxic T cells, B cells and phagocytes.",
+            "retry": "Check which cell actually secretes antibodies.",
+            "model": "Answer 2: helper T cells do not make antibodies; they stimulate cytotoxic T cells, B cells and phagocytes.",
+            "next": "cm-transplant"
+          },
+          "cm-transplant": {
+            "route": "challenge",
+            "title": "A transplanted kidney",
+            "intro": "<p>A patient receives a kidney from an unrelated donor. Weeks later, cytotoxic T cells are found attacking cells of the transplanted kidney.</p>",
+            "prompt": "Suggest why the patient’s T cells attack the donor kidney. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "What is different about the surface of the donor’s cells? Then follow the cellular response."
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>The donor’s cells have different proteins / antigens on their surface, recognised as non-self / foreign.</li><li>Helper T cells with complementary receptors bind to these (presented) antigens and divide by mitosis.</li><li>Helper T cells stimulate cytotoxic T cells, which kill the donor cells.</li></ul>",
+            "model": "The donor’s cells have different proteins (antigens) on their surface, which are recognised as non-self. Helper T cells with complementary receptors bind to these antigens and divide. They stimulate cytotoxic T cells, which kill the donor kidney cells.",
+            "next": "cm-rate"
+          },
+          "cm-rate": {
+            "route": "challenge",
+            "title": "Read the trial",
+            "intro": "<p>Ciclosporin is a drug given to transplant patients. It reduces the activation and division of helper T cells. The results below are simulated.</p><div class=\"immunity-table-scroll\" role=\"region\" tabindex=\"0\" aria-label=\"Simulated results one year after a kidney transplant: number of patients out of 100 in each group\"><table class=\"immunity-table\"><caption>Simulated results one year after a kidney transplant: number of patients out of 100 in each group</caption><thead><tr><th scope=\"col\">Group</th><th scope=\"col\">Kidney rejected</th><th scope=\"col\">Serious infection</th></tr></thead><tbody><tr><th scope=\"row\">No ciclosporin</th><td>48</td><td>10</td></tr><tr><th scope=\"row\">Ciclosporin</th><td>15</td><td>30</td></tr></tbody></table></div>",
+            "prompt": "By how many percentage points did ciclosporin reduce kidney rejection?",
+            "unitLabel": "percentage points",
+            "kind": "number",
+            "answer": 33,
+            "tolerance": 0,
+            "hints": [
+              "Each group has 100 patients, so each number is already a percentage."
+            ],
+            "correct": "48% − 15% = 33 percentage points.",
+            "retry": "Subtract the rejection percentage with ciclosporin from the percentage without it.",
+            "model": "33 percentage points (48% − 15%).",
+            "next": "cm-evaluate"
+          },
+          "cm-evaluate": {
+            "route": "challenge",
+            "title": "Evaluate the claim",
+            "intro": "<div class=\"immunity-table-scroll\" role=\"region\" tabindex=\"0\" aria-label=\"Simulated results one year after a kidney transplant: number of patients out of 100 in each group\"><table class=\"immunity-table\"><caption>Simulated results one year after a kidney transplant: number of patients out of 100 in each group</caption><thead><tr><th scope=\"col\">Group</th><th scope=\"col\">Kidney rejected</th><th scope=\"col\">Serious infection</th></tr></thead><tbody><tr><th scope=\"row\">No ciclosporin</th><td>48</td><td>10</td></tr><tr><th scope=\"row\">Ciclosporin</th><td>15</td><td>30</td></tr></tbody></table></div><p>A student concludes: “Every transplant patient should be given ciclosporin.”</p>",
+            "prompt": "Use the data and your knowledge of helper T cells to evaluate this conclusion. (4 marks)",
+            "kind": "written",
+            "hints": [
+              "What does ciclosporin reduce? What else do helper T cells do?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>For: rejection fell from 48% to 15% / by 33 percentage points.</li><li>Explanation: fewer helper T cells divide, so fewer cytotoxic T cells are stimulated to kill donor cells.</li><li>Against: serious infections rose from 10% to 30%.</li><li>Explanation: fewer helper T cells, so less stimulation of cytotoxic T cells, B cells and phagocytes against pathogens.</li><li>Against: simulated data / one trial / no repeats or statistical test.</li></ul><p>Any four, including at least one point for and one against.</p>",
+            "model": "Ciclosporin reduced rejection from 48% to 15%, because fewer helper T cells divide and stimulate cytotoxic T cells to kill donor cells. But serious infections rose from 10% to 30%, because helper T cells also stimulate cytotoxic T cells, B cells and phagocytes against pathogens. The data are simulated from one trial, so the benefit must be weighed against the infection risk for each patient.",
+            "next": null
+          }
+        },
+        "routeInfo": {
+          "learn": {
+            "title": "Learn",
+            "description": "Worked examples for this lesson, then your turn.",
+            "first": "learn-recognition"
+          },
+          "challenge": {
+            "title": "Challenge",
+            "description": "Apply this lesson to unfamiliar contexts and data.",
+            "first": "cm-infected"
+          }
+        }
+      },
+      "questions": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "prerequisiteOnly": true,
+          "q": "From GCSE: what is a pathogen?",
+          "hintPrompt": "Think of an example from a named infectious disease. Which entity in that example is called the pathogen?",
+          "opts": [
+            "A microorganism that causes disease",
+            "A cell that makes antibodies",
+            "A drug that kills bacteria",
+            "A harmless organism in the gut"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Plasma cells make substances involved in the immune response; they are body cells, not pathogens.",
+            "Antibiotics are drugs used against bacteria; a drug is not a pathogen.",
+            "Some gut microorganisms are harmless; a harmless organism does not cause disease."
+          ],
+          "why": "Pathogens are microorganisms that cause disease, such as some bacteria and viruses."
+        },
+        {
+          "t": "order",
+          "tier": "F",
+          "q": "Put these steps of the cellular response in order.",
+          "hintPrompt": "What must a lymphocyte encounter before it can be activated? Place each earlier step where it makes that encounter possible.",
+          "items": [
+            "A phagocyte engulfs a pathogen",
+            "The phagocyte presents the pathogen’s antigens on its surface",
+            "A helper T cell with a complementary receptor binds to the antigen",
+            "The helper T cell divides by mitosis",
+            "Helper T cells stimulate cytotoxic T cells, B cells and phagocytes"
+          ],
+          "why": "Phagocytosis → antigen presentation → helper T cell binding → clonal expansion → stimulation of other cells."
+        },
+        {
+          "t": "match",
+          "tier": "F",
+          "q": "Match each cell to its role in the immune response.",
+          "hintPrompt": "Follow the response from a recognised pathogen through activation to its effects. Which cell acts at each point?",
+          "pairs": [
+            [
+              "Phagocyte",
+              "Engulfs pathogens and presents their antigens"
+            ],
+            [
+              "Helper T cell",
+              "Stimulates cytotoxic T cells, B cells and phagocytes"
+            ],
+            [
+              "Cytotoxic T cell",
+              "Kills infected body cells"
+            ],
+            [
+              "B cell",
+              "Divides into plasma cells that secrete antibodies"
+            ]
+          ],
+          "why": "Phagocytes present; helper T cells stimulate; cytotoxic T cells kill infected cells; B cells make antibodies."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Why can a helper T cell bind to a presented antigen?",
+          "hintPrompt": "Two helper T cells can carry different receptors. What determines whether either receptor can attach to the same presented antigen?",
+          "nomnem": true,
+          "opts": [
+            "Its receptor is complementary to that antigen",
+            "It is the only helper T cell that has a receptor protein on its surface",
+            "That helper T cell engulfs the antigen by phagocytosis",
+            "It is the only helper T cell made in the thymus"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Every helper T cell has receptor proteins; they differ in shape.",
+            "Helper T cells do not engulf antigens; phagocytes do.",
+            "All T cells mature in the thymus."
+          ],
+          "why": "A helper T cell can recognise a presented antigen when its receptor is complementary. More than one cell with an appropriate receptor can respond."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "Why is it called the ‘cellular’ response?",
+          "hintPrompt": "What distinguishes this response from antibodies acting in body fluids? Focus on how recognition starts.",
+          "opts": [
+            "It involves T cells responding to antigens presented on body cells",
+            "It involves antibodies dissolved in the blood plasma",
+            "It only happens inside cells"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "T cells only bind antigens on cells",
+            "Antibodies are proteins made by the cells",
+            "All immune responses use cells, so the cellular response is the main one in the body",
+            "The cell-surface membrane breaks down during the response"
+          ],
+          "a2": 0,
+          "why": "T cells respond to antigens presented on cells. Antibodies in the blood are the humoral (‘body fluid’) response.",
+          "fixed": true
+        },
+        {
+          "t": "cloze",
+          "tier": "F",
+          "q": "Complete the sentences about T cells.",
+          "hintPrompt": "Track antigen display, activation and killing as different jobs. For cell division, should the daughter cells keep the same receptor specificity?",
+          "text": "A phagocyte {presents} antigens on its surface. A/An {helper} T cell with a complementary receptor binds and divides by {mitosis}. {Cytotoxic} T cells kill body cells that are infected with a virus.",
+          "extra": [
+            "meiosis",
+            "engulfs"
+          ],
+          "why": "Antigen presentation, helper T cell, mitosis, cytotoxic T cells."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "F",
+          "q": "A student wrote this about the cellular response.",
+          "hintPrompt": "Compare signalling to other immune cells with direct damage to an infected cell. Are these the same job?",
+          "text": "Helper T cells kill body cells that have been infected with a virus by making holes in their cell-surface membranes.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "Helper"
+            ]
+          ],
+          "why": "Cytotoxic T cells kill infected cells. Helper T cells stimulate other cells."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "A question asks: “Explain why a person with very few helper T cells is more likely to get infections.” (2 marks) Which answer would score more marks?",
+          "cards": [
+            "Helper T cells stimulate the immune system to respond to pathogens, so with fewer of them the body cannot make antibodies and the person gets ill more easily.",
+            "Fewer helper T cells means fewer B cells and cytotoxic T cells are stimulated. So fewer antibodies are made and fewer infected cells are killed."
+          ],
+          "opts": [
+            "Answer A",
+            "Answer B",
+            "They would score the same"
+          ],
+          "fixed": true,
+          "a": 1,
+          "q2": "What is the best reason?",
+          "opts2": [
+            "B gives both: B cells and cytotoxic T cells",
+            "A does not mention antibodies",
+            "A says ‘immune system’, which is the key term",
+            "A is longer, so it must score more"
+          ],
+          "a2": 0,
+          "why": "Fewer helper T cells can weaken both B-cell and cytotoxic T-cell responses. Answer A overstates the effect by saying no antibodies can be made.",
+          "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "H",
+          "q": "A student wrote this about T cells. Tap the word that is wrong.",
+          "hintPrompt": "Distinguish recognition and binding from physically damaging a cell membrane.",
+          "text": "Cytotoxic T cells kill infected body cells. They release antibodies, which make holes in the cell-surface membrane of the infected cell.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "antibodies"
+            ]
+          ],
+          "why": "Cytotoxic T cells release perforin, a protein that makes holes in the membrane. Antibodies are secreted by plasma cells."
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "A drug stops helper T cells dividing by mitosis. What is the most likely effect on the immune response to a new pathogen?",
+          "opts": [
+            "Fewer B cells and cytotoxic T cells are stimulated",
+            "Phagocytes can no longer engulf the pathogen",
+            "Helper T cell receptors no longer fit the antigen",
+            "B cells secrete antibodies before they meet the antigen"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Phagocytes can engulf a pathogen before any helper T cell divides.",
+            "The receptor’s shape is not changed by stopping cell division.",
+            "B cells need to be stimulated before they form plasma cells."
+          ],
+          "why": "Mitosis produces many helper T cells with the same receptor. With fewer of them, there is less stimulation of B cells, cytotoxic T cells and phagocytes.",
+          "hintPrompt": "What does a helper T cell do after it has divided? Follow the effect of having fewer of these cells.",
+          "nomnem": true
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Describe the role of helper T cells in the immune response.",
+          "marks": [
+            "A helper T cell with a complementary receptor binds to the antigen on an antigen-presenting cell, and is stimulated to divide by mitosis",
+            "Helper T cells stimulate B cells to divide",
+            "Helper T cells stimulate cytotoxic T cells and phagocytes"
+          ],
+          "why": "Start with how the helper T cell is activated, then name the cells it stimulates."
+        }
+      ],
+      "photos": [
+        {
+          "t": "mcq",
+          "tier": "H",
+          "fig": "photo:hb-wbc-lymphocyte",
+          "q": "The cell in the centre of the photograph is a lymphocyte. The purple area is its nucleus. A helper T cell and a B cell both look like this under a light microscope.\nWhich observation would show that the cell is a helper T cell?",
+          "opts": [
+            "Its receptors bind to antigens on antigen-presenting cells",
+            "It has receptors on its cell-surface membrane",
+            "It divides by mitosis to form a clone of cells",
+            "It has a large nucleus and a small volume of cytoplasm"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "B cells also have receptors on their cell-surface membranes.",
+            "B cells also divide by mitosis. This is clonal selection in the humoral response.",
+            "The question says that both types of cell look like this."
+          ],
+          "hint": "Which option is true for a helper T cell, but not for a B cell?",
+          "why": "The appearance of the cell cannot show which type of lymphocyte it is. Its function can. A helper T cell has receptors that bind to antigens presented on the surface of other cells."
+        }
+      ],
+      "takeHome": [
+        "A phagocyte presents an antigen; the helper T cell with a complementary receptor binds it and divides by mitosis to form a clone.",
+        "The clone stimulates phagocytes, B cells (which become plasma cells that secrete antibodies) and cytotoxic T cells."
+      ],
+      "vocabulary": [
+        {
+          "id": "lymphocyte",
+          "term": "Lymphocyte",
+          "meaning": "A white blood cell involved in the immune response. B cells and T cells are types of lymphocyte.",
+          "topics": [
+            2
+          ],
+          "prerequisites": [
+            "phago",
+            "mitosis"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response"
+          ],
+          "catchup": "#catchup-a2-cellmed",
+          "variants": [
+            "lymphocytes"
+          ]
+        },
+        {
+          "id": "cell-mediated-response",
+          "term": "Cell-mediated response",
+          "meaning": "An immune response carried out by T cells, for example by recognising and killing infected cells.",
+          "topics": [
+            2
+          ],
+          "prerequisites": [
+            "phago",
+            "mitosis"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response"
+          ],
+          "catchup": "#catchup-a2-cellmed",
+          "variants": [
+            "cellular response",
+            "cell-mediated immunity"
+          ]
+        },
+        {
+          "id": "clonal-selection",
+          "term": "Clonal selection",
+          "meaning": "Activation of the lymphocytes that recognise a particular antigen.",
+          "topics": [
+            2
+          ],
+          "prerequisites": [
+            "phago",
+            "mitosis"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response"
+          ],
+          "catchup": "#catchup-a2-cellmed"
+        },
+        {
+          "id": "clonal-expansion",
+          "term": "Clonal expansion",
+          "meaning": "Division of an activated lymphocyte to make many copies that recognise the same antigen.",
+          "topics": [
+            2
+          ],
+          "prerequisites": [
+            "phago",
+            "mitosis"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response"
+          ],
+          "catchup": "#catchup-a2-cellmed"
+        }
+      ]
+    },
+    "humoral": {
+      "concept": {
+        "id": "humoral",
+        "title": "B lymphocytes and antibodies",
+        "spec": "3.2.4",
+        "needs": [
+          "cellmed"
+        ],
+        "key": [
+          "The response of <b>B lymphocytes</b> to a foreign antigen is the <b>humoral response</b>. It involves <b>clonal selection</b>: the B cell with a complementary antibody on its surface is selected.",
+          "Stimulated by a helper T cell, a selected B cell divides by mitosis to form a clone, including <b>plasma cells</b> and <b>memory cells</b>. Plasma cells from one clone secrete antibodies of the same specificity (monoclonal antibodies). A pathogen can activate several clones, producing a polyclonal response.",
+          "An <b>antibody</b> is a protein made of four polypeptide chains. It has a <b>variable region</b> with an antigen-binding site and a <b>constant region</b>. Binding forms an <b>antigen–antibody complex</b>.",
+          "Antibodies cause <b>agglutination</b> (clumping) of pathogens, which helps phagocytes engulf them.",
+          "The <b>primary response</b> is slow. In the <b>secondary response</b>, memory cells divide rapidly into plasma cells, so antibodies are made faster and in larger amounts."
+        ],
+        "gate": "Antibody structure is protein structure (topic 1) applied: quaternary structure and a specific tertiary shape.",
+        "st": 3,
+        "qs": []
+      },
+      "family": {
+        "id": "a2humoral",
+        "title": "B lymphocytes and antibodies",
+        "topics": [
+          "a2"
+        ],
+        "papers": [
+          "p1",
+          "p3"
+        ],
+        "principle": "A B cell with complementary antibodies is selected, divides by mitosis and forms plasma cells, which secrete antibodies, and memory cells, which give a faster secondary response.",
+        "figureFamily": "bcell",
+        "keyFigure": 0,
+        "stepFigures": [
+          null,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "stepHeadings": [
+          "",
+          "Clonal selection",
+          "Plasma cells and memory cells",
+          "Antibody structure",
+          "Agglutination",
+          "Primary and secondary responses"
+        ],
+        "model": [
+          "",
+          "Each B cell has antibodies of one shape on its surface. The B cell with antibodies complementary to the antigen binds it. Stimulated by a helper T cell, it is selected.",
+          "The selected B cell divides by mitosis. Some of the new cells become plasma cells, which secrete large amounts of one antibody. Others become memory cells.",
+          "An antibody is a protein made of four polypeptide chains. The variable region forms two antigen-binding sites and differs between antibodies. The constant region is the same.",
+          "Each antibody has two binding sites, so it can bind two pathogens. This clumps pathogens together, which is called agglutination. Phagocytes then engulf the clumps.",
+          "The first time an antigen is met, the response is slow: the primary response. Memory cells stay in the body. Next time, they divide quickly, so the secondary response is faster and larger."
+        ],
+        "checks": [
+          {
+            "label": "Prior learning check",
+            "kind": "choice",
+            "prompt": "Which cells stimulate a selected B cell to divide?",
+            "options": [
+              [
+                "Helper T cells",
+                ""
+              ],
+              [
+                "Red blood cells",
+                "Red blood cells are not part of the immune response."
+              ],
+              [
+                "Cytotoxic T cells",
+                "Cytotoxic T cells kill infected cells."
+              ]
+            ],
+            "answer": 0,
+            "why": "Activated helper T cells stimulate the selected B cell.",
+            "hints": [
+              "Think back to the cellular response."
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "Why is only one B cell selected?",
+            "options": [
+              [
+                "Only its antibodies are complementary to the antigen",
+                ""
+              ],
+              [
+                "It is the largest B cell",
+                "Size does not matter; shape does."
+              ],
+              [
+                "It has engulfed the pathogen",
+                "B cells are selected by binding, not by engulfing."
+              ],
+              [
+                "It is the first B cell to meet the antigen",
+                "Selection depends on a complementary receptor, not on which cell arrives first."
+              ]
+            ],
+            "answer": 0,
+            "why": "The B cell with complementary antibodies binds the antigen and is selected.",
+            "hints": [
+              "Which antibody shape fits?"
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "Which cells secrete antibodies?",
+            "options": [
+              [
+                "Memory cells",
+                "Memory cells stay in the body for a later infection."
+              ],
+              [
+                "Plasma cells",
+                ""
+              ],
+              [
+                "Helper T cells",
+                "Helper T cells stimulate B cells; they do not make antibodies."
+              ]
+            ],
+            "answer": 1,
+            "why": "Plasma cells secrete antibodies, all of the same shape.",
+            "hints": [
+              "Compare the roles of the cell types produced after the B cell divides."
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "Which part of an antibody differs between antibodies?",
+            "options": [
+              [
+                "The constant region",
+                "The constant region is the same in different antibodies."
+              ],
+              [
+                "The variable region",
+                ""
+              ],
+              [
+                "The number of polypeptide chains",
+                "All antibodies have four polypeptide chains."
+              ]
+            ],
+            "answer": 1,
+            "why": "The variable region has a different shape in each antibody, so it binds a different antigen.",
+            "hints": [
+              "Which part forms the binding sites?"
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "How does agglutination help destroy pathogens?",
+            "options": [
+              [
+                "Clumps are easier for phagocytes to engulf",
+                ""
+              ],
+              [
+                "It makes the pathogens divide faster",
+                "Agglutination stops spread; it does not speed division."
+              ],
+              [
+                "Antibodies digest the pathogens",
+                "Antibodies bind; phagocytes digest."
+              ],
+              [
+                "It neutralises the toxins the pathogens make",
+                "Neutralising toxins is a different action of antibodies and is not what agglutination does."
+              ]
+            ],
+            "answer": 0,
+            "why": "Clumped pathogens are engulfed more easily by phagocytes.",
+            "hints": [
+              "Who engulfs pathogens?"
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "Why is the secondary response faster?",
+            "options": [
+              [
+                "Memory cells divide quickly into plasma cells",
+                ""
+              ],
+              [
+                "Plasma cells from the first infection stay in the blood for life",
+                "Plasma cells are short-lived. Memory cells are what remain after the first infection."
+              ],
+              [
+                "The pathogen is weaker the second time",
+                "The pathogen has not changed; the immune system has."
+              ]
+            ],
+            "answer": 0,
+            "why": "Memory cells recognise the antigen and quickly make plasma cells.",
+            "hints": [
+              "Which cells were left after the first infection?"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "kind": "choice",
+            "guided": true,
+            "prompt": "What type of molecule is an antibody?",
+            "options": [
+              "A protein",
+              "A lipid",
+              "A carbohydrate"
+            ],
+            "answer": 0,
+            "hints": [
+              "It is made of polypeptide chains."
+            ],
+            "why": "Antibodies are proteins made of four polypeptide chains."
+          },
+          {
+            "kind": "choice",
+            "prompt": "Why can one antibody only bind to one type of antigen?",
+            "options": [
+              "Its binding sites are complementary to one antigen shape",
+              "It has only one binding site",
+              "Its constant region matches the antigen"
+            ],
+            "answer": 0,
+            "hints": [
+              "Think about the shape of the binding site."
+            ],
+            "why": "The variable region's binding sites are complementary to one antigen."
+          },
+          {
+            "kind": "writing",
+            "prompt": "Explain why a person who has had a disease is unlikely to show symptoms if infected by the same pathogen again.",
+            "hints": [
+              "What remains after the first response, and how could it change the speed of antibody production on reinfection?"
+            ],
+            "points": [
+              "Memory cells were made during the first (primary) response.",
+              "On reinfection, memory cells recognise the antigen.",
+              "They divide rapidly to form plasma cells.",
+              "More antibody is made more quickly, so the pathogen is destroyed before symptoms develop."
+            ]
+          }
+        ],
+        "catchup": "a2-humoral",
+        "misconception": "Saying memory cells or B cells secrete antibodies; only plasma cells do.",
+        "specification": "3.2.4",
+        "schemaVersion": 1
+      },
+      "pilot": {
+        "tasks": {
+          "learn-clone": {
+            "route": "learn",
+            "title": "From B cell to antibodies",
+            "intro": "<p>A B cell whose surface antibody binds antigen P is selected. With helper T-cell stimulation it divides by mitosis to form a clone. Cells in the clone can differentiate into plasma cells and memory cells.</p><p><strong>Worked example:</strong> plasma cells descended from this B cell secrete antibodies with binding sites complementary to P. Memory cells can contribute to a faster response if P is encountered again.</p><figure class=\"kc-visual\"><div class=\"kc-visual-heading\"><strong>Clonal selection of a B cell</strong></div><div class=\"kc-visual-art kc-visual-art-compact\"><svg viewBox=\"0 0 300 385\" role=\"img\" aria-label=\"A foreign antigen binds a B cell whose surface antibody is complementary. With helper T-cell stimulation the selected B cell divides by mitosis. Its clone differentiates into antibody-secreting plasma cells and memory cells.\" xmlns=\"http://www.w3.org/2000/svg\" style=\"font: 16px system-ui, sans-serif; fill:#233e4c\"><text x=\"150\" y=\"24\" text-anchor=\"middle\">Antigen binds matching B cell</text><g transform=\"translate(0 25)\"><circle cx=\"150\" cy=\"79\" r=\"33\" fill=\"#d8ece5\" stroke=\"#32776d\" stroke-width=\"3\"/><path d=\"M150 46V35m0 8-8-8m8 8 8-8\" stroke=\"#32776d\" stroke-width=\"3\" fill=\"none\"/><path d=\"M150 31l-8-9 8-9 8 9z\" fill=\"#d08b69\" stroke=\"#9d563b\" stroke-width=\"2\"/><text x=\"150\" y=\"85\" text-anchor=\"middle\">B cell</text><text x=\"17\" y=\"129\">Helper T cell</text><path d=\"M116 124h29m-7-6 7 6-7 6\" stroke=\"#344958\" stroke-width=\"2\" fill=\"none\"/><path d=\"M150 116v26m-6-7 6 7 6-7\" stroke=\"#344958\" stroke-width=\"2\" fill=\"none\"/><text x=\"150\" y=\"165\" text-anchor=\"middle\">Mitosis · clone</text><circle cx=\"150\" cy=\"198\" r=\"20\" fill=\"#d8ece5\" stroke=\"#32776d\" stroke-width=\"2\"/><path d=\"M132 211l-45 31m2-9-2 9 9-2M168 211l45 31m-9-2 9 2-2-9\" stroke=\"#344958\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"75\" cy=\"269\" r=\"24\" fill=\"#d5ddf1\" stroke=\"#516eaa\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"269\" r=\"24\" fill=\"#f4dfba\" stroke=\"#a5792e\" stroke-width=\"2\"/><text x=\"75\" y=\"315\" text-anchor=\"middle\">Plasma cells</text><text x=\"75\" y=\"339\" text-anchor=\"middle\">secrete antibody</text><text x=\"225\" y=\"315\" text-anchor=\"middle\">Memory cells</text><text x=\"225\" y=\"339\" text-anchor=\"middle\">remain</text></g></svg></div><figcaption>Follow the selected B cell: helper T-cell stimulation supports division, producing plasma cells and memory cells. Cells descended from the selected B cell have the same antigen specificity.</figcaption></figure>",
+            "prompt": "Which cell secretes large quantities of antibodies?",
+            "kind": "choice",
+            "choices": [
+              [
+                "plasma",
+                "Plasma cell"
+              ],
+              [
+                "memory",
+                "Memory B cell"
+              ],
+              [
+                "phagocyte",
+                "Phagocyte"
+              ]
+            ],
+            "answer": "plasma",
+            "hints": [
+              "Which B-cell descendant is specialised for secretion, and what is the other descendant’s later role?"
+            ],
+            "correct": "Plasma cells secrete antibodies. Memory cells can respond on later exposure to the same antigen.",
+            "retry": "One branch secretes antibody now; the other helps a response on later exposure.",
+            "model": "A plasma cell secretes antibodies. Their antigen-binding sites have a complementary shape to the antigen.",
+            "next": "learn-antibody"
+          },
+          "learn-antibody": {
+            "route": "learn",
+            "title": "Antibody structure",
+            "intro": "<p>An antibody is a protein made of four polypeptide chains. Each has a <strong>constant region</strong> and a <strong>variable region</strong>. The variable region forms the <strong>antigen-binding site</strong>, which has a shape complementary to one antigen.</p><p><strong>Worked example:</strong> each antibody has two binding sites, so one antibody can bind two bacteria. Many antibodies link many bacteria together: <strong>agglutination</strong>. The clumps are easier for phagocytes to engulf.</p>",
+            "prompt": "Why do antibodies made against one antigen not bind to a different antigen?",
+            "kind": "choice",
+            "choices": [
+              [
+                "variable",
+                "Their variable region has a binding site complementary only to the first antigen"
+              ],
+              [
+                "constant",
+                "Their constant region is different for every antigen"
+              ],
+              [
+                "chains",
+                "They have only two polypeptide chains"
+              ],
+              [
+                "kill",
+                "They kill the first pathogen before meeting the second"
+              ]
+            ],
+            "answer": "variable",
+            "hints": [
+              "Which region forms the antigen-binding site?"
+            ],
+            "correct": "The antigen-binding site is in the variable region; its shape is complementary to one particular antigen.",
+            "retry": "The constant region is the same in many antibodies.",
+            "model": "The variable region’s binding site is complementary only to its own antigen.",
+            "next": "learn-memory"
+          },
+          "learn-memory": {
+            "route": "learn",
+            "title": "Compare later exposure",
+            "intro": "<p>Memory B cells specific to an antigen can respond rapidly on later exposure, dividing and differentiating to form antibody-secreting plasma cells. Compare a later response to the <em>same antigen</em> with the first response; prior exposure to other antigens cannot be assumed.</p><p>Individuals and antigens vary. Antibody concentration, illness and transmission are different measurements; one does not by itself establish the others.</p><figure class=\"kc-visual\"><div class=\"kc-visual-heading\"><strong>Primary and secondary antibody responses</strong></div><div class=\"kc-visual-art kc-visual-art-compact\"><svg viewBox=\"0 0 300 330\" role=\"img\" aria-label=\"Illustrative graph of antibody concentration against time after exposure. The primary response rises slowly to a smaller peak. The secondary response rises sooner and reaches a larger peak after later exposure to the same antigen. No numerical values are implied.\" xmlns=\"http://www.w3.org/2000/svg\" style=\"font: 16px system-ui, sans-serif; fill:#233e4c\"><path d=\"M52 49v176h223\" stroke=\"#344958\" stroke-width=\"2\" fill=\"none\"/><text x=\"18\" y=\"137\" text-anchor=\"middle\" transform=\"rotate(-90 18 137)\">Antibody concentration</text><path d=\"M53 223h42C102 223 103 202 111 196C121 188 128 219 145 223H160\" fill=\"none\" stroke=\"#397fa4\" stroke-width=\"4\"/><path d=\"M160 223h4C166 223 168 126 174 85C180 60 185 64 191 80C207 110 220 190 240 215Q260 223 272 223\" fill=\"none\" stroke=\"#a05a75\" stroke-width=\"4\" stroke-dasharray=\"8 4\"/><text x=\"83\" y=\"185\">Primary</text><text x=\"183\" y=\"45\">Secondary</text><path d=\"M75 251v-22m-5 5 5-5 5 5M160 251v-22m-5 5 5-5 5 5\" stroke=\"#344958\" stroke-width=\"2\" fill=\"none\"/><text x=\"75\" y=\"272\" text-anchor=\"middle\">First</text><text x=\"75\" y=\"292\" text-anchor=\"middle\">exposure</text><text x=\"160\" y=\"272\" text-anchor=\"middle\">Later</text><text x=\"160\" y=\"292\" text-anchor=\"middle\">exposure</text><text x=\"235\" y=\"315\" text-anchor=\"middle\">Time →</text></svg></div><figcaption>Compare the curves after each exposure to the same antigen. Memory cells contribute to the faster, larger secondary response. This is a schematic graph, not experimental data.</figcaption></figure><p>Imagine a person has memory B cells for antigen P. Assume antigen Q has never been encountered and does not share a recognised binding site with P.</p>",
+            "prompt": "Which prediction follows for the antibody responses?",
+            "kind": "choice",
+            "choices": [
+              [
+                "specific",
+                "P memory cells can respond rapidly; Q needs a first Q-specific response"
+              ],
+              [
+                "both",
+                "The P memory cells must respond equally to Q"
+              ],
+              [
+                "neither",
+                "Neither antigen can trigger an antibody response"
+              ]
+            ],
+            "answer": "specific",
+            "hints": [
+              "Would memory cells for P necessarily recognise Q? Consider the stated exposure history."
+            ],
+            "correct": "P-specific memory can support a faster response to P. The stated assumptions leave Q to trigger a first Q-specific response.",
+            "retry": "The graph compares repeat exposure to the same antigen, not all possible antigens.",
+            "model": "P-specific memory cells can respond rapidly to P. With no Q-specific memory and no shared recognised binding site, Q requires a first Q-specific response.",
+            "next": null
+          },
+          "hu-variable": {
+            "route": "challenge",
+            "title": "Different antibodies",
+            "intro": "<p>Plasma cells from two different clones secrete antibodies against two different antigens.</p>",
+            "prompt": "Which part of the antibody molecule differs between the two types of antibody?",
+            "kind": "choice",
+            "choices": [
+              [
+                "variable",
+                "The variable region, which forms the antigen-binding sites"
+              ],
+              [
+                "constant",
+                "The constant region"
+              ],
+              [
+                "chains",
+                "The number of polypeptide chains"
+              ],
+              [
+                "all",
+                "Every part of the molecule"
+              ]
+            ],
+            "answer": "variable",
+            "hints": [
+              "Which part binds the antigen?"
+            ],
+            "correct": "The variable region forms the antigen-binding sites, whose shape is complementary to one antigen. The constant region is the same.",
+            "retry": "Antibodies to different antigens differ where they bind the antigen.",
+            "model": "The variable region, which forms the antigen-binding sites.",
+            "next": "hu-agglutinate"
+          },
+          "hu-agglutinate": {
+            "route": "challenge",
+            "title": "Clumping blood cells",
+            "intro": "<p>Anti-A antibodies are added to red blood cells that have antigen A on their surface. The red blood cells clump together.</p>",
+            "prompt": "How can antibodies join red blood cells together?",
+            "kind": "choice",
+            "choices": [
+              [
+                "two",
+                "Each antibody has two antigen-binding sites, so it can bind antigen A on two different cells"
+              ],
+              [
+                "enzyme",
+                "Antibodies hydrolyse the membranes, so the cells fuse"
+              ],
+              [
+                "constant",
+                "The constant region binds the second cell"
+              ],
+              [
+                "four",
+                "Each of the four chains binds a different cell"
+              ]
+            ],
+            "answer": "two",
+            "hints": [
+              "How many antigen-binding sites does one antibody have?"
+            ],
+            "correct": "With two antigen-binding sites, one antibody can bind two cells. Many antibodies cause agglutination.",
+            "retry": "Antibodies are not enzymes. Count the antigen-binding sites.",
+            "model": "Each antibody has two antigen-binding sites, so it binds antigen A on two cells: agglutination.",
+            "next": "hu-select"
+          },
+          "hu-select": {
+            "route": "challenge",
+            "title": "Which B cells respond?",
+            "intro": "<p>A person has millions of different B cells. A bacterium enters the blood, but only a few B cells are stimulated to divide.</p>",
+            "prompt": "Why do only a few B cells respond?",
+            "kind": "choice",
+            "choices": [
+              [
+                "complementary",
+                "Only B cells with an antibody on their surface complementary to the bacterium’s antigen are selected"
+              ],
+              [
+                "first",
+                "Only the B cells that touch the bacterium first can respond"
+              ],
+              [
+                "tcell",
+                "The other B cells have been turned into T cells"
+              ],
+              [
+                "used",
+                "Most B cells have already been used up by earlier infections"
+              ]
+            ],
+            "answer": "complementary",
+            "hints": [
+              "What has to match the antigen for a B cell to be selected?"
+            ],
+            "correct": "This is clonal selection: only B cells with a complementary antibody on their surface are selected and stimulated to divide.",
+            "retry": "Think about what each B cell carries on its surface.",
+            "model": "Only B cells with a surface antibody complementary to the antigen are selected (clonal selection).",
+            "next": "hu-ratio"
+          },
+          "hu-ratio": {
+            "route": "challenge",
+            "title": "Compare the responses",
+            "intro": "<p>A person was exposed to the same antigen twice, one year apart. The table shows the antibody concentration in their blood after each exposure. The results are simulated.</p><div class=\"immunity-table-scroll\" role=\"region\" tabindex=\"0\" aria-label=\"Simulated antibody concentration in one person / arbitrary units, after a first exposure and a second exposure one year later\"><table class=\"immunity-table\"><caption>Simulated antibody concentration in one person / arbitrary units, after a first exposure and a second exposure one year later</caption><thead><tr><th scope=\"col\">Day</th><th scope=\"col\">First</th><th scope=\"col\">Second</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>0</td><td>2</td></tr><tr><th scope=\"row\">7</th><td>5</td><td>600</td></tr><tr><th scope=\"row\">14</th><td>40</td><td>450</td></tr><tr><th scope=\"row\">21</th><td>20</td><td>300</td></tr><tr><th scope=\"row\">28</th><td>8</td><td>200</td></tr></tbody></table></div>",
+            "prompt": "How many times greater is the peak antibody concentration after the second exposure than after the first?",
+            "kind": "number",
+            "answer": 15,
+            "tolerance": 0,
+            "hints": [
+              "Find the highest value in each column."
+            ],
+            "correct": "⟦600|40⟧ = 15 times greater, and the peak came at day 7, not day 14.",
+            "retry": "Divide the highest value after the second exposure by the highest value after the first.",
+            "model": "15: ⟦600|40⟧.",
+            "next": "hu-score"
+          },
+          "hu-score": {
+            "route": "challenge",
+            "title": "Which answer scores more?",
+            "intro": "<p>The graph shows the antibody concentration in the blood of one person after a first exposure to an antigen and after a second exposure one year later. The results are simulated.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"hu-score-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"hu-score-fig-t\">Graph of antibody concentration against days after exposure, for a first and a second exposure to the same antigen. After the first exposure the concentration is 0, 5, 40, 20 and 8 arbitrary units on days 0, 7, 14, 21 and 28. After the second exposure it is 2, 600, 450, 300 and 200.</title><path d=\"M75 14V182\" stroke=\"#e3e7e6\"/><path d=\"M127.25 14V182\" stroke=\"#e3e7e6\"/><path d=\"M179.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M231.75 14V182\" stroke=\"#e3e7e6\"/><path d=\"M284 14V182\" stroke=\"#e3e7e6\"/><path d=\"M75 182H284\" stroke=\"#e3e7e6\"/><path d=\"M75 154H284\" stroke=\"#e3e7e6\"/><path d=\"M75 126H284\" stroke=\"#e3e7e6\"/><path d=\"M75 98H284\" stroke=\"#e3e7e6\"/><path d=\"M75 70H284\" stroke=\"#e3e7e6\"/><path d=\"M75 42H284\" stroke=\"#e3e7e6\"/><path d=\"M75 14H284\" stroke=\"#e3e7e6\"/><text x=\"75\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><text x=\"127.25\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">7</text><text x=\"179.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">14</text><text x=\"231.75\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">21</text><text x=\"284\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">28</text><text x=\"69\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">0</text><text x=\"69\" y=\"158\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">100</text><text x=\"69\" y=\"130\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">200</text><text x=\"69\" y=\"102\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">300</text><text x=\"69\" y=\"74\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">400</text><text x=\"69\" y=\"46\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">500</text><text x=\"69\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">600</text><path d=\"M75 14V182H284\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><text x=\"179.5\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Days after exposure</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Antibody concentration /</text><text transform=\"translate(31 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">arbitrary units</text><path d=\"M75.0 182.0L127.3 180.6L179.5 170.8L231.8 176.4L284.0 179.8\" stroke=\"#3b6fb6\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"75.0\" cy=\"182.0\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"127.3\" cy=\"180.6\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"179.5\" cy=\"170.8\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"231.8\" cy=\"176.4\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"284.0\" cy=\"179.8\" r=\"2.6\" fill=\"#3b6fb6\"/><text x=\"190.69642857142858\" y=\"160.16\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">First exposure</text><path d=\"M75.0 181.4L127.3 14.0L179.5 56.0L231.8 98.0L284.0 126.0\" stroke=\"#c8553d\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"75.0\" cy=\"181.4\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"127.3\" cy=\"14.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"179.5\" cy=\"56.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"231.8\" cy=\"98.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"284.0\" cy=\"126.0\" r=\"2.6\" fill=\"#c8553d\"/><text x=\"137.7\" y=\"18.200000000000017\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">Second exposure</text></svg></div><figcaption>Simulated data.</figcaption></figure><p>Two students explained the second response.</p><p><strong>Answer 1:</strong> “The body has a bigger immune response the second time.”</p><p><strong>Answer 2:</strong> “Memory cells divide rapidly into plasma cells, which secrete more antibodies more quickly.”</p>",
+            "prompt": "Which is the best judgement?",
+            "kind": "choice",
+            "choices": [
+              [
+                "two",
+                "Answer 2 scores more, because it names memory cells and says how more antibodies are made faster"
+              ],
+              [
+                "one",
+                "Answer 1 scores more, because it describes the whole response"
+              ],
+              [
+                "same",
+                "They score the same, because both say the response is larger"
+              ],
+              [
+                "neither",
+                "Neither scores, because memory cells secrete antibodies directly"
+              ]
+            ],
+            "answer": "two",
+            "hints": [
+              "Does “bigger immune response” say which cells cause it?"
+            ],
+            "correct": "A “bigger immune response” is not enough; the answer must explain the role of memory cells and plasma cells.",
+            "retry": "Look for the answer that names the cells involved.",
+            "model": "Answer 2: it explains the role of memory cells and plasma cells; “a bigger immune response” alone does not.",
+            "next": "hu-explain"
+          },
+          "hu-explain": {
+            "route": "challenge",
+            "title": "Explain the second response",
+            "intro": "<p>The graph shows the antibody concentration in the blood of one person after a first exposure to an antigen and after a second exposure one year later. The results are simulated.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"hu-explain-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"hu-explain-fig-t\">Graph of antibody concentration against days after exposure, for a first and a second exposure to the same antigen. After the first exposure the concentration is 0, 5, 40, 20 and 8 arbitrary units on days 0, 7, 14, 21 and 28. After the second exposure it is 2, 600, 450, 300 and 200.</title><path d=\"M75 14V182\" stroke=\"#e3e7e6\"/><path d=\"M127.25 14V182\" stroke=\"#e3e7e6\"/><path d=\"M179.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M231.75 14V182\" stroke=\"#e3e7e6\"/><path d=\"M284 14V182\" stroke=\"#e3e7e6\"/><path d=\"M75 182H284\" stroke=\"#e3e7e6\"/><path d=\"M75 154H284\" stroke=\"#e3e7e6\"/><path d=\"M75 126H284\" stroke=\"#e3e7e6\"/><path d=\"M75 98H284\" stroke=\"#e3e7e6\"/><path d=\"M75 70H284\" stroke=\"#e3e7e6\"/><path d=\"M75 42H284\" stroke=\"#e3e7e6\"/><path d=\"M75 14H284\" stroke=\"#e3e7e6\"/><text x=\"75\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><text x=\"127.25\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">7</text><text x=\"179.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">14</text><text x=\"231.75\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">21</text><text x=\"284\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">28</text><text x=\"69\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">0</text><text x=\"69\" y=\"158\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">100</text><text x=\"69\" y=\"130\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">200</text><text x=\"69\" y=\"102\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">300</text><text x=\"69\" y=\"74\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">400</text><text x=\"69\" y=\"46\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">500</text><text x=\"69\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">600</text><path d=\"M75 14V182H284\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><text x=\"179.5\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Days after exposure</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Antibody concentration /</text><text transform=\"translate(31 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">arbitrary units</text><path d=\"M75.0 182.0L127.3 180.6L179.5 170.8L231.8 176.4L284.0 179.8\" stroke=\"#3b6fb6\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"75.0\" cy=\"182.0\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"127.3\" cy=\"180.6\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"179.5\" cy=\"170.8\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"231.8\" cy=\"176.4\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"284.0\" cy=\"179.8\" r=\"2.6\" fill=\"#3b6fb6\"/><text x=\"190.69642857142858\" y=\"160.16\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">First exposure</text><path d=\"M75.0 181.4L127.3 14.0L179.5 56.0L231.8 98.0L284.0 126.0\" stroke=\"#c8553d\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"75.0\" cy=\"181.4\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"127.3\" cy=\"14.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"179.5\" cy=\"56.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"231.8\" cy=\"98.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"284.0\" cy=\"126.0\" r=\"2.6\" fill=\"#c8553d\"/><text x=\"137.7\" y=\"18.200000000000017\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">Second exposure</text></svg></div><figcaption>Simulated data.</figcaption></figure>",
+            "prompt": "Use the data to describe and explain the differences between the two responses. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "Compare the peak and the time to the peak. Then explain using the cells formed in the first response."
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Second response: higher peak (600 vs 40) / 15 times higher, and faster (peak at day 7 vs day 14).</li><li>Memory cells were formed during the first response.</li><li>Memory cells divide rapidly into plasma cells, which secrete antibodies.</li></ul><p>Ignore “bigger immune response” without the cells.</p>",
+            "model": "The second response reached a peak 15 times higher (600 vs 40) and a week sooner (day 7 vs day 14). Memory cells formed in the first response divide rapidly into plasma cells, which secrete more antibodies more quickly.",
+            "next": "hu-polyclonal"
+          },
+          "hu-polyclonal": {
+            "route": "challenge",
+            "title": "Several antibodies",
+            "intro": "<p>A bacterium has three different antigens on its surface. A person who has recovered from infection has three different antibodies against it in their blood.</p>",
+            "prompt": "Explain why. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "How many B cells are selected, and what does each clone secrete?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Each antigen is complementary to the antibody of a different B cell.</li><li>Three different B cells are selected and divide by mitosis to form three clones.</li><li>The plasma cells of each clone secrete one type of antibody (a polyclonal response).</li></ul>",
+            "model": "Each antigen is complementary to a different B cell’s surface antibody, so three different B cells are selected. Each divides by mitosis to form a clone, and the plasma cells of each clone secrete one type of antibody, giving three different antibodies.",
+            "next": "hu-evaluate"
+          },
+          "hu-evaluate": {
+            "route": "challenge",
+            "title": "Evaluate the explanation",
+            "intro": "<p>The graph shows the antibody concentration in the blood of one person after a first exposure to an antigen and after a second exposure one year later. The results are simulated.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"hu-evaluate-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"hu-evaluate-fig-t\">Graph of antibody concentration against days after exposure, for a first and a second exposure to the same antigen. After the first exposure the concentration is 0, 5, 40, 20 and 8 arbitrary units on days 0, 7, 14, 21 and 28. After the second exposure it is 2, 600, 450, 300 and 200.</title><path d=\"M75 14V182\" stroke=\"#e3e7e6\"/><path d=\"M127.25 14V182\" stroke=\"#e3e7e6\"/><path d=\"M179.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M231.75 14V182\" stroke=\"#e3e7e6\"/><path d=\"M284 14V182\" stroke=\"#e3e7e6\"/><path d=\"M75 182H284\" stroke=\"#e3e7e6\"/><path d=\"M75 154H284\" stroke=\"#e3e7e6\"/><path d=\"M75 126H284\" stroke=\"#e3e7e6\"/><path d=\"M75 98H284\" stroke=\"#e3e7e6\"/><path d=\"M75 70H284\" stroke=\"#e3e7e6\"/><path d=\"M75 42H284\" stroke=\"#e3e7e6\"/><path d=\"M75 14H284\" stroke=\"#e3e7e6\"/><text x=\"75\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><text x=\"127.25\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">7</text><text x=\"179.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">14</text><text x=\"231.75\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">21</text><text x=\"284\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">28</text><text x=\"69\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">0</text><text x=\"69\" y=\"158\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">100</text><text x=\"69\" y=\"130\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">200</text><text x=\"69\" y=\"102\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">300</text><text x=\"69\" y=\"74\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">400</text><text x=\"69\" y=\"46\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">500</text><text x=\"69\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">600</text><path d=\"M75 14V182H284\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><text x=\"179.5\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Days after exposure</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Antibody concentration /</text><text transform=\"translate(31 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">arbitrary units</text><path d=\"M75.0 182.0L127.3 180.6L179.5 170.8L231.8 176.4L284.0 179.8\" stroke=\"#3b6fb6\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"75.0\" cy=\"182.0\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"127.3\" cy=\"180.6\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"179.5\" cy=\"170.8\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"231.8\" cy=\"176.4\" r=\"2.6\" fill=\"#3b6fb6\"/><circle cx=\"284.0\" cy=\"179.8\" r=\"2.6\" fill=\"#3b6fb6\"/><text x=\"190.69642857142858\" y=\"160.16\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">First exposure</text><path d=\"M75.0 181.4L127.3 14.0L179.5 56.0L231.8 98.0L284.0 126.0\" stroke=\"#c8553d\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"75.0\" cy=\"181.4\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"127.3\" cy=\"14.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"179.5\" cy=\"56.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"231.8\" cy=\"98.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"284.0\" cy=\"126.0\" r=\"2.6\" fill=\"#c8553d\"/><text x=\"137.7\" y=\"18.200000000000017\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">Second exposure</text></svg></div><figcaption>Simulated data.</figcaption></figure><p>A student says: “The second response is faster because antibodies from the first exposure were still in the blood.”</p>",
+            "prompt": "Use the data to evaluate this explanation. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "Look at the concentration on day 0 of the second exposure. Where did the 600 units come from?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Against: at day 0 of the second exposure the concentration was close to zero, so few antibodies remained.</li><li>Against: the concentration rose to 600, so most antibodies were newly made.</li><li>The faster response is explained by memory cells dividing rapidly into plasma cells.</li><li>Limitation: simulated results from one person.</li></ul><p>Any three.</p>",
+            "model": "The data do not support this. At day 0 of the second exposure the concentration was close to zero, but it rose to 600, so most antibodies were newly made. The faster response is better explained by memory cells dividing rapidly into plasma cells. These are simulated results from one person.",
+            "next": null
+          }
+        },
+        "routeInfo": {
+          "learn": {
+            "title": "Learn",
+            "description": "Worked examples for this lesson, then your turn.",
+            "first": "learn-clone"
+          },
+          "challenge": {
+            "title": "Challenge",
+            "description": "Apply this lesson to unfamiliar contexts and data.",
+            "first": "hu-variable"
+          }
+        }
+      },
+      "questions": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "q": "From GCSE: what do some white blood cells produce to help destroy pathogens?",
+          "opts": [
+            "Antibodies",
+            "Antibiotics",
+            "Antigens",
+            "Hormones"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Antibiotics are drugs that kill bacteria or stop their growth; they are not produced by these white blood cells.",
+            "Antigens are molecules recognised by the immune system; being an antigen does not mean a molecule destroys pathogens.",
+            "Hormones are chemical messengers between cells; they do not specifically target pathogens in this immune response."
+          ],
+          "why": "Plasma cells produce antibodies. Antibiotics are medicines; antigens may be on pathogens or soluble.",
+          "hintPrompt": "Classify the terms by their roles before choosing: defence, recognition, medicine or signalling."
+        },
+        {
+          "t": "tap",
+          "tier": "F",
+          "mode": "label",
+          "fig": "antibodyFig",
+          "q": "Label this antibody.",
+          "hintPrompt": "Compare the lengths of the chains, the links between them and the regions at the arm tips.",
+          "pts": [
+            [
+              14,
+              40
+            ],
+            [
+              14,
+              210
+            ],
+            [
+              386,
+              332
+            ],
+            [
+              386,
+              250
+            ],
+            [
+              386,
+              180
+            ],
+            [
+              14,
+              310
+            ]
+          ],
+          "labels": [
+            "antigen-binding site",
+            "variable region",
+            "constant region",
+            "disulfide bridge",
+            "light chain",
+            "heavy chain"
+          ],
+          "why": "An antibody has four polypeptide chains: two heavy chains and two light chains, held together by disulfide bridges. The variable region at the tip of each arm contains the antigen-binding site. The constant region is the same in all antibodies of this type.",
+          "extra": [
+            "receptor protein"
+          ]
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "What is an antibody?",
+          "hintPrompt": "Separate the cell that makes an antibody from the substance it releases.",
+          "hint": "Think about the binding sites on the released molecule. What do they recognise?",
+          "opts": [
+            "A protein that binds specifically to an antigen",
+            "A molecule recognised specifically by an antibody or immune receptor",
+            "A white blood cell that secretes proteins",
+            "An enzyme that hydrolyses pathogens"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "That is an antigen.",
+            "That is a plasma cell.",
+            "That is a lysozyme."
+          ],
+          "why": "Antibodies are proteins made by plasma cells; each binds to one specific antigen."
+        },
+        {
+          "t": "order",
+          "tier": "F",
+          "q": "Put these steps of the humoral response in order.",
+          "hintPrompt": "Which events select and activate a B cell before it can multiply? What must happen before its descendants can secrete antibodies?",
+          "items": [
+            "A B cell with a complementary antibody on its surface binds to the antigen",
+            "A helper T cell stimulates the B cell",
+            "The selected B cell divides by mitosis to form a clone",
+            "The clone differentiates into plasma cells and memory cells",
+            "Plasma cells release antibodies"
+          ],
+          "why": "Antigen selects the matching B cell. After activation it divides by mitosis to form a clone; some cells become plasma cells and others become memory cells. Plasma cells secrete antibodies."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "What makes antibody binding specific?",
+          "hintPrompt": "How could differences in a binding site affect which targets it can bind?",
+          "opts": [
+            "The antigen-binding site has a shape complementary to that antigen",
+            "Each antibody has four polypeptide chains",
+            "The constant region is the same in all antibodies"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Its variable region has a unique shape",
+            "Antibodies are made by phagocytes, which only engulf one pathogen",
+            "The disulfide bridges in the constant region can only form bonds with one type of antigen",
+            "Antibodies are too large to fit more than one antigen"
+          ],
+          "a2": 0,
+          "why": "The variable region’s amino acid sequence determines the binding site’s shape and chemical properties. It binds a complementary region of an antigen (an epitope); similar epitopes can sometimes cross-react.",
+          "fixed": true
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "fixed": true,
+          "q": "Look at the graph. Why is the response to the second exposure to the antigen faster and larger?",
+          "opts": [
+            "Memory cells divide rapidly into plasma cells",
+            "The antibodies from the first exposure are still in the blood",
+            "The antigen is smaller the second time",
+            "Phagocytes now make the antibodies"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "The antibody level had fallen back to low levels before the second exposure.",
+            "The antigen is the same each time.",
+            "Only plasma cells secrete antibodies."
+          ],
+          "why": "Memory cells made in the primary response remain. They recognise the antigen and divide rapidly into plasma cells.",
+          "fig": "antibodyGraph",
+          "hintPrompt": "What could remain from the first exposure even after the antibody concentration has fallen? How could that change the response to the same antigen?"
+        },
+        {
+          "t": "sort",
+          "tier": "F",
+          "q": "Sort each statement: primary response or secondary response?",
+          "cats": [
+            "Primary response",
+            "Secondary response"
+          ],
+          "items": [
+            [
+              "Happens the first time the body meets an antigen",
+              0
+            ],
+            [
+              "Antibodies are made slowly",
+              0
+            ],
+            [
+              "Occurs when there is no pre-existing memory for that antigen",
+              0
+            ],
+            [
+              "Memory cells divide rapidly into plasma cells",
+              1
+            ],
+            [
+              "More antibodies are made, more quickly",
+              1
+            ]
+          ],
+          "why": "The primary response follows a first encounter and is often slower. A secondary response can be faster because specific memory cells are already present; symptoms are not guaranteed in either case.",
+          "hintPrompt": "For each statement, ask what was already present before exposure to that antigen."
+        },
+        {
+          "t": "cloze",
+          "tier": "F",
+          "q": "Complete the sentences about antibodies.",
+          "hintPrompt": "Think about how amino acids are linked to build a protein. Then ask how two binding sites could connect separate pathogens.",
+          "text": "An antibody is made of four {polypeptide} chains. The {variable} region contains the antigen-binding site. When it binds, an antigen–antibody {complex} forms. Each antibody has two binding sites, so it can clump pathogens together; this is called {agglutination}.",
+          "extra": [
+            "cytotoxic",
+            "constant"
+          ],
+          "why": "Four polypeptides, variable region, antigen–antibody complex, agglutination."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "A question asks: “Explain how agglutination helps destroy bacteria.” (2 marks) Which answer would score more marks?",
+          "cards": [
+            "Each antibody can bind to two bacteria, so the bacteria clump together. Phagocytes can then engulf many bacteria at once.",
+            "Antibodies bind to antigens on the bacteria, forming antigen–antibody complexes, which destroys the bacteria."
+          ],
+          "opts": [
+            "Answer A",
+            "Answer B",
+            "They would score the same"
+          ],
+          "fixed": true,
+          "a": 0,
+          "q2": "What is the best reason?",
+          "opts2": [
+            "A explains clumping and why that helps phagocytes; B does not",
+            "B does not mention antigens, which are needed for the marks",
+            "B uses ‘antigen–antibody complex’, which earns both marks",
+            "B uses fewer words, so it must score fewer marks"
+          ],
+          "a2": 0,
+          "why": "Agglutination = clumping. Clumped bacteria are engulfed by phagocytes more easily.",
+          "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        },
+        {
+          "t": "cloze",
+          "six": true,
+          "tier": "H",
+          "q": "Describe the humoral response to a bacterial infection.",
+          "hintPrompt": "Trace one selected B cell: what preserves its specificity as it multiplies, and how do its descendants support an immediate or later response?",
+          "text": "A B cell with a complementary {antibody|antigen|receptor} on its surface binds to the antigen. It is activated by a/an {helper T cell|cytotoxic T cell|phagocyte}.¶The B cell divides by {mitosis|meiosis|binary fission} to form a clone. This is clonal expansion.¶The cells become {plasma cells|phagocytes|helper T cells}, which secrete {antibodies|antigens|lysozymes}, and {memory cells|cytotoxic T cells|red blood cells}, which give a faster response if the antigen is met again.",
+          "why": "A complementary B cell is selected, then activated by a helper T cell. Mitosis produces a clone; plasma cells secrete antibodies and memory cells support a faster response later."
+        },
+        {
+          "t": "pairs",
+          "tier": "H",
+          "q": "Match each term to its meaning.",
+          "pairs": [
+            [
+              "TH cell",
+              "Helper T cell"
+            ],
+            [
+              "TC cell",
+              "Cytotoxic T cell"
+            ],
+            [
+              "Plasma cell",
+              "A differentiated B cell that secretes antibodies"
+            ],
+            [
+              "Memory cell",
+              "Persists after a response and supports a faster response to the same antigen"
+            ],
+            [
+              "Agglutination",
+              "Antibodies clump pathogens together"
+            ]
+          ],
+          "decoys": [
+            "Engulfs and digests a pathogen"
+          ],
+          "why": "AQA uses TH and TC for helper and cytotoxic T cells. Phagocytes engulf pathogens; antibodies cause agglutination, which makes engulfing easier.",
+          "hintPrompt": "Separate cell types from processes. For the cells, compare their roles in activation, killing, secretion and later responses."
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "A toxin made by a bacterium binds to receptors on nerve cells. How do antibodies against the toxin protect the person?",
+          "opts": [
+            "They bind to the toxin, so the toxin cannot bind to the receptors",
+            "They hydrolyse the toxin into amino acids, which are harmless",
+            "They engulf the toxin and then digest it inside a phagosome",
+            "They kill the bacteria that made the toxin by bursting them"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Antibodies are not enzymes: they bind, they do not hydrolyse.",
+            "Phagocytes engulf; antibodies do not.",
+            "Antibodies do not kill cells directly."
+          ],
+          "why": "Here, antibody binding can neutralise the toxin by preventing it from attaching to a nerve-cell receptor. Antibodies do not hydrolyse or engulf the toxin.",
+          "hintPrompt": "If an antibody attaches to the toxin, how might that affect the toxin’s interaction with a nerve-cell receptor?"
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "In this practice question, the mark is for explaining how antibody binding helps phagocytes remove bacteria. A student writes: “Antibodies kill the bacteria by binding to their antigens.” Does this meet the criterion?",
+          "opts": [
+            "Gains the mark",
+            "Does not gain it"
+          ],
+          "a": 1,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "It does not explain how binding and clumping help phagocytes engulf bacteria",
+            "It is correct, because antibodies destroy any cell they bind to",
+            "It should say that antibodies are made by T cells",
+            "It should say that antibodies are a type of antigen"
+          ],
+          "a2": 0,
+          "why": "The sentence does not explain clumping and uptake by phagocytes, which this practice criterion requires. Antibody binding can help other immune mechanisms remove pathogens; binding alone is not an explanation of bacterial killing.",
+          "nomnem": true,
+          "hintPrompt": "Separate binding to an antigen from the steps that remove a bacterium. Does the student’s sentence explain that link?"
+        },
+        {
+          "t": "flow",
+          "tier": "H",
+          "q": "Complete the flow diagram of the humoral response.",
+          "steps": [
+            "A B cell with a {complementary} antibody on its surface binds to the antigen",
+            "The B cell takes in the antigen and {presents} it on its surface",
+            "A {helper T cell} binds to the presented antigen and stimulates the B cell",
+            "The B cell divides rapidly by {mitosis} (clonal expansion)",
+            "Some cells become {plasma cells}, which secrete antibodies; others become memory cells"
+          ],
+          "extra": [
+            "identical",
+            "cytotoxic T cell",
+            "meiosis",
+            "phagocytes"
+          ],
+          "why": "Only the B cell with a complementary receptor is selected (clonal selection). Memory cells allow a faster secondary response.",
+          "hintPrompt": "Follow the antigen between cells, then distinguish an increase in cell number from a change in cell role."
+        },
+        {
+          "t": "pairs",
+          "tier": "H",
+          "q": "Match each cell or molecule to what it does.",
+          "pairs": [
+            [
+              "Antibody",
+              "Binds to a specific antigen"
+            ],
+            [
+              "Phagocyte",
+              "Engulfs and digests a pathogen"
+            ],
+            [
+              "Cytotoxic T cell",
+              "Kills body cells infected by a virus"
+            ],
+            [
+              "Lysosome",
+              "Releases hydrolytic enzymes"
+            ]
+          ],
+          "decoys": [
+            "Hydrolyses a specific antigen"
+          ],
+          "why": "Antibodies only bind. Phagocytes and their lysosomes do the digesting; cytotoxic T cells kill infected cells.",
+          "hintPrompt": "Distinguish a whole cell from a protein or a vesicle. Which actions need a membrane to surround a target, and which need a binding site?",
+          "nomnem": true
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "Which explanation describes how immune memory can give a faster response to a second exposure to the same antigen?",
+          "opts": [
+            "Memory B cells rapidly form plasma cells that release matching antibodies",
+            "The antigen directly changes all lymphocytes to make the same antibody"
+          ],
+          "a": 0,
+          "q2": "What makes it the right explanation?",
+          "opts2": [
+            "Memory B cells can rapidly form cells that make antibodies for that antigen",
+            "Antibodies always persist unchanged for life, so there can be no new response",
+            "Memory cells directly digest the pathogen, without producing other cells"
+          ],
+          "a2": 0,
+          "why": "Memory B cells can respond rapidly to the same antigen and form plasma cells that secrete antibodies. Pre-existing antibodies can also contribute to protection, and their levels vary.",
+          "fit": true,
+          "nomnem": true,
+          "hintPrompt": "Distinguish recognising the antigen from making and releasing antibodies. Which steps would already be prepared after the first exposure?",
+          "teaching": "#immunity-humoral?route=learn&task=learn-memory"
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Use the graph. Explain why the antibody concentration rises faster and higher after the infection than after the vaccine.",
+          "marks": [
+            "The vaccine caused memory cells to be produced",
+            "The memory cells recognise the same antigen when the infection occurs",
+            "They divide rapidly by mitosis, producing many plasma cells, which secrete antibodies faster and in larger amounts"
+          ],
+          "why": "Memory cells do not release the antibodies themselves. Plasma cells do.",
+          "fig": "antibodyGraph"
+        }
+      ],
+      "photos": [],
+      "takeHome": [
+        "A B cell with complementary antibodies is selected and divides by mitosis.",
+        "It forms plasma cells, which secrete antibodies, and memory cells, which give a faster secondary response.",
+        "Memory cells remain after the infection, so a second exposure to the same antigen gives a faster and larger response."
+      ],
+      "vocabulary": [
+        {
+          "id": "antibody",
+          "term": "Antibody",
+          "meaning": "A protein made by plasma cells that binds to a particular antigen.",
+          "topics": [
+            2
+          ],
+          "prerequisites": [
+            "cellmed"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response",
+            "https://openstax.org/books/biology-2e/pages/42-3-antibodies"
+          ],
+          "catchup": "#catchup-a2-humoral",
+          "variants": [
+            "antibodies"
+          ],
+          "synonyms": [
+            "immunoglobulin",
+            "immunoglobulins"
+          ]
+        },
+        {
+          "id": "humoral-response",
+          "term": "Humoral response",
+          "meaning": "The part of an immune response in which B cells give rise to plasma cells that release antibodies.",
+          "topics": [
+            2
+          ],
+          "prerequisites": [
+            "cellmed"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response",
+            "https://openstax.org/books/biology-2e/pages/42-3-antibodies"
+          ],
+          "catchup": "#catchup-a2-humoral",
+          "variants": [
+            "humoral immunity"
+          ]
+        },
+        {
+          "id": "agglutination",
+          "term": "Agglutination",
+          "meaning": "Clumping together of particles or cells.",
+          "topics": [
+            2
+          ],
+          "prerequisites": [
+            "cellmed"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response",
+            "https://openstax.org/books/biology-2e/pages/42-3-antibodies"
+          ],
+          "catchup": "#catchup-a2-humoral",
+          "variants": [
+            "agglutinate",
+            "agglutinates"
+          ],
+          "here": "An antibody can link particles carrying matching antigens so the particles form clumps."
+        }
+      ]
+    },
+    "vaccines": {
+      "concept": {
+        "id": "vaccines",
+        "title": "Vaccines and immunity",
+        "spec": "3.2.4",
+        "needs": [
+          "humoral"
+        ],
+        "key": [
+          "A <b>vaccine</b> contains antigens (for example from dead or weakened pathogens). It can stimulate a primary response and the formation of <b>memory cells</b>. If the person later meets the pathogen, immune memory can produce a faster response, reducing the risk of illness or severe disease.",
+          "<b>Herd immunity</b>: population immunity reduces transmission of an infection, indirectly protecting susceptible people. Some spread can still occur.",
+          "<b>Active immunity</b>: the person makes their own antibodies (after infection or vaccination). It can be long-lasting because memory cells are made.",
+          "<b>Passive immunity</b>: antibodies are given (across the placenta, in breast milk or by injection). This can provide prompt, usually temporary protection. Receiving antibodies alone does not form memory cells, and the supplied antibodies are broken down.",
+          "The use of vaccines raises <b>ethical issues</b>. Give each one with its reason. Testing vaccines on animals may make the animals suffer. A few people have side effects, so each person takes a small risk that also protects others. Making vaccination compulsory would remove a person’s choice, but high coverage gives herd immunity, which protects people who cannot be vaccinated."
+        ],
+        "gate": "Active vs passive is a favourite comparison question; memory cells are the deciding factor.",
+        "st": 3,
+        "qs": []
+      },
+      "family": null,
+      "pilot": {
+        "tasks": {
+          "learn-vaccine": {
+            "route": "learn",
+            "title": "How a vaccine works",
+            "intro": "<p>A vaccine contains antigens, for example from dead or weakened pathogens.</p><p><strong>Worked example:</strong> a child receives a vaccine containing antigens from the measles virus. B cells with complementary antibodies are selected and form plasma cells and <strong>memory cells</strong>: a primary response. Years later, the child meets the measles virus. Memory cells divide rapidly into plasma cells, so antibodies are made faster and in larger amounts, and the child is unlikely to become ill.</p>",
+            "prompt": "Why does the vaccinated child not become ill when they later meet the measles virus?",
+            "kind": "choice",
+            "choices": [
+              [
+                "memory",
+                "Memory cells produce a rapid secondary response before the virus causes symptoms"
+              ],
+              [
+                "antibodies",
+                "Antibodies from the vaccine stay in the blood for life"
+              ],
+              [
+                "dead",
+                "The vaccine kills every measles virus in the environment"
+              ],
+              [
+                "passive",
+                "The vaccine gives passive immunity"
+              ]
+            ],
+            "answer": "memory",
+            "hints": [
+              "What was made during the response to the vaccine that lasts?"
+            ],
+            "correct": "The vaccine causes memory cells to form. On later exposure, they produce a rapid, large secondary response.",
+            "retry": "Antibodies made after vaccination are broken down over time; what lasts?",
+            "model": "Memory cells give a rapid secondary response.",
+            "next": "learn-passive"
+          },
+          "learn-passive": {
+            "route": "learn",
+            "title": "Active or passive?",
+            "intro": "<p><strong>Active immunity:</strong> the person makes their own antibodies, after infection or vaccination. Memory cells form, so it can last a long time.</p><p><strong>Passive immunity:</strong> antibodies are given, for example across the placenta, in breast milk or by injection. Protection is immediate but temporary: the antibodies are broken down and no memory cells form.</p>",
+            "prompt": "A newborn baby receives antibodies in breast milk. Which statement is correct?",
+            "kind": "choice",
+            "choices": [
+              [
+                "passive",
+                "This is passive immunity; it is short-lived because no memory cells are made"
+              ],
+              [
+                "active",
+                "This is active immunity; it lasts for life"
+              ],
+              [
+                "vaccine",
+                "This is the same as being vaccinated"
+              ],
+              [
+                "memory",
+                "The baby’s memory cells make these antibodies"
+              ]
+            ],
+            "answer": "passive",
+            "hints": [
+              "Did the baby make the antibodies?"
+            ],
+            "correct": "The antibodies were made by the mother, so this is passive immunity. No memory cells form, so protection fades.",
+            "retry": "Active immunity needs the person to make their own antibodies.",
+            "model": "Passive immunity: short-lived, with no memory cells.",
+            "next": "learn-herd"
+          },
+          "learn-herd": {
+            "route": "learn",
+            "title": "Your turn: herd immunity",
+            "intro": "<p>Some babies are too young to be vaccinated against measles. In a town, 95% of the other people are vaccinated.</p>",
+            "prompt": "Explain how vaccinating most people in the town helps protect the unvaccinated babies. (2 marks)",
+            "kind": "written",
+            "hints": [
+              "Think about how the virus spreads from person to person."
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Most people are immune, so few people can catch and pass on the virus / transmission is reduced.</li><li>So the unvaccinated babies are less likely to come into contact with an infected person (herd immunity).</li></ul>",
+            "model": "Because most people are immune, few people can become infected and spread the virus, so transmission falls. The babies are therefore less likely to meet an infected person: this is herd immunity.",
+            "next": null
+          },
+          "va-antigen": {
+            "route": "challenge",
+            "title": "What does the vaccine contain?",
+            "intro": "<p>The measles vaccine contains weakened measles virus.</p>",
+            "prompt": "What in the vaccine stimulates the immune response?",
+            "kind": "choice",
+            "choices": [
+              [
+                "antigen",
+                "Antigens on the surface of the weakened virus"
+              ],
+              [
+                "antibody",
+                "Antibodies against measles"
+              ],
+              [
+                "memory",
+                "Memory cells for measles"
+              ],
+              [
+                "enzyme",
+                "Enzymes that destroy measles virus"
+              ]
+            ],
+            "answer": "antigen",
+            "hints": [
+              "What does the immune system recognise on a pathogen?"
+            ],
+            "correct": "The vaccine contains measles antigens. They stimulate a primary response and the formation of memory cells.",
+            "retry": "The vaccine does not contain cells or antibodies. What on the virus does the immune system recognise?",
+            "model": "Antigens on the weakened virus.",
+            "next": "va-passive"
+          },
+          "va-passive": {
+            "route": "challenge",
+            "title": "An injection of antibodies",
+            "intro": "<p>A person bitten by a venomous snake is given antivenom. Antivenom contains antibodies against the venom, made in another animal.</p>",
+            "prompt": "Which type of immunity does antivenom give, and why does it act quickly?",
+            "kind": "choice",
+            "choices": [
+              [
+                "passive",
+                "Passive: antibodies are given, so no primary response is needed"
+              ],
+              [
+                "active",
+                "Active: the person makes their own antibodies quickly"
+              ],
+              [
+                "passivememory",
+                "Passive: memory cells in the antivenom respond rapidly"
+              ],
+              [
+                "activeantigen",
+                "Active: the venom is an antigen, so it is like a vaccine"
+              ]
+            ],
+            "answer": "passive",
+            "hints": [
+              "Who made the antibodies?"
+            ],
+            "correct": "The antibodies are given, not made by the person: passive immunity. They can bind the venom straight away.",
+            "retry": "Antivenom contains antibodies made by another animal.",
+            "model": "Passive immunity: antibodies are given, so they act without a primary response.",
+            "next": "va-temporary"
+          },
+          "va-temporary": {
+            "route": "challenge",
+            "title": "A year later",
+            "intro": "<p>The same person is bitten by the same species of snake one year later.</p>",
+            "prompt": "Explain why the antivenom given last year does not protect them now. (2 marks)",
+            "kind": "written",
+            "hints": [
+              "Were memory cells made? What happens to the injected antibodies?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>No memory cells were made (the person did not make the antibodies).</li><li>The injected antibodies were broken down / not replaced.</li></ul>",
+            "model": "Antivenom gives passive immunity, so no memory cells were made. The injected antibodies were broken down and not replaced, so none remain a year later.",
+            "next": "va-flu"
+          },
+          "va-flu": {
+            "route": "challenge",
+            "title": "Once or every year?",
+            "intro": "<p>One dose schedule of the measles vaccine protects for many years. A new influenza vaccine is offered every year.</p>",
+            "prompt": "Suggest why. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "Do the antigens of the two viruses stay the same?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Influenza antigens change (antigenic variability) / new strains have different antigens.</li><li>Memory cells / antibodies from earlier vaccination are not complementary to the new antigens (so a new primary response is needed).</li><li>Measles antigens do not change, so memory cells remain complementary.</li></ul>",
+            "model": "Influenza antigens change from year to year, so memory cells and antibodies from last year’s vaccine are not complementary to the new antigens. Measles antigens do not change, so memory cells from the vaccine stay complementary.",
+            "next": "va-herdcalc"
+          },
+          "va-herdcalc": {
+            "route": "challenge",
+            "title": "Calculate the fall",
+            "intro": "<p>The table shows measles cases in one country at two levels of vaccination coverage. The results are simulated.</p><div class=\"immunity-table-scroll\" role=\"region\" tabindex=\"0\" aria-label=\"Simulated measles cases in one country\"><table class=\"immunity-table\"><caption>Simulated measles cases in one country</caption><thead><tr><th scope=\"col\">Vaccination coverage</th><th scope=\"col\">Measles cases per year</th></tr></thead><tbody><tr><th scope=\"row\">60%</th><td>12 000</td></tr><tr><th scope=\"row\">95%</th><td>300</td></tr></tbody></table></div>",
+            "prompt": "Calculate the percentage decrease in measles cases.",
+            "unitLabel": "%",
+            "kind": "number",
+            "answer": 97.5,
+            "tolerance": 0.05,
+            "hints": [
+              "⟦12 000 − 300|12 000⟧ × 100."
+            ],
+            "correct": "⟦12 000 − 300|12 000⟧ × 100% = 97.5%.",
+            "retry": "Find the decrease, divide by the original number of cases, then multiply by 100.",
+            "model": "97.5%.",
+            "next": "va-herd"
+          },
+          "va-herd": {
+            "route": "challenge",
+            "title": "Protecting the unvaccinated",
+            "intro": "<div class=\"immunity-table-scroll\" role=\"region\" tabindex=\"0\" aria-label=\"Simulated measles cases in one country\"><table class=\"immunity-table\"><caption>Simulated measles cases in one country</caption><thead><tr><th scope=\"col\">Vaccination coverage</th><th scope=\"col\">Measles cases per year</th></tr></thead><tbody><tr><th scope=\"row\">60%</th><td>12 000</td></tr><tr><th scope=\"row\">95%</th><td>300</td></tr></tbody></table></div><p>Babies are too young to receive the measles vaccine. At 95% coverage, far fewer babies catch measles.</p>",
+            "prompt": "Explain why. (2 marks)",
+            "kind": "written",
+            "hints": [
+              "What happens to the spread of measles when most people are immune?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Most people are immune, so fewer people are infected / carry the virus.</li><li>So transmission falls and babies are less likely to come into contact with the virus (herd immunity).</li></ul>",
+            "model": "With 95% coverage most people are immune, so fewer people are infected and pass the virus on. Babies are therefore less likely to meet the virus: herd immunity.",
+            "next": "va-evaluate"
+          },
+          "va-evaluate": {
+            "route": "challenge",
+            "title": "Evaluate the proposal",
+            "intro": "<div class=\"immunity-table-scroll\" role=\"region\" tabindex=\"0\" aria-label=\"Simulated measles cases in one country\"><table class=\"immunity-table\"><caption>Simulated measles cases in one country</caption><thead><tr><th scope=\"col\">Vaccination coverage</th><th scope=\"col\">Measles cases per year</th></tr></thead><tbody><tr><th scope=\"row\">60%</th><td>12 000</td></tr><tr><th scope=\"row\">95%</th><td>300</td></tr></tbody></table></div><p>A student argues: “Measles vaccination should be compulsory, because raising coverage to 95% cut cases by 97.5%.”</p>",
+            "prompt": "Evaluate this argument. (4 marks)",
+            "kind": "written",
+            "hints": [
+              "What do the data support? What else could explain them? What ethical issues does compulsion raise?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>For: cases fell by 97.5% as coverage rose.</li><li>For: high coverage gives herd immunity, protecting people who cannot be vaccinated, such as babies.</li><li>Against: the data show a correlation; other factors may also have changed.</li><li>Against: ethical issues: individual choice / rare side effects / people who cannot be vaccinated safely.</li><li>Against: simulated data from one country.</li></ul><p>Any four, including at least one point for and one against.</p>",
+            "model": "Cases fell by 97.5% as coverage rose, and high coverage gives herd immunity that protects babies who cannot be vaccinated. But the data show a correlation from one (simulated) country, so other factors may have contributed. Compulsion also raises ethical issues: it removes individual choice, and some people may have side effects or cannot safely be vaccinated.",
+            "next": null
+          }
+        },
+        "routeInfo": {
+          "learn": {
+            "title": "Learn",
+            "description": "Worked examples for this lesson, then your turn.",
+            "first": "learn-vaccine"
+          },
+          "challenge": {
+            "title": "Challenge",
+            "description": "Apply this lesson to unfamiliar contexts and data.",
+            "first": "va-antigen"
+          }
+        }
+      },
+      "questions": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "q": "From GCSE: what is the purpose of a vaccination?",
+          "opts": [
+            "To protect a person against future disease",
+            "To cure a person who is already ill",
+            "To kill all the bacteria in the body",
+            "To relieve the symptoms of a disease"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "A cure treats an existing disease; this is a different aim from immunisation.",
+            "Many bacteria are harmless or useful; eliminating all bacteria is not the purpose of immunisation.",
+            "Painkillers can relieve symptoms; symptom relief is a different aim from immunisation."
+          ],
+          "why": "A vaccine can prepare the immune system to respond more quickly if the pathogen is encountered later.",
+          "hintPrompt": "Compare responding to an antigen for the first time with responding after a previous encounter. What is vaccination intended to change?"
+        },
+        {
+          "t": "sort",
+          "tier": "F",
+          "q": "Sort each example: active immunity or passive immunity?",
+          "cats": [
+            "Active immunity",
+            "Passive immunity"
+          ],
+          "items": [
+            [
+              "Being vaccinated against measles",
+              0
+            ],
+            [
+              "Recovering from chickenpox",
+              0
+            ],
+            [
+              "A baby receiving antibodies in breast milk",
+              1
+            ],
+            [
+              "A foetus receiving antibodies across the placenta",
+              1
+            ],
+            [
+              "An injection of antibodies after a snake bite",
+              1
+            ]
+          ],
+          "why": "Active: the body makes its own antibodies and memory cells. Passive: antibodies are given from outside.",
+          "hintPrompt": "For each example, trace where the protective antibodies come from. Is the recipient making them or receiving them ready-made?"
+        },
+        {
+          "t": "order",
+          "tier": "F",
+          "q": "Put these steps in order to describe how a vaccine gives protection.",
+          "hintPrompt": "Separate the events that establish immune memory from those that happen after later exposure. What must be in place before the faster response can occur?",
+          "nomnem": true,
+          "items": [
+            "The vaccine is injected, containing antigens from a weakened pathogen",
+            "B cells with complementary antibodies are activated",
+            "Plasma cells and memory cells are made",
+            "Later, the person encounters the pathogen",
+            "Memory cells respond rapidly, forming antibody-secreting cells that can reduce the risk of illness"
+          ],
+          "why": "After later exposure, memory B cells can rapidly produce antibody-secreting cells. Antibodies bind matching antigens and help protect against illness, but protection varies."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "Why is passive immunity usually short-term?",
+          "opts": [
+            "Receiving antibodies alone does not form memory cells",
+            "The antibodies are too small",
+            "The antigen is not destroyed"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Without further supply, the received antibodies are not replaced",
+            "Antibodies from another person are attacked by phagocytes immediately",
+            "Passive immunity only works against viruses",
+            "The person makes too many antibodies"
+          ],
+          "a2": 0,
+          "why": "Received antibodies are gradually broken down; receiving them alone does not generate memory cells to replace them. Without further antibody supply, protection decreases.",
+          "fixed": true,
+          "hintPrompt": "Consider what happens to a supplied protein over time. What could maintain protection after that supply ends?"
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "What is herd immunity?",
+          "opts": [
+            "Population immunity reduces spread and protects others",
+            "When a person has immunity to many different pathogens after being vaccinated many times",
+            "When antibodies are passed from mother to baby",
+            "When a whole population catches a disease at the same time"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "This is immunity in one person.",
+            "This is passive immunity.",
+            "This is an epidemic, not immunity."
+          ],
+          "why": "For an infection spread between people, sufficient population immunity can reduce onward transmission and indirectly protect susceptible people. Some transmission may still occur.",
+          "hintPrompt": "Follow a possible chain of transmission between people. How could immunity at one link affect someone later in that chain?"
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "Which is the odd one out?",
+          "opts": [
+            "Antibodies in breast milk",
+            "Vaccination",
+            "Recovering from an infection",
+            "A booster vaccine"
+          ],
+          "a": 0,
+          "q2": "Why is it the odd one out?",
+          "opts2": [
+            "It is the only one that gives passive immunity; receiving antibodies alone does not make memory cells",
+            "It is the only one that involves antigens entering the body",
+            "It is the only one that protects a baby before its own immune system has matured",
+            "It is the only one that happens naturally, without medical help"
+          ],
+          "a2": 0,
+          "why": "Vaccination, recovery, and boosters all give active immunity. Breast milk antibodies give passive immunity.",
+          "hintPrompt": "What is supplied in each example, and what does the recipient have to make? Use the same distinction across all four."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "A question asks: “Explain how vaccination can cause a faster response on later exposure.” Which answer explains this more fully?",
+          "cards": [
+            "The vaccine contains antigens that stimulate B cells to produce antibodies. Those antibodies may bind the pathogen later.",
+            "The vaccine contains antigens and stimulates a primary response, forming memory cells. On later exposure, memory cells can generate a faster secondary response."
+          ],
+          "opts": [
+            "Answer A",
+            "Answer B",
+            "They would score the same"
+          ],
+          "fixed": true,
+          "a": 1,
+          "q2": "What is the best reason?",
+          "opts2": [
+            "B explains the role of memory cells in a faster secondary response",
+            "A does not mention antigens",
+            "A mentions antibodies, so it necessarily explains a faster response",
+            "A is shorter, so it is clearer to read"
+          ],
+          "a2": 0,
+          "why": "Pre-existing antibodies can contribute to protection, and their levels vary. B also explains how memory cells can support a faster response to the same antigen.",
+          "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        },
+        {
+          "t": "multi",
+          "tier": "H",
+          "q": "Which three are ethical issues linked to the use of vaccines?",
+          "n": 3,
+          "opts": [
+            "Testing vaccines on animals",
+            "Possible side effects in a few people",
+            "Whether vaccination should be compulsory",
+            "How memory cells are made",
+            "How a vaccine is injected"
+          ],
+          "a": [
+            0,
+            1,
+            2
+          ],
+          "why": "Ethics are about what is right: testing, risks of side effects, and individual choice versus public health.",
+          "hintPrompt": "Distinguish questions about what is right or acceptable from questions about the biological mechanism or procedure.",
+          "nomnem": true
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "A vaccination programme fails to eradicate a disease. Which is one possible explanation?",
+          "opts": [
+            "Antigen variability",
+            "Vaccines always destroy memory cells",
+            "Vaccines give the recipient antibiotic resistance"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "New strains may have antigens recognised less effectively",
+            "Vaccines give passive immunity, which is short-term, so protection fades within months",
+            "Memory cells are destroyed after the first infection",
+            "Vaccinated people can still pass on antibodies"
+          ],
+          "a2": 0,
+          "why": "Antigens can change so existing antibodies or memory cells recognise them less effectively. Other reasons include insufficient vaccine coverage; the extent of protection varies.",
+          "fixed": true,
+          "hintPrompt": "What must an immune response recognise on a pathogen? Consider whether previous protection depends on encountering a sufficiently similar target.",
+          "nomnem": true
+        },
+        {
+          "t": "pairs",
+          "tier": "H",
+          "q": "Match each term to its meaning.",
+          "pairs": [
+            [
+              "Active immunity",
+              "Your own plasma cells make antibodies"
+            ],
+            [
+              "Passive immunity",
+              "Antibodies are introduced from outside the body"
+            ],
+            [
+              "Herd immunity",
+              "Population immunity reduces spread and can indirectly protect susceptible people"
+            ],
+            [
+              "Antigen variability",
+              "Antigens may change so existing antibodies or memory cells recognise them less effectively"
+            ]
+          ],
+          "decoys": [
+            "Your own plasma cells make antibodies after receiving antibodies"
+          ],
+          "why": "Receiving antibodies alone does not make memory cells, and the supplied antibodies are gradually broken down. Active immunity can follow infection or vaccination.",
+          "hintPrompt": "Decide whether each definition concerns an individual’s antibody supply, effects on transmission or the pathogen’s antigens."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "H",
+          "q": "A student wrote this about vaccination. Tap the word that is wrong.",
+          "text": "A vaccine contains antibodies from a pathogen. These stimulate B cells to divide and form memory cells.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "antibodies"
+            ]
+          ],
+          "why": "A vaccine contains antigens (often on a dead or weakened pathogen). The person’s own B cells then make antibodies and memory cells.",
+          "hintPrompt": "Check which material triggers the response and which material is produced by the responding cells."
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "Antibiotics are ineffective against measles, but a vaccine works. Which statement explains the difference?",
+          "opts": [
+            "Antibiotics act on bacterial structures; the vaccine leads to memory cells",
+            "Antibiotics are too weak for measles; the vaccine is a stronger type of drug",
+            "Antibiotics kill the virus slowly; the vaccine kills the virus much faster",
+            "Antibiotics work in the blood; the vaccine works inside the infected cells"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "A vaccine is not a drug that kills pathogens.",
+            "Neither kills viruses: a vaccine stimulates an immune response.",
+            "A vaccine does not act on infected cells."
+          ],
+          "why": "Measles is caused by a virus, which has no ribosomes or cell wall for antibiotics to act on. A vaccine works differently: its antigens cause an immune response that leaves memory cells.",
+          "hintPrompt": "List the structures a bacterial antibiotic can act on. Then distinguish direct drug action from an immune response to supplied antigens."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "A pupil has measles and asks for antibiotics. Why are antibiotics unable to help?",
+          "opts": [
+            "Measles is caused by a virus, which lacks the bacterial targets of antibiotics",
+            "Measles is caused by a bacterium that is resistant to all antibiotics",
+            "Antibiotics have to be taken before the infection has started",
+            "Antibiotics only stimulate memory cells, which takes too long to help"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Measles is a viral disease.",
+            "That describes vaccination, not antibiotics.",
+            "Antibiotics do not stimulate an immune response; vaccines do."
+          ],
+          "why": "Antibiotics act on bacterial structures such as murein cell walls and 70S ribosomes. Vaccines work differently: they cause an immune response.",
+          "hintPrompt": "Identify what causes measles. Compare its structures and protein-making machinery with the targets of antibacterial drugs.",
+          "nomnem": true
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Explain how vaccinating most of a population can protect people who have not been vaccinated.",
+          "marks": [
+            "More people are immune, so fewer people carry the pathogen",
+            "So an unvaccinated person is less likely to come into contact with an infected person (herd immunity)"
+          ],
+          "why": "Name herd immunity and explain it. The vaccine does not spread from person to person."
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Give two differences between active immunity and passive immunity.",
+          "marks": [
+            "In active immunity the person makes their own antibodies, whereas in passive immunity antibodies come from another source",
+            "In active immunity memory cells are produced, whereas in passive immunity they are not"
+          ],
+          "why": "Write each difference as a comparison. How long each lasts would be another correct difference."
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Some people argue that vaccination against measles should be compulsory. Give one argument for this, and one ethical argument against it.",
+          "marks": [
+            "For: high coverage gives herd immunity, which protects people who cannot be vaccinated",
+            "Against: it removes individual choice, or a few people have side effects"
+          ],
+          "why": "An ethical argument is about what is right. Give the reason, not only “it is unethical”."
+        }
+      ],
+      "photos": [],
+      "takeHome": [
+        "Vaccine antigens stimulate a primary response and memory cells, giving a faster response on later infection.",
+        "Active immunity produces antibodies and memory cells for long-lasting protection; passive immunity gives antibodies and quick, temporary protection without memory cells.",
+        "Herd immunity reduces transmission and indirectly protects susceptible people, although some spread can still occur.",
+        "Consider animal suffering in testing and loss of choice from compulsory vaccination alongside its herd-immunity benefit."
+      ],
+      "vocabulary": [
+        {
+          "id": "active-immunity",
+          "term": "Active immunity",
+          "meaning": "Protection developed when your immune system responds to an antigen and can remember it.",
+          "topics": [
+            2
+          ],
+          "prerequisites": [
+            "humoral"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response",
+            "https://www.cdc.gov/vaccines/basics/explaining-how-vaccines-work.html"
+          ],
+          "catchup": "#catchup-a2-vaccines",
+          "example": "A vaccination can give active immunity."
+        },
+        {
+          "id": "passive-immunity",
+          "term": "Passive immunity",
+          "meaning": "Protection from antibodies received from another source.",
+          "topics": [
+            2
+          ],
+          "prerequisites": [
+            "humoral"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response",
+            "https://www.cdc.gov/vaccines/basics/explaining-how-vaccines-work.html"
+          ],
+          "catchup": "#catchup-a2-vaccines",
+          "here": "It is usually temporary because the recipient does not make memory cells in response to those antibodies."
+        },
+        {
+          "id": "herd-immunity",
+          "term": "Herd immunity",
+          "meaning": "Indirect protection that occurs when enough people are immune to make a disease less likely to spread.",
+          "topics": [
+            2
+          ],
+          "prerequisites": [
+            "humoral"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/2-Cells/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response",
+            "https://www.cdc.gov/vaccines/basics/explaining-how-vaccines-work.html"
+          ],
+          "catchup": "#catchup-a2-vaccines",
+          "synonyms": [
+            "community immunity"
+          ]
+        }
+      ]
+    }
+  }
+}

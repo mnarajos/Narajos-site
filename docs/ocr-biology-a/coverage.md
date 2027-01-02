@@ -148,7 +148,7 @@ crosswalk rows below are planning notes, not completed lesson-level checks.
 | 3.1.1 exchange surfaces | [Exchange](/alevel/#lesson-a3-sav), [lungs](/alevel/#lesson-a3-lungs), [ventilation](/alevel/#lesson-a3-ventilation), [fish](/alevel/#lesson-a3-fish), [insects](/alevel/#lesson-a3-insects) | **Substantial.** Check OCR lung histology, spirometry/vital-capacity calculations and dissection expectations. OCR 3.1.1(c–h). |
 | 3.1.2 animal transport | [Heart](/alevel/#lesson-a3-heart), [vessels](/alevel/#lesson-a3-vessels), [haemoglobin](/alevel/#lesson-a3-haemo) | **Partial.** Add explicit open/closed and single/double systems, fetal/adult curves and ECG interpretation where the AQA lesson does not teach them. OCR 3.1.2(b,h–j). |
 | 3.1.3 plant transport | [Xylem](/alevel/#lesson-a3-xylem), [phloem](/alevel/#lesson-a3-phloem), [leaf gas exchange](/alevel/#lesson-a3-leafgas) | **Partial.** Add OCR water pathways and hydrophyte examples alongside xerophytes, and check potometer skills. The site's phloem wording needs an OCR-specific explanation of sucrose co-transport: see the worked exam check below. OCR 3.1.3(c–f). |
-| 4.1.1 diseases and immunity | [Phagocytosis](/alevel/#lesson-a2-phago), [T cells](/alevel/#lesson-a2-cellmed), [B cells](/alevel/#lesson-a2-humoral), [vaccines](/alevel/#lesson-a2-vaccines), [HIV](/alevel/#lesson-a2-hiv) | **Partial.** Add OCR's named plant/animal diseases and transmission, plant defences including callose, non-specific defences/clotting, autoimmune arthritis and medicine sources. OCR 4.1.1(a–d,k,m). A contextual mention of malaria is not a full lesson. |
+| 4.1.1 diseases and immunity | [Phagocytosis](/ocr-biology-a/module4/phagocytosis/) plus the Module 4.1.1 draft below | **Draft for Claude review (#2087).** Seven further lessons cover the named gaps; not released or linked from the course front. Hands-on blood-smear work remains centre-controlled. |
 | 4.2.1 biodiversity and conservation | [Biodiversity](/alevel/#lesson-a4-biodiv), [sampling](/alevel/#lesson-a4-sampling), [conservation](/alevel/#lesson-a7-conserve) | **Partial.** Add OCR's Simpson formula and its interpretation, sampling methods and named agreements; compare AQA's index rather than assuming formulae are interchangeable. OCR 4.2.1(b–i). |
 | 4.2.2 classification and evolution | [Taxonomy](/alevel/#lesson-a4-taxonomy), [species](/alevel/#lesson-a4-species), [natural selection](/alevel/#lesson-a4-natsel) | **Partial.** The hierarchy and phylogeny are useful, but OCR explicitly requires the five kingdoms, the three domains and their comparison. AQA 3.4.5 says recall of different taxonomic systems is not required. OCR 4.2.2(a–d). |
 | 5.1.1 communication and homeostasis | [Homeostasis](/alevel/#lesson-a6-homeo), [receptors](/alevel/#lesson-a6-pacinian), [glucose](/alevel/#lesson-a6-glucose) | **Substantial.** Verify the exact breadth of cell signalling and feedback contexts. OCR 5.1.1. |
@@ -164,6 +164,60 @@ crosswalk rows below are planning notes, not completed lesson-level checks.
 | 6.2.1 cloning and biotechnology | [Immobilised lactase passage](/alevel/#lesson-a1-pass1), [vectors](/alevel/#lesson-a8-invivo), [aseptic practical](/alevel/#lesson-a4-aseptic) | **Gap as a complete unit.** Build natural/artificial plant and animal cloning, growth curves, batch/continuous fermentation, food production and immobilisation methods; reuse the isolated material where appropriate. OCR 6.2.1(a–i). |
 | 6.3.1 ecosystems | [Biomass](/alevel/#lesson-a5-biomass), [productivity](/alevel/#lesson-a5-productivity), [succession](/alevel/#lesson-a7-succession), [fieldwork](/alevel/#lesson-a7-fieldwork) | **Partial.** OCR specifically names the carbon cycle and deflected succession; review sampling techniques and biomass calculations. OCR 6.3.1. |
 | 6.3.2 populations and sustainability | [Populations](/alevel/#lesson-a7-capacity), [interactions](/alevel/#lesson-a7-interact), [conservation](/alevel/#lesson-a7-conserve) | **Partial.** Map OCR's distinction between preservation and conservation and the specified timber/fishing management examples. OCR 6.3.2. |
+
+### Module 4.1.1 draft: communicable diseases, prevention and immunity
+
+2 January 2027, issue [#2087](https://github.com/mnarajos/Narajos-site/issues/2087).
+**Draft only:** Codex supplies the subsection; Claude reviews, fixes, connects the
+course page and merges. The existing phagocytosis lesson is retained. These seven
+new lesson directories and one copied Independent Practice do not change the
+course front, the public dictionary or approved flashcard decks.
+
+| OCR H420 v4.1 statement | Draft provision and student application |
+|---|---|
+| (a), (b) pathogen types and transmission | `/ocr-biology-a/module4/pathogens/`: all nine named disease examples, vectors, spores, climate and social conditions; tool hygiene, vector/weather inference and matching treatment to pathogen. No binomial-name or symptom requirement added. |
+| (c) plant defences | `/ocr-biology-a/module4/plant-defences/`: barriers, antimicrobial chemicals, callose and restricting spread; a plant-virus route, a controlled comparison and the cost of leaf loss. |
+| (d) animal non-specific defences | `/ocr-biology-a/module4/animal-defences/`: skin, mucous membranes, expulsive reflexes, platelet-triggered cascade, fibrin, repair and inflammation; damaged cilia, clot effects and swelling applications. No detailed clotting-factor names required. |
+| (e)(i–ii) phagocytes and blood smears | Existing `/ocr-biology-a/module4/phagocytosis/`: neutrophils, antigen-presenting cells, cytokines, opsonins, phagosomes, lysosomes and blood-film drawing. Online review does not replace actual microscopy/PAG1. |
+| (f), (g) B/T cells, signalling and memory | `/ocr-biology-a/module4/cellmed/` and `/humoral/`: whole overlapping AQA Learn/Challenge tasks, guided families, Revise and photo questions; added lymphocyte structure, interleukins, clonal selection/expansion and both B/T memory. |
+| (h), (i) antibodies and actions | `/ocr-biology-a/module4/humoral/`: heavy/light chains, disulfide bonds and variable regions; opsonins, agglutinins and anti-toxins, with toxin-neutralisation and altered-binding applications. |
+| (j) active/passive, natural/artificial immunity | `/ocr-biology-a/module4/vaccines/`: examples of all four combinations; compare transferred antibodies with vaccination for speed and duration. |
+| (k) autoimmune disease | `/ocr-biology-a/module4/cellmed/`: rheumatoid arthritis as the autoimmune example, explicitly distinguishing it from other forms of arthritis. |
+| (l) vaccination programmes | `/ocr-biology-a/module4/vaccines/`: retained complete AQA vaccination practice, routine doses, indirect protection, antigen change and global delivery/access considerations. |
+| (m), (n) medicine sources and antibiotics | `/ocr-biology-a/module4/medicines/`: fungal penicillin and foxglove/digoxin, biodiversity, personalised treatment, benefit/risk, selection and resistance implications. |
+
+**Reuse and evidence.** `data/ocr-biology-a/module4/disease-source.json` pins the
+AQA source commit, full modern tasks, classic guided families, original Revise
+questions and photo questions. Source code is retained beside it, including the
+complete AQA immunity-evidence assignment copied to
+`/ocr-biology-a/module4/immunity-practice/`. No source task or figure was dropped;
+only OCR links/context, next-task links, numeric hints and local Reteach were
+adapted. The antibody comparison and guided notes explicitly qualify constant-region
+similarity within an antibody class rather than implying every antibody has the
+same constant region. The structural check compares original prompts, choices, answers and
+models, not just counts.
+
+OCR's [H420 specification](https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf),
+4.1.1(a–n), sets scope and named examples. H420/03 June 2022 mark scheme Q1(a)
+explicitly credits **opsonin**, **agglutinin**, **anti-toxin**; Q1(b) credits
+**autoimmune**. Those distinctions inform the new antibody-action and autoimmunity
+checks. The available H420/01 Summer 2024 examiner report provided no additional
+matched evidence for these additions; no new “OCR exam tips” are asserted from it.
+New questions are original, specification-aligned practice, not reproduced OCR
+questions, and are not claimed to have measured exam difficulty. Claude's full
+science/editorial review is still required, especially the new plant/medicine
+teaching and the retained AQA examples.
+
+**Opening enquiries.** For the four newly authored lessons, three candidates and
+the selected explanation are in `disease-content-draft.json`; the first is chosen
+for its familiar observable puzzle and wider lesson coverage. The last Learn task
+returns to it. The copied immunity lessons retain their complete established
+teaching-to-application sequence rather than acquiring a second opener.
+
+**Vocabulary boundary.** Lesson-local word help is available. The accompanying
+`flashcards-draft.json` records proposals only, without IDs or workbook changes.
+Claude owns integration and comparison with existing approved clues/meanings.
+No approved flashcard clue has changed. This draft is not dictionary publication.
 
 ## Practical planning map
 
