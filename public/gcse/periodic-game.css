@@ -44,9 +44,26 @@ body.pg-playing main{padding-top:.4rem;padding-bottom:1rem}
 @media (max-width:699px){.pg-msg{min-height:4.5em}}
 /* Instructions and countdown. */
 .pg-which{margin:.6rem 0 0;color:var(--muted);font-weight:700}
-.pg-count{margin:0;min-height:55vh;display:flex;align-items:center;justify-content:center;font-size:7rem;font-weight:800;color:var(--acc)}
+.pg-count{margin:0;text-align:center;font-size:6rem;line-height:1.2;font-weight:800;color:var(--acc)}
 @media (prefers-reduced-motion:no-preference){.pg-count b{animation:pg-pop .35s both}}
 /* The element's square is what to read, so it is large and the table stands back. */
 .pg-pad[data-n="3"]{grid-template-columns:repeat(3,1fr)}
 .pg-tile .pt-tile.big{min-width:10rem;padding:.6rem 1rem;border-width:3px}.pg-tile .pt-tile .pt-sym{font-size:3.6rem}.pg-tile .pt-tile .pt-ar,.pg-tile .pt-tile .pt-z{font-size:1.8rem;font-weight:700}.pg-tile .pt-tile .pt-name{font-size:1rem}
 .pg-table.pg-hide{display:none}.pg-table.pg-dim{opacity:.4;pointer-events:none;cursor:default}
+/* The question keeps the same height whatever its length, so the answer buttons never move. */
+.pg-q{min-height:2.6em}
+@media (max-width:699px){.pg-q{min-height:3.9em}}
+@media (max-width:359px){.pg-q{min-height:5.2em}}
+@media (min-width:700px) and (max-height:560px){.pg-q{min-height:1.3em}}
+/* Before Go: the question screen with the element blurred, and the instructions over the table's space. */
+.pg-blur{filter:blur(8px);user-select:none;pointer-events:none}
+.pg-v.pg-blur{display:inline-block}
+.pg-pre{min-height:17rem;pointer-events:none}
+.pg-pre .pg-o:disabled,.pg-o:disabled{color:var(--ink)}
+.pg-card{position:absolute;left:0;right:0;top:.6rem;max-width:30rem;margin:0 auto;padding:.6rem 1rem .9rem;border:2px solid var(--acc);border-radius:.8rem;background:var(--card);text-align:center;pointer-events:auto;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.pg-card p{margin:.4rem 0}.pg-card .pg-which{margin:.3rem 0;font-size:1.15rem;color:var(--ink)}.pg-card .btn{width:100%}
+.pg-prog{line-height:2.4rem}
+/* What is being asked for has its own colour (protons and atomic number match: they are the same number). */
+.pg-q b.pg-protons{color:#b3261e}.pg-q b.pg-neutrons{color:#1b6e3c}.pg-q b.pg-electrons{color:#0b5cad}.pg-q b.pg-mass{color:#8a5300}
+@media (prefers-color-scheme:dark){.pg-q b.pg-protons{color:#ff9d94}.pg-q b.pg-neutrons{color:#7fdc9f}.pg-q b.pg-electrons{color:#7cc4ff}.pg-q b.pg-mass{color:#ffc766}}
+.pg-stage{position:relative}

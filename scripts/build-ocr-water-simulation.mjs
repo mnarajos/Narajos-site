@@ -1,3 +1,4 @@
+import {currentFooter} from './ocr-current-footer.mjs';
 import {buttonWords} from './ocr-button-words.mjs';
 import assert from 'node:assert/strict';import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 let html=readFileSync('data/ocr-biology-a/module2/source-code/water-potential.html','utf8');
@@ -39,4 +40,4 @@ replace('Size does affect speed, through the surface area to volume ratio; the p
 replace('Size still matters a little: very different shapes have different surface area to volume ratios, so water moves at different rates.','Size still matters: different shapes have different surface area to volume ratios, which can affect the time for water exchange.');
 replace('Water potentials of solutions are negative.','This sucrose solution has a negative water potential.');
 assert(!/\bAQA\b|Required practical 3|\(RP3\)/.test(html),'AQA-specific label remains');assert(html.includes('narajos.ocr-a.biology.osmosis.simulation.v1'));
-const dir='public/ocr-biology-a/module2/osmosis/practical/',path=dir+'index.html';if(process.argv.includes('--verify')){assert.equal(readFileSync(path,'utf8'),buttonWords(html),'OCR water simulation is stale');console.log('OCR water simulation matches the copied source and declared adaptations.');}else{mkdirSync(dir,{recursive:true});writeFileSync(path,buttonWords(html));console.log('Generated hidden OCR water simulation from the complete copied source.');}
+const dir='public/ocr-biology-a/module2/osmosis/practical/',path=dir+'index.html';if(process.argv.includes('--verify')){assert.equal(readFileSync(path,'utf8'),currentFooter(buttonWords(html)),'OCR water simulation is stale');console.log('OCR water simulation matches the copied source and declared adaptations.');}else{mkdirSync(dir,{recursive:true});writeFileSync(path,currentFooter(buttonWords(html)));console.log('Generated hidden OCR water simulation from the complete copied source.');}

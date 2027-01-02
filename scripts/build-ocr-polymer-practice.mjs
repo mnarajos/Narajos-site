@@ -1,3 +1,4 @@
+import {currentFooter} from './ocr-current-footer.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 const root='data/ocr-biology-a/module2/source-code/enzyme-support/alevel/independent-practice/polymer-evidence/';
@@ -49,5 +50,6 @@ html=rep(html,'The buffer shows how much M is lost <strong>without an enzyme</st
 js=rep(js,'The buffer shows how much M is lost **without an enzyme**','The buffer shows how much M is lost **without added protein preparation**');
 html=html.replace('</head>','<link rel="stylesheet" href="/ocr-biology-a/skin.css"></head>').replace(/(class="narajos-course" href=")[^"]*(">)A-level Biology/,'$1/ocr-biology-a/$2OCR Biology A');
 const files={'index.html':html,'marking.js':js};
+for(const name in files)files[name]=currentFooter(files[name]);
 if(process.argv.includes('--verify')){for(const [name,data] of Object.entries(files))assert.equal(readFileSync(target+name,'utf8'),data);console.log('OCR polymer independent practice matches copied source and declared adaptations.');}
 else{mkdirSync(target,{recursive:true});for(const [name,data] of Object.entries(files))writeFileSync(target+name,data);console.log('Generated OCR polymer independent-practice working copy.');}

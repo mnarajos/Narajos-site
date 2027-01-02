@@ -7,9 +7,9 @@ export async function checkAboutNavigation(browser, base) {
   await page.goto(base+"/");
   const nav=page.getByRole("navigation",{name:"Main navigation"});
   const menus=nav.locator("details");
-  assert.deepEqual(await nav.locator("summary").allTextContents(),["Learning Tools","Teaching Tools"]);
-  assert(await nav.getByText("Learning Tools",{exact:true}).isVisible());
-  assert(await nav.getByText("Teaching Tools",{exact:true}).isVisible());
+  assert.deepEqual(await nav.locator("summary").allTextContents(),["Learning","Teaching"]);
+  assert(await nav.locator("summary").getByText("Learning",{exact:true}).isVisible());
+  assert(await nav.locator("summary").getByText("Teaching",{exact:true}).isVisible());
   assert.equal(await menus.count(),2,"Only the learning and teacher menus should be top-level");
   const learning=menus.first(), summary=learning.locator("summary"), dropdown=learning.locator(".site-dropdown");
   if(touch) await summary.tap(); else await summary.click();
@@ -69,7 +69,7 @@ export async function checkAboutNavigation(browser, base) {
  // that is opened from GCSE.
  // Key Stage 3 and Science by year pages carry a course bar like the GCSE, A-level and Human
  // Biology apps: the keystone logo and course name lead to the course front, then the Narajos
- // home link. The Learning Tools and Teaching Tools menus stay on the site's own pages.
+ // home link. The Learning and Teaching menus stay on the site's own pages.
  for(const [width,height] of [[1280,800],[320,568]]){
   await page.setViewportSize({width,height});
   for(const [route,course,front,dictionary] of [
@@ -86,7 +86,7 @@ export async function checkAboutNavigation(browser, base) {
    assert.equal(await brand.getAttribute("href"),front,where);
    assert(await brand.locator("svg").isVisible(),where+": keystone logo");
    assert.equal(await page.locator(".site-nav").count(),0,where+" has no site menus");
-   assert.equal(await bar.getByText(/Learning Tools|Teaching Tools/).count(),0,where);
+   assert.equal(await bar.locator(".site-nav").count(),0,where);
    assert.equal(await bar.locator("a.narajos-course").count(),0,where+": one course name only");
    const home=bar.getByRole("link",{name:"Narajos homepage",exact:true});
    assert.equal(await home.getAttribute("href"),"/",where);
