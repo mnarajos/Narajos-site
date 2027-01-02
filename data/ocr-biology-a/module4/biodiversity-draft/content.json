@@ -1,0 +1,434 @@
+{
+  "biodiversity": {
+    "title": "Biodiversity and Simpson’s index",
+    "spec": "4.2.1(a,c,d)",
+    "source": [
+      "a4",
+      "biodiv"
+    ],
+    "cards": [
+      {
+        "title": "Three levels",
+        "text": "Habitat biodiversity concerns the variety of habitats, such as sand dunes, woodland, meadows and streams. Species biodiversity includes richness and evenness. Genetic biodiversity concerns variation in alleles within a species, including differences among breeds.",
+        "question": "Which comparison concerns habitat biodiversity?",
+        "options": [
+          "The range of woodland, streams and meadows in an area.",
+          "The relative abundance of species in one meadow.",
+          "The different alleles within one sheep breed.",
+          "The number of plant species recorded in one quadrat."
+        ],
+        "answer": 0,
+        "why": "The comparison concerns different habitats, rather than species or alleles.",
+        "feedback": [
+          null,
+          "Relative abundances describe species evenness within a habitat.",
+          "Allele variation concerns genetic biodiversity within a species.",
+          "A count of species measures richness, rather than the variety of habitats."
+        ]
+      },
+      {
+        "title": "Richness and evenness",
+        "text": "Species richness counts the different species present. Species evenness describes how evenly individuals are distributed among those species. Compare counts collected with comparable methods and sampling effort.",
+        "question": "Two samples each contain four species. What further information is needed to compare their evenness?",
+        "options": [
+          "The number of individuals of each species.",
+          "Only the total area of each habitat.",
+          "Only the names of the four species.",
+          "Only the time taken to identify one specimen."
+        ],
+        "answer": 0,
+        "why": "Evenness depends on the relative abundances of the species.",
+        "feedback": [
+          null,
+          "Area alone does not show how individuals are distributed among species.",
+          "Names identify the species but do not give their relative abundance.",
+          "Identification time alone does not provide abundance data."
+        ]
+      }
+    ],
+    "applications": [
+      [
+        "Two samples have equal species richness, but one is dominated by a single species. Explain why richness alone misses a difference.",
+        "Richness counts species without using relative abundances. The dominated sample is less even, so the samples can differ in diversity despite equal richness.",
+        "Separate how many species occur from how the individuals are distributed."
+      ]
+    ],
+    "takeHome": [
+      "Biodiversity can be considered at habitat, species and genetic levels.",
+      "Species diversity includes richness and evenness.",
+      "OCR supplies D = 1 − Σ(n/N)² when needed; interpret the result as a sample index, not a percentage."
+    ]
+  },
+  "sampling": {
+    "title": "Sampling biodiversity",
+    "spec": "4.2.1(b)",
+    "source": [
+      "a7",
+      "fieldwork"
+    ],
+    "cards": [
+      {
+        "title": "Random and opportunistic samples",
+        "text": "Random sampling gives each possible sampling location an equal chance of selection, reducing placement bias. Opportunistic sampling uses conveniently available organisms or sites, so accessible areas may be over-represented. Neither method guarantees that all organisms are found.",
+        "question": "Which example is opportunistic sampling?",
+        "options": [
+          "Recording insects beside the path because they are easy to reach.",
+          "Choosing quadrat positions using random coordinates.",
+          "Sampling at fixed intervals along a tape.",
+          "Selecting random positions within each habitat zone."
+        ],
+        "answer": 0,
+        "why": "Convenient access determines the positions in this example.",
+        "feedback": [
+          null,
+          "Random coordinates select locations without choosing them for convenience.",
+          "Fixed intervals form a systematic design.",
+          "Sampling within defined zones is stratified; the locations within zones can still be random."
+        ]
+      },
+      {
+        "title": "Stratified and systematic designs",
+        "text": "Stratified sampling divides an area into meaningful groups, such as woodland and meadow, then samples each group. Proportional allocation can reflect their relative areas. Systematic sampling follows a pattern, such as quadrats every two metres along a transect, and can reveal a gradient.",
+        "question": "Which design is stratified?",
+        "options": [
+          "Sampling woodland and meadow separately, with random positions in each.",
+          "Placing every quadrat beside the nearest gate.",
+          "Using only a line of fixed intervals across one meadow.",
+          "Choosing the first visible plant of every species."
+        ],
+        "answer": 0,
+        "why": "Defined habitat groups are sampled separately.",
+        "feedback": [
+          null,
+          "The gate is a convenience criterion and can create placement bias.",
+          "A single line of fixed intervals is systematic, rather than grouping habitat zones.",
+          "Selecting visible individuals can miss inconspicuous organisms and is not a habitat-stratified design."
+        ]
+      },
+      {
+        "title": "Matching methods to organisms",
+        "text": "Quadrats sample plants and other relatively stationary organisms. Sweep nets collect small organisms from vegetation. Pitfall traps sample ground-active invertebrates; catch depends on activity as well as abundance. Pooters collect small invertebrates by suction, with a filter protecting the operator.",
+        "question": "Which method samples ground-active invertebrates?",
+        "options": [
+          "A pitfall trap.",
+          "A quadrat used only to count rooted plants.",
+          "A sweep net moved through tall vegetation.",
+          "A pooter used only on organisms already collected."
+        ],
+        "answer": 0,
+        "why": "A pitfall trap intercepts animals moving at ground level.",
+        "feedback": [
+          null,
+          "Counting rooted plants gives data on those plants rather than ground-active invertebrates.",
+          "Sweep nets target organisms in the vegetation they pass through.",
+          "A pooter transfers selected small organisms; the stated use does not provide a ground-level trapping sample."
+        ]
+      },
+      {
+        "title": "Coverage and care",
+        "text": "Use methods suited to different groups, comparable effort, reliable identification and sufficient independent samples. Repeat across relevant locations and times. Avoid unnecessary harm, release animals promptly where appropriate and use safe fieldwork procedures. Real fieldwork and PAG3 must be completed under centre supervision.",
+        "question": "Why can a plant-only survey underestimate habitat biodiversity?",
+        "options": [
+          "It misses groups not sampled by the method.",
+          "It proves every unsampled animal is absent.",
+          "It guarantees the number of animal species is zero.",
+          "It measures every allele in the plant population."
+        ],
+        "answer": 0,
+        "why": "A method only gives evidence about organisms it can sample.",
+        "feedback": [
+          null,
+          "Not detecting a group with an unsuitable method is not evidence of its absence.",
+          "A plant survey does not establish an animal-species count.",
+          "A plant count does not measure all genetic variation within the population."
+        ]
+      },
+      {
+        "title": "Comparable field methods",
+        "text": "Use a stated number of sweep-net strokes along comparable routes. A pitfall-trap rim should be level with the soil; a raised cover can keep out rain while allowing entry. Inspect traps regularly. A pooter uses a filtered mouth tube to draw small invertebrates into a collecting container. Identify and release specimens appropriately. Use comparable sampling durations and follow centre safety and welfare procedures.",
+        "question": "One group runs pitfall traps for 24 hours and another for 2 hours. Why is a direct comparison of their total catches difficult?",
+        "options": [
+          "Different durations give different opportunities to catch animals.",
+          "A longer duration measures richness rather than abundance.",
+          "A shorter duration must produce a more representative sample.",
+          "Duration is unrelated to the amount of sampling effort."
+        ],
+        "answer": 0,
+        "why": "Trapping duration affects capture opportunities as well as the number of animals present. Standardise effort when comparing catches.",
+        "feedback": [
+          null,
+          "Richness counts species; either duration can produce abundance counts or a species list. The problem is unequal effort.",
+          "A shorter duration does not guarantee that a sample represents the population.",
+          "Duration is part of sampling effort and can affect catch size."
+        ]
+      }
+    ],
+    "applications": [
+      [
+        "A reserve is 60% meadow and 40% woodland. Allocate 25 quadrats proportionally, and explain how to select their positions.",
+        "Use 15 quadrats in meadow and 10 in woodland. Select positions randomly within each stratum to reduce placement bias while representing both habitat types.",
+        "Stratify by habitat, allocate effort using relative area, then select locations within each habitat."
+      ],
+      [
+        "A pitfall trap catches more beetles on a warm day. Explain why this need not show that beetle population size increased.",
+        "Warm conditions may change movement and therefore the probability of falling into a trap. Catch depends on activity and sampling conditions as well as abundance.",
+        "Distinguish the number caught from the number present. Consider how the method encounters organisms."
+      ]
+    ],
+    "takeHome": [
+      "Choose random, opportunistic, stratified or systematic sampling for a stated purpose.",
+      "Match techniques to the range of organisms in the habitat.",
+      "Samples can miss species; comparable effort and appropriate replication matter."
+    ]
+  },
+  "genetic-diversity": {
+    "title": "Measuring genetic biodiversity",
+    "spec": "4.2.1(a,e)",
+    "source": [
+      "a4",
+      "investdiv"
+    ],
+    "cards": [
+      {
+        "title": "Alleles and loci",
+        "text": "A locus is a position of a gene on a chromosome. A locus is polymorphic in a population when more than one allele occurs there. Genetic biodiversity can differ among populations or breeds even when they belong to the same species.",
+        "question": "What makes a locus polymorphic in a population?",
+        "options": [
+          "More than one allele occurs at that locus.",
+          "Every individual carries the same allele there.",
+          "The population contains more than one species.",
+          "Each individual has a different number of chromosomes."
+        ],
+        "answer": 0,
+        "why": "Polymorphism concerns alternative alleles at a locus in the population.",
+        "feedback": [
+          null,
+          "One allele throughout the population does not make that locus polymorphic.",
+          "Species richness is different from allele variation within a population.",
+          "Chromosome number does not establish whether a particular locus has alternative alleles."
+        ]
+      },
+      {
+        "title": "Measuring a proportion",
+        "text": "Proportion of polymorphic loci = number of polymorphic loci divided by total loci examined. Multiply by 100 for a percentage. For example, 6 polymorphic loci out of 24 gives a proportion of 0.25, or 25%. This is a proportion of loci, not the percentage of individuals that are heterozygous.",
+        "question": "Eight of 40 examined loci are polymorphic. What percentage is polymorphic?",
+        "options": [
+          "20%",
+          "8%",
+          "32%",
+          "40%"
+        ],
+        "answer": 0,
+        "why": "⟦8|40⟧ × 100% = 20%.",
+        "feedback": [
+          null,
+          "Eight is the count of polymorphic loci; a percentage must relate it to the total examined.",
+          "32 is the number of non-polymorphic loci, not the percentage requested.",
+          "40 is the total number of examined loci, not the percentage that are polymorphic."
+        ]
+      },
+      {
+        "title": "Isolated populations",
+        "text": "Small isolated populations, including captive breeding groups and rare breeds, may lose alleles by genetic drift. Inbreeding can increase homozygosity; it does not by itself mean that an allele has disappeared. Lower genetic variation can reduce the range of responses to future selection pressures. Measurements depend on which loci and individuals are sampled.",
+        "question": "Why does a higher measured polymorphic proportion not guarantee survival after an environmental change?",
+        "options": [
+          "The relevant alleles and other conditions still matter.",
+          "A percentage always measures survival directly.",
+          "All polymorphic loci must improve survival equally.",
+          "Genetic variation removes all environmental effects."
+        ],
+        "answer": 0,
+        "why": "A summary of variation does not identify every allele’s effect or the conditions organisms face.",
+        "feedback": [
+          null,
+          "A proportion of variable loci is not a direct survival measurement.",
+          "Allele effects depend on their biology and environment; variation is not uniformly beneficial.",
+          "Environment continues to affect survival and reproduction."
+        ]
+      }
+    ],
+    "applications": [
+      [
+        "In a simulated survey, 18 of 60 loci in a captive population are polymorphic. Calculate the proportion and percentage, then state one limitation of the estimate.",
+        "The proportion is ⟦18|60⟧ = 0.30, or 30%. It describes the sampled loci and individuals; other loci or individuals may give a different estimate.",
+        "Define the numerator and denominator before calculating. A sample estimate has a stated scope."
+      ],
+      [
+        "A rare breed has lost an allele found in other breeds of the same species. Explain why retaining different breeds can help maintain genetic biodiversity.",
+        "Breeds can carry different alleles. Maintaining several breeds can preserve gene variants that might otherwise disappear from the species’ managed populations.",
+        "Genetic biodiversity occurs within a species. Compare which alleles are retained, rather than just counting species."
+      ]
+    ],
+    "takeHome": [
+      "Genetic biodiversity concerns variation within a species.",
+      "A polymorphic locus has more than one allele in the population.",
+      "State whether a result is a proportion or percentage of the loci examined."
+    ],
+    "openingCandidates": [
+      "Why might two rare breeds of the same species be worth keeping?",
+      "Why can a small animal population lose a gene version?",
+      "Can two groups of the same species differ genetically?"
+    ],
+    "openingChoice": "The first connects a familiar conservation choice to the genetic variation measured in this lesson; the final application returns to that choice."
+  },
+  "conservation": {
+    "title": "Maintaining biodiversity",
+    "spec": "4.2.1(f,g,h,i)",
+    "source": [
+      "a7",
+      "conserve"
+    ],
+    "cards": [
+      {
+        "title": "Pressures",
+        "text": "Human population growth can increase demand for land and resources. Monocultures simplify habitats, while removal of hedgerows reduces habitat and food sources. Climate change can alter distributions and seasonal events; species differ in their ability to move or adapt.",
+        "question": "How can replacing varied farmland with one crop reduce biodiversity?",
+        "options": [
+          "It removes habitats and resources used by different species.",
+          "It guarantees that every species becomes extinct.",
+          "It necessarily increases the number of habitat types.",
+          "It creates new alleles in every remaining organism."
+        ],
+        "answer": 0,
+        "why": "Habitat simplification can reduce the range of organisms supported.",
+        "feedback": [
+          null,
+          "Effects depend on the species and conditions; universal extinction is not established.",
+          "Replacing varied habitats with one crop reduces, rather than necessarily increases, their variety.",
+          "Land-use change does not directly create a suitable new allele in every organism."
+        ]
+      },
+      {
+        "title": "Ecological reasons",
+        "text": "Organisms depend on one another. A keystone species has a disproportionately large effect on a community relative to its abundance, so losing it can affect many other species. Conservation also maintains genetic resources that may matter under future conditions.",
+        "question": "Why can losing a keystone species have a large effect?",
+        "options": [
+          "Many interactions depend on the role it performs.",
+          "It must always be the most abundant species.",
+          "Only its body mass determines its ecological effect.",
+          "It has no interactions with other species."
+        ],
+        "answer": 0,
+        "why": "Its ecological role can affect many parts of the community.",
+        "feedback": [
+          null,
+          "A keystone species need not be the most abundant.",
+          "Ecological effects depend on interactions and roles, not body mass alone.",
+          "A lack of interactions would not explain a large effect on other organisms."
+        ]
+      },
+      {
+        "title": "Economic and aesthetic reasons",
+        "text": "Maintaining biodiversity can support long-term food production, useful genetic resources and other ecosystem services. Continuous monoculture can deplete soil resources; diversified management may reduce such costs. Aesthetic reasons include protecting valued landscapes. Decisions can involve trade-offs in land use, income and access.",
+        "question": "Which is an economic argument for biodiversity conservation?",
+        "options": [
+          "Reducing long-term costs of soil depletion.",
+          "Valuing a landscape solely for its appearance.",
+          "Naming a species using two Latin words.",
+          "Counting chromosomes in one body cell."
+        ],
+        "answer": 0,
+        "why": "Soil depletion can affect the costs and sustainability of production.",
+        "feedback": [
+          null,
+          "Valuing appearance is an aesthetic argument, rather than this economic mechanism.",
+          "Naming organisms is classification and does not by itself explain an economic benefit.",
+          "A chromosome count alone does not establish a conservation benefit or cost."
+        ]
+      },
+      {
+        "title": "In situ",
+        "text": "In situ conservation protects species within their natural habitats, for example in wildlife reserves and marine conservation zones. It can maintain interactions and evolutionary processes, but requires management of threats and enough suitable connected habitat.",
+        "question": "Which is an in situ method?",
+        "options": [
+          "Protecting a marine habitat and its community.",
+          "Keeping seeds in a seed bank.",
+          "Breeding animals only in a zoo.",
+          "Growing rare plants only in a botanic garden."
+        ],
+        "answer": 0,
+        "why": "The organisms are protected in their natural habitat.",
+        "feedback": [
+          null,
+          "A seed bank stores material away from the natural habitat and is ex situ.",
+          "Zoo breeding takes place outside the natural habitat and is ex situ.",
+          "A botanic garden maintains plants outside their original natural habitat and is ex situ."
+        ]
+      },
+      {
+        "title": "Ex situ",
+        "text": "Ex situ conservation maintains organisms or genetic material outside natural habitats, for example seed banks, botanic gardens and zoos. It can support research, breeding and reintroduction, but may represent only part of the genetic diversity and does not itself restore a suitable wild habitat.",
+        "question": "What is a limitation of ex situ conservation?",
+        "options": [
+          "It may preserve only part of the original genetic variation.",
+          "It always retains every ecological interaction.",
+          "It guarantees successful reintroduction.",
+          "It removes the need to conserve natural habitats."
+        ],
+        "answer": 0,
+        "why": "The founding sample can miss genetic variants.",
+        "feedback": [
+          null,
+          "Conditions outside the habitat do not preserve every natural interaction.",
+          "Reintroduction also depends on habitat, threats and the organisms’ ability to survive.",
+          "Ex situ work does not remove threats or restore the original habitat by itself."
+        ]
+      },
+      {
+        "title": "International agreements",
+        "text": "CITES regulates international trade in listed species and their products. The Rio Convention on Biological Diversity (CBD) concerns conservation, sustainable use and fair and equitable sharing of benefits from genetic resources. Their purposes differ, and effectiveness depends on implementation.",
+        "question": "Which action most directly fits CITES?",
+        "options": [
+          "Controlling cross-border trade in a listed species.",
+          "Calculating the percentage of polymorphic loci.",
+          "Placing every quadrat beside a footpath.",
+          "Keeping the same crop on every field."
+        ],
+        "answer": 0,
+        "why": "CITES concerns international trade in listed species.",
+        "feedback": [
+          null,
+          "A genetic-diversity calculation measures variation rather than regulating trade.",
+          "A sampling choice does not control trade between countries.",
+          "A cropping choice does not implement trade controls for listed species."
+        ]
+      },
+      {
+        "title": "Local management",
+        "text": "Countryside Stewardship schemes can support land-management measures for habitats and species, such as maintaining hedgerows and field margins. OCR allows historic or current examples: do not assume that one scheme’s rules or payment rates stay unchanged. Monitor outcomes as well as recording that an agreement exists.",
+        "question": "What evidence best evaluates a habitat-management agreement?",
+        "options": [
+          "Comparable surveys of outcomes before and after management, with suitable comparison sites.",
+          "Only the date on which an agreement was signed.",
+          "Only a list of participating landowners.",
+          "Only the amount paid in the first week."
+        ],
+        "answer": 0,
+        "why": "Outcome data with suitable comparisons help assess effects rather than just participation.",
+        "feedback": [
+          null,
+          "A signing date establishes when an agreement began, not whether biodiversity changed.",
+          "Participation is not a direct measure of ecological outcomes.",
+          "Spending alone does not show what happened to habitats or species."
+        ]
+      }
+    ],
+    "applications": [
+      [
+        "A threatened plant is held in a botanic garden while its wild habitat is restored. Explain why using both approaches may be useful.",
+        "The garden provides an ex situ collection for propagation and safeguarding some genetic material. Restoring the habitat supports in situ survival and may make reintroduction feasible, but neither approach guarantees success.",
+        "Compare protection outside a habitat with maintaining the conditions for a wild population."
+      ],
+      [
+        "A reserve proposes grazing to keep a meadow open, but rare tree seedlings are also being eaten. Propose a justified compromise.",
+        "Protect the rare seedlings with suitable fencing while maintaining controlled grazing in areas needed by meadow species. Monitor both groups and adjust management if outcomes differ from predictions.",
+        "Different species can have different habitat requirements. A justified plan links each action to the group it protects."
+      ]
+    ],
+    "takeHome": [
+      "Conservation balances ecological, economic and aesthetic reasons.",
+      "In situ protects natural habitats; ex situ maintains organisms or material elsewhere.",
+      "CITES, CBD and Countryside Stewardship have different roles; outcomes need monitoring."
+    ]
+  }
+}

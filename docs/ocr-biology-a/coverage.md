@@ -200,3 +200,71 @@ The official OCR past-paper finder lists the June 2024 and June 2025 H420/01, /0
 - **Percentage uncertainty:** OCR’s specification formula has a factor of two, but its [maths handbook, M1.11](https://www.ocr.org.uk/Images/294471-biology-mathematical-skills-handbook.pdf) explains that this applies to a difference calculated from two readings with the same individual uncertainty. For one temperature reading of 67.5 °C ± 0.5 °C, the percentage uncertainty is about 0.7%; for a change between 21.0 °C and 67.5 °C, with ±0.5 °C on each, combine the absolute uncertainties first: 1.0 / 46.5 × 100 ≈ 2.2%. The existing dictionary formula works if its “absolute uncertainty” means the **combined** uncertainty of the quantity being reported. OCR’s practical handbook allows both a half-division and a full division for analogue instrument uncertainty, and either a full or half resolution for digital instruments where the approach is applied correctly. Do not double an already combined uncertainty. [OCR practical handbook, Appendix 3](https://www.ocr.org.uk/Images/294468-biology-practical-skills-handbook.pdf).
 - **Graph error bars:** OCR’s practical handbook, Appendix 5, gives a specific graphing convention of ±1 standard deviation for error bars and distinguishes range bars. The dictionary’s general definition also allows other expressions of spread or uncertainty. Teach the specific quantity requested in an OCR question or prescribed by the activity rather than assuming all bars represent the same statistic.
 - **Measurement language:** the [OCR practical handbook](https://www.ocr.org.uk/Images/294468-biology-practical-skills-handbook.pdf), PDF p34, defines accuracy, precision, repeatability, reproducibility, resolution and validity and recommends avoiding the ambiguous word “reliability”. The existing AQA dictionary's reliability entry already flags it as informal; an OCR course should prioritise the more precise terms. OCR states fuller conditions for repeatability and reproducibility than the short existing definitions. This is a difference in emphasis and completeness, not evidence that the existing AQA definitions are scientifically false.
+
+## Module 4.2.1 biodiversity draft (2 January 2027)
+
+Issue [#2087](https://github.com/mnarajos/Narajos-site/issues/2087): next Module 4
+subsection after the 4.1.1 handoff. **Draft for Claude's review, not released.**
+No course-front links, dictionary workbooks or approved flashcard clues change.
+
+| OCR H420 v4.1 outcome | Draft provision |
+|---|---|
+| (a) levels of biodiversity | `/ocr-biology-a/module4/biodiversity/`: habitat examples (sand dunes, woodland, meadows, streams), richness/evenness and genetic variation among breeds. |
+| (b)(i–ii) sampling and techniques | `/ocr-biology-a/module4/sampling/`: complete overlapping AQA quadrat/transect teaching and practice; random, opportunistic, stratified and systematic sampling, proportional allocation, quadrats, sweep nets, pitfall traps, pooters, comparable effort and sampling the range of organisms. Actual field collection/PAG3 remains centre-controlled. |
+| (c), (d) richness/evenness and Simpson's D | `/ocr-biology-a/module4/biodiversity/`: complete AQA biodiversity family, modern Challenge, Revise and attached Independent Practice copied first, then index calculations, intermediate stages, figures, answers and worked feedback converted to OCR's `D = 1 − Σ(n/N)²`. Formula supplied when needed; high/low interpretation, rounding and limits of a sample. |
+| (e) genetic biodiversity | `/ocr-biology-a/module4/genetic-diversity/`: polymorphic loci, proportion/percentage, isolated populations, captive groups and rare breeds; distinguish polymorphism from heterozygosity. |
+| (f), (g) pressures and conservation reasons | `/ocr-biology-a/module4/conservation/`: human population growth, monoculture, climate change, keystone/interdependence, genetic resources, soil depletion and aesthetic reasons; retain the AQA management comparisons and grazing photograph. |
+| (h) in situ/ex situ | Conservation: marine conservation zones and wildlife reserves; seed banks, botanic gardens and zoos, with comparison, limits and reintroduction context. |
+| (i) agreements | Conservation: CITES, Rio CBD and Countryside Stewardship, with their different purposes. Historic/current examples are allowed by OCR; no current payment rates or enduring scheme-rule claims are invented. |
+
+**Reuse and deliberate changes.** `data/ocr-biology-a/module4/biodiversity-draft/source.json`
+pins the main source commit, entire source families, modern biodiversity tasks,
+Revise/photo banks and source code. The complete diversity-evidence Independent
+Practice is copied to `/ocr-biology-a/module4/biodiversity-practice/`, including all
+three problem sets, with the calculation rule and every corresponding worked
+answer/fallback converted. The AQA richness/evenness illustrations and photographs
+remain; the AQA index-working figure is replaced by an OCR calculation using its
+same counts (4, 2 and 1). The AQA formula-building task becomes arranging the steps
+of a supplied calculation, because OCR does not require formula recall.
+
+The whole AQA *Investigating genetic diversity* lesson is retained in that source
+record. Its inter-species sequence/ancestry questions are held for 4.2.2 rather
+than inserted into the 4.2.1 question bank; the present genetic lesson instead
+teaches and practises polymorphic-locus calculations. The conservation prior-check
+on a climax community is retained in the source, with a richness prior-check on
+the page. No source material is erased from the working record. Sampling does not
+assume random sampling is valid only in an even habitat. The diversity prior-check
+now supplies P's abundances before comparing its evenness with Q's.
+
+The copied mean ± 2 SD comparison is a descriptive comparison, not a claim that
+SD-range overlap establishes statistical significance; its index ranges are
+converted to values within 0–1. Inbreeding is described as increasing homozygosity,
+not as itself proving that an allele disappeared. These are clear science fixes,
+not unresolved teacher decisions.
+
+**Evidence.** OCR [H420 specification](https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf)
+4.2.1(a–i) supplies scope and the index formula. [H420/02 June 2025 mark scheme](https://www.ocr.org.uk/Images/752492-mark-scheme-biological-diversity.pdf)
+Q17(d)(i) credits number/total/proportion of polymorphic loci and distinguishes it
+from heterozygosity; Q18(a) credits reducing bias through random sampling;
+Q18(c)(i) credits the squared-proportion sum, subtraction from 1 and requested
+significant figures. The [examiner report](https://www.ocr.org.uk/Images/752105-examiners-report-biological-diversity.pdf)
+notes omitted words such as proportion/number in Q17(d), rounding errors and
+contextual interpretation in Q18(c), and confusion among sampling designs.
+H420/03 June 2022 Q5(b) also credits limitations from few examined loci and small
+population samples. New examples/questions are original practice, not copied OCR
+questions or measured examination difficulty.
+
+**Draft verification.** Four lessons contain 38 Learn checks, 68 Revise records and
+35 Challenge tasks. Focused scripts verify source retention, OCR arithmetic, all
+three assignment sets, learner responses, Reteach, returns and narrow-screen
+reflow. Numeric controls check values; the worked answers show the requested
+rounding. No separate automatic judgement of typed trailing-zero precision is
+claimed. Claude still owns the full science/editorial review and release.
+
+The sampling attachment audit also retains the eight-question current fieldwork
+Challenge and three original transect tasks, the complete transect-evidence
+Independent Practice (`/ocr-biology-a/module4/sampling/practice/`) with A/B/C
+sets, and the whole meadow sampling model/controller
+(`/ocr-biology-a/module4/sampling/model/`). Its random, systematic and chosen
+coordinate modes and observation table are preserved; it remains a simulated
+investigation, not a substitute for collecting real field samples.
