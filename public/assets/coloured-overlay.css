@@ -68,3 +68,20 @@ html[data-coloured-overlay][data-theme="dark"]::after {
   color: var(--skin-ink, var(--ink, CanvasText));
   font: inherit;
 }
+
+/* Settings gear in the top banner */
+.topbar .topbar-inner { position: relative; }
+.header-settings { order: 9; flex: none; }
+.header-settings > summary { display: grid; place-items: center; min-width: 40px; min-height: 44px; cursor: pointer; list-style: none; border-radius: 8px; }
+.header-settings > summary::-webkit-details-marker { display: none; }
+.header-settings > summary::after { content: none; }
+.header-settings-panel { position: absolute; z-index: 60; right: 8px; top: 100%; box-sizing: border-box; width: min(300px, calc(100vw - 24px)); max-height: 70vh; overflow: auto; padding: 12px 16px; text-align: left; font-size: 1rem; font-weight: 400; background: #fff; color: #1f2937; border: 1px solid #d8d5cd; border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / .16); }
+.header-settings-panel > * { margin: 0 0 10px; }
+.header-settings-title { font-weight: 700; }
+@media (prefers-color-scheme: dark) { .header-settings-panel { background: #222a33; color: #eef2f5; border-color: #46515c; } }
+.has-settings { position: relative; display: flex; align-items: center; column-gap: 8px; }
+.has-settings > .header-settings:only-child, body > header > .narajos-home + .header-settings { margin-left: auto; }
+/* Very narrow phones: the course name wraps so the gear stays on the top row. */
+@media (max-width: 360px) { .top-inner.has-settings { flex-wrap: nowrap; } .top-inner.has-settings > .brand { flex: 1 1 auto; min-width: 0; } }
+.header-settings-panel button { box-sizing: border-box; min-height: 44px; padding: 8px 14px; font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 8px; cursor: pointer; }
+@media (max-width: 360px) { .topbar .topbar-inner.has-settings, .top-inner.has-settings, .bar.has-settings { column-gap: 2px; } .has-settings > .header-settings > summary { min-width: 34px; } .has-settings .course-brand-logo { width: 30px; } .has-settings .course-brand-text .eyebrow { letter-spacing: 0; } .has-settings .course-brand-text { font-size: .95em; } }
