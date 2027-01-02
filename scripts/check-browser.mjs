@@ -454,7 +454,7 @@ try{
   "/alevel/muscle-contraction/", "/alevel/synapse/", "/alevel/summation/", "/alevel/synapse-drugs/", "/alevel/water-potential/", "/alevel/species-distribution/", "/teaching/simulations/cardiac-cycle/?board=ocr",
   "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
   "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
-  "/alevel/glucose-calibration/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/lac-operon/", "/teaching/simulations/gene-control/", "/teaching/simulations/mitosis-apoptosis/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/acceleration-practical/", "/teaching/simulations/falling-and-parachutes/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
+  "/alevel/glucose-calibration/", "/teaching/simulations/cell-fractionation/", "/teaching/simulations/kidney/?board=ocr", "/teaching/simulations/lac-operon/", "/teaching/simulations/gene-control/", "/teaching/simulations/mitosis-apoptosis/", "/teaching/simulations/eye/", "/teaching/simulations/motion-graphs/", "/teaching/simulations/acceleration-practical/", "/teaching/simulations/falling-and-parachutes/", "/teaching/simulations/molecular-biology/", "/teaching/simulations/gene-expression-mutation/", "/teaching/simulations/gene-technologies/",
   "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
  ];
  assert.equal(await desktop.locator('.simulation-list .sim-card').count(),await simulationCards.count(),"Each simulation card must be a link");
@@ -975,7 +975,7 @@ try{
  await screen(fq,"focused-questions-mobile");
  await fq.close();
 
- for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['barn-owls','lac-operon','mitosis-apoptosis','gene-control','bioenergetics','cardiac-cycle','cell-fractionation','eye','enzyme-inhibition','enzyme-kinetics','gene-expression-mutation','gene-technologies','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
+ for(const path of ["/","/404.html","/privacy/","/terms/","/teaching/","/teacher/","/gcse/","/alevel/","/human-biology/","/science-practice/","/teaching/simulations/",...['barn-owls','kidney','lac-operon','mitosis-apoptosis','gene-control','bioenergetics','cardiac-cycle','cell-fractionation','eye','enzyme-inhibition','enzyme-kinetics','gene-expression-mutation','gene-technologies','molecular-biology'].map(x=>"/teaching/simulations/"+x+"/")]){
   await navPage.goto(base+path,{waitUntil:"load"});
   const control=navPage.locator("#site-home");assert(await control.isVisible(),"Missing homepage control: "+path);
   assert.equal(await control.getAttribute("href"),"/");assert.equal(await control.innerText(),"narajos");
@@ -1148,6 +1148,26 @@ try{
  await navPage.goto(base+"/teaching/simulations/lac-operon/");
  const mutants=await navPage.evaluate(()=>["normal","op","lac"].map(m=>{S.mut=m;reset();const ran=()=>{let r=false;for(let i=0;i<6000;i++){step();if(S.pol.some(p=>p.st==="dna"))r=true;}return r;};const without=ran();addLactose();return [without,ran()];}));
  assert.deepEqual(mutants,[[false,true],[true,true],[false,false]],"Each repressor must give the expected transcription without and with lactose");
+ // The kidney and ADH (AQA 3.6.4.3, OCR A 5.1.2(c), (d)): the steps, the close-ups by keyboard, and what each model must show.
+ await navPage.goto(base+"/teaching/simulations/kidney/");
+ await navPage.locator("#n-next").click();
+ for(let i=0;i<2;i++) await navPage.locator("#stage .part").last().press("Enter");
+ for(let i=0;i<3;i++) await navPage.locator("#n-next").click();
+ assert.match(await navPage.locator("#n-msg").innerText(),/proximal convoluted tubule/);
+ await navPage.locator('#stage .part[data-part="loop"]').press("Enter");assert.match(await navPage.locator("#n-count").innerText(),/Loop of Henle: step 1 of 4/);
+ const kidney=await navPage.evaluate(()=>{const run=(k,step,set)=>{open(k,step);set();render();for(let i=0;i<6000;i++)SC[k].step();return D;},r={};
+  run("glom",2,()=>{});r.protein=pts.some(p=>p.k==="pro"&&p.z==="f");run("glom",2,()=>{GL.leak=true;});r.leak=D.pro>0;r.cells=pts.some(p=>p.k==="rbc"&&p.z!=="b");
+  r.pump=run("loop",3,()=>{}).g;r.blocked=run("loop",3,()=>{LP.pump=false;}).g;
+  const out=n=>{const a=D.out;for(let i=0;i<4000;i++)ductStep();return D.out-a;};run("duct",0,()=>{});r.none=out();run("duct",3,()=>{});r.adh=out();return r;});
+ assert(!kidney.protein&&kidney.leak&&!kidney.cells,"Protein must reach the filtrate only when the basement membrane is damaged");
+ assert(kidney.pump>.6&&kidney.blocked<.1,"Active transport must lower the water potential of the medulla");
+ assert(kidney.adh>kidney.none*2,"More water must leave the collecting duct with ADH");
+ await navPage.goto(base+"/teaching/simulations/kidney/?view=adh");
+ const balance=await navPage.evaluate(()=>["sweat","drink"].map(k=>{adhReset();adhEvent(k);let a=A.a;for(let i=0;i<6000;i++){adhStep();a=k==="sweat"?Math.max(a,A.a):Math.min(a,A.a);}return [a,A.w];}));
+ assert(balance[0][0]>.8&&balance[1][0]<.2&&balance.every(b=>Math.abs(b[1])<.05),"ADH must rise after sweating, fall after drinking, and the blood must return to normal");
+ for(const board of ["","&board=ocr"]){await navPage.goto(base+"/teaching/simulations/kidney/?view=questions"+board);
+  for(const [i,w] of ["glomerulus","proximal convoluted tubule","loop of Henle","collecting duct"].entries()) await navPage.getByLabel(`Gap ${i+1}`).selectOption(w);
+  await navPage.locator('#tasks button[data-act="check"]').click();assert(await navPage.locator("#tasks .fb.good").isVisible());await navPage.evaluate(()=>localStorage.removeItem("nj-kidney-v1"));}
  // Mitosis and apoptosis (OCR A 6.1.1(d)): apoptosis separates the digits; with less of it, webbing is left.
  await navPage.goto(base+"/teaching/simulations/mitosis-apoptosis/");
  const hands=await navPage.evaluate(()=>[["normal","normal"],["normal","less"],["less","normal"]].map(([m,a])=>{S.mit=m;S.apo=a;reset();const start=S.cells.length;while(!S.done&&S.t<9000)step();

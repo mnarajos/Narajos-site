@@ -16,7 +16,7 @@ const PAGES = [
   ['cell-fractionation', '', ALL], ['cell-fractionation', 'course=hb', ALL],
   ['gene-control', '', ALL], ['lac-operon', '', ALL], ['mitosis-apoptosis', '', ALL],
   ['gene-technologies', '', ALL], ['gene-technologies', 'tab=gel', ALL], ['gene-expression-mutation', '', ALL], ['gene-expression-mutation', 'tab=cancer', ALL],
-  ['enzyme-inhibition', '', TWO], ['enzyme-inhibition', 'board=ocr', TWO], ['cardiac-cycle', '', TWO], ['cardiac-cycle', 'board=ocr', TWO]];
+  ['enzyme-inhibition', '', TWO], ['enzyme-inhibition', 'board=ocr', TWO], ['cardiac-cycle', '', TWO], ['cardiac-cycle', 'board=ocr', TWO], ['kidney', '', TWO], ['kidney', 'board=ocr', TWO]];
 const NAME = { explore: ['Explore', 'Try the model'], guided: ['Guided', 'Short checks'], practice: ['Practice', 'Question sets'] };
 const site = await servePublic({ directory: 'public' });
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {});

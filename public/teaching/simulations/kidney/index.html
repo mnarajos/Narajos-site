@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The kidney and ADH — A-level Biology</title>
+<link rel="canonical" href="https://narajos.com/teaching/simulations/kidney/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Narajos">
+<meta property="og:title" content="The kidney and ADH — A-level Biology">
+<meta property="og:description" content="Follow fluid through a nephron one step at a time, look closely at its membranes, and see how ADH controls water balance.">
+<meta property="og:url" content="https://narajos.com/teaching/simulations/kidney/">
+<meta property="og:image" content="https://narajos.com/assets/social/narajos-v1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Narajos logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The kidney and ADH — A-level Biology">
+<meta name="twitter:description" content="Follow fluid through a nephron one step at a time, look closely at its membranes, and see how ADH controls water balance.">
+<meta name="twitter:image" content="https://narajos.com/assets/social/narajos-v1.png">
+<meta name="twitter:image:alt" content="Narajos logo">
+<meta name="description" content="Follow fluid through a nephron one step at a time, look closely at its membranes, and see how ADH controls water balance.">
+<style>
+  :root{--bg:#e9edf2;--card:#ffffff;--ink:#101f2e;--muted:#526575;--line:#d2dbe4;--accent:#2f7fd6;--accent-deep:#1d5b9e;--radius:14px}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;height:100vh;overflow:hidden}
+  header{padding:9px 16px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand .t{font-weight:800;font-size:17px;letter-spacing:-.02em;margin:0}
+  .brand .s{font-size:12px;color:var(--muted);font-weight:600}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tab{border:1.5px solid var(--line);background:#f5f8f9;color:var(--ink);padding:8px 14px;border-radius:10px;font:700 13px system-ui;cursor:pointer;min-height:36px}
+  .tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  :is(.tab,button.act,summary):focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
+  main{flex:1;display:flex;min-height:0}
+  .view{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px 10px}
+  #stage,#ring{display:block;width:100%;aspect-ratio:640/480;max-width:calc((100vh - 302px)*1.3333);margin:0 auto;border-radius:10px;overflow:hidden;background:#fbfaf6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  #ring{max-width:calc((100vh - 226px)*1.3333)}
+  #ask-fig{display:block;width:100%;background:#fbfaf6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .crumbs{display:flex;align-items:center;gap:6px;font-size:14px;min-height:44px}.crumbs button{border:0;background:none;color:var(--accent-deep);font:700 14px system-ui;min-height:44px;padding:4px 8px;border-radius:8px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .crumbs [aria-current]{background:#eaf3fc;color:var(--ink);text-decoration:none}.crumbs b{font-size:14px;line-height:1.2}.crumbs [hidden]{display:none}
+  .crumbs button:focus-visible{outline:3px solid #1f4fd1;outline-offset:-2px}
+  .part{cursor:pointer;outline:none}.box{transition:fill-opacity .15s}.part:hover .box{fill-opacity:.12}.part:focus-visible .box{fill-opacity:.16;stroke-width:3.5;stroke-dasharray:none;opacity:1}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px}.stepper{display:flex;gap:8px}.stepper button.act{flex:1;padding:8px 6px}.count{margin:7px 0 0;text-align:center;font-size:13.5px;font-weight:600;color:var(--muted)}
+  .view .key{margin-top:8px;min-height:24px}.view .key svg{width:22px;height:22px;flex:none}.view .key[hidden]{display:none}
+  .lead2{margin:0;font-size:14px;font-weight:700}.parts{display:grid;gap:7px}.parts button.act{text-align:left;padding:9px 12px}
+  .find,.gt{margin:0;font-size:14px;line-height:1.45;font-weight:600}.gt{font-size:13.5px}.find{background:#f5f8f9;border-radius:10px;padding:9px 11px}
+  #graph{display:block;width:100%;max-width:420px;font-family:system-ui,sans-serif}
+  .sim-utility-nav .board-group{display:flex;align-items:center;gap:8px;margin-left:auto;margin-right:12px}.board-group>span:first-child{font-size:12px;color:#526575}
+  .board-seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;background:#fff;padding:2px}.sim-utility-nav .board-seg a{padding:4px 11px;border-radius:7px;font:700 12.5px system-ui;min-height:36px;white-space:nowrap}
+  .sim-utility-nav .board-seg a[aria-current="true"]{background:var(--ink);color:#fff}
+  @media(max-width:600px){ .board-group>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .sim-utility-nav .board-group{margin-right:8px} }
+  @media(max-width:600px){ .crumbs .cu{display:none} .count{font-weight:700;color:var(--ink)} .step{position:sticky;bottom:0;z-index:4;box-shadow:0 -3px 14px rgba(17,30,43,.14)} }
+  @media(max-width:600px){ .step{padding:7px 9px} .count{margin-top:4px} .crumbs{min-height:40px} .read.mod{gap:8px} }
+  .beyond{display:inline-block;margin-left:4px;font-size:12px;padding:1px 8px;border-radius:99px;background:#fff3d6;border:1px solid #c9a24a;color:#111;font-weight:700}#vr-btn[aria-pressed="true"]{background:#eaf3fc;border-color:#1d5b9e}
+  .flow{animation:flow 1.1s linear infinite}@keyframes flow{to{stroke-dashoffset:-16}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+  .four{list-style:none;margin:0;padding:0;display:grid;gap:6px}.four button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:700 14.500px/1.3 system-ui;background:#fff;color:var(--ink);cursor:pointer;min-height:44px}.four button.on{border-color:#1d5b9e;background:#eaf3fc}.four button:focus-visible{outline:3px solid #1f4fd1;outline-offset:1px}
+  .four b{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #101f2e;display:grid;place-items:center;font-size:14px;background:#fff}.four button.on b{background:#101f2e;color:#fff}.four small{display:block;font-weight:500;color:#44566a;font-size:13px}
+  .side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:10px}
+  .btn-row{display:flex;gap:8px}
+  button.act{flex:1;border:0;border-radius:10px;padding:11px;font:700 14px system-ui;cursor:pointer;min-height:44px}
+  button.act.primary{background:var(--accent-deep);color:#fff}
+  button.act.ghost{background:#eef2f6;color:var(--ink);border:1px solid var(--line)}
+  button.act.add{flex:none;background:#fff;color:var(--accent-deep);border:2px solid var(--accent-deep)}
+  .say{margin:0;background:#eef6ff;border:1px solid #c2ddf5;color:#1c4f7c;border-radius:11px;padding:9px 12px;font-size:14px;font-weight:600;line-height:1.45;min-height:122px}
+  .reads{margin:0;display:grid;gap:6px;font-size:13.5px}
+  .reads div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:5px}
+  .reads dt{color:var(--muted);font-weight:600}.reads dd{margin:0;font-weight:700;text-align:right}
+  details.notes summary{font-size:13.5px;font-weight:700;cursor:pointer;color:var(--accent-deep);min-height:28px}
+  details.notes p{font-size:13.5px;line-height:1.45;margin:.4rem 0}
+  .side>div{display:flex;flex-direction:column;gap:10px}.side>div[hidden]{display:none}
+  .pick{border:0;margin:0;padding:0;display:flex;align-items:center;gap:8px}.pick legend{float:left;flex:1;font-size:13.5px;font-weight:700;padding:0}
+  .pick button{border:1.5px solid var(--accent-deep);background:#fff;color:var(--accent-deep);border-radius:10px;min-height:44px;padding:6px 14px;font:700 13.5px system-ui;cursor:pointer}
+  .pick button[aria-pressed="true"]{background:var(--accent-deep);color:#fff}.pick button:focus-visible{outline:3px solid #1f4fd1;outline-offset:2px}
+  .key{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;font-weight:600}.key li{display:flex;align-items:center;gap:6px}.key i{width:13px;height:13px;border-radius:50%;border:1px solid #526575}
+  button.act:disabled{opacity:.45;cursor:default}
+  #ask-panel,.guide{--acc:var(--accent-deep);--acc-soft:#eaf3fc;--tc:var(--accent)}
+  /* The three modes (sim-modes.js). The switch sits in the header. In Practice the views of the model are not offered.
+     .guide is the place under a model's buttons that holds the guided question. */
+  body[data-sim-mode="practice"] header .tabs{display:none}
+  .guide:empty{display:none}.guide .task{margin:.2rem 0 .4rem}
+  .read-fig{border-radius:10px}
+  @media(min-width:1001px){ .mod{grid-template:"view msg" auto "view step" auto "view side" 1fr / minmax(0,1.6fr) minmax(0,1fr)} .say{grid-area:msg} .step{grid-area:step} #adh-panel{grid-template:"view msg" auto "view side" 1fr / minmax(0,1.6fr) minmax(0,1fr)} .view{grid-area:view} .side{grid-area:side} #ask-fig{height:min(420px,calc(100vh - 230px))} }
+  @media(max-width:1000px){ main{flex-direction:column;overflow-y:auto} #ask-fig{height:210px} #stage,#ring{max-width:none} }
+  @media(max-width:600px){ .say{font-size:14px;min-height:118px} .view{padding:4px 7px 9px} }
+  @media(max-width:430px){ .sim-utility-nav{flex-wrap:wrap} .sim-utility-nav .board-group{order:3;margin:0 0 6px} .board-group>span:first-child{position:static;width:auto;height:auto;clip-path:none} }
+  @media(max-width:360px){ .say{min-height:140px} }
+</style>
+<link rel="stylesheet" href="/assets/sim-modes.css">
+<link rel="stylesheet" href="/assets/sim-question-panel.css"><link rel="stylesheet" href="/assets/sim-help.css">
+<link rel="stylesheet" href="/assets/simulation-shell.css">
+<link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
+<script src="/assets/fractions.js"></script>
+<link rel="stylesheet" href="/assets/site-footer.css">
+<link rel="stylesheet" href="/assets/coloured-overlay.css">
+<script defer src="/assets/coloured-overlay.js"></script>
+</head>
+<body class="sim-fullscreen" data-view="neph"><script>document.body.dataset.board=new URLSearchParams(location.search).get("board")==="ocr"?"ocr":"aqa";</script>
+<nav class="sim-utility-nav" aria-label="Simulation navigation"><a href="/teaching/simulations/">← All simulations</a><span class="board-group"><span id="board-label">Exam board</span><span class="board-seg" role="group" aria-labelledby="board-label"><a href="./" data-board="aqa">AQA</a><a href="./?board=ocr" data-board="ocr">OCR A</a></span></span><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a></nav>
+
+<header>
+  <div class="brand">
+    <h1 class="t">The kidney and ADH</h1>
+    <div class="s">Filtering blood and controlling water · <span id="spec">AQA 3.6.4.3</span></div>
+  </div>
+  <div id="sim-modes"></div>
+  <div class="tabs" role="group" aria-label="Choose a view">
+    <button class="tab" data-view="neph" aria-pressed="true">The nephron</button>
+    <button class="tab" data-view="adh" aria-pressed="false">Water balance</button>
+  </div>
+</header>
+
+<main>
+  <section id="neph-panel" class="read mod" aria-label="The nephron, step by step">
+    <p class="say" id="n-msg" aria-live="polite"></p>
+    <div class="view">
+      <nav class="crumbs" aria-label="Zoom level"><button data-go="body">Body</button><span aria-hidden="true">›</span><button data-go="kidney">Kidney</button><span aria-hidden="true">›</span><button data-go="neph">Nephron</button><span aria-hidden="true" class="cu">›</span><b class="cu" id="cu-name"></b></nav>
+      <svg id="stage" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="The picture for this step. The message describes it."></svg>
+      <ul class="key" id="key" aria-label="Key"></ul>
+    </div>
+    <div class="step">
+      <div class="stepper"><button class="act ghost" id="n-back">Back</button><button class="act primary" id="n-play">▶ Play</button><button class="act ghost" id="n-next">Next</button></div>
+      <p class="count" id="n-count"></p>
+    </div>
+    <div class="side"><div id="n-side"></div></div>
+  </section>
+  <section id="adh-panel" class="read mod" hidden aria-label="Water balance and ADH">
+    <p class="say" id="a-msg" aria-live="polite"></p>
+    <div class="view"><svg id="ring" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Blood flows in a loop past the hypothalamus and the posterior pituitary, then past the collecting ducts in the kidney. A scale in the middle shows the water potential of the blood. The message describes each change."></svg></div>
+    <div class="side"><div>
+      <div class="btn-row"><button class="act primary" id="a-sweat">Lose water in sweat</button><button class="act primary" id="a-drink">Drink a lot of water</button></div>
+      <div class="btn-row"><button class="act ghost" id="a-run">⏸ Pause</button><button class="act ghost" id="a-reset">↻ Restart</button></div>
+      <dl class="reads"><div><dt>ADH in the blood</dt><dd id="a-adh"></dd></div><div><dt>Water reabsorbed from the collecting ducts</dt><dd id="a-re"></dd></div><div><dt>Urine</dt><dd id="a-ur"></dd></div></dl>
+      <div><p class="gt" id="gt">Water potential of the blood over time</p><svg id="graph" viewBox="0 0 320 104" role="img" aria-labelledby="gt"></svg></div>
+      <details class="notes"><summary>Key words</summary>
+        <p><b>ADH (antidiuretic hormone):</b> “anti” means against, and “diuretic” means something that makes you produce more urine. ADH makes you produce less urine.</p>
+        <p><b>Osmoregulation:</b> control of the water potential of the blood.</p>
+        <p><b>Osmoreceptors:</b> cells in the hypothalamus that detect changes in the water potential of the blood.</p>
+        <p><b>Posterior pituitary:</b> the back part of the pituitary gland. It releases ADH into the blood. The ADH is made in the hypothalamus.</p>
+        <p><b>Negative feedback:</b> a change starts a response that reverses the change.</p></details>
+      <details class="notes"><summary>What is simplified</summary>
+        <p>ADH cannot add water to the body. It reduces the amount lost. Here, food and drink keep adding a little water, so the water potential of the blood returns to normal. If you lose a lot of water, you also feel thirsty and drink more.</p>
+        <p>The changes take seconds here. In the body, they take minutes to hours.</p></details>
+    </div></div>
+  </section>
+  <section id="ask-panel" class="read" hidden aria-labelledby="ask-title">
+    <div class="read-trace"><h2 id="ask-title"></h2><svg id="ask-fig" class="read-fig" xmlns="http://www.w3.org/2000/svg" role="img"></svg></div>
+    <div class="read-q"><div id="qbox"><p id="save-warning" class="note" role="status" hidden>Your answers could not be saved on this device.</p><section aria-label="Questions" id="tasks"></section></div></div>
+  </section>
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+</main>
+<footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
+
+<script src="/assets/sim-modes.js"></script>
+<script src="/assets/sim-help.js"></script><script src="/assets/sim-questions.js"></script>
+<script>
+"use strict";
+/* ============================================================
+   THE KIDNEY AND ADH — AQA 3.6.4.3 and OCR A 5.1.2(c), (d).
+   One stage zooms from the body to a kidney, to one nephron, to the membranes of its cells. Play or Next adds one idea at a
+   time; a part of the nephron can be pressed at any time to open its close-up. The close-ups are models: particles drift at
+   random until they reach a protein that fits them. Filtrate is always yellow (darker = more concentrated) and on the left,
+   blood is pink and on the right. Sodium, glucose, carrier proteins and water look as they do in the lesson animations.
+   ============================================================ */
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rand=(a,b)=>a+Math.random()*(b-a),lerp=(a,b,t)=>a+(b-a)*t;
+const OCR=document.body.dataset.board==="ocr",CALM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const C={blood:"#fbe3e1",bloodS:"#a8505c",fil:"#fdf3cf",filD:"#d9a92f",filS:"#8a6a1c",cell:"#eaf5ef",cellS:"#32776d",car:"#2a7d46",na:"#1e96a0",cl:"#74782a",glu:"#6b3fb5",wat:"#1f6fb5",atp:"#f2b04a",adh:"#e9a45f",adhS:"#8a4a12",aqp:"#a9c8ea",aqpS:"#3f6b9c",urea:"#7c6a4d",pro:"#dcae7e",proS:"#8a5a2a",cort:"#f7e4db",med:"#efcdbf"};
+let H=480,W=400,view="neph";
+/* ---------- drawing ---------- */
+const TR=(x,y,t,o)=>`<g transform="rotate(-90 ${x} ${y})">${T(x,y,t,o)}</g>`;
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${Math.max(o.s||16,W<500?15.9:0)}" font-weight="${o.w||500}" fill="${o.c||"#111"}"${o.h?` stroke="${o.h}" stroke-width="4" stroke-linejoin="round" paint-order="stroke"`:""}>${t.split("\n").map((l,i)=>i?`<tspan x="${x}" dy="1.15em">${l}</tspan>`:l).join("")}</text>`;
+const band=(x,w,f)=>`<rect x="${x}" y="0" width="${w}" height="35" fill="${f}"/>`;
+const lead=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" stroke="#111" stroke-width="1.1" fill="none"/>`;
+const arrow=(x1,y1,x2,y2,c,w=5)=>{const a=Math.atan2(y2-y1,x2-x1),h=w*2.4,X=x2-Math.cos(a)*h,Y=y2-Math.sin(a)*h,s=Math.sin(a)*h*.72,k=Math.cos(a)*h*.72;return `<path d="M${x1} ${y1}L${X} ${Y}" stroke="${c}" stroke-width="${w}" fill="none"/><path d="M${x2} ${y2}L${X-s} ${Y+k}L${X+s} ${Y-k}Z" fill="${c}"/>`;};
+function wavy(x1,y1,x2,y2,c=C.wat,w=2.6){const n=Math.hypot(x2-x1,y2-y1),a=Math.atan2(y2-y1,x2-x1),e=n-11,q=Math.max(2,Math.round(e/11));let d="M0 0";for(let i=0;i<q;i++){const s=e/q;d+=`q${s/2} ${i%2?6:-6} ${s} 0`;}
+  return `<g transform="translate(${x1} ${y1}) rotate(${a*180/Math.PI})"><path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="M${n} 0L${n-13} -6.500V6.500Z" fill="${c}"/></g>`;}
+const hex=r=>Array.from({length:6},(_,i)=>{const a=Math.PI/6+i*Math.PI/3;return (Math.cos(a)*r).toFixed(1)+","+(Math.sin(a)*r).toFixed(1);}).join(" ");
+const inner=(t,s=8.5)=>`<text text-anchor="middle" y="${s*.36}" font-size="${s}" font-weight="700" fill="#fff">${t}</text>`;
+const SYM={na:`<circle r="9.500" fill="${C.na}" stroke="#0b4d54"/>`+inner("Na⁺"),cl:`<circle r="9.500" fill="${C.cl}" stroke="#3f4212"/>`+inner("Cl⁻"),glu:`<polygon points="${hex(10.5)}" fill="${C.glu}" stroke="#3d1f73"/>`+inner("g",11),
+  wat:`<circle r="4.200" fill="${C.wat}"/>`,urea:`<path d="M0 -9L9 0L0 9L-9 0Z" fill="${C.urea}" stroke="#3f3420"/>`+inner("u",9),pro:`<path d="M-13 2C-15 -9 -5 -14 3 -12C13 -11 16 -2 12 5C9 13 -3 14 -8 10C-12 8 -12 5 -13 2Z" fill="${C.pro}" stroke="${C.proS}" stroke-width="1.5"/>`,
+  rbc:`<circle r="17" fill="#d9706a" stroke="#8f2f2f" stroke-width="1.500"/><circle r="8" fill="#e58f88"/>`,adh:`<circle r="8" fill="${C.adh}" stroke="${C.adhS}" stroke-width="1.500"/>`};
+const NAME={na:"sodium ion",cl:"chloride ion",glu:"glucose",wat:"water",urea:"urea",pro:"protein",rbc:"red blood cell",adh:"ADH"};
+const pill=(x,y,t,o={})=>{const s=Math.max(o.s||14,W<500?15.9:0),w=(o.w||t.length*s*.56)+16;return `<g><rect x="${x-w/2}" y="${y-s}" width="${w}" height="${s*1.75}" rx="${s*.8}" fill="${o.f||"#fff"}" stroke="${o.k||"#24323e"}" stroke-width="1.300"/>${T(x,y+s*.24,t,{s,w:700,c:o.c})}</g>`;};
+/* A carrier protein: two halves with a pocket between them. m = 0 opens left, m = 1 opens right. */
+function carrier(id,x,y,gap){return `<g id="${id}" data-gap="${gap}" transform="translate(${x} ${y})"><path class="u" fill="${C.car}" stroke="#123f22"/><path class="d" fill="${C.car}" stroke="#123f22"/></g>`;}
+function setCarrier(id,m){const g=$(id);if(!g)return;const G=+g.dataset.gap/2,h=G+17,w=21,l=G*(1-m),r=G*m;g.querySelector(".u").setAttribute("d",`M${-w} ${-h}H${w}V${-r-.5}L${-w} ${-l-.5}Z`);g.querySelector(".d").setAttribute("d",`M${-w} ${h}H${w}V${r+.5}L${-w} ${l+.5}Z`);}
+/* ---------- particles ---------- */
+let pts=[],layer=null;
+function add(k,x,y,o={}){const e=document.createElementNS("http://www.w3.org/2000/svg","g");e.innerHTML=SYM[k];layer.appendChild(e);const p={k,x,y,vx:rand(-1,1),vy:rand(-1,1),cool:0,el:e,op:1,...o};pts.push(p);return p;}
+function drop(p){p.el.remove();pts.splice(pts.indexOf(p),1);}
+function drift(p,b,v=1.3,flow=0){if(p.cool>0)p.cool--;p.vx=clamp(p.vx+rand(-.16,.16),-v,v);p.vy=clamp(p.vy+rand(-.16,.16),-v,v);p.x+=p.vx;p.y+=p.vy+flow;if(p.x<b[0]){p.x=lerp(p.x,b[0],.3);p.vx=Math.abs(p.vx);}if(p.x>b[2]){p.x=lerp(p.x,b[2],.3);p.vx=-Math.abs(p.vx);}if(!flow){if(p.y<b[1]){p.y=b[1];p.vy=Math.abs(p.vy);}if(p.y>b[3]){p.y=b[3];p.vy=-Math.abs(p.vy);}}}
+const go=(p,x,y,s)=>{const d=Math.hypot(x-p.x,y-p.y);if(d<=s){p.x=x;p.y=y;return true;}p.x+=(x-p.x)/d*s;p.y+=(y-p.y)/d*s;return false;};
+const RAD={na:10,cl:10,glu:11,wat:4.500,urea:10,pro:15,rbc:18,adh:9};
+function apart(list){for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){const a=list[i],b=list[j],r=RAD[a.k]+RAD[b.k]+1,dx=b.x-a.x,dy=b.y-a.y,q=dx*dx+dy*dy;if(q<r*r&&q>.01){const d=Math.sqrt(q),s=(r-d)*.12/d;if(!a.at){a.x-=dx*s;a.y-=dy*s;}if(!b.at){b.x+=dx*s;b.y+=dy*s;}}}}
+const paint=()=>{const up=shown==="glom";for(const p of pts){p.el.setAttribute("transform",`translate(${p.x.toFixed(1)} ${(up?H-p.y:p.y).toFixed(1)})`);if(p.op!==p.lo){p.lo=p.op;p.el.setAttribute("opacity",p.op.toFixed(2));}}};
+const count=f=>pts.filter(f).length;
+/* ---------- the nephron map ---------- */
+const PATH={pct:"M134 118C150 118 148 80 164 80S176 150 190 150S200 86 214 92S222 150 222 198",loop:"M222 196V396A27 27 0 0 0 276 396V196",dct:"M276 196C276 150 280 94 292 94S302 150 314 150S322 100 336 108S358 134 379 134",cd:"M379 70V486"};
+const ox=()=>(W-400)/2;
+const TITLE={glom:"glomerulus and Bowman’s capsule",pct:"proximal convoluted tubule",loop:"loop of Henle",duct:"distal convoluted tubule and collecting duct"};
+const tube=(d,f,w=20)=>`<path d="${d}" fill="none" stroke="${C.filS}" stroke-width="${w+5}"/><path d="${d}" fill="none" stroke="${f}" stroke-width="${w}"/>`;
+const DASH='fill="#1d5b9e" fill-opacity="0" stroke="#1d5b9e" stroke-opacity=".75" stroke-width="2" stroke-dasharray="7 5" class="box"';
+const dashed=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" ${DASH}/>`;
+const pipe=(d,w,c="#ec9a94",wall=3)=>`<path d="${d}" stroke="${C.bloodS}" stroke-width="${w}"/><path d="${d}" stroke="${c}" stroke-width="${w-wall}"/>`;
+/* Bowman's capsule is a cup with two walls. The glomerulus sits in the cup. Blood enters and leaves on one side; the tubule leaves on the other. */
+function corpuscle(x0){const loops=["M63 111C62 92 80 82 90 90S88 108 74 112","M84 98C92 82 112 86 114 98S100 114 90 108","M100 104C116 98 126 112 118 122S98 124 96 114","M108 122C118 132 106 148 94 142S92 124 104 122","M94 132C94 148 74 150 70 138S82 122 92 130","M63 125C66 132 78 130 80 122S72 110 78 116"];
+  return `<path d="M141 107.500A48 48 0 0 0 50 99Q50 107 59 105A33 33 0 1 1 59 131Q50 129 50 137A48 48 0 0 0 141 128.500Z" fill="${C.fil}"/><circle cx="90" cy="118" r="31.500" fill="#f8d9d5"/>
+  <g fill="none" stroke-linecap="butt">${pipe(x0>-1?"M-2 176C14 174 32 158 46 139Q54 127 66 125":`M${x0} 172C${x0+60} 172 22 170 46 139Q54 127 66 125`,18)}<path d="M66 111Q54 110 47 99C41 86 36 78 36 69Q36 56 50 56H124" stroke="url(#gEfS)" stroke-width="10"/><path d="M66 111Q54 110 47 99C41 86 36 78 36 69Q36 56 50 56H124" stroke="url(#gEf)" stroke-width="7"/></g><g fill="none" stroke-linecap="round">${loops.map(d=>pipe(d,9.500)).join("")}</g>
+  <path d="M141 107.500A48 48 0 0 0 50 99Q50 107 59 105A33 33 0 1 1 59 131Q50 129 50 137A48 48 0 0 0 141 128.500" fill="none" stroke="${C.filS}" stroke-width="2.800" stroke-linejoin="round"/>
+  <g pointer-events="none">${x0>-1?arrow(8,174,26,161,"#7d1f1f",2.600):arrow(-84,172,-56,172,"#7d1f1f",2.600)}${arrow(41,93,36.500,75,"#7d1f1f",2)}</g>`;}
+function nephron(o={}){                              // o.on: parts in focus; o.names; o.press; o.grad: ions in the medulla
+  const f=k=>!o.on||o.on.includes(k)?1:.28,P=(k,s)=>o.press?`<g class="part" data-part="${k}" role="button" tabindex="0" aria-label="Open the close-up of the ${TITLE[k]}">${s}</g>`:s,x0=-ox(),x1=400+ox(),w=o.wide?W:400;
+  const only=o.on,BOX={glom:[38,62,104,111],pct:[147,62,91,114],loop:[186,204,105,236],dct:[263,62,92,114],cd:[362.5,62,33,412]};
+  const box=k=>o.press?`<rect x="${BOX[k][0]}" y="${BOX[k][1]}" width="${BOX[k][2]}" height="${BOX[k][3]}" rx="12" ${DASH}${only&&!only.includes(k)?' opacity="0"':""}/>`:"";
+  const hit=d=>o.press?`<path class="hit" d="${d}" fill="none" stroke="#1d5b9e" stroke-opacity="0" stroke-width="46" stroke-linecap="round"/>`:"";
+  return `<defs><linearGradient id="gEfS" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="120" y2="0"><stop offset="0" stop-color="${C.bloodS}"/><stop offset="1" stop-color="${C.bloodS}" stop-opacity="0"/></linearGradient><linearGradient id="gEf" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="120" y2="0"><stop offset="0" stop-color="#ec9a94"/><stop offset="1" stop-color="#ec9a94" stop-opacity="0"/></linearGradient><linearGradient id="gLoop" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="410"><stop offset="0" stop-color="${C.fil}"/><stop offset="1" stop-color="${C.fil}"/></linearGradient><linearGradient id="gCd" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="480"><stop offset="0" stop-color="${C.fil}"/><stop offset="1" stop-color="#f1d03f"/></linearGradient><linearGradient id="gMed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.med}"/><stop offset="1" stop-color="${o.salt?"#d99a80":C.med}"/></linearGradient></defs>
+  <rect x="${x0}" y="0" width="${W}" height="222" fill="${C.cort}"/><rect x="${x0}" y="222" width="${W}" height="${H-222}" fill="url(#gMed)"/><path d="M${x0} 222H${x1}" stroke="#a65f4c" stroke-width="1.500" stroke-dasharray="6 5"/>
+  ${o.press?(d=>o.vr?`<g fill="none" opacity="${!o.on||o.on.includes("loop")?1:.45}">${pipe(d,6,"#ec9a94",2.200)}<path class="flow" d="${d}" stroke="#fff" stroke-opacity=".85" stroke-width="1.600" stroke-dasharray="3 13"/></g>`:`<path d="${d}" fill="none" stroke="#c4605a" stroke-width="5" opacity=".38"/>`)(`M48 56H226Q240 56 240 70V394C240 432 252 447 268 447H281Q295 447 295 433V70Q295 56 309 56H${x1}`):""}
+  ${P("duct",`<g opacity="${f("cd")}">${hit(PATH.dct)}${tube(PATH.dct,C.fil)}${hit(PATH.cd)}${tube(PATH.cd,"url(#gCd)",24)}<path d="M364 133.500Q370 134 381 134" fill="none" stroke="${C.fil}" stroke-width="20"/>${[206,290].map(y=>{const L=W>500?34:9,d=`M${392+L} ${y-L*.5}L387 ${y+4}`;return `<path d="${d}" fill="none" stroke="${C.filS}" stroke-width="14"/><path d="M${392+L+2} ${y-L*.5-1}L385 ${y+5}" fill="none" stroke="${C.fil}" stroke-width="9.500"/>`;}).join("")}${o.names&&W>500&&(!o.on||o.on.includes("cd"))?T(516,243,"other nephrons\njoin here",{a:"end",s:15}):""}</g>${box("dct")}${box("cd")}`)}
+  ${P("loop",`<g opacity="${f("loop")}">${hit(PATH.loop)}${tube(PATH.loop,"url(#gLoop)")}</g>${box("loop")}`)}
+  ${P("pct",`<g opacity="${f("pct")}">${hit(PATH.pct)}${tube(PATH.pct,C.fil)}</g>${box("pct")}`)}
+  ${P("glom",`<g opacity="${f("glom")}">${corpuscle(x0)}</g>${box("glom")}`)}
+  <g id="pts"></g>${o.press?`<g pointer-events="none">${[[90,118],[190,118],[249,423],[379,330]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="11.500" fill="${o.n===i+1?"#101f2e":"#fff"}" stroke="#101f2e" stroke-width="2"/>`+T(p[0],p[1]+5.700,String(i+1),{s:16,w:800,c:o.n===i+1?"#fff":"#111"})).join("")}</g>`:""}${o.vr?T(180,412,"vasa recta",{a:"end",s:15,w:700,c:"#8f2f2f"}):""}
+  ${o.names?`<g pointer-events="none">${o.on&&!o.on.includes("glom")?"":T(20,26,"glomerulus",{a:"start"})+lead(72,31,88,98)+T(26,197,"Bowman’s capsule",{a:"start"})+lead(90,183,90,163)}${o.on&&!o.on.includes("pct")?"":T(177,28,"proximal\nconvoluted tubule",{s:15.5})}${o.on&&!o.on.includes("dct")?"":T(322,28,"distal\nconvoluted tubule",{s:15.5})}${o.on&&!o.on.includes("loop")?"":TR(205,262,"descending limb",{s:15})+TR(259,262,"ascending limb",{s:15})+T(249,469,"loop of Henle")}${o.on&&!o.on.includes("cd")?"":W>500?T(402,330,"collecting duct",{a:"start"}):TR(358,250,"collecting duct",{s:15})}</g>`:""}
+  ${o.zones===false?"":(W>500&&(!o.on||o.on.includes("glom"))?T(x0+8,146,"afferent arteriole",{a:"start",s:15})+T(22,64,"efferent arteriole",{a:"end",s:15}):"")+T(x0+8,214,"cortex",{a:"start",c:"#7a3a28",s:15,w:700})+T(x0+8,242,"medulla",{a:"start",c:"#7a3a28",s:15,w:700})}`;}
+/* Flow on the map. Small arrowheads inside the tube show which way the fluid moves. Nothing else moves here: what leaves the
+   tube at each step is shown by an arrow in the colour of that substance. */
+function mapStart(){const e=document.createElementNS("http://www.w3.org/2000/svg","path");e.setAttribute("d","M92 118L"+PATH.pct.slice(1)+PATH.loop.slice(PATH.loop.indexOf("V"))+PATH.dct.slice(PATH.dct.indexOf("C"))+"V486");
+  const n=e.getTotalLength(),S=HOME[st.step]||{};let h="";
+  for(let d=66;d<n-24;d+=58){const p=e.getPointAtLength(d),q=e.getPointAtLength(d+1.5),a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI,r=p.x>366?"cd":p.y>197&&p.x<290?"loop":p.x<228?"pct":"dct";
+    h+=`<path transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${a.toFixed(1)})" d="M5.500 0L-4 -5.200L-1.500 0L-4 5.200Z" fill="#6b500f" opacity="${S.on&&!S.on.includes(r)?.2:.85}"/>`;}
+  layer.innerHTML=h;}
+function mapStep(){}
+/* ---------- body and kidney ---------- */
+const bean=(x,y,s,k=1)=>`<path transform="translate(${x} ${y}) scale(${s*k} ${k})" d="M-4 -40C-24 -40 -30 -18 -30 0S-24 40 -4 40C12 40 14 24 8 12C4 4 4 -4 8 -12C14 -24 12 -40 -4 -40Z" fill="#c0705a" stroke="#7a3a28" stroke-width="${2.5/k}"/>`;
+const INK={art:"#7d2323",vein:"#274c7c",cap:"#6e3527"};
+/* The body from the front. The kidneys are at the back of the abdomen, partly under the lowest ribs; the right kidney (on the left of the
+   picture) is a little lower. The vena cava is on the body's right and the aorta on its left. Each renal vein is in front of its renal
+   artery; the right renal artery passes behind the vena cava and the left renal vein passes in front of the aorta. */
+function bodyArt(){const c=W/2,LX=6+ox()*.6,RX=W-6-ox()*.6,side=m=>`C${c+m*20} 46 ${c+m*70} 44 ${c+m*84} 70C${c+m*88} 90 ${c+m*80} 110 ${c+m*78} 132C${c+m*76} 180 ${c+m*73} 230 ${c+m*73} 274C${c+m*73} 312 ${c+m*80} 332 ${c+m*80} 370C${c+m*80} 410 ${c+m*80} 450 ${c+m*80} ${H+4}`;
+  const arm=m=>`<path d="M${c+m*80} 64C${c+m*104} 68 ${c+m*112} 110 ${c+m*110} 170C${c+m*108} 260 ${c+m*114} 360 ${c+m*116} ${H+4}H${c+m*94}C${c+m*92} 380 ${c+m*88} 280 ${c+m*78} 190Z" fill="#faf1e8" stroke="#dcc9b8" stroke-width="1.800"/>`;
+  const ves=(d,k,f,w)=>`<path d="${d}" stroke="${k}" stroke-width="${w+4}"/><path d="${d}" stroke="${f}" stroke-width="${w}"/>`,R="#8f2f2f",r="#d9706a",B="#34608f",bl="#7fa8d4",ky=[260,252];
+  const ur=m=>`M${c+m*39} ${ky[m<0?0:1]+13}C${c+m*27} 300 ${c+m*36} 360 ${c+m*15} 404`;
+  return `<rect width="${W}" height="${H}" fill="#fbfaf6"/>${arm(-1)}${arm(1)}
+  <path d="M${c-18} 4V30${side(-1)}H${c+80}C${c+80} 450 ${c+80} 410 ${c+80} 370C${c+80} 332 ${c+73} 312 ${c+73} 274C${c+73} 230 ${c+76} 180 ${c+78} 132C${c+80} 110 ${c+88} 90 ${c+84} 70C${c+70} 44 ${c+20} 46 ${c+18} 30V4" fill="#f6e7da" stroke="#b9977c" stroke-width="2.500"/>
+  <g fill="none" stroke="#cdb09a" stroke-width="2" stroke-linecap="round"><path d="M${c-69} 262C${c-58} 226 ${c-26} 200 ${c} 186C${c+26} 200 ${c+58} 226 ${c+69} 262"/><path d="M${c} 456V${H}"/><path d="M${c-3} 318a3 4 0 1 0 6 0"/></g>
+  <g fill="none">${ves(`M${c+8} ${ky[0]-6}H${c-38}`,R,r,4)}${ves(`M${c+8} ${ky[1]-6}H${c+38}`,R,r,4)}${ves(`M${c+8} 126V332`,R,r,9)}${ves(`M${c-10} 126V332`,B,bl,11)}${ves(`M${c-10} ${ky[0]+6}H${c-38}`,B,bl,6)}${ves(`M${c-10} ${ky[1]+6}H${c+38}`,B,bl,6)}
+  <path d="${ur(-1)}${ur(1)}" stroke="#a08431" stroke-width="7"/><path d="${ur(-1)}${ur(1)}" stroke="#f6e8b8" stroke-width="4"/></g>
+  <g class="part" data-go="kidney" role="button" tabindex="0" aria-label="Go to one kidney">${bean(c-44,ky[0],1,.72)}${bean(c+44,ky[1],-1,.72)}${dashed(c-72,224,46,72)}</g><path d="M${c} 430V458" stroke="#a08431" stroke-width="8"/><path d="M${c} 430V460" stroke="#f6e8b8" stroke-width="5"/><path d="M${c-22} 402C${c-12} 396 ${c+12} 396 ${c+22} 402C${c+26} 420 ${c+12} 434 ${c} 434S${c-26} 420 ${c-22} 402Z" fill="#f6e8b8" stroke="#a08431" stroke-width="2.500"/>
+  <g pointer-events="none">${T(LX,206,"kidney",{a:"start"})+lead(LX+52,204,c-62,246)}${T(LX,336,"ureter",{a:"start"})+lead(LX+48,331,c-39,331)}${T(LX,424,"bladder",{a:"start"})+lead(LX+58,420,c-23,416)}${T(RX,462,"urethra",{a:"end"})+lead(RX-60,457,c+5,448)}
+  ${T(RX,174,"renal\nartery",{a:"end",c:INK.art,w:600})}<path d="M${RX-56} 182H${c+56}L${c+21} ${ky[1]-8}" stroke="#111" stroke-width="1.100" fill="none"/>${T(RX,312,"renal\nvein",{a:"end",c:INK.vein,w:600})}<path d="M${RX-46} 318H${c+50}L${c+24} ${ky[1]+9}" stroke="#111" stroke-width="1.100" fill="none"/></g>`;}
+/* A kidney cut open. Each pyramid of the medulla ends in a blunt tip that sits in a cup, a minor calyx. Minor calyces join to form
+   major calyces, and these join the renal pelvis, a funnel that narrows into the ureter. */
+const OUTLINE="M322 48C240 10 140 88 140 205C140 322 240 400 322 362C374 336 366 286 344 257C328 232 328 178 344 153C366 124 374 74 322 48Z",PELVIS="M292 178C316 172 332 200 340 222C366 226 394 252 394 296V478H380V296C380 264 366 248 346 244C326 248 310 242 292 232C286 220 286 190 292 178Z";
+/* At the hilum the renal vein is in front, the renal artery is behind it, and the renal pelvis is at the back. So the pelvis is drawn first and the vein last.
+   As textbooks draw it, the artery is at the top, the vein is just under it, and the ureter leaves from the bottom. */
+const VESSELS=`<g fill="none"><path d="M700 150H440C400 150 372 170 330 178" stroke="#8f2f2f" stroke-width="15"/><path d="M700 150H440C400 150 372 170 330 178" stroke="#d9706a" stroke-width="10"/><path d="M700 216H460C410 216 380 206 330 203" stroke="#34608f" stroke-width="19"/><path d="M700 216H460C410 216 380 206 330 203" stroke="#7fa8d4" stroke-width="14"/></g>`;
+function kidneyInside(lv){const c=[268,205],P=(a,q)=>[c[0]+Math.cos(a)*lerp(44,108,q),c[1]+Math.sin(a)*lerp(64,144,q)],n=p=>p.map(v=>v.toFixed(1)).join(" "),D=Math.PI/180,U="282 164",V="282 246";
+  const join={268:U,236:U,200:U,160:V,124:V,92:V};let cups="",stem="",pyr="";
+  for(const t of [92,124,160,200,236,268]){const a=t*D,h=(t===160||t===200?16.500:14)*D,A=P(a,0),B=P(a,1),L=Math.hypot(B[0]-A[0],B[1]-A[1]),d=[(B[0]-A[0])/L,(B[1]-A[1])/L],m=[-d[1],d[0]],at=(u,v)=>[A[0]+d[0]*u+m[0]*v,A[1]+d[1]*u+m[1]*v];
+    cups+=`M${n(at(16,13))}C${n(at(4,15))} ${n(at(-5,10))} ${n(at(-9,0))}C${n(at(-5,-10))} ${n(at(4,-15))} ${n(at(16,-13))}Z`;stem+=`M${n(at(-5,0))}L${join[t]}`;
+    const e1=P(a-h,1),e2=P(a+h,1),top=P(a,1.100);pyr+=`<path d="M${n(e1)}Q${n(top)} ${n(e2)}L${n(at(5,5))}Q${n(at(-4,0))} ${n(at(5,-5))}Z" fill="#dd9c86" stroke="#a65f4c" stroke-width="1.800" stroke-linejoin="round"/>`+(lv<2?"":[-.66,-.33,0,.33,.66].map(v=>`<path d="M${n(at(12,v*5))}L${n(P(a+h*v,.95))}" stroke="#c07f6a" stroke-width="1.100"/>`).join(""));}
+  const tract=(k,w)=>`<path d="${stem}" stroke="${k}" stroke-width="${10+w}"/><path d="M${U}L302 192M${V}L302 218" stroke="${k}" stroke-width="${17+w}"/><path d="${PELVIS}" fill="${k}" stroke="${k}" stroke-width="${w}"/>`,cup=k=>lv<2?"":`<path d="${cups}" fill="${k}" stroke="${k}" stroke-width="${k==="#a08431"?3.500:0}"/>`;
+  return `<path d="${OUTLINE}" fill="${C.cort}" stroke="#8f4a39" stroke-width="6"/><path d="M340 160C334 128 296 118 266 128C232 142 218 172 218 205S232 268 266 282C296 292 334 282 340 250C326 226 326 184 340 160Z" fill="#fdf6e6"/>
+  <g stroke-linejoin="round" stroke-linecap="round" fill="none">${cup("#a08431")}${tract("#a08431",3.500)}${cup("#f6e8b8")}${tract("#f6e8b8",0)}</g>${VESSELS}${pyr}`;}
+const kidneyOutside=()=>`<g stroke-linejoin="round"><path d="${PELVIS}" fill="#a08431" stroke="#a08431" stroke-width="3.500"/><path d="${PELVIS}" fill="#f6e8b8"/></g>${VESSELS}<path d="${OUTLINE}" fill="#b9624f" stroke="#8f4a39" stroke-width="6"/><path d="M300 76C236 60 176 120 172 196" fill="none" stroke="#d58a76" stroke-width="10" stroke-linecap="round" opacity=".7"/>`;
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="#111"/>`,to=(a,b,x,y)=>lead(a,b,x,y)+dot(x,y);
+function kidneyArt(lv,end){const k=W>500?.98:.86,dx=W>500?40:-105,dy=W>500?36:58,X=x=>x*k+dx,Y=y=>y*k+dy,lx=W>500?10:6,wide=W>500;
+  const L=(t,y,x1,y1,w)=>wide?T(lx,y,t,t==="renal capsule"?{a:"start",c:INK.cap,w:600}:{a:"start"})+to(lx+w,y-4,X(x1),Y(y1)):"";
+  return `<rect width="${W}" height="${H}" fill="#fbfaf6"/><g transform="translate(${dx} ${dy}) scale(${k})">${lv?kidneyInside(lv):kidneyOutside()}
+  ${lv<2?`<g class="part" data-go="next" role="button" tabindex="0" aria-label="${lv?"Look closer at the cut kidney":"Cut the kidney open"}">${dashed(126,28,256,354)}</g>`:`<g class="part" data-go="neph" role="button" tabindex="0" aria-label="Go to one nephron, in the cortex and the medulla">${dashed(144,132,88,62)}</g>`}</g>
+  <g pointer-events="none">${lv===0?(wide?L("renal capsule",150,146,150,104):T(20,40,"renal capsule",{a:"start",c:INK.cap,w:600})+to(70,46,X(200),Y(70)))
+   :(wide?(lv===1?L("renal capsule",60,200,68,104):"")+L("cortex",lv===1?130:96,lv===1?160:174,lv===1?150:112,54)+L("medulla",330,222,298,66):T(20,40,"cortex",{a:"start"})+to(46,46,X(180),Y(108))+T(20,440,"medulla",{a:"start"})+to(60,424,X(224),Y(300))+(lv===1?T(120,22,"renal capsule",{a:"start",c:INK.cap,w:600})+to(150,28,X(226),Y(52)):""))}
+  ${T(W-8,Y(124),"renal artery",{a:"end",c:INK.art,w:600})}${T(W-8,Y(252),"renal vein",{a:"end",c:INK.vein,w:600})}${T(X(404),Y(410),"ureter",{a:"start"})}${end?arrow(X(388),Y(300),X(388),Y(354),"#5d450c",4)+T(X(404),Y(346),"urine",{a:"start",w:700,c:"#5d450c"}):""}
+  ${lv===2?T(X(384),Y(26),"calyx",{a:"start"})+to(X(382),Y(28),X(262),Y(158)):""}${lv?T(X(412),Y(296),"renal pelvis",{a:"start"})+to(X(410),Y(290),X(356),Y(238)):""}</g>`;}
+/* ---------- close-up: glomerulus ---------- */
+const wallAt=y=>{const l=X.l,b=X.b,e=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};return y<104?lerp(b-78,l,e((y-26)/74)):lerp(l,b-40,e((y-372)/72));};
+const X={};let D={};
+const GL={flow:1,leak:false};
+function glomArt(s){const b=X.b=W>500?330:190,l=b-(W>500?176:140),G=X.gaps=[96,168,240,312,384];X.l=l;X.in=l+30;
+  const seg=(x,w,f,k,r,off)=>{let h="",y=40;for(const g of [...G,470]){const a=y+off,e=g-9+off;h+=`<rect x="${x}" y="${a}" width="${w}" height="${e-a}" rx="${r}" fill="${f}" stroke="${k}" stroke-width="1.500"/>`;y=g+9;}return h;};
+  const holes=GL.leak?[168,312]:[];let bm="",y=0;for(const g of [...holes,H]){const e=g===H?H:g-17;bm+=`<rect x="${b+16}" y="${y}" width="11" height="${e-y}" fill="#c9b48a" stroke="#7d6a40" stroke-width="1.300"/>`;y=g+17;}
+  const fa=GL.flow*34;
+  return `<rect width="${W}" height="${H}" fill="${C.fil}"/><g transform="translate(0 ${H}) scale(1 -1)"><path d="M${b-78} -4V28C${b-78} 58 ${l} 52 ${l} 104V372C${l} 424 ${b-40} 414 ${b-40} 450V${H+4}H${b+16}V-4Z" fill="${C.blood}"/><rect width="${l}" height="${H}" fill="#fbfaf6"/><path d="M${b-78} -4V28C${b-78} 58 ${l} 52 ${l} 104V372C${l} 424 ${b-40} 414 ${b-40} 450V${H+4}H-4V-4Z" fill="#fbfaf6" stroke="${C.bloodS}" stroke-width="3"/>
+  ${seg(b,12,"#e58f88",C.bloodS,5,0)}${bm}<g>${G.map((g,i)=>{const t=i?G[i-1]+10:44;return `<path d="M${b+32} ${t}H${b+46}Q${b+60} ${(t+g)/2-5} ${b+46} ${g-10}H${b+32}Z" fill="#cfc3e6" stroke="#665e99" stroke-width="1.500"/>`;}).join("")}</g>
+  <g id="force">${s>=0?[132,204,276,348].map(y=>arrow(b-22-fa,y,b-3,y,"#b3261e",8)).join(""):""}</g></g><g id="pts"></g>
+  <rect x="${b-76}" y="${H-30}" width="72" height="30" fill="${C.blood}"/>${band(b+62,W-b-62,C.fil)}${T(b-40,H-10,"blood",{s:15,w:700,c:"#8f2f2f"})}${T(W-8,24,"filtrate",{a:"end",s:15,w:700,c:"#6b500f"})}
+  ${W>500?T(b-58,24,"efferent arteriole\n(narrower)",{a:"end"})+T(b-96,446,"afferent arteriole\n(wider)",{a:"end"})+(s<0?"":T(8,220,(GL.flow<1?"lower":"high")+"\nhydrostatic\npressure",{a:"start",c:"#b3261e",w:700})):T(4,18,"efferent\narteriole\n(narrower)",{a:"start",s:15})+T(4,428,"afferent\narteriole\n(wider)",{a:"start",s:15})}
+  ${s<1?"":T(W-8,W>500?90:70,W>500?"capillary wall (endothelium)":"capillary wall",{a:"end",s:15})+lead(W>500?W-208:W-118,W>500?86:66,b+8,W>500?126:120)+T(W-8,W>500?230:210,"basement\nmembrane",{a:"end",s:15})+lead(W-84,W>500?226:206,b+22,W>500?214:214)+T(W-8,W>500?370:360,"podocyte",{a:"end",s:15})+lead(W-82,W>500?366:356,b+52,350)}`;}
+function glomStart(){const b=X.b,l=X.l,put=(k,n)=>{for(let i=0;i<n;i++)add(k,rand(l+22,b-20),rand(0,H),{z:"b"});};put("rbc",3);put("pro",4);put("wat",20);put("glu",4);put("na",4);put("urea",4);D={out:0,pro:0,t:0};for(let i=0;i<900;i++)glomStep();}
+function glomStep(){const b=X.b,l=X.l,small=p=>p.k!=="rbc"&&(p.k!=="pro"||GL.leak);D.t++;
+  for(const p of pts){const r=RAD[p.k];if(p.z==="b"){const L=wallAt(p.y),F=.55+.15*GL.flow;
+      if(small(p)&&p.x>b-26&&p.y>60&&p.y<430&&!p.cool&&st.step>0){const G=p.k==="pro"?[168,312]:X.gaps,g=G.reduce((a,c)=>Math.abs(c-p.y)<Math.abs(a-p.y)?c:a);if(Math.abs(g-p.y)<34&&Math.random()<(p.k==="pro"?.03:.05*GL.flow)){if(!pts.some(o=>o!==p&&o.z==="g"&&o.g===g)){p.z="g";p.g=g;continue;}}}
+      drift(p,[Math.min(L+r+3,b-r-3),0,b-r-2,H],p.k==="rbc"?.4:1,F);if(small(p)&&st.step>0)p.x+=.12*GL.flow;p.x=clamp(p.x,Math.min(L+r+2,b-r-2),b-r-1);if(p.y>H+18){p.y=-18;p.x=rand(b-58,b-20);}}
+    else if(p.z==="g"){if(Math.abs(p.y-p.g)>1.5&&p.x<b-2)go(p,b-8,p.g,1.5);else if(go(p,b+72,p.g,1.5)){p.z="f";D.out++;if(p.k==="pro")D.pro=D.t;}}
+    else{drift(p,[b+62+r,0,W-r-3,H],1,.7);if(p.y>H+16){p.z="b";p.y=-16;p.x=rand(b-58,b-20);p.cool=40;}}}
+  apart(pts.filter(p=>p.z==="b"));apart(pts.filter(p=>p.z==="f"));}
+/* ---------- close-up: proximal convoluted tubule ---------- */
+const PC={high:false};
+function pctArt(s){const l=X.l=W>500?170:104,r=X.r=W>500?450:300;X.co=[l,150];X.pu=[r,120];X.gc=[r,262];
+  let mv="";for(let y=44;y<460;y+=26)if(Math.abs(y+6-150)>52)mv+=`<path d="M${l+2} ${y}H${l-20}a6.500 6.500 0 0 0 0 13H${l+2}" fill="${C.cell}" stroke="${C.cellS}" stroke-width="2.500"/>`;
+  const mito=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-26" y="-12" width="52" height="24" rx="12" fill="#f3c9a8" stroke="#a65f2c" stroke-width="2"/><path d="M-17 3l6-8 6 9 6-9 6 9 6-9 5 7" fill="none" stroke="#a65f2c" stroke-width="2"/></g>`;
+  return `<rect width="${W}" height="${H}" fill="${C.fil}"/><rect x="${r}" width="${W-r}" height="${H}" fill="${C.blood}"/><rect x="${l}" y="0" width="${r-l}" height="${H}" fill="${C.cell}"/><path d="M${l} 0V${H}M${r} 0V${H}" stroke="${C.cellS}" stroke-width="4"/>${mv}${mito((l+r)/2,W>500?440:446)}${mito((l+r)/2+(W>500?70:0),W>500?440:410)}
+  ${s>2?`<g id="watarrows">${[340,376].map(y=>wavy(l-58,y,r+(W>500?70:62),y)).join("")}</g>`:""}
+  ${carrier("pu",r,120,22)}${s>0?carrier("co",l,150,44):""}${s>1?carrier("gc",r,262,24):""}<g id="pts"></g><g id="atp"></g>
+  ${band(0,l-2,C.fil)}${band(l+2,r-l-4,C.cell)}${band(r+2,W-r,C.blood)}${T(l/2-(W>500?0:6),24,"filtrate",{s:15,w:700,c:"#6b500f"})}${T((l+r)/2,24,"cell of the tubule wall",{s:15,w:700,c:"#174f49"})}${T((r+W)/2,24,"blood",{s:15,w:700,c:"#8f2f2f"})}
+  ${T(r-26,62,W>500?"sodium–potassium pump":"pump",{a:"end",s:15,h:C.cell})}${s>0?T(l+28,W>500?146:204,W>500?"co-transporter\nprotein":"co-transporter",{a:"start",s:15,h:C.cell}):""}${s>1?T(r-28,W>500?258:304,W>500?"glucose\ncarrier protein":"carrier protein",{a:"end",s:15,h:C.cell}):""}${s>2?T((l+r)/2,330,"water, by osmosis",{s:15,w:700,c:C.wat,h:C.cell})+T(l-24,472,"microvilli",{a:"end",s:15,h:C.fil})+T((l+r)/2+(W>500?36:0),472,"mitochondria",{s:15,h:C.cell}):""}`;}
+function pctStart(){const l=X.l,r=X.r,F=()=>[rand(12,l-34),rand(0,H)],Q=()=>[rand(l+20,r-34),rand(40,400)],B=()=>[rand(r+34,W-12),rand(0,H)];
+  const s=st.step;for(let i=0;i<9;i++)add("na",...F(),{z:"f"});for(let i=0;i<(PC.high?11:4);i++)add("glu",...F(),{z:"f"});for(let i=0;i<(s?2:7);i++)add("na",...Q(),{z:"c"});for(let i=0;i<3;i++)add("glu",...Q(),{z:"c"});for(let i=0;i<4;i++)add("na",...B(),{z:"b"});
+  D={co:{m:0,n:null,g:null,t:0},pu:{m:0,n:null,t:0},gc:{m:0,n:null,t:0},t:0};for(const k of["co","pu","gc"])setCarrier(k,0);atp(0);if(s>2)pctWater(true);}
+function pctWater(on){if(on)for(let i=0;i<9;i++)add("wat",0,0,{z:"w",f:i/9,row:i%2,op:0});else pts.filter(p=>p.z==="w").forEach(drop);}
+function atp(on){const e=$("atp");if(e)e.innerHTML=pill(X.r-(W>500?60:52),W>500?120:126,on?"ADP + Pᵢ":"ATP",{f:C.atp,k:"#8a5200",s:13,w:on?52:26});}
+function seize(P,key,k,z,at,R=92){if(P[key]||P.t)return;let best=null,bd=R;for(const p of pts)if(p.k===k&&p.z===z&&!p.at&&!p.cool){const d=Math.hypot(p.x-at[0],p.y-at[1]);if(d<bd){bd=d;best=p;}}if(best&&(bd<30||Math.random()<.06)){P[key]=best;best.at=P;}}
+/* One carrier: hold what has bound, change shape, let it go on the other side, change back. */
+function work(P,id,site,held,to,then){const x=site[0],y=site[1];if(!P.t){let ok=true;for(const [p,dy] of held){if(!p){ok=false;continue;}if(!go(p,x-9,y+dy,2))ok=false;}if(ok&&held.length)P.t=1;return;}
+  P.t++;const m=P.t<26?0:P.t<62?(P.t-26)/36:P.t<112?1:P.t<148?1-(P.t-112)/36:0,e=m*m*(3-2*m);if(P.t===26&&then)then(1);
+  if(P.t<148)setCarrier(id,e);if(P.t<=62)for(const [p,dy] of held)p&&(p.x=x-9+18*e,p.y=y+dy);else if(P.t<112)for(const [p,dy,key] of held){if(p&&go(p,x+38,y+dy,1.5)){p.z=to;p.at=null;p.vx=1;p.cool=60;P[key]=null;}}
+  if(P.t>=148){P.t=0;if(then)then(0);}}
+function pctStep(){const l=X.l,r=X.r,s=st.step;D.t++;
+  const inC=count(p=>p.k==="na"&&p.z==="c");if(inC>1||s>0)seize(D.pu,"n","na","c",[r-30,120],s?150:200);work(D.pu,"pu",X.pu,[[D.pu.n,0,"n"]],"b",atp);
+  if(s>0){if(inC<4||D.co.g)seize(D.co,"n","na","f",[l-34,140],110);if(D.co.n)seize(D.co,"g","glu","f",[l-34,160],150);work(D.co,"co",X.co,[[D.co.n,-10,"n"],[D.co.g,11,"g"]],"c");}
+  if(s>1){if(count(p=>p.k==="glu"&&p.z==="c")>1)seize(D.gc,"n","glu","c",[r-30,262],130);work(D.gc,"gc",X.gc,[[D.gc.n,0,"n"]],"b");}
+  const gone=[];for(const p of pts){if(p.at)continue;const R=RAD[p.k];if(p.z==="w"){p.f+=.0042;if(p.f>1)p.f-=1;const a=l-58,b=r+(W>500?58:50);p.x=lerp(a,b,p.f);p.y=(p.row?376:340)+Math.sin(p.f*24)*4;p.op=clamp(Math.min(p.f,1-p.f)*12,0,1);continue;}
+    if(p.z==="f"){drift(p,[R+2,0,l-22-R,H],1,.55);if(p.y>H+14){p.y=-14;p.x=rand(14,l-34);}}
+    else if(p.z==="c"){drift(p,[l+R+4,46,r-R-4,p.k==="wat"?H:s>2?300:390],1);if(p.x>r-28-R&&Math.abs(p.y-120)<40)p.vx=-.8;if(p.x<l+26+R&&s>0&&Math.abs(p.y-150)<46)p.vx=.8;if(p.x>r-28-R&&s>1&&Math.abs(p.y-262)<36)p.vx=-.8;}
+    else{drift(p,[r+R+4,0,W-R-2,H],1,.8);if(p.x<r+26+R&&(Math.abs(p.y-120)<40||(s>1&&Math.abs(p.y-262)<40)))p.x+=1;if(p.y>H+14){                       // blood and filtrate both flow: new filtrate arrives from the glomerulus
+        const need=k=>count(q=>q.k===k&&q.z==="f")<(k==="na"?9:PC.high?11:4);p.y=-14;if(need(p.k)){p.z="f";p.x=rand(14,l-34);}else if(count(q=>q.k===p.k&&q.z==="b")>5)gone.push(p);else p.x=rand(r+34,W-12);}}}
+  gone.forEach(drop);if(D.t%30===0){if(count(p=>p.k==="glu"&&p.z==="f")<(PC.high?11:4))add("glu",rand(14,l-34),-14,{z:"f"});if(count(p=>p.k==="na"&&p.z==="f")<9)add("na",rand(14,l-34),-14,{z:"f"});if(s>2!==pts.some(p=>p.z==="w"))pctWater(s>2);}
+  for(const z of ["f","c","b"])apart(pts.filter(p=>p.z===z));}
+/* ---------- close-up: loop of Henle ---------- */
+const LP={long:true,pump:true};
+function loopArt(s){const c=W/2,a=X.d=c-(W>500?170:122),b=X.a=c+(W>500?170:122),y1=X.y1=LP.long?416:290;X.c=c;const w=42,R=46,d=`M${a} -4V${y1-R}Q${a} ${y1} ${a+R} ${y1}H${b-R}Q${b} ${y1} ${b} ${y1-R}V-4`;X.cb=y1-104;
+  const g=s<1?0:D.g||0;
+  return `<defs><linearGradient id="gT" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="${y1}"><stop offset="0" stop-color="${C.med}"/><stop offset="1" stop-color="#c9805f"/></linearGradient><linearGradient id="gF" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="${y1}"><stop offset="0" stop-color="${C.filD}" stop-opacity="0"/><stop offset="1" stop-color="${C.filD}"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="#f8e6dc"/><rect id="shade" width="${W}" height="${H}" fill="url(#gT)" opacity="0"/>
+  <path d="${d}" fill="none" stroke="${C.filS}" stroke-width="${w+6}"/><path d="${d}" fill="none" stroke="${C.fil}" stroke-width="${w}"/><path id="conc" d="${d}" fill="none" stroke="url(#gF)" stroke-width="${w}" opacity="0"/>
+  <path d="M${b-w/2-3} 0V${y1-R-8}M${b+w/2+3} 0V${y1-R-8}" stroke="#4f3a08" stroke-width="7"/>
+  <g id="pts"></g><rect x="${c-15}" y="-4" width="30" height="${X.cb+4}" rx="15" fill="${C.blood}" stroke="${C.bloodS}" stroke-width="2.500"/><g id="pts2"></g>
+  ${s>0&&LP.pump?[74,126,178].map(y=>`<rect x="${b-w/2-15}" y="${y-12}" width="24" height="24" rx="6" fill="${C.car}" stroke="#123f22"/><path d="M${b-w/2+4} ${y}H${b-w/2-9}m5-4l-5 4l5 4" stroke="#fff" stroke-width="2.200" fill="none"/>`).join(""):""}
+  ${arrow(a,20,a,56,"#5d450c",5)}${arrow(b,56,b,20,"#5d450c",5)}
+  ${T(a,y1+(LP.long?44:44),"descending limb",{a:W>500?"middle":"start",s:15.5}).replace(`x="${a}"`,`x="${W>500?a:8}"`)}${T(b,y1+44,"ascending limb",{a:W>500?"middle":"end",s:15.5}).replace(`x="${b}"`,`x="${W>500?b:W-8}"`)}
+  ${W>500?T(b+34,y1/2+70,"thick wall:\nwater cannot\nget through",{a:"start",s:15}):s===0?T(b-34,y1-78,"water cannot get\nthrough this wall",{a:"end",s:15}):""}
+  ${T(c-21,30,"blood",{a:"end",s:15,w:700,c:"#8f2f2f",h:"#f3d9cc"})}
+  ${s>0&&LP.pump?T(b-32,30,"active\ntransport",{a:"end",s:15,h:"#f3d9cc"}):""}
+  ${s>1?`<g id="wp">${pill(c,y1-52,"lower water potential",{s:14,w:W<500?164:146,f:"#fff"})}</g>`:""}`;}
+function loopStart(){const b=X.a;D={g:D.keep||0,t:0,n:0};layer=$("pts");
+  for(let i=0;i<(st.step<1?0:Math.round(18*D.g));i++)ionIn(rand(90,X.y1-60));for(let i=0;i<1400;i++)loopStep();}
+function ionIn(y,x){return add((D.io=!D.io)?"na":"cl",x||rand(X.d+36,X.a-60),y,{z:"t",life:rand(1500,2700)});}
+function loopStep(){const s=st.step,a=X.d,b=X.a,y1=X.y1,w=15;D.t++;const want=s>0&&LP.pump?1:0,I=count(p=>p.z==="t");D.g+=((want?clamp(I/18,0,1):clamp(I/40,0,1))-D.g)*.009;D.g=clamp(D.g,0,1);
+  if(D.t%22===0)add("wat",a+rand(-w,w),-6,{z:"d",exit:null});
+  if(want&&D.t%(I<(LP.long?16:7)?14:LP.long?40:110)===0&&I<(LP.long?26:11)){const y=[74,126,178][D.n++%3];const p=ionIn(y,b);p.z="p";p.py=y;}
+  if(OCR&&s>3&&LP.pump&&D.t%80===0&&I<28){const p=ionIn(rand(y1-130,y1-80),b);p.z="p";p.py=p.y;}
+  for(const p of [...pts]){
+    if(p.z==="p"){p.x-=.8;p.y=p.py;if(p.x<b-52){p.z="t";p.vx=-.6;p.vy=.3;}continue;}
+    if(p.z==="t"){p.life--;if(p.life<0){p.z="v";continue;}drift(p,[a+36,70,b-52,y1-34],.9);p.y+=p.y<y1-100?.18:0;continue;}
+    if(p.z==="v"){if(go(p,X.c,clamp(p.y,40,X.cb-24),1))p.z="u";continue;}
+    if(p.z==="u"){if(p.el.parentNode!==$("pts2"))$("pts2").appendChild(p.el);p.y-=1.1;if(p.y<-14)drop(p);continue;}
+    if(p.z==="d"){p.y+=1;p.x+=rand(-.4,.4);p.x=clamp(p.x,a-w,a+w);
+      if(s>2&&p.y>70&&p.y<y1-60&&Math.random()<.006*D.g*(p.y/y1)*1.9){p.z="o";continue;}
+      if(p.y>y1-20+(p.x-a)*.6){p.z="h";p.o=p.x-a;}continue;}
+    if(p.z==="h"){p.x+=1;p.y=clamp(y1+p.o*.5,y1-13,y1+13);if(p.x>b-10){p.z="r";p.x=b+clamp(p.o,-13,13);}continue;}
+    if(p.z==="r"){p.y-=1;p.x=clamp(p.x+rand(-.4,.4),b-w,b+w);if(p.y<-8)drop(p);continue;}
+    if(p.z==="o"){p.tt=(p.tt||0)+1;p.x+=1;p.yy=p.yy||p.y;p.y=p.yy+Math.sin(p.tt*.22)*5;if(p.x>X.c-4){p.z="u";p.x=X.c+rand(-7,7);}}}
+  apart(pts.filter(p=>p.z==="t"));
+  if(D.t%6===0&&$("shade")){D.sh=lerp(D.sh||0,s>1?D.g*.95:0,.06);D.co2=lerp(D.co2||0,s>2?D.g:0,.06);$("shade").setAttribute("opacity",D.sh.toFixed(2));$("conc").setAttribute("opacity",D.co2.toFixed(2));if($("wp"))$("wp").setAttribute("opacity",clamp((D.g-.3)*4,0,1).toFixed(2));}
+  D.keep=D.g;}
+/* ---------- close-up: collecting duct ---------- */
+const DU={adh:false};
+const aqp=(y,x,o=1)=>`<g transform="translate(${x} ${y})" opacity="${o}"><rect x="-13" y="-15" width="26" height="9.500" rx="4" fill="${C.aqp}" stroke="${C.aqpS}" stroke-width="1.800"/><rect x="-13" y="5.500" width="26" height="9.500" rx="4" fill="${C.aqp}" stroke="${C.aqpS}" stroke-width="1.800"/></g>`;
+const DY=[[96,140],[196,240],[296,340]],DP=404;
+function ductArt(s){const l=X.l=W>500?180:112,r=X.r=W>500?440:290;
+  return `<defs><linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.fil}"/><stop offset="1" stop-color="${C.filD}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="${C.fil}"/><rect id="dk" width="${l}" height="${H}" fill="url(#gD)" opacity="0"/><rect x="${r}" width="${W-r}" height="${H}" fill="${C.blood}"/><rect x="${l}" width="${r-l}" height="${H}" fill="${C.cell}"/><path d="M${l} 0V${H}M${r} 0V${H}" stroke="${C.cellS}" stroke-width="4"/>
+  ${aqp(DP,l)}${[118,218,318,DP].map(y=>aqp(y,r)).join("")}<g id="ves"></g>
+  ${[70,268].map((y,i)=>`<g id="rec${i}"><path d="M${r-9} ${y-14}H${r+13}V${y-9}A9 9 0 0 0 ${r+13} ${y+9}V${y+14}H${r-9}Z" fill="#c9b4e0" stroke="#6d4f92" stroke-width="2"/></g>`).join("")}<g id="pts"></g>
+  ${band(r+2,W-r,C.blood)}${band(0,l-2,C.fil)}${T(l/2,24,"filtrate",{s:15,w:700,c:"#6b500f"})}${T((l+r)/2,24,W>500?"cell of the duct wall":"duct cell",{s:15,w:700,c:"#174f49"})}${T((r+W)/2,24,"blood",{s:15,w:700,c:"#8f2f2f"})}
+  <g id="dlab"></g>`;}
+function ductStart(){const l=X.l,r=X.r;D={f:D.f&&D.f.length&&D.keepF?D.f:[0,0,0],b:[null,null],t:0,out:0,keepF:true};for(let i=0;i<26;i++)add("wat",rand(10,l-10),rand(0,H),{z:"f"});if(st.step>1&&DU.adh)for(let i=0;i<700;i++)ductStep();}
+function ductStep(){const l=X.l,r=X.r,s=st.step;D.t++;if(DU.adh&&s>0&&D.t%35===0&&count(p=>p.k==="adh")<7)add("adh",rand(r+34,W-12),-12,{z:"b"});
+  for(let i=0;i<2;i++){const y=[70,268][i];if(!D.b[i]){if(DU.adh)for(const p of pts)if(p.k==="adh"&&!p.at&&!p.cool&&Math.hypot(p.x-r-20,p.y-y)<(W>500?80:60)){p.at=1;D.b[i]=p;p.hold=2400;break;}}
+    else{const p=D.b[i];go(p,r+15,y,1.6);if(--p.hold<=0||!DU.adh){p.at=0;p.cool=80;p.vx=1.4;D.b[i]=null;}}}
+  const bound=D.b.filter(b=>b&&Math.abs(b.x-r-15)<2).length,tgt=bound&&s>1?1:0;
+  for(let i=0;i<3;i++){const go1=tgt&&(i===0||D.f[i-1]>.35);D.f[i]=clamp(D.f[i]+(go1?.007:!DU.adh?-.006:0),0,1);}
+  if(D.t%2===0)vesicles();
+  const ports=[DP];DY.forEach((y,i)=>{if(D.f[i]>=1)ports.push(...y);});
+  for(const p of [...pts]){if(p.k==="adh"){if(p.at)continue;drift(p,[r+26,0,W-12,H],1,.8);if(p.y>H+12){if(DU.adh){p.y=-12;p.x=rand(r+34,W-12);}else drop(p);}continue;}
+    if(p.z==="f"){drift(p,[8,0,l-8,H],1,.7);if(p.y>H+8){p.y=-8;p.x=rand(10,l-10);}
+      if(p.x>l-26)for(const q of ports)if(Math.abs(p.y-q)<16&&!pts.some(o=>o.z==="a"&&o.q===q&&o.x<l+16)&&Math.random()<.16&&(q!==DP||Math.random()<.25)){p.z="a";p.q=q;p.e=[118,218,318,DP].reduce((a,c)=>Math.abs(c-q)<Math.abs(a-q)?c:a);break;}}
+    else if(p.z==="a"){if(p.x<l+18)go(p,l+20,p.q,1.5);else if(p.x<r-20)go(p,r-18,p.e,1.5);else if(go(p,r+22,p.e,1.5)){p.z="b";D.out++;add("wat",rand(10,l-10),-8,{z:"f"});}}
+    else{drift(p,[r+8,0,W-6,H],1,1);if(p.y>H+8)drop(p);}}
+  apart(pts.filter(p=>p.z==="f"));apart(pts.filter(p=>p.k==="adh"));const open=D.f.filter(f=>f>=1).length;if(D.t%8===0&&$("dk"))$("dk").setAttribute("opacity",(D.dk=lerp(D.dk||0,open/3*.85,.05)).toFixed(2));}
+function vesicles(){const l=X.l,g=$("ves");if(!g)return;const c=(l+X.r)/2+(W>500?10:0);let h="";DY.forEach((y,i)=>{const f=D.f[i],m=(y[0]+y[1])/2,k=clamp(f/.6,0,1),e=k*k*(3-2*k),u=clamp((f-.6)/.4,0,1),x=lerp(c,l+30,e);
+    if(f<.6)h+=`<circle cx="${x}" cy="${m}" r="27" fill="#fff" stroke="${C.cellS}" stroke-width="2.500"/>`+aqp(m,x-26)+aqp(m,x+26);
+    else{if(u<1)h+=`<path d="M${l} ${m-24-u*8}Q${l+44*(1-u)} ${m} ${l} ${m+24+u*8}" fill="${C.fil}" stroke="${C.cellS}" stroke-width="3"/>`;h+=aqp(lerp(m-13,y[0],u),lerp(l+16,l,u))+aqp(lerp(m+13,y[1],u),lerp(l+16,l,u));}});g.innerHTML=h;
+  const s=st.step,q=$("dlab");if(!q||q.dataset.s===s+"|"+D.f.map(f=>f<=0?0:f>=1?2:1)+W)return;q.dataset.s=s+"|"+D.f.map(f=>f<=0?0:f>=1?2:1)+W;const x0=(l+X.r)/2,all=D.f.every(f=>f>=1);
+  q.innerHTML=T(x0,446,"aquaporin",{s:15})+lead(x0-38,438,l+14,DP+10)+(D.f[1]<=0?T(c,267,"vesicle",{s:15,h:C.cell}):"")+(s>0?T(X.r-20,W>500?66:58,"receptor",{a:"end",s:15}):"")+(all&&s>2?T(x0,W>500?172:176,"water leaves\nby osmosis",{s:15,w:700,c:C.wat,h:C.cell})+wavy(l-52,240,X.r+52,218):"");}
+/* ---------- the steps ---------- */
+const st={scene:"neph",step:0,note:false,play:false,t:0,wait:0};
+const HOME=[
+  {s:"body",t:"You have two kidneys. The renal artery brings them blood. They remove urea from it, and they control its water potential. Urine leaves through the ureters."},
+  {s:"kidney",lv:0,t:"This is one kidney from the outside. A tough renal capsule covers it. The renal artery brings blood, the renal vein takes blood away, and the ureter carries urine away. Press the kidney to cut it open."},
+  {s:"kidney",lv:1,t:"The kidney is cut open. The outer layer is the cortex. The inner layer is the medulla. Urine collects in the renal pelvis, which leads to the ureter. Press the kidney to look closer."},
+  {s:"kidney",lv:2,t:"The medulla is in pyramids. Each one drains urine into a cup called a calyx. About a million tiny tubes called nephrons lie across the cortex and the medulla. Press the dashed box to see one."},
+  {s:"neph",names:1,t:"This is one nephron. Fluid enters at Bowman’s capsule and flows along one long tube. It makes urine in four steps. Press Next to follow them, or press a dashed box to look closer."},
+  {s:"neph",n:1,on:["glom"],names:1,arr:"glom",t:"① Ultrafiltration. High pressure in the glomerulus forces water and small molecules out of the blood, into Bowman’s capsule. This fluid is the filtrate."},
+  {s:"neph",n:2,on:["pct"],names:1,arr:"pct",t:"② Selective reabsorption. All the glucose and amino acids, and most of the water, go back into the blood from the proximal convoluted tubule."},
+  {s:"neph",n:3,on:["loop"],names:1,ions:1,salt:1,arr:"loop",t:"③ Concentrating the filtrate. The ascending limb of the loop of Henle moves sodium ions out by active transport. This lowers the water potential of the medulla, so water leaves the descending limb by osmosis."},
+  {s:"neph",n:4,on:["dct","cd"],names:1,salt:1,arr:"cd",t:"④ Fine-tuning. More water leaves the distal convoluted tubule and the collecting duct by osmosis. The hormone ADH controls how much. The fluid that is left is urine."},
+  {s:"kidney",lv:2,end:1,t:"The collecting ducts carry urine to the renal pelvis, and then to the ureter. It is stored in the bladder. Next, open Water balance to see what controls ADH."}];
+const SC={neph:{steps:HOME},
+  glom:{name:"Glomerulus",part:"glom",key:["wat","glu","na","urea","pro","rbc"],art:glomArt,start:glomStart,step:glomStep,steps:[
+    {t:"Blood enters through the wide afferent arteriole. It leaves through the narrower efferent arteriole. This makes the hydrostatic pressure in the glomerulus high. The red arrows show the pressure."},
+    {t:"The pressure forces water, glucose, ions, and urea out of the blood. They pass through gaps in the capillary wall, then the basement membrane, then gaps between podocytes."},
+    {t:"The basement membrane is the filter. Red blood cells and most proteins are too large to pass through it, so they stay in the blood. Find one of each."}]},
+  pct:{name:"Proximal convoluted tubule",part:"pct",key:["na","glu","wat"],art:pctArt,start:pctStart,step:pctStep,steps:[
+    {t:"The sodium–potassium pump moves sodium ions out of the cell into the blood. This is active transport, so it uses ATP. The cell now has a low concentration of sodium ions."},
+    {t:"Sodium ions diffuse from the filtrate into the cell through a co-transporter protein. Each one brings glucose with it. The glucose moves against its concentration gradient."},
+    {t:"The cell now has a high concentration of glucose. Glucose moves into the blood by facilitated diffusion, through a carrier protein."},
+    {t:"The sodium ions and glucose lower the water potential of the cell and the blood. Water follows them by osmosis. Look for the microvilli and the mitochondria too."}]},
+  loop:{name:"Loop of Henle",part:"loop",key:["na","cl","wat"],art:loopArt,start:loopStart,step:loopStep,steps:[
+    {t:"Filtrate flows down the descending limb, then up the ascending limb. The two walls are different. Water cannot pass through the wall of the ascending limb."},
+    {t:"Near the top of the ascending limb, proteins move sodium ions and chloride ions out into the medulla. This is active transport, so it uses ATP."},
+    {t:"The ions collect deep in the medulla. This lowers its water potential. Darker shading means a lower water potential."},
+    {t:"The medulla now has a lower water potential than the filtrate in the descending limb. Water leaves the limb by osmosis, and the blood carries it away."},
+    ...(OCR?[{t:"Lower down, sodium ions and chloride ions diffuse out of the ascending limb. The filtrate there is very concentrated, because water has just left it."},
+    {t:"The fluid in the two limbs flows in opposite directions. This keeps a water potential gradient all the way down the medulla. It is called a countercurrent multiplier."}]:[])]},
+  duct:{name:"Collecting duct",part:"duct",key:["adh","wat"],art:ductArt,start:ductStart,step:ductStep,steps:[
+    {adh:0,t:"This cell is in the wall of the "+(OCR?"collecting duct":"collecting duct. Cells of the distal convoluted tubule work in the same way")+". With no ADH, few aquaporins are in the membrane, so little water leaves. Urine is dilute."},
+    {adh:1,t:"ADH arrives in the blood. It binds to receptors on the cell surface membrane."},
+    {adh:1,t:"Vesicles in the cell have aquaporins in their membranes. The vesicles move to the cell surface membrane and fuse with it. Aquaporins are channel proteins for water."},
+    {adh:1,t:"The cell is now more permeable to water. Water leaves the filtrate by osmosis and enters the blood. The volume of urine is small, and it is concentrated."},
+    {adh:0,t:"The ADH has gone. The aquaporins go back into vesicles, so the cell is less permeable to water again. Less water leaves the filtrate."}]}};
+const SIDE={
+  neph:`<p class="lead2">The four steps</p><ol class="four">${["Ultrafiltration|glomerulus","Selective reabsorption|proximal convoluted tubule","Concentrating the filtrate|loop of Henle","Fine-tuning|distal convoluted tubule and collecting duct"].map((t,i)=>`<li><button data-step="${5+i}"><b>${i+1}</b><span>${t.split("|")[0]}<small>${t.split("|")[1]}</small></span></button></li>`).join("")}</ol>
+   <p class="lead2">Going further</p><button class="act ghost" id="vr-btn" aria-pressed="false">Show the vasa recta <span class="beyond">Beyond the specification</span></button>
+   <details class="notes"><summary>Key words</summary><p><b>Nephron:</b> one of the tiny tubes in a kidney that filter blood and make urine.</p><p><b>Filtrate:</b> the fluid that has been filtered out of the blood.</p><p><b>Reabsorption:</b> movement of a substance from the filtrate back into the blood.</p><p><b>Convoluted:</b> twisted. <b>Proximal</b> means near to the start. <b>Distal</b> means further from the start.</p><p><b>Renal:</b> to do with the kidneys.</p><p><b>Vasa recta</b> (beyond the specification): blood capillaries that run beside the loop of Henle.</p></details>
+   <details class="notes"><summary>What is simplified</summary><p>The nephron is not drawn to scale. Its tube is very narrow and a few centimetres long.</p><p>Blood capillaries wrap around every part of the nephron. They are shown in the close-ups.</p></details>`,
+  glom:`<p class="lead2">Investigate further</p><fieldset class="pick"><legend>Blood pressure</legend><button data-set="flow" data-v="0.35">Low</button><button data-set="flow" data-v="1">Normal</button></fieldset><fieldset class="pick"><legend>Basement membrane</legend><button data-set="leak" data-v="0">Healthy</button><button data-set="leak" data-v="1">Damaged</button></fieldset><p class="find">Predict what will change. Then choose it and watch.</p>
+   <details class="notes"><summary>Key words</summary><p><b>Hydrostatic pressure:</b> the pressure of a fluid on the walls around it.</p><p><b>Afferent arteriole:</b> brings blood to the glomerulus. <b>Efferent arteriole:</b> takes blood away. A for arrive, E for exit.</p><p><b>Basement membrane:</b> a thin layer of protein fibres. It is not a cell membrane.</p><p><b>Podocyte:</b> a cell of Bowman’s capsule. It has gaps between its branches.</p></details>
+   <details class="notes"><summary>What is simplified</summary><p>The layers are drawn much thicker than they are. Amino acids are also filtered. They are not shown.</p></details>`,
+  pct:`<p class="lead2">Investigate further</p><fieldset class="pick"><legend>Glucose in the blood</legend><button data-set="high" data-v="0">Normal</button><button data-set="high" data-v="1">Very high</button></fieldset><p class="find">Predict what will change. Then choose it and watch.</p>
+   <details class="notes"><summary>Key words</summary><p><b>Co-transporter protein:</b> a carrier protein that moves two substances at the same time.</p><p><b>Facilitated diffusion:</b> diffusion through a carrier protein or a channel protein.</p><p><b>Microvilli:</b> folds in the cell surface membrane. They give a large surface area, with many carrier proteins.</p></details>
+   <details class="notes"><summary>You have seen this before</summary><p>Cells in the ileum absorb glucose in the same way. There, the lumen of the ileum takes the place of the filtrate.</p></details>
+   <details class="notes"><summary>What is simplified</summary><p>Potassium ions are not shown. The pump moves them into the cell. Amino acids are also reabsorbed. A real co-transporter here often moves two sodium ions, or one, with each glucose molecule.</p></details>`,
+  loop:`<p class="lead2">Investigate further</p><fieldset class="pick"><legend>Loop of Henle</legend><button data-set="long" data-v="0">Short</button><button data-set="long" data-v="1">Long</button></fieldset><fieldset class="pick"><legend>Active transport</legend><button data-set="pump" data-v="1">Working</button><button data-set="pump" data-v="0">Blocked by a drug</button></fieldset><p class="find">Predict what will change. Then choose it and watch.</p>
+   <details class="notes"><summary>Key words</summary><p><b>Water potential:</b> the tendency of water to move. Water moves from a higher to a lower water potential. Adding ions lowers it.</p><p><b>Limb:</b> one side of the loop. <b>Descending</b> means going down. <b>Ascending</b> means going up.</p>${OCR?"<p><b>Countercurrent:</b> flowing in opposite directions.</p>":""}</details>
+   <details class="notes"><summary>What is simplified</summary><p>The loop is drawn short and wide. Urea also collects in the medulla. It is not shown.</p><p>A drug that blocks this active transport is called a loop diuretic. One example is furosemide.</p></details>`,
+  duct:`<p class="lead2">Investigate further</p><fieldset class="pick"><legend>ADH in the blood</legend><button data-set="adh" data-v="0">None</button><button data-set="adh" data-v="1">High</button></fieldset><p class="find">Predict what will change. Then choose it and watch.</p>
+   <details class="notes"><summary>Key words</summary><p><b>ADH:</b> antidiuretic hormone. It makes the kidneys produce less urine.</p><p><b>Aquaporin:</b> a channel protein that lets water molecules through.</p><p><b>Vesicle:</b> a small sac with a membrane around it.</p><p><b>Permeable:</b> lets a substance pass through.</p></details>
+   <details class="notes"><summary>What happens inside the cell</summary><p>When ADH binds, an enzyme in the membrane makes cyclic AMP from ATP. Cyclic AMP is a second messenger. It starts the reactions that move the vesicles.</p></details>
+   <details class="notes"><summary>What is simplified</summary><p>There is always some ADH in the blood of a healthy person, not none. Water passes through the tissue fluid of the medulla before it enters the blood.</p></details>`};
+const FIND={neph:()=>"Beyond the specification: the efferent arteriole leads to capillaries called the vasa recta. They run beside the loop of Henle. They carry away the water and ions that leave the nephron.",glom:()=>GL.leak?"Some proteins now pass into the filtrate. The tubule cannot take them all back, so protein is found in the urine.":GL.flow<1?"With low blood pressure, the pressure in the glomerulus falls. Less filtrate forms each minute.":"With normal blood pressure and a healthy basement membrane, water and small molecules are filtered. Proteins stay in the blood.",
+  pct:()=>PC.high?"The co-transporter proteins are all in use. They cannot move all the glucose, so some stays in the filtrate and is lost in urine. This can happen in diabetes.":"All the glucose is back in the blood by the end of this tubule.",
+  loop:()=>!LP.pump?"No ions are moved out, so the medulla loses its low water potential. Little water leaves. A large volume of dilute urine is produced.":!LP.long?"In a short loop, fewer ions collect in the medulla. Its water potential is not as low, so less water is reabsorbed.":"A long loop keeps a very low water potential deep in the medulla. Many desert mammals have long loops. Compare it with a short one.",
+  duct:()=>DU.adh?"With ADH, more aquaporins are in the membrane. More water leaves the filtrate.":"With no ADH, most of the vesicles stay inside the cell. Little water leaves the filtrate."};
+/* ---------- the stage ---------- */
+const stage=$("stage"),clip=()=>st.scene==="neph"?HOME[st.step].s:st.scene;
+const near={body:()=>[W/2-44,260],kidney:()=>W>500?[230,222]:[62,221],glom:()=>[92+ox(),118],pct:()=>[190+ox(),118],loop:()=>[249+ox(),320],duct:()=>[362+ox(),300]};
+let shown="",fresh=false;
+function render(){                                    // draw the current step; zoom when the scene changes
+  const k=clip(),was=shown,S=st.scene==="neph"?HOME[st.step]:SC[k].steps[st.step];shown=k;stage.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const lvl=was===k&&k==="kidney",old=was&&(was!==k||lvl)&&!CALM&&stage.firstElementChild;if(old){old.id="";old.querySelectorAll("[id]").forEach(e=>{if(!/^g[A-Z]/.test(e.id))e.removeAttribute("id");});}else stage.innerHTML="";
+  const g=document.createElementNS("http://www.w3.org/2000/svg","g");let h="";
+  if(k==="body")h=bodyArt();else if(k==="kidney")h=kidneyArt(S.lv,S.end);
+  else if(k==="neph"){h=`<g transform="translate(${ox()} 0)">${nephron({...S,press:true,wide:true,vr:st.vr})}
+    <g pointer-events="none">${S.arr==="glom"?[-52,0,52].map(a=>{const r=a*Math.PI/180,c=Math.cos(r),d=Math.sin(r);return arrow(90+c*27,118+d*27,90+c*45,118+d*45,"#5d450c",2.600);}).join(""):S.arr==="loop"?wavy(207,345,160,345)+wavy(207,385,160,385)+T(152,371,"water",{a:"end",c:C.wat,w:700})+arrow(291,345,321,345,C.na,4)+arrow(291,385,321,385,C.na,4)+T(303,416,"sodium\nions",{a:"start",c:"#0b5d65",w:700,s:15}):S.arr==="wat"?wavy(209,310,160,310)+wavy(209,350,160,350)+T(152,336,"water",{a:"end",c:C.wat,w:700}):S.arr==="cd"?wavy(364,370,317,370)+wavy(364,402,317,402)+T(308,392,"water",{a:"end",c:C.wat,w:700}):S.arr==="pct"?arrow(178,164,158,206,C.glu,4)+T(150,216,"glucose",{a:"end",c:C.glu,w:700,s:15})+wavy(193,166,193,222)+T(190,242,"water",{c:C.wat,w:700,s:15}):""}
+    </g></g>`;}
+  else h=SC[k].art(st.step);
+  g.innerHTML=h;stage.appendChild(g);
+  if(old&&lvl){old.style.pointerEvents="none";old.animate([{opacity:1},{opacity:0}],{duration:450,fill:"both"}).onfinish=()=>old.remove();g.animate([{opacity:0},{opacity:1}],{duration:450});}
+  else if(old){const IN=was==="body"||(was==="kidney"&&k!=="body")||(was==="neph"&&SC[k]),f=(near[IN?(was==="neph"?k:was):(k==="neph"?was:k)]||near.body)();for(const e of [g,old])e.style.transformOrigin=f[0]+"px "+f[1]+"px";
+    const o={duration:520,easing:"ease-in-out",fill:"both"};old.style.pointerEvents="none";old.animate([{transform:"scale(1)",opacity:1},{transform:`scale(${IN?2.1:.6})`,opacity:0,offset:.5},{transform:`scale(${IN?3:.4})`,opacity:0}],o).onfinish=()=>old.remove();g.animate([{transform:`scale(${IN?.4:3})`,opacity:0},{transform:`scale(${IN?.7:2})`,opacity:0,offset:.45},{transform:"scale(1)",opacity:1}],{...o,fill:"none"});}
+  const same=was===k&&!fresh&&pts.length;fresh=false;layer=g.querySelector("#pts");
+  if(same){const up=g.querySelector("#pts2");for(const p of pts)(p.z==="u"&&up||layer).appendChild(p.el);if(k==="pct"){for(const c of ["co","pu","gc"])if(!D[c].t)setCarrier(c,0);atp(0);}if(k==="duct")vesicles();if(k==="loop"&&$("shade")){$("shade").setAttribute("opacity",D.sh||0);$("conc").setAttribute("opacity",D.co2||0);if($("wp"))$("wp").setAttribute("opacity",0);}}
+  else{pts=[];if(k==="neph")mapStart();else if(SC[k])SC[k].start();}if(layer)paint();
+  texts();}
+function texts(){const k=clip(),home=st.scene==="neph",list=home?HOME:SC[k].steps,S=list[st.step];
+  $("n-msg").textContent=st.note&&FIND[k]?FIND[k]():S.t;$("n-count").textContent=(home?"":SC[k].name+": ")+`step ${st.step+1} of ${list.length}`;
+  document.querySelectorAll(".crumbs [data-go]").forEach(b=>{if(b.dataset.go===(home?k:""))b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});document.querySelectorAll(".cu").forEach(e=>e.hidden=home);if(!home)$("cu-name").textContent=k==="duct"?"Collecting duct":SC[k].name;
+  $("n-back").textContent=!home&&!st.step?"To nephron":"Back";$("n-back").disabled=home&&!st.step;$("n-next").textContent=st.step<list.length-1?"Next":home?"Water balance":"To nephron";
+  $("n-play").textContent=st.play?"⏸ Pause":"▶ Play";
+  $("key").innerHTML=home?"":SC[k].key.map(i=>`<li><svg viewBox="-19 -19 38 38" aria-hidden="true">${SYM[i]}</svg>${NAME[i]}</li>`).join("");$("key").hidden=home;
+  const sk=home?"neph":k;if($("n-side").dataset.k!==sk){$("n-side").dataset.k=sk;$("n-side").innerHTML=SIDE[sk];}picks();}
+const SET={flow:v=>GL.flow=+v,leak:v=>GL.leak=v==="1",high:v=>PC.high=v==="1",long:v=>LP.long=v==="1",pump:v=>LP.pump=v==="1",adh:v=>DU.adh=v==="1"},GET={flow:()=>GL.flow,leak:()=>+GL.leak,high:()=>+PC.high,long:()=>+LP.long,pump:()=>+LP.pump,adh:()=>+DU.adh};
+function picks(){$("n-side").querySelectorAll("[data-step]").forEach(b=>{const on=st.scene==="neph"&&st.step===+b.dataset.step;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});const v=$("vr-btn");if(v){v.setAttribute("aria-pressed",String(!!st.vr));v.firstChild.textContent=st.vr?"Hide the vasa recta ":"Show the vasa recta ";}$("n-side").querySelectorAll("[data-set]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===GET[b.dataset.set]())));}
+const normal=()=>{const was=LP.long;st.note=false;Object.assign(GL,{flow:1,leak:false});PC.high=false;Object.assign(LP,{long:true,pump:true});if(!was)fresh=true;};
+function open(scene,step=0){normal();fresh=scene!=="neph";st.scene=scene;st.step=step;st.t=0;if(scene!=="neph"&&scene!=="duct")D={};if(scene==="duct"){if(!step)D={};adhFor();}render();}
+function adhFor(){const a=SC.duct.steps[st.step].adh;DU.adh=!!a;}
+function move(d){st.note=false;const home=st.scene==="neph",n=home?HOME.length:SC[st.scene].steps.length,s=st.step+d;st.t=0;
+  if(s<0){if(!home)open("neph",homeOf());return;}if(s>=n){setPlay(false);if(home)setView("adh");else open("neph",homeOf());return;}
+  st.step=s;if(!home)normal();if(st.scene==="duct")adhFor();render();}
+const homeOf=()=>({glom:5,pct:6,loop:7,duct:8})[st.scene];
+function setPlay(on){st.play=on;st.t=0;$("n-play").textContent=on?"⏸ Pause":"▶ Play";}
+/* On a phone, bring the message to the top once, so that the message, the picture, and the buttons are on screen together. */
+function settle(id){if(innerWidth>600)return;const y=$(id).getBoundingClientRect().top;if(y<-6||y>40)scrollTo({top:scrollY+y-6,behavior:CALM?"auto":"smooth"});}
+$("n-next").addEventListener("click",()=>{setPlay(false);move(1);settle(view==="adh"?"a-msg":"n-msg");});$("n-back").addEventListener("click",()=>{setPlay(false);move(-1);});
+$("n-play").addEventListener("click",()=>{const n=st.scene==="neph"?HOME.length:SC[st.scene].steps.length;if(!st.play&&st.step===n-1){st.step=0;normal();fresh=st.scene!=="neph";if(fresh){D={};}if(st.scene==="duct")adhFor();render();}setPlay(!st.play);settle("n-msg");});
+function press(e){const p=e.target.closest("[data-part],[data-go]");if(!p)return;e.preventDefault();setPlay(false);if(p.dataset.part)open(p.dataset.part);else if(p.dataset.go==="next")move(1);else open("neph",{body:0,kidney:1,neph:4}[p.dataset.go]);if(p.closest("svg")||p.closest(".parts"))$("n-next").focus({preventScroll:true});settle("n-msg");}
+stage.addEventListener("click",press);stage.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")press(e);});document.querySelector(".crumbs").addEventListener("click",press);
+$("n-side").addEventListener("click",e=>{if(e.target.closest("#vr-btn")){setPlay(false);st.vr=!st.vr;if(st.scene!=="neph"||HOME[st.step].s!=="neph")open("neph",4);st.note=st.vr;render();settle("n-msg");return;}
+  const q=e.target.closest("[data-step]");if(q){setPlay(false);open("neph",+q.dataset.step);settle("n-msg");return;}
+  const b=e.target.closest("[data-set]");if(!b)return press(e);setPlay(false);st.note=true;SET[b.dataset.set](b.dataset.v);
+  const S=SC[st.scene];if(st.scene==="duct")st.step=DU.adh?3:4;else st.step=st.scene==="loop"?Math.max(3,st.step):S.steps.length-1;if(b.dataset.set==="long"){D={keep:LP.long?.8:.4,g:0};fresh=true;}render();settle("n-msg");});
+/* ---------- water balance ---------- */
+const A={w:0,a:.5,run:true,push:0,t:0,ph:"rest",hold:0,ev:null,dots:[],urine:.35,conc:.5,log:[],seen:false};
+const ring={x0:34,y0:138,y1:340};
+const TXT={rest:"The water potential of the blood is normal, and the posterior pituitary releases some ADH. Choose an event. Predict the change in ADH, then watch.",
+  sweat:{fall:"Sweating removes water, so the water potential of the blood falls. Osmoreceptors in the hypothalamus detect this.",adh:"The posterior pituitary releases more ADH. The blood carries the ADH to the kidneys.",kid:"More water leaves the collecting ducts by osmosis and enters the blood. The volume of urine is small, and it is concentrated.",back:"The water potential of the blood is almost normal again, so less ADH is released. This is negative feedback."},
+  drink:{fall:"Drinking a lot of water raises the water potential of the blood. Osmoreceptors in the hypothalamus detect this.",adh:"The posterior pituitary releases less ADH, so less ADH reaches the kidneys.",kid:"Less water leaves the collecting ducts. The volume of urine is large, and it is dilute.",back:"The water potential of the blood is almost normal again, so more ADH is released. This is negative feedback."}};
+function ringArt(){const {x0,y0,y1}=ring,x1=W-x0,c=W/2,p=`M${x0+34} ${y0}H${x1-34}Q${x1} ${y0} ${x1} ${y0+34}V${y1-34}Q${x1} ${y1} ${x1-34} ${y1}H${x0+34}Q${x0} ${y1} ${x0} ${y1-34}V${y0+34}Q${x0} ${y0} ${x0+34} ${y0}Z`,g0=c-112,g1=c+112;ring.p=p;ring.g=[g0,g1];
+  return `<rect width="${W}" height="${H}" fill="#fbfaf6"/><path d="${p}" fill="none" stroke="${C.bloodS}" stroke-width="32"/><path id="rp" d="${p}" fill="none" stroke="${C.blood}" stroke-width="27"/>${arrow(x1,y0+80,x1,y0+124,C.bloodS,4)}${arrow(x0,y1-80,x0,y1-124,C.bloodS,4)}
+  <path d="M${c-92} 70C${c-104} 30 ${c-60} 12 ${c-20} 16C${c+30} 10 ${c+58} 36 ${c+42} 66C${c+36} 84 ${c-20} 88 ${c-50} 84C${c-72} 86 ${c-88} 84 ${c-92} 70Z" fill="#e4e0f1" stroke="#665e99" stroke-width="2.500"/><path d="M${c+30} 76C${c+44} 84 ${c+50} 92 ${c+52} 100" stroke="#665e99" stroke-width="8" fill="none"/><ellipse id="pit" cx="${c+56}" cy="112" rx="17" ry="13" fill="${C.adh}" stroke="${C.adhS}" stroke-width="2"/>
+  ${T(c-26,56,"hypothalamus")}${T(c+80,92,"posterior\npituitary",{a:"start",s:15.5})}
+  <g id="ap"></g>${T(x0+26,170,"blood",{a:"start",s:15,w:700,c:"#8f2f2f"})}<circle cx="${x1-68}" cy="165" r="5" fill="${C.adh}" stroke="${C.adhS}"/>${T(x1-59,170,"ADH",{a:"start",s:15,w:700})}${T(c,196,"water potential of the blood",{s:15.5,w:700})}<rect x="${g0}" y="222" width="224" height="20" rx="10" fill="#e3ecf5" stroke="#7d93a8"/><rect x="${c-26}" y="222" width="52" height="20" fill="#bfe0cb" stroke="#32776d"/>${T(c,264,"normal",{s:15})}${T(g0,264,"lower",{a:"start",s:15})}${T(g1,264,"higher",{a:"end",s:15})}<g id="mk"><path d="M0 219L-8 206H8Z" fill="#101f2e"/><path d="M0 218V244" stroke="#101f2e" stroke-width="3"/></g>
+  <defs><linearGradient id="gU" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${C.fil}"/><stop offset="1" stop-color="${C.filD}"/></linearGradient></defs>
+  <path d="M20 398H${W-84}" stroke="${C.filS}" stroke-width="29"/><path d="M20 398H${W-82}" stroke="${C.fil}" stroke-width="24"/><path id="ucol" d="M20 398H${W-82}" stroke="url(#gU)" stroke-width="24" opacity=".5"/><g id="up"></g>
+  ${T((W-84)/2,436,"collecting duct, in the kidney")}
+  <path d="M${W-88} 386H${W-74}V372H${W-14}V446Q${W-14} 456 ${W-24} 456H${W-64}Q${W-74} 456 ${W-74} 446V410H${W-88}" fill="#fff" stroke="${C.filS}" stroke-width="2.500"/><clipPath id="bc"><path d="M${W-72} 372H${W-16}V446Q${W-16} 454 ${W-24} 454H${W-64}Q${W-72} 454 ${W-72} 446Z"/></clipPath><rect id="ul" clip-path="url(#bc)" x="${W-74}" y="420" width="62" height="60" fill="${C.filD}"/>${T(W-44,474,"urine",{s:15})}`;}
+function adhStart(){$("ring").setAttribute("viewBox",`0 0 ${W} ${H}`);$("ring").innerHTML=ringArt();const p=$("rp");A.len=p.getTotalLength();const q=[];for(let s=0;s<A.len;s+=2){const v=p.getPointAtLength(s);q.push([v.x,v.y]);}A.q=q;const c=W/2+56;A.s0=2*q.findIndex(v=>v[0]>=c);A.s1=2*q.findIndex((v,i)=>i*2>A.s0&&v[1]>ring.y1-1&&v[0]<40+ring.x0);A.dots=[];A.dr=[];for(let i=0;i<700;i++)adhStep(true);adhPaint();}
+function adhReset(){Object.assign(A,{w:0,a:.5,push:0,t:0,ph:"rest",hold:0,ev:null,urine:.35,conc:.5,log:[],n:0});adhStart();}
+function adhEvent(k){A.ev=k;A.push=k==="sweat"?-1:1;A.ph="fall";A.hold=330;if(!A.run)adhRun(true);adhPaint();settle("a-msg");}
+function adhRun(on){A.run=on;$("a-run").textContent=on?"⏸ Pause":"▶ Start";}
+function adhStep(pre){A.t++;if(!pre){if(A.push){A.w+=A.push*.0075;if(Math.abs(A.w)>=.8){A.w=clamp(A.w,-.8,.8);A.push=0;}}
+    const lag=A.ph==="fall"&&A.hold>120?0:.012;A.a+=(clamp(.5-A.w*.62,.04,1)-A.a)*lag;if(!A.push&&A.ph!=="fall")A.w-=A.w*.00125;
+    if(A.hold>0)A.hold--;else if(A.ph==="fall"){A.ph="adh";A.hold=330;}else if(A.ph==="adh"){A.ph="kid";A.hold=480;}else if(A.ph==="kid"&&Math.abs(A.w)<.2){A.ph="back";A.hold=900;}else if(A.ph==="back"&&Math.abs(A.w)<.06)A.ph="rest";
+    if(A.t%8===0){A.log.push(A.w);if(A.log.length>300)A.log.shift();}}
+  if(Math.random()<.012+.085*Math.pow(A.a,1.3))A.dots.push({s:A.s0,j:rand(-8,8),v:rand(1.2,1.6)});for(const d of A.dots)d.s+=d.v;A.dots=A.dots.filter(d=>d.s<A.s1);
+  const inKid=A.dots.filter(d=>d.s>A.s1-W*.55).length,re=clamp(A.a,0,1);A.re=lerp(A.re==null?.5:A.re,re,.02);
+  if(A.t%9===0)A.dr.push({x:18,y:398+rand(-8,8),v:1.35,out:Math.random()<.14+.8*A.re?rand(60,W-110):1e9});for(const d of A.dr){if(d.x<d.out)d.x+=d.v;else{d.u=(d.u||0)+1;d.y-=.9;d.x-=.15;}}A.dr=A.dr.filter(d=>d.x<W-60&&d.y>ring.y1-6);
+  A.urine=lerp(A.urine,1-A.re*.82,.006);A.conc=lerp(A.conc,A.re,.008);}
+function adhPaint(){const at=d=>{const i=Math.min(A.q.length-2,d.s/2|0),a=A.q[i],b=A.q[i+1],n=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [(a[0]-(b[1]-a[1])/n*d.j).toFixed(1),(a[1]+(b[0]-a[0])/n*d.j).toFixed(1)];};
+  $("ap").innerHTML=A.dots.map(d=>{const p=at(d);return `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${C.adh}" stroke="${C.adhS}"/>`;}).join("");$("up").innerHTML=A.dr.map(d=>`<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="4" fill="${C.wat}"/>`).join("");
+  $("mk").setAttribute("transform",`translate(${(W/2+A.w*108).toFixed(1)} 0)`);$("ucol").setAttribute("opacity",clamp(A.conc,0,1).toFixed(2));const y=452-72*A.urine;$("ul").setAttribute("y",y.toFixed(1));$("ul").setAttribute("fill",mix("#fbf0bd","#d79a1e",clamp(A.conc*1.1-.1,0,1)));
+  const L=A.a>.66?"high":A.a<.34?"low":"medium",m=A.ph==="rest"?TXT.rest:TXT[A.ev][A.ph];if($("a-msg").textContent!==m)$("a-msg").textContent=m;const put=(i,t)=>{if($(i).textContent!==t)$(i).textContent=t;};put("a-adh",L);put("a-re",A.re>.66?"more":A.re<.34?"less":"medium");put("a-ur",A.re>.66?"small volume, concentrated":A.re<.34?"large volume, dilute":"medium volume");
+  $("graph").innerHTML=`<rect x="58" y="40" width="258" height="24" fill="#d8eee0"/><path d="M58 4V96H316" fill="none" stroke="#526575" stroke-width="1.500"/><text x="52" y="57" text-anchor="end" font-size="14">normal</text><text x="52" y="17" text-anchor="end" font-size="14">higher</text><text x="52" y="95" text-anchor="end" font-size="14">lower</text>`+(A.log.length>1?`<path d="M${A.log.map((v,i)=>(58+i*.86).toFixed(1)+" "+(52-v*48).toFixed(1)).join("L")}" fill="none" stroke="#1d5b9e" stroke-width="3"/>`:"");}
+const mix=(a,b,t)=>"#"+[1,3,5].map(i=>Math.round(lerp(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),t)).toString(16).padStart(2,"0")).join("");
+/* ---------- running ---------- */
+let last=0,acc=0;
+function frame(now){const dt=Math.min(50,now-last);last=now;acc+=dt;let n=0;while(acc>=16.6&&n<3){acc-=16.6;n++;}if(n>=3)acc=0;
+  if(view==="neph"&&n&&!document.hidden){const k=clip();if(!CALM||st.play)for(let i=0;i<n;i++){if(k==="neph")mapStep();else if(SC[k])SC[k].step();}if(layer)paint();
+    if(st.play){st.t+=n;const S=st.scene==="neph"?HOME[st.step]:SC[k].steps[st.step],end=st.step===(st.scene==="neph"?HOME:SC[k].steps).length-1;if(st.t>60*Math.max(8,S.t.split(" ").length*.42)){if(end)setPlay(false);else move(1);}}}
+  else if(view==="adh"&&A.run&&n){for(let i=0;i<n;i++)adhStep();adhPaint();}
+  requestAnimationFrame(frame);}
+function layout(){const w=matchMedia("(max-width:600px)").matches?400:640;if(w!==W||!shown){W=w;fresh=true;for(const i of ["stage","ring"])$(i).style.aspectRatio=W+"/"+H;shown="";render();if(view==="adh")adhStart();}if(view==="ask")drawAsk();}
+function setView(v){view=v;document.body.dataset.view=v;$("neph-panel").hidden=v!=="neph";$("adh-panel").hidden=v!=="adh";$("ask-panel").hidden=v!=="ask";document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));setPlay(false);if(v==="ask")drawAsk();else if(v==="adh")adhStart();else if(!shown){fresh=true;render();}}
+/* ---------- questions ----------
+   Both boards ask for: the parts and what happens in them, why protein stays in the blood, how the loop lowers the water
+   potential of the medulla, and the ADH response. Reported errors dealt with here: water moving INTO the duct, "osmosis" left
+   out, "ions" not named, the posterior pituitary missed, and protein in urine explained as "not reabsorbed". */
+let ASK=null;
+const bare=h=>h.replace(/<text[\s\S]*?<\/text>/g,"").replace(/<path [^>]*stroke-width="1\.1"[^>]*\/>/g,"");
+const tag=(x,y,t)=>`<g><circle cx="${x}" cy="${y}" r="19" fill="#fff" stroke="#101f2e" stroke-width="2.500"/>${T(x,y+8,t,{s:23,w:800})}</g>`;
+const dots=a=>a.map(([k,x,y])=>`<g transform="translate(${x} ${y})">${SYM[k]}</g>`).join("");
+const big=(x,y,t,o={})=>T(x,y,t,{s:22,w:700,...o});
+const FIG={
+  neph:{t:"One nephron",box:[0,30,400,450],say:"A nephron with five letters. A is the capsule and the knot of capillaries. B is the first twisted tubule. C is the loop that goes down into the medulla and up again. D is the second twisted tubule. E is the long straight duct that the second twisted tubule joins.",
+    h:()=>bare(nephron({zones:false}))+tag(44,190,"A")+tag(180,190,"B")+tag(244,350,"C")+tag(300,190,"D")+tag(330,400,"E")},
+  glom:{t:"Glomerulus and Bowman’s capsule",box:[0,90,400,300],say:"Blood on the left, and filtrate on the right. Between them are a capillary wall with gaps, a continuous basement membrane, and cells with gaps between them. Red blood cells and proteins are in the blood. Water, glucose, and ions are on both sides.",
+    h:()=>{const h=bare(glomArt(1));return h+dots([["rbc",92,170],["rbc",120,320],["pro",150,240],["pro",84,250],["wat",120,130],["wat",150,190],["glu",70,350],["na",100,210],["wat",300,150],["glu",330,220],["na",290,280],["wat",340,320],["wat",280,350]])+big(110,378,"blood",{c:"#8f2f2f"})+big(330,378,"filtrate",{c:"#6b500f"});}},
+  pct:{t:"Proximal convoluted tubule",box:[0,60,400,250],say:"Filtrate on the left, a cell in the middle, and blood on the right. Protein 1, next to the blood, moves sodium ions out of the cell using ATP. Protein 2, next to the filtrate, moves a sodium ion and glucose into the cell. Protein 3, next to the blood, moves glucose out of the cell.",
+    h:()=>bare(pctArt(2))+dots([["na",30,100],["na",60,220],["na",26,270],["na",92,140],["glu",92,161],["na",340,90],["na",372,160],["na",330,210],["glu",230,230],["glu",200,280],["na",180,100]])+tag(250,150,"1")+tag(154,150,"2")+tag(252,284,"3")},
+  loop:{t:"Loop of Henle",box:[0,0,400,480],say:"The loop of Henle in the medulla. Limb X goes down and limb Y goes up. Ions leave near the top of limb Y through proteins. The medulla is shaded darker further down.",
+    h:()=>{D.g=1;return bare(loopArt(1)).replace('id="shade"','data-x="1"').replace(/fill="url\(#gT\)" opacity="0"/,'fill="url(#gT)" opacity=".95"')+dots([["na",240,100],["cl",232,160],["na",150,250],["cl",240,270],["na",130,320],["cl",170,350],["na",240,340],["cl",215,370],["na",140,372]])+tag(78,240,"X")+tag(322,250,"Y");}},
+  duct:{t:"A cell of the collecting duct",box:[0,40,400,410],say:"Filtrate on the left, a cell in the middle, and blood on the right. ADH is attached to a receptor next to the blood. Aquaporins are in the membrane next to the filtrate. A wavy arrow shows water moving from the filtrate, through the cell, to the blood.",
+    h:()=>{const d=D;D={f:[1,1,0],b:[null,null]};let h=bare(ductArt(1));const l=X.l,c=(l+X.r)/2;h=h.replace('<g id="ves"></g>',DY.slice(0,2).flat().map(y=>aqp(y,l)).join("")+`<circle cx="${c}" cy="318" r="21" fill="#fff" stroke="${C.cellS}" stroke-width="2.500"/>`+aqp(318,c-19)+aqp(318,c+19));D=d;return h+wavy(60,240,360,218)+dots([["adh",X.r+15,70],["adh",X.r+15,268],["adh",350,130],["adh",372,320],["wat",40,120],["wat",70,180],["wat",30,300],["wat",80,350],["wat",50,400]])+big(200,150,"cell",{c:"#174f49"})+big(56,436,"filtrate",{c:"#6b500f"})+big(350,436,"blood",{c:"#8f2f2f"});}},
+  path:{t:"From the brain to the kidney",box:[0,0,400,270],say:"Four boxes joined by arrows. The water potential of the blood falls, then osmoreceptors detect this, then ADH is released into the blood, then the collecting ducts respond.",
+    h:()=>`<rect width="400" height="270" fill="#fbfaf6"/>`+["Water potential of the blood falls","Osmoreceptors detect the change","ADH is released into the blood","The collecting ducts respond"].map((t,i)=>`<rect x="24" y="${8+i*66}" width="352" height="42" rx="10" fill="${["#e3ecf5","#e4e0f1","#f8ddc0","#fdf3cf"][i]}" stroke="#24323e" stroke-width="1.500"/>${T(200,35+i*66,t,{s:19,w:600})}`+(i<3?arrow(200,52+i*66,200,73+i*66,"#24323e",3.5):"")).join("")}
+};
+const PARTS=["glomerulus","proximal convoluted tubule","loop of Henle","collecting duct"],BR=["hypothalamus","posterior pituitary","collecting ducts","glomerulus"];
+const TASKS=[
+  {id:"k1",area:"core",type:"gaps",fig:"neph",short:"Matching each part of the nephron to what happens there",q:"Where does each process happen?",text:["A: blood is filtered under high pressure in the {0}.","B: all the glucose is reabsorbed from the {1}.","C: ions are moved into the medulla by the {2}.","E: ADH changes how much water leaves the {3}."],
+    gaps:PARTS.map(a=>({o:PARTS,a})),hint:"Follow the tube from A to E. Which part comes first?",why:"D is the distal convoluted tubule. It joins the collecting duct. Write these names in full in an exam. AQA has not accepted the abbreviation DCT."},
+  {id:"k2",area:"core",type:"mcq",fig:"glom",short:"High hydrostatic pressure forces small molecules out of the blood",q:"What forces water and small molecules out of the blood in the glomerulus?",
+    opts:[{t:"High hydrostatic pressure in the capillaries",ok:true},{t:"Active transport by cells in the capillary wall",fb:"No ATP is needed to push the molecules out here. What do the red arrows in the close-up show?"},{t:"Osmosis from the blood into Bowman’s capsule",fb:"Osmosis moves only water. Glucose and ions pass through too."},{t:"A low water potential in Bowman’s capsule",fb:"A water potential gradient would not move glucose or ions. What does move them?"}],
+    hint:"Compare the widths of the arteriole that brings blood and the arteriole that takes it away.",why:"The afferent arteriole is wider than the efferent arteriole, so the hydrostatic pressure in the glomerulus is high. This is ultrafiltration."},
+  {id:"k3",area:"core",type:"mcq",fig:"glom",short:"Most proteins are too large to pass through the basement membrane",q:"Why is there almost no protein in the filtrate of a healthy person?",
+    opts:[{t:"Proteins are too large to pass through the basement membrane",ok:true},{t:"Proteins are reabsorbed later, in the proximal convoluted tubule",fb:"In a healthy kidney, do the proteins leave the blood at all?"},{t:"Proteins are broken down into amino acids in the glomerulus",fb:"The glomerulus is a filter. It does not digest proteins."},{t:"Proteins are pumped back into the blood by active transport",fb:"Look at where the proteins are in the figure. Which layer stops them?"}],
+    hint:"Which layer in the figure has no gaps?",why:"The basement membrane is the filter. Red blood cells are also too large to pass through."},
+  {id:"k4",area:"core",type:"mcq",fig:"pct",short:"The pump keeps sodium low in the cell, so sodium ions can bring glucose in",q:"Protein 1 moves sodium ions out of the cell. How does this help the cell to take in glucose through protein 2?",
+    opts:[{t:"It keeps the sodium ion concentration in the cell low, so sodium ions diffuse in with glucose",ok:true},{t:"It keeps the sodium ion concentration in the cell high, so sodium ions push the glucose in",fb:"Protein 1 moves sodium ions out. Is their concentration in the cell high or low?"},{t:"It keeps the glucose concentration in the cell low, so glucose diffuses in through protein 2 alone",fb:"Protein 1 moves sodium ions, not glucose. What must bind to protein 2 with the glucose?"},{t:"It passes ATP to protein 2, so protein 2 can move the glucose in by active transport",fb:"Protein 2 does not use ATP directly. What moves down its concentration gradient there?"}],
+    hint:"Which way do sodium ions move through protein 2? What makes them move that way?",why:"Sodium ions move down their concentration gradient. Glucose moves with them, against its own gradient. Cells of the ileum absorb glucose in the same way."},
+  {id:"k5",area:"core",type:"mcq",fig:"loop",short:"Water leaves the descending limb because the medulla has a lower water potential",q:"Why does water leave limb X, the descending limb?",
+    opts:[{t:"The medulla has a lower water potential, so water leaves by osmosis",ok:true},{t:"The medulla has a higher water potential, so water leaves by osmosis",fb:"You are right about osmosis. Do ions raise the water potential of the medulla, or lower it?"},{t:"Proteins in the wall move water into the medulla by active transport",fb:"Water is never moved by active transport. What do the proteins in limb Y move?"},{t:"High hydrostatic pressure in the limb forces water into the medulla",fb:"That happens in the glomerulus. What is different about the medulla here?"}],
+    hint:"What do the ions from limb Y do to the medulla?",why:"Sodium ions and chloride ions from the ascending limb lower the water potential of the medulla. Water moves from a higher to a lower water potential."},
+  {id:"k6",area:"core",type:"mcq",fig:"duct",short:"With ADH, more water leaves the duct by osmosis",q:"What happens to water in the collecting duct when more ADH is released?",
+    opts:[{t:"More water moves out of the duct, by osmosis",ok:true},{t:"More water moves into the duct, by osmosis",fb:"Follow the wavy arrow. Where does it start, and where does it end?"},{t:"More water moves out of the duct, by active transport",fb:"You are right about the direction. Water never moves by active transport."},{t:"Less water moves out of the duct, by osmosis",fb:"What do more aquaporins do to the membrane?"}],
+    hint:"Aquaporins are channel proteins for water. Which way does the arrow go?",why:"ADH makes the membrane more permeable to water. Water moves out of the filtrate, down a water potential gradient, and into the blood. Many students write that it moves into the duct."},
+  {id:"k7",area:"core",type:"gaps",fig:"path",short:"The hypothalamus detects, the posterior pituitary releases, and the collecting ducts respond",q:"Complete the response to a fall in the water potential of the blood.",text:["Osmoreceptors in the {0} detect the fall.","The {1} releases more ADH into the blood.","ADH makes cells of the {2} more permeable to water."],
+    gaps:BR.slice(0,3).map(a=>({o:BR,a})),hint:"ADH is made in one part of the brain and released from another.",why:"Write “posterior pituitary”, not “pituitary”. In June 2022, only 30% of AQA students named it."},
+  {id:"f1",area:"further",type:"num",fig:"neph",ans:99.2,unit:"%",short:"Percentage reabsorbed = volume reabsorbed ÷ volume filtered × 100%",q:"A person’s kidneys make 125 cm³ of filtrate each minute, and 1 cm³ of urine. What percentage of the filtrate is reabsorbed? Give your answer to 1 decimal place.",
+    hint:"First find the volume that is reabsorbed.",near:v=>Math.abs(v-.8)<.05?"0.8% is the part that becomes urine. How much is reabsorbed?":Math.abs(v-99)<.05?"Give your answer to 1 decimal place.":Math.abs(v-124)<.1?"124 cm³ is the volume that is reabsorbed. Now write it as a percentage of the filtrate.":"Volume reabsorbed = filtrate − urine. Divide it by the volume of filtrate, then multiply by 100%.",why:()=>"125 − 1 = 124 cm³ reabsorbed. 124 ÷ 125 × 100% = 99.2%."},
+  {id:"f2",area:"further",type:"mcq",fig:"loop",short:"A longer loop lowers the water potential of the medulla more",q:"Many desert mammals have a very long loop of Henle. How does this help them to save water?",
+    opts:[{t:"More ions are moved into the medulla, so its water potential is lower and more water is reabsorbed",ok:true},{t:"More ions are moved into the medulla, so its water potential is higher and more water is reabsorbed",fb:"What does adding ions do to a water potential?"},{t:"More water is moved into the loop, so more of it is stored there until the animal needs it",fb:"Water moves out of the descending limb. The loop does not store water."},{t:"More blood is filtered by the loop, so more water is returned to the blood by ultrafiltration",fb:"Ultrafiltration happens in the glomerulus. What does the loop do to the medulla?"}],
+    hint:"In the close-up of the loop of Henle, compare Short and Long.",why:"A longer loop keeps a gradient of sodium ions further down the medulla. More water leaves the descending limb and the collecting duct by osmosis, so the urine is more concentrated."},
+  {id:"f3",area:"further",type:"mcq",fig:"loop",short:"If ions stay in the ascending limb, less water is reabsorbed",q:"Furosemide is a drug that stops ions being moved out of the ascending limb. What happens to the urine?",
+    opts:[{t:"Its volume increases, because less water is reabsorbed",ok:true},{t:"Its volume increases, because more blood is filtered",fb:"You are right about the volume. The drug acts on the ascending limb, not the glomerulus."},{t:"Its volume decreases, because more water is reabsorbed",fb:"With fewer ions in the medulla, is its water potential lower or higher?"},{t:"Its volume decreases, because less ADH is released",fb:"Less ADH would increase the volume. What happens to the medulla?"}],
+    hint:"What happens to the water potential of the medulla if the ions stay in the limb?",why:"The water potential of the medulla is not as low, so the gradient is smaller. Less water leaves the descending limb and the collecting duct by osmosis."},
+  ...(OCR?[{id:"f4",area:"further",type:"mcq",fig:"loop",short:"Ions leave the lower ascending limb by diffusion, and the upper part by active transport",q:"How do sodium ions and chloride ions leave limb Y, the ascending limb?",
+    opts:[{t:"By diffusion in the lower part, and by active transport in the upper part",ok:true},{t:"By active transport in the lower part, and by diffusion in the upper part",fb:"Where is the filtrate most concentrated: at the bottom of the limb, or near the top?"},{t:"By osmosis in the lower part, and by active transport in the upper part",fb:"You are right about the upper part. Osmosis is the movement of water, not ions."},{t:"By active transport in every part, because the wall does not let water through",fb:"The wall does stop water. But look at the concentration of the filtrate at the bottom of the loop."}],
+    hint:"At the bottom of the loop, the filtrate has just lost water. Is its ion concentration high or low?",why:"The filtrate at the bottom is very concentrated, so ions diffuse out. Higher up, it is less concentrated, so active transport is needed."}]:[]),
+  {id:"a1",area:"apply",type:"mcq",fig:"glom",short:"Damage to the basement membrane lets protein into the filtrate",q:"A disease damages the basement membrane in the glomerulus. Protein is found in the urine. What is the best explanation?",
+    opts:[{t:"Proteins can pass through the damaged membrane into the filtrate",ok:true},{t:"Proteins cannot be reabsorbed from the filtrate as they usually are",fb:"In a healthy person, is there usually much protein in the filtrate?"},{t:"Proteins are made by the damaged cells and released into the urine",fb:"Look at the figure. Where are the proteins that could reach the filtrate?"},{t:"Proteins are forced out because the glomerulus makes no filtrate",fb:"The question says that the filter is damaged. Filtrate still forms."}],
+    hint:"What does this membrane do in a healthy kidney?",why:"The basement membrane normally stops large proteins. When it is damaged, they are filtered out of the blood. Try Damaged in the close-up of the glomerulus."},
+  {id:"a2",area:"apply",type:"mcq",fig:"duct",short:"If the receptors do not work, ADH has no effect and the urine is dilute",q:"In one inherited condition, the ADH receptors in the collecting duct do not work. A person with this condition has no water for several hours. What would you expect?",
+    opts:[{t:"A high concentration of ADH in the blood, and a large volume of dilute urine",ok:true},{t:"A high concentration of ADH in the blood, and a small volume of concentrated urine",fb:"You are right about ADH. Can it bind to its receptors and bring aquaporins to the membrane?"},{t:"A low concentration of ADH in the blood, and a large volume of dilute urine",fb:"You are right about the urine. The hypothalamus and the posterior pituitary still work, so what do they do?"},{t:"A low concentration of ADH in the blood, and a small volume of concentrated urine",fb:"The person is losing water. What do osmoreceptors detect, and what is released?"}],
+    hint:"Which part of the pathway is broken? Do the steps before it still work?",why:"The water potential of the blood falls, so more ADH is released. It cannot act on the cells, so few aquaporins are added. This is called nephrogenic diabetes insipidus. It is not the same as diabetes that affects blood glucose."},
+  {id:"a3",area:"apply",type:"mcq",fig:"path",short:"Less ADH means less water is reabsorbed, so the blood loses water",q:"Alcohol reduces the release of ADH. What happens to the water potential of the blood a few hours later?",
+    opts:[{t:"It falls, because more water is lost in urine",ok:true},{t:"It falls, because less water is lost in urine",fb:"You are right that it falls. With less ADH, is more or less water lost?"},{t:"It rises, because more water is reabsorbed",fb:"What does less ADH do to the collecting ducts?"},{t:"It rises, because less water is reabsorbed",fb:"You are right that less is reabsorbed. So does the blood gain water or lose it?"}],
+    hint:"With less ADH, how many aquaporins are in the membranes?",why:"Less ADH makes the collecting ducts less permeable to water. More water stays in the filtrate and is lost in urine, so the blood loses water."},
+  {id:"a4",area:"apply",type:"written",fig:"path",short:"Explaining the whole response to a lack of water",q:"A runner sweats a lot in a race. Explain how her body reduces the volume of urine she produces. (6&nbsp;marks)",
+    pts:["The water potential of her blood falls","Osmoreceptors in the hypothalamus detect this","The posterior pituitary releases more ADH into the blood",OCR?"ADH binds to receptors on cells of the collecting duct":"ADH binds to receptors on cells of the collecting duct and the distal convoluted tubule","Vesicles with aquaporins fuse with the cell surface membrane, so it is more permeable to water","More water leaves the filtrate by osmosis, down a water potential gradient, into the blood"],
+    model:"Sweating makes the water potential of her blood fall. Osmoreceptors in the hypothalamus detect this. The posterior pituitary releases more ADH into the blood. ADH binds to receptors on cells of the "+(OCR?"collecting duct":"collecting duct and the distal convoluted tubule")+". Vesicles that contain aquaporins fuse with the cell surface membrane, so it is more permeable to water. More water leaves the filtrate by osmosis, down a water potential gradient, and enters the blood."},
+  {id:"a5",area:"apply",type:"written",fig:"loop",short:"Explaining how the loop of Henle helps the body to save water",q:`Explain how the loop of Henle lowers the water potential of the medulla, and how this helps the body to save water. (${OCR?5:4}&nbsp;marks)`,
+    pts:["Sodium ions and chloride ions are moved out of the ascending limb by active transport","The wall of the ascending limb does not let water through",...(OCR?["Ions also diffuse out of the lower part of the ascending limb"]:[]),"The ions lower the water potential of the medulla","Water leaves the descending limb and the collecting duct by osmosis, and enters the blood"],
+    model:"Sodium ions and chloride ions are moved out of the ascending limb by active transport. "+(OCR?"They also diffuse out of its lower part. ":"")+"The wall of this limb is impermeable to water, so water cannot follow. The ions lower the water potential of the medulla. Water then leaves the descending limb and the collecting duct by osmosis, and is reabsorbed into the blood. Less water is lost in urine."}
+];
+const T1=["The path of the filtrate",["Glomerulus and Bowman’s capsule: blood is filtered.","Proximal convoluted tubule: all the glucose and most of the water are reabsorbed.","Loop of Henle: ions lower the water potential of the medulla.","Distal convoluted tubule and collecting duct: ADH controls how much more water is reabsorbed."],"Proximal means near to the start. Distal means further from the start.",true];
+const T2=["Ultrafiltration",["Blood enters through a wide arteriole and leaves through a narrower one, so hydrostatic pressure is high.","Water, glucose, ions, urea, and amino acids are forced out of the blood.","The basement membrane stops red blood cells and most proteins."],"Write “hydrostatic pressure”, and name the basement membrane as the filter."];
+const T3=["Reabsorbing glucose",["The pump moves sodium ions out of the cell. This uses ATP.","Sodium ions diffuse in through a co-transporter protein and bring glucose with them.","Glucose moves into the blood by facilitated diffusion. Water follows by osmosis."],"Say “sodium ions”, not only “ions”."];
+const T4=["The loop of Henle",["The ascending limb moves sodium ions and chloride ions out. Water cannot follow, because the wall does not let it through.","The ions lower the water potential of the medulla.","Water leaves the descending limb by osmosis, and the blood carries it away."],"Say which limb you mean. Water moves out of the loop, not into it."];
+const T5=["The ADH response",["Osmoreceptors in the hypothalamus detect that the water potential of the blood has fallen.","The posterior pituitary releases more ADH.","ADH binds to receptors, and vesicles add aquaporins to the membrane.","More water leaves the collecting duct by osmosis and enters the blood."],"Always give the direction (out of the duct) and the process (osmosis)."];
+let box={};
+function drawAsk(){const t=(ASK&&ASK.cur())||TASKS[0],F=FIG[t.fig],w=W;stage.innerHTML="";shown="";$("ring").innerHTML="";W=400;const h=F.h();W=w;const e=$("ask-fig");e.setAttribute("viewBox",F.box.join(" "));e.innerHTML=h;for(const [id,m] of [["pu",0],["co",0],["gc",0]])setCarrier(id,m);$("ask-title").textContent=F.t;e.setAttribute("aria-label",F.say);}
+/* ---------- start ---------- */
+$("a-sweat").addEventListener("click",()=>adhEvent("sweat"));$("a-drink").addEventListener("click",()=>adhEvent("drink"));
+$("a-run").addEventListener("click",()=>adhRun(!A.run));$("a-reset").addEventListener("click",()=>{adhReset();adhRun(true);});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+document.querySelectorAll(".board-seg a").forEach(a=>{if(a.dataset.board===(OCR?"ocr":"aqa"))a.setAttribute("aria-current","true");});
+if(OCR){$("spec").textContent="OCR A 5.1.2(c), (d)";document.title="The kidney and ADH — OCR A-level Biology A";}
+window.addEventListener("resize",layout);layout();
+ASK=simQuestions({tasks:TASKS,teach:{k1:T1,k2:T2,k3:T2,k4:T3,k5:T4,k6:T5,k7:T5,f1:["Percentage reabsorbed",["Find the volume that is reabsorbed. Suppose 100 cm³ is filtered and 5 cm³ is urine: 95 cm³.","Divide by the volume filtered: 95 ÷ 100.","Multiply by 100%: 95%."],"Use the same steps with the numbers in the question."],f2:T4,f3:T4,f4:T4,a1:T2,a2:T5,a3:T5,a4:T5,a5:T4},key:"nj-kidney-v1",numLabel:"Percentage reabsorbed",changed:()=>{if(view==="ask")drawAsk();}});
+/* The modes (see sim-modes.js). Explore: the two views of the model. Practice: the questions, each with its own figure.
+   There are no guided checks yet: the questions need their own figures, and new guided questions are written by a teacher. */
+const NOW={explore:"Press Next to follow the fluid. Press a dashed box to look closer. Nothing asks for an answer.",practice:"Answer the questions. Each question has its own figure."};
+let lastView="neph";
+function way(m){if(m==="practice"){if(view!=="ask")lastView=view;setView("ask");}else if(view==="ask")setView(lastView);}
+const MODE=simModes({modes:["explore","practice"],now:NOW,change:way});
+/* earlier addresses: ?view=questions opened the questions, which are now Practice */
+{const p=new URLSearchParams(location.search),v=p.get("view"),k=p.get("part");if(k&&SC[k]&&k!=="neph")open(k);if(v==="questions")MODE.set("practice");else if(v==="adh"&&MODE.mode!=="practice")setView("adh");}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

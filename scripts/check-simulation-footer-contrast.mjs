@@ -9,7 +9,7 @@ const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
   (!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
 const browser = await chromium.launch({ executablePath });
 const slugs = ['molecular-biology', 'gene-expression-mutation', 'gene-technologies', 'bioenergetics',
-  'cardiac-cycle', 'enzyme-inhibition', 'enzyme-kinetics', 'barn-owls', 'lac-operon', 'mitosis-apoptosis', 'gene-control'];
+  'cardiac-cycle', 'enzyme-inhibition', 'enzyme-kinetics', 'barn-owls', 'kidney', 'lac-operon', 'mitosis-apoptosis', 'gene-control'];
 try {
   for (const width of [320, 1280]) for (const scheme of ['light', 'dark']) {
     const page = await browser.newPage({ viewport: { width, height: 850 }, colorScheme: scheme, reducedMotion: 'reduce' });

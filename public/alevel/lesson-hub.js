@@ -44,6 +44,7 @@
   secondmsg:{video:{"id":"4V83xLUxCWg","name":"Hormones and the second messenger model"},practice:{href:"/alevel/independent-practice/glucose-evidence/#liver",name:"glucagon and second messenger evidence"}},
   /* The action potential lesson holds its video and its optional PhET simulation in the page itself. */
   actionpot:{video:true,simulation:"#catchup-a6-actionpot",inPage:true},
+  kidney:{simulation:"/teaching/simulations/kidney/"},loop:{simulation:"/teaching/simulations/kidney/?part=loop"},adh:{simulation:"/teaching/simulations/kidney/?view=adh"},
   heartrate:{simulation:"/teaching/simulations/cardiac-cycle/",inPage:true},
   muscle:{simulation:MUSCLE},sliding:{video:{"id":"_9slpKP_5kM","name":"Neuromuscular junction and contraction"},simulation:MUSCLE,practice:{href:"/alevel/independent-practice/muscle-fibre-evidence/#contraction",name:"contraction of a myofibril"}},sliding2:{video:{"id":"_9slpKP_5kM","name":"Neuromuscular junction and contraction"},simulation:MUSCLE},
   fibres:{practice:{href:"/alevel/independent-practice/muscle-fibre-evidence/",name:"muscle contraction and fibre types"}}
