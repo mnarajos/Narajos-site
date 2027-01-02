@@ -221,15 +221,21 @@ body:has(> .topbar) > .footer .footer-inner > p { margin: 0; }
 @media(min-width:731px) {
   .topbar .topbar-inner { flex-direction: row; align-items: center; gap: 1rem; }
   .topbar .site-nav { width: auto; gap: clamp(.4rem, 1.5vw, 1.25rem); }
+  /* The menus sit at the right-hand end, so their lists open leftwards. */
+  .topbar .site-nav .site-dropdown { left: auto; right: 0; }
 }
 @media(max-width:730px) {
-  .topbar .topbar-inner { align-items: stretch; flex-direction: column; gap: 0; padding-block: .3rem; }
-  .topbar .narajos-home { align-self: flex-start; }
-  .topbar .site-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: .25rem; }
-  .topbar .site-nav details { width: auto; }
-  .topbar .site-nav summary { display: flex; justify-content: center; min-height: 44px; text-align: center; padding: .35rem .25rem; white-space: normal; }
-  .topbar .site-nav details:first-of-type .site-dropdown { left: 0; right: auto; }
-  .topbar .site-nav .teacher-menu .site-dropdown { left: auto; right: 0; }
+  /* One line on phones: logo, then the two menus (owner request, 1 January 2027). */
+  .topbar .topbar-inner { flex-direction: row; align-items: center; gap: .25rem; padding-block: .3rem; }
+  .topbar .narajos-home { flex: none; gap: 5px; padding-inline: 7px; font-size: 14px; }
+  .topbar .narajos-home img { width: 22px; height: 22px; }
+  .topbar .site-nav { display: flex; flex: 1; min-width: 0; width: auto; justify-content: flex-end; align-items: center; gap: 0; }
+  .topbar .site-nav details { width: auto; min-width: 0; }
+  .topbar .site-nav summary,.refine-v2.refine-v2 .topbar .site-nav summary { display: flex; justify-content: center; min-height: 44px; gap: 5px; padding: .35rem .3rem; font-size: 13px; white-space: nowrap; }
+  /* Both menus open from the right-hand end of the bar, so neither can run off the screen. */
+  .topbar .site-nav details { position: static; }
+  .topbar .site-nav .site-dropdown { left: auto; right: 16px; top: 100%; }
+  .topbar .topbar-inner { position: relative; }
 }
 
 .site-dropdown a small { display: block; color: #4b646b; font-size: .825rem; font-weight: 550; }
