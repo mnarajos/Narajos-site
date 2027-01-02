@@ -1973,6 +1973,30 @@
   ],
   "exceptions": [
     {
+      "id": "module2-osmosis",
+      "aqa": "4bba8ebacb66773b23821c36d3df3908ff2880919f16153d76af8ea3631c1d86",
+      "ocr": "69e7555620719430a8bf6f1072453ce259a88aa8ac0995f795ff48d2b3a4e0b2",
+      "reason": "Shared animation registry only: two existing membrane animations (simple diffusion, channel protein) were re-rendered with direct labels instead of a colour key, so their size, captions and descriptions changed. The same animations serve AQA and OCR, so no separate OCR change is needed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "43b1f055f299fb9e9f9d69b34a46e5c2faa98f9ddcbbea0451a8e296ae254ac2",
+      "ocr": "c052d81127c1ff0ae0015d7045b02a95998ec2a39670a2b6bbcf34a8b6328e0e",
+      "reason": "Shared animation registry only: two existing membrane animations (simple diffusion, channel protein) were re-rendered with direct labels instead of a colour key, so their size, captions and descriptions changed. The same animations serve AQA and OCR, so no separate OCR change is needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "de792035b5078b588bdb50ec9a6f758d23f7b64a440218a24f90af45031fa082",
+      "ocr": "bb93ba9105015bfca41b629b8d684f55af9caf9ea4baa7380ac4abde64c70787",
+      "reason": "Shared animation registry only: two existing membrane animations (simple diffusion, channel protein) were re-rendered with direct labels instead of a colour key, so their size, captions and descriptions changed. The same animations serve AQA and OCR, so no separate OCR change is needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "0c2e768b758685c78559dabf4462b16c352cc90975424e4b37b359c00dcee1a6",
+      "ocr": "9a0a3414204c8a529979fac924f23bf4b57fc1b2ead9e20a4502ba47525385b9",
+      "reason": "Shared animation registry only: two existing membrane animations (simple diffusion, channel protein) were re-rendered with direct labels instead of a colour key, so their size, captions and descriptions changed. The same animations serve AQA and OCR, so no separate OCR change is needed."
+    },
+    {
       "id": "microscopy",
       "aqa": "70287a647c5f8f1c1301341da9117e9969e5f2f03d05d17ade37e92f9a07694a",
       "ocr": "3270c299ab0e34fcb3f51989849284e7869e13c65058fd9fae6f5a6973bc4167",
