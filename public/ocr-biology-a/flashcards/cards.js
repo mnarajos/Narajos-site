@@ -25,6 +25,51 @@ window.OcrFlashcards = {
           "id": "exchange-and-ventilation",
           "label": "Ventilation and spirometry",
           "learn": "/ocr-biology-a/module3/ventilation/"
+        },
+        {
+          "id": "mammalian-exchange",
+          "label": "Mammalian exchange surfaces",
+          "learn": "/ocr-biology-a/module3/lungs/"
+        },
+        {
+          "id": "fish-gas-exchange",
+          "label": "Gas exchange in bony fish",
+          "learn": "/ocr-biology-a/module3/fish/"
+        },
+        {
+          "id": "insect-gas-exchange",
+          "label": "Gas exchange in insects",
+          "learn": "/ocr-biology-a/module3/insects/"
+        },
+        {
+          "id": "animal-circulation",
+          "label": "Circulation in animals",
+          "learn": "/ocr-biology-a/module3/circulation/"
+        },
+        {
+          "id": "blood-vessels-and-tissue-fluid",
+          "label": "Blood vessels and tissue fluid",
+          "learn": "/ocr-biology-a/module3/vessels/"
+        },
+        {
+          "id": "heart-and-cardiac-cycle",
+          "label": "Heart and cardiac cycle",
+          "learn": "/ocr-biology-a/module3/heart/"
+        },
+        {
+          "id": "cardiac-coordination",
+          "label": "Cardiac coordination",
+          "learn": "/ocr-biology-a/module3/cardiac-coordination/"
+        },
+        {
+          "id": "haemoglobin-and-bohr",
+          "label": "Haemoglobin and oxygen",
+          "learn": "/ocr-biology-a/module3/haemo/"
+        },
+        {
+          "id": "carbon-dioxide-transport",
+          "label": "Carbon dioxide transport",
+          "learn": "/ocr-biology-a/module3/carbon-dioxide-transport/"
         }
       ]
     },
@@ -1378,6 +1423,417 @@ window.OcrFlashcards = {
         "breathing rate",
         []
       ]
+    ],
+    "mammalian-exchange": [
+      [
+        "The main tube leading from the throat towards the lungs.",
+        "trachea",
+        []
+      ],
+      [
+        "A firm, flexible tissue. It supports body parts and can cushion joints.",
+        "cartilage",
+        []
+      ],
+      [
+        "A large airway that branches from the main airway and leads into a lung.",
+        "bronchus",
+        []
+      ],
+      [
+        "A small branching airway inside a lung.",
+        "bronchiole",
+        []
+      ],
+      [
+        "An air sac in the lungs where gas exchange takes place",
+        "alveolus",
+        [
+          "alveoli"
+        ],
+        1
+      ],
+      [
+        "A layer of cells that covers a surface or lines a cavity.",
+        "epithelium",
+        []
+      ],
+      [
+        "A specialised epithelial cell that releases mucus.",
+        "goblet cell",
+        []
+      ],
+      [
+        "A layer of cells with tiny moving hair-like structures that help move material along a surface.",
+        "ciliated epithelium",
+        []
+      ],
+      [
+        "A microscopic hair-like projection on a cell; cilia in the airways move mucus.",
+        "cilium",
+        []
+      ],
+      [
+        "Involuntary muscle found in the walls of organs and tubes.",
+        "smooth muscle",
+        []
+      ],
+      [
+        "A fibre that can stretch and recoil.",
+        "elastic fibre",
+        []
+      ]
+    ],
+    "fish-gas-exchange": [
+      [
+        "One of the thin structures projecting from a fish’s gill arch. It carries smaller exchange surfaces.",
+        "gill filament",
+        []
+      ],
+      [
+        "One of the small, thin plates on a gill filament where gases diffuse between water and blood.",
+        "gill lamella",
+        []
+      ],
+      [
+        "Gill arrangement in which blood and water flow in opposite directions",
+        "countercurrent flow",
+        [
+          "countercurrent",
+          "counter-current flow"
+        ],
+        3
+      ],
+      [
+        "A bony cover over the gills of a fish.",
+        "operculum",
+        []
+      ],
+      [
+        "The mouth cavity of a bony fish; changes in its volume help move water over the gills.",
+        "buccal cavity",
+        []
+      ]
+    ],
+    "insect-gas-exchange": [
+      [
+        "An opening in an insect’s body surface that can open and close",
+        "spiracle",
+        [],
+        3
+      ],
+      [
+        "In an insect, a larger air tube that branches into tracheoles",
+        "trachea",
+        [
+          "tracheae"
+        ],
+        3
+      ],
+      [
+        "A fine branch of an insect’s air tubes. Gases can diffuse between it and nearby cells.",
+        "tracheole",
+        []
+      ],
+      [
+        "Fluid at the ends of some insect tracheoles, across which gases can diffuse.",
+        "tracheal fluid",
+        []
+      ],
+      [
+        "A waxy outer covering of an insect that helps reduce water loss.",
+        "insect cuticle",
+        []
+      ]
+    ],
+    "animal-circulation": [
+      [
+        "A circulatory system in which circulatory fluid leaves vessels and bathes organs in body spaces.",
+        "open circulatory system",
+        []
+      ],
+      [
+        "A circulatory system in which blood stays inside the heart and blood vessels.",
+        "closed circulatory system",
+        []
+      ],
+      [
+        "A circulation in which blood passes through the heart once in each complete circuit.",
+        "single circulatory system",
+        []
+      ],
+      [
+        "A circulation with two circuits. The right ventricle pumps blood to the lungs, and the left ventricle pumps blood to the rest of the body.",
+        "double circulatory system",
+        []
+      ],
+      [
+        "The circulation carrying blood from the heart to the lungs and back to the heart.",
+        "pulmonary circulation",
+        []
+      ],
+      [
+        "The circulation carrying blood from the heart to the rest of the body and back to the heart.",
+        "systemic circulation",
+        []
+      ],
+      [
+        "The blood vessels that supply the heart muscle with oxygenated blood",
+        "coronary arteries",
+        [
+          "coronary artery"
+        ],
+        2
+      ]
+    ],
+    "blood-vessels-and-tissue-fluid": [
+      [
+        "A thick-walled blood vessel that carries blood away from the heart.",
+        "artery",
+        []
+      ],
+      [
+        "A small branch of an artery that leads towards capillaries.",
+        "arteriole",
+        []
+      ],
+      [
+        "A very small blood vessel with a thin wall through which substances can pass between blood and tissues.",
+        "capillary",
+        []
+      ],
+      [
+        "A small blood vessel that carries blood from capillaries towards a vein.",
+        "venule",
+        []
+      ],
+      [
+        "A thin-walled blood vessel that carries blood towards the heart.",
+        "vein",
+        []
+      ],
+      [
+        "The space inside a tube or hollow structure.",
+        "lumen",
+        []
+      ],
+      [
+        "A single layer of cells lining the inside of blood vessels.",
+        "endothelium",
+        []
+      ],
+      [
+        "The pressure a fluid exerts against its surroundings.",
+        "hydrostatic pressure",
+        []
+      ],
+      [
+        "Osmotic pressure due to proteins in a solution.",
+        "oncotic pressure",
+        []
+      ],
+      [
+        "Fluid forced out of the capillaries that bathes the cells",
+        "tissue fluid",
+        [],
+        2
+      ],
+      [
+        "Fluid that enters lymph vessels from the spaces between tissue cells.",
+        "lymph",
+        []
+      ],
+      [
+        "The system that returns excess interstitial fluid towards the bloodstream.",
+        "lymphatic system",
+        []
+      ],
+      [
+        "The pale yellow liquid part of the blood that carries blood cells and dissolved substances around the body.",
+        "plasma",
+        []
+      ],
+      [
+        "Between the cells of a tissue.",
+        "interstitial",
+        []
+      ]
+    ],
+    "heart-and-cardiac-cycle": [
+      [
+        "A heart chamber that receives blood and passes it to a ventricle.",
+        "atrium",
+        []
+      ],
+      [
+        "A chamber of the heart that pumps blood out of the heart.",
+        "ventricle",
+        []
+      ],
+      [
+        "The main artery carrying blood from the left ventricle towards the rest of the body.",
+        "aorta",
+        []
+      ],
+      [
+        "The part of the heartbeat in which a chamber contracts.",
+        "systole",
+        []
+      ],
+      [
+        "The part of the heartbeat in which a chamber relaxes and can fill with blood.",
+        "diastole",
+        []
+      ],
+      [
+        "Stroke volume × heart rate",
+        "cardiac output",
+        [],
+        2
+      ],
+      [
+        "The volume of blood ejected by one ventricle with each heartbeat.",
+        "stroke volume",
+        []
+      ],
+      [
+        "The valve between an atrium and a ventricle",
+        "atrioventricular valve",
+        [],
+        2
+      ],
+      [
+        "A heart valve between a ventricle and an artery that helps prevent blood flowing back into the ventricle.",
+        "semilunar valve",
+        []
+      ],
+      [
+        "The sequence of contraction and relaxation of the heart during one heartbeat.",
+        "cardiac cycle",
+        []
+      ]
+    ],
+    "cardiac-coordination": [
+      [
+        "Describes heart muscle, which starts its own contraction without a nerve impulse",
+        "myogenic",
+        [],
+        3
+      ],
+      [
+        "The group of cells in the right atrium that starts each heartbeat",
+        "sinoatrial node",
+        [
+          "SAN"
+        ],
+        2
+      ],
+      [
+        "The node that delays the impulse before it passes to the ventricles",
+        "atrioventricular node",
+        [
+          "AVN"
+        ],
+        3
+      ],
+      [
+        "Specialised heart muscle fibres that conduct the wave of electrical activity through the ventricles.",
+        "purkyne tissue",
+        []
+      ],
+      [
+        "A slower than normal heart rate.",
+        "bradycardia",
+        []
+      ],
+      [
+        "A faster than normal heart rate.",
+        "tachycardia",
+        []
+      ],
+      [
+        "A heartbeat that starts outside the sinoatrial node.",
+        "ectopic heartbeat",
+        [
+          "ectopic beat"
+        ]
+      ],
+      [
+        "Rapid, uncoordinated electrical activity in the atria.",
+        "atrial fibrillation",
+        [
+          "fibrillation"
+        ]
+      ]
+    ],
+    "haemoglobin-and-bohr": [
+      [
+        "Carries oxygen in red blood cells",
+        "haemoglobin"
+      ],
+      [
+        "The name for a higher carbon dioxide concentration lowering haemoglobin’s affinity for oxygen",
+        "Bohr effect",
+        [],
+        3
+      ],
+      [
+        "A red blood cell. It carries oxygen using haemoglobin.",
+        "erythrocyte",
+        []
+      ],
+      [
+        "How readily a molecule such as haemoglobin binds oxygen.",
+        "oxygen affinity",
+        []
+      ],
+      [
+        "The share of the total pressure contributed by one gas in a mixture.",
+        "partial pressure",
+        []
+      ],
+      [
+        "A graph showing how haemoglobin's oxygen saturation changes with oxygen partial pressure.",
+        "oxygen dissociation curve",
+        []
+      ],
+      [
+        "Binding at one site makes it easier for the same substance to bind at another site.",
+        "positive cooperativity",
+        []
+      ]
+    ],
+    "carbon-dioxide-transport": [
+      [
+        "An enzyme that catalyses the reversible reaction between carbon dioxide and water.",
+        "carbonic anhydrase",
+        []
+      ],
+      [
+        "A substance formed when carbon dioxide reacts with water; it can dissociate into hydrogen and hydrogencarbonate ions.",
+        "carbonic acid",
+        []
+      ],
+      [
+        "An ion formed when carbonic acid dissociates; it can be carried in blood plasma.",
+        "hydrogencarbonate ion",
+        []
+      ],
+      [
+        "Haemoglobin with hydrogen ions bound to it.",
+        "haemoglobinic acid",
+        []
+      ],
+      [
+        "The exchange of chloride and hydrogencarbonate ions across the red blood cell membrane.",
+        "chloride shift",
+        []
+      ],
+      [
+        "Haemoglobin with carbon dioxide bound to its globin part.",
+        "carbaminohaemoglobin",
+        []
+      ]
     ]
   },
   "rules": {
@@ -1815,6 +2271,12 @@ window.OcrFlashcards = {
           [
             "hypermethylation"
           ]
+        ],
+        [
+          "tracheole",
+          [
+            "tracheoles"
+          ]
         ]
       ],
       "avoid": [
@@ -1914,7 +2376,15 @@ window.OcrFlashcards = {
           ]
         ]
       ],
-      "reject": []
+      "reject": [
+        [
+          "bradycardia",
+          [
+            "brachycardia"
+          ],
+          "OCR H420/01 June 2025 Q20(e)(i)"
+        ]
+      ]
     },
     "strict": [
       "glycogen",
@@ -2102,6 +2572,12 @@ window.OcrFlashcards = {
       [
         "co-transport",
         "co-transporter"
+      ],
+      [
+        "trachea",
+        "tracheae",
+        "tracheole",
+        "tracheoles"
       ]
     ],
     "hintAuto": [

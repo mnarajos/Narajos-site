@@ -186,6 +186,609 @@
       "answer": "breathing rate",
       "kind": "lesson",
       "evidence": "OCR H420 specification 3.1.1(d–e)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "mammal-trachea",
+      "answer": "trachea",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "cartilage",
+      "answer": "cartilage",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "bronchus",
+      "answer": "bronchus",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "bronchiole",
+      "answer": "bronchiole",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "alveolus",
+      "answer": "alveolus",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.1(c)",
+      "sourceCard": "a3-5"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "epithelium",
+      "answer": "epithelium",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "goblet-cell",
+      "answer": "goblet cell",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "ciliated-epithelium",
+      "answer": "ciliated epithelium",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "cilium",
+      "answer": "cilium",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "smooth-muscle",
+      "answer": "smooth muscle",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "mammalian-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "elastic-fibre",
+      "answer": "elastic fibre",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "topic": "fish-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "gill-filament",
+      "answer": "gill filament",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "fish-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "gill-lamella",
+      "answer": "gill lamella",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "fish-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "countercurrent-flow",
+      "answer": "countercurrent flow",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "sourceCard": "a3-3"
+    },
+    {
+      "topic": "fish-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "operculum",
+      "answer": "operculum",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "fish-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "buccal-cavity",
+      "answer": "buccal cavity",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "insect-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "spiracle",
+      "answer": "spiracle",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "sourceCard": "a3-2"
+    },
+    {
+      "topic": "insect-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "insect-trachea",
+      "answer": "trachea",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "sourceCard": "a3-1"
+    },
+    {
+      "topic": "insect-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "tracheole",
+      "answer": "tracheole",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "insect-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "tracheal-fluid",
+      "answer": "tracheal fluid",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "insect-gas-exchange",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "insect-cuticle",
+      "answer": "insect cuticle",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "topic": "animal-circulation",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "open-circulatory-system",
+      "answer": "open circulatory system",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "topic": "animal-circulation",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "closed-circulatory-system",
+      "answer": "closed circulatory system",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "topic": "animal-circulation",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "single-circulatory-system",
+      "answer": "single circulatory system",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "topic": "animal-circulation",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "double-circulatory-system",
+      "answer": "double circulatory system",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "topic": "animal-circulation",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "pulmonary-circulation",
+      "answer": "pulmonary circulation",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "topic": "animal-circulation",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "systemic-circulation",
+      "answer": "systemic circulation",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "topic": "animal-circulation",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "coronary-arteries",
+      "answer": "coronary arteries",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.2(a–b)",
+      "sourceCard": "a3-16"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "artery",
+      "answer": "artery",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "arteriole",
+      "answer": "arteriole",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "capillary",
+      "answer": "capillary",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "venule",
+      "answer": "venule",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "vein",
+      "answer": "vein",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "lumen",
+      "answer": "lumen",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "endothelium",
+      "answer": "endothelium",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "hydrostatic-pressure",
+      "answer": "hydrostatic pressure",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "oncotic-pressure",
+      "answer": "oncotic pressure",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "tissue-fluid",
+      "answer": "tissue fluid",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "sourceCard": "a3-19"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "lymph",
+      "answer": "lymph",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "lymphatic-system",
+      "answer": "lymphatic system",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "plasma",
+      "answer": "plasma",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "topic": "blood-vessels-and-tissue-fluid",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "interstitial",
+      "answer": "interstitial",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(d)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "atrium",
+      "answer": "atrium",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "ventricle",
+      "answer": "ventricle",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "aorta",
+      "answer": "aorta",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "systole",
+      "answer": "systole",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "diastole",
+      "answer": "diastole",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "cardiac-output",
+      "answer": "cardiac output",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
+      "sourceCard": "a3-17"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "stroke-volume",
+      "answer": "stroke volume",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "atrioventricular-valve",
+      "answer": "atrioventricular valve",
+      "kind": "copied",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
+      "sourceCard": "a3-18"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "semilunar-valve",
+      "answer": "semilunar valve",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "heart-and-cardiac-cycle",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "cardiac-cycle",
+      "answer": "cardiac cycle",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "topic": "cardiac-coordination",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "myogenic",
+      "answer": "myogenic",
+      "kind": "copied",
+      "sourceCard": "a6-8",
+      "evidence": "OCR H420 specification 3.1.2(g)"
+    },
+    {
+      "topic": "cardiac-coordination",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "sinoatrial-node",
+      "answer": "sinoatrial node",
+      "kind": "copied",
+      "sourceCard": "a6-9",
+      "evidence": "OCR H420 specification 3.1.2(g)"
+    },
+    {
+      "topic": "cardiac-coordination",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "atrioventricular-node",
+      "answer": "atrioventricular node",
+      "kind": "copied",
+      "sourceCard": "a6-10",
+      "evidence": "OCR H420 specification 3.1.2(g)"
+    },
+    {
+      "topic": "cardiac-coordination",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "purkyne-tissue",
+      "answer": "purkyne tissue",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(g)"
+    },
+    {
+      "topic": "haemoglobin-and-bohr",
+      "lessonFile": "public/ocr-biology-a/module3/haemo/vocabulary.js",
+      "lessonId": "haemoglobin",
+      "answer": "haemoglobin",
+      "kind": "copied",
+      "sourceCard": "proteins-4",
+      "evidence": "OCR H420 specification 3.1.2(i)"
+    },
+    {
+      "topic": "haemoglobin-and-bohr",
+      "lessonFile": "public/ocr-biology-a/module3/bohr/vocabulary.js",
+      "lessonId": "bohr-effect",
+      "answer": "bohr effect",
+      "kind": "copied",
+      "sourceCard": "a3-15",
+      "evidence": "OCR H420 specification 3.1.2(j)"
+    },
+    {
+      "topic": "haemoglobin-and-bohr",
+      "lessonFile": "public/ocr-biology-a/module3/haemo/vocabulary.js",
+      "lessonId": "erythrocyte",
+      "answer": "erythrocyte",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(j)"
+    },
+    {
+      "topic": "haemoglobin-and-bohr",
+      "lessonFile": "public/ocr-biology-a/module3/haemo/vocabulary.js",
+      "lessonId": "oxygen-affinity",
+      "answer": "oxygen affinity",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(j)"
+    },
+    {
+      "topic": "haemoglobin-and-bohr",
+      "lessonFile": "public/ocr-biology-a/module3/haemo/vocabulary.js",
+      "lessonId": "partial-pressure",
+      "answer": "partial pressure",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(j)"
+    },
+    {
+      "topic": "haemoglobin-and-bohr",
+      "lessonFile": "public/ocr-biology-a/module3/haemo/vocabulary.js",
+      "lessonId": "oxygen-dissociation-curve",
+      "answer": "oxygen dissociation curve",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(j)"
+    },
+    {
+      "topic": "haemoglobin-and-bohr",
+      "lessonFile": "public/ocr-biology-a/module3/haemo/vocabulary.js",
+      "lessonId": "positive-cooperativity",
+      "answer": "positive cooperativity",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(j)"
+    },
+    {
+      "topic": "carbon-dioxide-transport",
+      "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
+      "lessonId": "carbonic-anhydrase",
+      "answer": "carbonic anhydrase",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(i)"
+    },
+    {
+      "topic": "carbon-dioxide-transport",
+      "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
+      "lessonId": "carbonic-acid",
+      "answer": "carbonic acid",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(i)"
+    },
+    {
+      "topic": "carbon-dioxide-transport",
+      "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
+      "lessonId": "hydrogencarbonate-ion",
+      "answer": "hydrogencarbonate ion",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(i)"
+    },
+    {
+      "topic": "carbon-dioxide-transport",
+      "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
+      "lessonId": "haemoglobinic-acid",
+      "answer": "haemoglobinic acid",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(i)"
+    },
+    {
+      "topic": "carbon-dioxide-transport",
+      "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
+      "lessonId": "chloride-shift",
+      "answer": "chloride shift",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(i)"
+    },
+    {
+      "topic": "carbon-dioxide-transport",
+      "lessonFile": "public/ocr-biology-a/module3/carbon-dioxide-transport/vocabulary.js",
+      "lessonId": "carbaminohaemoglobin",
+      "answer": "carbaminohaemoglobin",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(i)"
+    },
+    {
+      "topic": "cardiac-coordination",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "bradycardia",
+      "answer": "bradycardia",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(h)"
+    },
+    {
+      "topic": "cardiac-coordination",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "tachycardia",
+      "answer": "tachycardia",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(h)"
+    },
+    {
+      "topic": "cardiac-coordination",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "ectopic",
+      "answer": "ectopic heartbeat",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(h)",
+      "acceptedAlternatives": [
+        "ectopic beat"
+      ]
+    },
+    {
+      "topic": "cardiac-coordination",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "atrial-fibrillation",
+      "answer": "atrial fibrillation",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.2(h)",
+      "acceptedAlternatives": [
+        "fibrillation"
+      ]
     }
   ]
 }
