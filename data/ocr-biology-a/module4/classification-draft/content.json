@@ -1,0 +1,422 @@
+{
+  "classification": {
+    "title": "Classification, kingdoms and domains",
+    "spec": "4.2.2(a,b,c,d)",
+    "sources": [
+      "species",
+      "taxonomy"
+    ],
+    "cards": [
+      {
+        "title": "Five kingdoms",
+        "text": "The five-kingdom system groups organisms as Prokaryotae, Protoctista, Fungi, Plantae and Animalia. Compare cell structure, organisation and nutrition together; one feature alone may not identify a kingdom.",
+        "question": "An organism has nuclei, chitin cell walls and extracellular digestion followed by absorption. Which kingdom fits?",
+        "options": [
+          "Fungi",
+          "Plantae",
+          "Animalia",
+          "Prokaryotae"
+        ],
+        "answer": 0,
+        "why": "Fungi have eukaryotic cells, chitin walls and absorb nutrients after extracellular digestion.",
+        "feedback": [
+          null,
+          "Plant cell walls contain cellulose; this combination describes a different mode of nutrition.",
+          "Animal cells lack cell walls and typically obtain food by ingestion.",
+          "Prokaryotes lack membrane-bound nuclei."
+        ],
+        "figure": "kingdoms"
+      },
+      {
+        "title": "The varied protoctists",
+        "text": "Protoctista contains diverse eukaryotes, many unicellular, with some multicellular forms. Some photosynthesise; others obtain organic nutrients. Being unicellular alone does not establish that an organism is a prokaryote.",
+        "question": "A unicellular organism has a membrane-bound nucleus and chloroplasts. Which statement is justified?",
+        "options": [
+          "It is eukaryotic; these features can occur in protoctists.",
+          "It must be prokaryotic because it is unicellular.",
+          "It must be an animal because it has a nucleus.",
+          "It must be a fungus because it contains chloroplasts."
+        ],
+        "answer": 0,
+        "why": "A nucleus identifies a eukaryotic cell; photosynthetic unicellular protoctists exist.",
+        "feedback": [
+          null,
+          "Unicellular organisms include both prokaryotes and eukaryotes.",
+          "Nuclei occur in other eukaryotic kingdoms, while animal cells do not have chloroplasts.",
+          "Fungi do not use chloroplasts for photosynthesis."
+        ],
+        "figure": null
+      },
+      {
+        "title": "Bacteria and Archaea",
+        "text": "Bacteria and Archaea are separate domains of prokaryotes. Both lack a membrane-bound nucleus and have 70S ribosomes. Bacterial cell walls contain peptidoglycan; archaeal walls do not. Both groups usually have circular DNA. Bacteria usually lack histones; many archaea have histones associated with DNA. Archaeal membranes have ether-linked lipids, unlike the ester-linked lipids typical of bacteria. Ribosomal RNA evidence also separates the domains. Some archaea live in extreme conditions, but habitat alone cannot identify the domain.",
+        "question": "Which observation helps distinguish Archaea from Bacteria?",
+        "options": [
+          "Ribosomal RNA and cell-wall chemistry differ.",
+          "Only Archaea lack a membrane-bound nucleus.",
+          "Only Bacteria can be unicellular.",
+          "Living in a hot environment proves an organism is archaeal."
+        ],
+        "answer": 0,
+        "why": "Molecular evidence and cell-wall composition distinguish the two prokaryotic domains.",
+        "feedback": [
+          null,
+          "Both domains are prokaryotic and lack a membrane-bound nucleus.",
+          "Both domains include unicellular organisms.",
+          "Habitat is not a definitive molecular or cellular classification criterion."
+        ],
+        "figure": "domains"
+      },
+      {
+        "title": "Eukarya",
+        "text": "Eukarya includes organisms with membrane-bound nuclei and organelles. Nuclear chromosomes are linear and associated with histones; cytoplasmic ribosomes are 80S. Mitochondria and chloroplasts have smaller 70S ribosomes. The domain includes the eukaryotic kingdoms, not just animals.",
+        "question": "Which combination supports placement in Eukarya?",
+        "options": [
+          "A membrane-bound nucleus and 80S cytoplasmic ribosomes.",
+          "No membrane-bound nucleus and a peptidoglycan wall.",
+          "No nucleus and archaeal membrane lipids.",
+          "A unicellular body without information about its cells."
+        ],
+        "answer": 0,
+        "why": "The nucleus and cytoplasmic ribosome type support eukaryotic organisation.",
+        "feedback": [
+          null,
+          "This combination describes bacterial organisation.",
+          "This combination supports archaeal rather than eukaryotic organisation.",
+          "Unicellular organisms occur in more than one domain."
+        ],
+        "figure": null
+      },
+      {
+        "title": "Why classification changes",
+        "text": "Original classifications relied heavily on observable similarities. Comparisons of biological molecules, including ribosomal RNA and DNA sequences, revealed relationships that appearance alone missed. The three-domain system separates Bacteria from Archaea; the older five-kingdom model placed prokaryotes together in Prokaryotae.",
+        "question": "Why can molecular evidence lead to a revised classification?",
+        "options": [
+          "It can reveal evolutionary relationships missed by appearance.",
+          "It guarantees that organisms with similar shapes are closest relatives.",
+          "It makes all observable characteristics irrelevant.",
+          "It turns a domain into the same rank as a genus."
+        ],
+        "answer": 0,
+        "why": "Classification is revised to reflect evidence about evolutionary history and relationships.",
+        "feedback": [
+          null,
+          "Similar environments can produce similar features in less closely related groups.",
+          "Observable characteristics remain evidence, though molecular data can change their interpretation.",
+          "Domain and genus remain different levels of the hierarchy."
+        ],
+        "figure": null
+      }
+    ],
+    "applications": [
+      [
+        "A microorganism has no membrane-bound nucleus. Its wall lacks peptidoglycan and its ribosomal RNA groups with known archaea. Explain its proposed domain and why the absence of a nucleus alone is insufficient.",
+        "Archaea is supported by the molecular grouping and wall composition. Both Bacteria and Archaea lack a nucleus, so that feature alone does not distinguish them.",
+        "Combine independent cell and molecular evidence. A shared feature does not necessarily distinguish two groups."
+      ],
+      [
+        "Two birds have similar plumage but differ strongly across several homologous DNA sequences. Explain why their classification might be reviewed, and why one short sequence would be weaker evidence.",
+        "Appearance can conceal differences in ancestry or reflect similar selection pressures. Several comparable sequences provide broader evidence; one short sequence may not represent the genome or the overall evolutionary relationship.",
+        "Classification is a testable account of relationships. Compare homologous evidence and consider the amount of information sampled."
+      ]
+    ],
+    "takeHome": [
+      "Use the hierarchy from domain to species and the two-part scientific name.",
+      "Compare the five kingdoms using cell features, organisation and nutrition.",
+      "Three domains reflect molecular evidence; phylogeny concerns evolutionary history and relationships."
+    ]
+  },
+  "evolutionary-evidence": {
+    "title": "Evidence for evolution",
+    "spec": "4.2.2(c,d,e)",
+    "sources": [
+      "investdiv"
+    ],
+    "cards": [
+      {
+        "title": "Darwin and Wallace",
+        "text": "Darwin and Wallace independently developed explanations of evolution by natural selection. Their ideas linked variation, the struggle for survival and differences in reproductive success. Their contributions helped explain how populations can change over generations.",
+        "question": "What did Darwin and Wallace contribute?",
+        "options": [
+          "Independent explanations of evolution by natural selection.",
+          "The idea that an individual deliberately changes its alleles when needed.",
+          "Proof that every offspring survives to reproduce.",
+          "The claim that environmental conditions never affect survival."
+        ],
+        "answer": 0,
+        "why": "Both contributed to the theory of natural selection.",
+        "feedback": [
+          null,
+          "Natural selection does not require directed changes because an individual needs them.",
+          "Variation in survival and reproduction is central to the explanation.",
+          "Conditions can affect which heritable variants leave more offspring."
+        ],
+        "figure": null
+      },
+      {
+        "title": "Fossil evidence",
+        "text": "Fossils provide evidence of organisms that lived in the past and changes in forms over geological time. Similar structures in successive fossil groups can support evolutionary relationships. The record is incomplete because preservation is rare and some tissues decay readily.",
+        "question": "Why does a gap in a fossil series not by itself disprove evolution?",
+        "options": [
+          "The fossil record preserves only part of past life.",
+          "Every organism must leave a fossil in every generation.",
+          "Fossils provide no information about past organisms.",
+          "All rocks were formed at the same time."
+        ],
+        "answer": 0,
+        "why": "Incomplete preservation can leave gaps even if populations changed through time.",
+        "feedback": [
+          null,
+          "Fossilisation is uncommon and depends on conditions and tissues.",
+          "Fossils can provide information about past form and the sequence in which organisms occurred.",
+          "Rocks have different ages, which helps place fossils in a time sequence."
+        ],
+        "figure": null
+      },
+      {
+        "title": "Combining evidence",
+        "text": "Compare homologous DNA regions or corresponding proteins, using enough sequence data. Similarity supports common ancestry, but the strength of an inference depends on what was compared and other evidence. Fossils, anatomy and molecular comparisons can support the same account.",
+        "question": "Why compare corresponding regions of the same gene in different species?",
+        "options": [
+          "They provide homologous information for a meaningful comparison.",
+          "Every gene evolves at exactly the same rate.",
+          "Any unrelated DNA fragments must give the same answer.",
+          "A single identical base establishes the whole evolutionary history."
+        ],
+        "answer": 0,
+        "why": "Comparable homologous sequences make differences interpretable.",
+        "feedback": [
+          null,
+          "Rates can differ among genes and lineages.",
+          "Unrelated fragments are not equivalent evidence of differences in the same inherited region.",
+          "One base provides too little evidence to establish an overall history."
+        ],
+        "figure": null
+      }
+    ],
+    "applications": [
+      [
+        "A fossil series and comparisons of several homologous genes support the same grouping of species. Explain why the agreement strengthens the account and name one limitation.",
+        "Independent lines of evidence support a shared evolutionary explanation. Fossil preservation is incomplete, or sampled genes may not represent every part of the genome; further evidence can refine the relationship.",
+        "Converging evidence is stronger than a claim based on one observation, but each method retains limitations."
+      ]
+    ],
+    "takeHome": [
+      "Darwin and Wallace contributed to evolution by natural selection.",
+      "Fossils and molecular comparisons provide evidence of change and common ancestry.",
+      "Compare homologous sequences and state the limits of the evidence."
+    ]
+  },
+  "variation": {
+    "title": "Variation within and between species",
+    "spec": "4.2.2(f)",
+    "sources": [
+      "sampling"
+    ],
+    "cards": [
+      {
+        "title": "Within and between species",
+        "text": "Intraspecific variation is variation within a species; interspecific variation is between species. Individuals of one species can differ in characteristics such as mass, height or leaf length without becoming different species.",
+        "question": "Two varieties of the same plant species have different mean heights. Which comparison is this?",
+        "options": [
+          "Intraspecific variation.",
+          "Interspecific variation.",
+          "A comparison between domains.",
+          "Evidence that variation requires different kingdoms."
+        ],
+        "answer": 0,
+        "why": "The organisms belong to the same species.",
+        "feedback": [
+          null,
+          "The comparison does not involve different species.",
+          "Varieties within one species are not separate domains.",
+          "Variation can occur among individuals of the same species."
+        ],
+        "figure": null
+      },
+      {
+        "title": "Continuous variation",
+        "text": "Continuous variation has a range of values with intermediates. Examples include leaf length in plants, body mass in animals and cell length in bacteria. Many such characteristics are influenced by multiple genes and the environment. A histogram can show the distribution of measurements.",
+        "question": "Which observation is an example of continuous variation?",
+        "options": [
+          "A range of measured leaf lengths with intermediate values.",
+          "Four distinct ABO blood groups.",
+          "A flower-colour trait recorded as purple or white in a specified plant line.",
+          "Two bacterial strains scored as pigment-producing or non-producing."
+        ],
+        "answer": 0,
+        "why": "Measured length can take intermediate values rather than forming separate categories.",
+        "feedback": [
+          null,
+          "ABO groups are discrete categories, not intermediate lengths or amounts.",
+          "The stated scoring scheme has two separate categories.",
+          "The stated phenotype is scored into discrete categories."
+        ],
+        "figure": null
+      },
+      {
+        "title": "Discontinuous variation",
+        "text": "Discontinuous variation has distinct categories without intermediates. Genetic examples include ABO blood group in humans, a single-gene purple/white flower-colour trait in a plant line, and a pigment-producing/non-producing bacterial strain comparison. In such examples one or a few genes can have large effects.",
+        "question": "Which display suits counts of organisms in separate phenotype categories?",
+        "options": [
+          "A bar chart with separate bars for the categories.",
+          "A histogram that assumes a continuous measurement scale.",
+          "A line that treats the categories as successive times.",
+          "A mean phenotype obtained by averaging category names."
+        ],
+        "answer": 0,
+        "why": "A bar chart represents frequencies in discrete categories.",
+        "feedback": [
+          null,
+          "A histogram represents intervals on a continuous numerical scale.",
+          "The categories are not a time sequence.",
+          "Names of categories cannot be averaged as numerical measurements."
+        ],
+        "figure": null
+      },
+      {
+        "title": "Genes and environment",
+        "text": "Mutation can create new alleles. Meiosis and random fertilisation create new combinations of existing alleles. Environmental factors, such as nutrition, light or temperature, can affect phenotype. A difference in appearance alone does not establish a genetic cause.",
+        "question": "Genetically identical plants grow to different heights under different light conditions. What is supported?",
+        "options": [
+          "Environment can affect phenotype.",
+          "Different heights prove that the plants are different species.",
+          "Meiosis must have created new alleles in every plant.",
+          "Light necessarily directed a suitable mutation in each plant."
+        ],
+        "answer": 0,
+        "why": "The stated genetic similarity and different conditions support an environmental influence.",
+        "feedback": [
+          null,
+          "Height alone does not establish a species boundary.",
+          "Meiosis reshuffles existing alleles and is not the stated cause of these differences.",
+          "The observation does not establish a directed mutation."
+        ],
+        "figure": null
+      }
+    ],
+    "applications": [
+      [
+        "Students compare mass in two animal species and also compare individuals within each species. Explain the two levels of variation and one reason for overlapping mass distributions.",
+        "Between-species differences are interspecific; differences within each species are intraspecific. Genetic and environmental influences on mass can produce overlapping ranges, so mass alone may not identify the species.",
+        "The level of comparison and the type of measurement are different distinctions. State which groups are being compared."
+      ],
+      [
+        "Two plant populations have different mean heights in the wild. Propose a comparison that helps separate genetic and environmental explanations, with a limitation.",
+        "Grow random samples or their offspring under comparable controlled conditions and measure height. Persistent differences are consistent with genetic effects, but maternal effects or unmeasured conditions may remain; further evidence can strengthen the inference.",
+        "Control environmental conditions while retaining a meaningful comparison of populations. One comparison does not isolate every possible influence."
+      ]
+    ],
+    "takeHome": [
+      "Intraspecific means within a species; interspecific means between species.",
+      "Continuous variation has intermediate values; discontinuous variation has separate categories.",
+      "Genes and environment affect phenotype; SD describes spread, not statistical significance."
+    ]
+  },
+  "natural-selection": {
+    "title": "Adaptations and natural selection",
+    "spec": "4.2.2(g,h,i)",
+    "sources": [
+      "natsel"
+    ],
+    "cards": [
+      {
+        "title": "Types of adaptation",
+        "text": "Anatomical adaptations concern structure, such as a thick waxy plant cuticle. Physiological adaptations concern processes, such as producing antifreeze proteins in some cold-water fish. Behavioural adaptations concern patterns of activity, such as nocturnal activity that reduces exposure to daytime heat. Their value depends on the environment.",
+        "question": "Which is a physiological adaptation?",
+        "options": [
+          "Production of antifreeze proteins.",
+          "The shape of a streamlined body.",
+          "A thick waxy cuticle.",
+          "Nocturnal activity."
+        ],
+        "answer": 0,
+        "why": "Producing a protective substance is a physiological process.",
+        "feedback": [
+          null,
+          "Body shape is an anatomical feature.",
+          "The cuticle is a structural feature.",
+          "A pattern of activity is behavioural."
+        ],
+        "figure": null
+      },
+      {
+        "title": "Similar features in different groups",
+        "text": "Organisms from different taxonomic groups can evolve similar anatomical features under similar selection pressures. Sharks and dolphins have streamlined bodies that reduce resistance to movement through water. This similarity does not mean they belong to the same class or that one evolved directly from the other.",
+        "question": "Why can distantly related aquatic animals both be streamlined?",
+        "options": [
+          "Similar selection pressures can favour similar useful body shapes.",
+          "A similar body outline proves that they are the same species.",
+          "One living species must have changed directly into the other.",
+          "All their genes must therefore be identical."
+        ],
+        "answer": 0,
+        "why": "Similar functions and conditions can favour convergent anatomical features.",
+        "feedback": [
+          null,
+          "Shape alone does not establish a species boundary.",
+          "Shared features need not mean that one living species is the direct ancestor of the other.",
+          "A shared feature does not establish identity across the genome."
+        ],
+        "figure": null
+      },
+      {
+        "title": "Pesticide resistance",
+        "text": "Insect populations can contain heritable variation in susceptibility to a pesticide. Treatment reduces susceptible individuals; resistant survivors may leave more offspring. The resistance allele can become more frequent over generations, making control less effective. The pesticide does not create a suitable mutation because the insects need it.",
+        "question": "Why can repeated pesticide use become less effective?",
+        "options": [
+          "Resistant survivors leave more descendants carrying resistance.",
+          "Each insect learns to change its DNA during spraying.",
+          "All susceptible insects necessarily acquire the same new allele.",
+          "Resistance must disappear when survivors reproduce."
+        ],
+        "answer": 0,
+        "why": "Differential survival and reproduction can raise the frequency of resistance alleles.",
+        "feedback": [
+          null,
+          "Learning is not the genetic mechanism of allele-frequency change.",
+          "Selection does not require every susceptible individual to acquire a suitable mutation.",
+          "Heritable resistance can be passed to offspring."
+        ],
+        "figure": null
+      },
+      {
+        "title": "Drug resistance and people",
+        "text": "Drug resistance in microorganisms can make infections harder to treat and limit effective medicines. Selection acts on variation; resistant variants may already exist before treatment. Reducing unnecessary antimicrobial use and limiting transmission can reduce avoidable selection and spread, but do not guarantee that resistance disappears.",
+        "question": "Which implication follows from increasing antimicrobial resistance?",
+        "options": [
+          "Fewer treatments may remain effective against a resistant strain.",
+          "The patient’s antibodies have become resistant to the medicine.",
+          "All microorganisms have become one new species.",
+          "A drug has necessarily caused every resistance mutation."
+        ],
+        "answer": 0,
+        "why": "Resistance in the microorganism can reduce treatment options.",
+        "feedback": [
+          null,
+          "Microbial resistance is different from an antibody-based immune response in the patient.",
+          "Resistance does not by itself establish a new species boundary.",
+          "An increase in frequency can result from selection on variants rather than creation of every mutation by the drug."
+        ],
+        "figure": null
+      }
+    ],
+    "applications": [
+      [
+        "Two unrelated groups of swimming animals have similar body outlines but different skeletal structures and molecular sequences. Explain why classifying them by outline alone could mislead.",
+        "Similar selection pressures can favour convergent shapes for movement through water. Other anatomy and molecular evidence may support different ancestry and classification; a shared function is not sufficient evidence of close relationship.",
+        "Distinguish a feature’s function from evidence of shared evolutionary history."
+      ],
+      [
+        "After several pesticide treatments, a larger proportion of an insect population survives. Explain a heritable selection mechanism and one limit on what survival data alone establish.",
+        "Resistant variants survive and leave more offspring, increasing the frequency of resistance alleles over generations. Survival data alone do not identify the particular allele or exclude changes in exposure or treatment conditions.",
+        "Link initial variation to survival, reproduction and inheritance. A population pattern is not a direct measurement of every genetic cause."
+      ]
+    ],
+    "takeHome": [
+      "Anatomical, physiological and behavioural adaptations can improve reproductive success in a particular environment.",
+      "Selection changes populations through differential survival, reproduction and inheritance.",
+      "Pesticide and drug resistance illustrate consequences for human populations."
+    ]
+  }
+}
