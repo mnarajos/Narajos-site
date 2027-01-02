@@ -1056,7 +1056,9 @@ export const gcseLearnPhotos = {
     {after: 0, id: "one-crop-and-many-species", title: "One crop, or many species",
     note: "A: a field planted with one crop, lavender. B: many kinds of flowering plant and grass growing together."},
     {after: 0, id: "echidna-skeleton-red-list-label", title: "An endangered species",
-      note: "This skeleton is from a western long-beaked echidna, an egg-laying mammal from New Guinea. The label says that it is Critically Endangered, which means it is at extremely high risk of dying out."}
+      note: "This skeleton is from a western long-beaked echidna, an egg-laying mammal from New Guinea. The label says that it is Critically Endangered, which means it is at extremely high risk of dying out."},
+    {after: 1, id: "hedge-cut-back-two-views", title: "Trimming a hedge",
+    note: "A: a hedge beside a path. B: split branch ends where the hedge has been cut back. Trimming removes some food, shelter and nesting places for a while, but the plants stay rooted and can grow again. Deforestation removes whole trees and the land is often used for something else, so habitats are lost for much longer."}
   ],
   "b6-variation": [
     {after: 0, id: "frog-on-hand", title: "A yellow-orange frog",
