@@ -118,7 +118,7 @@ try {
     await open(`/teaching/simulations/${path}/`);
     for (const level of [1, 2, 3]) {
       await page.locator(`button[data-level="${level}"]`).click();
-      await page.locator("details").evaluateAll(details => details.forEach(detail => { detail.open = true; }));
+      await page.locator("details:not(.header-settings)").evaluateAll(details => details.forEach(detail => { detail.open = true; }));
       await contrast(`${path} level ${level}`);
     }
   }
