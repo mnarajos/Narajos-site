@@ -5518,16 +5518,95 @@
       "ocr": "78b007e607f2cdd32d607c8d87fd1d31ab7bdc935d6f18517233bd7f738b203c",
       "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
     },
-    {"id": "microscopy", "aqa": "70287a647c5f8f1c1301341da9117e9969e5f2f03d05d17ade37e92f9a07694a", "ocr": "96b335db2d96fad07f301c7f244f8ac84b3fdebd90b0061bcaa91ea69af7e19a", "reason": "Footer copyright line only (2027, full name); no teaching content changed."},
-    {"id": "eukaryotic", "aqa": "f827b8676d577bb6f592c593aab938ad01079211b513fca876c10940730245d8", "ocr": "757126a9d1b6a4cfe8dba645f40b37c34a5ecbcfe32af5fb08685afd3d5b1062", "reason": "Footer copyright line only (2027, full name); no teaching content changed."},
-    {"id": "prokaryotic", "aqa": "157558bb607a799750eeef6cd94493862e78ac408a8b4a9f96fb61383c75e871", "ocr": "0eb8db89a73ae7e7d17bfa4ab06ff76551b8c4f903502406452cdb3fa3d9dc4d", "reason": "Footer copyright line only (2027, full name); no teaching content changed."},
-    {"id": "module3-ventilation", "aqa": "0a1008ce500e1fc16294247f6ea144dd92c90237714a2a2e75b288f961e5004c", "ocr": "7670284f08dc85149b6aff032f16100f542ace0e5c43e09bb0925c667e7a5c0e", "reason": "Footer copyright line only (2027, full name); no teaching content changed."},
-    {"id": "module3-spirometry", "aqa": "ec7d7c521fe4d12b572406724b237ba58edd773b0a9e8786cf69895eb2ee33cd", "ocr": "7670284f08dc85149b6aff032f16100f542ace0e5c43e09bb0925c667e7a5c0e", "reason": "Footer copyright line only (2027, full name); no teaching content changed."},
-    {"id": "module3-lungs", "aqa": "1fe6ec2e1d5c80ad8fdb9aaef42c20f35cf8072dad0729ca6e990007f7fe3638", "ocr": "77a211441b879ca44a794a62cf4a645c6e3bf243b2e4eb0c03e7df98185af9d9", "reason": "Footer copyright line only (2027, full name); no teaching content changed."},
-    {"id": "module3-insects", "aqa": "3c82109ea69a09ca9465d717e321f0469c7311663f2088c05904aaa1312b75dc", "ocr": "c31c793522767429d4152109408444b44bc8a1ede63ff389df7b76ac8af96fe6", "reason": "Footer copyright line only (2027, full name); no teaching content changed."},
-    {"id": "module3-dissection", "aqa": "dbd0d959a0b794e9680c2fc35b598ece9cbbbd01d4486609482c214e8e40fcf9", "ocr": "578042a009ed042194091c11b119ae3afa5918bd74bdcd0b20f893da32b78f82", "reason": "Footer copyright line only (2027, full name); no teaching content changed."},
-    {"id": "module3-circulation", "aqa": "1451313271d719a09e009174249bc081676463c72c7227edf7ce0e48f0101f41", "ocr": "515935de1422be344271c94fd3a3aafffd69b5d9ca64a5d4b2e5fc21ca42b087", "reason": "Footer copyright line only (2027, full name); no teaching content changed."},
-    {"id": "module3-vessels", "aqa": "a5a317a52abd5e0fc529e361ded4544fb00d1d2d3c99c8ef3a74019f1aa8c317", "ocr": "90dcaec04c3acc959c997da565bf47d0905d006f8ecaf2581203bb1d0247d172", "reason": "Footer copyright line only (2027, full name); no teaching content changed."},
-    {"id": "module3-leafgas", "aqa": "e03b795368f6d845d113796f54c89cea6f2dc3d3c1eb34eea9ee7ecc6963712c", "ocr": "95f218a62c8332f6c8427c142eead07e883592e17d37044340bb27a259c55c1d", "reason": "Footer copyright line only (2027, full name); no teaching content changed."}
+    {
+      "id": "microscopy",
+      "aqa": "70287a647c5f8f1c1301341da9117e9969e5f2f03d05d17ade37e92f9a07694a",
+      "ocr": "96b335db2d96fad07f301c7f244f8ac84b3fdebd90b0061bcaa91ea69af7e19a",
+      "reason": "Footer copyright line only (2027, full name); no teaching content changed."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "f827b8676d577bb6f592c593aab938ad01079211b513fca876c10940730245d8",
+      "ocr": "757126a9d1b6a4cfe8dba645f40b37c34a5ecbcfe32af5fb08685afd3d5b1062",
+      "reason": "Footer copyright line only (2027, full name); no teaching content changed."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "157558bb607a799750eeef6cd94493862e78ac408a8b4a9f96fb61383c75e871",
+      "ocr": "0eb8db89a73ae7e7d17bfa4ab06ff76551b8c4f903502406452cdb3fa3d9dc4d",
+      "reason": "Footer copyright line only (2027, full name); no teaching content changed."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "0a1008ce500e1fc16294247f6ea144dd92c90237714a2a2e75b288f961e5004c",
+      "ocr": "7670284f08dc85149b6aff032f16100f542ace0e5c43e09bb0925c667e7a5c0e",
+      "reason": "Footer copyright line only (2027, full name); no teaching content changed."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "ec7d7c521fe4d12b572406724b237ba58edd773b0a9e8786cf69895eb2ee33cd",
+      "ocr": "7670284f08dc85149b6aff032f16100f542ace0e5c43e09bb0925c667e7a5c0e",
+      "reason": "Footer copyright line only (2027, full name); no teaching content changed."
+    },
+    {
+      "id": "module3-lungs",
+      "aqa": "1fe6ec2e1d5c80ad8fdb9aaef42c20f35cf8072dad0729ca6e990007f7fe3638",
+      "ocr": "77a211441b879ca44a794a62cf4a645c6e3bf243b2e4eb0c03e7df98185af9d9",
+      "reason": "Footer copyright line only (2027, full name); no teaching content changed."
+    },
+    {
+      "id": "module3-insects",
+      "aqa": "3c82109ea69a09ca9465d717e321f0469c7311663f2088c05904aaa1312b75dc",
+      "ocr": "c31c793522767429d4152109408444b44bc8a1ede63ff389df7b76ac8af96fe6",
+      "reason": "Footer copyright line only (2027, full name); no teaching content changed."
+    },
+    {
+      "id": "module3-dissection",
+      "aqa": "dbd0d959a0b794e9680c2fc35b598ece9cbbbd01d4486609482c214e8e40fcf9",
+      "ocr": "578042a009ed042194091c11b119ae3afa5918bd74bdcd0b20f893da32b78f82",
+      "reason": "Footer copyright line only (2027, full name); no teaching content changed."
+    },
+    {
+      "id": "module3-circulation",
+      "aqa": "1451313271d719a09e009174249bc081676463c72c7227edf7ce0e48f0101f41",
+      "ocr": "515935de1422be344271c94fd3a3aafffd69b5d9ca64a5d4b2e5fc21ca42b087",
+      "reason": "Footer copyright line only (2027, full name); no teaching content changed."
+    },
+    {
+      "id": "module3-vessels",
+      "aqa": "a5a317a52abd5e0fc529e361ded4544fb00d1d2d3c99c8ef3a74019f1aa8c317",
+      "ocr": "90dcaec04c3acc959c997da565bf47d0905d006f8ecaf2581203bb1d0247d172",
+      "reason": "Footer copyright line only (2027, full name); no teaching content changed."
+    },
+    {
+      "id": "module3-leafgas",
+      "aqa": "e03b795368f6d845d113796f54c89cea6f2dc3d3c1eb34eea9ee7ecc6963712c",
+      "ocr": "95f218a62c8332f6c8427c142eead07e883592e17d37044340bb27a259c55c1d",
+      "reason": "Footer copyright line only (2027, full name); no teaching content changed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "5c78671b7c8adc2aac34a8d5af011e87205a8644e41b6a9109d53f3b7e9e04a4",
+      "ocr": "ef59cae28a6c96da64828a643615dce80eb8f4f021ef7c50c8f403222d8316a1",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "2ff73a8e1f717f3986214be56414c03cce78e557b0e0221fda6aadcb35ec4e27",
+      "ocr": "cd5624e7857a82c8b84cb2d8324a1b0a456305815edb2c698bc1fd555f47420f",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "9a768be9c6efc26cd1e0bf4bb7a2f74c96f2f1f2d05cee75ddc4e2bc7540a14a",
+      "ocr": "ef59cae28a6c96da64828a643615dce80eb8f4f021ef7c50c8f403222d8316a1",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "3a784b7cd50692fe684ab081adc0abf98b22bd1bba4a7370e282945e6046a082",
+      "ocr": "cd5624e7857a82c8b84cb2d8324a1b0a456305815edb2c698bc1fd555f47420f",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    }
   ]
 }
