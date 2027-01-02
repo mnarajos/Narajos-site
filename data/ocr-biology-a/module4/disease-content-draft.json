@@ -1,0 +1,540 @@
+{
+  "pathogens": {
+    "title": "Pathogens and transmission",
+    "spec": "4.1.1(a,b)",
+    "cards": [
+      {
+        "title": "Pathogens",
+        "text": "A pathogen is an organism or agent that causes disease. Communicable diseases can spread between hosts. Bacteria are cells; viruses reproduce only inside host cells.",
+        "question": "Which statement distinguishes a virus from a bacterium?",
+        "options": [
+          "A virus needs a host cell to reproduce.",
+          "Every bacterium must reproduce inside a host cell.",
+          "Viruses reproduce by binary fission.",
+          "Bacteria reproduce using a host cell’s ribosomes only."
+        ],
+        "answer": 0,
+        "why": "Viruses depend on host cells for replication; bacteria are prokaryotic cells.",
+        "feedback": [
+          null,
+          "Many bacteria reproduce independently of host cells; an obligate host-cell requirement is not a general bacterial feature.",
+          "Binary fission is bacterial cell division; a virus is not a dividing cell.",
+          "Bacteria have their own ribosomes and can make their own proteins."
+        ]
+      },
+      {
+        "title": "Bacterial diseases",
+        "text": "Tuberculosis (TB) in animals, including humans, and potato ring rot are bacterial diseases. TB can spread through airborne particles from an infected person. Ring rot can spread in infected seed tubers or on contaminated tools.",
+        "question": "Which pair contains bacterial diseases?",
+        "options": [
+          "Tuberculosis and potato ring rot.",
+          "HIV/AIDS and ring rot.",
+          "Malaria and tuberculosis.",
+          "Influenza and black sigatoka."
+        ],
+        "answer": 0,
+        "why": "The specification identifies TB and potato ring rot as bacterial diseases.",
+        "feedback": [
+          null,
+          "HIV/AIDS is caused by a virus, so this is a mixed pair.",
+          "Malaria is caused by a protoctist, so this is a mixed pair.",
+          "Influenza is viral and black sigatoka is fungal; neither is bacterial."
+        ]
+      },
+      {
+        "title": "Viral diseases",
+        "text": "HIV can lead to AIDS; it spreads in infected blood or sexual fluids, or from mother to child. Influenza spreads through respiratory droplets and aerosols. Tobacco mosaic virus infects plants and can spread in infected material or on contaminated tools.",
+        "question": "Which group consists of viral diseases?",
+        "options": [
+          "HIV/AIDS, influenza and tobacco mosaic disease.",
+          "Malaria, influenza and ring rot.",
+          "Athlete’s foot, HIV/AIDS and TB.",
+          "Late blight, ring rot and black sigatoka."
+        ],
+        "answer": 0,
+        "why": "These three examples are caused by viruses.",
+        "feedback": [
+          null,
+          "Malaria is protoctist and ring rot is bacterial, so this is a mixed group.",
+          "Athlete’s foot is fungal and TB is bacterial, so this is a mixed group.",
+          "Late blight is protoctist, ring rot bacterial and black sigatoka fungal, so this is a mixed group."
+        ]
+      },
+      {
+        "title": "Protoctists and fungi",
+        "text": "Malaria and potato/tomato late blight are caused by protoctists. Mosquitoes transmit malaria; late blight spreads through spores. Black sigatoka of bananas and athlete’s foot are fungal. Black sigatoka spores spread in air or water; athlete’s foot can spread by contact with infected skin or contaminated damp surfaces.",
+        "question": "Which comparison is correct?",
+        "options": [
+          "Late blight is protoctist; black sigatoka is fungal.",
+          "Both are caused by bacteria.",
+          "Both are caused by viruses.",
+          "Late blight is fungal; black sigatoka is protoctist."
+        ],
+        "answer": 0,
+        "why": "OCR groups late blight with protoctists and black sigatoka with fungi.",
+        "feedback": [
+          null,
+          "Neither example is bacterial: this classification groups two different eukaryotic pathogen types.",
+          "Neither example is viral: both involve eukaryotic pathogens.",
+          "This reverses the two classifications used in the OCR specification."
+        ]
+      },
+      {
+        "title": "Vectors and routes",
+        "text": "A vector carries a pathogen between hosts. Mosquitoes transmit the malaria pathogen. Other pathogens spread in droplets, contaminated food or water, direct contact, or infected plant material.",
+        "question": "What makes a mosquito a vector?",
+        "options": [
+          "It carries a pathogen between hosts.",
+          "It is the pathogen that causes malaria.",
+          "It transfers its own antibodies to the host.",
+          "It prevents the pathogen moving between hosts."
+        ],
+        "answer": 0,
+        "why": "A vector transmits a pathogen; it is distinct from the pathogen itself.",
+        "feedback": [
+          null,
+          "The mosquito carries the disease-causing organism; the carrier and pathogen have different roles.",
+          "A vector transfers a pathogen, rather than supplying protective antibodies.",
+          "A vector provides a transmission route, rather than a barrier to transmission."
+        ]
+      },
+      {
+        "title": "Conditions and prevention",
+        "text": "Crowding can increase opportunities for transmission. Poor sanitation can contaminate water. Climate can affect vectors and pathogen survival. Prevention must interrupt the relevant route; a correlation alone does not prove a cause.",
+        "question": "Which action directly targets waterborne transmission?",
+        "options": [
+          "Treating the drinking-water supply.",
+          "Providing insecticide-treated mosquito nets alone.",
+          "Disinfecting cutting tools between plants.",
+          "Improving ventilation in crowded rooms."
+        ],
+        "answer": 0,
+        "why": "Water treatment reduces exposure to pathogens in contaminated water.",
+        "feedback": [
+          null,
+          "Mosquito nets interrupt a vector route but do not remove contamination from drinking water.",
+          "Disinfecting tools addresses transfer between plants, rather than pathogens in drinking water.",
+          "Ventilation targets transmission through the air, rather than contaminated drinking water."
+        ]
+      }
+    ],
+    "applications": [
+      [
+        "A plant nursery uses the same cutting blade on healthy plants after cutting an infected plant. Explain a transmission risk and a suitable control.",
+        "Pathogens may be transferred on the blade into wounds. Disinfect tools between plants and use healthy planting material.",
+        "Transmission requires a route between hosts. Controls are most useful when they interrupt that route."
+      ],
+      [
+        "Malaria cases increase after a warm, wet period. Explain one biological reason for the pattern and why the data alone do not prove the explanation.",
+        "Conditions may favour mosquito reproduction or survival, increasing transmission opportunities. Other factors and uncertainty must be investigated.",
+        "Vectors have their own environmental requirements. An association does not identify every factor affecting a disease."
+      ],
+      [
+        "A grower treats black sigatoka with an antibiotic intended to target bacterial cell walls. Explain why this choice needs reconsideration.",
+        "Black sigatoka is fungal. Fungal cells do not have the bacterial cell-wall target; treatment must match the pathogen and its biology.",
+        "The biological target matters when choosing a treatment. Different pathogen groups have different cell structures."
+      ]
+    ],
+    "terms": {
+      "pathogen": "An organism or agent that causes disease.",
+      "vector": "An organism that carries a pathogen between hosts."
+    },
+    "opening": "Why can the same illness spread quickly in one place but not another?",
+    "openingCandidates": [
+      "Why can the same illness spread quickly in one place but not another?",
+      "Why do crops get infections too?",
+      "Why can drinking water make someone ill?"
+    ],
+    "openingChoice": "Chosen for a familiar observable puzzle that the lesson mechanism resolves; alternatives cover only part of the lesson.",
+    "openingAnswer": "Transmission depends on routes between hosts and conditions such as crowding, sanitation or vector survival. Interrupting the relevant route reduces the opportunity to spread."
+  },
+  "plant-defences": {
+    "title": "Plant defences against pathogens",
+    "spec": "4.1.1(c)",
+    "cards": [
+      {
+        "title": "Barriers",
+        "text": "Plant cell walls and the waxy cuticle form barriers to entry. Damage can expose internal tissues. Barriers reduce the chance of infection but do not make a plant immune to all pathogens.",
+        "question": "Why can damaged leaves be more vulnerable?",
+        "options": [
+          "A barrier to pathogen entry has been broken.",
+          "Damage always removes all antimicrobial chemicals.",
+          "Leaf wounds prevent entry of all microorganisms.",
+          "Damaged leaves can no longer form any local defence."
+        ],
+        "answer": 0,
+        "why": "Damage can provide an entry point through the outer barriers.",
+        "feedback": [
+          null,
+          "A wound does not establish that every chemical defence has disappeared.",
+          "A breach can expose internal tissue; it is not a complete barrier to microorganisms.",
+          "Other local responses can still occur after physical damage."
+        ]
+      },
+      {
+        "title": "Chemical defences",
+        "text": "Plants can produce chemicals that inhibit or kill pathogens. Some are already present; others are produced following infection. Their effectiveness depends on the pathogen and the chemical.",
+        "question": "What is a direct defensive role of an antimicrobial chemical?",
+        "options": [
+          "Inhibiting a pathogen’s growth.",
+          "Transporting pathogens between neighbouring plants.",
+          "Producing specific antibodies against antigens.",
+          "Increasing the number of connections between cells."
+        ],
+        "answer": 0,
+        "why": "Antimicrobial chemicals can limit pathogen growth.",
+        "feedback": [
+          null,
+          "Moving pathogens between hosts would aid transmission rather than directly inhibit them.",
+          "Plants do not use the B-cell antibody response found in animals.",
+          "Increasing connections may create routes for movement; it does not describe antimicrobial action."
+        ]
+      },
+      {
+        "title": "Callose deposition",
+        "text": "Following infection, plants can deposit callose in cell walls, including at plasmodesmata. This can restrict movement between cells and limit pathogen spread. Callose is a polysaccharide.",
+        "question": "How can callose help an infected plant?",
+        "options": [
+          "By restricting movement through affected tissues.",
+          "By selecting a clone of B lymphocytes.",
+          "By increasing openings between cells.",
+          "By making every infected cell divide faster."
+        ],
+        "answer": 0,
+        "why": "Callose deposition can reduce routes available for pathogen movement.",
+        "feedback": [
+          null,
+          "B-cell clonal selection is an animal immune process, not callose deposition.",
+          "Increasing openings can aid movement; deposition restricts routes.",
+          "Callose is a wall deposit, rather than a signal requiring every infected cell to divide."
+        ]
+      },
+      {
+        "title": "Limiting spread",
+        "text": "Plants can isolate infected areas, seal damaged tissues or shed infected leaves. Local cell death can restrict a pathogen that depends on living cells. Such responses have costs as well as benefits.",
+        "question": "What is a possible benefit of shedding an infected leaf?",
+        "options": [
+          "Removing a source of further infection.",
+          "Guaranteeing that the remaining plant is uninfected.",
+          "Increasing the total photosynthetic leaf area.",
+          "Producing a secondary antibody response."
+        ],
+        "answer": 0,
+        "why": "Removing infected tissue may reduce spread, but does not prove the rest of the plant is uninfected.",
+        "feedback": [
+          null,
+          "Other tissues may already contain the pathogen, so removal cannot guarantee this.",
+          "Leaf loss reduces photosynthetic surface rather than increasing it.",
+          "Plants do not produce the antibody-based memory response of animal lymphocytes."
+        ]
+      }
+    ],
+    "applications": [
+      [
+        "A virus moves between living plant cells through connections in their walls. Explain how depositing callose at those connections could limit infection.",
+        "Deposits restrict the connections and therefore reduce movement into neighbouring cells. This limits spread rather than guaranteeing that the virus is eliminated.",
+        "Plant cells are connected. Changes at those connections can alter movement between cells."
+      ],
+      [
+        "Two crop varieties receive the same pathogen dose. One produces more antimicrobial chemical and has less disease. Assess whether this proves that the chemical caused the difference.",
+        "The association is consistent with protection but other genetic or physiological differences could contribute. Control those factors or manipulate the chemical independently.",
+        "A comparison between varieties can involve more than one difference. A causal test isolates the proposed factor."
+      ],
+      [
+        "A plant loses an infected leaf. Explain a benefit and a cost.",
+        "It can remove infected tissue and reduce spread, but removes photosynthetic surface and materials invested in the leaf.",
+        "Defensive responses can protect a plant while reducing resources available for other functions."
+      ]
+    ],
+    "terms": {
+      "callose": "A polysaccharide deposited in plant cell walls that can restrict movement between cells."
+    },
+    "opening": "How can a plant fight an infection without moving away?",
+    "openingCandidates": [
+      "How can a plant fight an infection without moving away?",
+      "Why do plants lose damaged leaves?",
+      "Can a leaf protect the rest of a plant?"
+    ],
+    "openingChoice": "Chosen for a familiar observable puzzle that the lesson mechanism resolves; alternatives cover only part of the lesson.",
+    "openingAnswer": "Physical barriers and antimicrobial chemicals reduce entry and growth. Responses such as callose deposition and removal of infected tissue can limit further spread."
+  },
+  "animal-defences": {
+    "title": "Non-specific animal defences",
+    "spec": "4.1.1(d)",
+    "cards": [
+      {
+        "title": "Skin and mucous membranes",
+        "text": "Intact skin forms a physical barrier. Mucous membranes produce mucus that can trap pathogens. In airways, cilia move mucus towards the throat so it can be swallowed or expelled.",
+        "question": "What is the role of mucus in an airway?",
+        "options": [
+          "Trapping particles and pathogens.",
+          "Moving trapped particles by beating.",
+          "Producing antibodies in airway epithelial cells.",
+          "Destroying pathogens by specific clonal selection."
+        ],
+        "answer": 0,
+        "why": "Mucus traps material; cilia move it.",
+        "feedback": [
+          null,
+          "Beating is the action of cilia; mucus is the material they move.",
+          "Antibody secretion is a plasma-cell function rather than the role of mucus.",
+          "Clonal selection involves specific lymphocytes, rather than this physical airway defence."
+        ]
+      },
+      {
+        "title": "Expulsive reflexes",
+        "text": "Coughing and sneezing help expel material from respiratory passages. These are non-specific responses: they do not depend on selecting a lymphocyte for one particular antigen.",
+        "question": "Why is coughing classed as non-specific defence?",
+        "options": [
+          "It can remove material without recognising one particular antigen.",
+          "It selects a lymphocyte for a particular antigen.",
+          "It produces antigen-specific memory cells.",
+          "It acts only after a secondary immune response."
+        ],
+        "answer": 0,
+        "why": "Expulsive reflexes act against a range of material.",
+        "feedback": [
+          null,
+          "Lymphocyte selection is a specific response; a cough can occur without that selection.",
+          "Memory-cell production is part of a specific immune response, rather than the mechanism of coughing.",
+          "A cough can occur before any secondary response; it is not dependent on immune memory."
+        ]
+      },
+      {
+        "title": "Blood clotting",
+        "text": "Damage leads to platelets releasing substances that start a cascade of events. Fibrin forms a network that traps platelets and blood cells, helping form a clot and seal the wound. Detailed clotting-factor names are outside this specification.",
+        "question": "What provides the mesh in a blood clot?",
+        "options": [
+          "Fibrin.",
+          "Fibrinogen remaining dissolved in plasma.",
+          "A layer of antigen-specific memory cells.",
+          "Antibodies cross-linking bacterial antigens."
+        ],
+        "answer": 0,
+        "why": "Fibrin forms the fibrous network.",
+        "feedback": [
+          null,
+          "Soluble fibrinogen must be converted to insoluble fibres to provide a mesh.",
+          "Memory cells support later specific responses rather than forming the clot’s fibrous structure.",
+          "Antibody cross-linking is agglutination, rather than the mesh-forming clotting process."
+        ]
+      },
+      {
+        "title": "Wound repair",
+        "text": "A clot reduces blood loss and closes an entry route for pathogens. Cells divide and replace damaged tissue during repair. Clot formation and repair are connected processes but are not the same event.",
+        "question": "How can a clot help prevent infection?",
+        "options": [
+          "It seals a break in the barrier.",
+          "It gives every bacterium the same antigen.",
+          "It creates long-lived specific memory cells.",
+          "It completely replaces the need for tissue repair."
+        ],
+        "answer": 0,
+        "why": "Sealing the wound reduces an entry route.",
+        "feedback": [
+          null,
+          "A clot is a physical barrier; it does not make bacterial surface antigens identical.",
+          "Memory cells arise in a specific immune response rather than through clot formation itself.",
+          "A clot helps seal the breach, but damaged tissue still needs repair."
+        ]
+      },
+      {
+        "title": "Inflammation",
+        "text": "Signals released near damage cause local changes including increased blood flow and increased capillary permeability. Fluid and defensive cells can reach the affected tissue. This can produce redness, warmth and swelling.",
+        "question": "How can increased capillary permeability help defence?",
+        "options": [
+          "It allows fluid and defensive components to enter affected tissue.",
+          "It prevents fluid leaving the bloodstream.",
+          "It decreases delivery of defensive substances.",
+          "It selects one specific lymphocyte clone."
+        ],
+        "answer": 0,
+        "why": "Inflammation helps defensive components reach the affected area.",
+        "feedback": [
+          null,
+          "Greater permeability permits more movement across the wall; it does not retain all fluid.",
+          "Inflammatory changes support access to tissue, rather than reducing all delivery.",
+          "Clonal selection depends on antigen recognition rather than capillary permeability."
+        ]
+      }
+    ],
+    "applications": [
+      [
+        "A person has damaged airway cilia but still makes mucus. Explain why mucus production alone may not clear trapped pathogens effectively.",
+        "Mucus traps pathogens, but movement towards the throat is reduced when cilia are damaged. Trapped material may remain in the airway.",
+        "Trapping a particle and transporting it are different functions. Several structures can contribute to one defence."
+      ],
+      [
+        "A wound forms a fibrin mesh. Explain how this supports two aspects of defence.",
+        "The mesh traps cells and platelets to help form a clot, reducing blood loss. The clot seals the breach and reduces pathogen entry.",
+        "A barrier can be restored after damage. The same response may also reduce loss of body fluid."
+      ],
+      [
+        "An inflamed area becomes swollen. Explain how this can follow changes in capillaries.",
+        "Increased permeability allows more fluid to leave capillaries and enter tissue, contributing to swelling.",
+        "Exchange across capillary walls affects tissue-fluid volume. A visible sign may follow a change at the microscopic level."
+      ]
+    ],
+    "terms": {
+      "fibrin": "An insoluble protein that forms a network in a blood clot.",
+      "inflammation": "A local response to damage or infection that helps defensive components reach affected tissue."
+    },
+    "opening": "Why does a small cut usually heal without becoming infected?",
+    "openingCandidates": [
+      "Why does a small cut usually heal without becoming infected?",
+      "Why do we sneeze?",
+      "Why can skin around a cut swell?"
+    ],
+    "openingChoice": "Chosen for a familiar observable puzzle that the lesson mechanism resolves; alternatives cover only part of the lesson.",
+    "openingAnswer": "A clot helps seal the breach, and tissue repair restores the barrier. Inflammation helps defensive components reach the tissue; these defences reduce infection risk without guaranteeing protection."
+  },
+  "medicines": {
+    "title": "Medicines and antibiotic resistance",
+    "spec": "4.1.1(m,n)",
+    "cards": [
+      {
+        "title": "Sources of medicines",
+        "text": "Medicines can be developed from microorganisms and plants. Penicillin originated from a fungus; foxglove compounds led to drugs such as digoxin. Maintaining biodiversity protects potential sources, but a natural substance still needs safety and effectiveness testing.",
+        "question": "Why can biodiversity matter for medicine discovery?",
+        "options": [
+          "It preserves potential sources of useful substances.",
+          "All species produce the same active substances.",
+          "Only animal tissues provide useful substances.",
+          "Extinction removes the need to test new substances."
+        ],
+        "answer": 0,
+        "why": "Different organisms can produce different biologically active substances.",
+        "feedback": [
+          null,
+          "Different species can make different substances; identical production is not the reason for conservation.",
+          "Plants and microorganisms are established sources as well, so this excludes important sources.",
+          "Losing a species does not supply evidence about the safety or effectiveness of a substance."
+        ]
+      },
+      {
+        "title": "Antibiotics",
+        "text": "Antibiotics treat bacterial infections by targeting bacterial processes or structures. They do not treat viral infections directly. Their widespread use followed the development of penicillin in the mid-20th century.",
+        "question": "Why would an antibiotic targeting bacterial walls not directly treat influenza?",
+        "options": [
+          "Influenza is caused by a virus without that bacterial target.",
+          "Influenza bacteria have antibiotic-resistant walls.",
+          "Influenza is caused by bacteria without walls.",
+          "Influenza viruses have the same walls as bacteria."
+        ],
+        "answer": 0,
+        "why": "A treatment needs a suitable biological target.",
+        "feedback": [
+          null,
+          "Influenza is not a bacterial disease, so bacterial wall resistance does not explain it.",
+          "This misclassifies the pathogen; absence of a wall in some bacteria is a separate issue.",
+          "Viruses do not have bacterial cell walls, so assuming the same target is misleading."
+        ]
+      },
+      {
+        "title": "Benefits and risks",
+        "text": "Effective antibiotics can prevent severe illness and death. Treatment can also cause adverse effects and disturb useful bacteria. Unnecessary use increases selection pressure for resistant bacteria.",
+        "question": "Which is a benefit of an effective antibiotic?",
+        "options": [
+          "Reducing a susceptible bacterial infection.",
+          "Guaranteeing memory against future infections.",
+          "Directly suppressing every viral infection.",
+          "Preventing mutations in the treated bacteria."
+        ],
+        "answer": 0,
+        "why": "An antibiotic can reduce susceptible bacteria; it does not guarantee universal protection.",
+        "feedback": [
+          null,
+          "A drug’s antibacterial action does not itself guarantee immune memory.",
+          "Viruses lack the bacterial targets of antibiotics, so this is not a general benefit.",
+          "Antibiotics select among variants; they do not prevent all mutations."
+        ]
+      },
+      {
+        "title": "Resistance and selection",
+        "text": "A resistant variant may already be present through mutation or acquisition of a resistance gene. Antibiotics reduce susceptible bacteria; resistant bacteria survive and reproduce. The population can therefore become more resistant.",
+        "question": "Which account describes selection for resistance?",
+        "options": [
+          "Resistant bacteria survive treatment and leave more descendants.",
+          "Every bacterium changes because it needs to survive.",
+          "The patient becomes genetically resistant to the drug.",
+          "Antibiotics stop all genetic variation before acting."
+        ],
+        "answer": 0,
+        "why": "Selection changes the frequency of resistant variants; it is not a purposeful response.",
+        "feedback": [
+          null,
+          "A need to survive does not direct every bacterium to acquire a suitable mutation.",
+          "Resistance belongs to the bacterial population; this does not describe a genetic change in the patient.",
+          "Variation can already exist before exposure and need not be eliminated by treatment."
+        ]
+      },
+      {
+        "title": "Implications",
+        "text": "Resistance can make infections harder to treat and reduce the range of effective drugs. Appropriate prescribing, following the prescribed regimen, infection control and surveillance can reduce avoidable selection and spread.",
+        "question": "Why does infection control help manage resistance?",
+        "options": [
+          "It reduces opportunities for resistant bacteria to spread.",
+          "It guarantees bacteria lose their resistance genes.",
+          "It makes antibiotics suitable for every illness.",
+          "It makes treatment of existing infections unnecessary."
+        ],
+        "answer": 0,
+        "why": "Reducing transmission can limit the spread of resistant strains.",
+        "feedback": [
+          null,
+          "Preventing transmission does not guarantee a genetic change in each bacterium.",
+          "Infection control does not change a drug’s target or make all illnesses bacterial.",
+          "Reducing spread does not remove the need to treat people who are already infected."
+        ]
+      },
+      {
+        "title": "Personalised medicines",
+        "text": "People can differ in genes affecting drug metabolism or targets. Personalised medicine aims to use information about a person to guide treatment. A genetic association does not guarantee a drug response in every person.",
+        "question": "What is an aim of personalised medicine?",
+        "options": [
+          "Choosing treatment using relevant individual information.",
+          "Giving everyone the same dose regardless of response.",
+          "Assuming a genotype guarantees recovery.",
+          "Replacing every clinical measurement with one gene test."
+        ],
+        "answer": 0,
+        "why": "Individual information can inform treatment choice, alongside other clinical evidence.",
+        "feedback": [
+          null,
+          "A fixed dose for everyone ignores relevant individual differences.",
+          "Genotype can inform risk or response but does not guarantee a clinical outcome.",
+          "A genetic test is one source of information and does not replace every clinical measurement."
+        ]
+      }
+    ],
+    "applications": [
+      [
+        "In a simulated sample before treatment, 1 in 1000 bacteria is resistant. After treatment the resistant proportion is higher. Explain a mechanism consistent with the change.",
+        "Susceptible bacteria are reduced by treatment while resistant bacteria survive and reproduce. The proportion of resistant descendants rises; the drug need not have created the initial variant.",
+        "Selection acts on variation. Compare relative survival and reproduction across generations."
+      ],
+      [
+        "An antibiotic reduces a bacterial infection but also causes diarrhoea. Explain why these outcomes can occur together.",
+        "The drug can act on susceptible pathogens and also affect useful gut bacteria; adverse effects can occur alongside a therapeutic benefit.",
+        "A medicine may affect more than one biological target or population. Benefits and adverse effects must both be considered."
+      ],
+      [
+        "A forest plant produces a promising substance. Explain why conserving the habitat does not remove the need to test the medicine.",
+        "Conservation preserves potential sources. Safety, effectiveness and appropriate doses still require investigation; biological activity alone does not establish clinical benefit.",
+        "Finding a substance and establishing a safe treatment are different stages. Evidence is needed for the proposed use."
+      ]
+    ],
+    "terms": {
+      "antibiotic": "A substance used to treat bacterial infections.",
+      "antibiotic resistance": "The ability of bacteria to survive an antibiotic that would normally inhibit or kill them."
+    },
+    "opening": "Why can an infection stop responding to a medicine that worked before?",
+    "openingCandidates": [
+      "Why can an infection stop responding to a medicine that worked before?",
+      "Could a plant contain a medicine?",
+      "Why can a medicine help one person more than another?"
+    ],
+    "openingChoice": "Chosen for a familiar observable puzzle that the lesson mechanism resolves; alternatives cover only part of the lesson.",
+    "openingAnswer": "Resistant bacteria can survive treatment and reproduce while susceptible bacteria are reduced. The resistant proportion can increase, making that antibiotic less effective."
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "pathogens",
+    "answer": "pathogen",
+    "clue": "An organism or agent that causes disease.",
+    "status": "draft-for-review-no-id-allocated"
+  },
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "pathogens",
+    "answer": "vector",
+    "clue": "An organism that carries a pathogen between hosts.",
+    "status": "draft-for-review-no-id-allocated"
+  },
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "plant-defences",
+    "answer": "callose",
+    "clue": "A polysaccharide deposited in plant cell walls that can restrict movement between cells.",
+    "status": "draft-for-review-no-id-allocated"
+  },
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "animal-defences",
+    "answer": "fibrin",
+    "clue": "An insoluble protein that forms a network in a blood clot.",
+    "status": "draft-for-review-no-id-allocated"
+  },
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "animal-defences",
+    "answer": "inflammation",
+    "clue": "A local response to damage or infection that helps defensive components reach affected tissue.",
+    "status": "draft-for-review-no-id-allocated"
+  },
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "medicines",
+    "answer": "antibiotic",
+    "clue": "A substance used to treat bacterial infections.",
+    "status": "draft-for-review-no-id-allocated"
+  },
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "medicines",
+    "answer": "antibiotic resistance",
+    "clue": "The ability of bacteria to survive an antibiotic that would normally inhibit or kill them.",
+    "status": "draft-for-review-no-id-allocated"
+  },
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "cellmed",
+    "answer": "interleukin",
+    "clue": "A cytokine involved in signalling between immune cells.",
+    "status": "draft-for-review-no-id-allocated"
+  },
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "cellmed",
+    "answer": "clonal expansion",
+    "clue": "Repeated division of a selected lymphocyte to produce a clone of cells.",
+    "status": "draft-for-review-no-id-allocated"
+  },
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "cellmed",
+    "answer": "autoimmune disease",
+    "clue": "A disease in which the immune system attacks the body’s own cells or tissues.",
+    "status": "draft-for-review-no-id-allocated"
+  },
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "humoral",
+    "answer": "opsonin",
+    "clue": "A substance that coats a pathogen and makes it easier for a phagocyte to bind and engulf it.",
+    "status": "draft-for-review-no-id-allocated"
+  },
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "humoral",
+    "answer": "agglutinin",
+    "clue": "An antibody that cross-links cells or pathogens into clumps.",
+    "status": "draft-for-review-no-id-allocated"
+  },
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "humoral",
+    "answer": "anti-toxin",
+    "clue": "An antibody that binds and neutralises a toxin.",
+    "status": "draft-for-review-no-id-allocated"
+  },
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "vaccines",
+    "answer": "active immunity",
+    "clue": "Protection resulting from the body’s own immune response to an antigen.",
+    "status": "draft-for-review-no-id-allocated"
+  },
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "vaccines",
+    "answer": "passive immunity",
+    "clue": "Protection supplied by antibodies transferred from another source.",
+    "status": "draft-for-review-no-id-allocated"
+  },
+  {
+    "course": "ocr-biology-a-h420",
+    "lesson": "vaccines",
+    "answer": "vaccination",
+    "clue": "Introducing antigenic material to stimulate an immune response and immune memory.",
+    "status": "draft-for-review-no-id-allocated"
+  }
+]
