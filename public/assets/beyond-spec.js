@@ -32,7 +32,8 @@
     connectedCallback() {
       if (this.firstElementChild) return;
       const info = entries[this.getAttribute("resource")];
-      if (!info || !intros[info.course]) return;
+      // The opening line is agreed for AQA A-level only, so nothing is shown on another course's pages.
+      if (!info || !intros[info.course] || !location.pathname.startsWith("/alevel/")) return;
       this.innerHTML = "<details><summary><span class=\"beyond-spec-label\">" + sign +
         "<span>Beyond<br>Spec</span></span><span class=\"beyond-spec-title\">" + info.title +
         "</span><span class=\"beyond-spec-arrow\" aria-hidden=\"true\">▾</span></summary>" +
