@@ -1974,6 +1974,42 @@
   "exceptions": [
     {
       "id": "microscopy",
+      "aqa": "70287a647c5f8f1c1301341da9117e9969e5f2f03d05d17ade37e92f9a07694a",
+      "ocr": "3270c299ab0e34fcb3f51989849284e7869e13c65058fd9fae6f5a6973bc4167",
+      "reason": "AQA-only change: the shared A-level page changed one sentence in the AQA lesson on the refractory period, from 'inactivated' to 'cannot open' (Beyond Spec rule; owner decision, 2 January 2027). The teaching in this OCR lesson is on a different topic and is unchanged, so no OCR change is needed."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "f827b8676d577bb6f592c593aab938ad01079211b513fca876c10940730245d8",
+      "ocr": "2b93b705738f03b3f5c5f6e98490515b664410a76ffc5ab8c8d5b807d985add3",
+      "reason": "AQA-only change: the shared A-level page changed one sentence in the AQA lesson on the refractory period, from 'inactivated' to 'cannot open' (Beyond Spec rule; owner decision, 2 January 2027). The teaching in this OCR lesson is on a different topic and is unchanged, so no OCR change is needed."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "157558bb607a799750eeef6cd94493862e78ac408a8b4a9f96fb61383c75e871",
+      "ocr": "12f485f53da5320edc18cf139f0060888e757921e07268408db7e506101bd066",
+      "reason": "AQA-only change: the shared A-level page changed one sentence in the AQA lesson on the refractory period, from 'inactivated' to 'cannot open' (Beyond Spec rule; owner decision, 2 January 2027). The teaching in this OCR lesson is on a different topic and is unchanged, so no OCR change is needed."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "99252fdd33ea309c7a6f10ecac34f0e84300d1bf438d990d8ed306caa9a643f9",
+      "ocr": "c5b01da5b06f357989b63611e74dbf3eee3aa4a3ef0d26340041d95a0955fa2a",
+      "reason": "AQA-only change: the shared A-level page changed one sentence in the AQA lesson on the refractory period, from 'inactivated' to 'cannot open' (Beyond Spec rule; owner decision, 2 January 2027). The teaching in this OCR lesson is on a different topic and is unchanged, so no OCR change is needed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "3c88ab3f1a2224614238bef32574faf5240b74ea2106f6ef752ad8d5c9d2a338",
+      "ocr": "1e1f93386997d7e18c0ca2664524e5963d2c15c8520455f6a5e826434370d399",
+      "reason": "AQA-only change: the shared A-level page changed one sentence in the AQA lesson on the refractory period, from 'inactivated' to 'cannot open' (Beyond Spec rule; owner decision, 2 January 2027). The teaching in this OCR lesson is on a different topic and is unchanged, so no OCR change is needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "0c918ffd4686d495f6e8ce7197db71760afb42661d86ae8ae663544ac67c1d42",
+      "ocr": "eec079820e502a0ed75f3342113bf170ec43ae60072238a5b43fad9ce7d92963",
+      "reason": "AQA-only change: the shared A-level page changed one sentence in the AQA lesson on the refractory period, from 'inactivated' to 'cannot open' (Beyond Spec rule; owner decision, 2 January 2027). The teaching in this OCR lesson is on a different topic and is unchanged, so no OCR change is needed."
+    },
+    {
+      "id": "microscopy",
       "aqa": "3fd917221ba35fafd8b608190b25d00172a77509133977791e1ab08b2ffbf48e",
       "ocr": "4eb316c90208e1e46d6b6f3057cce2c5d5aea5584c637d96ba29c141be997b4a",
       "reason": "The AQA cells source matches the synced trial base. OCR-only Module 2 lesson banks extend the shared OCR Revise shell; no AQA lesson change is needed."

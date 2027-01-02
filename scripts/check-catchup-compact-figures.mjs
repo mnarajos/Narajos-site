@@ -62,7 +62,7 @@ export async function checkCompactCatchupFigures(browser, base) {
       assert.equal(await speedBlocks.count(), 2);
       assert.match(await speedBlocks.nth(0).innerText(), /speed of conduction/i);
       const refractoryTeaching = await speedBlocks.nth(1).innerText();
-      assert.match(refractoryTeaching, /sodium channels are inactivated.*that patch cannot generate another action potential/is);
+      assert.match(refractoryTeaching, /sodium ion channels in that patch cannot open.*that patch cannot generate another action potential/is);
       assert.match(refractoryTeaching, /local current can spread in both directions.*the next action potential is generated ahead/is);
       assert.match(refractoryTeaching, /limits their maximum frequency/i);
       assert.equal(await speedBlocks.nth(1).locator('figure').filter({hasText: 'The refractory region and impulse direction'}).count(), 1);
