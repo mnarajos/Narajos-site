@@ -64,7 +64,7 @@ try{
   return [g._mark(eq,['Water ','glucose','oxygen']),g._mark(eq,['water','oxygen','glucose']),g._mark(eq,['water','glucos','oxygen']),g._mark(eq,['water','glucose','glucose']),
    g._mark(cell,['cellulose','wall']),g._mark(cell,['cellulose','walls']),g._mark(cell,['cellulose','membrane']),g._mark(cell,['celulose','wall']),
    g._mark(inv,'100'),g._mark(inv,'100 units'),g._mark(inv,'200'),g._mark(inv,'1600'),g._mark(ins,['Insoluble']),g._mark(ins,['insolible'])];});
- assert.deepEqual(marks,[3,3,2,2, 1,1,0,0, 2,2,1,0, 1,0]);
+ assert.deepEqual(marks,[3,3,2,2, 1,1,0,0, 2,2,0,0, 1,0]);
  const chem=await page.evaluate(()=>{const g=window.GcseMilestone.create({esc:String,rich:String,say(){},render(){},getTier:()=>'FH'}),q=id=>window.GcseMilestoneData['c2-ionic'].sets[0].q.find(x=>x.id===id).parts;
   const f=q('a12')[0],ch=q('a4')[0],es=q('a2')[0];
   return [g._mark(f,'MgCl2'),g._mark(f,'MgCl₂'),g._mark(f,'mgcl2'),g._mark(f,'MgCl'),g._mark(ch,'2+'),g._mark(ch,'+2'),g._mark(ch,'2−'),g._mark(es,'2, 8, 2'),g._mark(es,'2,8,8')];});

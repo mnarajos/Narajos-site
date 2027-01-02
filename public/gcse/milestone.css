@@ -106,4 +106,6 @@
 .ms-kp{display:flex;gap:.4rem;padding:.1rem 0}.ms-kp+.ms-kp{border-top:1px dotted #777}.ms-kn{flex:none;min-width:2rem}.ms-kb{flex:1;min-width:0}
 .ms-kline{display:flex;justify-content:space-between;gap:.6rem}.ms-km{flex:none;font-weight:700;min-width:1rem;text-align:right}
 .ms-paper .ms-gl .ms-blank{width:8em}
+/* The mark allocation is smaller and in italics, so it does not read as part of the question. */
+.ms-paper .ms-pm{font-weight:400;font-style:italic;font-size:.86em}
 @page{size:A4;margin:14mm}

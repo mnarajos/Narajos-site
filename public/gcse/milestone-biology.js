@@ -103,7 +103,7 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
  {id:"a14",l:"limitht",tier:"H",stem:"Light intensity is inversely proportional to the square of the distance from the lamp.",
   tip:"Double the distance: divide the light intensity by 2², which is 4.",parts:[
   {t:"num",skill:"calc",ao:2,marks:2,q:"At 10 cm from a lamp, the light intensity is 400 units. Calculate the light intensity at 20 cm.",a:100,unit:"units",
-   slips:{"200":{m:1,why:"1 mark: you knew the light intensity falls as the distance rises. But doubling the distance does not halve it. It divides it by 2², which is 4."},"1600":"Further away means lower light intensity. Divide by 4.","800":"Further away means lower light intensity. Divide by 4."},
+   slips:{"200":"You knew the light intensity falls as the distance rises. But doubling the distance does not halve it. It divides it by 2², which is 4.","1600":"Further away means lower light intensity. Divide by 4.","800":"Further away means lower light intensity. Divide by 4."},
    work:"The distance doubles, so the light intensity is divided by 2² = 4. 400 ÷ 4 = 100 units"}],
   f:{id:"a14f",l:"photo",stem:"A leaf has green parts and white parts. The white parts contain no chlorophyll. The plant is left in bright light for a day. The leaf is then tested with iodine solution.",
    tip:"No chlorophyll means no photosynthesis, so no starch.",parts:[
