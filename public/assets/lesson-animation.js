@@ -115,6 +115,13 @@
       caption: "Snow falls at dusk on a road that bends away. Snow has settled on the pavement and on a parked car, while the road surface is dark and wet.",
       description: "A residential road curves away at dusk. Snow is falling. It has settled on the pavement, the grass and the roof of a parked car, and the road surface is dark and wet."
     },
+    "own-pigeons-feeding-on-ground": {
+      own: true, file: "/assets/own-photos/video-bank/own-pigeons-feeding-on-ground.mp4", poster: "/assets/own-photos/video-bank/own-pigeons-feeding-on-ground-poster.webp",
+      width: 720, height: 920,
+      title: "Pigeons feeding on the same ground",
+      caption: "Many pigeons feed on the same patch of ground. They are the same species, so they compete with each other for food.",
+      description: "Many pigeons walk and peck on bare ground under trees, near a wooden bench."
+    },
     "own-paper-recycling-bin": {
       own: true, file: "/assets/own-photos/video-bank/own-paper-recycling-bin.mp4", poster: "/assets/own-photos/video-bank/own-paper-recycling-bin-poster.webp",
       width: 720, height: 1280,

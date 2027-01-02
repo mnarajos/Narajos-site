@@ -14,7 +14,7 @@ Read this before using any clip in `public/assets/own-photos/video-bank/`. The b
 
 - **Picking up an unplaced clip.** "Possible use" notes are suggestions, not instructions. Check `public/assets/lesson-animation.js` and the lesson files first, watch the clip before captioning, apply the places and blur rules, check AQA wording, and update this file with where it was placed. Clips play muted.
 
-## Files (86)
+## Files (89)
 
 | File | Size (px) | Length | What is shown |
 | --- | --- | --- | --- |
@@ -114,3 +114,6 @@ Also placed with the same credit: Slinky drop (GCSE Physics resultant force; KS3
 | `own-mimosa-leaves-folding-when-touched.mp4` | 720 x 1280 | 17.0 s | a finger taps the leaves of a potted Mimosa and the leaflets fold together. PLACED: GCSE Learn b3-plantdefence, 31 December 2026. |
 | `own-mimosa-leaf-held-and-shaken.mp4` | 720 x 1280 | 11.8 s | a hand holds one picked Mimosa leaf over a metal sink and waves it. Possible use: not yet known; ask Dr Narajos what it was meant to show. |
 | `own-spoon-in-glass-filling-with-water.mp4` | 720 x 1280 | 32.2 s | water poured into a glass holding a spoon; the handle appears to break at the water line. Sound removed. PLACED: GCSE Learn p6-emprops, 1 January 2027, with a two-panel still `spoon-empty-and-full-glass.webp` (frames at about 1 s and the end, cropped, dashed guide line and circle added). |
+| `own-pigeons-feeding-on-ground.mp4` | 720 x 920 | 11.8 s | many pigeons feeding on bare ground beside a bench; cropped to remove buildings. PLACED: GCSE Learn b7-communities. Added 2 January 2027. |
+| `own-crow-beside-stone-wall.mp4` | 720 x 1280 | 9.0 s | a carrion crow with pale wing feathers standing by a stone wall, trimmed to remove buildings. Possible use: variation. Added 2 January 2027. |
+| `own-crows-in-winter-tree.mp4` | 720 x 1280 | 17.2 s | crows in a bare winter tree, one holding food in its beak. Possible use: competition, feeding. Added 2 January 2027. |

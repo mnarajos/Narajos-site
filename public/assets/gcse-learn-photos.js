@@ -128,7 +128,9 @@ export const gcseLearnPhotos = {
       note: "Fine hairs cover this Mimosa stem, seen magnified. Hairs can deter animals from feeding on a plant."},
     {after: 1, animation: "own-mimosa-leaves-folding-when-touched"},
     {after: 1, id: "mimosa-leaflet-bases-magnified", title: "Where the leaf folds",
-      note: "Mimosa leaflets, seen magnified. When a leaf is touched, water moves out of cells in the pale swellings at the base of each leaflet, so the leaflets fold."}
+      note: "Mimosa leaflets, seen magnified. When a leaf is touched, water moves out of cells in the pale swellings at the base of each leaflet, so the leaflets fold."},
+    {after: 2, id: "peace-lily-yellow-leaves", title: "Why have these leaves turned yellow?",
+      note: "One possible cause is a lack of magnesium ions, which plants need to make chlorophyll. Old age or too much or too little water can also turn leaves yellow. How could a grower find out which it is?"}
   ],
   "b7-foodsecurity": [
     {after: 0, id: "barley-ears-in-field", title: "A barley field",
@@ -782,7 +784,9 @@ export const gcseLearnPhotos = {
     {after: 1, id: "upsala-glacier-from-space", title: "A glacier that is getting shorter",
     note: "The Upsala Glacier in Argentina, seen from the International Space Station in 2013. The glacier is the white mass on the left. It ends at a lake, where blocks of ice break off. NASA reports that the end of the glacier moved back by about 3.6 km between 2002 and 2013."},
     {after: 1, id: "comma-butterfly-wales", title: "A butterfly that has spread north",
-      note: "A comma butterfly in Wales. Since the 1970s, this species has spread north through Britain and into Scotland. Scientists think that the warmer climate is one of the reasons."}
+      note: "A comma butterfly in Wales. Since the 1970s, this species has spread north through Britain and into Scotland. Scientists think that the warmer climate is one of the reasons."},
+    {after: 1, id: "snowdrops-in-early-january", title: "Snowdrops in early January",
+      note: "These snowdrops were already in bud on 2 January 2027. In the UK, snowdrops first flower on 25 January on average (Woodland Trust records, 2001 to 2025). Temperature affects when they flower. One early year does not show climate change, but records over many years can."}
   ],
   "p1-ke": {after: 3, id: "meteor-crater-from-space", title: "Meteor Crater, Arizona",
     note: "Seen from the International Space Station in 2026. The crater is about 1.2 km across. A meteorite made it about 50,000 years ago."},
@@ -860,8 +864,8 @@ export const gcseLearnPhotos = {
   "p5-braking": [
     {after: 1, id: "snowy-street-with-motorbike", title: "Ice and friction",
     note: "The rider had to stop because the ice made the road too slippery to ride on. Less friction between the tyres and the road makes the braking distance longer."},
-    {after: 1, id: "snowy-drive-tyre-tracks", title: "Tyre tracks on snow",
-    note: "Tyre tracks on a snowy drive. Snow and ice reduce the friction between tyres and the road."}
+    {after: 1, id: "frosty-icy-road", title: "Frost and ice on a road",
+      note: "Frost and ice on a road reduce friction, so the braking distance is longer. Thin, clear ice, often called black ice, can be hard to see."}
   ],
   "p5-stopping": {after: 3, animation: "own-snowy-road-at-dusk"},
   "c10-waste": {after: 1, id: "activated-sludge-tank", title: "Aerobic treatment of effluent",
@@ -995,6 +999,7 @@ export const gcseLearnPhotos = {
       note: "Swans, gulls and other water birds are crowding into the same place. When different species need the same food, they compete for it."},
     {after: 1, id: "coots-fighting", title: "Competition between two coots",
       note: "Two coots fighting on the water in London. They are the same species, so they need the same food, mates and territory."},
+    {after: 1, animation: "own-pigeons-feeding-on-ground"},
     {after: 2, id: "hooked-fruits-dog-fur", title: "Seeds carried by an animal",
     note: "Wood avens fruits (A) have hooked tips (B) that catch in fur (C). The animal carries the seeds away from the parent plant, so the seedlings do not compete with it for light, water and mineral ions."},
     {after: 2, animation: "own-bumblebee-on-blossom"},
