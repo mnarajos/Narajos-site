@@ -138,7 +138,9 @@ export const gcseLearnPhotos = {
     {after: 0, id: "banana-with-mould", title: "A banana starting to decay",
       note: "The fuzzy growth on the black tip looks like mould. Mould is a fungus, one of the decomposers."},
     {after: 0, id: "pin-mould-on-twig", title: "Mould on a twig",
-      note: "Mould is growing on this twig. The fine white threads are the fungus spreading over the wood. The tiny black spheres look like its spore cases. Mould is one of the decomposers."}
+      note: "Mould is growing on this twig. The fine white threads are the fungus spreading over the wood. The tiny black spheres look like its spore cases. Mould is one of the decomposers."},
+    {after: 0, id: "frosty-fallen-leaves", title: "Leaves in the frost",
+      note: "These fallen leaves are covered in frost. In cold conditions the enzymes of decomposers work slowly, so the leaves decay slowly."}
   ],
   "b5-water": [
     {after: 1, id: "kidney-cut-open-labelled", title: "A kidney cut in half",
@@ -217,6 +219,8 @@ export const gcseLearnPhotos = {
   ],
   "p2-mains": [
     {after: 0, build: directAlternating},
+    {after: 1, id: "charger-input-label", title: "Mains differs between countries",
+      note: "UK mains is about 230 V at 50 Hz. In the USA it is about 120 V at 60 Hz. This label lists an input of 110 to 220 V, so 230 V is above its range. Check the label before you plug in a device."},
     {after: 2, build: threeCoreCable},
     {after: 2, id: "uk-plug-wiring-inside", title: "Inside a plug",
       note: "The three wires of the cable go to different places in the plug. One of them is connected to the fuse, which is the small tube on the right."}
@@ -360,8 +364,12 @@ export const gcseLearnPhotos = {
     {after: 2, id: "cheek-cell-with-bacteria", title: "Comparing sizes",
       note: "A is the nucleus of a human cheek cell. B marks some bacteria from the mouth. Each bacterium is far smaller than the cheek cell, and is not much bigger than a dot at this magnification."}
   ],
-  "b1-stem": {after: 1, id: "neurons-from-embryonic-stem-cells", title: "Nerve cells grown from stem cells",
+  "b1-stem": [
+    {after: 1, id: "neurons-from-embryonic-stem-cells", title: "Nerve cells grown from stem cells",
     note: "These nerve cells were grown from embryonic stem cells. The green threads are parts of the nerve cells and the blue dots are nuclei. The colours come from fluorescent stains."},
+    {after: 1, id: "pollarded-plane-new-shoots", title: "New shoots after pollarding",
+      note: "This tree has been pollarded, which means that its branches were cut back to the same places. Many new shoots have grown from each knobbly end. Dividing cells in meristem tissue make the new growth."}
+  ],
   "b1-sav": [
     {after: 0, build: agarCubes},
     {after: 1, id: "amoeba-proteus-pseudopodia", title: "A single-celled organism: an amoeba",
@@ -1059,6 +1067,11 @@ export const gcseLearnPhotos = {
     {after: 0, id: "antibiotic-disc-ring", title: "A ring of antibiotic discs",
       note: "Each coloured disc on this ring holds a different antibiotic, shown by its letters. PG is penicillin. The ring is placed on agar covered with bacteria."},
     ...[].concat(gcseLearnFigures["b1-culture"])
+  ],
+  "p6-reflection": [
+    {after: 0, id: "canal-water-reflection", title: "Reflection in still water",
+      note: "Light from the trees reflects off the water and reaches your eyes. The water is very still, so its surface is smooth and the reflection is clear."},
+    ...[].concat(gcseLearnFigures["p6-reflection"] || [])
   ],
   "b1-micro": [
     {after: 0, id: "stained-cells-light-microscope", title: "Cells seen through a light microscope",
