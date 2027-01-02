@@ -106,3 +106,4 @@ html[data-coloured-overlay][data-theme="dark"]::after {
 .site-dark.site-dark .header-dictionary { background: #222a33; color: #eef2f5; border-color: #56626e; }
 .site-dark.site-dark .sim-utility-nav { background: #222a33; color: #eef2f5; border-color: #46515c; }
 .site-dark.site-dark .sim-utility-nav > a:not(.narajos-home) { color: #eef2f5; }
+.top-inner > a.settings-shortcut[href="#settings"] { display: none; }

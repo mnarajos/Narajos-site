@@ -125,6 +125,15 @@
   if (course === "alevel") appBox?.remove();
   else if (appBox) appBox.hidden = true;
   courseBox?.remove();
+  // The A-level app's old Settings page now opens the drop-down instead.
+  function openFromAddress() {
+    if (course !== "alevel" || window.location.hash !== "#settings") return;
+    window.location.replace("#");
+    window.setTimeout(() => { details.open = true; });
+  }
+  openFromAddress();
+  window.addEventListener("hashchange", openFromAddress);
+
   // Match the page itself: some pages stay light when the device is in dark mode.
   function matchPage() {
     const value = getComputedStyle(document.body).backgroundColor;

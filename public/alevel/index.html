@@ -586,6 +586,7 @@ window.ALevelStart={stage:0,then:null,late:null,can:function(){return false;},sc
     <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
 
     <a class="dict-shortcut" href="/dictionary/?course=alevel-biology" aria-label="Dictionary and flashcards" title="Dictionary and flashcards"><span class="settings-shortcut-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M8.5 7h7M8.5 10h4"/><circle cx="14" cy="14.2" r="2.6"/><path d="M16 16.2l2.2 2.2"/></svg></span><span class="settings-shortcut-label">Science Dictionary</span></a>
+    <a class="settings-shortcut" href="#settings" data-n="settings" aria-label="Settings" title="Settings"><span class="settings-shortcut-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="settings-shortcut-label">Settings</span></a>
   </div>
 </header>
 <main id="main" class="wrap" tabindex="-1"><p class="start-opening lead" role="status">Opening…</p><div class="start-home">
@@ -3938,7 +3939,11 @@ FIGS.wpGraph=function(){var x0=-800,x1=0,top=20,bot=-20,g='',P=[[-800,-16],[-600
  g+='<line class="f-axis" x1="52" y1="14" x2="52" y2="204"/><line class="f-axis" x1="52" y1="204" x2="326" y2="204"/><text class="f-sm" x="189" y="242" text-anchor="middle">Water potential of solution / kPa</text><text class="f-sm" transform="translate(11 109) rotate(-90)" text-anchor="middle">Change in mass / %</text>';
  return svg("0 0 340 250","Illustrative graph of percentage change in mass of potato cylinders against solution water potential, from minus 800 to 0 kPa. Plotted points: minus 800 kPa, minus 16%; minus 600, minus 10%; minus 400, minus 2.5%; minus 200, plus 5%; 0 kPa, plus 12%. The straight line of best fit runs from minus 16.5% at minus 800 kPa to plus 11.7% at 0 kPa.",g.replace(/class="f-sm"/g,'class="f-sm" style="font-size:15px"'));};
 
-function navMark(){}
+function navMark(){
+ const settings = document.querySelector(".settings-shortcut");
+ if(location.hash === "#settings") settings.setAttribute("aria-current","page");
+ else settings.removeAttribute("aria-current");
+}
 /* Number ranges stay on one line: "Topics 1–4", "Required practicals 1–6", "1 to 6". */
 function keepRanges(root){if(!root||!document.createTreeWalker)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];while((n=w.nextNode()))if(/\d\s*(–|—|to)\s*\d/.test(n.nodeValue))list.push(n);
  list.forEach(function(t){var v=t.nodeValue.replace(/(\d)\s*([–—])\s*(?=\d)/g,"$1⁠$2⁠").replace(/(\d) to (?=\d)/g,"$1 to ").replace(/([A-Za-z]) (\d+(?:\.\d+)?(?:⁠[–—]⁠| to )\d)/g,"$1 $2");if(v!==t.nodeValue)t.nodeValue=v;});}
@@ -4078,8 +4083,9 @@ function showPSkills(p,focus){L=null;var sk=pSkills(p);
  var gn=function(g){var m=/^Topic (\d)/.exec(g);return m?+m[1]:g==="Statistics"?99:0;};gs.sort(function(a,b){return gn(a)-gn(b);});
  gs.forEach(function(g){h+='<h2>'+esc(g)+'</h2><ul class="rows">'+sk.filter(function(x){return grp(x)===g;}).map(function(x){return rowA("#practice-"+x.id,x.name,x.d.replace(/\s*\((MS|AT|PS)[^)]*\)\.?$/,".").replace(/\?\.$/,"?"));}).join("")+'</ul>';});
  render(h,focus);}
-function showSettings(focus){showHome(focus);
- var gear=$(".header-settings");if(gear)gear.open=true;
+function showSettings(focus){L=null;
+ render('<p class="crumb"><a href="#">← Home</a></p><h1>Settings</h1><div id="setslot"></div>',focus);
+ var sb=$("#setbox");if(sb){sb.open=true;$("#setslot").appendChild(sb);}
 }
 /* Quick 2 minutes (20 November, teacher: Option 3 – on each paper's Flashcards page and each topic page, not on home).
    Scope: p1/p2 = that paper's topics; p3 = the decks ticked on the Paper 3 flashcards page; aN = one topic. */
