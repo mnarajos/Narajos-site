@@ -1,0 +1,1 @@
+(()=>{const v=window.NarajosVocabularyEngine.create({entries:[],preferenceKey:"narajos.ocr.module4.words.v1",dictionaryCards:false,catchupHref:x=>x});window.ALevelVocabulary=v;window.NarajosVocabulary={append:v.append};})();
