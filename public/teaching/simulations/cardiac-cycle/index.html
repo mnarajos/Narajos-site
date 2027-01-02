@@ -107,7 +107,17 @@
   .phase-steps span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:4px;
     border:2px solid var(--line);border-radius:9px;font-size:14px;font-weight:800;line-height:1.2;color:var(--muted)}
   .phase-steps span[aria-current]{background:#111e2b;border-color:#111e2b;color:#fff}
-  body[data-scene="mech"] .phasebar{flex-wrap:wrap}
+  .phasebar{flex-wrap:wrap}
+  /* The slider sits under the heart, beneath the phase names: each third of it is one phase, so the thumb is under the phase it shows. */
+  .phasebar #cycle-ctrl{width:100%;margin:0;padding:0;border:0;background:none}
+  .phasebar #cycle-ctrl input{width:100%;margin:0}
+  .phasebar #cycle-ctrl .head{margin:2px 0 0;justify-content:center} .phasebar #cycle-ctrl .head label{font-size:13px;color:var(--muted)}
+  /* While the full cycle waits in a phase, that phase shows a pause mark and a bar that fills until the heart moves on. */
+  .phase-steps span{position:relative;overflow:hidden}
+  .phase-steps span.holding::before{content:"❚❚";font-size:11px;margin-right:6px;letter-spacing:1px}
+  .phase-steps span.holding::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:#f3c64a;transform-origin:left;animation:hold-fill 1.5s linear both}
+  @keyframes hold-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @media (prefers-reduced-motion:reduce){.phase-steps span.holding::after{animation:none}}
   body[data-scene="mech"] .phasebar .ph{order:2;font-size:13px}
   body[data-scene="mech"] .phasebar .sound{order:3;font-size:13px;min-height:1.7em}
   .phasebar .sound.on{background:#0b63c4;color:#fff;border-radius:99px;padding:1px 10px}
@@ -336,6 +346,11 @@
 
     <div class="phasebar">
       <div class="phase-steps" id="phase-steps"><span>Atrial systole</span><span>Ventricular systole</span><span>Diastole</span></div>
+      <div class="ctrl" id="cycle-ctrl">
+        <input type="range" id="s-cycle" min="0" max="100" value="0" step="1" aria-describedby="cycle-keys">
+        <div class="head"><label for="s-cycle">Drag to move through one cycle</label><span class="read sr-only" id="r-cycle" aria-hidden="true">0%</span></div>
+        <div class="sub sr-only" id="cycle-keys">Use the arrow keys to move one step at a time. Moving the slider pauses the model.</div>
+      </div>
       <span class="ph" id="phase-name">—</span>
       <span class="sound" id="sound-flash"></span>
     </div>
@@ -351,12 +366,6 @@
     <div class="btn-row">
       <button class="act primary" id="btn-run"><span id="run-ic">▶</span><span id="run-tx">Start</span></button>
       <button class="act ghost" id="btn-step" title="Advance one small step while paused">⏭ Step</button>
-    </div>
-
-    <div class="ctrl" id="cycle-ctrl">
-      <div class="head"><label for="s-cycle">Position in the cycle</label><span class="read" id="r-cycle" aria-hidden="true">0%</span></div>
-      <input type="range" id="s-cycle" min="0" max="100" value="0" step="1" aria-describedby="cycle-keys">
-      <div class="sub" id="cycle-keys">Use the arrow keys to move one step at a time. Moving the slider pauses the model.</div>
     </div>
 
     <div class="ctrl explore-only">
@@ -402,6 +411,8 @@
       <input type="range" id="s-speed" min="10" max="150" value="50" step="5">
       <div class="sub">Slows the animation down so you can follow each phase. It does not change the heart rate.</div>
     </div>
+    <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-holds" checked><span class="slider-ui"></span></span> Pause in each phase</label>
+    <div class="sub" style="margin:-4px 0 10px">Turn this off to play the cycle without stopping, for example while you talk it through with a class.</div>
       <div class="scene-mech scene-col">
       <div class="sectlabel">Show on the heart</div>
       <label class="toggle-row"><span class="switch"><input type="checkbox" id="t-labels" checked><span class="slider-ui"></span></span> Labels</label>
@@ -582,6 +593,18 @@ function graphTimeBack(u){
   for(let i=0;i<W.length-1;i++)if(u<=W[i+1][1])return W[i][0]+(u-W[i][1])/(W[i+1][1]-W[i][1])*(W[i+1][0]-W[i][0]);
   return 1;
 }
+/* Under the heart, each third of the slider is one of the three phases, whatever share of the cycle's time the phase takes. */
+const sliderStops=()=>[[0,0],[CROSS.avClose,1/3],[CROSS.slClose,2/3],[1,1]];
+function sliderFromCycle(phi){
+  if(S.scene!=="mech")return phi;
+  const W=sliderStops();for(let i=0;i<3;i++)if(phi<=W[i+1][0])return W[i][1]+(phi-W[i][0])/(W[i+1][0]-W[i][0])/3;
+  return 1;
+}
+function cycleFromSlider(u){
+  if(S.scene!=="mech")return u;
+  const W=sliderStops(),i=Math.min(2,Math.floor(u*3));
+  return W[i][0]+(u-W[i][1])*3*(W[i+1][0]-W[i][0]);
+}
 function corePhaseOf(phi){phi=((phi%1)+1)%1;for(const p of CORE)if(phi>=p.a&&phi<p.b)return p;return CORE[0];}
 /* Banner text: the A-level phase, with the isovolumetric detail added only at Analyse level. */
 function mechPhaseLabel(){
@@ -599,7 +622,7 @@ document.body.dataset.board=BOARD;
 const S={
   scene:"mech", level:1, running:false,
   phi:0, hr:75, speed:0.5,
-  mLabels:true, flow:true, pressOnHeart:false, audio:false, whoosh:false, pvloop:false,
+  mLabels:true, flow:true, holds:true, pressOnHeart:false, audio:false, whoosh:false, pvloop:false,
   showPV:true, showAo:true, showAtr:true, showVol:true, showMarkers:true,
   focus:null, gmap:{L:44,R:12,w:400}, scrubbing:false,
   eLabels:true, ecg:false, ecgMap:{L:20,R:14,w:400}, avn:0.40, block:false,
@@ -1381,6 +1404,7 @@ function updatePanels(){
   document.getElementById("phase-name").textContent = S.scene==="mech" ? mechPhaseLabel() : elecPhaseName();
   [...document.getElementById("phase-steps").children].forEach((el,i)=>{
     if(CORE[i]===cp) el.setAttribute("aria-current","step"); else el.removeAttribute("aria-current");
+    el.classList.toggle("holding",CORE[i]===cp&&S.running&&performance.now()<holdUntil);
   });
 
   const chips=document.getElementById("chips");
@@ -1405,11 +1429,11 @@ function updatePanels(){
       chipHTML("","#f0c235", S.block?"AVN blocked":"AVN conducting"));
     setHTML(document.getElementById("status"), msg(elecCoach()));
   }
-  const position=Math.round(S.phi*100);
+  const position=Math.round(sliderFromCycle(S.phi)*100);
   if(cycleSlider.dataset.position!==String(position)){
     cycleSlider.dataset.position=String(position);
     cycleSlider.value=position;
-    cycleSlider.setAttribute("aria-valuetext",position+" percent of the cycle");
+    cycleSlider.setAttribute("aria-valuetext",S.scene==="mech"?corePhaseOf(S.phi).n:position+" percent of the cycle");
     cyclePosition.textContent=position+"%";
   }
   const sf=document.getElementById("sound-flash");
@@ -1457,7 +1481,7 @@ function frame(now){
       const cyclesPerSec = (S.hr/60) * S.speed;
       if(now>=holdUntil){
         let next=S.phi+dt*cyclesPerSec;
-        const hold=S.scene==="mech" && holdPoints().find(h=>S.phi<h && next>=h);
+        const hold=S.holds && S.scene==="mech" && holdPoints().find(h=>S.phi<h && next>=h);
         if(hold){ next=hold; holdUntil=now+HOLD_MS; }
         S.phi=next%1;
       }
@@ -1476,7 +1500,7 @@ function frame(now){
   } else updateWhoosh(0);
   // ten readout updates a second is plenty while playing, and saves laying the page out every frame
   // and at once when the phase or a valve changes, so the words never trail the picture
-  const m=model(S.phi), state=corePhaseOf(S.phi).n+m.avOpen+m.slOpen;
+  const m=model(S.phi), state=corePhaseOf(S.phi).n+m.avOpen+m.slOpen+(now<holdUntil);
   if(!S.running || state!==shownState || now-lastPanels>=100 || now<lastPanels){ shownState=state; lastPanels=now; updatePanels(); }
   requestAnimationFrame(frame);
 }
@@ -1861,7 +1885,7 @@ function seekCycle(phi){
   syncValveState();
   updatePanels();
 }
-cycleSlider.addEventListener("input",()=>seekCycle(Number(cycleSlider.value)/100));
+cycleSlider.addEventListener("input",()=>seekCycle(cycleFromSlider(Number(cycleSlider.value)/100)));
 function scrubTo(clientX,canvas=graph,map=S.gmap){
   if(canvas===graph && S.pvloop && S.scene==="mech" && S.level>=3) return; // PV loops have no time axis.
   const r=canvas.getBoundingClientRect(), {L,R,w}=map;
@@ -1895,7 +1919,7 @@ sHR.addEventListener("input",()=>{S.hr=+sHR.value;document.getElementById("r-hr"
 const sSpd=document.getElementById("s-speed");
 sSpd.addEventListener("input",()=>{S.speed=+sSpd.value/100;document.getElementById("r-speed").textContent=(S.speed).toFixed(1)+"×";});
 const bind=(id,prop,fn)=>{const el=document.getElementById(id);if(el)el.addEventListener("change",e=>{S[prop]=e.target.checked;if(fn)fn();});};
-bind("t-labels","mLabels");bind("t-flow","flow");bind("t-press","pressOnHeart");
+bind("t-labels","mLabels");bind("t-flow","flow");bind("t-holds","holds");bind("t-press","pressOnHeart");
 bind("t-sound","audio",()=>{if(S.audio){try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();actx.resume();}catch(e){}}});
 bind("t-whoosh","whoosh",()=>{if(S.whoosh)ensureWhoosh(); else updateWhoosh(0);});
 bind("t-pvloop","pvloop",updateGraphDescription);
