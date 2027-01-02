@@ -137,7 +137,7 @@
               1
             ]
           ],
-          "why": "The pulmonary artery is the only artery with deoxygenated blood; the pulmonary vein is the only vein with oxygenated blood."
+          "why": "The pulmonary artery carries deoxygenated blood to the lungs; the pulmonary vein carries oxygenated blood to the heart."
         },
         {
           "t": "mcq",
@@ -328,7 +328,7 @@
         {
           "t": "short",
           "tier": "H",
-          "q": "Some babies are born with a hole in the septum between the ventricles. Explain why less oxygen reaches the body tissues.",
+          "q": "A baby has a hole in the septum between the ventricles. Some blood flows from the right ventricle to the left ventricle. Explain why this can reduce the oxygen supplied to body tissues.",
           "marks": [
             "Deoxygenated blood from the right side mixes with oxygenated blood from the left side",
             "So the blood pumped into the aorta carries less oxygen"
@@ -463,8 +463,7 @@
             "correct": "The pulmonary artery carries deoxygenated blood from the right ventricle to the lungs.",
             "retry": "The pulmonary vein returns blood to the heart.",
             "model": "Pulmonary artery.",
-            "next": "ci-route",
-            "teaching": "<ul><li>Blood vessels are named according to the direction blood travels in relation to the heart.</li><li>Some vessels connect the heart and lungs; others connect the heart and the rest of the body.</li></ul>"
+            "next": "ci-route"
           },
           "ci-route": {
             "route": "challenge",
@@ -497,8 +496,7 @@
             "correct": "Blood goes through the right side to the lungs, back to the left side, then out of the aorta to the renal artery.",
             "retry": "The renal artery carries blood to the kidney.",
             "model": "Through the lungs, then aorta → renal artery.",
-            "next": "ci-count",
-            "teaching": "<ul><li>A circulation is a connected route through the heart, blood vessels and organs.</li><li>Track where blood goes after it returns to the heart before selecting the route to another organ.</li></ul>"
+            "next": "ci-count"
           },
           "ci-count": {
             "route": "challenge",
@@ -515,8 +513,7 @@
             "correct": "Twice: once for the pulmonary circuit and once for the systemic circuit.",
             "retry": "It goes to the lungs and back before reaching the body.",
             "model": "2.",
-            "next": "ci-why",
-            "teaching": "<ul><li>Trace a complete circuit from the starting organ back to that organ.</li><li>Count each arrival at the heart during the circuit, rather than counting the organs visited.</li></ul>"
+            "next": "ci-why"
           },
           "ci-why": {
             "route": "challenge",
@@ -529,8 +526,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Blood loses pressure passing through the lung capillaries.</li><li>Returning to the heart lets it be pumped to the body at high pressure, so oxygen is delivered quickly to tissues with a high metabolic rate.</li></ul>",
             "model": "Blood loses pressure going through the lung capillaries. In a double circulation it returns to the heart to be pumped again, so it reaches the body at high pressure and delivers oxygen quickly, which mammals need for their high metabolic rate.",
-            "next": "ci-hole",
-            "teaching": "<ul><li>Blood pressure changes as blood passes through vessels and capillaries.</li><li>Consider how another pump in a circuit could affect delivery to organs.</li></ul>"
+            "next": "ci-hole"
           },
           "ci-hole": {
             "route": "challenge",
@@ -563,8 +559,7 @@
             "correct": "Blood flows from the higher-pressure left ventricle to the right ventricle.",
             "retry": "Which side has the higher pressure?",
             "model": "Left to right.",
-            "next": "ci-coronary",
-            "teaching": "<ul><li>Pressure measures force per unit area in a fluid.</li><li>Comparing pressure in connected chambers can help predict the direction of movement.</li></ul>"
+            "next": "ci-coronary"
           },
           "ci-coronary": {
             "route": "challenge",
@@ -577,8 +572,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Coronary arteries supply heart muscle with oxygenated blood.</li><li>A blockage reduces oxygen supply, so aerobic respiration falls and affected muscle cells can die.</li></ul>",
             "model": "Coronary arteries supply heart muscle with oxygenated blood. A blockage reduces oxygen delivery, so aerobic respiration falls. Affected muscle cells can die: a myocardial infarction.",
-            "next": "ci-evaluate",
-            "teaching": "<ul><li>Cardiac muscle needs oxygen for aerobic respiration, which releases energy for contraction.</li><li>An interruption to blood supply can damage living tissue.</li></ul>"
+            "next": "ci-evaluate"
           },
           "ci-evaluate": {
             "route": "challenge",
@@ -591,8 +585,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>For: kidney blood flow falls (1,100 to 600).</li><li>Against: brain blood flow stays the same (750), so not every other organ gets less.</li><li>Only three organs shown / simulated / one person, so “every organ” cannot be supported.</li></ul><p>Any three.</p>",
             "model": "Kidney blood flow does fall, from 1,100 to 600 cm³ per minute. But brain blood flow stays at 750, so not every other organ gets less, and only three organs are shown. The conclusion is not supported.",
-            "next": null,
-            "teaching": "<ul><li>A claim about every item must be checked against each relevant part of the data.</li><li>Distinguish an increase, a decrease and no change when comparing values.</li></ul>"
+            "next": null
           }
         },
         "ids": [
@@ -1200,7 +1193,7 @@
               0
             ],
             [
-              "Plasma proteins stay in the capillaries",
+              "Most large plasma proteins stay in the capillaries",
               0
             ],
             [
@@ -1220,7 +1213,7 @@
               1
             ]
           ],
-          "why": "Oxygen moves by diffusion. Large plasma proteins and cells stay in the blood. Water moves to a more negative water potential.",
+          "why": "Oxygen moves by diffusion. Most large plasma proteins and red blood cells stay in the blood, but some white blood cells can leave. Water moves to a lower water potential.",
           "alt": "a3-traps3-1"
         },
         {
@@ -1333,12 +1326,31 @@
             "Tissue fluid surrounds cells; it is not air."
           ],
           "why": "White blood cells, including lymphocytes, can occur in tissue fluid."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Which can explain why lymph contains more protein than tissue fluid?",
+          "opts": [
+            "Plasma cells produce antibodies that enter the lymph",
+            "All large plasma proteins pass freely out of capillaries",
+            "Lymphocytes are too large to leave the blood",
+            "Lymph contains more oxygen than tissue fluid"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Most large plasma proteins remain in the blood.",
+            "Some lymphocytes can leave capillaries and enter tissue fluid.",
+            "Oxygen concentration does not explain antibody production."
+          ],
+          "why": "Antibodies made by plasma cells can add protein to lymph."
         }
       ],
       "photoQuestions": [],
       "photos": {},
       "challenge": {
-        "teaching": "<p>Arteries have thick walls with muscle and elastic tissue, a narrow lumen and smooth endothelium; elastic tissue stretches and recoils, maintaining pressure. Arterioles contract or relax to control blood flow. Veins have thin walls, a wide lumen and valves; pressure is low. Capillaries have an endothelium one cell thick and are numerous. Tissue fluid forms when hydrostatic pressure at the arteriole end forces water and small solutes out; plasma proteins stay in the blood. In the simplified model, water re-enters at the venule end by osmosis. The lymphatic system returns excess tissue fluid to the blood.</p>",
+        "teaching": "<p>Arteries have thick walls with muscle and elastic tissue, a narrow lumen and smooth endothelium; elastic tissue stretches and recoils, maintaining pressure. Arterioles contract or relax to control blood flow. Veins have thin walls, a wide lumen and valves; pressure is low. Capillaries have an endothelium one cell thick and are numerous. Tissue fluid forms when hydrostatic pressure at the arteriole end forces water and small solutes out; most large plasma proteins stay in the blood. In the simplified model, water re-enters at the venule end by osmosis. The lymphatic system returns excess tissue fluid to the blood.</p>",
         "tasks": {
           "ve2-vein": {
             "route": "challenge",
@@ -1371,8 +1383,7 @@
             "correct": "Veins have thin walls, wide lumens and valves to stop backflow at low pressure.",
             "retry": "Arteries have thick, muscular, elastic walls.",
             "model": "A vein.",
-            "next": "ve2-elastic",
-            "teaching": "<ul><li>Vessel types differ in wall structure, lumen size and the pressure of blood they carry.</li><li>Use the combination of features rather than relying on one feature alone.</li></ul>"
+            "next": "ve2-elastic"
           },
           "ve2-elastic": {
             "route": "challenge",
@@ -1385,8 +1396,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Elastic tissue stretches during ventricular systole and recoils during diastole.</li><li>Recoil keeps the pressure high / pushes blood on, smoothing the flow.</li></ul>",
             "model": "When the ventricle contracts, the elastic tissue in the aorta stretches. As the ventricle relaxes, it recoils, pushing blood on and keeping the pressure high, so flow is smoother.",
-            "next": "ve2-pressure",
-            "teaching": "<ul><li>Elastic material can store energy when stretched and release it as it recoils.</li><li>Consider how changes in the vessel wall affect blood when the heart relaxes.</li></ul>"
+            "next": "ve2-pressure"
           },
           "ve2-pressure": {
             "route": "challenge",
@@ -1403,19 +1413,18 @@
             "correct": "4.3 − 3.3 = 1.0 kPa outwards, so tissue fluid forms.",
             "retry": "Subtract the inward value from the outward value.",
             "model": "1.0 kPa.",
-            "next": "ve2-protein",
-            "teaching": "<ul><li>When two effects act in opposite directions, compare their magnitudes by subtraction.</li><li>For example, 5 kPa outwards opposed by 2 kPa inwards gives 3 kPa net outwards.</li></ul>"
+            "next": "ve2-protein"
           },
           "ve2-protein": {
             "route": "challenge",
             "title": "Plasma proteins",
-            "intro": "<p>Tissue fluid contains glucose, ions and water, but almost no plasma proteins.</p>",
+            "intro": "<p>Tissue fluid contains water and small solutes, but much less large plasma protein than blood.</p>",
             "prompt": "Why?",
             "kind": "choice",
             "choices": [
               [
                 "large",
-                "Plasma proteins are too large to be forced out through the capillary walls"
+                "Most large plasma proteins are too large to pass through the capillary walls"
               ],
               [
                 "used",
@@ -1434,11 +1443,10 @@
             "hints": [
               "Which substances are forced out?"
             ],
-            "correct": "Only water and small solutes are forced out; plasma proteins are too large and stay in the blood.",
+            "correct": "Water and small solutes can leave the capillary; most large plasma proteins are too large.",
             "retry": "Think about molecule size.",
-            "model": "Proteins are too large to leave.",
-            "next": "ve2-oedema",
-            "teaching": "<ul><li>Capillary walls allow some substances to pass between blood and tissue fluid.</li><li>Consider how molecular size affects movement through the wall.</li></ul>"
+            "model": "Most large plasma proteins are too large to leave.",
+            "next": "ve2-oedema"
           },
           "ve2-oedema": {
             "route": "challenge",
@@ -1451,8 +1459,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Higher hydrostatic pressure at the arteriole end forces more fluid out.</li><li>Hydrostatic pressure at the venule end is also higher, so less water returns by osmosis.</li><li>The lymphatic system cannot remove the extra fluid fast enough, so it accumulates.</li></ul>",
             "model": "High blood pressure raises hydrostatic pressure in capillaries, forcing more fluid out at the arteriole end and allowing less to return by osmosis at the venule end. The lymphatic system cannot remove the excess fast enough, so tissue fluid builds up.",
-            "next": "ve2-flow",
-            "teaching": "<ul><li>Tissue fluid volume depends on movement out of capillaries, return to the blood and drainage into lymph vessels.</li><li>Consider how a change in pressure could alter the balance between these movements.</li></ul>"
+            "next": "ve2-flow"
           },
           "ve2-flow": {
             "route": "challenge",
@@ -1485,8 +1492,7 @@
             "correct": "Relaxation widens the arterioles, increasing blood flow to the muscles.",
             "retry": "Contraction narrows the lumen.",
             "model": "More blood flows to the muscles.",
-            "next": "ve2-evaluate",
-            "teaching": "<ul><li>The lumen is the space through which blood flows.</li><li>Changes in the diameter of a vessel affect resistance to flow.</li></ul>"
+            "next": "ve2-evaluate"
           },
           "ve2-evaluate": {
             "route": "challenge",
@@ -1499,8 +1505,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>For: it explains why fluid leaves at higher hydrostatic pressure and why plasma proteins draw water back.</li><li>Against: not all fluid is reabsorbed; the excess is returned by the lymphatic system, which the model omits.</li><li>It is simplified: pressures vary between capillaries and over time / not every capillary reabsorbs at its venule end.</li></ul><p>Any three.</p>",
             "model": "The model explains why fluid leaves where hydrostatic pressure is high and why plasma proteins draw water back. But not all the fluid returns this way: the excess is returned by the lymphatic system, which the model leaves out, and pressures vary between capillaries, so it is a simplification.",
-            "next": null,
-            "teaching": "<ul><li>A model can describe a useful general pattern while omitting variation between tissues.</li><li>Consider the roles of pressure differences and lymphatic drainage when judging its limitations.</li></ul>"
+            "next": null
           }
         },
         "ids": [
@@ -2193,8 +2198,7 @@
             "correct": "Higher pressure in the ventricle pushes the atrioventricular valve shut, stopping backflow into the atrium.",
             "retry": "Valves close when pressure in front is higher.",
             "model": "It closes.",
-            "next": "he-read",
-            "teaching": "<ul><li>Valves help maintain one-way flow through the heart.</li><li>They respond to pressure differences on their two sides as the cardiac cycle progresses.</li></ul>"
+            "next": "he-read"
           },
           "he-read": {
             "route": "challenge",
@@ -2227,8 +2231,7 @@
             "correct": "The left ventricle line is above the aorta line from about 0.19 s to 0.39 s, so the semi-lunar valve is open then.",
             "retry": "Find where the left ventricle line is above the aorta line.",
             "model": "About 0.19 s to 0.39 s.",
-            "next": "he-output",
-            "teaching": "<ul><li>To compare two curves, identify which line is higher at each point in time.</li><li>The points where the curves cross mark changes in their relative pressures.</li></ul>"
+            "next": "he-output"
           },
           "he-output": {
             "route": "challenge",
@@ -2245,8 +2248,7 @@
             "correct": "50 × 100 = 5,000 cm³ = 5 dm³ per minute.",
             "retry": "Multiply, then convert cm³ to dm³.",
             "model": "5 dm³ min⁻¹.",
-            "next": "he-rate",
-            "teaching": "<ul><li>Cardiac output combines the volume pumped per beat with the number of beats per minute.</li><li>Convert cubic centimetres to cubic decimetres using 1 dm³ = 1,000 cm³.</li></ul>"
+            "next": "he-rate"
           },
           "he-rate": {
             "route": "challenge",
@@ -2263,8 +2265,7 @@
             "correct": "⟦60|0.8⟧ = 75 beats per minute.",
             "retry": "How many 0.8 s cycles fit in 60 s?",
             "model": "75 beats per minute.",
-            "next": "he-backflow",
-            "teaching": "<ul><li>One minute contains 60 seconds.</li><li>For a cycle lasting 2 seconds, there are 30 cycles in one minute.</li></ul>"
+            "next": "he-backflow"
           },
           "he-backflow": {
             "route": "challenge",
@@ -2277,8 +2278,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Atrium pressure is higher than ventricle pressure, so the atrioventricular valve is open and the ventricle fills.</li><li>Aorta pressure (about 11.6 kPa) is much higher than ventricle pressure, so the semi-lunar valve is closed.</li><li>So blood cannot flow back from the aorta into the ventricle.</li></ul>",
             "model": "At 0.50 s, atrium pressure (about 0.8 kPa) is higher than ventricle pressure (about 0.5 kPa), so the atrioventricular valve is open and blood fills the ventricle. Aorta pressure (about 11.6 kPa) is much higher than ventricle pressure, so the semi-lunar valve is closed and blood cannot flow back.",
-            "next": "he-wall",
-            "teaching": "<ul><li>Valves respond to pressure differences and restrict flow in one direction.</li><li>Read all relevant pressures at the same time point, then compare neighbouring regions.</li></ul>"
+            "next": "he-wall"
           },
           "he-wall": {
             "route": "challenge",
@@ -2311,8 +2311,7 @@
             "correct": "The left ventricle generates higher pressure to pump blood through the whole systemic circulation.",
             "retry": "Both ventricles pump the same volume per beat.",
             "model": "Higher pressure for the systemic circulation.",
-            "next": "he-evaluate",
-            "teaching": "<ul><li>Muscle contraction generates pressure that moves blood through a circuit.</li><li>Compare the destinations and pressure requirements of the two sides of the heart.</li></ul>"
+            "next": "he-evaluate"
           },
           "he-evaluate": {
             "route": "challenge",
@@ -2325,8 +2324,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>A: 50 × 100 = 5,000 cm³ (5.0 dm³) per minute.</li><li>B: 75 × 70 = 5,250 cm³ (5.25 dm³) per minute, so B does pump slightly more.</li><li>But the reason is not heart rate alone; cardiac output depends on stroke volume too, and the difference is small / single readings.</li></ul><p>Any three.</p>",
             "model": "A pumps 50 × 100 = 5,000 cm³ per minute and B pumps 75 × 70 = 5,250 cm³ per minute, so B does pump slightly more. But this is not simply because B’s heart beats faster: cardiac output also depends on stroke volume, which is larger in A. The difference is small and these are single readings.",
-            "next": null,
-            "teaching": "<ul><li>A volume pumped per minute depends on both volume per beat and beats per minute.</li><li>Evaluate the claim by calculating a comparable value for each person.</li></ul>"
+            "next": null
           }
         },
         "ids": [
@@ -2908,8 +2906,7 @@
             "correct": "At a given partial pressure such as 3 kPa, fetal haemoglobin is more saturated: its curve is to the left, so it has a higher affinity.",
             "retry": "Compare saturations at a low partial pressure such as 3 kPa.",
             "model": "Fetal haemoglobin.",
-            "next": "challenge-shape",
-            "teaching": "<ul><li>Affinity describes how readily haemoglobin binds oxygen.</li><li>Choose one partial pressure and compare how saturated each haemoglobin is there.</li></ul>"
+            "next": "challenge-shape"
           },
           "challenge-shape": {
             "route": "challenge",
@@ -2942,8 +2939,7 @@
             "correct": "Binding of the first oxygen changes the quaternary structure, increasing the affinity of the remaining binding sites.",
             "retry": "Think about how binding one oxygen affects the next.",
             "model": "Cooperative binding: the shape changes after the first oxygen binds.",
-            "next": "challenge-fetal-unload",
-            "teaching": "<ul><li>A haemoglobin molecule has four haem groups, and binding at one can affect the others.</li><li>Think about what happens to the protein’s shape as oxygen binds.</li></ul>"
+            "next": "challenge-fetal-unload"
           },
           "challenge-fetal-unload": {
             "route": "challenge",
@@ -2960,8 +2956,7 @@
             "correct": "The fall in saturation is 97 − 40 = 57 percentage points.",
             "retry": "Use the adult column.",
             "model": "57 percentage points.",
-            "next": "challenge-placenta",
-            "teaching": "<ul><li>A change in percentage points is one percentage subtracted from another.</li><li>For example, a fall from 80% to 30% is 50 percentage points.</li></ul>"
+            "next": "challenge-placenta"
           },
           "challenge-placenta": {
             "route": "challenge",
@@ -2974,8 +2969,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>The partial pressure of oxygen at the placenta is low (e.g. 3 kPa).</li><li>At this partial pressure, adult haemoglobin unloads oxygen / has a low saturation (40%).</li><li>Fetal haemoglobin loads readily at low partial pressure. Oxygen diffuses from maternal to fetal blood down a partial-pressure gradient.</li></ul>",
             "model": "At the placenta the partial pressure of oxygen is low. Here the mother’s haemoglobin unloads oxygen (40% saturated at 3 kPa), and oxygen diffuses from maternal to fetal blood down its partial-pressure gradient. The higher affinity of fetal haemoglobin helps it load at low partial pressure.",
-            "next": "challenge-carry",
-            "teaching": "<ul><li>Oxygen diffuses from a higher to a lower partial pressure.</li><li>Compare the two haemoglobins at the same low partial pressure, then decide which one gains oxygen.</li></ul>"
+            "next": "challenge-carry"
           },
           "challenge-carry": {
             "route": "challenge",
@@ -2992,8 +2986,7 @@
             "correct": "15 × 1.34 × 0.97 = 19.5 cm³.",
             "retry": "Find the fully saturated volume, then multiply by 0.97.",
             "model": "19.5 cm³.",
-            "next": "challenge-llama",
-            "teaching": "<ul><li>Work out the most the sample could carry, then allow for how saturated it is.</li><li>For example, if the most is 10 cm³ and saturation is 80%, the volume carried is 8 cm³.</li></ul>"
+            "next": "challenge-llama"
           },
           "challenge-llama": {
             "route": "challenge",
@@ -3026,8 +3019,7 @@
             "correct": "Higher affinity means llama haemoglobin loads oxygen well even when the partial pressure in the lungs is low.",
             "retry": "Higher affinity helps loading, not unloading.",
             "model": "It loads oxygen readily at low partial pressure.",
-            "next": "challenge-fetal-evaluate",
-            "teaching": "<ul><li>A curve’s position shows how readily haemoglobin binds oxygen.</li><li>Think about where oxygen must be loaded and how much oxygen is available there.</li></ul>"
+            "next": "challenge-fetal-evaluate"
           },
           "challenge-fetal-evaluate": {
             "route": "challenge",
@@ -3040,8 +3032,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Fetal haemoglobin loads more at low partial pressure (62% vs 40% at 3 kPa), which suits the placenta.</li><li>For the stated 12 to 2 kPa comparison, fetal saturation falls 64 points and adult saturation falls 79 points.</li><li>With equal capacity and blood flow, adult haemoglobin releases more oxygen to tissues in this comparison. The result depends on the stated conditions.</li></ul><p>Any three, including at least one point for and one against.</p>",
             "model": "Fetal haemoglobin is better at loading oxygen at low partial pressure (62% compared with 40% at 3 kPa), which suits the placenta. Between 12 and 2 kPa, the fetal saturation falls 64 points and the adult saturation falls 79 points. Under the stated assumptions, the adult sample releases more oxygen to tissues. Which is better depends on the conditions.",
-            "next": null,
-            "teaching": "<ul><li>A useful haemoglobin has to load oxygen in one place and release it in another.</li><li>Compare the change in saturation between the two places for each type.</li></ul>"
+            "next": null
           }
         },
         "ids": [
@@ -3777,8 +3768,7 @@
             "correct": "Curve H is to the right of curve L: at the same partial pressure, haemoglobin is less saturated, so its affinity is lower.",
             "retry": "At 4 kPa, which curve shows the lower saturation?",
             "model": "To the right: lower affinity.",
-            "next": "challenge-bohr-why",
-            "teaching": "<ul><li>Compare the two curves at the same partial pressure.</li><li>A shift along the horizontal axis tells you about affinity.</li></ul>"
+            "next": "challenge-bohr-why"
           },
           "challenge-bohr-why": {
             "route": "challenge",
@@ -3811,8 +3801,7 @@
             "correct": "Dissolved carbon dioxide forms carbonic acid; the lower pH changes haemoglobin’s tertiary/quaternary structure so oxygen is released more easily.",
             "retry": "Think about pH.",
             "model": "Lower pH changes haemoglobin’s shape.",
-            "next": "challenge-bohr-unload",
-            "teaching": "<ul><li>Dissolved carbon dioxide changes the conditions around haemoglobin.</li><li>A change in conditions can alter a protein’s shape and how it binds.</li></ul>"
+            "next": "challenge-bohr-unload"
           },
           "challenge-bohr-unload": {
             "route": "challenge",
@@ -3829,8 +3818,7 @@
             "correct": "97 − 25 = 72 percentage points. Without the Bohr effect it would be 97 − 40 = 57.",
             "retry": "Haemoglobin loads at low CO₂ in the lungs and unloads at high CO₂ in muscle.",
             "model": "72 percentage points.",
-            "next": "challenge-bohr-explain",
-            "teaching": "<ul><li>Read each place from the row for its partial pressure and the column for its carbon dioxide level.</li><li>Then find the difference between the two values.</li></ul>"
+            "next": "challenge-bohr-explain"
           },
           "challenge-bohr-explain": {
             "route": "challenge",
@@ -3843,8 +3831,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>More (aerobic) respiration in exercising muscle produces more carbon dioxide.</li><li>Higher carbon dioxide lowers the affinity of haemoglobin / shifts the curve to the right.</li><li>So more oxygen is unloaded to the muscle (for respiration).</li></ul>",
             "model": "Exercising muscle respires faster and produces more carbon dioxide. This lowers haemoglobin’s affinity for oxygen, shifting the curve to the right, so more oxygen is unloaded to the muscle cells for respiration.",
-            "next": "challenge-bohr-lungs",
-            "teaching": "<ul><li>Active tissue changes the concentration of a gas in the blood.</li><li>Link that change to affinity, then to how much oxygen the tissue receives.</li></ul>"
+            "next": "challenge-bohr-lungs"
           },
           "challenge-bohr-lungs": {
             "route": "challenge",
@@ -3877,8 +3864,7 @@
             "correct": "With low carbon dioxide, haemoglobin has a higher affinity, so it becomes highly saturated as it passes through the lungs.",
             "retry": "Low carbon dioxide means the curve is further left.",
             "model": "Higher affinity, so oxygen loads readily.",
-            "next": "challenge-bohr-mouse",
-            "teaching": "<ul><li>The lungs are where haemoglobin loads oxygen.</li><li>Consider which curve applies there and what it means for affinity.</li></ul>"
+            "next": "challenge-bohr-mouse"
           },
           "challenge-bohr-mouse": {
             "route": "challenge",
@@ -3911,8 +3897,7 @@
             "correct": "Lower affinity means oxygen is unloaded more readily, supplying the high rate of respiration.",
             "retry": "Lower affinity helps unloading.",
             "model": "It unloads oxygen more readily.",
-            "next": "challenge-bohr-evaluate",
-            "teaching": "<ul><li>A curve to the right means haemoglobin holds oxygen less tightly.</li><li>Think about what a fast-respiring tissue needs from the blood.</li></ul>"
+            "next": "challenge-bohr-evaluate"
           },
           "challenge-bohr-evaluate": {
             "route": "challenge",
@@ -3925,8 +3910,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>True that at the same partial pressure, haemoglobin is less saturated at high carbon dioxide.</li><li>But in the lungs carbon dioxide is low, and even at high CO₂ the difference at 12 kPa is small (97% vs 93%).</li><li>At 3 kPa, high CO₂ gives 25% compared with 40%, so 15 percentage points more oxygen is unloaded where it is needed / the effect increases delivery to respiring tissue.</li></ul><p>Any three.</p>",
             "model": "It is true that haemoglobin is less saturated at high carbon dioxide. But loading happens in the lungs, where carbon dioxide is low, and even at 12 kPa the difference is small (97% compared with 93%). In respiring muscle, saturation falls to 25% instead of 40%, so 15 percentage points more oxygen is unloaded where it is needed. The effect is an advantage.",
-            "next": null,
-            "teaching": "<ul><li>An effect can be unhelpful in one place and helpful in another.</li><li>Compare the size of the change in the lungs with the size of the change in muscle.</li></ul>"
+            "next": null
           }
         },
         "ids": [

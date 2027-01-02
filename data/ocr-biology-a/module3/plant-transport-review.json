@@ -422,8 +422,7 @@
             "correct": "Xylem vessels are long, hollow tubes of dead cells with no end walls, so nothing interrupts the water column. Lignin strengthens their walls.",
             "retry": "Xylem vessels are dead cells, strengthened by lignin. What is missing between one cell and the next?",
             "model": "They are hollow tubes with no end walls.",
-            "next": "challenge-xy-trunk",
-            "teaching": "<ul><li>A column of water stays joined because its molecules are attracted to each other.</li><li>Think about which features of a tube would let that column run from end to end without being interrupted.</li></ul>"
+            "next": "challenge-xy-trunk"
           },
           "challenge-xy-trunk": {
             "route": "challenge",
@@ -456,8 +455,7 @@
             "correct": "Faster transpiration pulls water up the xylem under greater tension, which pulls the vessel walls inwards, so the trunk narrows.",
             "retry": "Think about the water column being pulled up from the leaves.",
             "model": "Transpiration was fastest, so tension in the xylem pulled the walls inwards.",
-            "next": "challenge-xy-change",
-            "teaching": "<ul><li>Water under tension is being pulled, and that pull also acts on the walls of the vessels holding it.</li><li>Read the time from the graph, then ask what the leaves are doing at that time of day.</li></ul>"
+            "next": "challenge-xy-change"
           },
           "challenge-xy-change": {
             "route": "challenge",
@@ -469,13 +467,12 @@
             "answer": 250,
             "tolerance": 0.5,
             "hints": [
-              "Find the difference between the two readings, then change mm to µm."
+              "Subtract, then multiply by 1000 (1 mm = 1000 µm)."
             ],
             "correct": "812.40 − 812.15 = 0.25 mm = 250 µm.",
             "retry": "Find the difference in mm first, then convert: 1 mm = 1000 µm.",
             "model": "250 µm (0.25 mm).",
-            "next": "challenge-xy-explain",
-            "teaching": "<p>Millimetres and micrometres are units of length. Conversion changes the units, not the measured length.</p>"
+            "next": "challenge-xy-explain"
           },
           "challenge-xy-explain": {
             "route": "challenge",
@@ -488,8 +485,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Water evaporates from the leaves / transpiration through stomata (increases in the day).</li><li>This lowers the water potential of the mesophyll cells, so water moves out of the xylem into them.</li><li>Water is pulled up the xylem as a continuous column because of cohesion / hydrogen bonds between water molecules.</li><li>This creates tension in the xylem, pulling the walls inwards, so the diameter decreases.</li></ul>",
             "model": "During the day water evaporates from the leaves and diffuses out through the stomata. The water potential of the mesophyll cells falls, so water moves into them from the xylem. Water molecules are held together by hydrogen bonds (cohesion), so a continuous column is pulled up, creating tension that pulls the xylem walls inwards and narrows the trunk.",
-            "next": "challenge-xy-air",
-            "teaching": "<ul><li>Build the explanation in order: what happens in the leaf, then what that does to the water in the xylem.</li><li>Finish by linking your chain to the change shown in the data.</li></ul>"
+            "next": "challenge-xy-air"
           },
           "challenge-xy-air": {
             "route": "challenge",
@@ -522,8 +518,7 @@
             "correct": "Air in the xylem would break the continuous water column, so water could not be pulled up.",
             "retry": "Think about what keeps the water column continuous.",
             "model": "To stop air entering the xylem and breaking the water column.",
-            "next": "challenge-xy-rate",
-            "teaching": "<ul><li>Cohesion only holds a column together where water molecules are next to each other.</li><li>Think about what could get into a cut vessel while the stem is in air.</li></ul>"
+            "next": "challenge-xy-rate"
           },
           "challenge-xy-rate": {
             "route": "challenge",
@@ -540,8 +535,7 @@
             "correct": "π × 0.5² × 48 = 37.7 mm³; ⟦37.7|4⟧ = 9.4 mm³ min⁻¹.",
             "retry": "Work out the volume with πr²l, then divide by the time.",
             "model": "9.4 mm³ min⁻¹ (π × 0.25 × 48 = 37.7 mm³ in 4 minutes).",
-            "next": "challenge-xy-humid",
-            "teaching": "<ul><li>A rate is a volume divided by the time taken to move it.</li><li>The water that has moved fills a thin cylinder, so use the radius and the distance moved. For example, π × 1² × 10 gives the volume for a radius of 1 mm and a distance of 10 mm.</li></ul>"
+            "next": "challenge-xy-humid"
           },
           "challenge-xy-humid": {
             "route": "challenge",
@@ -554,8 +548,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Humidity / water vapour concentration around the leaves increases.</li><li>So the water potential gradient between the air spaces and the air outside is smaller / less water vapour diffuses out through the stomata.</li><li>So less water is pulled up the xylem / less water is taken up.</li></ul>",
             "model": "Water vapour builds up inside the bag, so the humidity rises. The water potential gradient between the air spaces in the leaf and the air outside is smaller, so less water vapour diffuses out through the stomata. Less water is pulled up the xylem, so the bubble moves more slowly.",
-            "next": "challenge-xy-evaluate",
-            "teaching": "<ul><li>Water vapour diffuses down a gradient between the air spaces in the leaf and the air outside.</li><li>Decide how the change to the air around the leaves affects that gradient, then follow the effect down into the xylem.</li></ul>"
+            "next": "challenge-xy-evaluate"
           },
           "challenge-xy-evaluate": {
             "route": "challenge",
@@ -568,8 +561,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Against: the cut shoot in the potometer took up water with no roots.</li><li>Against: the trunk was narrowest when transpiration was fastest, showing water is under tension (pulled), not pushed.</li><li>Against: this fits cohesion-tension: water is pulled up from the leaves.</li><li>Limitation: simulated data / one tree / one day.</li></ul><p>Any three.</p>",
             "model": "The evidence does not support the claim. The cut shoot took up water with no roots attached, and the trunk was narrowest when transpiration was fastest, showing the water was under tension, being pulled rather than pushed. This fits the cohesion-tension theory. The data are simulated, from one tree on one day.",
-            "next": null,
-            "teaching": "<ul><li>To evaluate a claim, say what each piece of evidence shows about it.</li><li>Consider what was missing from the shoot, when the trunk changed, and what the data cannot tell you.</li></ul>"
+            "next": null
           }
         },
         "ids": [
@@ -1164,8 +1156,7 @@
             "correct": "The tuber releases sugars (source) and the growing shoots use them (sinks). A storage organ can be a sink at one time and a source at another.",
             "retry": "Leaves are not the only sources: a store that releases sugars is a source.",
             "model": "The tuber is a source and the shoots are sinks.",
-            "next": "challenge-ph-stylet",
-            "teaching": "<ul><li>A source releases sugar into the phloem and a sink takes it out.</li><li>The same organ can be either, depending on whether it is releasing or using sugar at that time.</li></ul>"
+            "next": "challenge-ph-stylet"
           },
           "challenge-ph-stylet": {
             "route": "challenge",
@@ -1198,8 +1189,7 @@
             "correct": "Sap flows out with no suction, so the sieve-tube contents are under higher pressure than outside.",
             "retry": "Xylem is under tension; would sap under tension flow out of a cut?",
             "model": "The contents are under high hydrostatic pressure.",
-            "next": "challenge-ph-speed",
-            "teaching": "<ul><li>Liquid only flows out of an opening if something pushes or pulls it.</li><li>Nothing is sucking here, so think about the pressure inside compared with outside.</li></ul>"
+            "next": "challenge-ph-speed"
           },
           "challenge-ph-speed": {
             "route": "challenge",
@@ -1216,8 +1206,7 @@
             "correct": "⟦60 cm|0.75 h⟧ = 80 cm h⁻¹.",
             "retry": "Use the distance between the points and convert the time to hours.",
             "model": "80 cm h⁻¹ (60 cm in 0.75 h).",
-            "next": "challenge-ph-massflow",
-            "teaching": "<ul><li>Speed is distance divided by time, using the differences between the two points.</li><li>For example, moving 30 cm in 30 minutes is 30 cm in 0.5 hours, which is 60 cm per hour.</li></ul>"
+            "next": "challenge-ph-massflow"
           },
           "challenge-ph-massflow": {
             "route": "challenge",
@@ -1230,8 +1219,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>At the source, proton pumps establish an H⁺ gradient and H⁺/sucrose co-transport loads companion cells; sucrose enters sieve tubes.</li><li>This lowers the water potential, so water enters the sieve tubes from the xylem by osmosis.</li><li>This increases the hydrostatic pressure at the source.</li><li>At the sink, sucrose is removed (used in respiration or stored), so water leaves and pressure is lower; sap flows from high to low pressure.</li></ul>",
             "model": "At the source, proton pumps establish an H⁺ gradient. H⁺ and sucrose enter companion cells by co-transport, and sucrose enters sieve tubes. This lowers the water potential, so water enters from the xylem by osmosis, raising the hydrostatic pressure. At the sink, sucrose is removed for respiration or storage, water leaves and the pressure is lower, so sap flows from high to low pressure.",
-            "next": "challenge-ph-ring",
-            "teaching": "<ul><li>Take the source and the sink separately.</li><li>At each end, ask what happens to sucrose, then to water potential, then to water, then to pressure.</li></ul>"
+            "next": "challenge-ph-ring"
           },
           "challenge-ph-ring": {
             "route": "challenge",
@@ -1264,8 +1252,7 @@
             "correct": "Phloem was removed, so sugars moving down from the leaves built up above the ring; water still rose in the intact xylem.",
             "retry": "The xylem was left intact, so water still moved up.",
             "model": "Sugars from the leaves could not pass the ring, so they built up above it.",
-            "next": "challenge-ph-label",
-            "teaching": "<ul><li>Removing bark takes away one transport tissue and leaves the other.</li><li>Decide which way that tissue was carrying substances, and what happens where the route stops.</li></ul>"
+            "next": "challenge-ph-label"
           },
           "challenge-ph-label": {
             "route": "challenge",
@@ -1278,8 +1265,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>The ¹⁴C could be in other organic substances made from the carbon dioxide, such as amino acids / other sugars.</li><li>Identify the labelled substance, for example by chromatography of the sap.</li></ul>",
             "model": "Carbon from the labelled carbon dioxide could be in other organic substances, such as amino acids, not only sucrose. The labelled substance would need to be identified, for example by separating the sap by chromatography.",
-            "next": "challenge-ph-evaluate",
-            "teaching": "<ul><li>A radioactive label follows an atom, not one particular molecule.</li><li>Think about what else a leaf can make from carbon dioxide, and how mixtures can be separated.</li></ul>"
+            "next": "challenge-ph-evaluate"
           },
           "challenge-ph-evaluate": {
             "route": "challenge",
@@ -1292,8 +1278,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Supports: outflow without suction indicates higher pressure inside the sieve tube than at the cut end.</li><li>Supports: if both peaks track the same labelled material, their timing is consistent with transport away from the leaf at 80 cm h⁻¹.</li><li>Limit: the observations do not measure a pressure difference from source to sink.</li><li>Limit: they do not establish that sucrose loading caused the pressure difference.</li></ul><p>Any three, including at least one point of support and one limitation.</p>",
             "model": "Outflow without suction indicates higher pressure inside the sieve tube than at the cut end. The tracer results are compatible with transport away from the leaf. The observations do not establish a pressure difference from source to sink or show that sucrose loading caused it.",
-            "next": null,
-            "teaching": "<ul><li>“Proves” is a strong word: a model with several steps needs evidence for each.</li><li>Say what the observation does show, then which steps it does not test.</li></ul>"
+            "next": null
           }
         },
         "ids": [
@@ -1948,8 +1933,7 @@
             "correct": "CO₂ enters through stomata and diffuses through air spaces to the mesophyll cells.",
             "retry": "Gases enter through stomata.",
             "model": "Stoma → air spaces → palisade cell.",
-            "next": "le-marram",
-            "teaching": "<p>Leaves have internal air spaces and cells containing chloroplasts. Gases move by diffusion.</p>"
+            "next": "le-marram"
           },
           "le-marram": {
             "route": "challenge",
@@ -1962,8 +1946,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Moist air is trapped inside the rolled leaf / around the stomata by the hairs.</li><li>This reduces the water potential gradient between the leaf and the air, so water vapour diffuses out more slowly.</li></ul>",
             "model": "Rolling and the hairs trap moist air next to the stomata. This reduces the water potential gradient between the air spaces in the leaf and the air outside, so less water vapour diffuses out.",
-            "next": "le-density",
-            "teaching": "<p>Water vapour diffuses down a concentration gradient. Conditions near a surface affect that difference.</p>"
+            "next": "le-density"
           },
           "le-density": {
             "route": "challenge",
@@ -1980,8 +1963,7 @@
             "correct": "⟦24|0.12⟧ = 200 stomata per mm².",
             "retry": "Divide the count by the area.",
             "model": "200 per mm².",
-            "next": "le-compare",
-            "teaching": "<p>Density compares a count with an area. Its units show the number per unit area.</p>"
+            "next": "le-compare"
           },
           "le-compare": {
             "route": "challenge",
@@ -2014,8 +1996,7 @@
             "correct": "In a floating water-lily leaf, stomata on the upper surface are in contact with air and allow gas exchange.",
             "retry": "Think about where air is for a floating leaf.",
             "model": "Stomata face the air on the upper surface.",
-            "next": "le-trade",
-            "teaching": "<p>Leaf environments differ: some surfaces contact air and others water. Adaptations depend on the conditions.</p>"
+            "next": "le-trade"
           },
           "le-trade": {
             "route": "challenge",
@@ -2028,8 +2009,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Advantage: less water lost by evaporation / transpiration.</li><li>Disadvantage: less CO₂ enters, so less photosynthesis.</li></ul>",
             "model": "Closing stomata reduces water loss, which helps on a hot, dry day. But it also stops CO₂ entering, so photosynthesis slows.",
-            "next": "le-percent",
-            "teaching": "<p>Stomata connect internal air spaces with the atmosphere. Different substances can move across exchange surfaces.</p>"
+            "next": "le-percent"
           },
           "le-percent": {
             "route": "challenge",
@@ -2046,8 +2026,7 @@
             "correct": "⟦3.4|4.0⟧ × 100% = 85%.",
             "retry": "Divide the decrease by the open value.",
             "model": "85%.",
-            "next": "le-evaluate",
-            "teaching": "<p>Percentage change compares a change with the starting value. Use the same units for both measurements.</p>"
+            "next": "le-evaluate"
           },
           "le-evaluate": {
             "route": "challenge",
@@ -2060,8 +2039,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>For: oleander has fewer stomata in total (120 vs 460 per mm²).</li><li>Only two species were compared, so it cannot show “always”.</li><li>The water lily is a floating plant, which is not typical of wet habitats; means without spread / simulated data.</li></ul><p>Any three.</p>",
             "model": "Oleander does have far fewer stomata (120 compared with 460 per mm²). But only two species are compared, and a floating water lily is not typical of all wet-habitat plants, so “always” is not supported.",
-            "next": null,
-            "teaching": "<p>A comparison can be limited by the examples chosen. Broad claims need evidence covering a range of cases.</p>"
+            "next": null
           }
         },
         "ids": [

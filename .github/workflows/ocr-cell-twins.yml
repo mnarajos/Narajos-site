@@ -86,6 +86,25 @@ jobs:
           node scripts/check-ocr-module2-term-bank.mjs
           node scripts/check-ocr-flashcard-content.mjs
           node scripts/check-ocr-ventilation-content.mjs
+          node scripts/ocr-module3-exchange-batch-source-copy.mjs --verify
+          node scripts/check-ocr-lungs-content.mjs
+          node scripts/check-ocr-fish-content.mjs
+          node scripts/check-ocr-insects-content.mjs
+          node scripts/check-ocr-dissect-content.mjs
+          node scripts/ocr-module3-animal-source-copy.mjs --verify
+          node scripts/ocr-module3-heartrate-source-copy.mjs --verify
+          node scripts/check-ocr-circulation-content.mjs
+          node scripts/check-ocr-vessels-content.mjs
+          node scripts/check-ocr-heart-content.mjs
+          node scripts/check-ocr-module3-heartrate-review.mjs
+          node scripts/check-ocr-cardiac-coordination-content.mjs
+          node scripts/check-ocr-module3-haemoglobin-review.mjs
+          node scripts/check-ocr-module3-haemoglobin-learn-draft.mjs
+          node scripts/check-ocr-haemo-content.mjs
+          node scripts/check-ocr-bohr-content.mjs
+          node scripts/check-ocr-module3-carbon-dioxide-draft.mjs
+          node scripts/check-ocr-module3-carbon-dioxide-review.mjs
+          node scripts/check-ocr-carbon-dioxide-transport-content.mjs
           node scripts/check-ocr-dictionary-tags.mjs
           node scripts/build-ocr-module2-vocabulary-inventory.mjs --verify
           node scripts/check-ocr-water-lesson-working-copy.mjs

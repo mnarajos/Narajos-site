@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import vm from 'node:vm';const bare=v=>{if(Array.isArray(v))return v.map(bare);if(v&&typeof v==='object'){const o={};for(const [k,x] of Object.entries(v))o[k]=bare(x);if(o.tasks)for(const t of Object.values(o.tasks)){delete t.teaching;delete t.hints;}return o;}return v;};
+import vm from 'node:vm';import{withEngineHints}from'./ocr-engine-hints.mjs';
 const base='data/ocr-biology-a/module3/';
 const source=JSON.parse(readFileSync(base+'plant-transport-source.json','utf8'));
 const review=JSON.parse(readFileSync(base+'plant-transport-review.json','utf8'));
@@ -37,7 +37,7 @@ for(const [i,value] of [[1,'Water vapour leaves by diffusion; it is not pumped o
 copy[2].challenge.tasks['le-compare'].correct=original[2].challenge.tasks['le-compare'].correct;
 copy[2].revise[10].cards=original[2].revise[10].cards;copy[2].revise[15].marks=original[2].revise[15].marks;
 copy[2].challenge.tasks['le-marram'].criteria=original[2].challenge.tasks['le-marram'].criteria;copy[2].takeHome=original[2].takeHome;
-for(const l of review.lessons)for(const t of Object.values(l.challenge.tasks))assert(t.teaching&&t.hints?.length,'each question needs Reteach and a hint');assert.deepEqual(bare(copy),bare(original),'Copied plant lessons must be retained apart from recorded edits.');
+assert.deepEqual(withEngineHints(copy),withEngineHints(original),'Copied plant lessons must be retained apart from recorded edits.');
 // These are proposals for review, not approved or published dictionary rows.
 const candidates=JSON.parse(readFileSync(base+'dictionary-new-meanings-draft.json','utf8'));
 assert.equal(candidates.status,'unapproved-draft-proposed-ids');

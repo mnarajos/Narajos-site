@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';import{readFileSync}from'node:fs';import vm from'node:vm';const bare=v=>{if(Array.isArray(v))return v.map(bare);if(v&&typeof v==='object'){const o={};for(const [k,x] of Object.entries(v))o[k]=bare(x);if(o.tasks)for(const t of Object.values(o.tasks)){delete t.teaching;delete t.hints;}return o;}return v;};
+import assert from 'node:assert/strict';import{readFileSync}from'node:fs';import vm from'node:vm';
 const base='public/ocr-biology-a/module3/xylem/',data='data/ocr-biology-a/module3/';
 const review=JSON.parse(readFileSync(data+'plant-transport-review.json','utf8')).lessons.find(x=>x.id==='xylem');
 const draft=JSON.parse(readFileSync(data+'xylem-learn-draft.json','utf8'));
@@ -10,7 +10,7 @@ assert.equal(practicalChallenge.tasks.length,7);
 const ctx={window:{}};for(const f of ['lesson.js','learn.js','exam-tips.js'])vm.runInNewContext(readFileSync(base+f,'utf8'),ctx);
 const plain=x=>JSON.parse(JSON.stringify(x)),copy=plain(ctx.window.OcrXylemCopy),learn=plain(ctx.window.OcrLearn);
 assert.equal(copy.challenge.ids.length,7);assert.deepEqual(copy.additional.ids,['challenge-xy-change']);
-const tasks=structuredClone({...copy.challenge.tasks,...copy.additional.tasks});for(const id of review.challenge.ids){assert(typeof tasks[id].teaching==='string' && tasks[id].teaching.trim(),`${id}: question-specific reteach`);delete tasks[id].teaching;tasks[id].next=review.challenge.tasks[id].next;}assert.deepEqual(bare({tasks}),bare({tasks:review.challenge.tasks}));assert.equal(new Set(Object.values({...copy.challenge.tasks,...copy.additional.tasks}).map(task=>task.teaching)).size,8);
+const tasks=structuredClone({...copy.challenge.tasks,...copy.additional.tasks});for(const id of review.challenge.ids){assert(typeof tasks[id].teaching==='string' && tasks[id].teaching.trim(),`${id}: question-specific reteach`);delete tasks[id].teaching;tasks[id].next=review.challenge.tasks[id].next;}assert.deepEqual(tasks,review.challenge.tasks);assert.equal(new Set(Object.values({...copy.challenge.tasks,...copy.additional.tasks}).map(task=>task.teaching)).size,8);
 const expected=structuredClone(draft);delete expected.status;delete expected.sourceReview;delete expected.rootSource;delete expected.specification;delete expected.reviewNotes;
 assert.deepEqual(learn.sections.shift(),need.learn);
 learn.takeHome.shift();

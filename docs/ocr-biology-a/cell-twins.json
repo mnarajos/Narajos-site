@@ -1974,90 +1974,6 @@
   "exceptions": [
     {
       "id": "microscopy",
-      "aqa": "70287a647c5f8f1c1301341da9117e9969e5f2f03d05d17ade37e92f9a07694a",
-      "ocr": "3fc74771c88559c12586ffe6033ce766466d6916dc6f4837dcaa5e9239be9b05",
-      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
-    },
-    {
-      "id": "eukaryotic",
-      "aqa": "f827b8676d577bb6f592c593aab938ad01079211b513fca876c10940730245d8",
-      "ocr": "8a9e50e26e96a0e9a54b857fd9cdd7788808f0940b1d91918ebd3b44d6d191df",
-      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
-    },
-    {
-      "id": "prokaryotic",
-      "aqa": "157558bb607a799750eeef6cd94493862e78ac408a8b4a9f96fb61383c75e871",
-      "ocr": "b582a23d68b42f5aaf0affe17834195c6acc17938d1dedd74f92c5ee32c40f6e",
-      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
-    },
-    {
-      "id": "module2-membrane",
-      "aqa": "0b13b4f792c904c0c88e8f00415f2c8e10a3bedce658e21f1657e7f716b057a5",
-      "ocr": "daa7366e94265b54dfa0d19b7f2980c09780e9fbe94a1e18c5a4058b256bccab",
-      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
-    },
-    {
-      "id": "module2-specialised-cells",
-      "aqa": "79e6fe77f2a3499e95b2bb28cc1014fb89fc6f3432b57fea4a6c352cf4afe50b",
-      "ocr": "01c47cd150ae1eb64b34f8040cd8c88597894b9352c02d7e28acb1228a27df10",
-      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
-    },
-    {
-      "id": "module2-cell-differentiation",
-      "aqa": "b729e48da4623a292534fa80641b2a8b08168ae03b38636620c5bcdf57de8965",
-      "ocr": "78cda11f9e40aea16155340cd69a61db91698fc39873505767b94955be0f807b",
-      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
-    },
-    {
-      "id": "module2-osmosis",
-      "aqa": "85689b59bf089d8896716eade0c6f39b62996692ec4574f7aebc3acf7d98270f",
-      "ocr": "34d735968f8594597f731bf6cd7cb19f9f743bceafb94807145b27e14c234ec5",
-      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
-    },
-    {
-      "id": "module2-gene-code",
-      "aqa": "418e868bf3828e7db0da771c716e45700cd0c40690b26b23da4924b2d4531275",
-      "ocr": "83b9767bd2174cebbe6ec245d6a2b185845964c292ba489832d08ceac83c2cf7",
-      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
-    },
-    {
-      "id": "module2-gene-transcription",
-      "aqa": "a08848c9f87cb58991b158c6f8aa40266d5b2316dd217113e03e8dba3a286bf6",
-      "ocr": "aed16be9a6c714edbdb04fb8aef28d2d339f9ab2bbb732ca80c3f24f7b8c6c8d",
-      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
-    },
-    {
-      "id": "module2-gene-translation",
-      "aqa": "7bd2c30db5c2c18d94c0896c6942770def98cfd6e0464099df24487131fb2db7",
-      "ocr": "b1399a7c04a1c3a575150e16665bc17a7af9f7e7e59e80dacb38deb2245097af",
-      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
-    },
-    {
-      "id": "module2-osmosis",
-      "aqa": "bad37ec2a34d1d2ab332595b2b4e22dd746560643da5fa239dcc525c7bc3ee98",
-      "ocr": "1bdb9c562bd15c936c644c226abb484c337cbc5fe21b8a233d7133b01063ae88",
-      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
-    },
-    {
-      "id": "module2-gene-code",
-      "aqa": "09d093bd835bcd4ce73978ebd7f5b3cbef2a7194c9dcb4e77cc6d2b30d7ac201",
-      "ocr": "674a62007f2bca775b318afe494b7a800a14c4125d18f4ddc60d79e8eb04acec",
-      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
-    },
-    {
-      "id": "module2-gene-transcription",
-      "aqa": "c829355635985212db5629ac6c367b7fff0141174efadb73a77ef82943ae8691",
-      "ocr": "3c8ae8cc8b6ddb4cc2682abe8b1e6a4d0dc5e5ae2498960547e60996ee50f676",
-      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
-    },
-    {
-      "id": "module2-gene-translation",
-      "aqa": "bf22a47b8b1193948e48147a7c197c14ea35a63bab3577f133a0b75e166282c0",
-      "ocr": "6c8fe5318a9e5a923c89d8e7ea0bf56bdf70487131fed6e0f3a93ee573c22540",
-      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
-    },
-    {
-      "id": "microscopy",
       "aqa": "3fd917221ba35fafd8b608190b25d00172a77509133977791e1ab08b2ffbf48e",
       "ocr": "4eb316c90208e1e46d6b6f3057cce2c5d5aea5584c637d96ba29c141be997b4a",
       "reason": "The AQA cells source matches the synced trial base. OCR-only Module 2 lesson banks extend the shared OCR Revise shell; no AQA lesson change is needed."
@@ -4031,6 +3947,18 @@
       "reason": "OCR course release: labels, titles and course links changed; ventilation follows OCR 3.1.1 wording. AQA teaching needs no matching change."
     },
     {
+      "id": "module3-ventilation",
+      "aqa": "4a7ea83079ba13bea7de70e4aa6ab9a1bc3c21dd0053493a9ce18895752600c1",
+      "ocr": "470872364799e02f2eb621c2127f6c2ef1cf91a8d0e689d66ce352f9b6c5c291",
+      "reason": "OCR adds question-specific Reteach; AQA Reteach is being reviewed separately under issue 1974."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "6258605d2e5b5fb2245c03128a8fe6eb96b984d0b2b0af9440e9ddd588f325d1",
+      "ocr": "470872364799e02f2eb621c2127f6c2ef1cf91a8d0e689d66ce352f9b6c5c291",
+      "reason": "OCR adds question-specific Reteach; AQA Reteach is being reviewed separately under issue 1974."
+    },
+    {
       "id": "microscopy",
       "aqa": "6963c38b0782f491621a007befc9b9349b88f7dae73813e8442f6484fa7415ce",
       "ocr": "31643077ee75d810cee46acde18327aae61dab56fa8b897159e184c1fa8a845f",
@@ -4619,6 +4547,18 @@
       "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
     },
     {
+      "id": "module3-ventilation",
+      "aqa": "e26d9bb9b992741038ecbdc0fa2fa6fa4265ed5b943ffbd35e02179191e5d9e0",
+      "ocr": "470872364799e02f2eb621c2127f6c2ef1cf91a8d0e689d66ce352f9b6c5c291",
+      "reason": "AQA changed a fractionation take-home message in a shared source file; its ventilation material is unchanged. OCR ventilation adds question-specific Reteach, reviewed separately under issue 1974."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
+      "ocr": "470872364799e02f2eb621c2127f6c2ef1cf91a8d0e689d66ce352f9b6c5c291",
+      "reason": "AQA changed a fractionation take-home message in a shared source file; its spirometry material is unchanged. OCR spirometry adds question-specific Reteach, reviewed separately under issue 1974."
+    },
+    {
       "id": "microscopy",
       "aqa": "e358c9fb24ae445fb85b2d9e6b39af4f8457b67fdcdf33bb7a1e9aa03d70f497",
       "ocr": "eb39f57b94e0033b2e07cbddaa39563d38bdd0b82b701acaf79819bd50abc882",
@@ -4659,6 +4599,18 @@
       "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
       "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0",
       "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "e26d9bb9b992741038ecbdc0fa2fa6fa4265ed5b943ffbd35e02179191e5d9e0",
+      "ocr": "0f6409ee42fb364494884998243b335baadad879028d6000163a485eba1fa13b",
+      "reason": "Main standardises reset and repeat button labels in the OCR revision page; questions and science are unchanged. Existing OCR-specific Reteach and the unrelated AQA fractionation source change remain reviewed separately."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
+      "ocr": "0f6409ee42fb364494884998243b335baadad879028d6000163a485eba1fa13b",
+      "reason": "Main standardises reset and repeat button labels in the OCR revision page; questions and science are unchanged. Existing OCR-specific Reteach and the unrelated AQA fractionation source change remain reviewed separately."
     },
     {
       "id": "eukaryotic",
@@ -4805,6 +4757,42 @@
       "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
     },
     {
+      "id": "module3-ventilation",
+      "aqa": "349042b314a901b4e48ca6f39895b3dded58719b420141c33b76b6b27138c180",
+      "ocr": "0f6409ee42fb364494884998243b335baadad879028d6000163a485eba1fa13b",
+      "reason": "AQA question-specific Reteach was reviewed and released in #2047. This OCR draft has its own question-specific Reteach and current button wording; its independent review remains required before release."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "d5979bb46f61ffc03e19bce21659d1beec5cdcb115e9e78c80d386c6dedbf304",
+      "ocr": "0f6409ee42fb364494884998243b335baadad879028d6000163a485eba1fa13b",
+      "reason": "AQA question-specific Reteach was reviewed and released in #2047. This OCR draft has its own question-specific Reteach and current button wording; its independent review remains required before release."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "bad37ec2a34d1d2ab332595b2b4e22dd746560643da5fa239dcc525c7bc3ee98",
+      "ocr": "1bdb9c562bd15c936c644c226abb484c337cbc5fe21b8a233d7133b01063ae88",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "09d093bd835bcd4ce73978ebd7f5b3cbef2a7194c9dcb4e77cc6d2b30d7ac201",
+      "ocr": "674a62007f2bca775b318afe494b7a800a14c4125d18f4ddc60d79e8eb04acec",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "c829355635985212db5629ac6c367b7fff0141174efadb73a77ef82943ae8691",
+      "ocr": "3c8ae8cc8b6ddb4cc2682abe8b1e6a4d0dc5e5ae2498960547e60996ee50f676",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "bf22a47b8b1193948e48147a7c197c14ea35a63bab3577f133a0b75e166282c0",
+      "ocr": "6c8fe5318a9e5a923c89d8e7ea0bf56bdf70487131fed6e0f3a93ee573c22540",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
       "id": "microscopy",
       "aqa": "2cc79cc25bbe87213c3bacc08ef5a394d54641c8fc765d3c0490fc98a8a7107f",
       "ocr": "eb39f57b94e0033b2e07cbddaa39563d38bdd0b82b701acaf79819bd50abc882",
@@ -4881,6 +4869,66 @@
       "aqa": "5fe488ded525286d50d0c17ca1be56481c1013001d6154c4a16851b606ab0bd3",
       "ocr": "b5f99fc5f2fa8fcd320cf42d266f7ce6c45f102e5c3853887f5d2306cc36e8a3",
       "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "70287a647c5f8f1c1301341da9117e9969e5f2f03d05d17ade37e92f9a07694a",
+      "ocr": "3fc74771c88559c12586ffe6033ce766466d6916dc6f4837dcaa5e9239be9b05",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "f827b8676d577bb6f592c593aab938ad01079211b513fca876c10940730245d8",
+      "ocr": "8a9e50e26e96a0e9a54b857fd9cdd7788808f0940b1d91918ebd3b44d6d191df",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "157558bb607a799750eeef6cd94493862e78ac408a8b4a9f96fb61383c75e871",
+      "ocr": "b582a23d68b42f5aaf0affe17834195c6acc17938d1dedd74f92c5ee32c40f6e",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "0b13b4f792c904c0c88e8f00415f2c8e10a3bedce658e21f1657e7f716b057a5",
+      "ocr": "daa7366e94265b54dfa0d19b7f2980c09780e9fbe94a1e18c5a4058b256bccab",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "79e6fe77f2a3499e95b2bb28cc1014fb89fc6f3432b57fea4a6c352cf4afe50b",
+      "ocr": "01c47cd150ae1eb64b34f8040cd8c88597894b9352c02d7e28acb1228a27df10",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "b729e48da4623a292534fa80641b2a8b08168ae03b38636620c5bcdf57de8965",
+      "ocr": "78cda11f9e40aea16155340cd69a61db91698fc39873505767b94955be0f807b",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "85689b59bf089d8896716eade0c6f39b62996692ec4574f7aebc3acf7d98270f",
+      "ocr": "34d735968f8594597f731bf6cd7cb19f9f743bceafb94807145b27e14c234ec5",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "418e868bf3828e7db0da771c716e45700cd0c40690b26b23da4924b2d4531275",
+      "ocr": "83b9767bd2174cebbe6ec245d6a2b185845964c292ba489832d08ceac83c2cf7",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "a08848c9f87cb58991b158c6f8aa40266d5b2316dd217113e03e8dba3a286bf6",
+      "ocr": "aed16be9a6c714edbdb04fb8aef28d2d339f9ab2bbb732ca80c3f24f7b8c6c8d",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "7bd2c30db5c2c18d94c0896c6942770def98cfd6e0464099df24487131fb2db7",
+      "ocr": "b1399a7c04a1c3a575150e16665bc17a7af9f7e7e59e80dacb38deb2245097af",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
     },
     {
       "id": "module2-diffusion",
@@ -5397,6 +5445,18 @@
       "aqa": "b729e48da4623a292534fa80641b2a8b08168ae03b38636620c5bcdf57de8965",
       "ocr": "2e4cdca2fe4125073931eb12e3a7eaf762b7d372568d5935edaafd29f62eaeb0",
       "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "0a1008ce500e1fc16294247f6ea144dd92c90237714a2a2e75b288f961e5004c",
+      "ocr": "8730f7788fb2592fa66cc9e3921cb31114d627aef3fa980bf2cef93bc13ca3d4",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "ec7d7c521fe4d12b572406724b237ba58edd773b0a9e8786cf69895eb2ee33cd",
+      "ocr": "8730f7788fb2592fa66cc9e3921cb31114d627aef3fa980bf2cef93bc13ca3d4",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
     }
   ]
 }

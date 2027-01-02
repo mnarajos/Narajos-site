@@ -1,7 +1,7 @@
 window.OcrPrototypeConcepts={};
 window.OcrExtraConcepts={
-  "carbon-dioxide-transport": {
-    "id": "carbon-dioxide-transport",
+  "carbontransport": {
+    "id": "carbontransport",
     "title": "Carbon dioxide transport",
     "spec": "OCR H420 3.1.2(i)",
     "needs": [],
@@ -19,7 +19,7 @@ window.OcrExtraConcepts={
   }
 };
 window.ALevelAddQuestions("a3",{
-  "carbon-dioxide-transport": [
+  "carbontransport": [
     {
       "t": "mcq",
       "tier": "F",
