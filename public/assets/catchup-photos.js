@@ -196,8 +196,6 @@ const photos = {
     "Thick branches of a tree ending in knobbly lumps, each with many long thin shoots growing from it."],
   "canal-water-reflection": ["", "", "author", 1280, 1058,
     "Bare trees and buildings reflected in still canal water."],
-  "frosty-icy-road": ["", "", "author", 1280, 604,
-    "A road with patches of white frost and shiny ice on the dark surface."],
   "snowdrops-in-early-january": ["", "", "author", 1280, 838,
     "Clumps of snowdrops with white buds among brown fallen leaves."],
   "peace-lily-yellow-leaves": ["", "", "author", 960, 1280,

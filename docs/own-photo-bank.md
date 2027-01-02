@@ -753,7 +753,7 @@ Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as 
 | `own-721.webp` | 960 x 1280 | A canal and frosty towpath with walkers. Buildings and people blurred; no place. Possible use: reflection, frost, habitats. Not placed. Added 2 January 2027. |
 | `own-722.webp` | 960 x 1280 | Close view of a hedge with splintered, broken branch ends and wire fencing, ivy and lichen. The splintered ends look like mechanical hedge cutting (not confirmed). Possible use: human impact on hedgerows, biodiversity. Not placed. Added 2 January 2027. |
 | `own-723.webp` | 960 x 1280 | A cut hedge beside a path with leaf litter and young plants below. Possible use: hedgerows as habitats, decay. Not placed. Added 2 January 2027. |
-| `own-724.webp` | 1280 x 960 | A road with frost and icy patches. Buildings, signs and vehicles blurred; no place. PLACED (cropped): GCSE Learn p5-braking (`frosty-icy-road`). Added 2 January 2027. |
+| `own-724.webp` | 1280 x 960 | A road with frost and icy patches. Buildings, signs and vehicles blurred; no place. Possible use: a picture question on icy roads and braking distance. Not placed. Added 2 January 2027. |
 | `own-725.webp` | 960 x 1280 | A frosty, icy pavement beside a road. Buildings, signs and vehicles blurred; no place. Possible use: friction and slipping, surfaces. Not placed. Added 2 January 2027. |
 | `own-726.webp` | 960 x 1280 | Clumps of snowdrops in bud among fallen leaves, 2 January. PLACED (cropped): GCSE Learn b7-warming (`snowdrops-in-early-january`). Added 2 January 2027. |
 | `own-727.webp` | 960 x 1280 | Snowdrops in bud among fallen leaves by an ivy-covered trunk. Background blurred; no place. Possible use: competition between plants, seasonal change. Not placed. Added 2 January 2027. |
