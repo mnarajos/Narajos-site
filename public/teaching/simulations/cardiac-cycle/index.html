@@ -82,6 +82,9 @@
   #ecg-panel{min-height:0}
   .graphbox[hidden],.ecg-detail[hidden]{display:none!important}
   .ecg-toggle{border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:8px 12px;min-height:44px;font:700 13px system-ui;cursor:pointer}
+  /* Narrow screens stack the heart, the graph and the ECG, so the button sits just above where the ECG appears. */
+  .ecg-slot{display:none} .ecg-slot .ecg-toggle{width:100%}
+  @media(max-width:1000px){ .ecg-slot{display:block} body:is(.reading,[data-sim-mode="guided"]) .ecg-slot{display:none} }
   .ecg-toggle[aria-expanded="true"]{background:#fff4f0;border-color:var(--accent)}
   .ecg-close{border:1px solid var(--line);border-radius:7px;padding:5px 8px;background:#fff;color:var(--ink);font:600 12px system-ui;cursor:pointer}
   .ecg-note{margin:0;padding:0 11px 6px;font-size:11px;line-height:1.4;color:var(--muted)}
@@ -323,6 +326,7 @@
         </div>
         <canvas id="graph" role="img" aria-label="Cardiac pressure and volume traces. Each line has a distinct pattern and a label."></canvas>
       </div>
+      <div class="ecg-slot" id="ecg-slot"></div>
       <section class="graphbox" id="ecg-panel" aria-labelledby="ecg-title" hidden>
         <div class="ghead"><h2 class="t" id="ecg-title"><span class="aqa-only">ECG · Investigate further</span><span class="ocr-only">ECG trace</span></h2><button type="button" class="ecg-close" id="hide-ecg" aria-label="Hide ECG">Hide</button></div>
         <p class="ecg-note"><span class="aqa-only">Beyond the named AQA Biology requirements. </span>The trace shares the heart's clock; it is a simplified teaching model.<span class="ocr-only"> It records electrical activity, not pressure.</span></p>
@@ -814,8 +818,9 @@ function curvedArrow(c,pts,col,width,dash){
   c.lineTo(a[0]-Math.cos(ang+0.5)*hs,a[1]-Math.sin(ang+0.5)*hs);c.closePath();c.fill();
   c.restore();
 }
-function flowStream(c,pts){
-  const k=labelScale(), size=7.5*k, gap=30*k, lens=[0];
+const OXY="#e5172f", DEOXY="#1f63d6";   // oxygenated blood red, deoxygenated blood blue
+function flowStream(c,pts,colour){
+  const k=labelScale(), size=8.5*k, gap=30*k, lens=[0];
   for(let i=1;i<pts.length;i++)lens[i]=lens[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
   const total=lens[lens.length-1];
   c.save();c.lineCap="round";c.lineJoin="round";
@@ -828,7 +833,7 @@ function flowStream(c,pts){
     const a=Math.atan2(pts[i][1]-pts[i-1][1],pts[i][0]-pts[i-1][0]);
     c.save();c.translate(x,y);c.rotate(a);
     c.beginPath();c.moveTo(size,0);c.lineTo(-size*.7,-size*.8);c.lineTo(-size*.25,0);c.lineTo(-size*.7,size*.8);c.closePath();
-    c.fillStyle="#fff";c.strokeStyle="#0b1a26";c.lineWidth=1.4;c.fill();c.stroke();c.restore();
+    c.lineJoin="round";c.strokeStyle="#0b1a26";c.lineWidth=4.2*k;c.stroke();c.strokeStyle="#fff";c.lineWidth=2.6*k;c.stroke();c.fillStyle=colour;c.fill();c.restore();
   }
   c.restore();
 }
@@ -894,22 +899,22 @@ function drawMechOverlay(m){
   drawValve(hx,296,230,S.slEase,false,40);   // aortic SL: LV -> aorta (medial)
   drawValve(hx,222,234,S.slEase,false,36);   // pulmonary SL: RV -> pulmonary artery (medial)
 
-  /* Blood flow. White arrowheads travel along each route the blood takes: vein into atrium, atrium through the
+  /* Blood flow. Arrowheads travel along each route the blood takes, red for oxygenated blood and blue for deoxygenated blood: vein into atrium, atrium through the
      atrioventricular valve into the ventricle, and ventricle through the semi-lunar valve and out along the artery.
-     White stands out on both the red and the blue blood, and a route is only drawn while blood moves along it. */
+     Each has a white edge, so it shows on blood of its own colour. A route is only drawn while blood moves along it. */
   if(S.flow){
     const atrialSystole=(((S.phi%1)+1)%1)<CROSS.avClose;
     if(!atrialSystole){                                   // the atria fill from the veins
-      flowStream(hx,[...qRange(VES.pv[0],0.08,1),[356,178]]);
-      flowStream(hx,[...qRange(VES.vc[0],0.08,1),[164,178]]);
+      flowStream(hx,[...qRange(VES.pv[0],0.08,1),[356,178]],OXY);
+      flowStream(hx,[...qRange(VES.vc[0],0.08,1),[164,178]],DEOXY);
     }
     if(m.avOpen){                                         // atria -> ventricles
-      flowStream(hx,[[354,190],[350,226],[348,262],[346,300],[344,338]]);
-      flowStream(hx,[[166,190],[169,226],[171,262],[172,300],[172,338]]);
+      flowStream(hx,[[354,190],[350,226],[348,262],[346,300],[344,338]],OXY);
+      flowStream(hx,[[166,190],[169,226],[171,262],[172,300],[172,338]],DEOXY);
     }
     if(m.slOpen){                                         // ventricles -> arteries, and on out of the heart
-      flowStream(hx,[[346,372],[336,322],[316,272],[298,236],...qRange(VES.aorta[0],0.06,0.97)]);
-      flowStream(hx,[[170,366],[184,318],[204,272],[220,240],...qRange(VES.pa[0],0.06,1),...qRange(VES.pa[1],0.1,0.9,6)]);
+      flowStream(hx,[[346,372],[336,322],[316,272],[298,236],...qRange(VES.aorta[0],0.06,0.97)],OXY);
+      flowStream(hx,[[170,366],[184,318],[204,272],[220,240],...qRange(VES.pa[0],0.06,1),...qRange(VES.pa[1],0.1,0.9,6)],DEOXY);
     }
   }
 
@@ -1348,9 +1353,9 @@ function drawGraphECG(){
       const last=x>w-R-12;gx.textAlign=k===0?"left":last?"right":"center";
       gx.fillText(k===0?"0":(k*step).toFixed(1)+" s",k===0?x+3:last?w-R:x,h-B+6); } }
   const by=h-B+(scale?22:8), bh=15;
-  const bands=S.scene==="elec"&&S.block?[]:[[0,CROSS.avClose,"Atrial systole","#f4e3ca"],
-               [CROSS.avClose,CROSS.slClose,"Ventricular systole","#f2d3d9"],
-               [CROSS.slClose,1,"Diastole","#d5e9de"]];
+  const bands=S.scene==="elec"&&S.block?[]:[[0,CROSS.avClose,"Atrial systole","#c3daf3"],
+               [CROSS.avClose,CROSS.slClose,"Ventricular systole","#d3d9df"],
+               [CROSS.slClose,1,"Diastole","#d9e7b3"]];
   gx.textBaseline="middle";
   for(const [a,b,lab,col] of bands){
     const x0=pxX(a),x1=pxX(b);
@@ -1801,6 +1806,11 @@ function setECG(on){
   buildLegend();sizeCanvas();updatePanels();
 }
 document.getElementById("btn-ecg").addEventListener("click",()=>{S.ecgChosen=true;setECG(!S.ecg);});
+{ const narrow=matchMedia("(max-width:1000px)"), button=document.getElementById("btn-ecg"), home=document.querySelector(".level-group");
+  const place=()=>{ const focused=document.activeElement===button;
+    if(narrow.matches) document.getElementById("ecg-slot").append(button); else home.before(button);
+    if(focused) button.focus(); };
+  narrow.addEventListener("change",place); place(); }
 document.getElementById("hide-ecg").addEventListener("click",()=>{S.ecgChosen=true;setECG(false);document.getElementById("btn-ecg").focus();});
 function updateGraphDescription(){
   const loop=S.pvloop && S.level>=3;
