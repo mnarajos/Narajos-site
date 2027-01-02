@@ -63,7 +63,7 @@ try{
   const eq=q('a2')[0],cell=q('a10')[0],inv=q('a14')[0],ins=q('a4')[0];
   return [g._mark(eq,['Water ','glucose','oxygen']),g._mark(eq,['water','oxygen','glucose']),g._mark(eq,['water','glucos','oxygen']),g._mark(eq,['water','glucose','glucose']),
    g._mark(cell,['cellulose','wall']),g._mark(cell,['cellulose','walls']),g._mark(cell,['cellulose','membrane']),g._mark(cell,['celulose','wall']),
-   g._mark(inv,'100'),g._mark(inv,'100 units'),g._mark(inv,'200'),g._mark(inv,'1600'),g._mark(ins,['Insoluble']),g._mark(ins,['insolible'])];});
+   g._mark(inv,'100'),g._mark(inv,'100 units'),g._mark(inv,'200'),g._mark(inv,'1600'),g._mark(ins,'Insoluble'),g._mark(ins,'insolible')];});
  assert.deepEqual(marks,[3,3,2,2, 1,1,0,0, 2,2,0,0, 1,0]);
  const chem=await page.evaluate(()=>{const g=window.GcseMilestone.create({esc:String,rich:String,say(){},render(){},getTier:()=>'FH'}),q=id=>window.GcseMilestoneData['c2-ionic'].sets[0].q.find(x=>x.id===id).parts;
   const f=q('a12')[0],ch=q('a4')[0],es=q('a2')[0];
@@ -163,7 +163,7 @@ try{
    const qs=set.q.map(q=>tier==='F'&&q.tier==='H'?q.f:q);
    await page.check('input[name=ms-doc][value="p"]');
    assert.equal(await page.locator('.ms-pqn').count(),qs.length,`${id} ${set.id} ${tier}: every question is printed`);
-   const boxes=await page.locator('.ms-po').evaluateAll(l=>l.map(u=>[...u.querySelectorAll('li')].map(li=>li.innerText.trim())));
+   const boxes=await page.locator('.ms-po').evaluateAll(l=>l.map(u=>[...u.querySelectorAll('li')].map(li=>li.querySelector('.ms-ot').innerText.trim())));
    const choice=qs.flatMap(q=>q.parts).filter(p=>p.t==='mcq'||p.t==='multi');assert.equal(boxes.length,choice.length);
    await page.check('input[name=ms-doc][value="m"]');
    assert.equal(await page.locator('.ms-kp').count(),qs.reduce((n,q)=>n+q.parts.length,0),'one mark scheme entry for each part');
@@ -172,7 +172,7 @@ try{
    assert.equal(sum,30,`${id} ${tier}: every mark has its own line`);
    assert.match(await page.locator('.ms-paper .ms-end').innerText(),/^Total: 30 marks$/);
    // The box named in the mark scheme is the box on the paper that holds the right answer.
-   const named=await page.locator('.ms-kans').evaluateAll(l=>l.flatMap(td=>[...td.querySelectorAll('b')].map(b=>({n:parseInt(b.innerText,10),text:b.nextSibling.textContent.trim()}))));
+   const named=await page.locator('.ms-kans').evaluateAll(l=>l.flatMap(td=>[...td.querySelectorAll('b')].map(b=>({n:'abcdefgh'.indexOf(b.innerText.trim())+1,text:b.nextSibling.textContent.trim()}))));
    const right=choice.flatMap(p=>p.t==='mcq'?[1]:p.a);assert.equal(named.length,right.length);
    let k=0;choice.forEach((p,i)=>{for(let j=0;j<(p.t==='mcq'?1:p.a.length);j++){const x=named[k++];assert(boxes[i][x.n-1].startsWith(x.text),`${id} ${tier}: box ${x.n} matches "${x.text}"`);}});
   }

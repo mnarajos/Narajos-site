@@ -115,8 +115,11 @@ function create(ctx){
 
  /* ---------- The test ---------- */
  function sheetLink(M){return M.sheet?'<a class="ms-sheet" href="'+M.sheet[1]+'" target="_blank" rel="noopener">'+esc(M.sheet[0])+'<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>':'';}
+ /* A question may carry context before it: lines split by "\n". The last line is the question or instruction itself. */
+ function qHTML(p){var L=String(p.q||"").split("\n"),last=L.pop();return L.map(function(x){return '<span class="ms-ctx">'+rich(esc(x))+'</span>';}).join("")+rich(esc(last));}
+ function qOne(p){return String(p.q||"").replace(/\n/g," ");}
  function partHTML(q,p,i,c,review){var k=q.id+"."+i,v=c.ans[k],h="",ord=c.order[k]||p.opts&&p.opts.map(function(_,n){return n;});
-  var label=(p.q?rich(esc(p.q)):"")+' <span class="ms-marks">['+pm(p)+(pm(p)===1?" mark":" marks")+']</span>';
+  var label=qHTML(p)+' <span class="ms-marks">['+pm(p)+(pm(p)===1?" mark":" marks")+']</span>';
   if(p.t==="mcq"||p.t==="multi"){var multi=p.t==="multi";
    h+='<fieldset class="q ms-part" data-k="'+k+'"><legend>'+label+'</legend>'+(multi?'<p class="ms-how">Choose '+(p.pick===2?"two":p.pick)+'.</p>':'');
    ord.forEach(function(o){var on=multi?(v||[]).indexOf(o)>-1:v===o;
@@ -126,7 +129,7 @@ function create(ctx){
   if(p.t==="word")return '<div class="ms-part" data-k="'+k+'"><label class="ms-numl" for="in-'+k+'">'+label+'</label><p class="ms-numrow"><input class="ms-word" id="in-'+k+'" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+esc(v||"")+'">'+(p.unit?' <span>'+esc(p.unit)+'</span>':'')+'</p><p class="ms-how">'+esc(p.how||"Type your answer. Spelling counts.")+'</p></div>';
   if(p.t==="gap"){var text=p.text.split("\n").map(function(line){return '<span class="ms-eqline">'+esc(line).replace("→",p.arrow?'<span class="ms-arrow"><small>'+esc(p.arrow)+'</small>→</span>':"→").replace(/\[(\d)\]/g,function(_,g){
      return '<input class="ms-word gap" data-g="'+g+'" aria-label="Gap '+(+g+1)+'" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+esc(v&&v[g]||"")+'">';})+'</span>';}).join("");
-   return '<div class="ms-part" data-k="'+k+'" role="group" aria-label="'+esc(p.q)+'"><p class="ms-q">'+label+'</p><p class="ms-gaptext">'+text+'</p><p class="ms-how">Type each word. Spelling counts.</p></div>';}
+   return '<div class="ms-part" data-k="'+k+'" role="group" aria-label="'+esc(qOne(p))+'"><p class="ms-q">'+label+'</p><p class="ms-gaptext">'+text+'</p><p class="ms-how">Type each word. Spelling counts.</p></div>';}
   return "";}
  function read(q,c){q.parts.forEach(function(p,i){var k=q.id+"."+i,box=$('[data-k="'+k+'"]');if(!box)return;
    if(p.t==="mcq"){var r=$("input:checked",box);if(r)c.ans[k]=+r.value;}
@@ -181,7 +184,7 @@ function create(ctx){
  function fmtMarks(n){return Math.round(n*10)/10;}
  var SKILL={calc:"calculations",graph:"reading graphs",practical:"practical work",recall:"recalling facts",apply:"new contexts"};
  function reviewPart(q,p,i,r){var k=q.id+"."+i,v=r.ans[k],got=markPart(p,v),full=got===pm(p),isBlank=blank(p,v),h='<div class="ms-rev '+(full?"good":"bad")+'">';
-  h+='<p class="ms-revq">'+(p.q?rich(esc(p.q)):"")+' <span class="ms-marks">'+fmtMarks(got)+' / '+pm(p)+'</span></p>';
+  h+='<p class="ms-revq">'+qHTML(p)+' <span class="ms-marks">'+fmtMarks(got)+' / '+pm(p)+'</span></p>';
   function line(cls,lab,t){return '<p class="ms-ans '+cls+'"><b>'+lab+'</b> '+t+'</p>';}
   if(p.t==="mcq"){if(full)h+=line("right","✓ Your answer:",rich(esc(p.opts[p.a])));
    else h+=(isBlank?line("wrong","✗","No answer"):line("wrong","✗ Your answer:",rich(esc(p.opts[v])))+(p.fb&&p.fb[v]?'<p class="ms-why">'+rich(esc(p.fb[v]))+'</p>':''))+line("right","✓ Correct:",rich(esc(p.opts[p.a])));}
@@ -232,17 +235,21 @@ function create(ctx){
  function mk(n){return '<span class="ms-pm">['+n+(n===1?" mark":" marks")+']</span>';}
  function formula(a){return rich(esc(a.replace(/([A-Za-z])(\d)/g,"$1_$2").replace(/([A-Za-z])([+-])$/,"$1^$2")));}
  var NUM=["no","one","two","three","four"];
- function paperPart(q,p,i){var h='<div class="ms-pp"><p class="ms-pq"><span>'+(p.q?rich(esc(p.q)):"")+'</span>'+mk(pm(p))+'</p>';
-  if(p.t==="mcq"||p.t==="multi")h+='<p class="ms-pi">Tick (✓) <b>'+(p.t==="multi"?NUM[p.pick]+" boxes":"one box")+'</b>.</p><ul class="ms-po">'+paperOrder(p,q.id+"."+i).map(function(o){return '<li><span class="ms-box"></span><span>'+rich(esc(p.opts[o]))+'</span></li>';}).join("")+'</ul>';
-  if(p.t==="num")h+='<div class="ms-work"></div><p class="ms-ansline">Answer = <span class="ms-blank"></span>'+(p.unit?" "+esc(p.unit):"")+'</p>';
-  if(p.t==="word")h+='<p class="ms-ansline"><span class="ms-blank"></span>'+(p.unit?" "+esc(p.unit):"")+'</p>';
-  if(p.t==="gap")h+=[p.text.replace(/\n/g," ")].map(function(line){return '<p class="ms-gl'+(p.arrow?" ms-eq":"")+'">'+esc(line).replace("→",p.arrow?'<span class="ms-arrow"><small>'+esc(p.arrow)+'</small>→</span>':"→").replace(/\[(\d)\]/g,'<span class="ms-blank"></span>')+'</p>';}).join("");
+ var LET="abcdefgh";
+ /* An answer line. A short answer gets a shorter line, so a line never runs far past what is written on it. */
+ function rule(a){return '<span class="ms-blank'+(a!=null&&String(a).length<=5?" short":"")+'"></span>';}
+ function paperPart(q,p,i,n){var L=String(p.q||"").split("\n"),last=L.pop();
+  var h='<div class="ms-pp">'+(q.parts.length>1?'<b class="ms-pn">'+n+'.'+(i+1)+'</b>':'')+L.map(function(x){return '<p class="ms-pctx">'+rich(esc(x))+'</p>';}).join("")+'<p class="ms-pq"><span>'+rich(esc(last))+'</span>'+mk(pm(p))+'</p>';
+  if(p.t==="mcq"||p.t==="multi")h+='<div class="ms-tick"><p class="ms-pi">Tick (✓) <b>'+(p.t==="multi"?NUM[p.pick]+" boxes":"one box")+'</b>.</p><ul class="ms-po">'+paperOrder(p,q.id+"."+i).map(function(o,j){return '<li><b class="ms-ol">'+LET[j]+'</b><span class="ms-box"></span><span class="ms-ot">'+rich(esc(p.opts[o]))+'</span></li>';}).join("")+'</ul></div>';
+  if(p.t==="num")h+='<div class="ms-work'+(pm(p)>1?"":" small")+'"></div><p class="ms-ansline">Answer = '+rule()+(p.unit?" "+esc(p.unit):"")+'</p>';
+  if(p.t==="word")h+='<p class="ms-ansline">'+rule()+(p.unit?" "+esc(p.unit):"")+'</p>';
+  if(p.t==="gap")h+='<p class="ms-gl'+(p.text.indexOf("→")>-1?" ms-eq":"")+'">'+esc(p.text.replace(/\n/g," ")).replace(/\[(\d)\]/g,function(_,g){return rule(p.a[g]);})+'</p>';
   return h+'</div>';}
  /* One line for each thing that earns marks, with its marks beside it. */
- function schemePart(p,key){var lines=[],notes=[],ORD=["1st","2nd","3rd","4th","5th","6th"];
+ function schemePart(p,key){var lines=[],notes=[];
   function line(h,m){lines.push('<div class="ms-kline"><span class="ms-kans">'+h+'</span><span class="ms-km">'+fmtMarks(m)+'</span></div>');}
   if(p.t==="mcq"||p.t==="multi"){var ord=paperOrder(p,key),each=p.t==="mcq"?pm(p):pm(p)/p.a.length;
-   (p.t==="mcq"?[p.a]:p.a).map(function(o){return ord.indexOf(o);}).sort().forEach(function(n){line('<b>'+ORD[n]+' box:</b> '+rich(esc(p.opts[ord[n]])),each);});}
+   (p.t==="mcq"?[p.a]:p.a).map(function(o){return ord.indexOf(o);}).sort().forEach(function(n){line('<b>'+LET[n]+'</b> '+rich(esc(p.opts[ord[n]])),each);});}
   if(p.t==="num"){line(esc(String(p.a))+(p.unit?" "+esc(p.unit):""),pm(p));var part=false;
    Object.keys(p.slips||{}).forEach(function(k){var sl=p.slips[k];if(sl&&sl.m){part=true;line("or "+esc(k)+" (part marks)",sl.m);}});
    if(p.tol)notes.push("Accept ± "+p.tol+".");if(pm(p)>1&&!part)notes.push((pm(p)===2?"Both":"All "+pm(p))+" marks are for the answer.");}
@@ -252,12 +259,12 @@ function create(ctx){
    if(p.swap)notes.push("Gaps "+p.swap.map(function(n){return n+1;}).join(" and ")+" in either order.");}
   return lines.join("")+(notes.length?'<span class="ms-note2">'+notes.join(" ")+'</span>':'');}
  function paperHTML(id,setId,H,scheme){var M=DATA[id],qs=questions(M,setId,H),tot=total(qs),secs=Math.round(tot*PER_MARK/60)*60,extra=Math.round(secs*EXTRA/60)*60;
-  var title="Milestone: "+esc(M.title),sub="AQA GCSE Combined Science: "+SUBJECT[id.charAt(0)]+" · Set "+setId+" · "+(H?"Higher":"Foundation")+" tier";
+  var title="Milestone test: "+esc(M.title),sub="AQA GCSE Combined Science: "+SUBJECT[id.charAt(0)]+" · Set "+setId+" · "+(H?"Higher":"Foundation")+" tier";
   var h='<h2 class="ms-ptitle">'+title+(scheme?": mark scheme":"")+'</h2><p class="ms-psub">'+sub+'</p>';
-  if(scheme){h+='<p class="ms-rules">Spelling must be correct. No mark if more boxes are ticked than asked for. The number on the right of each line is the marks it earns.</p><div class="ms-key">'+qs.map(function(q,n){return '<section class="ms-kq">'+q.parts.map(function(p,i){return '<div class="ms-kp"><b class="ms-kn">'+(n+1)+(q.parts.length>1?"."+(i+1):"")+'</b><div class="ms-kb">'+schemePart(p,q.id+"."+i)+'</div></div>';}).join("")+'</section>';}).join("")+'</div>';
+  if(scheme){h+='<p class="ms-rules">Spelling must be correct. No mark if more boxes are ticked than asked for. Letters are the boxes on the paper. The number on the right of each line is the marks it earns.</p><div class="ms-key">'+qs.map(function(q,n){return '<section class="ms-kq">'+q.parts.map(function(p,i){return '<div class="ms-kp"><b class="ms-kn">'+(n+1)+(q.parts.length>1?"."+(i+1):"")+'</b><div class="ms-kb">'+schemePart(p,q.id+"."+i)+'</div></div>';}).join("")+'</section>';}).join("")+'</div>';
    return h+'<p class="ms-end">Total: '+tot+' marks</p>';}
-  h+='<p class="ms-name2">Name <span class="ms-blank"></span> Class <span class="ms-blank"></span></p><ul class="ms-pfacts"><li><b>'+tot+' marks</b>. Time: <b>'+mins(secs)+'</b> ('+mins(secs+extra)+' with 25% extra time).</li>'+(M.sheet?'<li>You may use the '+esc(M.sheet[0]).toLowerCase()+'.</li>':'')+'</ul>';
-  return h+qs.map(function(q,n){return '<section class="ms-pqn"><h3>'+(n+1)+'</h3><div>'+(q.stem?'<p class="ms-stem">'+rich(esc(q.stem))+'</p>':'')+figure(q.fig)+q.parts.map(function(p,i){return paperPart(q,p,i);}).join("")+'</div></section>';}).join("")+'<p class="ms-end">Total: <span class="ms-blank short"></span> / '+tot+'</p>';}
+  h+='<p class="ms-name2"><span>Name</span><span class="ms-blank ms-grow"></span><span>Class</span><span class="ms-blank ms-cls"></span><span>Date</span><span class="ms-blank ms-date"></span></p><ul class="ms-pfacts"><li><b>'+tot+' marks</b>. Time: <b>'+mins(secs)+'</b> ('+mins(secs+extra)+' with 25% extra time).</li>'+(M.sheet?'<li>You may use the '+esc(M.sheet[0]).toLowerCase()+'.</li>':'')+'</ul>';
+  return h+qs.map(function(q,n){return '<section class="ms-pqn'+(q.parts.length>1&&!q.stem&&!q.fig?" ms-nohead":"")+'"><h3>'+(n+1)+'</h3><div>'+(q.stem?'<p class="ms-stem">'+rich(esc(q.stem))+'</p>':'')+figure(q.fig)+q.parts.map(function(p,i){return paperPart(q,p,i,n+1);}).join("")+'</div></section>';}).join("")+'<p class="ms-end">Total: <span class="ms-blank short"></span> / '+tot+'</p>';}
  function printPage(id,focus){var M=DATA[id],set=M.sets[0].id,H=higher(),scheme=false;
   function pick(name,lab,items,val){return '<fieldset class="ms-pick"><legend>'+lab+'</legend>'+items.map(function(x){return '<label><input type="radio" name="'+name+'" value="'+x[0]+'"'+(x[0]===val?" checked":"")+'> '+x[1]+'</label>';}).join("")+'</fieldset>';}
   ctx.render('<div class="ms-noprint"><p class="crumb"><a href="#milestones">← All Milestones</a></p><h1 tabindex="-1" class="ms-h">'+icon()+'Print: '+esc(M.title)+'</h1><p class="ms-how">For teachers. The same questions and marking as the online test.</p>'+

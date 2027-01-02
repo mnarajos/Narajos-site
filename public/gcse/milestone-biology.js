@@ -21,15 +21,15 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
    fb:[null,"Mitochondria are where aerobic respiration happens.","The nucleus contains the genetic material and controls the cell.","The cell wall strengthens the cell."]}]},
  {id:"a2",l:"photo",tip:"Learn the word equation, and learn to spell each word.",parts:[
   {t:"gap",skill:"recall",ao:1,marks:3,q:"Complete the word equation for photosynthesis.",
-   text:"carbon dioxide + [0]\n→ [1] + [2]",arrow:"light",a:["water","glucose","oxygen"],swap:[1,2],
+   text:"carbon dioxide + [0]\n→ [1] + [2]",a:["water","glucose","oxygen"],swap:[1,2],
    why:"Carbon dioxide and water are the reactants. Glucose and oxygen are the products."}]},
  {id:"a3",l:"photo",tip:"Endothermic: energy is taken in. Exothermic: energy is given out.",parts:[
-  {t:"mcq",skill:"recall",ao:1,q:"Photosynthesis is an endothermic reaction. What does this tell you?",
+  {t:"mcq",skill:"recall",ao:1,q:"Photosynthesis is an endothermic reaction.\nWhat does this tell you?",
    opts:["Energy is transferred to the chloroplasts by light","Energy is transferred to the environment as heat","The plant makes energy from carbon dioxide","The reaction only happens in warm conditions"],a:0,
    fb:[null,"That describes an exothermic reaction, such as respiration.","Energy cannot be made. Light transfers energy to the chloroplasts.","Endothermic is about energy being taken in, not about how warm it is."]}]},
  {id:"a4",l:"glucose",tip:"Starch is insoluble, so it is used for storage.",parts:[
-  {t:"gap",skill:"recall",ao:1,marks:1,q:"Complete the sentence.",text:"Plants store glucose as starch because starch is [0] in water.",
-   a:["insoluble"],alt:{insoluble:["not soluble"]},why:"Glucose is converted into insoluble starch for storage."}]},
+  {t:"word",skill:"recall",ao:1,q:"Starch is used for storage because it does not dissolve in water.\nGive the scientific word that means ‘does not dissolve’.",
+   a:["insoluble"],why:"Glucose is converted into insoluble starch for storage."}]},
  {id:"a6",l:"rate",stem:"A student investigates photosynthesis in pondweed. The student moves a lamp from 10 cm away to 30 cm away from the pondweed.",
   tip:"Further from the lamp means lower light intensity, so a lower rate.",parts:[
   {t:"mcq",skill:"practical",ao:2,q:"What happens to the number of bubbles produced each minute?",fixed:true,
@@ -43,26 +43,26 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
   tip:"Leave out an anomalous result before you calculate a mean.",parts:[
   {t:"mcq",skill:"practical",ao:2,q:"Which result is anomalous?",fixed:true,opts:["31","30","12","32"],a:2,
    fb:["An anomalous result does not fit the pattern. 12 is far lower than the others.","An anomalous result does not fit the pattern. 12 is far lower than the others.",null,"An anomalous result does not fit the pattern. 12 is far lower than the others."]},
-  {t:"num",skill:"calc",ao:2,q:"Calculate the mean number of bubbles in one minute. Do not include the anomalous result.",a:31,
+  {t:"num",skill:"calc",ao:2,q:"Calculate the mean number of bubbles in one minute. Discard the anomalous result.",a:31,
    slips:{"26.25":"You included the anomalous result.","26.3":"You included the anomalous result.","26":"You included the anomalous result.","93":"You added the three results but did not divide by 3."},
    work:"(31 + 30 + 32) ÷ 3 = 31"}]},
  {id:"a8",l:"rate",tip:"In this practical, only light intensity should change. Keep the temperature the same.",parts:[
-  {t:"mcq",skill:"practical",ao:3,q:"The lamp gets hot. The student puts a beaker of water between the lamp and the pondweed. Why?",
+  {t:"mcq",skill:"practical",ao:3,q:"The lamp gets hot. The student puts a beaker of water between the lamp and the pondweed.\nWhy does the student do this?",
    opts:["To stop the temperature of the pondweed changing","To give the pondweed more carbon dioxide","To make the light brighter for the pondweed","To stop oxygen escaping from the pondweed"],a:0,
    fb:[null,"The beaker of water does not add carbon dioxide. It absorbs heat from the lamp.","The water does not make the light brighter. It absorbs heat from the lamp.","The beaker is outside the tube of pondweed. It absorbs heat from the lamp."]}]},
  {id:"a10",l:"glucose",tip:"Cellulose strengthens the cell wall. Learn the spelling of cellulose.",parts:[
   {t:"gap",skill:"recall",ao:1,marks:1,link:true,q:"Complete the sentence. Both words must be right for the mark.",
    text:"Glucose is used to make [0], which strengthens the cell [1].",a:["cellulose","wall"],alt:{wall:["walls"]},
    why:"Glucose is used to produce cellulose, which strengthens the cell wall."}]},
- {id:"a11",l:"glucose",stem:"Plants use glucose to make amino acids for protein synthesis.",
+ {id:"a11",l:"glucose",
   tip:"Proteins need nitrate ions, absorbed from the soil.",parts:[
-  {t:"word",skill:"recall",ao:1,q:"Which ions do plants need, as well as glucose, to make amino acids?",unit:"ions",
+  {t:"word",skill:"recall",ao:1,q:"Plants need glucose as well as which mineral ion to synthesise amino acids?",unit:"ions",
    a:["nitrate","nitrates","nitrate ions","nitrate ion"],why:"To produce proteins, plants also use nitrate ions."},
   {t:"mcq",skill:"recall",ao:1,q:"How do these ions get into the plant?",
    opts:["They are absorbed from the soil","They are made in photosynthesis","They diffuse in through the stomata","They are made from stored starch"],a:0,
    fb:[null,"Photosynthesis makes glucose and oxygen only.","Gases such as carbon dioxide enter through the stomata. Nitrate ions are absorbed from the soil.","Starch is a store of glucose. Nitrate ions come from the soil."]}]},
  {id:"a9",l:"rate",tip:"Rate = number of bubbles ÷ time. The distance is not part of the sum.",parts:[
-  {t:"num",skill:"calc",ao:2,marks:2,q:"With the lamp 20 cm away, the pondweed produced 60 bubbles in 5 minutes. Calculate the rate of photosynthesis in bubbles per minute.",a:12,unit:"bubbles per minute",
+  {t:"num",skill:"calc",ao:2,marks:2,q:"With the lamp 20 cm away, the pondweed produced 60 bubbles in 5 minutes.\nCalculate the rate of photosynthesis in bubbles per minute.",a:12,unit:"bubbles per minute",
    slips:{"4":"You divided the distance by the time.","3":"You divided the bubbles by the distance.","0.33":"You divided the distance by the number of bubbles.","0.3":"You divided the distance by the number of bubbles.","300":"You multiplied. Divide the bubbles by the time."},
    work:"60 ÷ 5 = 12 bubbles per minute"}]},
  {id:"a12",l:"rate",stem:"The graph shows how light intensity affects the rate of photosynthesis in a plant.",
@@ -70,12 +70,12 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
    alt:"Line graph. The line rises steeply from the origin through point A, then curves and becomes level. Point B is on the level part."},
   tip:"Rising line: the factor on the x-axis is limiting. Level line: something else is limiting.",parts:[
   {t:"mcq",skill:"graph",ao:2,q:"Describe the pattern shown by the graph.",
-   opts:["The rate increases, then stays the same","The rate increases all the way along","The rate increases, then decreases","The rate stays the same all the way along"],a:0,
+   opts:["The rate increases, then levels off","The rate increases all the way along","The rate increases, then decreases","The rate stays the same all the way along"],a:0,
    fb:[null,"Look at the right of the graph. The line becomes level.","The line becomes level. It does not go down.","Look at the left of the graph. The line rises."]},
   {t:"mcq",skill:"graph",ao:3,q:"At point A, which factor is limiting the rate of photosynthesis?",
    opts:["Light intensity","Carbon dioxide concentration","Temperature","Amount of chlorophyll"],a:0,
    fb:[null,"At A the line is still rising: more light gives a faster rate. So light intensity is limiting.","At A the line is still rising: more light gives a faster rate. So light intensity is limiting.","At A the line is still rising: more light gives a faster rate. So light intensity is limiting."]},
-  {t:"mcq",skill:"graph",ao:3,q:"At point B, more light does not increase the rate. Suggest why.",
+  {t:"mcq",skill:"graph",ao:3,q:"At point B, more light does not increase the rate.\nSuggest why.",
    opts:["Another factor, such as carbon dioxide, is limiting","The bright light has damaged the chloroplasts","The plant has stopped photosynthesising","All of the light is now being reflected"],a:0,
    fb:[null,"The rate stays level. It does not fall, so nothing has been damaged.","The rate is level and high. Photosynthesis is still happening.","The graph gives no evidence of this. The level line shows another factor is limiting."]}]},
  {id:"a13",l:"photo",stem:"A plant is kept in the dark for 48 hours. A leaf is then tested with iodine solution.",
@@ -92,17 +92,17 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
   {t:"mcq",skill:"apply",ao:3,q:"In which tube did the algae photosynthesise fastest?",fixed:true,
    opts:["Tube A","Tube B","Tube C","All three were the same"],a:0,
    fb:[null,"Tube B stayed red, so the carbon dioxide in it did not change overall. Tube A turned purple: carbon dioxide was removed.","Tube C turned yellow: carbon dioxide was added, not removed.","The three colours are different, so the rates were different."]},
-  {t:"mcq",skill:"apply",ao:3,q:"Tube C turned yellow. What is the best explanation?",
+  {t:"mcq",skill:"apply",ao:3,q:"Tube C turned yellow.\nWhat is the best explanation?",
    opts:["The algae respired but could not photosynthesise","The algae photosynthesised faster in the dark","The foil added carbon dioxide to the solution","The algae died, so the indicator stopped working"],a:0,
    fb:[null,"Photosynthesis needs light. In the foil there was none.","Foil does not give out carbon dioxide. The algae released it in respiration.","The colour changed, so carbon dioxide was still being added. The algae were alive and respiring."]}]},
- {id:"a17",l:"glucose",stem:"A scientist gives a plant carbon dioxide that contains radioactive carbon atoms. A few days later, radioactive carbon is found in the plant's cell walls.",
+ {id:"a17",l:"glucose",stem:"A scientist places a plant in a chamber with carbon dioxide that contains radioactive carbon atoms. A few days later, radioactive carbon is found in the plant's cell walls.",
   tip:"In a new context, ask which idea it is about. Here: carbon dioxide → glucose → cellulose.",parts:[
   {t:"mcq",skill:"apply",ao:2,q:"How did the radioactive carbon get into the cell walls?",
    opts:["It was used to make glucose, then cellulose","It was absorbed from the soil by the roots","Cell walls take in carbon dioxide to respire","Carbon dioxide strengthens cell walls itself"],a:0,
    fb:[null,"The radioactive carbon was in carbon dioxide, which enters through the leaves, not the roots.","Respiration releases carbon dioxide. It does not build it into cell walls.","Cellulose strengthens cell walls. The plant makes it from glucose."]}]},
  {id:"a14",l:"limitht",tier:"H",stem:"Light intensity is inversely proportional to the square of the distance from the lamp.",
   tip:"Double the distance: divide the light intensity by 2², which is 4.",parts:[
-  {t:"num",skill:"calc",ao:2,marks:2,q:"At 10 cm from a lamp, the light intensity is 400 units. Calculate the light intensity at 20 cm.",a:100,unit:"units",
+  {t:"num",skill:"calc",ao:2,marks:2,q:"At 10 cm from a lamp, the light intensity is 400 units.\nCalculate the light intensity at 20 cm.",a:100,unit:"units",
    slips:{"200":"You knew the light intensity falls as the distance rises. But doubling the distance does not halve it. It divides it by 2², which is 4.","1600":"Further away means lower light intensity. Divide by 4.","800":"Further away means lower light intensity. Divide by 4."},
    work:"The distance doubles, so the light intensity is divided by 2² = 4. 400 ÷ 4 = 100 units"}],
   f:{id:"a14f",l:"photo",stem:"A leaf has green parts and white parts. The white parts contain no chlorophyll. The plant is left in bright light for a day. The leaf is then tested with iodine solution.",
@@ -135,17 +135,17 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
     fb:[null,"Enzymes are not alive, so they cannot be killed. They are denatured.","The graph is about temperature. Light is not what changed.","High temperature does not remove chlorophyll. It denatures the enzymes."]}]}},
  {id:"a16",l:"limitht",tier:"H",stem:"A grower burns paraffin in heaters inside a greenhouse to make tomato plants grow faster.",
   tip:"A grower only pays for a factor while it is the limiting factor.",parts:[
-  {t:"mcq",skill:"recall",ao:1,q:"Burning paraffin increases the rate of photosynthesis in two ways. Which two factors does it increase?",
+  {t:"mcq",skill:"recall",ao:1,q:"Burning paraffin increases the rate of photosynthesis in two ways.\nWhich two factors does it increase?",
    opts:["Temperature and carbon dioxide concentration","Temperature and oxygen concentration","Light intensity and amount of chlorophyll","Carbon dioxide and amount of chlorophyll"],a:0,
    fb:[null,"Burning uses oxygen. It releases carbon dioxide.","Burning paraffin releases heat and carbon dioxide. It does not change the chlorophyll.","Burning paraffin does not change the chlorophyll. It releases heat and carbon dioxide."]},
-  {t:"mcq",skill:"graph",ao:3,q:"The grower finds that above a certain light intensity, the rate of photosynthesis stays the same. Why should the grower not pay for brighter lamps than this?",
+  {t:"mcq",skill:"graph",ao:3,q:"The grower finds that above a certain light intensity, the rate of photosynthesis stays the same.\nWhy should the grower not pay for brighter lamps than this?",
    opts:["The cost rises but the yield does not, so profit falls","Brighter lamps always denature the plant's enzymes","Plants stop photosynthesising in very bright light","Extra light uses up the carbon dioxide in the air"],a:0,
    fb:[null,"The rate stays the same, so nothing has been denatured. The extra light is wasted money.","The rate stays the same. It does not stop. The extra light is wasted money.","Light does not use up carbon dioxide. The extra light gives no extra growth, so it is wasted money."]}],
   f:{id:"a16f",l:"glucose",stem:"Sunflower seeds contain a store of oil.",
    tip:"Glucose can be turned into fat or oil for storage, and it is used in respiration.",parts:[
    {t:"word",skill:"recall",ao:1,q:"Which substance, made in photosynthesis, does the plant make the oil from?",
     a:["glucose"],why:"Glucose is used to produce fat or oil for storage."},
-   {t:"mcq",skill:"recall",ao:1,q:"The cells in the seed need energy. Which process releases energy from glucose?",
+   {t:"mcq",skill:"recall",ao:1,q:"The cells in the seed need energy.\nWhich process releases energy from glucose?",
     opts:["Respiration","Photosynthesis","Osmosis","Diffusion"],a:0,
     fb:[null,"Photosynthesis takes energy in. Respiration releases it.","Osmosis is the movement of water. Respiration releases energy.","Diffusion is the movement of particles. Respiration releases energy."]}]}}
  ]}]
