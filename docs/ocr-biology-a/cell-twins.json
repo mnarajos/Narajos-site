@@ -5457,6 +5457,66 @@
       "aqa": "ec7d7c521fe4d12b572406724b237ba58edd773b0a9e8786cf69895eb2ee33cd",
       "ocr": "8730f7788fb2592fa66cc9e3921cb31114d627aef3fa980bf2cef93bc13ca3d4",
       "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-lungs",
+      "aqa": "1fe6ec2e1d5c80ad8fdb9aaef42c20f35cf8072dad0729ca6e990007f7fe3638",
+      "ocr": "91e7e3e4a33a58654db25405068159f098012a8f2c907e28dffc137581c3db80",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-fish",
+      "aqa": "24855c0d739dc061f766776a47a0423731f8593a24d02c1ffb10b77b183c4da2",
+      "ocr": "f9e81f2ba139603214b857751a22b712d992b5465851e7faeea4587d471a1a30",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-insects",
+      "aqa": "3c82109ea69a09ca9465d717e321f0469c7311663f2088c05904aaa1312b75dc",
+      "ocr": "207c0a8fbbea044ded1920123e034cf73447c287ebfb891bc64a7ba51fff4e10",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-dissection",
+      "aqa": "dbd0d959a0b794e9680c2fc35b598ece9cbbbd01d4486609482c214e8e40fcf9",
+      "ocr": "b4a374e634d711cd532f176415c9a7a3b3cfdd9882c32a5e256ba1f354bec608",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-circulation",
+      "aqa": "1451313271d719a09e009174249bc081676463c72c7227edf7ce0e48f0101f41",
+      "ocr": "a66ddb7d2e2d10a312a371fe1c982fee2fa0f9455105150ff4f028f889dcc492",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-vessels",
+      "aqa": "a5a317a52abd5e0fc529e361ded4544fb00d1d2d3c99c8ef3a74019f1aa8c317",
+      "ocr": "d222ad2657e4e049f23c13ba54e7ce52d0130653d1a38c4da01fe75a5c0005bf",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-heart",
+      "aqa": "cc516534be42a40e3f82c2608235201583bdd57da5d9a4e564f98592ef2932f7",
+      "ocr": "f85a52eca2dd3036da36bce3fc637ab051043f7924b88c2dc11082b7ad1119ae",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-cardiac-coordination",
+      "aqa": "a7f70634790483bfe738d03e5a69278bbebeca382c3dc39114eb484f2b4bd05d",
+      "ocr": "c341968dc75f33a2674f31975356767fe9df7242cebf50f29a019a8f25ff6854",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-haemo",
+      "aqa": "44aa73b2e305b94c51fee3d46d1f0b308ba67228fc9a69b9ba95f5f5f2eb1eca",
+      "ocr": "6cf35d28b8b244587f9cdd53cf25424c56d5dbc156a7bb990318e7087278072d",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-bohr",
+      "aqa": "4b5f26bb92caa5775be3cddc9c5b5e23170ac46089bb30b26ff060142f28421d",
+      "ocr": "78b007e607f2cdd32d607c8d87fd1d31ab7bdc935d6f18517233bd7f738b203c",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
     }
   ]
 }
