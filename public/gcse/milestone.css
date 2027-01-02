@@ -1,0 +1,112 @@
+/* GCSE Milestone: timed topic test. Uses the course colours, light and dark. */
+:root{--ms-stone:#e7dcc6}
+@media (prefers-color-scheme:dark){:root{--ms-stone:#5a4d36}}
+.ms-icon{flex:none;vertical-align:-.2em;margin-right:.4rem}
+.ms-h{display:flex;align-items:center;flex-wrap:wrap}
+.ms-facts{margin:.6rem 0 1.1rem;padding-left:1.2rem}.ms-facts li{margin:.4rem 0}
+.ms-note,.ms-how{color:var(--muted);margin:.4rem 0}
+.ms-last{margin-top:1.5rem;padding-top:1rem;border-top:1px dashed var(--line)}
+.ms-links{display:flex;flex-wrap:wrap;gap:8px;margin:.25rem 0 .75rem}.ms-links .btn{flex:1 1 auto}
+.ms-top{justify-content:space-between}
+.ms-pause{min-height:44px;padding:0;border:0;background:none;color:var(--acc);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.ms-clockwrap{font-weight:600;color:var(--muted)}
+.ms-clock{display:inline-block;min-width:3.4em;padding:.2rem .55rem;border:2px solid var(--line);border-radius:.55rem;background:var(--card);color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums;text-align:center}
+.ms-clock.low{border-color:var(--bad);color:var(--bad)}
+.ms-count{margin:0 0 .5rem;font-weight:700;color:var(--muted)}
+.ms-stem,.ms-q,.ms-numl{font-size:1.1rem;line-height:1.45}
+.ms-q,.ms-numl{display:block;font-weight:700;margin:.2rem 0 .5rem}
+.ms-part{margin:0 0 1.2rem}
+.ms-marks{font-weight:600;font-size:.9rem;color:var(--muted);white-space:nowrap}
+.ms-num{width:7.5rem;min-height:44px;padding:.4rem .6rem;border:1px solid var(--line);border-radius:.55rem;background:var(--card);color:var(--ink);font:inherit}
+.ms-gaptext{font-size:1.05rem}.ms-eqline{display:block;margin:.5rem 0;line-height:2.4}
+.ms-arrow{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:.25rem}.ms-arrow small{font-size:.75rem;color:var(--muted)}
+.ms-word{width:11rem;max-width:100%;min-height:44px;padding:.4rem .6rem;border:1px solid var(--line);border-radius:.55rem;background:var(--card);color:var(--ink);font:inherit}.ms-word.gap{width:7.2rem;margin:0 .25rem}
+.ms-gap{display:inline-block;width:auto;min-height:44px;max-width:100%;padding:.3rem .4rem;border:1px solid var(--line);border-radius:.55rem;background:var(--card);color:var(--ink);font:inherit}
+.ms-nav{display:flex;justify-content:space-between;gap:.75rem;margin:1rem 0}.ms-nav .btn{min-width:7rem}
+.ms-map{display:flex;flex-wrap:wrap;gap:6px;margin:1rem 0 .25rem}
+.ms-map button{min-width:44px;min-height:44px;border:2px solid var(--line);border-radius:.55rem;background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.ms-map button.done{background:var(--acc-soft);border-color:var(--acc)}
+.ms-map button[aria-current]{outline:3px solid var(--focus);outline-offset:1px}
+.ms-panel{margin:1rem 0;padding:.4rem 1rem 1rem;border:2px solid var(--acc);border-radius:.75rem;background:var(--card)}
+.ms-panel .btn{width:100%;margin-top:.3rem}
+.ms-fig{margin:.5rem 0 1rem}.ms-fig svg{display:block;width:100%;max-width:420px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:.55rem;color:var(--ink)}
+.ms-axis,.ms-line{fill:none;stroke:currentColor;stroke-width:1.6}.ms-line{stroke-width:2.6;stroke:var(--acc)}.ms-line.dash{stroke-dasharray:7 5;stroke:currentColor}
+.ms-pt{fill:var(--card);stroke:currentColor;stroke-width:2}
+.ms-axl,.ms-lab,.ms-tick,.ms-ptl{fill:currentColor;font-size:12px}.ms-ptl{font-size:14px;font-weight:700}.ms-axl{font-weight:600}
+.ms-tablewrap{overflow-x:auto;margin:.5rem 0 1rem}.ms-table{border-collapse:collapse;background:var(--card)}
+.ms-table{width:100%}.ms-table th,.ms-table td{border:1px solid var(--line);padding:.45rem .7rem;text-align:center}@media(max-width:480px){.ms-table{font-size:.92rem}.ms-table th,.ms-table td{padding:.4rem .3rem}}.ms-table th[scope=row]{text-align:left}
+.ms-score{font-size:1.5rem;margin:.3rem 0}.ms-score b{font-size:2.2rem}
+.ms-time{color:var(--muted);margin:.2rem 0 1rem}
+.ms-lessons{list-style:none;padding:0;margin:.4rem 0}
+.ms-lessons li{display:grid;grid-template-columns:1fr auto;gap:.15rem .75rem;padding:.6rem .8rem;margin:.45rem 0;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:.55rem;background:var(--card)}
+.ms-lessons .band2{border-left-color:var(--good)}.ms-lessons .band0{border-left-color:var(--bad)}
+.ms-ln{font-weight:700}.ms-lm{font-weight:700;white-space:nowrap}.ms-lnext{grid-column:1/-1}
+.ms-stretch{margin:1rem 0;padding:.5rem 1rem;border:2px solid var(--acc);border-radius:.75rem;background:var(--acc-soft)}.ms-stretch h2{margin:.4rem 0}.ms-stretch li{margin:.35rem 0}
+.ms-pattern,.ms-do{margin:1rem 0;padding:.5rem 1rem;border-radius:.75rem;background:var(--warn-soft)}
+.ms-do h2{margin:.4rem 0}.ms-do li{margin:.35rem 0}
+.ms-qrev{margin:1rem 0;padding:.3rem 1rem .6rem;border:1px solid var(--line);border-radius:.75rem;background:var(--card)}
+.ms-qrev h3{margin:.6rem 0 .3rem;font-size:1rem;color:var(--muted)}
+.ms-rev{margin:.6rem 0;padding:.1rem 0 .1rem .8rem;border-left:4px solid var(--good)}.ms-rev.bad{border-left-color:var(--bad)}
+.ms-revq{font-weight:700;margin:.4rem 0}
+.ms-ans{margin:.3rem 0;padding:.4rem .6rem;border-radius:.45rem;line-height:1.9}
+.ms-ans.right{background:var(--good-soft)}.ms-ans.wrong{background:var(--bad-soft)}
+.ms-fill{padding:.15rem .4rem;border-radius:.35rem;font-weight:700;white-space:nowrap}.ms-fill.right{background:var(--good-soft);color:var(--good)}.ms-fill.wrong{background:var(--bad-soft);color:var(--bad)}
+.ms-why{margin:.2rem 0 .5rem .6rem}
+.ms-tip{margin:.6rem 0 .3rem}
+.ms-right{margin:1rem 0}.ms-right summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--acc)}
+.ms-up{margin:1rem 0;padding:.4rem 1rem .6rem;border:2px solid var(--acc);border-radius:.75rem;background:var(--card)}.ms-up h2{margin:.5rem 0}
+.ms-list{list-style:none;padding:0;margin:.4rem 0}
+.ms-list li{display:grid;gap:.15rem;padding:.6rem .8rem;margin:.45rem 0;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:.55rem;background:var(--card)}
+.ms-list .st-due,.ms-list .st-going{border-left-color:var(--acc)}.ms-list .st-done{border-left-color:var(--good)}
+.ms-name{font-weight:700;min-height:28px}.ms-st{color:var(--muted)}.ms-fbl{justify-self:start}
+.ms-todo{list-style:none;padding:0;margin:.4rem 0}.ms-todo li{display:flex;align-items:center;gap:.6rem;min-height:44px}
+.ms-todo input{width:1.5rem;height:1.5rem;accent-color:var(--acc)}.ms-todo li:has(input:checked) a{text-decoration:line-through;color:var(--muted)}
+.ms-badge{display:inline-block;min-width:1.4em;padding:0 .35em;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:.8rem;text-align:center}
+.ms-sheet{display:inline-flex;align-items:center;min-height:44px;padding:0 .2rem;font-weight:700;white-space:nowrap}
+.ms-top{flex-wrap:wrap;gap:.3rem .9rem}
+/* Printable paper and mark scheme: always black on white, as it prints. The rules are in docs/milestone-test-standard.md. */
+.ms-ctx{display:block;margin-bottom:.4rem}
+.ms-pick{border:0;padding:0;margin:.5rem 0;display:flex;flex-wrap:wrap;gap:.25rem 1.1rem}.ms-pick legend{font-weight:700;padding:0;margin-bottom:.2rem}.ms-pick label{min-height:32px;display:flex;align-items:center;gap:.35rem}
+.ms-paper{--ink:#000;--muted:#333;--line:#777;--card:#fff;background:#fff;color:#000;border:1px solid #bbb;border-radius:.4rem;padding:1rem;margin-top:1rem;line-height:1.25}
+.ms-paper h2,.ms-paper h3,.ms-paper p,.ms-paper li,.ms-paper td,.ms-paper th{color:#000}.ms-paper p{margin:0}
+.ms-paper .ms-ptitle{margin:0;font-size:1.3rem}.ms-paper .ms-psub{margin:.2rem 0 .8rem}
+.ms-blank{display:inline-block;width:9em;max-width:45%;height:1.2em;border-bottom:1.5px solid #000;vertical-align:baseline}.ms-blank.short{width:5em}
+/* Name takes the room that is left; Class and Date are short and sit on the right. */
+.ms-paper .ms-name2{display:flex;align-items:flex-end;gap:.4rem;margin-bottom:.7rem}.ms-name2 .ms-blank{height:1.5em;max-width:none}.ms-name2 .ms-grow{flex:1;width:auto;margin-right:.7rem}.ms-name2 .ms-cls{width:4.5em;margin-right:.7rem}.ms-name2 .ms-date{width:7em}
+.ms-pfacts{padding-left:1.1rem;margin:0 0 .8rem}
+/* A faint line starts each question. Inside a question lines are tight; a clear gap separates its parts. */
+.ms-pqn{position:relative;padding:.7rem 0 .8rem 2.7rem;border-top:1px solid #b5b5b5}
+.ms-pqn>h3{position:absolute;left:0;top:.7rem;margin:0;font-size:1.05em;line-height:1.25}
+.ms-nohead>h3{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ms-paper .ms-stem{font-size:1em;margin:0 0 .55rem}
+.ms-pp{position:relative}.ms-pp+.ms-pp{margin-top:1rem}.ms-pn{position:absolute;left:-2.7rem;top:0}
+.ms-paper .ms-pctx{margin-bottom:.3rem}
+.ms-pq{display:flex;justify-content:space-between;gap:.8rem}.ms-pm{white-space:nowrap;font-style:italic;font-size:.86em}
+/* Tick boxes are indented under their question, each with a letter for quick marking. */
+.ms-tick{margin:.3rem 0 0 1.5rem}.ms-po{list-style:none;padding:0;margin:.15rem 0 0}.ms-po li{display:flex;align-items:center;gap:.45rem;margin:.12rem 0}
+.ms-ol{flex:none;width:.8rem}.ms-box{flex:none;width:.9rem;height:.9rem;border:1.5px solid #000}
+/* Working space matches the size of the calculation. */
+.ms-work{height:3.5rem}.ms-work.small{height:1.4rem}
+.ms-paper .ms-gl,.ms-paper .ms-ansline{margin-top:.6rem;line-height:1.8}
+.ms-end{text-align:right;font-weight:700}.ms-paper .ms-pqn+.ms-end{border-top:1px solid #b5b5b5;padding-top:.7rem}
+/* Graphs and tables: only as big as they need to be, with space before the question that follows. */
+.ms-paper .ms-fig{max-width:16rem;margin:.2rem 0 .8rem}.ms-paper .ms-fig svg{max-width:16rem}.ms-paper .ms-axis,.ms-paper .ms-line{stroke:#000;fill:none}.ms-paper .ms-fig text{fill:#000}.ms-paper .ms-axl,.ms-paper .ms-lab,.ms-paper .ms-tick{font-size:13.5px}
+.ms-paper .ms-tablewrap{margin:.3rem 0 .8rem}.ms-paper .ms-table{width:auto;max-width:100%;background:#fff}.ms-paper .ms-table th,.ms-paper .ms-table td{padding:.2rem .9rem}
+.ms-paper img{display:block;max-width:min(100%,12cm);max-height:9cm;width:auto;height:auto;object-fit:contain}
+/* A question, its picture and its answer space stay together on one sheet. */
+.ms-paper .ms-pqn,.ms-paper .ms-pp,.ms-paper .ms-fig,.ms-paper .ms-tablewrap,.ms-paper .ms-po,.ms-paper img,.ms-kq{break-inside:avoid;page-break-inside:avoid}
+/* Mark scheme: compact, in two columns where there is room. A solid rule starts each question; a dotted rule separates its parts. */
+.ms-paper .ms-rules{margin:.2rem 0 .5rem}
+.ms-key{font-size:.86em;line-height:1.2;column-width:17rem;column-count:2;column-gap:1.6rem}
+.ms-kq{border-top:1.5px solid #000;padding:.12rem 0 .18rem}
+.ms-kp{display:flex;gap:.4rem;padding:.1rem 0}.ms-kp+.ms-kp{border-top:1px dotted #777}.ms-kn{flex:none;min-width:2rem}.ms-kb{flex:1;min-width:0}
+.ms-kline{display:flex;justify-content:space-between;gap:.6rem}.ms-km{flex:none;font-weight:700;min-width:1rem;text-align:right}.ms-note2{display:block;font-size:.85em;margin-top:.2rem}
+@media print{
+ body.ms-printing{background:#fff!important}
+ body.ms-printing header,body.ms-printing footer,body.ms-printing .ms-noprint,body.ms-printing .skip,body.ms-printing .ms-printl{display:none!important}
+ body.ms-printing main,body.ms-printing #app{max-width:none!important;margin:0!important;padding:0!important}
+ body.ms-printing .ms-paper{border:0;padding:0;margin:0;font-size:10.5pt}
+ body.ms-printing *{animation:none!important;transition:none!important}
+ .ms-paper .ms-tablewrap{overflow:visible}.ms-paper img{filter:grayscale(1) contrast(1.1)}
+}
+@page{size:A4;margin:14mm}
