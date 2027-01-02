@@ -1974,26 +1974,26 @@
   "exceptions": [
     {
       "id": "module2-osmosis",
-      "aqa": "2bf083ce7c93434792f03ba1f0514187f96e86506a2359aaf2366d9b76e34df8",
-      "ocr": "2902bca7e1c0793fe84abf96eff2399a8fc3459b3c797427700fd98fee0883d7",
+      "aqa": "4bba8ebacb66773b23821c36d3df3908ff2880919f16153d76af8ea3631c1d86",
+      "ocr": "69e7555620719430a8bf6f1072453ce259a88aa8ac0995f795ff48d2b3a4e0b2",
       "reason": "Shared animation registry only: two existing membrane animations (simple diffusion, channel protein) were re-rendered with direct labels instead of a colour key, so their size, captions and descriptions changed. The same animations serve AQA and OCR, so no separate OCR change is needed."
     },
     {
       "id": "module2-gene-code",
-      "aqa": "12136b5ded78c3e94fc4607124071a9d710a6faeeee0f87fda00c21ec69f5464",
-      "ocr": "817e77671353cf5609876a515489989a82ef4faa60492186b8074d6debd19f83",
+      "aqa": "43b1f055f299fb9e9f9d69b34a46e5c2faa98f9ddcbbea0451a8e296ae254ac2",
+      "ocr": "c052d81127c1ff0ae0015d7045b02a95998ec2a39670a2b6bbcf34a8b6328e0e",
       "reason": "Shared animation registry only: two existing membrane animations (simple diffusion, channel protein) were re-rendered with direct labels instead of a colour key, so their size, captions and descriptions changed. The same animations serve AQA and OCR, so no separate OCR change is needed."
     },
     {
       "id": "module2-gene-transcription",
-      "aqa": "23da5f89b1ac3a0a476447218a8e1054b15c8f12290b6beb644f67dc4e927cd0",
-      "ocr": "ffe2ef78a1554949ef748206e002799a2e89ff518d827ac2781c7ea3ef8f8a98",
+      "aqa": "de792035b5078b588bdb50ec9a6f758d23f7b64a440218a24f90af45031fa082",
+      "ocr": "bb93ba9105015bfca41b629b8d684f55af9caf9ea4baa7380ac4abde64c70787",
       "reason": "Shared animation registry only: two existing membrane animations (simple diffusion, channel protein) were re-rendered with direct labels instead of a colour key, so their size, captions and descriptions changed. The same animations serve AQA and OCR, so no separate OCR change is needed."
     },
     {
       "id": "module2-gene-translation",
-      "aqa": "8d34f1e48933d27b6829231707728c9726590bdc914b604d45ae8eeb5d54da34",
-      "ocr": "94ab9a99e8b2caef66393d5ed2a1bf6383dd94fc3298c27e95028006fdd63206",
+      "aqa": "0c2e768b758685c78559dabf4462b16c352cc90975424e4b37b359c00dcee1a6",
+      "ocr": "9a0a3414204c8a529979fac924f23bf4b57fc1b2ead9e20a4502ba47525385b9",
       "reason": "Shared animation registry only: two existing membrane animations (simple diffusion, channel protein) were re-rendered with direct labels instead of a colour key, so their size, captions and descriptions changed. The same animations serve AQA and OCR, so no separate OCR change is needed."
     },
     {
