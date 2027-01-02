@@ -1,3 +1,4 @@
+import {currentFooter} from './ocr-current-footer.mjs';
 import assert from 'node:assert/strict';import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 const root='data/ocr-biology-a/module2/source-code/enzyme-support/alevel/independent-practice/enzyme-rate-evidence/',target='public/ocr-biology-a/module2/enzymes/practical/practice/';let html=readFileSync(root+'index.html','utf8'),js=readFileSync(root+'marking.js','utf8');
 const rep=(s,a,b)=>{assert(s.includes(a),`Missing source anchor: ${a}`);return s.replace(a,b);};
@@ -18,4 +19,5 @@ html=rep(html,'Doubling the enzyme concentration did <u>not</u> double the rate.
 html=rep(html,'The <strong>substrate concentration is limiting</strong>, so some active sites are <strong>not occupied</strong>.','One possible explanation is that the <strong>substrate concentration is limiting</strong>, so some active sites are <strong>not occupied</strong>.');
 js=rep(js,'The **substrate concentration is limiting**, so some active sites are **not occupied**.','One possible explanation is that the **substrate concentration is limiting**, so some active sites are **not occupied**.');
 html=html.replace('</head>','<link rel="stylesheet" href="/ocr-biology-a/skin.css"></head>').replace(/(class="narajos-course" href=")[^"]*(">)A-level Biology/,'$1/ocr-biology-a/$2OCR Biology A');
-const files={'index.html':html,'marking.js':js};if(process.argv.includes('--verify')){for(const [name,data] of Object.entries(files))assert.equal(readFileSync(target+name,'utf8'),data);console.log('OCR enzyme evidence practice matches copied source and adaptations.');}else{mkdirSync(target,{recursive:true});for(const [name,data] of Object.entries(files))writeFileSync(target+name,data);console.log('Copied OCR enzyme evidence independent practice.');}
+const files={'index.html':html,'marking.js':js};for(const name in files)files[name]=currentFooter(files[name]);
+if(process.argv.includes('--verify')){for(const [name,data] of Object.entries(files))assert.equal(readFileSync(target+name,'utf8'),data);console.log('OCR enzyme evidence practice matches copied source and adaptations.');}else{mkdirSync(target,{recursive:true});for(const [name,data] of Object.entries(files))writeFileSync(target+name,data);console.log('Copied OCR enzyme evidence independent practice.');}
