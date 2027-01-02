@@ -678,7 +678,7 @@ export const gcseLearnTextP1 = {
   idea: "UK mains electricity is an alternating supply of about 230 V at 50 Hz.",
   parts: [
    ["Direct and alternating", "A cell gives a direct potential difference (dc). It stays in one direction. Mains electricity gives an alternating potential difference (ac). It keeps changing direction. The graphs below show both."],
-   ["The UK mains supply", "Mains electricity in the UK is an ac supply. It has a frequency of 50 Hz and a potential difference of about 230 V. A frequency of 50 Hz means 50 cycles every second."],
+   ["The UK mains supply", "Mains electricity in the UK is an ac supply. It has a frequency of 50 Hz and a potential difference of about 230 V. A frequency of 50 Hz means 50 cycles every second. Other countries can use a different supply, so chargers list the input that they accept. The photo below shows one."],
    ["Three-core cable", "Most appliances are connected to the mains by three-core cable. It has three wires. The live wire is brown. The neutral wire is blue. The earth wire has green and yellow stripes. The diagram below shows them. The photo shows them inside a plug."],
    ["The job of each wire", "The live wire carries the alternating potential difference from the supply. The neutral wire completes the circuit. The earth wire is a safety wire. It stops the appliance becoming live. It carries a current only if there is a fault."],
    ["Why the live wire is dangerous", "The live wire is at about 230 V. The neutral wire and the earth wire are at, or close to, 0 V. If you touch the live wire, there is a large potential difference between the wire and the earth. So a current passes through your body to the earth. The live wire is dangerous even when a switch in the circuit is open."]

@@ -128,7 +128,9 @@ export const gcseLearnPhotos = {
       note: "Fine hairs cover this Mimosa stem, seen magnified. Hairs can deter animals from feeding on a plant."},
     {after: 1, animation: "own-mimosa-leaves-folding-when-touched"},
     {after: 1, id: "mimosa-leaflet-bases-magnified", title: "Where the leaf folds",
-      note: "Mimosa leaflets, seen magnified. When a leaf is touched, water moves out of cells in the pale swellings at the base of each leaflet, so the leaflets fold."}
+      note: "Mimosa leaflets, seen magnified. When a leaf is touched, water moves out of cells in the pale swellings at the base of each leaflet, so the leaflets fold."},
+    {after: 2, id: "peace-lily-yellow-leaves", title: "Why have these leaves turned yellow?",
+      note: "One possible cause is a lack of magnesium ions, which plants need to make chlorophyll. Old age or too much or too little water can also turn leaves yellow. How could a grower find out which it is?"}
   ],
   "b7-foodsecurity": [
     {after: 0, id: "barley-ears-in-field", title: "A barley field",
@@ -138,7 +140,9 @@ export const gcseLearnPhotos = {
     {after: 0, id: "banana-with-mould", title: "A banana starting to decay",
       note: "The fuzzy growth on the black tip looks like mould. Mould is a fungus, one of the decomposers."},
     {after: 0, id: "pin-mould-on-twig", title: "Mould on a twig",
-      note: "Mould is growing on this twig. The fine white threads are the fungus spreading over the wood. The tiny black spheres look like its spore cases. Mould is one of the decomposers."}
+      note: "Mould is growing on this twig. The fine white threads are the fungus spreading over the wood. The tiny black spheres look like its spore cases. Mould is one of the decomposers."},
+    {after: 0, id: "frosty-fallen-leaves", title: "Leaves in the frost",
+      note: "These fallen leaves are covered in frost. In cold conditions the enzymes of decomposers work slowly, so the leaves decay slowly."}
   ],
   "b5-water": [
     {after: 1, id: "kidney-cut-open-labelled", title: "A kidney cut in half",
@@ -217,6 +221,8 @@ export const gcseLearnPhotos = {
   ],
   "p2-mains": [
     {after: 0, build: directAlternating},
+    {after: 1, id: "charger-input-label", title: "Mains differs between countries",
+      note: "UK mains is about 230 V at 50 Hz. In the USA it is about 120 V at 60 Hz. This label lists an input of 110 to 220 V, so 230 V is above its range. Check the label before you plug in a device."},
     {after: 2, build: threeCoreCable},
     {after: 2, id: "uk-plug-wiring-inside", title: "Inside a plug",
       note: "The three wires of the cable go to different places in the plug. One of them is connected to the fuse, which is the small tube on the right."}
@@ -360,8 +366,12 @@ export const gcseLearnPhotos = {
     {after: 2, id: "cheek-cell-with-bacteria", title: "Comparing sizes",
       note: "A is the nucleus of a human cheek cell. B marks some bacteria from the mouth. Each bacterium is far smaller than the cheek cell, and is not much bigger than a dot at this magnification."}
   ],
-  "b1-stem": {after: 1, id: "neurons-from-embryonic-stem-cells", title: "Nerve cells grown from stem cells",
+  "b1-stem": [
+    {after: 1, id: "neurons-from-embryonic-stem-cells", title: "Nerve cells grown from stem cells",
     note: "These nerve cells were grown from embryonic stem cells. The green threads are parts of the nerve cells and the blue dots are nuclei. The colours come from fluorescent stains."},
+    {after: 1, id: "pollarded-plane-new-shoots", title: "New shoots after pollarding",
+      note: "This tree has been pollarded, which means that its branches were cut back to the same places. Many new shoots have grown from each knobbly end. Dividing cells in meristem tissue make the new growth."}
+  ],
   "b1-sav": [
     {after: 0, build: agarCubes},
     {after: 1, id: "amoeba-proteus-pseudopodia", title: "A single-celled organism: an amoeba",
@@ -774,7 +784,9 @@ export const gcseLearnPhotos = {
     {after: 1, id: "upsala-glacier-from-space", title: "A glacier that is getting shorter",
     note: "The Upsala Glacier in Argentina, seen from the International Space Station in 2013. The glacier is the white mass on the left. It ends at a lake, where blocks of ice break off. NASA reports that the end of the glacier moved back by about 3.6 km between 2002 and 2013."},
     {after: 1, id: "comma-butterfly-wales", title: "A butterfly that has spread north",
-      note: "A comma butterfly in Wales. Since the 1970s, this species has spread north through Britain and into Scotland. Scientists think that the warmer climate is one of the reasons."}
+      note: "A comma butterfly in Wales. Since the 1970s, this species has spread north through Britain and into Scotland. Scientists think that the warmer climate is one of the reasons."},
+    {after: 1, id: "snowdrops-in-early-january", title: "Snowdrops in early January",
+      note: "These snowdrops were already in bud on 2 January 2027. In the UK, snowdrops first flower on 25 January on average (Woodland Trust records, 2001 to 2025). Temperature affects when they flower. One early year does not show climate change, but records over many years can."}
   ],
   "p1-ke": {after: 3, id: "meteor-crater-from-space", title: "Meteor Crater, Arizona",
     note: "Seen from the International Space Station in 2026. The crater is about 1.2 km across. A meteorite made it about 50,000 years ago."},
@@ -987,6 +999,7 @@ export const gcseLearnPhotos = {
       note: "Swans, gulls and other water birds are crowding into the same place. When different species need the same food, they compete for it."},
     {after: 1, id: "coots-fighting", title: "Competition between two coots",
       note: "Two coots fighting on the water in London. They are the same species, so they need the same food, mates and territory."},
+    {after: 1, animation: "own-pigeons-feeding-on-ground"},
     {after: 2, id: "hooked-fruits-dog-fur", title: "Seeds carried by an animal",
     note: "Wood avens fruits (A) have hooked tips (B) that catch in fur (C). The animal carries the seeds away from the parent plant, so the seedlings do not compete with it for light, water and mineral ions."},
     {after: 2, animation: "own-bumblebee-on-blossom"},
@@ -1043,7 +1056,9 @@ export const gcseLearnPhotos = {
     {after: 0, id: "one-crop-and-many-species", title: "One crop, or many species",
     note: "A: a field planted with one crop, lavender. B: many kinds of flowering plant and grass growing together."},
     {after: 0, id: "echidna-skeleton-red-list-label", title: "An endangered species",
-      note: "This skeleton is from a western long-beaked echidna, an egg-laying mammal from New Guinea. The label says that it is Critically Endangered, which means it is at extremely high risk of dying out."}
+      note: "This skeleton is from a western long-beaked echidna, an egg-laying mammal from New Guinea. The label says that it is Critically Endangered, which means it is at extremely high risk of dying out."},
+    {after: 1, id: "hedge-cut-back-two-views", title: "Trimming a hedge",
+    note: "A: a hedge beside a path. B: split branch ends where the hedge has been cut back. Trimming removes some food, shelter and nesting places for a while, but the plants stay rooted and can grow again. Deforestation removes whole trees and the land is often used for something else, so habitats are lost for much longer."}
   ],
   "b6-variation": [
     {after: 0, id: "frog-on-hand", title: "A yellow-orange frog",
@@ -1059,6 +1074,11 @@ export const gcseLearnPhotos = {
     {after: 0, id: "antibiotic-disc-ring", title: "A ring of antibiotic discs",
       note: "Each coloured disc on this ring holds a different antibiotic, shown by its letters. PG is penicillin. The ring is placed on agar covered with bacteria."},
     ...[].concat(gcseLearnFigures["b1-culture"])
+  ],
+  "p6-reflection": [
+    {after: 0, id: "canal-water-reflection", title: "Reflection in still water",
+      note: "Light from the trees reflects off the water and reaches your eyes. The water is very still, so its surface is smooth and the reflection is clear."},
+    ...[].concat(gcseLearnFigures["p6-reflection"] || [])
   ],
   "b1-micro": [
     {after: 0, id: "stained-cells-light-microscope", title: "Cells seen through a light microscope",
