@@ -1,0 +1,2624 @@
+{
+  "sourceCommit": "7bf38a545819f1957b20eff69d5ea78ca6ecf3d8",
+  "hashes": {
+    "index.html": "11bf703f9cac287db4969534ed36bc5e48c24c7a54879e896bfd899f443ead04",
+    "teaching-data.js": "da9dc0dbc719003834794a159e3766a6b6212cd5faeb3d95b0ba7ac583560b8d",
+    "questions/a4.js": "7122104a1e23b2a481af8f3814daea80b31ccf54859b706e8ac4713bec87a0af",
+    "questions/a7.js": "59f2525083eff6f02223c42b2a98d45835e191ad9545bc7265fa9e0fe20621e5",
+    "photo-questions.js": "ab409609b27797f9f3fd705c3710f31149de7fd634387bb42c73b4e180e09aef",
+    "vocabulary-topics-1-4.js": "b8d9d939628451013238c6cc3a2b6dc6cb98a73bcee04c5c4edd24d78af5ee1f",
+    "vocabulary-topics-5-8.js": "7a56486c4699fc97c7674a243d0e86222d781115ab2a251cfca8015fab70b0b9",
+    "lesson-challenges/engine.js": "e5b09577c058662e9dba767f78ac2e740468dd58b58a286651cd72e67b9eaafc",
+    "lesson-challenges/topic4.js": "afd6804ddf4f82630d08ede5c6c3196edf3e287fc49ceb1e1b2692a9d0024236",
+    "lesson-challenges/topic7.js": "2960fe062be3a694b92d37afca6f084ab52f33a5bba4c51cde46e817a8929602",
+    "diversity-evidence/learning.js": "04ba4ead5ca0314fbe9bf84b1c15dbda32623afef1b907932c8c62a28d365921",
+    "diversity-evidence/learning.css": "febc6e191fccc871474960b49af6b23cfcc179925b3933b593f4a941515eb007",
+    "transect-evidence/challenge.js": "497e8dd6f68f2faf58769ea612a940766abea42b0495cd1f9617dbf460664e72",
+    "transect-evidence/learning.css": "51ac64500a2ba4211f5281419dfbb507d74a446d93f1702e124ac2a257c8ac3b",
+    "required-practicals.js": "4a3822fc9cf58dfd8df260230ade8d5dcd2d77696a50a47734fd288658c2116d",
+    "practical-simulations.js": "8aa450072949705f756be06cb59e6231a0f7b765742c42c8f7b9d54a1fb77fe8",
+    "independent-practice/transect-evidence/index.html": "f292e53110f07f31e7a5ab476068ea77380b510fa48340cbe421b83f0d334e6f",
+    "independent-practice/transect-evidence/marking.js": "638c0da818e4f5c8f7c6237dbf4cd187b45d1a3c1df27098338dd0fc4becba9c",
+    "independent-practice/diversity-evidence/index.html": "a025fd3db50e54527d31df8fe9a2c42b2687ca286251c7336e324fd42527d49b",
+    "independent-practice/diversity-evidence/marking.js": "533579263e32d3c8c1ab07031251334777c70f9ca8f241a60e927287394bb6f4"
+  },
+  "copies": {
+    "biodiversity": {
+      "concept": {
+        "id": "biodiv",
+        "title": "Biodiversity and the index of diversity",
+        "spec": "3.4.6",
+        "needs": [],
+        "key": [
+          "Biodiversity can relate to a range of habitats, from a small local habitat to the whole Earth.",
+          "<b>Species richness</b> is a measure of the number of different species in a community.",
+          "An <b>index of diversity</b> describes the relationship between the number of species in a community and the number of individuals in each species: <b>d = N(N − 1) ÷ Σn(n − 1)</b>, where N is the total number of organisms of all species and n is the number of each species. <a href='#practice-indiv' target='_blank' rel='noopener noreferrer'>Worked calculation and practice (opens in a new tab)</a>",
+          "Farming techniques (removing hedgerows, monoculture, pesticides, herbicides) reduce biodiversity. Conservation must be balanced with farming."
+        ],
+        "gate": "Species richness ignores how evenly individuals are spread; the index of diversity does not. That is the whole point of the formula.",
+        "st": 1,
+        "qs": []
+      },
+      "family": {
+        "id": "a4biodiv",
+        "title": "Index of diversity",
+        "topics": [
+          "a4"
+        ],
+        "papers": [
+          "p2",
+          "p3"
+        ],
+        "principle": "Species richness only counts species. The index of diversity, d = ⟦N(N − 1)|Σn(n − 1)⟧, also uses how many individuals each species has, so it shows how evenly they are spread.",
+        "keyFigure": "ALevelCatchupFigures:biodiv/0",
+        "links": [
+          {
+            "text": "Worked calculation and practice (opens in a new tab)",
+            "href": "#practice-indiv",
+            "newTab": true
+          }
+        ],
+        "stepFigures": [
+          null,
+          "idiv/0",
+          null,
+          null,
+          "idiv/1",
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "stepPhotos": {
+          "7": "barley-and-meadow"
+        },
+        "stepHeadings": [
+          "",
+          "Richness is not enough",
+          "The formula",
+          "Find N(N − 1)",
+          "Find n(n − 1) for each species",
+          "Add them up",
+          "Divide",
+          "What d tells you",
+          "Put it together",
+          "Try another"
+        ],
+        "model": [
+          "",
+          "Species richness is the number of different species in a community. It ignores how many individuals each species has. Two communities can have the same richness and very different biodiversity.",
+          "The index of diversity is d = ⟦N(N − 1)|Σn(n − 1)⟧. N is the total number of organisms of all species. n is the number of organisms of one species. Σ means add up the values for every species.",
+          "Start with the top of the fraction. Add up the individuals of every species to get N. Then work out N × (N − 1).",
+          "Now the bottom of the fraction. For each species, work out n × (n − 1). A species with only one individual gives n(n − 1) = 1 × 0 = 0.",
+          "Add the n(n − 1) values for all the species. That total is Σn(n − 1).",
+          "Divide the top by the bottom: d = ⟦N(N − 1)|Σn(n − 1)⟧. Work out the top and the bottom first, then divide once.",
+          "A higher index of diversity means a more diverse community, with individuals spread more evenly across species. A low index means one or two species dominate.",
+          "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
+          "The same method, with different numbers."
+        ],
+        "checks": [
+          {
+            "label": "Prior learning check",
+            "kind": "choice",
+            "prompt": "A pond has 12 frogs, 8 newts and 5 snails. What is the species richness?",
+            "options": [
+              [
+                "3",
+                ""
+              ],
+              [
+                "25",
+                "That is the total number of individuals. Richness counts species."
+              ],
+              [
+                "12",
+                "That is the biggest count. Richness is the number of different species."
+              ]
+            ],
+            "answer": 0,
+            "why": "There are three different species, so the species richness is 3.",
+            "hints": [
+              "Count the kinds of animal, not the animals."
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "Communities P and Q both have 3 species and 30 individuals in total. Q has 28 of one species and 1 of each of the others. Which statement is correct?",
+            "options": [
+              [
+                "Q has the same richness as P but is less diverse, because one species dominates",
+                ""
+              ],
+              [
+                "Q is more diverse than P because it has more individuals of one species",
+                "More individuals of one species does not mean more diversity."
+              ],
+              [
+                "Q and P are equally diverse because their richness is the same",
+                "Richness ignores how evenly the individuals are spread."
+              ]
+            ],
+            "answer": 0,
+            "why": "Richness is the same (3), but nearly all the individuals in Q belong to one species, so Q is less diverse.",
+            "hints": [
+              "Look at how evenly the 30 individuals are shared between the species."
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "In d = ⟦N(N − 1)|Σn(n − 1)⟧, what does n stand for?",
+            "options": [
+              [
+                "The number of individuals of one species",
+                ""
+              ],
+              [
+                "The total number of individuals of all species",
+                "That is N, with a capital letter."
+              ],
+              [
+                "The number of species",
+                "Species richness is not part of the formula. n is about individuals."
+              ]
+            ],
+            "answer": 0,
+            "why": "n is the number of individuals of a single species. Σ adds the n(n − 1) values for all the species.",
+            "hints": [
+              "Capital N is the whole sample. Lower-case n is one species."
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "number",
+            "prompt": "A sample has three species with 6, 3 and 1 individuals. N = 10. Calculate N(N − 1).",
+            "answer": 90,
+            "why": "N − 1 = 9, so N(N − 1) = 10 × 9 = 90.",
+            "hints": [
+              "Multiply N by one less than N."
+            ],
+            "numberFeedback": {
+              "10": "That is N. Multiply it by (N − 1) = 9.",
+              "100": "That is N × N. The formula uses N × (N − 1)."
+            }
+          },
+          {
+            "label": "Quick check",
+            "kind": "number",
+            "prompt": "One species has 6 individuals. Calculate n(n − 1) for that species.",
+            "answer": 30,
+            "why": "n − 1 = 5, so n(n − 1) = 6 × 5 = 30.",
+            "hints": [
+              "Multiply 6 by one less than 6."
+            ],
+            "numberFeedback": {
+              "6": "That is n. Multiply it by (n − 1) = 5.",
+              "36": "That is n × n. The formula uses n × (n − 1)."
+            }
+          },
+          {
+            "label": "Quick check",
+            "kind": "number",
+            "prompt": "The three species have n(n − 1) values of 30, 6 and 0. Calculate Σn(n − 1).",
+            "answer": 36,
+            "why": "30 + 6 + 0 = 36.",
+            "hints": [
+              "Add the three values."
+            ],
+            "numberFeedback": {
+              "90": "That is N(N − 1), the top of the fraction. Σn(n − 1) is the sum of the species values."
+            }
+          },
+          {
+            "label": "Quick check",
+            "kind": "number",
+            "prompt": "For the same sample, N(N − 1) = 90 and Σn(n − 1) = 36. Calculate d.",
+            "answer": 2.5,
+            "why": "d = ⟦90|36⟧ = 2.5.",
+            "hints": [
+              "Divide the top (90) by the bottom (36)."
+            ],
+            "numberFeedback": {
+              "54": "That subtracts. Divide 90 by 36.",
+              "0.4": "That divides the wrong way round. The top is N(N − 1) = 90."
+            }
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "Community P has d = 3.22 and community Q has d = 1.15. What does this show?",
+            "options": [
+              [
+                "P is more diverse than Q",
+                ""
+              ],
+              [
+                "Q is more diverse than P",
+                "A higher index means more diversity."
+              ],
+              [
+                "They are equally diverse",
+                "The indices are different, so the diversity is different."
+              ]
+            ],
+            "answer": 0,
+            "why": "A higher index of diversity means a more diverse community.",
+            "hints": [
+              "Which community has the bigger d?"
+            ]
+          },
+          {
+            "label": "Try this question",
+            "kind": "number",
+            "prompt": "A sample of beetles contains four species with 7, 5, 3 and 1 individuals. Calculate the index of diversity, d = ⟦N(N − 1)|Σn(n − 1)⟧. Give your answer to 3 significant figures.",
+            "answer": 3.53,
+            "why": "N = 16, so N(N − 1) = 240. Σn(n − 1) = 42 + 20 + 6 + 0 = 68. d = ⟦240|68⟧ = 3.53.",
+            "hints": [
+              "Find N first, then N(N − 1), then each n(n − 1)."
+            ],
+            "numberFeedback": {
+              "68": "That is only the bottom of the fraction. Divide 240 by 68.",
+              "240": "That is only the top of the fraction. Divide by Σn(n − 1).",
+              "3.05": "That leaves out the minus 1 in the formula. Use N(N − 1) and n(n − 1)."
+            },
+            "worked": [
+              "Add the individuals: N = 7 + 5 + 3 + 1 = 16.",
+              "Top: N(N − 1) = 16 × 15 = 240.",
+              "Bottom: 7 × 6 = 42, 5 × 4 = 20, 3 × 2 = 6, 1 × 0 = 0.",
+              "Σn(n − 1) = 42 + 20 + 6 + 0 = 68.",
+              "d = ⟦240|68⟧ = 3.53 (3 significant figures)."
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "number",
+            "prompt": "A sample has four species with 9, 6, 3 and 2 individuals. Calculate d. Give your answer to 3 significant figures.",
+            "answer": 3.45,
+            "why": "N = 20, so N(N − 1) = 380. Σn(n − 1) = 72 + 30 + 6 + 2 = 110. d = ⟦380|110⟧ = 3.45.",
+            "hints": [
+              "N(N − 1) ÷ Σn(n − 1), working out each part first."
+            ],
+            "numberFeedback": {
+              "380": "That is only the top of the fraction. Divide by Σn(n − 1).",
+              "3.08": "That leaves out the minus 1. Use N(N − 1) and n(n − 1)."
+            }
+          }
+        ],
+        "tasks": [
+          {
+            "kind": "number",
+            "guided": true,
+            "prompt": "A sample has two species with 4 and 2 individuals. Calculate Σn(n − 1).",
+            "answer": 14,
+            "hints": [
+              "4 × 3 plus 2 × 1."
+            ],
+            "why": "4 × 3 = 12 and 2 × 1 = 2, so Σn(n − 1) = 14."
+          },
+          {
+            "kind": "number",
+            "prompt": "A sample has three species with 8, 4 and 3 individuals. Calculate the index of diversity, d = ⟦N(N − 1)|Σn(n − 1)⟧. Give your answer to 2 decimal places.",
+            "answer": 2.84,
+            "hints": [
+              "N = 15. Work out N(N − 1) and each n(n − 1)."
+            ],
+            "why": "N = 15, so N(N − 1) = 210. Σn(n − 1) = 56 + 12 + 6 = 74. d = ⟦210|74⟧ = 2.84."
+          }
+        ],
+        "catchup": "a4-biodiv",
+        "specification": "3.4.6",
+        "schemaVersion": 1
+      },
+      "questions": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "q": "From GCSE: what is biodiversity?",
+          "opts": [
+            "The variety of living things in an area",
+            "The number of trees in a forest",
+            "The mass of living things in an area",
+            "The size of a habitat"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "The number of trees counts only part of the living community; it does not describe biodiversity on its own.",
+            "Biomass is the mass of biological material; it measures mass rather than biodiversity.",
+            "Habitat size describes an area, not the biodiversity within it."
+          ],
+          "why": "Biodiversity is the variety of all the different species in an area."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "What is species richness?",
+          "opts": [
+            "The number of different species living together in a community",
+            "The number of individuals of each species found in the habitat",
+            "The total number of organisms in a habitat",
+            "The number of different alleles in a population"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "That is used in the index of diversity, but it is not species richness.",
+            "That is N in the formula.",
+            "That is genetic diversity."
+          ],
+          "why": "Species richness counts species only."
+        },
+        {
+          "t": "gen",
+          "tier": "F",
+          "g": "indiv"
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "Look at the table. Calculate the index of diversity for habitat X. Give your answer to 2 decimal places.",
+          "a": 3.95,
+          "unit": "",
+          "why": "d = ⟦N(N − 1)|Σn(n − 1)⟧. N = 30, so N(N − 1) = 870. Σn(n − 1) = 90 + 90 + 20 + 20 = 220. d = ⟦870|220⟧ = 3.95.",
+          "fig": "idxTable",
+          "tol": 0.011,
+          "alt": "fx15"
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "Another habitat has four species with 12, 8, 6 and 4 individuals. Calculate the index of diversity, d = ⟦N(N − 1)|Σn(n − 1)⟧. Give your answer to 2 decimal places.",
+          "a": 3.78,
+          "unit": "",
+          "why": "d = ⟦N(N − 1)|Σn(n − 1)⟧. N = 30, so N(N − 1) = 870. Σn(n − 1) = 132 + 56 + 30 + 12 = 230. d = ⟦870|230⟧ = 3.78.",
+          "tol": 0.011,
+          "alt": "fx15"
+        },
+        {
+          "t": "num",
+          "tier": "H",
+          "q": "Look at the table. Calculate the index of diversity for habitat Y. Give your answer to 2 decimal places.",
+          "a": 1.44,
+          "unit": "",
+          "why": "d = ⟦N(N − 1)|Σn(n − 1)⟧. N(N − 1) = 870. Σn(n − 1) = 600 + 2 + 2 + 0 = 604. d = ⟦870|604⟧ = 1.44.",
+          "fig": "idxTable",
+          "tol": 0.011,
+          "alt": "fx16"
+        },
+        {
+          "t": "num",
+          "tier": "H",
+          "q": "Another habitat has four species with 20, 5, 3 and 2 individuals. Calculate the index of diversity, d = ⟦N(N − 1)|Σn(n − 1)⟧. Give your answer to 2 decimal places.",
+          "a": 2.13,
+          "unit": "",
+          "why": "d = ⟦N(N − 1)|Σn(n − 1)⟧. N(N − 1) = 870. Σn(n − 1) = 380 + 20 + 6 + 2 = 408. d = ⟦870|408⟧ = 2.13.",
+          "tol": 0.011,
+          "alt": "fx16"
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "Look at the table. Both habitats have the same species richness. Which has the higher biodiversity?",
+          "opts": [
+            "Habitat X",
+            "Habitat Y",
+            "They are the same"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Its individuals are spread more evenly, so its index of diversity is higher",
+            "It has more individuals in total, so its index of diversity is higher",
+            "One species dominates the community, which makes the community more stable and diverse",
+            "Species richness is the only measure of biodiversity that really matters"
+          ],
+          "a2": 0,
+          "why": "The index of diversity takes into account how many individuals there are of each species, not just the number of species.",
+          "fig": "idxTable",
+          "fixed": true
+        },
+        {
+          "t": "multi",
+          "tier": "F",
+          "q": "Which three farming practices reduce biodiversity?",
+          "n": 3,
+          "opts": [
+            "Removing hedgerows",
+            "Growing a single crop over a large area (monoculture)",
+            "Using herbicides to kill weeds",
+            "Planting wildflower margins",
+            "Leaving ponds and wetlands"
+          ],
+          "a": [
+            0,
+            1,
+            2
+          ],
+          "why": "Wildflower margins and ponds are conservation measures."
+        },
+        {
+          "t": "build",
+          "tier": "F",
+          "q": "Build the formula for the index of diversity.",
+          "tiles": [
+            "d",
+            "=",
+            "N(N − 1)",
+            "÷",
+            "Σn(n − 1)"
+          ],
+          "extra": [
+            "×",
+            "N²"
+          ],
+          "chem": false,
+          "why": "d = ⟦N(N − 1)|Σn(n − 1)⟧."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "F",
+          "q": "A student wrote this about biodiversity.",
+          "text": "Species richness takes into account the number of individuals of each species as well as the number of species.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "Species"
+            ]
+          ],
+          "why": "This describes the index of diversity. Species richness only counts the number of species."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "A question asks: “Explain why an index of diversity may be more useful than species richness when comparing two habitats.” (2 marks) Which answer would score more marks?",
+          "cards": [
+            "The index of diversity also takes into account the number of individuals of each species, so it shows whether one species dominates.",
+            "The index of diversity includes the number of species, so it gives a more accurate count of how many species there are."
+          ],
+          "opts": [
+            "Answer A",
+            "Answer B",
+            "They would score the same"
+          ],
+          "fixed": true,
+          "a": 0,
+          "q2": "What is the best reason?",
+          "opts2": [
+            "Only A says the index uses the numbers of each species",
+            "B does not mention the number of species",
+            "B says ‘more accurate’, which is the key mark",
+            "A is longer, so it explains more"
+          ],
+          "a2": 0,
+          "why": "The index uses the abundance of each species; richness only counts species.",
+          "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        },
+        {
+          "t": "pairs",
+          "tier": "H",
+          "q": "Match each term to its meaning.",
+          "pairs": [
+            [
+              "Species richness",
+              "Number of different species in a community"
+            ],
+            [
+              "Index of diversity",
+              "Uses the number of species and the number of individuals of each species"
+            ],
+            [
+              "Community",
+              "All the populations of different species in a habitat"
+            ],
+            [
+              "Population",
+              "All the organisms of one species in a habitat"
+            ]
+          ],
+          "decoys": [
+            "Number of individuals of one species in a community"
+          ],
+          "why": "Species richness ignores how many of each species there are. The index of diversity takes both into account: d = ⟦N(N − 1)|Σn(n − 1)⟧."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "Habitat A has 5 species with 20 individuals of each. Habitat B has 5 species: 96 individuals of one, and 1 individual of each of the others. Which has the higher index of diversity?",
+          "opts": [
+            "Habitat A",
+            "Habitat B",
+            "They are the same"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Its individuals are spread more evenly between the species",
+            "Both habitats have the same species richness",
+            "It has the species with the most individuals",
+            "Index of diversity depends only on the number of species"
+          ],
+          "a2": 0,
+          "why": "Both have a species richness of 5 and N = 100. A: d = ⟦9900|1900⟧ = 5.2. B: d = ⟦9900|9120⟧ = 1.1. The index takes into account the number of individuals of each species.",
+          "fixed": true
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "H",
+          "q": "A student wrote this about ecology. Tap the word that is wrong.",
+          "text": "A community is all the organisms of one species living in a habitat at the same time.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "community"
+            ]
+          ],
+          "why": "That is a population. A community is all the populations of different species in a habitat."
+        },
+        {
+          "t": "num",
+          "tier": "H",
+          "q": "A sample contains three species with 5, 3 and 2 individuals. Use d = N(N − 1) ÷ Σn(n − 1) to calculate the index of diversity. Give your answer to 3 significant figures.",
+          "a": 3.21,
+          "unit": "",
+          "why": "d = ⟦N(N − 1)|Σn(n − 1)⟧. N = 10, so N(N − 1) = 90. Σn(n − 1) = 20 + 6 + 2 = 28. d = ⟦90|28⟧ = 3.21."
+        },
+        {
+          "t": "table",
+          "tier": "H",
+          "q": "Complete the table to calculate the index of diversity, d = ⟦N(N − 1)|Σn(n − 1)⟧, for this sample. Give d to 3 significant figures.",
+          "cols": [
+            "Species",
+            "Number of individuals, n",
+            "n(n − 1)"
+          ],
+          "rows": [
+            [
+              "A",
+              "10",
+              "{#90}"
+            ],
+            [
+              "B",
+              "6",
+              "{#30}"
+            ],
+            [
+              "C",
+              "4",
+              "{#12}"
+            ],
+            [
+              "Total",
+              "{#20}",
+              "{#132}"
+            ],
+            [
+              "Index of diversity, d",
+              "",
+              "{#2.88}"
+            ]
+          ],
+          "why": "d = ⟦N(N − 1)|Σn(n − 1)⟧. N = 20, so N(N − 1) = 380. Σn(n − 1) = 132. d = ⟦380|132⟧ = 2.88."
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "Which statement about species richness and index of diversity is correct?",
+          "opts": [
+            "Index of diversity also uses the number of individuals of each species",
+            "Species richness also uses the number of individuals of each species",
+            "They are two names for the same measurement of biodiversity",
+            "Index of diversity is the number of species in a community"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Species richness is only the number of species.",
+            "They measure different things.",
+            "That is species richness."
+          ],
+          "why": "A habitat dominated by one species has a low index of diversity, even if its species richness is high."
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Define species richness and index of diversity.",
+          "marks": [
+            "Species richness is the number of different species in a community (or habitat)",
+            "The index of diversity is the relationship between the number of species and the number of individuals in each species"
+          ],
+          "why": "“Number of species in a population” is rejected: richness is for a community. The formula d = N(N − 1) ÷ Σn(n − 1) with N and n explained is also accepted."
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Farm A and farm B were compared. The mean ± 2 SD range for species richness was 44 to 52 on farm A and 28 to 38 on farm B. The mean ± 2 SD range for the index of diversity was 18 to 30 on farm A and 22 to 34 on farm B. Describe what the data show about the difference in biodiversity between the farms.",
+          "marks": [
+            "Species richness: the ranges do not overlap, so the difference is significant (not due to chance)",
+            "Index of diversity: the ranges overlap, so there is no significant difference (any difference could be due to chance)"
+          ],
+          "why": "Treat each measure separately. Overlap of mean ± 2 SD suggests the difference may be due to chance; no overlap suggests it is not."
+        }
+      ],
+      "photos": [],
+      "vocabulary": [
+        {
+          "id": "biodiversity",
+          "term": "Biodiversity",
+          "meaning": "The variety of life in an area. It can include variety within species, between species and between habitats.",
+          "topics": [
+            4,
+            7
+          ],
+          "prerequisites": [
+            "species"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/47-1-the-biodiversity-crisis"
+          ],
+          "catchup": "#catchup-a4-biodiv"
+        },
+        {
+          "id": "species-richness",
+          "term": "Species richness",
+          "meaning": "The number of different species in a community.",
+          "topics": [
+            4,
+            7
+          ],
+          "prerequisites": [
+            "species"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/47-1-the-biodiversity-crisis"
+          ],
+          "catchup": "#catchup-a4-biodiv",
+          "here": "Richness does not depend on how many individuals of each species are present."
+        },
+        {
+          "id": "species-diversity",
+          "term": "Species diversity",
+          "meaning": "The variety of species in a community, taking into account both the number of species and how many individuals of each are present.",
+          "topics": [
+            4,
+            7
+          ],
+          "prerequisites": [
+            "species"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/47-1-the-biodiversity-crisis"
+          ],
+          "catchup": "#catchup-a4-biodiv"
+        },
+        {
+          "id": "index-of-diversity",
+          "term": "Index of diversity",
+          "meaning": "A value that describes the relationship between the number of species in a community and the number of individuals in each species.",
+          "topics": [
+            4
+          ],
+          "prerequisites": [
+            "species"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/4-Genetics-Biodiversity-Classification/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/47-1-the-biodiversity-crisis"
+          ],
+          "catchup": "#catchup-a4-biodiv",
+          "variants": [
+            "diversity index"
+          ]
+        }
+      ],
+      "challenge": {
+        "diversity-read": {
+          "route": "challenge",
+          "title": "Distinguish the measures",
+          "intro": "<p>Researchers counted the plants in ten random quadrats in each of two fields. The counts are <strong>simulated</strong>.</p><div class=\"diversity-sample-data\" role=\"region\" aria-label=\"Community sample counts\" tabindex=\"0\"><table><caption>Plants counted in the sampled quadrats</caption><thead><tr><th scope=\"col\">Species</th><th scope=\"col\">Field A</th><th scope=\"col\">Field B</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>9</td><td>18</td></tr><tr><th scope=\"row\">2</th><td>7</td><td>2</td></tr><tr><th scope=\"row\">3</th><td>5</td><td>2</td></tr><tr><th scope=\"row\">4</th><td>3</td><td>2</td></tr></tbody></table></div>",
+          "kind": "choice",
+          "prompt": "How does observed species richness compare between the samples?",
+          "choices": [
+            [
+              "same",
+              "It is the same"
+            ],
+            [
+              "a",
+              "It is higher in A"
+            ],
+            [
+              "b",
+              "It is higher in B"
+            ]
+          ],
+          "answer": "same",
+          "hints": [
+            "Count species with at least one observed individual, rather than adding all the individuals."
+          ],
+          "correct": "Both samples contain four observed species. This does not mean their abundance distributions or indices are the same.",
+          "retry": "Species richness counts different species present, not the total plants or the abundance of the most common species.",
+          "model": "Observed species richness is four in each sample. The same richness can accompany different distributions of individuals.",
+          "next": "diversity-calc-a"
+        },
+        "diversity-calc-a": {
+          "route": "challenge",
+          "title": "Calculate the index for A",
+          "intro": "<p>Researchers counted the plants in ten random quadrats in each of two fields. The counts are <strong>simulated</strong>.</p><div class=\"diversity-sample-data\" role=\"region\" aria-label=\"Community sample counts\" tabindex=\"0\"><table><caption>Plants counted in the sampled quadrats</caption><thead><tr><th scope=\"col\">Species</th><th scope=\"col\">Field A</th><th scope=\"col\">Field B</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>9</td><td>18</td></tr><tr><th scope=\"row\">2</th><td>7</td><td>2</td></tr><tr><th scope=\"row\">3</th><td>5</td><td>2</td></tr><tr><th scope=\"row\">4</th><td>3</td><td>2</td></tr></tbody></table></div>",
+          "kind": "number",
+          "prompt": "Use d = N(N − 1) ÷ Σn(n − 1) to calculate the index of diversity for field A. Give your answer to two decimal places.",
+          "answer": 3.94,
+          "tolerance": 0.005,
+          "unitLabel": "",
+          "hints": [
+            "N = 24. Find n(n − 1) for each species, then add them."
+          ],
+          "correct": "N(N − 1) = 24 × 23 = 552. Σn(n − 1) = 72 + 42 + 20 + 6 = 140. d = ⟦552|140⟧ = 3.94.",
+          "retry": "Find N first, then calculate n(n − 1) for each species separately before adding.",
+          "model": "3.94.",
+          "next": "diversity-calc-b"
+        },
+        "diversity-calc-b": {
+          "route": "challenge",
+          "title": "Calculate the index for B",
+          "intro": "<p>Researchers counted the plants in ten random quadrats in each of two fields. The counts are <strong>simulated</strong>.</p><div class=\"diversity-sample-data\" role=\"region\" aria-label=\"Community sample counts\" tabindex=\"0\"><table><caption>Plants counted in the sampled quadrats</caption><thead><tr><th scope=\"col\">Species</th><th scope=\"col\">Field A</th><th scope=\"col\">Field B</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>9</td><td>18</td></tr><tr><th scope=\"row\">2</th><td>7</td><td>2</td></tr><tr><th scope=\"row\">3</th><td>5</td><td>2</td></tr><tr><th scope=\"row\">4</th><td>3</td><td>2</td></tr></tbody></table></div>",
+          "kind": "number",
+          "prompt": "Calculate the index of diversity for field B, to two decimal places.",
+          "answer": 1.77,
+          "tolerance": 0.005,
+          "unitLabel": "",
+          "hints": [
+            "N is also 24 for field B."
+          ],
+          "correct": "Σn(n − 1) = 306 + 2 + 2 + 2 = 312. d = ⟦552|312⟧ = 1.77.",
+          "retry": "For species 1, n(n − 1) = 18 × 17.",
+          "model": "1.77.",
+          "next": "diversity-explain"
+        },
+        "diversity-explain": {
+          "route": "challenge",
+          "title": "Explain the difference",
+          "intro": "<p>Researchers counted the plants in ten random quadrats in each of two fields. The counts are <strong>simulated</strong>.</p><div class=\"diversity-sample-data\" role=\"region\" aria-label=\"Community sample counts\" tabindex=\"0\"><table><caption>Plants counted in the sampled quadrats</caption><thead><tr><th scope=\"col\">Species</th><th scope=\"col\">Field A</th><th scope=\"col\">Field B</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>9</td><td>18</td></tr><tr><th scope=\"row\">2</th><td>7</td><td>2</td></tr><tr><th scope=\"row\">3</th><td>5</td><td>2</td></tr><tr><th scope=\"row\">4</th><td>3</td><td>2</td></tr></tbody></table></div>",
+          "kind": "written",
+          "prompt": "Explain why the index of diversity is higher for field A even though species richness is the same. (2 marks)",
+          "hints": [
+            "How are the 24 plants spread among the species?"
+          ],
+          "criteria": "<p>Mark points:</p><ul><li>The index takes into account the number of individuals of each species (as well as the number of species).</li><li>In B one species dominates (18 of 24), whereas in A individuals are spread more evenly among the species.</li></ul>",
+          "model": "The index takes into account how many individuals there are of each species, not just the number of species. In B, species 1 makes up 18 of the 24 plants, while in A the plants are spread more evenly.",
+          "next": "diversity-hedge"
+        },
+        "diversity-hedge": {
+          "route": "challenge",
+          "title": "Farming and biodiversity",
+          "intro": "<p>A farmer removes the hedgerows between several small fields to make one large field for a single crop.</p>",
+          "kind": "choice",
+          "prompt": "Why does this reduce biodiversity?",
+          "choices": [
+            [
+              "habitat",
+              "It removes habitats and food sources, and a monoculture supports fewer species"
+            ],
+            [
+              "yield",
+              "It reduces crop yield"
+            ],
+            [
+              "soil",
+              "It makes the soil more fertile"
+            ],
+            [
+              "pest",
+              "It increases the number of pest species, which increases diversity"
+            ]
+          ],
+          "answer": "habitat",
+          "hints": [
+            "What lives in hedgerows?"
+          ],
+          "correct": "Hedgerows provide habitats and food for many species; replacing them with one crop leaves fewer niches.",
+          "retry": "Think about habitats.",
+          "model": "Fewer habitats and a monoculture support fewer species.",
+          "next": "diversity-sample"
+        },
+        "diversity-sample": {
+          "route": "challenge",
+          "title": "Test the claim",
+          "intro": "<p>Researchers counted the plants in ten random quadrats in each of two fields. The counts are <strong>simulated</strong>.</p><div class=\"diversity-sample-data\" role=\"region\" aria-label=\"Community sample counts\" tabindex=\"0\"><table><caption>Plants counted in the sampled quadrats</caption><thead><tr><th scope=\"col\">Species</th><th scope=\"col\">Field A</th><th scope=\"col\">Field B</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>9</td><td>18</td></tr><tr><th scope=\"row\">2</th><td>7</td><td>2</td></tr><tr><th scope=\"row\">3</th><td>5</td><td>2</td></tr><tr><th scope=\"row\">4</th><td>3</td><td>2</td></tr></tbody></table></div><p>A has an unsprayed field margin; B is cropped to its boundary. The fields were not randomly assigned to these regimes and other conditions were not fully matched.</p>",
+          "kind": "written",
+          "prompt": "A student concludes that margins caused higher biodiversity throughout field A. Evaluate the evidence and propose one improvement that addresses a specific limitation.",
+          "hints": [
+            "Separate what the sample shows from the whole-field and causal claims. What was independently assigned or repeated?"
+          ],
+          "criteria": "Use the sample comparison; explain a sampling or causal limitation; give a linked improvement rather than a stock criticism.",
+          "model": "The sampled annual plants have a higher index in A, but that does not establish higher diversity of all organisms throughout the field. Random quadrats reduce placement bias, yet rare species or unsampled areas may be missed. One field per regime gives no independent replication of the management comparison, and unmeasured soil or previous land use could contribute. Randomly allocate margins across replicated independent plots, with appropriate controls and comparable surveys. Additional quadrats within these same two fields alone would not create independent treatment replication.",
+          "next": "diversity-yield"
+        },
+        "diversity-yield": {
+          "route": "challenge",
+          "title": "Cost of a margin",
+          "intro": "<p>In a different, simulated trial, twelve plots were randomly allocated to crop only or crop with an unsprayed margin, six plots each, for one season.</p><p id=\"diversity-scroll-help\" class=\"diversity-note\">Scroll the table sideways if needed; focus it to use the arrow keys.</p><div class=\"diversity-data\" role=\"region\" aria-label=\"Margin trial results\" aria-describedby=\"diversity-scroll-help\" tabindex=\"0\"><table><caption>Mean results after one season</caption><thead><tr><th scope=\"col\">Treatment</th><th scope=\"col\">Crop yield / tonnes per whole-plot hectare</th><th scope=\"col\">Observed plant species richness</th></tr></thead><tbody><tr><th scope=\"row\">Crop only</th><td>5.0</td><td>3</td></tr><tr><th scope=\"row\">With margin</th><td>4.6</td><td>6</td></tr></tbody></table></div><p>Yield is for the whole plot, including any margin.</p>",
+          "kind": "number",
+          "prompt": "Calculate the percentage reduction in mean crop yield with a margin.",
+          "answer": 8,
+          "tolerance": 0.01,
+          "unitLabel": "%",
+          "hints": [
+            "Divide the decrease by the crop-only yield."
+          ],
+          "correct": "⟦5.0 − 4.6|5.0⟧ × 100% = 8%.",
+          "retry": "Use the crop-only yield as the denominator.",
+          "model": "8%.",
+          "next": "diversity-decision"
+        },
+        "diversity-decision": {
+          "route": "challenge",
+          "title": "Balance the outcomes",
+          "intro": "<p>In a different, simulated trial, twelve plots were randomly allocated to crop only or crop with an unsprayed margin, six plots each, for one season.</p><p id=\"diversity-scroll-help\" class=\"diversity-note\">Scroll the table sideways if needed; focus it to use the arrow keys.</p><div class=\"diversity-data\" role=\"region\" aria-label=\"Margin trial results\" aria-describedby=\"diversity-scroll-help\" tabindex=\"0\"><table><caption>Mean results after one season</caption><thead><tr><th scope=\"col\">Treatment</th><th scope=\"col\">Crop yield / tonnes per whole-plot hectare</th><th scope=\"col\">Observed plant species richness</th></tr></thead><tbody><tr><th scope=\"row\">Crop only</th><td>5.0</td><td>3</td></tr><tr><th scope=\"row\">With margin</th><td>4.6</td><td>6</td></tr></tbody></table></div><p>Yield is for the whole plot, including any margin.</p>",
+          "kind": "written",
+          "prompt": "Calculate the percentage reduction in mean crop yield with a margin. Recommend a cautious next management step, weighing conservation against production and identifying evidence still needed.",
+          "hints": [
+            "Use crop-only yield as the percentage denominator. Distinguish richness, an index, crop yield and profit."
+          ],
+          "criteria": "Calculate the yield change; weigh the observed richness benefit against production; make a conditional decision and identify a relevant uncertainty.",
+          "model": "The reduction is ⟦5.0 − 4.6|5.0⟧ × 100% = 8%. Margins have higher observed plant richness but lower crop yield per whole-plot hectare. A limited trial with monitoring could be justified if its conservation benefit and cost are acceptable. The means do not show variability or establish statistical significance. Abundance data would allow an index comparison; costs and prices are needed for profit, and more seasons and other organisms would test wider conservation benefits. Other decisions justified with these trade-offs are defensible.",
+          "next": null
+        },
+        "diversity-calculate": {
+          "route": "challenge",
+          "title": "Calculate and interpret",
+          "intro": "<p>Researchers counted the plants in ten random quadrats in each of two fields. The counts are <strong>simulated</strong>.</p><div class=\"diversity-sample-data\" role=\"region\" aria-label=\"Community sample counts\" tabindex=\"0\"><table><caption>Plants counted in the sampled quadrats</caption><thead><tr><th scope=\"col\">Species</th><th scope=\"col\">Field A</th><th scope=\"col\">Field B</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>9</td><td>18</td></tr><tr><th scope=\"row\">2</th><td>7</td><td>2</td></tr><tr><th scope=\"row\">3</th><td>5</td><td>2</td></tr><tr><th scope=\"row\">4</th><td>3</td><td>2</td></tr></tbody></table></div>",
+          "kind": "written",
+          "prompt": "Use d = N(N − 1) ÷ Σn(n − 1) to calculate each index to two decimal places. Explain the difference despite equal richness.",
+          "hints": [
+            "First find N for each sample. Square brackets can help keep each n(n − 1) term separate before summing."
+          ],
+          "criteria": "Show the totals, both denominators and indices; use the distribution of individuals to explain the comparison.",
+          "model": "Both totals are 24, so N(N − 1) = 24 × 23 = 552. A: Σn(n − 1) = 72 + 42 + 20 + 6 = 140; d = ⟦552|140⟧ = 3.94. B: the sum is 306 + 2 + 2 + 2 = 312; d = 1.77. A is more even; B is dominated by species 1. Richness alone misses this difference. These are dimensionless sample indices, not percentages or evidence of statistical significance.",
+          "next": "diversity-sample"
+        }
+      }
+    },
+    "sampling": {
+      "concept": {
+        "id": "fieldwork",
+        "learnRoutes": true,
+        "title": "Quadrats and transects (RP12)",
+        "spec": "3.7.4",
+        "needs": [
+          "ecosys"
+        ],
+        "key": [
+          "<b>Random sampling</b> reduces selection bias but does not guarantee a representative sample. Lay out two tapes as axes, use a random number generator to get coordinates, and place the quadrat there.",
+          "Sample across the area of interest. A <b>running mean</b> shows how the estimate changes as you sample and can help judge when it has stabilised. Check that the sampling locations cover the area of interest.",
+          "To estimate population size, multiply mean number per quadrat by habitat area ÷ quadrat area. For example, 5 plants per 0.25 m² quadrat over 100 m² gives 5 × (⟦100|0.25⟧) = 2000 plants. The estimate relies on samples representing the habitat.",
+          "A <b>transect</b> is used where conditions change along a line (systematic sampling). Place quadrats at regular intervals along a tape.",
+          "Abundance can be measured as a count, as percentage cover, or as frequency. Measure the abiotic factor (such as light intensity or soil pH) at each quadrat."
+        ],
+        "gate": "‘Throw the quadrat randomly’ scores nothing: describe a method that removes choice.",
+        "st": 4,
+        "qs": []
+      },
+      "family": {
+        "id": "a7fieldwork",
+        "title": "Estimate from quadrat samples",
+        "topics": [
+          "a7"
+        ],
+        "papers": [
+          "p2",
+          "p3"
+        ],
+        "principle": "Sample with quadrats placed at random (for an even habitat) or along a transect (where conditions change). Scale the sample mean up to the whole area.",
+        "keyFigure": 0,
+        "stepFigures": [
+          null,
+          0,
+          1,
+          null,
+          null,
+          null
+        ],
+        "stepPhotos": {
+          "2": "rocky-shore"
+        },
+        "stepHeadings": [
+          "",
+          "Random sampling",
+          "Transects",
+          "Density and population size",
+          "Put it together",
+          "Try another"
+        ],
+        "model": [
+          "",
+          "To avoid bias, place quadrats at random coordinates in the habitat, for example from a random number generator on a grid.",
+          "Where conditions change across a habitat, such as from a path into a wood, place quadrats at regular intervals along a line: a transect.",
+          "Find the mean number per quadrat, divide by the quadrat area to get the density (per m²), then multiply by the area of the habitat.",
+          "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show the working.",
+          "The same method, with different numbers."
+        ],
+        "checks": [
+          {
+            "label": "Prior learning check",
+            "kind": "number",
+            "prompt": "A quadrat is 0.5 m by 0.5 m. What is its area in m²?",
+            "answer": 0.25,
+            "why": "0.5 × 0.5 = 0.25 m².",
+            "hints": [
+              "Area = length × width."
+            ],
+            "unit": "m²",
+            "numberFeedback": {
+              "1": "Multiply, don't add: 0.5 × 0.5.",
+              "0.5": "Multiply both sides: 0.5 × 0.5."
+            }
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "Why are quadrats placed at random coordinates?",
+            "options": [
+              [
+                "To avoid bias, so the sample represents the habitat",
+                ""
+              ],
+              [
+                "To find the most plants",
+                "Choosing places with most plants is biased."
+              ],
+              [
+                "To save time",
+                "The reason is a fair sample."
+              ],
+              [
+                "To make sure the quadrats cover the whole habitat",
+                "Random placement avoids bias. It does not make the quadrats cover the whole habitat."
+              ]
+            ],
+            "answer": 0,
+            "why": "Random placement avoids choosing places on purpose.",
+            "hints": [
+              "What would happen if you chose where to put them?"
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "When is a transect better than random quadrats?",
+            "options": [
+              [
+                "When conditions change across the habitat",
+                ""
+              ],
+              [
+                "When the habitat is the same everywhere",
+                "Then random sampling is better."
+              ],
+              [
+                "When counting animals that move",
+                "Moving animals need mark–release–recapture."
+              ],
+              [
+                "When the species is rare",
+                "Rarity does not decide this. A transect suits conditions that change along a line."
+              ]
+            ],
+            "answer": 0,
+            "why": "A transect shows how the distribution changes along a gradient.",
+            "hints": [
+              "Think about a gradient."
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "number",
+            "prompt": "A 0.5 m² quadrat has a mean of 3 plants. What is the density per m²?",
+            "answer": 6,
+            "why": "⟦3|0.5⟧ = 6 plants per m².",
+            "hints": [
+              "Divide by the quadrat area."
+            ],
+            "unit": "plants",
+            "numberFeedback": {
+              "1.5": "Divide by the area, don't multiply: ⟦3|0.5⟧."
+            }
+          },
+          {
+            "label": "Try this question",
+            "kind": "number",
+            "prompt": "In a 400 m² field, ten 0.25 m² quadrats contain a total of 20 daisies. Estimate the number of daisies in the field.",
+            "answer": 3200,
+            "why": "Mean = 2 per quadrat; density = ⟦2|0.25⟧ = 8 per m²; 8 × 400 = 3200.",
+            "hints": [
+              "First find the mean per quadrat."
+            ],
+            "numberFeedback": {
+              "800": "That uses the mean per quadrat (2) × 400. Convert to per m² first: ⟦2|0.25⟧.",
+              "8000": "Use the mean per quadrat (⟦20|10⟧ = 2), not the total."
+            },
+            "worked": [
+              "Mean per quadrat = ⟦20|10⟧ = 2.",
+              "Density = ⟦2|0.25 m²⟧ = 8 daisies per m².",
+              "Population = 8 × 400 m² = 3200 daisies."
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "number",
+            "prompt": "In a 250 m² lawn, 0.5 m² quadrats have a mean of 4 clover plants. Estimate the population.",
+            "answer": 2000,
+            "why": "Density = ⟦4|0.5⟧ = 8 per m²; 8 × 250 = 2000.",
+            "hints": [
+              "Density first, then × area."
+            ],
+            "numberFeedback": {
+              "1000": "Convert to per m² first: ⟦4|0.5⟧ = 8."
+            }
+          }
+        ],
+        "tasks": [
+          {
+            "kind": "number",
+            "guided": true,
+            "prompt": "A 0.5 m² quadrat contains a mean of 3 plants. Calculate the estimated density in plants per m².",
+            "answer": 6,
+            "unit": "plants per m²",
+            "hints": [
+              "Divide the mean count by the area of one quadrat."
+            ],
+            "why": "⟦3|0.5⟧ = 6 plants per m²."
+          },
+          {
+            "kind": "number",
+            "prompt": "In a 400 m² field, randomly placed 0.5 m² quadrats contain a mean of 3 plants. Estimate the population size.",
+            "answer": 2400,
+            "unit": "plants",
+            "hints": [
+              "Calculate plants per m², then scale to 400 m²."
+            ],
+            "why": "⟦3|0.5⟧ = 6 plants per m²; 6 × 400 = 2400 plants."
+          },
+          {
+            "kind": "writing",
+            "hints": [
+              "Consider how coordinates are chosen and how patches affect a finite sample."
+            ],
+            "prompt": "The plants occur in patches. Suggest how to select quadrat positions and explain one limitation of the population estimate.",
+            "points": [
+              "Use random coordinates generated along two axes covering the whole field and place a quadrat at each position.",
+              "Random selection reduces the investigator's selection bias.",
+              "A finite sample can contain too many or too few patches by chance, so the estimate is uncertain; more independent quadrats can reduce sampling error."
+            ]
+          }
+        ],
+        "catchup": "a7-fieldwork",
+        "specification": "3.7.4",
+        "schemaVersion": 1
+      },
+      "questions": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "q": "From GCSE: which piece of equipment is used to sample plants in a field?",
+          "opts": [
+            "A quadrat",
+            "A pooter",
+            "A pitfall trap",
+            "A net"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "A pooter collects small animals; it is not usually used to sample rooted plants.",
+            "A pitfall trap catches ground-moving animals; it is not usually used to sample rooted plants.",
+            "A net can catch moving animals; it is not usually used to estimate rooted plants in a field."
+          ],
+          "why": "A quadrat is a square frame placed on the ground. The plants inside it are counted."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Why are quadrats placed at random?",
+          "opts": [
+            "To avoid bias in choosing where to sample",
+            "To make the investigation quicker to carry out",
+            "To make sure rare species are always included",
+            "To keep the abiotic factors the same"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Random sampling is not about speed.",
+            "Random sampling may miss rare species.",
+            "Random placing does not control abiotic factors."
+          ],
+          "why": "If the investigator chooses where to sample, the results may not be representative."
+        },
+        {
+          "t": "order",
+          "tier": "F",
+          "q": "Put the steps in order to place quadrats at random in a field.",
+          "items": [
+            "Lay two tape measures at right angles along two edges of the area",
+            "Use a random number generator to produce pairs of numbers",
+            "Use each pair as coordinates",
+            "Place the quadrat at each coordinate",
+            "Count the plants of the species in each quadrat"
+          ],
+          "why": "This is the randomisation method examiners expect."
+        },
+        {
+          "t": "num",
+          "teaching": "#catchup-a7-fieldwork",
+          "teachingLabel": "Related teaching: scaling a quadrat count",
+          "tier": "F",
+          "q": "A student counts daisies in 20 quadrats and finds a mean of 6 per quadrat. Each quadrat is 0.25 m². The field is 2000 m². Estimate the number of daisies in the field.",
+          "a": 48000,
+          "unit": "daisies",
+          "why": "Number of quadrats that fit in the field = ⟦2000|0.25⟧ = 8000. Population = 6 × 8000 = 48 000.",
+          "alt": "a7-fieldwork-3"
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Which check helps a student judge whether they have sampled enough quadrats across an area?",
+          "opts": [
+            "Check whether the running mean changes very little over several further samples",
+            "Stop when every single species in the field has been found at least once",
+            "Stop when the whole field has been covered by quadrats with no gaps",
+            "Use ten quadrats, as this is usually enough for any field"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Rare species may never appear; this is not the test.",
+            "That is a census, not a sample.",
+            "The number needed depends on the area and how the organisms are spread."
+          ],
+          "why": "A stable running mean across several extra quadrats suggests the estimate is becoming less sensitive to individual samples. Check how well the quadrats cover the area, since a biased sample can also give a stable mean."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "A student wants to see how the plant species change from a path into a wood. Which method is better?",
+          "opts": [
+            "A transect",
+            "Random quadrats",
+            "One large quadrat"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Conditions change along a line, so sample at regular intervals",
+            "Random sampling is always the most valid method to use",
+            "A transect is quicker than using random coordinates",
+            "A transect removes the need to identify each of the plants"
+          ],
+          "a2": 0,
+          "why": "Systematic sampling along a transect shows how distribution changes with an environmental gradient.",
+          "fixed": true
+        },
+        {
+          "t": "sort",
+          "tier": "F",
+          "q": "A student investigates the effect of light intensity on the number of bluebells. Sort each variable.",
+          "cats": [
+            "Independent variable",
+            "Dependent variable",
+            "Control variable"
+          ],
+          "items": [
+            [
+              "Light intensity at each quadrat",
+              0
+            ],
+            [
+              "Number of bluebells in each quadrat",
+              1
+            ],
+            [
+              "Size of the quadrat",
+              2
+            ],
+            [
+              "Time of year of the survey",
+              2
+            ]
+          ],
+          "why": "The abiotic factor is the independent variable. In fieldwork, many other variables cannot be controlled, only monitored."
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "A student finds more bluebells where light intensity is low and concludes that low light causes bluebells to grow. Why is this conclusion invalid?",
+          "opts": [
+            "Another factor, such as soil moisture, may differ",
+            "The student used quadrats, which are not accurate",
+            "Light intensity cannot be measured in a wood",
+            "Bluebells do not need any light at all to grow"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Quadrats are a valid sampling tool.",
+            "Light meters measure light intensity.",
+            "Bluebells photosynthesise."
+          ],
+          "why": "A correlation in the field does not show a causal relationship: other abiotic and biotic factors change along with light."
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "fixed": true,
+          "q": "A student samples a meadow. Which step would make the sample least representative of the meadow?",
+          "opts": [
+            "Using a random number generator for the coordinates",
+            "Using 30 quadrats across the whole meadow",
+            "Placing quadrats where the plants look most common",
+            "Using the same size of quadrat each time"
+          ],
+          "a": 2,
+          "fb": [
+            "This removes bias.",
+            "A large number of quadrats makes the sample more representative.",
+            null,
+            "Keeping quadrat size the same allows a fair comparison."
+          ],
+          "why": "Choosing where to put quadrats introduces bias and overestimates the population."
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Describe how you would estimate the number of dandelions in a large lawn.",
+          "marks": [
+            "Use a grid or two tapes, and a random number generator to get coordinates",
+            "Place a quadrat at each coordinate and count the dandelions",
+            "Sample across the lawn with enough random placements to account for variation, then calculate the mean count per quadrat",
+            "Multiply the mean by ⟦the area of the lawn|the area of one quadrat⟧"
+          ]
+        },
+        {
+          "t": "tick",
+          "tier": "H",
+          "q": "Tick every method that each statement describes.",
+          "cols": [
+            "Random quadrats",
+            "Belt transect",
+            "Mark–release–recapture"
+          ],
+          "rows": [
+            [
+              "Suitable for plants and sessile animals",
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              "Uses the proportion of marked animals in a later catch",
+              [
+                2
+              ]
+            ],
+            [
+              "Shows change along an environmental gradient",
+              [
+                1
+              ]
+            ],
+            [
+              "Uses random coordinates",
+              [
+                0
+              ]
+            ],
+            [
+              "Marking must not affect survival",
+              [
+                2
+              ]
+            ],
+            [
+              "Estimates abundance",
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          ],
+          "why": "Quadrats are useful for plants and animals that stay in the sampled area long enough to count. A belt transect can show change along a gradient. Recapture uses the fraction marked in a second catch to estimate population size."
+        },
+        {
+          "t": "num",
+          "teaching": "#catchup-a7-fieldwork",
+          "teachingLabel": "Related teaching: scaling a quadrat count",
+          "tier": "F",
+          "q": "A student counts dandelions in 10 quadrats and finds a mean of 4 per quadrat. Each quadrat is 0.5 m². The field is 1000 m². Estimate the number of dandelions in the field.",
+          "a": 8000,
+          "unit": "dandelions",
+          "why": "Number of quadrats that fit in the field = ⟦1000|0.5⟧ = 2000. Population = 4 × 2000 = 8000.",
+          "alt": "a7-fieldwork-3"
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Required practical 12: a student places all the quadrats close to the path. What is the effect?",
+          "opts": [
+            "The sample is biased, so it may not represent the field",
+            "The estimate is more accurate, as the path is easy to reach",
+            "There is no effect, as plants grow everywhere",
+            "The quadrats will all contain zero plants"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Easy access does not make a sample representative.",
+            "Conditions near a path (trampling, light) differ from the rest of the field.",
+            "Some quadrats may still contain plants."
+          ],
+          "why": "Use random coordinates so every part of the field has the same chance of being sampled."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Required practical 12: how could the student make an estimate of percentage cover more representative?",
+          "opts": [
+            "Use more quadrats at random coordinates",
+            "Use one very large quadrat",
+            "Sample only the areas with most plants",
+            "Sample only on sunny days"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "One quadrat is still a single sample.",
+            "Choosing dense areas biases the estimate upwards.",
+            "The weather does not change percentage cover."
+          ],
+          "why": "More randomly placed quadrats generally reduce sampling variation. Individual samples can still differ from the true mean by chance."
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "Required practical 12: a student finds more daisies per quadrat in a sunny field than in a shaded field, and concludes that light causes more daisies to grow. Which point most limits this conclusion?",
+          "opts": [
+            "Other factors, such as soil moisture or trampling, may differ between the fields",
+            "The quadrats were placed using random coordinates in both of the two fields",
+            "The same size of quadrat was used in both fields, so the counts can be compared",
+            "The daisies were counted in the same month and at the same time of day in both fields"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Random coordinates are good practice and strengthen the study.",
+            "Using the same quadrat size strengthens the comparison.",
+            "Counting in the same month controls a variable and strengthens it."
+          ],
+          "why": "The fields may differ in more than light. A correlation between light and daisies does not show that light is the cause."
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "Which is a valid method for placing quadrats at random?",
+          "opts": [
+            "Use random numbers as coordinates on a grid made with two tapes",
+            "Throw the quadrat over your shoulder without looking",
+            "Place the quadrats wherever the plants look most typical",
+            "Walk ten paces each time and place the quadrat by your foot"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Throwing is not truly random and is not accepted.",
+            "Choosing introduces bias.",
+            "That is systematic at best, and still chosen by the person."
+          ],
+          "why": "Examiners want a method that removes human choice."
+        }
+      ],
+      "photos": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "fig": "photo:quadrat-counting-on-grass",
+          "q": "The photograph shows a student using a quadrat on a lawn. The quadrat is divided into small squares. The student wants to know how much clover there is, but cannot see where one clover plant ends and the next one starts.\nWhat should the student record in each quadrat?",
+          "opts": [
+            "The percentage cover of clover",
+            "The number of clover plants",
+            "The number of plant species",
+            "The mean height of the clover"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "The student cannot see separate plants, so they cannot be counted.",
+            "This gives species richness. It does not show how much clover there is.",
+            "This does not show how much of the area has clover on it."
+          ],
+          "hint": "The student cannot count separate plants. What can the small squares help the student to estimate?",
+          "why": "Percentage cover is the percentage of the quadrat’s area that is covered by a species. It is used when individual plants are hard to count. The student should use many quadrats at random coordinates and calculate the mean percentage cover."
+        }
+      ],
+      "vocabulary": [
+        {
+          "topics": [
+            7
+          ],
+          "prerequisites": [
+            "a7-ecosys"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/7-Genetics-Populations-Evolution-and-Ecosystems/Definitions.pdf",
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/practical-assessment",
+            "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF"
+          ],
+          "catchup": "#catchup-a7-fieldwork",
+          "id": "quadrat",
+          "term": "Quadrat",
+          "variants": [
+            "quadrats",
+            "frame quadrat",
+            "frame quadrats",
+            "point quadrat",
+            "point quadrats"
+          ],
+          "meaning": "A frame used to sample organisms and estimate their abundance or distribution.",
+          "here": "A frame outlines the area. A point quadrat records which organisms are touched at fixed points."
+        },
+        {
+          "topics": [
+            7
+          ],
+          "prerequisites": [
+            "a7-ecosys"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/7-Genetics-Populations-Evolution-and-Ecosystems/Definitions.pdf",
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/practical-assessment",
+            "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF"
+          ],
+          "catchup": "#catchup-a7-fieldwork",
+          "id": "transect",
+          "term": "Transect",
+          "variants": [
+            "transects",
+            "line transect",
+            "line transects",
+            "belt transect",
+            "belt transects"
+          ],
+          "meaning": "A line across a habitat along which samples are taken to study changes in distribution.",
+          "here": "A belt transect samples a strip along the line, often using a series of quadrats."
+        },
+        {
+          "topics": [
+            7
+          ],
+          "prerequisites": [
+            "a7-ecosys"
+          ],
+          "status": "prerequisite",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/7-Genetics-Populations-Evolution-and-Ecosystems/Definitions.pdf",
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/practical-assessment",
+            "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF"
+          ],
+          "catchup": "#catchup-a7-fieldwork",
+          "id": "abundance",
+          "term": "Abundance",
+          "meaning": "How much or how many of a particular species are present.",
+          "here": "A count, percentage cover or frequency can be used, depending on the fieldwork question."
+        },
+        {
+          "topics": [
+            7
+          ],
+          "prerequisites": [
+            "a7-ecosys"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/7-Genetics-Populations-Evolution-and-Ecosystems/Definitions.pdf",
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/practical-assessment",
+            "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF"
+          ],
+          "catchup": "#catchup-a7-fieldwork",
+          "id": "percentage-cover",
+          "term": "Percentage cover",
+          "variants": [
+            "percent cover",
+            "% cover"
+          ],
+          "meaning": "The percentage of a sample area covered by a particular species."
+        },
+        {
+          "topics": [
+            7
+          ],
+          "prerequisites": [
+            "a7-ecosys"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/7-Genetics-Populations-Evolution-and-Ecosystems/Definitions.pdf",
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/practical-assessment",
+            "https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF"
+          ],
+          "catchup": "#catchup-a7-fieldwork",
+          "id": "frequency-ecology",
+          "term": "Frequency (field sampling)",
+          "variants": [
+            "frequency"
+          ],
+          "meaning": "How often a species is recorded across a set of samples.",
+          "here": "In quadrat sampling this is commonly the percentage of quadrats containing the species.",
+          "match": {
+            "cue": "\\b(?:quadrats?|transects?|abundance|cover|fieldwork)\\b"
+          }
+        }
+      ],
+      "challenge": {
+        "fw-random": {
+          "route": "challenge",
+          "title": "Placing the quadrats",
+          "intro": "<p>Students estimated the number of daisies on a school field 80 m long and 50 m wide. They used a 0.25 m² quadrat and counted the daisies in each quadrat.</p>",
+          "prompt": "How should the students decide where to place each quadrat?",
+          "kind": "choice",
+          "choices": [
+            [
+              "random",
+              "Lay two tapes as axes and use a random number generator to give coordinates"
+            ],
+            [
+              "throw",
+              "Throw the quadrat over their shoulder"
+            ],
+            [
+              "daisies",
+              "Place it where there are most daisies"
+            ],
+            [
+              "regular",
+              "Place it every 2 m along one edge of the field"
+            ]
+          ],
+          "answer": "random",
+          "hints": [
+            "Which method avoids choosing positions themselves?"
+          ],
+          "correct": "Random coordinates from a random number generator avoid selection bias. Throwing is not truly random and can be unsafe.",
+          "retry": "Choosing where daisies are, or throwing, introduces bias.",
+          "model": "Lay tapes as axes and use random numbers as coordinates.",
+          "next": "fw-running",
+          "teaching": "<p><b>Random sampling</b>: lay two tapes as axes, use a random number generator for coordinates and place the quadrat there. A stable <b>running mean</b> suggests further samples may change the estimate little. It does not show that the quadrats represent the whole site. Population estimate = mean number per quadrat × (area of habitat ÷ area of quadrat).</p><p>A <b>transect</b> is used where conditions change along a line: place quadrats at regular intervals (systematic sampling) and measure the abiotic factor at each. Abundance can be a count, percentage cover or frequency. A correlation between abundance and a factor does not prove that the factor causes the change.</p>"
+        },
+        "fw-running": {
+          "route": "challenge",
+          "title": "Enough quadrats?",
+          "intro": "<p>Students estimated the number of daisies on a school field 80 m long and 50 m wide. They used a 0.25 m² quadrat and counted the daisies in each quadrat.</p><p>The graph shows the running mean of daisies per quadrat as more quadrats were sampled.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:28rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"transect-running-mean-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"transect-running-mean-fig-t\">Running mean number of daisies per quadrat as more quadrats are sampled. The mean starts at 5.0 for one quadrat, falls to 3.0 at three quadrats, then stays between 3.1 and 3.3 from five quadrats to twelve.</title><path d=\"M75 14V182\" stroke=\"#e3e7e6\"/><path d=\"M109.83333333333333 14V182\" stroke=\"#e3e7e6\"/><path d=\"M144.66666666666666 14V182\" stroke=\"#e3e7e6\"/><path d=\"M179.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M214.33333333333331 14V182\" stroke=\"#e3e7e6\"/><path d=\"M249.16666666666669 14V182\" stroke=\"#e3e7e6\"/><path d=\"M284 14V182\" stroke=\"#e3e7e6\"/><path d=\"M75 182H284\" stroke=\"#e3e7e6\"/><path d=\"M75 154H284\" stroke=\"#e3e7e6\"/><path d=\"M75 126H284\" stroke=\"#e3e7e6\"/><path d=\"M75 98H284\" stroke=\"#e3e7e6\"/><path d=\"M75 70H284\" stroke=\"#e3e7e6\"/><path d=\"M75 42H284\" stroke=\"#e3e7e6\"/><path d=\"M75 14H284\" stroke=\"#e3e7e6\"/><text x=\"75\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><text x=\"109.83333333333333\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">2</text><text x=\"144.66666666666666\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">4</text><text x=\"179.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">6</text><text x=\"214.33333333333331\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">8</text><text x=\"249.16666666666669\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">10</text><text x=\"284\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">12</text><text x=\"69\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">0</text><text x=\"69\" y=\"158\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">1</text><text x=\"69\" y=\"130\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">2</text><text x=\"69\" y=\"102\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">3</text><text x=\"69\" y=\"74\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">4</text><text x=\"69\" y=\"46\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">5</text><text x=\"69\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">6</text><path d=\"M75 14V182H284\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><text x=\"179.5\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Number of quadrats sampled</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Running mean number of</text><text transform=\"translate(31 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">daisies per quadrat</text><path d=\"M92.4 42.0L127.3 98.0L162.1 92.4L196.9 89.6L214.3 95.2L231.8 92.4L249.2 92.4L284.0 92.4\" stroke=\"#3a78b0\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"92.4\" cy=\"42.0\" r=\"2.6\" fill=\"#3a78b0\"/><circle cx=\"127.3\" cy=\"98.0\" r=\"2.6\" fill=\"#3a78b0\"/><circle cx=\"162.1\" cy=\"92.4\" r=\"2.6\" fill=\"#3a78b0\"/><circle cx=\"196.9\" cy=\"89.6\" r=\"2.6\" fill=\"#3a78b0\"/><circle cx=\"214.3\" cy=\"95.2\" r=\"2.6\" fill=\"#3a78b0\"/><circle cx=\"231.8\" cy=\"92.4\" r=\"2.6\" fill=\"#3a78b0\"/><circle cx=\"249.2\" cy=\"92.4\" r=\"2.6\" fill=\"#3a78b0\"/><circle cx=\"284.0\" cy=\"92.4\" r=\"2.6\" fill=\"#3a78b0\"/></svg></div></figure>",
+          "prompt": "From about how many quadrats has the running mean stabilised?",
+          "kind": "choice",
+          "choices": [
+            [
+              "nine",
+              "About 9"
+            ],
+            [
+              "three",
+              "About 3"
+            ],
+            [
+              "twelve",
+              "Only after 12"
+            ],
+            [
+              "never",
+              "It never stabilises"
+            ]
+          ],
+          "answer": "nine",
+          "hints": [
+            "From which point does the running mean stop changing by more than 0.1?"
+          ],
+          "correct": "From 9 quadrats the running mean stays at 3.2, so it has stabilised.",
+          "retry": "Look for where the running mean stops changing.",
+          "model": "About 9 quadrats.",
+          "next": "fw-estimate",
+          "teaching": "<p><b>Random sampling</b>: lay two tapes as axes, use a random number generator for coordinates and place the quadrat there. A stable <b>running mean</b> suggests further samples may change the estimate little. It does not show that the quadrats represent the whole site. Population estimate = mean number per quadrat × (area of habitat ÷ area of quadrat).</p><p>A <b>transect</b> is used where conditions change along a line: place quadrats at regular intervals (systematic sampling) and measure the abiotic factor at each. Abundance can be a count, percentage cover or frequency. A correlation between abundance and a factor does not prove that the factor causes the change.</p>"
+        },
+        "fw-estimate": {
+          "route": "challenge",
+          "title": "Estimate the population",
+          "intro": "<p>Students estimated the number of daisies on a school field 80 m long and 50 m wide. They used a 0.25 m² quadrat and counted the daisies in each quadrat.</p><p>The mean number of daisies per quadrat was 3.2.</p>",
+          "prompt": "Estimate the number of daisies on the field.",
+          "kind": "number",
+          "answer": 51200,
+          "tolerance": 0.5,
+          "hints": [
+            "Field area = 80 × 50 m². Number of quadrat areas in the field = field area ÷ 0.25."
+          ],
+          "correct": "80 × 50 = 4000 m²; ⟦4000|0.25⟧ = 16 000 quadrat areas; 3.2 × 16 000 = 51 200 daisies.",
+          "retry": "Find the field area, divide by the quadrat area, then multiply by the mean per quadrat.",
+          "model": "51 200 (3.2 × ⟦4000|0.25⟧).",
+          "next": "fw-transect",
+          "teaching": "<p><b>Random sampling</b>: lay two tapes as axes, use a random number generator for coordinates and place the quadrat there. A stable <b>running mean</b> suggests further samples may change the estimate little. It does not show that the quadrats represent the whole site. Population estimate = mean number per quadrat × (area of habitat ÷ area of quadrat).</p><p>A <b>transect</b> is used where conditions change along a line: place quadrats at regular intervals (systematic sampling) and measure the abiotic factor at each. Abundance can be a count, percentage cover or frequency. A correlation between abundance and a factor does not prove that the factor causes the change.</p>"
+        },
+        "fw-transect": {
+          "route": "challenge",
+          "title": "Choosing a method",
+          "intro": "<p>On a rocky shore, different seaweeds grow at different heights between the low and high tide lines.</p>",
+          "prompt": "Why use a transect to investigate how seaweed abundance changes with shore height?",
+          "kind": "choice",
+          "choices": [
+            [
+              "gradient",
+              "Conditions change along a line from low to high tide, so quadrats are placed at regular intervals along it"
+            ],
+            [
+              "quick",
+              "A transect always needs fewer quadrats"
+            ],
+            [
+              "bias",
+              "A transect removes all bias"
+            ],
+            [
+              "count",
+              "Seaweeds cannot be counted in random quadrats"
+            ]
+          ],
+          "answer": "gradient",
+          "hints": [
+            "What changes from the sea to the top of the shore?"
+          ],
+          "correct": "Time covered by the sea changes along the shore, so systematic sampling along a transect shows how abundance changes with it.",
+          "retry": "Transects are used where a factor changes along a line.",
+          "model": "Conditions change along a line, so quadrats are placed at intervals along it.",
+          "next": "fw-abundance",
+          "teaching": "<p><b>Random sampling</b>: lay two tapes as axes, use a random number generator for coordinates and place the quadrat there. A stable <b>running mean</b> suggests further samples may change the estimate little. It does not show that the quadrats represent the whole site. Population estimate = mean number per quadrat × (area of habitat ÷ area of quadrat).</p><p>A <b>transect</b> is used where conditions change along a line: place quadrats at regular intervals (systematic sampling) and measure the abiotic factor at each. Abundance can be a count, percentage cover or frequency. A correlation between abundance and a factor does not prove that the factor causes the change.</p>"
+        },
+        "fw-abundance": {
+          "route": "challenge",
+          "title": "Measuring abundance",
+          "intro": "<p>A grass grows as a dense mat, so separate plants cannot be told apart.</p>",
+          "prompt": "Which measure of abundance is most suitable?",
+          "kind": "choice",
+          "choices": [
+            [
+              "cover",
+              "Percentage cover in each quadrat"
+            ],
+            [
+              "count",
+              "The number of grass plants in each quadrat"
+            ],
+            [
+              "mrr",
+              "Mark–release–recapture"
+            ],
+            [
+              "height",
+              "The height of the tallest grass"
+            ]
+          ],
+          "answer": "cover",
+          "hints": [
+            "If you cannot count individuals, what can you estimate?"
+          ],
+          "correct": "Percentage cover estimates the proportion of the quadrat covered, without counting individuals.",
+          "retry": "Counting needs separate individuals.",
+          "model": "Percentage cover.",
+          "next": "fw-cover",
+          "teaching": "<p><b>Random sampling</b>: lay two tapes as axes, use a random number generator for coordinates and place the quadrat there. A stable <b>running mean</b> suggests further samples may change the estimate little. It does not show that the quadrats represent the whole site. Population estimate = mean number per quadrat × (area of habitat ÷ area of quadrat).</p><p>A <b>transect</b> is used where conditions change along a line: place quadrats at regular intervals (systematic sampling) and measure the abiotic factor at each. Abundance can be a count, percentage cover or frequency. A correlation between abundance and a factor does not prove that the factor causes the change.</p>"
+        },
+        "fw-cover": {
+          "route": "challenge",
+          "title": "Read the transect",
+          "intro": "<p>On one <strong>simulated</strong> grassland transect, a quadrat is placed at each distance from a path. In each, researchers estimate the cover of one plant species, count people passing that position during the same hour and measure light at the same time. Other conditions are not measured.</p><div class=\"osm-table-wrap\" role=\"region\" tabindex=\"0\" aria-label=\"Simulated transect observations\"><table><caption>Observations at four quadrats on one transect</caption><thead><tr><th scope=\"col\">m from path</th><th scope=\"col\">Cover / %</th><th scope=\"col\">People / h</th><th scope=\"col\">Light / klux</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>10</td><td>36</td><td>6</td></tr><tr><th scope=\"row\">4</th><td>22</td><td>22</td><td>7</td></tr><tr><th scope=\"row\">8</th><td>31</td><td>10</td><td>8</td></tr><tr><th scope=\"row\">12</th><td>43</td><td>4</td><td>10</td></tr></tbody></table></div><p>One transect cannot show the variation among independent sites. People passing is a count during one hour; it is not a direct measure of damage to plants.</p>",
+          "prompt": "By how many percentage points is the cover higher at 12 m than at 0 m?",
+          "unitLabel": "percentage points",
+          "kind": "number",
+          "answer": 33,
+          "tolerance": 0,
+          "hints": [
+            "43 − 10."
+          ],
+          "correct": "43 − 10 = 33 percentage points.",
+          "retry": "Subtract the cover at 0 m from the cover at 12 m.",
+          "model": "33 percentage points.",
+          "next": "fw-estimate-eval",
+          "teaching": "<p><b>Random sampling</b>: lay two tapes as axes, use a random number generator for coordinates and place the quadrat there. A stable <b>running mean</b> suggests further samples may change the estimate little. It does not show that the quadrats represent the whole site. Population estimate = mean number per quadrat × (area of habitat ÷ area of quadrat).</p><p>A <b>transect</b> is used where conditions change along a line: place quadrats at regular intervals (systematic sampling) and measure the abiotic factor at each. Abundance can be a count, percentage cover or frequency. A correlation between abundance and a factor does not prove that the factor causes the change.</p>"
+        },
+        "fw-estimate-eval": {
+          "route": "challenge",
+          "title": "How good is the estimate?",
+          "intro": "<p>Students estimated the number of daisies on a school field 80 m long and 50 m wide. They used a 0.25 m² quadrat and counted the daisies in each quadrat.</p><p>The graph shows the running mean of daisies per quadrat as more quadrats were sampled.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:28rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"transect-running-mean-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"transect-running-mean-fig-t\">Running mean number of daisies per quadrat as more quadrats are sampled. The mean starts at 5.0 for one quadrat, falls to 3.0 at three quadrats, then stays between 3.1 and 3.3 from five quadrats to twelve.</title><path d=\"M75 14V182\" stroke=\"#e3e7e6\"/><path d=\"M109.83333333333333 14V182\" stroke=\"#e3e7e6\"/><path d=\"M144.66666666666666 14V182\" stroke=\"#e3e7e6\"/><path d=\"M179.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M214.33333333333331 14V182\" stroke=\"#e3e7e6\"/><path d=\"M249.16666666666669 14V182\" stroke=\"#e3e7e6\"/><path d=\"M284 14V182\" stroke=\"#e3e7e6\"/><path d=\"M75 182H284\" stroke=\"#e3e7e6\"/><path d=\"M75 154H284\" stroke=\"#e3e7e6\"/><path d=\"M75 126H284\" stroke=\"#e3e7e6\"/><path d=\"M75 98H284\" stroke=\"#e3e7e6\"/><path d=\"M75 70H284\" stroke=\"#e3e7e6\"/><path d=\"M75 42H284\" stroke=\"#e3e7e6\"/><path d=\"M75 14H284\" stroke=\"#e3e7e6\"/><text x=\"75\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><text x=\"109.83333333333333\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">2</text><text x=\"144.66666666666666\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">4</text><text x=\"179.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">6</text><text x=\"214.33333333333331\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">8</text><text x=\"249.16666666666669\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">10</text><text x=\"284\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">12</text><text x=\"69\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">0</text><text x=\"69\" y=\"158\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">1</text><text x=\"69\" y=\"130\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">2</text><text x=\"69\" y=\"102\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">3</text><text x=\"69\" y=\"74\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">4</text><text x=\"69\" y=\"46\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">5</text><text x=\"69\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">6</text><path d=\"M75 14V182H284\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><text x=\"179.5\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Number of quadrats sampled</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Running mean number of</text><text transform=\"translate(31 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">daisies per quadrat</text><path d=\"M92.4 42.0L127.3 98.0L162.1 92.4L196.9 89.6L214.3 95.2L231.8 92.4L249.2 92.4L284.0 92.4\" stroke=\"#3a78b0\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"92.4\" cy=\"42.0\" r=\"2.6\" fill=\"#3a78b0\"/><circle cx=\"127.3\" cy=\"98.0\" r=\"2.6\" fill=\"#3a78b0\"/><circle cx=\"162.1\" cy=\"92.4\" r=\"2.6\" fill=\"#3a78b0\"/><circle cx=\"196.9\" cy=\"89.6\" r=\"2.6\" fill=\"#3a78b0\"/><circle cx=\"214.3\" cy=\"95.2\" r=\"2.6\" fill=\"#3a78b0\"/><circle cx=\"231.8\" cy=\"92.4\" r=\"2.6\" fill=\"#3a78b0\"/><circle cx=\"249.2\" cy=\"92.4\" r=\"2.6\" fill=\"#3a78b0\"/><circle cx=\"284.0\" cy=\"92.4\" r=\"2.6\" fill=\"#3a78b0\"/></svg></div></figure><p>The students estimated 51 200 daisies.</p>",
+          "prompt": "Evaluate this estimate. (3 marks)",
+          "kind": "written",
+          "hints": [
+            "What supports it? What might make the quadrats unrepresentative of the whole field?"
+          ],
+          "criteria": "<p>Mark points:</p><ul><li>For: random sampling reduces selection bias.</li><li>For: the running mean stabilised at 3.2 by about 9 quadrats.</li><li>Against: 12 quadrats cover only 3 m² of a 4000 m² field, so they may not represent it (e.g. daisies clumped, shaded or trampled areas).</li><li>Against: one occasion / counting errors, e.g. small or closed daisies missed.</li></ul><p>Any three, including at least one point for and one against.</p>",
+          "model": "The quadrats were placed randomly and the running mean stabilised at 3.2 by about 9 quadrats, which supports the estimate. But 12 quadrats sample only 3 m² of a 4000 m² field, so if daisies are clumped or some areas are shaded or trampled, the sample may not represent the field. It is also from one occasion, and small daisies may be missed.",
+          "next": "fw-evaluate",
+          "teaching": "<p><b>Random sampling</b>: lay two tapes as axes, use a random number generator for coordinates and place the quadrat there. A stable <b>running mean</b> suggests further samples may change the estimate little. It does not show that the quadrats represent the whole site. Population estimate = mean number per quadrat × (area of habitat ÷ area of quadrat).</p><p>A <b>transect</b> is used where conditions change along a line: place quadrats at regular intervals (systematic sampling) and measure the abiotic factor at each. Abundance can be a count, percentage cover or frequency. A correlation between abundance and a factor does not prove that the factor causes the change.</p>"
+        },
+        "fw-evaluate": {
+          "route": "challenge",
+          "title": "Evaluate the claim",
+          "intro": "<p>On one <strong>simulated</strong> grassland transect, a quadrat is placed at each distance from a path. In each, researchers estimate the cover of one plant species, count people passing that position during the same hour and measure light at the same time. Other conditions are not measured.</p><div class=\"osm-table-wrap\" role=\"region\" tabindex=\"0\" aria-label=\"Simulated transect observations\"><table><caption>Observations at four quadrats on one transect</caption><thead><tr><th scope=\"col\">m from path</th><th scope=\"col\">Cover / %</th><th scope=\"col\">People / h</th><th scope=\"col\">Light / klux</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>10</td><td>36</td><td>6</td></tr><tr><th scope=\"row\">4</th><td>22</td><td>22</td><td>7</td></tr><tr><th scope=\"row\">8</th><td>31</td><td>10</td><td>8</td></tr><tr><th scope=\"row\">12</th><td>43</td><td>4</td><td>10</td></tr></tbody></table></div><p>One transect cannot show the variation among independent sites. People passing is a count during one hour; it is not a direct measure of damage to plants.</p><p>A student concludes: “Trampling by people causes the lower plant cover near the path.”</p>",
+          "prompt": "Evaluate this conclusion. (4 marks)",
+          "kind": "written",
+          "hints": [
+            "What pattern supports it? What else changes along the transect? How much data is there?"
+          ],
+          "criteria": "<p>Mark points:</p><ul><li>For: cover is lowest where most people pass (10% at 36 per hour) and highest where fewest pass (43% at 4 per hour).</li><li>Against: light also increases with distance, so light (or other factors) could explain the pattern.</li><li>Against: a correlation does not show cause; people counted in one hour do not directly measure trampling.</li><li>Against: one transect with four quadrats; no repeats or other transects.</li></ul><p>Any four, including at least one point for and one against.</p>",
+          "model": "Cover is lowest where most people pass (10% at 36 per hour) and highest where fewest pass (43% at 4 per hour), which fits trampling. But light also increases with distance, so it or other unmeasured factors could explain the pattern, and a correlation does not show cause. People counted in one hour do not directly measure trampling, and there is only one transect with four quadrats.",
+          "next": null,
+          "teaching": "<p><b>Random sampling</b>: lay two tapes as axes, use a random number generator for coordinates and place the quadrat there. A stable <b>running mean</b> suggests further samples may change the estimate little. It does not show that the quadrats represent the whole site. Population estimate = mean number per quadrat × (area of habitat ÷ area of quadrat).</p><p>A <b>transect</b> is used where conditions change along a line: place quadrats at regular intervals (systematic sampling) and measure the abiotic factor at each. Abundance can be a count, percentage cover or frequency. A correlation between abundance and a factor does not prove that the factor causes the change.</p>"
+        },
+        "challenge-describe": {
+          "route": "challenge",
+          "title": "Describe the evidence",
+          "intro": "<p>On one <strong>simulated</strong> grassland transect, a quadrat is placed at each distance from a path. In each, researchers estimate the cover of one plant species, count people passing that position during the same hour and measure light at the same time. Other conditions are not measured.</p><div class=\"osm-table-wrap\" role=\"region\" tabindex=\"0\" aria-label=\"Simulated transect observations\"><table><caption>Observations at four quadrats on one transect</caption><thead><tr><th scope=\"col\">m from path</th><th scope=\"col\">Cover / %</th><th scope=\"col\">People / h</th><th scope=\"col\">Light / klux</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>10</td><td>36</td><td>6</td></tr><tr><th scope=\"row\">4</th><td>22</td><td>22</td><td>7</td></tr><tr><th scope=\"row\">8</th><td>31</td><td>10</td><td>8</td></tr><tr><th scope=\"row\">12</th><td>43</td><td>4</td><td>10</td></tr></tbody></table></div><p>One transect cannot show the variation among independent sites. People passing is a count during one hour; it is not a direct measure of damage to plants.</p>",
+          "prompt": "Calculate the difference in plant cover between 0 m and 12 m, in percentage points. Describe how cover and the two other measurements vary along the transect.",
+          "kind": "written",
+          "hints": [
+            "Compare the first and last cover values. Check the direction of each measurement."
+          ],
+          "criteria": "Calculate 43 − 10 = 33 percentage points. Cover and light increase with distance; the recorded number of people decreases. Distinguish a percentage-point difference from a relative percentage increase.",
+          "model": "Cover is 33 percentage points higher at 12 m than at 0 m (43 − 10). Cover and the recorded light intensity rise with distance, while the number of people recorded in the hour falls.",
+          "next": "challenge-evaluate",
+          "teaching": "<p>Percentage cover is the proportion of the quadrat area covered by the species. A change from 10% to 43% is 33 percentage points. A transect records change across a gradient.</p>"
+        },
+        "challenge-evaluate": {
+          "route": "challenge",
+          "title": "Evaluate the claim",
+          "intro": "<p>On one <strong>simulated</strong> grassland transect, a quadrat is placed at each distance from a path. In each, researchers estimate the cover of one plant species, count people passing that position during the same hour and measure light at the same time. Other conditions are not measured.</p><div class=\"osm-table-wrap\" role=\"region\" tabindex=\"0\" aria-label=\"Simulated transect observations\"><table><caption>Observations at four quadrats on one transect</caption><thead><tr><th scope=\"col\">m from path</th><th scope=\"col\">Cover / %</th><th scope=\"col\">People / h</th><th scope=\"col\">Light / klux</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>10</td><td>36</td><td>6</td></tr><tr><th scope=\"row\">4</th><td>22</td><td>22</td><td>7</td></tr><tr><th scope=\"row\">8</th><td>31</td><td>10</td><td>8</td></tr><tr><th scope=\"row\">12</th><td>43</td><td>4</td><td>10</td></tr></tbody></table></div><p>One transect cannot show the variation among independent sites. People passing is a count during one hour; it is not a direct measure of damage to plants.</p>",
+          "prompt": "A student concludes that trampling caused the lower plant cover near the path. Evaluate this claim using the observations and two limitations.",
+          "kind": "written",
+          "hints": [
+            "Which other variable changes along the transect? How many independent sites were sampled?"
+          ],
+          "criteria": "Use the observed pattern, then explain that light also changes and other factors may differ, the evidence comes from one transect with only four quadrats, and people passing during one hour does not directly establish trampling damage. A correlation alone does not prove causation.",
+          "model": "The lower cover where more people were recorded is consistent with trampling contributing to the pattern. However, light also changes and unmeasured factors such as soil moisture may differ. Four quadrats on one transect do not show variation between sites; an hour’s count is not a direct measure of trampling damage. The association alone does not establish its cause.",
+          "next": "challenge-design",
+          "teaching": "<p>An association between two measurements does not establish that one caused the other. Other variables may change with distance, and nearby quadrats in one transect need not be independent replicates.</p>"
+        },
+        "challenge-design": {
+          "route": "challenge",
+          "title": "Test an explanation",
+          "intro": "<p>On one <strong>simulated</strong> grassland transect, a quadrat is placed at each distance from a path. In each, researchers estimate the cover of one plant species, count people passing that position during the same hour and measure light at the same time. Other conditions are not measured.</p><div class=\"osm-table-wrap\" role=\"region\" tabindex=\"0\" aria-label=\"Simulated transect observations\"><table><caption>Observations at four quadrats on one transect</caption><thead><tr><th scope=\"col\">m from path</th><th scope=\"col\">Cover / %</th><th scope=\"col\">People / h</th><th scope=\"col\">Light / klux</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>10</td><td>36</td><td>6</td></tr><tr><th scope=\"row\">4</th><td>22</td><td>22</td><td>7</td></tr><tr><th scope=\"row\">8</th><td>31</td><td>10</td><td>8</td></tr><tr><th scope=\"row\">12</th><td>43</td><td>4</td><td>10</td></tr></tbody></table></div><p>One transect cannot show the variation among independent sites. People passing is a count during one hour; it is not a direct measure of damage to plants.</p>",
+          "prompt": "Design a follow-up that better tests whether trampling affects this species. Include sampling, a comparison and one remaining limitation.",
+          "kind": "written",
+          "hints": [
+            "Consider comparable replicated areas, a way to vary access or trampling, and other factors to measure."
+          ],
+          "criteria": "Propose independently replicated comparable plots or transects, a justified comparison or controlled manipulation of trampling, measurement of cover and possible confounders such as light or soil moisture, and a limitation such as fencing changing another condition.",
+          "model": "In several comparable locations, randomly allocate matched plots to restricted or normal foot access. Estimate plant cover before and after with the same quadrat method; record actual foot traffic, light and soil moisture. Compare the change across independent plots. Fencing could itself alter shade or animal access, so a suitable control and further replication are needed.",
+          "next": null,
+          "teaching": "<p>Compare several independently replicated, comparable sites or plots. Record the proposed cause and other relevant conditions. A controlled manipulation can strengthen inference, but the control must account for other effects of the intervention.</p>"
+        }
+      }
+    },
+    "genetic-diversity": {
+      "concept": {
+        "id": "investdiv",
+        "title": "Investigating genetic diversity",
+        "spec": "3.4.7",
+        "needs": [
+          "biodiv"
+        ],
+        "key": [
+          "Genetic diversity within, or between, species can be investigated by comparing: the frequency of observable characteristics, the <b>base sequence of DNA</b>, the <b>base sequence of mRNA</b> and the <b>amino acid sequence</b> of the proteins encoded.",
+          "The fewer the differences in sequence, the more closely related the species are.",
+          "Gene technology has changed the methods: scientists used to infer diversity from observable characteristics; now they can compare DNA and protein sequences directly, giving more detailed evidence."
+        ],
+        "gate": "More similar sequences → more recent common ancestor. The logic is the same for DNA, mRNA, or protein.",
+        "st": 3,
+        "tier": "H",
+        "qs": []
+      },
+      "family": null,
+      "questions": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "q": "From GCSE: what makes one person’s DNA different from another’s?",
+          "opts": [
+            "The order of the bases",
+            "The shape of the helix",
+            "The number of strands",
+            "The type of sugar"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "DNA has the same general helix shape in different people; this does not normally explain their genetic differences.",
+            "DNA normally has the same number of strands in different people; this does not normally explain their genetic differences.",
+            "DNA contains the same type of sugar in different people; this does not normally explain their genetic differences."
+          ],
+          "why": "The order of bases differs between individuals. Comparing base sequences shows how similar organisms are."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "fixed": true,
+          "q": "Look at the table. Which species is most closely related to humans?",
+          "opts": [
+            "Species P",
+            "Species Q",
+            "Species R",
+            "Species S"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Q has 9 differences, more than P.",
+            "R has 13 differences.",
+            "S has the most differences, so it is the least closely related."
+          ],
+          "why": "Fewest differences in amino acid sequence → most recent common ancestor.",
+          "fig": "seqTable"
+        },
+        {
+          "t": "multi",
+          "tier": "F",
+          "q": "Which three comparisons can be used to investigate genetic diversity?",
+          "n": 3,
+          "opts": [
+            "The base sequence of DNA",
+            "The base sequence of mRNA",
+            "The amino acid sequence of proteins",
+            "The number of glycosidic bonds in starch",
+            "The colour of the habitat"
+          ],
+          "a": [
+            0,
+            1,
+            2
+          ],
+          "why": "DNA, mRNA and protein sequences all reflect the genes."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "Why might comparing DNA base sequences show more differences than comparing amino acid sequences?",
+          "opts": [
+            "The genetic code is degenerate",
+            "The genetic code is universal",
+            "Proteins are longer than genes"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Some base changes code for the same amino acid",
+            "Proteins contain more information than DNA",
+            "DNA in different species uses different bases",
+            "mRNA changes the amino acid sequence"
+          ],
+          "a2": 0,
+          "why": "A base difference may not change the amino acid, so DNA comparisons can reveal more variation.",
+          "fixed": true
+        },
+        {
+          "t": "cloze",
+          "tier": "F",
+          "q": "Complete the sentences about comparing species.",
+          "text": "Species with {fewer} differences in their DNA base sequences are more closely related. They share a more {recent} common ancestor. Scientists can now {sequence} DNA directly, which is more accurate than comparing {observable} characteristics.",
+          "extra": [
+            "more",
+            "ancient"
+          ],
+          "why": "Fewer differences → more recent common ancestor."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "F",
+          "q": "A student wrote this about the data.",
+          "text": "Species S is the most closely related to humans because it has the most differences in its amino acid sequence.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "most"
+            ]
+          ],
+          "why": "Fewer differences mean a closer relationship. S has the most differences, so it is the least closely related."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "Why is comparing DNA sequences a better guide to how closely related organisms are than comparing observable characteristics?",
+          "opts": [
+            "Observable characteristics are also affected by the environment",
+            "DNA is easier to see under a light microscope",
+            "Observable characteristics never vary within a species"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Genes are compared directly",
+            "DNA does not mutate",
+            "Observable characteristics are coded by RNA, which changes more often than DNA",
+            "DNA is only found in the nucleus"
+          ],
+          "a2": 0,
+          "why": "Observable characteristics may be influenced by the environment and by many genes, so they are a less accurate guide to relationships.",
+          "fixed": true
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "A question asks: “Explain how comparing amino acid sequences can show how closely related two species are.” (2 marks) Which answer would score more marks?",
+          "cards": [
+            "Similar amino acid sequences mean that the two species have very similar proteins with similar shapes and functions, so the species are closely related.",
+            "Fewer differences in amino acid sequence mean fewer differences in the base sequence of DNA, so the species share a more recent common ancestor."
+          ],
+          "opts": [
+            "Answer A",
+            "Answer B",
+            "They would score the same"
+          ],
+          "fixed": true,
+          "a": 1,
+          "q2": "What is the best reason?",
+          "opts2": [
+            "B links the sequence to DNA and a recent common ancestor",
+            "A does not mention amino acids",
+            "B mentions DNA, which is the only creditworthy word",
+            "A is longer, so it has more points"
+          ],
+          "a2": 0,
+          "why": "Fewer amino acid differences → fewer DNA base differences → more recent common ancestor.",
+          "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        },
+        {
+          "t": "sort",
+          "tier": "F",
+          "q": "Sort each comparison: observable characteristic or molecular comparison?",
+          "cats": [
+            "Observable characteristic",
+            "Molecular comparison"
+          ],
+          "items": [
+            [
+              "Shell colour pattern",
+              0
+            ],
+            [
+              "Number of leaves on a stem",
+              0
+            ],
+            [
+              "Base sequence of a gene",
+              1
+            ],
+            [
+              "Amino acid sequence of a protein",
+              1
+            ],
+            [
+              "Base sequence of mRNA",
+              1
+            ]
+          ],
+          "why": "Molecular comparisons look directly at the genetic information or its products."
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "Two DNA sequences are each 20 bases long. They differ at 3 positions. What is the percentage similarity?",
+          "a": 85,
+          "unit": "%",
+          "why": "Percentage similarity = ⟦number of same bases|total number of bases⟧ × 100%. Same bases: 20 − 3 = 17. ⟦17|20⟧ × 100% = 85%.",
+          "alt": "a4-investdiv-9"
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "Two species have the same amino acid sequence in a protein, but different base sequences in the gene that codes for it. How is this possible?",
+          "teaching": "#catchup-a4-code",
+          "opts": [
+            "The genetic code is degenerate",
+            "The genetic code is universal",
+            "The genetic code is non-overlapping",
+            "The gene contains no introns"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Universal means the same triplet codes for the same amino acid in all organisms.",
+            "Non-overlapping means each base is in only one triplet.",
+            "Introns do not explain different base sequences giving the same protein."
+          ],
+          "why": "Different triplets can code for the same amino acid. So comparing DNA base sequences shows more differences than comparing amino acid sequences."
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "Two DNA sequences are each 25 bases long. They differ at 4 positions. What is the percentage similarity?",
+          "a": 84,
+          "unit": "%",
+          "why": "Percentage similarity = ⟦number of same bases|total number of bases⟧ × 100%. Same bases: 25 − 4 = 21. ⟦21|25⟧ × 100% = 84%.",
+          "alt": "a4-investdiv-9"
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Use the table. Explain which species is most closely related to humans.",
+          "marks": [
+            "Species P",
+            "It has the fewest differences in amino acid sequence, so the DNA base sequences are the most similar and the common ancestor is the most recent"
+          ],
+          "why": "Use the number in the table, then say what it shows about DNA and ancestry.",
+          "fig": "seqTable"
+        }
+      ],
+      "photos": [],
+      "vocabulary": [],
+      "challenge": null
+    },
+    "conservation": {
+      "concept": {
+        "id": "conserve",
+        "learnRoutes": true,
+        "title": "Conservation",
+        "spec": "3.7.4",
+        "needs": [
+          "succession"
+        ],
+        "key": [
+          "<b>Conservation</b> of habitats frequently involves the <b>management of succession</b>.",
+          "Many rare species live in habitats from the middle of succession, such as heathland or chalk grassland. Where climate and soil favour trees, a loss of grazing or cutting can allow scrub or woodland to develop.",
+          "Succession can be held back by grazing, mowing, cutting, coppicing, or controlled burning.",
+          "Which way to manage depends on the stage the rare species need: hold succession back for open habitats such as heathland, and let it continue if the species need scrub or woodland.",
+          "There is often a <b>conflict</b> between human needs (farming, housing, income) and conservation. Managing this conflict helps keep natural resources <b>sustainable</b>.",
+          "When evaluating, use the evidence given and consider both the conservation and the human side."
+        ],
+        "gate": "Evaluate questions on conservation appear in Papers 2 and 3. Use the data, and avoid stock answers.",
+        "st": 3,
+        "qs": []
+      },
+      "family": {
+        "id": "a7conserve",
+        "title": "Conservation and management",
+        "topics": [
+          "a7"
+        ],
+        "papers": [
+          "p2",
+          "p3"
+        ],
+        "principle": "Conservation manages succession and habitats to keep biodiversity, weighing ecological benefits against costs to people.",
+        "keyFigure": 0,
+        "stepFigures": [
+          null,
+          0,
+          1,
+          null
+        ],
+        "stepPhotos": {
+          "1": "pasqueflowers",
+          "3": "goats-on-grassland"
+        },
+        "stepHeadings": [
+          "",
+          "Why manage succession",
+          "Management methods",
+          "Weighing the evidence"
+        ],
+        "model": [
+          "",
+          "Some species need open habitats such as heathland or meadow. Where shrubs and trees can establish, their shade can make conditions less suitable for species that need plenty of light. Which way to manage depends on the stage the rare species need: hold succession back for open habitats, and let it continue if the species need scrub or woodland.",
+          "Managers can choose grazing, mowing, coppicing or controlled burning to maintain suitable habitat. The method depends on the site and the species they want to support.",
+          "Conservation has costs, such as money, jobs or land use, as well as benefits. Evidence should compare managed and unmanaged sites, with repeats, before drawing conclusions."
+        ],
+        "checks": [
+          {
+            "label": "Prior learning check",
+            "kind": "choice",
+            "prompt": "What is a climax community?",
+            "options": [
+              [
+                "A relatively stable community that can develop under local conditions",
+                ""
+              ],
+              [
+                "The first species to colonise",
+                "Those are pioneer species."
+              ],
+              [
+                "A community with no competition",
+                "Competition can continue in a relatively stable community."
+              ]
+            ],
+            "answer": 0,
+            "why": "A climax community is relatively stable while prevailing conditions remain similar.",
+            "hints": [
+              "Compare a newly colonised site with a relatively stable community."
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "Shrubs establish in an unmanaged meadow. Why might some rare flowers decline?",
+            "options": [
+              [
+                "Shrubs compete with the flowers for light",
+                ""
+              ],
+              [
+                "The flowers need to be eaten by more grazing animals",
+                "Grazing can help light-demanding flowers by limiting taller growth."
+              ],
+              [
+                "Soil becomes too thin",
+                "The information describes shrub establishment. Their height can reduce the light reaching flowers."
+              ]
+            ],
+            "answer": 0,
+            "why": "Shrubs can reduce the light reaching flowers near the ground, limiting their photosynthesis and growth.",
+            "hints": [
+              "What changes at ground level when taller plants establish?"
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "Which method holds back succession in grassland?",
+            "options": [
+              [
+                "Grazing by sheep or cattle",
+                ""
+              ],
+              [
+                "Planting more trees",
+                "That speeds up the change to woodland."
+              ],
+              [
+                "Stopping all management",
+                "Then succession continues."
+              ]
+            ],
+            "answer": 0,
+            "why": "Grazing can limit the establishment of shrubs.",
+            "hints": [
+              "Which removes young shrubs?"
+            ]
+          },
+          {
+            "label": "Quick check",
+            "kind": "choice",
+            "prompt": "A rare plant increases at one grazed site. What is justified?",
+            "options": [
+              [
+                "Grazing may help, but more sites and a comparison are needed",
+                ""
+              ],
+              [
+                "Grazing definitely causes the increase",
+                "One site cannot show cause."
+              ],
+              [
+                "Grazing harms the plant",
+                "The data show an increase."
+              ]
+            ],
+            "answer": 0,
+            "why": "One site is weak evidence; compare with ungrazed sites and repeat.",
+            "hints": [
+              "How many sites were studied?"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "kind": "choice",
+            "guided": true,
+            "prompt": "Why might a reserve manager remove young shrubs from species-rich grassland?",
+            "options": [
+              "To maintain open conditions for grassland species",
+              "To stop all ecological change",
+              "To make every species use the same niche"
+            ],
+            "answer": 0,
+            "hints": [
+              "Consider how shrubs affect light at ground level."
+            ],
+            "why": "Removing shrubs can maintain open, well-lit conditions required by some grassland species."
+          },
+          {
+            "kind": "writing",
+            "hints": [
+              "Consider both effects on habitat and how a comparison could test them."
+            ],
+            "prompt": "A reserve can graze a meadow or leave it unmanaged. Suggest one benefit and one possible cost of grazing, and explain what evidence would improve the decision.",
+            "points": [
+              "Grazing can limit shrubs and maintain open habitat for target species.",
+              "Excessive grazing can reduce plant cover, damage soil or disadvantage other species; grazing also has management costs.",
+              "Compare replicated monitored areas and record target species and other biodiversity over time, alongside costs."
+            ]
+          },
+          {
+            "kind": "choice",
+            "prompt": "After grazing begins, a rare plant increases at one site. Which conclusion is justified?",
+            "options": [
+              "The increase is consistent with a benefit, but comparison sites are needed to assess causation",
+              "Grazing has been proved beneficial to all species",
+              "The plant increased because its alleles necessarily changed"
+            ],
+            "answer": 0,
+            "hints": [
+              "What other changes might have happened at the site?"
+            ],
+            "why": "A before-and-after observation at one site does not isolate grazing from other changes."
+          }
+        ],
+        "catchup": "a7-conserve",
+        "specification": "3.7.4",
+        "schemaVersion": 1
+      },
+      "questions": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "q": "From GCSE: what does conservation aim to do?",
+          "opts": [
+            "Protect species and their habitats",
+            "Remove all humans from the countryside",
+            "Increase the area of farmland",
+            "Introduce as many new species as possible"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Conservation can involve people managing habitats; removing everyone is not its general aim.",
+            "Increasing farmland is an agricultural aim and can conflict with habitat protection; it is not the general aim described.",
+            "Introduced species can disrupt ecosystems; introducing as many as possible is not the general aim described."
+          ],
+          "why": "Conservation protects biodiversity by protecting and managing habitats."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Why does conservation often involve managing succession?",
+          "opts": [
+            "To keep a habitat at a stage that supports particular species",
+            "To make sure every habitat becomes a woodland quickly",
+            "To remove all of the plants from a nature reserve each year",
+            "To stop any animals from entering the habitat being conserved"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Many valued habitats are not woodland.",
+            "Conservation keeps plants.",
+            "Animals are part of the community."
+          ],
+          "why": "At some sites, grazing or cutting limits woody growth and maintains the open habitat that particular species need."
+        },
+        {
+          "t": "multi",
+          "tier": "F",
+          "q": "Which three methods can be used to hold back succession?",
+          "n": 3,
+          "opts": [
+            "Grazing by sheep",
+            "Mowing",
+            "Controlled burning",
+            "Planting trees",
+            "Adding fertiliser"
+          ],
+          "a": [
+            0,
+            1,
+            2
+          ],
+          "why": "All three remove shrubs and tree seedlings, keeping the habitat open."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Tree and shrub seedlings grow in a chalk grassland with rare light-demanding orchids. Grazing stops. What is likely to happen?",
+          "opts": [
+            "Shrubs and trees grow and shade out the orchids",
+            "More orchids grow, as they are no longer eaten",
+            "The grassland stays exactly the same",
+            "The soil turns back into bare rock"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Orchids are out-competed for light by taller plants.",
+            "Succession will continue without grazing.",
+            "Succession does not reverse like this."
+          ],
+          "why": "Seedlings that previously were grazed can grow taller and reduce the light reaching the orchids."
+        },
+        {
+          "t": "sort",
+          "tier": "F",
+          "q": "A company wants to build houses on a heath. Sort each statement: an argument for conservation, or for development?",
+          "cats": [
+            "For conservation",
+            "For development"
+          ],
+          "items": [
+            [
+              "Rare reptiles live on the heath",
+              0
+            ],
+            [
+              "Local people need homes",
+              1
+            ],
+            [
+              "Building would create jobs",
+              1
+            ],
+            [
+              "The heath has a high index of diversity",
+              0
+            ],
+            [
+              "The heath stores carbon in its soil",
+              0
+            ]
+          ],
+          "why": "Evaluate questions give credit for both sides, weighed using the information provided."
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "A reserve manager cuts patches of woodland stems near ground level on a rotation, allowing regrowth from the stools (coppicing). A survey shows more species of butterfly and wild flower in the cut areas. Which is a plausible explanation for this pattern?",
+          "opts": [
+            "More light reaches the ground, so more plant species may grow",
+            "Cutting trees adds carbon dioxide, so the plants photosynthesise faster",
+            "Butterflies evolve more quickly in areas with fewer trees",
+            "The cut trees decompose and release butterflies’ food at once"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "The survey gives no evidence that extra carbon dioxide caused the difference; changes in light provide a plausible explanation.",
+            "The survey does not establish that new butterfly species evolved there.",
+            "The survey does not show that immediate decomposition caused the difference."
+          ],
+          "why": "Coppicing can create a mix of successional stages and allow more light to reach the ground, providing varied habitats and food plants. The survey alone does not establish the mechanism."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "A question asks: “Farmers were paid to leave field margins uncut. Bird numbers rose by 5% in these fields and by 4% in the control fields. Evaluate the conclusion that the scheme works.” (3 marks) Which answer would score more marks?",
+          "cards": [
+            "The sample size might be too small and correlation does not mean causation. There could be other factors, and the long-term effects are not known.",
+            "The rise was one percentage point greater in the uncut fields. Without the variation among fields, we cannot judge whether this difference exceeds sampling variation."
+          ],
+          "opts": [
+            "Answer A",
+            "Answer B",
+            "They would score the same"
+          ],
+          "fixed": true,
+          "a": 1,
+          "q2": "What is the best reason?",
+          "opts2": [
+            "B compares the changes and identifies the missing evidence about variation",
+            "A lists four different limitations, so it has more marking points",
+            "A mentions correlation and causation, which always earns a mark",
+            "Both question the conclusion, so they would score the same"
+          ],
+          "a2": 0,
+          "why": "Both groups increased. To judge the additional effect of leaving margins uncut, compare the changes across replicate fields and their variation.",
+          "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "F",
+          "q": "A student wrote this about conservation. Tap the word that is wrong.",
+          "text": "Rare heathland plants need open, sunny ground. To protect them, conservationists often allow scrub and woodland to develop.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "allow"
+            ]
+          ],
+          "why": "Heathland is open ground from the middle of succession. Left alone, scrub and woodland would grow and shade the heathland plants out, so conservationists hold succession back, for example by grazing or cutting. If the rare species needed woodland, they would let succession continue instead."
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "A farmer is paid to leave field margins uncut so that wildflowers and insects can survive. Which statement describes a conflict between human needs and conservation?",
+          "opts": [
+            "The uncut margins reduce the area of crops the farmer can sell",
+            "The wildflowers attract more insects, which pollinate the crops",
+            "The payment is made by the government",
+            "The margins are cut once a year after flowering"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Attracting insects describes a possible ecological benefit; it does not identify a loss to the farmer.",
+            "A government payment describes financial support; it does not by itself identify a conflict.",
+            "Cutting after flowering describes management timing; it does not by itself identify a conflict with crop production."
+          ],
+          "why": "The conflict is between the farmer’s income and the area given to wildlife. The other statements do not describe a loss to one side."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "Young trees are cleared from a heathland every few years. What is the main effect on the habitat?",
+          "opts": [
+            "Succession is held back",
+            "Succession is speeded up",
+            "Succession is not affected"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Seedlings are removed before they can grow tall and shade out the heathland plants",
+            "The cleared trees add nutrients that help scrub to grow",
+            "More light reaches the soil, so more trees can grow",
+            "The heathland plants grow taller than the trees"
+          ],
+          "a2": 0,
+          "why": "Removing tree seedlings stops the habitat developing into woodland, so the heathland species keep their habitat."
+        },
+        {
+          "t": "sort",
+          "tier": "F",
+          "q": "A reserve is managed for rare species. Sort each: should succession be held back, or allowed to continue?",
+          "cats": [
+            "Hold succession back",
+            "Let succession continue"
+          ],
+          "items": [
+            [
+              "Rare orchids that need short, open turf",
+              0
+            ],
+            [
+              "Reptiles that bask on open, bare heathland",
+              0
+            ],
+            [
+              "Woodland flowers that need the shade of mature trees",
+              1
+            ],
+            [
+              "Birds that nest only in mature woodland",
+              1
+            ],
+            [
+              "Light-demanding plants of chalk grassland",
+              0
+            ],
+            [
+              "Insects that live only on dead wood in old woodland",
+              1
+            ]
+          ],
+          "why": "Conservationists manage succession to keep the stage the rare species need. Open habitats such as heathland and chalk grassland turn to scrub and woodland if left alone, so succession is held back. Woodland species need succession to continue."
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "A chalk grassland has rare orchids. A farmer plans to stop grazing sheep on it, because grazing no longer makes a profit. Conservationists offer the farmer a yearly payment to keep grazing. Evaluate this plan.",
+          "marks": [
+            "For: grazing holds back succession, so scrub does not grow and shade out the orchids",
+            "For: the payment replaces the farmer’s lost income, so the human need is met as well",
+            "Against: the payment is a cost that must continue every year, or evidence is needed that orchid numbers are being maintained"
+          ],
+          "why": "Consider both the conservation side and the human side, and use the information given."
+        }
+      ],
+      "photos": [
+        {
+          "t": "mcq",
+          "tier": "H",
+          "fig": "photo:goats-on-grassland",
+          "q": "The photograph shows goats on open grassland in Somerset. They eat the shrubs and tree seedlings, which keeps the grassland open. On some sites like this one, rare trees also grow, and the goats eat their seedlings too.\nWhich plan conserves the grassland plants and the rare trees?",
+          "opts": [
+            "Put fences round the rare trees, and let the goats graze the rest",
+            "Remove all of the goats, so that no plant on the site is eaten",
+            "Put more goats on the site, so that succession is held back further",
+            "Add fertiliser to the site, so that all of the plants grow faster"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Without grazing, shrubs and trees would grow and shade the grassland plants.",
+            "More goats would eat more of the rare trees.",
+            "A few fast-growing species would outcompete the others, so species richness would fall."
+          ],
+          "hint": "Which plan keeps the grazing, but also protects the trees?",
+          "why": "Grazing holds back succession, so the grassland plants survive. Fences protect the rare trees from the goats. Conservation often has to balance the needs of different species."
+        }
+      ],
+      "vocabulary": [
+        {
+          "topics": [
+            7
+          ],
+          "prerequisites": [
+            "a7-succession"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/7-Genetics-Populations-Evolution-and-Ecosystems/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/47-4-preserving-biodiversity"
+          ],
+          "catchup": "#catchup-a7-conserve",
+          "id": "conservation",
+          "term": "Conservation",
+          "meaning": "Protecting or managing species, habitats and biodiversity."
+        },
+        {
+          "topics": [
+            7
+          ],
+          "prerequisites": [
+            "a7-succession"
+          ],
+          "status": "additional",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/7-Genetics-Populations-Evolution-and-Ecosystems/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/47-4-preserving-biodiversity"
+          ],
+          "catchup": "#catchup-a7-conserve",
+          "id": "deflected-succession",
+          "term": "Deflected succession",
+          "variants": [
+            "plagioclimax"
+          ],
+          "meaning": "Succession changes course because of repeated disturbance or management, such as grazing or cutting."
+        }
+      ],
+      "challenge": null
+    }
+  },
+  "snapshotNormalisation": "Trailing whitespace only."
+}
