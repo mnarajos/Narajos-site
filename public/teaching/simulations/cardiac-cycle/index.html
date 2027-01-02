@@ -435,7 +435,7 @@
       <summary>The science behind the model</summary>
       <div id="notes-mech" class="scene-mech" style="display:block">
         <p><b>Valves follow pressure.</b> A valve opens when the pressure behind it is greater than the pressure in front, and closes when the pressure in front is greater. A crossing of the pressure lines on either side of a valve marks its opening or closing.</p>
-        <p><b>Heart sounds.</b> The first sound (“lub”, S1) is the atrioventricular valves closing at the start of ventricular systole. The second (“dub”, S2) is the semi-lunar valves closing at the start of diastole.</p>
+        <p><b>Heart sounds.</b> The first sound (“lub”) is the atrioventricular valves closing at the start of ventricular systole. The second (“dub”) is the semi-lunar valves closing at the start of diastole.</p>
         <p><b>Isovolumetric phases.</b> Just after the atrioventricular valves close and just after the semi-lunar valves close, all four valves are shut. Pressure changes sharply but volume stays constant because no blood can enter or leave.</p>
         <p><b>Filling is mostly passive.</b> About 80% of ventricular filling happens passively before the atria contract; atrial systole tops up the rest (the “atrial kick”).</p>
       </div>
@@ -478,9 +478,11 @@
    Valve state is DERIVED from pressure crossings, exactly as the spec expects.
    ======================================================================= */
 
-/* ---------- cardiac model (left heart, mmHg / mL) ---------- */
+/* ---------- cardiac model (left heart, mmHg / mL) ----------
+   The model works in mmHg. Everything a student sees is in kPa, the unit AQA and OCR use on cardiac cycle graphs. */
+const kPa=v=>(v/7.5).toFixed(1)+" kPa";
 /* keyframes: [phi, value]; a smooth curve is drawn through them (see interp) */
-const K_VENT =[[0,4],[0.09,6],[0.13,10],[0.155,40],[0.175,84],[0.30,122],[0.44,106],[0.475,92],[0.505,45],[0.525,12],[0.55,4],[0.75,3],[1,4]];
+const K_VENT =[[0,4],[0.09,6],[0.13,10],[0.155,40],[0.175,84],[0.30,127],[0.44,111],[0.475,92],[0.505,45],[0.525,12],[0.55,4],[0.75,3],[1,4]];
 const K_AORTA=[[0,84],[0.13,80],[0.175,84],[0.30,120],[0.44,104],[0.475,92],[0.505,88],[0.56,93],[0.64,92],[0.80,88],[1,84]];
 const K_ATR  =[[0,11],[0.05,18],[0.11,16],[0.13,14],[0.20,8],[0.35,11],[0.47,15],[0.51,14.5],[0.55,12],[0.72,10.5],[1,11]];   // the atrium is drawn clearly above the ventricle while it fills, so the two lines can be told apart
 let K_VOL=[[0,112],[0.5,58],[1,112]];         // rebuilt from valve crossings in computeModel()
@@ -906,9 +908,9 @@ function drawMechOverlay(m){
     valveBadge(hx,bx,254-2*step,m.slOpen); heartLabel(hx,bx,254-3*step,"semi-lunar valves",8,"right");
   }
   if(S.pressOnHeart){
-    heartLabel(hx,354,192,Math.round(m.pa)+" mmHg",11);
-    heartLabel(hx,344,340,Math.round(m.pv)+" mmHg",12);
-    heartLabel(hx,300,90,Math.round(m.pao)+" mmHg",11);
+    heartLabel(hx,354,192,kPa(m.pa),11);
+    heartLabel(hx,344,340,kPa(m.pv),12);
+    heartLabel(hx,300,90,kPa(m.pao),11);
   }
 }
 
@@ -961,7 +963,7 @@ function paintGraphMech(w,h,zoom){
   S.gmap={L:L*zoom,R:R*zoom,w:w*zoom};        // screen units, so click-to-scrub matches the axes
   // The time line lies behind every line and label, so it never covers a word. Its dots stay on top.
   layer(graphStill.back);
-  gx.strokeStyle="#111e2b";gx.lineWidth=1.4;gx.beginPath();gx.moveTo(pxX(S.phi),T);gx.lineTo(pxX(S.phi),vBot);gx.stroke();
+  gx.strokeStyle="#7b8794";gx.lineWidth=2;gx.beginPath();gx.moveTo(pxX(S.phi),T);gx.lineTo(pxX(S.phi),vBot);gx.stroke();
   layer(graphStill.front);
   drawGraphCursor(w,L,R,T,vBot,pxX,pyP,pyV);
 }
@@ -971,7 +973,7 @@ function paintGraphStill(w,h,part){   // part "back": bands, grid and axes. part
   gx.font=END;
   const L=46,R=Math.ceil(Math.max(...CARDIAC_TRACES.flatMap(series=>series.full).map(t=>gx.measureText(t).width)))+14,HEAD=30,T=HEAD+4,Bpv=0.68;   // pressure on the top two thirds
   const pTop=T,pBot=T+(h-T-26)*Bpv, vTop=pBot+18,vBot=h-26;
-  const pMax=130, vMax=140;
+  const pMax=135, vMax=140;   // 135 mmHg = 18 kPa
   const pxX=phi=>L+graphTime(phi)*(w-L-R);
   const pyP=v=>pBot-(v/pMax)*(pBot-pTop);
   const pyV=v=>vBot-(v/vMax)*(vBot-vTop);
@@ -979,7 +981,7 @@ function paintGraphStill(w,h,part){   // part "back": bands, grid and axes. part
 
   if(part==="back"){
   // The three phases: a coloured band for each, with its name at the top of the band.
-  const bandcol=["#fbf0e2","#fbecef","#eef7f2"], headcol=["#f1d9b5","#f0c6cf","#c7e3d3"];
+  const bandcol=["#e6f0fb","#eceef1","#eff5dd"], headcol=["#c3daf3","#d3d9df","#d9e7b3"];   // none is the colour of a line on the graph
   CORE.forEach((p,i)=>{
     const focused = S.focus===i, x0=pxX(p.a), x1=pxX(Math.min(p.b,1));
     gx.globalAlpha = (S.focus==null||focused)?1:0.35;
@@ -995,17 +997,17 @@ function paintGraphStill(w,h,part){   // part "back": bands, grid and axes. part
   gx.globalAlpha=1;
   // grid + axes
   gx.strokeStyle="#dde6ee";gx.lineWidth=1;
-  for(let v=0;v<=120;v+=40){gx.beginPath();gx.moveTo(L,pyP(v));gx.lineTo(w-R,pyP(v));gx.stroke();}
+  for(let k=0;k<=16;k+=4){gx.beginPath();gx.moveTo(L,pyP(k*7.5));gx.lineTo(w-R,pyP(k*7.5));gx.stroke();}
   gx.strokeStyle="#9fb3c6";gx.lineWidth=1.2;
   gx.beginPath();gx.moveTo(L,T);gx.lineTo(L,vBot);gx.lineTo(w-R,vBot);gx.stroke();
   gx.beginPath();gx.moveTo(L,vTop-9);gx.lineTo(w-R,vTop-9);gx.stroke();
 
   gx.fillStyle="#39485a";gx.font="600 11px "+FONT;gx.textAlign="right";gx.textBaseline="middle";
-  for(let v=0;v<=120;v+=40)gx.fillText(v,L-5,pyP(v));
+  for(let k=0;k<=16;k+=4)gx.fillText(k,L-5,pyP(k*7.5));
   gx.fillText(EDV,L-5,pyV(EDV));gx.fillText(ESV,L-5,pyV(ESV));
   gx.font="700 11px "+FONT;
   gx.save();gx.translate(11,(T+pBot)/2);gx.rotate(-Math.PI/2);gx.textAlign="center";
-  gx.fillText("Pressure / mmHg",0,0);gx.restore();
+  gx.fillText("Pressure / kPa",0,0);gx.restore();
   gx.save();gx.translate(11,(vTop+vBot)/2);gx.rotate(-Math.PI/2);gx.textAlign="center";
   gx.fillText("Volume / mL",0,0);gx.restore();
 
@@ -1034,16 +1036,16 @@ function paintGraphStill(w,h,part){   // part "back": bands, grid and axes. part
      no other line on the graph slants like it, so it reads as a label line. A heart sound sits beside the event that causes it. */
   if(S.showMarkers){
     const EVENTS=[
-      {at:CROSS.avClose,line:K_ATR,words:["AV valves","shut"],sound:"S1",side:-1,dx:-12,rise:s=>Math.max(20,Math.min(34,s*20))},
+      {at:CROSS.avClose,line:K_ATR,words:["AV valves","shut"],sound:BOARD==="ocr"?"lub":"",side:-1,dx:-12,rise:s=>Math.max(20,Math.min(34,s*20))},
       {at:CROSS.slOpen,line:K_AORTA,words:["SL valves","open"],sound:"",side:-1,dx:-12,rise:()=>13},
-      {at:CROSS.slClose,line:K_AORTA,words:["SL valves","shut"],sound:"S2",side:1,dx:12,rise:()=>16},
+      {at:CROSS.slClose,line:K_AORTA,words:["SL valves","shut"],sound:BOARD==="ocr"?"dub":"",side:1,dx:12,rise:()=>16},
       {at:CROSS.avOpen,line:K_ATR,words:["AV valves","open"],sound:"",side:1,dx:12,rise:s=>Math.max(20,Math.min(34,s*20))}];
     const perMm=(pBot-pTop)/pMax;
     for(const e of EVENTS){
       const X=pxX(e.at),Y=pyP(interp(e.line,e.at));
       gx.save();gx.setLineDash([2,3]);gx.strokeStyle="#8fa1b2";gx.lineWidth=1;gx.beginPath();gx.moveTo(X,Y);gx.lineTo(X,vBot);gx.stroke();gx.restore();
       gx.font="700 11px "+FONT;
-      const w1=gx.measureText(e.words[0]).width,w2=gx.measureText(e.words[1]).width+(e.sound?22:0),wide=Math.max(w1,w2);
+      const w1=gx.measureText(e.words[0]).width,w2=gx.measureText(e.words[1]).width+(e.sound?30:0),wide=Math.max(w1,w2);
       const foot=Y-e.rise(perMm), ex=X+e.dx;            // where the label line ends, under the words
       let left=e.side<0?ex-wide+10:ex-10;
       left=Math.max(L+2,Math.min(w-2-wide,left));
@@ -1053,8 +1055,8 @@ function paintGraphStill(w,h,part){   // part "back": bands, grid and axes. part
       halo(e.words[0],x1,foot-21,INK);halo(e.words[1],x2,foot-8,INK);
       if(e.sound){ const tx=x2+gx.measureText(e.words[1]).width+4;
         gx.fillStyle=SOUND_BLUE;gx.beginPath();
-        if(gx.roundRect)gx.roundRect(tx,foot-15,18,14,7);else gx.rect(tx,foot-15,18,14);
-        gx.fill();gx.fillStyle="#fff";gx.font="800 9.5px "+FONT;gx.textAlign="center";gx.fillText(e.sound,tx+9,foot-7.5); }
+        if(gx.roundRect)gx.roundRect(tx,foot-15,26,14,7);else gx.rect(tx,foot-15,26,14);
+        gx.fill();gx.fillStyle="#fff";gx.font="800 10px "+FONT;gx.textAlign="center";gx.fillText(e.sound,tx+13,foot-7.5); }
       gx.fillStyle=INK;gx.strokeStyle="#fff";gx.lineWidth=2;gx.beginPath();gx.arc(X,Y,4,0,6.29);gx.fill();gx.stroke();
     }
   }
@@ -1077,21 +1079,21 @@ function drawGraphCursor(w,L,R,T,vBot,pxX,pyP,pyV){
   }
 
   gx.fillStyle="#39485a";gx.font="600 11px system-ui,sans-serif";gx.textAlign="center";gx.textBaseline="top";
-  gx.fillText("Tap the graph to move to that point",(L+w-R)/2,vBot+7);
+  gx.font="700 11px system-ui,sans-serif";gx.fillText("Time →",(L+w-R)/2,vBot+7);
 }
 function dot(c,x,y,col){c.beginPath();c.arc(x,y,3.2,0,6.29);c.fillStyle=col;c.fill();c.strokeStyle="#fff";c.lineWidth=1.3;c.stroke();}
 
 function drawPVloop(w,h){
   const L=52,R=16,T=16,B=30;
   const pxX=v=>L+((v-40)/(140-40))*(w-L-R);
-  const pyY=p=>h-B-(p/130)*(h-T-B);
+  const pyY=p=>h-B-(p/135)*(h-T-B);
   gx.strokeStyle="#e7eef4";gx.lineWidth=1;
-  for(let p=0;p<=120;p+=40){gx.beginPath();gx.moveTo(L,pyY(p));gx.lineTo(w-R,pyY(p));gx.stroke();}
+  for(let p=0;p<=120;p+=30){gx.beginPath();gx.moveTo(L,pyY(p));gx.lineTo(w-R,pyY(p));gx.stroke();}
   gx.strokeStyle="#9fb3c6";gx.lineWidth=1.2;gx.beginPath();gx.moveTo(L,T);gx.lineTo(L,h-B);gx.lineTo(w-R,h-B);gx.stroke();
   gx.fillStyle="#5c7082";gx.font="600 9px system-ui,sans-serif";
-  gx.textAlign="right";gx.textBaseline="middle";for(let p=0;p<=120;p+=40)gx.fillText(p,L-5,pyY(p));
+  gx.textAlign="right";gx.textBaseline="middle";for(let p=0;p<=120;p+=30)gx.fillText(p/7.5,L-5,pyY(p));
   gx.textAlign="center";gx.textBaseline="top";gx.fillText("Ventricular volume / mL",(L+w-R)/2,h-14);
-  gx.save();gx.translate(12,(T+h-B)/2);gx.rotate(-Math.PI/2);gx.fillText("Ventricular pressure / mmHg",0,0);gx.restore();
+  gx.save();gx.translate(12,(T+h-B)/2);gx.rotate(-Math.PI/2);gx.fillText("Ventricular pressure / kPa",0,0);gx.restore();
   // full loop
   gx.beginPath();
   for(let i=0;i<=240;i++){const phi=i/240;const v=interp(K_VOL,phi),p=interp(K_VENT,phi);
@@ -1345,11 +1347,11 @@ function updatePanels(){
   const chips=document.getElementById("chips");
   if(S.scene==="mech"){
     setHTML(chips,
-      chipHTML(m.avOpen?"open":"shut","#ffd36b","Atrioventricular valves "+(m.avOpen?"OPEN":"SHUT"))+
-      chipHTML(m.slOpen?"open":"shut","#b98bff","Semi-lunar valves "+(m.slOpen?"OPEN":"SHUT"))+
-      chipHTML("", "#c0334d","LV "+Math.round(m.pv)+" mmHg",2)+
-      chipHTML("", "#8a3ffb","Aorta "+Math.round(m.pao)+" mmHg",2)+
-      chipHTML("", "#d98a45","LA "+Math.round(m.pa)+" mmHg",2));
+      chipHTML(m.avOpen?"open":"shut","","Atrioventricular valves "+(m.avOpen?"OPEN":"SHUT"))+
+      chipHTML(m.slOpen?"open":"shut","","Semi-lunar valves "+(m.slOpen?"OPEN":"SHUT"))+
+      chipHTML("", "#b62b47","Left ventricle "+kPa(m.pv),2)+
+      chipHTML("", "#7232ad","Aorta "+kPa(m.pao),2)+
+      chipHTML("", "#9d551e","Left atrium "+kPa(m.pa),2));
     const co=(SV*S.hr/1000);
     setHTML(document.getElementById("status"),
       stat("Ventricular volume",Math.round(m.vol),"mL")+
@@ -1374,10 +1376,10 @@ function updatePanels(){
   const sf=document.getElementById("sound-flash");
   const sounding=!!S.soundKind&&performance.now()-S.soundT<260;
   sf.classList.toggle("on",sounding);
-  const soundText=sounding?(S.soundKind==="S1"?"“Lub” (S1)":"“Dub” (S2)"):"";
+  const soundText=sounding&&(BOARD==="ocr"||S.audio)?(S.soundKind==="S1"?"“lub” sound":"“dub” sound"):"";
   if(sf.textContent!==soundText)sf.textContent=soundText;
 }
-function chipHTML(cls,col,txt,lvl){const c=lvl?' lvl'+lvl:'';return '<div class="chip '+cls+c+'"><span class="dot" style="background:'+col+'"></span>'+txt+'</div>';}
+function chipHTML(cls,col,txt,lvl){const c=lvl?' lvl'+lvl:'';return '<div class="chip '+cls+c+'">'+(col?'<span class="dot" style="background:'+col+'"></span>':'')+txt+'</div>';}
 function stat(k,v,u,lvl){const c=lvl?' lvl'+lvl:'';return '<div class="stat'+c+'"><div class="k">'+k+'</div><div class="v">'+v+' <small>'+u+'</small></div></div>';}
 function msg(t){return '<div class="msg"><span class="ic">💡</span><span>'+t+'</span></div>';}
 function elecPhaseName(){const p=((S.phi%1)+1)%1,q=qOnset();
