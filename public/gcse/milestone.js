@@ -236,24 +236,26 @@ function create(ctx){
   if(p.t==="mcq"||p.t==="multi")h+='<p class="ms-pi">Tick (✓) <b>'+(p.t==="multi"?NUM[p.pick]+" boxes":"one box")+'</b>.</p><ul class="ms-po">'+paperOrder(p,q.id+"."+i).map(function(o){return '<li><span class="ms-box"></span><span>'+rich(esc(p.opts[o]))+'</span></li>';}).join("")+'</ul>';
   if(p.t==="num")h+='<div class="ms-work"></div><p class="ms-ansline">Answer = <span class="ms-blank"></span>'+(p.unit?" "+esc(p.unit):"")+'</p>';
   if(p.t==="word")h+='<p class="ms-ansline"><span class="ms-blank"></span>'+(p.unit?" "+esc(p.unit):"")+'</p>';
-  if(p.t==="gap")h+=(p.arrow?[p.text.replace(/\n/g," ")]:p.text.split("\n")).map(function(line){return '<p class="ms-gl'+(p.arrow?" ms-eq":"")+'">'+esc(line).replace("→",p.arrow?'<span class="ms-arrow"><small>'+esc(p.arrow)+'</small>→</span>':"→").replace(/\[(\d)\]/g,'<span class="ms-blank"></span>')+'</p>';}).join("");
+  if(p.t==="gap")h+=[p.text.replace(/\n/g," ")].map(function(line){return '<p class="ms-gl'+(p.arrow?" ms-eq":"")+'">'+esc(line).replace("→",p.arrow?'<span class="ms-arrow"><small>'+esc(p.arrow)+'</small>→</span>':"→").replace(/\[(\d)\]/g,'<span class="ms-blank"></span>')+'</p>';}).join("");
   return h+'</div>';}
- function schemePart(p,key){var a=[],notes=[],ORD=["1st","2nd","3rd","4th","5th","6th"];
-  if(p.t==="mcq"||p.t==="multi"){var ord=paperOrder(p,key);(p.t==="mcq"?[p.a]:p.a).map(function(o){return ord.indexOf(o);}).sort().forEach(function(n){a.push('<b>'+ORD[n]+' box:</b> '+rich(esc(p.opts[ord[n]])));});
-   if(p.t==="multi")notes.push(fmtMarks(pm(p)/p.a.length)+" mark for each correct box.");}
-  if(p.t==="num"){a.push(esc(String(p.a))+(p.unit?" "+esc(p.unit):""));if(p.tol)notes.push("Accept ± "+p.tol+".");
-   Object.keys(p.slips||{}).forEach(function(k){var sl=p.slips[k];if(sl&&sl.m)notes.push(sl.m+(sl.m===1?" mark":" marks")+" for an answer of "+esc(k)+".");});}
-  if(p.t==="word"){a.push(p.a.filter(function(x){return !/[A-Za-z]1[+-]/.test(x);}).map(formula).join(" / "));if(p.cs)notes.push("Capital letters must be correct.");}
-  if(p.t==="gap"){p.a.forEach(function(w,n){a.push("Gap "+(n+1)+": "+[w].concat(p.alt&&p.alt[w]||[]).map(esc).join(" / "));});
-   if(p.swap)notes.push("Gaps "+p.swap.map(function(n){return n+1;}).join(" and ")+" in either order.");
-   notes.push(p.link?"All gaps must be right for the mark.":fmtMarks(pm(p)/p.a.length)+" mark for each gap.");}
-  return a.join("<br>")+(notes.length?'<span class="ms-note2">'+notes.join(" ")+'</span>':'');}
+ /* One line for each thing that earns marks, with its marks beside it. */
+ function schemePart(p,key){var lines=[],notes=[],ORD=["1st","2nd","3rd","4th","5th","6th"];
+  function line(h,m){lines.push('<div class="ms-kline"><span class="ms-kans">'+h+'</span><span class="ms-km">'+fmtMarks(m)+'</span></div>');}
+  if(p.t==="mcq"||p.t==="multi"){var ord=paperOrder(p,key),each=p.t==="mcq"?pm(p):pm(p)/p.a.length;
+   (p.t==="mcq"?[p.a]:p.a).map(function(o){return ord.indexOf(o);}).sort().forEach(function(n){line('<b>'+ORD[n]+' box:</b> '+rich(esc(p.opts[ord[n]])),each);});}
+  if(p.t==="num"){line(esc(String(p.a))+(p.unit?" "+esc(p.unit):""),pm(p));var part=false;
+   Object.keys(p.slips||{}).forEach(function(k){var sl=p.slips[k];if(sl&&sl.m){part=true;line("or "+esc(k)+" (part marks)",sl.m);}});
+   if(p.tol)notes.push("Accept ± "+p.tol+".");if(pm(p)>1&&!part)notes.push((pm(p)===2?"Both":"All "+pm(p))+" marks are for the answer.");}
+  if(p.t==="word"){line(p.a.filter(function(x){return !/[A-Za-z]1[+-]/.test(x);}).map(formula).join(" / "),pm(p));if(p.cs)notes.push("Capital letters must be correct.");}
+  if(p.t==="gap"){var words=p.a.map(function(w){return [w].concat(p.alt&&p.alt[w]||[]).map(esc).join(" / ");});
+   if(p.link)line(words.join(" <i>and</i> ")+(words.length>1?" (both needed)":""),pm(p));else words.forEach(function(w){line(w,pm(p)/p.a.length);});
+   if(p.swap)notes.push("Gaps "+p.swap.map(function(n){return n+1;}).join(" and ")+" in either order.");}
+  return lines.join("")+(notes.length?'<span class="ms-note2">'+notes.join(" ")+'</span>':'');}
  function paperHTML(id,setId,H,scheme){var M=DATA[id],qs=questions(M,setId,H),tot=total(qs),secs=Math.round(tot*PER_MARK/60)*60,extra=Math.round(secs*EXTRA/60)*60;
   var title="Milestone: "+esc(M.title),sub="AQA GCSE Combined Science: "+SUBJECT[id.charAt(0)]+" · Set "+setId+" · "+(H?"Higher":"Foundation")+" tier";
   var h='<h2 class="ms-ptitle">'+title+(scheme?": mark scheme":"")+'</h2><p class="ms-psub">'+sub+'</p>';
-  if(scheme){h+='<p class="ms-rules">Spelling must be correct. No mark if more boxes are ticked than asked for.</p><table class="ms-scheme"><thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Marks</th></tr></thead><tbody>';
-   qs.forEach(function(q,n){q.parts.forEach(function(p,i){h+='<tr><th scope="row">'+(n+1)+(q.parts.length>1?"."+(i+1):"")+'</th><td>'+schemePart(p,q.id+"."+i)+'</td><td>'+pm(p)+'</td></tr>';});});
-   return h+'<tr><th scope="row">Total</th><td></td><td><b>'+tot+'</b></td></tr></tbody></table>';}
+  if(scheme){h+='<p class="ms-rules">Spelling must be correct. No mark if more boxes are ticked than asked for. The number on the right of each line is the marks it earns.</p><div class="ms-key">'+qs.map(function(q,n){return '<section class="ms-kq">'+q.parts.map(function(p,i){return '<div class="ms-kp"><b class="ms-kn">'+(n+1)+(q.parts.length>1?"."+(i+1):"")+'</b><div class="ms-kb">'+schemePart(p,q.id+"."+i)+'</div></div>';}).join("")+'</section>';}).join("")+'</div>';
+   return h+'<p class="ms-end">Total: '+tot+' marks</p>';}
   h+='<p class="ms-name2">Name <span class="ms-blank"></span> Class <span class="ms-blank"></span></p><ul class="ms-pfacts"><li><b>'+tot+' marks</b>. Time: <b>'+mins(secs)+'</b> ('+mins(secs+extra)+' with 25% extra time).</li>'+(M.sheet?'<li>You may use the '+esc(M.sheet[0]).toLowerCase()+'.</li>':'')+'</ul>';
   return h+qs.map(function(q,n){return '<section class="ms-pqn"><h3>'+(n+1)+'</h3><div>'+(q.stem?'<p class="ms-stem">'+rich(esc(q.stem))+'</p>':'')+figure(q.fig)+q.parts.map(function(p,i){return paperPart(q,p,i);}).join("")+'</div></section>';}).join("")+'<p class="ms-end">Total: <span class="ms-blank short"></span> / '+tot+'</p>';}
  function printPage(id,focus){var M=DATA[id],set=M.sets[0].id,H=higher(),scheme=false;

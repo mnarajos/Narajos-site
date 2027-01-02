@@ -59,7 +59,7 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
    text:"An ionic compound is a giant [0] of ions,\nheld together by strong [1] forces.",a:["structure","electrostatic"],alt:{structure:["lattice"]},
    why:"An ionic compound is a giant structure of ions held together by strong electrostatic forces of attraction."}]},
  {id:"a10",l:"ioniccmp",cras:[2,1,2,1],tip:"Ionic compounds have no molecules, so never write ‘intermolecular forces’ for them.",parts:[
-  {t:"mcq",skill:"recall",ao:1,q:"Sodium chloride has a high melting point. Which answer gains the mark?",
+  {t:"mcq",skill:"recall",ao:1,q:"Sodium chloride has a high melting point. Which explanation is correct?",
    opts:["A lot of energy is needed to break the many strong bonds","A lot of energy is needed to break intermolecular forces","A lot of energy is needed to break the covalent bonds","A lot of energy is needed to separate the molecules"],a:0,
    fb:[null,"Intermolecular forces act between molecules. Sodium chloride is made of ions.","Sodium chloride has ionic bonds, not covalent bonds.","Sodium chloride is made of ions, not molecules."]}]},
  {id:"a11",l:"ioniccmp",stem:"Solid sodium chloride does not conduct electricity. Molten sodium chloride does.",cras:[2,2,2,1],
@@ -80,7 +80,7 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
  {id:"a13",l:"ionic2",stem:"Lithium reacts with fluorine. Use the periodic table to find the group of each element.",cras:[2,3,2,2],
   tip:"Describe the transfer: which atom, lose or gain, how many electrons.",parts:[
   {t:"gap",skill:"apply",ao:2,marks:1,link:true,q:"Complete the sentence. Both words must be right for the mark.",
-   text:"Each lithium atom [0] [1] electron.",a:["loses","one"],alt:{one:["1"]},
+   text:"Each lithium atom [0] (loses or gains) [1] (how many) electron(s).",a:["loses","one"],alt:{one:["1"]},
    why:"Lithium is in Group 1, so each atom loses its one outer electron."},
   {t:"word",cs:true,skill:"apply",ao:2,q:"Give the formula of the ion that a fluorine atom forms.",how:"Type the symbol, then the charge, like Na+.",
    a:["F-","F1-"],slips:{"F+":"A fluorine atom gains an electron, so its ion is negative.","F":"Add the charge. The ion is negative because it gained an electron.","Fl-":"The symbol for fluorine is F."},
@@ -89,7 +89,7 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
   {t:"mcq",skill:"apply",ao:3,q:"A ball and stick model of sodium chloride shows sticks between the ions. Why is this a limitation of the model?",
    opts:["The forces act in all directions, not along sticks","Sodium chloride is made of atoms and not of ions","The sticks are really shared pairs of electrons","The ions in a solid are free to move around"],a:0,
    fb:[null,"Sodium chloride is made of ions. The limitation is the sticks.","Shared pairs of electrons are covalent bonds. Sodium chloride is ionic.","In a solid the ions are in fixed positions."]},
-  {t:"word",cs:true,skill:"apply",ao:2,q:"A diagram of part of an ionic compound shows 6 potassium ions, K^+, and 3 oxide ions, O^2-. Give the formula of the compound.",how:"Type small numbers as ordinary numbers, like H2O.",
+  {t:"word",cs:true,skill:"apply",ao:2,q:"Part of an ionic compound contains 6 potassium ions, K^+, and 3 oxide ions, O^2-. Give the formula of the compound.",how:"Type small numbers as ordinary numbers, like H2O.",
    a:["K2O"],slips:{"K6O3":"Give the simplest whole-number ratio: 6 to 3 is 2 to 1.","KO2":"There are twice as many potassium ions as oxide ions.","KO":"There are twice as many potassium ions as oxide ions."},
    why:"6 potassium ions to 3 oxide ions is a ratio of 2 to 1, so the formula is K_2O."}]},
  {id:"a15",l:"ioniccmp",stem:"The table shows some properties of four substances.",cras:[3,2,2,2],

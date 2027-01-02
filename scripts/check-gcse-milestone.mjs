@@ -166,10 +166,13 @@ try{
    const boxes=await page.locator('.ms-po').evaluateAll(l=>l.map(u=>[...u.querySelectorAll('li')].map(li=>li.innerText.trim())));
    const choice=qs.flatMap(q=>q.parts).filter(p=>p.t==='mcq'||p.t==='multi');assert.equal(boxes.length,choice.length);
    await page.check('input[name=ms-doc][value="m"]');
-   assert.equal(await page.locator('.ms-scheme tbody tr').count(),qs.reduce((n,q)=>n+q.parts.length,0)+1,'one mark scheme row for each part');
-   assert.equal(await page.locator('.ms-scheme tr:last-child td:last-child').innerText(),'30');
+   assert.equal(await page.locator('.ms-kp').count(),qs.reduce((n,q)=>n+q.parts.length,0),'one mark scheme entry for each part');
+   // The marks beside the answer lines add up to the total (a part-mark line is an alternative, not extra).
+   const sum=await page.locator('.ms-kline').evaluateAll(l=>l.filter(e=>!e.innerText.includes('(part marks)')).reduce((n,e)=>n+Number(e.querySelector('.ms-km').innerText.replace('½','.5')),0));
+   assert.equal(sum,30,`${id} ${tier}: every mark has its own line`);
+   assert.match(await page.locator('.ms-paper .ms-end').innerText(),/^Total: 30 marks$/);
    // The box named in the mark scheme is the box on the paper that holds the right answer.
-   const named=await page.locator('.ms-scheme td:nth-child(2)').evaluateAll(l=>l.flatMap(td=>[...td.querySelectorAll('b')].map(b=>({n:parseInt(b.innerText,10),text:b.nextSibling.textContent.trim()}))));
+   const named=await page.locator('.ms-kans').evaluateAll(l=>l.flatMap(td=>[...td.querySelectorAll('b')].map(b=>({n:parseInt(b.innerText,10),text:b.nextSibling.textContent.trim()}))));
    const right=choice.flatMap(p=>p.t==='mcq'?[1]:p.a);assert.equal(named.length,right.length);
    let k=0;choice.forEach((p,i)=>{for(let j=0;j<(p.t==='mcq'?1:p.a.length);j++){const x=named[k++];assert(boxes[i][x.n-1].startsWith(x.text),`${id} ${tier}: box ${x.n} matches "${x.text}"`);}});
   }

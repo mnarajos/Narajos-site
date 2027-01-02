@@ -56,7 +56,7 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
    why:"Glucose is used to produce cellulose, which strengthens the cell wall."}]},
  {id:"a11",l:"glucose",stem:"Plants use glucose to make amino acids for protein synthesis.",
   tip:"Proteins need nitrate ions, absorbed from the soil.",parts:[
-  {t:"word",skill:"recall",ao:1,q:"Which ions do plants also need to make proteins?",unit:"ions",
+  {t:"word",skill:"recall",ao:1,q:"Which ions do plants need, as well as glucose, to make amino acids?",unit:"ions",
    a:["nitrate","nitrates","nitrate ions","nitrate ion"],why:"To produce proteins, plants also use nitrate ions."},
   {t:"mcq",skill:"recall",ao:1,q:"How do these ions get into the plant?",
    opts:["They are absorbed from the soil","They are made in photosynthesis","They diffuse in through the stomata","They are made from stored starch"],a:0,
@@ -97,7 +97,7 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
    fb:[null,"Photosynthesis needs light. In the foil there was none.","Foil does not give out carbon dioxide. The algae released it in respiration.","The colour changed, so carbon dioxide was still being added. The algae were alive and respiring."]}]},
  {id:"a17",l:"glucose",stem:"A scientist gives a plant carbon dioxide that contains radioactive carbon atoms. A few days later, radioactive carbon is found in the plant's cell walls.",
   tip:"In a new context, ask which idea it is about. Here: carbon dioxide → glucose → cellulose.",parts:[
-  {t:"mcq",skill:"apply",ao:2,q:"Explain how the radioactive carbon got into the cell walls.",
+  {t:"mcq",skill:"apply",ao:2,q:"How did the radioactive carbon get into the cell walls?",
    opts:["It was used to make glucose, then cellulose","It was absorbed from the soil by the roots","Cell walls take in carbon dioxide to respire","Carbon dioxide strengthens cell walls itself"],a:0,
    fb:[null,"The radioactive carbon was in carbon dioxide, which enters through the leaves, not the roots.","Respiration releases carbon dioxide. It does not build it into cell walls.","Cellulose strengthens cell walls. The plant makes it from glucose."]}]},
  {id:"a14",l:"limitht",tier:"H",stem:"Light intensity is inversely proportional to the square of the distance from the lamp.",
