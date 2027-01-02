@@ -753,6 +753,185 @@
       "evidence": "OCR H420 specification 3.1.2(i)"
     },
     {
+      "topic": "plant-adaptations",
+      "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+      "lessonId": "xerophyte",
+      "answer": "xerophyte",
+      "kind": "copied",
+      "sourceCard": "a3-4",
+      "evidence": "OCR H420 specification 3.1.3(e)"
+    },
+    {
+      "topic": "plant-adaptations",
+      "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+      "lessonId": "hydrophyte",
+      "answer": "hydrophyte",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(e)"
+    },
+    {
+      "topic": "plant-adaptations",
+      "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+      "lessonId": "stoma",
+      "answer": "stoma",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(a,e)",
+      "acceptedAlternatives": [
+        "stomata"
+      ]
+    },
+    {
+      "topic": "plant-adaptations",
+      "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+      "lessonId": "guard-cell",
+      "answer": "guard cell",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(a,e)"
+    },
+    {
+      "topic": "plant-adaptations",
+      "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+      "lessonId": "spongy-mesophyll",
+      "answer": "spongy mesophyll",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(a,e)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "xylem",
+      "answer": "xylem",
+      "kind": "copied",
+      "sourceCard": "where-29",
+      "evidence": "OCR H420 specification 3.1.3(b)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "phloem",
+      "answer": "phloem",
+      "kind": "copied",
+      "sourceCard": "where-30",
+      "evidence": "OCR H420 specification 3.1.3(b)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "transpiration",
+      "answer": "transpiration",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(d)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "transpiration-stream",
+      "answer": "transpiration stream",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(d)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "cohesion-tension-theory",
+      "answer": "cohesion–tension theory",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(d)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "apoplast",
+      "answer": "apoplast",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(d)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "symplast",
+      "answer": "symplast",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(d)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "plasmodesmata",
+      "answer": "plasmodesmata",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(d)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "casparian-strip",
+      "answer": "casparian strip",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(d)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "sieve-tube-element",
+      "answer": "sieve tube element",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(b)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "companion-cell",
+      "answer": "companion cell",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(b)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "translocation",
+      "answer": "translocation",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(f)",
+      "shortAnswer": true
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "phloem-source",
+      "answer": "source",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(f)",
+      "shortAnswer": true
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "phloem-sink",
+      "answer": "sink",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(f)",
+      "shortAnswer": true
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "mass-flow-hypothesis",
+      "answer": "mass flow hypothesis",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(f)"
+    },
+    {
+      "topic": "plant-transport",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "proton-pump",
+      "answer": "proton pump",
+      "kind": "lesson",
+      "evidence": "OCR H420 specification 3.1.3(f)",
+      "retainedClue": "A membrane protein that uses energy from ATP to move H⁺ across a membrane.",
+      "differenceReason": "The card recalls an ATP-powered phloem pump; the glossary also covers pumps powered in other ways."
+    },
+    {
       "topic": "cardiac-coordination",
       "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
       "lessonId": "bradycardia",

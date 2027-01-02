@@ -1,0 +1,649 @@
+{
+  "status": "candidate-audit-not-approved",
+  "course": "ocr-biology-a-h420",
+  "dictionaryMainCommit": "9bdeca8e79bfac4bd1692054658d0f7a0fcbe895",
+  "scope": "3.1.2 and 3.1.3 lesson vocabulary on the hidden plant preparation branch",
+  "method": "Case-insensitive exact term match with dash normalization only. No candidate has been approved or automatically tagged; aliases, sense and course suitability require individual review. No exact match does not establish that an entry is absent.",
+  "summary": {
+    "lessonTermOccurrences": 71,
+    "withExactTermMatch": 27,
+    "withExactWordingMatch": 27,
+    "alreadyTaggedForOcr": 1,
+    "withoutExactTermMatch": 44
+  },
+  "entries": [
+    {
+      "lesson": "bohr",
+      "term": "Bohr effect",
+      "lessonMeaning": "Haemoglobin binds oxygen less readily when carbon dioxide rises and pH falls.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1026",
+          "sense": "General",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "carbon-dioxide-transport",
+      "term": "carbonic anhydrase",
+      "lessonMeaning": "An enzyme that catalyses the reversible reaction between carbon dioxide and water.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "carbon-dioxide-transport",
+      "term": "carbonic acid",
+      "lessonMeaning": "A substance formed when carbon dioxide reacts with water; it can dissociate into hydrogen and hydrogencarbonate ions.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "carbon-dioxide-transport",
+      "term": "hydrogencarbonate ion",
+      "lessonMeaning": "An ion formed when carbonic acid dissociates; it can be carried in blood plasma.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "carbon-dioxide-transport",
+      "term": "haemoglobinic acid",
+      "lessonMeaning": "Haemoglobin with hydrogen ions bound to it.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "carbon-dioxide-transport",
+      "term": "chloride shift",
+      "lessonMeaning": "The exchange of chloride and hydrogencarbonate ions across the red blood cell membrane.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "carbon-dioxide-transport",
+      "term": "carbaminohaemoglobin",
+      "lessonMeaning": "Haemoglobin with carbon dioxide bound to its globin part.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "cardiac-coordination",
+      "term": "Myogenic",
+      "lessonMeaning": "Starting within the muscle itself.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1374",
+          "sense": "AQA A-level Biology",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "cardiac-coordination",
+      "term": "Sinoatrial node",
+      "lessonMeaning": "A group of specialised cells in the right atrium that starts each normal heartbeat.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1375",
+          "sense": "General",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "cardiac-coordination",
+      "term": "Atrioventricular node",
+      "lessonMeaning": "A group of heart cells that briefly delays the wave of electrical activity travelling from the atria to the ventricles.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1376",
+          "sense": "AQA A-level Biology",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "cardiac-coordination",
+      "term": "Purkyne tissue",
+      "lessonMeaning": "Specialised heart muscle fibres that conduct the wave of electrical activity through the ventricles.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "cardiac-coordination",
+      "term": "Apex (heart)",
+      "lessonMeaning": "The pointed lower end of the heart.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "circulation",
+      "term": "open circulatory system",
+      "lessonMeaning": "A circulatory system in which circulatory fluid leaves vessels and bathes organs in body spaces.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "circulation",
+      "term": "closed circulatory system",
+      "lessonMeaning": "A circulatory system in which blood stays inside the heart and blood vessels.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "circulation",
+      "term": "single circulatory system",
+      "lessonMeaning": "A circulation in which blood passes through the heart once in each complete circuit.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "circulation",
+      "term": "double circulatory system",
+      "lessonMeaning": "A circulation with two circuits. The right ventricle pumps blood to the lungs, and the left ventricle pumps blood to the rest of the body.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1133",
+          "sense": "mammalian circulation",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "circulation",
+      "term": "pulmonary circulation",
+      "lessonMeaning": "The circulation carrying blood from the heart to the lungs and back to the heart.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "circulation",
+      "term": "systemic circulation",
+      "lessonMeaning": "The circulation carrying blood from the heart to the rest of the body and back to the heart.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "circulation",
+      "term": "coronary arteries",
+      "lessonMeaning": "The blood vessels that supply the heart muscle with oxygenated blood.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1437",
+          "sense": "AQA AS and A-level Biology",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "haemo",
+      "term": "Haemoglobin",
+      "lessonMeaning": "A protein in red blood cells that reversibly binds oxygen.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1028",
+          "sense": "General",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "haemo",
+      "term": "Erythrocyte",
+      "lessonMeaning": "A red blood cell. It carries oxygen using haemoglobin.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "haemo",
+      "term": "Oxygen affinity",
+      "lessonMeaning": "How readily a molecule such as haemoglobin binds oxygen.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "haemo",
+      "term": "Partial pressure",
+      "lessonMeaning": "The share of the total pressure contributed by one gas in a mixture.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1031",
+          "sense": "General",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "haemo",
+      "term": "Oxygen dissociation curve",
+      "lessonMeaning": "A graph showing how haemoglobin's oxygen saturation changes with oxygen partial pressure.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1030",
+          "sense": "General",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "haemo",
+      "term": "Positive cooperativity",
+      "lessonMeaning": "Binding at one site makes it easier for the same substance to bind at another site.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "heart",
+      "term": "atrium",
+      "lessonMeaning": "A heart chamber that receives blood and passes it to a ventricle.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1541",
+          "sense": "OCR Cambridge Advanced National Human Biology",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "heart",
+      "term": "ventricle",
+      "lessonMeaning": "A chamber of the heart that pumps blood out of the heart.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "heart",
+      "term": "aorta",
+      "lessonMeaning": "The main artery carrying blood from the left ventricle towards the rest of the body.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "heart",
+      "term": "systole",
+      "lessonMeaning": "The part of the heartbeat in which a chamber contracts.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "heart",
+      "term": "diastole",
+      "lessonMeaning": "The part of the heartbeat in which a chamber relaxes and can fill with blood.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "heart",
+      "term": "cardiac output",
+      "lessonMeaning": "The volume of blood pumped by one ventricle per minute.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-0123",
+          "sense": "General",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "heart",
+      "term": "stroke volume",
+      "lessonMeaning": "The volume of blood ejected by one ventricle with each heartbeat.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-0880",
+          "sense": "General",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "heart",
+      "term": "atrioventricular valve",
+      "lessonMeaning": "The valve between an atrium and a ventricle.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1438",
+          "sense": "AQA AS and A-level Biology",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "heart",
+      "term": "semilunar valve",
+      "lessonMeaning": "A heart valve between a ventricle and an artery that helps prevent blood flowing back into the ventricle.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "heart",
+      "term": "cardiac cycle",
+      "lessonMeaning": "The sequence of contraction and relaxation of the heart during one heartbeat.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "leafgas",
+      "term": "Stoma",
+      "lessonMeaning": "A pore in a leaf surface through which gases can pass. Guard cells control how far it opens.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "leafgas",
+      "term": "Guard cell",
+      "lessonMeaning": "One of the two cells that change shape to open or close a leaf pore.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1550",
+          "sense": "AQA AS and A-level Biology",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "leafgas",
+      "term": "Spongy mesophyll",
+      "lessonMeaning": "Leaf tissue made of loosely packed cells with air spaces between them.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "leafgas",
+      "term": "Xerophyte",
+      "lessonMeaning": "A plant with features that help it survive where water is hard to obtain.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1344",
+          "sense": "AQA AS and A-level Biology",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "leafgas",
+      "term": "hydrophyte",
+      "lessonMeaning": "A plant adapted to living in water.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "phloem",
+      "term": "Phloem",
+      "lessonMeaning": "Plant tissue that transports dissolved substances such as sucrose between different parts of a plant.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-0667",
+          "sense": "General",
+          "sameWording": false,
+          "alreadyTaggedForOcr": false
+        },
+        {
+          "id": "SCI-1313",
+          "sense": "AQA AS and A-level Biology",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "phloem",
+      "term": "Translocation (plants)",
+      "lessonMeaning": "Movement of dissolved sugars and other organic substances through phloem.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "phloem",
+      "term": "Sieve tube element",
+      "lessonMeaning": "A living cell that joins others end to end to form a tube carrying dissolved substances through the phloem.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "phloem",
+      "term": "Companion cell",
+      "lessonMeaning": "A cell alongside a sieve tube that helps it function and can help move sugars into or out of the phloem.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "phloem",
+      "term": "Source (phloem)",
+      "lessonMeaning": "A part of a plant that supplies sugars to the phloem. Assimilates include sugars and amino acids.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "phloem",
+      "term": "Sink (phloem)",
+      "lessonMeaning": "A part of a plant that takes up sugar from the phloem to use or store. Assimilates include sugars and amino acids.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "phloem",
+      "term": "Mass flow hypothesis",
+      "lessonMeaning": "The idea that a pressure difference pushes dissolved substances through the phloem from sources to sinks.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "phloem",
+      "term": "co-transport",
+      "lessonMeaning": "Movement of one substance down its gradient that carries another substance against its gradient.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1433",
+          "sense": "AQA AS and A-level Biology",
+          "sameWording": true,
+          "alreadyTaggedForOcr": true
+        }
+      ]
+    },
+    {
+      "lesson": "phloem",
+      "term": "proton pump",
+      "lessonMeaning": "A membrane protein that uses energy from ATP to move H⁺ across a membrane.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "vessels",
+      "term": "artery",
+      "lessonMeaning": "A thick-walled blood vessel that carries blood away from the heart.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-0064",
+          "sense": "General",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "vessels",
+      "term": "arteriole",
+      "lessonMeaning": "A small branch of an artery that leads towards capillaries.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "vessels",
+      "term": "capillary",
+      "lessonMeaning": "A very small blood vessel with a thin wall through which substances can pass between blood and tissues.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-0114",
+          "sense": "General",
+          "sameWording": false,
+          "alreadyTaggedForOcr": false
+        },
+        {
+          "id": "SCI-1207",
+          "sense": "AQA GCSE Combined Science: Trilogy",
+          "sameWording": false,
+          "alreadyTaggedForOcr": false
+        },
+        {
+          "id": "SCI-1312",
+          "sense": "AQA AS and A-level Biology",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "vessels",
+      "term": "venule",
+      "lessonMeaning": "A small blood vessel that carries blood from capillaries towards a vein.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "vessels",
+      "term": "vein",
+      "lessonMeaning": "A thin-walled blood vessel that carries blood towards the heart.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-0959",
+          "sense": "General",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "vessels",
+      "term": "lumen",
+      "lessonMeaning": "The space inside a tube or hollow structure.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "vessels",
+      "term": "endothelium",
+      "lessonMeaning": "A single layer of cells lining the inside of blood vessels.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "vessels",
+      "term": "hydrostatic pressure",
+      "lessonMeaning": "The pressure a fluid exerts against its surroundings.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "vessels",
+      "term": "oncotic pressure",
+      "lessonMeaning": "Osmotic pressure due to proteins in a solution.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "vessels",
+      "term": "tissue fluid",
+      "lessonMeaning": "The liquid in the spaces around tissue cells.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1349",
+          "sense": "AQA AS and A-level Biology",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "vessels",
+      "term": "lymph",
+      "lessonMeaning": "Fluid that enters lymph vessels from the spaces between tissue cells.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "vessels",
+      "term": "Lymphatic system",
+      "lessonMeaning": "The system that returns excess interstitial fluid towards the bloodstream.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1502",
+          "sense": "OCR Cambridge Advanced National Human Biology",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "vessels",
+      "term": "plasma",
+      "lessonMeaning": "The pale yellow liquid part of the blood that carries blood cells and dissolved substances around the body.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-0676",
+          "sense": "General",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "vessels",
+      "term": "interstitial",
+      "lessonMeaning": "Between the cells of a tissue.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "xylem",
+      "term": "Xylem",
+      "lessonMeaning": "Plant tissue that transports water and mineral ions, mainly from roots to leaves.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-0984",
+          "sense": "General",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "xylem",
+      "term": "Transpiration",
+      "lessonMeaning": "The loss of water vapour from a plant, mainly through stomata in its leaves.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-0928",
+          "sense": "General",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "xylem",
+      "term": "Transpiration stream",
+      "lessonMeaning": "The movement of water through the xylem from roots towards leaves.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1034",
+          "sense": "General",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "xylem",
+      "term": "Cohesion–tension theory",
+      "lessonMeaning": "The idea that loss of water from leaves pulls a continuous column of water up the xylem.",
+      "exactTermCandidates": [
+        {
+          "id": "SCI-1027",
+          "sense": "General",
+          "sameWording": true,
+          "alreadyTaggedForOcr": false
+        }
+      ]
+    },
+    {
+      "lesson": "xylem",
+      "term": "apoplast",
+      "lessonMeaning": "The network of cell walls and spaces outside cell-surface membranes.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "xylem",
+      "term": "symplast",
+      "lessonMeaning": "The cytoplasm of living plant cells connected by plasmodesmata.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "xylem",
+      "term": "plasmodesmata",
+      "lessonMeaning": "Channels connecting the cytoplasm of adjacent plant cells.",
+      "exactTermCandidates": []
+    },
+    {
+      "lesson": "xylem",
+      "term": "Casparian strip",
+      "lessonMeaning": "A band in endodermal cell walls that blocks the apoplast pathway.",
+      "exactTermCandidates": []
+    }
+  ]
+}

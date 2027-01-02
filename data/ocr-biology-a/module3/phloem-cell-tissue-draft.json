@@ -1,0 +1,25 @@
+{
+  "status": "draft-not-for-learner-display",
+  "evidence": "OCR H420/03 June 2025 Q1(a) examiner report: https://www.ocr.org.uk/Images/752104-examiners-report-unified-biology.pdf",
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which is a cell found in phloem tissue?",
+      "opts": [
+        "Phloem",
+        "Sieve-tube element",
+        "Xylem tissue",
+        "Epidermis"
+      ],
+      "a": 1,
+      "fb": [
+        "Phloem is a tissue containing several cell types.",
+        null,
+        "Xylem is a tissue that transports water and mineral ions.",
+        "The epidermis is an outer layer of cells."
+      ],
+      "why": "A sieve-tube element is a cell in phloem tissue."
+    }
+  ]
+}

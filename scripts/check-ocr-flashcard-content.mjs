@@ -43,7 +43,9 @@ for (const item of later.cards) {
   const window = {ocrSlug: item.lessonFile.split('/')[3], NarajosVocabularyEngine: {create(config) { entries = config.entries; return {append() {}}; }}};
   vm.runInNewContext(readFileSync(item.lessonFile, 'utf8'), {window});
   const lesson = entries.find(term => term.id === item.lessonId);
-  assert(lesson && lesson.term.toLowerCase() === item.answer, `${item.answer}: source lesson term`);
+  assert(lesson, `${item.answer}: source lesson term`);
+  if (item.shortAnswer) assert.equal(lesson.term.toLowerCase(), item.answer + (item.answer === 'translocation' ? ' (plants)' : ' (phloem)'), `${item.answer}: explicitly scoped short answer`);
+  else assert.equal(lesson.term.toLowerCase(), item.answer, `${item.answer}: source lesson term`);
   assert.match(item.evidence, /^OCR H420 specification [3456]\./);
   let expected;
   if (item.kind === 'copied') {
@@ -51,7 +53,8 @@ for (const item of later.cards) {
     expected = JSON.parse(JSON.stringify(aqa.CARDS[item.sourceCard.slice(0, split)][Number(item.sourceCard.slice(split + 1)) - 1]));
   } else {
     assert.equal(item.kind, 'lesson');
-    expected = [item.ownerClue || lesson.meaning, item.answer, item.acceptedAlternatives || []];
+    if (item.retainedClue) assert(item.differenceReason?.trim(), `${item.answer}: explain why the retained card clue differs`);
+    expected = [item.ownerClue || item.retainedClue || lesson.meaning, item.answer, item.acceptedAlternatives || []];
   }
   assert.equal(cards[item.topic].filter(card => JSON.stringify(card) === JSON.stringify(expected)).length, 1, `${item.answer}: unchanged source`);
 }

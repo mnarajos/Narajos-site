@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';const bare=v=>{if(Array.isArray(v))return v.map(bare);if(v&&typeof v==='object'){const o={};for(const [k,x] of Object.entries(v))o[k]=bare(x);if(o.tasks)for(const t of Object.values(o.tasks)){delete t.teaching;delete t.hints;}return o;}return v;};
+const base='data/ocr-biology-a/module3/';
+const source=JSON.parse(readFileSync(base+'plant-transport-source.json','utf8'));
+const review=JSON.parse(readFileSync(base+'plant-transport-review.json','utf8'));
+assert.equal(review.status,'partial-review-not-for-learner-display');
+assert.deepEqual(review.lessons.map(x=>x.id),['xylem','phloem','leafgas']);
+assert.deepEqual(review.lessons.map(x=>x.revise.length),[20,20,16]);
+assert.deepEqual(review.lessons.map(x=>x.challenge.ids.length),[8,7,7]);
+assert.deepEqual(review.plantQuestionBank,source.plantQuestionBank);
+const copy=structuredClone(review.lessons),original=source.lessons;
+for(let i=0;i<copy.length;i++)for(let j=0;j<copy[i].examTraps.length;j++)if('from' in original[i].examTraps[j])copy[i].examTraps[j].from=original[i].examTraps[j].from;
+copy[0].concept.key[1]=original[0].concept.key[1];
+copy[0].revise[1].items[0]=original[0].revise[1].items[0];
+copy[0].revise[13].text=original[0].revise[13].text;
+copy[0].revise[14].pairs[0][1]=original[0].revise[14].pairs[0][1];
+copy[0].revise[17].steps[0]=original[0].revise[17].steps[0];
+for(const i of [6,18])copy[0].revise[i].why=original[0].revise[i].why;
+for(const i of [4,7,11,12])delete copy[0].revise[i].setOk;
+for(const i of [11,13,15])copy[1].revise[i].text=original[1].revise[i].text;
+copy[1].revise[16].items[0]=original[1].revise[16].items[0];
+copy[1].revise[17].items[4][0]=original[1].revise[17].items[4][0];
+copy[1].revise[18].fb[2]=original[1].revise[18].fb[2];
+for(const field of ['pupil','opts','fb'])copy[1].examTraps[0][field]=original[1].examTraps[0][field];
+copy[1].concept.key=original[1].concept.key;copy[1].takeHome=original[1].takeHome;
+copy[1].revise[4].opts.pop();for(const i of [7,8,12])delete copy[1].revise[i].setOk;
+for(const field of ['q','marks','why'])copy[1].revise[19][field]=original[1].revise[19][field];
+for(const field of ['criteria','model'])copy[1].challenge.tasks['challenge-ph-massflow'][field]=original[1].challenge.tasks['challenge-ph-massflow'][field];
+copy[2].concept.key=original[2].concept.key;copy[2].concept.gate=original[2].concept.gate;
+for(const i of [4,10,11,12])delete copy[2].revise[i].setOk;
+for(const i of [0,6,11])copy[2].revise[i].why=original[2].revise[i].why;
+for(const i of [11,12])copy[2].revise[i].q=original[2].revise[i].q;
+assert.equal(copy[2].revise[13].decoys[0],'Pump water vapour out of the leaf using ATP');assert.equal(copy[2].revise[13].why,'Stomata are pores for gas exchange; water vapour also diffuses out when they are open.');copy[2].revise[13].decoys[0]=original[2].revise[13].decoys[0];copy[2].revise[13].why=original[2].revise[13].why;
+for(const [i,value] of [[1,'To pump water vapour out using ATP'],[3,'To stop sunlight reaching the leaf']]){assert.equal(copy[2].revise[14].opts[i],value);copy[2].revise[14].opts[i]=original[2].revise[14].opts[i];}
+for(const [i,value] of [[1,'Water vapour leaves by diffusion; it is not pumped out using ATP.'],[2,'Plants respire during the day and at night.'],[3,'Open stomata are pores; they do not stop sunlight reaching the leaf.']]){assert.equal(copy[2].revise[14].fb[i],value);copy[2].revise[14].fb[i]=original[2].revise[14].fb[i];}assert.equal(copy[2].revise[14].why,'Open stomata allow carbon dioxide to diffuse in for photosynthesis; water vapour also diffuses out.');copy[2].revise[14].why=original[2].revise[14].why;
+copy[2].challenge.tasks['le-compare'].correct=original[2].challenge.tasks['le-compare'].correct;
+copy[2].revise[10].cards=original[2].revise[10].cards;copy[2].revise[15].marks=original[2].revise[15].marks;
+copy[2].challenge.tasks['le-marram'].criteria=original[2].challenge.tasks['le-marram'].criteria;copy[2].takeHome=original[2].takeHome;
+for(const l of review.lessons)for(const t of Object.values(l.challenge.tasks))assert(t.teaching&&t.hints?.length,'each question needs Reteach and a hint');assert.deepEqual(bare(copy),bare(original),'Copied plant lessons must be retained apart from recorded edits.');
+// These are proposals for review, not approved or published dictionary rows.
+const candidates=JSON.parse(readFileSync(base+'dictionary-new-meanings-draft.json','utf8'));
+assert.equal(candidates.status,'unapproved-draft-proposed-ids');
+const approvals=JSON.parse(readFileSync('data/science-dictionary/approved.json','utf8'));
+// This guard covers published IDs; also check every unapproved workbook row and open branch before allocation.
+const published=new Set(JSON.parse(readFileSync('public/dictionary/data.json','utf8')).entries.map(entry=>entry.id));
+const seen=new Set();
+for(const item of candidates.entries){
+  assert.match(item.proposedEntryId,/^SCI-\d+$/);
+  assert(!seen.has(item.proposedEntryId),`${item.term}: repeated proposed ID`);
+  assert(!published.has(item.proposedEntryId) && !(item.proposedEntryId in approvals),`${item.term}: proposed ID is published or approved`);
+  assert(item.sources.length && item.sources.every(source=>typeof source==='string' && source.trim()),`${item.term}: evidence required`);
+  let words;const window={NarajosVocabularyEngine:{create({entries}){words=entries;return {append(){}};}}};
+  vm.runInNewContext(readFileSync(item.lessonFile,'utf8'),{window});
+  const matches=words.filter(word=>word.id===item.lessonId);
+  assert.equal(matches.length,1,`${item.term}: unique glossary entry`);
+  assert.equal(matches[0].term.toLowerCase(),item.term.toLowerCase(),`${item.term}: glossary term`);
+  assert.equal(matches[0].meaning,item.definition,`${item.term}: glossary meaning`);
+  seen.add(item.proposedEntryId);
+}
+console.log(`Plant review retains 56 Revise questions, 22 Challenge tasks and the attached bank; ${seen.size} unapproved dictionary proposals match their glossaries.`);

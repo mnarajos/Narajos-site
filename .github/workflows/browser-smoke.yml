@@ -901,6 +901,39 @@ jobs:
           node scripts/check-ocr-stem-cells-evidence.mjs
           node scripts/check-ocr-stem-cells-practice.mjs
 
+  ocr-plant-transport:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
+      - name: Test plant transport lessons and practice
+        run: |
+          node scripts/check-ocr-xylem-browser.mjs
+          node scripts/check-ocr-xylem-revise.mjs
+          node scripts/check-ocr-xylem-extra.mjs
+          node scripts/check-ocr-xylem-practice.mjs
+          node scripts/check-ocr-phloem-browser.mjs
+          node scripts/check-ocr-phloem-revise.mjs
+          node scripts/check-ocr-leafgas-browser.mjs
+          node scripts/check-ocr-leafgas-revise.mjs
+          node scripts/check-ocr-plant-extra-browser.mjs
+      - name: Test Module 3 resources and progress
+        run: |
+          node scripts/check-ocr-module3-progress-isolation.mjs
+          node scripts/check-ocr-module3-exam-tips.mjs
+          node scripts/check-ocr-module3-revise-resources.mjs
+          node scripts/check-ocr-module3-flashcard-topics.mjs
+          node scripts/check-ocr-module3-dictionary.mjs
+
   ocr-cell-division:
     needs: scope
     if: needs.scope.outputs.browser_required == 'true'
