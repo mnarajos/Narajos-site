@@ -71,7 +71,7 @@
   .stage{flex:1;display:flex;flex-direction:column;min-width:0;padding:11px 12px 8px;gap:9px}
   .viz{flex:1;display:flex;gap:10px;min-height:0}
   .heartbox,.graphbox{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 20px rgba(17,30,43,.22)}
-  .heartbox{flex:1.05;min-width:0;background:#0f1f2c}
+  .heartbox{flex:1.05;min-width:0;background:#fff;box-shadow:0 0 0 1px var(--line),0 6px 20px rgba(17,30,43,.14)}   /* no border: the canvas is sized from this box, and a border would make the two chase each other */
   .graphbox{flex:1;min-width:0;background:#fff;display:flex;flex-direction:column}
   canvas#heart{display:block;width:100%;height:100%}
   .graphbox .ghead{padding:7px 11px 3px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -657,12 +657,46 @@ function hEnter(){hx.setTransform(DPR,0,0,DPR,0,0);hx.translate(HOX,HOY);hx.scal
 function hExit(){hx.setTransform(DPR,0,0,DPR,0,0);}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-/* ---------- heart geometry (schematic front view) ---------- */
-/* chamber centres/sizes in world coords. Viewer's left = patient's right. */
-const GEO={
-  RA:{x:166,y:170,rx:60,ry:58}, LA:{x:354,y:170,rx:60,ry:58},
-  RV:{x:172,y:340,rx:78,ry:96}, LV:{x:344,y:340,rx:84,ry:110}
-};
+/* ---------- heart geometry: one heart, cut open, seen from the front ----------
+   Viewer's left = patient's right. One wall of muscle holds four blood-filled spaces. Blood passes from space to space
+   through real openings, and a valve sits in each opening. The atria are smaller than the ventricles and sit on top of them;
+   the left ventricle has the thickest wall. */
+const HEART_FLOOR=226, APEX_Y=494;
+const ATRIA={RA:{x:156,rx:44,ry:32}, LA:{x:366,rx:44,ry:32}};
+/* Each ventricle's space: [full, emptied]. Points: top-left, top-right, then a curve down one side to the lowest point
+   and a curve back up the other side. The top edge stays put, so the openings always meet the space. */
+const RV_CAV=[[[116,264],[246,264],[247,330],[250,400],[254,450],[186,424],[118,346]],
+              [[126,264],[246,264],[244,312],[241,362],[238,400],[198,386],[140,332]]];
+const LV_CAV=[[[272,264],[398,264],[402,340],[362,424],[286,458],[280,400],[275,330]],
+              [[274,264],[390,264],[388,320],[350,382],[298,408],[290,362],[281,310]]];
+const MUSCLE_REST=[233,172,164], MUSCLE_TIGHT=[146,80,72], MUSCLE_EDGE="#8a524c";   // contracting muscle is darker
+const BLOOD_OXY="#d6394f", BLOOD_DEOXY="#3f77c4";
+const mixRGB=(a,b,t)=>"rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")+")";
+function ventMassPath(c){
+  c.moveTo(96,262);c.bezierCurveTo(96,244,112,236,132,236);c.lineTo(398,236);c.bezierCurveTo(418,236,434,244,434,262);
+  c.bezierCurveTo(444,360,380,470,272,APEX_Y);c.bezierCurveTo(180,474,88,362,96,262);c.closePath();
+}
+function cavityPath(c,K,t){
+  const P=K[0].map((q,i)=>[q[0]+(K[1][i][0]-q[0])*t,q[1]+(K[1][i][1]-q[1])*t]);
+  c.moveTo(P[0][0],P[0][1]);c.lineTo(P[1][0],P[1][1]);
+  c.bezierCurveTo(P[2][0],P[2][1],P[3][0],P[3][1],P[4][0],P[4][1]);
+  c.bezierCurveTo(P[5][0],P[5][1],P[6][0],P[6][1],P[0][0],P[0][1]);c.closePath();
+}
+/* The heart's shape at this moment: how far the ventricles have emptied, how full the atria are, and how hard each is contracting. */
+function heartShape(){
+  const phiV=S.scene==="elec"?S.ventPhi:S.phi;
+  const t=clamp((EDV-interp(K_VOL,phiV))/(EDV-ESV),0,1);
+  let f=interp(K_ATRVOL,S.phi);                       // atria empty and refill through the cycle
+  const p=((S.phi%1)+1)%1;
+  if(S.hr>110 && p>=CROSS.avOpen){                    // above ~110 bpm filling time is short,
+    const k=Math.min(1,(S.hr-110)/70);                // so the atria drain less into the ventricles
+    f += (0.82-f)*0.6*k;
+  }
+  f=clamp(f,0.1,0.95);
+  const cA=contraction("atria",S.phi), cV=contraction("ventricle",phiV);
+  const atrium=g=>{const rx=g.rx*(0.8+0.2*f),ry=g.ry*(0.76+0.24*f);return {x:g.x,y:HEART_FLOOR-ry,rx,ry,wall:9+6*cA};};
+  return {t,cA,cV,ra:atrium(ATRIA.RA),la:atrium(ATRIA.LA)};
+}
 function contraction(kind,phi){         // 0 relaxed .. 1 fully contracted
   phi=((phi%1)+1)%1;
   if(kind==="atria"){ const b=CROSS.avClose; return phi<b ? Math.sin((phi/b)*Math.PI)*0.9 : 0; }
@@ -671,11 +705,6 @@ function contraction(kind,phi){         // 0 relaxed .. 1 fully contracted
   if(phi>=a&&phi<b){ const t=(phi-a)/(b-a); return Math.sin(t*Math.PI)*1.0; }
   return 0;
 }
-function roundedBlob(c,g,squeeze){
-  const rx=g.rx*(1-0.16*squeeze), ry=g.ry*(1-0.20*squeeze);
-  c.beginPath();c.ellipse(g.x,g.y,rx,ry,0,0,6.29);return {rx,ry};
-}
-
 /* ---------- audio (heart sounds) ---------- */
 let actx=null;
 function beep(kind){
@@ -718,7 +747,7 @@ function updateWhoosh(flow){            // flow 0..1
 }
 
 /* ---------- MECHANICAL scene drawing ---------- */
-const OPENCOL="#2fc36f", SHUTCOL="#e5484d";
+const OPENCOL="#168a48", SHUTCOL="#c92a33";
 /* A valve drawn so the state is unmistakable:
    SHUT = a solid red barrier sealing the orifice, domed against the backflow
           it prevents. OPEN = green leaflets swung fully aside, orifice clear.
@@ -728,8 +757,8 @@ function drawValve(c,cx,cy,open01,flowDown,w){
   const half=w/2, dir=flowDown?1:-1, t=performance.now()/1000;
   c.save();c.translate(cx,cy);
   // annulus posts (fixed frame of the opening)
-  c.fillStyle="#0a1620";
-  c.beginPath();c.roundRect(-half-6,-5,8,10,2);c.roundRect(half-2,-5,8,10,2);c.fill();
+  c.fillStyle="#3a2320";
+  c.beginPath();c.roundRect(-half-5,-4,7,8,2);c.roundRect(half-2,-4,7,8,2);c.fill();
 
   if(open01<0.5){                      // ---- SHUT: sealed barrier ----
     const seal=1-open01*2;             // 1 fully shut
@@ -740,24 +769,21 @@ function drawValve(c,cx,cy,open01,flowDown,w){
     c.quadraticCurveTo(half*0.5,apex,half,0);
     c.lineTo(half,0);c.quadraticCurveTo(0,dir*2,-half,0);c.closePath();
     c.fillStyle="rgba(229,72,77,"+(0.35+0.4*seal)+")";c.fill();
-    c.lineWidth=5;c.lineJoin="round";c.lineCap="round";c.strokeStyle=SHUTCOL;
-    c.beginPath();c.moveTo(-half,0);c.quadraticCurveTo(-half*0.5,apex,0,apex);
-    c.quadraticCurveTo(half*0.5,apex,half,0);c.stroke();
+    c.lineJoin="round";c.lineCap="round";
+    for(const [wide,col] of [[9,"#fff"],[5,SHUTCOL]]){ c.lineWidth=wide;c.strokeStyle=col;
+      c.beginPath();c.moveTo(-half,0);c.quadraticCurveTo(-half*0.5,apex,0,apex);
+      c.quadraticCurveTo(half*0.5,apex,half,0);c.stroke(); }
     // seam where the leaflets meet
     c.fillStyle="#a01f2b";c.beginPath();c.arc(0,apex,3.2,0,6.29);c.fill();
   } else {                             // ---- OPEN: leaflets folded aside ----
     const o=(open01-0.5)*2;            // 0..1 openness
     const len=14+16*o, tuck=half*(0.92-0.15*o);
-    const pulse=0.5+0.5*Math.sin(t*4); // gentle flow shimmer in the channel
-    // open channel highlight
-    c.strokeStyle="rgba(47,195,111,"+(0.25+0.25*pulse)+")";c.lineWidth=w*0.5;c.lineCap="round";
-    c.beginPath();c.moveTo(0,-dir*3);c.lineTo(0,dir*(len*0.7));c.stroke();
-    // leaflets swung to the sides in the flow direction
-    c.strokeStyle=OPENCOL;c.lineWidth=5.5;c.lineCap="round";c.lineJoin="round";
+    c.lineCap="round";c.lineJoin="round";
+    for(const [wide,col] of [[9.5,"#fff"],[5.5,OPENCOL]]){ c.lineWidth=wide;c.strokeStyle=col;
     c.beginPath();
     c.moveTo(-half,0);c.quadraticCurveTo(-tuck,dir*len*0.5,-tuck*0.9,dir*len);
     c.moveTo( half,0);c.quadraticCurveTo( tuck,dir*len*0.5, tuck*0.9,dir*len);
-    c.stroke();
+    c.stroke(); }
   }
   c.restore();
 }
@@ -781,51 +807,37 @@ function arrow(c,x1,y1,x2,y2,col,wobble){
   c.lineTo(x2-Math.cos(a+0.5)*13,y2-Math.sin(a+0.5)*13);c.closePath();c.fill();
   c.restore();
 }
-function chamberFill(kind){
-  // blood fill fraction for the visual
-  if(kind==="LV"||kind==="RV") return clamp((interp(K_VOL,S.phi)-40)/(135-40),0.12,1);
-  let f=interp(K_ATRVOL,S.phi);                       // atria empty and refill through the cycle
-  const p=((S.phi%1)+1)%1;
-  if(S.hr>110 && p>=CROSS.avOpen){                    // above ~110 bpm filling time is short,
-    const t=Math.min(1,(S.hr-110)/70);                // so the atria drain less into the ventricles
-    f += (0.82-f)*0.6*t;
-  }
-  return clamp(f,0.1,0.95);
-}
-function heartLabel(c,x,y,txt,sz,side){
+/* How far a label may reach: the edge of the canvas, which on a phone is a little wider than the heart itself. */
+const worldLeft=()=>-HOX/HVS+4, worldRight=()=>WW+HOX/HVS-4;
+function heartLabel(c,x,y,txt,sz){
   c.save();const k=labelScale();c.font="700 "+(sz||12)*k+"px system-ui,sans-serif";
   const w=c.measureText(txt).width+10;
-  if(side==="right") x=Math.min(x,WW-4-w/2);   // long names stay inside the picture
-  c.fillStyle="rgba(9,20,30,.72)";
-  c.beginPath();c.roundRect(x-w/2,y-9*k,w,17*k,5);c.fill();
-  c.fillStyle="#eaf4ff";c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y);
+  x=Math.max(worldLeft()+w/2,Math.min(worldRight()-w/2,x));   // long names stay inside the picture
+  c.fillStyle="#fff";c.strokeStyle="#8fa1b2";c.lineWidth=1;
+  c.beginPath();c.roundRect(x-w/2,y-9*k,w,17*k,5);c.fill();c.stroke();
+  c.fillStyle="#111e2b";c.textAlign="center";c.textBaseline="middle";c.fillText(txt,x,y);
   c.restore();
 }
-/* Great vessels share one wall colour; the lumen is a darker shade of it.
-   Veins = thin wall / wide lumen; arteries = thick wall / narrow lumen.
-   Aorta is wider than the pulmonary artery. Drawn behind the chambers so the
-   roots tuck under the muscle.  build() issues the path (moveTo/curveTo). */
-const VWALL="#8196a9", VLUMEN="#3a4f61";
+/* Great vessels share one wall colour, and each is filled with the blood it carries.
+   Veins = thin wall; arteries = thick wall. The aorta is wider than the pulmonary artery.
+   The walls are drawn first and the blood last, so wherever a vessel meets the heart its blood runs straight into the space. */
+const VWALL="#8a97a6";
 /* Vessel centre-lines as quadratic segments {p0,c,p2}. Shared by the vessel
-   drawing and the curved flow arrows so they follow the same curve. */
+   drawing and the flow arrows so they follow the same curve. */
 const VES={
-  vc:   [{p0:[68,48], c:[96,108], p2:[140,150]}],
-  pv:   [{p0:[452,48],c:[424,108],p2:[380,150]}],
-  aorta:[{p0:[296,230],c:[272,128],p2:[280,46]}],
-  pa:   [{p0:[222,232],c:[242,150],p2:[240,92]},{p0:[240,92],c:[244,60],p2:[186,70]}]
+  vc:   [{p0:[92,44], c:[108,104],p2:[150,190]}],
+  pv:   [{p0:[450,44],c:[424,108],p2:[372,190]}],
+  aorta:[{p0:[286,268],c:[282,150],p2:[322,44]}],
+  pa:   [{p0:[234,268],c:[238,150],p2:[204,44]}]
 };
 function qAt(s,t){const a=(1-t)*(1-t),b=2*(1-t)*t,c=t*t;return [a*s.p0[0]+b*s.c[0]+c*s.p2[0],a*s.p0[1]+b*s.c[1]+c*s.p2[1]];}
 function qRange(seg,t0,t1,n){n=n||12;const o=[];for(let i=0;i<=n;i++)o.push(qAt(seg,t0+(t1-t0)*i/n));return o;}
-/* Wall then lumen, both with BUTT caps so the free end reads as an open, cut
-   tube (dark lumen showing) instead of a rounded wall cap. */
-function vessel(build,outerW,lumenW){
-  hx.lineJoin="round";hx.lineCap="butt";
-  hx.strokeStyle=VWALL;hx.lineWidth=outerW;hx.beginPath();build();hx.stroke();
-  hx.strokeStyle=VLUMEN;hx.lineWidth=lumenW;hx.beginPath();build();hx.stroke();
-}
-function drawVes(segs,outer,lumen){
-  vessel(()=>{hx.moveTo(segs[0].p0[0],segs[0].p0[1]);
-    for(const s of segs)hx.quadraticCurveTo(s.c[0],s.c[1],s.p2[0],s.p2[1]);},outer,lumen);
+/* BUTT caps, so the free end reads as an open, cut tube. */
+function strokeVes(segs,width,colour){
+  hx.lineJoin="round";hx.lineCap="butt";hx.strokeStyle=colour;hx.lineWidth=width;
+  hx.beginPath();hx.moveTo(segs[0].p0[0],segs[0].p0[1]);
+  for(const q of segs)hx.quadraticCurveTo(q.c[0],q.c[1],q.p2[0],q.p2[1]);
+  hx.stroke();
 }
 /* A bold, animated flow arrow that follows a poly-line (so it can curve along a
    vessel). pts = array of [x,y]; width controls thickness. */
@@ -861,17 +873,13 @@ function flowStream(c,pts,colour){
   c.restore();
 }
 /* The backdrop and great vessels never move: paint them once per canvas size and copy. */
-let heartStill=null;
+let heartStill=null, HS=null;
 function paintHeartStill(){
   hExit();
-  const g=hx.createLinearGradient(0,0,0,HH);g.addColorStop(0,"#12283a");g.addColorStop(1,"#0b1a26");
-  hx.fillStyle=g;hx.fillRect(0,0,HW,HH);
+  hx.fillStyle="#fff";hx.fillRect(0,0,HW,HH);
   hEnter();
-  // --- great vessels (behind chambers) ---
-  drawVes(VES.vc,30,20);      // vena cava -> RA (vein: wide lumen)
-  drawVes(VES.pv,30,20);      // pulmonary vein -> LA (vein)
-  drawVes(VES.aorta,34,12);   // aorta <- LV (artery: narrow lumen, widest)
-  drawVes(VES.pa,27,9);       // pulmonary artery <- RV (artery, narrower)
+  // the walls of the great vessels
+  strokeVes(VES.vc,28,VWALL);strokeVes(VES.pv,28,VWALL);strokeVes(VES.aorta,38,VWALL);strokeVes(VES.pa,32,VWALL);
 }
 function drawHeartBase(m){
   const key=heart.width+"x"+heart.height;
@@ -882,33 +890,21 @@ function drawHeartBase(m){
     heartStill={key,c};
   } else { hx.setTransform(1,0,0,1,0,0);hx.drawImage(heartStill.c,0,0); }
   hEnter();
-  const cA=contraction("atria",S.phi), cV=contraction("ventricle", S.scene==="elec"?S.ventPhi:S.phi);
-
-  // chambers
-  const chamber=(g,kind,squeeze,oxy)=>{
-    const base=oxy?"#7a2233":"#243f66", blood=oxy?"#d6394f":"#3f77c4";
-    hx.save();
-    const dims=roundedBlob(hx,g,squeeze);
-    hx.fillStyle=base;hx.fill();
-    // blood fill
-    const f=chamberFill(kind);
-    hx.save();hx.clip();
-    hx.fillStyle=blood;
-    const top=g.y+ (g.ry)*(1-2*f);
-    hx.fillRect(g.x-g.rx,top,g.rx*2,g.ry*2);
-    hx.restore();
-    hx.lineWidth=oxy?9:6;hx.strokeStyle=oxy?"#b8425a":"#3d5f8f";
-    roundedBlob(hx,g,squeeze);hx.stroke();
-    hx.restore();
-  };
-  chamber(GEO.RA,"atria",cA,false);
-  chamber(GEO.LA,"atria",cA,true);
-  chamber(GEO.RV,"RV",cV,false);
-  chamber(GEO.LV,"LV",cV,true);
-
-  // septum
-  hx.strokeStyle="#16303f";hx.lineWidth=10;
-  hx.beginPath();hx.moveTo(258,250);hx.lineTo(258,430);hx.stroke();
+  const h=HS=heartShape();
+  hx.lineJoin="round";hx.strokeStyle=MUSCLE_EDGE;hx.lineWidth=1.5;
+  // muscle: the ventricles, then the atria sitting on them. Contracting muscle is darker, and its wall is thicker.
+  hx.fillStyle=mixRGB(MUSCLE_REST,MUSCLE_TIGHT,h.cV);hx.beginPath();ventMassPath(hx);hx.fill();hx.stroke();
+  hx.fillStyle=mixRGB(MUSCLE_REST,MUSCLE_TIGHT,h.cA);
+  for(const a of [h.ra,h.la]){hx.beginPath();hx.ellipse(a.x,a.y,a.rx+a.wall,a.ry+a.wall,0,0,6.29);hx.fill();hx.stroke();}
+  // the blood-filled spaces
+  hx.fillStyle=BLOOD_DEOXY;hx.beginPath();cavityPath(hx,RV_CAV,h.t);hx.ellipse(h.ra.x,h.ra.y,h.ra.rx,h.ra.ry,0,0,6.29);hx.fill();
+  hx.fillStyle=BLOOD_OXY;hx.beginPath();cavityPath(hx,LV_CAV,h.t);hx.ellipse(h.la.x,h.la.y,h.la.rx,h.la.ry,0,0,6.29);hx.fill();
+  // the openings: vein into atrium, atrium into ventricle, ventricle into artery
+  strokeVes(VES.vc,18,BLOOD_DEOXY);strokeVes(VES.pv,18,BLOOD_OXY);
+  strokeVes(VES.pa,20,BLOOD_DEOXY);strokeVes(VES.aorta,24,BLOOD_OXY);
+  hx.lineCap="butt";hx.lineWidth=38;
+  hx.strokeStyle=BLOOD_DEOXY;hx.beginPath();hx.moveTo(157,208);hx.lineTo(160,270);hx.stroke();
+  hx.strokeStyle=BLOOD_OXY;hx.beginPath();hx.moveTo(365,208);hx.lineTo(362,270);hx.stroke();
 }
 function drawMechOverlay(m){
   // ease valve openness towards the target state so the leaflets visibly swing
@@ -917,10 +913,10 @@ function drawMechOverlay(m){
   S.slEase += (slT-S.slEase)*0.28;
 
   // valves, positioned on the annulus between the chambers they guard
-  drawValve(hx,348,254,S.avEase,true,48);    // left AV (mitral): LA -> LV
-  drawValve(hx,170,254,S.avEase,true,46);    // right AV (tricuspid): RA -> RV
-  drawValve(hx,296,230,S.slEase,false,40);   // aortic SL: LV -> aorta (medial)
-  drawValve(hx,222,234,S.slEase,false,36);   // pulmonary SL: RV -> pulmonary artery (medial)
+  drawValve(hx,363,246,S.avEase,true,38);    // left AV (mitral): LA -> LV
+  drawValve(hx,159,246,S.avEase,true,38);    // right AV (tricuspid): RA -> RV
+  drawValve(hx,286,252,S.slEase,false,24);   // aortic SL: LV -> aorta
+  drawValve(hx,234,252,S.slEase,false,20);   // pulmonary SL: RV -> pulmonary artery
 
   /* Blood flow. Arrowheads travel along each route the blood takes, red for oxygenated blood and blue for deoxygenated blood: vein into atrium, atrium through the
      atrioventricular valve into the ventricle, and ventricle through the semi-lunar valve and out along the artery.
@@ -928,51 +924,53 @@ function drawMechOverlay(m){
   if(S.flow){
     const atrialSystole=(((S.phi%1)+1)%1)<CROSS.avClose;
     if(!atrialSystole){                                   // the atria fill from the veins
-      flowStream(hx,[...qRange(VES.pv[0],0.08,1),[356,178]],OXY);
-      flowStream(hx,[...qRange(VES.vc[0],0.08,1),[164,178]],DEOXY);
+      flowStream(hx,qRange(VES.pv[0],0.08,1),OXY);
+      flowStream(hx,qRange(VES.vc[0],0.08,1),DEOXY);
     }
     if(m.avOpen){                                         // atria -> ventricles
-      flowStream(hx,[[354,190],[350,226],[348,262],[346,300],[344,338]],OXY);
-      flowStream(hx,[[166,190],[169,226],[171,262],[172,300],[172,338]],DEOXY);
+      flowStream(hx,[[366,202],[364,232],[362,262],[359,300],[355,336]],OXY);
+      flowStream(hx,[[156,202],[158,232],[160,262],[164,300],[169,336]],DEOXY);
     }
     if(m.slOpen){                                         // ventricles -> arteries, and on out of the heart
-      flowStream(hx,[[346,372],[336,322],[316,272],[298,236],...qRange(VES.aorta[0],0.06,0.97)],OXY);
-      flowStream(hx,[[170,366],[184,318],[204,272],[220,240],...qRange(VES.pa[0],0.06,1),...qRange(VES.pa[1],0.1,0.9,6)],DEOXY);
+      flowStream(hx,[[350,372],[326,332],[300,298],[288,270],...qRange(VES.aorta[0],0.06,0.97)],OXY);
+      flowStream(hx,[[174,366],[200,330],[222,298],[232,270],...qRange(VES.pa[0],0.06,0.97)],DEOXY);
     }
   }
 
   if(S.mLabels){
-    heartLabel(hx,166,164,"RA");heartLabel(hx,354,164,"LA");
-    heartLabel(hx,172,352,"RV");heartLabel(hx,344,362,"LV");
-    // vessel labels sit in clear gaps, not over the vessels or chambers
-    const k=labelScale(), gap=(k-1)*18;
-    heartLabel(hx,96,34-gap,"vena cava",10);
-    heartLabel(hx,412,34-gap,"pulmonary vein",9);
-    heartLabel(hx,314,42,"aorta",10);
-    heartLabel(hx,150,54+gap,"pulmonary artery",9);
+    heartLabel(hx,156,198,"RA");heartLabel(hx,366,198,"LA");
+    heartLabel(hx,178,356,"RV");heartLabel(hx,342,356,"LV");
+    heartLabel(hx,262,424,"septum",9);
+    // each vessel's name sits above its cut end
+    const k=labelScale();
+    heartLabel(hx,70,22,"vena cava",10);
+    heartLabel(hx,452,22,"pulmonary vein",9);
+    heartLabel(hx,324,22,"aorta",10);
+    heartLabel(hx,194,22,"pulmonary artery",9);
     /* Each valve name sits near a valve of that kind, with OPEN or SHUT under the name and a slanted line
-       that ends in a dot on the valve. Nothing else in the picture is a thin white line. */
+       that ends in a dot on the valve. Nothing else in the picture is a thin dark line. */
     const valveName=(lines,bx,by,open,to)=>{
       hx.save();hx.font="700 "+9*k+"px system-ui,sans-serif";
-      const wide=Math.max(...lines.map(t=>hx.measureText(t).width))+10, x=Math.min(bx,WW-4-wide/2), lh=12.5*k, top=by-lh*lines.length/2;
+      const wide=Math.max(...lines.map(t=>hx.measureText(t).width))+10, x=Math.min(bx,worldRight()-wide/2), lh=12.5*k, top=by-lh*lines.length/2;
       for(const [fx,fy,tx,ty] of to(x,wide,top)){
-        hx.strokeStyle="#fff";hx.lineWidth=1.6;hx.beginPath();hx.moveTo(fx,fy);hx.lineTo(tx,ty);hx.stroke();
-        hx.fillStyle="#fff";hx.strokeStyle="#0b1a26";hx.lineWidth=1.5;hx.beginPath();hx.arc(tx,ty,4,0,6.29);hx.fill();hx.stroke();
+        hx.strokeStyle="#fff";hx.lineWidth=4;hx.beginPath();hx.moveTo(fx,fy);hx.lineTo(tx,ty);hx.stroke();
+        hx.strokeStyle="#111e2b";hx.lineWidth=1.6;hx.beginPath();hx.moveTo(fx,fy);hx.lineTo(tx,ty);hx.stroke();
+        hx.fillStyle="#111e2b";hx.strokeStyle="#fff";hx.lineWidth=1.5;hx.beginPath();hx.arc(tx,ty,4,0,6.29);hx.fill();hx.stroke();
       }
-      hx.fillStyle="rgba(9,20,30,.86)";hx.beginPath();hx.roundRect(x-wide/2,top-3,wide,lh*lines.length+5,5);hx.fill();
-      hx.fillStyle="#eaf4ff";hx.textAlign="center";hx.textBaseline="middle";
+      hx.fillStyle="#fff";hx.strokeStyle="#8fa1b2";hx.lineWidth=1;hx.beginPath();hx.roundRect(x-wide/2,top-3,wide,lh*lines.length+5,5);hx.fill();hx.stroke();
+      hx.fillStyle="#111e2b";hx.textAlign="center";hx.textBaseline="middle";
       lines.forEach((t,i)=>hx.fillText(t,x,top+lh*(i+.5)));
       hx.restore();
       valveBadge(hx,x,top+lh*lines.length+5+11*k,open);
     };
-    valveName(["atrioventricular","valves"],468,292,m.avOpen,(x,wide)=>[[x-wide/2,286,376,256]]);   // to the valve between the left atrium and left ventricle
+    valveName(["atrioventricular","valves"],476,204,m.avOpen,(x,wide,top)=>[[x-wide/2+6,top+25*k,385,248]]);   // to the valve between the left atrium and left ventricle
     // the semi-lunar valves sit side by side, so one name between them points to both
-    valveName(["semi-lunar","valves"],259,292,m.slOpen,(x,wide,top)=>[[x-wide/4,top-3,226,246],[x+wide/4,top-3,293,242]]);
+    valveName(["semi-lunar","valves"],260,326,m.slOpen,(x,wide,top)=>[[x-wide/4,top-3,247,256],[x+wide/4,top-3,273,256]]);
   }
   if(S.pressOnHeart){
-    heartLabel(hx,354,192,kPa(m.pa),11);
-    heartLabel(hx,344,340,kPa(m.pv),12);
-    heartLabel(hx,300,90,kPa(m.pao),11);
+    heartLabel(hx,366,172,kPa(m.pa),11);
+    heartLabel(hx,342,382,kPa(m.pv),12);
+    heartLabel(hx,362,98,kPa(m.pao),11);
   }
 }
 
@@ -1174,22 +1172,20 @@ function drawPVloop(w,h){
 /* Conduction geometry. Bundle of His is a thick mass in the septal wall; the
    Purkyne fibres run from the apex UP the ventricle walls. */
 const COND={
-  san:{x:202,y:132}, avn:{x:258,y:246},
-  hisTop:{x:258,y:252}, hisBot:{x:258,y:344},
-  apex:{x:272,y:450}
+  san:{x:184,y:166}, avn:{x:259,y:243},
+  hisTop:{x:259,y:256}, hisBot:{x:260,y:340},
+  apex:{x:271,y:476}
 };
-const PURK=[  // fibres from the apex, fanning up the ventricle walls (tips near the top)
-  {c:[356,432],tip:[360,392]},{c:[406,398],tip:[414,336]},
-  {c:[414,334],tip:[416,286]},{c:[372,296],tip:[388,256]},
-  {c:[192,432],tip:[196,394]},{c:[122,402],tip:[112,342]},
-  {c:[106,340],tip:[106,292]},{c:[142,300],tip:[132,266]}
+const PURK=[  // fibres from the apex, running up inside the ventricle walls
+  {c:[322,470],tip:[356,444]},{c:[380,452],tip:[398,392]},{c:[424,400],tip:[419,300]},
+  {c:[222,468],tip:[190,442]},{c:[160,446],tip:[136,380]},{c:[108,392],tip:[105,300]}
 ];
 /* distinct colours per conduction component (base, bright-when-active) */
 const ECOL={
-  san:"#34d399", sanHi:"#6ee7b7",     // SAN — green
-  avn:"#fb923c", avnHi:"#fdba74",     // AVN — orange
-  his:"#a78bfa", hisHi:"#c4b5fd",     // bundle of His / branches — violet
-  purk:"#38bdf8", purkHi:"#7dd3fc"    // Purkyne fibres — cyan
+  san:"#0e9f6e", sanHi:"#0e9f6e",     // SAN — green
+  avn:"#e8590c", avnHi:"#e8590c",     // AVN — orange
+  his:"#9f8ae0", hisHi:"#5b2fd6",     // bundle of His / branches — violet, stronger when active
+  purk:"#0891b2", purkHi:"#0369a1"    // Purkyne fibres — blue-green, stronger when active
 };
 /* QRS onset sits just before AV closure. The base offset is small so the AVN
    delay (the PR gap) is a touch longer for teaching clarity. Slider shifts it. */
@@ -1241,34 +1237,34 @@ function drawElec(){
   const p=((S.phi%1)+1)%1, q=qOnset(), vp=((S.ventPhi%1)+1)%1;
   const REPOL="#4d94e8";   // repolarising-muscle flash — cool, distinct from the yellow depolarisation
 
-  const shadeChambers=(list,col,a)=>{if(a<=0.001)return;hx.save();hx.globalAlpha=a;hx.fillStyle=col;
-    for(const g of list){hx.beginPath();hx.ellipse(g.x,g.y,g.rx,g.ry,0,0,6.29);hx.fill();}hx.restore();};
+  /* Depolarisation and repolarisation are shown in the muscle, not in the blood: the walls change colour. */
+  const atrialMuscle=()=>{hx.beginPath();for(const a of [HS.ra,HS.la]){hx.ellipse(a.x,a.y,a.rx+a.wall,a.ry+a.wall,0,0,6.29);hx.closePath();hx.ellipse(a.x,a.y,a.rx,a.ry,0,0,6.29);hx.closePath();}};
+  const ventMuscle=()=>{hx.beginPath();ventMassPath(hx);cavityPath(hx,RV_CAV,HS.t);cavityPath(hx,LV_CAV,HS.t);};
+  const shade=(path,col,a)=>{if(a<=0.001)return;hx.save();hx.globalAlpha=a;hx.fillStyle=col;path();hx.fill("evenodd");hx.restore();};
 
   // atrial muscle: depolarised (yellow) then a repolarising flash (blue)
   const aSh=atrialShade(S.phi);
-  shadeChambers([GEO.RA,GEO.LA],"#ffe14d",0.45*aSh.d);
-  shadeChambers([GEO.RA,GEO.LA],REPOL,0.5*aSh.r);
+  shade(atrialMuscle,"#ffd60a",0.8*aSh.d);
+  shade(atrialMuscle,REPOL,0.7*aSh.r);
 
   // ventricular muscle: depolarisation rises FROM THE APEX (yellow);
   // repolarisation is a separate blue flash
   if(vp>=q && vp<0.42){
-    if(wv>0){hx.save();hx.globalAlpha=0.5;hx.fillStyle="#ffcf3d";
-      for(const g of [GEO.RV,GEO.LV]){hx.save();hx.beginPath();hx.ellipse(g.x,g.y,g.rx,g.ry,0,0,6.29);hx.clip();
-        const bottom=g.y+g.ry, top=bottom-2*g.ry*wv;hx.fillRect(g.x-g.rx,top,g.rx*2,bottom-top);hx.restore();}
-      hx.restore();}
+    if(wv>0){hx.save();ventMuscle();hx.clip("evenodd");hx.globalAlpha=0.8;hx.fillStyle="#ffd60a";
+      hx.fillRect(80,APEX_Y-(APEX_Y-236)*wv,380,(APEX_Y-236)*wv+2);hx.restore();}
   } else if(vp>=0.42 && vp<0.48){
     const t=(vp-0.42)/0.06, dFade=Math.max(0,1-t*2), rFlash=Math.sin(t*Math.PI);
-    shadeChambers([GEO.RV,GEO.LV],"#ffcf3d",0.5*dFade);
-    shadeChambers([GEO.RV,GEO.LV],REPOL,0.55*rFlash);
+    shade(ventMuscle,"#ffd60a",0.8*dFade);
+    shade(ventMuscle,REPOL,0.7*rFlash);
   }
 
   // non-conducting tissue (annulus fibrosus) between atria and ventricles
-  hx.strokeStyle="#0c1b26";hx.lineWidth=7;hx.setLineDash([5,5]);
-  hx.beginPath();hx.moveTo(110,244);hx.lineTo(406,244);hx.stroke();hx.setLineDash([]);
+  hx.strokeStyle="#111e2b";hx.lineWidth=5;hx.setLineDash([5,5]);
+  hx.beginPath();hx.moveTo(100,236);hx.lineTo(430,236);hx.stroke();hx.setLineDash([]);
 
   // internodal path SAN -> AVN (SAN's impulse crossing the atria)
   hx.strokeStyle=ECOL.san;hx.lineWidth=3;hx.setLineDash([4,4]);
-  hx.beginPath();hx.moveTo(COND.san.x,COND.san.y);hx.quadraticCurveTo(238,182,COND.avn.x,COND.avn.y);hx.stroke();
+  hx.beginPath();hx.moveTo(COND.san.x,COND.san.y);hx.quadraticCurveTo(214,236,COND.avn.x,COND.avn.y);hx.stroke();
   hx.setLineDash([]);
 
   // bundle of His — a thick MASS of fibres inside the septal wall (violet)
@@ -1276,20 +1272,20 @@ function drawElec(){
   hx.save();hx.lineCap="round";
   hx.strokeStyle=hisActive?ECOL.hisHi:ECOL.his;hx.lineWidth=17;
   hx.beginPath();hx.moveTo(COND.hisTop.x,COND.hisTop.y);hx.lineTo(COND.hisBot.x,COND.hisBot.y);hx.stroke();
-  hx.strokeStyle=hisActive?"#7c5ccf":"#5b45a3";hx.lineWidth=1.4;   // striations = many fibres
+  hx.strokeStyle=hisActive?"#c4b5fd":"#6d55c9";hx.lineWidth=1.4;   // striations = many fibres
   for(const dx of [-5.5,-2,2,5.5]){hx.beginPath();hx.moveTo(COND.hisTop.x+dx,COND.hisTop.y+4);hx.lineTo(COND.hisBot.x+dx,COND.hisBot.y-4);hx.stroke();}
   hx.restore();
 
   // bundle branches: His bottom -> apex, down each side of the septum (violet)
   hx.strokeStyle=(vD>0.1)?ECOL.hisHi:ECOL.his;hx.lineWidth=4.5;hx.lineCap="round";
   hx.beginPath();
-  hx.moveTo(COND.hisBot.x,COND.hisBot.y);hx.quadraticCurveTo(298,404,COND.apex.x,COND.apex.y);
-  hx.moveTo(COND.hisBot.x,COND.hisBot.y);hx.quadraticCurveTo(220,404,COND.apex.x,COND.apex.y);hx.stroke();
+  hx.moveTo(COND.hisBot.x+4,COND.hisBot.y);hx.quadraticCurveTo(274,412,COND.apex.x,COND.apex.y);
+  hx.moveTo(COND.hisBot.x-4,COND.hisBot.y);hx.quadraticCurveTo(256,412,COND.apex.x,COND.apex.y);hx.stroke();
 
   // Purkyne fibres (cyan): from the APEX, up the ventricle walls; the bright
   // activation travels apex -> tips as the wavefront (wv) rises
   for(const f of PURK){
-    hx.strokeStyle="#2b7a97";hx.lineWidth=2.4;hx.lineCap="round";
+    hx.strokeStyle=ECOL.purk;hx.lineWidth=2.4;hx.lineCap="round";
     hx.beginPath();hx.moveTo(COND.apex.x,COND.apex.y);hx.quadraticCurveTo(f.c[0],f.c[1],f.tip[0],f.tip[1]);hx.stroke();
     if(wv>0.01){
       hx.save();hx.strokeStyle=ECOL.purkHi;hx.lineWidth=3.4;hx.lineCap="round";hx.shadowColor=ECOL.purk;hx.shadowBlur=8*wv;
@@ -1313,15 +1309,15 @@ function drawElec(){
   glow(COND.apex, (wv>0&&wv<1)?1:0.12, ECOL.purk);
 
   if(S.eLabels){
-    heartLabel(hx,196,104,"SAN (pacemaker)",11);
-    heartLabel(hx,306,242,"AVN",11);
-    heartLabel(hx,318,296,"bundle of His",9);
-    heartLabel(hx,356,406,"Purkyne tissue",10);
-    heartLabel(hx,108,230,"non-conducting tissue",9);
-    heartLabel(hx,300,456,"apex",9);
-    if(avnActive>0.5 && p<q) heartLabel(hx,258,224,"…AVN delay…",10);
+    heartLabel(hx,190,136,"SAN (pacemaker)",11);
+    heartLabel(hx,300,226,"AVN",11);
+    heartLabel(hx,334,300,"bundle of His",9);
+    heartLabel(hx,452,430,"Purkyne tissue",10);
+    heartLabel(hx,40,262,"non-conducting tissue",8);
+    heartLabel(hx,336,492,"apex",9);
+    if(avnActive>0.5 && p<q) heartLabel(hx,259,198,"…AVN delay…",10);
   }
-  if(S.block){ heartLabel(hx,258,248,"✗ AVN blocked",11); }
+  if(S.block){ heartLabel(hx,259,198,"✗ AVN blocked",11); }
 }
 function ecgVentricularPhase(phi){return S.scene==="elec"&&S.block?S.ventPhi+(phi-S.phi)*(38/S.hr):phi;}
 function drawGraphECG(){
