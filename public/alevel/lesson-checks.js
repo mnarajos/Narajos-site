@@ -156,7 +156,7 @@ window.ALevelLessonChecks = (() => {
   const photo = picture => '<figure class="al-card-photo"><img src="' + picture.src + '" width="' + picture.width + '" height="' + picture.height +
     '" loading="lazy" alt="' + picture.alt + '"><figcaption>' + picture.caption + ' <span class="al-card-credit">' + picture.credit + '</span></figcaption></figure>';
   /* figures: returns the lesson's own drawing for a section, as HTML. */
-  const lesson = (sections, figures, states, big, more) => {
+  const lesson = (sections, figures, states, big) => {
     const box = el('div', 'al-card-sections');
     if (big) box.append(el('p', 'al-card-big', big.ask));
     sections.forEach((section, index) => {
@@ -166,15 +166,9 @@ window.ALevelLessonChecks = (() => {
         (section.example ? '<div class="al-card-example"><h3>Worked example</h3>' + section.example.map(text => '<p>' + text + '</p>').join('') + '</div>' : ''));
       if (section.table) part.append(el('div', 'al-card-table', section.table));
       if (section.question) part.append(card(section.question, states[index] || (states[index] = {})));
+      (section.also || []).forEach((question, extra) => part.append(card(question, states[index + '.' + extra] || (states[index + '.' + extra] = {}))));
       box.append(part);
     });
-    if (more?.length) {
-      const extra = el('details', 'al-card-more', '<summary>More practice questions (' + more.length + ')</summary>');
-      more.forEach((question, index) => extra.append(card(question, states['more' + index] || (states['more' + index] = {}))));
-      extra.open = !!states.moreOpen;
-      extra.addEventListener('toggle', () => { states.moreOpen = extra.open; });
-      box.append(extra);
-    }
     if (big) box.append(back(big, states.big || (states.big = {})));
     return box;
   };
@@ -222,7 +216,7 @@ window.ALevelLessonChecks = (() => {
       return copy.outerHTML;
     };
     const states = stored[key] || (stored[key] = {});
-    const box = lesson(learn.sections, figures, states, learn.big, learn.more);
+    const box = lesson(learn.sections, figures, states, learn.big);
     const simulations = [...notes.querySelectorAll('.kc-simulation-links')].map(node => node.cloneNode(true));
     box.querySelector('.al-card-return').before(...simulations);
     host.append(box);

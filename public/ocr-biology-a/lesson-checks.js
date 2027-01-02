@@ -148,7 +148,7 @@ window.OcrLessonChecks = (() => {
   const photo = picture => '<figure class="ocr-photo"><img src="' + picture.src + '" width="' + picture.width + '" height="' + picture.height +
     '" loading="lazy" alt="' + picture.alt + '"><figcaption>' + picture.caption + ' <span class="ocr-credit">' + picture.credit + '</span></figcaption></figure>';
   /* figures: returns the lesson's own drawing for a section, as HTML. */
-  const lesson = (sections, figures, states, big, more) => {
+  const lesson = (sections, figures, states, big) => {
     const box = el('div', 'ocr-sections');
     if (big) box.append(el('p', 'ocr-big', big.ask));
     sections.forEach((section, index) => {
@@ -158,15 +158,9 @@ window.OcrLessonChecks = (() => {
         (section.example ? '<div class="ocr-example"><h3>Worked example</h3>' + section.example.map(text => '<p>' + text + '</p>').join('') + '</div>' : ''));
       if (section.table) part.append(el('div', 'ocr-table', section.table));
       if (section.question) part.append(card(section.question, states[index] || (states[index] = {})));
+      (section.also || []).forEach((question, extra) => part.append(card(question, states[index + '.' + extra] || (states[index + '.' + extra] = {}))));
       box.append(part);
     });
-    if (more?.length) {
-      const extra = el('details', 'ocr-more', '<summary>More practice questions (' + more.length + ')</summary>');
-      more.forEach((question, index) => extra.append(card(question, states['more' + index] || (states['more' + index] = {}))));
-      extra.open = !!states.moreOpen;
-      extra.addEventListener('toggle', () => { states.moreOpen = extra.open; });
-      box.append(extra);
-    }
     if (big) box.append(back(big, states.big || (states.big = {})));
     return box;
   };
@@ -215,7 +209,7 @@ window.OcrLessonChecks = (() => {
       }
       return copy.outerHTML;
     };
-    const box = lesson(learn.sections, figures, states, learn.big, learn.more);
+    const box = lesson(learn.sections, figures, states, learn.big);
     const simulations = [...notes.querySelectorAll('.kc-simulation-links')].map(node => node.cloneNode(true));
     box.querySelector('.ocr-return').before(...simulations);
     host.append(box);

@@ -33,8 +33,8 @@ window.OcrLearn = {
       "why": "Glycoproteins have hydrophilic sugar chains."
      },
      {
-      "text": "The phosphate heads facing the water",
-      "why": "The phosphate heads are hydrophilic."
+      "text": "The channels through the proteins",
+      "why": "Protein channels are water-filled, so they are hydrophilic."
      }
     ]
    }
@@ -67,7 +67,29 @@ window.OcrLearn = {
       "why": "Starch is a large carbohydrate polymer and does not pass directly through the bilayer."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "Which molecule moves into a cell by simple diffusion?",
+     "hint": "How do particle size and polarity or charge affect passage through the membrane’s hydrophobic core?",
+     "why": "CO₂ is small and non-polar.",
+     "options": [
+      {
+       "text": "Carbon dioxide",
+       "right": true
+      },
+      {
+       "text": "Glucose"
+      },
+      {
+       "text": "Potassium ions"
+      },
+      {
+       "text": "A chloride ion"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Channel proteins",
@@ -126,7 +148,29 @@ window.OcrLearn = {
       "why": "The carrier is a protein and remains a protein."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "Which change would increase the rate of facilitated diffusion of glucose?",
+     "hint": "What does glucose need to cross?",
+     "why": "More carriers let more glucose cross at once.",
+     "options": [
+      {
+       "text": "More carrier proteins in the membrane",
+       "right": true
+      },
+      {
+       "text": "Adding ATP"
+      },
+      {
+       "text": "A smaller surface area"
+      },
+      {
+       "text": "A lower glucose concentration difference"
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Passive",
@@ -155,7 +199,19 @@ window.OcrLearn = {
       "why": "Facilitated diffusion does not directly use ATP."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "Compare simple diffusion with facilitated diffusion.",
+     "hint": "Compare the direction of movement and energy needs, then consider how particles cross the membrane.",
+     "points": [
+      "Both are passive and use no ATP.",
+      "Both move molecules down a concentration gradient.",
+      "Simple diffusion is directly through the phospholipid bilayer; facilitated diffusion uses channel or carrier proteins.",
+      "Small, non-polar molecules cross readily by simple diffusion; ions and larger polar molecules cross readily using transport proteins."
+     ]
+    }
+   ]
   },
   {
    "title": "Rate of diffusion",
@@ -214,69 +270,19 @@ window.OcrLearn = {
       "why": "This changes with cube size."
      }
     ]
-   }
-  }
- ],
- "more": [
-  {
-   "ask": "Which molecule moves into a cell by simple diffusion?",
-   "hint": "How do particle size and polarity or charge affect passage through the membrane’s hydrophobic core?",
-   "why": "CO₂ is small and non-polar.",
-   "options": [
+   },
+   "also": [
     {
-     "text": "Carbon dioxide",
-     "right": true
-    },
-    {
-     "text": "Glucose"
-    },
-    {
-     "text": "Potassium ions"
-    },
-    {
-     "text": "A chloride ion"
+     "ask": "Plan a comparison of diffusion in indicator-containing model cells of different sizes. State the variable you would change, the measurement, two control variables and one limitation.",
+     "hint": "How can a colour change show that the solution has entered the agar?",
+     "points": [
+      "Change the side length of otherwise similar agar cubes.",
+      "Measure the time for the colour change to reach the centre, or measure penetration after a fixed time.",
+      "Keep solution concentration and volume, temperature and agar composition constant.",
+      "Repeat measurements.",
+      "Agar has no cell-surface membrane and is not a living cell."
+     ]
     }
-   ]
-  },
-  {
-   "ask": "Which change would increase the rate of facilitated diffusion of glucose?",
-   "hint": "What does glucose need to cross?",
-   "why": "More carriers let more glucose cross at once.",
-   "options": [
-    {
-     "text": "More carrier proteins in the membrane",
-     "right": true
-    },
-    {
-     "text": "Adding ATP"
-    },
-    {
-     "text": "A smaller surface area"
-    },
-    {
-     "text": "A lower glucose concentration difference"
-    }
-   ]
-  },
-  {
-   "ask": "Compare simple diffusion with facilitated diffusion.",
-   "hint": "Compare the direction of movement and energy needs, then consider how particles cross the membrane.",
-   "points": [
-    "Both are passive and use no ATP.",
-    "Both move molecules down a concentration gradient.",
-    "Simple diffusion is directly through the phospholipid bilayer; facilitated diffusion uses channel or carrier proteins.",
-    "Small, non-polar molecules cross readily by simple diffusion; ions and larger polar molecules cross readily using transport proteins."
-   ]
-  },
-  {
-   "ask": "Plan a comparison of diffusion in indicator-containing model cells of different sizes. State the variable you would change, the measurement, two control variables and one limitation.",
-   "hint": "How can a colour change show that the solution has entered the agar?",
-   "points": [
-    "Change the side length of otherwise similar agar cubes.",
-    "Measure the time for the colour change to reach the centre, or measure penetration after a fixed time.",
-    "Keep solution concentration and volume, temperature and agar composition constant.",
-    "Repeat measurements.",
-    "Agar has no cell-surface membrane and is not a living cell."
    ]
   }
  ]

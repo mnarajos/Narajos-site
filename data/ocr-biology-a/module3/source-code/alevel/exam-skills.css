@@ -1,0 +1,912 @@
+.al-teaching {
+  margin-block: 1.2rem;
+  padding: 1rem;
+  border: 1px solid var(--line, #97aaa5);
+  border-radius: 0.7rem;
+  background: var(--card, #fff);
+  color: var(--ink, #203c43);
+}
+.al-teaching h2 {
+  margin-top: 0;
+}
+.al-teaching .al-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+.al-teaching button,
+.al-teaching summary {
+  min-height: 44px;
+  cursor: pointer;
+}
+.al-teaching label {
+  display: block;
+  padding: 0.6rem;
+  border: 1px solid var(--line, #97aaa5);
+  border-radius: 0.4rem;
+  margin: 0.4rem 0;
+}
+.al-teaching input[type="radio"],
+.al-teaching input[type="checkbox"] {
+  margin-right: 0.6rem;
+}
+.al-teaching textarea {
+  display: block;
+  width: 100%;
+  min-height: 7rem;
+  font: inherit;
+  padding: 0.6rem;
+}
+.al-teaching select,
+.al-teaching input[type="number"] {
+  max-width: 100%;
+  padding: 0.6rem;
+  font: inherit;
+}
+.al-teaching svg {
+  display: block;
+  width: 100%;
+  max-width: 42rem;
+  height: auto;
+  margin: auto;
+}
+/* Navigation arrows are icons, rather than full-width teaching figures. */
+.al-teaching .rows > li > a > svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin: 0;
+}
+.al-teaching .rows .rt { min-width: 0; overflow-wrap: anywhere; }
+.al-teaching svg text {
+  font-family: inherit;
+  font-size: 17px;
+  fill: currentColor;
+}
+.al-teaching table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 1rem;
+}
+.al-teaching th,
+.al-teaching td {
+  border: 1px solid var(--line, #97aaa5);
+  padding: 0.35rem;
+  text-align: center;
+  overflow-wrap: normal;
+}
+.al-table {
+  overflow: auto;
+}
+.al-fractionation .al-table th:first-child {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+al-paper-scroll {
+  display: block;
+}
+.al-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.al-figures figure {
+  min-width: 0;
+  margin: 0;
+}
+.al-teaching figcaption {
+  font-weight: 700;
+}
+.al-teaching .al-feedback {
+  padding: 0.75rem;
+  border-left: 4px solid var(--acc, #236b65);
+  margin-block: 1rem;
+}
+.al-teaching .al-stage {
+  font-weight: 700;
+}
+.al-teaching :focus-visible {
+  outline: 3px solid var(--acc, #236b65);
+  outline-offset: 3px;
+}
+.al-teaching .al-path {
+  padding: 0.7rem;
+  border: 1px solid;
+  line-height: 2;
+}
+.al-teaching .al-step {
+  padding: 0.8rem;
+  background: var(--acc-soft, #edf4f1);
+}
+.al-teaching .al-step p {
+  margin-block: 0.4rem;
+}
+.al-model-steps {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+.al-model-steps li + li {
+  margin-top: .65rem;
+}
+.al-teaching .al-note {
+  font-size: 1rem;
+}
+.al-teaching [hidden] {
+  display: none !important;
+}
+@media (max-width: 620px) {
+  .al-figures {
+    grid-template-columns: 1fr;
+  }
+  .al-teaching {
+    padding: 0.7rem;
+  }
+  .al-teaching table {
+    font-size: 0.92rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .al-teaching * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.al-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .65rem;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+.al-stages li {
+  display: inline-flex;
+  gap: .35rem;
+  align-items: center;
+  padding: .22rem .38rem;
+  border-block-end: 3px solid transparent;
+  font-size: .9rem;
+}
+.al-stages li[aria-current] {
+  border-color: var(--stage-accent, var(--acc));
+  font-weight: 750;
+}
+.al-stages [data-stage="model"] { --stage-accent: #6297c5; }
+.al-stages [data-stage="guided"] { --stage-accent: #a287cc; }
+.al-stages [data-stage="independent"] { --stage-accent: #41a79c; }
+.al-icon {
+  display: inline-flex;
+  flex: 0 0 1.18rem;
+  width: 1.18rem;
+  height: 1.18rem;
+  vertical-align: -0.18em;
+}
+.al-icon > svg,
+.al-teaching .al-icon > svg {
+  width: 100%;
+  height: 100%;
+}
+.al-journey-stage {
+  min-width: 0;
+}
+.al-journey-stage > .al-teaching,
+.al-journey-links .al-model {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.al-journey-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.15rem;
+  align-items: baseline;
+}
+.al-journey-links > div,
+.al-review-example {
+  flex-basis: 100%;
+  min-width: 0;
+}
+.al-quiet-link,
+.al-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+button.al-secondary {
+  padding: .25rem .35rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+}
+.al-journey-links summary,
+.al-key-notes summary {
+  cursor: pointer;
+  padding: .6rem 0;
+}
+.al-key-notes {
+  margin-block: .35rem .8rem;
+}
+.al-task-count {
+  font-size: .9rem;
+  margin-block: .25rem .8rem;
+}
+.al-teaching .al-feedback:not([hidden]) {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+}
+.al-feedback[data-kind="improve"] { border-color: #a96b48; }
+.al-feedback[data-kind="hint"] { border-color: #9c81bd; }
+.al-feedback[data-kind="correct"] { border-color: #41a79c; }
+.al-choice:has(input:checked) {
+  outline: 2px solid var(--acc, #236b65);
+  outline-offset: -2px;
+  background: var(--acc-soft);
+}
+.al-group-row .al-row-result {
+  display: block;
+  font-weight: 700;
+}
+.al-criteria fieldset {
+  margin-block: .8rem;
+  min-width: 0;
+}
+.al-criteria .al-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: .15rem;
+  margin-inline-end: .45rem;
+}
+
+.al-highlight-cell {
+  background: var(--acc-soft);
+  box-shadow: inset 0 0 0 1px var(--acc);
+  font-weight: 750;
+}
+.al-cross { font-size: 1.16rem; font-weight: 750; }
+.al-science-plot {
+  margin: 0;
+}
+.al-science-plot .al-trace-current {
+  stroke: var(--acc);
+  stroke-width: 3;
+}
+.al-science-plot .al-trace-context {
+  stroke-width: 1.3;
+  opacity: .67;
+}
+.al-science-plot circle {
+  fill: var(--card);
+  stroke: currentColor;
+  stroke-width: 1.3;
+}
+.al-science-plot .al-crossover-current circle {
+  stroke: var(--acc);
+  stroke-width: 3;
+}
+.al-science-plot .al-crossover-current text {
+  font-weight: 800;
+}
+.al-figure-key {
+  font-size: .9rem;
+}
+.al-causal-visual { margin-inline: 0; }
+.al-causal-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  align-items: center;
+}
+.al-causal-node,
+.al-causal-edge {
+  padding: .3rem .5rem;
+  border-radius: .35rem;
+}
+.al-causal-node { border: 1px solid var(--line); }
+.al-causal-edge { font-size: 1.2rem; }
+.al-causal-focus {
+  background: var(--acc-soft);
+  outline: 2px solid var(--acc);
+  font-weight: 750;
+}
+.al-edge-label { font-size: .85rem; }
+
+@media (max-width: 400px) {
+  .al-causal-double .al-causal-node { padding-inline: .35rem; }
+  .al-causal-double .al-causal-edge { padding-inline: .15rem; }
+}
+
+.al-drawing-example { margin-block: 1rem; }
+.al-drawing-example > summary {
+  display: list-item;
+  padding: .65rem 0;
+}
+.al-drawing-comparison { margin-block: 1rem; }
+.al-drawing-switch { display: none; }
+.al-drawing-comparison .al-figures {
+  gap: .75rem;
+  max-width: 58rem;
+}
+.al-drawing-comparison figure {
+  padding: .45rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.al-drawing-comparison .al-secondary { font-size: .9rem; }
+.al-drawing-comparison figure > p { margin: .65rem 0 .3rem; font-weight: 700; font-size: .9rem; }
+.al-vascular-detail { max-width: 19rem; border: 1px solid var(--line); background: white; }
+.al-drawing-conventions { margin-block: 1rem; }
+.al-drawing-conventions h3 { margin-bottom: .4rem; }
+.al-drawing-conventions ul { padding-inline-start: 1.25rem; }
+.al-drawing-conventions li { margin-block: .3rem; }
+.al-drawing-comparison [data-defect-overlay] {
+  stroke: var(--acc);
+  stroke-width: 3;
+  stroke-dasharray: 5 3;
+  pointer-events: none;
+}
+@media (max-width: 620px) {
+  .al-drawing-switch {
+    display: flex;
+    gap: .35rem;
+    margin-bottom: .5rem;
+  }
+  .al-drawing-switch button {
+    flex: 1;
+    font-size: .9rem;
+  }
+  .al-drawing-switch [aria-pressed="true"] {
+    background: var(--acc-soft);
+    box-shadow: inset 0 0 0 1px var(--acc);
+    color: var(--ink);
+    font-weight: 750;
+  }
+  .al-drawing-comparison[data-active="reference"] figure[data-view="candidate"],
+  .al-drawing-comparison[data-active="candidate"] figure[data-view="reference"] {
+    display: none;
+  }
+}
+
+.al-home-entry .rk svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke: currentColor;
+}
+.al-catalogue-group {
+  margin-block: 1.15rem;
+}
+.al-catalogue-group h2 {
+  font-size: 1.12rem;
+  margin-block: .5rem;
+}
+.al-catalogue {
+  list-style: none;
+  padding: 0;
+}
+.al-catalogue-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .7rem;
+  padding: .65rem .35rem;
+  border-block-start: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+.al-catalogue-row:hover strong,
+.al-catalogue-row:focus-visible strong {
+  text-decoration: underline;
+}
+.al-catalogue-row .al-icon {
+  color: var(--acc);
+  margin-top: .19rem;
+}
+.al-catalogue-copy {
+  display: grid;
+  gap: .1rem;
+}
+.al-catalogue-copy strong { text-decoration: underline; text-underline-offset: .16em; }
+.al-catalogue-copy small { font-weight: 650; }
+.al-row-action {
+  align-self: center;
+  color: var(--acc);
+  font-weight: 750;
+}
+.al-controls .al-secondary .al-icon { margin-inline-end: .28rem; }
+
+.al-step {
+  background: transparent;
+  border-inline-start: 3px solid #6297c5;
+  padding-block: .15rem;
+}
+.al-exam .al-drawing {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.al-drawing-criteria {
+  padding-inline-start: 1.25rem;
+  margin-block: .55rem .85rem;
+}
+.al-drawing-switch button {
+  box-shadow: none;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+.al-drawing-switch [aria-pressed="true"] {
+  border-color: var(--acc);
+  background: var(--acc-soft);
+}
+.al-teaching .al-choice {
+  display: flex;
+  align-items: baseline;
+  min-height: 44px;
+  gap: .5rem;
+}
+.al-teaching .al-choice input {
+  flex: 0 0 auto;
+  margin-inline-end: .15rem;
+}
+.al-criteria .al-choice { display: inline-flex; }
+.al-science-plot > svg,
+.al-science-plot > div > svg,
+.al-teaching .al-science-plot > svg {
+  max-width: 34rem;
+  margin-inline: 0;
+}
+.al-science-plot figcaption { margin-top: .4rem; }
+.al-science-plot .al-figure-key { margin-block: .4rem 0; }
+.al-catalogue-copy,
+.al-drawing-switch button,
+.al-journey-stage h3 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 380px) {
+  .al-stages {
+    gap: .2rem .45rem;
+  }
+  .al-teaching .al-science-plot > svg text {
+    font-size: 20px;
+  }
+}
+
+.al-exam h1,
+main:has(.al-catchup-journey) > h1 {
+  overflow-wrap: anywhere;
+}
+.al-teaching .al-feedback:empty {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.al-exam,
+.al-catchup-journey {
+  overflow-wrap: anywhere;
+}
+.al-journey-stage .al-controls > button {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.al-practice-help summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: .6rem;
+}
+.al-practice-help > button,
+.al-practice-help > a {
+  display: flex;
+}
+.al-practice form > fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.al-practice .al-task-prompt {
+  font-size: 1.08rem;
+  line-height: 1.5;
+  font-weight: 650;
+}
+.al-task-stimulus {
+  border-inline-start: 2px solid var(--line);
+  padding-inline-start: .75rem;
+  margin-block: .65rem .9rem;
+}
+.al-practice :is(.al-stimulus-heading, .al-instruction-heading) {
+  font-size: 1rem;
+  margin-block: 0 .3rem;
+}
+.al-task-stimulus > p,
+.al-task-prompt > p {
+  margin-block: 0 .45rem;
+}
+
+.al-interpretation .al-catalogue-row {
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+.al-interpretation .al-catalogue-row[aria-current] {
+  border-inline-start: 3px solid var(--acc);
+  font-weight: 650;
+}
+.al-interpretation .al-journey-stage > h2 {
+  margin-block: .8rem .45rem;
+}
+.al-interpretation-objective,
+.al-interpretation-exam-question {
+  font-weight: 650;
+}
+.al-interpretation .al-task-stimulus > .al-interpretation-exam-question {
+  margin-block-start: .65rem;
+}
+.al-interpretation .al-model-steps {
+  padding-inline-start: 2rem;
+}
+.al-interpretation .al-model-steps p {
+  margin: .15rem 0;
+}
+.al-interpretation mark {
+  color: inherit;
+  background: var(--acc-soft);
+  box-shadow: 0 .1em var(--acc);
+}
+.al-interpretation-chain {
+  border-inline-start: 2px solid var(--acc);
+  padding-inline-start: 1.8rem;
+}
+.al-interpretation .al-model > .btn {
+  margin-block-start: .6rem;
+}
+
+.al-paper-practice .al-teaching {
+  margin-block: .75rem;
+}
+.al-paper-practice :is(.al-task-heading, .al-model > h2) {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .15rem .65rem;
+  margin-block: 0 .55rem;
+  font-size: 1.12rem;
+}
+.al-paper-practice .al-task-count {
+  margin: 0;
+  font-size: .87rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.al-paper-practice .al-task-stimulus {
+  margin-block: 0 .65rem;
+  padding-inline-start: .65rem;
+}
+.al-paper-practice .al-stimulus-heading {
+  margin: 0 0 .25rem;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.al-paper-practice .al-essay-title {
+  font-style: italic;
+  font-size: 1.12rem;
+}
+.al-paper-practice .al-task-prompt {
+  margin-block: .55rem .25rem;
+  font-size: 1.12rem;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.al-paper-practice :is(td, th) {
+  overflow-wrap: normal;
+  padding: .25rem .35rem;
+}
+.al-paper-practice caption {
+  padding-bottom: .25rem;
+  font-weight: 600;
+  text-align: start;
+}
+.al-paper-practice .al-response-label {
+  border: 0;
+  padding: 0;
+  margin: .35rem 0;
+  font-weight: 600;
+}
+.al-paper-practice textarea {
+  box-sizing: border-box;
+  margin-top: .2rem;
+  min-height: 6rem;
+  font-weight: normal;
+  scroll-margin-block: 5rem;
+}
+.al-paper-practice .al-controls {
+  margin-block: .45rem;
+}
+.al-paper-practice .al-model .al-step {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.al-paper-practice:has(.al-revision) {
+  /* Opening a repair should keep its selected radio in view. */
+  overflow-anchor: none;
+}
+.al-paper-practice .al-criteria h3 {
+  margin: .55rem 0 0;
+}
+.al-paper-practice .al-first-draft {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--card);
+  border-block-end: 1px solid var(--line);
+  padding-block: .4rem .5rem;
+}
+.al-paper-practice .al-first-draft h3 {
+  font-size: 1rem;
+  margin: 0 0 .2rem;
+}
+.al-draft-cue {
+  display: none;
+  margin-inline-start: .65em;
+  font-size: .85em;
+  font-weight: 400;
+  color: var(--muted);
+}
+.al-first-draft:has(.al-draft-text[tabindex]) .al-draft-cue {
+  display: inline-block;
+}
+.al-draft-text {
+  max-block-size: min(22vh, 10rem);
+  max-block-size: min(22svh, 10rem);
+  overflow-y: auto;
+  padding-inline-start: .65rem;
+  border-inline-start: 2px solid var(--acc);
+}
+.al-saved-draft {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.al-draft-text p {
+  margin: 0;
+}
+/* Give the draft the top edge while a pupil compares or revises a response. */
+body:has(.al-revision, .al-completed-review[open]) header.top {
+  position: static;
+}
+html:has(.al-revision, .al-completed-review[open]) {
+  --al-draft-clearance: calc(min(22vh, 10rem) + 3rem);
+  scroll-padding-block-start: var(--al-draft-clearance);
+}
+.al-paper-practice .al-criteria :is(input, label, summary, textarea) {
+  scroll-margin-block-start: var(--al-draft-clearance);
+}
+.al-paper-practice .al-criteria fieldset {
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  margin: .4rem 0;
+  padding: 0 0 .3rem;
+}
+.al-paper-practice .al-criteria legend {
+  padding: 0;
+}
+.al-paper-practice .al-criteria .al-choice {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .2rem .45rem;
+  margin-block: .1rem;
+}
+.al-paper-practice summary {
+  align-content: center;
+  padding-block: .4rem;
+  font-weight: 600;
+}
+.al-paper-practice .al-repair {
+  margin-block: .25rem;
+  padding-inline-start: .6rem;
+  border-inline-start: 2px solid var(--acc);
+}
+@media (max-width: 480px) {
+  header .brand {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  header .brand .btxt {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .al-exam .al-stages li,
+  .al-catchup-journey .al-stages li {
+    max-inline-size: 100%;
+  }
+}
+
+.al-question-skill {
+  margin-block: 0.5rem 0;
+}
+
+.al-question-dialog {
+  box-sizing: border-box;
+  width: min(42rem, calc(100% - 1rem));
+  max-height: calc(100% - 1rem);
+  padding: clamp(0.65rem, 3vw, 1.3rem);
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.al-question-dialog > h2 {
+  margin-block: 0 0.5rem;
+}
+
+.al-question-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.al-drawing-credit { display: block; margin-block: .45rem; overflow-wrap: anywhere; }
+.al-paper { margin-block: 1rem; }
+.al-paper summary, .al-drawing-example summary { padding-block: .65rem; cursor: pointer; }
+.al-paper-prompt, .al-paper-review { max-width: 36rem; }
+.al-paper-review label { display: block; padding-block: .35rem; }
+.al-paper-review textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; }
+.al-paper button { margin: .4rem .4rem .4rem 0; }
+@media print {
+  body:has(.al-paper[open]) :is(header,footer,nav,button,dialog) { display: none !important; }
+  body:has(.al-paper[open]) :is(body,main,section,div,article,details):has(.al-paper-prompt) > :not(:has(.al-paper-prompt),.al-paper-prompt) { display:none !important; }
+  .al-paper[open] .al-paper-prompt { display:block; max-width:16cm; color:black; background:white; }
+}
+.al-drawing-comparison details > summary { padding-block: .55rem; cursor: pointer; }
+.al-drawing-comparison details img { display:block; max-width:100%; height:auto; }
+.al-drawing-worked .al-figures { max-width: 58rem; }
+.al-drawing-worked .al-figures:has(figure:only-child) { grid-template-columns: minmax(0, 30rem); }
+
+.al-scale-practice { margin-block: 1rem; }
+.al-scale-practice summary { padding-block: .65rem; cursor: pointer; }
+.al-scale-practice form { max-width: 38rem; }
+.al-scale-practice label, .al-scale-practice input { display: block; }
+.al-scale-practice input { max-width: 100%; width: 10rem; box-sizing: border-box; margin-block: .5rem; font: inherit; }
+
+/* Keep the investigation headings legible; the existing scroll region is keyboard accessible. */
+.al-gene-expression .al-table table {
+  min-width: 38rem;
+}
+
+.al-gene-caption {
+  margin: .5rem 0 .25rem;
+  font-weight: 700;
+}
+.al-gene-scroll-hint {
+  display: none;
+}
+@media (max-width: 680px) {
+  .al-gene-scroll-hint {
+    display: block;
+    margin: 0 0 .25rem;
+    font-size: .875rem;
+  }
+}
+
+.al-gene-expression .al-gene-table-compact table { min-width: 0; width: 100%; table-layout: fixed; }
+.al-gene-table-compact .al-gene-scroll-hint { display: none; }
+@media (max-width: 360px) {
+  .al-gene-table-compact th { font-size: .8rem; padding-inline: .15rem; }
+}
+
+/* Keep each genotype intact in the worked dihybrid grid on phones. */
+.al-teaching .al-punnett table { table-layout: fixed; font-size: .875rem; }
+.al-teaching .al-punnett th, .al-teaching .al-punnett td {
+  padding: .35rem .1rem;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+/* Keep single causal relationships together on narrow screens. */
+@media (max-width: 400px) {
+  .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    justify-content: start;
+  }
+  .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) > .al-causal-node:first-child { grid-area: 1 / 1; }
+  .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) > .al-causal-edge { grid-area: 2 / 1; justify-self: center; transform: rotate(90deg); }
+  .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) > .al-edge-label { grid-area: 2 / 2; }
+  .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) > .al-causal-node:last-child { grid-area: 3 / 1; }
+}
+
+/* Step-by-step lessons: a short input, then a checked question in its own card. */
+.al-model .al-step-heading { font-size: 1.05rem; margin-block: 0 .4rem; }
+.al-model .al-step > p { margin-block: 0 .6rem; }
+.al-step-check {
+  margin-block: .9rem .6rem;
+  padding: .8rem .9rem;
+  border: 1px solid var(--line, #97aaa5);
+  border-inline-start: 4px solid var(--acc, #276a62);
+  border-radius: .6rem;
+  background: var(--card, #fff);
+}
+.al-step-check .al-step-check-label {
+  font-size: .8rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted, #52656c);
+  margin-block: 0 .3rem;
+}
+.al-step-check .al-task-prompt { font-weight: 600; margin-block: 0 .5rem; }
+.al-step-check fieldset { border: 0; padding: 0; margin: 0 0 .4rem; }
+.al-step-check legend { font-size: .9rem; color: var(--muted, #52656c); margin-bottom: .2rem; }
+.al-step-check input[type="text"] { display: block; margin-top: .3rem; max-width: 10rem; min-height: 44px; }
+/* Keep the praise tick inline inside a step check (figure SVG rules would enlarge it). */
+.al-step-check .learning-feedback__icon { width: 1.9rem; height: 1.55rem; max-width: none; margin: 0 .22rem 0 0; display: inline-block; }
+/* Open worked example above a posed question: teaching, so it is as visible as the question. */
+.al-step-example { margin: 0 0 1.1rem; padding: 0 0 1rem; border-bottom: 1px solid var(--line, #97aaa5); }
+.al-step-example-title { margin: 0 0 .3rem; font-size: 1rem; }
+.al-step-example-question { margin: 0 0 .4rem; font-weight: 600; }
+.al-step-example ol { margin: .3rem 0 0; padding-left: 1.4rem; }
+.al-step-example li { margin-bottom: .3rem; }
+/* Worked example attached to a posed question in a step-by-step lesson. */
+.al-step-worked { margin-top: .7rem; border-top: 1px solid var(--line, #97aaa5); padding-top: .5rem; }
+.al-step-worked > summary { cursor: pointer; font-weight: 650; color: var(--acc, #276a62); min-height: 44px; display: flex; align-items: center; }
+.al-step-worked ol { margin: .3rem 0 0; padding-left: 1.4rem; }
+.al-step-worked li { margin-bottom: .35rem; }
+
+/* One-page lesson: generous space between sections keeps one idea on screen at a time. */
+.al-scroll-lesson .al-scroll-section {
+  margin-block: 0;
+  padding-block: 2rem;
+  border-top: 1px solid #d7e1e6;
+}
+.al-scroll-lesson .al-scroll-section:first-of-type { border-top: 0; padding-top: .5rem; }
+.al-scroll-lesson .al-step-heading { font-size: 1.1rem; margin-block: 0 .6rem; }
+.al-scroll-lesson .al-scroll-section > p { margin-block: 0 1rem; max-width: 40rem; }
+.al-scroll-lesson .al-scroll-section > .al-guided-visual,
+.al-scroll-lesson .al-scroll-section > figure { margin-block: 1rem 1.25rem; }
+.al-scroll-lesson .al-step-check-host:not(:empty) { margin-top: 1.5rem; }
+.al-scroll-lesson .al-scroll-finish { margin-top: 2rem; }
+
+/* Give the two-gene square the card space it needs on the narrowest phones. */
+@media (max-width: 360px) {
+  .al-model .al-step-check:has(.gen-two) { margin-inline: -.65rem; }
+}
+
+/* Step-by-step lessons: Previous on the left, Next on the right, and a contents list. */
+.al-teaching .al-step-controls { justify-content: space-between; align-items: center; }
+.al-step-controls > .al-step-previous,
+.al-step-controls > .al-step-next { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .9rem; border: 1px solid currentColor; border-radius: .6rem; text-decoration: none; }
+.al-step-controls > .al-step-next { margin-inline-start: auto; }
+.al-step-controls > .al-step-previous::before,
+.al-step-controls > .al-step-next::after { content: ""; flex: none; width: .5em; height: .5em; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }
+.al-step-controls > .al-step-next::after { transform: rotate(225deg); }
+.al-contents { margin-block: .25rem 1rem; }
+.al-contents > summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; color: var(--acc, #276a62); }
+.al-contents > summary::before { content: ""; width: .45em; height: .45em; margin-inline: .15rem .55rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.al-contents[open] > summary::before { transform: rotate(45deg); }
+.al-contents ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line, #97aaa5); border-radius: .6rem; background: var(--card, #fff); max-width: 34rem; }
+.al-contents li { margin: 0; }
+.al-contents li + li { border-top: 1px solid var(--line, #97aaa5); }
+.al-contents li > button { display: flex; justify-content: space-between; align-items: center; gap: .75rem; width: 100%; min-height: 44px; padding: .4rem .8rem; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; }
+.al-contents li > button:hover { text-decoration: underline; }
+.al-contents li > button[aria-current] { font-weight: 700; box-shadow: inset 4px 0 0 var(--acc, #276a62); }
+.al-contents small { flex: none; font-size: .85rem; color: var(--muted, #52656c); }
+@media (min-width: 40rem) { .al-model { scroll-margin-block-start: 5.5rem; } }
+/* On the narrowest phones a long worked equation may wrap, so the page never scrolls sideways. */
+@media (max-width: 360px) { .al-step-check .frac-nb { white-space: normal; } }
+
+/* Preserve separate equation lines in the worked teaching text. */
+.al-teaching .al-step p, .al-teaching.al-key > p { white-space: pre-line; }
+
+.al-model-essays { margin-block-start: 1.6rem; }
+.al-model-essays details { margin-block: .5rem; border: 1px solid currentColor; border-radius: 10px; padding: .2rem .8rem; }
+.al-model-essays summary { cursor: pointer; font-weight: 700; padding-block: .6rem; }
+.al-model-essays h3 { font-size: .95rem; margin-block: .8rem .25rem; }
+.al-model-essays p { line-height: 1.55; }

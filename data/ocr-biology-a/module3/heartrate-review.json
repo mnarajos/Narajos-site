@@ -1,0 +1,1060 @@
+{
+  "status": "draft-not-for-learner-display",
+  "source": "heartrate-source.json",
+  "ocrTarget": "OCR Biology A H420 3.1.2(g,h)",
+  "evidence": [
+    "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+    "https://www.ocr.org.uk/Images/752491-mark-scheme-biological-processes.pdf",
+    "https://www.ocr.org.uk/Images/752106-examiners-report-biological-processes.pdf"
+  ],
+  "reviewNotes": [
+    "The entire copied lesson is retained in lesson; unchanged source is stored separately.",
+    "Question 10: correct the feedback to identify Purkyne tissue as the incorrect term.",
+    "Question 11: ventricular contraction starts at the apex, not the base.",
+    "The timing challenge describes an investigation, since the SAN and AVN activity cannot be identified as discrete features on an ordinary surface ECG.",
+    "The normal and abnormal ECG teaching and schematic traces need independent review before publication.",
+    "Source figures, independent simulation, dictionary links and flashcards have not yet been adapted or reviewed."
+  ],
+  "lesson": {
+    "id": "heartrate",
+    "concept": {
+      "id": "heartrate",
+      "title": "Myogenic stimulation of the heart",
+      "spec": "3.6.1.3",
+      "needs": [],
+      "key": [
+        "Cardiac muscle is <b>myogenic</b>: it contracts without needing nervous stimulation.",
+        "The <b>sinoatrial node (SAN)</b> in the wall of the right atrium sends out a wave of electrical activity across the atria, so the atria contract.",
+        "A layer of non-conducting tissue stops the wave passing straight to the ventricles. The <b>atrioventricular node (AVN)</b> delays it, so the atria finish contracting first.",
+        "The wave passes down the <b>bundle of His</b> and through the <b>Purkyne tissue</b> in the ventricle walls, so the ventricles contract from the apex upwards."
+      ],
+      "gate": "Each step of the conduction pathway has a purpose: the AVN delay and the bottom-up contraction both make pumping efficient.",
+      "st": 2,
+      "qs": []
+    },
+    "revise": [
+      {
+        "t": "mcq",
+        "tier": "F",
+        "warm": true,
+        "q": "From GCSE: a group of cells in the heart controls the resting heart rate. What is it called?",
+        "opts": [
+          "The pacemaker",
+          "The valve",
+          "The artery",
+          "The septum"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "A valve controls the direction of blood flow; it is not a group of heart-rate-controlling cells.",
+          "An artery carries blood away from the heart; it is not a group of heart-rate-controlling cells.",
+          "The septum separates the left and right sides of the heart; it is not a group of heart-rate-controlling cells."
+        ],
+        "why": "The natural pacemaker is in the right atrium. At A-level it is called the sinoatrial node (SAN)."
+      },
+      {
+        "t": "tap",
+        "tier": "F",
+        "mode": "label",
+        "fig": "heartConduct",
+        "q": "Label the conducting tissue of the heart.",
+        "pts": [
+          [
+            40,
+            14
+          ],
+          [
+            72,
+            84
+          ],
+          [
+            222,
+            150
+          ],
+          [
+            22,
+            222
+          ]
+        ],
+        "labels": [
+          "sinoatrial node (SAN)",
+          "atrioventricular node (AVN)",
+          "bundle of His",
+          "Purkyne tissue"
+        ],
+        "why": "SAN in the right atrium wall → AVN → bundle of His down the septum → Purkyne tissue through the ventricle walls.",
+        "extra": [
+          "coronary artery"
+        ]
+      },
+      {
+        "t": "order",
+        "tier": "F",
+        "q": "Put these in order to describe how a heartbeat starts and spreads.",
+        "items": [
+          "The SAN sends out a wave of electrical activity",
+          "The atria contract",
+          "The AVN delays the wave",
+          "The wave passes down the bundle of His",
+          "Purkyne tissue carries it through the ventricle walls",
+          "The ventricles contract from the apex upwards"
+        ],
+        "why": "SAN → atria → AVN delay → bundle of His → Purkyne tissue → ventricles."
+      },
+      {
+        "t": "mcq",
+        "tier": "F",
+        "q": "What does myogenic mean?",
+        "opts": [
+          "It contracts without a nerve impulse",
+          "The muscle needs a nerve impulse from the brain before it can contract",
+          "The muscle is controlled by hormones only",
+          "The muscle cannot fatigue"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "That is neurogenic.",
+          "Hormones can change the rate, but are not needed for contraction.",
+          "Myogenic is about where the beat starts."
+        ],
+        "why": "The heartbeat starts in the heart muscle itself, at the SAN."
+      },
+      {
+        "t": "two",
+        "tier": "F",
+        "q": "Why does the AVN delay the wave of electrical activity?",
+        "opts": [
+          "So the atria contract first",
+          "So the ventricles contract first",
+          "So the heart rate is slower overall",
+          "So the atria and ventricles contract together"
+        ],
+        "a": 0,
+        "q2": "Which is the best reason?",
+        "opts2": [
+          "The ventricles fill with blood first",
+          "It gives the SAN time to recover",
+          "It stops blood flowing into the aorta",
+          "It lets the valves open at the same time"
+        ],
+        "a2": 0,
+        "why": "Atria empty into the ventricles before ventricular systole.",
+        "fixed": true
+      },
+      {
+        "t": "two",
+        "tier": "F",
+        "q": "Why do the ventricles contract from the apex upwards?",
+        "opts": [
+          "Blood is pushed up into the arteries",
+          "Blood is pushed back into the atria",
+          "It makes the heart beat faster",
+          "The atria pump blood directly into the arteries"
+        ],
+        "a": 0,
+        "q2": "Which is the best reason?",
+        "opts2": [
+          "The arteries leave from the top",
+          "The valves are at the bottom of the ventricles",
+          "The Purkyne tissue starts at the top",
+          "The atria are below the ventricles"
+        ],
+        "a2": 0,
+        "why": "Like squeezing a tube from the bottom.",
+        "fixed": true
+      },
+      {
+        "t": "pick",
+        "err": true,
+        "tier": "F",
+        "q": "A student wrote this about the heart.",
+        "text": "The atrioventricular node starts each heartbeat by sending a wave of electrical activity across the atria.",
+        "asks": [
+          [
+            "Tap the word that is wrong.",
+            "atrioventricular"
+          ]
+        ],
+        "why": "The sinoatrial node starts each heartbeat. The AVN delays the wave."
+      },
+      {
+        "t": "two",
+        "tier": "H",
+        "q": "A question asks: “Explain the role of the non-conducting tissue between the atria and ventricles.” (2 marks) Which answer would score more marks?",
+        "cards": [
+          "It stops the wave passing straight to the ventricles, so it must go through the AVN. This delays ventricular contraction until the atria have emptied.",
+          "It makes sure the electrical wave reaches the ventricles at the same time as the atria, so all four chambers contract together and pump blood efficiently."
+        ],
+        "opts": [
+          "Answer A",
+          "Answer B",
+          "They would score the same",
+          "Neither answer explains the role"
+        ],
+        "fixed": true,
+        "a": 0,
+        "q2": "What is the best reason?",
+        "opts2": [
+          "B has atria and ventricles contracting together – the wrong idea",
+          "B does not mention electrical activity",
+          "A names the AVN, and naming a structure is always worth a mark",
+          "B is longer, so it gives the examiner more to credit"
+        ],
+        "a2": 0,
+        "why": "Non-conducting tissue stops the wave passing straight to the ventricles. The AVN delays the wave before it reaches them.",
+        "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+      },
+      {
+        "t": "pairs",
+        "tier": "H",
+        "q": "Match each term to its meaning.",
+        "pairs": [
+          [
+            "SAN",
+            "Sinoatrial node"
+          ],
+          [
+            "AVN",
+            "Atrioventricular node"
+          ],
+          [
+            "Myogenic",
+            "Contraction starts in the heart muscle itself"
+          ],
+          [
+            "Purkyne tissue",
+            "Carries impulses through the walls of the ventricles"
+          ],
+          [
+            "Bundle of His",
+            "Carries impulses from the AVN down the septum"
+          ]
+        ],
+        "decoys": [
+          "Atrioventricular nerve",
+          "Contraction starts with an impulse from the brain"
+        ],
+        "why": "The heartbeat starts at the SAN without nervous input. The brain (medulla) only changes the rate of the SAN."
+      },
+      {
+        "t": "pick",
+        "err": true,
+        "tier": "H",
+        "q": "A student wrote this about the heartbeat. Tap the word that is wrong.",
+        "text": "The SAN sends a wave of electrical activity across the atria. The Purkyne tissue then delays the impulse before it passes to the ventricles.",
+        "asks": [
+          [
+            "Tap the word that is wrong.",
+            "Purkyne"
+          ]
+        ],
+        "why": "The AVN delays the wave; Purkyne tissue conducts it through the ventricular walls. The delay lets the atria finish contracting before the ventricles contract."
+      },
+      {
+        "t": "mcq",
+        "tier": "H",
+        "q": "Why is the short delay at the AVN important?",
+        "opts": [
+          "The atria finish contracting before the ventricles contract",
+          "The ventricles finish contracting before the atria contract",
+          "The SAN has time to receive impulses from the medulla",
+          "The blood has time to be oxygenated in the lungs"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "The atria contract first.",
+          "The delay is within one heartbeat, not about control of rate.",
+          "Oxygenation happens in the lungs, at a different time scale."
+        ],
+        "why": "The delay gives the ventricles time to fill. The impulse travels down the bundle of His, and the ventricles contract from the apex upwards."
+      },
+      {
+        "t": "short",
+        "tier": "H",
+        "q": "Explain the importance of the short delay at the atrioventricular node.",
+        "marks": [
+          "The wave of electrical activity reaches the ventricles only after the atria have contracted",
+          "So the atria empty and the ventricles fill before the ventricles contract"
+        ],
+        "why": "Link the delay to the order of contraction, then to filling."
+      }
+    ],
+    "photoQuestions": [],
+    "photos": {},
+    "challenge": {
+      "teaching": "<p>Cardiac muscle is myogenic: it contracts without nervous stimulation. The sinoatrial node (SAN) in the right atrium wall sends a wave of electrical activity across the atria, which contract. Non-conducting tissue stops it passing straight to the ventricles; the atrioventricular node (AVN) delays it so the atria finish contracting. The wave passes down the bundle of His and the Purkyne tissue, so the ventricles contract from the apex upwards.</p>",
+      "tasks": {
+        "hr-san": {
+          "route": "challenge",
+          "title": "The pacemaker",
+          "intro": "<p>A heart transplanted into a patient keeps beating, even though its nerves were cut.</p>",
+          "prompt": "Why?",
+          "kind": "choice",
+          "choices": [
+            [
+              "myo",
+              "Cardiac muscle is myogenic: the SAN starts each beat"
+            ],
+            [
+              "brain",
+              "The brain sends impulses through the blood"
+            ],
+            [
+              "valves",
+              "The valves make it beat"
+            ],
+            [
+              "avn",
+              "The AVN is controlled by the spinal cord"
+            ]
+          ],
+          "answer": "myo",
+          "hints": [
+            "Does cardiac muscle need nerves to contract?"
+          ],
+          "correct": "Cardiac muscle is myogenic; the SAN generates each wave of excitation.",
+          "retry": "Nerves only change the rate.",
+          "model": "It is myogenic.",
+          "next": "hr-order"
+        },
+        "hr-order": {
+          "route": "challenge",
+          "title": "Order of excitation",
+          "intro": "<figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 200\" role=\"img\" aria-labelledby=\"hr-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"hr-fig-t\">Simplified front view of the heart. The SAN is in the wall of the right atrium. A band of non-conducting tissue separates the atria from the ventricles. The AVN sits at the base of the septum between the atria, the bundle of His runs down the septum, and the Purkyne tissue spreads from the apex up the ventricle walls.</title><g transform=\"translate(76 22) scale(0.667) translate(-110 -20)\"><path d=\"M110 40Q110 20 140 20H260Q290 20 290 40V120Q290 200 200 280Q110 200 110 120Z\" fill=\"#f6dcd6\" stroke=\"#c96f63\" stroke-width=\"4\"/><path d=\"M200 22V252\" stroke=\"#c96f63\" stroke-width=\"4\"/><rect x=\"112\" y=\"112\" width=\"176\" height=\"9\" fill=\"#b8b8b8\"/><ellipse cx=\"136\" cy=\"42\" rx=\"10\" ry=\"7\" fill=\"#5b8fd0\"/><ellipse cx=\"194\" cy=\"104\" rx=\"9\" ry=\"6.5\" fill=\"#5b8fd0\"/><path d=\"M194 108L199 124V255\" stroke=\"#5b8fd0\" stroke-width=\"5.5\" fill=\"none\"/><path d=\"M199 255Q160 240 146 196M199 255Q240 240 254 196\" stroke=\"#5b8fd0\" stroke-width=\"3.8\" fill=\"none\"/></g><path d=\"M88 37L72 37\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"68\" y=\"42\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">SAN</text><path d=\"M80 70L72 70\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"68\" y=\"66\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">right</text><text x=\"68\" y=\"82\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">atrium</text><path d=\"M82 123L72 123\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"68\" y=\"119\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">right</text><text x=\"68\" y=\"135\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">ventricle</text><path d=\"M137 76L200 66\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"204\" y=\"71\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">AVN</text><path d=\"M194 86L200 86\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"204\" y=\"91\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">non-conducting</text><text x=\"204\" y=\"107\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">tissue</text><path d=\"M137 130L200 130\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"204\" y=\"135\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">bundle of His</text><path d=\"M171 147L200 160\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"204\" y=\"165\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">Purkyne tissue</text></svg></div><figcaption>The right side of the heart is on the left of the diagram. Not to scale.</figcaption></figure><p>A wave of electrical activity passes through the heart.</p>",
+          "prompt": "Which is the correct order?",
+          "kind": "choice",
+          "choices": [
+            [
+              "right",
+              "SAN → atria → AVN → bundle of His → Purkyne tissue"
+            ],
+            [
+              "w1",
+              "AVN → SAN → atria → Purkyne tissue"
+            ],
+            [
+              "w2",
+              "SAN → bundle of His → atria → AVN"
+            ],
+            [
+              "w3",
+              "Purkyne tissue → bundle of His → AVN → SAN"
+            ]
+          ],
+          "answer": "right",
+          "hints": [
+            "It starts in the right atrium."
+          ],
+          "correct": "SAN, across the atria, delayed at the AVN, down the bundle of His and through the Purkyne tissue.",
+          "retry": "The AVN comes after the atria.",
+          "model": "SAN → atria → AVN → bundle of His → Purkyne tissue.",
+          "next": "hr-delay"
+        },
+        "hr-delay": {
+          "route": "challenge",
+          "title": "Why the delay?",
+          "intro": "<p>The AVN delays the wave by about 0.1 s.</p>",
+          "prompt": "Explain why this delay is important. (2 marks)",
+          "kind": "written",
+          "hints": [
+            "What must happen before the ventricles contract?"
+          ],
+          "criteria": "<p>Mark points:</p><ul><li>The atria finish contracting / emptying blood into the ventricles.</li><li>Before the ventricles contract, so the ventricles are full.</li></ul>",
+          "model": "The delay lets the atria finish contracting and emptying blood into the ventricles before the ventricles contract, so the ventricles are filled first.",
+          "next": "hr-apex"
+        },
+        "hr-apex": {
+          "route": "challenge",
+          "title": "From the apex",
+          "intro": "<figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 200\" role=\"img\" aria-labelledby=\"hr-fig-apex-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"hr-fig-apex-t\">Simplified front view of the heart. The SAN is in the wall of the right atrium. A band of non-conducting tissue separates the atria from the ventricles. The AVN sits at the base of the septum between the atria, the bundle of His runs down the septum, and the Purkyne tissue spreads from the apex up the ventricle walls.</title><g transform=\"translate(76 22) scale(0.667) translate(-110 -20)\"><path d=\"M110 40Q110 20 140 20H260Q290 20 290 40V120Q290 200 200 280Q110 200 110 120Z\" fill=\"#f6dcd6\" stroke=\"#c96f63\" stroke-width=\"4\"/><path d=\"M200 22V252\" stroke=\"#c96f63\" stroke-width=\"4\"/><rect x=\"112\" y=\"112\" width=\"176\" height=\"9\" fill=\"#b8b8b8\"/><ellipse cx=\"136\" cy=\"42\" rx=\"10\" ry=\"7\" fill=\"#5b8fd0\"/><ellipse cx=\"194\" cy=\"104\" rx=\"9\" ry=\"6.5\" fill=\"#5b8fd0\"/><path d=\"M194 108L199 124V255\" stroke=\"#5b8fd0\" stroke-width=\"5.5\" fill=\"none\"/><path d=\"M199 255Q160 240 146 196M199 255Q240 240 254 196\" stroke=\"#5b8fd0\" stroke-width=\"3.8\" fill=\"none\"/></g><path d=\"M88 37L72 37\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"68\" y=\"42\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">SAN</text><path d=\"M80 70L72 70\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"68\" y=\"66\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">right</text><text x=\"68\" y=\"82\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">atrium</text><path d=\"M82 123L72 123\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"68\" y=\"119\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">right</text><text x=\"68\" y=\"135\" font-size=\"14\" fill=\"#000\" text-anchor=\"end\">ventricle</text><path d=\"M137 76L200 66\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"204\" y=\"71\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">AVN</text><path d=\"M194 86L200 86\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"204\" y=\"91\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">non-conducting</text><text x=\"204\" y=\"107\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">tissue</text><path d=\"M137 130L200 130\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"204\" y=\"135\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">bundle of His</text><path d=\"M171 147L200 160\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"204\" y=\"165\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">Purkyne tissue</text></svg></div><figcaption>The right side of the heart is on the left of the diagram. Not to scale.</figcaption></figure><p>The Purkyne tissue carries the wave to the apex of the ventricles first.</p>",
+          "prompt": "Why is it useful that the ventricles contract from the apex upwards?",
+          "kind": "choice",
+          "choices": [
+            [
+              "squeeze",
+              "Blood is squeezed upwards towards the arteries"
+            ],
+            [
+              "valves",
+              "It opens the atrioventricular valves"
+            ],
+            [
+              "atria",
+              "It pushes blood back into the atria"
+            ],
+            [
+              "none",
+              "It makes no difference"
+            ]
+          ],
+          "answer": "squeeze",
+          "hints": [
+            "Where do the arteries leave the ventricles?"
+          ],
+          "correct": "Contracting from the bottom up pushes blood up and out into the aorta and pulmonary artery.",
+          "retry": "The arteries leave at the top.",
+          "model": "It squeezes blood up into the arteries.",
+          "next": "hr-ecg"
+        },
+        "hr-ecg": {
+          "route": "challenge",
+          "title": "Time from AVN to ventricular contraction",
+          "intro": "<p>In a simplified investigation, electrical activity reaches the AVN at 0.08 s and the ventricles begin contracting at 0.20 s.</p>",
+          "prompt": "How long, in seconds, is the wave between the AVN and the start of ventricular contraction?",
+          "kind": "number",
+          "answer": 0.12,
+          "tolerance": 0.001,
+          "unitLabel": "s",
+          "hints": [
+            "Find the time between the two events."
+          ],
+          "correct": "0.20 − 0.08 = 0.12 s, including the AVN delay.",
+          "retry": "Subtract the two times.",
+          "model": "0.12 s.",
+          "next": "hr-block"
+        },
+        "hr-block": {
+          "route": "challenge",
+          "title": "Heart block",
+          "intro": "<p>In complete heart block, the wave from the atria cannot reach the ventricles. The ventricles then beat at their own slower rate.</p>",
+          "prompt": "Explain why the ventricles still beat. (2 marks)",
+          "kind": "written",
+          "hints": [
+            "Use the word myogenic."
+          ],
+          "criteria": "<p>Mark points:</p><ul><li>Cardiac muscle is myogenic, so it can contract without the wave from the SAN.</li><li>The ventricles (or the Purkyne tissue) generate their own impulses at a slower rate.</li></ul>",
+          "model": "Cardiac muscle is myogenic, so ventricular tissue can generate its own excitation without the SAN. It does so at a slower rate, so the ventricles still beat, but slowly.",
+          "next": "hr-evaluate"
+        },
+        "hr-evaluate": {
+          "route": "challenge",
+          "title": "Evaluate the claim",
+          "intro": "<p>A student says: “The non-conducting tissue between the atria and ventricles is useless, because it stops the electrical signal.”</p>",
+          "prompt": "Evaluate this statement. (3 marks)",
+          "kind": "written",
+          "hints": [
+            "What would happen without it?"
+          ],
+          "criteria": "<p>Mark points:</p><ul><li>It does stop the wave passing directly from atria to ventricles.</li><li>This forces the wave through the AVN, which delays it, so the atria contract first.</li><li>Without it, atria and ventricles would contract together, so the ventricles would not fill properly / blood would not be pumped efficiently.</li></ul>",
+          "model": "The tissue does stop the wave passing straight to the ventricles, but that is its purpose. It forces the wave through the AVN, which delays it so the atria contract first and fill the ventricles. Without it, atria and ventricles would contract together and pumping would be inefficient.",
+          "next": null
+        }
+      },
+      "ids": [
+        "hr-san",
+        "hr-order",
+        "hr-delay",
+        "hr-apex",
+        "hr-ecg",
+        "hr-block",
+        "hr-evaluate"
+      ],
+      "previousTask": {
+        "hr-order": "hr-san",
+        "hr-delay": "hr-order",
+        "hr-apex": "hr-delay",
+        "hr-ecg": "hr-apex",
+        "hr-block": "hr-ecg",
+        "hr-evaluate": "hr-block"
+      }
+    },
+    "vocabulary": [
+      {
+        "topics": [
+          6
+        ],
+        "prerequisites": [
+          "a3-heart"
+        ],
+        "status": "core",
+        "support": "increased",
+        "sources": [
+          "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+          "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/6-Responding-to-Changes-in-the-Environment/Definitions.pdf",
+          "https://openstax.org/books/biology-2e/pages/40-3-mammalian-heart-and-blood-vessels"
+        ],
+        "catchup": "#catchup-a6-heartrate",
+        "id": "myogenic",
+        "term": "Myogenic",
+        "meaning": "Starting within the muscle itself.",
+        "here": "The heartbeat starts in heart muscle without an impulse from a nerve."
+      },
+      {
+        "topics": [
+          6
+        ],
+        "prerequisites": [
+          "a3-heart"
+        ],
+        "status": "core",
+        "support": "increased",
+        "sources": [
+          "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+          "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/6-Responding-to-Changes-in-the-Environment/Definitions.pdf",
+          "https://openstax.org/books/biology-2e/pages/40-3-mammalian-heart-and-blood-vessels"
+        ],
+        "catchup": "#catchup-a6-heartrate",
+        "id": "sinoatrial-node",
+        "term": "Sinoatrial node",
+        "variants": [
+          "SAN",
+          "sino-atrial node"
+        ],
+        "synonyms": [
+          "pacemaker"
+        ],
+        "meaning": "A group of specialised cells in the right atrium that starts each normal heartbeat."
+      },
+      {
+        "topics": [
+          6
+        ],
+        "prerequisites": [
+          "a3-heart"
+        ],
+        "status": "core",
+        "support": "increased",
+        "sources": [
+          "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+          "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/6-Responding-to-Changes-in-the-Environment/Definitions.pdf",
+          "https://openstax.org/books/biology-2e/pages/40-3-mammalian-heart-and-blood-vessels"
+        ],
+        "catchup": "#catchup-a6-heartrate",
+        "id": "atrioventricular-node",
+        "term": "Atrioventricular node",
+        "variants": [
+          "AVN",
+          "atrio-ventricular node"
+        ],
+        "meaning": "A group of heart cells that briefly delays the wave of electrical activity travelling from the atria to the ventricles.",
+        "here": "The delay gives the ventricles time to fill before they contract."
+      },
+      {
+        "topics": [
+          6
+        ],
+        "prerequisites": [
+          "a3-heart"
+        ],
+        "status": "core",
+        "support": "selective",
+        "sources": [
+          "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+          "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/6-Responding-to-Changes-in-the-Environment/Definitions.pdf",
+          "https://openstax.org/books/biology-2e/pages/40-3-mammalian-heart-and-blood-vessels"
+        ],
+        "catchup": "#catchup-a6-heartrate",
+        "id": "purkyne-tissue",
+        "term": "Purkyne tissue",
+        "variants": [
+          "Purkinje fibres",
+          "Purkyne fibres",
+          "Purkinje tissue"
+        ],
+        "meaning": "Specialised heart muscle fibres that conduct the wave of electrical activity through the ventricles."
+      },
+      {
+        "topics": [
+          6
+        ],
+        "prerequisites": [
+          "a3-heart"
+        ],
+        "status": "core",
+        "support": "selective",
+        "sources": [
+          "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only",
+          "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/6-Responding-to-Changes-in-the-Environment/Definitions.pdf",
+          "https://openstax.org/books/biology-2e/pages/40-3-mammalian-heart-and-blood-vessels"
+        ],
+        "catchup": "#catchup-a6-heartrate",
+        "id": "apex",
+        "term": "Apex (heart)",
+        "variants": [
+          "apex"
+        ],
+        "meaning": "The pointed lower end of the heart.",
+        "here": "Contraction starts near this end of the ventricles and pushes blood upwards.",
+        "match": {
+          "cue": "\\b(?:heart|ventricles?|Purkyne|Purkinje)\\b"
+        }
+      }
+    ],
+    "examNotes": [
+      [
+        "The SAN starts the beat; the AVN delays it.",
+        "A layer of non-conducting"
+      ]
+    ],
+    "examTraps": [
+      {
+        "exam": "Describe how the contraction of the atria and ventricles is coordinated.",
+        "marks": 5,
+        "pupil": "The SAN sends a wave of electrical activity across the atria, so they contract. The wave then passes through the AVN, down the bundle of His and into the Purkyne tissue. The ventricles then contract.",
+        "ask": "Which detail about the AVN is missing?",
+        "opts": [
+          "It starts the wave of electrical activity",
+          "It delays the wave of electrical activity",
+          "It receives impulses from the medulla",
+          "It makes the atria contract again"
+        ],
+        "a": 1,
+        "fb": [
+          "The SAN starts the wave.",
+          null,
+          "The question is about how the heart coordinates its own contraction.",
+          "The atria contract once in each cycle, after the SAN sends the wave."
+        ],
+        "hint": "Why do the ventricles not contract at the same time as the atria?",
+        "why": "The delay allows the atria to finish contracting and empty before the ventricles contract.",
+        "write": "The AVN delays the wave, so the atria finish contracting before the ventricles contract."
+      }
+    ],
+    "takeHome": [
+      "Cardiac muscle is myogenic: it contracts without nervous stimulation.",
+      "The sinoatrial node (SAN) in the right atrium sends a wave of electrical activity across the atria, causing them to contract.",
+      "Non-conducting tissue prevents the wave passing straight to the ventricles; the atrioventricular node (AVN) delays it while the atria finish contracting.",
+      "The wave travels down the bundle of His and Purkyne tissue, so the ventricles contract from the apex upwards."
+    ]
+  },
+  "ocrAdditions": [
+    {
+      "t": "mcq",
+      "q": "Which part of an ECG trace represents atrial depolarisation?",
+      "opts": [
+        "P wave",
+        "QRS complex",
+        "T wave",
+        "The interval after the T wave"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The QRS complex represents ventricular depolarisation.",
+        "The T wave represents ventricular repolarisation.",
+        "An interval is a length of time between electrical events."
+      ],
+      "why": "The P wave represents atrial depolarisation."
+    },
+    {
+      "t": "mcq",
+      "q": "Which electrical event is represented by the QRS complex?",
+      "opts": [
+        "Ventricular depolarisation",
+        "Atrial depolarisation",
+        "Ventricular repolarisation",
+        "Closure of the semilunar valves"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Atrial depolarisation produces the P wave.",
+        "Ventricular repolarisation produces the T wave.",
+        "The ECG shows electrical activity; valve closure is a mechanical event."
+      ],
+      "why": "The QRS complex represents ventricular depolarisation."
+    },
+    {
+      "t": "mcq",
+      "q": "What does the T wave represent?",
+      "opts": [
+        "Ventricular repolarisation",
+        "Atrial depolarisation",
+        "Ventricular depolarisation",
+        "Blood entering the aorta"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Atrial depolarisation produces the P wave.",
+        "Ventricular depolarisation produces the QRS complex.",
+        "Blood flow is a mechanical event, rather than the electrical event shown by this wave."
+      ],
+      "why": "The T wave represents ventricular repolarisation."
+    },
+    {
+      "t": "mcq",
+      "q": "Each trace shows 3 seconds from an adult at rest. A typical resting rate is 60–100 beats per minute. Which term describes the observed heart rate?",
+      "fig": "photo:ecg-bradycardia",
+      "opts": [
+        "Bradycardia",
+        "Tachycardia",
+        "Ectopic heartbeat",
+        "Atrial fibrillation"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Tachycardia describes a faster heart rate.",
+        "An ectopic heartbeat is an extra or early beat arising outside the sinoatrial node.",
+        "Atrial fibrillation involves uncoordinated atrial activity."
+      ],
+      "why": "Bradycardia describes a slower heart rate."
+    },
+    {
+      "t": "mcq",
+      "q": "Each trace shows 3 seconds from an adult at rest. A typical resting rate is 60–100 beats per minute. Which term describes the observed heart rate?",
+      "fig": "photo:ecg-tachycardia",
+      "opts": [
+        "Tachycardia",
+        "Bradycardia",
+        "Ectopic heartbeat",
+        "Atrial fibrillation"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Bradycardia describes a slower heart rate.",
+        "An ectopic heartbeat is an extra or early beat arising outside the sinoatrial node.",
+        "Atrial fibrillation involves uncoordinated atrial activity."
+      ],
+      "why": "Tachycardia describes a faster heart rate."
+    },
+    {
+      "t": "mcq",
+      "q": "Which term could describe the unexpected beat in the observed trace?",
+      "fig": "photo:ecg-ectopic",
+      "opts": [
+        "Ectopic heartbeat",
+        "Bradycardia",
+        "Tachycardia",
+        "Atrial fibrillation"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Bradycardia describes a slower heart rate.",
+        "Tachycardia describes a faster heart rate.",
+        "Atrial fibrillation involves uncoordinated atrial activity."
+      ],
+      "why": "An ectopic heartbeat can occur earlier than expected."
+    },
+    {
+      "t": "mcq",
+      "q": "Which condition could the observed trace suggest?",
+      "fig": "photo:ecg-atrial-fibrillation",
+      "opts": [
+        "Atrial fibrillation",
+        "Bradycardia",
+        "Tachycardia",
+        "One ectopic heartbeat"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Bradycardia describes a slower heart rate.",
+        "Tachycardia describes a faster heart rate.",
+        "A single ectopic beat can interrupt an otherwise regular pattern."
+      ],
+      "why": "Absent distinct P waves with irregular QRS intervals can suggest atrial fibrillation."
+    }
+  ],
+  "learnDraft": {
+    "big": {
+      "ask": "How is a heartbeat coordinated, and what does an ECG show?",
+      "model": "The SAN starts a wave of excitation. The AVN delays it, then the wave travels through the ventricles. An ECG records electrical activity associated with the heartbeat."
+    },
+    "takeHome": [
+      "Cardiac muscle is myogenic: its contraction starts without nervous stimulation.",
+      "The SAN starts excitation; the AVN delays it before it reaches the ventricles.",
+      "The wave travels through the bundle of His and Purkyne tissue, so the ventricles contract from the apex upwards.",
+      "The P wave represents atrial depolarisation, the QRS complex ventricular depolarisation and the T wave ventricular repolarisation.",
+      "At the same ECG time scale, wider QRS spacing can indicate bradycardia; closer spacing can indicate tachycardia. An early beat can be ectopic; irregular intervals and absent distinct P waves can suggest atrial fibrillation."
+    ],
+    "sections": [
+      {
+        "title": "Myogenic heart muscle",
+        "text": [
+          "Cardiac muscle is <b>myogenic</b>: it contracts without needing nervous stimulation."
+        ],
+        "question": {
+          "ask": "What does myogenic mean?",
+          "hint": "Think about where the activity starts.",
+          "why": "The heartbeat starts in the heart muscle itself.",
+          "options": [
+            {
+              "text": "The muscle initiates contraction without a nerve impulse.",
+              "right": true
+            },
+            {
+              "text": "The muscle needs an impulse from a nerve for every beat.",
+              "why": "Myogenic muscle can initiate contraction without a nerve impulse."
+            },
+            {
+              "text": "The muscle can never change its rate.",
+              "why": "Nerves and hormones can alter heart rate."
+            },
+            {
+              "text": "The muscle controls the direction of blood flow.",
+              "why": "Valves help keep blood flowing in one direction."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Sinoatrial node",
+        "text": [
+          "The <b>sinoatrial node (SAN)</b> in the right atrium sends a wave of excitation across the atria. The atria contract."
+        ],
+        "question": {
+          "ask": "Which structure normally starts the wave of excitation?",
+          "hint": "It acts as the natural pacemaker.",
+          "why": "The SAN starts the wave of excitation.",
+          "options": [
+            {
+              "text": "The sinoatrial node",
+              "right": true
+            },
+            {
+              "text": "The atrioventricular node",
+              "why": "The AVN delays excitation on its way to the ventricles."
+            },
+            {
+              "text": "The aortic valve",
+              "why": "The aortic valve responds to pressure differences."
+            },
+            {
+              "text": "The Purkyne tissue",
+              "why": "Purkyne tissue conducts excitation through the ventricular walls."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Atrioventricular node",
+        "text": [
+          "Non-conducting tissue stops the wave passing directly from the atria to the ventricles. The <b>atrioventricular node (AVN)</b> delays the wave."
+        ],
+        "question": {
+          "ask": "Why is the delay at the AVN useful?",
+          "hint": "What happens to the ventricles before they contract?",
+          "why": "The delay separates atrial and ventricular contraction.",
+          "options": [
+            {
+              "text": "It allows the atria to finish contracting so the ventricles fill.",
+              "right": true
+            },
+            {
+              "text": "It makes the ventricles contract before the atria.",
+              "why": "The atria contract before the ventricles."
+            },
+            {
+              "text": "It stops the wave reaching the ventricles.",
+              "why": "The wave continues to the ventricles after the delay."
+            },
+            {
+              "text": "It makes the valves contract.",
+              "why": "Valves open and close because of pressure differences."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Ventricular contraction",
+        "text": [
+          "The wave passes down the <b>bundle of His</b> and through <b>Purkyne tissue</b> in the ventricle walls. The ventricles contract from the apex upwards."
+        ],
+        "question": {
+          "ask": "Why does contraction from the apex upwards help pump blood?",
+          "hint": "The aorta and pulmonary artery leave near the top of the heart.",
+          "why": "The direction of contraction helps move blood towards the arteries.",
+          "options": [
+            {
+              "text": "It pushes blood towards the arteries leaving the heart.",
+              "right": true
+            },
+            {
+              "text": "It pushes blood back into the atria.",
+              "why": "Valves help prevent backflow into the atria."
+            },
+            {
+              "text": "It prevents excitation reaching the ventricles.",
+              "why": "Excitation spreads through the ventricular walls."
+            },
+            {
+              "text": "It means the atria contract after the ventricles.",
+              "why": "The atria contract first."
+            }
+          ]
+        }
+      },
+      {
+        "title": "ECG: P and QRS",
+        "text": [
+          "An <b>electrocardiogram (ECG)</b> records electrical activity associated with the heart. The P wave represents atrial depolarisation. The QRS complex represents ventricular depolarisation."
+        ],
+        "question": {
+          "ask": "What does the QRS complex represent?",
+          "hint": "Think about which chambers it is associated with.",
+          "why": "The QRS complex represents ventricular depolarisation.",
+          "options": [
+            {
+              "text": "Ventricular depolarisation",
+              "right": true
+            },
+            {
+              "text": "Atrial depolarisation",
+              "why": "The P wave represents atrial depolarisation."
+            },
+            {
+              "text": "Ventricular repolarisation",
+              "why": "The T wave represents ventricular repolarisation."
+            },
+            {
+              "text": "Closure of a heart valve",
+              "why": "An ECG records electrical activity, rather than valve movement."
+            }
+          ]
+        }
+      },
+      {
+        "title": "ECG: T wave",
+        "text": [
+          "The T wave represents <b>ventricular repolarisation</b>. Electrical activity and the resulting contraction or relaxation are related events."
+        ],
+        "question": {
+          "ask": "Which part of an ECG represents ventricular repolarisation?",
+          "hint": "Look for the wave after the QRS complex.",
+          "why": "The T wave represents ventricular repolarisation.",
+          "options": [
+            {
+              "text": "The T wave",
+              "right": true
+            },
+            {
+              "text": "The P wave",
+              "why": "The P wave represents atrial depolarisation."
+            },
+            {
+              "text": "The QRS complex",
+              "why": "The QRS complex represents ventricular depolarisation."
+            },
+            {
+              "text": "A valve",
+              "why": "A valve is a structure, not part of an ECG trace."
+            }
+          ]
+        }
+      },
+      {
+        "title": "A slower rate",
+        "text": [
+          "Bradycardia is a slower than normal heart rate. On traces recorded over the same duration, QRS complexes are farther apart."
+        ],
+        "question": {
+          "ask": "Each trace shows 3 seconds from an adult at rest. A typical resting rate is 60–100 beats per minute. Which term describes the observed heart rate?",
+          "hint": "Compare the observed trace with the reference over the same duration.",
+          "why": "Bradycardia describes a slower heart rate.",
+          "options": [
+            {
+              "text": "Bradycardia",
+              "right": true
+            },
+            {
+              "text": "Tachycardia",
+              "why": "Tachycardia describes a faster heart rate."
+            },
+            {
+              "text": "Ectopic heartbeat",
+              "why": "An ectopic heartbeat is an extra or early beat arising outside the sinoatrial node."
+            },
+            {
+              "text": "Atrial fibrillation",
+              "why": "Atrial fibrillation involves uncoordinated atrial activity."
+            }
+          ]
+        }
+      },
+      {
+        "title": "A faster rate",
+        "text": [
+          "Tachycardia is a faster than normal heart rate. On traces recorded over the same duration, QRS complexes are closer together."
+        ],
+        "question": {
+          "ask": "Each trace shows 3 seconds from an adult at rest. A typical resting rate is 60–100 beats per minute. Which term describes the observed heart rate?",
+          "hint": "Compare the observed trace with the reference over the same duration.",
+          "why": "Tachycardia describes a faster heart rate.",
+          "options": [
+            {
+              "text": "Tachycardia",
+              "right": true
+            },
+            {
+              "text": "Bradycardia",
+              "why": "Bradycardia describes a slower heart rate."
+            },
+            {
+              "text": "Ectopic heartbeat",
+              "why": "An ectopic heartbeat is an extra or early beat arising outside the sinoatrial node."
+            },
+            {
+              "text": "Atrial fibrillation",
+              "why": "Atrial fibrillation involves uncoordinated atrial activity."
+            }
+          ]
+        }
+      },
+      {
+        "title": "An early beat",
+        "text": [
+          "An ectopic heartbeat starts outside the sinoatrial node and may appear earlier than expected in a regular pattern."
+        ],
+        "question": {
+          "ask": "Which term could describe the unexpected beat in the observed trace?",
+          "hint": "Compare the observed trace with the reference over the same duration.",
+          "why": "An ectopic heartbeat can occur earlier than expected.",
+          "options": [
+            {
+              "text": "Ectopic heartbeat",
+              "right": true
+            },
+            {
+              "text": "Bradycardia",
+              "why": "Bradycardia describes a slower heart rate."
+            },
+            {
+              "text": "Tachycardia",
+              "why": "Tachycardia describes a faster heart rate."
+            },
+            {
+              "text": "Atrial fibrillation",
+              "why": "Atrial fibrillation involves uncoordinated atrial activity."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Atrial fibrillation",
+        "text": [
+          "Fibrillation is rapid, uncoordinated electrical activity. In atrial fibrillation, distinct P waves may be absent and the QRS intervals can be irregular."
+        ],
+        "question": {
+          "ask": "Which condition could the observed trace suggest?",
+          "hint": "Compare the observed trace with the reference over the same duration.",
+          "why": "Absent distinct P waves with irregular QRS intervals can suggest atrial fibrillation.",
+          "options": [
+            {
+              "text": "Atrial fibrillation",
+              "right": true
+            },
+            {
+              "text": "Bradycardia",
+              "why": "Bradycardia describes a slower heart rate."
+            },
+            {
+              "text": "Tachycardia",
+              "why": "Tachycardia describes a faster heart rate."
+            },
+            {
+              "text": "One ectopic heartbeat",
+              "why": "A single ectopic beat can interrupt an otherwise regular pattern."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

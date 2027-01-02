@@ -125,3 +125,7 @@ Sources 1 to 7 and 9 were read as abstracts or summaries.
 7. Lazonder and Harmsen (2016), 72 studies. <https://doi.org/10.3102/0034654315627366>
 8. Podolefsky, Moore and Perkins (2013). <https://arxiv.org/abs/1306.6544>
 9. Schroeder and Cenkci (2020), 41 comparisons. <https://doi.org/10.1037/edu0000372>
+
+## Specification level and Beyond Spec (1 January 2027)
+
+An animation, simulation or diagram that a learner sees without opening anything shows the specification model only. If that model leaves a step unexplained, mark the step plainly and say in the caption that no explanation is needed for the exam. A picture of the fuller mechanism goes inside a closed **Beyond Spec** disclosure. The rule is in the [learning and UI standard](learning-and-ui-standards.md#beyond-spec-owner-decision-1-january-2027).

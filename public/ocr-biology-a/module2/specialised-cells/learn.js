@@ -67,7 +67,32 @@ window.OcrLearn = {
       "why": "Water can move by osmosis across a partially permeable cell membrane; this does not define differentiation."
      }
     ]
-   }
+   },
+   "also": [
+    {
+     "ask": "A muscle cell has many mitochondria. Which explanation is best?",
+     "hint": "Name the feature and say how it helps. For example, write 'many mitochondria release energy for swimming', not just 'it has mitochondria'.",
+     "why": "Muscle cells need a lot of energy to contract. Mitochondria release this energy.",
+     "options": [
+      {
+       "text": "They release energy for the cell to contract",
+       "right": true
+      },
+      {
+       "text": "They make the contractile proteins",
+       "why": "Contractile proteins allow the muscle cell to shorten. Mitochondria release energy for this."
+      },
+      {
+       "text": "They digest the membrane of other cells",
+       "why": "Acrosome enzymes digest proteins around the egg cell; they are not for muscle contraction."
+      },
+      {
+       "text": "They give the cell a long shape for impulses",
+       "why": "A long shape with branched endings suits a nerve cell, not mitochondria."
+      }
+     ]
+    }
+   ]
   },
   {
    "title": "Three animal examples",
@@ -200,31 +225,6 @@ window.OcrLearn = {
      }
     ]
    }
-  }
- ],
- "more": [
-  {
-   "ask": "A muscle cell has many mitochondria. Which explanation is best?",
-   "hint": "Name the feature and say how it helps. For example, write 'many mitochondria release energy for swimming', not just 'it has mitochondria'.",
-   "why": "Muscle cells need a lot of energy to contract. Mitochondria release this energy.",
-   "options": [
-    {
-     "text": "They release energy for the cell to contract",
-     "right": true
-    },
-    {
-     "text": "They make the contractile proteins",
-     "why": "Contractile proteins allow the muscle cell to shorten. Mitochondria release energy for this."
-    },
-    {
-     "text": "They digest the membrane of other cells",
-     "why": "Acrosome enzymes digest proteins around the egg cell; they are not for muscle contraction."
-    },
-    {
-     "text": "They give the cell a long shape for impulses",
-     "why": "A long shape with branched endings suits a nerve cell, not mitochondria."
-    }
-   ]
   }
  ]
 };

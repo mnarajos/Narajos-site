@@ -1,0 +1,2849 @@
+{
+  "status": "unchecked-source-copy-not-for-learner-display",
+  "course": "AQA A-level Biology",
+  "ocrTarget": "OCR Biology A H420 3.1.3(a–f)",
+  "sourceCommit": "af876f5329a4b7f8dee4dd905a55a3de537b82e4",
+  "lessons": [
+    {
+      "id": "xylem",
+      "concept": {
+        "id": "xylem",
+        "title": "Xylem and the cohesion-tension theory",
+        "spec": "3.3.4.2",
+        "needs": [],
+        "key": [
+          "<b>Xylem</b> is the tissue that transports water and mineral ions in solution. Xylem vessels are long, hollow tubes of dead cells with no end walls, strengthened by lignin.",
+          "<b>Cohesion-tension</b>: water evaporates from mesophyll cells into the air spaces and diffuses out through the stomata (<b>transpiration</b>). This makes the water potential of the mesophyll cells more negative, so water moves into them from the xylem.",
+          "This pulls water up the xylem, creating <b>tension</b>. Water molecules are held together by <b>hydrogen bonds</b> (<b>cohesion</b>), so a continuous column of water is pulled up. Water also sticks to the xylem walls (<b>adhesion</b>).",
+          "In a well-watered plant, transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement. Other conditions and changes in stomatal opening can affect the response. A <b>potometer</b> measures water uptake, which estimates transpiration."
+        ],
+        "gate": "Cohesion comes from the hydrogen bonds in topic 1. The xylem is water chemistry on a large scale.",
+        "st": 2,
+        "qs": []
+      },
+      "revise": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "q": "From GCSE: which tissue transports water up a plant?",
+          "opts": [
+            "Xylem",
+            "Phloem",
+            "Epidermis",
+            "Mesophyll"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Phloem transports organic substances such as sugars; it is not the water-transport tissue asked for.",
+            "The epidermis forms an outer covering; it is not the tissue transporting water up the plant.",
+            "Mesophyll contains photosynthesising cells in leaves; it is not the tissue transporting water up the plant."
+          ],
+          "why": "Xylem carries water and mineral ions from the roots to the leaves."
+        },
+        {
+          "t": "order",
+          "tier": "F",
+          "q": "Put these in order to describe the cohesion-tension theory.",
+          "items": [
+            "Water evaporates from mesophyll cells and diffuses out of the stomata",
+            "The water potential of the mesophyll cells becomes more negative",
+            "Water moves from the xylem into the mesophyll cells",
+            "This creates tension in the xylem",
+            "Cohesion pulls a continuous column of water up the xylem"
+          ],
+          "why": "Evaporation at the top pulls the whole column up from below."
+        },
+        {
+          "t": "mcq",
+          "alt": "ft-xylem-1",
+          "tier": "F",
+          "q": "What holds water molecules together in a continuous column in the xylem?",
+          "opts": [
+            "Hydrogen bonds between water molecules (cohesion)",
+            "Covalent bonds between water molecules",
+            "Lignin in the cell walls",
+            "Active transport by the living cells that line the xylem vessels"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Water molecules are held to each other by hydrogen bonds, not covalent bonds.",
+            "Lignin strengthens the walls; lignin does not join water molecules together.",
+            "Mature xylem vessel elements are dead and do not actively pump water. Xylem tissue also contains living cells."
+          ],
+          "why": "Cohesion: hydrogen bonds between water molecules. Adhesion: water sticking to the walls."
+        },
+        {
+          "t": "sort",
+          "tier": "F",
+          "q": "In a well-watered plant, sort each change by its usual effect on transpiration when other relevant conditions stay the same.",
+          "cats": [
+            "Increases the rate",
+            "Decreases the rate"
+          ],
+          "items": [
+            [
+              "Higher temperature",
+              0
+            ],
+            [
+              "More air movement",
+              0
+            ],
+            [
+              "Brighter light",
+              0
+            ],
+            [
+              "Higher humidity",
+              1
+            ],
+            [
+              "Darkness",
+              1
+            ]
+          ],
+          "why": "A steeper water-vapour gradient or more open stomata generally increases water loss. Responses can change if water supply or other conditions change."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "The humidity around a plant increases while temperature and stomatal opening stay the same. What happens to the rate of transpiration?",
+          "opts": [
+            "It increases",
+            "It decreases",
+            "It stays the same"
+          ],
+          "a": 1,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "The water potential gradient between the leaf and the air is smaller",
+            "The stomata open wider to let more water vapour out of the leaf",
+            "The water molecules move faster, because humid air is usually warmer air",
+            "The xylem becomes wider"
+          ],
+          "a2": 0,
+          "why": "More water vapour outside → smaller gradient → slower diffusion out of the stomata.",
+          "fixed": true
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "In a potometer, an air bubble moves 40 mm in 10 minutes. The capillary tube has a radius of 0.5 mm. Calculate the rate of water uptake in mm³ min⁻¹. Use πr²l and π = 3.14.",
+          "a": 3.14,
+          "unit": "mm³ min⁻¹",
+          "why": "Volume = πr²l = 3.14 × 0.5² × 40 = 31.4 mm³. Rate = ⟦volume|time⟧ = ⟦31.4|10⟧ = 3.14 mm³ min⁻¹.",
+          "tol": 0.02,
+          "alt": "a3-xylem-5"
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "Why does a potometer measure the rate of water uptake rather than the rate of transpiration?",
+          "opts": [
+            "Some water is used in photosynthesis",
+            "The potometer only measures water lost at night",
+            "Water uptake is always slower than transpiration, so the potometer underestimates the rate",
+            "Water is lost from the potometer through the bubble"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "A potometer measures uptake at any time.",
+            "Uptake and transpiration are usually similar, but not identical.",
+            "The apparatus should be airtight."
+          ],
+          "why": "Most water taken up is transpired, but a small amount is used in the plant’s cells."
+        },
+        {
+          "t": "multi",
+          "tier": "F",
+          "q": "Which three precautions should be taken when setting up a potometer?",
+          "n": 3,
+          "opts": [
+            "Cut the shoot under water",
+            "Make all the joints airtight",
+            "Dry the leaves before starting",
+            "Leave an air gap at the cut end of the stem",
+            "Use a shoot with no leaves"
+          ],
+          "a": [
+            0,
+            1,
+            2
+          ],
+          "why": "Cutting under water stops air entering the xylem. Air in the xylem would break the water column."
+        },
+        {
+          "t": "cloze",
+          "tier": "F",
+          "q": "Complete the sentences about the cohesion-tension theory.",
+          "text": "Water molecules are attracted to each other by {hydrogen} bonds. This is called {cohesion}. Water also sticks to the xylem walls, which is called {adhesion}. Evaporation from the leaves puts the water column under {tension}.",
+          "extra": [
+            "covalent",
+            "pressure"
+          ],
+          "why": "Cohesion, adhesion, and tension."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "F",
+          "q": "A student wrote this about the xylem.",
+          "text": "Water molecules stick to each other by covalent bonds, forming a continuous column in the xylem.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "covalent"
+            ]
+          ],
+          "why": "Cohesion is due to hydrogen bonds between water molecules."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "For a well-watered plant, which change usually has the opposite effect on transpiration when other conditions are comparable?",
+          "opts": [
+            "Higher humidity",
+            "Higher temperature",
+            "More wind",
+            "Brighter light"
+          ],
+          "a": 0,
+          "q2": "Why is it the odd one out?",
+          "opts2": [
+            "It usually slows transpiration while the others increase it",
+            "It is the only one that affects the stomata",
+            "It is the only one that affects plants",
+            "It is the only one that changes during the day"
+          ],
+          "a2": 0,
+          "why": "Under these conditions, higher temperature, more wind and brighter light usually increase transpiration. Higher humidity reduces the water-vapour difference and usually slows it."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "A well-watered tree transpires much faster by day than at night. If other factors stay comparable, when is its trunk likely to be narrower?",
+          "opts": [
+            "During the day",
+            "During the night",
+            "It is the same all the time"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Tension pulls the xylem walls in",
+            "Photosynthesis uses up the water stored in the trunk overnight, so the trunk shrinks",
+            "The xylem expands when the stomata close",
+            "Root pressure is highest during the day"
+          ],
+          "a2": 0,
+          "why": "Greater transpiration can increase tension and cause a small decrease in trunk diameter. This is consistent with cohesion–tension, although other factors can also affect diameter.",
+          "fixed": true
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "A question asks: “Explain how water moves up the xylem.” (3 marks) Which answer would score more marks?",
+          "cards": [
+            "Water evaporates from the leaves, creating tension. Hydrogen bonds hold water molecules together by cohesion, so a continuous column is pulled up the xylem.",
+            "Water is pulled up the stem by transpiration from the leaves. Water molecules stick to the walls of the xylem by adhesion, so a continuous column of water moves up."
+          ],
+          "opts": [
+            "Answer A",
+            "Answer B",
+            "They would score the same"
+          ],
+          "fixed": true,
+          "a": 0,
+          "q2": "What is the best reason?",
+          "opts2": [
+            "B has adhesion, not cohesion or tension",
+            "B does not mention transpiration",
+            "B mentions a continuous column, which is all that is needed",
+            "B is longer, so it explains more"
+          ],
+          "a2": 0,
+          "why": "Cohesion-tension: evaporation creates tension; hydrogen bonds between water molecules (cohesion) pull the column up.",
+          "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        },
+        {
+          "t": "cloze",
+          "six": true,
+          "tier": "H",
+          "q": "Explain how water moves from the roots to the leaves.",
+          "text": "Water {evaporates|condenses|is pumped} from the mesophyll cells and diffuses out through the stomata.¶This makes the water potential of the mesophyll cells {more negative|less negative|no different}, so water moves in from the {xylem|phloem|epidermis} by osmosis.¶This pulls water up the xylem, creating {tension|pressure|turgor}. Water molecules are held together by {hydrogen|covalent|ionic} bonds, so {cohesion|adhesion|translocation} pulls a continuous column of water up.",
+          "why": "Evaporation → more negative water potential → water leaves xylem → tension → cohesion pulls the column."
+        },
+        {
+          "t": "pairs",
+          "tier": "H",
+          "q": "Match each term to its meaning.",
+          "pairs": [
+            [
+              "Transpiration",
+              "Evaporation of water from the leaves"
+            ],
+            [
+              "Cohesion",
+              "Water molecules stick together by hydrogen bonds"
+            ],
+            [
+              "Tension",
+              "Pull on the water column as water is lost from the leaves"
+            ],
+            [
+              "Adhesion",
+              "Water molecules stick to the walls of the xylem"
+            ]
+          ],
+          "decoys": [
+            "Pressure that pushes water up from the roots"
+          ],
+          "why": "In cohesion-tension, water is pulled up, not pushed. Evaporation from the leaves makes the water potential there more negative, creating tension in the continuous column."
+        },
+        {
+          "t": "cloze",
+          "tier": "H",
+          "q": "Complete this explanation of how water is pulled up the xylem. Every step is needed.",
+          "text": "Water {evaporates} from the leaf. This makes the water potential of the leaf cells {more negative}, so water moves into them from the xylem. This creates {tension} in the xylem. Because of {cohesion}, the whole column of water is pulled upwards.",
+          "extra": [
+            "condenses",
+            "raises",
+            "osmosis"
+          ],
+          "why": "Evaporation → more negative water potential in the leaf → water leaves the xylem → tension → cohesion pulls the column up. Mentioning cohesion alone does not explain where the pull comes from."
+        },
+        {
+          "t": "num",
+          "tier": "F",
+          "q": "In a potometer, an air bubble moves 50 mm in 10 minutes. The capillary tube has a radius of 1 mm. Calculate the rate of water uptake in mm³ min⁻¹. Use πr²l and π = 3.14.",
+          "a": 15.7,
+          "unit": "mm³ min⁻¹",
+          "why": "Volume = πr²l = 3.14 × 1² × 50 = 157 mm³. Rate = ⟦volume|time⟧ = ⟦157|10⟧ = 15.7 mm³ min⁻¹.",
+          "tol": 0.05,
+          "alt": "a3-xylem-5"
+        },
+        {
+          "t": "flow",
+          "alt": "ft-xylem-1",
+          "tier": "H",
+          "q": "Complete the flow diagram of the cohesion-tension theory.",
+          "steps": [
+            "Water evaporates from leaf cells and diffuses out through the {stomata} (transpiration)",
+            "This lowers the water potential of leaf cells, so water moves in from the xylem by {osmosis}",
+            "Water molecules are held together by {hydrogen bonds} (cohesion)",
+            "So a continuous column of water is pulled up the xylem under {tension}",
+            "Water enters the roots from the soil to replace it"
+          ],
+          "extra": [
+            "phloem",
+            "active transport",
+            "ionic bonds",
+            "pressure"
+          ],
+          "why": "Cohesion keeps the column of water continuous as it is pulled up. If the column breaks, it cannot be pulled up."
+        },
+        {
+          "t": "order",
+          "tier": "H",
+          "q": "Put these in order to explain how water moves up a tree.",
+          "items": [
+            "Water evaporates from the leaves",
+            "The water potential of the leaf cells becomes more negative",
+            "Water moves from the xylem into the leaf cells",
+            "Tension is created in the xylem",
+            "The column of water is pulled up, held together by cohesion"
+          ],
+          "why": "Fewer than 1 in 20 students scored full marks on this in one exam. The step most often missed is how the tension arises."
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Lignin keeps each xylem vessel open as a continuous tube. Explain why it is important that the vessel stays open and unbroken.",
+          "marks": [
+            "So there is an unbroken column of water with no barrier to its movement",
+            "Water molecules stick together by cohesion, because of hydrogen bonds",
+            "Evaporation (transpiration) creates tension, so the column of water is pulled up"
+          ],
+          "hintPrompt": "Think about what must stay joined up inside the vessel for water to be pulled up it, and what holds the water molecules together.",
+          "noAnswerHints": true,
+          "nomnem": true
+        }
+      ],
+      "photoQuestions": [],
+      "photos": {},
+      "challenge": {
+        "tasks": {
+          "challenge-xy-vessel": {
+            "route": "challenge",
+            "title": "Built for a water column",
+            "intro": "<p>Water moves up a plant in the xylem as a continuous column.</p>",
+            "prompt": "Which feature of xylem vessels allows water to move up as a continuous column?",
+            "kind": "choice",
+            "choices": [
+              [
+                "ends",
+                "They are hollow tubes with no end walls"
+              ],
+              [
+                "alive",
+                "They contain living cytoplasm"
+              ],
+              [
+                "pores",
+                "They have end walls with small pores"
+              ],
+              [
+                "thin",
+                "Their walls are thin and flexible"
+              ]
+            ],
+            "answer": "ends",
+            "hints": [
+              "What would interrupt a column of water moving through a tube?"
+            ],
+            "correct": "Xylem vessels are long, hollow tubes of dead cells with no end walls, so nothing interrupts the water column. Lignin strengthens their walls.",
+            "retry": "Xylem vessels are dead cells, strengthened by lignin. What is missing between one cell and the next?",
+            "model": "They are hollow tubes with no end walls.",
+            "next": "challenge-xy-trunk"
+          },
+          "challenge-xy-trunk": {
+            "route": "challenge",
+            "title": "A shrinking trunk",
+            "intro": "<p>The graph shows the diameter of one tree trunk through a sunny day.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"pt-trunk-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"pt-trunk-fig-t\">Graph of the diameter of a tree trunk through one sunny day. The diameter is 812.40 mm at 06:00, 812.38 at 08:00, 812.30 at 10:00, 812.20 at 12:00, 812.15 at 14:00, 812.18 at 16:00, 812.25 at 18:00, 812.31 at 20:00 and 812.35 at 22:00.</title><path d=\"M80 14V182\" stroke=\"#e3e7e6\"/><path d=\"M104.875 14V182\" stroke=\"#e3e7e6\"/><path d=\"M129.75 14V182\" stroke=\"#e3e7e6\"/><path d=\"M154.625 14V182\" stroke=\"#e3e7e6\"/><path d=\"M179.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M204.375 14V182\" stroke=\"#e3e7e6\"/><path d=\"M229.25 14V182\" stroke=\"#e3e7e6\"/><path d=\"M254.125 14V182\" stroke=\"#e3e7e6\"/><path d=\"M279 14V182\" stroke=\"#e3e7e6\"/><path d=\"M80 182H279\" stroke=\"#e3e7e6\"/><path d=\"M80 158.0000000000234H279\" stroke=\"#e3e7e6\"/><path d=\"M80 133.9999999999922H279\" stroke=\"#e3e7e6\"/><path d=\"M80 110.00000000001559H279\" stroke=\"#e3e7e6\"/><path d=\"M80 86.000000000039H279\" stroke=\"#e3e7e6\"/><path d=\"M80 62.00000000000779H279\" stroke=\"#e3e7e6\"/><path d=\"M80 38.00000000003118H279\" stroke=\"#e3e7e6\"/><path d=\"M80 14H279\" stroke=\"#e3e7e6\"/><text x=\"80\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">06:00</text><text x=\"129.75\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">10:00</text><text x=\"179.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">14:00</text><text x=\"229.25\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">18:00</text><text x=\"279\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">22:00</text><text x=\"74\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.10</text><text x=\"74\" y=\"162.0000000000234\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.15</text><text x=\"74\" y=\"137.9999999999922\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.20</text><text x=\"74\" y=\"114.00000000001559\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.25</text><text x=\"74\" y=\"90.000000000039\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.30</text><text x=\"74\" y=\"66.00000000000779\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.35</text><text x=\"74\" y=\"42.00000000003118\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.40</text><text x=\"74\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.45</text><path d=\"M80 14V182H279\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><text x=\"179.5\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Time of day</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Trunk diameter / mm</text><path d=\"M80.0 38.0L104.9 47.6L129.8 86.0L154.6 134.0L179.5 158.0L204.4 143.6L229.3 110.0L254.1 81.2L279.0 62.0\" stroke=\"#c8553d\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"80.0\" cy=\"38.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"104.9\" cy=\"47.6\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"129.8\" cy=\"86.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"154.6\" cy=\"134.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"179.5\" cy=\"158.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"204.4\" cy=\"143.6\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"229.3\" cy=\"110.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"254.1\" cy=\"81.2\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"279.0\" cy=\"62.0\" r=\"2.6\" fill=\"#c8553d\"/></svg></div><figcaption>Simulated data.</figcaption></figure>",
+            "prompt": "Why was the trunk narrowest in the early afternoon?",
+            "kind": "choice",
+            "choices": [
+              [
+                "tension",
+                "Transpiration was fastest, so tension in the xylem pulled the vessel walls inwards"
+              ],
+              [
+                "growth",
+                "The tree grows more slowly in the afternoon"
+              ],
+              [
+                "sugar",
+                "Sugars were removed from the trunk for respiration"
+              ],
+              [
+                "root",
+                "Root pressure was highest, squeezing the trunk"
+              ]
+            ],
+            "answer": "tension",
+            "hints": [
+              "When is transpiration fastest? What does it do to the water in the xylem?"
+            ],
+            "correct": "Faster transpiration pulls water up the xylem under greater tension, which pulls the vessel walls inwards, so the trunk narrows.",
+            "retry": "Think about the water column being pulled up from the leaves.",
+            "model": "Transpiration was fastest, so tension in the xylem pulled the walls inwards.",
+            "next": "challenge-xy-change"
+          },
+          "challenge-xy-change": {
+            "route": "challenge",
+            "title": "Convert the units",
+            "intro": "<p>The graph shows the diameter of one tree trunk through a sunny day.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"pt-change-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"pt-change-fig-t\">Graph of the diameter of a tree trunk through one sunny day. The diameter is 812.40 mm at 06:00, 812.38 at 08:00, 812.30 at 10:00, 812.20 at 12:00, 812.15 at 14:00, 812.18 at 16:00, 812.25 at 18:00, 812.31 at 20:00 and 812.35 at 22:00.</title><path d=\"M80 14V182\" stroke=\"#e3e7e6\"/><path d=\"M104.875 14V182\" stroke=\"#e3e7e6\"/><path d=\"M129.75 14V182\" stroke=\"#e3e7e6\"/><path d=\"M154.625 14V182\" stroke=\"#e3e7e6\"/><path d=\"M179.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M204.375 14V182\" stroke=\"#e3e7e6\"/><path d=\"M229.25 14V182\" stroke=\"#e3e7e6\"/><path d=\"M254.125 14V182\" stroke=\"#e3e7e6\"/><path d=\"M279 14V182\" stroke=\"#e3e7e6\"/><path d=\"M80 182H279\" stroke=\"#e3e7e6\"/><path d=\"M80 158.0000000000234H279\" stroke=\"#e3e7e6\"/><path d=\"M80 133.9999999999922H279\" stroke=\"#e3e7e6\"/><path d=\"M80 110.00000000001559H279\" stroke=\"#e3e7e6\"/><path d=\"M80 86.000000000039H279\" stroke=\"#e3e7e6\"/><path d=\"M80 62.00000000000779H279\" stroke=\"#e3e7e6\"/><path d=\"M80 38.00000000003118H279\" stroke=\"#e3e7e6\"/><path d=\"M80 14H279\" stroke=\"#e3e7e6\"/><text x=\"80\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">06:00</text><text x=\"129.75\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">10:00</text><text x=\"179.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">14:00</text><text x=\"229.25\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">18:00</text><text x=\"279\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">22:00</text><text x=\"74\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.10</text><text x=\"74\" y=\"162.0000000000234\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.15</text><text x=\"74\" y=\"137.9999999999922\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.20</text><text x=\"74\" y=\"114.00000000001559\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.25</text><text x=\"74\" y=\"90.000000000039\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.30</text><text x=\"74\" y=\"66.00000000000779\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.35</text><text x=\"74\" y=\"42.00000000003118\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.40</text><text x=\"74\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.45</text><path d=\"M80 14V182H279\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><text x=\"179.5\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Time of day</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Trunk diameter / mm</text><path d=\"M80.0 38.0L104.9 47.6L129.8 86.0L154.6 134.0L179.5 158.0L204.4 143.6L229.3 110.0L254.1 81.2L279.0 62.0\" stroke=\"#c8553d\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"80.0\" cy=\"38.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"104.9\" cy=\"47.6\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"129.8\" cy=\"86.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"154.6\" cy=\"134.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"179.5\" cy=\"158.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"204.4\" cy=\"143.6\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"229.3\" cy=\"110.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"254.1\" cy=\"81.2\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"279.0\" cy=\"62.0\" r=\"2.6\" fill=\"#c8553d\"/></svg></div><figcaption>Simulated data.</figcaption></figure>",
+            "prompt": "Calculate the decrease in diameter between 06:00 and 14:00. Give your answer in micrometres (µm).",
+            "unitLabel": "µm",
+            "kind": "number",
+            "answer": 250,
+            "tolerance": 0.5,
+            "hints": [
+              "Subtract, then multiply by 1000 (1 mm = 1000 µm)."
+            ],
+            "correct": "812.40 − 812.15 = 0.25 mm = 250 µm.",
+            "retry": "Find the difference in mm first, then convert: 1 mm = 1000 µm.",
+            "model": "250 µm (0.25 mm).",
+            "next": "challenge-xy-explain"
+          },
+          "challenge-xy-explain": {
+            "route": "challenge",
+            "title": "Explain the change",
+            "intro": "<p>The graph shows the diameter of one tree trunk through a sunny day.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"pt-explain-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"pt-explain-fig-t\">Graph of the diameter of a tree trunk through one sunny day. The diameter is 812.40 mm at 06:00, 812.38 at 08:00, 812.30 at 10:00, 812.20 at 12:00, 812.15 at 14:00, 812.18 at 16:00, 812.25 at 18:00, 812.31 at 20:00 and 812.35 at 22:00.</title><path d=\"M80 14V182\" stroke=\"#e3e7e6\"/><path d=\"M104.875 14V182\" stroke=\"#e3e7e6\"/><path d=\"M129.75 14V182\" stroke=\"#e3e7e6\"/><path d=\"M154.625 14V182\" stroke=\"#e3e7e6\"/><path d=\"M179.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M204.375 14V182\" stroke=\"#e3e7e6\"/><path d=\"M229.25 14V182\" stroke=\"#e3e7e6\"/><path d=\"M254.125 14V182\" stroke=\"#e3e7e6\"/><path d=\"M279 14V182\" stroke=\"#e3e7e6\"/><path d=\"M80 182H279\" stroke=\"#e3e7e6\"/><path d=\"M80 158.0000000000234H279\" stroke=\"#e3e7e6\"/><path d=\"M80 133.9999999999922H279\" stroke=\"#e3e7e6\"/><path d=\"M80 110.00000000001559H279\" stroke=\"#e3e7e6\"/><path d=\"M80 86.000000000039H279\" stroke=\"#e3e7e6\"/><path d=\"M80 62.00000000000779H279\" stroke=\"#e3e7e6\"/><path d=\"M80 38.00000000003118H279\" stroke=\"#e3e7e6\"/><path d=\"M80 14H279\" stroke=\"#e3e7e6\"/><text x=\"80\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">06:00</text><text x=\"129.75\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">10:00</text><text x=\"179.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">14:00</text><text x=\"229.25\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">18:00</text><text x=\"279\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">22:00</text><text x=\"74\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.10</text><text x=\"74\" y=\"162.0000000000234\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.15</text><text x=\"74\" y=\"137.9999999999922\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.20</text><text x=\"74\" y=\"114.00000000001559\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.25</text><text x=\"74\" y=\"90.000000000039\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.30</text><text x=\"74\" y=\"66.00000000000779\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.35</text><text x=\"74\" y=\"42.00000000003118\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.40</text><text x=\"74\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.45</text><path d=\"M80 14V182H279\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><text x=\"179.5\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Time of day</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Trunk diameter / mm</text><path d=\"M80.0 38.0L104.9 47.6L129.8 86.0L154.6 134.0L179.5 158.0L204.4 143.6L229.3 110.0L254.1 81.2L279.0 62.0\" stroke=\"#c8553d\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"80.0\" cy=\"38.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"104.9\" cy=\"47.6\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"129.8\" cy=\"86.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"154.6\" cy=\"134.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"179.5\" cy=\"158.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"204.4\" cy=\"143.6\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"229.3\" cy=\"110.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"254.1\" cy=\"81.2\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"279.0\" cy=\"62.0\" r=\"2.6\" fill=\"#c8553d\"/></svg></div><figcaption>Simulated data.</figcaption></figure>",
+            "prompt": "Use the cohesion-tension theory to explain why the trunk diameter decreased during the day. (4 marks)",
+            "kind": "written",
+            "hints": [
+              "Start at the leaves: what happens to water there? Then what happens in the xylem?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Water evaporates from the leaves / transpiration through stomata (increases in the day).</li><li>This lowers the water potential of the mesophyll cells, so water moves out of the xylem into them.</li><li>Water is pulled up the xylem as a continuous column because of cohesion / hydrogen bonds between water molecules.</li><li>This creates tension in the xylem, pulling the walls inwards, so the diameter decreases.</li></ul>",
+            "model": "During the day water evaporates from the leaves and diffuses out through the stomata. The water potential of the mesophyll cells falls, so water moves into them from the xylem. Water molecules are held together by hydrogen bonds (cohesion), so a continuous column is pulled up, creating tension that pulls the xylem walls inwards and narrows the trunk.",
+            "next": "challenge-xy-air"
+          },
+          "challenge-xy-air": {
+            "route": "challenge",
+            "title": "Setting up a potometer",
+            "intro": "<p>When a leafy shoot is set up in a potometer, its stem is cut and fitted to the apparatus under water.</p>",
+            "prompt": "Why is the stem cut under water?",
+            "kind": "choice",
+            "choices": [
+              [
+                "air",
+                "To stop air entering the xylem, which would break the continuous column of water"
+              ],
+              [
+                "clean",
+                "To wash sugars out of the phloem"
+              ],
+              [
+                "cool",
+                "To keep the leaves cool so they do not transpire"
+              ],
+              [
+                "osmosis",
+                "So that water enters the stem by osmosis"
+              ]
+            ],
+            "answer": "air",
+            "hints": [
+              "What would an air bubble do to a column held together by cohesion?"
+            ],
+            "correct": "Air in the xylem would break the continuous water column, so water could not be pulled up.",
+            "retry": "Think about what keeps the water column continuous.",
+            "model": "To stop air entering the xylem and breaking the water column.",
+            "next": "challenge-xy-rate"
+          },
+          "challenge-xy-rate": {
+            "route": "challenge",
+            "title": "Calculate the rate",
+            "intro": "<p>A leafy shoot was set up in a potometer. The diagram shows the position of the air bubble in the capillary tube at the start and after 4 minutes. The radius of the capillary tube was 0.5 mm. Volume of a cylinder = πr²l.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 222\" role=\"img\" aria-labelledby=\"pt-potometer-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"pt-potometer-fig-t\">Diagram of a potometer. A leafy shoot is fixed into a water-filled tube that leads to a horizontal capillary tube. An air bubble in the capillary tube is shown at the start, at 6 mm on a scale in millimetres, and after 4 minutes, at 54 mm. The scale runs from 0 to 60 mm.</title><g stroke=\"#6b8f5e\" stroke-width=\"1.6\" fill=\"#cfe3c4\"><ellipse cx=\"22\" cy=\"38\" rx=\"20\" ry=\"8\" transform=\"rotate(-20 22 38)\"/><ellipse cx=\"56\" cy=\"34\" rx=\"20\" ry=\"8\" transform=\"rotate(20 56 34)\"/><ellipse cx=\"38\" cy=\"20\" rx=\"8\" ry=\"16\"/></g><path d=\"M38 58V112\" stroke=\"#6b8f5e\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M38 104V150H282\" fill=\"none\" stroke=\"#4d6f8f\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 100V150H282\" fill=\"none\" stroke=\"#dbe8f3\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"96\" width=\"24\" height=\"10\" rx=\"2\" fill=\"#d9c9a8\" stroke=\"#a47a3a\" stroke-width=\"1.2\"/><rect x=\"74.6\" y=\"146\" width=\"14\" height=\"8\" rx=\"4\" fill=\"#fff\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><rect x=\"247.4\" y=\"146\" width=\"14\" height=\"8\" rx=\"4\" fill=\"#fff\" stroke=\"#4d6f8f\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/><path d=\"M60 168H276\" stroke=\"#8a6d3b\" stroke-width=\"1.6\"/><path d=\"M60 168V176\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"60\" y=\"193\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><path d=\"M96 168V176\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"96\" y=\"193\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">10</text><path d=\"M132 168V176\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"132\" y=\"193\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">20</text><path d=\"M168 168V176\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"168\" y=\"193\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">30</text><path d=\"M204 168V176\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"204\" y=\"193\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">40</text><path d=\"M240 168V176\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"240\" y=\"193\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">50</text><path d=\"M276 168V176\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"276\" y=\"193\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">60</text><text x=\"168\" y=\"214\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Scale / mm</text><path d=\"M82 145V102\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"64\" y=\"96\" font-size=\"14\" fill=\"#000\">Bubble at start</text><path d=\"M254 145V80\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"290\" y=\"74\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">Bubble after 4 minutes</text><path d=\"M74 32L96 32\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"100\" y=\"37\" font-size=\"14\" fill=\"#000\">Leafy shoot</text><path d=\"M175 143V132\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"175\" y=\"126\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Capillary tube</text></svg></div></figure>",
+            "prompt": "Calculate the rate of water uptake in mm³ min⁻¹. Give your answer to one decimal place.",
+            "unitLabel": "mm³ min⁻¹",
+            "kind": "number",
+            "answer": 9.4,
+            "tolerance": 0.05,
+            "hints": [
+              "Use the scale to find how far the bubble moved. Volume = πr²l, then divide by the time."
+            ],
+            "correct": "π × 0.5² × 48 = 37.7 mm³; ⟦37.7|4⟧ = 9.4 mm³ min⁻¹.",
+            "retry": "Work out the volume with πr²l, then divide by the time.",
+            "model": "9.4 mm³ min⁻¹ (π × 0.25 × 48 = 37.7 mm³ in 4 minutes).",
+            "next": "challenge-xy-humid"
+          },
+          "challenge-xy-humid": {
+            "route": "challenge",
+            "title": "A clear plastic bag",
+            "intro": "<p>A leafy shoot was set up in a potometer. The diagram shows the position of the air bubble in the capillary tube at the start and after 4 minutes. The radius of the capillary tube was 0.5 mm. Volume of a cylinder = πr²l.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 222\" role=\"img\" aria-labelledby=\"pt-potometer-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"pt-potometer-fig-t\">Diagram of a potometer. A leafy shoot is fixed into a water-filled tube that leads to a horizontal capillary tube. An air bubble in the capillary tube is shown at the start, at 6 mm on a scale in millimetres, and after 4 minutes, at 54 mm. The scale runs from 0 to 60 mm.</title><g stroke=\"#6b8f5e\" stroke-width=\"1.6\" fill=\"#cfe3c4\"><ellipse cx=\"22\" cy=\"38\" rx=\"20\" ry=\"8\" transform=\"rotate(-20 22 38)\"/><ellipse cx=\"56\" cy=\"34\" rx=\"20\" ry=\"8\" transform=\"rotate(20 56 34)\"/><ellipse cx=\"38\" cy=\"20\" rx=\"8\" ry=\"16\"/></g><path d=\"M38 58V112\" stroke=\"#6b8f5e\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M38 104V150H282\" fill=\"none\" stroke=\"#4d6f8f\" stroke-width=\"12\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M38 100V150H282\" fill=\"none\" stroke=\"#dbe8f3\" stroke-width=\"8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"26\" y=\"96\" width=\"24\" height=\"10\" rx=\"2\" fill=\"#d9c9a8\" stroke=\"#a47a3a\" stroke-width=\"1.2\"/><rect x=\"74.6\" y=\"146\" width=\"14\" height=\"8\" rx=\"4\" fill=\"#fff\" stroke=\"#4d6f8f\" stroke-width=\"1.2\"/><rect x=\"247.4\" y=\"146\" width=\"14\" height=\"8\" rx=\"4\" fill=\"#fff\" stroke=\"#4d6f8f\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/><path d=\"M60 168H276\" stroke=\"#8a6d3b\" stroke-width=\"1.6\"/><path d=\"M60 168V176\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"60\" y=\"193\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">0</text><path d=\"M96 168V176\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"96\" y=\"193\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">10</text><path d=\"M132 168V176\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"132\" y=\"193\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">20</text><path d=\"M168 168V176\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"168\" y=\"193\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">30</text><path d=\"M204 168V176\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"204\" y=\"193\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">40</text><path d=\"M240 168V176\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"240\" y=\"193\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">50</text><path d=\"M276 168V176\" stroke=\"#8a6d3b\" stroke-width=\"1.2\"/><text x=\"276\" y=\"193\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">60</text><text x=\"168\" y=\"214\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Scale / mm</text><path d=\"M82 145V102\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"64\" y=\"96\" font-size=\"14\" fill=\"#000\">Bubble at start</text><path d=\"M254 145V80\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"290\" y=\"74\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">Bubble after 4 minutes</text><path d=\"M74 32L96 32\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"100\" y=\"37\" font-size=\"14\" fill=\"#000\">Leafy shoot</text><path d=\"M175 143V132\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"175\" y=\"126\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Capillary tube</text></svg></div></figure><p>A clear plastic bag was then placed over the leaves. The bubble moved more slowly.</p>",
+            "prompt": "Explain why. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "What happens to the humidity inside the bag? How does that affect water vapour leaving the stomata?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Humidity / water vapour concentration around the leaves increases.</li><li>So the water potential gradient between the air spaces and the air outside is smaller / less water vapour diffuses out through the stomata.</li><li>So less water is pulled up the xylem / less water is taken up.</li></ul>",
+            "model": "Water vapour builds up inside the bag, so the humidity rises. The water potential gradient between the air spaces in the leaf and the air outside is smaller, so less water vapour diffuses out through the stomata. Less water is pulled up the xylem, so the bubble moves more slowly.",
+            "next": "challenge-xy-evaluate"
+          },
+          "challenge-xy-evaluate": {
+            "route": "challenge",
+            "title": "Evaluate the claim",
+            "intro": "<p>The graph shows the diameter of one tree trunk through a sunny day.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 237\" role=\"img\" aria-labelledby=\"pt-evaluate-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"pt-evaluate-fig-t\">Graph of the diameter of a tree trunk through one sunny day. The diameter is 812.40 mm at 06:00, 812.38 at 08:00, 812.30 at 10:00, 812.20 at 12:00, 812.15 at 14:00, 812.18 at 16:00, 812.25 at 18:00, 812.31 at 20:00 and 812.35 at 22:00.</title><path d=\"M80 14V182\" stroke=\"#e3e7e6\"/><path d=\"M104.875 14V182\" stroke=\"#e3e7e6\"/><path d=\"M129.75 14V182\" stroke=\"#e3e7e6\"/><path d=\"M154.625 14V182\" stroke=\"#e3e7e6\"/><path d=\"M179.5 14V182\" stroke=\"#e3e7e6\"/><path d=\"M204.375 14V182\" stroke=\"#e3e7e6\"/><path d=\"M229.25 14V182\" stroke=\"#e3e7e6\"/><path d=\"M254.125 14V182\" stroke=\"#e3e7e6\"/><path d=\"M279 14V182\" stroke=\"#e3e7e6\"/><path d=\"M80 182H279\" stroke=\"#e3e7e6\"/><path d=\"M80 158.0000000000234H279\" stroke=\"#e3e7e6\"/><path d=\"M80 133.9999999999922H279\" stroke=\"#e3e7e6\"/><path d=\"M80 110.00000000001559H279\" stroke=\"#e3e7e6\"/><path d=\"M80 86.000000000039H279\" stroke=\"#e3e7e6\"/><path d=\"M80 62.00000000000779H279\" stroke=\"#e3e7e6\"/><path d=\"M80 38.00000000003118H279\" stroke=\"#e3e7e6\"/><path d=\"M80 14H279\" stroke=\"#e3e7e6\"/><text x=\"80\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">06:00</text><text x=\"129.75\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">10:00</text><text x=\"179.5\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">14:00</text><text x=\"229.25\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">18:00</text><text x=\"279\" y=\"201\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">22:00</text><text x=\"74\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.10</text><text x=\"74\" y=\"162.0000000000234\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.15</text><text x=\"74\" y=\"137.9999999999922\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.20</text><text x=\"74\" y=\"114.00000000001559\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.25</text><text x=\"74\" y=\"90.000000000039\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.30</text><text x=\"74\" y=\"66.00000000000779\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.35</text><text x=\"74\" y=\"42.00000000003118\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.40</text><text x=\"74\" y=\"18\" font-size=\"14\" text-anchor=\"end\" fill=\"#000\">812.45</text><path d=\"M80 14V182H279\" stroke=\"#000\" fill=\"none\" stroke-width=\"1.2\"/><text x=\"179.5\" y=\"231\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Time of day</text><text transform=\"translate(14 98) rotate(-90)\" font-size=\"14\" text-anchor=\"middle\" fill=\"#000\">Trunk diameter / mm</text><path d=\"M80.0 38.0L104.9 47.6L129.8 86.0L154.6 134.0L179.5 158.0L204.4 143.6L229.3 110.0L254.1 81.2L279.0 62.0\" stroke=\"#c8553d\" stroke-width=\"2.4\" fill=\"none\" stroke-linejoin=\"round\"/><circle cx=\"80.0\" cy=\"38.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"104.9\" cy=\"47.6\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"129.8\" cy=\"86.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"154.6\" cy=\"134.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"179.5\" cy=\"158.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"204.4\" cy=\"143.6\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"229.3\" cy=\"110.0\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"254.1\" cy=\"81.2\" r=\"2.6\" fill=\"#c8553d\"/><circle cx=\"279.0\" cy=\"62.0\" r=\"2.6\" fill=\"#c8553d\"/></svg></div><figcaption>Simulated data.</figcaption></figure><p>A student claims: “Water rises in the xylem mainly because the roots push it up.”</p>",
+            "prompt": "Use the evidence in this Challenge to evaluate this claim. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "Did the potometer shoot have roots? When did the trunk shrink?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Against: the cut shoot in the potometer took up water with no roots.</li><li>Against: the trunk was narrowest when transpiration was fastest, showing water is under tension (pulled), not pushed.</li><li>Against: this fits cohesion-tension: water is pulled up from the leaves.</li><li>Limitation: simulated data / one tree / one day.</li></ul><p>Any three.</p>",
+            "model": "The evidence does not support the claim. The cut shoot took up water with no roots attached, and the trunk was narrowest when transpiration was fastest, showing the water was under tension, being pulled rather than pushed. This fits the cohesion-tension theory. The data are simulated, from one tree on one day.",
+            "next": null
+          }
+        },
+        "ids": [
+          "challenge-xy-vessel",
+          "challenge-xy-trunk",
+          "challenge-xy-change",
+          "challenge-xy-explain",
+          "challenge-xy-air",
+          "challenge-xy-rate",
+          "challenge-xy-humid",
+          "challenge-xy-evaluate"
+        ]
+      },
+      "takeHome": [
+        "Xylem transports water and mineral ions through dead, hollow, lignified vessels with no end walls.",
+        "Evaporation and loss through stomata lower mesophyll water potential; water enters from xylem, creating tension that pulls water up.",
+        "Hydrogen bonds hold water molecules together (cohesion); water also sticks to vessel walls (adhesion).",
+        "Transpiration usually increases with brighter light, higher temperature, lower humidity and more air movement; a potometer estimates it from water uptake."
+      ],
+      "examNotes": [],
+      "examTraps": [
+        {
+          "exam": "Explain how water moves up the xylem.",
+          "marks": 3,
+          "pupil": "Water molecules are held together by hydrogen bonds. This is cohesion, and it gives an unbroken column of water in the xylem.",
+          "ask": "Which main idea is missing?",
+          "opts": [
+            "Sucrose is loaded, which raises the pressure",
+            "Water is pushed up by the roots using ATP",
+            "Water sticks to the walls, which pulls the column up",
+            "Transpiration from the leaves creates tension"
+          ],
+          "a": 3,
+          "fb": [
+            "This is mass flow in the phloem.",
+            "The main force is a pull from the leaves, and water is not moved by active transport.",
+            "Adhesion supports the column, but it does not pull it up.",
+            null
+          ],
+          "hint": "The answer explains why the column does not break. What pulls the column up?",
+          "why": "Cohesion keeps the column unbroken. Tension, caused by evaporation from the leaves, pulls it up.",
+          "write": "Water evaporates from the leaves in transpiration. This creates tension, which pulls up the unbroken column of water.",
+          "from": "AQA report, June 2023, Paper 1: fewer than 5% of students gained all three marks. Few explained how tension is created."
+        }
+      ],
+      "vocabulary": [
+        {
+          "id": "xylem",
+          "term": "Xylem",
+          "meaning": "Plant tissue that transports water and mineral ions, mainly from roots to leaves.",
+          "topics": [
+            3,
+            5
+          ],
+          "prerequisites": [
+            "leafgas",
+            "osmosis",
+            "water"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+          ],
+          "catchup": "#catchup-a3-xylem"
+        },
+        {
+          "id": "transpiration",
+          "term": "Transpiration",
+          "meaning": "The loss of water vapour from a plant, mainly through stomata in its leaves.",
+          "topics": [
+            3,
+            5
+          ],
+          "prerequisites": [
+            "leafgas",
+            "osmosis",
+            "water"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+          ],
+          "catchup": "#catchup-a3-xylem"
+        },
+        {
+          "id": "transpiration-stream",
+          "term": "Transpiration stream",
+          "meaning": "The movement of water through the xylem from roots towards leaves.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "leafgas",
+            "osmosis",
+            "water"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+          ],
+          "catchup": "#catchup-a3-xylem",
+          "here": "Water is lost to the air from the leaves."
+        },
+        {
+          "id": "cohesion-tension-theory",
+          "term": "Cohesion–tension theory",
+          "meaning": "The idea that loss of water from leaves pulls a continuous column of water up the xylem.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "leafgas",
+            "osmosis",
+            "water"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+          ],
+          "catchup": "#catchup-a3-xylem",
+          "variants": [
+            "cohesion-tension theory",
+            "cohesion tension theory",
+            "cohesion-tension mechanism"
+          ],
+          "here": "Water molecules attract one another, so pulling at the top can move the column below."
+        }
+      ]
+    },
+    {
+      "id": "phloem",
+      "concept": {
+        "id": "phloem",
+        "title": "Phloem and the mass flow hypothesis",
+        "spec": "3.3.4.2",
+        "needs": [
+          "xylem"
+        ],
+        "key": [
+          "<b>Phloem</b> transports organic substances such as sucrose: <b>translocation</b>. It moves them from <b>sources</b> (where they are made or released, such as leaves) to <b>sinks</b> (where they are used or stored, such as roots, fruits, and growing tips).",
+          "<b>Mass flow hypothesis</b>: at the source, sucrose is actively loaded into the sieve tube elements (with the help of companion cells). This makes the water potential more negative, so water enters by osmosis from the xylem, raising the <b>hydrostatic pressure</b>.",
+          "At the sink, sucrose is removed and used in respiration or stored. Water leaves, so the hydrostatic pressure is lower. The solution flows from high to low pressure.",
+          "Evidence: <b>ringing experiments</b> (removing a ring of bark and phloem causes swelling above the ring) and <b>radioactive tracers</b> (¹⁴C from ¹⁴CO₂ appears in the phloem). Ringing and tracers support transport in phloem but do not alone establish the pressure-driven mechanism. Different rates in separate sieve tubes can be consistent with mass flow.",
+          "The solution moves by <b>mass flow</b>, not by diffusion along a pressure gradient. Sucrose is loaded by active transport, which can involve co-transport with H⁺ ions, and is unloaded at the sink by active transport or facilitated diffusion. Phloem carries other organic substances as well as sucrose, such as amino acids."
+        ],
+        "gate": "Mass flow uses active transport, water potential and pressure from topic 2 – all at once.",
+        "st": 2,
+        "qs": []
+      },
+      "revise": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "q": "From GCSE: which tissue transports sugars around a plant?",
+          "opts": [
+            "Phloem",
+            "Xylem",
+            "Cuticle",
+            "Root hair cells"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Xylem transports water and mineral ions; it is not the tissue transporting sugars around the plant.",
+            "The cuticle is a waxy layer that reduces water loss; it is not a sugar-transport tissue.",
+            "Root hair cells absorb water and mineral ions; they do not transport sugars around the plant."
+          ],
+          "why": "Phloem carries dissolved sugars from the leaves to the rest of the plant."
+        },
+        {
+          "t": "order",
+          "tier": "F",
+          "q": "Put these in order to describe the mass flow hypothesis.",
+          "items": [
+            "Sucrose is actively loaded into the sieve tube elements at the source",
+            "The water potential in the sieve tube becomes more negative",
+            "Water enters from the xylem by osmosis",
+            "The hydrostatic pressure at the source rises",
+            "The solution flows towards the sink, where the pressure is lower",
+            "Sucrose is removed at the sink and used or stored"
+          ],
+          "why": "Load → more negative water potential → water in → high pressure → mass flow → unload.",
+          "alt": "r7-a3-phloem",
+          "altv": 0
+        },
+        {
+          "t": "sort",
+          "tier": "F",
+          "q": "Sort each part of a plant: source or sink?",
+          "cats": [
+            "Source",
+            "Sink"
+          ],
+          "items": [
+            [
+              "A leaf that is photosynthesising",
+              0
+            ],
+            [
+              "A storage organ releasing sugar in spring",
+              0
+            ],
+            [
+              "A growing root tip",
+              1
+            ],
+            [
+              "A developing fruit",
+              1
+            ],
+            [
+              "A storage organ being filled in summer",
+              1
+            ]
+          ],
+          "why": "Sources release sucrose; sinks use or store it. The same organ can switch between the two."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "fixed": true,
+          "q": "Look at the diagram. A ring of bark, including the phloem, is removed and tissue swells above it. Which interpretation does this observation support?",
+          "opts": [
+            "Blocking the phloem can cause material to build up above the ring",
+            "The xylem was removed along with the phloem",
+            "Sap in the plant only ever moves upwards in the xylem",
+            "The swelling shows that the material that built up is sucrose"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "The diagram shows the xylem remains in place.",
+            "Swelling above a ring does not establish the direction of all transport in the plant.",
+            "Swelling alone does not identify the accumulated substance; a chemical test would be needed."
+          ],
+          "why": "Removing the phloem can interrupt transport from leaves towards roots, allowing substances to accumulate above the ring. The swelling alone does not identify the substance or prove the full transport mechanism.",
+          "fig": "ringFig"
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "The gap remains, and the roots depend on sugars supplied by the leaves. What is a likely long-term effect on the roots?",
+          "opts": [
+            "Their growth and survival may decline",
+            "Their growth must increase",
+            "They are guaranteed to be unaffected"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Less sugar can reach them for respiration and growth as reserves are used",
+            "Extra water from the xylem replaces the sugar supply",
+            "The xylem automatically replaces the phloem sugar supply",
+            "Removing phloem increases the sugar supply from the leaves"
+          ],
+          "a2": 0,
+          "why": "The missing phloem interrupts sugar delivery from leaves. Roots may use stored reserves before declining, so the timing and outcome depend on conditions.",
+          "fig": "ringFig",
+          "fixed": true
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "A leaf absorbs ¹⁴CO₂, and the labelled carbon is incorporated into sugars. Labelled sugars are later detected in the phloem of the stem below the leaf. What does this support?",
+          "opts": [
+            "Sugar labelled in the leaf can be carried along the phloem",
+            "Carbon dioxide itself is carried from the leaf along the phloem",
+            "The xylem is the tissue carrying the labelled sugar",
+            "The observation proves the entire pressure-flow mechanism"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "The question says the labelled carbon was incorporated into sugars before detection.",
+            "The labelled sugar was detected in the phloem, not the xylem.",
+            "A tracer can show where labelled material moves; this observation alone does not establish the pressure difference driving it."
+          ],
+          "why": "Labelled sugar was detected in the phloem below the leaf. This supports transport along the phloem, but further evidence is needed to establish the mechanism."
+        },
+        {
+          "t": "cloze",
+          "tier": "F",
+          "q": "Complete the sentences about translocation.",
+          "text": "Translocation moves organic substances such as {sucrose} in the phloem. They move from a/an {source}, such as a leaf, to a/an {sink}, such as a root. At the source, sucrose is loaded by {active} transport.",
+          "extra": [
+            "glucose",
+            "passive"
+          ],
+          "why": "Sucrose, source to sink, active loading."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "At the source, sucrose is loaded into a sieve tube element. What happens to the water potential inside the sieve tube?",
+          "opts": [
+            "It becomes more negative",
+            "It becomes less negative",
+            "It stays the same"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Sucrose is a solute, so it makes the water potential more negative",
+            "Water leaves by osmosis, which lowers the hydrostatic pressure at the source",
+            "Sucrose has no effect on water potential",
+            "Sucrose is converted to starch at once"
+          ],
+          "a2": 0,
+          "why": "More solute → more negative water potential → water in → higher pressure at the source.",
+          "fixed": true
+        },
+        {
+          "t": "multi",
+          "tier": "H",
+          "q": "Which two observations would need further investigation when evaluating a simple model in which all solutes move together through one sieve tube without resistance?",
+          "n": 2,
+          "opts": [
+            "Two solutes are observed moving at different speeds within the same sieve tube",
+            "Sieve plates present measurable resistance to sap flow",
+            "Removing a ring of phloem causes swelling above the ring",
+            "Labelled sugar appears in the phloem after a leaf absorbs ¹⁴CO₂",
+            "Sap flows from a cut aphid stylet without suction"
+          ],
+          "a": [
+            0,
+            1
+          ],
+          "why": "Different speeds within the same tube challenge the assumption that all solutes move together. Resistance means a pressure difference is needed to overcome it; neither observation alone disproves mass flow. Different rates in separate tubes can be consistent with the hypothesis."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "F",
+          "q": "A student wrote this about the phloem.",
+          "text": "In the phloem, sucrose is unloaded at the source and moves by mass flow to the sink.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "unloaded"
+            ]
+          ],
+          "why": "Sucrose is loaded at the source and unloaded at the sink."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "Which is the odd one out?",
+          "opts": [
+            "Xylem vessel",
+            "Sieve tube element",
+            "Companion cell",
+            "Sieve plate"
+          ],
+          "a": 0,
+          "q2": "Why is it the odd one out?",
+          "opts2": [
+            "It is the only one not in the phloem",
+            "It is the only one made of cells",
+            "It is the only one involved in transport",
+            "It is the only one found in leaves"
+          ],
+          "a2": 0,
+          "why": "Sieve tube elements, companion cells and sieve plates are parts of the phloem."
+        },
+        {
+          "t": "pick",
+          "tier": "F",
+          "q": "Read the text about translocation.",
+          "text": "Sucrose is loaded into sieve tubes at the source by active transport. Water enters by osmosis, increasing the hydrostatic pressure. The solution moves by mass flow to the sink.",
+          "asks": [
+            [
+              "Tap the word for where sucrose is loaded.",
+              "source"
+            ],
+            [
+              "Tap the word for where sucrose is used or stored.",
+              "sink"
+            ],
+            [
+              "Tap the word for how water enters the sieve tube.",
+              "osmosis"
+            ]
+          ],
+          "why": "Source → mass flow → sink."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "A question asks: “Explain how sucrose moves from the leaves to the roots.” (3 marks) Which answer would score more marks?",
+          "cards": [
+            "Sucrose is actively loaded into the phloem in the leaves, making the water potential more negative. Sucrose then diffuses to the roots, where its concentration is lower.",
+            "Sucrose is actively loaded into the phloem in the leaves, so water enters by osmosis and the pressure rises. The solution flows by mass flow to the roots, where the pressure is lower."
+          ],
+          "opts": [
+            "Answer A",
+            "Answer B",
+            "They would score the same"
+          ],
+          "fixed": true,
+          "a": 1,
+          "q2": "What is the best reason?",
+          "opts2": [
+            "A switches to diffusion instead of mass flow",
+            "A does not mention active loading",
+            "B mentions osmosis, which is the only extra mark",
+            "B is longer, so it must score more"
+          ],
+          "a2": 0,
+          "why": "Translocation is mass flow driven by a hydrostatic pressure difference, not diffusion.",
+          "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        },
+        {
+          "t": "cloze",
+          "six": true,
+          "tier": "H",
+          "q": "Describe the mass flow hypothesis for translocation.",
+          "text": "At the source, sucrose is loaded into the sieve tubes by {active transport|diffusion|osmosis}.¶This makes the water potential in the sieve tube {more negative|less negative|no different}, so water enters from the {xylem|phloem|stomata} by osmosis.¶This raises the {hydrostatic|atmospheric|osmotic} pressure at the source.¶At the sink, sucrose is {removed|added|made}, so the pressure is lower. The solution moves from {high to low|low to high|equal} pressure.",
+          "why": "Active loading → water in → high pressure at source → mass flow → low pressure at sink."
+        },
+        {
+          "t": "pairs",
+          "tier": "H",
+          "q": "Match each term to its meaning.",
+          "pairs": [
+            [
+              "Translocation",
+              "Movement of organic substances in the phloem"
+            ],
+            [
+              "Source",
+              "Where sugars are loaded into the phloem, such as a leaf"
+            ],
+            [
+              "Sink",
+              "Where sugars are used or stored, such as a root"
+            ],
+            [
+              "Mass flow",
+              "Movement of a whole solution due to a pressure difference"
+            ]
+          ],
+          "decoys": [
+            "Movement of sugars in the xylem from source to sink",
+            "Movement of sugar molecules one at a time by diffusion"
+          ],
+          "why": "Mass flow moves the whole solution down a hydrostatic pressure gradient – it is not diffusion, and it happens in the phloem, not the xylem."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "H",
+          "q": "A student wrote this about translocation. Tap the word that is wrong.",
+          "text": "At the source, sucrose is actively transported into the xylem. This makes the water potential there more negative, so water enters by osmosis.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "xylem"
+            ]
+          ],
+          "why": "Sucrose is loaded into the phloem (sieve tubes). Water then enters from the xylem by osmosis, raising the hydrostatic pressure."
+        },
+        {
+          "t": "order",
+          "tier": "H",
+          "q": "Put these in order to explain mass flow in the phloem.",
+          "items": [
+            "Sucrose is actively transported into the sieve tubes at the source",
+            "The water potential in the sieve tubes becomes more negative",
+            "Water enters the sieve tubes from the xylem by osmosis",
+            "Hydrostatic pressure rises at the source end",
+            "The solution moves towards the sink, down the pressure gradient",
+            "Sucrose is removed at the sink and used or stored"
+          ],
+          "why": "Mass flow is the movement of the whole solution down a hydrostatic pressure gradient. Mass flow is not diffusion.",
+          "alt": "r7-a3-phloem",
+          "altv": 1
+        },
+        {
+          "t": "sort",
+          "tier": "H",
+          "q": "Sort each statement: xylem or phloem?",
+          "cats": [
+            "Xylem",
+            "Phloem"
+          ],
+          "items": [
+            [
+              "Water is pulled up by tension",
+              0
+            ],
+            [
+              "Sucrose moves from source to sink",
+              1
+            ],
+            [
+              "Movement is by mass flow down a pressure gradient",
+              1
+            ],
+            [
+              "Cohesion keeps the column continuous",
+              0
+            ],
+            [
+              "Sucrose is loaded by active transport",
+              1
+            ]
+          ],
+          "why": "Do not describe source-to-sink transport in the xylem, or call mass flow ‘diffusion’."
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "Which describes how the solution moves along the phloem from source to sink?",
+          "opts": [
+            "Diffusion along a pressure gradient in the tube",
+            "Mass flow down a pressure gradient",
+            "Active transport by the sieve tube elements",
+            "Osmosis from the source to the sink cells"
+          ],
+          "a": 1,
+          "fb": [
+            "Diffusion is the movement of individual particles down a concentration gradient, not the flow of the whole solution.",
+            null,
+            "Active transport moves sucrose into the sieve tube at the source; it does not move the solution along the tube.",
+            "Osmosis brings water into the sieve tube at the source; it does not carry the solution along it."
+          ],
+          "why": "The sugar solution moves as a whole, by mass flow, from high hydrostatic pressure at the source to lower pressure at the sink.",
+          "hintPrompt": "Decide whether the whole solution moves together or individual particles move down a gradient.",
+          "nomnem": true
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Use the diagram. Explain why the stem swells above the ring where the bark was removed.",
+          "marks": [
+            "The phloem is removed with the bark",
+            "Organic substances such as sucrose moving down from the leaves collect above the ring",
+            "This lowers the water potential of the cells there, so water enters by osmosis and the tissue swells"
+          ],
+          "why": "What is removed, what builds up, and what water does.",
+          "fig": "ringFig"
+        }
+      ],
+      "photoQuestions": [],
+      "photos": {},
+      "challenge": {
+        "tasks": {
+          "challenge-ph-source": {
+            "route": "challenge",
+            "title": "Source or sink?",
+            "intro": "<p>In spring, a stored potato tuber sprouts. Its starch is hydrolysed and the sugars are transported to the growing shoots.</p>",
+            "prompt": "In spring, what are the tuber and the growing shoots?",
+            "kind": "choice",
+            "choices": [
+              [
+                "source",
+                "The tuber is a source and the shoots are sinks"
+              ],
+              [
+                "sink",
+                "The tuber is a sink and the shoots are sources"
+              ],
+              [
+                "both",
+                "Both are sources"
+              ],
+              [
+                "neither",
+                "Neither, because only leaves can be sources"
+              ]
+            ],
+            "answer": "source",
+            "hints": [
+              "A source is where sugars are made or released; a sink is where they are used or stored."
+            ],
+            "correct": "The tuber releases sugars (source) and the growing shoots use them (sinks). A storage organ can be a sink at one time and a source at another.",
+            "retry": "Leaves are not the only sources: a store that releases sugars is a source.",
+            "model": "The tuber is a source and the shoots are sinks.",
+            "next": "challenge-ph-stylet"
+          },
+          "challenge-ph-stylet": {
+            "route": "challenge",
+            "title": "An aphid’s stylet",
+            "intro": "<p>An aphid feeds by pushing its narrow mouthpart, a stylet, into one phloem sieve tube. If the aphid is removed and its stylet is cut, sap keeps flowing out of the stylet without any suction.</p>",
+            "prompt": "What does this show about the contents of the sieve tube?",
+            "kind": "choice",
+            "choices": [
+              [
+                "pressure",
+                "They are under high hydrostatic pressure"
+              ],
+              [
+                "tension",
+                "They are under tension, like xylem"
+              ],
+              [
+                "active",
+                "The aphid actively pumps the sap"
+              ],
+              [
+                "dead",
+                "Sieve tubes are dead, hollow tubes"
+              ]
+            ],
+            "answer": "pressure",
+            "hints": [
+              "Sap flows out with nothing pulling it."
+            ],
+            "correct": "Sap flows out with no suction, so the sieve-tube contents are under higher pressure than outside.",
+            "retry": "Xylem is under tension; would sap under tension flow out of a cut?",
+            "model": "The contents are under high hydrostatic pressure.",
+            "next": "challenge-ph-speed"
+          },
+          "challenge-ph-speed": {
+            "route": "challenge",
+            "title": "How fast?",
+            "intro": "<p>A leaf was given carbon dioxide containing radioactive carbon, ¹⁴C. Detectors on the stem below recorded when the peak of radioactivity passed two points.</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Simulated arrival of radioactivity in the stem below a labelled leaf\"><table><caption>Simulated arrival of radioactivity in the stem below a labelled leaf</caption><thead><tr><th scope=\"col\">Point</th><th scope=\"col\">Distance from leaf / cm</th><th scope=\"col\">Time of peak</th></tr></thead><tbody><tr><th scope=\"row\">A</th><td>10</td><td>10:00</td></tr><tr><th scope=\"row\">B</th><td>70</td><td>10:45</td></tr></tbody></table></div>",
+            "prompt": "Calculate the mean speed of the peak between A and B in cm h⁻¹.",
+            "unitLabel": "cm h⁻¹",
+            "kind": "number",
+            "answer": 80,
+            "tolerance": 0.05,
+            "hints": [
+              "Distance = 70 − 10 cm. Time = 45 minutes = 0.75 h."
+            ],
+            "correct": "⟦60 cm|0.75 h⟧ = 80 cm h⁻¹.",
+            "retry": "Use the distance between the points and convert the time to hours.",
+            "model": "80 cm h⁻¹ (60 cm in 0.75 h).",
+            "next": "challenge-ph-massflow"
+          },
+          "challenge-ph-massflow": {
+            "route": "challenge",
+            "title": "Explain mass flow",
+            "intro": "<p>Sap in the sieve tubes moves from the labelled leaf towards the roots.</p>",
+            "prompt": "Use the mass flow hypothesis to explain how sap moves from a source to a sink. (4 marks)",
+            "kind": "written",
+            "hints": [
+              "Start at the source: sucrose, then water potential, then water, then pressure."
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>At the source, sucrose is actively transported into the sieve tubes (by companion cells).</li><li>This lowers the water potential, so water enters the sieve tubes from the xylem by osmosis.</li><li>This increases the hydrostatic pressure at the source.</li><li>At the sink, sucrose is removed (used in respiration or stored), so water leaves and pressure is lower; sap flows from high to low pressure.</li></ul>",
+            "model": "At the source, companion cells actively load sucrose into the sieve tubes. This lowers the water potential, so water enters from the xylem by osmosis, raising the hydrostatic pressure. At the sink, sucrose is removed for respiration or storage, water leaves and the pressure is lower, so sap flows from high to low pressure.",
+            "next": "challenge-ph-ring"
+          },
+          "challenge-ph-ring": {
+            "route": "challenge",
+            "title": "A ringed tree",
+            "intro": "<p>A ring of bark, including the phloem, was removed all the way round a tree trunk. The xylem was left intact. The diagram shows the trunk after some weeks.</p><figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 250\" role=\"img\" aria-labelledby=\"pt-ring-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"pt-ring-fig-t\">Diagram of a tree. The crown of leaves is at the top. A band of bark has been removed all the way round the trunk, leaving pale wood. The trunk is swollen just above the band and normal below it, with roots at the base.</title><ellipse cx=\"90\" cy=\"46\" rx=\"62\" ry=\"38\" fill=\"#cfe3c4\" stroke=\"#6b8f5e\" stroke-width=\"1.6\"/><path d=\"M78 84V126Q78 136 70 142Q64 150 78 158V178H102V158Q116 150 110 142Q102 136 102 126V84Z\" fill=\"#c9a679\" stroke=\"#8a6d3b\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M78 158H102V172H78Z\" fill=\"#ecdcb8\" stroke=\"#8a6d3b\" stroke-width=\"1.4\"/><path d=\"M78 178L62 214M90 178V218M102 178L118 214\" stroke=\"#8a6d3b\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M114 142L168 112\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"172\" y=\"117\" font-size=\"14\" fill=\"#000\">Swelling</text><path d=\"M104 165L168 165\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"172\" y=\"161\" font-size=\"14\" fill=\"#000\">Ring of bark and</text><text x=\"172\" y=\"177\" font-size=\"14\" fill=\"#000\">phloem removed</text><path d=\"M130 40L168 40\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"172\" y=\"45\" font-size=\"14\" fill=\"#000\">Leaves</text><path d=\"M112 212L168 212\" stroke=\"#000\" stroke-width=\"1\"/><text x=\"172\" y=\"217\" font-size=\"14\" fill=\"#000\">Roots</text></svg></div></figure>",
+            "prompt": "Which explanation fits the swelling?",
+            "kind": "choice",
+            "choices": [
+              [
+                "sugar",
+                "Sugars from the leaves could not pass the ring, so they built up above it"
+              ],
+              [
+                "water",
+                "Water could not move up past the ring"
+              ],
+              [
+                "roots",
+                "Sugars from the roots built up above the ring"
+              ],
+              [
+                "xylem",
+                "The xylem was blocked, so water collected above the ring"
+              ]
+            ],
+            "answer": "sugar",
+            "hints": [
+              "Which tissue was removed, and which way do sugars move from the leaves?"
+            ],
+            "correct": "Phloem was removed, so sugars moving down from the leaves built up above the ring; water still rose in the intact xylem.",
+            "retry": "The xylem was left intact, so water still moved up.",
+            "model": "Sugars from the leaves could not pass the ring, so they built up above it.",
+            "next": "challenge-ph-label"
+          },
+          "challenge-ph-label": {
+            "route": "challenge",
+            "title": "What does the label show?",
+            "intro": "<p>Radioactivity from the ¹⁴C supplied to the leaf was detected in sap collected from an aphid stylet. A student says this proves the sap contains labelled sucrose.</p>",
+            "prompt": "Explain why this conclusion is not justified, and suggest how it could be tested. (2 marks)",
+            "kind": "written",
+            "hints": [
+              "Which molecules could contain carbon from the carbon dioxide?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>The ¹⁴C could be in other organic substances made from the carbon dioxide, such as amino acids / other sugars.</li><li>Identify the labelled substance, for example by chromatography of the sap.</li></ul>",
+            "model": "Carbon from the labelled carbon dioxide could be in other organic substances, such as amino acids, not only sucrose. The labelled substance would need to be identified, for example by separating the sap by chromatography.",
+            "next": "challenge-ph-evaluate"
+          },
+          "challenge-ph-evaluate": {
+            "route": "challenge",
+            "title": "Evaluate the claim",
+            "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Simulated arrival of radioactivity in the stem below a labelled leaf\"><table><caption>Simulated arrival of radioactivity in the stem below a labelled leaf</caption><thead><tr><th scope=\"col\">Point</th><th scope=\"col\">Distance from leaf / cm</th><th scope=\"col\">Time of peak</th></tr></thead><tbody><tr><th scope=\"row\">A</th><td>10</td><td>10:00</td></tr><tr><th scope=\"row\">B</th><td>70</td><td>10:45</td></tr></tbody></table></div><p>A student claims: “Sap flowing out of a cut stylet proves the mass flow hypothesis.”</p>",
+            "prompt": "Evaluate this claim. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "What does the flow show? What does the hypothesis also need to be true?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Supports: outflow without suction indicates higher pressure inside the sieve tube than at the cut end.</li><li>Supports: if both peaks track the same labelled material, their timing is consistent with transport away from the leaf at 80 cm h⁻¹.</li><li>Limit: the observations do not measure a pressure difference from source to sink.</li><li>Limit: they do not establish that sucrose loading caused the pressure difference.</li></ul><p>Any three, including at least one point of support and one limitation.</p>",
+            "model": "Outflow without suction indicates higher pressure inside the sieve tube than at the cut end. The tracer results are compatible with transport away from the leaf. The observations do not establish a pressure difference from source to sink or show that sucrose loading caused it.",
+            "next": null
+          }
+        },
+        "ids": [
+          "challenge-ph-source",
+          "challenge-ph-stylet",
+          "challenge-ph-speed",
+          "challenge-ph-massflow",
+          "challenge-ph-ring",
+          "challenge-ph-label",
+          "challenge-ph-evaluate"
+        ]
+      },
+      "takeHome": [
+        "Translocation moves organic substances such as sucrose in phloem from sources, such as leaves, to sinks, such as roots, fruits and growing tips.",
+        "At the source, companion cells help actively load sucrose into sieve tubes, lowering water potential; water enters from xylem by osmosis, raising hydrostatic pressure.",
+        "At the sink sucrose is removed and water leaves; sap flows from high to low hydrostatic pressure.",
+        "Swelling above a ring and ¹⁴C tracers support transport in phloem but do not alone establish a pressure-driven mechanism."
+      ],
+      "examNotes": [
+        [
+          "Xylem: water is pulled up by tension. Phloem: sugars move by mass flow down a pressure gradient, not by diffusion.",
+          "Mass flow hypothesis: at the source"
+        ]
+      ],
+      "examTraps": [
+        {
+          "exam": "Describe how sucrose is transported from a leaf to a root.",
+          "marks": 5,
+          "pupil": "Sucrose is actively transported into the phloem by companion cells. The water potential falls, so water enters by osmosis. This raises the pressure. Sucrose then diffuses down the pressure gradient to the root.",
+          "ask": "Which word must be corrected?",
+          "opts": [
+            "actively",
+            "diffuses",
+            "companion",
+            "osmosis"
+          ],
+          "a": 1,
+          "fb": [
+            "This is correct. Sucrose is loaded by active transport.",
+            null,
+            "This is correct. Companion cells load the sucrose.",
+            "This is correct. Water enters from the xylem by osmosis."
+          ],
+          "hint": "Diffusion is down a concentration gradient. What is movement down a pressure gradient called?",
+          "why": "Movement of a whole solution down a pressure gradient is mass flow, not diffusion.",
+          "write": "The solution moves by mass flow down the pressure gradient to respiring or storage cells in the root.",
+          "from": "AQA report, June 2022, Paper 1: some students described diffusion down a pressure gradient, not mass flow."
+        }
+      ],
+      "vocabulary": [
+        {
+          "id": "phloem",
+          "term": "Phloem",
+          "meaning": "Plant tissue that transports dissolved substances such as sucrose between different parts of a plant.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "xylem",
+            "active"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+          ],
+          "catchup": "#catchup-a3-phloem",
+          "here": "Phloem also transports amino acids."
+        },
+        {
+          "id": "translocation",
+          "term": "Translocation (plants)",
+          "meaning": "Movement of dissolved sugars and other organic substances through phloem.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "xylem",
+            "active"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+          ],
+          "catchup": "#catchup-a3-phloem",
+          "variants": [
+            "translocation",
+            "translocated"
+          ],
+          "match": {
+            "cue": "phloem|sucrose|plant|sieve|source|sink|aphid"
+          }
+        },
+        {
+          "id": "sieve-tube-element",
+          "term": "Sieve tube element",
+          "meaning": "A living cell that joins others end to end to form a tube carrying dissolved substances through the phloem.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "xylem",
+            "active"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+          ],
+          "catchup": "#catchup-a3-phloem",
+          "variants": [
+            "sieve tube elements",
+            "sieve tube",
+            "sieve tubes"
+          ]
+        },
+        {
+          "id": "companion-cell",
+          "term": "Companion cell",
+          "meaning": "A cell alongside a sieve tube that helps it function and can help move sugars into or out of the phloem.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "xylem",
+            "active"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+          ],
+          "catchup": "#catchup-a3-phloem",
+          "variants": [
+            "companion cells"
+          ]
+        },
+        {
+          "id": "phloem-source",
+          "term": "Source (phloem)",
+          "meaning": "A part of a plant that supplies sugars to the phloem. Assimilates include sugars and amino acids.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "xylem",
+            "active"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+          ],
+          "catchup": "#catchup-a3-phloem",
+          "variants": [
+            "source",
+            "sources"
+          ],
+          "match": {
+            "cue": "phloem|sieve|translocat|sucrose|sink"
+          },
+          "example": "A mature leaf can supply sugar made in photosynthesis."
+        },
+        {
+          "id": "phloem-sink",
+          "term": "Sink (phloem)",
+          "meaning": "A part of a plant that takes up sugar from the phloem to use or store. Assimilates include sugars and amino acids.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "xylem",
+            "active"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+          ],
+          "catchup": "#catchup-a3-phloem",
+          "variants": [
+            "sink",
+            "sinks"
+          ],
+          "match": {
+            "cue": "phloem|sieve|translocat|sucrose|source"
+          },
+          "example": "A growing bud uses sugar to build new tissue."
+        },
+        {
+          "id": "mass-flow-hypothesis",
+          "term": "Mass flow hypothesis",
+          "meaning": "The idea that a pressure difference pushes dissolved substances through the phloem from sources to sinks.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "xylem",
+            "active"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+          ],
+          "catchup": "#catchup-a3-phloem",
+          "variants": [
+            "mass-flow hypothesis",
+            "pressure-flow hypothesis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leafgas",
+      "concept": {
+        "id": "leafgas",
+        "title": "Gas exchange in leaves and xerophytes",
+        "spec": "3.3.2",
+        "needs": [
+          "sav"
+        ],
+        "key": [
+          "In a dicotyledonous leaf, gases diffuse through the <b>stomata</b> and through the <b>air spaces</b> in the spongy mesophyll. Many cells have a surface in contact with the air, giving a large surface area and a short diffusion distance.",
+          "Guard cells open and close the stomata, controlling gas exchange and water loss.",
+          "<b>Xerophytes</b> are plants adapted to dry conditions. Their adaptations reduce water loss: a <b>thick waxy cuticle</b>, <b>sunken stomata</b> in pits, <b>hairs</b> on the leaves, <b>rolled leaves</b> and fewer stomata.",
+          "Sunken stomata, hairs and rolled leaves trap moist air next to the stomata. This reduces the water potential gradient, so less water evaporates."
+        ],
+        "gate": "A plant cannot have more gas exchange without more water loss. Xerophytes trade one against the other.",
+        "st": 2,
+        "qs": []
+      },
+      "revise": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "warm": true,
+          "q": "From GCSE: through which pores do gases enter and leave a leaf?",
+          "opts": [
+            "Stomata",
+            "Xylem",
+            "Root hairs",
+            "Chloroplasts"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Xylem transports water through the plant; it is not a pore in a leaf.",
+            "Root hair cells absorb water and mineral ions; they are not pores in a leaf.",
+            "Chloroplasts contain chlorophyll for photosynthesis; they are organelles, not leaf pores."
+          ],
+          "why": "Stomata are pores, mostly on the lower surface of a leaf, opened and closed by guard cells."
+        },
+        {
+          "t": "tap",
+          "tier": "F",
+          "mode": "label",
+          "fig": "leafFig",
+          "q": "Label the tissues in this leaf.",
+          "pts": [
+            [
+              80,
+              23
+            ],
+            [
+              210,
+              60
+            ],
+            [
+              200,
+              130
+            ],
+            [
+              50,
+              245
+            ]
+          ],
+          "labels": [
+            "upper epidermis",
+            "palisade mesophyll",
+            "spongy mesophyll",
+            "guard cell"
+          ],
+          "why": "The upper epidermis is the thin top layer. Palisade cells are tall and full of chloroplasts. Spongy mesophyll has air spaces. Guard cells open and close each stoma.",
+          "extra": [
+            "xylem"
+          ]
+        },
+        {
+          "t": "order",
+          "tier": "F",
+          "q": "Put these in order to show how carbon dioxide reaches a chloroplast in a leaf.",
+          "items": [
+            "Stoma",
+            "Air space in the spongy mesophyll",
+            "Cell wall and membrane of a mesophyll cell",
+            "Chloroplast"
+          ],
+          "why": "CO₂ diffuses in through the stomata, through the air spaces, into the mesophyll cells and to the chloroplasts."
+        },
+        {
+          "t": "sort",
+          "tier": "F",
+          "q": "Sort each feature: does it reduce water loss, or help gas exchange?",
+          "cats": [
+            "Reduces water loss",
+            "Helps gas exchange"
+          ],
+          "items": [
+            [
+              "Thick waxy cuticle",
+              0
+            ],
+            [
+              "Stomata sunk in pits",
+              0
+            ],
+            [
+              "Hairs on the leaf surface",
+              0
+            ],
+            [
+              "Leaves rolled inwards",
+              0
+            ],
+            [
+              "Large air spaces in the spongy mesophyll",
+              1
+            ],
+            [
+              "Thin leaf",
+              1
+            ]
+          ],
+          "why": "Xerophyte adaptations reduce water loss. Air spaces and thin leaves give a large surface area and a short diffusion distance."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "Marram grass has sunken stomata. What effect does this have on the rate of water loss?",
+          "opts": [
+            "It increases",
+            "It decreases",
+            "It stays the same"
+          ],
+          "a": 1,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Trapped moist air reduces the gradient",
+            "The stomata are further from the xylem, so less water reaches them to evaporate from the leaf",
+            "The stomata are smaller, so no gases can pass through",
+            "The leaf becomes waxier"
+          ],
+          "a2": 0,
+          "why": "Trapped moist air reduces the water potential gradient between the inside of the leaf and the air outside.",
+          "fixed": true
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "How does carbon dioxide reach the mesophyll cells of a leaf?",
+          "opts": [
+            "By diffusion through the stomata",
+            "By mass flow in the xylem",
+            "By active transport across the upper epidermis and cuticle",
+            "By osmosis through the cuticle"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "The xylem carries water and mineral ions, not CO₂ from the air.",
+            "No ATP is used to move CO₂ into the leaf.",
+            "Osmosis is the movement of water, not gases."
+          ],
+          "why": "Plants have no ventilation system: gases diffuse in and out through stomata and air spaces."
+        },
+        {
+          "t": "mcq",
+          "tier": "F",
+          "q": "On a hot, dry day a plant closes its stomata. What is the disadvantage of this?",
+          "opts": [
+            "Less CO₂ can enter",
+            "More water evaporates from the leaves",
+            "Oxygen builds up inside the leaf and poisons the cells",
+            "The guard cells lose their chloroplasts"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Closing the stomata reduces water loss.",
+            "Oxygen can diffuse out slowly; this is not the main problem.",
+            "Guard cells keep their chloroplasts."
+          ],
+          "why": "Closing stomata reduces water loss but also reduces CO₂ uptake, so the rate of photosynthesis falls."
+        },
+        {
+          "t": "cloze",
+          "tier": "F",
+          "q": "Complete the sentences about xerophytes.",
+          "text": "Xerophytes are plants adapted to {dry} conditions. They have a thick {waxy} cuticle and stomata sunk in {pits}. Hairs on the leaf trap {moist} air, which reduces the water potential gradient.",
+          "extra": [
+            "wet",
+            "thin"
+          ],
+          "why": "Thick waxy cuticle, sunken stomata, hairs trapping moist air."
+        },
+        {
+          "t": "pick",
+          "err": true,
+          "tier": "F",
+          "q": "A student wrote this about leaves.",
+          "text": "Carbon dioxide enters the leaf through the stomata and moves through the air spaces by osmosis to the mesophyll cells.",
+          "asks": [
+            [
+              "Tap the word that is wrong.",
+              "osmosis"
+            ]
+          ],
+          "why": "Carbon dioxide moves by diffusion. Osmosis is only for water."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "Which is the odd one out?",
+          "opts": [
+            "Large air spaces",
+            "Sunken stomata",
+            "Hairy leaves",
+            "Thick waxy cuticle"
+          ],
+          "a": 0,
+          "q2": "Why is it the odd one out?",
+          "opts2": [
+            "It is the only one that increases gas exchange",
+            "It is the only one found in a leaf",
+            "It is the only one that affects stomata",
+            "It is the only one that can be seen with a light microscope"
+          ],
+          "a2": 0,
+          "why": "Sunken stomata, hairs and a thick cuticle are xerophyte adaptations. Air spaces are for gas exchange."
+        },
+        {
+          "t": "two",
+          "tier": "F",
+          "q": "A question asks: “Explain how rolled leaves reduce water loss in marram grass.” (2 marks) Which answer would score more marks?",
+          "cards": [
+            "Rolling the leaf traps moist air inside the roll. This reduces the water potential gradient, so less water evaporates from the stomata.",
+            "Rolling the leaf traps moist air inside the leaf, which increases the water potential gradient, so less water diffuses out of the leaf and the plant survives."
+          ],
+          "opts": [
+            "Answer A",
+            "Answer B",
+            "They would score the same"
+          ],
+          "fixed": true,
+          "a": 0,
+          "q2": "What is the best reason?",
+          "opts2": [
+            "B says the gradient increases, but trapped moist air reduces it",
+            "B does not link the rolled leaf to water loss",
+            "A mentions stomata, which is the only mark that matters",
+            "B gives more detail about survival, so it scores more"
+          ],
+          "a2": 0,
+          "why": "Moist air inside the roll reduces the water potential gradient, so less water diffuses out of the stomata.",
+          "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+        },
+        {
+          "t": "multi",
+          "tier": "H",
+          "q": "Which three features would you expect to see in the leaf of a xerophyte?",
+          "n": 3,
+          "opts": [
+            "A thick waxy cuticle",
+            "Stomata sunk in pits",
+            "Hairs on the lower surface",
+            "Many stomata on the upper surface",
+            "A thin cuticle"
+          ],
+          "a": [
+            0,
+            1,
+            2
+          ],
+          "why": "Xerophytes have fewer stomata, often only on the lower surface, and a thick cuticle."
+        },
+        {
+          "t": "two",
+          "tier": "H",
+          "q": "A plant is moved from still air into a breeze. What happens to the rate of water loss from its leaves?",
+          "opts": [
+            "It increases",
+            "It decreases",
+            "It stays the same"
+          ],
+          "a": 0,
+          "q2": "Which is the best reason?",
+          "opts2": [
+            "Moving air removes water vapour",
+            "The breeze closes the stomata",
+            "The breeze cools the leaf surface, so less water evaporates from the mesophyll cells",
+            "Moving air adds water vapour to the leaf"
+          ],
+          "a2": 0,
+          "why": "A breeze carries away the moist air near the stomata. This steepens the gradient, so more water diffuses out.",
+          "fixed": true
+        },
+        {
+          "t": "pairs",
+          "tier": "H",
+          "q": "Match each term to its description.",
+          "pairs": [
+            [
+              "Stoma",
+              "Pore that lets gases in and out of a leaf"
+            ],
+            [
+              "Guard cells",
+              "Change shape to open and close a stoma"
+            ],
+            [
+              "Spongy mesophyll",
+              "Loosely packed cells with air spaces for diffusion"
+            ],
+            [
+              "Xerophyte",
+              "Plant adapted to live in dry conditions"
+            ]
+          ],
+          "decoys": [
+            "Open the stoma so that water can be lost"
+          ],
+          "why": "Stomata open for gas exchange (carbon dioxide in for photosynthesis). Water loss is an unavoidable side effect, not the purpose."
+        },
+        {
+          "t": "mcq",
+          "tier": "H",
+          "q": "Why do most plants open their stomata during the day?",
+          "opts": [
+            "To let carbon dioxide in for photosynthesis",
+            "To let water vapour out by transpiration",
+            "To let oxygen in, as plants only respire in the day",
+            "To let heat out, as leaves are warmed by the Sun"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Water loss is an unavoidable result of open stomata, not their purpose.",
+            "Plants respire all the time, and need little oxygen compared with the carbon dioxide used in the light.",
+            "Evaporation does cool a leaf, but that is not why stomata open."
+          ],
+          "why": "Stomata open for gas exchange. Transpiration is the price the plant pays – which is why xerophytes have adaptations to reduce transpiration."
+        },
+        {
+          "t": "short",
+          "tier": "H",
+          "q": "Explain how sunken stomata and hairs on the leaf reduce water loss in a xerophyte.",
+          "marks": [
+            "They trap moist air next to the stomata",
+            "This reduces the water potential gradient between the inside of the leaf and the air, so less water evaporates and diffuses out"
+          ],
+          "why": "Trapping moist air earns the first mark. The gradient earns the second."
+        }
+      ],
+      "photoQuestions": [
+        {
+          "t": "mcq",
+          "tier": "F",
+          "fig": "photo:stomata-guard-cells",
+          "q": "The photograph shows the surface of a leaf seen through a light microscope. Each small oval is a stoma between two guard cells.\nWhy does a leaf lose water vapour when its stomata are open?",
+          "opts": [
+            "Water vapour diffuses out down a water potential gradient",
+            "Water vapour is actively transported out by the guard cells",
+            "Water vapour moves out in exchange for oxygen from the air",
+            "Water vapour is pushed out by the pressure in the phloem"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "Water vapour leaves by diffusion. This does not use ATP.",
+            "In light, a leaf usually releases oxygen and takes in carbon dioxide. Water vapour is not swapped for oxygen.",
+            "Phloem carries sugars in solution. It does not push water vapour out of the leaf."
+          ],
+          "hint": "Where is the concentration of water vapour higher: in the air spaces or outside the leaf?",
+          "why": "Water evaporates from the surfaces of the mesophyll cells into the air spaces. The air spaces have a higher water potential than the air outside, so water vapour diffuses out through the open stomata."
+        }
+      ],
+      "photos": {
+        "stomata-guard-cells": {
+          "src": "/assets/own-photos/stomata-guard-cells-light-microscope.webp",
+          "w": 960,
+          "h": 1280,
+          "alt": "A leaf surface seen through a light microscope, with parallel dark bands. There are two small ovals. Each oval is a slit between two curved cells.",
+          "credit": [
+            [
+              "Author’s own photograph",
+              "/terms/"
+            ]
+          ]
+        }
+      },
+      "challenge": {
+        "teaching": "<p>In a dicotyledonous leaf, gases diffuse through stomata and the air spaces of the spongy mesophyll; many cells touch the air, giving a large surface area and short distance. Guard cells open and close stomata, controlling gas exchange and water loss. Xerophytes reduce water loss with a thick waxy cuticle, sunken stomata, hairs, rolled leaves and fewer stomata. Sunken stomata, hairs and rolled leaves trap moist air, reducing the water potential gradient.</p>",
+        "tasks": {
+          "le-path": {
+            "route": "challenge",
+            "title": "Into the leaf",
+            "intro": "<figure class=\"osm-figure lesson-challenge-figure\" style=\"margin:1rem 0;width:100%;max-width:20rem\"><div style=\"background:#fff;border:1px solid #cbd7d3;border-radius:6px;padding:.5rem\"><svg viewBox=\"0 0 300 206\" role=\"img\" aria-labelledby=\"le-fig-t\" style=\"display:block;width:100%;height:auto\" font-family=\"inherit\"><title id=\"le-fig-t\">Diagram of a cross-section of a dicotyledonous leaf. From top to bottom: waxy cuticle, upper epidermis, a layer of tall palisade mesophyll cells, spongy mesophyll cells with air spaces between them, and the lower epidermis with a stoma between two guard cells.</title><rect x=\"6\" y=\"12\" width=\"150\" height=\"5\" fill=\"#e0d6a8\" stroke=\"#b9ab72\" stroke-width=\"0.8\"/><rect x=\"6\" y=\"17\" width=\"18.75\" height=\"22\" fill=\"#eef5e4\" stroke=\"#a9b99a\"/><rect x=\"24.75\" y=\"17\" width=\"18.75\" height=\"22\" fill=\"#eef5e4\" stroke=\"#a9b99a\"/><rect x=\"43.5\" y=\"17\" width=\"18.75\" height=\"22\" fill=\"#eef5e4\" stroke=\"#a9b99a\"/><rect x=\"62.25\" y=\"17\" width=\"18.75\" height=\"22\" fill=\"#eef5e4\" stroke=\"#a9b99a\"/><rect x=\"81\" y=\"17\" width=\"18.75\" height=\"22\" fill=\"#eef5e4\" stroke=\"#a9b99a\"/><rect x=\"99.75\" y=\"17\" width=\"18.75\" height=\"22\" fill=\"#eef5e4\" stroke=\"#a9b99a\"/><rect x=\"118.5\" y=\"17\" width=\"18.75\" height=\"22\" fill=\"#eef5e4\" stroke=\"#a9b99a\"/><rect x=\"137.25\" y=\"17\" width=\"18.75\" height=\"22\" fill=\"#eef5e4\" stroke=\"#a9b99a\"/><rect x=\"8\" y=\"42\" width=\"13\" height=\"48\" rx=\"6\" fill=\"#bfe0a8\" stroke=\"#6a9a52\"/><rect x=\"24.4\" y=\"42\" width=\"13\" height=\"48\" rx=\"6\" fill=\"#bfe0a8\" stroke=\"#6a9a52\"/><rect x=\"40.8\" y=\"42\" width=\"13\" height=\"48\" rx=\"6\" fill=\"#bfe0a8\" stroke=\"#6a9a52\"/><rect x=\"57.199999999999996\" y=\"42\" width=\"13\" height=\"48\" rx=\"6\" fill=\"#bfe0a8\" stroke=\"#6a9a52\"/><rect x=\"73.6\" y=\"42\" width=\"13\" height=\"48\" rx=\"6\" fill=\"#bfe0a8\" stroke=\"#6a9a52\"/><rect x=\"90\" y=\"42\" width=\"13\" height=\"48\" rx=\"6\" fill=\"#bfe0a8\" stroke=\"#6a9a52\"/><rect x=\"106.39999999999999\" y=\"42\" width=\"13\" height=\"48\" rx=\"6\" fill=\"#bfe0a8\" stroke=\"#6a9a52\"/><rect x=\"122.79999999999998\" y=\"42\" width=\"13\" height=\"48\" rx=\"6\" fill=\"#bfe0a8\" stroke=\"#6a9a52\"/><rect x=\"139.2\" y=\"42\" width=\"13\" height=\"48\" rx=\"6\" fill=\"#bfe0a8\" stroke=\"#6a9a52\"/><ellipse cx=\"22\" cy=\"108\" rx=\"12\" ry=\"8\" fill=\"#cfe5b5\" stroke=\"#7aa65e\"/><ellipse cx=\"54\" cy=\"122\" rx=\"12\" ry=\"8\" fill=\"#cfe5b5\" stroke=\"#7aa65e\"/><ellipse cx=\"86\" cy=\"104\" rx=\"12\" ry=\"8\" fill=\"#cfe5b5\" stroke=\"#7aa65e\"/><ellipse cx=\"116\" cy=\"124\" rx=\"12\" ry=\"8\" fill=\"#cfe5b5\" stroke=\"#7aa65e\"/><ellipse cx=\"142\" cy=\"106\" rx=\"12\" ry=\"8\" fill=\"#cfe5b5\" stroke=\"#7aa65e\"/><ellipse cx=\"70\" cy=\"134\" rx=\"12\" ry=\"8\" fill=\"#cfe5b5\" stroke=\"#7aa65e\"/><rect x=\"6\" y=\"146\" width=\"18.5\" height=\"16\" fill=\"#eef5e4\" stroke=\"#a9b99a\"/><rect x=\"24.5\" y=\"146\" width=\"18.5\" height=\"16\" fill=\"#eef5e4\" stroke=\"#a9b99a\"/><rect x=\"43\" y=\"146\" width=\"18.5\" height=\"16\" fill=\"#eef5e4\" stroke=\"#a9b99a\"/><rect x=\"101\" y=\"146\" width=\"18.5\" height=\"16\" fill=\"#eef5e4\" stroke=\"#a9b99a\"/><rect x=\"119.5\" y=\"146\" width=\"18.5\" height=\"16\" fill=\"#eef5e4\" stroke=\"#a9b99a\"/><rect x=\"138\" y=\"146\" width=\"18.5\" height=\"16\" fill=\"#eef5e4\" stroke=\"#a9b99a\"/><ellipse cx=\"68\" cy=\"154\" rx=\"9\" ry=\"9\" fill=\"#8cc06c\" stroke=\"#4f8a38\"/><ellipse cx=\"94\" cy=\"154\" rx=\"9\" ry=\"9\" fill=\"#8cc06c\" stroke=\"#4f8a38\"/><path d=\"M148 15L164 26\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"168\" y=\"31\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">waxy cuticle</text><path d=\"M150 30L164 47\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"168\" y=\"52\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">upper epidermis</text><path d=\"M146 66L164 76\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"168\" y=\"81\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">palisade mesophyll</text><path d=\"M150 106L164 108\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"168\" y=\"113\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">spongy mesophyll</text><path d=\"M130 113L164 134\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"168\" y=\"139\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">air space</text><path d=\"M150 154L164 162\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"168\" y=\"167\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">lower epidermis</text><path d=\"M30 184L79 160\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"8\" y=\"198\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">stoma</text><path d=\"M108 184L96 163\" stroke=\"#000\" stroke-width=\"1.1\"/><text x=\"104\" y=\"198\" font-size=\"14\" fill=\"#000\" text-anchor=\"start\">guard cell</text></svg></div><figcaption>Simplified. Not to scale.</figcaption></figure><p>Carbon dioxide moves from the air to a palisade cell.</p>",
+            "prompt": "Which is the correct route?",
+            "kind": "choice",
+            "choices": [
+              [
+                "right",
+                "Stoma → air spaces in spongy mesophyll → palisade cell"
+              ],
+              [
+                "w1",
+                "Cuticle → upper epidermis → palisade cell"
+              ],
+              [
+                "w2",
+                "Xylem → stoma → palisade cell"
+              ],
+              [
+                "w3",
+                "Guard cell → nucleus → palisade cell"
+              ]
+            ],
+            "answer": "right",
+            "hints": [
+              "The cuticle is waxy and waterproof."
+            ],
+            "correct": "CO₂ enters through stomata and diffuses through air spaces to the mesophyll cells.",
+            "retry": "Gases enter through stomata.",
+            "model": "Stoma → air spaces → palisade cell.",
+            "next": "le-marram"
+          },
+          "le-marram": {
+            "route": "challenge",
+            "title": "Marram grass",
+            "intro": "<p>Marram grass grows on sand dunes. Its leaves roll up in dry weather, with the stomata on the inside of the roll, among hairs.</p>",
+            "prompt": "Explain how these features reduce water loss. (2 marks)",
+            "kind": "written",
+            "hints": [
+              "What is trapped inside the roll?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Moist air is trapped inside the rolled leaf / around the stomata by the hairs.</li><li>This reduces the water potential gradient between the leaf and the air, so less water evaporates / diffuses out.</li></ul>",
+            "model": "Rolling and the hairs trap moist air next to the stomata. This reduces the water potential gradient between the air spaces in the leaf and the air outside, so less water vapour diffuses out.",
+            "next": "le-density"
+          },
+          "le-density": {
+            "route": "challenge",
+            "title": "Stomatal density",
+            "intro": "<p>A student counted 24 stomata in a field of view with an area of 0.12 mm².</p>",
+            "prompt": "Calculate the number of stomata per mm².",
+            "kind": "number",
+            "answer": 200,
+            "tolerance": 0,
+            "unitLabel": "per mm²",
+            "hints": [
+              "⟦24|0.12⟧."
+            ],
+            "correct": "⟦24|0.12⟧ = 200 stomata per mm².",
+            "retry": "Divide the count by the area.",
+            "model": "200 per mm².",
+            "next": "le-compare"
+          },
+          "le-compare": {
+            "route": "challenge",
+            "title": "Compare two plants",
+            "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Stomata in two plants\"><table><caption>Mean stomata per mm² (simulated)</caption><thead><tr><th scope=\"col\">Plant</th><th scope=\"col\">Upper surface</th><th scope=\"col\">Lower surface</th></tr></thead><tbody><tr><th scope=\"row\">Oleander (dry habitat)</th><td>0</td><td>120</td></tr><tr><th scope=\"row\">Water lily (floating)</th><td>460</td><td>0</td></tr></tbody></table></div>",
+            "prompt": "Which explanation fits the water lily data?",
+            "kind": "choice",
+            "choices": [
+              [
+                "top",
+                "Its lower surface is on the water, so stomata on top are in contact with air"
+              ],
+              [
+                "dry",
+                "It lives in a dry habitat"
+              ],
+              [
+                "photo",
+                "It does not photosynthesise"
+              ],
+              [
+                "cuticle",
+                "Its upper surface has a thick cuticle with no stomata"
+              ]
+            ],
+            "answer": "top",
+            "hints": [
+              "Where is the air for a floating leaf?"
+            ],
+            "correct": "A floating leaf’s underside touches water, so gas exchange must happen through stomata on the upper surface.",
+            "retry": "Think about where air is for a floating leaf.",
+            "model": "Stomata face the air on the upper surface.",
+            "next": "le-trade"
+          },
+          "le-trade": {
+            "route": "challenge",
+            "title": "Close the stomata?",
+            "intro": "<figure class=\"osm-figure lesson-challenge-figure lesson-challenge-photo\" style=\"margin:1rem 0;width:100%;max-width:24rem\"><img src=\"/assets/micrographs/wellcome-lettuce-stoma-sem.webp\" width=\"640\" height=\"431\" alt=\"Scanning electron micrograph of an open stoma on a lettuce leaf: two curved guard cells around an oval pore in the leaf surface.\" loading=\"lazy\" style=\"display:block;width:100%;height:auto;border-radius:6px\"><figcaption style=\"font-size:.8rem\">Debbie Marshall, Wellcome Collection. CC BY 4.0.</figcaption></figure><p>The micrograph shows an open stoma on a lettuce leaf. On a hot, dry afternoon, a plant closes its stomata.</p>",
+            "prompt": "Explain one advantage and one disadvantage of closing stomata. (2 marks)",
+            "kind": "written",
+            "hints": [
+              "What leaves and enters through stomata?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>Advantage: less water lost by evaporation / transpiration.</li><li>Disadvantage: less CO₂ enters, so less photosynthesis.</li></ul>",
+            "model": "Closing stomata reduces water loss, which helps on a hot, dry day. But it also stops CO₂ entering, so photosynthesis slows.",
+            "next": "le-percent"
+          },
+          "le-percent": {
+            "route": "challenge",
+            "title": "Water saved",
+            "intro": "<p>A plant lost 4.0 g of water per hour with stomata open and 0.6 g per hour with stomata closed.</p>",
+            "prompt": "Calculate the percentage decrease in water loss when stomata close.",
+            "kind": "number",
+            "answer": 85,
+            "tolerance": 0.05,
+            "unitLabel": "%",
+            "hints": [
+              "⟦4.0 − 0.6|4.0⟧ × 100."
+            ],
+            "correct": "⟦3.4|4.0⟧ × 100% = 85%.",
+            "retry": "Divide the decrease by the open value.",
+            "model": "85%.",
+            "next": "le-evaluate"
+          },
+          "le-evaluate": {
+            "route": "challenge",
+            "title": "Evaluate the claim",
+            "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Stomata in two plants\"><table><caption>Mean stomata per mm² (simulated)</caption><thead><tr><th scope=\"col\">Plant</th><th scope=\"col\">Upper surface</th><th scope=\"col\">Lower surface</th></tr></thead><tbody><tr><th scope=\"row\">Oleander (dry habitat)</th><td>0</td><td>120</td></tr><tr><th scope=\"row\">Water lily (floating)</th><td>460</td><td>0</td></tr></tbody></table></div>",
+            "prompt": "A student concludes: “Plants in dry habitats always have fewer stomata than plants in wet habitats.” Evaluate this conclusion. (3 marks)",
+            "kind": "written",
+            "hints": [
+              "How many plants? Is it fair to compare these two?"
+            ],
+            "criteria": "<p>Mark points:</p><ul><li>For: oleander has fewer stomata in total (120 vs 460 per mm²).</li><li>Only two species were compared, so it cannot show “always”.</li><li>The water lily is a floating plant, which is not typical of wet habitats; means without spread / simulated data.</li></ul><p>Any three.</p>",
+            "model": "Oleander does have far fewer stomata (120 compared with 460 per mm²). But only two species are compared, and a floating water lily is not typical of all wet-habitat plants, so “always” is not supported.",
+            "next": null
+          }
+        },
+        "ids": [
+          "le-path",
+          "le-marram",
+          "le-density",
+          "le-compare",
+          "le-trade",
+          "le-percent",
+          "le-evaluate"
+        ],
+        "previousTask": {
+          "le-marram": "le-path",
+          "le-density": "le-marram",
+          "le-compare": "le-density",
+          "le-trade": "le-compare",
+          "le-percent": "le-trade",
+          "le-evaluate": "le-percent"
+        }
+      },
+      "takeHome": [
+        "In a dicotyledonous leaf, gases diffuse through the stomata and the air spaces of the spongy mesophyll; many cells touch the air, giving a large surface area and a short diffusion distance.",
+        "Guard cells open and close the stomata, controlling gas exchange and water loss.",
+        "Xerophytes can reduce water loss with thick waxy cuticles, fewer or sunken stomata, hairs and rolled leaves.",
+        "Pits, hairs and rolled leaves trap moist air, reducing the water potential gradient and evaporation."
+      ],
+      "examNotes": [],
+      "examTraps": [
+        {
+          "exam": "In a tree, the rate of transpiration increases soon after sunrise. Explain why.",
+          "marks": 2,
+          "pupil": "The sun comes out, so the stomata open to let water out.",
+          "ask": "Which rewrite is better?",
+          "opts": [
+            "Light intensity increases, so stomata open for gas exchange, and more water vapour diffuses out",
+            "The sun makes the leaves grow, so there are more stomata and more water vapour is lost",
+            "The stomata open in order to release water, so that the cells in the leaves do not burst",
+            "The stomata close in the light, so water builds up and is pushed out"
+          ],
+          "a": 0,
+          "fb": [
+            null,
+            "The number of stomata does not change within a few hours.",
+            "Stomata do not open in order to lose water.",
+            "In most plants, stomata open in the light."
+          ],
+          "hint": "Name the environmental factor precisely. Then ask why a plant opens its stomata.",
+          "why": "‘The sun’ is too vague, and losing water is a result of opening stomata, not the reason.",
+          "write": "Light intensity increases, so stomata open to allow carbon dioxide in. More water vapour diffuses out.",
+          "from": "AQA report, June 2022, Paper 1: ‘the sun’ was not credited, and some students said that stomata open to lose water."
+        }
+      ],
+      "vocabulary": [
+        {
+          "id": "stoma",
+          "term": "Stoma",
+          "meaning": "A pore in a leaf surface through which gases can pass. Guard cells control how far it opens.",
+          "topics": [
+            3,
+            5,
+            6
+          ],
+          "prerequisites": [
+            "sav",
+            "diffusion"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/30-4-leaves",
+            "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+          ],
+          "catchup": "#catchup-a3-leafgas",
+          "variants": [
+            "stomata"
+          ]
+        },
+        {
+          "id": "guard-cell",
+          "term": "Guard cell",
+          "meaning": "One of the two cells that change shape to open or close a leaf pore.",
+          "topics": [
+            3,
+            5,
+            6
+          ],
+          "prerequisites": [
+            "sav",
+            "diffusion"
+          ],
+          "status": "core",
+          "support": "increased",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/30-4-leaves",
+            "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+          ],
+          "catchup": "#catchup-a3-leafgas",
+          "variants": [
+            "guard cells"
+          ]
+        },
+        {
+          "id": "spongy-mesophyll",
+          "term": "Spongy mesophyll",
+          "meaning": "Leaf tissue made of loosely packed cells with air spaces between them.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "sav",
+            "diffusion"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/30-4-leaves",
+            "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+          ],
+          "catchup": "#catchup-a3-leafgas"
+        },
+        {
+          "id": "xerophyte",
+          "term": "Xerophyte",
+          "meaning": "A plant with features that help it survive where water is hard to obtain.",
+          "topics": [
+            3
+          ],
+          "prerequisites": [
+            "sav",
+            "diffusion"
+          ],
+          "status": "core",
+          "support": "selective",
+          "sources": [
+            "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment",
+            "https://pmt.physicsandmathstutor.com/download/Biology/A-level/Notes/AQA/3-Exchange-of-Substances/Definitions.pdf",
+            "https://openstax.org/books/biology-2e/pages/30-4-leaves",
+            "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+          ],
+          "catchup": "#catchup-a3-leafgas",
+          "variants": [
+            "xerophytes",
+            "xerophytic"
+          ],
+          "example": "A thick waxy surface can reduce water loss."
+        }
+      ]
+    }
+  ],
+  "plantQuestionBank": {
+    "version": "2026-11-28-review-3",
+    "status": "Original instructional questions, not produced or endorsed by AQA.",
+    "intended_use": "Six directly accessible multipart unfamiliar-context activities for the plant transport Challenge route. The unfamiliar terms are supplied in context.",
+    "data_note": "All numerical datasets are invented for instructional use, not observed results.",
+    "schema_note": "Question content used by the plant transport activity and adapted to the existing shared learning interface.",
+    "alignment": {
+      "standard": "docs/learning-and-ui-standards.md",
+      "reviewed_main": "13e7c13",
+      "course_plan": "docs/alevel-learning-structure-plan.md",
+      "reuse_candidates": [
+        "public/alevel/learning-pilot.js",
+        "public/alevel/chromatography-pilot.js",
+        "existing A-level passage practice"
+      ],
+      "implementation_check": "Verify reuse of shared context and diagrams, accessible descriptions, numeric units, direct links and response restoration; follow the standard for Hint, Help, Review answer and Reteach."
+    },
+    "mark_note": "The provisional author marks are not official AQA marks; the activity uses question-specific self-review.",
+    "sets": [
+      {
+        "id": "stretch_apoplast_cellulose",
+        "title": "Cellulose and the apoplast",
+        "core_links": [
+          "3.1.2 carbohydrates and cellulose",
+          "3.1.7 water",
+          "3.2.3 transport across membranes"
+        ],
+        "context": [
+          "The apoplast is the network of plant cell walls and spaces outside cell-surface membranes. Water can move through water-filled parts of this network.",
+          "Plant cell walls contain cellulose. Cellulose molecules contain many hydroxyl (–OH) groups.",
+          "Researchers used artificial cellulose-based matrices as models of cell walls. They treated some matrices so that fewer hydroxyl groups were available to water. The treatment also narrowed some spaces in the matrices. All matrices were tested under the same pressure difference and temperature.",
+          "The table shows illustrative data. Each value is the mean from six matrices; no variation is shown."
+        ],
+        "table": [
+          [
+            "Matrix",
+            "Mean rate of water flow / mm³ s⁻¹"
+          ],
+          [
+            "Untreated",
+            "12.0"
+          ],
+          [
+            "Treated",
+            "4.8"
+          ]
+        ],
+        "parts": [
+          {
+            "id": "a",
+            "marks": 2,
+            "prompt": "Use your knowledge of cellulose and water to suggest why a cellulose-rich wall can become wetted, allowing water to enter the apoplast.",
+            "hint": "Think about the hydroxyl groups in cellulose and the type of interaction they can form with water.",
+            "points": [
+              "Hydroxyl groups are polar and can form hydrogen bonds with water.",
+              "This makes cellulose hydrophilic so water can wet the wall and occupy spaces within it."
+            ],
+            "note": "This explains wetting; a suitable driving force is still required for net flow."
+          },
+          {
+            "id": "b",
+            "marks": 2,
+            "prompt": "Explain why the movement of water through spaces in a cell wall is not necessarily osmosis.",
+            "hint": "Recall the defining role of a partially permeable membrane in osmosis.",
+            "points": [
+              "A water-filled cell-wall pathway does not itself require water to cross a partially permeable membrane.",
+              "Osmosis is the net movement of water across a partially permeable membrane down a water-potential gradient."
+            ]
+          },
+          {
+            "id": "c",
+            "marks": 2,
+            "prompt": "Calculate the percentage decrease in mean water flow after treatment.",
+            "hint": "Find the difference, divide by the untreated value and multiply by 100.",
+            "points": [
+              "Decrease = 12.0 − 4.8 = 7.2 mm³ s⁻¹.",
+              "Percentage decrease = 7.2 ÷ 12.0 × 100 = 60%."
+            ],
+            "answer": 60,
+            "unit": "%"
+          },
+          {
+            "id": "d",
+            "marks": 3,
+            "prompt": "A scientist concludes that reduced hydrogen bonding alone caused the decrease. Evaluate this conclusion and suggest one improvement to the investigation.",
+            "hint": "Consider how many properties were changed and what the model represents.",
+            "points": [
+              "The treatment also narrowed spaces, which could reduce flow independently of changes in hydrogen bonding.",
+              "Only means are given, so variation or uncertainty between matrices cannot be assessed.",
+              "Compare treatments that change wettability while keeping pore size similar, or vary the two factors separately."
+            ],
+            "note": "A model matrix alone does not establish how an intact living root will respond."
+          },
+          {
+            "id": "e",
+            "marks": 2,
+            "prompt": "Another scientist predicts that the same change to cell walls in a living root would stop all water uptake. Suggest why this prediction may be incorrect.",
+            "hint": "A living root contains more than cell walls and may have more than one pathway.",
+            "points": [
+              "Water can also move across cell-surface membranes and through living cells, if suitable water-potential gradients remain.",
+              "The model measures flow through a cellulose matrix, not total water uptake by a living root."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stretch_casparian_barrier",
+        "title": "The Casparian strip and mineral uptake",
+        "core_links": [
+          "3.2.3 membrane structure, active transport and diffusion",
+          "3.3.4.2 plant transport"
+        ],
+        "context": [
+          "An endodermis is a layer of cells surrounding the vascular tissue in a root. A band in its cell walls, called the Casparian strip, blocks the pathway through the walls at this layer.",
+          "Ion X⁺ has reached the outside of an endodermal cell. Its concentration in the cell-wall solution is 0.30 mmol dm⁻³; its concentration in the cell cytoplasm is 1.20 mmol dm⁻³. Assume that electrical effects do not change the direction of the concentration gradient. The phospholipid bilayer does not allow X⁺ to pass freely.",
+          "In a separate investigation, a water-soluble dye could move through cell walls but could not cross intact cell-surface membranes. Researchers examined ten roots with an intact strip and ten roots with an altered, leaky strip. They noted that occasional damage or contamination during sampling could give a positive result even for an intact strip. The table shows illustrative data."
+        ],
+        "table": [
+          [
+            "Root group",
+            "Roots with dye detected inside the vascular tissue"
+          ],
+          [
+            "Intact strip",
+            "2 out of 10"
+          ],
+          [
+            "Altered strip",
+            "8 out of 10"
+          ]
+        ],
+        "parts": [
+          {
+            "id": "a",
+            "marks": 2,
+            "prompt": "Suggest why an ion travelling through cell walls must cross a cell-surface membrane before it can pass the intact endodermis.",
+            "hint": "Follow the wall pathway as far as the band, then consider the living cells.",
+            "points": [
+              "The strip interrupts the pathway through the cell walls.",
+              "The ion must enter a living cell, or have done so earlier, by crossing a cell-surface membrane to move past the barrier."
+            ]
+          },
+          {
+            "id": "b",
+            "marks": 3,
+            "prompt": "Use the information about X⁺ to explain how it could enter the endodermal cell.",
+            "hint": "Compare the concentrations and consider how a charged ion crosses a phospholipid bilayer.",
+            "points": [
+              "X⁺ is charged and cannot pass freely through the hydrophobic phospholipid core; it needs a suitable membrane transport protein.",
+              "The move from 0.30 to 1.20 mmol dm⁻³ is against the concentration gradient under the stated assumptions.",
+              "Active transport requires energy, supplied by ATP directly or indirectly."
+            ]
+          },
+          {
+            "id": "c",
+            "marks": 2,
+            "prompt": "Calculate the difference, in percentage points, between the proportions of roots with dye inside the vascular tissue.",
+            "hint": "Convert each group to a percentage before subtracting.",
+            "points": [
+              "Intact group = 20%; altered group = 80%.",
+              "Difference = 80% − 20% = 60 percentage points."
+            ],
+            "answer": 60,
+            "unit": "percentage points"
+          },
+          {
+            "id": "d",
+            "marks": 3,
+            "prompt": "Evaluate the claim that an altered strip must increase the uptake of all mineral ions into every root.",
+            "hint": "Distinguish the substance measured from the substances in the claim, and look at the size and results of the groups.",
+            "points": [
+              "The investigation measured the dye, not uptake of each mineral ion; ions differ in membrane transport and other properties.",
+              "The result is not universal: 2 of 10 intact roots showed dye beyond the layer and 2 of 10 altered roots did not.",
+              "Only ten roots were tested in each group; more roots and controls for other differences would improve the evidence."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stretch_plasmodesmata",
+        "title": "Plasmodesmata and the symplast",
+        "core_links": [
+          "3.2.3 diffusion and transport",
+          "3.2.1 plant cells"
+        ],
+        "context": [
+          "The symplast is the cytoplasm of living plant cells connected by channels called plasmodesmata.",
+          "Researchers placed a small fluorescent tracer into one root cell. The tracer could not cross the cell-surface membrane. A treatment closed some plasmodesmata without damaging the cell membranes.",
+          "They counted how many cells contained detectable tracer after ten minutes. The same starting concentration and conditions were used. The table shows illustrative means from three roots in each group."
+        ],
+        "table": [
+          [
+            "Group",
+            "Mean number of cells with detectable tracer"
+          ],
+          [
+            "Untreated",
+            "50"
+          ],
+          [
+            "Treated",
+            "30"
+          ]
+        ],
+        "parts": [
+          {
+            "id": "a",
+            "marks": 2,
+            "prompt": "Explain how the tracer can spread between adjacent cells even though it cannot cross the cell-surface membrane.",
+            "hint": "What connects the cytoplasm of adjacent cells, and how could the tracer move through it?",
+            "points": [
+              "Open plasmodesmata connect the cytoplasm of adjacent cells.",
+              "The tracer can diffuse through these connections without crossing a cell-surface membrane between the connected cells."
+            ]
+          },
+          {
+            "id": "b",
+            "marks": 2,
+            "prompt": "Calculate the percentage decrease in the mean number of cells containing detectable tracer.",
+            "hint": "Find the fall in the mean number of cells, then divide it by the untreated mean.",
+            "points": [
+              "Decrease = 50 − 30 = 20 cells.",
+              "Percentage decrease = 20 ÷ 50 × 100 = 40%."
+            ],
+            "answer": 40,
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "marks": 2,
+            "prompt": "The starting tracer concentration in the first cell is increased. Other conditions remain the same. Predict and explain the effect on the initial rate of net diffusion into an adjacent cell.",
+            "hint": "Compare the concentration difference before and after the change.",
+            "points": [
+              "The initial rate of net diffusion would increase.",
+              "The concentration difference between the first cell and the adjacent cell is greater."
+            ]
+          },
+          {
+            "id": "d",
+            "marks": 3,
+            "prompt": "A student concludes that the treatment would stop all water uptake by the root. Evaluate this conclusion.",
+            "hint": "Consider what was actually measured and whether the tracer and water have the same routes.",
+            "points": [
+              "Tracer spread fell but was not eliminated in the treated group.",
+              "The investigation did not measure total water uptake, and the tracer cannot be assumed to behave like water.",
+              "Water may cross cell membranes and move through other available routes; three roots per group also provide limited evidence."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stretch_root_pressure",
+        "title": "Root pressure and respiration",
+        "core_links": [
+          "3.1.7 water",
+          "3.2.3 water potential and active transport",
+          "3.3.4.2 cohesion–tension"
+        ],
+        "context": [
+          "In some plants, living root cells move mineral ions into the xylem. This can create a positive hydrostatic pressure in the xylem, called root pressure.",
+          "Researchers kept transpiration low and compared two groups of roots. Chemical R reduced respiration and the ATP available to root cells; the cells remained alive. Other measured conditions were kept the same.",
+          "The table shows illustrative mean measurements for five roots in each group. Xylem pressure is shown relative to atmospheric pressure; no measures of variation are given."
+        ],
+        "table": [
+          [
+            "Measurement",
+            "Control",
+            "Chemical R"
+          ],
+          [
+            "Mineral-ion concentration of xylem sap / mmol dm⁻³",
+            "12.0",
+            "4.0"
+          ],
+          [
+            "Xylem pressure / kPa",
+            "+120",
+            "+45"
+          ]
+        ],
+        "parts": [
+          {
+            "id": "a",
+            "marks": 3,
+            "prompt": "Suggest how the movement of mineral ions into the xylem could lead to root pressure.",
+            "hint": "Link dissolved ions to water potential, osmosis and hydrostatic pressure.",
+            "points": [
+              "Other things being equal, more dissolved ions lower the solute component of water potential in the xylem sap.",
+              "Water moves down a water-potential gradient, crossing living cell membranes by osmosis before entering the xylem.",
+              "The entry of water increases hydrostatic pressure in the xylem."
+            ]
+          },
+          {
+            "id": "b",
+            "marks": 2,
+            "prompt": "Calculate the percentage decrease in mean xylem pressure after treatment with R. Give your answer to one decimal place.",
+            "hint": "Find the fall in pressure, then divide it by the control value.",
+            "points": [
+              "Decrease = 120 − 45 = 75 kPa.",
+              "Percentage decrease = 75 ÷ 120 × 100 = 62.5%."
+            ],
+            "answer": 62.5,
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "marks": 3,
+            "prompt": "Explain how reducing the ATP available to root cells could contribute to the changes in the table.",
+            "hint": "Consider the transport of ions and the consequences for water movement.",
+            "points": [
+              "Less ATP can reduce energy available for active ion transport by living root cells.",
+              "Fewer ions may enter the xylem, making its solute potential less negative than in the control. This can reduce the water-potential difference driving water into the xylem.",
+              "Less water may enter by osmosis, reducing the increase in hydrostatic pressure."
+            ]
+          },
+          {
+            "id": "d",
+            "marks": 3,
+            "prompt": "A student concludes that all upward water transport in plants depends on root pressure. Use your knowledge and the investigation to evaluate this conclusion.",
+            "hint": "Consider transpiration in the investigation and a second mechanism that can move water upward.",
+            "points": [
+              "The investigation was carried out under low-transpiration conditions and does not test every plant or condition.",
+              "Cohesion–tension can pull water upward when evaporation from leaves creates tension in a continuous water column.",
+              "The measurements show a pressure difference after treatment, not proof that root pressure is the only mechanism of water movement."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stretch_aquaporins",
+        "title": "Aquaporins and water movement",
+        "core_links": [
+          "3.2.3 osmosis and membrane proteins",
+          "3.3.4.2 water transport"
+        ],
+        "context": [
+          "Aquaporins are membrane proteins that provide channels through which water can cross a cell-surface membrane.",
+          "A researcher measured water uptake across the outer root-cell membranes of similar seedlings. The water potential outside the cells was −0.10 MPa and inside the cells was −0.50 MPa. A treatment reduced the number of functioning aquaporins without changing these water potentials.",
+          "The table shows illustrative mean rates from five root samples in each group. No measure of variation is given."
+        ],
+        "table": [
+          [
+            "Root samples",
+            "Mean water uptake / µL min⁻¹"
+          ],
+          [
+            "Untreated",
+            "9.0"
+          ],
+          [
+            "Treated",
+            "5.4"
+          ]
+        ],
+        "parts": [
+          {
+            "id": "a",
+            "marks": 2,
+            "prompt": "Predict the net direction of water movement across the cell-surface membrane. Explain your answer using the values given.",
+            "hint": "The less negative value is the higher water potential.",
+            "points": [
+              "Water moves into the root cells by osmosis.",
+              "Outside water potential (−0.10 MPa) is higher than inside water potential (−0.50 MPa)."
+            ]
+          },
+          {
+            "id": "b",
+            "marks": 2,
+            "prompt": "Suggest why a membrane with more functioning aquaporins could allow a faster rate of water uptake at the same water-potential difference.",
+            "hint": "Think about how the number of available pathways through a membrane affects transport.",
+            "points": [
+              "Aquaporins provide additional channels for water across the membrane.",
+              "More functioning channels can increase the rate at which water crosses while the gradient is maintained."
+            ]
+          },
+          {
+            "id": "c",
+            "marks": 2,
+            "prompt": "Calculate the percentage decrease in mean water uptake after treatment.",
+            "hint": "Compare the fall in uptake with the untreated rate.",
+            "points": [
+              "Decrease = 9.0 − 5.4 = 3.6 µL min⁻¹.",
+              "Percentage decrease = 3.6 ÷ 9.0 × 100 = 40%."
+            ],
+            "answer": 40,
+            "unit": "%"
+          },
+          {
+            "id": "d",
+            "marks": 2,
+            "prompt": "A student says that ATP must directly power water movement through each aquaporin. Explain why the information does not support this statement.",
+            "hint": "Use the stated role of aquaporins and the direction of the water-potential gradient.",
+            "points": [
+              "The channels are not pumps; water moves down its water-potential gradient by osmosis.",
+              "Direct ATP hydrolysis is not required to move water through the aquaporin."
+            ],
+            "note": "ATP may still be needed elsewhere in the plant to establish or maintain gradients."
+          },
+          {
+            "id": "e",
+            "marks": 3,
+            "prompt": "A researcher concludes that the treatment causes a 50% fall in transpiration. Evaluate this conclusion.",
+            "hint": "Compare what was measured with transpiration and calculate the actual change.",
+            "points": [
+              "The mean measured root water uptake fell by 40%, not 50%.",
+              "Root water uptake is not a direct measurement of transpiration; water can also be used or retained.",
+              "Five samples per group and no variation data limit evaluation; measure transpiration directly with suitable repeats."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stretch_phloem_stylet_tracer",
+        "title": "Aphid stylets and labelled carbon",
+        "core_links": [
+          "3.3.4.2 phloem transport and evidence",
+          "3.2.3 active transport and osmosis",
+          "mathematical skills: speed"
+        ],
+        "context": [
+          "An aphid feeds by inserting a narrow mouthpart, called a stylet, into a phloem sieve tube. In an investigation, the aphid is removed while its stylet remains in the tube. Sap flows from the cut stylet without the aphid sucking.",
+          "Researchers supply a source leaf with carbon dioxide containing radioactive carbon (¹⁴CO₂). They measure radioactivity in sap collected from stylets at two points in the stem. The ¹⁴C may become part of several organic substances.",
+          "The table shows illustrative data. Assume that the two peaks represent the passage of the same group of labelled molecules along the measured 30 cm route between the points."
+        ],
+        "table": [
+          [
+            "Point",
+            "Distance below leaf / cm",
+            "Peak time / h"
+          ],
+          [
+            "A",
+            "20",
+            "4.0"
+          ],
+          [
+            "B",
+            "50",
+            "7.0"
+          ]
+        ],
+        "parts": [
+          {
+            "id": "a",
+            "marks": 2,
+            "prompt": "Suggest what sap flowing from the cut stylet without suction indicates about the pressure in the sieve tube.",
+            "hint": "Compare hydrostatic pressure in the sieve tube with the pressure at the cut end.",
+            "points": [
+              "The hydrostatic pressure in the sieve tube is higher than the pressure at the open cut end.",
+              "This pressure difference can drive sap out of the stylet."
+            ]
+          },
+          {
+            "id": "b",
+            "marks": 2,
+            "prompt": "Calculate the mean speed of movement of the labelled peak between points A and B. Give your answer in cm h⁻¹.",
+            "hint": "Divide the distance between the points by the time between the two peaks; check the units.",
+            "points": [
+              "Distance = 50 − 20 = 30 cm; time = 7.0 − 4.0 = 3.0 h.",
+              "Mean speed = 30 ÷ 3.0 = 10 cm h⁻¹."
+            ],
+            "answer": 10,
+            "unit": "cm h⁻¹"
+          },
+          {
+            "id": "c",
+            "marks": 3,
+            "prompt": "Use your knowledge to explain how active sucrose loading at the source could help produce mass flow towards a sink.",
+            "hint": "Link sucrose loading to water potential, osmosis and hydrostatic pressure.",
+            "points": [
+              "Sucrose loading makes the water potential in the sieve tube more negative.",
+              "Water enters across a partially permeable membrane by osmosis, increasing hydrostatic pressure near the source.",
+              "Sap can move as a mass towards the sink if hydrostatic pressure there is lower."
+            ]
+          },
+          {
+            "id": "d",
+            "marks": 2,
+            "prompt": "A student says that detecting radioactivity in the sap proves that the sap contains labelled sucrose. Explain why this conclusion is not justified.",
+            "hint": "What does detecting radioactive carbon show, and how could you identify the molecule carrying it?",
+            "points": [
+              "Radioactivity shows that the sap contains ¹⁴C, but the labelled carbon could be present in several organic substances.",
+              "The sap would need to be analysed to identify which substance contains the label."
+            ]
+          },
+          {
+            "id": "e",
+            "marks": 3,
+            "prompt": "The student says that sap flowing without suction proves the mass-flow hypothesis. Evaluate this conclusion.",
+            "hint": "What does the outflow suggest at the cut end, and what would you need to establish along the sieve tube?",
+            "points": [
+              "Outflow supports the idea that the sap is under pressure relative to the surroundings.",
+              "It does not by itself demonstrate a hydrostatic pressure difference from source to sink or establish the whole transport mechanism.",
+              "Measurements of pressure at different points, with suitable controls and additional evidence, could test that prediction."
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "title": "AQA: 3.1 biological molecules",
+        "url": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules"
+      },
+      {
+        "title": "AQA: 3.2 cells and membrane transport",
+        "url": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells"
+      },
+      {
+        "title": "AQA: 3.3 exchange and transport",
+        "url": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment"
+      },
+      {
+        "title": "AQA: guidance on unfamiliar contexts",
+        "url": "https://www.aqa.org.uk/professional-development/inside-assessment/bringing-assessment-to-life/biology"
+      },
+      {
+        "title": "Research review: root endodermal barriers",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4213085/"
+      },
+      {
+        "title": "Research review: water transport pathways",
+        "url": "https://academic.oup.com/plphys/article/178/4/1689/6116781"
+      },
+      {
+        "title": "OpenStax: plant transport",
+        "url": "https://openstax.org/books/biology/pages/30-5-transport-of-water-and-solutes-in-plants"
+      }
+    ]
+  },
+  "sourceFiles": {
+    "public/alevel/index.html": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/index.html",
+      "sha256": "33453cf97bb70e57a297c86251185abec1b4481e262f587937878c15a1717f10"
+    },
+    "public/alevel/teaching-data.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/teaching-data.js",
+      "sha256": "a8cfe059806edfe580e04b8ad0e956d439d38fb17a644c3c406bc03782b5d0ea"
+    },
+    "public/alevel/questions/a3.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/questions/a3.js",
+      "sha256": "39661395a46ac3b9699462e613757873b525549f4b6a42c17adfa543b0ed084f"
+    },
+    "public/alevel/lesson-challenges/engine.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/lesson-challenges/engine.js",
+      "sha256": "e5b09577c058662e9dba767f78ac2e740468dd58b58a286651cd72e67b9eaafc"
+    },
+    "public/alevel/lesson-challenges/topic3.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/lesson-challenges/topic3.js",
+      "sha256": "b0e621af013c161678840c347d438c6b475b9ed66bd904888af51e36846145e7"
+    },
+    "public/alevel/photo-questions.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/photo-questions.js",
+      "sha256": "ab409609b27797f9f3fd705c3710f31149de7fd634387bb42c73b4e180e09aef"
+    },
+    "public/alevel/lesson-photos.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/lesson-photos.js",
+      "sha256": "bb9753c5541a3445cfb4876d4e409f1652db656b6dcfca3ed9a04d59d8058d5c"
+    },
+    "public/alevel/vocabulary-topics-1-4.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/vocabulary-topics-1-4.js",
+      "sha256": "b8d9d939628451013238c6cc3a2b6dc6cb98a73bcee04c5c4edd24d78af5ee1f"
+    },
+    "public/alevel/take-home-data-1.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/take-home-data-1.js",
+      "sha256": "8ca75cb97d0798864eb2f7186ce98307e682689aeaa55d2ff20a183630e616ae"
+    },
+    "public/alevel/exam-notes-data.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/exam-notes-data.js",
+      "sha256": "db186b4896975614d614cfce66fea05851a9d567bdb96dc310a70d17abd912db"
+    },
+    "public/alevel/exam-traps-data.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/exam-traps-data.js",
+      "sha256": "9f56e5b5c94d88308ed9c66aad665cd2a58e8ae5bd2f835392c1974d49306dba"
+    },
+    "public/alevel/lesson-hub.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/lesson-hub.js",
+      "sha256": "b1ec7ca22d3c3eea18d6ad901fbab3c64ca20cbdad17f16e298057ee278e3ebf"
+    },
+    "public/alevel/catchup-figures.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/catchup-figures.js",
+      "sha256": "435227df7796e4d4578cb04e4a1f166293f3812236d0538f9de7d2d22838cf66"
+    },
+    "public/alevel/catchup-exchange-figures.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/catchup-exchange-figures.js",
+      "sha256": "1e61ece603431cfcfcd4532a4a26dda6914c960a1b5c641c33cf2c758d53e788"
+    },
+    "public/alevel/catchup-exchange-extra-figures.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/catchup-exchange-extra-figures.js",
+      "sha256": "0bde510de3fcdb83b7c044a591eecddf818db85ba0f603a65de0b6c0b44499fc"
+    },
+    "public/alevel/catchup-transport-figures.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/catchup-transport-figures.js",
+      "sha256": "a14d6232ecb97363b70e0a53c927a76d804db947b52844b7e504cc7900fc4140"
+    },
+    "public/alevel/catchup-xylem-water-potential.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/catchup-xylem-water-potential.js",
+      "sha256": "cdea13c45c31594a846557bfd452319047d5f51b111a8bafe1106dd3772754e2"
+    },
+    "public/alevel/catchup-phloem-loading.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/catchup-phloem-loading.js",
+      "sha256": "20407d4db11b83ce67d3e88447fe47f9cb825db9219cb94a9d4257730f18e1be"
+    },
+    "public/alevel/catchup-phloem-tracer.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/catchup-phloem-tracer.js",
+      "sha256": "cdc87213507635b90eea2b2d8236409115fab6cb8fc351680d20d6f216208e0a"
+    },
+    "public/alevel/catchup-transpiration-air.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/catchup-transpiration-air.js",
+      "sha256": "135acfc8e96a929e54e3a8b41be87e468c1dcbe637bd53760e4901905c65c38e"
+    },
+    "public/alevel/learning-pilot.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/learning-pilot.js",
+      "sha256": "66efb0ca8752de8596d79120a518fed64adc748b44a9b2ea0105ec9416245c4c"
+    },
+    "public/alevel/plant-transport/plant-transport.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/plant-transport/plant-transport.js",
+      "sha256": "554154b314024662b760cd060d01bb8a2a93a520a1f6bf5c5e688267a3d645d5"
+    },
+    "public/alevel/plant-transport/plant-transport.css": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/plant-transport/plant-transport.css",
+      "sha256": "fb7da56f5a2ee1f927a9e9edaad5da13520400d063c9ec55979b46c7f9ade8e1"
+    },
+    "public/alevel/plant-transport/questions.json": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/plant-transport/questions.json",
+      "sha256": "757c541f2936cb7c325925ee5336ea7ea6e04cf09242dfe834577e2c3ba4b6b1"
+    },
+    "public/alevel/plant-transport/root-pathways.svg": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/plant-transport/root-pathways.svg",
+      "sha256": "0871f9512f0e66aa0fad39e53ec0adac3b60cc00ed5b462ec0ca9c7bb0493d73"
+    },
+    "public/alevel/plant-transport/transport-tissues.svg": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/plant-transport/transport-tissues.svg",
+      "sha256": "121185af0cdd7ad5d42a6eb0697e4fc4c008f3f548775f314bd6daf575103123"
+    },
+    "public/alevel/independent-practice/plant-transport-evidence/index.html": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/independent-practice/plant-transport-evidence/index.html",
+      "sha256": "1663b8a9f448e27dcda1934d2666a0afe7009b539b710672c79031fd36d5fff0"
+    },
+    "public/alevel/independent-practice/plant-transport-evidence/marking.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/alevel/independent-practice/plant-transport-evidence/marking.js",
+      "sha256": "d641444357c71a9f31eee6410bde9ad66404d9a90e346f068fc9bbf246d41cd6"
+    },
+    "public/assets/practice-diagrams/phloem.svg": {
+      "copy": "data/ocr-biology-a/module3/source-code/assets/practice-diagrams/phloem.svg",
+      "sha256": "97015d933b9781eb51cc1d78ab970368d43fdef3ec58f56602936a820a4f93ae"
+    },
+    "public/assets/own-photos/xylem-cells-thick-red-walls.webp": {
+      "copy": "data/ocr-biology-a/module3/source-code/assets/own-photos/xylem-cells-thick-red-walls.webp",
+      "sha256": "791a7da2aab74aae7c1115243fb84b791de88ed82b92f118f880f916091a157d"
+    },
+    "public/assets/own-photos/potometer-set-up-with-ruler.webp": {
+      "copy": "data/ocr-biology-a/module3/source-code/assets/own-photos/potometer-set-up-with-ruler.webp",
+      "sha256": "813e313c618a0d7eadb788d9414322f31a42059d560b9314f30e87678bb68168"
+    },
+    "public/assets/own-photos/potometer-with-leafy-shoot.webp": {
+      "copy": "data/ocr-biology-a/module3/source-code/assets/own-photos/potometer-with-leafy-shoot.webp",
+      "sha256": "8c16f219ecf00a8845842716f19fa51f01c52a194272a722d4aa0cb867f23361"
+    },
+    "public/assets/independent-practice.js": {
+      "copy": "data/ocr-biology-a/module3/source-code/assets/independent-practice.js",
+      "sha256": "45a2126b5754aa0d8cf294844138dc24f381cec44ea781953b64109412f0e507"
+    },
+    "public/assets/independent-practice.css": {
+      "copy": "data/ocr-biology-a/module3/source-code/assets/independent-practice.css",
+      "sha256": "f5b2783684c0a2a5ba6025003f233fbe8a82d1adc1307075351da8c877b48b27"
+    },
+    "public/assets/own-photos/stomata-guard-cells-light-microscope.webp": {
+      "copy": "data/ocr-biology-a/module3/source-code/assets/own-photos/stomata-guard-cells-light-microscope.webp",
+      "sha256": "34abc90206e555894a5cad8ff05b7df22aa1af5dca48bb25723b9d098edf2267"
+    }
+  }
+}

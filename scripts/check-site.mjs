@@ -167,9 +167,10 @@ for(const p of sharedHeaderPages){
 }
 
 const about=read("about/index.html"), sharedNav=read("assets/site-nav.js");
-const teachingArticle=read("teaching-for-lasting-learning/index.html");
+const teachingArticle=read("teaching-for-lasting-learning/full/index.html");
 requireTrue(about.includes('href="/teaching-for-lasting-learning/">Teaching and learning</a>'),"About article link missing");
 requireTrue(read("sitemap.xml").includes("https://narajos.com/teaching-for-lasting-learning/"),"Teaching article missing from sitemap");
+requireTrue(read("teaching-for-lasting-learning/index.html").includes('href="/teaching-for-lasting-learning/full/"'),"Link to the full teaching article missing");
 requireTrue(!sharedNav.includes('/teaching-for-lasting-learning/'),"Teaching article should not be added to the main navigation");
 requireTrue((teachingArticle.match(/class="article-figure(?: [^"]*)?"/g)||[]).length===5,"Teaching article needs the integrated diagram and four supporting illustrations");
 requireTrue((teachingArticle.match(/class="diagnostic-scenario"/g)||[]).length===12,"Teaching article needs classroom and website-assisted diagnostic scenarios");

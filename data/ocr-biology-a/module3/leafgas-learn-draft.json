@@ -1,0 +1,233 @@
+{
+  "status": "draft-not-for-learner-display",
+  "sourceReview": "plant-transport-review.json",
+  "namedSource": "named-plant-adaptations-draft.json",
+  "specification": "OCR Biology A H420 3.1.3(c,e)",
+  "big": {
+    "ask": "How do leaves exchange gases while limiting water loss?",
+    "model": "Gases diffuse through stomata and leaf air spaces. Xerophytes have features that reduce water loss; floating water-lily leaves have stomata exposed to air."
+  },
+  "takeHome": [
+    "In a dicotyledonous leaf, gases diffuse through the stomata and the air spaces of the spongy mesophyll; many cells touch the air, giving a large surface area and a short diffusion distance.",
+    "Guard cells open and close the stomata, controlling gas exchange and water loss.",
+    "Xerophytes can reduce water loss with thick waxy cuticles, fewer or sunken stomata, hairs and rolled leaves.",
+    "Pits, hairs and rolled leaves trap moist air, reducing the water-vapour concentration gradient so water vapour diffuses out more slowly.",
+    "In floating water-lily leaves, stomata on the upper surface contact air.",
+    "Air spaces can help an aquatic leaf float."
+  ],
+  "sections": [
+    {
+      "title": "Stomata and guard cells",
+      "text": [
+        "Guard cells open and close the stomata, controlling gas exchange and water loss."
+      ],
+      "question": {
+        "ask": "Through which pores do gases enter and leave a leaf?",
+        "hint": "These pores are opened and closed by guard cells.",
+        "why": "Stomata are pores opened and closed by guard cells. They are often more common on the lower surface of land leaves; floating water-lily leaves have stomata on the upper surface.",
+        "options": [
+          {
+            "text": "Stomata",
+            "right": true
+          },
+          {
+            "text": "Xylem",
+            "why": "Xylem transports water through the plant; it is not a pore in a leaf."
+          },
+          {
+            "text": "Root hairs",
+            "why": "Root hair cells absorb water and mineral ions; they are not pores in a leaf."
+          },
+          {
+            "text": "Chloroplasts",
+            "why": "Chloroplasts contain chlorophyll for photosynthesis; they are organelles, not leaf pores."
+          }
+        ]
+      },
+      "sourcePhoto": "stomata-guard-cells"
+    },
+    {
+      "title": "Air spaces in leaves",
+      "text": [
+        "In a dicotyledonous leaf, gases diffuse through the <b>stomata</b> and through the <b>air spaces</b> in the spongy mesophyll. Many cells have a surface in contact with the air, giving a large surface area and a short diffusion distance."
+      ],
+      "sourceFigure": "leafgas/0",
+      "question": {
+        "ask": "How do air spaces in the spongy mesophyll help gas exchange?",
+        "hint": "Consider the surfaces of the cells.",
+        "why": "Air spaces expose many cell surfaces to gases, giving a large exchange surface.",
+        "options": [
+          {
+            "text": "They expose many cell surfaces to gases.",
+            "right": true
+          },
+          {
+            "text": "They pump water up the xylem.",
+            "why": "The xylem carries water through the plant."
+          },
+          {
+            "text": "They prevent carbon dioxide reaching cells.",
+            "why": "Carbon dioxide is needed for photosynthesis."
+          },
+          {
+            "text": "They convert water vapour into sucrose.",
+            "why": "Sucrose is an organic substance made from photosynthesis products."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Xerophytes",
+      "text": [
+        "<b>Xerophytes</b> are plants adapted to dry conditions. Features that can reduce water loss include a <b>thick waxy cuticle</b>, <b>sunken stomata</b> in pits, <b>hairs</b> on the leaves, <b>rolled leaves</b> and fewer stomata."
+      ],
+      "question": {
+        "ask": "What is a xerophyte?",
+        "hint": "Think about the availability of water.",
+        "why": "A xerophyte is adapted to dry conditions.",
+        "options": [
+          {
+            "text": "A plant adapted to live in dry conditions",
+            "right": true
+          },
+          {
+            "text": "A plant that must live underwater",
+            "why": "Aquatic habitats have abundant water."
+          },
+          {
+            "text": "A plant that has no chlorophyll",
+            "why": "Xerophytes can photosynthesise."
+          },
+          {
+            "text": "A plant that never loses water",
+            "why": "Plants can lose water through transpiration."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Cactus: a dry habitat",
+      "text": [
+        "A cactus is a xerophyte: it is adapted to dry conditions. Its leaves are reduced to spines, giving a small surface area for water loss."
+      ],
+      "question": {
+        "ask": "How do the reduced leaves of a cactus help to reduce water loss?",
+        "hint": "Compare the surface area of spines and broad leaves.",
+        "why": "In a cactus, leaves reduced to spines have a small surface area.",
+        "options": [
+          {
+            "text": "They form spines with a small surface area",
+            "right": true
+          },
+          {
+            "text": "They form broad thin leaves",
+            "why": "Broad thin leaves have a larger exposed surface area."
+          },
+          {
+            "text": "They form more open stomata",
+            "why": "Open stomata provide a route for water vapour to leave."
+          },
+          {
+            "text": "They remove the waxy cuticle",
+            "why": "A waxy cuticle helps reduce water loss."
+          }
+        ]
+      },
+      "sourcePhoto": "cactus"
+    },
+    {
+      "title": "Marram grass: trapping moist air",
+      "text": [
+        "Marram grass has rolled leaves with hairs and sunken stomata. Moist air is trapped near the stomata, reducing the water-vapour concentration gradient and slowing diffusion out."
+      ],
+      "sourceFigure": "leafgas/1",
+      "question": {
+        "ask": "How do sunken stomata help reduce water loss in marram grass?",
+        "hint": "Consider the air near the stomata.",
+        "why": "Moist air near the stomata reduces the water-vapour concentration gradient, so diffusion out slows.",
+        "options": [
+          {
+            "text": "They help trap moist air and reduce the water-vapour gradient.",
+            "right": true
+          },
+          {
+            "text": "They prevent all gases passing through stomata.",
+            "why": "Stomata still allow gas exchange."
+          },
+          {
+            "text": "They turn xylem into phloem.",
+            "why": "Xylem and phloem are distinct transport tissues."
+          },
+          {
+            "text": "They make the leaf absorb oxygen through its roots only.",
+            "why": "Stomata are pores in the leaf surface."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Water lily: a floating leaf",
+      "text": [
+        "A water lily is a hydrophyte: it is adapted to living in water. In floating leaves, stomata on the upper surface contact air. Air spaces can help the leaf float."
+      ],
+      "question": {
+        "ask": "Why are stomata on the upper surface useful to a floating water-lily leaf?",
+        "hint": "Which surface of a floating leaf contacts air?",
+        "why": "Stomata on the upper surface of a floating leaf are exposed to air for gas exchange.",
+        "options": [
+          {
+            "text": "The upper surface is in contact with air",
+            "right": true
+          },
+          {
+            "text": "The upper surface is always underwater",
+            "why": "The leaf floats at the water surface."
+          },
+          {
+            "text": "Stomata absorb water from the pond",
+            "why": "Stomata are pores for gas exchange."
+          },
+          {
+            "text": "The leaf does not need carbon dioxide",
+            "why": "Carbon dioxide is a reactant in photosynthesis."
+          }
+        ]
+      },
+      "sourcePhoto": "water-lily"
+    },
+    {
+      "title": "Gas exchange and water loss",
+      "text": [
+        "Opening stomata allows carbon dioxide to enter, but water vapour can also diffuse out. Closing stomata reduces water loss but can limit carbon dioxide uptake."
+      ],
+      "question": {
+        "ask": "On a hot, dry day a plant closes its stomata. What is the disadvantage of this?",
+        "hint": "Consider what enters a leaf for photosynthesis.",
+        "why": "Closing stomata reduces water loss but also reduces CO₂ uptake, which can limit photosynthesis.",
+        "options": [
+          {
+            "text": "Less CO₂ can enter",
+            "right": true
+          },
+          {
+            "text": "More water evaporates from the leaves",
+            "why": "Closing the stomata reduces water loss."
+          },
+          {
+            "text": "Oxygen builds up inside the leaf and poisons the cells",
+            "why": "Oxygen can diffuse out slowly; this is not the main problem."
+          },
+          {
+            "text": "The guard cells lose their chloroplasts",
+            "why": "Guard cells keep their chloroplasts."
+          }
+        ]
+      }
+    }
+  ],
+  "reviewNotes": [
+    "The complete source leaf lesson and seven Challenge tasks remain in the plant review.",
+    "The named water-lily example draws on the existing AQA Challenge and supporting botanical references; no water-lily-specific OCR marking point was found in the checked set.",
+    "Original figures and owner photographs need visual and science review. Dictionary/cards and independent review remain outstanding."
+  ]
+}
