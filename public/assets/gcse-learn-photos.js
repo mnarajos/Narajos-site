@@ -864,8 +864,8 @@ export const gcseLearnPhotos = {
   "p5-braking": [
     {after: 1, id: "snowy-street-with-motorbike", title: "Ice and friction",
     note: "The rider had to stop because the ice made the road too slippery to ride on. Less friction between the tyres and the road makes the braking distance longer."},
-    {after: 1, id: "frosty-icy-road", title: "Frost and ice on a road",
-      note: "Frost and ice on a road reduce friction, so the braking distance is longer. Thin, clear ice, often called black ice, can be hard to see."}
+    {after: 1, id: "snowy-drive-tyre-tracks", title: "Tyre tracks on snow",
+    note: "Tyre tracks on a snowy drive. Snow and ice reduce the friction between tyres and the road."}
   ],
   "p5-stopping": {after: 3, animation: "own-snowy-road-at-dusk"},
   "c10-waste": {after: 1, id: "activated-sludge-tank", title: "Aerobic treatment of effluent",
