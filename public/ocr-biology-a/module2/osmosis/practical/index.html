@@ -347,7 +347,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
           <span><svg viewBox="-12 -7 24 14" aria-hidden="true"><path d="M-10 0 H10" class="k-wall"/></svg>Cell wall</span>
         </div>
         <p class="tally" id="ztally"></p>
-        <div class="row"><button class="btn small" id="zreset" type="button">Restart</button></div>
+        <div class="row"><button class="btn small" id="zreset" type="button" aria-label="Replay" title="Replay" style="min-width:44px;min-height:44px"><svg class="replay-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M4 4v6h6"/><path d="M5.5 15a7.5 7.5 0 1 0 1.5-8L4 10"/></svg></button></div>
         <p class="spec"><b>Schematic.</b> Each dot stands for a very large number of molecules, and the numbers are chosen to show the idea, not real amounts. What it does show: water molecules move in both directions all the time, and cross the membrane only where they touch it; sucrose passes through the cell wall but not the membrane; the net movement of water is from the higher to the lower water potential; when the protoplast presses on the wall, the wall pushes back.</p>
       </div>
     </div>
@@ -556,7 +556,7 @@ const CADV=[["conc","Concentrations, mol dm⁻³",[["std","0 to 1.0, steps of 0.
  ["size","Cylinder size",[["same","All the same"],["vary","Different sizes"]]],["skin","Peel",[["none","Removed"],["some","Left on some ends"]]]];
 const CCTRL=[...CESS,...CADV];
 const segHTML=([k,l,o])=>`<fieldset><legend class="cl">${l}</legend><div class="seg">${o.map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}"><span>${t}</span></label>`).join("")}</div></fieldset>`;
-$("#cctrls").innerHTML=CESS.map(segHTML).join("")+`<p class="mline" id="mline"></p><div class="row"><button type="button" class="btn small" id="cstd">Reset to the example set-up</button></div>`;
+$("#cctrls").innerHTML=CESS.map(segHTML).join("")+`<p class="mline" id="mline"></p><div class="row"><button type="button" class="btn small" id="cstd">Reset settings</button></div>`;
 $("#cadv").innerHTML=CADV.map(segHTML).join("");
 /* The core investigation shows only what every student needs: the example set-up (only the speed can change) and the
  line of best fit. Changing the conditions, error bars and standard deviations belong to Investigate further and Apply. */
@@ -842,7 +842,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
-   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div>${afterRow(t)}</div>`;}
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try again</button></div>${afterRow(t)}</div>`;}
   return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;

@@ -43,7 +43,9 @@ for (const item of later.cards) {
   const window = {ocrSlug: item.lessonFile.split('/')[3], NarajosVocabularyEngine: {create(config) { entries = config.entries; return {append() {}}; }}};
   vm.runInNewContext(readFileSync(item.lessonFile, 'utf8'), {window});
   const lesson = entries.find(term => term.id === item.lessonId);
-  assert(lesson && lesson.term.toLowerCase() === item.answer, `${item.answer}: source lesson term`);
+  assert(lesson, `${item.answer}: source lesson term`);
+  if (item.shortAnswer) assert.equal(lesson.term.toLowerCase(), item.answer + (item.answer === 'translocation' ? ' (plants)' : ' (phloem)'), `${item.answer}: explicitly scoped short answer`);
+  else assert.equal(lesson.term.toLowerCase(), item.answer, `${item.answer}: source lesson term`);
   assert.match(item.evidence, /^OCR H420 specification [3456]\./);
   let expected;
   if (item.kind === 'copied') {
@@ -51,7 +53,8 @@ for (const item of later.cards) {
     expected = JSON.parse(JSON.stringify(aqa.CARDS[item.sourceCard.slice(0, split)][Number(item.sourceCard.slice(split + 1)) - 1]));
   } else {
     assert.equal(item.kind, 'lesson');
-    expected = [item.ownerClue || lesson.meaning, item.answer, item.acceptedAlternatives || []];
+    if (item.retainedClue) assert(item.differenceReason?.trim(), `${item.answer}: explain why the retained card clue differs`);
+    expected = [item.ownerClue || item.retainedClue || lesson.meaning, item.answer, item.acceptedAlternatives || []];
   }
   assert.equal(cards[item.topic].filter(card => JSON.stringify(card) === JSON.stringify(expected)).length, 1, `${item.answer}: unchanged source`);
 }
@@ -60,15 +63,32 @@ const matcher = ocr.window.KeystoneFlashMatch.create(ocr.window.OcrFlashcards.ru
 for (const [typed, answer] of [
   ['hydrophilic', 'hydrophobic'], ['hydrophobic', 'hydrophilic'], ['hexose', 'pentose'], ['pentose', 'hexose'],
   ['DNA polymerase', 'RNA polymerase'], ['RNA polymerase', 'DNA polymerase'],
-  ['co-transport', 'co-transporter'], ['co-transporter', 'co-transport']
+  ['co-transport', 'co-transporter'], ['co-transporter', 'co-transport'],
+  ['trachea', 'tracheole'], ['tracheae', 'tracheole'], ['tracheole', 'trachea'], ['tracheoles', 'trachea'],
+  ['bradycardia', 'tachycardia'], ['tachycardia', 'bradycardia']
 ]) {
   assert.equal(matcher.match(typed, [answer]), '', `${typed} must not be accepted as ${answer}`);
 }
+assert.equal(matcher.match('tracheoles', ['tracheole']), 'exact', 'the plural of tracheole is accepted');
+assert.equal(matcher.match('brachycardia', ['bradycardia']), '', 'OCR explicitly rejects brachycardia');
+assert(matcher.reject(), 'the examiner-rejected term is a definite reject');
+assert.match(matcher.note(), /does not credit/i);
+assert.equal(matcher.match('bradicardia', ['bradycardia']), 'near', 'ordinary spelling slips remain supported');
+
 for (const item of added.cards.filter(entry => entry.reviewBatch === 'module2-core-coverage')) {
   for (const alternative of item.acceptedAlternatives) {
     assert.equal(matcher.match(alternative, [item.answer, ...item.acceptedAlternatives]), 'exact', `${item.answer}: accepted alternative`);
     for (const other of all) {
       if (other[1] === item.answer) continue;
+      assert.equal(matcher.match(alternative, [other[1], ...(other[2] || [])]), '', `${alternative} must not be accepted as ${other[1]}`);
+    }
+  }
+}
+for (const item of later.cards.filter(entry => entry.acceptedAlternatives?.length)) {
+  for (const alternative of item.acceptedAlternatives) {
+    assert.equal(matcher.match(alternative, [item.answer, ...item.acceptedAlternatives]), 'exact', `${item.answer}: accepted alternative`);
+    for (const other of all) {
+      if (String(other[1]).toLowerCase() === item.answer.toLowerCase()) continue;
       assert.equal(matcher.match(alternative, [other[1], ...(other[2] || [])]), '', `${alternative} must not be accepted as ${other[1]}`);
     }
   }

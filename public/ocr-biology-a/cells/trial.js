@@ -67,9 +67,10 @@
       // The three course route controls above already show the active route.
       lesson.querySelector('.osm-routes')?.remove();
     } else {
-      window.ALevelExamSkills.mountCourseLesson(lesson, family, {revise:route==='revise'});
+      window.OcrLessonChecks.page(lesson, notes);
     }
   }
+  document.querySelector('[data-exam-traps]')?.addEventListener('click',()=>window.ALevelExamTrapPanel.open());
   document.querySelectorAll('[data-route]').forEach(button=>button.addEventListener('click',()=>mount(button.dataset.route)));
   window.addEventListener('hashchange', () => {
     if (challengePilot && location.hash.startsWith('#ocr-cell-challenge?')) mount('challenge');

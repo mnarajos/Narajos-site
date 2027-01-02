@@ -82,7 +82,7 @@ try {
     await rate.getByRole("textbox").fill("1/45 s⁻¹");
     await rate.getByRole("textbox").press("Enter");
     assert.equal(await rate.getByRole("status").getAttribute("data-outcome"), "supported");
-    assert.match(await rate.locator('[data-learning-feedback="correct"]').textContent(), /^(Correct!|Well done!|Nicely done!|That’s right!|Spot on!|Nailed it!|Lovely stuff!|That’s the one!)$/);
+    assert.match(await rate.locator('[data-learning-feedback="correct"]').textContent(), /^(Correct!|Well done!|Nicely done!|That’s right!|Spot on!|Academic weapon\.|Nailed it!|Lovely stuff!|That’s the one!)$/);
 
     const method = page.locator(".rp-question").last();
     await page.clock.install();
@@ -104,7 +104,7 @@ try {
     await method.getByRole("button", { name: "Check answer" }).click();
     const correct = method.getByRole("status");
     assert.equal(await correct.getAttribute("data-outcome"), "independent");
-    assert.match(await correct.locator('[data-learning-feedback="correct"]').textContent(), /^(Correct!|Well done!|Nicely done!|That’s right!|Spot on!|Nailed it!|Lovely stuff!|That’s the one!)$/);
+    assert.match(await correct.locator('[data-learning-feedback="correct"]').textContent(), /^(Correct!|Well done!|Nicely done!|That’s right!|Spot on!|Academic weapon\.|Nailed it!|Lovely stuff!|That’s the one!)$/);
     assert.match(await correct.textContent(), /Mixing starts the reaction/);
 
     await page.reload();
@@ -115,7 +115,7 @@ try {
     await method.getByRole("radio", { name: /warm the milk and buffered trypsin separately/i }).check();
     await method.getByRole("button", { name: "Check answer" }).click();
     assert.equal(await correct.getAttribute("data-outcome"), "revised");
-    assert.match(await correct.locator('[data-learning-feedback="correct"]').textContent(), /^(Correct!|Well done!|Nicely done!|That’s right!|Spot on!|Nailed it!|Lovely stuff!|That’s the one!)$/);
+    assert.match(await correct.locator('[data-learning-feedback="correct"]').textContent(), /^(Correct!|Well done!|Nicely done!|That’s right!|Spot on!|Academic weapon\.|Nailed it!|Lovely stuff!|That’s the one!)$/);
 
     await page.goto(course + "#practical-2");
     await page.locator(".rp-full-practical > summary").click();

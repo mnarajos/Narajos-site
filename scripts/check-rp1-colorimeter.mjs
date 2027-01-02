@@ -28,7 +28,7 @@ try {
    }else if(st.type==='apply'){
     await page.locator('[data-k=ya]').fill(String(st.v.ty));await page.locator('[data-k=ga]').fill(String(st.v.slope));
    }
-   await page.locator('#check').click();assert.match(await page.locator('#task').innerText(),/Correct|Well done|Nicely done|That’s right|Spot on|Nailed it|Lovely stuff|That’s the one/g);
+   await page.locator('#check').click();assert.match(await page.locator('#task').innerText(),/Correct|Well done|Nicely done|That’s right|Spot on|Academic weapon|Nailed it|Lovely stuff|That’s the one/g);
    if(st.type==='mcq'||st.type==='zero'){
     const selected=await page.locator('#task input:checked').inputValue();
     const label=await page.locator('#task input:checked').locator('..').innerText();
@@ -36,7 +36,7 @@ try {
     assert.equal(await page.locator('#task input:checked').inputValue(),selected);
     assert.equal(await page.locator('#task input:checked').locator('..').innerText(),label);
    }
-   if(i===4){await page.reload();assert.match(await page.locator('#task').innerText(),/Correct|Well done|Nicely done|That’s right|Spot on|Nailed it|Lovely stuff|That’s the one/g);}
+   if(i===4){await page.reload();assert.match(await page.locator('#task').innerText(),/Correct|Well done|Nicely done|That’s right|Spot on|Academic weapon|Nailed it|Lovely stuff|That’s the one/g);}
    await page.locator('#next').click();
   }
   assert.match(await page.locator('#task').innerText(),/Done/);assert.deepEqual(errors,[]);
@@ -44,7 +44,7 @@ try {
  }
  for(const seed of [0,1,2]){
   const page=await browser.newPage();await page.addInitScript(seed=>{localStorage.setItem('nj-rp1-v1','core progress');localStorage.setItem('nj-rp1-colorimeter-v1',JSON.stringify({step:8,done:{},ans:{},tries:{},help:{},seed}));},seed);
-  await page.goto(base+'/alevel/enzyme-rate/colorimeter/#step-9');const v=await page.evaluate(()=>window.__col.V);await page.locator('[data-k=ya]').fill(String(v.ty));await page.locator('[data-k=ga]').fill(String(v.slope));await page.locator('#check').click();assert.match(await page.locator('#task').innerText(),/Correct|Well done|Nicely done|That’s right|Spot on|Nailed it|Lovely stuff|That’s the one/g);assert.equal(await page.evaluate(()=>localStorage.getItem('nj-rp1-v1')),'core progress');await page.close();
+  await page.goto(base+'/alevel/enzyme-rate/colorimeter/#step-9');const v=await page.evaluate(()=>window.__col.V);await page.locator('[data-k=ya]').fill(String(v.ty));await page.locator('[data-k=ga]').fill(String(v.slope));await page.locator('#check').click();assert.match(await page.locator('#task').innerText(),/Correct|Well done|Nicely done|That’s right|Spot on|Academic weapon|Nailed it|Lovely stuff|That’s the one/g);assert.equal(await page.evaluate(()=>localStorage.getItem('nj-rp1-v1')),'core progress');await page.close();
  }
  console.log('RP1 colorimeter: all ten tasks, wrong and correct feedback, direct entry, help timing, persistence and layouts passed.');
 }finally{await browser.close();await new Promise(r=>server.close(r));}

@@ -1,0 +1,173 @@
+{
+  "status": "draft-not-for-learner-display",
+  "specification": "OCR Biology A H420 3.1.3(d)",
+  "source": "plant-transport-source.json",
+  "evidence": [
+    {
+      "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "use": "3.1.3(d): water pathways are limited to apoplast and symplast."
+    }
+  ],
+  "learnDraft": [
+    {
+      "title": "The apoplast pathway",
+      "text": [
+        "The apoplast is the network of plant cell walls and spaces outside cell-surface membranes. Water can move through water-filled parts of this network."
+      ],
+      "question": {
+        "t": "mcq",
+        "tier": "F",
+        "q": "What is the apoplast pathway?",
+        "opts": [
+          "Water movement through cell walls and spaces outside cell-surface membranes",
+          "Water movement only through cytoplasm",
+          "Movement of sugar inside phloem sieve tubes",
+          "Water movement from the leaf into the atmosphere only"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Cytoplasm is inside cell-surface membranes.",
+          "Phloem transports dissolved organic substances.",
+          "The pathway also describes movement across root tissues."
+        ],
+        "why": "The apoplast is the network of cell walls and spaces outside cell-surface membranes."
+      }
+    },
+    {
+      "title": "The symplast pathway",
+      "text": [
+        "The symplast is the cytoplasm of living plant cells connected by channels called plasmodesmata.",
+        "Water enters the symplast by crossing a cell-surface membrane. It then moves between cells through plasmodesmata."
+      ],
+      "question": {
+        "t": "mcq",
+        "tier": "F",
+        "q": "What connects the cytoplasm of adjacent cells in the symplast?",
+        "opts": [
+          "Plasmodesmata",
+          "Sieve plates",
+          "Stomata",
+          "Lignin"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Sieve plates connect sieve-tube elements.",
+          "Stomata are pores in the epidermis.",
+          "Lignin strengthens xylem vessel walls."
+        ],
+        "why": "Plasmodesmata are channels connecting the cytoplasm of adjacent plant cells."
+      }
+    },
+    {
+      "title": "The endodermis",
+      "text": [
+        "An endodermis is a layer of cells surrounding the vascular tissue in a root. A band in its cell walls, called the Casparian strip, blocks the pathway through the walls at this layer.",
+        "The wall pathway is blocked here, so water moving towards the xylem must cross a cell-surface membrane."
+      ],
+      "question": {
+        "t": "mcq",
+        "tier": "F",
+        "q": "What happens to the apoplast pathway at the Casparian strip?",
+        "opts": [
+          "The wall pathway is blocked, so water must cross a cell-surface membrane",
+          "Water passes freely through the strip in cell walls",
+          "Water is converted into sucrose",
+          "The xylem vessel disappears"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "The strip forms a barrier in the endodermal wall.",
+          "Water and sucrose are different substances.",
+          "The strip is in the endodermis surrounding the vascular tissue."
+        ],
+        "why": "The Casparian strip blocks the route through cell walls at the endodermis."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What is the apoplast pathway?",
+      "opts": [
+        "Water movement through cell walls and spaces outside cell-surface membranes",
+        "Water movement only through cytoplasm",
+        "Movement of sugar inside phloem sieve tubes",
+        "Water movement from the leaf into the atmosphere only"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Cytoplasm is inside cell-surface membranes.",
+        "Phloem transports dissolved organic substances.",
+        "The pathway also describes movement across root tissues."
+      ],
+      "why": "The apoplast is the network of cell walls and spaces outside cell-surface membranes."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What connects the cytoplasm of adjacent cells in the symplast?",
+      "opts": [
+        "Plasmodesmata",
+        "Sieve plates",
+        "Stomata",
+        "Lignin"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Sieve plates connect sieve-tube elements.",
+        "Stomata are pores in the epidermis.",
+        "Lignin strengthens xylem vessel walls."
+      ],
+      "why": "Plasmodesmata are channels connecting the cytoplasm of adjacent plant cells."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What happens to the apoplast pathway at the Casparian strip?",
+      "opts": [
+        "The wall pathway is blocked, so water must cross a cell-surface membrane",
+        "Water passes freely through the strip in cell walls",
+        "Water is converted into sucrose",
+        "The xylem vessel disappears"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The strip forms a barrier in the endodermal wall.",
+        "Water and sucrose are different substances.",
+        "The strip is in the endodermis surrounding the vascular tissue."
+      ],
+      "why": "The Casparian strip blocks the route through cell walls at the endodermis."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "When water enters a root cell down a water-potential gradient, which process is involved?",
+      "opts": [
+        "Osmosis",
+        "Active transport of water",
+        "Translocation",
+        "Photosynthesis"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Osmosis is passive movement down a water-potential gradient.",
+        "Translocation transports assimilates in phloem.",
+        "Photosynthesis uses light energy to make organic substances."
+      ],
+      "why": "Osmosis is the net movement of water across a partially permeable membrane from higher to lower water potential."
+    }
+  ],
+  "reviewNotes": [
+    "The three original pathway explanations are copied from the retained AQA plant question bank.",
+    "The Casparian strip is an explanatory detail in that source; the OCR specification explicitly names apoplast and symplast.",
+    "AQA root-pathway diagrams and the full attached question bank remain in the pinned source copy. Integration, OCR dictionary/card tags and independent review remain."
+  ]
+}

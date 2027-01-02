@@ -96,9 +96,9 @@ export async function checkCompactCatchupFigures(browser, base) {
 
       // Practical recap has a non-numeric teaching graph; it must leave the
       // page when the learner goes to independent questions.
-      // Osmosis is a step-by-step lesson: its key-idea figures must leave the
+      // Biodiversity is a step-by-step lesson: its key-idea figures must leave the
       // page when the learner goes straight to the independent questions.
-      await page.goto(base + '/alevel/#catchup-a2-osmosis');
+      await page.goto(base + '/alevel/#catchup-a4-biodiv');
       const keyFigure = page.locator('.al-key figure').first();
       await keyFigure.waitFor();
       assert.equal(await page.locator('details.al-key-notes').count(), 0, 'step lessons have no second copy of the notes');

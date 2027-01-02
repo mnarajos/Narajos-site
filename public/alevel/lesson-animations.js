@@ -32,6 +32,8 @@
   "a6/actionpot/0": ["axon-voltage-gated-channels", "axon-action-potential-propagation"],
   // After the numbered explanation, above "Conduction along a myelinated axon": both axons side by side, then why.
   "a6/speed/0": ["axon-conduction-side-by-side", "axon-myelin-insulation"],
+  // Above "The refractory region and impulse direction": one direction and the maximum frequency, then why (one place on the membrane).
+  "a6/speed/1": ["axon-refractory-period", "axon-refractory-mechanism", "beyond-spec:sodium-channel-inactivation"],
   // Above "Calcium triggers transmitter release" (the synapse lesson has named note groups; see index.html).
   "a6/synapse/0": ["synapse-calcium-channels"],
   // Above "Induced fit at the active site".
@@ -45,7 +47,10 @@
  window.ALevelLessonAnimations = {
   render(topic, concept, group) {
    const names = placements[topic + "/" + concept + "/" + group];
-   return names ? names.map(name => `<lesson-animation resource="${name}"></lesson-animation>`).join("") : "";
+   // "beyond-spec:name" places a closed Beyond Spec disclosure (see /assets/beyond-spec.js) after the animation it extends.
+   return names ? names.map(name => name.startsWith("beyond-spec:")
+    ? `<beyond-spec resource="${name.slice(12)}"></beyond-spec>`
+    : `<lesson-animation resource="${name}"></lesson-animation>`).join("") : "";
   }
  };
 })();

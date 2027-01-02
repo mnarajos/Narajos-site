@@ -14,6 +14,8 @@ for(const task of Object.values(comparableChallenge.tasks))delete task.teaching;
 for(const id of draft.challenge.ids)assert(draft.challenge.tasks[id].teaching?.includes("<li>"),`${id} needs task-specific teaching`);
 assert.match(comparableChallenge.tasks['li-energy'].correct,/Extra mass: 68\.8 − 30 = 38\.8 g/);
 comparableChallenge.tasks['li-energy'].correct=source.challenge.tasks['li-energy'].correct;
+// The Hint is a nudge in the OCR copy; retain the source snapshot.
+comparableChallenge.tasks['li-energy'].hints=source.challenge.tasks['li-energy'].hints;
 assert.deepEqual(comparableChallenge,source.challenge);
 assert.equal(draft.questionEvidence.length,draft.questions.length);
 

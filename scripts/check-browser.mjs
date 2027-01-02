@@ -339,13 +339,13 @@ try{
  await pilotPage.locator(".school-completion").waitFor();
  await pilotPage.goto(base+"/science-catch-up/?year=11");
  await pilotPage.evaluate(()=>localStorage.setItem("gcse-test-progress","kept"));
- const clearCatchup=pilotPage.getByRole("button",{name:"Clear progress for these lessons",exact:true});
- const clearDialog=pilotPage.getByRole("dialog",{name:"Clear progress for these lessons?"});
+ const clearCatchup=pilotPage.getByRole("button",{name:"Delete saved work for these lessons",exact:true});
+ const clearDialog=pilotPage.getByRole("dialog",{name:"Delete saved work for these lessons?"});
  await clearCatchup.click();
  await clearDialog.getByRole("button",{name:"Cancel",exact:true}).click();
  assert(await pilotPage.evaluate(()=>!!localStorage.getItem("narajos.catchup.v1.9.osmosis")));
  await clearCatchup.click();
- await clearDialog.getByRole("button",{name:"Clear progress",exact:true}).click();
+ await clearDialog.getByRole("button",{name:"Delete saved work",exact:true}).click();
  await pilotPage.getByText("Saved lesson progress cleared.",{exact:true}).waitFor();
  assert(await clearCatchup.isHidden());
  assert.deepEqual(await pilotPage.evaluate(()=>[Object.keys(localStorage).filter(k=>k.startsWith("narajos.catchup.v1.")),localStorage.getItem("gcse-test-progress")]),[[],"kept"]);
@@ -1714,7 +1714,7 @@ try{
  await navPage.reload();
  assert(await comparison.isVisible(),"The checked stage should survive a refresh");
  await navPage.getByRole("button",{name:"Back to granite",exact:true}).press("Enter");
- await igneous.getByText("Restart paragraph",{exact:true}).press("Enter");
+ await igneous.getByText("Start paragraph again",{exact:true}).press("Enter");
  await igneous.getByRole("button",{name:"Start again",exact:true}).press("Enter");
  await navPage.getByRole("button",{name:"Back to sandstone",exact:true}).press("Enter");
  assert(await advance.isVisible(),"Restarting granite must preserve the checked sandstone paragraph");

@@ -76,7 +76,7 @@ tripleMore("tc-alloys",[
 ]);
 // ---------- Biology ----------
 tripleMore("tb-culture",[
- ["F","A clear zone has a diameter of 1.6 cm. Calculate its area in mm². Use π = 3.14.","201 mm²","804 mm² – using the diameter instead of the radius.","1.6 cm = 16 mm. r = 16 ÷ 2 = 8 mm. 3.14 × 8 × 8 = 201 mm²."]
+ ["F","A clear zone has a diameter of 1.6 cm. Calculate its area in mm². Use π = 3.14.","200.96 mm² (201 mm² if rounded)","804 mm² – using the diameter instead of the radius.","1.6 cm = 16 mm. r = 16 ÷ 2 = 8 mm. 3.14 × 8 × 8 = 200.96 mm²."]
 ]);
 tripleMore("tb-biomass",[
  ["F","A field has 1.5 tonnes of grass. Cows eating it gain 120 kg of biomass. Calculate the efficiency of the transfer. (1 tonne = 1000 kg)","8%","8000% – not changing tonnes to kg.","1.5 tonnes = 1500 kg. 120 ÷ 1500 × 100% = 8%."]

@@ -1564,6 +1564,411 @@
         "public/alevel/take-home-data-1.js",
         "public/alevel/exam-traps-data.js"
       ]
+    },
+    {
+      "id": "module3-lungs",
+      "aqaConcept": "lungs",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-extra-figures.js",
+      "ocr": "public/ocr-biology-a/module3/lungs/",
+      "snapshot": "data/ocr-biology-a/module3/exchange-batch-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/lungs/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/lungs/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/exchange-batch-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/lungs/revise/index.html",
+        "public/ocr-biology-a/module3/lungs/revise/questions.js",
+        "public/ocr-biology-a/module3/lungs/revise/photos.js",
+        "public/ocr-biology-a/module3/lungs/learn.js",
+        "public/ocr-biology-a/module3/lungs/vocabulary.js",
+        "public/ocr-biology-a/module3/lungs/trial.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-extra-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js"
+      ]
+    },
+    {
+      "id": "module3-fish",
+      "aqaConcept": "fish",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-extra-figures.js",
+      "ocr": "public/ocr-biology-a/module3/fish/",
+      "snapshot": "data/ocr-biology-a/module3/exchange-batch-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/fish/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/fish/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/exchange-batch-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/fish/revise/index.html",
+        "public/ocr-biology-a/module3/fish/revise/questions.js",
+        "public/ocr-biology-a/module3/fish/revise/photos.js",
+        "public/ocr-biology-a/module3/fish/learn.js",
+        "public/ocr-biology-a/module3/fish/vocabulary.js",
+        "public/ocr-biology-a/module3/fish/trial.js",
+        "public/ocr-biology-a/module3/fish/practice/index.html",
+        "public/ocr-biology-a/module3/fish/practice/marking.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-extra-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-hub.js",
+        "public/alevel/independent-practice/haemoglobin-evidence/index.html",
+        "public/alevel/independent-practice/haemoglobin-evidence/marking.js"
+      ]
+    },
+    {
+      "id": "module3-insects",
+      "aqaConcept": "insects",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-extra-figures.js",
+      "ocr": "public/ocr-biology-a/module3/insects/",
+      "snapshot": "data/ocr-biology-a/module3/exchange-batch-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/insects/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/insects/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/exchange-batch-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/insects/revise/index.html",
+        "public/ocr-biology-a/module3/insects/revise/questions.js",
+        "public/ocr-biology-a/module3/insects/revise/photos.js",
+        "public/ocr-biology-a/module3/insects/learn.js",
+        "public/ocr-biology-a/module3/insects/vocabulary.js",
+        "public/ocr-biology-a/module3/insects/trial.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-extra-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/lesson-photos.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-hub.js"
+      ]
+    },
+    {
+      "id": "module3-dissection",
+      "aqaConcept": "dissect",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-extra-figures.js",
+      "ocr": "public/ocr-biology-a/module3/dissect/",
+      "snapshot": "data/ocr-biology-a/module3/exchange-batch-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/dissect/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/dissect/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/exchange-batch-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/dissect/revise/index.html",
+        "public/ocr-biology-a/module3/dissect/revise/questions.js",
+        "public/ocr-biology-a/module3/dissect/revise/photos.js",
+        "public/ocr-biology-a/module3/dissect/learn.js",
+        "public/ocr-biology-a/module3/dissect/vocabulary.js",
+        "public/ocr-biology-a/module3/dissect/trial.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-extra-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/lesson-photos.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js"
+      ]
+    },
+    {
+      "id": "module3-circulation",
+      "aqaConcept": "circulation",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-figures.js",
+      "ocr": "public/ocr-biology-a/module3/circulation/",
+      "snapshot": "data/ocr-biology-a/module3/animal-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/circulation/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/circulation/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/animal-transport-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/circulation/revise/index.html",
+        "public/ocr-biology-a/module3/circulation/revise/questions.js",
+        "public/ocr-biology-a/module3/circulation/revise/photos.js",
+        "public/ocr-biology-a/module3/circulation/learn.js",
+        "public/ocr-biology-a/module3/circulation/vocabulary.js",
+        "public/ocr-biology-a/module3/circulation/trial.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js"
+      ]
+    },
+    {
+      "id": "module3-vessels",
+      "aqaConcept": "vessels",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-figures.js",
+      "ocr": "public/ocr-biology-a/module3/vessels/",
+      "snapshot": "data/ocr-biology-a/module3/animal-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/vessels/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/vessels/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/animal-transport-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/vessels/revise/index.html",
+        "public/ocr-biology-a/module3/vessels/revise/questions.js",
+        "public/ocr-biology-a/module3/vessels/revise/photos.js",
+        "public/ocr-biology-a/module3/vessels/learn.js",
+        "public/ocr-biology-a/module3/vessels/vocabulary.js",
+        "public/ocr-biology-a/module3/vessels/trial.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-figures.js",
+        "public/alevel/catchup-exchange-extra-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js"
+      ]
+    },
+    {
+      "id": "module3-heart",
+      "aqaConcept": "heart",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-extra-figures.js",
+      "ocr": "public/ocr-biology-a/module3/heart/",
+      "snapshot": "data/ocr-biology-a/module3/animal-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/heart/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/heart/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/animal-transport-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/heart/revise/index.html",
+        "public/ocr-biology-a/module3/heart/revise/questions.js",
+        "public/ocr-biology-a/module3/heart/revise/photos.js",
+        "public/ocr-biology-a/module3/heart/learn.js",
+        "public/ocr-biology-a/module3/heart/vocabulary.js",
+        "public/ocr-biology-a/module3/heart/trial.js",
+        "public/ocr-biology-a/module3/heart/practice/index.html",
+        "public/ocr-biology-a/module3/heart/practice/marking.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-extra-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-hub.js",
+        "public/alevel/independent-practice/heart-dissection-evidence/index.html",
+        "public/alevel/independent-practice/heart-dissection-evidence/marking.js"
+      ]
+    },
+    {
+      "id": "module3-cardiac-coordination",
+      "aqaConcept": "heartrate",
+      "aqaTopic": "a6",
+      "aqaLearnSource": "public/alevel/catchup-cardiac-figures.js",
+      "ocr": "public/ocr-biology-a/module3/cardiac-coordination/",
+      "snapshot": "data/ocr-biology-a/module3/heartrate-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/cardiac-coordination/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/cardiac-coordination/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/heartrate-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/cardiac-coordination/revise/index.html",
+        "public/ocr-biology-a/module3/cardiac-coordination/revise/questions.js",
+        "public/ocr-biology-a/module3/cardiac-coordination/learn.js",
+        "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+        "public/ocr-biology-a/module3/cardiac-coordination/trial.js",
+        "public/ocr-biology-a/module3/cardiac-coordination/revise/photos.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic6.js",
+        "public/alevel/catchup-cardiac-figures.js",
+        "public/alevel/vocabulary-topics-5-8.js",
+        "public/alevel/exam-notes-data.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/lesson-hub.js",
+        "public/teaching/simulations/cardiac-cycle/index.html"
+      ]
+    },
+    {
+      "id": "module3-haemo",
+      "aqaConcept": "haemo",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-figures.js",
+      "ocr": "public/ocr-biology-a/module3/haemo/",
+      "snapshot": "data/ocr-biology-a/module3/animal-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/haemo/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/haemo/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/haemoglobin-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/haemo/revise/index.html",
+        "public/ocr-biology-a/module3/haemo/revise/questions.js",
+        "public/ocr-biology-a/module3/haemo/learn.js",
+        "public/ocr-biology-a/module3/haemo/vocabulary.js",
+        "public/ocr-biology-a/module3/haemo/trial.js",
+        "public/ocr-biology-a/module3/fish/practice/index.html",
+        "public/ocr-biology-a/module3/fish/practice/marking.js",
+        "public/ocr-biology-a/module3/haemo/revise/photos.js"
+      ],
+      "sources": [
+        "public/alevel/catchup-exchange-figures.js",
+        "public/alevel/haemoglobin-evidence/learning.js",
+        "public/alevel/haemoglobin-evidence/index.html",
+        "public/alevel/independent-practice/haemoglobin-evidence/index.html",
+        "public/alevel/independent-practice/haemoglobin-evidence/marking.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-hub.js"
+      ]
+    },
+    {
+      "id": "module3-bohr",
+      "aqaConcept": "bohr",
+      "aqaStart": " {id:\"bohr\",pick:19,title:",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-figures.js",
+      "ocr": "public/ocr-biology-a/module3/bohr/",
+      "snapshot": "data/ocr-biology-a/module3/animal-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/bohr/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/bohr/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/haemoglobin-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/bohr/revise/index.html",
+        "public/ocr-biology-a/module3/bohr/revise/questions.js",
+        "public/ocr-biology-a/module3/bohr/learn.js",
+        "public/ocr-biology-a/module3/bohr/vocabulary.js",
+        "public/ocr-biology-a/module3/bohr/trial.js",
+        "public/ocr-biology-a/module3/haemo/lesson.js",
+        "public/ocr-biology-a/module3/fish/practice/index.html",
+        "public/ocr-biology-a/module3/fish/practice/marking.js",
+        "public/ocr-biology-a/module3/bohr/revise/photos.js"
+      ],
+      "sources": [
+        "public/alevel/catchup-exchange-figures.js",
+        "public/alevel/haemoglobin-evidence/learning.js",
+        "public/alevel/haemoglobin-evidence/index.html",
+        "public/alevel/independent-practice/haemoglobin-evidence/index.html",
+        "public/alevel/independent-practice/haemoglobin-evidence/marking.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-hub.js"
+      ]
+    },
+    {
+      "id": "module3-xylem",
+      "aqaConcept": "xylem",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-transport-figures.js",
+      "ocr": "public/ocr-biology-a/module3/xylem/",
+      "snapshot": "data/ocr-biology-a/module3/plant-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/xylem/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/xylem/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/plant-transport-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/xylem/revise/index.html",
+        "public/ocr-biology-a/module3/xylem/revise/questions.js",
+        "public/ocr-biology-a/module3/xylem/learn.js",
+        "public/ocr-biology-a/module3/xylem/vocabulary.js",
+        "public/ocr-biology-a/module3/xylem/trial.js",
+        "public/ocr-biology-a/module3/xylem/practice/index.html",
+        "public/ocr-biology-a/module3/xylem/practice/marking.js",
+        "public/ocr-biology-a/module3/xylem/revise/photos.js",
+        "public/ocr-biology-a/module3/plant-transport-extra/index.html",
+        "public/ocr-biology-a/module3/plant-transport-extra/page.js",
+        "public/ocr-biology-a/module3/plant-transport-extra/plant-transport.js",
+        "public/ocr-biology-a/module3/plant-transport-extra/questions.json",
+        "public/ocr-biology-a/module3/plant-transport-extra/root-pathways.svg",
+        "public/ocr-biology-a/module3/plant-transport-extra/transport-tissues.svg",
+        "public/ocr-biology-a/module3/plant-transport-extra/plant-transport.css"
+      ],
+      "sources": [
+        "public/alevel/catchup-transport-figures.js",
+        "public/alevel/catchup-xylem-water-potential.js",
+        "public/alevel/catchup-transpiration-air.js",
+        "public/alevel/plant-transport/plant-transport.js",
+        "public/alevel/plant-transport/questions.json",
+        "public/alevel/plant-transport/root-pathways.svg",
+        "public/alevel/independent-practice/plant-transport-evidence/index.html",
+        "public/alevel/independent-practice/plant-transport-evidence/marking.js",
+        "public/alevel/lesson-photos.js",
+        "public/assets/own-photos/xylem-cells-thick-red-walls.webp",
+        "public/assets/own-photos/potometer-set-up-with-ruler.webp",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js"
+      ]
+    },
+    {
+      "id": "module3-phloem",
+      "aqaConcept": "phloem",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-phloem-loading.js",
+      "ocr": "public/ocr-biology-a/module3/phloem/",
+      "snapshot": "data/ocr-biology-a/module3/plant-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/phloem/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/phloem/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/plant-transport-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/phloem/revise/index.html",
+        "public/ocr-biology-a/module3/phloem/revise/questions.js",
+        "public/ocr-biology-a/module3/phloem/learn.js",
+        "public/ocr-biology-a/module3/phloem/vocabulary.js",
+        "public/ocr-biology-a/module3/phloem/trial.js",
+        "public/ocr-biology-a/module3/xylem/practice/index.html",
+        "public/ocr-biology-a/module3/xylem/practice/marking.js",
+        "public/ocr-biology-a/module3/phloem/revise/photos.js",
+        "public/ocr-biology-a/module3/plant-transport-extra/index.html",
+        "public/ocr-biology-a/module3/plant-transport-extra/page.js",
+        "public/ocr-biology-a/module3/plant-transport-extra/plant-transport.js",
+        "public/ocr-biology-a/module3/plant-transport-extra/questions.json",
+        "public/ocr-biology-a/module3/plant-transport-extra/root-pathways.svg",
+        "public/ocr-biology-a/module3/plant-transport-extra/transport-tissues.svg",
+        "public/ocr-biology-a/module3/plant-transport-extra/plant-transport.css"
+      ],
+      "sources": [
+        "public/alevel/catchup-phloem-loading.js",
+        "public/alevel/catchup-phloem-tracer.js",
+        "public/alevel/catchup-transport-figures.js",
+        "public/alevel/plant-transport/plant-transport.js",
+        "public/alevel/plant-transport/questions.json",
+        "public/alevel/independent-practice/plant-transport-evidence/index.html",
+        "public/alevel/independent-practice/plant-transport-evidence/marking.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-hub.js"
+      ]
+    },
+    {
+      "id": "module3-leafgas",
+      "aqaConcept": "leafgas",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-figures.js",
+      "ocr": "public/ocr-biology-a/module3/leafgas/",
+      "snapshot": "data/ocr-biology-a/module3/plant-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/leafgas/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/leafgas/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/plant-transport-review.json",
+      "photoFigure": "stomata-guard-cells",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/leafgas/revise/index.html",
+        "public/ocr-biology-a/module3/leafgas/revise/questions.js",
+        "public/ocr-biology-a/module3/leafgas/revise/photos.js",
+        "public/ocr-biology-a/module3/leafgas/learn.js",
+        "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+        "public/ocr-biology-a/module3/leafgas/trial.js"
+      ],
+      "sources": [
+        "public/alevel/catchup-exchange-figures.js",
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/lesson-photos.js",
+        "public/assets/own-photos/stomata-guard-cells-light-microscope.webp",
+        "public/assets/own-photos/potted-cactus-with-spines.webp",
+        "public/assets/own-photos/bank/own-161.webp",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js"
+      ]
     }
   ],
   "exceptions": [
@@ -3542,6 +3947,18 @@
       "reason": "OCR course release: labels, titles and course links changed; ventilation follows OCR 3.1.1 wording. AQA teaching needs no matching change."
     },
     {
+      "id": "module3-ventilation",
+      "aqa": "4a7ea83079ba13bea7de70e4aa6ab9a1bc3c21dd0053493a9ce18895752600c1",
+      "ocr": "470872364799e02f2eb621c2127f6c2ef1cf91a8d0e689d66ce352f9b6c5c291",
+      "reason": "OCR adds question-specific Reteach; AQA Reteach is being reviewed separately under issue 1974."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "6258605d2e5b5fb2245c03128a8fe6eb96b984d0b2b0af9440e9ddd588f325d1",
+      "ocr": "470872364799e02f2eb621c2127f6c2ef1cf91a8d0e689d66ce352f9b6c5c291",
+      "reason": "OCR adds question-specific Reteach; AQA Reteach is being reviewed separately under issue 1974."
+    },
+    {
       "id": "microscopy",
       "aqa": "6963c38b0782f491621a007befc9b9349b88f7dae73813e8442f6484fa7415ce",
       "ocr": "31643077ee75d810cee46acde18327aae61dab56fa8b897159e184c1fa8a845f",
@@ -4104,6 +4521,1002 @@
       "aqa": "a973232daadac6c2466c3e42d42a51f8fb322c5c0f4bf95cabd2225dfad69ec6",
       "ocr": "47412b7af9c20e7d6531ac1b6075f8b8608914a64e4d1141d00b72d91930efac",
       "reason": "OCR-first question-specific Reteach for issue 1974; the matching AQA Challenge explanations are reviewed separately."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "c4637948ca8e14097e902c466b3c17f6c207c88a7fdd565ac727e442ef3a4136",
+      "ocr": "0733a3168f0c4f57550a77a4b8fc2470364f7c0b145e45bb0e436933c320822d",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "0e49d743edc20dde19d45f6cb74635c3f06de8bd04341ce9711861110d5b654d",
+      "ocr": "a698b815907279211a1812e4e44e00795832c3f24b602ed1303d359e7c2d351c",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "e26d9bb9b992741038ecbdc0fa2fa6fa4265ed5b943ffbd35e02179191e5d9e0",
+      "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
+      "ocr": "5e268557778c508ddb2b88f52517044f4ff1be30175e48cb9dff6ad86d32c602",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "e26d9bb9b992741038ecbdc0fa2fa6fa4265ed5b943ffbd35e02179191e5d9e0",
+      "ocr": "470872364799e02f2eb621c2127f6c2ef1cf91a8d0e689d66ce352f9b6c5c291",
+      "reason": "AQA changed a fractionation take-home message in a shared source file; its ventilation material is unchanged. OCR ventilation adds question-specific Reteach, reviewed separately under issue 1974."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
+      "ocr": "470872364799e02f2eb621c2127f6c2ef1cf91a8d0e689d66ce352f9b6c5c291",
+      "reason": "AQA changed a fractionation take-home message in a shared source file; its spirometry material is unchanged. OCR spirometry adds question-specific Reteach, reviewed separately under issue 1974."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "e358c9fb24ae445fb85b2d9e6b39af4f8457b67fdcdf33bb7a1e9aa03d70f497",
+      "ocr": "eb39f57b94e0033b2e07cbddaa39563d38bdd0b82b701acaf79819bd50abc882",
+      "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "c9dace16076cbb400926c8c31cf7eebf27ebeaaf5631cedbcf086a3fcd8886a1",
+      "ocr": "98732c431a52432049d9cb8208d38f971510635ef5b9bbb809b23d7d0fc924d6",
+      "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "d64ff7d7b07ba26b7e9733df4989bcf3e3376c52fb5c7ddc2bd738a80f046837",
+      "ocr": "61238ac28fbc9e36570f6e7943ce14ffa6f9985001720901780ad342c53ac00f",
+      "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "c4637948ca8e14097e902c466b3c17f6c207c88a7fdd565ac727e442ef3a4136",
+      "ocr": "456c7bb4dc0b3759c9ed5bc4c84aa86a321010aa1bdcb711aa5da9846bbb7d75",
+      "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "0e49d743edc20dde19d45f6cb74635c3f06de8bd04341ce9711861110d5b654d",
+      "ocr": "b5f99fc5f2fa8fcd320cf42d266f7ce6c45f102e5c3853887f5d2306cc36e8a3",
+      "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "e26d9bb9b992741038ecbdc0fa2fa6fa4265ed5b943ffbd35e02179191e5d9e0",
+      "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0",
+      "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
+      "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0",
+      "reason": "Button words only (Try again, Start again, Reset, replay icon, Delete saved work): the teaching on both courses is unchanged, so the other twin needs no edit."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "e26d9bb9b992741038ecbdc0fa2fa6fa4265ed5b943ffbd35e02179191e5d9e0",
+      "ocr": "0f6409ee42fb364494884998243b335baadad879028d6000163a485eba1fa13b",
+      "reason": "Main standardises reset and repeat button labels in the OCR revision page; questions and science are unchanged. Existing OCR-specific Reteach and the unrelated AQA fractionation source change remain reviewed separately."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "cc4b1fd5808e7186ccd4af69d36ac6ae8c34e620dccaea28d9b7891999afefea",
+      "ocr": "0f6409ee42fb364494884998243b335baadad879028d6000163a485eba1fa13b",
+      "reason": "Main standardises reset and repeat button labels in the OCR revision page; questions and science are unchanged. Existing OCR-specific Reteach and the unrelated AQA fractionation source change remain reviewed separately."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "40198a657198570c12b05cbcaf86d49e2cff062ad91856bdcc72601acd83dc50",
+      "ocr": "98732c431a52432049d9cb8208d38f971510635ef5b9bbb809b23d7d0fc924d6",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "d657a37a2fdf28638befedada48200855e127122c3d37e3e996801062f3f103a",
+      "ocr": "61238ac28fbc9e36570f6e7943ce14ffa6f9985001720901780ad342c53ac00f",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "b7c3ce3ba6553f79fca125fbe7c3c4077c2d96c09a24398f9a1270bef67b29be",
+      "ocr": "e0753df20d563d3977faaeaa5be4e7a3937c675995e7ac402d1fcb9feeb59d0b",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "dd2ebaa6b70cfcf75ce8269e8920e970ef7c36a4aacbffc6df56eafc6726fa81",
+      "ocr": "424c5d4c8762ed096eda16fc253eab7086ac6b9009d594186441d094e454cdc6",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-active",
+      "aqa": "55b4a989f7275118bfdc5c6a2827d940f853503d76f81f599095393ec8131507",
+      "ocr": "c3f81979fa118fe3969ba3afca6bb9f0df746ee10ca215b515d8087cf67c672f",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "1be3349c4446384cd046d8fd8276b7839c7acf47ba19c8f7706fbaa068c5a553",
+      "ocr": "262935f02030d3a642b177c821454ea25d39eb720fd5cd5a33f848fb2f69b2d7",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "90a1f046170f77ad6fbd610003f56bac7d990c7403b6de25f9b03fed3698ad99",
+      "ocr": "716cf86cd9fed25d52b9e69159acbfb919598314eb7d328b0ee5ad2bc89e7296",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "b4612c9575fcee72c53e186e94a2db36d8fd708ebaf2fe3f7a9a2f5f6abf28ab",
+      "ocr": "81b1a1e11af92cdf90ec44cbd40d7feb96d0fe35760b3ea7e69950522f1e95b9",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "14b8392e62e73d9da09bc2701c210bb01e546710802177026e50bde3cf1f5b31",
+      "ocr": "1cf2d90c844d03789bc291f0e729e123017119827bc48112e5a64b6bfd3e1511",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "dd6dc36d93dde0a29e7a3a1ae9b68d29e509ee2d68e0c7c9531417ec0cb62efa",
+      "ocr": "608c3abc5c51a443d27f406565ac35ed1cef13a09d1f658085491c1153ee9c47",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "21f112be07e28c17cdbbe93ce7baeadb959497768aef40b04c2b1f5ad5c6a518",
+      "ocr": "3908670aa486b2eba952968550c19a388b181bdc19b9b35503c2da3b13ffc01d",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "3a8f0d5fbd32337987dc80b0f4868fb2ca6853d1c52585ea0aed1a63b13e17ff",
+      "ocr": "2fd0f1303c8034e78912d94944bba678c43fe7320838a572b53d689ce8f6f29c",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "b024347486e30b82693e5347c26fd4dbaa6c5f7285f3cac455a266e8be1280a7",
+      "ocr": "4c7c776c8ba2afebb8b381c4fd5a3d2f43d64b109768063cf23f568583556105",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "be4f6f773f4275853c3de4817f6d589628de33d19e2a2f4c7ce1dac5956e6daf",
+      "ocr": "9fe52226be42f93a19d5af39b4f186d3c536cf69ecbf6167411bb93f7103f0c6",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "b89192f94904066b9b21e1853ddd805cea6d287b92ca8ad3a445519a18448ee9",
+      "ocr": "0fe209a2e4b337e8ee1fda714b51334d0d296ed389d4100377db7e20f344d04e",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "0ee37a88fb06bb793e34e40271fdd3395260182e060be18f80abba7f20b4a741",
+      "ocr": "1cc696439558ec44933ae602c13d05e785e2f1cbac047d57d70594f7ee64bf49",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "7c48fba46299574d6dff305ccc0808cc92ed8d27f810688829e4bd44368b39f0",
+      "ocr": "2d9469c2c563b7380430b6d0f040506eb888e87fa6fc6b798c39a5eecc1daa03",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "e141d6e15059ea00aa5598f99389279dfa0f9117f900725738a955de19c33a61",
+      "ocr": "5725540f77ec407b6e2fa206e1e771462a551cf542f19c1f70738dbadc5c45b5",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "9f4012ab02fb5618f45c4c73d0ca187eaea175fd018d7bae1511ba6e75cebf88",
+      "ocr": "60617a14a3e97b50de754272d91a3268bf38ca1d8b3d53028e1ae2c4eab3df27",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "e83bc78387d18fcac713089e3cadd36ac4c286b3e232c63369226875b0521aca",
+      "ocr": "ecbdcb409927a9e6c557c72f33ee6dc976a164765ef3e0fa4e2118490eb47a4e",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "fee8229e0ff8b5646a22ba71014d2668f596102df53f0ca69ffc74b8abb57669",
+      "ocr": "2c67979092b6e25ca30742c95c326e57990bebe46cc4ea1736f606a6e59d9099",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module2-chromatography",
+      "aqa": "a44991e85c7feb4b341637b453e8db751f77eec6895b8a466a71c2a9d2fc70f4",
+      "ocr": "84ba7ea0f36b1eed95658b9d0c2af9d14b33cf7ce1ffd855f3d3d4bace7ac915",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "349042b314a901b4e48ca6f39895b3dded58719b420141c33b76b6b27138c180",
+      "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "d5979bb46f61ffc03e19bce21659d1beec5cdcb115e9e78c80d386c6dedbf304",
+      "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0",
+      "reason": "AQA question-specific Reteach for issue 1974; the matching OCR explanations were reviewed and published separately in #2040."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "349042b314a901b4e48ca6f39895b3dded58719b420141c33b76b6b27138c180",
+      "ocr": "0f6409ee42fb364494884998243b335baadad879028d6000163a485eba1fa13b",
+      "reason": "AQA question-specific Reteach was reviewed and released in #2047. This OCR draft has its own question-specific Reteach and current button wording; its independent review remains required before release."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "d5979bb46f61ffc03e19bce21659d1beec5cdcb115e9e78c80d386c6dedbf304",
+      "ocr": "0f6409ee42fb364494884998243b335baadad879028d6000163a485eba1fa13b",
+      "reason": "AQA question-specific Reteach was reviewed and released in #2047. This OCR draft has its own question-specific Reteach and current button wording; its independent review remains required before release."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "bad37ec2a34d1d2ab332595b2b4e22dd746560643da5fa239dcc525c7bc3ee98",
+      "ocr": "1bdb9c562bd15c936c644c226abb484c337cbc5fe21b8a233d7133b01063ae88",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "09d093bd835bcd4ce73978ebd7f5b3cbef2a7194c9dcb4e77cc6d2b30d7ac201",
+      "ocr": "674a62007f2bca775b318afe494b7a800a14c4125d18f4ddc60d79e8eb04acec",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "c829355635985212db5629ac6c367b7fff0141174efadb73a77ef82943ae8691",
+      "ocr": "3c8ae8cc8b6ddb4cc2682abe8b1e6a4d0dc5e5ae2498960547e60996ee50f676",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "bf22a47b8b1193948e48147a7c197c14ea35a63bab3577f133a0b75e166282c0",
+      "ocr": "6c8fe5318a9e5a923c89d8e7ea0bf56bdf70487131fed6e0f3a93ee573c22540",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-period, Topic 6) added to the shared animation registry, and captions in the player now keep line breaks; this OCR lesson has no such animation or caption, so no OCR change is needed."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "2cc79cc25bbe87213c3bacc08ef5a394d54641c8fc765d3c0490fc98a8a7107f",
+      "ocr": "eb39f57b94e0033b2e07cbddaa39563d38bdd0b82b701acaf79819bd50abc882",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "0b13b4f792c904c0c88e8f00415f2c8e10a3bedce658e21f1657e7f716b057a5",
+      "ocr": "e0753df20d563d3977faaeaa5be4e7a3937c675995e7ac402d1fcb9feeb59d0b",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "06b7836092de310968d22abfb0b56ca1109e7553ced4dd7aeb4b4adf17929835",
+      "ocr": "4c7c776c8ba2afebb8b381c4fd5a3d2f43d64b109768063cf23f568583556105",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-mitindex",
+      "aqa": "1b1c15b36e47d3660ce3a2cf8122b67551041f6c3ffb6475ffce3a33c120fa3b",
+      "ocr": "72ea25d50341d5ef86d4de6e3caca1b8d580a60c15e8643bcabcd8de9232dc7e",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "9d536b346c64ed0641d01b2dd68c0e172bd6b6337c3f5bdb73bf8dbf46268ae8",
+      "ocr": "1cc696439558ec44933ae602c13d05e785e2f1cbac047d57d70594f7ee64bf49",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "01da2b1bf510c2e5ec9ba8f7ddb9ca67a64b3777a739cf39ce7951c82d1e6d0c",
+      "ocr": "2d9469c2c563b7380430b6d0f040506eb888e87fa6fc6b798c39a5eecc1daa03",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "fa162b046535826e1b64fdf8e947a234c50d75c75ab1a5d56c4b55ad67a792b3",
+      "ocr": "5725540f77ec407b6e2fa206e1e771462a551cf542f19c1f70738dbadc5c45b5",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "701190a1fb025993bc1a7043919d3733da578431cf5b6c366c9219be2b0211bf",
+      "ocr": "60617a14a3e97b50de754272d91a3268bf38ca1d8b3d53028e1ae2c4eab3df27",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "4e1c2b0d9434b74db43abcf27b8ad4377293d86749eef9e96953812678512c64",
+      "ocr": "ecbdcb409927a9e6c557c72f33ee6dc976a164765ef3e0fa4e2118490eb47a4e",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "0e6d57ea5d345a52913c347916d804a81570d71d99d7951d0b3913d668e63385",
+      "ocr": "2c67979092b6e25ca30742c95c326e57990bebe46cc4ea1736f606a6e59d9099",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "5cb6549a9ac5f0e5d5ef5691dd28e110b812e39fe853048864564df777b593b0",
+      "ocr": "d2eff8dbd8341010cadd91a754ed391339cb1614619893800af0a958983262f7",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "18c1887e3391218f50486e6afb1e50ecb5b7d28d809130d1de8b04223ea7c6e2",
+      "ocr": "456c7bb4dc0b3759c9ed5bc4c84aa86a321010aa1bdcb711aa5da9846bbb7d75",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "5fe488ded525286d50d0c17ca1be56481c1013001d6154c4a16851b606ab0bd3",
+      "ocr": "b5f99fc5f2fa8fcd320cf42d266f7ce6c45f102e5c3853887f5d2306cc36e8a3",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "70287a647c5f8f1c1301341da9117e9969e5f2f03d05d17ade37e92f9a07694a",
+      "ocr": "3fc74771c88559c12586ffe6033ce766466d6916dc6f4837dcaa5e9239be9b05",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "f827b8676d577bb6f592c593aab938ad01079211b513fca876c10940730245d8",
+      "ocr": "8a9e50e26e96a0e9a54b857fd9cdd7788808f0940b1d91918ebd3b44d6d191df",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "157558bb607a799750eeef6cd94493862e78ac408a8b4a9f96fb61383c75e871",
+      "ocr": "b582a23d68b42f5aaf0affe17834195c6acc17938d1dedd74f92c5ee32c40f6e",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "0b13b4f792c904c0c88e8f00415f2c8e10a3bedce658e21f1657e7f716b057a5",
+      "ocr": "daa7366e94265b54dfa0d19b7f2980c09780e9fbe94a1e18c5a4058b256bccab",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "79e6fe77f2a3499e95b2bb28cc1014fb89fc6f3432b57fea4a6c352cf4afe50b",
+      "ocr": "01c47cd150ae1eb64b34f8040cd8c88597894b9352c02d7e28acb1228a27df10",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "b729e48da4623a292534fa80641b2a8b08168ae03b38636620c5bcdf57de8965",
+      "ocr": "78cda11f9e40aea16155340cd69a61db91698fc39873505767b94955be0f807b",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it. The A-level page also loads the new Beyond Spec button (beyond-spec.js and .css), placed only in an AQA lesson; OCR pages do not load it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "85689b59bf089d8896716eade0c6f39b62996692ec4574f7aebc3acf7d98270f",
+      "ocr": "34d735968f8594597f731bf6cd7cb19f9f743bceafb94807145b27e14c234ec5",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "418e868bf3828e7db0da771c716e45700cd0c40690b26b23da4924b2d4531275",
+      "ocr": "83b9767bd2174cebbe6ec245d6a2b185845964c292ba489832d08ceac83c2cf7",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "a08848c9f87cb58991b158c6f8aa40266d5b2316dd217113e03e8dba3a286bf6",
+      "ocr": "aed16be9a6c714edbdb04fb8aef28d2d339f9ab2bbb732ca80c3f24f7b8c6c8d",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "7bd2c30db5c2c18d94c0896c6942770def98cfd6e0464099df24487131fb2db7",
+      "ocr": "b1399a7c04a1c3a575150e16665bc17a7af9f7e7e59e80dacb38deb2245097af",
+      "reason": "AQA-only change: a new A-level animation (axon-refractory-mechanism, Topic 6) added to the shared animation registry; this OCR lesson does not use it, so no OCR change is needed."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "56e13f3c33e4794a715d206be182f3e49a3c0a21571f41c27a8cede26d32297b",
+      "ocr": "424c5d4c8762ed096eda16fc253eab7086ac6b9009d594186441d094e454cdc6",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "65a718e41eedef6f73e2d5b0a0e74a150feca97a4dc5d382aff9a34184ddb7de",
+      "ocr": "262935f02030d3a642b177c821454ea25d39eb720fd5cd5a33f848fb2f69b2d7",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "de9dbeb1bca8effc3fd383acce702725d254d0af5fa9b5b4afbb521550410286",
+      "ocr": "716cf86cd9fed25d52b9e69159acbfb919598314eb7d328b0ee5ad2bc89e7296",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "38aa6009e20f74b0b9d2239c9f8bb3ba0afc612b98a8a497c42f6396e4ecf386",
+      "ocr": "81b1a1e11af92cdf90ec44cbd40d7feb96d0fe35760b3ea7e69950522f1e95b9",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "e2494a2779bd3fdcc4eb8ad79ff9afb121018d7db4e093cf82d8b18998d50ba1",
+      "ocr": "608c3abc5c51a443d27f406565ac35ed1cef13a09d1f658085491c1153ee9c47",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "cfca527a8759f3e87975acff239f600c3787009284423e05f38b3411c4bdf2b0",
+      "ocr": "3908670aa486b2eba952968550c19a388b181bdc19b9b35503c2da3b13ffc01d",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "7616ebdeb9541b472d9fbdaa356f44e36a9b86f4f8a9986cc557197d8bf120c4",
+      "ocr": "2fd0f1303c8034e78912d94944bba678c43fe7320838a572b53d689ce8f6f29c",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "7906e154ed6a79b5f69a343dcc3c540090d3ea79d677c652fcc8c2214bf79a64",
+      "ocr": "9fe52226be42f93a19d5af39b4f186d3c536cf69ecbf6167411bb93f7103f0c6",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "f471236cf3353ac96a6335c5de17081c9b25f92055620d99647eb7da01745dc1",
+      "ocr": "0fe209a2e4b337e8ee1fda714b51334d0d296ed389d4100377db7e20f344d04e",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "7fc9093e8d994afc036e6cfb59c720f8eeace1436a06e0814d1a2d497e7acb85",
+      "ocr": "1cc696439558ec44933ae602c13d05e785e2f1cbac047d57d70594f7ee64bf49",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "3bf7425211d7e3e9f1da9611c2193e70700a39641eb74efc3d54713af9d3afd4",
+      "ocr": "2d9469c2c563b7380430b6d0f040506eb888e87fa6fc6b798c39a5eecc1daa03",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "ffa44dad0d0ec2613734a95d025bb85b5f8098c1d5046485162edb39318bf946",
+      "ocr": "5725540f77ec407b6e2fa206e1e771462a551cf542f19c1f70738dbadc5c45b5",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "6cc2872eb8238beb57c2e527406b84591c8b6e3d4f18d3b8ade295e23d65a6ec",
+      "ocr": "60617a14a3e97b50de754272d91a3268bf38ca1d8b3d53028e1ae2c4eab3df27",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "757470aa881c6b61cb0e8c3f3be3ae167b96665c026968dd940f734cbd37b381",
+      "ocr": "ecbdcb409927a9e6c557c72f33ee6dc976a164765ef3e0fa4e2118490eb47a4e",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "58e25be1649a22c7b9f1bb5b5c597ecffdb03b0faa473f56b1525900c15e68a8",
+      "ocr": "2c67979092b6e25ca30742c95c326e57990bebe46cc4ea1736f606a6e59d9099",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "0a1008ce500e1fc16294247f6ea144dd92c90237714a2a2e75b288f961e5004c",
+      "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "ec7d7c521fe4d12b572406724b237ba58edd773b0a9e8786cf69895eb2ee33cd",
+      "ocr": "af6920e59b34f5093988950506835e3431396e7aa42e5634b74d7bcd18a9b2b0",
+      "reason": "Hints turned into nudges in both boards; the other changed AQA wording has no published OCR counterpart."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "70287a647c5f8f1c1301341da9117e9969e5f2f03d05d17ade37e92f9a07694a",
+      "ocr": "eb39f57b94e0033b2e07cbddaa39563d38bdd0b82b701acaf79819bd50abc882",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "f827b8676d577bb6f592c593aab938ad01079211b513fca876c10940730245d8",
+      "ocr": "98732c431a52432049d9cb8208d38f971510635ef5b9bbb809b23d7d0fc924d6",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "157558bb607a799750eeef6cd94493862e78ac408a8b4a9f96fb61383c75e871",
+      "ocr": "61238ac28fbc9e36570f6e7943ce14ffa6f9985001720901780ad342c53ac00f",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "f2b76c8185097e0002a1cec8ca56a39cdfd1c8cc5d68d02b964e19bdc148e9a0",
+      "ocr": "262935f02030d3a642b177c821454ea25d39eb720fd5cd5a33f848fb2f69b2d7",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "63d2443c080510d5d3fafba2210d56c0be62b40f1de0a04ff1d1f37c00611c62",
+      "ocr": "716cf86cd9fed25d52b9e69159acbfb919598314eb7d328b0ee5ad2bc89e7296",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "81d87d1b6276dcdedafe5859f80d0c241492a6e33d0199d4685152787c11297b",
+      "ocr": "81b1a1e11af92cdf90ec44cbd40d7feb96d0fe35760b3ea7e69950522f1e95b9",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "eb1840555313b5b758ae08267703773605d4fcd8f839ea8d2d301b9c9667d0bc",
+      "ocr": "765c636ca77f2ef1975fed1d54cf925c2cafd992b4b394c02cc7980b6d407dbc",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "41b5abfcc4ced1f018b96676e73653f86106fd205a40e70b3e3d1d5c3e35a71c",
+      "ocr": "608c3abc5c51a443d27f406565ac35ed1cef13a09d1f658085491c1153ee9c47",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "ed803ff1929d7119175501cca3a5c2df6006c8eee437c40a49c2e0a388424ab8",
+      "ocr": "3908670aa486b2eba952968550c19a388b181bdc19b9b35503c2da3b13ffc01d",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "dba4fda1c9514e186946abb5706e918530e6df5d17063fc9f14e30507c132b9f",
+      "ocr": "2fd0f1303c8034e78912d94944bba678c43fe7320838a572b53d689ce8f6f29c",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "c20d97c0b94f93ee604ccd658047440e347ffa18be35b948cc2bec800769d0ce",
+      "ocr": "4c7c776c8ba2afebb8b381c4fd5a3d2f43d64b109768063cf23f568583556105",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "88644ddb53b03145c3156ac61dab25f244c4a8cb1a3c114fcd9d9e08d50cccf0",
+      "ocr": "9fe52226be42f93a19d5af39b4f186d3c536cf69ecbf6167411bb93f7103f0c6",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "651c138d12fb0de5b1c9918dced893a9ff7669280dfa9b5996b49acc5d67124f",
+      "ocr": "0fe209a2e4b337e8ee1fda714b51334d0d296ed389d4100377db7e20f344d04e",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "1a0d6e42cdf01c87eb4d1449d6fe1d5fd2c75e9af86e86b32d7805bc345573d8",
+      "ocr": "1cc696439558ec44933ae602c13d05e785e2f1cbac047d57d70594f7ee64bf49",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "79773d7ca816cb298455a55d49047e37f4e666800d77fb95cc097bf13776f3a8",
+      "ocr": "2d9469c2c563b7380430b6d0f040506eb888e87fa6fc6b798c39a5eecc1daa03",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "8544f1f327eccae8b7753884ed8870ad098640be9d89a1ae8253f38b8d603b02",
+      "ocr": "5725540f77ec407b6e2fa206e1e771462a551cf542f19c1f70738dbadc5c45b5",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "169f16cb82dd5afd1075b2f4b4e216badec6dae6b0d739f2d29903f862274883",
+      "ocr": "60617a14a3e97b50de754272d91a3268bf38ca1d8b3d53028e1ae2c4eab3df27",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "1d0e0276b0ccee854e6ba02e68ffc5126f5f3a3d16de3787e51bc7bd0dae83d9",
+      "ocr": "ecbdcb409927a9e6c557c72f33ee6dc976a164765ef3e0fa4e2118490eb47a4e",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "630ca4fdfbde5e23c06440f9bfd228f6e224fa299d8d2e93c26bca5043cc7b30",
+      "ocr": "2c67979092b6e25ca30742c95c326e57990bebe46cc4ea1736f606a6e59d9099",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "08881a9ad076b1e11f04fd2e9c4e664a48c82ab1091caa931a136b4e856f955d",
+      "ocr": "674a62007f2bca775b318afe494b7a800a14c4125d18f4ddc60d79e8eb04acec",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "2965a5e920107f838e09dd601de56c2b9ba0ec82f30e7690f5d86936fe49e55b",
+      "ocr": "3c8ae8cc8b6ddb4cc2682abe8b1e6a4d0dc5e5ae2498960547e60996ee50f676",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "8a9b2b9c8b704a2732c27fc2b65fd574e9bf4ed3a4a8221740d4e51fa30da27a",
+      "ocr": "6c8fe5318a9e5a923c89d8e7ea0bf56bdf70487131fed6e0f3a93ee573c22540",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "f6bd3326667ee019b8a3a2852eb39bee9fa245895e45853d9dc848c3ca035163",
+      "ocr": "d2eff8dbd8341010cadd91a754ed391339cb1614619893800af0a958983262f7",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-membrane",
+      "aqa": "0b13b4f792c904c0c88e8f00415f2c8e10a3bedce658e21f1657e7f716b057a5",
+      "ocr": "ff0122c9de70535580558e4dff5f56db2496f6ffb562554fafaee1380ec1179f",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "dd2ebaa6b70cfcf75ce8269e8920e970ef7c36a4aacbffc6df56eafc6726fa81",
+      "ocr": "18c806cbc84a8658bcd3405eb45b413b1604cacd380d6f238cb2af6572e1dd1d",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-active",
+      "aqa": "55b4a989f7275118bfdc5c6a2827d940f853503d76f81f599095393ec8131507",
+      "ocr": "04d8b020c20df90b3f1530e3f5319d1cfff3dd7f4677e2938f00f5221863a9cd",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "bad37ec2a34d1d2ab332595b2b4e22dd746560643da5fa239dcc525c7bc3ee98",
+      "ocr": "34d735968f8594597f731bf6cd7cb19f9f743bceafb94807145b27e14c234ec5",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-mitindex",
+      "aqa": "1b1c15b36e47d3660ce3a2cf8122b67551041f6c3ffb6475ffce3a33c120fa3b",
+      "ocr": "137fed93a89fe3093539d38be9d9ead39ca837c08a1881bea794a211e2587168",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "18c1887e3391218f50486e6afb1e50ecb5b7d28d809130d1de8b04223ea7c6e2",
+      "ocr": "42186daf0d4e1f152b146e8e24806b388396855883037527c77b7756d109f656",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "5fe488ded525286d50d0c17ca1be56481c1013001d6154c4a16851b606ab0bd3",
+      "ocr": "2e4cdca2fe4125073931eb12e3a7eaf762b7d372568d5935edaafd29f62eaeb0",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-chromatography",
+      "aqa": "a44991e85c7feb4b341637b453e8db751f77eec6895b8a466a71c2a9d2fc70f4",
+      "ocr": "d52dd915ba3656af8c93cd6f27ba0f18e4a0cc49cef88d8ad1862249de70a5c6",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "349042b314a901b4e48ca6f39895b3dded58719b420141c33b76b6b27138c180",
+      "ocr": "c7a37c61c9b29b84cd1fbf63fa6ccd266b8839dc2b0bd3d880d982c4fa6c6b45",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "d5979bb46f61ffc03e19bce21659d1beec5cdcb115e9e78c80d386c6dedbf304",
+      "ocr": "c7a37c61c9b29b84cd1fbf63fa6ccd266b8839dc2b0bd3d880d982c4fa6c6b45",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module2-diffusion",
+      "aqa": "56e13f3c33e4794a715d206be182f3e49a3c0a21571f41c27a8cede26d32297b",
+      "ocr": "18c806cbc84a8658bcd3405eb45b413b1604cacd380d6f238cb2af6572e1dd1d",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "0a1008ce500e1fc16294247f6ea144dd92c90237714a2a2e75b288f961e5004c",
+      "ocr": "c7a37c61c9b29b84cd1fbf63fa6ccd266b8839dc2b0bd3d880d982c4fa6c6b45",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "ec7d7c521fe4d12b572406724b237ba58edd773b0a9e8786cf69895eb2ee33cd",
+      "ocr": "c7a37c61c9b29b84cd1fbf63fa6ccd266b8839dc2b0bd3d880d982c4fa6c6b45",
+      "reason": "AQA lesson pages move to question cards, with warnings in exam guidance boxes; OCR A question cards follow in pull request 1918."
+    },
+    {
+      "id": "microscopy",
+      "aqa": "70287a647c5f8f1c1301341da9117e9969e5f2f03d05d17ade37e92f9a07694a",
+      "ocr": "a2fd043dcf5b075beb6bb6af5503a93110d43830f7de2fc777c7f52e1e6650a6",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "eukaryotic",
+      "aqa": "f827b8676d577bb6f592c593aab938ad01079211b513fca876c10940730245d8",
+      "ocr": "9fb08091777818e9e7501a39780ea87a7d205f2a19958b8f504f2fdb46954fae",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "prokaryotic",
+      "aqa": "157558bb607a799750eeef6cd94493862e78ac408a8b4a9f96fb61383c75e871",
+      "ocr": "6189352e8b364944584f8a1a5f6cf207c92380c3756433fd917ed28d22147995",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-monomers",
+      "aqa": "f2b76c8185097e0002a1cec8ca56a39cdfd1c8cc5d68d02b964e19bdc148e9a0",
+      "ocr": "4073df3837c3dd799a3b85a8608d9f8ba69427222039a4ed9b55effcbe2e72e4",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-sugars",
+      "aqa": "63d2443c080510d5d3fafba2210d56c0be62b40f1de0a04ff1d1f37c00611c62",
+      "ocr": "04d18ec7d0f284c1c756cd80e1a2161f64da9b8c2e635512562ece87fa9a1d0f",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-polysaccharides",
+      "aqa": "81d87d1b6276dcdedafe5859f80d0c241492a6e33d0199d4685152787c11297b",
+      "ocr": "788bb70d92f0f0002a6b1306f58656cfd1635e5919290305edad5273568f2a78",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-lipids",
+      "aqa": "eb1840555313b5b758ae08267703773605d4fcd8f839ea8d2d301b9c9667d0bc",
+      "ocr": "f028937f28075b7052eb0a7e7388293d5034bae12a71cf8d76fba64371905c82",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-nucleic",
+      "aqa": "41b5abfcc4ced1f018b96676e73653f86106fd205a40e70b3e3d1d5c3e35a71c",
+      "ocr": "1b406255418642dd1fb6c799ba615e500244532dd2914f6144cfef1aef691eed",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-atp",
+      "aqa": "ed803ff1929d7119175501cca3a5c2df6006c8eee437c40a49c2e0a388424ab8",
+      "ocr": "e944c426e0271a02fbace5157f47d17c391cd8a49015da6caf54691f47ec65ad",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-tests",
+      "aqa": "dba4fda1c9514e186946abb5706e918530e6df5d17063fc9f14e30507c132b9f",
+      "ocr": "32c6746112c8943a6d6d4abb759eb74133856352185719730479eeb13b10fd2b",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-mitosis",
+      "aqa": "c20d97c0b94f93ee604ccd658047440e347ffa18be35b948cc2bec800769d0ce",
+      "ocr": "b64d7b87ed2359aa1754fb4118b7e25da9fa4a62ff0897545249e11fa4eb8894",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-meiosis",
+      "aqa": "88644ddb53b03145c3156ac61dab25f244c4a8cb1a3c114fcd9d9e08d50cccf0",
+      "ocr": "67272395692db77b1c7475ddc106d0efbef933560f7273c215382c7b9abc86a2",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-meiosis-variation",
+      "aqa": "651c138d12fb0de5b1c9918dced893a9ff7669280dfa9b5996b49acc5d67124f",
+      "ocr": "bcb60e25c18f9975f6daa72b015148b574dc1bf5bf20e453d8177c7e6bfed382",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-proteins",
+      "aqa": "1a0d6e42cdf01c87eb4d1449d6fe1d5fd2c75e9af86e86b32d7805bc345573d8",
+      "ocr": "60d57818d7699ea435e5d9a68a1951a4f90aad763713baa3718fb1fbedaea5e0",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-enzymes",
+      "aqa": "79773d7ca816cb298455a55d49047e37f4e666800d77fb95cc097bf13776f3a8",
+      "ocr": "7f5570baad1bfc7a219efa77db0a1a7e0d438a7334d5ec28ddd739ad3cc3405f",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-enzyme-factors",
+      "aqa": "8544f1f327eccae8b7753884ed8870ad098640be9d89a1ae8253f38b8d603b02",
+      "ocr": "01e5c5cea7e2467f824c278210639b8752811bbf141f490c342ed600fa8edddf",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-enzyme-inhibitors",
+      "aqa": "169f16cb82dd5afd1075b2f4b4e216badec6dae6b0d739f2d29903f862274883",
+      "ocr": "ed5375761ad3bfa37beac05b3ce140891e7c9bffa92c435a1bd02abc8597383d",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-water",
+      "aqa": "1d0e0276b0ccee854e6ba02e68ffc5126f5f3a3d16de3787e51bc7bd0dae83d9",
+      "ocr": "3e757f5f39e29abba90e2561bb5486c2427d51ec2d3aa5c9d34f3e3524d8be3c",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-replication",
+      "aqa": "630ca4fdfbde5e23c06440f9bfd228f6e224fa299d8d2e93c26bca5043cc7b30",
+      "ocr": "0c98c308f24d27820421594d97263f86010f8c0efea5acce6e8763ab68b4d44a",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "08881a9ad076b1e11f04fd2e9c4e664a48c82ab1091caa931a136b4e856f955d",
+      "ocr": "83b9767bd2174cebbe6ec245d6a2b185845964c292ba489832d08ceac83c2cf7",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "2965a5e920107f838e09dd601de56c2b9ba0ec82f30e7690f5d86936fe49e55b",
+      "ocr": "aed16be9a6c714edbdb04fb8aef28d2d339f9ab2bbb732ca80c3f24f7b8c6c8d",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "8a9b2b9c8b704a2732c27fc2b65fd574e9bf4ed3a4a8221740d4e51fa30da27a",
+      "ocr": "b1399a7c04a1c3a575150e16665bc17a7af9f7e7e59e80dacb38deb2245097af",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-stem-cells",
+      "aqa": "f6bd3326667ee019b8a3a2852eb39bee9fa245895e45853d9dc848c3ca035163",
+      "ocr": "c07eb4e4dd8ff825ec5a2dc155b8a6669138fd7a7e5e653fcd0ba1147e2955eb",
+      "reason": "OCR A Module 2 pages move to question cards; the matching AQA lesson pages already did so in pull requests 1950 and 2064."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "cbd0ae1e19ca896981d6b28519fcc54ce4c0d802096da7639e3410314ced244a",
+      "ocr": "34d735968f8594597f731bf6cd7cb19f9f743bceafb94807145b27e14c234ec5",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "5a2248d1cb6de0374589670e0ecd219cc038e5ebe43455051ed159bcb5de0877",
+      "ocr": "83b9767bd2174cebbe6ec245d6a2b185845964c292ba489832d08ceac83c2cf7",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "f2c9cc0756315e778d0d6530c6e6e2abc197e2b585d1d47b0a9016d15572b47e",
+      "ocr": "aed16be9a6c714edbdb04fb8aef28d2d339f9ab2bbb732ca80c3f24f7b8c6c8d",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "81bccba91b1da945c369c3bfb64320dec0657973f1e93a7ce5bf6d61e435d6ee",
+      "ocr": "b1399a7c04a1c3a575150e16665bc17a7af9f7e7e59e80dacb38deb2245097af",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "0511caefeadb7ac57e20f2866612fde0b2afd60c9fd5655eda926fea7cb356df",
+      "ocr": "42186daf0d4e1f152b146e8e24806b388396855883037527c77b7756d109f656",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "0c4fa2fa0d86547949a48b23659fbfe91b2210271043d9961819fc202cb6e220",
+      "ocr": "2e4cdca2fe4125073931eb12e3a7eaf762b7d372568d5935edaafd29f62eaeb0",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "fb88ff94d2b00f33ae74eca5f95f2f756e0d3dae4f132d3b3e2e86f492c065da",
+      "ocr": "42186daf0d4e1f152b146e8e24806b388396855883037527c77b7756d109f656",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "d57366eee4e094e3acd2b8caf4bdd00661a0593647e5050015db4b270ef25f7b",
+      "ocr": "2e4cdca2fe4125073931eb12e3a7eaf762b7d372568d5935edaafd29f62eaeb0",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "79e6fe77f2a3499e95b2bb28cc1014fb89fc6f3432b57fea4a6c352cf4afe50b",
+      "ocr": "42186daf0d4e1f152b146e8e24806b388396855883037527c77b7756d109f656",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "b729e48da4623a292534fa80641b2a8b08168ae03b38636620c5bcdf57de8965",
+      "ocr": "2e4cdca2fe4125073931eb12e3a7eaf762b7d372568d5935edaafd29f62eaeb0",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module3-ventilation",
+      "aqa": "0a1008ce500e1fc16294247f6ea144dd92c90237714a2a2e75b288f961e5004c",
+      "ocr": "8730f7788fb2592fa66cc9e3921cb31114d627aef3fa980bf2cef93bc13ca3d4",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-spirometry",
+      "aqa": "ec7d7c521fe4d12b572406724b237ba58edd773b0a9e8786cf69895eb2ee33cd",
+      "ocr": "8730f7788fb2592fa66cc9e3921cb31114d627aef3fa980bf2cef93bc13ca3d4",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-lungs",
+      "aqa": "1fe6ec2e1d5c80ad8fdb9aaef42c20f35cf8072dad0729ca6e990007f7fe3638",
+      "ocr": "91e7e3e4a33a58654db25405068159f098012a8f2c907e28dffc137581c3db80",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-fish",
+      "aqa": "24855c0d739dc061f766776a47a0423731f8593a24d02c1ffb10b77b183c4da2",
+      "ocr": "f9e81f2ba139603214b857751a22b712d992b5465851e7faeea4587d471a1a30",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-insects",
+      "aqa": "3c82109ea69a09ca9465d717e321f0469c7311663f2088c05904aaa1312b75dc",
+      "ocr": "207c0a8fbbea044ded1920123e034cf73447c287ebfb891bc64a7ba51fff4e10",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-dissection",
+      "aqa": "dbd0d959a0b794e9680c2fc35b598ece9cbbbd01d4486609482c214e8e40fcf9",
+      "ocr": "b4a374e634d711cd532f176415c9a7a3b3cfdd9882c32a5e256ba1f354bec608",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-circulation",
+      "aqa": "1451313271d719a09e009174249bc081676463c72c7227edf7ce0e48f0101f41",
+      "ocr": "a66ddb7d2e2d10a312a371fe1c982fee2fa0f9455105150ff4f028f889dcc492",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-vessels",
+      "aqa": "a5a317a52abd5e0fc529e361ded4544fb00d1d2d3c99c8ef3a74019f1aa8c317",
+      "ocr": "d222ad2657e4e049f23c13ba54e7ce52d0130653d1a38c4da01fe75a5c0005bf",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-heart",
+      "aqa": "cc516534be42a40e3f82c2608235201583bdd57da5d9a4e564f98592ef2932f7",
+      "ocr": "f85a52eca2dd3036da36bce3fc637ab051043f7924b88c2dc11082b7ad1119ae",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-cardiac-coordination",
+      "aqa": "a7f70634790483bfe738d03e5a69278bbebeca382c3dc39114eb484f2b4bd05d",
+      "ocr": "c341968dc75f33a2674f31975356767fe9df7242cebf50f29a019a8f25ff6854",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-haemo",
+      "aqa": "44aa73b2e305b94c51fee3d46d1f0b308ba67228fc9a69b9ba95f5f5f2eb1eca",
+      "ocr": "6cf35d28b8b244587f9cdd53cf25424c56d5dbc156a7bb990318e7087278072d",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
+    },
+    {
+      "id": "module3-bohr",
+      "aqa": "4b5f26bb92caa5775be3cddc9c5b5e23170ac46089bb30b26ff060142f28421d",
+      "ocr": "78b007e607f2cdd32d607c8d87fd1d31ab7bdc935d6f18517233bd7f738b203c",
+      "reason": "OCR question-specific Reteach and review hint wording; AQA teaching needs no matching change."
     }
   ]
 }

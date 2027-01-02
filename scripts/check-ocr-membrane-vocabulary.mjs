@@ -20,7 +20,7 @@ try{
  await show();assert.match(await panel().innerText(),/a cell membrane is partially permeable because it allows some substances, such as water, to pass through easily/i);
  await page.goto(base+'/ocr-biology-a/module2/osmosis/');
  await page.evaluate(()=>localStorage.clear());await page.reload();
- await page.locator('#lesson input[value="high"]').check();await page.getByRole('button',{name:'Check answer'}).click();await show();
+ const card=page.locator('#lesson .ocr-check').first();await card.locator('input[type=radio]').first().check();await card.getByRole('button',{name:'Check',exact:true}).click();await show();
  assert.match(await panel().innerText(),/a cell membrane is partially permeable because it allows some substances, such as water, to pass through easily/i);
  assert.deepEqual(errors,[]);console.log('OCR membrane word help: partially permeable example, lesson link and answer gate passed.');
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}

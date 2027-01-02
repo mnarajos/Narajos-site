@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 340" role="img" aria-labelledby="title desc">
+<title id="title">Water pathways across a root</title>
+<desc id="desc">A simplified row of root hair, cortex and endodermis cells leads to xylem; some inner tissues are omitted. Solid route A passes through connected cell interiors. Dashed route B follows cell walls, meets the Casparian strip marked 1 and crosses into the endodermal cell before reaching the xylem.</desc>
+<rect width="360" height="340" fill="white"/>
+<g font-family="system-ui, sans-serif" font-size="16" fill="#24323e"><text x="5" y="40">Root hair</text><text x="96" y="40">Cortex</text><text x="173" y="40">Endodermis</text><text x="288" y="40">Xylem</text></g>
+<g fill="#fff4d6" stroke="#a4693c" stroke-width="3"><rect x="8" y="80" width="80" height="120" rx="5"/><rect x="94" y="80" width="72" height="120" rx="5"/><rect x="172" y="80" width="96" height="120" rx="5"/></g>
+<rect x="282" y="80" width="65" height="120" fill="#e2f0fb" stroke="#52809e" stroke-width="3"/>
+<path d="M168 72V117" stroke="#c43b34" stroke-width="7"/><circle cx="168" cy="60" r="13" fill="white" stroke="#c43b34" stroke-width="2"/><text x="168" y="66" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle" fill="#912c28">1</text>
+<rect x="84" y="153" width="11" height="14" fill="#e6f4ed"/><rect x="166" y="153" width="7" height="14" fill="#e6f4ed"/>
+<path d="M18 160H325 M313 150l12 10-12 10" fill="none" stroke="#20784f" stroke-width="4"/>
+<path d="M10 83H150V125H325 M313 115l12 10-12 10" fill="none" stroke="#286394" stroke-width="4" stroke-dasharray="8 5"/>
+<g font-family="system-ui, sans-serif" font-size="17" fill="#24323e"><text x="12" y="238">A — solid: connected cytoplasm</text><text x="12" y="265">B — dashed: walls and spaces</text><text x="12" y="292">1 — Casparian strip blocks the wall route</text><text x="12" y="320" font-size="16">Schematic; inner tissues omitted, not to scale.</text></g>
+<text x="300" y="155" font-family="system-ui, sans-serif" font-size="17" fill="#145936">A</text><text x="300" y="119" font-family="system-ui, sans-serif" font-size="17" fill="#204f7a">B</text>
+</svg>

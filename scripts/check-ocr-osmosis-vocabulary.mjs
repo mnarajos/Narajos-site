@@ -10,7 +10,7 @@ try{
  const glossary=()=>page.getByRole('button',{name:'Glossary',exact:true}),panel=()=>page.locator('dialog.vocabulary-panel[open]');
  const search=()=>panel().getByRole('searchbox',{name:'Find a biology term'});
  async function show(){await glossary().click();await search().fill('osmosis');await panel().getByRole('button',{name:'Osmosis',exact:true}).click();}
- await page.locator('input[value="high"]').check();await page.getByRole('button',{name:'Check answer'}).click();
+ const card=page.locator('#lesson .ocr-check').first();await card.locator('input[type=radio]').first().check();await card.getByRole('button',{name:'Check',exact:true}).click();
  await show();assert.match(await panel().innerText(),/net movement of water/i);assert.match(await panel().innerText(),/higher.*lower water potential/i);
  assert.equal(await panel().getByRole('link',{name:'Open lesson'}).getAttribute('href'),'/ocr-biology-a/module2/osmosis/');
  assert.equal(await panel().getByRole('button',{name:'Add to flashcards'}).count(),0);

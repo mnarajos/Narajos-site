@@ -419,7 +419,7 @@
         "tolerance": 0.01,
         "unitLabel": "",
         "hints": [
-          "Surface area = 2(4×2 + 4×1 + 2×1). Volume = 4 × 2 × 1."
+          "Find the total area of all six faces, then compare it with the volume."
         ],
         "correct": "Surface area = 2(8 + 4 + 2) = 28 cm². Volume = 8 cm³. ⟦28|8⟧ = 3.5:1.",
         "retry": "Add the areas of all six faces.",

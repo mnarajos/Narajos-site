@@ -252,7 +252,7 @@ function predict(){const el=$("predict");$("result").innerHTML="";$("verdict").h
   const next=S.task<PT.length-1?`<button type="button" class="btn primary" data-task="${S.task+1}">Next journey: ${PT[S.task+1].name}</button>`:`<button type="button" class="btn primary" data-way="practice">Go to Practice</button>`;
   const fb=skipped?`<div class="fb idk" id="pfb" tabindex="-1"><h3>What the graphs show</h3><p>Velocity–time: ${shapeName("v",t.vv)}.<br>Distance–time: ${shapeName("d",t.d)}.</p><p>${t.why}</p></div>`
    :`<div class="fb ${right?"good":"bad"}" id="pfb" tabindex="-1"><h3>${right?"Both predictions correct":"Compare your predictions"}</h3><p>Velocity–time: ${S.pv===t.vv?"✓":"✗ it is "+shapeName("v",t.vv)}.<br>Distance–time: ${S.pd===t.d?"✓":"✗ it is "+shapeName("d",t.d)}.</p><p>${t.why}</p></div>`;
-  $("result").innerHTML=`<div class="task">${fb}<div class="row"><button type="button" class="btn" data-go="1">Drive it again</button>${next}</div></div>`;
+  $("result").innerHTML=`<div class="task">${fb}<div class="row"><button type="button" class="btn" data-go="1" aria-label="Replay" title="Replay" style="min-width:44px;min-height:44px"><svg class="replay-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M4 4v6h6"/><path d="M5.5 15a7.5 7.5 0 1 0 1.5-8L4 10"/></svg></button>${next}</div></div>`;
   const mark=(ok,l)=>`<span class="${ok?"good":"bad"}">${ok?"✓":"✗"} ${l}</span>`;
   $("verdict").innerHTML=skipped?"":mark(S.pv===t.vv,"Velocity–time")+mark(S.pd===t.d,"Distance–time");$("verdict").hidden=skipped;
   el.innerHTML=top;return;}

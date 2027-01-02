@@ -2,16 +2,16 @@
 
 Owner decisions, 31 December 2026: check the pages against the site guidance on take home messages, supporting pictures and check for understanding questions (00:39); after seeing Chromatography, do the other 21 before launch (00:58).
 
-**Scope:** the 22 Module 2 lessons whose Learn page had no question. The 10 step-by-step lessons keep their steps. Their take home messages now come last, after the key ideas; three have reworded messages (microscopy, eukaryotic cells, cell specialisation); and cell specialisation and cell differentiation open with a photograph (`OPENING` in `lesson-screen.js`).
+**Scope:** all 32 Module 2 lessons. The first 22 had no question on Learn. The owner then asked (31 December, 02:40) for the 10 step-by-step lessons to be rebuilt the same way, so their one-step-at-a-time screens are gone: every step is now an open section with its question card, the former written practice sits under **More practice questions**, and Exam traps has its own button. Cell specialisation and cell differentiation open with a photograph (`OPENING` in `lesson-screen.js`).
 
-**Each page:** one opening question; four or five sections, each with a short explanation, a picture where one helps, and one question card; take home messages once, after the last question; the opening question again, with a model answer.
+**Each page:** one opening question; short sections, each with an explanation, a picture where one helps, and usually one question card; take home messages once, after the last question; the opening question again, with a model answer.
 
 **Where things are**
 
 - `module2/<lesson>/learn.js`: everything the page teaches. Edit this file to change a lesson.
 - `lesson-checks.js` and `lesson-checks.css`: the shared page and question card.
 - `lesson.js`: still used by Revise, Challenge and the comparison with AQA. Its `key` and `takeHome` text is no longer shown on these Learn pages. **A science correction there may also be needed in `learn.js`.**
-- `scripts/check-ocr-lesson-checks.mjs`: checks all 22 pages.
+- `scripts/check-ocr-lesson-checks.mjs`: checks all 32 pages.
 
 **Pictures:** photographs come from the site's own bank, with their existing credits. Existing drawings are reused with shorter captions. New drawings: peptide bond, saturated and unsaturated chains, chromatography distances.
 

@@ -27,6 +27,8 @@ html=replace(html,'<script src="/alevel/catchup-cell-reuse-figures.js"></script>
 html=replace(html,'<script src="lesson.js"></script>','<script src="blood-figure.js"></script><script src="lesson.js"></script>');
 out['blood-figure.js']="window.OcrPhagoBloodFigure={render:function(t,id){if(id!==\"blood\")return \"\";return '<figure class=\"osm-figure\"><img src=\"/assets/catchup-photos/blood-film-neutrophil.webp\" width=\"300\" height=\"300\" alt=\"Stained blood film with a lobed purple nucleus in the central neutrophil and paler red blood cells around it.\"><figcaption>Neutrophil in a stained blood film. <a href=\"https://commons.wikimedia.org/wiki/File:Blood-neutrophil1.jpg\">Echinaceapallida</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; cropped, resized and converted to WebP.</figcaption></figure>';}};\n";
 for(const [file,end,tag] of [['lesson-screen.css','</head>','<link rel="stylesheet" href="/ocr-biology-a/lesson-screen.css">'],['lesson-screen.js','</body>','<script src="/ocr-biology-a/lesson-screen.js"></script>']])if(!html.includes(file))html=html.replace(end,tag+end);
+// Phagocytosis keeps its step-by-step screens, so it drops the question card files the cell lessons now use.
+for(const tag of ['<link rel="stylesheet" href="/ocr-biology-a/lesson-checks.css">','<script src="/ocr-biology-a/lesson-checks.js"></script>','<script src="/ocr-biology-a/module4/phagocytosis/learn.js"></script>','<button type="button" class="btn" data-exam-traps>Exam traps</button>'])html=replace(html,tag,'');
 out['index.html']=html;
 out['trial-config.js']="window.ALevelExamSkillsConfig = {storageKey:'narajos.ocr-a.biology.module4.phagocytosis.learn.v1'};\nwindow.ALevelTeachingFamilies = {[window.OcrCellCopy.family.id]: window.OcrCellCopy.family};\n";
 let trial=readFileSync('public/ocr-biology-a/cells/trial.js','utf8');
@@ -35,6 +37,8 @@ trial=replace(trial,"const slug = {a2micro:'microscopy', a2euk:'eukaryotic', a2p
 trial=replace(trial,"'ALevelCellReuseFigures'].map", "'ALevelCellReuseFigures','ALevelImmunityFigures','ALevelContextReuse'].map");
 trial=replace(trial,"const id = {microscopy:'micro', eukaryotic:'euk', prokaryotic:'prok'}[slug];\n      location.assign('../revise/?lesson=' + slug + '#lesson-a2-' + id);","location.assign('/ocr-biology-a/module4/phagocytosis/revise/?lesson=phagocytosis#lesson-a2-phago');");
 trial=trial.replaceAll('narajos.ocr-a.biology.cells.${slug}.challenge.v1.','narajos.ocr-a.biology.module4.${slug}.challenge.v1.').replaceAll('narajos.ocr-a.biology.cells.${route}.v1','narajos.ocr-a.biology.module4.phagocytosis.${route}.v1');
+trial=replace(trial,'window.OcrLessonChecks.page(lesson, notes);',"window.ALevelExamSkills.mountCourseLesson(lesson, family, {revise:route==='revise'});");
+trial=replace(trial,"  document.querySelector('[data-exam-traps]')?.addEventListener('click',()=>window.ALevelExamTrapPanel.open());\n",'');
 out['trial.js']=trial;
 const v={window:{}};vm.runInNewContext(readFileSync('data/ocr-biology-a/module4/source-code/alevel/vocabulary-topics-1-4.js','utf8'),v);
 const entries=JSON.parse(JSON.stringify(v.window.ALevelVocabularyData.filter(e=>e.catchup==='#catchup-a2-phago')));assert.equal(entries.length,5);

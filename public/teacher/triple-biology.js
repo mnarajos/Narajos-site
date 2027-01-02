@@ -45,10 +45,10 @@
   ["R","short",1,"HT","Name one use of monoclonal antibodies in diagnosis.","Pregnancy tests"],
   ["R","short",2,"HT","What is attached to a monoclonal antibody to locate a molecule in a cell or tissue?","A fluorescent dye"],
   ["R","short",2,"HT","What can be attached to a monoclonal antibody to treat cancer?","Any one: a radioactive substance; a toxic drug; a chemical that stops cells growing and dividing"],
-  ["C","short",3,"HT","How do monoclonal antibodies treat cancer without harming other cells?","They bind only to antigens on cancer cells; so the drug is delivered only to cancer cells","“The antibody kills the cancer” – it carries the substance that does."],
+  ["C","short",3,"HT","How do monoclonal antibodies treat cancer without harming other cells?","They bind only to antigens on cancer cells; so the drug is delivered only to cancer cells","“The antibody kills the cancer” – it carries the substance that does.","This is the exam answer. In practice there have been more side effects than first expected."],
   ["C","short",2,"HT","Why are monoclonal antibodies not used as widely as scientists hoped?","They cause more side effects than expected","“They do not work.”"],
   ["C","tf",2,"HT","True or false: a pregnancy test detects the baby’s cells. Correct it if false.","False – it detects a hormone in urine","True – pupils do not name the hormone as the target."],
-  ["A","short",3,"HT","A test for a pathogen uses a monoclonal antibody. Why does it not give a positive result for other pathogens?","The antibody is specific; it binds only to the antigen on that pathogen","“It only fits” – say what binds to what.","Different pathogens have different antigens."]
+  ["A","short",3,"HT","Why can a monoclonal antibody be used to help detect a particular pathogen?","Its binding sites are complementary to a specific antigen on that pathogen","“It only fits” – say what binds to what.","Different pathogens have different antigens."]
  ]);
  add("tb-plantdis","inf","Plant diseases and mineral deficiencies",["inf","bio"],
   "Today: what makes plants unhealthy, and how to work out the cause.",
@@ -57,8 +57,8 @@
   ["R","short",1,"F","What do plants need magnesium ions for?","To make chlorophyll"],
   ["R","short",2,"F","What type of pathogen causes rose black spot?","A fungus","A virus or a bacterium."],
   ["R","short",2,"F","Name an insect that infests plants.","Aphids","","","greenfly"],
-  ["C","short",2,"F","What causes chlorosis?","A lack of magnesium ions","“A lack of chlorophyll” or “a lack of light” – neither gains the mark.","Without magnesium, the plant cannot make enough chlorophyll, so leaves turn yellow."],
-  ["C","error",2,"F","Find the error: “Chlorosis spreads from plant to plant.”","It does not spread – it is caused by a lack of magnesium ions","Pupils think every plant disease is caught.","No pathogen is involved."],
+  ["C","short",2,"F","How can a lack of magnesium ions cause chlorosis?","Magnesium is needed to make chlorophyll; a shortage can make leaves turn yellow","“There is no magnesium” alone – link it to chlorophyll.","Less chlorophyll means the leaves look yellow."],
+  ["C","error",2,"F","A student says a magnesium deficiency is infectious. Explain why this is wrong.","It is caused by too little magnesium, not a pathogen; so it cannot be passed between plants","Pupils think every plant disease is caught.","No pathogen is involved."],
   ["A","short",3,"F","Why does a plant with too few nitrate ions have stunted growth?","It cannot make enough protein; so it cannot make enough new cells","“Nitrate is food for the plant.”"],
   ["R","short",2,"HT","Give three signs of plant disease.","Any three: stunted growth; spots on leaves; decay (rot); growths; malformed stems or leaves; discolouration; pests"],
   ["C","short",3,"HT","Give three ways to identify a plant disease.","Use a gardening manual or website; take the infected plant to a laboratory; use a testing kit with monoclonal antibodies"]
@@ -85,7 +85,7 @@
   ["R","short",1,"F","Which part of the brain controls balance?","The cerebellum","The cerebral cortex."],
   ["R","short",2,"F","Name two activities controlled by the medulla.","Heart rate; breathing rate"],
   ["C","who",2,"F","Who is right? Ama: “The medulla works when you are asleep.” Ben: “The medulla only works when you are awake.”","Ama – it controls unconscious activities such as breathing","","Unconscious here means without thinking about it."],
-  ["A","short",2,"F","After a head injury, a person cannot balance. Which part of the brain is damaged?","The cerebellum"],
+  ["A","short",2,"F","After a head injury, a person has difficulty balancing. Which part of the brain could be damaged?","The cerebellum"],
   ["A","short",3,"F","Why can damage to the medulla be fatal?","It controls breathing and heart rate; these could stop"],
   ["R","short",2,"HT","Give three ways scientists have mapped regions of the brain to functions.","Studying patients with brain damage; electrically stimulating parts of the brain; MRI scanning","X-rays."],
   ["C","short",3,"HT","Why is it difficult to treat brain damage?","The brain is complex and delicate; treatment can damage other regions"]
@@ -132,7 +132,7 @@
   ["R","short",1,"F","Name three things removed from the body in urine.","Excess water; excess ions; urea","Glucose – a healthy kidney reabsorbs all of it."],
   ["R","short",1,"F","How is water lost from the lungs?","When we breathe out (exhalation)"],
   ["R","short",2,"F","Which three substances are lost in sweat?","Water; ions; urea"],
-  ["R","short",2,"F","Name three substances that the kidneys reabsorb into the blood.","Glucose; some ions; some water","Urea."],
+  ["R","short",2,"F","Name three useful substances that the kidneys selectively reabsorb into the blood.","Glucose; some ions; some water"],
   ["C","short",2,"F","What happens to body cells if the blood is too dilute?","Water moves into the cells by osmosis; they do not function efficiently","“Water moves out.”","Too much water in cells is as harmful as too little."],
   ["C","short",3,"F","Why is there no glucose in the urine of a healthy person?","Glucose is filtered out of the blood; then all of it is reabsorbed","“Glucose is not filtered.”"],
   ["A","short",3,"F","On a hot day, a person sweats more but drinks the same amount. What happens to their urine?","There is less urine; it is more concentrated"],
@@ -147,9 +147,9 @@
   ["C","short",2,"F","Why does fresh dialysis fluid contain no urea?","To keep a concentration gradient; so urea diffuses out of the blood"],
   ["C","short",3,"F","Why does dialysis fluid contain the same concentration of glucose as healthy blood?","So there is no net movement of glucose; the patient does not lose glucose","“To feed the patient.”"],
   ["C","short",2,"F","Give one advantage and one disadvantage of a transplant compared with dialysis.","Advantage: no regular dialysis sessions; disadvantage: the kidney may be rejected","Not saying which treatment the point is about.","","risks of surgery, taking immunosuppressants, or waiting for a donor"],
-  ["A","short",3,"F","Dialysis patients must limit the protein they eat. Why?","Excess amino acids are made into urea; urea builds up in the blood between sessions"],
+  ["A","short",3,"F","Why must urea be removed from the blood when the kidneys fail?","Urea is a waste product that builds up in the blood; dialysis removes it"],
   ["R","short",2,"HT","Which gland releases ADH?","The pituitary gland","The kidney or the adrenal gland."],
-  ["C","short",3,"HT","How does more ADH change the kidney tubules?","They become more permeable to water; more water is reabsorbed into the blood","“Absorbed” – the word needed is reabsorbed."],
+  ["C","short",3,"HT","How does more ADH change the kidney tubules?","They become more permeable to water; more water is reabsorbed into the blood","“Absorbed” alone – say reabsorbed, or absorbed back into the blood."],
   ["A","short",3,"HT","A person drinks a lot of water. What happens to their ADH and their urine?","Less ADH is released; less water is reabsorbed; a large volume of dilute urine is made","Describing what ADH does without saying it falls."]
  ]);
  add("tb-tropism","homeo","Plant hormones and tropisms",["b1","bio"],
@@ -161,7 +161,7 @@
   ["C","short",2,"F","Light shines on one side of a shoot. Which side grows more?","The shaded side","The side facing the light – a common exam error.","There is more auxin on the shaded side."],
   ["C","who",2,"F","Who is right? Eve: “Auxin makes shoots and roots grow faster.” Fin: “Auxin makes shoots grow faster but slows root growth.”","Fin – it has opposite effects in shoots and roots"],
   ["A","short",3,"F","A seedling is laid on its side. Why does its root bend downwards?","Auxin collects on the lower side; it slows growth there; the upper side grows faster"],
-  ["A","short",3,"F","In a seedling experiment, light is the independent variable. Name two control variables.","Any two: temperature; volume of water; type of seed; number of seeds","Light – it is the variable being changed."],
+  ["A","short",3,"F","In a seedling experiment, light is the independent variable. Name two control variables.","Any two: same volume of water; same temperature; same type of plant; same age of shoot","Light – it is the variable being changed."],
   ["R","short",2,"HT","What do gibberellins do in a seed?","Start germination"],
   ["R","short",2,"HT","Which plant hormone controls fruit ripening?","Ethene","Auxin."]
  ]);
@@ -199,10 +199,10 @@
   ["C","short",2,"F","Why is DNA called a polymer?","It is made of many repeating nucleotide units","“It has a double helix.”"],
   ["C","error",2,"F","Find the error: “A, C, G and T are the four amino acids in DNA.”","amino acids → bases","A common exam error: bases called amino acids, proteins or nucleotides."],
   ["A","calc",2,"F","A section of DNA codes for 50 amino acids. How many bases is that?","150","50, or 17 – dividing by 3 instead of multiplying.","50 × 3 = 150."],
-  ["A","short",3,"F","Why does changing the order of the bases change the protein?","The order of bases controls the order of amino acids; a different order makes a different protein"],
+  ["A","short",3,"HT","How can changing the order of DNA bases change a protein?","It may change the order of amino acids; so a different protein may be made"],
   ["R","short",2,"HT","Which bases pair together in DNA?","C with G; A with T"],
   ["C","short",2,"HT","Where are proteins made, and what do carrier molecules do there?","On ribosomes; they bring specific amino acids in the correct order","In the nucleus."],
-  ["A","short",3,"HT","A mutation changes the shape of an enzyme’s active site. What is the effect?","The substrate no longer fits; the enzyme does not work","“The enzyme dies” or “is denatured”."]
+  ["A","short",3,"HT","A mutation changes the shape of an enzyme’s active site. What could be the effect?","The substrate may no longer fit; so enzyme activity may decrease or stop","“The enzyme dies” or “is denatured”."]
  ]);
  add("tb-clone","inh","Cloning",["tb-sexasex","b1"],
   "Today: four ways to make genetically identical plants and animals.",
@@ -244,7 +244,7 @@
   ["R","short",1,"F","Which plants did Mendel use in his experiments?","Pea plants"],
   ["R","short",1,"F","What do we now call Mendel’s inherited units?","Genes","Chromosomes."],
   ["R","short",2,"F","What did scientists observe about chromosomes in the late 19th century?","How they behave during cell division"],
-  ["C","short",2,"F","Why was Mendel’s work not recognised until after his death?","Chromosomes and genes had not been discovered; so nobody could explain his units","“Nobody liked him” or “he was a monk”."],
+  ["C","short",2,"F","Why was Mendel’s work not recognised until after his death?","Scientists did not yet know how his units were inherited; chromosomes were only later linked to them","“Nobody liked him” or “he was a monk”."],
   ["C","tf",2,"F","True or false: Mendel discovered the structure of DNA. Correct it if false.","False – it was worked out in the mid-20th century, after his death","True."],
   ["C","short",3,"F","Why did scientists decide that Mendel’s units are on chromosomes?","Chromosomes and units behave in similar ways"],
   ["A","short",3,"F","Put in order: structure of DNA worked out, Mendel’s units, chromosomes seen in cell division.","1. Mendel’s units; 2. chromosomes seen in cell division; 3. structure of DNA worked out"]
@@ -260,7 +260,7 @@
   ["R","short",2,"F","What does the width of each bar in a pyramid of biomass show?","The biomass at that trophic level","The number of organisms."],
   ["C","short",2,"F","Grass → rabbit → fox. Which is the primary consumer?","The rabbit","The fox – pupils think primary means top."],
   ["C","error",2,"F","Find the error: “A secondary consumer is at trophic level 2.”","level 2 → level 3","Pupils match “secondary” to 2.","Level 1 is the producer, so the primary consumer is at level 2."],
-  ["A","short",3,"F","Biomass: seaweed 800 g, limpets 80 g, crabs 8 g. What scale would you use for bars on a grid 40 squares wide, and how wide is the limpet bar?","1 square = 20 g; 4 squares","Bars drawn without a scale."]
+  ["A","short",3,"F","Biomass: seaweed 800 g, limpets 80 g, crabs 8 g. What scale would you use for bars on a grid 40 squares wide, and how wide is the limpet bar?","For example 1 square = 20 g, so 4 squares (any scale that fits, with a matching bar)","Bars drawn without a scale."]
  ]);
  add("tb-biomass","eco","Transfer of biomass",["tb-trophic","bio"],
   "Today: why only about 10% of biomass reaches the next trophic level.",
@@ -279,7 +279,7 @@
   ["R","short",1,"F","What is food security?","Having enough food to feed a population","Keeping food safe to eat."],
   ["R","short",2,"F","Give three threats to food security.","Any three: increasing birth rate; changing diets; new pests and pathogens; environmental changes such as failed rains; cost of farming; conflicts"],
   ["R","short",2,"F","Give two ways farmers reduce energy transfer from farm animals.","Limit their movement; control the temperature of their surroundings"],
-  ["C","short",3,"F","How does keeping animals warm increase meat production?","They respire less to keep warm; so more biomass is used for growth","“They are happier.”"],
+  ["C","short",3,"F","How does keeping farm animals warm in cold weather increase meat production?","They respire less to keep warm; so more biomass is used for growth","“They are happier.”"],
   ["C","short",2,"F","Why are some farm animals fed high-protein food?","To increase growth"],
   ["C","short",2,"F","Give one ethical objection to keeping animals in small pens.","They cannot behave naturally","“It costs a lot” – that is not ethical."],
   ["A","short",3,"F","Why does eating plants instead of beef feed more people from the same land?","There are fewer trophic levels; so less biomass is lost"]
@@ -304,7 +304,7 @@
   ["C","short",2,"F","Why does food decay more slowly in a fridge?","Enzymes in the microorganisms work more slowly; so they digest the food more slowly","“The microorganisms are killed.”"],
   ["C","short",3,"F","Why do gardeners turn over a compost heap?","To let in oxygen; microorganisms can respire aerobically; decay is faster"],
   ["C","error",2,"F","Find the error: “As milk decays, its pH increases.”","increases → decreases","Seen in the exam even when the data showed a fall.","Fats in the milk are broken down to fatty acids, so the milk becomes more acidic."],
-  ["A","calc",2,"F","The pH of milk falls from 8.6 to 7.1 in 5 minutes. Calculate the rate of change of pH.","0.3 per minute","1.5 – the change, not the rate.","8.6 − 7.1 = 1.5. 1.5 ÷ 5 = 0.3 per minute."],
+  ["A","calc",2,"F","The pH of milk falls from 8.6 to 7.1 in 5 minutes. Calculate the mean rate of decrease in pH, in pH units per minute.","0.3 pH units per minute","1.5 – the change, not the rate.","8.6 − 7.1 = 1.5. 1.5 ÷ 5 = 0.3 pH units per minute."],
   ["A","short",3,"F","In the milk practical, name the independent variable and the dependent variable.","Independent: temperature; dependent: time taken for the pH to change","Temperature given as the dependent variable."]
  ]);
  add("tb-envchange","eco","Environmental change",["b7"],
@@ -316,6 +316,6 @@
   ["C","short",2,"HT","Why do some birds migrate in winter?","It is colder; there is less food; they move to where there is more"],
   ["C","error",3,"HT","Find the error: “More carbon dioxide in the air means animals cannot breathe, so they move away.”","cannot breathe → the climate gets warmer, so conditions no longer suit them","Pupils think rising carbon dioxide makes breathing harder.","The rise in carbon dioxide is small. Its main effect is through global warming."],
   ["A","short",3,"HT","A butterfly from southern England is now found further north. Suggest why.","The climate has become warmer; the north is now warm enough for it to survive and breed"],
-  ["A","short",3,"HT","Lichens disappear near a new power station. Suggest why.","It releases sulfur dioxide; lichens cannot survive in polluted air","“Pollution” – name the pollutant."]
+  ["A","short",3,"HT","A new power station releases sulfur dioxide. Lichens nearby disappear. Suggest why.","Sulfur dioxide in the air damages or kills sensitive lichens","“Pollution” – say what the sulfur dioxide does to the lichens."]
  ]);
 }

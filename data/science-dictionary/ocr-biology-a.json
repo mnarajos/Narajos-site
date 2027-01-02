@@ -199,7 +199,75 @@
     "SCI-1842",
     "SCI-1843",
     "SCI-1844",
-    "SCI-1845"
+    "SCI-1845",
+    "SCI-1468",
+    "SCI-1847",
+    "SCI-1848",
+    "SCI-1345",
+    "SCI-1849",
+    "SCI-0401",
+    "SCI-0162",
+    "SCI-1756",
+    "SCI-1850",
+    "SCI-1851",
+    "SCI-1852",
+    "SCI-1853",
+    "SCI-1343",
+    "SCI-1854",
+    "SCI-1855",
+    "SCI-1342",
+    "SCI-1463",
+    "SCI-1553",
+    "SCI-1856",
+    "SCI-1857",
+    "SCI-1858",
+    "SCI-1859",
+    "SCI-1860",
+    "SCI-1133",
+    "SCI-1861",
+    "SCI-1862",
+    "SCI-1437",
+    "SCI-0064",
+    "SCI-1865",
+    "SCI-1312",
+    "SCI-1866",
+    "SCI-0959",
+    "SCI-1863",
+    "SCI-1864",
+    "SCI-1867",
+    "SCI-1868",
+    "SCI-1349",
+    "SCI-1869",
+    "SCI-1502",
+    "SCI-0676",
+    "SCI-1870",
+    "SCI-1541",
+    "SCI-1871",
+    "SCI-1872",
+    "SCI-1873",
+    "SCI-1874",
+    "SCI-0123",
+    "SCI-0880",
+    "SCI-1438",
+    "SCI-1875",
+    "SCI-1876",
+    "SCI-1026",
+    "SCI-1374",
+    "SCI-1375",
+    "SCI-1376",
+    "SCI-1028",
+    "SCI-1031",
+    "SCI-1030",
+    "SCI-1550",
+    "SCI-1344",
+    "SCI-1313",
+    "SCI-0984",
+    "SCI-0928",
+    "SCI-1034",
+    "SCI-0926",
+    "SCI-1033",
+    "SCI-1032",
+    "SCI-1027"
   ],
   "lessonOnlyReviewed": [
     "SCI-1037",
@@ -711,6 +779,448 @@
       "lessonId": "breathing-rate",
       "evidence": "OCR H420 specification 3.1.1(d–e)",
       "new": true
+    },
+    {
+      "id": "SCI-1468",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "mammal-trachea",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "id": "SCI-1847",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "bronchus",
+      "evidence": "OCR H420 specification 3.1.1(c)",
+      "new": true
+    },
+    {
+      "id": "SCI-1848",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "bronchiole",
+      "evidence": "OCR H420 specification 3.1.1(c)",
+      "new": true
+    },
+    {
+      "id": "SCI-1345",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "alveolus",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "id": "SCI-1849",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "epithelium",
+      "evidence": "OCR H420 specification 3.1.1(c)",
+      "new": true
+    },
+    {
+      "id": "SCI-0401",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "goblet-cell",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "id": "SCI-0162",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "ciliated-epithelium",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "id": "SCI-1756",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "cilium",
+      "evidence": "OCR H420 specification 3.1.1(c)"
+    },
+    {
+      "id": "SCI-1850",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "smooth-muscle",
+      "evidence": "OCR H420 specification 3.1.1(c)",
+      "new": true
+    },
+    {
+      "id": "SCI-1851",
+      "lessonFile": "public/ocr-biology-a/module3/lungs/vocabulary.js",
+      "lessonId": "elastic-fibre",
+      "evidence": "OCR H420 specification 3.1.1(c)",
+      "new": true
+    },
+    {
+      "id": "SCI-1852",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "gill-filament",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1853",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "gill-lamella",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1343",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "countercurrent-flow",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "id": "SCI-1854",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "operculum",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1855",
+      "lessonFile": "public/ocr-biology-a/module3/fish/vocabulary.js",
+      "lessonId": "buccal-cavity",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1342",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "spiracle",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "id": "SCI-1463",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "insect-trachea",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "id": "SCI-1553",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "tracheole",
+      "evidence": "OCR H420 specification 3.1.1(f)"
+    },
+    {
+      "id": "SCI-1856",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "tracheal-fluid",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1857",
+      "lessonFile": "public/ocr-biology-a/module3/insects/vocabulary.js",
+      "lessonId": "insect-cuticle",
+      "evidence": "OCR H420 specification 3.1.1(f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1858",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "open-circulatory-system",
+      "evidence": "OCR H420 specification 3.1.2(a–b)",
+      "new": true
+    },
+    {
+      "id": "SCI-1859",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "closed-circulatory-system",
+      "evidence": "OCR H420 specification 3.1.2(a–b)",
+      "new": true
+    },
+    {
+      "id": "SCI-1860",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "single-circulatory-system",
+      "evidence": "OCR H420 specification 3.1.2(a–b)",
+      "new": true
+    },
+    {
+      "id": "SCI-1133",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "double-circulatory-system",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "id": "SCI-1861",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "pulmonary-circulation",
+      "evidence": "OCR H420 specification 3.1.2(a–b)",
+      "new": true
+    },
+    {
+      "id": "SCI-1862",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "systemic-circulation",
+      "evidence": "OCR H420 specification 3.1.2(a–b)",
+      "new": true
+    },
+    {
+      "id": "SCI-1437",
+      "lessonFile": "public/ocr-biology-a/module3/circulation/vocabulary.js",
+      "lessonId": "coronary-arteries",
+      "evidence": "OCR H420 specification 3.1.2(a–b)"
+    },
+    {
+      "id": "SCI-0064",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "artery",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "id": "SCI-1865",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "arteriole",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "new": true
+    },
+    {
+      "id": "SCI-1312",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "capillary",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "id": "SCI-1866",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "venule",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "new": true
+    },
+    {
+      "id": "SCI-0959",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "vein",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "id": "SCI-1863",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "lumen",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "new": true
+    },
+    {
+      "id": "SCI-1864",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "endothelium",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "new": true
+    },
+    {
+      "id": "SCI-1867",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "hydrostatic-pressure",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "new": true
+    },
+    {
+      "id": "SCI-1868",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "oncotic-pressure",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "new": true
+    },
+    {
+      "id": "SCI-1349",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "tissue-fluid",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "id": "SCI-1869",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "lymph",
+      "evidence": "OCR H420 specification 3.1.2(c–d)",
+      "new": true
+    },
+    {
+      "id": "SCI-1502",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "lymphatic-system",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "id": "SCI-0676",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "plasma",
+      "evidence": "OCR H420 specification 3.1.2(c–d)"
+    },
+    {
+      "id": "SCI-1870",
+      "lessonFile": "public/ocr-biology-a/module3/vessels/vocabulary.js",
+      "lessonId": "interstitial",
+      "evidence": "OCR H420 specification 3.1.2(d)",
+      "new": true
+    },
+    {
+      "id": "SCI-1541",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "atrium",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "id": "SCI-1871",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "ventricle",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1872",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "aorta",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1873",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "systole",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1874",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "diastole",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
+      "new": true
+    },
+    {
+      "id": "SCI-0123",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "cardiac-output",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "id": "SCI-0880",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "stroke-volume",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "id": "SCI-1438",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "atrioventricular-valve",
+      "evidence": "OCR H420 specification 3.1.2(e–f)"
+    },
+    {
+      "id": "SCI-1875",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "semilunar-valve",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1876",
+      "lessonFile": "public/ocr-biology-a/module3/heart/vocabulary.js",
+      "lessonId": "cardiac-cycle",
+      "evidence": "OCR H420 specification 3.1.2(e–f)",
+      "new": true
+    },
+    {
+      "id": "SCI-1026",
+      "lessonFile": "public/ocr-biology-a/module3/bohr/vocabulary.js",
+      "lessonId": "bohr-effect",
+      "evidence": "OCR H420 specification 3.1.2(j)"
+    },
+    {
+      "id": "SCI-1374",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "myogenic",
+      "evidence": "OCR H420 specification 3.1.2(g)"
+    },
+    {
+      "id": "SCI-1375",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "sinoatrial-node",
+      "evidence": "OCR H420 specification 3.1.2(g)"
+    },
+    {
+      "id": "SCI-1376",
+      "lessonFile": "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+      "lessonId": "atrioventricular-node",
+      "evidence": "OCR H420 specification 3.1.2(g)"
+    },
+    {
+      "id": "SCI-1028",
+      "lessonFile": "public/ocr-biology-a/module3/haemo/vocabulary.js",
+      "lessonId": "haemoglobin",
+      "evidence": "OCR H420 specification 3.1.2(i)"
+    },
+    {
+      "id": "SCI-1031",
+      "lessonFile": "public/ocr-biology-a/module3/haemo/vocabulary.js",
+      "lessonId": "partial-pressure",
+      "evidence": "OCR H420 specification 3.1.2(j)"
+    },
+    {
+      "id": "SCI-1030",
+      "lessonFile": "public/ocr-biology-a/module3/haemo/vocabulary.js",
+      "lessonId": "oxygen-dissociation-curve",
+      "evidence": "OCR H420 specification 3.1.2(j)"
+    },
+    {
+      "id": "SCI-1550",
+      "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+      "lessonId": "guard-cell",
+      "evidence": "OCR H420 specification 3.1.3(e)"
+    },
+    {
+      "id": "SCI-1344",
+      "lessonFile": "public/ocr-biology-a/module3/leafgas/vocabulary.js",
+      "lessonId": "xerophyte",
+      "evidence": "OCR H420 specification 3.1.3(e)"
+    },
+    {
+      "id": "SCI-1313",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "phloem",
+      "evidence": "OCR H420 specification 3.1.3(b)"
+    },
+    {
+      "id": "SCI-0984",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "xylem",
+      "evidence": "OCR H420 specification 3.1.3(b)"
+    },
+    {
+      "id": "SCI-0928",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "transpiration",
+      "evidence": "OCR H420 specification 3.1.3(c)"
+    },
+    {
+      "id": "SCI-1034",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "transpiration-stream",
+      "evidence": "OCR H420 specification 3.1.3(d)"
+    },
+    {
+      "id": "SCI-0926",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "translocation",
+      "evidence": "OCR H420 specification 3.1.3(f)",
+      "termComparison": "parenthetical-context"
+    },
+    {
+      "id": "SCI-1033",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "phloem-source",
+      "evidence": "OCR H420 specification 3.1.3(f)",
+      "termComparison": "parenthetical-context"
+    },
+    {
+      "id": "SCI-1032",
+      "lessonFile": "public/ocr-biology-a/module3/phloem/vocabulary.js",
+      "lessonId": "phloem-sink",
+      "evidence": "OCR H420 specification 3.1.3(f)",
+      "termComparison": "parenthetical-context"
+    },
+    {
+      "id": "SCI-1027",
+      "lessonFile": "public/ocr-biology-a/module3/xylem/vocabulary.js",
+      "lessonId": "cohesion-tension-theory",
+      "evidence": "OCR H420 specification 3.1.3(d)",
+      "termComparison": "dash-normalized"
     }
   ]
 }

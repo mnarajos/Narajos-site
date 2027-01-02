@@ -104,7 +104,7 @@ export async function checkAboutNavigation(browser, base) {
  await page.getByRole("banner").locator("a.course-brand").click();
  await page.waitForURL(base+"/gcse/");
  await page.goto(base+"/about/");
- assert.deepEqual(await page.locator("main h2").allTextContents(),["About the resources","Where the course colours come from","About me","Educational philosophy","Influences","Support the development of these resources","Feedback and suggestions"]);
+ assert.deepEqual(await page.locator("main h2").allTextContents(),["About me","Courses","Frequently asked questions","Support the development of these resources","Feedback and suggestions"]);
  assert.match(await page.locator("main").innerText(),/not produced or endorsed by AQA or Cambridge OCR/);
  for(const [route,code] of [["/gcse/","8464"],["/alevel/","7401.*7402"],["/human-biology/","H049.*H149"]]) {
   assert.match(await page.locator(`main a[href="${route}"]`).innerText(),new RegExp(code));
@@ -113,7 +113,7 @@ export async function checkAboutNavigation(browser, base) {
  assert(await support.isVisible());
  assert.match(await support.innerText(),/cost money to produce.*educator.*optional contribution.*neither requested nor accepted from students/s);
  assert.equal(await support.getByRole("link",{name:"Support on Ko-fi"}).getAttribute("href"),"/support/");
- {const headings=await page.locator("main h2").allTextContents();assert(headings.indexOf("Support the development of these resources")>headings.indexOf("Influences")&&headings.indexOf("Support the development of these resources")<headings.indexOf("Feedback and suggestions"));}
+ {const headings=await page.locator("main h2").allTextContents();assert(headings.indexOf("Support the development of these resources")>headings.indexOf("Frequently asked questions")&&headings.indexOf("Support the development of these resources")<headings.indexOf("Feedback and suggestions"));}
  assert.equal(await page.getByRole("link",{name:"Feedback is not a gift"}).getAttribute("href"),"https://my.chartered.college/impact_article/feedback-is-not-a-gift/");
  assert.equal(await page.getByRole("link",{name:"Solving the Problem of Feedback"}).getAttribute("href"),"https://www.sagepub.com/shop/buy-a-book/teaching-hacks-fixing-everyday-classroom-issues-with-metacognition-1-285877");
  await page.screenshot({path:"/tmp/narajos-about-desktop.png",fullPage:true});
