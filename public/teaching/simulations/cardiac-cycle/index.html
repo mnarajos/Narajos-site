@@ -814,6 +814,24 @@ function curvedArrow(c,pts,col,width,dash){
   c.lineTo(a[0]-Math.cos(ang+0.5)*hs,a[1]-Math.sin(ang+0.5)*hs);c.closePath();c.fill();
   c.restore();
 }
+function flowStream(c,pts){
+  const k=labelScale(), size=7.5*k, gap=30*k, lens=[0];
+  for(let i=1;i<pts.length;i++)lens[i]=lens[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+  const total=lens[lens.length-1];
+  c.save();c.lineCap="round";c.lineJoin="round";
+  c.strokeStyle="rgba(255,255,255,.32)";c.lineWidth=3*k;c.beginPath();
+  pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();
+  const shift=(performance.now()/1000*46)%gap;            // arrowheads move along the route
+  for(let d=shift;d<total;d+=gap){
+    let i=1;while(i<lens.length-1&&lens[i]<d)i++;
+    const t=(d-lens[i-1])/((lens[i]-lens[i-1])||1),x=pts[i-1][0]+(pts[i][0]-pts[i-1][0])*t,y=pts[i-1][1]+(pts[i][1]-pts[i-1][1])*t;
+    const a=Math.atan2(pts[i][1]-pts[i-1][1],pts[i][0]-pts[i-1][0]);
+    c.save();c.translate(x,y);c.rotate(a);
+    c.beginPath();c.moveTo(size,0);c.lineTo(-size*.7,-size*.8);c.lineTo(-size*.25,0);c.lineTo(-size*.7,size*.8);c.closePath();
+    c.fillStyle="#fff";c.strokeStyle="#0b1a26";c.lineWidth=1.4;c.fill();c.stroke();c.restore();
+  }
+  c.restore();
+}
 /* The backdrop and great vessels never move: paint them once per canvas size and copy. */
 let heartStill=null;
 function paintHeartStill(){
@@ -876,20 +894,22 @@ function drawMechOverlay(m){
   drawValve(hx,296,230,S.slEase,false,40);   // aortic SL: LV -> aorta (medial)
   drawValve(hx,222,234,S.slEase,false,36);   // pulmonary SL: RV -> pulmonary artery (medial)
 
-  // flow arrows through open valves — bold; vessel arrows follow the vessel curve
+  /* Blood flow. White arrowheads travel along each route the blood takes: vein into atrium, atrium through the
+     atrioventricular valve into the ventricle, and ventricle through the semi-lunar valve and out along the artery.
+     White stands out on both the red and the blue blood, and a route is only drawn while blood moves along it. */
   if(S.flow){
-    const dl=performance.now()/13;
-    if(m.avOpen){
-      curvedArrow(hx,[[352,146],[350,204],[346,258]],"#e8677b",9,dl);   // LA -> LV
-      curvedArrow(hx,[[168,146],[170,204],[172,258]],"#5f8cd0",9,dl);   // RA -> RV
+    const atrialSystole=(((S.phi%1)+1)%1)<CROSS.avClose;
+    if(!atrialSystole){                                   // the atria fill from the veins
+      flowStream(hx,[...qRange(VES.pv[0],0.08,1),[356,178]]);
+      flowStream(hx,[...qRange(VES.vc[0],0.08,1),[164,178]]);
     }
-    if(m.slOpen){
-      curvedArrow(hx,qRange(VES.aorta[0],0.05,0.55),"#c884f0",9,dl);    // LV -> aorta (curves up)
-      curvedArrow(hx,qRange(VES.pa[0],0.05,0.95),"#5f9ad0",9,dl);       // RV -> pulmonary artery
+    if(m.avOpen){                                         // atria -> ventricles
+      flowStream(hx,[[354,190],[350,226],[348,262],[346,300],[344,338]]);
+      flowStream(hx,[[166,190],[169,226],[171,262],[172,300],[172,338]]);
     }
-    if(m.avOpen && phaseOf(S.phi).n==="Ventricular filling"){
-      curvedArrow(hx,qRange(VES.pv[0],0.15,0.96),"#e8677b",9,dl);       // pulmonary vein -> LA
-      curvedArrow(hx,qRange(VES.vc[0],0.15,0.96),"#5f8cd0",9,dl);       // vena cava -> RA
+    if(m.slOpen){                                         // ventricles -> arteries, and on out of the heart
+      flowStream(hx,[[346,372],[336,322],[316,272],[298,236],...qRange(VES.aorta[0],0.06,0.97)]);
+      flowStream(hx,[[170,366],[184,318],[204,272],[220,240],...qRange(VES.pa[0],0.06,1),...qRange(VES.pa[1],0.1,0.9,6)]);
     }
   }
 
@@ -902,10 +922,24 @@ function drawMechOverlay(m){
     heartLabel(hx,412,34-gap,"pulmonary vein",9);
     heartLabel(hx,314,42,"aorta",10);
     heartLabel(hx,150,54+gap,"pulmonary artery",9);
-    // clear colour-coded state badges beside each valve set
-    const bx=436-(k-1)*20, step=19*k+4;
-    valveBadge(hx,bx,254,m.avOpen); heartLabel(hx,bx,254-step,"atrioventricular valves",8,"right");
-    valveBadge(hx,bx,254-2*step,m.slOpen); heartLabel(hx,bx,254-3*step,"semi-lunar valves",8,"right");
+    /* Each valve name sits near a valve of that kind, with OPEN or SHUT under the name and a slanted line
+       that ends in a dot on the valve. Nothing else in the picture is a thin white line. */
+    const valveName=(lines,bx,by,open,to)=>{
+      hx.save();hx.font="700 "+9*k+"px system-ui,sans-serif";
+      const wide=Math.max(...lines.map(t=>hx.measureText(t).width))+10, x=Math.min(bx,WW-4-wide/2), lh=12.5*k, top=by-lh*lines.length/2;
+      for(const [fx,fy,tx,ty] of to(x,wide,top)){
+        hx.strokeStyle="#fff";hx.lineWidth=1.6;hx.beginPath();hx.moveTo(fx,fy);hx.lineTo(tx,ty);hx.stroke();
+        hx.fillStyle="#fff";hx.strokeStyle="#0b1a26";hx.lineWidth=1.5;hx.beginPath();hx.arc(tx,ty,4,0,6.29);hx.fill();hx.stroke();
+      }
+      hx.fillStyle="rgba(9,20,30,.86)";hx.beginPath();hx.roundRect(x-wide/2,top-3,wide,lh*lines.length+5,5);hx.fill();
+      hx.fillStyle="#eaf4ff";hx.textAlign="center";hx.textBaseline="middle";
+      lines.forEach((t,i)=>hx.fillText(t,x,top+lh*(i+.5)));
+      hx.restore();
+      valveBadge(hx,x,top+lh*lines.length+5+11*k,open);
+    };
+    valveName(["atrioventricular","valves"],468,292,m.avOpen,(x,wide)=>[[x-wide/2,286,376,256]]);   // to the valve between the left atrium and left ventricle
+    // the semi-lunar valves sit side by side, so one name between them points to both
+    valveName(["semi-lunar","valves"],259,292,m.slOpen,(x,wide,top)=>[[x-wide/4,top-3,226,246],[x+wide/4,top-3,293,242]]);
   }
   if(S.pressOnHeart){
     heartLabel(hx,354,192,kPa(m.pa),11);
