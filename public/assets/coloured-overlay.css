@@ -84,3 +84,4 @@ html[data-coloured-overlay][data-theme="dark"]::after {
 /* Very narrow phones: the course name wraps so the gear stays on the top row. */
 @media (max-width: 360px) { .top-inner.has-settings { flex-wrap: nowrap; } .top-inner.has-settings > .brand { flex: 1 1 auto; min-width: 0; } }
 .header-settings-panel button { box-sizing: border-box; min-height: 44px; padding: 8px 14px; font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 8px; cursor: pointer; }
+@media (max-width: 360px) { .topbar .topbar-inner.has-settings, .top-inner.has-settings, .bar.has-settings { column-gap: 2px; } .has-settings > .header-settings > summary { min-width: 34px; } .has-settings .course-brand-logo { width: 30px; } .has-settings .course-brand-text .eyebrow { letter-spacing: 0; } .has-settings .course-brand-text { font-size: .95em; } }
