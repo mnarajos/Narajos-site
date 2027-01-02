@@ -52,10 +52,41 @@
     }
   }
 
+  // Settings sit behind a gear in the top banner. Pages with no banner keep them in the footer.
+  // GCSE and A-level apps already have their own Settings entrance with an overlay slot.
   const settings = document.querySelector("[data-overlay-settings]");
-  if (settings) {
-    settings.append(label);
-  } else {
+  const footerPanel = document.querySelector(".narajos-footer .course-settings");
+  const header = document.querySelector(".topbar .topbar-inner")
+    || document.querySelector("header.top .top-inner, header.top .bar")
+    || document.querySelector("body > header:has(> .narajos-home)");
+  if (settings) settings.append(label);
+  if (header && (footerPanel || !settings)) {
+    const details = document.createElement("details");
+    details.className = "header-settings";
+    const summary = document.createElement("summary");
+    summary.setAttribute("aria-label", "Settings");
+    summary.title = "Settings";
+    summary.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06a1.7 1.7 0 0 0 .34-1.88 1.7 1.7 0 0 0-1.56-1.03H3v-4h.08a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06a1.7 1.7 0 0 0 1.88.34H9a1.7 1.7 0 0 0 1-1.56V3h4v.08a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06a1.7 1.7 0 0 0-.34 1.88V9c.25.62.85 1.02 1.52 1.03H21v4h-.08A1.7 1.7 0 0 0 19.4 15Z"/></svg>';
+    const panel = document.createElement("div");
+    panel.className = "header-settings-panel";
+    const heading = document.createElement("p");
+    heading.className = "header-settings-title";
+    heading.textContent = "Settings";
+    panel.append(heading);
+    if (footerPanel) {
+      // Move the course's own controls, keeping their event listeners.
+      for (const child of [...footerPanel.children]) if (child.tagName !== "SUMMARY") panel.append(child);
+      footerPanel.remove();
+    }
+    if (!settings && !panel.contains(label) && !panel.querySelector("[data-overlay-settings]")) panel.append(label);
+    details.append(summary, panel);
+    header.classList.add("has-settings");
+    header.append(details);
+    document.addEventListener("pointerdown", event => { if (!details.contains(event.target)) details.open = false; });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && details.open) { details.open = false; summary.focus(); }
+    });
+  } else if (!settings) {
     const footer = document.querySelector(".narajos-footer-links");
     if (footer) {
       const details = document.createElement("details");
