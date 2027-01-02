@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { servePublic } from './browser-test-site.mjs';
+
+const routes = {
+  atp:'atp', nucleic:'nucleic', active:'active', mitosis:'mitosis', meiosis:'meiosis',
+  osmosis:'osmosis', membrane:'membranes', meiosisvar:'meiosis-variation',
+  polysac:'polysaccharides', proteins:'proteins', tests:'tests', diffusion:'diffusion',
+  lipids:'lipids', mitindex:'mitindex', 'model-cell-aqa':'model-cell',
+};
+const {server, base} = await servePublic();
+let browser;
+try {
+  browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
+  for (const width of [390,1280]) {
+    const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+    page.setDefaultNavigationTimeout(90000);
+    for (const [source,route] of Object.entries(routes)) {
+      const errors=[]; const onError=e=>errors.push(e.message); page.on('pageerror',onError);
+      await page.goto(`${base}/ocr-biology-a/module2/${route}/`);
+      await page.locator('[data-exam-traps]').click();
+      const box=page.locator('.exam-traps'); await box.waitFor({state:'visible',timeout:90000});
+      const questions=await page.evaluate(()=>window.OcrExamTraps[window.OcrExamTrapKey]);
+      assert(questions.length > 0, `${source}: OCR practice is available`);
+      for (let position=0; position<questions.length; position++) {
+        if (position) await box.locator('[data-et="next"]').click();
+        const q=questions[position];
+        assert.match(q.from, /OCR H420\/0[123]/, `${source}: OCR source recorded`);
+        assert((await box.locator('.et-exam').innerText()).includes(q.exam.slice(0,35)), `${source}: prompt displayed`);
+        await box.locator(`input[value="${q.a}"]`).check();
+        await box.locator('[data-et="check"]').click();
+        assert.match(await box.locator('.et-fb').innerText(), /Correct/);
+        assert.doesNotMatch(await box.innerText(), /AQA/);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2), `${source}: page fits`);
+      }
+      assert.deepEqual(errors,[]);page.off('pageerror',onError);
+      console.log(`${source} OCR-sourced exam practice passed at ${width}px.`);
+    }
+    await page.close();
+  }
+} finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}

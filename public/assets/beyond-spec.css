@@ -1,0 +1,108 @@
+/* Beyond Spec: a closed disclosure for material beyond the course specification.
+   Rule: docs/learning-and-ui-standards.md, "Beyond Spec". See beyond-spec.js. */
+beyond-spec {
+  display: block;
+  margin-block: 1rem;
+  max-width: 44rem;
+}
+
+beyond-spec details {
+  overflow: hidden;
+  border: 2px solid #8a5a00;
+  border-radius: .625rem;
+  background: #fffaf0;
+  color: #1e2228;
+}
+
+beyond-spec summary {
+  display: flex;
+  align-items: stretch;
+  min-height: 3.5rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+beyond-spec summary::-webkit-details-marker {
+  display: none;
+}
+
+beyond-spec summary:focus-visible {
+  outline: 3px solid var(--focus, #1d4ed8);
+  outline-offset: -3px;
+}
+
+beyond-spec .beyond-spec-label {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: .4rem;
+  padding: .375rem .75rem .375rem .5rem;
+  background: #f6c445;
+  color: #2e1d00;
+  font-weight: 800;
+  font-size: .9375rem;
+  line-height: 1.02;
+  text-align: left;
+}
+
+beyond-spec .beyond-spec-label svg {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
+beyond-spec .beyond-spec-title {
+  flex: 1;
+  align-self: center;
+  padding: .5rem .625rem .5rem .75rem;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+}
+
+beyond-spec .beyond-spec-arrow {
+  align-self: center;
+  padding-right: .875rem;
+  color: #5b3b00;
+  font-size: 1.25rem;
+}
+
+beyond-spec details[open] .beyond-spec-arrow {
+  transform: rotate(180deg);
+  padding-right: 0;
+  padding-left: .875rem;
+}
+
+beyond-spec .beyond-spec-body {
+  padding: 0 .875rem .875rem;
+  border-top: 2px solid #f6c445;
+}
+
+beyond-spec .beyond-spec-body p {
+  margin: .625rem 0;
+}
+
+beyond-spec .beyond-spec-body ol {
+  margin: .5rem 0;
+  padding-left: 1.375rem;
+}
+
+beyond-spec .beyond-spec-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: .375rem 0;
+  border-radius: .5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  beyond-spec details {
+    border-color: #d9a520;
+    background: #2a2415;
+    color: #eceef0;
+  }
+
+  beyond-spec .beyond-spec-arrow {
+    color: #f6c445;
+  }
+}

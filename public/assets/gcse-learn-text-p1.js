@@ -114,7 +114,7 @@ export const gcseLearnTextP1 = {
   idea: "Electrical appliances transfer energy. The power of an appliance is the energy that it transfers each second.",
   parts: [
    ["Energy transfers in appliances", "Appliances transfer energy from the mains or from a battery. An electric motor transfers energy to a kinetic store. A heating device, such as the toaster in the photo below, transfers energy to a thermal store. The amount of energy depends on the power of the appliance and on how long it is switched on for."],
-   ["Power from potential difference and current", "[[equation:powervi]]\nFor example, a kettle has a potential difference of 230 V across it and a current of 10 A.\n[[reminder:powervi]]\nP = 230 × 10\nP = 2300 W"],
+   ["Power from potential difference and current", "[[equation:powervi]]\nFor example, a kettle has a potential difference of 230 V across it and a current of 10 A.\n[[reminder:powervi]]\nP = 230 × 10\nP = 2300 W \nThe photo below shows a power label on a microscope."],
    ["Power from current and resistance", "[[equation:poweri2r]]\nFor example, the current in a 5 Ω resistor is 2 A.\n[[recall:poweri2r]]\nP = 2² × 5\nSquare the current first: P = 4 × 5 = 20 W"],
    ["Energy from power and time", "[[equation:energypt]]\nFor example, a 2000 W kettle is switched on for 3 minutes.\n[[recall:energypt]]\ntime (t) = 3 × 60 = 180 s\nE = 2000 × 180\nE = 360 000 J"],
    ["Energy from charge", "When charge flows in a circuit, energy is transferred. \n[[equation:energyqv]]\nFor example, a charge of 30 C flows through a potential difference of 12 V.\n[[recall:energyqv]]\nE = 30 × 12\nE = 360 J"]
@@ -565,9 +565,9 @@ export const gcseLearnTextP1 = {
   idea: "Some atomic nuclei are unstable. They give out radiation as they change to become more stable.",
   parts: [
    ["Unstable nuclei", "Some atomic nuclei are unstable. An unstable nucleus gives out radiation as it changes to become more stable. This is called radioactive decay. It is a random process. This means that you cannot predict which nucleus will decay next, or when it will decay."],
-   ["Activity and count rate", "Activity is the rate at which a source of unstable nuclei decays. It is measured in becquerels (Bq). One becquerel is one decay each second. Count rate is the number of decays that a detector records each second. A Geiger–Müller tube is one type of detector. The photo below shows one in use."],
+   ["Activity and count rate", "Activity is the rate at which a source of unstable nuclei decays. It is measured in becquerels (Bq). One becquerel is one decay each second. Count rate is the number of decays that a detector records each second. A Geiger–Müller tube is one type of detector. The photo below shows one in use. A second photo shows a counter used in a school."],
    ["Three types of radiation", "An alpha particle (α) is two protons and two neutrons. It is the same as a helium nucleus. A beta particle (β) is a high-speed electron. It is ejected from the nucleus when a neutron turns into a proton. A gamma ray (γ) is electromagnetic radiation from the nucleus. A nucleus can also emit a neutron (n)."],
-   ["Penetrating power", "Alpha particles are absorbed by a sheet of paper, or by a few centimetres of air. Beta particles are absorbed by a thin sheet of aluminium. Gamma rays pass through both. Thick lead or thick concrete is needed to reduce them. The diagram below shows this."],
+   ["Penetrating power", "Alpha particles are absorbed by a sheet of paper, or by a few centimetres of air. Beta particles are absorbed by a thin sheet of aluminium. Gamma rays pass through both. Thick lead or thick concrete is needed to reduce them. The diagram below shows this. The photo below shows a set of absorbers."],
    ["Ionising power", "Radiation can ionise atoms, which means that it can knock electrons out of them. Alpha particles are the most ionising. Gamma rays are the least ionising. Alpha has the shortest range in air, and gamma has the longest."]
   ],
   watch: "A beta particle is an electron, but it does not come from the shells. It comes from the nucleus, when a neutron turns into a proton.",

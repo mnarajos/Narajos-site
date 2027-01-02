@@ -4,7 +4,7 @@ Start with the [editing guide](editing-guide.md) for source ownership, decision 
 
 For new work and phased revisions, this standard takes precedence over conflicting guidance on shared learning-route names, default entry routes, access to help and the handling of previously saved progress during the current development phase. The linked documents' non-conflicting scientific, course-specific, assessment and privacy guidance continues to apply.
 
-The [public teaching-for-lasting-learning article](https://narajos.com/teaching-for-lasting-learning/) explains the educational philosophy and its sources for a public audience. It is not an implementation specification. Its discussion of retrieval, scaffolding, feedback and the difference between observable performance and learning is research-informed and conditional on context. Route names, button labels, layout and the default sequence below are site design choices used to apply those principles, not claims that research prescribes a particular interface.
+The [public teaching-for-lasting-learning article](https://narajos.com/teaching-for-lasting-learning/full/) explains the educational philosophy and its sources for a public audience. It is not an implementation specification. Its discussion of retrieval, scaffolding, feedback and the difference between observable performance and learning is research-informed and conditional on context. Route names, button labels, layout and the default sequence below are site design choices used to apply those principles, not claims that research prescribes a particular interface.
 
 The [sequence and progression document](learning-sequence-and-progression-standard.md) proposes further detail about input/questions, CRAS and support by stage. It is a draft: its age-based support tables and absolute question-format prescriptions do not supersede the agreed purposes and support rules here.
 
@@ -132,6 +132,21 @@ Place a reviewed video that directly teaches the course objective beside its exp
 
 Use YouTube’s privacy-enhanced player, inline phone playback, fullscreen controls and a timestamped external link. Keep autoplay off, check captions, and keep the essential explanation and questions usable when YouTube is blocked. Preserve drafts and progress independently of playback; Narajos does not track viewing or mark a video as completed. Review new selections against the course objective and document evidence of positive reception for the specific video.
 
+### Beyond Spec (owner decision, 1 January 2027)
+
+**Status.** The name, the spec-level default and the closed disclosure are an agreed requirement for every course (owner, 1 January 2027: "everything else that is generally available, we just keep it at spec level"; "we just call it beyond spec"; "a yellow warning saying beyond spec, and then this is a button that you can click on, which does act as a disclosure"; "whatever you do, it should be site-wide guidance"). The exact look of the button is a **pilot** on the A-level lesson "Speed of conduction and the refractory period" until the owner has approved a screenshot.
+
+- **Everything shown openly is at specification level.** Lesson text, captions, questions, feedback, diagrams, animations and simulations that a learner meets without choosing to open something teach what the course specification and its mark schemes require, in the board's own terms. Check the specification, mark schemes and examiners' reports before deciding that something is beyond it.
+- **Say so when the specification model leaves a gap.** Where the exam model states that something happens without explaining why, the open teaching may say that no explanation is needed for the exam. It does not invent one, and it does not fill the gap with a mechanism that is untrue.
+- **Beyond-specification material goes in a closed Beyond Spec disclosure.** It is a button with a yellow warning label, followed by a title. In the label, a large warning sign sits immediately to the left of the words **Beyond** and **Spec**, which are on two left-aligned lines with very little space between them, so the label stays narrow. The title is short and snappy, in everyday words, and says what is inside (for example "Why sodium channels can't open"); it should fit on two lines on a phone (owner, 1 January 2027). Selecting it opens the material in place; selecting it again closes it. It is closed by default and is placed after the teaching it extends.
+- **Call it Beyond Spec** in labels and headings, with that capitalisation, not "beyond the specification", "extension" or "A* content". Existing prose that says "beyond the specification" is legacy: change it when that page is next edited, not in a sweep.
+- **Inside the disclosure**, start with one line saying what the material is for in that course. For AQA A-level Biology that line is **Excellent bonus material for top marks in the essay.** Do not write "You do not need this for the exam" there: beyond-specification knowledge is how an essay reaches 24 or 25 marks (owner, 1 January 2027). That wording is for AQA A-level Biology only, not for OCR A; the line for any other course is **unresolved** and is agreed with the owner when Beyond Spec is first used in that course. Then give the **Exam answer:** in the board's wording, then **Beyond Spec:** and the fuller account. Keep it short: a few sentences, and one figure if it helps. Where an exam board credits the extra detail, say so; where it could lose a mark, say that.
+- **Nothing a learner needs is inside it.** No question, hint, feedback or later lesson depends on it, it does not count towards progress, and it is not a Stretch activity (see [Stretch coverage](stretch-coverage.md)). Do not use it to hold specification content that is merely hard.
+- **Pictures follow the same rule.** An open animation or diagram shows the specification model only, and may mark an unexplained step with a plain sign (for example a padlock on a channel that cannot open). A drawing of the beyond-specification mechanism belongs inside the disclosure.
+- **It is an allowed closed control.** The rule "No disclosures for teaching" in the Years 9 to 11 Learn page still holds: Beyond Spec is not teaching a catching-up learner needs.
+- **Existing Beyond Spec lessons and cards** (the A-level lesson on water potential and tissue fluid, and the essay cards) keep their form. This rule covers beyond-specification material placed inside an ordinary lesson.
+- **Accessibility.** The button is a real button or `summary`, at least 44 px high, reachable by keyboard, and the words "Beyond Spec" carry the meaning, not the colour or the warning sign alone.
+
 ### Progress, simulations and accessibility
 
 Show only status information useful at that point. If a status is shown, describe the event accurately, for example “Answer checked”, “Model viewed”, “Reviewed by you” or “3 of 5 attempted”. A hint or model view does not require a visible badge. Do not label a correct answer, or list it at the end of a set, as "right first time" or "right after support" (owner decision, 24 December 2026, which includes the simulations and practical pages): record support for the page's own use and show one neutral list, "Answers checked". Flashcard session totals are separate and follow the [flashcard standard](flashcard-standard.md). Viewing, supported completion and a single correct response do not establish mastery. Explain when progress is saved on the device and report when saving fails.
@@ -141,6 +156,39 @@ Link to full simulations directly. Different routes may use the same model with 
 Use concise text, restrained colour and functional icons with dependable meanings and text or accessible names. Use semantic headings and controls, visible keyboard focus, sufficient contrast, logical focus order and touch-friendly controls. Reflow the page on mobile and at zoom. A wide diagram or data panel may scroll locally when necessary, with equivalent accessible text or data; the page itself should not require horizontal scrolling. Use existing styles and tokens where suitable. About pages and teacher utilities retain purpose-appropriate layouts while sharing the site's visual language.
 
 Consistent across courses: route meanings, honest control and progress semantics, support access, navigation, privacy and accessibility. Vocabulary, scientific depth, visible scaffolding, sequence, visual and response type may vary by age, course and activity.
+
+### The three modes of a simulation (owner decision, 31 December 2026)
+
+**Who decided what.** The owner decided that a simulation has three modes, that it opens in Explore from the list of simulations and in Guided from a lesson, and that every button must say what it does and the student must always know what to do. On 1 January 2027 the owner also chose, for Falling and parachutes, "one prediction, the whole run without a stop, then the questions with replay"; rule 1 below is that choice. The other rules for Guided were written by Claude on the owner's instruction to use its own judgement. All of them stay open to correction after the owner's sample review.
+
+**Scope.** The simulations under `/teaching/simulations/` that have questions. The practical simulations and models under `/alevel/`, in Human Biology and in Key Stage 3 keep their present layouts until they are converted; do not treat this as a rollout instruction for them.
+
+**The problem it solves.** Questions were stopping students from using the model: a control waited for an answer, or the questions sat in a long stack or a separate tab beside the model.
+
+- **Explore** is the model alone. Nothing asks for an answer and no control waits for one. All of the model's controls are there.
+- **Guided** is the model with a few short checks. Each check is asked beside the control it needs, so it is read before the model is used.
+- **Practice** is the question sets. A question has its own figure, or the model sits under the questions.
+
+**One switch, the same on every page** (`/assets/sim-modes.js`). Each button has two lines: the name of the mode and what the student does in it ("Try the model", "Short checks", "Question sets"). The mode in use has a thick border, a tint and bold words. It is not filled, so the one filled button on the screen is still the next thing to do. One line under the switch says what to do now, in short sentences that use the exact words on the controls. Changing mode does not reset the model where the page can avoid it.
+
+**Which mode opens.** A plain address opens Explore, and the list of simulations uses plain addresses. A link from a lesson (the "More:" line, a Learn lesson page or a teaching page) adds `?mode=guided`. `?mode=practice` opens the question sets. Choosing a mode puts it in the address, so a teacher can share the mode on screen; the choice is not saved on the device. An earlier address for a page's questions (`?view=questions`) opens Practice.
+
+**Rules for Guided.**
+
+1. **No question stops a run.** Where the model plays a process from start to end (a fall, a journey, a run of the trolley), Guided asks for one prediction, plays the whole run without a stop, and only then asks its questions. Each question sets the picture to the moment it is about, and "Watch again" replays the run and comes back to the same question. Status: the owner's choice for Falling and parachutes (1 January 2027), also held for review as a pilot in pull request 1998. The other converted simulations already asked nothing during a run. Do not treat this as an instruction to convert other pages.
+2. Use the page's existing questions. New guided questions are written or approved by a teacher.
+3. A guided check can be answered from the model on screen. Its wording and its hint may point at the model ("Press Add lactose, then watch…"); a Practice question must stand alone with its own figure.
+4. Where the student works the model by hand (a view of the eye, the lac operon), keep the checks few: normally one or two for each view. Where a page's Core set was written as a walk through the model (gene technologies; gene expression and mutation), that set is its Guided mode.
+5. Put observation and recall before explanation.
+6. Every guided check and every prediction can be skipped, and a skipped check is not marked.
+7. A guided check is not repeated in Practice: it moves, and the Practice sets keep the rest.
+8. After the last guided check the filled button names where it goes: "Next: " and the next view of the model, or "Go to Practice".
+
+**Pages with two modes.** If a page's questions are written for their own still figures and not for the moving model, it has Explore and Practice only, until guided checks are written for it (cardiac cycle and enzyme inhibition on 31 December 2026). A page with no questions has no switch.
+
+**Not a route.** The modes are ways of using one simulation. They are not learning routes and do not replace Learn, Revise and Challenge.
+
+**Checks.** `scripts/check-simulation-modes.mjs` checks the switch on every page that has it: Explore asks nothing, each mode's line, the address, the keyboard and 320 px. Each simulation's own check covers what its modes hold.
 
 ## Representative layouts and states
 

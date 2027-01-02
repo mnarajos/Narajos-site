@@ -1,0 +1,1 @@
+(() => {const host=document.getElementById('water-thermal-pilot');let leave=()=>{};function mount(){leave();const p=new URLSearchParams(location.hash.split('?')[1]||'');leave=window.OcrWaterThermalEvidence.mount(host,{route:'challenge',task:p.get('task')});}window.addEventListener('hashchange',mount);mount();})();

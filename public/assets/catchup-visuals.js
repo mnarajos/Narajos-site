@@ -232,21 +232,22 @@ var diagrams={
    290)
  }
 };
+/* A teaching page link opens a simulation that has questions in Guided mode (?mode=guided). See /assets/sim-modes.js. */
 var simulations={
  kinetics:{name:"Enzyme kinetics",href:"/teaching/simulations/enzyme-kinetics/"},
  inhibition:{name:"Enzyme inhibition",href:"/teaching/simulations/enzyme-inhibition/"},
- fractionation:{name:"Cell fractionation simulation",href:"/teaching/simulations/cell-fractionation/"},
+ fractionation:{name:"Cell fractionation simulation",href:"/teaching/simulations/cell-fractionation/?mode=guided"},
  molecular:{name:"Molecular biology simulation (opens on DNA replication; select a process)",href:"/teaching/simulations/molecular-biology/"},
  molTranscription:{name:"Transcription in the molecular biology simulation",href:"/teaching/simulations/molecular-biology/?tab=transcription"},
  molSplicing:{name:"Splicing in the molecular biology simulation",href:"/teaching/simulations/molecular-biology/?tab=splicing"},
  molTranslation:{name:"Translation in the molecular biology simulation",href:"/teaching/simulations/molecular-biology/?tab=translation"},
- mutY12:{name:"Gene mutations simulation",href:"/teaching/simulations/gene-expression-mutation/?tab=mutation&year=12"},
- mut13:{name:"Gene mutations simulation",href:"/teaching/simulations/gene-expression-mutation/"},
- cancerSim:{name:"Cancer simulation",href:"/teaching/simulations/gene-expression-mutation/?tab=cancer"},
- pcr:{name:"Polymerase chain reaction (PCR) simulation",href:"/teaching/simulations/gene-technologies/"},
- gel:{name:"Gel electrophoresis and genetic fingerprinting simulation",href:"/teaching/simulations/gene-technologies/?tab=gel"},
- rec:{name:"Recombinant DNA simulation",href:"/teaching/simulations/gene-technologies/?tab=rec"},
- probe:{name:"DNA probes and genetic screening simulation",href:"/teaching/simulations/gene-technologies/?tab=probe"},
+ mutY12:{name:"Gene mutations simulation",href:"/teaching/simulations/gene-expression-mutation/?tab=mutation&year=12&mode=guided"},
+ mut13:{name:"Gene mutations simulation",href:"/teaching/simulations/gene-expression-mutation/?mode=guided"},
+ cancerSim:{name:"Cancer simulation",href:"/teaching/simulations/gene-expression-mutation/?tab=cancer&mode=guided"},
+ pcr:{name:"Polymerase chain reaction (PCR) simulation",href:"/teaching/simulations/gene-technologies/?mode=guided"},
+ gel:{name:"Gel electrophoresis and genetic fingerprinting simulation",href:"/teaching/simulations/gene-technologies/?tab=gel&mode=guided"},
+ rec:{name:"Recombinant DNA simulation",href:"/teaching/simulations/gene-technologies/?tab=rec&mode=guided"},
+ probe:{name:"DNA probes and genetic screening simulation",href:"/teaching/simulations/gene-technologies/?tab=probe&mode=guided"},
  bioenergetics:{name:"Bioenergetics",href:"/teaching/simulations/bioenergetics/"},
  bioLdr:{name:"Light-dependent reaction in the bioenergetics simulation",href:"/teaching/simulations/bioenergetics/#ldr"},
  bioCalvin:{name:"Calvin cycle in the bioenergetics simulation",href:"/teaching/simulations/bioenergetics/#calvin"},

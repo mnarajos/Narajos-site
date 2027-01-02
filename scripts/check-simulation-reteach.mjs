@@ -16,7 +16,9 @@ try {
     const id = name => page.locator(`#${px}-${name}`);
     let tasks = 0;
     for (const area of ['core', 'more', 'apply']) {
-      await id('areas').locator(`[data-area="${area}"]`).click();
+      // Core is the Guided mode; Investigate further and Apply are the two sets in Practice (see /assets/sim-modes.js).
+      await page.locator(`button[data-sim-mode="${area === 'core' ? 'guided' : 'practice'}"]`).click();
+      if (area !== 'core') await id('areas').locator(`[data-area="${area}"]`).click();
       const total = Number((await id('task').locator('.stepnum').textContent()).match(/of (\d+)/)[1]);
       for (let n = 1; n <= total; n++, tasks++) {
         const where = `${path} ${area} task ${n} at ${width}px`;

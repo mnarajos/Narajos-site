@@ -11,10 +11,10 @@ assert.deepEqual(review.courses,expectedCourses,'declared review scope');
 const box={window:{}};vm.createContext(box);
 for(const p of ['public/gcse/cards-biology.js','public/gcse/cards-chemistry.js','public/gcse/cards-physics.js','public/human-biology/content-f170.js','public/human-biology/cards-f171.js','public/alevel/flashcard-data.js']) vm.runInContext(read(p),box,{filename:p});
 const cards=[];
-for(const [deck,rows] of Object.entries(box.window.KeystoneGcseDecks)) rows.forEach((x,i)=>cards.push({course:'gcse',id:`${deck}-${String(i+1).padStart(3,'0')}`,q:x[0],a:x[1]}));
+for(const [deck,rows] of Object.entries(box.window.KeystoneGcseDecks)) rows.forEach((x,i)=>x&&cards.push({course:'gcse',id:`${deck}-${String(i+1).padStart(3,'0')}`,q:x[0],a:x[1]}));
 for(const area of box.window.KeystoneHumanData.areas) for(const section of area.sections) for(const c of section.cards)cards.push({course:'f170',id:c.id,q:c.q,a:c.a});
-for(const [section,,rows] of box.window.KeystoneF171Recall) rows.forEach((x,i)=>cards.push({course:'f171',id:`f171-${section}-${i+1}`,q:x[0],a:x[1]}));
-for(const [deck,rows] of Object.entries(box.CARDS))rows.forEach((x,i)=>cards.push({course:'alevel-biology',id:`${deck}-${i+1}`,q:x[0],a:x[1],publishedWording:x[4]?.was || null}));
+for(const [section,,rows] of box.window.KeystoneF171Recall) rows.forEach((x,i)=>x&&cards.push({course:'f171',id:`f171-${section}-${i+1}`,q:x[0],a:x[1]}));
+for(const [deck,rows] of Object.entries(box.CARDS))rows.forEach((x,i)=>x&&cards.push({course:'alevel-biology',id:`${deck}-${i+1}`,q:x[0],a:x[1],publishedWording:x[4]?.was || null}));
 const entries=new Map(dictionary.map(e=>[e.id,e]));
 function validate(current,records){
  const selected=current.filter(c=>expectedCourses.includes(c.course));

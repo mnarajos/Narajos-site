@@ -241,6 +241,8 @@ jobs:
         run: node scripts/check-acceleration-practical-simulation.mjs
       - name: Check falling and parachutes simulation
         run: node scripts/check-falling-parachutes-simulation.mjs
+      - name: Check the Explore, Guided and Practice modes of the simulations
+        run: node scripts/check-simulation-modes.mjs
       - name: Check Reteach on the Topic 8 simulations
         run: node scripts/check-simulation-reteach.mjs
       - name: Check Show answer on the simulations
@@ -561,6 +563,8 @@ jobs:
         run: node scripts/check-gcse-b4-routes.mjs
       - name: Check GCSE Milestone sets, marking, timing and feedback
         run: node scripts/check-gcse-milestone.mjs
+      - name: Check the GCSE periodic table game
+        run: node scripts/check-gcse-periodic-game.mjs
       - name: Check GCSE B5 teaching and return journeys
         run: node scripts/check-gcse-b5-routes.mjs
       - name: Check GCSE C2 and P2 teaching and return journeys
@@ -697,6 +701,339 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  ocr-cells-transport:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
+      - name: Test OCR cells Revise
+        run: |
+          node scripts/check-ocr-cells-revise-browser.mjs
+          node scripts/check-ocr-cells-revise-bank-browser.mjs
+          node scripts/check-ocr-microscopy-revise-session.mjs
+          node scripts/check-ocr-microscopy-revise-resume.mjs
+          node scripts/check-ocr-eukaryotic-revise-session.mjs
+          node scripts/check-ocr-prokaryotic-revise-session.mjs
+          node scripts/check-ocr-cells-revise-isolation.mjs
+          node scripts/check-ocr-cell-vocabulary.mjs
+          node scripts/check-ocr-cell-accessibility.mjs
+          node scripts/check-ocr-microscopy-owner-feedback.mjs
+      - name: Test OCR membrane working copy
+        run: |
+          node scripts/check-ocr-membrane-browser.mjs
+          node scripts/check-ocr-cotransport-practice.mjs
+          node scripts/check-ocr-beetroot-simulation-model.mjs
+          node scripts/check-ocr-beetroot-simulation.mjs
+          node scripts/check-ocr-beetroot-practical-pilot.mjs
+          node scripts/check-ocr-beetroot-practical-accessibility.mjs
+          node scripts/check-ocr-membrane-challenge-browser.mjs
+          node scripts/check-ocr-membrane-revise-session.mjs
+          node scripts/check-ocr-membrane-vocabulary.mjs
+          node scripts/check-ocr-membrane-accessibility.mjs
+          node scripts/check-ocr-membrane-exam-tips.mjs
+      - name: Test OCR modules 5 and 6 working copies
+        run: |
+          node scripts/check-ocr-module5-6-browser.mjs
+          node scripts/check-ocr-module5-6-challenge.mjs
+          node scripts/check-ocr-homeostasis-revise-bank.mjs
+          node scripts/check-ocr-biomass-revise-bank.mjs
+          node scripts/check-ocr-biomass-exam-tips.mjs
+          node scripts/check-ocr-module-course-nav.mjs
+          node scripts/check-ocr-homepage.mjs
+      - name: Test OCR phagocytosis working copy
+        run: |
+          node scripts/check-ocr-phagocytosis-browser.mjs
+          node scripts/check-ocr-phagocytosis-learn.mjs
+          node scripts/check-ocr-phagocytosis-challenge.mjs
+          node scripts/check-ocr-phagocytosis-revise-bank.mjs
+      - name: Test OCR diffusion working copy
+        run: |
+          node scripts/check-ocr-diffusion-browser.mjs
+          node scripts/check-ocr-diffusion-revise-bank.mjs
+          node scripts/check-ocr-diffusion-challenge-browser.mjs
+          node scripts/check-ocr-diffusion-revise-session.mjs
+          node scripts/check-ocr-diffusion-exam-tips.mjs
+          node scripts/check-ocr-diffusion-accessibility.mjs
+          node scripts/check-ocr-diffusion-vocabulary.mjs
+      - name: Test OCR active transport working copy
+        run: |
+          node scripts/check-ocr-active-browser.mjs
+          node scripts/check-ocr-active-revise-bank.mjs
+          node scripts/check-ocr-active-revise-session.mjs
+          node scripts/check-ocr-active-challenge-session.mjs
+          node scripts/check-ocr-active-exam-tips.mjs
+          node scripts/check-ocr-active-accessibility.mjs
+          node scripts/check-ocr-active-vocabulary.mjs
+      - name: Test OCR osmosis working copy
+        run: |
+          node scripts/check-ocr-osmosis-pilot-browser.mjs
+          node scripts/check-ocr-water-simulation-model.mjs
+          node scripts/check-ocr-water-simulation.mjs
+          node scripts/check-ocr-water-practical-pilot.mjs
+          node scripts/check-ocr-water-practical-accessibility.mjs
+          node scripts/check-ocr-osmosis-questions-session.mjs
+          node scripts/check-ocr-osmosis-revise-bank.mjs
+          node scripts/check-ocr-osmosis-exam-tips.mjs
+          node scripts/check-ocr-osmosis-accessibility.mjs
+          node scripts/check-ocr-osmosis-vocabulary.mjs
+
+  ocr-biological-molecules:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
+      - name: Test OCR biological molecule working copies
+        run: |
+          node scripts/check-ocr-chromatography-browser.mjs
+          node scripts/check-ocr-lesson-checks.mjs
+          node scripts/check-ocr-chromatography-revise-bank.mjs
+          node scripts/check-ocr-proteins-browser.mjs
+          node scripts/check-ocr-proteins-revise-bank.mjs
+          node scripts/check-ocr-proteins-revise-session.mjs
+          node scripts/check-ocr-proteins-challenge-session.mjs
+          node scripts/check-ocr-proteins-accessibility.mjs
+          node scripts/check-ocr-enzymes-browser.mjs
+          node scripts/check-ocr-enzymes-exam-tips.mjs
+          node scripts/check-ocr-enzymes-revise-bank.mjs
+          node scripts/check-ocr-enzyme-specificity.mjs
+          node scripts/check-ocr-enzymes-accessibility.mjs
+          node scripts/check-ocr-enzyme-factors-browser.mjs
+          node scripts/check-ocr-enzyme-factors-revise-bank.mjs
+          node scripts/check-ocr-water-lesson-browser.mjs
+          node scripts/check-ocr-water-exam-tips.mjs
+          node scripts/check-ocr-water-lesson-revise-bank.mjs
+          node scripts/check-ocr-replication-browser.mjs
+          node scripts/check-ocr-replication-exam-tips.mjs
+          node scripts/check-ocr-restored-exam-traps.mjs
+          node scripts/check-ocr-replication-revise-bank.mjs
+          node scripts/check-ocr-gene-expression-browser.mjs
+          node scripts/check-ocr-gene-expression-revise-bank.mjs
+          node scripts/check-ocr-stem-cells-browser.mjs
+          node scripts/check-ocr-stem-cells-revise-bank.mjs
+          node scripts/check-ocr-specialised-browser.mjs
+          node scripts/check-ocr-specialised-revise-bank.mjs
+          node scripts/check-ocr-tests-browser.mjs
+          node scripts/check-ocr-tests-revise-bank.mjs
+          node scripts/check-ocr-tests-revise-session.mjs
+          node scripts/check-ocr-tests-accessibility.mjs
+          node scripts/check-ocr-atp-browser.mjs
+          node scripts/check-ocr-atp-challenge.mjs
+          node scripts/check-ocr-atp-revise-bank.mjs
+          node scripts/check-ocr-atp-revise-session.mjs
+          node scripts/check-ocr-atp-accessibility.mjs
+          node scripts/check-ocr-nucleic-browser.mjs
+          node scripts/check-ocr-nucleic-revise-bank.mjs
+          node scripts/check-ocr-nucleic-revise-session.mjs
+          node scripts/check-ocr-nucleic-accessibility.mjs
+          node scripts/check-ocr-lipids-browser.mjs
+          node scripts/check-ocr-lipids-challenge.mjs
+          node scripts/check-ocr-lipids-revise-bank.mjs
+          node scripts/check-ocr-lipids-revise-session.mjs
+          node scripts/check-ocr-lipids-accessibility.mjs
+          node scripts/check-ocr-polysaccharides-browser.mjs
+          node scripts/check-ocr-polysaccharides-revise-bank.mjs
+          node scripts/check-ocr-polysaccharides-revise-session.mjs
+          node scripts/check-ocr-polysaccharides-accessibility.mjs
+          node scripts/check-ocr-sugars-browser.mjs
+          node scripts/check-ocr-sugars-revise-bank.mjs
+          node scripts/check-ocr-sugars-revise-session.mjs
+          node scripts/check-ocr-sugars-accessibility.mjs
+          node scripts/check-ocr-monomers-browser.mjs
+          node scripts/check-ocr-monomers-revise-bank.mjs
+          node scripts/check-ocr-monomers-revise-session.mjs
+          node scripts/check-ocr-monomers-exam-tips.mjs
+          node scripts/check-ocr-monomers-accessibility.mjs
+          node scripts/check-ocr-monomers-vocabulary.mjs
+
+  ocr-practical-support:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
+      - name: Test copied OCR practical and linked polymer activities
+        run: |
+          node scripts/check-ocr-dna-extraction.mjs
+          node scripts/check-ocr-practical-source-line.mjs
+          node scripts/check-ocr-chromatography-pilot.mjs
+          node scripts/check-ocr-chromatography-simulation.mjs
+          node scripts/check-ocr-chromatography-practice.mjs
+          node scripts/check-ocr-glucose-calibration-teach.mjs
+          node scripts/check-ocr-glucose-calibration.mjs chromium
+          node scripts/check-ocr-polymer-pilot.mjs
+          node scripts/check-ocr-polymer-practice.mjs
+          node scripts/check-ocr-enzyme-rate-model.mjs
+          node scripts/check-ocr-enzyme-simulation.mjs
+          node scripts/check-ocr-enzyme-simulation-accessibility.mjs
+          node scripts/check-ocr-enzyme-colorimeter.mjs
+          node scripts/check-ocr-enzyme-colorimeter-accessibility.mjs
+          node scripts/check-ocr-enzyme-evidence.mjs
+          node scripts/check-ocr-enzyme-evidence-routes.mjs
+          node scripts/check-ocr-enzyme-evidence-practice.mjs
+          node scripts/check-ocr-replication-evidence.mjs
+          node scripts/check-ocr-replication-practice.mjs
+          node scripts/check-ocr-gene-expression-pilot.mjs
+          node scripts/check-ocr-gene-expression-practice.mjs
+          node scripts/check-ocr-stem-cells-evidence.mjs
+          node scripts/check-ocr-stem-cells-practice.mjs
+
+      - name: Test OCR exchange-surface lessons
+        run: |
+          node scripts/check-ocr-lungs-browser.mjs
+          node scripts/check-ocr-lungs-revise.mjs
+          node scripts/check-ocr-fish-browser.mjs
+          node scripts/check-ocr-fish-revise.mjs
+          node scripts/check-ocr-fish-practice.mjs
+          node scripts/check-ocr-insects-browser.mjs
+          node scripts/check-ocr-insects-revise.mjs
+          node scripts/check-ocr-dissect-browser.mjs
+          node scripts/check-ocr-dissect-revise.mjs
+
+  ocr-animal-transport:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
+      - name: Test circulation, vessels and heart
+        run: |
+          node scripts/check-ocr-circulation-browser.mjs
+          node scripts/check-ocr-circulation-revise.mjs
+          node scripts/check-ocr-vessels-browser.mjs
+          node scripts/check-ocr-vessels-revise.mjs
+          node scripts/check-ocr-heart-browser.mjs
+          node scripts/check-ocr-heart-revise.mjs
+          node scripts/check-ocr-heart-practice.mjs
+      - name: Test cardiac coordination and gas transport
+        run: |
+          node scripts/check-ocr-cardiac-coordination-browser.mjs
+          node scripts/check-ocr-cardiac-coordination-revise.mjs
+          node scripts/check-ocr-haemo-browser.mjs
+          node scripts/check-ocr-haemo-revise.mjs
+          node scripts/check-ocr-haemo-extra.mjs
+          node scripts/check-ocr-bohr-browser.mjs
+          node scripts/check-ocr-bohr-revise.mjs
+          node scripts/check-ocr-carbon-dioxide-transport-browser.mjs
+          node scripts/check-ocr-carbon-dioxide-transport-revise.mjs
+      - name: Test OCR animal flashcards
+        run: node scripts/check-ocr-module3-animal-flashcards.mjs
+
+  ocr-plant-transport:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
+      - name: Test plant transport lessons and practice
+        run: |
+          node scripts/check-ocr-xylem-browser.mjs
+          node scripts/check-ocr-xylem-revise.mjs
+          node scripts/check-ocr-xylem-extra.mjs
+          node scripts/check-ocr-xylem-practice.mjs
+          node scripts/check-ocr-phloem-browser.mjs
+          node scripts/check-ocr-phloem-revise.mjs
+          node scripts/check-ocr-leafgas-browser.mjs
+          node scripts/check-ocr-leafgas-revise.mjs
+          node scripts/check-ocr-plant-extra-browser.mjs
+      - name: Test Module 3 resources and progress
+        run: |
+          node scripts/check-ocr-module3-progress-isolation.mjs
+          node scripts/check-ocr-module3-exam-tips.mjs
+          node scripts/check-ocr-module3-revise-resources.mjs
+          node scripts/check-ocr-module3-flashcard-topics.mjs
+          node scripts/check-ocr-module3-dictionary.mjs
+
+  ocr-cell-division:
+    needs: scope
+    if: needs.scope.outputs.browser_required == 'true'
+    runs-on: ubuntu-24.04
+    container:
+      options: --ipc=host --user 1001:1001
+      image: mcr.microsoft.com/playwright:v1.57.0-noble@sha256:3bed4b1a12f2338642f3d8cba28e291deef3c66bd4a964bbeb3e57bbff511dbd
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: node scripts/run-check.mjs --step {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./scripts/actions/browser-test-environment
+      - name: Test OCR mitosis working copy
+        run: |
+          node scripts/check-ocr-root-tip-teach.mjs
+          node scripts/check-ocr-root-tip-variants.mjs
+          node scripts/check-ocr-root-tip-rounding.mjs
+          node scripts/check-ocr-root-tip-distance.mjs
+          node scripts/check-ocr-root-tip-measure-sampling.mjs
+          node scripts/check-ocr-root-tip-troubleshooting.mjs
+          node scripts/check-ocr-root-tip-accessibility.mjs
+          node scripts/check-ocr-mitosis-practical-pilot.mjs
+          node scripts/check-ocr-mitosis-practical-accessibility.mjs
+          node scripts/check-ocr-course-hub.mjs
+          node scripts/check-ocr-course-front.mjs
+          node scripts/check-ocr-ventilation-browser.mjs
+          node scripts/check-ocr-ventilation-revise.mjs
+          node scripts/check-ocr-ventilation-practice.mjs
+          node scripts/build-ocr-lesson-links.mjs --verify
+          node scripts/check-ocr-meiosis-variation-browser.mjs
+          node scripts/check-ocr-meiosis-variation-revise-bank.mjs
+          node scripts/check-ocr-meiosis-variation-revise-session.mjs
+          node scripts/check-ocr-meiosis-variation-accessibility.mjs
+          node scripts/check-ocr-meiosis-browser.mjs
+          node scripts/check-ocr-meiosis-revise-bank.mjs
+          node scripts/check-ocr-meiosis-revise-session.mjs
+          node scripts/check-ocr-meiosis-accessibility.mjs
+          node scripts/check-ocr-mitindex-browser.mjs
+          node scripts/check-ocr-mitindex-revise-bank.mjs
+          node scripts/check-ocr-mitindex-revise-session.mjs
+          node scripts/check-ocr-mitindex-accessibility.mjs
+          node scripts/check-ocr-mitindex-exam-tips.mjs
+          node scripts/check-ocr-mitosis-browser.mjs
+          node scripts/check-ocr-mitosis-revise-bank.mjs
+          node scripts/check-ocr-mitosis-revise-session.mjs
+          node scripts/check-ocr-mitosis-accessibility.mjs
+
   alevel-hint-interactions:
     needs: scope
     if: needs.scope.outputs.browser_required == 'true'
@@ -816,7 +1153,7 @@ jobs:
 
   chromium-smoke:
     if: ${{ always() }}
-    needs: [scope, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-checks-5, chromium-interactions, alevel-hint-interactions, chromium-lesson-support]
+    needs: [scope, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-checks-5, chromium-interactions, ocr-cells-transport, ocr-biological-molecules, ocr-practical-support, ocr-cell-division, alevel-hint-interactions, chromium-lesson-support]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -929,7 +1266,7 @@ jobs:
   gate:
     name: Browser checks gate
     if: ${{ always() }}
-    needs: [scope, human-biology-skin, course-skins, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-checks-5, chromium-interactions, alevel-hint-interactions, chromium-lesson-support, chromium-smoke, additional-browser-smoke, visual-audit, performance-sample]
+    needs: [scope, human-biology-skin, course-skins, chromium-checks-1, chromium-checks-2, chromium-checks-3, chromium-checks-4, chromium-checks-5, chromium-interactions, ocr-cells-transport, ocr-biological-molecules, ocr-practical-support, ocr-animal-transport, ocr-plant-transport, ocr-cell-division, alevel-hint-interactions, chromium-lesson-support, chromium-smoke, additional-browser-smoke, visual-audit, performance-sample]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

@@ -155,6 +155,36 @@ try{
  assert.equal(await page.locator('.ms-note').count(),M.sets.length>1?1:2);
  assert.match(await page.locator('.ms-last h2').innerText(),/^Last time: 4 out of 30$/);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Phone layout fits');
+ // Printing: a teacher gets every set at both tiers, as a paper and as a mark scheme that agrees with it.
+ for(const [id,M] of Object.entries(data)){
+  await page.goto(base+'/gcse/?tier=higher#milestone-'+id+'-print');await page.locator('.ms-ptitle').waitFor();
+  for(const set of M.sets)for(const tier of ['H','F']){
+   await page.check(`input[name=ms-set][value="${set.id}"]`);await page.check(`input[name=ms-tier][value="${tier}"]`);
+   const qs=set.q.map(q=>tier==='F'&&q.tier==='H'?q.f:q);
+   await page.check('input[name=ms-doc][value="p"]');
+   assert.equal(await page.locator('.ms-pqn').count(),qs.length,`${id} ${set.id} ${tier}: every question is printed`);
+   const boxes=await page.locator('.ms-po').evaluateAll(l=>l.map(u=>[...u.querySelectorAll('li')].map(li=>li.innerText.trim())));
+   const choice=qs.flatMap(q=>q.parts).filter(p=>p.t==='mcq'||p.t==='multi');assert.equal(boxes.length,choice.length);
+   await page.check('input[name=ms-doc][value="m"]');
+   assert.equal(await page.locator('.ms-scheme tbody tr').count(),qs.reduce((n,q)=>n+q.parts.length,0)+1,'one mark scheme row for each part');
+   assert.equal(await page.locator('.ms-scheme tr:last-child td:last-child').innerText(),'30');
+   // The box named in the mark scheme is the box on the paper that holds the right answer.
+   const named=await page.locator('.ms-scheme td:nth-child(2)').evaluateAll(l=>l.flatMap(td=>[...td.querySelectorAll('b')].map(b=>({n:parseInt(b.innerText,10),text:b.nextSibling.textContent.trim()}))));
+   const right=choice.flatMap(p=>p.t==='mcq'?[1]:p.a);assert.equal(named.length,right.length);
+   let k=0;choice.forEach((p,i)=>{for(let j=0;j<(p.t==='mcq'?1:p.a.length);j++){const x=named[k++];assert(boxes[i][x.n-1].startsWith(x.text),`${id} ${tier}: box ${x.n} matches "${x.text}"`);}});
+  }
+ }
+ await page.emulateMedia({media:'print'});
+ assert(await page.locator('.ms-noprint').isHidden(),'the controls are not printed');
+ assert(await page.locator('header').first().isHidden(),'the site header is not printed');
+ // No question is taller than one A4 sheet (so none is ever cut), and no diagram takes more than 40% of it.
+ const SHEET=(297-28)/25.4*96;await page.setViewportSize({width:Math.round((210-28)/25.4*96),height:1000});
+ for(const id of Object.keys(data)){await page.goto(base+'/gcse/?tier=higher#milestone-'+id+'-print');await page.locator('.ms-ptitle').waitFor();
+  const size=await page.evaluate(()=>({q:[...document.querySelectorAll('.ms-pqn')].map(e=>e.getBoundingClientRect().height),f:[...document.querySelectorAll('.ms-paper .ms-fig, .ms-paper img')].map(e=>e.getBoundingClientRect().height),wide:document.documentElement.scrollWidth>innerWidth+2}));
+  assert(size.q.every(h=>h<SHEET),id+': every question fits on one sheet');assert(size.f.every(h=>h<SHEET*.4),id+': diagrams leave room for the questions');assert(!size.wide,id+': nothing runs off the side of the sheet');}
+ await page.setViewportSize({width:390,height:844});
+ await page.emulateMedia({media:'screen'});
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Print page fits a phone');
  assert.deepEqual(errors,[]);await context.close();
 }finally{await browser?.close();server.close();}
-console.log('GCSE Milestone sets, marking, timing, extra time and feedback passed.');
+console.log('GCSE Milestone sets, marking, timing, extra time, feedback and printing passed.');

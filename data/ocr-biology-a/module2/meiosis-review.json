@@ -1,0 +1,863 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "course": "OCR Biology A H420",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "scope": "OCR H420 specification v4.1 2.1.6(f,g): meiosis and variation.",
+  "concept": {
+    "id": "meiosis",
+    "title": "Meiosis",
+    "spec": "OCR H420 2.1.6(f,g)",
+    "needs": [
+      "chromut"
+    ],
+    "key": [
+      "Crossing over and independent assortment during meiosis generate <b>genetic variation</b> among daughter cells.",
+      "From a diploid starting cell, <b>two nuclear divisions</b> normally produce <b>four haploid</b> daughter cells.",
+      "In <b>meiosis I</b>, homologous chromosomes pair up and are separated. In <b>meiosis II</b>, sister chromatids are separated.",
+      "Mitosis is one nuclear division; cytokinesis normally produces two genetically identical cells with the parent’s chromosome number.",
+      "Before meiosis, DNA replicates in <b>interphase</b>. In <b>prophase I</b>, homologous chromosomes pair and crossing over may occur; in <b>metaphase I</b>, pairs align at the equator. Homologous chromosomes separate in <b>anaphase I</b>, and <b>telophase I</b> produces two haploid nuclei.",
+      "In <b>prophase II</b> a spindle forms; in <b>metaphase II</b> chromosomes align at the equator. Sister chromatids separate in <b>anaphase II</b>; <b>telophase II</b> and cytokinesis normally produce four haploid cells."
+    ],
+    "gate": "Read meiosis diagrams by counting chromosomes and asking: are homologues or chromatids being separated?",
+    "st": 2,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "prerequisiteOnly": true,
+      "q": "In animals, which process produces haploid nuclei during gamete formation?",
+      "opts": [
+        "Meiosis",
+        "Mitosis",
+        "Binary fission",
+        "Fertilisation"
+      ],
+      "a": 0,
+      "why": "In animals, meiosis produces haploid nuclei. Mitosis followed by cytokinesis produces cells for growth and repair.",
+      "fb": [
+        null,
+        "Mitosis is involved in growth and tissue repair; it does not normally produce human gametes.",
+        "Binary fission is cell division in prokaryotes; it does not produce human gametes.",
+        "Fertilisation is the fusion of gametes; it is not a type of cell division."
+      ]
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "For typical division of a diploid cell, including cytokinesis, sort each statement: mitosis, meiosis, or both?",
+      "cats": [
+        "Mitosis only",
+        "Meiosis only",
+        "Both"
+      ],
+      "items": [
+        [
+          "Normally produces genetically identical daughter cells",
+          0
+        ],
+        [
+          "One nuclear division",
+          0
+        ],
+        [
+          "Normally produces four haploid cells",
+          1
+        ],
+        [
+          "Homologous chromosomes pair up",
+          1
+        ],
+        [
+          "Two nuclear divisions",
+          1
+        ],
+        [
+          "DNA is replicated before the division starts",
+          2
+        ]
+      ],
+      "why": "From a diploid starting cell, mitosis and cytokinesis normally produce two genetically identical diploid cells. Meiosis and cytokinesis normally produce four haploid cells and generate variation.",
+      "alt": "a4-meiosis-1"
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fixed": true,
+      "q": "Look at the graph. When does meiosis I end?",
+      "opts": [
+        "4 hours",
+        "8 hours",
+        "12 hours",
+        "15 hours"
+      ],
+      "a": 2,
+      "fb": [
+        "At 4 hours DNA replication is starting.",
+        "At 8 hours DNA replication has just finished.",
+        null,
+        "At 15 hours meiosis II ends."
+      ],
+      "why": "The mass of DNA halves at 12 hours, when homologous chromosomes are separated into two cells.",
+      "fig": "dnaGraph"
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Look at the graph. Why does the mass of DNA double between 4 and 8 hours?",
+      "opts": [
+        "DNA is replicated",
+        "Meiosis I happens",
+        "The cell divides",
+        "Crossing over produces a second copy of all the DNA"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Each chromosome is copied in interphase before meiosis begins",
+        "Homologous chromosomes are separated",
+        "The cell takes in DNA nucleotides from outside and stores them",
+        "The chromosomes condense"
+      ],
+      "a2": 0,
+      "why": "DNA replication in interphase doubles the DNA, ready for two divisions.",
+      "fig": "dnaGraph",
+      "fixed": true
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "Assume the daughter cells become animal gametes. Look at the graph: what is the mass of DNA in each gamete?",
+      "wordHelp": {
+        "targets": [
+          "gamete"
+        ]
+      },
+      "a": 10,
+      "unit": "arbitrary units",
+      "why": "After meiosis II the mass of DNA has halved twice: 40 → 20 → 10.",
+      "fig": "dnaGraph",
+      "alt": "fx14"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A diploid germ cell has 30 units of DNA before replication. Assume DNA is divided equally at each meiotic division. What is the mass of DNA in each resulting gamete?",
+      "a": 15,
+      "unit": "arbitrary units",
+      "why": "Replication doubles it to 60; meiosis I halves it to 30; meiosis II halves it again to 15.",
+      "alt": "fx14"
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A diploid germ cell in a human testis has 46 chromosomes. Assuming normal meiosis, how many chromosomes are in each resulting sperm cell?",
+      "a": 23,
+      "unit": "chromosomes",
+      "why": "Meiosis halves the number of chromosomes: diploid 46 → haploid 23.",
+      "alt": "a4-meiosis-6"
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each division to what is separated.",
+      "pairs": [
+        [
+          "Meiosis I",
+          "Homologous chromosomes"
+        ],
+        [
+          "Meiosis II",
+          "Sister chromatids"
+        ],
+        [
+          "Mitosis",
+          "Sister chromatids, in one division only"
+        ]
+      ],
+      "why": "Meiosis I halves the chromosome number; meiosis II is like mitosis."
+    },
+    {
+      "t": "cloze",
+      "tier": "F",
+      "q": "Complete the sentences about meiosis from a diploid starting cell.",
+      "text": "Meiosis involves {two} nuclear divisions. It normally produces {four} daughter cells that are {haploid}. Crossing over and independent assortment generate genetic {variation}.",
+      "extra": [
+        "one",
+        "diploid"
+      ],
+      "why": "Two divisions normally produce four haploid cells; crossing over and independent assortment generate variation."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "F",
+      "q": "A student wrote this about meiosis from a diploid starting cell.",
+      "text": "Meiosis normally produces two haploid cells from one diploid cell.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "two"
+        ]
+      ],
+      "why": "Two divisions normally produce four haploid cells from one diploid starting cell."
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "For typical division of a diploid starting cell, which description is the odd one out?",
+      "opts": [
+        "Normally produces genetically identical daughter cells",
+        "Produces haploid cells",
+        "Has two nuclear divisions, one after the other",
+        "Homologous chromosomes pair up"
+      ],
+      "a": 0,
+      "q2": "Why is it the odd one out?",
+      "opts2": [
+        "It is the description typical of mitosis in this comparison",
+        "It is the only one about chromosomes",
+        "It is the only one about division",
+        "It is the only one that produces gametes"
+      ],
+      "a2": 0,
+      "why": "The other three descriptions are typical of meiosis."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Why is it important that gametes are haploid?",
+      "opts": [
+        "To keep chromosome number constant",
+        "So gametes can undergo mitosis straight after fertilisation",
+        "So gametes are smaller and can move more easily",
+        "So each gamete has two copies of every chromosome"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "Gametes fuse to restore diploid",
+        "It halves the number of different genes in the zygote",
+        "It stops crossing over from happening",
+        "It doubles the chromosome number each generation"
+      ],
+      "a2": 0,
+      "why": "Haploid + haploid = diploid, so the number stays the same from one generation to the next.",
+      "fixed": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Starting with a diploid cell, which answers each give two valid differences between mitosis and meiosis?",
+      "cards": [
+        "Mitosis has one nuclear division and meiosis has two. After cytokinesis, their cells are diploid and haploid respectively.",
+        "Mitosis and cytokinesis normally produce two genetically identical cells; meiosis and cytokinesis normally produce four haploid cells and generate variation."
+      ],
+      "opts": [
+        "Answer A only",
+        "Answer B only",
+        "Both answers",
+        "Neither answer"
+      ],
+      "fixed": true,
+      "a": 2,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "Each gives two valid differences",
+        "Neither mentions crossing over, so both lose a mark",
+        "Both mention four cells, so they score the same",
+        "Both are short, so each scores one mark"
+      ],
+      "a2": 0,
+      "why": "Each answer gives two relevant differences for a diploid starting cell. Meiosis generates variation, although individual gametes may share the same combination.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."
+    },
+    {
+      "t": "pairs",
+      "tier": "F",
+      "q": "Match each term used to describe meiosis to its meaning.",
+      "pairs": [
+        [
+          "Bivalent",
+          "A pair of homologous chromosomes together in meiosis I"
+        ],
+        [
+          "Chiasma",
+          "Point where non-sister chromatids cross over"
+        ],
+        [
+          "Sister chromatids",
+          "Two chromosome copies joined at the centromere, normally matching immediately after replication"
+        ]
+      ],
+      "decoys": [
+        "Two chromosomes from different species paired together"
+      ],
+      "why": "A bivalent is a homologous pair. Crossing over happens at chiasmata (plural) between non-sister chromatids."
+    },
+    {
+      "t": "pairs",
+      "tier": "H",
+      "q": "Match each term to its meaning.",
+      "pairs": [
+        [
+          "Haploid",
+          "One set of chromosomes"
+        ],
+        [
+          "Diploid",
+          "Two sets of chromosomes"
+        ],
+        [
+          "Crossing over",
+          "Homologous chromosomes exchange sections of chromatid"
+        ],
+        [
+          "Independent segregation",
+          "Homologous pairs line up and separate randomly"
+        ],
+        [
+          "Non-disjunction",
+          "Chromosomes fail to separate in meiosis"
+        ],
+        [
+          "Chiasma",
+          "Point where chromatids of homologous chromosomes cross over"
+        ]
+      ],
+      "decoys": [
+        "Sister chromatids of one chromosome exchange sections"
+      ],
+      "why": "Crossing over is between non-sister chromatids of a homologous pair. In this model exchange between initially identical sister chromatids would not create new allele combinations."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about meiosis. Tap the word that is wrong.",
+      "text": "Meiosis I separates the homologous chromosomes of each pair. The two cells produced are therefore diploid.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "diploid"
+        ]
+      ],
+      "why": "After meiosis I each cell has one chromosome from each pair, so each cell is haploid – although each chromosome still has two chromatids."
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "For typical division of a diploid cell, tap where each feature goes: mitosis only, both, or meiosis only.",
+      "venn": [
+        "Mitosis",
+        "Meiosis"
+      ],
+      "cats": [
+        "Mitosis only",
+        "Both",
+        "Meiosis only"
+      ],
+      "items": [
+        [
+          "Daughter cells normally genetically identical",
+          0
+        ],
+        [
+          "One division",
+          0
+        ],
+        [
+          "DNA replicates beforehand",
+          1
+        ],
+        [
+          "Chromatids separate",
+          1
+        ],
+        [
+          "Two divisions",
+          2
+        ],
+        [
+          "Crossing over",
+          2
+        ],
+        [
+          "Halves chromosome number",
+          2
+        ]
+      ],
+      "why": "DNA replicates before both, and chromatids separate in both. Meiosis has two nuclear divisions and generates variation; mitosis and cytokinesis normally give genetically identical cells.",
+      "alt": "a4-meiosis-1"
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "Which graph shows the mass of DNA in a cell before and during meiosis?",
+      "ax": [
+        "Time",
+        "Mass of DNA per cell"
+      ],
+      "opts": [
+        "Doubles, then halves, then halves again",
+        "Doubles, then halves once",
+        "Stays the same throughout",
+        "Halves twice without doubling first"
+      ],
+      "graphs": [
+        "mei",
+        "mit",
+        "flat",
+        "halve2"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "That is mitosis: one division after replication.",
+        "DNA replicates during interphase, so the mass doubles before meiosis I.",
+        "DNA replicates before meiosis, so the mass must double first."
+      ],
+      "why": "DNA replicates in interphase (mass doubles). Meiosis I separates homologues and meiosis II separates chromatids, so each daughter cell has half the original DNA mass."
+    },
+    {
+      "t": "num",
+      "tier": "F",
+      "q": "A body cell of a fruit fly has 8 chromosomes. How many chromosomes are in each gamete made by meiosis?",
+      "a": 4,
+      "unit": "chromosomes",
+      "why": "Meiosis halves the number of chromosomes: diploid 8 → haploid 4.",
+      "alt": "a4-meiosis-6"
+    },
+    {
+      "t": "table",
+      "tier": "F",
+      "q": "For a typical diploid starting cell, complete the table using the usual outcomes of mitosis and meiosis followed by cytokinesis.",
+      "cols": [
+        "Feature",
+        "Mitosis",
+        "Meiosis"
+      ],
+      "rows": [
+        [
+          "Number of nuclear divisions",
+          "{#1}",
+          "{#2}"
+        ],
+        [
+          "Number of daughter cells from one cell",
+          "{#2}",
+          "{#4}"
+        ],
+        [
+          "Are the daughter cells normally genetically identical?",
+          "{Yes}",
+          "{No}"
+        ],
+        [
+          "Chromosome number of daughter cells",
+          "{Same as the parent cell (diploid)}",
+          "{Half the parent cell (haploid)}"
+        ]
+      ],
+      "extra": [
+        [],
+        [
+          "No",
+          "Half the parent cell (haploid)"
+        ],
+        [
+          "Yes",
+          "Same as the parent cell (diploid)"
+        ]
+      ],
+      "why": "Meiosis halves the chromosome number and produces variation by crossing over and independent segregation."
+    },
+    {
+      "t": "match",
+      "tier": "H",
+      "q": "For a diploid starting cell, match each division to what it separates.",
+      "pairs": [
+        [
+          "Meiosis I",
+          "Homologous chromosomes"
+        ],
+        [
+          "Meiosis II",
+          "Sister chromatids, giving haploid cells"
+        ],
+        [
+          "Mitosis",
+          "Sister chromatids, giving diploid cells"
+        ]
+      ],
+      "why": "After meiosis I the cells are already haploid. Each chromosome still has two chromatids until meiosis II."
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A cell divides into two cells with the same number of chromosomes and identical genetic information. Which explanation fits?",
+      "opts": [
+        "Mitosis: sister chromatids separate, so each cell gets an identical copy",
+        "Meiosis I: homologous chromosomes separate, so each cell gets one of each pair"
+      ],
+      "setOk": true,
+      "a": 0,
+      "q2": "What makes it the right explanation?",
+      "opts2": [
+        "In this comparison, meiosis I halves the chromosome number while mitosis normally keeps it",
+        "Meiosis I keeps the chromosome number the same, but the two cells made are not identical",
+        "Both divisions keep the number the same; only mitosis involves chromatids",
+        "Meiosis I separates sister chromatids, whereas mitosis separates homologous chromosomes"
+      ],
+      "a2": 0,
+      "why": "Mitosis separates sister chromatids. Meiosis I separates homologous chromosomes and halves the chromosome number.",
+      "fit": true,
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Use the graph. Explain the changes in the mass of DNA at 12 hours and at 15 hours.",
+      "marks": [
+        "At 12 hours the mass halves because the cell divides after homologous chromosomes separate (meiosis I)",
+        "At 15 hours the mass halves again because the cell divides after sister chromatids separate (meiosis II)"
+      ],
+      "why": "Two falls mean two divisions. Say what separates in each.",
+      "fig": "dnaGraph"
+    }
+  ],
+  "photos": {},
+  "challenge": {
+    "teaching": "<p>Meiosis starts with a diploid cell and normally produces four haploid daughter cells after two nuclear divisions and cytokinesis. In meiosis I, homologous chromosomes pair and are separated. In meiosis II, sister chromatids are separated. Crossing over and independent assortment can produce genetic variation. Mitosis has one nuclear division; cytokinesis normally produces two genetically identical daughter cells with the parent’s chromosome number.</p>",
+    "tasks": {
+      "me2-count": {
+        "route": "challenge",
+        "title": "Count the cells",
+        "intro": "<p>A diploid cell in a testis undergoes meiosis without errors.</p>",
+        "prompt": "How many cells are produced?",
+        "kind": "choice",
+        "choices": [
+          [
+            "4",
+            "Four haploid cells"
+          ],
+          [
+            "2d",
+            "Two diploid cells"
+          ],
+          [
+            "2h",
+            "Two haploid cells"
+          ],
+          [
+            "4d",
+            "Four diploid cells"
+          ]
+        ],
+        "answer": "4",
+        "hints": [
+          "Meiosis has two divisions."
+        ],
+        "correct": "Two nuclear divisions give four haploid cells.",
+        "retry": "Think about both nuclear divisions and the chromosome number in the starting cell.",
+        "model": "Four haploid cells.",
+        "teaching": "<ul><li>Cell division produces daughter cells. If each cell divides again, count the daughter cells produced from every starting cell.</li><li>For example, three cells each dividing once produce six cells.</li></ul>",
+        "next": "me2-dog"
+      },
+      "me2-dog": {
+        "route": "challenge",
+        "title": "Chromosome number",
+        "intro": "<p>A dog’s body cells have 78 chromosomes.</p>",
+        "prompt": "How many chromosomes are in a dog’s sperm cell?",
+        "kind": "number",
+        "answer": 39,
+        "tolerance": 0,
+        "unitLabel": "chromosomes",
+        "hints": [
+          "Gametes are haploid."
+        ],
+        "correct": "⟦78|2⟧ = 39.",
+        "retry": "Halve the diploid number.",
+        "model": "39.",
+        "teaching": "<ul><li>A diploid cell has two sets of chromosomes; a haploid cell has one set.</li><li>For example, in a species with 16 chromosomes in a diploid body cell, a haploid gamete has eight.</li></ul>",
+        "next": "me2-which"
+      },
+      "me2-which": {
+        "route": "challenge",
+        "title": "Which division?",
+        "intro": "<p>In one division, homologous chromosomes are pulled to opposite poles.</p>",
+        "prompt": "Which division is this?",
+        "kind": "choice",
+        "choices": [
+          [
+            "m1",
+            "Meiosis I"
+          ],
+          [
+            "m2",
+            "Meiosis II"
+          ],
+          [
+            "mit",
+            "Mitosis"
+          ],
+          [
+            "both",
+            "Both meiosis I and II"
+          ]
+        ],
+        "answer": "m1",
+        "hints": [
+          "In meiosis II, chromatids separate."
+        ],
+        "correct": "Homologous chromosomes separate in meiosis I.",
+        "retry": "Sister chromatids separate in meiosis II.",
+        "model": "Meiosis I.",
+        "teaching": "<ul><li>Homologous chromosomes carry the same genes and form a pair in a diploid cell.</li><li>Sister chromatids are copies within a replicated chromosome. Distinguish separation of homologues from separation of chromatids.</li></ul>",
+        "next": "me2-dna"
+      },
+      "me2-dna": {
+        "route": "challenge",
+        "title": "DNA content",
+        "intro": "<p>A diploid cell in G1 of interphase contains 6.0 pg of DNA. It replicates its DNA and undergoes meiosis. Assume DNA is divided equally at each division.</p>",
+        "prompt": "How much DNA is in each cell at the end of meiosis?",
+        "kind": "number",
+        "answer": 3,
+        "tolerance": 0.001,
+        "unitLabel": "pg",
+        "hints": [
+          "12 pg after replication, then halved twice."
+        ],
+        "correct": "6.0 → 12.0 after replication → 6.0 after meiosis I → 3.0 after meiosis II.",
+        "retry": "DNA doubles once and halves twice.",
+        "model": "3.0 pg.",
+        "teaching": "<ul><li>DNA replication doubles the DNA present before division. Equal division shares that DNA between the cells formed.</li><li>For example, 4 pg doubles to 8 pg; after one equal division each cell has 4 pg.</li></ul>",
+        "next": "me2-compare"
+      },
+      "me2-compare": {
+        "route": "challenge",
+        "title": "Compare with mitosis",
+        "intro": "<p>A student compares normal mitosis and meiosis starting with diploid cells.</p>",
+        "prompt": "Give three differences between mitosis and meiosis. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Number of divisions, number of cells, chromosome number, variation."
+        ],
+        "criteria": "<p>Review points:</p><ul><li>Mitosis has one nuclear division; meiosis has two.</li><li>Mitosis and cytokinesis normally produce two cells; meiosis and cytokinesis normally produce four.</li><li>From a diploid starting cell, the cells after mitosis and cytokinesis are normally diploid; those after meiosis and cytokinesis are haploid.</li><li>Cells after mitosis and cytokinesis are normally genetically identical; crossing over and independent assortment during meiosis can produce variation.</li></ul><p>Any three differences.</p>",
+        "model": "From a diploid starting cell, mitosis and cytokinesis normally produce two genetically identical diploid cells. Meiosis and cytokinesis normally produce four haploid cells; crossing over and independent assortment can generate variation.",
+        "teaching": "<ul><li>A replicated chromosome contains two sister chromatids, but chromosome sets and chromatids are not the same count.</li><li>When comparing cell divisions, consider the number of divisions and the chromosome sets in the resulting cells.</li></ul>",
+        "next": "me2-why"
+      },
+      "me2-why": {
+        "route": "challenge",
+        "title": "Why haploid?",
+        "intro": "<p>In a diploid animal, sexual reproduction involves fusion of two gametes.</p>",
+        "prompt": "Explain why the gametes are haploid in this animal. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "What happens to chromosome number at fertilisation?"
+        ],
+        "criteria": "<p>Review points:</p><ul><li>At fertilisation, two gametes fuse, adding their chromosomes together.</li><li>Fusion of haploid gametes restores the diploid number, maintaining the chromosome number in this life cycle.</li></ul>",
+        "model": "At fertilisation the chromosomes of two haploid gametes combine. This restores the diploid chromosome number in the zygote.",
+        "teaching": "<ul><li>Fertilisation joins genetic material from two gametes.</li><li>Track the number of chromosome sets through fertilisation and across generations.</li></ul>",
+        "next": "me2-evaluate"
+      },
+      "me2-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the claim",
+        "intro": "<p>A student says: “Meiosis is just mitosis twice.”</p>",
+        "prompt": "Evaluate this statement. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "How are chromosomes separated in meiosis I?"
+        ],
+        "criteria": "<p>Review points:</p><ul><li>For: meiosis II is similar to mitosis, separating sister chromatids.</li><li>Against: in meiosis I homologous chromosomes pair and are separated, unlike mitosis.</li><li>Against: DNA replicates once before both divisions; crossing over and independent assortment can produce variation, and the normal products from a diploid cell are haploid.</li></ul><p>Any three relevant points.</p>",
+        "model": "Meiosis II is similar to mitosis because sister chromatids are separated. But in meiosis I homologous chromosomes pair and separate, unlike mitosis, and DNA replicates once before both divisions. Crossing over and independent assortment can generate variation among the haploid cells, so the statement is misleading.",
+        "teaching": "<ul><li>Homologous chromosomes carry the same genes; sister chromatids are copies within one replicated chromosome.</li><li>Evaluate a comparison by identifying both a genuine similarity and a difference in what happens.</li></ul>",
+        "next": null
+      }
+    },
+    "ids": [
+      "me2-count",
+      "me2-dog",
+      "me2-which",
+      "me2-dna",
+      "me2-compare",
+      "me2-why",
+      "me2-evaluate"
+    ],
+    "previousTask": {
+      "me2-dog": "me2-count",
+      "me2-which": "me2-dog",
+      "me2-dna": "me2-which",
+      "me2-compare": "me2-dna",
+      "me2-why": "me2-compare",
+      "me2-evaluate": "me2-why"
+    }
+  },
+  "takeHome": [
+    "Meiosis normally produces four haploid cells from a diploid cell after two nuclear divisions.",
+    "In meiosis I, homologous chromosomes separate; in meiosis II, sister chromatids separate.",
+    "Crossing over and independent assortment create genetically varied daughter cells."
+  ],
+  "sourceExamNotes": [
+    [
+      "Meiosis I separates homologous chromosomes; meiosis II separates sister chromatids.",
+      "In meiosis I, homologous"
+    ]
+  ],
+  "sourceExamTraps": [
+    {
+      "exam": "What is meant by a homologous pair of chromosomes?",
+      "marks": 1,
+      "ask": "Which answer gains the mark?",
+      "opts": [
+        "Two chromosomes that carry the same alleles",
+        "Two chromosomes that carry the same genes",
+        "Two identical chromatids joined at the centromere",
+        "One maternal and one paternal chromosome"
+      ],
+      "a": 1,
+      "fb": [
+        "They have the same genes, but the alleles may differ.",
+        null,
+        "These are sister chromatids, which are copies of one chromosome.",
+        "This is not enough. Any maternal and any paternal chromosome would fit this description."
+      ],
+      "hint": "What is the same on both chromosomes, even if a person is heterozygous?",
+      "why": "Homologous chromosomes have the same genes at the same loci, but they can have different alleles.",
+      "write": "Two chromosomes that carry the same genes.",
+      "from": "AQA report and mark scheme, June 2018, Paper 1: 36.9% of students were correct. ‘Same alleles’ was rejected."
+    }
+  ],
+  "remaining": [
+    "Wider scientific and owner review of the copied lesson and supporting materials remains open."
+  ],
+  "questionEvidence": [
+    {
+      "position": 1,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis (nuclear division) from cytokinesis."
+    },
+    {
+      "position": 2,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis (nuclear division) from cytokinesis. OCR H420/02 June 2023 Q16(b)(i–ii) credits genetically identical cells and chromosome-number maintenance, and describes mitosis as nuclear division. OCR H420/02 November 2020 Q19(b)(i) credits crossing over and independent assortment in genetic variation; the H420/03 June 2022 examiner report Q4(b) distinguishes allele reshuffling from mutation."
+    },
+    {
+      "position": 3,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+    },
+    {
+      "position": 4,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+    },
+    {
+      "position": 5,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+    },
+    {
+      "position": 6,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+    },
+    {
+      "position": 7,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+    },
+    {
+      "position": 8,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2023 Q16(b)(i–ii) credits genetically identical cells and chromosome-number maintenance, and describes mitosis as nuclear division."
+    },
+    {
+      "position": 9,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 November 2020 Q19(b)(i) credits crossing over and independent assortment in genetic variation; the H420/03 June 2022 examiner report Q4(b) distinguishes allele reshuffling from mutation."
+    },
+    {
+      "position": 10,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+    },
+    {
+      "position": 11,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2023 Q16(b)(i–ii) credits genetically identical cells and chromosome-number maintenance, and describes mitosis as nuclear division."
+    },
+    {
+      "position": 12,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+    },
+    {
+      "position": 13,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis (nuclear division) from cytokinesis. OCR H420/02 June 2023 Q16(b)(i–ii) credits genetically identical cells and chromosome-number maintenance, and describes mitosis as nuclear division. OCR H420/02 November 2020 Q19(b)(i) credits crossing over and independent assortment in genetic variation; the H420/03 June 2022 examiner report Q4(b) distinguishes allele reshuffling from mutation."
+    },
+    {
+      "position": 14,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(b)(ii) credits one chromosome from each homologous pair and recombinant sister chromatids at the stage shown."
+    },
+    {
+      "position": 15,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(b)(ii) credits one chromosome from each homologous pair and recombinant sister chromatids at the stage shown."
+    },
+    {
+      "position": 16,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(b)(ii) credits one chromosome from each homologous pair and recombinant sister chromatids at the stage shown."
+    },
+    {
+      "position": 17,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis (nuclear division) from cytokinesis. OCR H420/02 June 2023 Q16(b)(i–ii) credits genetically identical cells and chromosome-number maintenance, and describes mitosis as nuclear division. OCR H420/02 November 2020 Q19(b)(i) credits crossing over and independent assortment in genetic variation; the H420/03 June 2022 examiner report Q4(b) distinguishes allele reshuffling from mutation."
+    },
+    {
+      "position": 18,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+    },
+    {
+      "position": 19,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+    },
+    {
+      "position": 20,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2024 Q21(d) examiner report distinguishes mitosis (nuclear division) from cytokinesis. OCR H420/02 June 2023 Q16(b)(i–ii) credits genetically identical cells and chromosome-number maintenance, and describes mitosis as nuclear division. OCR H420/02 November 2020 Q19(b)(i) credits crossing over and independent assortment in genetic variation; the H420/03 June 2022 examiner report Q4(b) distinguishes allele reshuffling from mutation."
+    },
+    {
+      "position": 21,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2023 Q16(b)(i–ii) credits genetically identical cells and chromosome-number maintenance, and describes mitosis as nuclear division. OCR H420/02 June 2024 Q21(b)(ii) credits one chromosome from each homologous pair and recombinant sister chromatids at the stage shown."
+    },
+    {
+      "position": 22,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open. OCR H420/02 June 2023 Q16(b)(i–ii) credits genetically identical cells and chromosome-number maintenance, and describes mitosis as nuclear division."
+    },
+    {
+      "position": 23,
+      "status": "initial-scientific-and-ocr-scope-reviewed",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.6, the copied source and the stated experimental and division assumptions; wider review remains open."
+    }
+  ],
+  "changes": [
+    "Copied both full AQA meiosis lessons before adaptation.",
+    "Added initial coverage of the named OCR meiosis stages; individual review remains open.",
+    "Removed an AQA-specific attribution and reframed an uncited marking comparison as scientific reasoning.",
+    "Added plausible fourth options where needed; retained the deliberately two-way mitosis-versus-meiosis choice.",
+    "Qualified animal gamete production, sister-chromatid identity and comparisons that assume a diploid starting cell.",
+    "Aligned Challenge descriptions with OCR H420/02 June 2024 Q21(d): mitosis is nuclear division; cytokinesis divides the cell."
+  ]
+}

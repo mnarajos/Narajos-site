@@ -180,6 +180,9 @@
   @media(min-width:1001px){ #path-panel{grid-template:"view msg" auto "view side" 1fr / minmax(0,1.7fr) minmax(0,1fr)} #path-msg{grid-area:msg} .path-view{grid-area:view} .path-side{grid-area:side} }
   @media(max-width:600px){ #path-canvas{aspect-ratio:400/500} }
   #ask-panel{--acc:var(--accent-deep);--acc-soft:#eaf3fc;--tc:var(--accent)}
+  /* The modes (sim-modes.js): Explore is the model, Practice is the questions. The switch sits in the header. The view buttons
+     are for the model, so Practice does not show them; with one view of the model (AQA) there is nothing to choose. */
+  body[data-sim-mode="practice"] header .tabs,body[data-board="aqa"] header .tabs{display:none}
   @media(min-width:1001px){ #ask-canvas{height:300px} }
   @media(max-width:1000px){ #ask-canvas{height:170px}
     #ask-panel.sliding #qh,#ask-panel.sliding #fb,#ask-panel.sliding .rt-box,#ask-panel.sliding .hint{scroll-margin-top:330px} }
@@ -200,6 +203,7 @@
     .level-group{margin-left:0}
   }
 </style>
+<link rel="stylesheet" href="/assets/sim-modes.css">
 <link rel="stylesheet" href="/assets/sim-question-panel.css"><link rel="stylesheet" href="/assets/sim-help.css">
 <link rel="stylesheet" href="/assets/simulation-shell.css">
 <link rel="stylesheet" href="/assets/home-link.css"><script defer src="/assets/units-together.js"></script>
@@ -216,15 +220,15 @@
     <h1 class="t">Enzyme Inhibition</h1>
     <div class="s">Competitive &amp; non-competitive · <span class="aqa-only">AQA A-level 3.1.4.2</span><span class="ocr-only">OCR A 2.1.4(d)–(f)</span></div>
   </div>
+  <div id="sim-modes"></div>
   <div class="tabs" role="group" aria-label="Choose a view">
     <button class="tab" data-view="model" aria-pressed="true">Model</button>
     <button class="tab ocr-only" data-view="path" aria-pressed="false">End-product inhibition</button>
-    <button class="tab" data-view="ask" aria-pressed="false">Questions</button>
   </div>
   <div class="level-group">
     <span>Detail</span>
     <div class="level-seg" role="group" aria-label="Complexity level">
-      <button data-level="1" aria-pressed="true">1 · Explore</button>
+      <button data-level="1" aria-pressed="true">1 · Observe</button>
       <button data-level="2" aria-pressed="false">2 · Investigate</button>
       <button data-level="3" aria-pressed="false">3 · Analyse</button>
     </div>
@@ -294,7 +298,7 @@
   <aside class="panel">
     <div class="btn-row">
       <button class="act primary" id="btn-run"><span id="run-ic">▶</span><span id="run-tx">Start</span></button>
-      <button class="act ghost" id="btn-reset">↻ Restart</button>
+      <button class="act ghost" id="btn-reset">Reset</button>
     </div>
 
     <div class="ctrl">
@@ -309,7 +313,7 @@
       <div class="sub">More enzyme means more active sites, so V<sub>max</sub> rises.</div>
     </div>
 
-    <!-- Explore: simple on/off. Investigate & Analyse: variable quantity. -->
+    <!-- Level 1 (Observe): simple on/off. Investigate & Analyse: variable quantity. -->
     <div class="lvl1only">
       <div class="sectlabel" style="margin-bottom:6px">Add inhibitor</div>
       <div class="inhtoggle">
@@ -369,7 +373,7 @@
       <canvas id="path-canvas" role="img" aria-label="A pathway model. Enzyme 1 changes A to B, enzyme 2 changes B to C, and enzyme 3 changes C to D. D can bind to the allosteric site of enzyme 1. The message beside the model says whether D is bound."></canvas>
     </div>
     <div class="path-side">
-      <div class="btn-row"><button class="act primary" id="path-run">▶ Start</button><button class="act ghost" id="path-reset">↻ Restart</button></div>
+      <div class="btn-row"><button class="act primary" id="path-run">▶ Start</button><button class="act ghost" id="path-reset">Reset</button></div>
       <h2 id="use-label">How quickly does the cell use D?</h2>
       <div class="seg" role="group" aria-labelledby="use-label"><button data-use="slow" aria-pressed="true">Slowly</button><button data-use="medium" aria-pressed="false">Steadily</button><button data-use="fast" aria-pressed="false">Quickly</button></div>
       <h2>Amount of D: <span id="path-d">1</span></h2>
@@ -394,6 +398,7 @@
 </main>
 <footer class="sim-footer narajos-footer"><div class="narajos-footer-inner"><div class="narajos-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="narajos-footer-links" aria-label="Footer navigation"><a href="/about/">About</a><a href="/about/#feedback">Feedback</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms of Use</a></nav></div></div></footer>
 
+<script src="/assets/sim-modes.js"></script>
 <script src="/assets/sim-help.js"></script><script src="/assets/sim-questions.js"></script>
 <script src="/assets/graph-series.js"></script>
 <script>
@@ -841,8 +846,8 @@ function coach(){
   const freeS=S.mols.filter(m=>m.kind==="sub").length;
   let ic="💡",msg;
   if(!S.running) msg="Press Start. Watch substrate bind the active site and be converted to product.";
-  else if(workingEnz()===0) msg="All enzymes are denatured. Press Restart.";
-  else if(freeS===0) msg="All substrate has been converted. The enzymes and inhibitors are unchanged — press Restart.";
+  else if(workingEnz()===0) msg="All enzymes are denatured. Press Reset.";
+  else if(freeS===0) msg="All substrate has been converted. The enzymes and inhibitors are unchanged — press Reset.";
   else if(S.nonrev&&S.nonN+S.compN>0&&uninhibited()===0) msg="An inhibitor is permanently bound to every enzyme, so the reaction has stopped. Adding more substrate will not help.";
   else if(S.nonrev&&S.nonN+S.compN>0) msg="Each inhibitor that binds stays bound, so the number of working enzymes falls. Adding more substrate cannot remove an inhibitor.";
   else if(S.nonN>0&&S.compN>0) msg="Both inhibitors present. Raise the substrate concentration: it will overcome the competitive one, but not the non-competitive one.";
@@ -1477,7 +1482,13 @@ function setRunning(on){
   document.getElementById("run-ic").textContent=on?"⏸":"▶";
   document.getElementById("run-tx").textContent=on?"Pause":"Start";
 }
+/* The modes (see sim-modes.js). Explore: the model. Practice: the questions, each with its own figure. There are no guided
+   questions yet: the questions here are written for their own figures, not for the moving model. */
+const NOW={explore:"Use the model. Nothing asks for an answer.",practice:"Answer the questions. Each question has its own figure."};
+let MODE=null,shown="model";            /* shown: the view of the model that Explore goes back to */
+function way(m){setView(m==="practice"?"ask":shown);}
 function setView(v){
+  if(v!=="ask")shown=v;
   document.body.dataset.view=v;
   document.getElementById("ask-panel").hidden=v!=="ask";document.getElementById("path-panel").hidden=v!=="path";
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));
@@ -1531,7 +1542,7 @@ sPH.addEventListener("input",()=>{S.ph=+sPH.value;document.getElementById("r-ph"
   if(S.level>=3)drawPlot();});
 document.getElementById("t-labels").addEventListener("change",e=>{S.showLabels=e.target.checked;});
 
-/* Explore-level inhibitor on/off buttons */
+/* level 1 (Observe) inhibitor on/off buttons */
 document.querySelectorAll(".inhtoggle button").forEach(b=>{
   b.addEventListener("click",()=>{
     const k=b.dataset.k;
@@ -1578,8 +1589,10 @@ function boot(){
   sizeCanvas();buildLegend();syncInhToggles();setLevel(1);resetRun();bootAsk();if(BOARD==="ocr")bootPath();
   document.querySelectorAll(".board-seg a").forEach(a=>{ if(a.dataset.board===BOARD) a.setAttribute("aria-current","true"); });
   if(BOARD==="ocr") document.title="Enzyme Inhibition — OCR A-level Biology A";
-  if(new URLSearchParams(location.search).get("view")==="questions") setView("ask");
-  if(BOARD==="ocr"&&new URLSearchParams(location.search).get("view")==="pathway") setView("path");
+  MODE=simModes({modes:["explore","practice"],now:NOW,change:way});
+  /* earlier addresses: ?view=questions opened the questions, which are now Practice */
+  if(new URLSearchParams(location.search).get("view")==="questions") MODE.set("practice");
+  if(BOARD==="ocr"&&new URLSearchParams(location.search).get("view")==="pathway"&&MODE.mode!=="practice") setView("path");
   requestAnimationFrame(frame);
 }
 boot();

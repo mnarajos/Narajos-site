@@ -1,0 +1,1109 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "course": "OCR Biology A H420",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "scope": "OCR H420 v4.1 2.1.5(d): diffusion and facilitated diffusion as passive processes; investigation of factors affecting diffusion in model cells.",
+  "family": {
+    "id": "a2diffusion",
+    "title": "Simple and facilitated diffusion",
+    "topics": [
+      "a2"
+    ],
+    "papers": [],
+    "principle": "Diffusion is the net movement of particles down a concentration gradient. Small non-polar molecules can cross the bilayer directly; ions and many polar molecules use channel or carrier proteins. Neither simple nor facilitated diffusion requires ATP directly.",
+    "keyFigure": "ALevelCompactCells:diffusion/0",
+    "stepFigures": [
+      null,
+      "ALevelCompactCells:diffusion/0",
+      "ALevelCompactCells:diffusion/0",
+      "ALevelCompactCells:diffusion/10",
+      null,
+      "ALevelCellReuseFigures:diffusion/1",
+      null
+    ],
+    "stepHeadings": [
+      "",
+      "Simple diffusion",
+      "Channel proteins",
+      "Carrier proteins",
+      "Passive",
+      "Rate of diffusion",
+      "Investigating diffusion in model cells"
+    ],
+    "model": [
+      "",
+      "Simple diffusion is the net movement of molecules from a higher to a lower concentration, straight through the bilayer. Small non-polar molecules, such as O₂ and CO₂, and lipid-soluble molecules can cross this way. Particles continue moving randomly in both directions.",
+      "Channel proteins form water-filled pores. Charged ions can pass through specific channels; different channels allow different substances through.",
+      "Larger polar molecules, such as glucose, bind to a specific carrier protein. The carrier changes shape and releases the molecule on the other side.",
+      "Simple and facilitated diffusion are passive: they do not directly use ATP. Net movement is down a concentration gradient; particles still move in both directions.",
+      "With other conditions unchanged, diffusion increases with a larger surface area or a steeper concentration gradient. The rate of carrier-mediated diffusion can also be limited by carrier number.",
+      "In a model-cell investigation, indicator-containing agar cubes of different sizes are placed in a suitable solution. Time how long the colour change takes to reach the centre. Keep the solution concentration and volume, temperature and agar composition constant; repeat each size. A larger cube has a longer distance to the centre. Agar is not a living cell and has no cell-surface membrane."
+    ],
+    "checks": [
+      {
+        "label": "Prior learning check",
+        "kind": "choice",
+        "prompt": "Which part of the membrane is hydrophobic?",
+        "options": [
+          [
+            "The core made of fatty acid tails",
+            ""
+          ],
+          [
+            "The phosphate heads",
+            "The heads are hydrophilic."
+          ],
+          [
+            "The glycoproteins",
+            "Glycoproteins have hydrophilic sugar chains."
+          ],
+          [
+            "The phosphate heads facing the water",
+            "The phosphate heads are hydrophilic."
+          ]
+        ],
+        "answer": 0,
+        "why": "The middle of the bilayer is hydrophobic.",
+        "hints": [
+          "Think back to the bilayer."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which can cross the bilayer by simple diffusion?",
+        "options": [
+          [
+            "Oxygen",
+            ""
+          ],
+          [
+            "Sodium ions",
+            "Charged ions cross readily using channel or carrier proteins."
+          ],
+          [
+            "Glucose",
+            "Glucose is large and polar, so it crosses readily using carrier proteins."
+          ],
+          [
+            "Starch",
+            "Starch is a large carbohydrate polymer and does not pass directly through the bilayer."
+          ]
+        ],
+        "answer": 0,
+        "why": "O₂ is small and non-polar.",
+        "hints": [
+          "How do the size and charge or polarity of each particle affect passage through the hydrophobic core?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Why do ions usually need a transport protein to cross the bilayer?",
+        "options": [
+          [
+            "They are charged, so the hydrophobic core repels them",
+            ""
+          ],
+          [
+            "They are too large",
+            "Ions are small; their charge is the problem."
+          ],
+          [
+            "They need ATP",
+            "Facilitated diffusion uses no ATP."
+          ],
+          [
+            "They need to be broken into atoms",
+            "The charge, not breakdown into atoms, is the issue."
+          ]
+        ],
+        "answer": 0,
+        "why": "The hydrophobic core resists charged ions; specific channel or carrier proteins allow ions to cross.",
+        "hints": [
+          "Ions are charged."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "In facilitated diffusion, what makes the carrier protein change shape?",
+        "options": [
+          [
+            "The molecule binding to it",
+            ""
+          ],
+          [
+            "Hydrolysis of ATP",
+            "That happens in active transport."
+          ],
+          [
+            "Osmosis",
+            "Osmosis is water movement."
+          ],
+          [
+            "The carrier changing into a phospholipid",
+            "The carrier is a protein and remains a protein."
+          ]
+        ],
+        "answer": 0,
+        "why": "Binding of the specific molecule changes the shape.",
+        "hints": [
+          "Facilitated diffusion is passive."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "A respiratory poison stops ATP production. Assuming the concentration gradient and membrane remain unchanged, what happens to facilitated diffusion?",
+        "options": [
+          [
+            "It continues",
+            ""
+          ],
+          [
+            "It stops",
+            "Facilitated diffusion does not use ATP."
+          ],
+          [
+            "It reverses",
+            "The question says the gradient remains unchanged; facilitated diffusion has net movement down the gradient."
+          ],
+          [
+            "It starts using ATP",
+            "Facilitated diffusion does not directly use ATP."
+          ]
+        ],
+        "answer": 0,
+        "why": "Facilitated diffusion is passive and does not directly use ATP.",
+        "hints": [
+          "Does it use ATP?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Glucose uptake by facilitated diffusion levels off as external concentration rises. The carriers are saturated and other conditions remain unchanged. Why does the rate level off?",
+        "options": [
+          [
+            "The carrier proteins are saturated",
+            ""
+          ],
+          [
+            "The membrane is full of glucose",
+            "Glucose passes through carriers; it does not fill the membrane."
+          ],
+          [
+            "ATP has run out",
+            "Facilitated diffusion does not use ATP."
+          ],
+          [
+            "The gradient reverses automatically",
+            "No reversal of the gradient is stated."
+          ]
+        ],
+        "answer": 0,
+        "why": "The number of carriers limits the rate.",
+        "hints": [
+          "What happens to the availability of carrier binding sites as more glucose binds?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "When comparing different cube sizes, which variable should be kept the same?",
+        "options": [
+          [
+            "The concentration of the solution",
+            ""
+          ],
+          [
+            "The side length of each cube",
+            "The side length is the variable being changed."
+          ],
+          [
+            "The time taken for the colour change to reach the centre",
+            "This is the outcome being measured."
+          ],
+          [
+            "The surface area to volume ratio",
+            "This changes with cube size."
+          ]
+        ],
+        "answer": 0,
+        "why": "Keeping the solution concentration constant helps isolate the effect of cube size.",
+        "hints": [
+          "Which variable is changed deliberately, and which variable is measured?"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "choice",
+        "guided": true,
+        "prompt": "Which molecule moves into a cell by simple diffusion?",
+        "options": [
+          "Carbon dioxide",
+          "Glucose",
+          "Potassium ions",
+          "A chloride ion"
+        ],
+        "answer": 0,
+        "hints": [
+          "How do particle size and polarity or charge affect passage through the membrane’s hydrophobic core?"
+        ],
+        "why": "CO₂ is small and non-polar."
+      },
+      {
+        "kind": "choice",
+        "prompt": "Which change would increase the rate of facilitated diffusion of glucose?",
+        "options": [
+          "More carrier proteins in the membrane",
+          "Adding ATP",
+          "A smaller surface area",
+          "A lower glucose concentration difference"
+        ],
+        "answer": 0,
+        "hints": [
+          "What does glucose need to cross?"
+        ],
+        "why": "More carriers let more glucose cross at once."
+      },
+      {
+        "kind": "writing",
+        "prompt": "Compare simple diffusion with facilitated diffusion.",
+        "hints": [
+          "Compare the direction of movement and energy needs, then consider how particles cross the membrane."
+        ],
+        "points": [
+          "Both are passive and use no ATP.",
+          "Both move molecules down a concentration gradient.",
+          "Simple diffusion is directly through the phospholipid bilayer; facilitated diffusion uses channel or carrier proteins.",
+          "Small, non-polar molecules cross readily by simple diffusion; ions and larger polar molecules cross readily using transport proteins."
+        ]
+      },
+      {
+        "kind": "writing",
+        "prompt": "Plan a comparison of diffusion in indicator-containing model cells of different sizes. State the variable you would change, the measurement, two control variables and one limitation.",
+        "hints": [
+          "How can a colour change show that the solution has entered the agar?",
+          "Consider which conditions must be kept the same."
+        ],
+        "points": [
+          "Change the side length of otherwise similar agar cubes.",
+          "Measure the time for the colour change to reach the centre, or measure penetration after a fixed time.",
+          "Keep solution concentration and volume, temperature and agar composition constant.",
+          "Repeat measurements.",
+          "Agar has no cell-surface membrane and is not a living cell."
+        ]
+      }
+    ],
+    "catchup": "a2-diffusion",
+    "misconception": "Saying facilitated diffusion uses ATP, or that it can move substances against a gradient.",
+    "specification": "OCR H420 2.1.5(d)",
+    "schemaVersion": 1
+  },
+  "concept": {
+    "id": "diffusion",
+    "title": "Simple and facilitated diffusion",
+    "spec": "OCR H420 2.1.5(d)",
+    "needs": [
+      "membrane"
+    ],
+    "key": [
+      "<b>Simple diffusion</b>: the net movement of molecules from a higher to a lower concentration, directly through the phospholipid bilayer. Small, non-polar or lipid-soluble molecules such as oxygen and carbon dioxide can cross this way.",
+      "<b>Facilitated diffusion</b> uses <b>channel proteins</b> (water-filled pores for specific substances) or <b>carrier proteins</b> (which change shape when a specific substance binds).",
+      "Both are passive: they do not directly use ATP.",
+      "With other conditions unchanged, diffusion is faster with a larger surface area or a steeper concentration gradient. Facilitated diffusion also depends on the number of suitable channel or carrier proteins."
+    ],
+    "gate": "Facilitated diffusion uses membrane proteins but, unlike active transport, does not require ATP directly.",
+    "st": 2,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "Recall: the net movement of particles in diffusion is from…",
+      "opts": [
+        "a higher concentration to a lower concentration",
+        "a lower concentration to a higher concentration",
+        "hot places to cold places only",
+        "inside cells to outside cells only"
+      ],
+      "a": 0,
+      "why": "Diffusion is the net movement of particles from a higher to a lower concentration.",
+      "hintPrompt": "Imagine particles moving randomly across a boundary with unequal numbers on the two sides. Compare how many would cross in each direction.",
+      "nomnem": true,
+      "fb": [
+        null,
+        "Movement from lower to higher concentration is against a concentration gradient; it is not net diffusion.",
+        "Heat can transfer from hot to cold; diffusion can also occur when the temperature is the same.",
+        "Particles can cross a cell membrane in either direction; diffusion is not limited to movement out of cells."
+      ]
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Which route can each substance use to move down its gradient across a membrane: simple or facilitated diffusion?",
+      "cats": [
+        "Simple diffusion",
+        "Facilitated diffusion"
+      ],
+      "items": [
+        [
+          "Oxygen",
+          0
+        ],
+        [
+          "Carbon dioxide",
+          0
+        ],
+        [
+          "Sodium ions",
+          1
+        ],
+        [
+          "Glucose",
+          1
+        ],
+        [
+          "Chloride ions",
+          1
+        ]
+      ],
+      "why": "Small non-polar molecules can pass through the bilayer; ions and large polar molecules can use suitable channel or carrier proteins.",
+      "hintPrompt": "Compare each substance’s size, polarity or charge with the membrane’s interior. Would it need a protein route?",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Why do ions not readily cross the phospholipid bilayer by simple diffusion?",
+      "opts": [
+        "They are charged",
+        "They are too large",
+        "They are made of protein",
+        "They are made of phospholipid"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "The tails in the bilayer are hydrophobic",
+        "Ions only move by active transport",
+        "The phosphate heads in the bilayer have a negative charge that repels all positive ions",
+        "There are no gaps between the phospholipids"
+      ],
+      "a2": 0,
+      "why": "Ions are charged, so they do not readily cross the hydrophobic core of the bilayer. They can cross using appropriate transport proteins, including ion channels.",
+      "fixed": true,
+      "hintPrompt": "How does an ion differ from a small non-polar molecule, and how would that affect its interaction with the bilayer’s interior?",
+      "nomnem": true
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each transport protein to how it works.",
+      "pairs": [
+        [
+          "Channel protein",
+          "Forms a water-filled pore that ions can pass through"
+        ],
+        [
+          "Carrier protein",
+          "Changes shape when a specific molecule binds to it"
+        ]
+      ],
+      "why": "Channels are pores; carriers change shape. Both are specific to certain substances.",
+      "hintPrompt": "Compare a continuous passage through a protein with a protein that binds a substance and changes shape.",
+      "nomnem": true
+    },
+    {
+      "t": "multi",
+      "tier": "F",
+      "q": "With other conditions unchanged, which three factors can increase the rate of facilitated diffusion?",
+      "n": 3,
+      "opts": [
+        "A larger membrane area with the same density of transport proteins",
+        "A bigger difference in concentration",
+        "More channel or carrier proteins",
+        "More ATP in the cell",
+        "A thicker membrane"
+      ],
+      "setOk": true,
+      "a": [
+        0,
+        1,
+        2
+      ],
+      "why": "Facilitated diffusion is passive, so adding ATP does not directly power it. Greater thickness can increase the diffusion distance.",
+      "hintPrompt": "For each proposed change, ask which step of facilitated diffusion it could affect. Distinguish transport capacity from extra energy input.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "fixed": true,
+      "q": "In the graph, line B represents uptake through carrier proteins as external concentration increases. Why does line B level off?",
+      "opts": [
+        "The carrier proteins are saturated",
+        "The concentration difference has disappeared",
+        "The cell has run out of ATP",
+        "Simple diffusion has stopped"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The graph varies external concentration; it does not show that the concentration difference has disappeared.",
+        "Facilitated diffusion does not use ATP.",
+        "Line B is facilitated diffusion, not simple diffusion."
+      ],
+      "why": "In the model, the carriers become saturated, so their number limits the rate of uptake.",
+      "fig": "diffGraph",
+      "hintPrompt": "As the concentration gradient increases, what could limit how many molecules the available transport proteins move each second?",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "A cell makes more glucose carrier proteins. Glucose is abundant, and the concentration gradient, carrier type and other transport conditions remain unchanged. What happens to the rate of glucose uptake by facilitated diffusion?",
+      "opts": [
+        "It increases",
+        "It decreases",
+        "It stays the same",
+        "It reverses direction"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "More can be carried at once",
+        "The glucose concentration inside the cell increases, which speeds up glucose uptake",
+        "More ATP is released to move the glucose",
+        "The membrane becomes thinner"
+      ],
+      "a2": 0,
+      "why": "More carriers mean more glucose molecules can cross at the same time, so the rate increases.",
+      "fixed": true,
+      "hintPrompt": "Compare the number of transfer events possible at the same time before and after the change.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Original practice: “Explain how oxygen enters a cell.” The suggested points are movement down a concentration gradient and directly through the phospholipid bilayer. Which answer includes more of these points?",
+      "cards": [
+        "Oxygen moves in by facilitated diffusion through carrier proteins, from a high to a low concentration.",
+        "Oxygen moves in by simple diffusion, directly through the phospholipid bilayer, down its concentration gradient."
+      ],
+      "opts": [
+        "Answer A",
+        "Answer B",
+        "They would score the same",
+        "Neither answer identifies a route through the membrane"
+      ],
+      "fixed": true,
+      "a": 1,
+      "q2": "What is the best reason?",
+      "opts2": [
+        "Oxygen does not need carrier proteins",
+        "A does not mention a concentration gradient",
+        "B uses the phrase ‘phospholipid bilayer’, which is worth both marks",
+        "A is shorter, so it has fewer points"
+      ],
+      "a2": 0,
+      "why": "Oxygen is small and non-polar, so it passes directly through the bilayer by simple diffusion.",
+      "hint": "Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together.",
+      "nomnem": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about facilitated diffusion.",
+      "text": "Facilitated diffusion is an active process in which carrier proteins move molecules down their concentration gradient.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "active"
+        ]
+      ],
+      "why": "Facilitated diffusion is passive: it does not directly use ATP.",
+      "nomnem": true,
+      "hintPrompt": "Compare the stated direction of movement with the concentration gradient. Does the process label agree with the work that direction requires?"
+    },
+    {
+      "t": "short",
+      "tier": "H",
+      "q": "Compare simple diffusion and facilitated diffusion.",
+      "marks": [
+        "Both are passive or do not directly use ATP",
+        "Both move substances down a concentration gradient",
+        "Simple diffusion is directly through the phospholipid bilayer",
+        "Facilitated diffusion uses channel or carrier proteins",
+        "Simple diffusion: small, non-polar or lipid-soluble molecules (e.g. O₂, CO₂)",
+        "Facilitated diffusion moves ions and polar molecules (e.g. glucose), at a rate limited by the number of proteins"
+      ],
+      "nomnem": true,
+      "hintPrompt": "Use the same comparison headings for both processes: direction, route through the membrane, energy use and the substances moved. Include similarities as well as differences.",
+      "noAnswerHints": true
+    },
+    {
+      "t": "pairs",
+      "tier": "H",
+      "q": "Match each term to its description.",
+      "pairs": [
+        [
+          "Channel protein",
+          "Forms a water-filled pore that ions pass through"
+        ],
+        [
+          "Carrier protein",
+          "Binds a molecule and changes shape to move it across"
+        ],
+        [
+          "Facilitated diffusion",
+          "Down a concentration gradient through proteins, without direct ATP use"
+        ],
+        [
+          "Active transport",
+          "Against a concentration gradient using carrier proteins and ATP"
+        ],
+        [
+          "Co-transport driven by an ion gradient",
+          "An ion moves down its gradient, driving another substance against its gradient"
+        ]
+      ],
+      "decoys": [
+        "Down a concentration gradient through proteins, using ATP"
+      ],
+      "why": "Facilitated diffusion is passive and does not directly use ATP. Channel proteins form pores; carrier proteins change shape.",
+      "nomnem": true,
+      "hintPrompt": "Separate how a transport protein works from the process it takes part in. For each process, compare the direction of movement and what drives it."
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about transport. Tap the word that is wrong.",
+      "text": "Facilitated diffusion is an active process. It uses channel proteins or carrier proteins to move substances down a concentration gradient.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "active"
+        ]
+      ],
+      "why": "Facilitated diffusion is passive: particle movement drives it without direct ATP use.",
+      "nomnem": true,
+      "hintPrompt": "Compare the stated direction of movement with the concentration gradient. Does the process label agree with the work that direction requires?"
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "Cell X has twice as many glucose carrier proteins as cell Y. Assume the carriers are saturated and both cells have the same carrier type, concentration gradient and other transport conditions. How does the rate of glucose uptake by X compare with Y?",
+      "opts": [
+        "About twice as fast",
+        "About the same",
+        "About half as fast",
+        "It reverses direction"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "The carriers are saturated, so their number limits the rate",
+        "The concentration gradient is the same for both of the cells",
+        "With more carriers, each carrier transports glucose more slowly",
+        "The number of carriers only matters at low concentrations"
+      ],
+      "a2": 0,
+      "why": "The question states that the carriers are saturated; with the same carrier type and conditions, twice as many carriers can give about twice the maximum rate.",
+      "hintPrompt": "How might available carrier number affect uptake when glucose is abundant?",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "H",
+      "q": "In a controlled investigation, which graph could show the rate of carrier-mediated glucose uptake as the concentration gradient increases and the carriers become saturated?",
+      "ax": [
+        "Concentration gradient",
+        "Rate of diffusion"
+      ],
+      "opts": [
+        "Rises, then levels off",
+        "Rises steadily in a straight line",
+        "Rises more and more steeply",
+        "Falls as the gradient increases"
+      ],
+      "graphs": [
+        "plat",
+        "lin",
+        "expo",
+        "fall"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "This carrier-mediated rate is limited by the number of carriers; a straight line does not show the stated saturation.",
+        "The rate cannot rise faster and faster once the carriers become saturated.",
+        "A steeper gradient increases the rate, at least at first."
+      ],
+      "why": "The rate rises initially; as the carriers become saturated, their number limits the rate and the curve levels off.",
+      "hintPrompt": "Before you look, sketch it in your head: what happens at low values, and what happens at high values?",
+      "nomnem": true
+    },
+    {
+      "t": "cloze",
+      "tier": "H",
+      "q": "Complete the sentences about the cell-surface membrane.",
+      "text": "Phospholipids form a bilayer because the {hydrophilic} heads are attracted to water and the {hydrophobic} tails are repelled by it. Ions do not readily cross the tails, but can cross through {channel} proteins.",
+      "extra": [
+        "soluble",
+        "enzyme"
+      ],
+      "why": "The hydrophobic core restricts ions; suitable channel proteins allow particular ions to cross. Water can cross the bilayer and also pass through aquaporin channels.",
+      "hintPrompt": "Relate each lipid region’s position to its interaction with water. Then consider the route available to a charged particle.",
+      "nomnem": true
+    }
+  ],
+  "challenge": {
+    "teaching": "<p>Simple diffusion is the net movement of particles from a higher to a lower concentration without transport proteins. Small, non-polar molecules such as O₂ and CO₂ can cross this way. Facilitated diffusion uses channel proteins or carrier proteins. Both are passive and do not directly require ATP. Rates depend on conditions including surface area and concentration difference; carrier-mediated rates can be limited by carrier number.</p>",
+    "tasks": {
+      "di-oxygen": {
+        "teaching": "<ul><li>The phospholipid bilayer has a hydrophobic interior.</li><li>Molecule size, polarity and charge affect how readily a substance crosses it.</li></ul>",
+        "route": "challenge",
+        "title": "Which route?",
+        "intro": "<p>Oxygen moves from the blood into a muscle cell. Glucose also enters the cell.</p>",
+        "prompt": "Which statement is correct?",
+        "kind": "choice",
+        "choices": [
+          [
+            "right",
+            "Oxygen diffuses through the bilayer; glucose crosses readily using carrier proteins"
+          ],
+          [
+            "both",
+            "Both diffuse directly through the bilayer"
+          ],
+          [
+            "swap",
+            "Oxygen needs carrier proteins; glucose diffuses through the bilayer"
+          ],
+          [
+            "atp",
+            "Both need ATP"
+          ]
+        ],
+        "answer": "right",
+        "hints": [
+          "Oxygen is small and non-polar; glucose is larger and polar."
+        ],
+        "correct": "Small, non-polar O₂ crosses the bilayer by simple diffusion; glucose crosses readily using carrier proteins (facilitated diffusion).",
+        "retry": "Glucose is large and polar, so it crosses the bilayer very slowly without a transport protein.",
+        "model": "Oxygen: simple diffusion; glucose: facilitated diffusion.",
+        "next": "di-passive"
+      },
+      "di-passive": {
+        "teaching": "<ul><li>ATP can supply energy for processes in a cell.</li><li>Compare the direction of particle movement with the concentration gradient and use the stated assumptions about the membrane.</li></ul>",
+        "route": "challenge",
+        "title": "Passive or active?",
+        "intro": "<p>A cell is treated with a respiratory inhibitor, reducing ATP production. Glucose still enters by facilitated diffusion. Assume that the concentration gradient and membrane remain unchanged.</p>",
+        "prompt": "Why does facilitated diffusion continue?",
+        "kind": "choice",
+        "choices": [
+          [
+            "passive",
+            "It is passive: it does not directly use ATP"
+          ],
+          [
+            "store",
+            "The cell has stored ATP for diffusion"
+          ],
+          [
+            "cyan",
+            "The inhibitor speeds up carrier proteins"
+          ],
+          [
+            "active",
+            "It uses ATP from outside the cell"
+          ]
+        ],
+        "answer": "passive",
+        "hints": [
+          "Does facilitated diffusion need energy from ATP?"
+        ],
+        "correct": "Facilitated diffusion is passive: molecules move down their concentration gradient without directly using ATP.",
+        "retry": "Both simple and facilitated diffusion are passive.",
+        "model": "It is passive.",
+        "next": "di-read"
+      },
+      "di-read": {
+        "teaching": "<ul><li>A change is found by subtracting the starting value from the later value.</li><li>For example, a rise from 15 to 23 is an increase of eight units.</li></ul>",
+        "route": "challenge",
+        "title": "Read the table",
+        "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Glucose uptake by red blood cells\"><table><caption>Rate of glucose uptake (simulated)</caption><thead><tr><th scope=\"col\">External glucose / mmol dm⁻³</th><th scope=\"col\">Rate / arbitrary units</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>10</td></tr><tr><th scope=\"row\">2</th><td>20</td></tr><tr><th scope=\"row\">5</th><td>40</td></tr><tr><th scope=\"row\">10</th><td>48</td></tr><tr><th scope=\"row\">20</th><td>50</td></tr></tbody></table></div>",
+        "prompt": "By how much does the rate increase when external glucose rises from 1 to 2 mmol dm⁻³?",
+        "kind": "number",
+        "answer": 10,
+        "tolerance": 0,
+        "unitLabel": "arbitrary units",
+        "hints": [
+          "20 − 10."
+        ],
+        "correct": "20 − 10 = 10 units: the rate doubles as concentration doubles.",
+        "retry": "Subtract the two rates.",
+        "model": "10.",
+        "next": "di-level"
+      },
+      "di-level": {
+        "teaching": "<ul><li>A membrane has a finite number of transport proteins available.</li><li>Carrier proteins bind particular substances and change shape during transport.</li></ul>",
+        "route": "challenge",
+        "title": "Why does it level off?",
+        "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Glucose uptake by red blood cells\"><table><caption>Rate of glucose uptake (simulated)</caption><thead><tr><th scope=\"col\">External glucose / mmol dm⁻³</th><th scope=\"col\">Rate / arbitrary units</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>10</td></tr><tr><th scope=\"row\">2</th><td>20</td></tr><tr><th scope=\"row\">5</th><td>40</td></tr><tr><th scope=\"row\">10</th><td>48</td></tr><tr><th scope=\"row\">20</th><td>50</td></tr></tbody></table></div>",
+        "prompt": "Assuming carrier saturation causes the pattern, explain why glucose uptake approaches a maximum as external concentration increases. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "What limits facilitated diffusion when glucose is plentiful?"
+        ],
+        "criteria": "<p>Suggested points:</p><ul><li>Glucose enters by facilitated diffusion through carrier proteins.</li><li>As the carriers become saturated, the number of carriers limits the rate.</li></ul>",
+        "model": "Glucose enters through carrier proteins. As the carriers become saturated, their number limits the rate, so raising the concentration further has less effect.",
+        "next": "di-cf"
+      },
+      "di-cf": {
+        "teaching": "<ul><li>A phospholipid has a hydrophilic head and hydrophobic fatty-acid tails.</li><li>In a bilayer, the tails form the interior. Consider how a charged particle interacts with that region.</li></ul>",
+        "route": "challenge",
+        "title": "A faulty channel",
+        "intro": "<p>In cystic fibrosis, a faulty CFTR channel reduces chloride transport across cells lining the lungs.</p>",
+        "prompt": "Why do chloride ions cross the bilayer so slowly without a transport protein?",
+        "kind": "choice",
+        "choices": [
+          [
+            "charged",
+            "Ions are charged, so they do not cross the hydrophobic core readily"
+          ],
+          [
+            "big",
+            "Chloride ions are larger than proteins"
+          ],
+          [
+            "atp",
+            "Diffusion of ions needs ATP"
+          ],
+          [
+            "grad",
+            "Ions only move against their concentration gradient"
+          ]
+        ],
+        "answer": "charged",
+        "hints": [
+          "What is the middle of the bilayer like?"
+        ],
+        "correct": "The hydrophobic fatty acid tails impede charged ions, so ions cross readily using specific channel or carrier proteins.",
+        "retry": "Think about the hydrophobic tails.",
+        "model": "Ions are charged and do not cross the hydrophobic core readily.",
+        "next": "di-sa"
+      },
+      "di-sa": {
+        "teaching": "<ul><li>Diffusion rate is the amount moving per unit time.</li><li>Compare how the shape of an object changes its available exchange surface relative to its volume.</li></ul>",
+        "route": "challenge",
+        "title": "Surface area",
+        "intro": "<p>Red blood cells are biconcave discs. A disc-shaped cell has a larger surface area than a sphere of the same volume.</p>",
+        "prompt": "Explain how the biconcave shape increases the rate of oxygen diffusion into a red blood cell. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "Which factor in the key points does shape change?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Larger surface area (for the same volume).</li><li>So more oxygen molecules can diffuse across the membrane per second / shorter distance to the centre.</li></ul>",
+        "model": "The biconcave shape gives a larger surface area for its volume, so more oxygen can diffuse in per second; it also shortens the distance to the centre of the cell.",
+        "next": "di-evaluate"
+      },
+      "di-evaluate": {
+        "teaching": "<ul><li>In a proportional relationship, multiplying one variable by a factor multiplies the other by the same factor.</li><li>For example, 2 to 4 and 5 to 10 both double. Compare ratios across the whole data range.</li></ul>",
+        "route": "challenge",
+        "title": "Evaluate the claim",
+        "intro": "<div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Glucose uptake by red blood cells\"><table><caption>Rate of glucose uptake (simulated)</caption><thead><tr><th scope=\"col\">External glucose / mmol dm⁻³</th><th scope=\"col\">Rate / arbitrary units</th></tr></thead><tbody><tr><th scope=\"row\">1</th><td>10</td></tr><tr><th scope=\"row\">2</th><td>20</td></tr><tr><th scope=\"row\">5</th><td>40</td></tr><tr><th scope=\"row\">10</th><td>48</td></tr><tr><th scope=\"row\">20</th><td>50</td></tr></tbody></table></div><p>Each value is a single reading from one sample of blood.</p>",
+        "prompt": "A student concludes: “The rate of glucose uptake is always proportional to glucose concentration.” Evaluate this conclusion. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "Is it proportional across the whole range?"
+        ],
+        "criteria": "<p>Possible points:</p><ul><li>The first two data points are consistent with proportionality: doubling concentration from 1 to 2 doubles the rate from 10 to 20.</li><li>The data do not support proportionality across the whole range: the rate increases only from 48 to 50 when concentration rises from 10 to 20.</li><li>Each value is a single reading, so repeat measurements would help identify variation or an anomalous reading and allow a mean to be calculated.</li></ul><p>Any three.</p>",
+        "model": "The first two results are consistent with proportionality, but the rate rises only from 48 to 50 units when concentration rises from 10 to 20 mmol dm⁻³, so the whole range is not proportional. Carrier saturation could explain the levelling off. Repeat readings would help assess variation and identify anomalous results.",
+        "next": "sa-time"
+      },
+      "sa-time": {
+        "teaching": "<ul><li>A multiplicative comparison asks how many times one value is another.</li><li>For example, the sequence 3, 6, 12 doubles at each step.</li></ul>",
+        "route": "challenge",
+        "title": "Agar cubes in acid",
+        "intro": "<p>Agar cubes containing an indicator were placed in acid. The time for the colour to change all the way through was recorded (simulated).</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Time for colour change in agar cubes\"><table><caption>Time for the whole cube to change colour</caption><thead><tr><th scope=\"col\">Side / cm</th><th scope=\"col\">Time / s</th></tr></thead><tbody><tr><th scope=\"row\">0.5</th><td>35</td></tr><tr><th scope=\"row\">1</th><td>140</td></tr><tr><th scope=\"row\">2</th><td>560</td></tr></tbody></table></div>",
+        "prompt": "Which statement best describes the pattern?",
+        "kind": "choice",
+        "choices": [
+          [
+            "four",
+            "Doubling the side length makes the time about four times longer"
+          ],
+          [
+            "two",
+            "Doubling the side length doubles the time"
+          ],
+          [
+            "same",
+            "The time does not depend on size"
+          ],
+          [
+            "less",
+            "Larger cubes change colour faster"
+          ]
+        ],
+        "answer": "four",
+        "hints": [
+          "Compare 35, 140 and 560."
+        ],
+        "correct": "The simulated times are 35, 140 and 560 s: each doubling of side length multiplies the time by four in these data. Larger cubes have a longer distance to the centre; these data alone do not establish a universal fourfold rule.",
+        "retry": "Divide each time by the one before.",
+        "model": "About four times longer for each doubling.",
+        "next": "sa-evaluate"
+      },
+      "sa-evaluate": {
+        "teaching": "<ul><li>A model represents selected features of a more complex system; it is not the system itself.</li><li>For example, a map can show distance well while leaving out traffic. Consider both the useful comparison and the omitted features.</li></ul>",
+        "route": "challenge",
+        "title": "Evaluate the model",
+        "intro": "<p>A student uses agar cubes to model how diffusion into animals changes with size.</p>",
+        "prompt": "Evaluate agar cubes as a model of oxygen supply to a large animal. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "What does the model show well, and what does it leave out?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger cubes have smaller SA:V and longer distances to the centre / a longer time for the colour change to reach the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
+        "model": "The cubes show well that as size increases, surface area to volume ratio falls and the centre takes longer to reach. But animals are not simple cubes, they have specialised exchange surfaces, they use oxygen in respiration, and blood carries oxygen around the body, so the model leaves out key features.",
+        "next": null
+      }
+    },
+    "ids": [
+      "di-oxygen",
+      "di-passive",
+      "di-read",
+      "di-level",
+      "di-cf",
+      "di-sa",
+      "di-evaluate",
+      "sa-time",
+      "sa-evaluate"
+    ],
+    "previousTask": {
+      "di-passive": "di-oxygen",
+      "di-read": "di-passive",
+      "di-level": "di-read",
+      "di-cf": "di-level",
+      "di-sa": "di-cf",
+      "di-evaluate": "di-sa",
+      "sa-time": "di-evaluate",
+      "sa-evaluate": "sa-time"
+    }
+  },
+  "takeHome": [
+    "Diffusion is the net movement of particles from higher to lower concentration.",
+    "Small non-polar molecules cross the bilayer; ions and many polar molecules need channel or carrier proteins.",
+    "Simple and facilitated diffusion are passive and do not directly use ATP."
+  ],
+  "sourceExamTraps": [
+    {
+      "exam": "Describe how ions move across a cell-surface membrane by facilitated diffusion.",
+      "marks": 2,
+      "pupil": "Ions move along the concentration gradient through transport proteins.",
+      "ask": "Which rewrite gains both marks?",
+      "opts": [
+        "Ions move up the concentration gradient through channel proteins",
+        "Ions move down the concentration gradient, using ATP, through carrier proteins",
+        "Ions move down the concentration gradient through the phospholipid bilayer",
+        "Ions move down the concentration gradient through channel or carrier proteins"
+      ],
+      "a": 3,
+      "fb": [
+        "Facilitated diffusion is passive, so movement is down the gradient.",
+        "Facilitated diffusion does not use ATP.",
+        "Ions are charged, so they cannot cross the phospholipid bilayer.",
+        null
+      ],
+      "hint": "Replace two vague words: ‘along’ and ‘transport’.",
+      "why": "‘Along’ does not give the direction, and ‘transport proteins’ does not name the type of protein.",
+      "write": "Ions move down the concentration gradient through channel or carrier proteins.",
+      "from": "AQA report, June 2024, Paper 1: only about a fifth of students gained full marks for defining facilitated diffusion and active transport."
+    }
+  ],
+  "remaining": [
+    "Wider scientific and owner review of the copied lesson and model-cell activity remains open."
+  ],
+  "changes": [
+    "Preserved the complete source teaching, topic questions, figures, Challenge tasks and source exam trap before adapting.",
+    "Distinguished net particle movement from individual random motion and qualified membrane passage and carrier saturation examples.",
+    "Added fourth options to the original three-option teaching checks and specified assumptions in the carrier comparison.",
+    "This is a preliminary working copy and is not evidence that each item has passed final review.",
+    "Qualified a simulated-data conclusion: two points are consistent with proportionality, but cannot establish it generally; carrier saturation is a possible explanation rather than an independently measured result.",
+    "Prepared an original directional-language exam trap using OCR H420/03 June 2024 Q4(c)(i); source AQA exam trap remains in the source snapshot.",
+    "Made the copied line-B graph explicitly carrier-mediated and labelled the oxygen comparison as original practice with its own stated marking points.",
+    "Made carrier saturation an explicit assumption in the simulated data explanation, since the uptake data alone do not prove the mechanism.",
+    "Added a model-cell investigation step and copied two original agar-cube Challenge tasks after the original seven diffusion tasks; the whole AQA SA:V source remains separately preserved.",
+    "Clarified conditions and direct ATP use in the copied diffusion questions, avoiding exclusive claims about glucose routes or channel proteins."
+  ],
+  "modelCellInvestigation": {
+    "status": "draft-not-for-learner-display",
+    "source": "Complete copied AQA surface-area-to-volume lesson, sa-time and sa-evaluate Challenge tasks",
+    "scope": "OCR H420 v4.1 2.1.5(d)(ii): practical investigations into factors affecting diffusion rates in model cells.",
+    "teaching": [
+      "Use equal-shape agar cubes of measured side lengths containing an indicator as model cells. Place the cubes in a suitable solution that changes the indicator colour as it diffuses in.",
+      "Compare a chosen outcome, such as time for the colour change to reach the centre. Keep the solution composition and concentration, temperature, solution volume and agar composition the same, and repeat measurements for each size.",
+      "A larger cube has a longer distance to its centre and a smaller surface area to volume ratio. A colour boundary is an estimate of how far the solution has penetrated, not a direct observation of individual particles.",
+      "Agar has no cell-surface membrane, metabolism or transport system. It is useful for investigating diffusion but is not a complete model of a living cell. Follow the school’s risk assessment and instructions for the substances used."
+    ],
+    "sourceTimeTask": {
+      "route": "challenge",
+      "title": "Agar cubes in acid",
+      "intro": "<p>Agar cubes containing an indicator were placed in acid. The time for the colour to change all the way through was recorded (simulated).</p><div class=\"osm-table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Time for colour change in agar cubes\"><table><caption>Time for the whole cube to change colour</caption><thead><tr><th scope=\"col\">Side / cm</th><th scope=\"col\">Time / s</th></tr></thead><tbody><tr><th scope=\"row\">0.5</th><td>35</td></tr><tr><th scope=\"row\">1</th><td>140</td></tr><tr><th scope=\"row\">2</th><td>560</td></tr></tbody></table></div>",
+      "prompt": "Which statement best describes the pattern?",
+      "kind": "choice",
+      "choices": [
+        [
+          "four",
+          "Doubling the side length makes the time about four times longer"
+        ],
+        [
+          "two",
+          "Doubling the side length doubles the time"
+        ],
+        [
+          "same",
+          "The time does not depend on size"
+        ],
+        [
+          "less",
+          "Larger cubes change colour faster"
+        ]
+      ],
+      "answer": "four",
+      "hints": [
+        "Compare 35, 140 and 560."
+      ],
+      "correct": "The simulated times are 35, 140 and 560 s: each doubling of side length multiplies the time by four in these data. Larger cubes have a longer distance to the centre; these data alone do not establish a universal fourfold rule.",
+      "retry": "Divide each time by the one before.",
+      "model": "About four times longer for each doubling.",
+      "next": "sa-evaluate"
+    },
+    "sourceEvaluationTask": {
+      "route": "challenge",
+      "title": "Evaluate the model",
+      "intro": "<p>A student uses agar cubes to model how diffusion into animals changes with size.</p>",
+      "prompt": "Evaluate agar cubes as a model of oxygen supply to a large animal. (3 marks)",
+      "kind": "written",
+      "hints": [
+        "What does the model show well, and what does it leave out?"
+      ],
+      "criteria": "<p>Mark points:</p><ul><li>For: it shows that larger cubes have smaller SA:V and longer distances to the centre / slower diffusion to the centre.</li><li>Against: animals are not cubes / have specialised exchange surfaces.</li><li>Against: animals have mass transport (blood) and use oxygen in respiration, which the agar does not.</li></ul><p>Any three.</p>",
+      "model": "The cubes show well that as size increases, surface area to volume ratio falls and the centre takes longer to reach. But animals are not simple cubes, they have specialised exchange surfaces, they use oxygen in respiration, and blood carries oxygen around the body, so the model leaves out key features.",
+      "next": null
+    },
+    "remaining": [
+      "Review the method, measurements and exact OCR scope, including which quantity represents a diffusion rate, before publication.",
+      "Retain and adapt the complete copied SA:V lesson; these two tasks are contextual additions, not a substitute for the full source."
+    ]
+  },
+  "questionEvidence": [
+    {
+      "sourceIndex": 1,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(ii) credits simple and facilitated diffusion as passive and not requiring ATP in that context; H420/03 June 2024 Q4(c)(i) credits diffusion down a concentration gradient.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 2,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2019 Q19(b) credits lipid-soluble or non-polar steroids crossing the phospholipid bilayer, a different example of the same membrane principle.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 3,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q18(a) credits charge or polarity as a reason for not crossing the phospholipid bilayer readily. The H420/01 November 2020 examiner report Q18(a) identifies charge as the relevant barrier in its example.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 4,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i) credits saturation of channels or carriers as an explanation for a transport-rate plateau.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 5,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i) credits saturation of channels or carriers as an explanation for a transport-rate plateau.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 6,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i) credits saturation of channels or carriers as an explanation for a transport-rate plateau. The H420/01 November 2020 examiner report Q16(b)(i) warns that a rate plateau need not mean concentrations have reached equilibrium; transport-protein limitation is an explanation in that question.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 7,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i) credits saturation of channels or carriers as an explanation for a transport-rate plateau.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 8,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 June 2019 Q19(b) credits lipid-soluble or non-polar steroids crossing the phospholipid bilayer, a different example of the same membrane principle.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 9,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(ii) credits simple and facilitated diffusion as passive and not requiring ATP in that context; H420/03 June 2024 Q4(c)(i) credits diffusion down a concentration gradient.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 10,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(ii) credits simple and facilitated diffusion as passive and not requiring ATP in that context; H420/03 June 2024 Q4(c)(i) credits diffusion down a concentration gradient.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 11,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(ii) credits simple and facilitated diffusion as passive and not requiring ATP in that context; H420/03 June 2024 Q4(c)(i) credits diffusion down a concentration gradient.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 12,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(ii) credits simple and facilitated diffusion as passive and not requiring ATP in that context; H420/03 June 2024 Q4(c)(i) credits diffusion down a concentration gradient.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 13,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i) credits saturation of channels or carriers as an explanation for a transport-rate plateau. The H420/01 November 2020 examiner report Q16(b)(i) warns that a rate plateau need not mean concentrations have reached equilibrium; transport-protein limitation is an explanation in that question.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 14,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q16(b)(i) credits saturation of channels or carriers as an explanation for a transport-rate plateau. The H420/01 November 2020 examiner report Q16(b)(i) warns that a rate plateau need not mean concentrations have reached equilibrium; transport-protein limitation is an explanation in that question.",
+      "status": "scope-checked-scientific-review-in-progress"
+    },
+    {
+      "sourceIndex": 15,
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.5, the copied AQA source and the stated transport or investigation assumptions; wider review remains open. OCR H420/01 November 2020 Q18(a) credits charge or polarity as limiting passage through the phospholipid bilayer.",
+      "status": "scope-checked-scientific-review-in-progress"
+    }
+  ],
+  "examTrap": {
+    "exam": "In an illuminated chloroplast, protons move through ATP synthase from a higher concentration inside the thylakoid to a lower concentration in the stroma. Describe the direction of their net movement.",
+    "marks": 1,
+    "ask": "Which wording gives a clear direction?",
+    "opts": [
+      "Down the concentration gradient",
+      "Up the concentration gradient",
+      "Along a concentration gradient, without a direction",
+      "From lower to higher concentration"
+    ],
+    "a": 0,
+    "fb": [
+      null,
+      "Down a concentration gradient means from higher to lower concentration.",
+      "Along does not say whether movement is up or down.",
+      "This is the opposite direction to the one given."
+    ],
+    "hint": "Compare the concentrations at the start and end.",
+    "why": "State the direction: from higher to lower concentration, or down the concentration gradient.",
+    "write": "The net movement of protons is down their concentration gradient.",
+    "from": "OCR H420/03 June 2024 Q4(c)(i) credits diffusion or movement down a concentration gradient and ignores “along” without a direction. This is an original practice example."
+  }
+}

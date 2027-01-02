@@ -571,7 +571,7 @@ $("#pback").onclick=pBack;$("#pfwd").onclick=pFwd;$("#pplay").onclick=pPlay;
 const CESS=[["design","Sampling design",[["random","Random: two areas"],["transect","Transect"]]],["nq","Quadrats in each area",[["10","10"],["20","20"],["30","30"]]],["place","Placing the quadrats",[["random","Random coordinates"],["chosen","By eye"]]],
  ["tool","Measuring",[["square","Square quadrat"],["point","Point frame"]]],["sky","Weather",[["overcast","Overcast"],["sunny","Sunny, clouds"]]],["speed","Speed",[["normal","Normal"],["fast","Fast"]]]];
 const segHTML=([k,l,o])=>`<fieldset data-k="${k}"><legend class="cl">${l}</legend><div class="seg">${o.map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}"><span>${t}</span></label>`).join("")}</div></fieldset>`;
-$("#cctrls").innerHTML=CESS.map(segHTML).join("")+`<p class="mline" id="mline"></p><div class="row"><button type="button" class="btn small" id="cstd">Reset to the core set-up</button></div>`;
+$("#cctrls").innerHTML=CESS.map(segHTML).join("")+`<p class="mline" id="mline"></p><div class="row"><button type="button" class="btn small" id="cstd">Reset settings</button></div>`;
 /* The core investigation shows only what every student needs: random sampling of the two areas with a square
  quadrat (only the speed can change). The other set-ups, error bars and the running mean belong to Investigate further. */
 const isCore=()=>typeof ST!=="undefined"&&ST.area==="core";
@@ -782,7 +782,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
-   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div>${afterRow(t)}</div>`;}
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try again</button></div>${afterRow(t)}</div>`;}
   return h+`<div class="row ask"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p>${helpRow(t)}</div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${NarajosOptionOrder.order(t.opts.map(o=>o.t),()=>shuffled(t.opts.length,hash(t.id))).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;

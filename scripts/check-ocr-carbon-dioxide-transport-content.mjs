@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const base='public/ocr-biology-a/module3/carbon-dioxide-transport/';
+const review=JSON.parse(readFileSync('data/ocr-biology-a/module3/carbon-dioxide-transport-review.json','utf8'));
+const draft=JSON.parse(readFileSync('data/ocr-biology-a/module3/carbon-dioxide-transport-draft.json','utf8'));
+const ctx={window:{}};for(const f of ['lesson.js','learn.js','exam-tips.js'])vm.runInNewContext(readFileSync(base+f,'utf8'),ctx);
+const plain=x=>JSON.parse(JSON.stringify(x)),copy=plain(ctx.window.OcrCarbonCopy),learn=plain(ctx.window.OcrLearn);
+assert.deepEqual(copy.concept,review.concept);const retainedChallenge=structuredClone(copy.challenge);for(const [id,task] of Object.entries(retainedChallenge.tasks)){assert(typeof task.teaching==='string' && task.teaching.trim(),`${id}: question-specific reteach`);delete task.teaching;}assert.deepEqual(retainedChallenge,review.challenge);assert.equal(new Set(Object.values(copy.challenge.tasks).map(task=>task.teaching)).size,7);assert.equal(copy.challenge.ids.length,7);
+delete learn.big;for(const s of learn.sections)delete s.drawing;
+assert.deepEqual(learn,{takeHome:draft.takeHome,sections:draft.sections});
+let topic,bank;const q={window:{ALevelAddQuestions:(t,x)=>{topic=t;bank=x;}}};vm.runInNewContext(readFileSync(base+'revise/questions.js','utf8'),q);
+assert.equal(topic,'a3');assert.deepEqual(plain(bank['carbontransport']),review.revise);assert.equal(review.revise.length,10);
+assert.equal(ctx.window.OcrExamTraps['module3-carbon-dioxide-transport'].length,1);
+const index=readFileSync(base+'index.html','utf8');assert.match(index,/noindex/);assert.match(index,/data-exam-traps/);
+console.log('Carbon-dioxide lesson: six Learn cards, 10 Revise questions, seven Challenge tasks and an exam tip checked.');

@@ -1,0 +1,16 @@
+/* Page-specific layout around the existing learning-pilot styles. */
+body:has(#plant-transport-pilot) .vocabulary-toolbar,
+body:has(#plant-transport-pilot) .vocabulary-lookup-again { display: none; }
+#main.wrap:has(> #plant-transport-pilot) { max-width: 64rem; }
+.plant-contexts { margin: 1rem 0; }
+.plant-contexts summary { min-height: 44px; padding: .625rem 0; cursor: pointer; }
+.plant-contexts li { margin: .35rem 0; }
+.plant-figure { max-width: 100%; }
+.plant-figure img { display: block; width: 100%; max-width: 100%; height: auto; }
+#plant-transport-pilot .osm-table-wrap:focus-visible { outline: 3px solid var(--focus, #1f4fd1); outline-offset: 3px; }
+
+/* This practical uses the light learning-pilot cards in both device themes. */
+@media (prefers-color-scheme: dark) {
+  body:has(#plant-transport-pilot) { background: #f7f6f2; color: #24323e; }
+  body:has(#plant-transport-pilot) .osmosis-pilot { --osm-accent: #8a1f5c; }
+}

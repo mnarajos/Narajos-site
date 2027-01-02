@@ -10,13 +10,13 @@
   if (!kit || !T || !window.KeystoneHumanLessons) return;
   const FIGS = {
     "f170/4.1.2/0": [
-      {"src": "/human-biology/f170-fungal-hyphae.svg", "width": 280, "height": 390, "compact": true, "alt": "A branching network of hyphae extends through a substrate. An enlarged hypha has a chitin-containing wall and cross-walls called septa, which occur in some fungi.", "caption": "Follow one hypha into the branching mycelium. The enlarged wall and septa are simplified; septal pores and scale are omitted."},
+      {"src": "/human-biology/f170-fungal-hyphae.svg", "width": 280, "height": 390, "compact": true, "alt": "A branching network of hyphae extends through a substrate. An enlarged section of a hypha shows two cross-walls (septa). Each has a central pore.", "caption": "Follow one hypha into the branching mycelium. The enlarged section shows one type of hypha. Each septum shown has a pore connecting the compartments on either side."},
     ],
     "f170/4.1.2/1": [
       {"src": "/human-biology/f170-fungal-digestion.svg", "width": 280, "height": 425, "compact": true, "alt": "A hypha releases enzymes outside the cell; large food molecules are broken into smaller soluble products, which are absorbed. Saprotrophs use non-living material, while parasites obtain resources from living hosts.", "caption": "Follow enzyme release, extracellular breakdown and absorption. The two nutritional sources are examples; the model is not to scale."},
     ],
     "f170/4.1.2/2": [
-      {"src": "/human-biology/f170-fungal-disease-examples.svg", "width": 280, "height": 465, "compact": true, "alt": "Selected examples show aspergillosis affecting lungs, Candida-associated thrush affecting the mouth, and tinea pedis affecting foot skin, often caused by dermatophytes such as Trichophyton.", "caption": "Use these as examples of sites, not diagnostic signs or the only sites affected. Tinea names an infection, not a fungal genus."},
+      {"src": "/human-biology/f170-fungal-disease-examples.svg", "width": 280, "height": 436, "compact": true, "alt": "An outline of a person with three shaded areas: the lungs for aspergillosis, caused by Aspergillus; the opening of the vagina for vaginal candidiasis, caused by Candida; and the skin around the toes of one foot for athlete's foot, often caused by Trichophyton.", "caption": "Each label gives the disease, then a fungus that causes it. These are examples of sites, not the only sites affected. Athlete's foot is also called tinea pedis."},
     ],
     "f170/4.1.3/0": [
       {"src": "/human-biology/f170-microbiota-sites.svg", "width": 280, "height": 420, "compact": true, "alt": "A schematic body marks mouth, skin, gut and genital tract as examples of microbiota sites. Communities vary by site and include bacteria and fungi.", "caption": "Locate the example sites. Microbial communities vary by body site and person; the markers do not represent exact species or quantities."},
@@ -40,7 +40,7 @@
       explain: [
         "Fungi are eukaryotes. Their cell walls contain chitin, whereas bacterial walls contain peptidoglycan. Many fungi grow as hyphae, which are long branching filaments that extend through a substrate. A network of branching hyphae is a mycelium. The cytoplasm fills the cell interior and is a site of many reactions. Water in the cell contents exerts pressure against the supporting wall, helping maintain cell shape; the cytoplasm does not determine shape on its own. In some fungi, cross-walls called septa divide a hypha into compartments. Perforations (pores) allow molecules and ions to move between compartments. Closing a pore can help isolate a damaged or non-functioning compartment, while also limiting movement through that connection. Spores help reproduction and dispersal; detailed spore formation is not required here.",
         "Fungi digest material outside their cells. A hypha releases extracellular enzymes, which hydrolyse large molecules in the surroundings into smaller soluble molecules, and the hypha absorbs the products. A saprotroph uses non-living material, such as dead leaves. A parasite obtains resources from a living host. An ectoparasite lives on the outside of a host, whereas an endoparasite lives inside. These terms describe location, not a different digestion process.",
-        "Fungal diseases include aspergillosis, which can affect the lungs, vaginal candidiasis caused by Candida, which can cause irritation and discharge, and athlete's foot (tinea pedis), which affects the skin of the foot. Athlete's foot is typically caused by dermatophytes such as Trichophyton. The specification lists 'Tinea sp.', but tinea names the infection and is not a fungal genus. Candida can also cause oral thrush, shown in the figure; this is a different site from the required vaginal example. Symptoms alone do not establish a diagnosis."
+        "Fungal diseases include aspergillosis, which can affect the lungs, vaginal candidiasis caused by Candida, which can cause irritation and discharge, and athlete's foot (tinea pedis), which affects the skin of the foot. Athlete's foot is typically caused by dermatophytes such as Trichophyton. The specification lists 'Tinea sp.', but tinea names the infection and is not a fungal genus. Candida can also cause oral thrush, an infection of the mouth. Symptoms alone do not establish a diagnosis."
       ],
       compare: { caption: "Compare a fungus with a bacterium", head: ["Feature", "Fungus", "Bacterium"], rows: [
         ["Type of cell", "Eukaryotic, with a nucleus", "Prokaryotic, with no nucleus"],
@@ -137,7 +137,7 @@
          ["Athlete's foot: the lungs.", "Athlete's foot affects the skin of the foot."],
          ["Aspergillosis: the mouth only.", "Aspergillosis can affect the lungs."]],
         "The examples are aspergillosis in the lungs, vaginal candidiasis and athlete's foot on the skin of the foot. These are examples, not the only sites.",
-        ["Compare the disease examples in the text; the figure shows oral thrush as an additional Candida example."], "Read the disease paragraph and distinguish vaginal candidiasis from the oral example in the figure."),
+        ["Compare the disease examples in the text with the shaded areas in the figure."], "Read the disease paragraph and find each disease on the figure."),
       mc("one-fungus", "Evaluate", "A student says candidiasis and athlete's foot are caused by the same fungus because both are fungal infections. Which response is best?", 2,
         "Disagree: different fungi are involved, such as Candida and Trichophyton.",
         [["Agree: all fungal infections are caused by one single species of fungus.", "Different fungi cause different infections."],

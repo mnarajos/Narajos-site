@@ -36,6 +36,13 @@ expected = ['Word', 'Sense / context', 'Student-friendly definition', 'Disciplin
 if list(rows[0]) != expected: sys.exit('Unexpected workbook columns; review before importing.')
 approved = json.loads(approvals.read_text())
 if not isinstance(approved, dict): sys.exit('Approvals must map IDs to reviewed row hashes.')
+ocr_tags = json.loads((root / 'data/science-dictionary/ocr-biology-a.json').read_text())
+if not isinstance(ocr_tags, dict) or ocr_tags.get('course') != 'ocr-biology-a-h420' or not isinstance(ocr_tags.get('entries'), list):
+    sys.exit('Invalid OCR Biology A course tags.')
+ocr_ids = ocr_tags['entries']
+if any(not isinstance(ident, str) for ident in ocr_ids) or len(set(ocr_ids)) != len(ocr_ids):
+    sys.exit('OCR Biology A course tags must be unique entry IDs.')
+if set(ocr_ids) - set(approved): sys.exit('OCR Biology A course tags must refer to approved entries.')
 seen = set(); entries = []; issues = []
 for row in rows[1:]:
     term, sense, definition, subject, *rest = row
@@ -47,6 +54,7 @@ for row in rows[1:]:
     if ident in approved and approved[ident] != digest: sys.exit(f'Approval hash does not match source row: {ident}')
     if any(flag not in (None, '', '✓', 'Y9') for flag in flags): sys.exit(f'Invalid course flag: {ident}')
     courses = [course for course, flag in zip(columns, flags) if flag in ('✓', 'Y9')]
+    if ident in ocr_ids: courses.append(ocr_tags['course'])
     if not courses: issues.append(f'{ident}: no course')
     if ident in approved:
         if not courses: sys.exit(f'Approved entry has no course: {ident}')

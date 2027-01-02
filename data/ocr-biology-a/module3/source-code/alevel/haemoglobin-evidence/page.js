@@ -1,0 +1,1 @@
+(function(){'use strict';let unmount;function render(){if(unmount)unmount();const query=location.hash.includes('?')?location.hash.split('?')[1]:'';const task=new URLSearchParams(query).get('task');unmount=window.ALevelHaemoglobinEvidence.mount(document.getElementById('haemo-pilot'),{task});}window.addEventListener('hashchange',render);render();})();

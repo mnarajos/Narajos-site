@@ -339,13 +339,13 @@ try{
  await pilotPage.locator(".school-completion").waitFor();
  await pilotPage.goto(base+"/science-catch-up/?year=11");
  await pilotPage.evaluate(()=>localStorage.setItem("gcse-test-progress","kept"));
- const clearCatchup=pilotPage.getByRole("button",{name:"Clear progress for these lessons",exact:true});
- const clearDialog=pilotPage.getByRole("dialog",{name:"Clear progress for these lessons?"});
+ const clearCatchup=pilotPage.getByRole("button",{name:"Delete saved work for these lessons",exact:true});
+ const clearDialog=pilotPage.getByRole("dialog",{name:"Delete saved work for these lessons?"});
  await clearCatchup.click();
  await clearDialog.getByRole("button",{name:"Cancel",exact:true}).click();
  assert(await pilotPage.evaluate(()=>!!localStorage.getItem("narajos.catchup.v1.9.osmosis")));
  await clearCatchup.click();
- await clearDialog.getByRole("button",{name:"Clear progress",exact:true}).click();
+ await clearDialog.getByRole("button",{name:"Delete saved work",exact:true}).click();
  await pilotPage.getByText("Saved lesson progress cleared.",{exact:true}).waitFor();
  assert(await clearCatchup.isHidden());
  assert.deepEqual(await pilotPage.evaluate(()=>[Object.keys(localStorage).filter(k=>k.startsWith("narajos.catchup.v1.")),localStorage.getItem("gcse-test-progress")]),[[],"kept"]);
@@ -367,7 +367,7 @@ try{
  assert.equal(await desktop.title(),"Learning & Teaching in Science | Narajos");
  assert(await desktop.getByRole("heading",{name:"Learning & Teaching in Science",exact:true}).isVisible());
  assert(await desktop.getByRole("heading",{name:"Choose your course",exact:true}).isVisible());
- const courseRoutes=[["KS3 Science","/ks3/"],["Combined Science","/gcse/?course=combined"],["Triple Science","/gcse/?course=triple"],["AQA A-level Biology","/alevel/"],["Cambridge OCR AAQ Human Biology","/human-biology/"]];
+ const courseRoutes=[["KS3 Science","/ks3/"],["Combined Science","/gcse/?course=combined"],["Triple Science","/gcse/?course=triple"],["AQA A-level Biology","/alevel/"],["OCR Biology A","/ocr-biology-a/"],["Cambridge OCR AAQ Human Biology","/human-biology/"]];
  assert.equal(await desktop.locator(".home-courses a").count(),courseRoutes.length);
  for(const [name,route] of courseRoutes){
   const card=desktop.locator(".home-courses").getByRole("link",{name,exact:true});
@@ -1044,11 +1044,19 @@ try{
  assert.equal(await inhibitionTable.locator("tbody tr").count(),12);
  await navPage.setViewportSize({width:390,height:844});
  assert((await inhibitionTable.boundingBox()).width<=390,"Enzyme Inhibition data table is wider than the phone");
- // Questions tab: a still figure beside one question; both boards share the set.
+ // Two modes (/assets/sim-modes.js): Explore is the model, Practice is the questions. There is no Guided mode here yet.
+ const simMode=()=>navPage.locator('#sim-modes [aria-pressed="true"]').getAttribute("data-sim-mode");
  await navPage.setViewportSize({width:1280,height:900});
+ await navPage.goto(base+"/teaching/simulations/enzyme-inhibition/?board=ocr&mode=guided");
+ assert.deepEqual(await navPage.locator("#sim-modes button b").allInnerTexts(),["Explore","Practice"]);
+ assert.equal(await simMode(),"explore","A mode the page does not have opens Explore");
+ assert(await navPage.locator("#chamber").isVisible());assert(await navPage.locator("#ask-panel").isHidden());
+ // Practice: a still figure beside one question; both boards share the set. The earlier address for the questions still opens them.
  await navPage.goto(base+"/teaching/simulations/enzyme-inhibition/?board=ocr&view=questions");
  assert.equal(await navPage.locator(".board-seg [aria-current]").innerText(),"OCR A");
+ assert.equal(await simMode(),"practice");
  assert(await navPage.locator("#ask-panel").isVisible());assert(await navPage.locator("#chamber").isHidden());
+ assert(await navPage.locator("header .tabs").isHidden(),"The views of the model are not offered beside the questions");
  await navPage.locator("#tasks .opt",{hasText:"It denatures the enzyme"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
  assert.match(await navPage.locator("#tasks .fb.bad").innerText(),/does not denature the enzyme/);
  assert(await navPage.locator('#tasks .rt-row button[data-act="teach"]').isVisible(),"Reteach is offered from the start");
@@ -1058,8 +1066,9 @@ try{
  await navPage.locator("#ask-sub").press("End");
  assert.match(await navPage.locator("#ask-read").innerText(),/0\.98 AU.*0\.93 AU/);
  await navPage.evaluate(()=>localStorage.removeItem("nj-enzyme-inhibition-ocr-v1"));
- await navPage.locator('.tab[data-view="model"]').click();
+ await navPage.locator('button[data-sim-mode="explore"]').click();
  assert(await navPage.locator("#chamber").isVisible());assert(await navPage.locator("#btn-run").isVisible());
+ assert(await navPage.locator("#ask-panel").isHidden(),"Explore asks no questions");
  await navPage.getByRole("button",{name:"Non-reversible",exact:true}).click();
  assert.equal(await navPage.evaluate(()=>S.nonrev),true);
  // OCR 2.1.4(f): more end product means that enzyme 1 is inhibited more of the time.
@@ -1081,14 +1090,21 @@ try{
  await navPage.reload();await navPage.locator("#lac-add").press("Enter");
  await navPage.waitForFunction(()=>S.t>10&&S.lac.length===8);
  await navPage.locator("#lac-run").click();assert.equal(await navPage.evaluate(()=>S.run),false);
- await navPage.locator('.tab[data-view="ask"]').click();
+ // Three modes: Explore asks nothing, Guided puts a short check under the model's buttons, and Practice is the question sets.
+ assert.equal(await simMode(),"explore");assert(await navPage.locator("#tasks").isHidden(),"Explore asks no questions");
+ await navPage.locator('button[data-sim-mode="guided"]').click();
+ assert(await navPage.locator("#lac-canvas").isVisible()&&await navPage.locator("#tasks").isVisible(),"A guided question is asked beside the model");
+ assert.equal(await navPage.locator("#tasks [data-area]").count(),0,"Guided has no sets to choose from");
+ assert.match(await navPage.locator("#tasks .n").innerText(),/Question 1 of 3/);
  await navPage.locator("#tasks .opt",{hasText:"The promoter"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
  assert.match(await navPage.locator("#tasks .fb.bad").innerText(),/RNA polymerase binds/);
  await navPage.locator("#tasks .opt",{hasText:"The operator"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
  assert(await navPage.locator("#tasks .fb.good").isVisible());
  // The gap-fill marks each gap, keeps the right ones, and gives no answer away.
- await navPage.evaluate(()=>{const s=JSON.parse(localStorage.getItem("nj-lac-operon-v1"));s.at.core=5;localStorage.setItem("nj-lac-operon-v1",JSON.stringify(s));});
+ await navPage.evaluate(()=>{const s=JSON.parse(localStorage.getItem("nj-lac-operon-v1"));s.at.core=3;localStorage.setItem("nj-lac-operon-v1",JSON.stringify(s));});
  await navPage.goto(base+"/teaching/simulations/lac-operon/?view=questions");
+ assert.equal(await simMode(),"practice","The earlier address for the questions opens Practice");
+ assert.match(await navPage.locator("#tasks .n").innerText(),/Question 4 of 4/,"The guided questions are not repeated in the Core set");
  const gaps=["active","bind to","operator","inactivates","transcription","expression"];
  await navPage.locator('#tasks button[data-act="check"]').click();assert.match(await navPage.locator("#tasks .fb.bad").innerText(),/every gap/);
  for(let i=0;i<gaps.length;i++) await navPage.getByLabel(`Gap ${i+1}`).selectOption(i===2?"promoter":gaps[i]);
@@ -1108,13 +1124,20 @@ try{
  const camp=await navPage.evaluate(()=>[false,true].map(block=>{S.block=block;reset();addHormone();let most=0;for(let i=0;i<12000;i++){step();most=Math.max(most,S.pro.filter(p=>p.on).length);}return [S.made,most,S.pro.filter(p=>p.on).length];}));
  assert(camp[0][0]>2&&camp[0][1]>1&&camp[0][2]===0,"The hormone must activate proteins, which become inactive again when it has gone");
  assert.deepEqual(camp[1],[0,0,0],"A blocked receptor must make no cyclic AMP");
+ await navPage.goto(base+"/teaching/simulations/gene-control/?mode=guided");
+ assert.match(await navPage.locator("#tasks .n").innerText(),/Question 1 of 2/);
+ assert(await navPage.locator("#rna-strip").isVisible()&&await navPage.locator("#tasks").isVisible(),"A guided question is asked beside the model");
+ await navPage.locator('.tab[data-view="camp"]').click();
+ assert.match(await navPage.locator("#tasks").innerText(),/cyclic AMP/,"Each view of the model has its own guided questions");
  await navPage.goto(base+"/teaching/simulations/gene-control/?view=questions");
+ assert.equal(await simMode(),"practice");
  for(const [i,w] of ["transcriptional","post-transcriptional","post-translational"].entries()) await navPage.getByLabel(`Gap ${i+1}`).selectOption(w);
  await navPage.locator('#tasks button[data-act="check"]').click();assert(await navPage.locator("#tasks .fb.good").isVisible());
  await navPage.evaluate(()=>localStorage.removeItem("nj-gene-control-v1"));
  // OCR review: questions on the pressure graph for both boards, two question sets that do not interfere, and mutants to test.
  for(const board of ["","&board=ocr"]){
   await navPage.goto(base+"/teaching/simulations/cardiac-cycle/?view=questions"+board);
+  assert.deepEqual(await navPage.locator("#sim-modes button b").allInnerTexts(),["Explore","Practice"]);assert.equal(await simMode(),"practice");
   await navPage.locator("#tasks .opt",{hasText:"atrioventricular valves close"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
   assert(await navPage.locator("#tasks .fb.good").isVisible(),"Point A is where the atrioventricular valves close");
   await navPage.evaluate(()=>localStorage.removeItem("nj-cardiac-pressure-v1"));
@@ -1136,6 +1159,9 @@ try{
  await navPage.locator('.tab[data-view="cell"]').click();await navPage.locator("#cell-next").press("Enter");
  assert.match(await navPage.locator("#mit-msg").innerText(),/Step 1 of 4/);
  await navPage.goto(base+"/teaching/simulations/mitosis-apoptosis/?view=questions");
+ assert.equal(await simMode(),"practice");assert(await navPage.locator("#tasks").isVisible());
+ await navPage.goto(base+"/teaching/simulations/mitosis-apoptosis/?mode=guided");
+ assert.match(await navPage.locator("#tasks .n").innerText(),/Question 1 of 2/);
  await navPage.locator("#tasks .opt",{hasText:"die by apoptosis"}).click();await navPage.locator('#tasks button[data-act="check"]').click();
  assert(await navPage.locator("#tasks .fb.good").isVisible());
  await navPage.evaluate(()=>localStorage.removeItem("nj-mitosis-apoptosis-v1"));
@@ -1257,8 +1283,10 @@ try{
  assert(await navPage.locator('[data-focus="0"]').isVisible(),"Cardiac cycle controls must return after visiting conduction");
  assert(await navPage.locator("#t-flow").isHidden(),"Display settings start folded");await navPage.locator("#more summary").first().click();
  assert(await navPage.locator("#t-flow").locator("xpath=ancestor::label").isVisible(),"Opening the settings shows the display switches");
- // OCR "Reading ECG traces" tab: one trace on screen with the question; answers are checked with feedback.
- assert(await navPage.locator('.tab[data-scene="read"]').isVisible());
+ // OCR "Reading ECG traces" is a set of questions in Practice: one trace on screen with the question; answers are checked with feedback.
+ assert(await navPage.locator('.tab[data-scene="read"]').isHidden(),"Explore offers the views of the model, not the question sets");
+ await navPage.locator('button[data-sim-mode="practice"]').click();
+ assert(await navPage.locator('.tab[data-scene="read"]').isVisible());assert(await navPage.locator('.tab[data-scene="mech"]').isHidden(),"Practice offers the question sets, not the views of the model");
  await navPage.locator('.tab[data-scene="read"]').click();
  assert(await navPage.locator("#read-panel").isVisible());assert(await navPage.locator(".stage").isHidden());
  assert.match(await navPage.locator("#read-canvas").getAttribute("aria-label"),/0\.8 seconds apart/);
@@ -1272,9 +1300,13 @@ try{
  assert.match(await navPage.locator("#read-canvas").getAttribute("aria-label"),/1\.5 seconds apart/);
  await navPage.locator('#tasks button[data-area="core"]').click();
  await navPage.evaluate(()=>localStorage.removeItem("nj-cardiac-ecg-v1"));
- await navPage.locator('button[data-scene="mech"]').click();assert(await navPage.locator("#read-panel").isHidden());
+ await navPage.locator('button[data-sim-mode="explore"]').click();assert(await navPage.locator("#read-panel").isHidden());
+ assert(await navPage.locator(".stage").isVisible()&&await navPage.locator('.tab[data-scene="mech"]').isVisible(),"Explore goes back to the model");
  await navPage.goto(base+"/teaching/simulations/cardiac-cycle/");await navPage.locator("body:not(.booting)").waitFor();
  assert(await navPage.locator('.tab[data-scene="read"]').isHidden(),"The AQA version has no ECG-reading tab");
+ await navPage.locator('button[data-sim-mode="practice"]').click();
+ assert(await navPage.locator('.tab[data-scene="read"]').isHidden()&&await navPage.locator("#tasks").isVisible(),"AQA Practice is one set of questions, with no ECG-reading tab");
+ await navPage.locator('button[data-sim-mode="explore"]').click();
  assert(await navPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  await navPage.goto(base+"/human-biology/#challenge/f170/build");
  await navPage.getByRole("heading",{name:"Build understanding",exact:true}).waitFor();
@@ -1682,7 +1714,7 @@ try{
  await navPage.reload();
  assert(await comparison.isVisible(),"The checked stage should survive a refresh");
  await navPage.getByRole("button",{name:"Back to granite",exact:true}).press("Enter");
- await igneous.getByText("Restart paragraph",{exact:true}).press("Enter");
+ await igneous.getByText("Start paragraph again",{exact:true}).press("Enter");
  await igneous.getByRole("button",{name:"Start again",exact:true}).press("Enter");
  await navPage.getByRole("button",{name:"Back to sandstone",exact:true}).press("Enter");
  assert(await advance.isVisible(),"Restarting granite must preserve the checked sandstone paragraph");

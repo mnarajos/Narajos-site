@@ -167,7 +167,7 @@ window.KeystoneHumanLessons = {
       explainDiagrams: {
         0: [{src:"/human-biology/f170-fungal-hyphae.svg",width:280,height:390,compact:true,alt:"A schematic branching mycelium extends through a substrate. An enlarged hypha shows its chitin-containing wall and cross-walls, or septa, found in some fungi.",caption:"Follow one hypha into the branching network. This simplified enlargement does not show septal pores and is not to scale."}],
         2: [{src:"/human-biology/f170-fungal-digestion.svg",width:280,height:425,compact:true,alt:"A schematic hypha releases enzymes outside itself. Large food molecules are broken into smaller soluble products, which are absorbed.",caption:"Trace enzyme release, breakdown outside the hypha and absorption. The drawing is a model, not a procedure."}],
-        4: [{src:"/human-biology/f170-fungal-disease-examples.svg",width:280,height:465,compact:true,alt:"Selected fungal disease examples show lungs for aspergillosis, mouth for Candida-associated thrush and foot skin for tinea pedis.",caption:"Candida can affect other sites too, including the vagina. These are examples, not diagnostic signs or the only sites affected."}]
+        4: [{src:"/human-biology/f170-fungal-disease-examples.svg",width:280,height:436,compact:true,alt:"An outline of a person with three shaded areas: the lungs for aspergillosis, caused by Aspergillus; the opening of the vagina for vaginal candidiasis, caused by Candida; and the skin around the toes of one foot for athlete's foot, often caused by Trichophyton.",caption:"Each label gives the disease, then a fungus that causes it. These are examples of sites, not the only sites affected. Athlete's foot is also called tinea pedis."}]
       },
       compare:{caption:"Where does the fungus obtain resources?",head:["Lifestyle","Source or position"],rows:[
         ["Saprotrophic","Nutrients from non-living organic material"],
@@ -760,10 +760,11 @@ window.KeystoneHumanLessons = {
       explain: ["Find the lumen, the space beside the lining. Short microvilli give the cell more membrane for transport. Longer motile cilia beat to move material along the surface. A single thin layer gives a short diffusion distance."],
       compare: {caption: "Match the structure to the movement", head: ["Cell and site", "How the feature helps"], rows: [
         ["Proximal renal tubule", "Microvilli increase the membrane area facing the filtrate. Many mitochondria release energy for active transport, so glucose is reabsorbed into the blood."],
-        ["Hepatocyte", "Ribosomes on rough ER make plasma proteins for secretion. Smooth ER contains enzymes that help process lipids and some drugs. Glycogen granules store a supply of glucose units."],
+        ["Hepatocyte", "Ribosomes on rough ER make plasma proteins for secretion. Smooth ER helps make membrane lipids and contains enzymes that modify some drugs. After a carbohydrate-rich meal, glucose can be stored as glycogen granules in the cytoplasm."],
         ["Trachea and oviduct", "Tracheal cilia move mucus and trapped particles towards the throat. Cilia in the oviduct help move the oocyte towards the uterus, alongside muscular contractions."],
         ["Alveolus", "A thin, flattened squamous cell forms part of a very short path between air and blood for oxygen and carbon dioxide."],
-        ["Surface and upper gastric pits", "Surface mucous cells release mucus from vesicles at their exposed end. The mucus retains bicarbonate and protects the lining from acid and digestive enzymes."]
+        ["Surface and upper gastric pits", "Surface mucous cells release mucus from vesicles at their exposed end. The mucus retains bicarbonate and protects the lining from acid and digestive enzymes."],
+        ["Sperm cell", "The flagellum (tail) beats to propel the whole sperm cell through fluid. An airway cell stays in the lining while its cilia move mucus past it."]
       ]},
       modelTitle: "Explain reabsorption in a renal tubule cell",
       model: ["Start at the filtrate. Microvilli give the cell a large surface area, so more glucose can be reabsorbed.",
@@ -877,9 +878,9 @@ window.KeystoneHumanLessons = {
         "In endocytosis the membrane encloses material in an inward-moving vesicle. In exocytosis a vesicle fuses with the surface and releases its contents. Both can move large cargo without the cargo crossing the hydrophobic (water-repelling) core."],
       illustration: {src:"/human-biology/membrane-section.svg",width:384,height:232,alt:"Membrane cross-section. 1 points to a head at the fluid boundary, 2 to a small molecule among the tails, 3 to a chain on an outward-facing spanning protein and 4 to a protein on the cytoplasmic surface."},
       modelTitle: "Read from the water into the membrane",
-      model: ["At 1, polar heads face the fluid. Between the two head layers is the oily core. Cholesterol (2) sits among the tails with its small polar end close to the heads.",
+      model: ["The hydrophilic heads face the fluid on each side. Between the two layers of heads is the oily core, made of the hydrophobic tails. Cholesterol sits among the tails with its small polar end close to the heads.",
         "At body temperature cholesterol restrains some movement of nearby tails and can reduce leakage of small polar molecules. This stabilises the exposed membrane of a blood-vessel lining cell. Excessive ordering can reduce flexibility. At low temperatures cholesterol also prevents tight packing.",
-        "At 3, a chain on a glycoprotein faces the outside, where other cells can encounter it. At 4, a peripheral protein is attached at the cytoplasmic face. Which side a binding site faces matters."],
+        "The carbohydrate chain on a glycoprotein faces the outside, where other cells can encounter it. An extrinsic (peripheral) protein can be attached at the cytoplasmic face. Which side a binding site faces matters."],
       guided: choice("An external signal no longer binds to its receptor. A separate glucose carrier still moves glucose down its gradient. Which account fits?", 2,
         [["Glucose must enter by active transport because a protein is present.", "Facilitated diffusion uses a protein and can proceed down a gradient."], ["The signal must cross the bilayer to act.", "A signal can bind outside and trigger an intracellular response."], ["The accessible binding site for the signal may have changed while the carrier still functions.", ""]],
         "Recognition and transport rely on different interactions. A signal can cause a response without entering the cell.", ["Separate what binds from what crosses."]),

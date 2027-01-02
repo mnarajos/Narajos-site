@@ -1,0 +1,769 @@
+{
+  "status": "working-copy-not-for-learner-display",
+  "course": "OCR Biology A H420",
+  "sourceCommit": "35d5c4a19013322ba870667ebf09755ac46e3bbd",
+  "scope": "OCR H420 v4.1 2.1.2(b): monomers, polymers, condensation and hydrolysis; OCR H420/01 June 2024 Q16(a) distinguishes monomers, a polymer and a disaccharide.",
+  "concept": {
+    "id": "monopoly",
+    "title": "Monomers, polymers, condensation, and hydrolysis",
+    "spec": "OCR H420 2.1.2(b–c)",
+    "needs": [],
+    "key": [
+      "A <b>monomer</b> is a small molecular unit capable of joining to other units. A <b>polymer</b> contains many monomer units linked into a larger molecule.",
+      "Biologically important monomers include monosaccharides, amino acids, and nucleotides.",
+      "In a <b>condensation reaction</b>, molecules become joined by a new covalent bond and a molecule of water is released.",
+      "In <b>hydrolysis</b>, a molecule of water is used to break a covalent bond, such as the bond linking two units of a polymer.",
+      "In hydrolysis, water supplies the H and OH groups added to the products.",
+      "Biological molecules contain different elements: carbohydrates and lipids contain <b>carbon, hydrogen and oxygen</b>; proteins also contain <b>nitrogen</b> and may contain <b>sulfur</b>; nucleic acids contain carbon, hydrogen, oxygen, nitrogen and <b>phosphorus</b>."
+    ],
+    "gate": "Condensation and hydrolysis recur across carbohydrates, lipids, proteins, nucleic acids, ATP and digestion.",
+    "st": 1,
+    "qs": []
+  },
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "warm": true,
+      "q": "Recall: starch is a large molecule made of many small molecules joined together. What are the small molecules?",
+      "opts": [
+        "Glucose",
+        "Amino acids",
+        "Fatty acids",
+        "Water"
+      ],
+      "a": 0,
+      "why": "Starch is made of many glucose molecules. At A-level, the small units are called monomers and the large molecule is a polymer.",
+      "hintPrompt": "Recall the products of starch digestion, rather than a molecule involved in digesting it.",
+      "nomnem": true,
+      "fb": [
+        null,
+        "Amino acids are the monomers of proteins.",
+        "Fatty acids are components of triglycerides.",
+        "Water is used in hydrolysis, but is not a monomer of starch."
+      ]
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In simple words, what is a condensation reaction?",
+      "wordHelp": {
+        "targets": [
+          "condensation-reaction"
+        ]
+      },
+      "opts": [
+        "Two molecules join and a molecule of water is released",
+        "Two molecules join and a molecule of water is added",
+        "A molecule splits and a molecule of water is used",
+        "A molecule splits and a molecule of water is released"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Condensation releases water when the molecules join.",
+        "Splitting a molecule using water is hydrolysis.",
+        "This option describes splitting molecules; condensation joins them."
+      ],
+      "why": "Condensation joins two molecules by a covalent bond and releases water. Hydrolysis uses water to split a bond.",
+      "hintPrompt": "Compare a small molecule before and after it joins another. Check both the bond change and the role of water in each option.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which description matches a condensation reaction?",
+      "wordHelp": {
+        "targets": [
+          "condensation-reaction"
+        ]
+      },
+      "opts": [
+        "It joins two molecules together, forming a chemical bond and eliminating a molecule of water",
+        "It uses water to break a covalent bond",
+        "It joins two molecules together, forming a chemical bond and using a molecule of water",
+        "It breaks a chemical bond between two molecules and eliminates a molecule of water"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "This is the definition of hydrolysis.",
+        "Condensation eliminates water rather than using water.",
+        "Condensation forms a new bond between the joined molecules and releases water."
+      ],
+      "why": "Condensation joins molecules by forming a covalent bond and releasing water.",
+      "hintPrompt": "Compare a small molecule before and after it joins another. Check both the bond change and the role of water in each option.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In simple words, what is a hydrolysis reaction?",
+      "wordHelp": {
+        "targets": [
+          "hydrolysis"
+        ]
+      },
+      "opts": [
+        "A bond is broken by adding a molecule of water",
+        "A bond is formed by removing a molecule of water",
+        "A bond is broken by heating, with no water involved",
+        "A bond is formed by adding a molecule of water"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Removing water to form a bond is condensation.",
+        "Hydrolysis means ‘splitting with water’ – water is always used.",
+        "Hydrolysis uses water to split a bond, producing smaller molecules."
+      ],
+      "why": "‘Hydro’ = water, ‘lysis’ = splitting. Water is used to break the bond.",
+      "hintPrompt": "Break the reaction name into its two parts. Relate those word parts to what happens in the reaction, then check both clauses of each option.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which description matches a hydrolysis reaction?",
+      "wordHelp": {
+        "targets": [
+          "hydrolysis"
+        ]
+      },
+      "opts": [
+        "It uses a molecule of water to break a covalent bond",
+        "It joins two molecules together with the formation of a chemical bond and the elimination of water",
+        "It breaks a chemical bond between two molecules and involves the elimination of water",
+        "It joins two molecules together and involves the use of a water molecule"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "This is the definition of condensation.",
+        "Hydrolysis uses water rather than eliminating it.",
+        "This describes joining molecules; hydrolysis uses water to split a bond."
+      ],
+      "why": "Hydrolysis uses water to break a covalent bond within a molecule.",
+      "hintPrompt": "Break the reaction name into its two parts. Relate those word parts to what happens in the reaction, then check both clauses of each option.",
+      "nomnem": true
+    },
+    {
+      "t": "match",
+      "tier": "F",
+      "q": "Match each monomer to the polymer it forms.",
+      "pairs": [
+        [
+          "Monosaccharide",
+          "Polysaccharide"
+        ],
+        [
+          "Amino acid",
+          "Polypeptide"
+        ],
+        [
+          "Nucleotide",
+          "Polynucleotide"
+        ]
+      ],
+      "why": "Polysaccharides, polypeptides and polynucleotides are all made by condensation of their monomers.",
+      "hintPrompt": "Group the names by the kind of biological material they describe. Look for links between the names of the units and the names of their chains.",
+      "nomnem": true
+    },
+    {
+      "t": "multi",
+      "tier": "F",
+      "q": "Which three of these are monomers?",
+      "n": 3,
+      "opts": [
+        "Monosaccharides",
+        "Amino acids",
+        "Nucleotides",
+        "Polypeptides",
+        "Triglycerides"
+      ],
+      "setOk": true,
+      "a": [
+        0,
+        1,
+        2
+      ],
+      "why": "Polypeptides are polymers. A triglyceride is not a polymer, so its glycerol and fatty acid components are not monomers of a triglyceride.",
+      "hintPrompt": "For each option, ask whether many copies can join into a repeating chain. A component of a large molecule is not necessarily a monomer.",
+      "nomnem": true
+    },
+    {
+      "t": "sort",
+      "tier": "F",
+      "q": "Sort each reaction: condensation or hydrolysis?",
+      "cats": [
+        "Condensation",
+        "Hydrolysis"
+      ],
+      "items": [
+        [
+          "Two α-glucose molecules join to form maltose",
+          0
+        ],
+        [
+          "A polypeptide is broken into amino acids",
+          1
+        ],
+        [
+          "Glycerol and three fatty acids form a triglyceride",
+          0
+        ],
+        [
+          "ATP is converted to ADP and Pi",
+          1
+        ],
+        [
+          "Two nucleotides join by a phosphodiester bond",
+          0
+        ],
+        [
+          "Sucrose is broken into glucose and fructose",
+          1
+        ]
+      ],
+      "why": "Joining with loss of water is condensation. Breaking with the use of water is hydrolysis.",
+      "hintPrompt": "Compare the molecules before and after each reaction. Decide whether a link is formed or split, then use the role of water to classify it.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "F",
+      "q": "Which molecule is the odd one out?",
+      "opts": [
+        "triglyceride",
+        "starch",
+        "polypeptide",
+        "DNA"
+      ],
+      "a": 0,
+      "q2": "Why is it the odd one out?",
+      "opts2": [
+        "It is the only one that is not built from many linked monomer units",
+        "It is the only one formed by condensation reactions",
+        "It is the only one that contains carbon atoms",
+        "It is the only one that can be hydrolysed into smaller molecules by enzymes"
+      ],
+      "a2": 0,
+      "why": "Starch, polypeptides and DNA are polymers of monosaccharides, amino acids, and nucleotides. A triglyceride is one glycerol and three fatty acids, so it is not a polymer.",
+      "hintPrompt": "Compare how the molecules are assembled. Distinguish a long chain of linked monomer units from a molecule made by attaching several components to a backbone.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A linear polysaccharide made of 50 glucose monomers is completely hydrolysed. How many water molecules are used?",
+      "opts": [
+        "49",
+        "50",
+        "51",
+        "48"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "50 monomers are joined by 49 bonds; each hydrolysis uses one water",
+        "One water molecule is used for each of the glucose monomers that is released",
+        "One extra water molecule is needed to start off the hydrolysis reaction",
+        "Water is released, not used, in hydrolysis"
+      ],
+      "a2": 0,
+      "why": "A straight chain of n monomers has n − 1 glycosidic bonds between the monomers. Hydrolysing each bond uses one water molecule, so 49 are used.",
+      "fixed": true,
+      "hintPrompt": "Model a short linear chain with a few units. Count its joins, then use the fact that hydrolysis uses water to split a bond.",
+      "nomnem": true
+    },
+    {
+      "t": "short",
+      "tier": "F",
+      "q": "Describe the difference between a condensation reaction and a hydrolysis reaction.",
+      "wordHelp": {
+        "targets": [
+          "hydrolysis",
+          "condensation-reaction"
+        ]
+      },
+      "marks": [
+        "Condensation joins two molecules together",
+        "forming a chemical bond and eliminating a molecule of water",
+        "Hydrolysis breaks a covalent bond within a molecule",
+        "and involves the use of a water molecule"
+      ],
+      "hintPrompt": "Compare the two reactions using the same headings: what happens to the bond, and how water is involved. Link each bond change to the water's role.",
+      "nomnem": true,
+      "noAnswerHints": true
+    },
+    {
+      "t": "pairs",
+      "tier": "F",
+      "q": "Match each word part to its meaning.",
+      "pairs": [
+        [
+          "mono-",
+          "one"
+        ],
+        [
+          "di-",
+          "two"
+        ],
+        [
+          "poly-",
+          "many"
+        ],
+        [
+          "hydro-",
+          "water"
+        ],
+        [
+          "-lysis",
+          "splitting"
+        ]
+      ],
+      "decoys": [
+        "joining"
+      ],
+      "why": "Monosaccharide = one sugar; disaccharide = two; polysaccharide = many. Hydrolysis = splitting using water.",
+      "hintPrompt": "Separate the number prefixes from the parts of the reaction name. Recall another scientific word containing each part to help infer its meaning.",
+      "nomnem": true
+    },
+    {
+      "t": "two",
+      "tier": "H",
+      "q": "A dipeptide, a disaccharide and a triglyceride are each completely hydrolysed. Which uses the most water molecules?",
+      "opts": [
+        "The triglyceride",
+        "The dipeptide",
+        "The disaccharide",
+        "They all require the same number"
+      ],
+      "a": 0,
+      "q2": "Which is the best reason?",
+      "opts2": [
+        "It has three ester bonds; the others have one bond",
+        "It is the largest molecule, so it needs the most water",
+        "Lipids do not dissolve, so more water has to be added",
+        "Each molecule splits in two, using one water molecule"
+      ],
+      "a2": 0,
+      "why": "One water molecule is used for each bond hydrolysed. A triglyceride has three ester bonds; a dipeptide has one peptide bond; a disaccharide has one glycosidic bond.",
+      "hintPrompt": "Sketch how the components of each molecule are joined. Compare the bonds that must be split, rather than molecule size; hydrolysis uses water at each split.",
+      "nomnem": true
+    },
+    {
+      "t": "pick",
+      "err": true,
+      "tier": "H",
+      "q": "A student wrote this about proteins. Tap the word that is wrong.",
+      "text": "A condensation reaction joins two amino acids together. A glycosidic bond forms between them and a molecule of water is released.",
+      "asks": [
+        [
+          "Tap the word that is wrong.",
+          "glycosidic"
+        ]
+      ],
+      "why": "The bond between two amino acids is a peptide bond. Glycosidic bonds join monosaccharides; ester bonds join glycerol and fatty acids.",
+      "hintPrompt": "Identify the kinds of units being joined. Check whether the bond name belongs to that class of molecule rather than another.",
+      "nomnem": true
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which elements are present in carbohydrates?",
+      "opts": [
+        "Carbon, hydrogen and oxygen",
+        "Carbon, hydrogen and nitrogen only",
+        "Nitrogen, sulfur and phosphorus only",
+        "Carbon, sulfur and phosphorus only"
+      ],
+      "a": 0,
+      "why": "Carbohydrates contain carbon, hydrogen and oxygen.",
+      "hintPrompt": "Recall the different elements in carbohydrates, lipids, proteins and nucleic acids."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which element is present in all proteins in addition to carbon, hydrogen and oxygen?",
+      "opts": [
+        "Nitrogen",
+        "Phosphorus",
+        "Iron",
+        "Chlorine"
+      ],
+      "a": 0,
+      "why": "Proteins contain nitrogen; some also contain sulfur.",
+      "hintPrompt": "Recall the different elements in carbohydrates, lipids, proteins and nucleic acids."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which set lists the elements found in nucleic acids?",
+      "opts": [
+        "Carbon, hydrogen, oxygen, nitrogen and phosphorus",
+        "Carbon, hydrogen and oxygen only",
+        "Carbon, hydrogen, oxygen and iron only",
+        "Carbon, hydrogen, oxygen and sulfur only"
+      ],
+      "a": 0,
+      "why": "Nucleic acids contain carbon, hydrogen, oxygen, nitrogen and phosphorus.",
+      "hintPrompt": "Recall the different elements in carbohydrates, lipids, proteins and nucleic acids."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "Which element may be found in proteins but is not present in every protein?",
+      "opts": [
+        "Sulfur",
+        "Carbon",
+        "Hydrogen",
+        "Nitrogen"
+      ],
+      "a": 0,
+      "why": "Some amino acids contain sulfur, so some proteins contain sulfur.",
+      "hintPrompt": "Recall the different elements in carbohydrates, lipids, proteins and nucleic acids."
+    }
+  ],
+  "photos": {},
+  "challenge": {
+    "teaching": "<p>A monomer is a small unit that can join to others; a polymer contains many monomers. Monosaccharides, amino acids and nucleotides are monomers. A condensation reaction joins two molecules with a new covalent bond and releases water. Hydrolysis uses water to break a covalent bond.</p>",
+    "tasks": {
+      "mp-monomer": {
+        "route": "challenge",
+        "title": "Spot the monomer",
+        "intro": "<p>Starch, proteins and DNA are all polymers.</p>",
+        "prompt": "Which list gives the monomers of these three polymers, in order?",
+        "kind": "choice",
+        "choices": [
+          [
+            "right",
+            "Monosaccharides, amino acids, nucleotides"
+          ],
+          [
+            "fatty",
+            "Fatty acids, amino acids, nucleotides"
+          ],
+          [
+            "swap",
+            "Amino acids, monosaccharides, nucleotides"
+          ],
+          [
+            "glycerol",
+            "Glycerol, amino acids, monosaccharides"
+          ]
+        ],
+        "answer": "right",
+        "hints": [
+          "Starch is a carbohydrate."
+        ],
+        "correct": "Starch is made of monosaccharides (glucose), proteins of amino acids and DNA of nucleotides.",
+        "retry": "Match each polymer to the type of molecule it is.",
+        "model": "Monosaccharides, amino acids, nucleotides.",
+        "teaching": "<ul><li>A polymer is a large molecule made from repeating smaller units called monomers.</li><li>Different biological polymers are built from different kinds of monomer. Match each polymer to the type of molecule it contains.</li></ul>",
+        "next": "mp-reaction"
+      },
+      "mp-reaction": {
+        "route": "challenge",
+        "title": "Name the reaction",
+        "intro": "<p>In the stomach, the enzyme pepsin breaks bonds between amino acids in a protein. Water molecules are used.</p>",
+        "prompt": "Which type of reaction is this?",
+        "kind": "choice",
+        "choices": [
+          [
+            "hydro",
+            "Hydrolysis"
+          ],
+          [
+            "cond",
+            "Condensation"
+          ],
+          [
+            "ox",
+            "Oxidation"
+          ],
+          [
+            "denat",
+            "Denaturation"
+          ]
+        ],
+        "answer": "hydro",
+        "hints": [
+          "Is water used or released?"
+        ],
+        "correct": "Water is used to break covalent bonds between monomers: hydrolysis.",
+        "retry": "In condensation, water is released.",
+        "model": "Hydrolysis.",
+        "teaching": "<ul><li>Some reactions build larger molecules; others split them into smaller molecules.</li><li>Water can be a reactant in a reaction or a product of it. Decide which role it has here.</li></ul>",
+        "next": "mp-water"
+      },
+      "mp-water": {
+        "route": "challenge",
+        "title": "Count the water",
+        "intro": "<p>A polypeptide of 51 amino acids is made by condensation reactions, with the amino acids joined in a single chain.</p>",
+        "prompt": "How many water molecules are released when this chain is made?",
+        "kind": "number",
+        "answer": 50,
+        "tolerance": 0,
+        "unitLabel": "molecules",
+        "hints": [
+          "How many bonds join 51 units in a line?"
+        ],
+        "correct": "51 monomers in a chain are joined by 50 bonds, and each condensation releases one water molecule: 50.",
+        "retry": "Draw 4 monomers in a line: how many bonds join them?",
+        "model": "50 water molecules.",
+        "teaching": "<ul><li>In one unbranched chain, the links connect neighbouring units.</li><li>For example, four units make three links. A condensation reaction releases water when a link forms.</li></ul>",
+        "next": "mp-hydrolyse"
+      },
+      "mp-hydrolyse": {
+        "route": "challenge",
+        "title": "Water needed for hydrolysis",
+        "intro": "<p>An unbranched amylose chain in starch contains 3,000 glucose units. It is completely hydrolysed to glucose.</p>",
+        "prompt": "How many water molecules are used?",
+        "kind": "number",
+        "answer": 2999,
+        "tolerance": 0,
+        "unitLabel": "molecules",
+        "hints": [
+          "One water molecule is used for each bond broken."
+        ],
+        "correct": "3,000 monomers in a chain have 2,999 bonds; hydrolysing each uses one water molecule.",
+        "retry": "Count the bonds between the monomers, not the monomers.",
+        "model": "2,999 water molecules.",
+        "teaching": "<ul><li>Breaking a chain into separate units means breaking each link between adjacent units.</li><li>For example, three units in one chain have two links. Hydrolysis uses water when a link is broken.</li></ul>",
+        "next": "mp-explain"
+      },
+      "mp-explain": {
+        "route": "challenge",
+        "title": "Explain the difference",
+        "intro": "<p>A student says: “Condensation and hydrolysis are the same reaction, because both involve water.”</p>",
+        "prompt": "Explain how condensation and hydrolysis differ. (2 marks)",
+        "kind": "written",
+        "hints": [
+          "Compare what happens to the bond and to the water in each."
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>Condensation joins two molecules with a (new) covalent bond and releases water.</li><li>Hydrolysis breaks a covalent bond and uses / adds water.</li></ul>",
+        "model": "Condensation joins two molecules by forming a covalent bond, releasing a water molecule. Hydrolysis is the reverse: water is used to break a covalent bond, splitting the molecule.",
+        "teaching": "<ul><li>A covalent bond connects atoms by a shared pair of electrons.</li><li>In chemical reactions, water may be a reactant or a product. Track where the atoms go as molecules join or separate.</li></ul>",
+        "next": "mp-mass"
+      },
+      "mp-mass": {
+        "route": "challenge",
+        "title": "Mass of a polymer",
+        "intro": "<p>Each glucose monomer has a relative mass of 180 and water has a relative mass of 18. A chain of 10 glucose monomers is made by condensation.</p>",
+        "prompt": "Calculate the relative mass of the chain.",
+        "kind": "number",
+        "answer": 1638,
+        "tolerance": 0,
+        "unitLabel": "",
+        "hints": [
+          "10 × 180, then subtract the water released."
+        ],
+        "correct": "10 × 180 = 1,800. Nine water molecules are released: 9 × 18 = 162. 1,800 − 162 = 1,638.",
+        "retry": "Subtract the mass of one water molecule for each bond formed.",
+        "model": "1,638.",
+        "teaching": "<ul><li>Find the combined mass of the starting units, then account for material released during joining.</li><li>For example, three units of relative mass 50 have a combined mass of 150. Losing two water molecules removes 36, leaving 114.</li></ul>",
+        "next": "mp-evaluate"
+      },
+      "mp-evaluate": {
+        "route": "challenge",
+        "title": "Evaluate the claim",
+        "intro": "<p>A food label says: “Our drink contains no sugar. It is sweetened with maltodextrin, a polymer of glucose.” Maltodextrin is hydrolysed by enzymes in the gut.</p>",
+        "prompt": "Evaluate the claim that drinking it adds no sugar to the body. (3 marks)",
+        "kind": "written",
+        "hints": [
+          "What are the products of hydrolysing maltodextrin?"
+        ],
+        "criteria": "<p>Mark points:</p><ul><li>For: maltodextrin is a polymer, not a free sugar, as sold.</li><li>Against: hydrolysis breaks the glycosidic / covalent bonds, releasing glucose.</li><li>So glucose (a sugar) is absorbed after digestion; the claim is misleading.</li></ul><p>Any three.</p>",
+        "model": "As sold, maltodextrin is a polymer rather than free sugar. But enzymes in the gut hydrolyse the bonds between its glucose monomers, releasing glucose, which is absorbed. So it does add sugar to the body; the claim is misleading.",
+        "teaching": "<ul><li>Digestion can change molecules after food is eaten. Enzymes catalyse reactions without being used up.</li><li>Evaluation distinguishes what is in the food as sold from what may be absorbed later.</li></ul>",
+        "next": null
+      }
+    },
+    "ids": [
+      "mp-monomer",
+      "mp-reaction",
+      "mp-water",
+      "mp-hydrolyse",
+      "mp-explain",
+      "mp-mass",
+      "mp-evaluate"
+    ],
+    "previousTask": {
+      "mp-reaction": "mp-monomer",
+      "mp-water": "mp-reaction",
+      "mp-hydrolyse": "mp-water",
+      "mp-explain": "mp-hydrolyse",
+      "mp-mass": "mp-explain",
+      "mp-evaluate": "mp-mass"
+    }
+  },
+  "takeHome": [
+    "Monomers join to form polymers; examples include monosaccharides, amino acids and nucleotides.",
+    "Condensation joins molecules with a covalent bond and releases water.",
+    "Hydrolysis uses water to break a covalent bond."
+  ],
+  "sourceExamTraps": [],
+  "remaining": [
+    "Wider scientific and owner review of the copied lesson, Challenge and linked material remains open."
+  ],
+  "questionEvidence": [
+    {
+      "sourceIndex": 1,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/02 November 2020 Q20(b)(i) identifies glucose as a monomer and starch as a polymer; H420/01 June 2024 Q16(a) distinguishes amino acid and glucose monomers from amylopectin polymer. The Q20(b)(i) examiner report notes that monomer/polymer and glycosidic-bond comparisons were commonly credited, while unrelated comparisons were not."
+    },
+    {
+      "sourceIndex": 2,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "sourceIndex": 3,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "sourceIndex": 4,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "sourceIndex": 5,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "sourceIndex": 6,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/02 November 2020 Q20(b)(i) identifies glucose as a monomer and starch as a polymer; H420/01 June 2024 Q16(a) distinguishes amino acid and glucose monomers from amylopectin polymer. The Q20(b)(i) examiner report notes that monomer/polymer and glycosidic-bond comparisons were commonly credited, while unrelated comparisons were not."
+    },
+    {
+      "sourceIndex": 7,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/02 November 2020 Q20(b)(i) identifies glucose as a monomer and starch as a polymer; H420/01 June 2024 Q16(a) distinguishes amino acid and glucose monomers from amylopectin polymer. The Q20(b)(i) examiner report notes that monomer/polymer and glycosidic-bond comparisons were commonly credited, while unrelated comparisons were not."
+    },
+    {
+      "sourceIndex": 8,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/01 November 2020 Q16(a)(ii) identifies ATP hydrolysis; H420/02 June 2019 Q21(c) credits water breaking three ester bonds. OCR H420/02 October 2021 Q16(a)(ii) names condensation for the phosphodiester bond; H420/02 June 2019 Q21(c) credits water breaking three triglyceride ester bonds."
+    },
+    {
+      "sourceIndex": 9,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/02 November 2020 Q20(b)(i) identifies glucose as a monomer and starch as a polymer; H420/01 June 2024 Q16(a) distinguishes amino acid and glucose monomers from amylopectin polymer. The Q20(b)(i) examiner report notes that monomer/polymer and glycosidic-bond comparisons were commonly credited, while unrelated comparisons were not."
+    },
+    {
+      "sourceIndex": 10,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/01 June 2024 Q16(c)(i) credits two water molecules for hydrolysing the two links in the molecule shown."
+    },
+    {
+      "sourceIndex": 11,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "sourceIndex": 12,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "sourceIndex": 13,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/02 June 2019 Q21(c) credits water breaking the three ester bonds in a triglyceride."
+    },
+    {
+      "sourceIndex": 14,
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open. OCR H420/02 June 2022 Q16(a)(i) names the peptide bond in the displayed structure."
+    },
+    {
+      "position": 15,
+      "status": "scope-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "position": 16,
+      "status": "scope-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "position": 17,
+      "status": "scope-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    },
+    {
+      "position": 18,
+      "status": "scope-review-in-progress",
+      "evidence": "Individually checked against OCR H420 v4.1 2.1.2 and the copied AQA source; wider scientific and owner review remains open."
+    }
+  ],
+  "challengeEvidence": [
+    {
+      "sourceId": "mp-monomer",
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity. OCR H420/01 June 2024 Q16(a) and examiner report distinguish glucose and amino-acid monomers from polymers."
+    },
+    {
+      "sourceId": "mp-reaction",
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity. OCR H420/01 June 2024 Q16(c)(i) and examiner report credit water use in hydrolysis and count two water molecules for a three-glucose example, warning against counting glucose molecules instead of bonds."
+    },
+    {
+      "sourceId": "mp-water",
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity."
+    },
+    {
+      "sourceId": "mp-hydrolyse",
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity. OCR H420/01 June 2024 Q16(c)(i) and examiner report credit water use in hydrolysis and count two water molecules for a three-glucose example, warning against counting glucose molecules instead of bonds."
+    },
+    {
+      "sourceId": "mp-explain",
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity. OCR H420/01 June 2024 Q16(c)(i) and examiner report credit water use in hydrolysis and count two water molecules for a three-glucose example, warning against counting glucose molecules instead of bonds."
+    },
+    {
+      "sourceId": "mp-mass",
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity."
+    },
+    {
+      "sourceId": "mp-evaluate",
+      "status": "scope-checked-scientific-review-in-progress",
+      "evidence": "OCR H420 v4.1 2.1.2(b) and mathematical application; any unfamiliar context is supplied in the activity."
+    }
+  ],
+  "examTrap": {
+    "exam": "A student calls glucose, amylopectin and sucrose polymers. Which correction is needed?",
+    "marks": 1,
+    "ask": "Which statement correctly distinguishes the three substances?",
+    "opts": [
+      "Glucose is a monomer; amylopectin is a polymer; sucrose is neither a monomer nor a polymer",
+      "All three are polymers because they contain carbon",
+      "Sucrose is a monomer and glucose is a polymer",
+      "Amylopectin is a monomer because it contains glucose"
+    ],
+    "a": 0,
+    "fb": [
+      null,
+      "Having carbon does not make a molecule a polymer.",
+      "Glucose is a monosaccharide; sucrose is a disaccharide.",
+      "Amylopectin contains many glucose units joined together."
+    ],
+    "hint": "Consider the number of sugar units in each named molecule.",
+    "why": "Glucose is a monosaccharide monomer, amylopectin is a polysaccharide polymer and sucrose is a disaccharide.",
+    "write": "Glucose is a monomer, amylopectin is a polymer and sucrose is a disaccharide rather than either of those.",
+    "from": "OCR H420/01 June 2024 Q16(a) identifies glucose as a monomer, amylopectin as a polymer and sucrose as neither. This is original practice."
+  },
+  "changes": [
+    "Copied the full original AQA lesson, its question bank, Challenge, word help, figures and renderer before adaptation.",
+    "Replaced AQA-specific specification claims with clear original definitions; corrected the hydrolysis wording to describe a bond within a molecule.",
+    "Qualified the triglyceride comparison and used the named OCR monomer/polymer mark scheme for an original practice tip.",
+    "Corrected the condensation feedback and described polymers as chains of linked monomer units without implying that every unit in a biological polymer is identical.",
+    "Added OCR-listed elements in biological molecules and four practice questions, allowing for sulfur not being present in every protein.",
+    "Qualified copied condensation and hydrolysis feedback and clarified that hydrolysis splits a bond within a molecule."
+  ]
+}

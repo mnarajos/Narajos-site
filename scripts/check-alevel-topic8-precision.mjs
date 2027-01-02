@@ -199,7 +199,7 @@ try{
     await seek(page,c);const correct=await choose(page,c.key.opts[c.key.a]);
     await page.locator('#act').press('Enter');
     const result=await page.locator('#fb').innerText();
-    assert.match(result,/correct|spot on|nailed it|lovely stuff|that’s the one|nicely done/i);
+    assert.match(result,/correct|spot on|nailed it|lovely stuff|that’s the one|nicely done|that’s right|well done|academic weapon/i);
     if(c===cases[0])assert.match(result,/does not by itself establish.*desired insert/is);
     if(c===cases[1])assert.match(result,/plasmid uptake.*not whether the desired gene.*break down ampicillin nearby/is);
     if(c===cases[2])assert.match(result,/3′ end of each primer.*5′ to 3′/is);
@@ -258,7 +258,7 @@ try{
     while(index>desired){await page.getByRole('button',{name:'Move up: '+text,exact:true}).press('Enter');index--;}
    }
    assert.deepEqual(await page.locator('#ord .otext').allInnerTexts(),invivo[1].items);
-   await page.locator('#act').press('Enter');assert.match(await page.locator('#fb').innerText(),/correct|spot on|nailed it|lovely stuff|that’s the one|nicely done/i);
+   await page.locator('#act').press('Enter');assert.match(await page.locator('#fb').innerText(),/correct|spot on|nailed it|lovely stuff|that’s the one|nicely done|that’s right|well done|academic weapon/i);
    assert.match(await page.locator('#fb').innerText(),/marker can identify cells carrying a vector.*check for the desired insert/is);
    await reflow(page,`in vivo order ${width}`);
    await page.screenshot({path:`/tmp/topic8-order-${width}.png`,fullPage:true});

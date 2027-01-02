@@ -58,6 +58,8 @@ Apply the already-validated mitotic-index method cue to both: identify the selec
 
 Verification (QA-01): the focused real-question check reaches both Hint stages for these two variants at 320/1280, retains wrong numeric drafts through Hint and Reteach, keeps answer feedback concealed, completes 0.2/0.25 by keyboard and checks mobile reflow. Generated `mitidx` routes, earlier numeric variants, ordinary preceding journeys, reload/storage failure, physical devices and manual assistive-technology remain unreviewed.
 
+Disposition: merged in PR #1230 at `5579c0cef9ae119c524e82fe98c2d1f38e13fe22`. The required Guidance, site validation, glossary-link and current-main browser workflows passed, including the A-level hint-interactions check for all five Topic 2 calculation cases. Public `/alevel/questions/a2.js` was checked after propagation and matches merged main at SHA `7c84a9196a59cce603cfee40a77751d2111be20d5766ca050f9d5f28182d9c1c`; both new records and the earlier 24/200 record expose the authored prompt and method. This closes only these two fixed siblings; generated applications and other variants remain unreviewed.
+
 ## Evidence rules
 
 The current coordination summary and latest release checkpoints govern disposition; earlier family rows and pending-check notes retain head-specific evidence/history. Historical family findings are head-specific: the exact-pair Hint rung was removed by #723 on16 December. This resolves that shared disclosure without implying all matching variants have been reviewed.

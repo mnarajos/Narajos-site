@@ -51,7 +51,7 @@ function create(ctx){
   if(up)h+='<section class="ms-up" aria-labelledby="ms-up-h"><h2 id="ms-up-h">Next for you</h2><p><a class="btn primary big" href="#milestone-'+up.id+(up.feedback?"-feedback":"")+'">'+esc(DATA[up.id].title)+'</a></p><p class="ms-how">'+up.why+'</p></section>';
   ["b","c","p"].forEach(function(sc){var mine=ids.filter(function(id){return id.charAt(0)===sc;});if(!mine.length)return;
    h+='<section aria-labelledby="ms-s-'+sc+'"><h2 id="ms-s-'+sc+'">'+SUBJECT[sc]+'</h2><ul class="ms-list">'+mine.map(function(id){var st=status(id);
-    return '<li class="st-'+st.k+'"><a class="ms-name" href="#milestone-'+id+'">'+esc(DATA[id].title)+'</a><span class="ms-st">'+st.text+'</span>'+(lastOf(id)?'<a class="ms-fbl" href="#milestone-'+id+'-feedback">My feedback'+(todoLeft(id)?' · '+todoLeft(id)+' to do':'')+'</a>':'')+'</li>';}).join("")+'</ul></section>';});
+    return '<li class="st-'+st.k+'"><a class="ms-name" href="#milestone-'+id+'">'+esc(DATA[id].title)+'</a><span class="ms-st">'+st.text+'</span>'+(lastOf(id)?'<a class="ms-fbl" href="#milestone-'+id+'-feedback">My feedback'+(todoLeft(id)?' · '+todoLeft(id)+' to do':'')+'</a>':'')+'<a class="ms-fbl ms-printl" href="#milestone-'+id+'-print">Print (for teachers)<span class="sr-only">: '+esc(DATA[id].title)+'</span></a></li>';}).join("")+'</ul></section>';});
   h+='<p class="ms-how">More Milestones are being written. Your marks stay on this device.</p>';
   ctx.render(h,focus);}
 
@@ -224,12 +224,55 @@ function create(ctx){
   ctx.render(h,focus);wireTodo();}
  function qReview(q,r,qs){return '<article class="ms-qrev"><h3>Question '+(qs.indexOf(q)+1)+'</h3>'+(q.stem?'<p class="ms-stem">'+rich(esc(q.stem))+'</p>':'')+figure(q.fig)+q.parts.map(function(p,i){return reviewPart(q,p,i,r);}).join("")+'<p class="ms-tip"><b>Next time:</b> '+esc(q.tip)+'</p></article>';}
 
+ /* ---------- Print: a paper and its mark scheme, made from the same questions as the online test ---------- */
+ /* Online the choices are shuffled each time. On paper each question has one fixed shuffle, shared with the mark scheme. */
+ function paperOrder(p,key){var a=p.opts.map(function(_,n){return n;});if(p.fixed)return a;
+  var h=2166136261;for(var i=0;i<key.length;i++)h=Math.imul(h^key.charCodeAt(i),16777619)>>>0;
+  for(i=a.length-1;i>0;i--){h=(Math.imul(h,1664525)+1013904223)>>>0;var j=(h>>>16)%(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ function mk(n){return '<span class="ms-pm">['+n+(n===1?" mark":" marks")+']</span>';}
+ function formula(a){return rich(esc(a.replace(/([A-Za-z])(\d)/g,"$1_$2").replace(/([A-Za-z])([+-])$/,"$1^$2")));}
+ var NUM=["no","one","two","three","four"];
+ function paperPart(q,p,i){var h='<div class="ms-pp"><p class="ms-pq"><span>'+(p.q?rich(esc(p.q)):"")+'</span>'+mk(pm(p))+'</p>';
+  if(p.t==="mcq"||p.t==="multi")h+='<p class="ms-pi">Tick (✓) <b>'+(p.t==="multi"?NUM[p.pick]+" boxes":"one box")+'</b>.</p><ul class="ms-po">'+paperOrder(p,q.id+"."+i).map(function(o){return '<li><span class="ms-box"></span><span>'+rich(esc(p.opts[o]))+'</span></li>';}).join("")+'</ul>';
+  if(p.t==="num")h+='<div class="ms-work"></div><p class="ms-ansline">Answer = <span class="ms-blank"></span>'+(p.unit?" "+esc(p.unit):"")+'</p>';
+  if(p.t==="word")h+='<p class="ms-ansline"><span class="ms-blank"></span>'+(p.unit?" "+esc(p.unit):"")+'</p>';
+  if(p.t==="gap")h+=p.text.split("\n").map(function(line){return '<p class="ms-gl">'+esc(line).replace("→",p.arrow?'<span class="ms-arrow"><small>'+esc(p.arrow)+'</small>→</span>':"→").replace(/\[(\d)\]/g,'<span class="ms-blank"></span>')+'</p>';}).join("");
+  return h+'</div>';}
+ function schemePart(p,key){var a=[],notes=[],ORD=["1st","2nd","3rd","4th","5th","6th"];
+  if(p.t==="mcq"||p.t==="multi"){var ord=paperOrder(p,key);(p.t==="mcq"?[p.a]:p.a).map(function(o){return ord.indexOf(o);}).sort().forEach(function(n){a.push('<b>'+ORD[n]+' box:</b> '+rich(esc(p.opts[ord[n]])));});
+   if(p.t==="multi")notes.push(fmtMarks(pm(p)/p.a.length)+" mark for each correct box.");}
+  if(p.t==="num"){a.push(esc(String(p.a))+(p.unit?" "+esc(p.unit):""));if(p.tol)notes.push("Accept ± "+p.tol+".");
+   Object.keys(p.slips||{}).forEach(function(k){var sl=p.slips[k];if(sl&&sl.m)notes.push(sl.m+(sl.m===1?" mark":" marks")+" for an answer of "+esc(k)+".");});}
+  if(p.t==="word"){a.push(p.a.filter(function(x){return !/[A-Za-z]1[+-]/.test(x);}).map(formula).join(" / "));if(p.cs)notes.push("Capital letters must be correct.");}
+  if(p.t==="gap"){p.a.forEach(function(w,n){a.push("Gap "+(n+1)+": "+[w].concat(p.alt&&p.alt[w]||[]).map(esc).join(" / "));});
+   if(p.swap)notes.push("Gaps "+p.swap.map(function(n){return n+1;}).join(" and ")+" in either order.");
+   notes.push(p.link?"All gaps must be right for the mark.":fmtMarks(pm(p)/p.a.length)+" mark for each gap.");}
+  return a.join("<br>")+(notes.length?'<span class="ms-note2">'+notes.join(" ")+'</span>':'');}
+ function paperHTML(id,setId,H,scheme){var M=DATA[id],qs=questions(M,setId,H),tot=total(qs),secs=Math.round(tot*PER_MARK/60)*60,extra=Math.round(secs*EXTRA/60)*60;
+  var title="Milestone: "+esc(M.title),sub="AQA GCSE Combined Science: "+SUBJECT[id.charAt(0)]+" · Set "+setId+" · "+(H?"Higher":"Foundation")+" tier";
+  var h='<h2 class="ms-ptitle">'+title+(scheme?": mark scheme":"")+'</h2><p class="ms-psub">'+sub+'</p>';
+  if(scheme){h+='<p class="ms-rules">Spelling must be correct. No mark if more boxes are ticked than asked for.</p><table class="ms-scheme"><thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Marks</th></tr></thead><tbody>';
+   qs.forEach(function(q,n){q.parts.forEach(function(p,i){h+='<tr><th scope="row">'+(n+1)+(q.parts.length>1?"."+(i+1):"")+'</th><td>'+schemePart(p,q.id+"."+i)+'</td><td>'+pm(p)+'</td></tr>';});});
+   return h+'<tr><th scope="row">Total</th><td></td><td><b>'+tot+'</b></td></tr></tbody></table>';}
+  h+='<p class="ms-name2">Name <span class="ms-blank"></span> Class <span class="ms-blank"></span></p><ul class="ms-pfacts"><li><b>'+tot+' marks</b>. Time: <b>'+mins(secs)+'</b> ('+mins(secs+extra)+' with 25% extra time).</li><li>Answer all the questions. Spelling counts.</li>'+(M.sheet?'<li>You may use the '+esc(M.sheet[0]).toLowerCase()+'.</li>':'')+'</ul>';
+  return h+qs.map(function(q,n){return '<section class="ms-pqn"><h3>'+(n+1)+'</h3><div>'+(q.stem?'<p class="ms-stem">'+rich(esc(q.stem))+'</p>':'')+figure(q.fig)+q.parts.map(function(p,i){return paperPart(q,p,i);}).join("")+'</div></section>';}).join("")+'<p class="ms-end">Total: <span class="ms-blank short"></span> / '+tot+'</p>';}
+ function printPage(id,focus){var M=DATA[id],set=M.sets[0].id,H=higher(),scheme=false;
+  function pick(name,lab,items,val){return '<fieldset class="ms-pick"><legend>'+lab+'</legend>'+items.map(function(x){return '<label><input type="radio" name="'+name+'" value="'+x[0]+'"'+(x[0]===val?" checked":"")+'> '+x[1]+'</label>';}).join("")+'</fieldset>';}
+  ctx.render('<div class="ms-noprint"><p class="crumb"><a href="#milestones">← All Milestones</a></p><h1 tabindex="-1" class="ms-h">'+icon()+'Print: '+esc(M.title)+'</h1><p class="ms-how">For teachers. The same questions and marking as the online test.</p>'+
+   pick("ms-set","Set",M.sets.map(function(x){return [x.id,"Set "+x.id];}),set)+pick("ms-tier","Tier",[["H","Higher"],["F","Foundation"]],H?"H":"F")+pick("ms-doc","Document",[["p","Question paper"],["m","Mark scheme"]],"p")+
+   '<p><button type="button" class="btn primary big" id="ms-print">Print or save as PDF</button></p></div><div class="ms-paper" id="ms-paper"></div>',focus);
+  document.body.classList.add("ms-printing");
+  function draw(){$("#ms-paper").innerHTML=paperHTML(id,set,H,scheme);}
+  $$(".ms-pick input").forEach(function(x){x.addEventListener("change",function(){if(x.name==="ms-set")set=x.value;else if(x.name==="ms-tier")H=x.value==="H";else scheme=x.value==="m";draw();});});
+  $("#ms-print").addEventListener("click",function(){var t=document.title;document.title=M.title+" Set "+set+" "+(H?"Higher":"Foundation")+(scheme?" mark scheme":" paper");window.print();document.title=t;});
+  draw();}
+
  /* ---------- Hooks for the course page ---------- */
  function route(h,focus){if(h==="milestones"){pause();document.body.dataset.sci="";document.body.dataset.view="page";overview(focus);return true;}
-  var m=/^milestone-([bcp]\d+-[a-z0-9]+?)(-feedback)?$/.exec(h);if(!m||!DATA[m[1]])return false;
+  var m=/^milestone-([bcp]\d+-[a-z0-9]+?)(-feedback|-print)?$/.exec(h);if(!m||!DATA[m[1]])return false;
   pause();document.body.dataset.sci=m[1].charAt(0);document.body.dataset.view="page";
-  if(m[2])feedback(m[1],focus);else start(m[1],focus);return true;}
- function pause(){if(tick&&store.cur&&T){var q=T.qs[store.cur.i];if($("#msf"))read(q,store.cur);save();}stopClock();T=null;}
+  if(m[2]==="-print")printPage(m[1],focus);else if(m[2])feedback(m[1],focus);else start(m[1],focus);return true;}
+ function pause(){if(tick&&store.cur&&T){var q=T.qs[store.cur.i];if($("#msf"))read(q,store.cur);save();}stopClock();T=null;document.body.classList.remove("ms-printing");}
  function topicLinks(t){var ids=Object.keys(DATA).filter(function(id){return DATA[id].topic===t;});if(!ids.length)return "";
   return '<nav class="ms-links" aria-label="Milestones">'+ids.map(function(id){return '<a class="btn" href="#milestone-'+id+'">'+icon()+'Milestone: '+esc(DATA[id].title)+'</a>';}).join("")+'</nav>';}
  function homeLink(){var ids=Object.keys(DATA),n=ids.filter(function(id){return lastOf(id)&&(todoLeft(id)||Date.now()>=retestAt(id));}).length;
