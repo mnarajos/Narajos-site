@@ -491,7 +491,7 @@ try{
  assert.equal(await selectorPaperGroups.count(),2,"A-level catch-up should have Paper 1 and Paper 2 columns");
  assert((await selectorPaperGroups.nth(0).innerText()).includes("Topic 4"),"Left column must contain Topics 1–4");
  assert((await selectorPaperGroups.nth(1).innerText()).includes("Topic 8"),"Right column must contain Topics 5–8");
- const settingsLink=desktop.locator(".settings-shortcut");
+ const settingsLink=desktop.locator("header .header-settings > summary");
  assert(await settingsLink.isVisible(),"Settings shortcut missing from A-level header");
  assert((await settingsLink.boundingBox()).x>600,"Settings should sit at the right-hand side of the header");
  assert((await settingsLink.boundingBox()).width<=46,"Settings should be a compact icon on desktop");

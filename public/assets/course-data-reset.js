@@ -20,6 +20,10 @@
       keys: [],
       prefixes: ["narajos-human-", "narajos-hb-", "narajos-keystone-review-v1-ocr-human-biology-"],
     },
+    ocr: {
+      keys: [],
+      prefixes: ["narajos-ocr-", "narajos.ocr-a.", "narajos-keystone-review-v1-ocr-biology-a"],
+    },
     ks3: {
       keys: [],
       prefixes: ["narajos-ks3-", "narajos.ks3.", "narajos-keystone-review-v1-ks3"],
