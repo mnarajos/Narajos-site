@@ -18,7 +18,7 @@ Rules in brief:
 | a3 Exchange and transport | 384 | 1.6 / 1.4 / 2.0 / 1.7 | 17% | 34% | 78 | none |
 | a4 DNA, variation & diversity | 357 | 1.6 / 1.4 / 2.0 / 1.6 | 15% | 38% | 73 | none |
 | a5 Energy transfers | 321 | 1.6 / 1.4 / 2.0 / 1.7 | 17% | 38% | 71 | none |
-| a6 Responding to change | 390 | 1.5 / 1.3 / 1.9 / 1.6 | 14% | 42% | 84 | none |
+| a6 Responding to change | 393 | 1.5 / 1.3 / 1.9 / 1.6 | 14% | 42% | 84 | none |
 | a7 Inheritance & ecosystems | 301 | 1.5 / 1.4 / 2.0 / 1.6 | 21% | 44% | 59 | none |
 | a8 Gene expression & technologies | 217 | 1.5 / 1.4 / 2.2 / 1.5 | 20% | 42% | 47 | none |
 | p3s Practical and maths skills | 91 | 1.5 / 1.6 / 1.8 / 1.6 | 21% | 43% | 23 | none |
