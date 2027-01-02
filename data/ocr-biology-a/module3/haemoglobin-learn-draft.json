@@ -1,0 +1,299 @@
+{
+  "status": "draft-not-for-learner-display",
+  "source": "haemoglobin-review.json",
+  "specification": "OCR Biology A H420 3.1.2(i,j)",
+  "evidence": [
+    "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf"
+  ],
+  "haemoglobin": {
+    "takeHome": [
+      "Haemoglobin is a protein with quaternary structure: four polypeptide chains, each with a haem group containing Fe²⁺ that binds oxygen.",
+      "Affinity is how readily haemoglobin binds oxygen. It loads oxygen where the partial pressure is high (lungs) and unloads it where it is low (respiring tissues).",
+      "The dissociation curve is S-shaped because binding the first oxygen changes the shape of haemoglobin, making further binding easier (cooperative binding)."
+    ],
+    "sections": [
+      {
+        "title": "Haemoglobin structure",
+        "text": [
+          "Haemoglobins are a group of chemically similar proteins with a <b>quaternary structure</b>: four polypeptide chains, each with a <b>haem group</b> containing iron (Fe²⁺) that binds oxygen."
+        ],
+        "question": {
+          "ask": "How many oxygen molecules can one haemoglobin molecule bind?",
+          "hint": "Count the haem groups.",
+          "why": "Each of the four haem groups can bind one oxygen molecule.",
+          "options": [
+            {
+              "text": "Four",
+              "right": true
+            },
+            {
+              "text": "One",
+              "why": "Haemoglobin has four polypeptide subunits."
+            },
+            {
+              "text": "Two",
+              "why": "Each of the four subunits has a haem group."
+            },
+            {
+              "text": "Eight",
+              "why": "Each haem group binds one oxygen molecule."
+            }
+          ]
+        },
+        "sourceFigure": "haemo/0"
+      },
+      {
+        "title": "Loading and unloading",
+        "text": [
+          "Haemoglobin <b>loads</b> (associates with) oxygen where the partial pressure of oxygen is high, such as the lungs, and <b>unloads</b> (dissociates) it where the partial pressure is low, such as respiring tissues."
+        ],
+        "question": {
+          "ask": "Where does haemoglobin load oxygen?",
+          "hint": "Where is oxygen partial pressure high?",
+          "why": "High partial pressure of oxygen in the lungs → haemoglobin loads oxygen.",
+          "options": [
+            {
+              "text": "In the lungs",
+              "right": true
+            },
+            {
+              "text": "In the muscles, where there is a lot of oxygen",
+              "why": "Respiring muscles use oxygen, so the partial pressure of oxygen there is low."
+            },
+            {
+              "text": "In the heart, where blood is pumped",
+              "why": "The heart pumps blood but does not load it with oxygen."
+            },
+            {
+              "text": "In the kidneys, where blood is filtered",
+              "why": "The kidneys filter blood; they do not load oxygen."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Affinity",
+        "text": [
+          "<b>Affinity</b> is how readily haemoglobin binds oxygen."
+        ],
+        "question": {
+          "ask": "What is meant by the affinity of haemoglobin for oxygen?",
+          "hint": "Think about how readily oxygen binds.",
+          "why": "High affinity: binds oxygen readily, releases it less readily. Low affinity: releases oxygen readily.",
+          "options": [
+            {
+              "text": "How readily haemoglobin associates with oxygen",
+              "right": true
+            },
+            {
+              "text": "The total mass of oxygen carried by the blood",
+              "why": "This depends on the amount of haemoglobin, not its affinity."
+            },
+            {
+              "text": "The speed at which blood flows to the tissues",
+              "why": "Flow rate is not a property of haemoglobin."
+            },
+            {
+              "text": "The partial pressure of oxygen in the lungs",
+              "why": "This is a property of the air, not the haemoglobin."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Cooperative binding",
+        "text": [
+          "The oxyhaemoglobin dissociation curve is S-shaped. Binding of the first oxygen changes the shape of the haemoglobin, making it easier for further oxygen molecules to bind: <b>cooperative binding</b>."
+        ],
+        "question": {
+          "ask": "What happens after the first oxygen molecule binds to haemoglobin?",
+          "hint": "Think about the remaining binding sites.",
+          "why": "Binding changes haemoglobin’s shape, increasing the affinity of the remaining sites.",
+          "options": [
+            {
+              "text": "Further oxygen molecules bind more easily.",
+              "right": true
+            },
+            {
+              "text": "No further oxygen molecules can bind.",
+              "why": "A haemoglobin molecule has more than one haem group."
+            },
+            {
+              "text": "The haem groups are removed.",
+              "why": "Haem groups remain part of the protein."
+            },
+            {
+              "text": "The blood stops carrying oxygen.",
+              "why": "Haemoglobin transports oxygen in the blood."
+            }
+          ]
+        },
+        "sourceFigure": "haemo/1"
+      },
+      {
+        "title": "Carbon monoxide",
+        "text": [
+          "<b>Carbon monoxide</b> binds to haem groups and forms <b>carboxyhaemoglobin</b>. Fewer haem groups are left for oxygen, so the maximum saturation falls. The remaining haem groups hold oxygen more tightly, so less oxygen is unloaded where the partial pressure of oxygen is low."
+        ],
+        "question": {
+          "ask": "Why does carbon monoxide reduce the oxygen carried by blood?",
+          "hint": "Consider the binding sites on haemoglobin.",
+          "why": "Carbon monoxide binds to haem groups.",
+          "options": [
+            {
+              "text": "It occupies some haem groups, leaving fewer available for oxygen.",
+              "right": true
+            },
+            {
+              "text": "It increases the number of haem groups.",
+              "why": "Haemoglobin has four haem groups."
+            },
+            {
+              "text": "It converts oxygen into carbon dioxide.",
+              "why": "Carbon monoxide does not perform this conversion."
+            },
+            {
+              "text": "It removes all red blood cells.",
+              "why": "Carbon monoxide binds to haemoglobin inside red blood cells."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "bohr": {
+    "takeHome": [
+      "At the same oxygen partial pressure, more carbon dioxide lowers haemoglobin’s oxygen affinity, shifting the curve right.",
+      "This Bohr effect increases oxygen unloading in respiring tissues.",
+      "Carbon dioxide forms an acid in blood, lowering pH and changing haemoglobin’s shape.",
+      "A left shift (higher affinity) suits a foetus or animal in low oxygen; a right shift (lower affinity) suits a small, active animal with a high metabolic rate."
+    ],
+    "sections": [
+      {
+        "title": "The Bohr effect",
+        "text": [
+          "The <b>Bohr effect</b>: a higher concentration of carbon dioxide lowers the affinity of haemoglobin for oxygen. The curve shifts to the <b>right</b>, so more oxygen is unloaded in respiring tissues.",
+          "Carbon dioxide forms an acid in the blood, lowering the pH. This changes the shape of the haemoglobin."
+        ],
+        "question": {
+          "ask": "In respiring muscle, carbon dioxide concentration rises. What happens to the oxyhaemoglobin dissociation curve?",
+          "hint": "Compare the position of the two curves.",
+          "why": "More carbon dioxide shifts the curve to the right (the Bohr effect).",
+          "options": [
+            {
+              "text": "It shifts to the right",
+              "right": true
+            },
+            {
+              "text": "It shifts to the left",
+              "why": "A shift to the left means a higher affinity, which happens where carbon dioxide is low."
+            },
+            {
+              "text": "It stays where it is",
+              "why": "Carbon dioxide concentration does change the curve: this is the Bohr effect."
+            },
+            {
+              "text": "It becomes a straight line",
+              "why": "The curve keeps its S shape; it moves sideways."
+            }
+          ]
+        },
+        "sourceFigure": "bohr/0"
+      },
+      {
+        "title": "Unloading oxygen",
+        "text": [
+          "A right shift means haemoglobin has a lower affinity for oxygen. At the same oxygen partial pressure, its saturation is lower."
+        ],
+        "question": {
+          "ask": "How does this change help a respiring muscle?",
+          "hint": "Consider oxygen delivery to respiring cells.",
+          "why": "Lower affinity means that, at the same partial pressure of oxygen, haemoglobin unloads more oxygen to the respiring cells.",
+          "options": [
+            {
+              "text": "Haemoglobin’s affinity for oxygen falls, so more oxygen is unloaded",
+              "right": true
+            },
+            {
+              "text": "Haemoglobin’s affinity for oxygen rises, so more oxygen is loaded",
+              "why": "A rise in affinity would make haemoglobin hold on to oxygen, not release it."
+            },
+            {
+              "text": "Carbon dioxide replaces oxygen inside the muscle cells",
+              "why": "Carbon dioxide does not replace oxygen in cells."
+            },
+            {
+              "text": "More haemoglobin is made in the muscle tissue",
+              "why": "Haemoglobin is in red blood cells; muscle does not make more of it."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Fetal and adult haemoglobin",
+        "text": [
+          "Fetal haemoglobin has a higher affinity for oxygen than adult haemoglobin. Its dissociation curve lies to the left of the adult curve."
+        ],
+        "question": {
+          "ask": "How does fetal haemoglobin obtain oxygen at the placenta?",
+          "hint": "Compare the affinities at the same oxygen partial pressure.",
+          "why": "Fetal haemoglobin has a higher affinity for oxygen.",
+          "options": [
+            {
+              "text": "It binds oxygen where maternal haemoglobin unloads it.",
+              "right": true
+            },
+            {
+              "text": "It converts carbon dioxide into oxygen.",
+              "why": "Carbon dioxide and oxygen are different molecules."
+            },
+            {
+              "text": "It has a lower affinity for oxygen than maternal haemoglobin.",
+              "why": "The fetal curve lies to the left of the adult curve."
+            },
+            {
+              "text": "It does not need oxygen.",
+              "why": "Fetal cells use oxygen in respiration."
+            }
+          ]
+        },
+        "sourceFigure": "bohr/1"
+      },
+      {
+        "title": "Comparing curves",
+        "text": [
+          "Different organisms have different types of haemoglobin with different oxygen transport properties."
+        ],
+        "question": {
+          "ask": "When comparing two dissociation curves, what should you hold constant to compare saturation?",
+          "hint": "Read both curves at the same point on the horizontal axis.",
+          "why": "Read both saturations at the same oxygen partial pressure.",
+          "options": [
+            {
+              "text": "Oxygen partial pressure",
+              "right": true
+            },
+            {
+              "text": "The colour of the plotted lines",
+              "why": "Line colour identifies a curve but is not a measured variable."
+            },
+            {
+              "text": "The number of axes",
+              "why": "Both curves already use the same axes."
+            },
+            {
+              "text": "The total length of the graph",
+              "why": "The graph size does not determine saturation."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "reviewNotes": [
+    "Cards reuse source teaching and questions; full AQA Revise banks, Challenge and practice remain in haemoglobin-review.json.",
+    "The figure identifiers point to copied AQA source figures and need visual review in the final OCR lesson.",
+    "The OCR specification is the evidence for oxygen affinity, fetal and adult curves and the Bohr effect. OCR mark-scheme evidence should be added where available.",
+    "Dictionary and flashcard IDs, independent scientific review and integration remain outstanding."
+  ]
+}

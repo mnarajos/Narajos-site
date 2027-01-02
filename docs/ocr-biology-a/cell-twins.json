@@ -1676,6 +1676,185 @@
         "public/alevel/take-home-data-1.js",
         "public/alevel/exam-traps-data.js"
       ]
+    },
+    {
+      "id": "module3-circulation",
+      "aqaConcept": "circulation",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-figures.js",
+      "ocr": "public/ocr-biology-a/module3/circulation/",
+      "snapshot": "data/ocr-biology-a/module3/animal-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/circulation/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/circulation/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/animal-transport-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/circulation/revise/index.html",
+        "public/ocr-biology-a/module3/circulation/revise/questions.js",
+        "public/ocr-biology-a/module3/circulation/revise/photos.js",
+        "public/ocr-biology-a/module3/circulation/learn.js",
+        "public/ocr-biology-a/module3/circulation/vocabulary.js",
+        "public/ocr-biology-a/module3/circulation/trial.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js"
+      ]
+    },
+    {
+      "id": "module3-vessels",
+      "aqaConcept": "vessels",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-figures.js",
+      "ocr": "public/ocr-biology-a/module3/vessels/",
+      "snapshot": "data/ocr-biology-a/module3/animal-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/vessels/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/vessels/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/animal-transport-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/vessels/revise/index.html",
+        "public/ocr-biology-a/module3/vessels/revise/questions.js",
+        "public/ocr-biology-a/module3/vessels/revise/photos.js",
+        "public/ocr-biology-a/module3/vessels/learn.js",
+        "public/ocr-biology-a/module3/vessels/vocabulary.js",
+        "public/ocr-biology-a/module3/vessels/trial.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-figures.js",
+        "public/alevel/catchup-exchange-extra-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js"
+      ]
+    },
+    {
+      "id": "module3-heart",
+      "aqaConcept": "heart",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-extra-figures.js",
+      "ocr": "public/ocr-biology-a/module3/heart/",
+      "snapshot": "data/ocr-biology-a/module3/animal-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/heart/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/heart/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/animal-transport-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/heart/revise/index.html",
+        "public/ocr-biology-a/module3/heart/revise/questions.js",
+        "public/ocr-biology-a/module3/heart/revise/photos.js",
+        "public/ocr-biology-a/module3/heart/learn.js",
+        "public/ocr-biology-a/module3/heart/vocabulary.js",
+        "public/ocr-biology-a/module3/heart/trial.js",
+        "public/ocr-biology-a/module3/heart/practice/index.html",
+        "public/ocr-biology-a/module3/heart/practice/marking.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic3.js",
+        "public/alevel/catchup-exchange-extra-figures.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-hub.js",
+        "public/alevel/independent-practice/heart-dissection-evidence/index.html",
+        "public/alevel/independent-practice/heart-dissection-evidence/marking.js"
+      ]
+    },
+    {
+      "id": "module3-cardiac-coordination",
+      "aqaConcept": "heartrate",
+      "aqaTopic": "a6",
+      "aqaLearnSource": "public/alevel/catchup-cardiac-figures.js",
+      "ocr": "public/ocr-biology-a/module3/cardiac-coordination/",
+      "snapshot": "data/ocr-biology-a/module3/heartrate-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/cardiac-coordination/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/cardiac-coordination/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/heartrate-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/cardiac-coordination/revise/index.html",
+        "public/ocr-biology-a/module3/cardiac-coordination/revise/questions.js",
+        "public/ocr-biology-a/module3/cardiac-coordination/learn.js",
+        "public/ocr-biology-a/module3/cardiac-coordination/vocabulary.js",
+        "public/ocr-biology-a/module3/cardiac-coordination/trial.js",
+        "public/ocr-biology-a/module3/cardiac-coordination/revise/photos.js"
+      ],
+      "sources": [
+        "public/alevel/lesson-challenges/topic6.js",
+        "public/alevel/catchup-cardiac-figures.js",
+        "public/alevel/vocabulary-topics-5-8.js",
+        "public/alevel/exam-notes-data.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/lesson-hub.js",
+        "public/teaching/simulations/cardiac-cycle/index.html"
+      ]
+    },
+    {
+      "id": "module3-haemo",
+      "aqaConcept": "haemo",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-figures.js",
+      "ocr": "public/ocr-biology-a/module3/haemo/",
+      "snapshot": "data/ocr-biology-a/module3/animal-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/haemo/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/haemo/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/haemoglobin-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/haemo/revise/index.html",
+        "public/ocr-biology-a/module3/haemo/revise/questions.js",
+        "public/ocr-biology-a/module3/haemo/learn.js",
+        "public/ocr-biology-a/module3/haemo/vocabulary.js",
+        "public/ocr-biology-a/module3/haemo/trial.js",
+        "public/ocr-biology-a/module3/fish/practice/index.html",
+        "public/ocr-biology-a/module3/fish/practice/marking.js",
+        "public/ocr-biology-a/module3/haemo/revise/photos.js"
+      ],
+      "sources": [
+        "public/alevel/catchup-exchange-figures.js",
+        "public/alevel/haemoglobin-evidence/learning.js",
+        "public/alevel/haemoglobin-evidence/index.html",
+        "public/alevel/independent-practice/haemoglobin-evidence/index.html",
+        "public/alevel/independent-practice/haemoglobin-evidence/marking.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-hub.js"
+      ]
+    },
+    {
+      "id": "module3-bohr",
+      "aqaConcept": "bohr",
+      "aqaStart": " {id:\"bohr\",pick:19,title:",
+      "aqaTopic": "a3",
+      "aqaLearnSource": "public/alevel/catchup-exchange-figures.js",
+      "ocr": "public/ocr-biology-a/module3/bohr/",
+      "snapshot": "data/ocr-biology-a/module3/animal-transport-source.json",
+      "challengeFile": "public/ocr-biology-a/module3/bohr/lesson.js",
+      "examTipsFile": "public/ocr-biology-a/module3/bohr/exam-tips.js",
+      "reviseReviewFile": "data/ocr-biology-a/module3/haemoglobin-review.json",
+      "reviseFiles": [
+        "public/ocr-biology-a/module3/bohr/revise/index.html",
+        "public/ocr-biology-a/module3/bohr/revise/questions.js",
+        "public/ocr-biology-a/module3/bohr/learn.js",
+        "public/ocr-biology-a/module3/bohr/vocabulary.js",
+        "public/ocr-biology-a/module3/bohr/trial.js",
+        "public/ocr-biology-a/module3/haemo/lesson.js",
+        "public/ocr-biology-a/module3/fish/practice/index.html",
+        "public/ocr-biology-a/module3/fish/practice/marking.js",
+        "public/ocr-biology-a/module3/bohr/revise/photos.js"
+      ],
+      "sources": [
+        "public/alevel/catchup-exchange-figures.js",
+        "public/alevel/haemoglobin-evidence/learning.js",
+        "public/alevel/haemoglobin-evidence/index.html",
+        "public/alevel/independent-practice/haemoglobin-evidence/index.html",
+        "public/alevel/independent-practice/haemoglobin-evidence/marking.js",
+        "public/alevel/photo-questions.js",
+        "public/alevel/take-home-data-1.js",
+        "public/alevel/exam-traps-data.js",
+        "public/alevel/lesson-hub.js"
+      ]
     }
   ],
   "exceptions": [

@@ -61,16 +61,31 @@ for (const [typed, answer] of [
   ['hydrophilic', 'hydrophobic'], ['hydrophobic', 'hydrophilic'], ['hexose', 'pentose'], ['pentose', 'hexose'],
   ['DNA polymerase', 'RNA polymerase'], ['RNA polymerase', 'DNA polymerase'],
   ['co-transport', 'co-transporter'], ['co-transporter', 'co-transport'],
-  ['trachea', 'tracheole'], ['tracheae', 'tracheole'], ['tracheole', 'trachea'], ['tracheoles', 'trachea']
+  ['trachea', 'tracheole'], ['tracheae', 'tracheole'], ['tracheole', 'trachea'], ['tracheoles', 'trachea'],
+  ['bradycardia', 'tachycardia'], ['tachycardia', 'bradycardia']
 ]) {
   assert.equal(matcher.match(typed, [answer]), '', `${typed} must not be accepted as ${answer}`);
 }
 assert.equal(matcher.match('tracheoles', ['tracheole']), 'exact', 'the plural of tracheole is accepted');
+assert.equal(matcher.match('brachycardia', ['bradycardia']), '', 'OCR explicitly rejects brachycardia');
+assert(matcher.reject(), 'the examiner-rejected term is a definite reject');
+assert.match(matcher.note(), /does not credit/i);
+assert.equal(matcher.match('bradicardia', ['bradycardia']), 'near', 'ordinary spelling slips remain supported');
+
 for (const item of added.cards.filter(entry => entry.reviewBatch === 'module2-core-coverage')) {
   for (const alternative of item.acceptedAlternatives) {
     assert.equal(matcher.match(alternative, [item.answer, ...item.acceptedAlternatives]), 'exact', `${item.answer}: accepted alternative`);
     for (const other of all) {
       if (other[1] === item.answer) continue;
+      assert.equal(matcher.match(alternative, [other[1], ...(other[2] || [])]), '', `${alternative} must not be accepted as ${other[1]}`);
+    }
+  }
+}
+for (const item of later.cards.filter(entry => entry.acceptedAlternatives?.length)) {
+  for (const alternative of item.acceptedAlternatives) {
+    assert.equal(matcher.match(alternative, [item.answer, ...item.acceptedAlternatives]), 'exact', `${item.answer}: accepted alternative`);
+    for (const other of all) {
+      if (String(other[1]).toLowerCase() === item.answer.toLowerCase()) continue;
       assert.equal(matcher.match(alternative, [other[1], ...(other[2] || [])]), '', `${alternative} must not be accepted as ${other[1]}`);
     }
   }
