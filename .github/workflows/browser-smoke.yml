@@ -512,6 +512,8 @@ jobs:
         run: node scripts/check-fractions.mjs
       - name: Test percentage calculations say × 100%
         run: node scripts/check-percent-times-100.mjs
+      - name: Test photosynthesis and respiration equations name only reactants and products
+        run: node scripts/check-equation-extras.mjs
       - name: Test reaction equations stay whole
         run: node scripts/check-reaction-equations.mjs
       - name: Retain viewport screenshots for visual review

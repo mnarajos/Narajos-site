@@ -379,7 +379,7 @@ export const gcseLearnTextB3 = {
  "b4-photo": {
   idea: "Photosynthesis uses energy from light to make glucose from carbon dioxide and water.",
   parts: [
-   ["The word equation", "In photosynthesis, plants and algae make glucose. The word equation is: carbon dioxide + water → glucose + oxygen. Carbon dioxide and water are the reactants. Glucose and oxygen are the products. Light is not a reactant. It supplies the energy, so it is written above the arrow."],
+   ["The word equation", "In photosynthesis, plants and algae make glucose. The word equation is: carbon dioxide + water → glucose + oxygen. Carbon dioxide and water are the reactants. Glucose and oxygen are the products. Light supplies the energy. It is not a reactant or a product, so it is not part of the equation."],
    ["Chloroplasts and chlorophyll", "Photosynthesis takes place in the chloroplasts. They contain chlorophyll, a green substance that absorbs light. Most photosynthesis takes place in the leaves. The cells of a root are in the dark, so they have no chloroplasts. The first photo below shows a plant with many leaves. The second photo shows chloroplasts in plant cells."],
    ["An endothermic reaction", "Photosynthesis is an endothermic reaction. This means that energy is transferred from the environment. Light transfers the energy to the chloroplasts. The diagram below shows what goes in and what comes out."],
    ["The four formulae", "You need to recognise four formulae. CO₂ is carbon dioxide and H₂O is water. C₆H₁₂O₆ is glucose and O₂ is oxygen. The balanced equation is: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂."],
