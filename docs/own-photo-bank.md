@@ -17,7 +17,7 @@ Read this before using any photo in `public/assets/own-photos/bank/`. The bank h
 - **Picking up an unplaced photo.** Notes marked "Possible use" are suggestions for a later chat, not instructions. Not every bank photo that is live was detected: automatic matching misses panels in composite figures and heavy crops, so before using one, search `public/assets/catchup-photos.js`, `public/assets/gcse-learn-photos.js`, `public/alevel/lesson-photos.js`, `public/assets/ks3-catalogue.js` and the project docs for its number or look. Then: credit "Author's own photograph"; follow the Places and blur rules above; confirm any species before naming it; check AQA papers and mark schemes for the wording of the lesson sentence; do not reuse it near another use in the same course; describe only what is visible and do not state a cause that the picture cannot show; and update this file with where it was placed.
 - **Not in the bank.** Videos are in a separate bank, listed in [own-video-bank.md](own-video-bank.md). Nos. 136 to 146, 149, 151 to 159 and 167 are photographs taken through a school microscope (no stain or magnification is recorded; the descriptions say only what is visible). Photographs already on a page as a single file (`public/assets/own-photos/`, nine files plus the eight added in the batch 2 pull request and ten used in GCSE Biology lessons: bracket fungus, sea lettuce, meadow beside new houses, cattle field with hedgerows, moth on pebbledash, stained cells, xylem cells, plant section, antibiotic capsule label and painkiller box) are not duplicated here.
 
-## Files (721 numbers)
+## Files (732 numbers)
 
 | File | Size (px) | What is visible |
 | --- | --- | --- |
@@ -740,7 +740,7 @@ Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as 
 | `own-708.webp` | 960 x 1280 | Light microscope from the front: objective lenses ×4, ×10 and ×40, stage, condenser and lamp. PLACED: GCSE Learn b1-micro (`microscope-objective-lenses`). Added 1 January 2027. |
 | `own-709.webp` | 1220 x 1215 | Glasses fogged above a face mask, under an umbrella (cropped to glasses and mask). PLACED: GCSE Learn c2-states (`fogged-glasses-condensation`). Added 1 January 2027. |
 | `own-710.webp` | 640 x 640 | A person in a full face respirator with two particle filters, photographed by Dr Narajos with the person's consent. PLACED: GCSE Learn b3-pathogens (`full-face-respirator`). Added 1 January 2027. |
-| `own-711.webp` | 960 x 1280 | A potted peace lily with several yellow and brown leaves. Cause not known, so do not present it as a deficiency or disease. Possible use: suggest-a-cause question. Not placed. Added 2 January 2027. |
+| `own-711.webp` | 960 x 1280 | A potted peace lily with several yellow and brown leaves. Cause not known, so do not present it as a deficiency or disease. PLACED: GCSE Learn b3-plantdefence (`peace-lily-yellow-leaves`), 2 January 2027, as a suggest-a-cause photo. Added 2 January 2027. |
 | `own-712.webp` | 960 x 1280 | Frost on grass and fallen leaves. PLACED: GCSE Learn b7-decay (`frosty-fallen-leaves`). Added 2 January 2027. |
 | `own-713.webp` | 1280 x 960 | Two pollarded trees against a winter sky. Buildings blurred. Possible use: pollarding, human management of trees. Not placed. Added 2 January 2027. |
 | `own-714.webp` | 960 x 1280 | Pollarded London plane seen from below: knobbly ends with many long new shoots, and seed balls. PLACED: GCSE Learn b1-stem (`pollarded-plane-new-shoots`). Added 2 January 2027. |
@@ -751,3 +751,14 @@ Placed 20 December 2026 (credit "Author's own photograph"): nos. 196 and 197 as 
 | `own-719.webp` | 960 x 1280 | Still canal water reflecting bare trees and buildings. Buildings and a person blurred; no place. PLACED (cropped): GCSE Learn p6-reflection (`canal-water-reflection`). Added 2 January 2027. |
 | `own-720.webp` | 960 x 1280 | A canal with a narrowboat seen from a road bridge on a frosty morning. Buildings and a business sign blurred; no place. Possible use: canals, land use. Not placed. Added 2 January 2027. |
 | `own-721.webp` | 960 x 1280 | A canal and frosty towpath with walkers. Buildings and people blurred; no place. Possible use: reflection, frost, habitats. Not placed. Added 2 January 2027. |
+| `own-722.webp` | 960 x 1280 | Close view of a hedge with splintered, broken branch ends and wire fencing, ivy and lichen. The splintered ends look like mechanical hedge cutting (not confirmed). Possible use: human impact on hedgerows, biodiversity. Not placed. Added 2 January 2027. |
+| `own-723.webp` | 960 x 1280 | A cut hedge beside a path with leaf litter and young plants below. Possible use: hedgerows as habitats, decay. Not placed. Added 2 January 2027. |
+| `own-724.webp` | 1280 x 960 | A road with frost and icy patches. Buildings, signs and vehicles blurred; no place. PLACED (cropped): GCSE Learn p5-braking (`frosty-icy-road`). Added 2 January 2027. |
+| `own-725.webp` | 960 x 1280 | A frosty, icy pavement beside a road. Buildings, signs and vehicles blurred; no place. Possible use: friction and slipping, surfaces. Not placed. Added 2 January 2027. |
+| `own-726.webp` | 960 x 1280 | Clumps of snowdrops in bud among fallen leaves, 2 January. PLACED (cropped): GCSE Learn b7-warming (`snowdrops-in-early-january`). Added 2 January 2027. |
+| `own-727.webp` | 960 x 1280 | Snowdrops in bud among fallen leaves by an ivy-covered trunk. Background blurred; no place. Possible use: competition between plants, seasonal change. Not placed. Added 2 January 2027. |
+| `own-728.webp` | 720 x 1280 | A carrion crow with pale patches on its wing and tail, on grass by a stone wall. Cause of the pale feathers not known. Possible use: variation. Near-identical frames not kept. Not placed. Added 2 January 2027. |
+| `own-729.webp` | 960 x 1280 | Crows in a bare winter tree; one holds a piece of food in its beak. Possible use: competition for food, feeding. Not placed. Added 2 January 2027. |
+| `own-730.webp` | 960 x 1280 | A wider view of several crows spread through a bare winter tree. Possible use: population, competition. Not placed. Added 2 January 2027. |
+| `own-731.webp` | 960 x 1280 | Pigeons and crows feeding on the same ground. Buildings blurred; no place. Possible use: competition between species. Not placed. Added 2 January 2027. |
+| `own-732.webp` | 960 x 1280 | Pigeons on grass beside a paved path with a bench. Buildings and cars blurred; no place. Possible use: urban habitat, population sampling. Not placed. Added 2 January 2027. |

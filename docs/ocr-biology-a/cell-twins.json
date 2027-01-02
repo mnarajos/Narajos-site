@@ -5667,6 +5667,42 @@
       "aqa": "3a784b7cd50692fe684ab081adc0abf98b22bd1bba4a7370e282945e6046a082",
       "ocr": "cd5624e7857a82c8b84cb2d8324a1b0a456305815edb2c698bc1fd555f47420f",
       "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-osmosis",
+      "aqa": "a0fe88261af5621f65bcab0afbeca10db4a5e574216ed434394eafa0a771d755",
+      "ocr": "69e7555620719430a8bf6f1072453ce259a88aa8ac0995f795ff48d2b3a4e0b2",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-code",
+      "aqa": "92b3493a61a6af4821e3c95d1e502a4655e4bc9289d53e6dc3808a8586a1dfb5",
+      "ocr": "c052d81127c1ff0ae0015d7045b02a95998ec2a39670a2b6bbcf34a8b6328e0e",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-transcription",
+      "aqa": "b38c8f31f0824761f89099c56fa12a140cf0f50bbd3ffa991cf54d9421bfa799",
+      "ocr": "bb93ba9105015bfca41b629b8d684f55af9caf9ea4baa7380ac4abde64c70787",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-gene-translation",
+      "aqa": "be0f9e00772bd3be8effbb9d4108e5890f23428dea9aed0a51111373b002614d",
+      "ocr": "9a0a3414204c8a529979fac924f23bf4b57fc1b2ead9e20a4502ba47525385b9",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-specialised-cells",
+      "aqa": "00b9dab67daae9cdb03c8ea9d153a8fefc488a3f11abce88a0dcc7db59ed910e",
+      "ocr": "1e1f93386997d7e18c0ca2664524e5963d2c15c8520455f6a5e826434370d399",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
+    },
+    {
+      "id": "module2-cell-differentiation",
+      "aqa": "185e79b88d64eac7048779260450414c5c9805f0dc53ca1481f1f9d61bd441a4",
+      "ocr": "eec079820e502a0ed75f3342113bf170ec43ae60072238a5b43fad9ce7d92963",
+      "reason": "AQA-only change: dupilumab monoclonal antibody photograph and wording for the Topic 2 HIV lesson; this OCR lesson does not use them, so no OCR change is needed."
     }
   ]
 }
