@@ -37,7 +37,7 @@ try {
     await answer(page, 'Pressure in the atrium became higher than pressure in the ventricle');
     const on = page.locator('#guide-box [data-act=after]');
     assert.equal(await on.innerText(), board ? 'Next: Electrical conduction' : 'Go to Practice'); await on.click();
-    if (board) assert.match(await page.locator('#qh').innerText(), /Position in the cycle/); else assert.equal(await page.evaluate(() => document.body.dataset.simMode), 'practice');
+    if (board) assert.match(await page.locator('#qh').innerText(), /slider under the heart/); else assert.equal(await page.evaluate(() => document.body.dataset.simMode), 'practice');
     await page.context().close();
 
     // ---- cardiac cycle: two checks on the impulse, from the address that a lesson uses

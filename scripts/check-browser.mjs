@@ -1225,7 +1225,7 @@ try{
  const cardiacPatterns=await navPage.locator("#more .line-picks .series-swatch line").evaluateAll(lines=>lines.map(line=>line.getAttribute("stroke-dasharray")));
  assert.deepEqual(cardiacPatterns,["none","7 4","1 4","9 3 2 3"],"Each graph line keeps its own pattern beside its switch");
  assert.deepEqual(await navPage.evaluate(()=>CARDIAC_TRACES.map(t=>t.label)),["Aorta","Ventricle","Atrium","Volume"],"Each line is named on the graph");
- const cycleSlider=navPage.getByRole("slider",{name:"Position in the cycle"});
+ const cycleSlider=navPage.getByRole("slider",{name:"Drag to move through one cycle"});
  assert.equal(await navPage.locator("#sound-flash").textContent(),"","No heart sound should appear before the first valve event");
  await cycleSlider.press("End");
  assert.equal(await cycleSlider.inputValue(),"100");
