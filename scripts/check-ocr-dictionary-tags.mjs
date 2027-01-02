@@ -78,7 +78,14 @@ for (const item of tags.laterLessonMatches || []) {
   const lesson = entries.find(term => term.id === item.lessonId);
   const entry = tagged.find(candidate => candidate.id === item.id);
   assert(lesson && entry, `${item.id}: existing dictionary entry and OCR lesson term required`);
-  assert.equal(entry.term.toLowerCase(), lesson.term.toLowerCase(), `${item.id}: same term`);
+  let lessonTerm = lesson.term.toLowerCase(), dictionaryTerm = entry.term.toLowerCase();
+  if (item.termComparison === 'parenthetical-context') {
+    assert(/ \((plants|phloem)\)$/.test(lessonTerm), `${item.id}: explicit plant context required`);
+    lessonTerm = lessonTerm.replace(/ \((plants|phloem)\)$/, '');
+  } else if (item.termComparison === 'dash-normalized') {
+    lessonTerm = lessonTerm.replace(/[–—]/g, '-'); dictionaryTerm = dictionaryTerm.replace(/[–—]/g, '-');
+  } else assert.equal(item.termComparison, undefined, `${item.id}: unknown term comparison`);
+  assert.equal(dictionaryTerm, lessonTerm, `${item.id}: same term`);
   assert.equal(entry.definition, lesson.meaning, `${item.id}: same course definition`);
   if (item.new) assert.deepEqual(entry.courses, [course], `${item.id}: new entry is OCR-only`);
   assert.match(item.evidence, /^OCR H420 specification [3456]\./);

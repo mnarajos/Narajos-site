@@ -1,0 +1,175 @@
+{
+  "status": "draft-not-for-learner-display",
+  "specification": "OCR Biology A H420 3.1.3(f)",
+  "sourceReview": "plant-transport-review.json",
+  "evidence": [
+    {
+      "url": "https://www.ocr.org.uk/Images/667266-mark-scheme-biological-processes.pdf",
+      "use": "H420/01 October 2021 Q20(e): proton pump in companion cells, H⁺ gradient and H⁺/sucrose co-transport into companion cells; also credits passive symplast loading."
+    },
+    {
+      "url": "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+      "use": "H420 3.1.3(f): translocation and active loading at sources."
+    }
+  ],
+  "questions": [
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In an active apoplast loading pathway, what do proton pumps in companion-cell membranes do?",
+      "opts": [
+        "Use ATP to move H⁺ out of the companion cell",
+        "Move sucrose into the cell by diffusion",
+        "Use oxygen to pump H⁺ into the cell",
+        "Move H⁺ through a sieve plate without energy"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Sucrose loading requires a transport pathway across the membrane.",
+        "The pump uses energy from ATP.",
+        "Sieve plates are between sieve-tube elements."
+      ],
+      "why": "Proton pumps use ATP to move H⁺ out, establishing a concentration gradient."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "What directly drives H⁺ back into a companion cell with sucrose through a co-transporter?",
+      "opts": [
+        "The H⁺ concentration gradient",
+        "Direct ATP hydrolysis by the co-transporter",
+        "The hydrostatic pressure gradient in the xylem",
+        "Light absorbed by chlorophyll"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "The co-transporter uses an ion gradient rather than directly hydrolysing ATP.",
+        "Xylem pressure is not the energy source for this co-transporter.",
+        "Chlorophyll absorbs light during photosynthesis."
+      ],
+      "why": "H⁺ moves down its concentration gradient through the co-transporter, carrying sucrose with it."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "In the OCR active-loading pathway, which cell takes up H⁺ and sucrose together?",
+      "opts": [
+        "A companion cell",
+        "A red blood cell",
+        "A guard cell",
+        "A xylem vessel element"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Red blood cells are animal cells.",
+        "Guard cells control stomatal opening.",
+        "Mature xylem vessels transport water and mineral ions."
+      ],
+      "why": "H⁺ and sucrose enter the companion cell together through a co-transporter."
+    },
+    {
+      "t": "mcq",
+      "tier": "F",
+      "q": "After sucrose loading lowers water potential in the phloem, what happens?",
+      "opts": [
+        "Water enters by osmosis and hydrostatic pressure rises",
+        "Water leaves by osmosis and hydrostatic pressure rises",
+        "Water enters by active transport and pressure falls",
+        "Sucrose changes directly into water"
+      ],
+      "a": 0,
+      "fb": [
+        null,
+        "Water moves from higher to lower water potential by osmosis.",
+        "Osmosis is passive movement of water.",
+        "Sucrose and water are different substances."
+      ],
+      "why": "Water enters the phloem by osmosis, increasing hydrostatic pressure at the source."
+    }
+  ],
+  "learnDraft": [
+    {
+      "title": "Create the proton gradient",
+      "text": [
+        "In an apoplast loading pathway, proton pumps in the companion-cell membrane use ATP to move H⁺ out. This creates an H⁺ concentration gradient."
+      ],
+      "question": {
+        "t": "mcq",
+        "tier": "F",
+        "q": "In an active apoplast loading pathway, what do proton pumps in companion-cell membranes do?",
+        "opts": [
+          "Use ATP to move H⁺ out of the companion cell",
+          "Move sucrose into the cell by diffusion",
+          "Use oxygen to pump H⁺ into the cell",
+          "Move H⁺ through a sieve plate without energy"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Sucrose loading requires a transport pathway across the membrane.",
+          "The pump uses energy from ATP.",
+          "Sieve plates are between sieve-tube elements."
+        ],
+        "why": "Proton pumps use ATP to move H⁺ out, establishing a concentration gradient."
+      }
+    },
+    {
+      "title": "Co-transport sucrose",
+      "text": [
+        "H⁺ moves back into the companion cell down its concentration gradient through a co-transporter. Sucrose enters with H⁺."
+      ],
+      "question": {
+        "t": "mcq",
+        "tier": "F",
+        "q": "What directly drives H⁺ back into a companion cell with sucrose through a co-transporter?",
+        "opts": [
+          "The H⁺ concentration gradient",
+          "Direct ATP hydrolysis by the co-transporter",
+          "The hydrostatic pressure gradient in the xylem",
+          "Light absorbed by chlorophyll"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "The co-transporter uses an ion gradient rather than directly hydrolysing ATP.",
+          "Xylem pressure is not the energy source for this co-transporter.",
+          "Chlorophyll absorbs light during photosynthesis."
+        ],
+        "why": "H⁺ moves down its concentration gradient through the co-transporter, carrying sucrose with it."
+      }
+    },
+    {
+      "title": "Water and pressure",
+      "text": [
+        "Sucrose moves into sieve-tube elements through plasmodesmata. Loading lowers the phloem water potential, so water enters by osmosis and hydrostatic pressure rises."
+      ],
+      "question": {
+        "t": "mcq",
+        "tier": "F",
+        "q": "After sucrose loading lowers water potential in the phloem, what happens?",
+        "opts": [
+          "Water enters by osmosis and hydrostatic pressure rises",
+          "Water leaves by osmosis and hydrostatic pressure rises",
+          "Water enters by active transport and pressure falls",
+          "Sucrose changes directly into water"
+        ],
+        "a": 0,
+        "fb": [
+          null,
+          "Water moves from higher to lower water potential by osmosis.",
+          "Osmosis is passive movement of water.",
+          "Sucrose and water are different substances."
+        ],
+        "why": "Water enters the phloem by osmosis, increasing hydrostatic pressure at the source."
+      }
+    }
+  ],
+  "reviewNotes": [
+    "This is an OCR-specific addition to the full copied phloem lesson; source questions and challenges remain in plant-transport-review.json.",
+    "Explain the active apoplast pathway as an example and do not exclude passive symplast loading.",
+    "The question bank, any diagram and dictionary/card tags require integration and independent review."
+  ]
+}

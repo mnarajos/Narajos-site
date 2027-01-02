@@ -488,8 +488,7 @@
             "correct": "Trachea, then two bronchi, then narrower bronchioles, then alveoli.",
             "retry": "The bronchi branch from the trachea.",
             "model": "Trachea → bronchus → bronchiole → alveolus.",
-            "next": "lu-cells",
-            "teaching": "<ul><li>Air travels through a branching system of tubes before it reaches an exchange surface.</li><li>Follow the route from the larger airways towards the smallest branches and air sacs.</li></ul>"
+            "next": "lu-cells"
           },
           "lu-cells": {
             "route": "challenge",
@@ -522,8 +521,7 @@
             "correct": "It crosses the alveolar epithelium and the capillary endothelium, each one cell thick.",
             "retry": "Alveoli and capillaries each have a wall one cell thick.",
             "model": "Alveolar epithelium and capillary endothelium.",
-            "next": "lu-distance",
-            "teaching": "<ul><li>An exchange surface separates air from blood in capillaries.</li><li>Consider the boundaries oxygen crosses on its route between them.</li></ul>"
+            "next": "lu-distance"
           },
           "lu-distance": {
             "route": "challenge",
@@ -540,8 +538,7 @@
             "correct": "0.2 + 0.3 = 0.5 µm.",
             "retry": "Add the thickness of both layers.",
             "model": "0.5 µm.",
-            "next": "lu-area",
-            "teaching": "<ul><li>A total distance through consecutive layers is found by adding their individual thicknesses.</li><li>For example, layers of 0.4 µm and 0.2 µm total 0.6 µm.</li></ul>"
+            "next": "lu-area"
           },
           "lu-area": {
             "route": "challenge",
@@ -558,8 +555,7 @@
             "correct": "480,000,000 × 0.15 = 72,000,000 mm² = 72 m².",
             "retry": "Multiply first, then convert mm² to m².",
             "model": "72 m².",
-            "next": "lu-gradient",
-            "teaching": "<ul><li>Find the combined area by multiplying the number of structures by the area of each.</li><li>Then use the stated conversion between square millimetres and square metres.</li></ul>"
+            "next": "lu-gradient"
           },
           "lu-gradient": {
             "route": "challenge",
@@ -572,8 +568,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Ventilation brings fresh air with a high oxygen concentration into the alveoli.</li><li>Blood flow carries oxygenated blood away and brings deoxygenated blood, keeping the blood oxygen concentration low.</li></ul>",
             "model": "Breathing (ventilation) keeps replacing alveolar air with fresh air rich in oxygen, while blood flow carries oxygenated blood away and brings in blood low in oxygen, so the gradient stays steep.",
-            "next": "lu-fluid",
-            "teaching": "<ul><li>Net diffusion depends on a difference in concentration between two regions.</li><li>Consider how air and blood are renewed at an exchange surface.</li></ul>"
+            "next": "lu-fluid"
           },
           "lu-fluid": {
             "route": "challenge",
@@ -606,8 +601,7 @@
             "correct": "Fluid increases the diffusion distance and reduces the surface area exposed to air, so less oxygen diffuses into the blood.",
             "retry": "Think about distance and area.",
             "model": "Less oxygen enters the blood.",
-            "next": "lu-evaluate",
-            "teaching": "<ul><li>The rate of diffusion depends on the distance molecules travel and the area available for exchange.</li><li>Consider the physical effect of extra material between air and blood.</li></ul>"
+            "next": "lu-evaluate"
           },
           "lu-evaluate": {
             "route": "challenge",
@@ -620,8 +614,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Efficiency comes from the very large surface area of millions of alveoli, not the size of the organ itself.</li><li>A short diffusion distance: epithelium and endothelium are each one cell thick.</li><li>A steep gradient maintained by ventilation and blood flow.</li></ul><p>Any three.</p>",
             "model": "The size of the organ is not what matters. The lungs are efficient because millions of alveoli give a huge surface area, the alveolar epithelium and capillary endothelium are each one cell thick, giving a short diffusion distance, and ventilation and blood flow keep the gradient steep.",
-            "next": null,
-            "teaching": "<ul><li>Evaluate an explanation by considering which properties affect the process, not just the overall size of an organ.</li><li>Diffusion depends on surface area, distance and the concentration gradient.</li></ul>"
+            "next": null
           }
         },
         "ids": [
@@ -1202,8 +1195,7 @@
             "correct": "Blood flows in the opposite direction to the water passing over the lamellae.",
             "retry": "Same-direction flow is parallel flow.",
             "model": "Opposite directions.",
-            "next": "fi-read",
-            "teaching": "<ul><li>Gas exchange involves water passing over the gills and blood moving through them.</li><li>Compare the directions of the two flows at the same place.</li></ul>"
+            "next": "fi-read"
           },
           "fi-read": {
             "route": "challenge",
@@ -1220,8 +1212,7 @@
             "correct": "6.0 − 4.5 = 1.5 kPa; the difference is similar along the whole lamella.",
             "retry": "Subtract the blood value from the water value.",
             "model": "1.5 kPa.",
-            "next": "fi-why",
-            "teaching": "<ul><li>Read both values at the same position on the horizontal axis.</li><li>For example, the difference between 70% and 50% is 20 percentage points.</li></ul>"
+            "next": "fi-why"
           },
           "fi-why": {
             "route": "challenge",
@@ -1234,8 +1225,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Water has a higher oxygen partial pressure than adjacent blood along the whole lamella.</li><li>So an oxygen diffusion gradient is maintained along the exchange surface.</li><li>In this model, blood leaving the lamella is next to entering water at 10 kPa and reaches 8.5 kPa; equilibrium is not reached.</li></ul>",
             "model": "Along the lamella the water has a higher oxygen partial pressure than the adjacent blood, so oxygen diffuses into the blood. In this model, blood leaving the lamella meets water at 10 kPa and reaches 8.5 kPa.",
-            "next": "fi-parallel",
-            "teaching": "<ul><li>Net diffusion depends on a difference in concentration across a surface.</li><li>To explain sustained transfer, compare the two sides at several points along the surface.</li></ul>"
+            "next": "fi-parallel"
           },
           "fi-parallel": {
             "route": "challenge",
@@ -1268,8 +1258,7 @@
             "correct": "When the oxygen partial pressures are equal, there is no net diffusion at that point.",
             "retry": "Compare the partial pressures on the two sides.",
             "model": "There is no net diffusion where the partial pressures are equal.",
-            "next": "fi-area",
-            "teaching": "<ul><li>Net diffusion depends on a difference between the two sides of a surface.</li><li>Think about what happens to net movement as that difference gets smaller.</li></ul>"
+            "next": "fi-area"
           },
           "fi-area": {
             "route": "challenge",
@@ -1286,8 +1275,7 @@
             "correct": "8 × 200 × 2.5 = 4,000 mm².",
             "retry": "Remember both sides: 8 arches.",
             "model": "4,000 mm².",
-            "next": "fi-active",
-            "teaching": "<ul><li>Find the total number of structures before multiplying by the area of each one.</li><li>For example, three groups of four surfaces with area 2 mm² each have a total area of 24 mm².</li></ul>"
+            "next": "fi-active"
           },
           "fi-active": {
             "route": "challenge",
@@ -1300,8 +1288,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>More lamellae give a larger surface area for gas exchange.</li><li>Thinner lamellae give a shorter diffusion distance, so more oxygen diffuses into the blood per second for their high rate of respiration.</li></ul>",
             "model": "More lamellae give a larger surface area, and thinner lamellae a shorter diffusion distance. Together, oxygen diffuses into the blood faster, supplying their high rate of respiration.",
-            "next": "fi-evaluate",
-            "teaching": "<ul><li>Exchange depends on factors including surface area and diffusion distance.</li><li>Link each structural feature to a factor, then consider oxygen demand during respiration.</li></ul>"
+            "next": "fi-evaluate"
           },
           "fi-evaluate": {
             "route": "challenge",
@@ -1314,8 +1301,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Air contains oxygen, so “no oxygen in air” is wrong.</li><li>Out of water, the filaments / lamellae stick together, greatly reducing the surface area.</li><li>The lamellae may also dry out, so not enough oxygen diffuses into the blood and the fish dies.</li></ul><p>Any three.</p>",
             "model": "Air contains oxygen, so that part is wrong. The reason fish die is that, without water to support them, the filaments and lamellae stick together and the surface area falls hugely; they also dry out. Too little oxygen diffuses into the blood.",
-            "next": null,
-            "teaching": "<ul><li>A statement can contain a correct observation and an incorrect explanation.</li><li>Consider both the availability of oxygen and whether the exchange surface can function.</li></ul>"
+            "next": null
           }
         },
         "ids": [
@@ -1868,8 +1854,7 @@
             "correct": "Air enters through spiracles, travels along tracheae into tracheoles, and oxygen diffuses into the cells.",
             "retry": "Spiracles are the openings.",
             "model": "Spiracle → trachea → tracheole → cell.",
-            "next": "in-amoeba",
-            "teaching": "<ul><li>Insect gas exchange uses a branching network of air-filled tubes rather than blood to deliver oxygen.</li><li>Follow the structures from the outside of the insect towards its tissues.</li></ul>"
+            "next": "in-amoeba"
           },
           "in-amoeba": {
             "route": "challenge",
@@ -1902,8 +1887,7 @@
             "correct": "Its small size gives a large surface area to volume ratio and a short diffusion distance.",
             "retry": "Amoebae respire aerobically.",
             "model": "Large SA:V and short distance.",
-            "next": "in-spiracle",
-            "teaching": "<ul><li>Oxygen must cross a surface and then reach respiring parts of a cell.</li><li>Compare the available surface with the volume needing oxygen and consider how far molecules must travel.</li></ul>"
+            "next": "in-spiracle"
           },
           "in-spiracle": {
             "route": "challenge",
@@ -1920,8 +1904,7 @@
             "correct": "⟦1.2|1.8⟧ × 100% = 66.7%, so 67%.",
             "retry": "Divide the decrease by the open value.",
             "model": "67%.",
-            "next": "in-flight",
-            "teaching": "<ul><li>Percentage decrease is the difference divided by the starting value, multiplied by 100.</li><li>For example, a fall from 8 to 6 is two divided by eight, then multiplied by 100, or 25%.</li></ul>"
+            "next": "in-flight"
           },
           "in-flight": {
             "route": "challenge",
@@ -1934,8 +1917,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Lactate builds up in the flight muscles, which lowers the water potential of the muscle cells.</li><li>Water moves out of the tracheoles into the muscle by osmosis.</li><li>Air (oxygen) moves further into the tracheoles / gas diffuses faster in air than in water, so more oxygen reaches the muscle.</li></ul>",
             "model": "In this model, flight muscles produce lactate, which makes their water potential more negative. Water moves from the tracheoles into the muscles by osmosis, so air fills more of each tracheole and oxygen reaches the muscle cells faster.",
-            "next": "in-trade",
-            "teaching": "<ul><li>Diffusion supplies oxygen to respiring cells.</li><li>The medium through which molecules travel and the distance they travel affect how quickly they reach the cells.</li></ul>"
+            "next": "in-trade"
           },
           "in-trade": {
             "route": "challenge",
@@ -1968,8 +1950,7 @@
             "correct": "Closed spiracles reduce evaporation but also stop air entering, limiting gas exchange.",
             "retry": "The other features increase gas exchange.",
             "model": "Closing the spiracles.",
-            "next": "in-hairs",
-            "teaching": "<ul><li>A gas-exchange surface permits molecules to move between an organism and its surroundings.</li><li>A feature that restricts an opening can affect movement in both directions.</li></ul>"
+            "next": "in-hairs"
           },
           "in-hairs": {
             "route": "challenge",
@@ -1982,8 +1963,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Hairs trap moist air next to the spiracles.</li><li>This reduces the water potential gradient / concentration gradient of water vapour, so less water evaporates.</li></ul>",
             "model": "The hairs trap a layer of moist air around the spiracles. This reduces the water potential gradient between the tracheae and the outside air, so less water vapour diffuses out.",
-            "next": "in-evaluate",
-            "teaching": "<ul><li>Net diffusion depends on a difference in concentration between two regions.</li><li>Air movement around a surface can affect the concentration of water vapour next to it.</li></ul>"
+            "next": "in-evaluate"
           },
           "in-evaluate": {
             "route": "challenge",
@@ -1996,8 +1976,7 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>For: the bursts are consistent with the spiracles opening about every 5 minutes and releasing CO₂ that has built up in the tracheae.</li><li>Against: the spiracles were not observed, so their opening is inferred, not proved.</li><li>Against: only CO₂ release was measured, not oxygen uptake / a small amount of CO₂ is released between bursts, so some gas exchange continues.</li><li>Against: respiration produces CO₂ all the time; it is stored in the tracheae and released in bursts.</li><li>Against: one resting cockroach / simulated data, so it cannot be generalised.</li></ul><p>Any three, including at least one point against.</p>",
             "model": "The bursts are consistent with the spiracles opening about every 5 minutes and releasing CO₂ that has built up. But the spiracles were not observed, so this is inferred. Only CO₂ release was measured, and a small amount is released between bursts, so gas exchange does not stop completely. The cockroach respires all the time; the CO₂ is stored and released in bursts. Only one resting cockroach was studied.",
-            "next": null,
-            "teaching": "<ul><li>An experiment measures particular variables; other events may be inferred rather than observed directly.</li><li>Check whether the data support a claim for every case or only for the conditions tested.</li></ul>"
+            "next": null
           }
         },
         "ids": [
@@ -2506,7 +2485,6 @@
             "correct": "Cut away the operculum, the flap that covers and protects the gills.",
             "retry": "The student wants to uncover the gills, not remove them.",
             "model": "Cut away the operculum, the flap that covers and protects the gills.",
-            "teaching": "<ul><li>Gills lie inside a cavity on each side of the head.</li><li>Think about which structure stands between the outside and that cavity.</li></ul>",
             "next": "di-secure"
           },
           "di-secure": {
@@ -2540,7 +2518,6 @@
             "correct": "In water the filaments float apart, so their arrangement can be seen and drawn.",
             "retry": "The filaments need support so that they separate, without being damaged.",
             "model": "In water the filaments float apart, so their arrangement can be seen and drawn.",
-            "teaching": "<ul><li>Gill filaments are thin and have little support of their own.</li><li>In a living fish, the surrounding water holds them apart.</li></ul>",
             "next": "di-safety"
           },
           "di-safety": {
@@ -2554,7 +2531,6 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Put the specimen on a dissection board (pin it if needed), not in the hand.</li><li>Cut away from the body and fingers.</li></ul>",
             "model": "Place the fish on a dissection board, pinning it if needed, and cut away from your hands and body.",
-            "teaching": "<ul><li>Safety steps remove a particular risk from the blade or the specimen.</li><li>Check where the hands are compared with the direction of each cut.</li></ul>",
             "next": "di-identify"
           },
           "di-identify": {
@@ -2568,7 +2544,6 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>They are lamellae (gill plates).</li><li>They give a large surface area (and a short diffusion distance), so oxygen diffuses into the blood faster.</li></ul>",
             "model": "The folds are lamellae. They give a large surface area, so more oxygen can diffuse into the blood each second.",
-            "teaching": "<ul><li>Structures seen on a filament are linked to how fast substances can cross.</li><li>Surface area and diffusion distance both affect the rate of diffusion.</li></ul>",
             "next": "di-lines"
           },
           "di-lines": {
@@ -2582,7 +2557,6 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>Use single, clear, continuous lines.</li><li>Do not shade.</li><li>Use straight, ruled label lines that do not cross.</li></ul>",
             "model": "Draw each boundary with one continuous line, remove the shading and rule label lines so that they do not cross.",
-            "teaching": "<ul><li>A biological drawing records what can be seen as clearly as possible.</li><li>Anything that blurs a boundary or hides a label makes it less useful.</li></ul>",
             "next": "di-labels"
           },
           "di-labels": {
@@ -2600,7 +2574,6 @@
             "correct": "Magnification = 60 ÷ 4 = × 15.",
             "retry": "Divide the size of the drawing by the real size.",
             "model": "× 15",
-            "teaching": "<ul><li>Magnification is image size divided by actual size, with both in the same unit.</li><li>For example, an image of 30 mm from an object of 3 mm is × 10.</li></ul>",
             "next": "di-microscope"
           },
           "di-microscope": {
@@ -2614,7 +2587,6 @@
             ],
             "criteria": "<p>Mark points:</p><ul><li>The ridges (rings of chitin) support the tracheae / stop them collapsing.</li><li>So air can still move along them to the tracheoles when pressure changes.</li></ul>",
             "model": "The ridges are rings of chitin that hold the tubes open, so air can keep reaching the tracheoles when pressure falls.",
-            "teaching": "<ul><li>Air tubes must stay open while pressure inside the body changes.</li><li>Link a feature of the wall to what it does for the space inside.</li></ul>",
             "next": null
           }
         },

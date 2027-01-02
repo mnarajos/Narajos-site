@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';const bare=v=>{if(Array.isArray(v))return v.map(bare);if(v&&typeof v==='object'){const o={};for(const [k,x] of Object.entries(v))o[k]=bare(x);if(o.tasks)for(const t of Object.values(o.tasks)){delete t.teaching;delete t.hints;}return o;}return v;};
+import {readFileSync} from 'node:fs';import{withEngineHints}from'./ocr-engine-hints.mjs';
 
 const base = 'data/ocr-biology-a/module3/';
 const source = JSON.parse(readFileSync(base + 'heartrate-source.json', 'utf8'));
@@ -14,11 +14,12 @@ assert.equal(review.lesson.vocabulary.length, 5);
 const original = source.lesson;
 const copy = structuredClone(review.lesson);
 for (const i of [4, 5, 7]) copy.revise[i].opts.pop();
-for (const i of [9, 10]) copy.revise[i].why = original.revise[i].why;
+assert.equal(copy.revise[7].why, 'Non-conducting tissue stops the wave passing straight to the ventricles. The AVN delays the wave before it reaches them.');
+for (const i of [7, 9, 10]) copy.revise[i].why = original.revise[i].why;
 copy.challenge.tasks['hr-ecg'].title = original.challenge.tasks['hr-ecg'].title;
 copy.challenge.tasks['hr-ecg'].intro = original.challenge.tasks['hr-ecg'].intro;
 copy.examTraps[0].from = original.examTraps[0].from;
-assert.deepEqual(bare(copy), bare(original), 'All retained source material must survive the review.');
+assert.deepEqual(withEngineHints(copy),withEngineHints(original), 'All retained source material must survive the review.');
 for (const q of review.lesson.revise.filter(q => q.t === 'mcq')) {
   assert.equal(q.opts.length, 4);
   assert(q.a >= 0 && q.a < q.opts.length);

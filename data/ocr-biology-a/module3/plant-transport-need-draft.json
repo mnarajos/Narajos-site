@@ -1,0 +1,52 @@
+{
+  "status": "draft-not-for-learner-display",
+  "evidence": "OCR H420 specification 3.1.3(a): https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf",
+  "learn": {
+    "title": "Why do plants need transport?",
+    "text": [
+      "Large multicellular plants generally have a smaller surface area to volume ratio than small organisms, and many cells are far from the surfaces. Xylem and phloem move substances over long distances; the needs of tissues also depend on metabolic activity."
+    ],
+    "question": {
+      "ask": "Why do large multicellular plants need transport tissues?",
+      "hint": "Think about the distance between some cells and the surfaces.",
+      "why": "A smaller surface area to volume ratio and longer distances make diffusion alone insufficient for many tissues.",
+      "options": [
+        {
+          "text": "Some cells are far from surfaces, so diffusion alone is too slow.",
+          "right": true
+        },
+        {
+          "text": "Every cell touches the soil or air directly.",
+          "why": "Many cells are deep inside the plant."
+        },
+        {
+          "text": "Diffusion cannot happen in living cells.",
+          "why": "Diffusion can happen in living cells, but may be too slow over long distances."
+        },
+        {
+          "text": "Phloem supplies sunlight to roots.",
+          "why": "Phloem transports dissolved organic substances, not sunlight."
+        }
+      ]
+    }
+  },
+  "question": {
+    "t": "mcq",
+    "tier": "F",
+    "q": "Why do large multicellular plants need transport tissues?",
+    "opts": [
+      "Some cells are far from surfaces, so diffusion alone is too slow.",
+      "Every cell touches the soil or air directly.",
+      "Diffusion cannot happen in living cells.",
+      "Phloem supplies sunlight to roots."
+    ],
+    "a": 0,
+    "fb": [
+      null,
+      "Many cells are deep inside the plant.",
+      "Diffusion can happen in living cells, but may be too slow over long distances.",
+      "Phloem transports dissolved organic substances, not sunlight."
+    ],
+    "why": "A smaller surface area to volume ratio and longer distances make diffusion alone insufficient for many tissues."
+  }
+}

@@ -6,7 +6,7 @@ const review=JSON.parse(readFileSync('data/ocr-biology-a/module3/heartrate-revie
 const context={window:{}};
 for (const file of ['lesson.js','learn.js','exam-tips.js']) vm.runInNewContext(readFileSync(base+file,'utf8'),context);
 const plain=value=>JSON.parse(JSON.stringify(value));
-assert.deepEqual(plain(context.window.OcrCardiacCopy.challenge),review.lesson.challenge,'Seven copied Challenge tasks must be retained');
+const cardiac=plain(context.window.OcrCardiacCopy.challenge),retainedChallenge=structuredClone(cardiac);for(const [id,task] of Object.entries(retainedChallenge.tasks)){assert(typeof task.teaching==='string' && task.teaching.trim(),`${id}: question-specific reteach`);delete task.teaching;}assert.deepEqual(retainedChallenge,review.lesson.challenge,'Seven copied Challenge tasks must be retained');assert.equal(new Set(Object.values(cardiac.tasks).map(task=>task.teaching)).size,7);
 const learn=plain(context.window.OcrLearn);
 assert.equal(learn.sections.length,10);
 for (const section of learn.sections) {delete section.figure;delete section.drawing;assert.equal(section.question.options.length,4);assert.equal(section.question.options.filter(option=>option.right).length,1);}

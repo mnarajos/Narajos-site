@@ -22,6 +22,7 @@ window.OcrCarbonCopy = {
     "tasks": {
       "cd-enzyme": {
         "route": "challenge",
+        "teaching": "<p>A ratio expresses one quantity relative to another. Compare values measured in the same units.</p>",
         "title": "Compare enzyme activity",
         "intro": "<p>In a model investigation, equal samples form 24 units and 6 units of product per minute. The first contains active carbonic anhydrase; the second has no active enzyme. Other conditions are the same.</p>",
         "prompt": "How many times greater is the rate with active enzyme?",
@@ -51,11 +52,11 @@ window.OcrCarbonCopy = {
         "correct": "24 ÷ 6 = 4, so the rate is four times greater.",
         "retry": "Compare the rates by division.",
         "model": "Four times.",
-        "next": "cd-ion",
-        "teaching": "<ul><li>A rate compares how much product forms in the same time.</li><li>To find how many times greater one value is, divide it by the other.</li></ul>"
+        "next": "cd-ion"
       },
       "cd-ion": {
         "route": "challenge",
+        "teaching": "<p>Hydrogencarbonate and chloride are negatively charged ions. Membrane proteins can move ions across cell membranes.</p>",
         "title": "Across the membrane",
         "intro": "<p>A red blood cell passes through a respiring tissue. Hydrogencarbonate leaves the cell for the plasma.</p>",
         "prompt": "Which change is part of the chloride shift?",
@@ -85,11 +86,11 @@ window.OcrCarbonCopy = {
         "correct": "Chloride enters as hydrogencarbonate leaves.",
         "retry": "Follow the movement of chloride in the tissue capillary.",
         "model": "Chloride enters the red blood cell.",
-        "next": "cd-balance",
-        "teaching": "<ul><li>Ions cross the red blood cell membrane through transport proteins.</li><li>When one negative ion leaves, think about what could replace its charge.</li></ul>"
+        "next": "cd-balance"
       },
       "cd-balance": {
         "route": "challenge",
+        "teaching": "<p>Electrical charge can be positive or negative. Net movement of charge depends on the charges and numbers of ions moved.</p>",
         "title": "Exchange and charge",
         "intro": "<p>Hydrogencarbonate and chloride each carry one negative charge.</p>",
         "prompt": "Explain why exchanging these ions can help maintain electrical balance.",
@@ -99,11 +100,11 @@ window.OcrCarbonCopy = {
         ],
         "criteria": "<p>Check your answer includes:</p><ul><li>One negatively charged ion leaves while another enters.</li><li>The exchange does not produce a net movement of negative charge.</li></ul>",
         "model": "A negatively charged hydrogencarbonate ion leaves as a negatively charged chloride ion enters, so the exchange does not produce a net movement of negative charge.",
-        "next": "cd-buffer",
-        "teaching": "<ul><li>Every ion carries a charge, and movement of ions moves that charge.</li><li>Compare the charge leaving with the charge entering.</li></ul>"
+        "next": "cd-buffer"
       },
       "cd-buffer": {
         "route": "challenge",
+        "teaching": "<p>pH depends on hydrogen ion concentration. A buffer helps reduce changes in pH when acid is added.</p>",
         "title": "Hydrogen ions",
         "intro": "<p>Carbonic acid dissociates inside a red blood cell.</p>",
         "prompt": "Explain what happens to the hydrogen ions and why this is useful.",
@@ -113,11 +114,11 @@ window.OcrCarbonCopy = {
         ],
         "criteria": "<p>Check your answer includes:</p><ul><li>Hydrogen ions bind to haemoglobin, forming haemoglobinic acid.</li><li>This helps limit changes in blood pH.</li></ul>",
         "model": "Hydrogen ions bind to haemoglobin, forming haemoglobinic acid. This helps limit changes in blood pH.",
-        "next": "cd-lungs",
-        "teaching": "<ul><li>A build-up of hydrogen ions lowers pH.</li><li>Consider which protein inside a red blood cell can take them up.</li></ul>"
+        "next": "cd-lungs"
       },
       "cd-lungs": {
         "route": "challenge",
+        "teaching": "<p>Movement across a membrane can reverse when conditions change. A transporter can exchange two different ions.</p>",
         "title": "At the lungs",
         "intro": "<p>Blood reaches capillaries around the alveoli.</p>",
         "prompt": "Which ion movement occurs as the chloride shift reverses?",
@@ -147,11 +148,11 @@ window.OcrCarbonCopy = {
         "correct": "Hydrogencarbonate re-enters red cells while chloride leaves.",
         "retry": "Compare both ion directions with those in tissues.",
         "model": "Hydrogencarbonate enters and chloride leaves.",
-        "next": "cd-globin",
-        "teaching": "<ul><li>In the lungs, carbon dioxide leaves the blood.</li><li>The movements that happen in respiring tissues run the other way.</li></ul>"
+        "next": "cd-globin"
       },
       "cd-globin": {
         "route": "challenge",
+        "teaching": "<p>Haemoglobin contains protein chains and haem groups. Different substances can bind to different parts of a molecule.</p>",
         "title": "Binding to haemoglobin",
         "intro": "<p>Some carbon dioxide combines directly with haemoglobin.</p>",
         "prompt": "Which part does it bind to?",
@@ -181,11 +182,11 @@ window.OcrCarbonCopy = {
         "correct": "Carbon dioxide binds to the globin part to form carbaminohaemoglobin.",
         "retry": "Distinguish the protein from its haem groups.",
         "model": "The globin part.",
-        "next": "cd-evaluate",
-        "teaching": "<ul><li>Haemoglobin has a protein part and haem groups.</li><li>Oxygen and carbon dioxide do not use the same binding sites.</li></ul>"
+        "next": "cd-evaluate"
       },
       "cd-evaluate": {
         "route": "challenge",
+        "teaching": "<p>A substance can be transported in more than one form. Test a broad claim against the available alternatives.</p>",
         "title": "Evaluate the claim",
         "intro": "<p>A student says: “All carbon dioxide is carried directly attached to haemoglobin.”</p>",
         "prompt": "Evaluate this statement.",
@@ -195,8 +196,7 @@ window.OcrCarbonCopy = {
         ],
         "criteria": "<p>Check your answer includes:</p><ul><li>Some carbon dioxide binds directly to haemoglobin.</li><li>Much is carried as hydrogencarbonate ions in plasma.</li><li>Some is dissolved in plasma.</li></ul>",
         "model": "Some carbon dioxide binds directly to haemoglobin, but much is carried as hydrogencarbonate ions in plasma and some is dissolved in plasma. Therefore the claim is incorrect.",
-        "next": null,
-        "teaching": "<ul><li>A claim using “all” is wrong if there is any other route.</li><li>List the ways a substance can be carried before judging the claim.</li></ul>"
+        "next": null
       }
     },
     "ids": [

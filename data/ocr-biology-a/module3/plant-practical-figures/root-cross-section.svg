@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" role="img" aria-labelledby="root-title root-desc">
+<title id="root-title">Typical herbaceous dicot root cross section</title>
+<desc id="root-desc">Xylem forms a central star, with phloem between its arms.</desc>
+<rect width="360" height="300" fill="white"/>
+<circle cx="180" cy="112" r="93" fill="#f7f7ed" stroke="#355447" stroke-width="3"/>
+<circle cx="180" cy="112" r="53" fill="#eef5ef" stroke="#627c69" stroke-width="2"/>
+<path d="M180 65 L191 101 L227 112 L191 123 L180 159 L169 123 L133 112 L169 101 Z" fill="#d86758" stroke="#173c35" stroke-width="2"/>
+<g fill="#6fb18f" stroke="#173c35" stroke-width="2"><circle cx="158" cy="90" r="9"/><circle cx="202" cy="90" r="9"/><circle cx="202" cy="134" r="9"/><circle cx="158" cy="134" r="9"/></g>
+<rect x="38" y="230" width="20" height="16" fill="#d86758" stroke="#173c35"/><text x="67" y="243" font-family="sans-serif" font-size="16" fill="#182b22">Central xylem</text>
+<rect x="38" y="260" width="20" height="16" fill="#6fb18f" stroke="#173c35"/><text x="67" y="273" font-family="sans-serif" font-size="16" fill="#182b22">Phloem between arms</text>
+</svg>
