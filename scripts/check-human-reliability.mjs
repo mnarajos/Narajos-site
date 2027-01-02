@@ -94,7 +94,7 @@ export async function checkHumanReliability(browser, base, { touch = false, audi
     assert.equal((await read("completed")).answers, undefined);
     assert.deepEqual((await read("session")).queue, main.queue);
     await page.goto(root + "?reset#home");
-    await page.locator("footer details summary").click();
+    await page.locator('header summary[aria-label="Settings"]').click();
     page.once("dialog", dialog => dialog.accept());
     await Promise.all([
       page.waitForEvent("load"),
