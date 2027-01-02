@@ -236,7 +236,7 @@ function create(ctx){
   if(p.t==="mcq"||p.t==="multi")h+='<p class="ms-pi">Tick (✓) <b>'+(p.t==="multi"?NUM[p.pick]+" boxes":"one box")+'</b>.</p><ul class="ms-po">'+paperOrder(p,q.id+"."+i).map(function(o){return '<li><span class="ms-box"></span><span>'+rich(esc(p.opts[o]))+'</span></li>';}).join("")+'</ul>';
   if(p.t==="num")h+='<div class="ms-work"></div><p class="ms-ansline">Answer = <span class="ms-blank"></span>'+(p.unit?" "+esc(p.unit):"")+'</p>';
   if(p.t==="word")h+='<p class="ms-ansline"><span class="ms-blank"></span>'+(p.unit?" "+esc(p.unit):"")+'</p>';
-  if(p.t==="gap")h+=p.text.split("\n").map(function(line){return '<p class="ms-gl">'+esc(line).replace("→",p.arrow?'<span class="ms-arrow"><small>'+esc(p.arrow)+'</small>→</span>':"→").replace(/\[(\d)\]/g,'<span class="ms-blank"></span>')+'</p>';}).join("");
+  if(p.t==="gap")h+=(p.arrow?[p.text.replace(/\n/g," ")]:p.text.split("\n")).map(function(line){return '<p class="ms-gl'+(p.arrow?" ms-eq":"")+'">'+esc(line).replace("→",p.arrow?'<span class="ms-arrow"><small>'+esc(p.arrow)+'</small>→</span>':"→").replace(/\[(\d)\]/g,'<span class="ms-blank"></span>')+'</p>';}).join("");
   return h+'</div>';}
  function schemePart(p,key){var a=[],notes=[],ORD=["1st","2nd","3rd","4th","5th","6th"];
   if(p.t==="mcq"||p.t==="multi"){var ord=paperOrder(p,key);(p.t==="mcq"?[p.a]:p.a).map(function(o){return ord.indexOf(o);}).sort().forEach(function(n){a.push('<b>'+ORD[n]+' box:</b> '+rich(esc(p.opts[ord[n]])));});
@@ -254,7 +254,7 @@ function create(ctx){
   if(scheme){h+='<p class="ms-rules">Spelling must be correct. No mark if more boxes are ticked than asked for.</p><table class="ms-scheme"><thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Marks</th></tr></thead><tbody>';
    qs.forEach(function(q,n){q.parts.forEach(function(p,i){h+='<tr><th scope="row">'+(n+1)+(q.parts.length>1?"."+(i+1):"")+'</th><td>'+schemePart(p,q.id+"."+i)+'</td><td>'+pm(p)+'</td></tr>';});});
    return h+'<tr><th scope="row">Total</th><td></td><td><b>'+tot+'</b></td></tr></tbody></table>';}
-  h+='<p class="ms-name2">Name <span class="ms-blank"></span> Class <span class="ms-blank"></span></p><ul class="ms-pfacts"><li><b>'+tot+' marks</b>. Time: <b>'+mins(secs)+'</b> ('+mins(secs+extra)+' with 25% extra time).</li><li>Answer all the questions. Spelling counts.</li>'+(M.sheet?'<li>You may use the '+esc(M.sheet[0]).toLowerCase()+'.</li>':'')+'</ul>';
+  h+='<p class="ms-name2">Name <span class="ms-blank"></span> Class <span class="ms-blank"></span></p><ul class="ms-pfacts"><li><b>'+tot+' marks</b>. Time: <b>'+mins(secs)+'</b> ('+mins(secs+extra)+' with 25% extra time).</li>'+(M.sheet?'<li>You may use the '+esc(M.sheet[0]).toLowerCase()+'.</li>':'')+'</ul>';
   return h+qs.map(function(q,n){return '<section class="ms-pqn"><h3>'+(n+1)+'</h3><div>'+(q.stem?'<p class="ms-stem">'+rich(esc(q.stem))+'</p>':'')+figure(q.fig)+q.parts.map(function(p,i){return paperPart(q,p,i);}).join("")+'</div></section>';}).join("")+'<p class="ms-end">Total: <span class="ms-blank short"></span> / '+tot+'</p>';}
  function printPage(id,focus){var M=DATA[id],set=M.sets[0].id,H=higher(),scheme=false;
   function pick(name,lab,items,val){return '<fieldset class="ms-pick"><legend>'+lab+'</legend>'+items.map(function(x){return '<label><input type="radio" name="'+name+'" value="'+x[0]+'"'+(x[0]===val?" checked":"")+'> '+x[1]+'</label>';}).join("")+'</fieldset>';}

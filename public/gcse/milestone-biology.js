@@ -28,8 +28,8 @@ window.GcseMilestoneData=Object.assign(window.GcseMilestoneData||{},{
    opts:["Energy is transferred to the chloroplasts by light","Energy is transferred to the environment as heat","The plant makes energy from carbon dioxide","The reaction only happens in warm conditions"],a:0,
    fb:[null,"That describes an exothermic reaction, such as respiration.","Energy cannot be made. Light transfers energy to the chloroplasts.","Endothermic is about energy being taken in, not about how warm it is."]}]},
  {id:"a4",l:"glucose",tip:"Starch is insoluble, so it is used for storage.",parts:[
-  {t:"word",skill:"recall",ao:1,q:"Plants convert glucose into starch for storage. Starch can be stored because it does not dissolve. Which word means ‘does not dissolve’?",
-   a:["insoluble"],why:"Glucose is converted into insoluble starch for storage."}]},
+  {t:"gap",skill:"recall",ao:1,marks:1,q:"Complete the sentence.",text:"Plants store glucose as starch because starch is [0] in water.",
+   a:["insoluble"],alt:{insoluble:["not soluble"]},why:"Glucose is converted into insoluble starch for storage."}]},
  {id:"a6",l:"rate",stem:"A student investigates photosynthesis in pondweed. The student moves a lamp from 10 cm away to 30 cm away from the pondweed.",
   tip:"Further from the lamp means lower light intensity, so a lower rate.",parts:[
   {t:"mcq",skill:"practical",ao:2,q:"What happens to the number of bubbles produced each minute?",fixed:true,

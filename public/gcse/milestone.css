@@ -95,4 +95,9 @@
 .ms-paper .ms-pqn,.ms-paper .ms-pp,.ms-paper .ms-fig,.ms-paper .ms-tablewrap,.ms-paper .ms-po,.ms-paper .ms-scheme tr{break-inside:avoid;page-break-inside:avoid}
 .ms-paper img{display:block;max-width:min(100%,12cm);max-height:9cm;width:auto;height:auto;object-fit:contain;break-inside:avoid;page-break-inside:avoid}
 @media print{.ms-paper .ms-tablewrap{overflow:visible}.ms-paper img{filter:grayscale(1) contrast(1.1)}}
+/* Tight inside a question, a clear gap before the next one. A word equation stays on one line. */
+.ms-paper{line-height:1.25}.ms-paper .ms-pqn{margin-top:1.7rem}.ms-paper .ms-stem{margin:0 0 .15rem}.ms-paper .ms-pq{margin:.25rem 0 .05rem}
+.ms-paper .ms-po{margin:.05rem 0}.ms-paper .ms-po li{margin:.08rem 0}.ms-paper .ms-gl,.ms-paper .ms-ansline{line-height:1.9;margin:.05rem 0}
+.ms-paper .ms-eq .ms-blank{width:8em;max-width:28%}
+.ms-paper .ms-fig{max-width:16rem;margin:.15rem 0}.ms-paper .ms-fig svg{max-width:16rem}.ms-paper .ms-axl,.ms-paper .ms-lab,.ms-paper .ms-tick{font-size:13.5px}
 @page{size:A4;margin:14mm}
